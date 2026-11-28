@@ -192,6 +192,7 @@ const bilingualNav = (role: Role, tr: Tr): NavGroup[] => role === 'org_admin' ? 
         items: [
             { key: '/app/org', icon: <DashboardOutlined />, label: tr('Dashboard', 'Tableau de bord') },
             { key: '/app/org/learners', icon: <TeamOutlined />, label: tr('Learners', 'Apprenants') },
+            { key: '/app/org/results', icon: <BarChartOutlined />, label: tr('Student results', 'Résultats élèves') },
             { key: '/app/org/groups', icon: <ApartmentOutlined />, label: tr('Groups', 'Groupes') },
             { key: '/app/org/assignments', icon: <SendOutlined />, label: tr('Assignments', 'Attributions') },
             { key: '/app/org/credits', icon: <ThunderboltOutlined />, label: tr('Credits', 'Crédits') },
@@ -283,9 +284,11 @@ interface PageInfo { title: string; parent?: { label: string; to: string }; }
 /** Page titles of the two bilingual spaces. */
 const bilingualTitle = (p: string, tr: Tr): string | null => {
     if (/^\/org\/learners\/\d+/.test(p)) return tr('Learner', 'Apprenant');
+    if (/^\/org\/results\/\d+/.test(p)) return tr('Student report', 'Bilan de l’apprenant');
     const titles: Record<string, string> = {
         '/org': tr('Dashboard', 'Tableau de bord'),
         '/org/learners': tr('Learners', 'Apprenants'),
+        '/org/results': tr('Student results', 'Résultats élèves'),
         '/org/groups': tr('Groups', 'Groupes'),
         '/org/assignments': tr('Assignments', 'Attributions'),
         '/org/credits': tr('Credits', 'Crédits'),
@@ -302,7 +305,14 @@ const pageInfo = (pathname: string, role: Role, tr: Tr): PageInfo => {
     const p = pathname.replace(/^\/app/, '') || '/';
     if (role === 'candidate' || role === 'org_admin') {
         const t = bilingualTitle(p, tr);
-        if (t) return { title: t, ...(/^\/org\/learners\/\d+/.test(p) ? { parent: { label: tr('Learners', 'Apprenants'), to: '/app/org/learners' } } : {}) };
+        if (t) {
+            const parent = /^\/org\/learners\/\d+/.test(p)
+                ? { label: tr('Learners', 'Apprenants'), to: '/app/org/learners' }
+                : /^\/org\/results\/\d+/.test(p)
+                    ? { label: tr('Student results', 'Résultats élèves'), to: '/app/org/results' }
+                    : undefined;
+            return { title: t, ...(parent ? { parent } : {}) };
+        }
     }
     if (/^\/companies\/\d+/.test(p)) return { title: 'Company', parent: { label: 'Companies', to: '/app/companies' } };
     if (p === '/companies') return { title: 'Companies' };

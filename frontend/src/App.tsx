@@ -80,6 +80,8 @@ const EmailDetail = lazy(() => import('./components/Admin/Emails/EmailDetail'));
 const OrgDashboard = lazy(() => import('./components/Org/OrgDashboard'));
 const OrgLearners = lazy(() => import('./components/Org/OrgLearners'));
 const OrgLearnerDetail = lazy(() => import('./components/Org/OrgLearnerDetail'));
+const OrgResults = lazy(() => import('./components/Org/OrgResults'));
+const OrgStudentResults = lazy(() => import('./components/Org/OrgStudentResults'));
 const OrgGroups = lazy(() => import('./components/Org/OrgGroups'));
 const OrgAssignments = lazy(() => import('./components/Org/OrgAssignments'));
 const OrgCredits = lazy(() => import('./components/Org/OrgCredits'));
@@ -245,6 +247,8 @@ export function SiteRoutes() {
                 <Route path="org" element={<ProtectedRoute requiredRole="org_admin"><OrgDashboard /></ProtectedRoute>} />
                 <Route path="org/learners" element={<ProtectedRoute requiredRole="org_admin"><OrgLearners /></ProtectedRoute>} />
                 <Route path="org/learners/:id" element={<ProtectedRoute requiredRole="org_admin"><OrgLearnerDetail /></ProtectedRoute>} />
+                <Route path="org/results" element={<ProtectedRoute requiredRole="org_admin"><OrgResults /></ProtectedRoute>} />
+                <Route path="org/results/:id" element={<ProtectedRoute requiredRole="org_admin"><OrgStudentResults /></ProtectedRoute>} />
                 <Route path="org/groups" element={<ProtectedRoute requiredRole="org_admin"><OrgGroups /></ProtectedRoute>} />
                 <Route path="org/assignments" element={<ProtectedRoute requiredRole="org_admin"><OrgAssignments /></ProtectedRoute>} />
                 <Route path="org/credits" element={<ProtectedRoute requiredRole="org_admin"><OrgCredits /></ProtectedRoute>} />

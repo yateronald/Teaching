@@ -1,19 +1,22 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { App as AntApp, Button, Input, Modal, Select, Skeleton, Tag } from 'antd';
+import { App as AntApp, Button, Input, Modal, Segmented, Select, Skeleton, Tag } from 'antd';
 import {
-  ArrowLeftOutlined, CheckCircleOutlined, ClockCircleOutlined, EditOutlined, FieldTimeOutlined, MailOutlined, SendOutlined,
+  ArrowLeftOutlined, BarChartOutlined, CheckCircleOutlined, ClockCircleOutlined, EditOutlined, EyeOutlined, FieldTimeOutlined, MailOutlined, RightOutlined, SendOutlined,
   StopOutlined, ThunderboltOutlined, TrophyOutlined, WarningOutlined,
 } from '@ant-design/icons';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTr } from '../../utils/useTr';
+import AttemptReview from '../Candidate/AttemptReview';
+import type { Attempt as CandidateAttempt, SkillKey } from '../Candidate/candidateModel';
 import { ago, call, errorText, fmtDate, personName, skillName, SKILLS } from './orgModel';
 import type { Group, Learner, Skill } from './orgModel';
 import { ChangeButton, Credits, Empty, Initials, Kpi, PageHeader } from './OrgUi';
 import { GiveCreditsModal } from './OrgLearners';
 import './Org.css';
+import './OrgResults.css';
 
-interface Attempt { skill: Skill; id: number; title: string | null; at: string; score: number | null; max: number; percent: number | null; cefr: string | null; nclc: number | null; detail: string | null }
+interface Attempt { skill: Skill; id: number; title: string | null; at: string; score: number | null; max: number; percent: number | null; cefr: string | null; nclc: number | null; detail: string | null; duration_seconds?: number | null }
 interface SkillSummary {
   skill: Skill; attempts: number;
   estimate: { score: number; max: number; percent: number; cefr: string; nclc: number | null } | null;
@@ -43,6 +46,8 @@ const OrgLearnerDetail: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [give, setGive] = useState(false);
   const [edit, setEdit] = useState(false);
+  const [skillFilter, setSkillFilter] = useState<'all' | Skill>('all');
+  const [review, setReview] = useState<(Pick<CandidateAttempt, 'skill' | 'id'> & Partial<CandidateAttempt>) | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -94,13 +99,16 @@ const OrgLearnerDetail: React.FC = () => {
         overline={l.is_active ? (l.invitation_pending ? tr('Not signed in yet', 'Jamais connecté') : tr('Active learner', 'Apprenant actif')) : tr('Deactivated', 'Désactivé')}
         title={name}
         subtitle={<>{l.email} · {tr('added', 'ajouté le')} {fmtDate(l.created_at, locale)} {l.groups.map(g => <Tag key={g.id} style={{ marginLeft: 6 }}>{g.name}</Tag>)}</>}
-        actions={l.is_active ? <>
-          <ChangeButton icon={<EditOutlined />} onClick={() => setEdit(true)}>{tr('Edit', 'Modifier')}</ChangeButton>
-          <ChangeButton icon={<MailOutlined />} onClick={resend}>{tr('Send the invitation again', 'Renvoyer l’invitation')}</ChangeButton>
-          <ChangeButton icon={<ThunderboltOutlined />} onClick={() => setGive(true)}>{tr('Give credits', 'Donner des crédits')}</ChangeButton>
-          <ChangeButton type="primary" icon={<SendOutlined />} onClick={() => navigate(`/app/org/assignments?new=1&learners=${l.id}`)}>{tr('Assign exams', 'Attribuer des examens')}</ChangeButton>
-          <ChangeButton danger icon={<StopOutlined />} onClick={() => setActive(false)}>{tr('Deactivate', 'Désactiver')}</ChangeButton>
-        </> : <ChangeButton type="primary" icon={<CheckCircleOutlined />} onClick={() => setActive(true)}>{tr('Reactivate', 'Réactiver')}</ChangeButton>}
+        actions={<>
+          <Button icon={<BarChartOutlined />} onClick={() => navigate(`/app/org/results/${l.id}`)}>{tr('Full results dashboard', 'Bilan complet')}</Button>
+          {l.is_active ? <>
+            <ChangeButton icon={<EditOutlined />} onClick={() => setEdit(true)}>{tr('Edit', 'Modifier')}</ChangeButton>
+            <ChangeButton icon={<MailOutlined />} onClick={resend}>{tr('Send the invitation again', 'Renvoyer l’invitation')}</ChangeButton>
+            <ChangeButton icon={<ThunderboltOutlined />} onClick={() => setGive(true)}>{tr('Give credits', 'Donner des crédits')}</ChangeButton>
+            <ChangeButton type="primary" icon={<SendOutlined />} onClick={() => navigate(`/app/org/assignments?new=1&learners=${l.id}`)}>{tr('Assign exams', 'Attribuer des examens')}</ChangeButton>
+            <ChangeButton danger icon={<StopOutlined />} onClick={() => setActive(false)}>{tr('Deactivate', 'Désactiver')}</ChangeButton>
+          </> : <ChangeButton type="primary" icon={<CheckCircleOutlined />} onClick={() => setActive(true)}>{tr('Reactivate', 'Réactiver')}</ChangeButton>}
+        </>}
       />
 
       <div className="og-kpis">
@@ -150,18 +158,47 @@ const OrgLearnerDetail: React.FC = () => {
           </div>
         </section>
         <section className="og-card og-span-12">
-          <div className="og-card-head"><span className="og-card-title">{tr('Results', 'Résultats')}</span><span className="og-card-note">{data.results.length}</span></div>
+          <div className="og-card-head" style={{ flexWrap: 'wrap' }}>
+            <span className="og-card-title">{tr('Exam simulations & feedback', 'Simulations d’examen et bilans')}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <Segmented
+                size="small"
+                value={skillFilter}
+                onChange={v => setSkillFilter(v as 'all' | Skill)}
+                options={[
+                  { value: 'all', label: `${tr('All', 'Tout')} (${data.results.length})` },
+                  ...SKILLS.map(k => ({ value: k, label: `${k.toUpperCase()} (${data.results.filter(r => r.skill === k).length})` })),
+                ]}
+              />
+              <Button size="small" type="link" onClick={() => navigate(`/app/org/results/${l.id}`)}>
+                {tr('Open results dashboard', 'Ouvrir le bilan complet')} <RightOutlined />
+              </Button>
+            </div>
+          </div>
           <div className="og-card-body is-flush">
-            {data.results.length === 0 ? (
+            {data.results.filter(r => skillFilter === 'all' || r.skill === skillFilter).length === 0 ? (
               <Empty icon={<TrophyOutlined />} title={tr('No result yet', 'Aucun résultat pour l’instant')} text={tr('Results show here as soon as an exam is finished.', 'Les résultats apparaissent dès qu’un examen est terminé.')} />
             ) : (
               <div className="og-list">
-                {data.results.map(r => (
-                  <div key={`${r.skill}:${r.id}`} className={`og-row fam-${r.skill}`} style={{ gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) 90px 110px' }}>
-                    <span className="og-cell-main"><strong>{r.title || skillName(r.skill, lang)}</strong><em>{skillName(r.skill, lang)}{r.detail ? ` · ${r.detail}` : ''}</em></span>
-                    <span className="og-num">{r.score == null ? '—' : `${r.score} / ${r.max}`}</span>
-                    <span className="og-level" style={{ background: 'var(--f-bg)', color: 'var(--f)' }}>{r.nclc != null ? `NCLC ${r.nclc}` : r.cefr || '—'}</span>
-                    <span className="og-muted">{fmtDate(r.at, locale)}</span>
+                {data.results.filter(r => skillFilter === 'all' || r.skill === skillFilter).map(r => (
+                  <div
+                    key={`${r.skill}:${r.id}`}
+                    className={`og-row is-link is-result fam-${r.skill}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setReview({ ...r, duration_seconds: r.duration_seconds ?? null })}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setReview({ ...r, duration_seconds: r.duration_seconds ?? null }); } }}
+                  >
+                    <span className="og-cell-main">
+                      <strong>{r.title || skillName(r.skill, lang)}</strong>
+                      <em>{r.skill.toUpperCase()} · {skillName(r.skill, lang)}{r.detail ? ` · ${r.detail}` : ''}</em>
+                    </span>
+                    <span className="og-num">{r.score == null ? '-' : `${r.score} / ${r.max}`}</span>
+                    <span className="og-level og-hide-sm" style={{ background: 'var(--f-bg)', color: 'var(--f)' }}>{r.nclc != null ? `NCLC ${r.nclc}` : r.cefr || '-'}</span>
+                    <span className="og-muted og-hide-sm">{fmtDate(r.at, locale)}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: 'var(--x-accent)', whiteSpace: 'nowrap' }}>
+                      <EyeOutlined /> {tr('Feedback', 'Bilan')} <RightOutlined style={{ fontSize: 10 }} />
+                    </span>
                   </div>
                 ))}
               </div>
@@ -169,6 +206,18 @@ const OrgLearnerDetail: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {review && (
+        <AttemptReview
+          attempt={review}
+          onClose={() => setReview(null)}
+          endpointFor={(sk: SkillKey, aid: number) => `/org/learners/${l.id}/results/${sk}/${aid}`}
+          ceImageUrlFor={(qid: number) => `/org/learners/${l.id}/ce/questions/${qid}/image`}
+          coMediaUrlFor={(qid: number, kind: 'image' | 'audio') => `/org/learners/${l.id}/co/questions/${qid}/${kind}`}
+          viewer="manager"
+          learnerName={name}
+        />
+      )}
 
       <GiveCreditsModal learnerIds={give ? [l.id] : null} learners={learnerForModal} onClose={() => setGive(false)} onDone={() => { setGive(false); load(); }} />
       <EditLearnerModal open={edit} learner={l} groups={groups} onClose={() => setEdit(false)} onDone={() => { setEdit(false); load(); }} />

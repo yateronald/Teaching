@@ -64,7 +64,19 @@ export interface Person {
   invitation_pending: boolean;
   last_seen_at: string | null;
 }
-export interface SkillLevel { nclc: number | null; cefr: string | null; percent: number }
+export interface SkillLevel {
+  nclc: number | null;
+  cefr: string | null;
+  percent: number;
+  score?: number | null;
+  max?: number;
+  attempts?: number;
+  best_score?: number | null;
+  best_cefr?: string | null;
+  best_nclc?: number | null;
+  latest_score?: number | null;
+  latest_at?: string | null;
+}
 export interface Learner extends Person {
   /** Never used (never signed in, no exam): may be deleted, which frees its place in the package. */
   unused?: boolean;
@@ -72,9 +84,34 @@ export interface Learner extends Person {
   eo_credits: number;
   groups: { id: number; name: string }[];
   attempts: number;
+  attempts_30_days?: number;
+  total_minutes?: number;
   last_practice_at: string | null;
   nclc: number | null;
+  below_4?: boolean;
+  skills_measured?: number;
+  skill_counts?: Record<Skill, number>;
   skills: Record<Skill, SkillLevel | null>;
+}
+export interface OrgSkillAggregate {
+  attempts: number;
+  learners_measured: number;
+  avg_percent: number | null;
+  avg_score: number | null;
+  max: number;
+}
+export interface OrgResultsOverview {
+  summary: {
+    total_learners: number;
+    active_learners: number;
+    learners_with_results: number;
+    total_attempts: number;
+    attempts_30_days: number;
+    total_minutes: number;
+    by_skill: Record<Skill, OrgSkillAggregate>;
+  };
+  learners: Learner[];
+  groups: Group[];
 }
 export interface Group { id: number; name: string; member_count: number; member_ids: number[]; created_at: string }
 export interface CreditMove {

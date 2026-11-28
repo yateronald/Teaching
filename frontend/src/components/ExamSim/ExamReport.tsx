@@ -17,6 +17,8 @@ interface Props {
   eeTasks?: EETaskExtra[];
   /** EO: object URLs of the candidate's recordings, per task. */
   recordings?: (string | null)[];
+  /** Who is reading the report: the candidate or a company manager. */
+  viewer?: 'learner' | 'manager';
   footer?: React.ReactNode;
 }
 
@@ -25,7 +27,7 @@ const TASK_TITLES = {
   ee: ['Message', 'Récit et impressions', 'Point de vue argumenté'],
 };
 
-export default function ExamReport({ report, eeTasks, recordings, footer }: Props) {
+export default function ExamReport({ report, eeTasks, recordings, viewer = 'learner', footer }: Props) {
   const [active, setActive] = useState(() => {
     const worst = [...report.tasks].filter(t => t.evaluated).sort((a, b) => a.score - b.score)[0];
     return worst ? worst.n : 1;
@@ -34,6 +36,7 @@ export default function ExamReport({ report, eeTasks, recordings, footer }: Prop
   const task = report.tasks.find(t => t.n === active) || report.tasks[0];
   const g = report.global;
   const band = CEFR_BANDS.find(b => b.level === g.cefr);
+  const isManager = viewer === 'manager';
 
   return (
     <div className="xs-report">
@@ -59,7 +62,7 @@ export default function ExamReport({ report, eeTasks, recordings, footer }: Prop
       {report.criteria.length > 0 && (
         <section className="xs-duo">
           <div className="xs-card">
-            <header className="xs-card-head"><RiseOutlined /><h3>Vos trois priorités</h3></header>
+            <header className="xs-card-head"><RiseOutlined /><h3>{isManager ? 'Trois axes prioritaires' : 'Vos trois priorités'}</h3></header>
             <ol className="xs-priorities">
               {report.summary.priorities.map(p => (
                 <li key={p.key}>
@@ -91,7 +94,7 @@ export default function ExamReport({ report, eeTasks, recordings, footer }: Prop
             </button>
           ))}
         </div>
-        {task && <TaskPanel skill={skill} task={task} extra={eeTasks?.[task.n - 1]} recording={recordings?.[task.n - 1] || null} />}
+        {task && <TaskPanel skill={skill} task={task} extra={eeTasks?.[task.n - 1]} recording={recordings?.[task.n - 1] || null} isManager={isManager} />}
       </section>
 
       {/* ── Method ── */}
@@ -145,7 +148,7 @@ const Bar = ({ score }: { score: number }) => (
 );
 const ScorePill = ({ score }: { score: number }) => <span className={`xs-pill ${toneOf(score)}`}>{fr(score)}<small>/20</small></span>;
 
-function TaskPanel({ skill, task, extra, recording }: { skill: 'eo' | 'ee'; task: TaskReport; extra?: EETaskExtra; recording: string | null }) {
+function TaskPanel({ skill, task, extra, recording, isManager = false }: { skill: 'eo' | 'ee'; task: TaskReport; extra?: EETaskExtra; recording: string | null; isManager?: boolean }) {
   const [view, setView] = useState<'copy' | 'better' | 'model'>('copy');
   const stats: string[] = [];
   if (skill === 'ee') stats.push(`${task.words} mots${extra?.minWords ? ` (attendu : ${extra.minWords}–${extra.maxWords})` : ''}`);
@@ -202,6 +205,16 @@ function TaskPanel({ skill, task, extra, recording }: { skill: 'eo' | 'ee'; task
 
       {skill === 'ee' && extra && (
         <section className="xs-copy">
+          {(extra.consigne || (extra.documents && extra.documents.length > 0)) && (
+            <details className="xs-dialogue" style={{ marginBottom: 12 }}>
+              <summary><FileTextOutlined /> Sujet et consigne de la tâche</summary>
+              {extra.title && <p className="xs-dialogue-sujet"><strong>{extra.title}</strong></p>}
+              {extra.consigne && <p className="xs-dialogue-sujet">{extra.consigne}</p>}
+              {extra.documents && extra.documents.map((doc, idx) => (
+                <p key={idx} className="xs-dialogue-sujet"><strong>Document {idx + 1} :</strong> {doc}</p>
+              ))}
+            </details>
+          )}
           <div className="xs-seg" role="tablist" aria-label="Affichage de la copie">
             <button type="button" className={view === 'copy' ? 'is-on' : ''} onClick={() => setView('copy')}>Copie annotée{task.errors.length ? ` (${task.errors.length})` : ''}</button>
             {task.betterVersion && <button type="button" className={view === 'better' ? 'is-on' : ''} onClick={() => setView('better')}>Version améliorée</button>}
@@ -210,7 +223,7 @@ function TaskPanel({ skill, task, extra, recording }: { skill: 'eo' | 'ee'; task
           {view === 'copy' && (extra.answer.trim()
             ? <Annotated text={extra.answer} errors={task.errors} />
             : <p className="xs-empty-copy">Aucun texte rédigé pour cette tâche.</p>)}
-          {view === 'better' && <div className="xs-paper is-better"><p className="xs-paper-note">Votre texte, corrigé et enrichi d’environ un niveau — mêmes idées, même plan.</p>{task.betterVersion}</div>}
+          {view === 'better' && <div className="xs-paper is-better"><p className="xs-paper-note">{isManager ? 'Texte de l’apprenant, corrigé et enrichi d’environ un niveau (mêmes idées, même plan).' : 'Votre texte, corrigé et enrichi d’environ un niveau — mêmes idées, même plan.'}</p>{task.betterVersion}</div>}
           {view === 'model' && <div className="xs-paper is-model"><p className="xs-paper-note">Proposition de corrigé pour ce sujet.</p>{extra.correction}</div>}
           {view === 'copy' && task.errors.length > 0 && <ErrorList errors={task.errors} />}
         </section>
@@ -219,9 +232,9 @@ function TaskPanel({ skill, task, extra, recording }: { skill: 'eo' | 'ee'; task
       {skill === 'eo' && (
         <>
           {recording && (
-            <div className="xs-replay"><AudioOutlined /><span>Réécouter votre réponse</span><audio controls preload="none" src={recording} /></div>
+            <div className="xs-replay"><AudioOutlined /><span>{isManager ? 'Réécouter la réponse' : 'Réécouter votre réponse'}</span><audio controls preload="none" src={recording} /></div>
           )}
-          {task.errors.length > 0 && <section><h4 className="xs-h4">Erreurs relevées dans votre discours</h4><ErrorList errors={task.errors} /></section>}
+          {task.errors.length > 0 && <section><h4 className="xs-h4">{isManager ? 'Erreurs relevées dans le discours' : 'Erreurs relevées dans votre discours'}</h4><ErrorList errors={task.errors} /></section>}
           {task.betterPhrasings && task.betterPhrasings.length > 0 && (
             <section>
               <h4 className="xs-h4">Pour viser le niveau supérieur</h4>
@@ -236,7 +249,7 @@ function TaskPanel({ skill, task, extra, recording }: { skill: 'eo' | 'ee'; task
             <details className="xs-dialogue">
               <summary><CommentOutlined /> Déroulé de l’échange (transcription automatique)</summary>
               {task.prompt && <p className="xs-dialogue-sujet"><FileTextOutlined /> {task.prompt}</p>}
-              <ol>{task.dialogue.map((t, i) => <li key={i} className={t.role === 'examiner' ? 'is-examiner' : 'is-candidate'}><b>{t.role === 'examiner' ? 'Examinateur' : 'Vous'}</b><span>{t.text}</span></li>)}</ol>
+              <ol>{task.dialogue.map((t, i) => <li key={i} className={t.role === 'examiner' ? 'is-examiner' : 'is-candidate'}><b>{t.role === 'examiner' ? 'Examinateur' : (isManager ? 'Apprenant' : 'Vous')}</b><span>{t.text}</span></li>)}</ol>
             </details>
           )}
         </>

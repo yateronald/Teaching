@@ -19,7 +19,8 @@ const queries = require('../services/organizationQueries');
 const logos = require('../services/organizationLogo');
 const { buildContentTree, filterTree } = require('../services/contentTree');
 const { contentNameResolver } = require('../services/contentNames');
-const { buildOverview, history } = require('./examSpace');
+const { buildOverview, history, SKILLS } = require('./examSpace');
+const examReview = require('../services/examReviewService');
 const { createNotification } = require('../services/notificationService');
 
 const router = express.Router();
@@ -234,18 +235,72 @@ router.post('/learners/import', writable, async (req, res) => {
     } catch (err) { sendError(res, err, 'POST /org/learners/import'); }
 });
 
+router.get('/results', async (req, res) => {
+    try { res.json(await queries.resultsOverviewOf(req.db, req.org.id)); } catch (err) { sendError(res, err, 'GET /org/results'); }
+});
+
 router.get('/learners/:uid', async (req, res) => {
     try {
         const learner = await ownLearner(req, req.params.uid);
         const [overview, results, groups] = await Promise.all([
             buildOverview(req.db, learner.id, 'candidate'),
-            history(req.db, learner.id, { limit: 100 }),
+            history(req.db, learner.id, { limit: 500 }),
             req.db.all(`SELECT g.id, g.name FROM organization_group_members gm JOIN organization_groups g ON g.id = gm.group_id
                          WHERE gm.user_id = $1 AND g.organization_id = $2 ORDER BY g.name`, [learner.id, req.org.id]),
         ]);
+        const counts = SKILLS.reduce((acc, k) => ({ ...acc, [k]: 0 }), {});
+        results.forEach(r => { if (counts[r.skill] !== undefined) counts[r.skill] += 1; });
         const { must_change_password, ...info } = learner;
-        res.json({ learner: { ...info, invitation_pending: !!must_change_password, groups }, overview, results });
+        res.json({ learner: { ...info, invitation_pending: !!must_change_password, groups }, overview, results, counts });
     } catch (err) { sendError(res, err, 'GET /org/learners/:uid'); }
+});
+
+/** Complete exam correction / AI feedback for one completed simulation of a learner in this company. */
+router.get('/learners/:uid/results/:skill/:attemptId', async (req, res) => {
+    try {
+        const learner = await ownLearner(req, req.params.uid);
+        const skill = String(req.params.skill || '').toLowerCase();
+        if (!SKILLS.includes(skill)) throw new OrgError('BAD_SKILL', 'Invalid exam skill.', 400);
+        const attemptId = intId(req.params.attemptId);
+        if (!attemptId) throw new OrgError('BAD_ATTEMPT', 'Invalid attempt.', 400);
+        const detail = await examReview.getAttemptDetail(req.db, learner.id, skill, attemptId);
+        if (!detail) throw new OrgError('NOT_FOUND', 'Result not found.', 404);
+        res.json(detail);
+    } catch (err) { sendError(res, err, 'GET /org/learners/:uid/results/:skill/:attemptId'); }
+});
+
+function sendReviewMedia(res, media) {
+    res.setHeader('Content-Type', media.contentType);
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Length', media.buf.length);
+    res.end(media.buf);
+}
+
+/** CE reading document image for a question in a series completed by this company's learner. */
+router.get('/learners/:uid/ce/questions/:questionId/image', async (req, res) => {
+    try {
+        const learner = await ownLearner(req, req.params.uid);
+        const questionId = intId(req.params.questionId);
+        if (!questionId) throw new OrgError('BAD_QUESTION', 'Invalid question.', 400);
+        const media = await examReview.getCeQuestionImageForLearner(req.db, learner.id, questionId);
+        if (!media) throw new OrgError('NOT_FOUND', 'Image not found.', 404);
+        sendReviewMedia(res, media);
+    } catch (err) { sendError(res, err, 'GET /org/learners/:uid/ce/questions/:questionId/image'); }
+});
+
+/** CO listening image/audio for a question in a series completed by this company's learner. */
+router.get('/learners/:uid/co/questions/:questionId/:kind', async (req, res) => {
+    try {
+        const learner = await ownLearner(req, req.params.uid);
+        const questionId = intId(req.params.questionId);
+        const kind = req.params.kind === 'audio' ? 'audio' : req.params.kind === 'image' ? 'image' : null;
+        if (!questionId || !kind) throw new OrgError('BAD_QUESTION', 'Invalid media request.', 400);
+        const media = await examReview.getCoQuestionMediaForLearner(req.db, learner.id, questionId, kind);
+        if (!media) throw new OrgError('NOT_FOUND', 'Media not found.', 404);
+        sendReviewMedia(res, media);
+    } catch (err) { sendError(res, err, 'GET /org/learners/:uid/co/questions/:questionId/:kind'); }
 });
 
 router.put('/learners/:uid', writable, async (req, res) => {

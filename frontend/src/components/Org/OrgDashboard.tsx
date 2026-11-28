@@ -125,6 +125,7 @@ const OrgDashboard: React.FC = () => {
         <section className="og-card og-span-5">
           <div className="og-card-head">
             <span className="og-card-title">{tr('Average level by skill', 'Niveau moyen par compétence')}</span>
+            <Button size="small" type="link" onClick={() => navigate('/app/org/results')}>{tr('Student results', 'Résultats élèves')}</Button>
           </div>
           <div className="og-card-body og-skills">
             {data.skills.map(s => (

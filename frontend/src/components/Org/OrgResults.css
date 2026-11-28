@@ -1,0 +1,915 @@
+/* ══════════════════════════════════════════
+   COMPANY SPACE — STUDENT RESULTS & INDIVIDUAL REPORT DASHBOARD
+   Scoped under .ogr inside .og.is-company; inherits company branding tokens
+   (--x-accent, --org-hero-deep, --org-hero-mid) and per-skill colors (--sk).
+══════════════════════════════════════════ */
+
+.ogr {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Company-wide 4-skill aggregate strip (OrgResults) ── */
+.ogr-skill-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ogr-sk-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--x-line);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.ogr-sk-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+  background: var(--sk);
+}
+.ogr-sk-tile:hover {
+  border-color: var(--sk-line);
+  box-shadow: 0 8px 20px -16px rgba(15, 23, 42, 0.45);
+  transform: translateY(-1px);
+}
+.ogr-sk-tile.is-active {
+  border-color: var(--sk);
+  box-shadow: 0 0 0 3px var(--sk-soft);
+}
+.ogr-sk-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ogr-sk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sk-soft);
+  color: var(--sk);
+  font-size: 16px;
+}
+.ogr-sk-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.ogr-sk-label strong {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--x-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-sk-label span {
+  font-size: 11px;
+  color: var(--x-subtle);
+}
+.ogr-sk-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--sk-soft);
+  color: var(--sk);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ogr-sk-tile-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ogr-sk-avg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.ogr-sk-avg b {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--x-ink);
+}
+.ogr-sk-avg em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--x-subtle);
+}
+.ogr-sk-attempts {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--x-muted);
+}
+.ogr-sk-bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--x-line-soft);
+}
+.ogr-sk-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sk);
+  transition: width 0.35s ease;
+}
+
+/* ── Student results directory table (OrgResults) ── */
+.ogr-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 2.1fr) 96px repeat(4, minmax(92px, 0.95fr)) 118px 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--x-line-soft);
+  transition: background-color 0.14s ease;
+}
+.ogr-row:last-child {
+  border-bottom: 0;
+}
+.ogr-row.is-head {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  background: var(--x-soft);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--x-subtle);
+}
+.ogr-row.is-link {
+  cursor: pointer;
+}
+.ogr-row.is-link:hover {
+  background: var(--x-soft);
+}
+.ogr-row.is-link:focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: -2px;
+}
+.ogr-row.is-off {
+  opacity: 0.65;
+}
+.ogr-who {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.ogr-who-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 2px;
+}
+.ogr-sk-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.ogr-sk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--sk-soft);
+  color: var(--sk);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.ogr-sk-pill small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.ogr-sk-sub {
+  font-size: 11px;
+  color: var(--x-subtle);
+  white-space: nowrap;
+}
+.ogr-sk-empty {
+  color: var(--x-subtle);
+  font-size: 12px;
+}
+.ogr-exams-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  text-align: right;
+}
+.ogr-exams-col strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--x-ink);
+}
+.ogr-exams-col span {
+  font-size: 11.5px;
+  color: var(--x-subtle);
+}
+.ogr-chev {
+  justify-self: end;
+  font-size: 11px;
+  color: var(--x-subtle);
+}
+.ogr-row-mobile-skills {
+  display: none;
+}
+
+/* ── Student Results Executive Hero (OrgStudentResults) ── */
+.ogr-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, 1.25fr) minmax(250px, 1.35fr) minmax(210px, 0.95fr);
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(110% 140% at 100% 0%, var(--org-hero-glow, rgba(34, 211, 238, 0.25)) 0%, rgba(34, 211, 238, 0) 56%),
+    linear-gradient(135deg, var(--org-hero-deep, #0b3b4a) 0%, var(--org-hero-mid, #0e5566) 46%, var(--x-accent) 100%);
+  color: #edfaff;
+  box-shadow: 0 12px 32px -20px var(--org-hero-shadow, rgba(15, 118, 110, 0.65));
+}
+.ogr-hero-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 22px;
+}
+.ogr-hero-block + .ogr-hero-block {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ogr-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(237, 250, 255, 0.76);
+}
+.ogr-student-id {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.ogr-hero-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+.ogr-student-id-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.ogr-student-id-text h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-student-id-text span {
+  font-size: 12.5px;
+  color: rgba(237, 250, 255, 0.8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ogr-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+}
+.ogr-hero-tag.is-off {
+  border-color: rgba(254, 202, 202, 0.45);
+  background: rgba(185, 28, 28, 0.35);
+}
+.ogr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ogr-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ogr-hero-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.ogr-hero-btn.is-solid {
+  border-color: #fff;
+  background: #fff;
+  color: var(--org-hero-deep, #0b3b4a);
+}
+.ogr-hero-btn.is-solid:hover {
+  background: #f1f5f9;
+}
+.ogr-hero-level-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ogr-hero-level-val b {
+  display: block;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.ogr-hero-level-val b.is-empty {
+  color: rgba(255, 255, 255, 0.55);
+}
+.ogr-hero-level-val span {
+  font-size: 12px;
+  color: rgba(237, 250, 255, 0.78);
+}
+.ogr-hero-target {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.ogr-hero-target span {
+  font-size: 11px;
+  color: rgba(237, 250, 255, 0.72);
+}
+.ogr-hero-target b {
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #fff;
+  white-space: nowrap;
+}
+.ogr-scale-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ogr-scale-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--org-hero-accent, #67e8f9), #ffffff);
+  transition: width 0.5s ease;
+}
+.ogr-scale-target {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 16px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fde68a;
+  box-shadow: 0 0 0 2px rgba(11, 59, 74, 0.55);
+}
+.ogr-scale-ticks {
+  position: relative;
+  height: 15px;
+  margin-top: 4px;
+}
+.ogr-scale-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: rgba(237, 250, 255, 0.65);
+}
+.ogr-hero-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(237, 250, 255, 0.84);
+}
+.ogr-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  align-content: center;
+}
+.ogr-hero-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ogr-hero-stat b {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-hero-stat span {
+  font-size: 11.5px;
+  color: rgba(237, 250, 255, 0.74);
+}
+
+/* ── 4-Skill Individual Dashboard Cards (OrgStudentResults) ── */
+.ogr-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ogr-skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--x-line);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.ogr-skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+  background: var(--sk);
+}
+.ogr-skill-card:hover {
+  border-color: var(--sk-line);
+  box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.45);
+  transform: translateY(-1px);
+}
+.ogr-skill-card.is-active {
+  border-color: var(--sk);
+  box-shadow: 0 0 0 3px var(--sk-soft);
+}
+.ogr-skill-card-level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+}
+.ogr-skill-card-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ogr-skill-card-grade b {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--x-ink);
+}
+.ogr-skill-card-grade span.is-empty {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--x-subtle);
+}
+.ogr-nclc-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sk-soft);
+  color: var(--sk);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ogr-spark {
+  width: 112px;
+  height: 34px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.ogr-spark.is-empty {
+  border-bottom: 1px dashed var(--x-line);
+}
+.ogr-skill-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--x-line-soft);
+}
+.ogr-skill-facts dt {
+  font-size: 11px;
+  color: var(--x-subtle);
+}
+.ogr-skill-facts dd {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--x-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ogr-skill-facts dd em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10.5px;
+  color: var(--x-subtle);
+}
+
+/* ── Analytics row: Chart + Summary breakdown ── */
+.ogr-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ogr-break-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.ogr-break-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ogr-break-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.ogr-break-head strong {
+  color: var(--x-ink);
+  font-weight: 600;
+}
+.ogr-break-head span {
+  font-size: 11.5px;
+  color: var(--x-muted);
+}
+.ogr-break-score {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--x-ink);
+  white-space: nowrap;
+}
+.ogr-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--x-line-soft);
+  font-size: 12px;
+  color: var(--x-muted);
+}
+.ogr-meta-strip strong {
+  color: var(--x-ink);
+}
+
+/* ── Simulations history table (OrgStudentResults) ── */
+.ogr-sim-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--x-line-soft);
+}
+.ogr-sim-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ogr-sim-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 2.3fr) 115px 76px 140px 128px 126px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--x-line-soft);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.ogr-sim-row:last-child {
+  border-bottom: 0;
+}
+.ogr-sim-row.is-head {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  background: var(--x-soft);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--x-subtle);
+  cursor: default;
+}
+.ogr-sim-row:not(.is-head):hover {
+  background: var(--x-soft);
+}
+.ogr-sim-row:not(.is-head):focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: -2px;
+}
+.ogr-sim-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.ogr-sim-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.ogr-sim-title strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--x-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-sim-title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--x-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ogr-sim-score {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ogr-sim-score-num {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+.ogr-sim-score-num b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--x-ink);
+}
+.ogr-sim-score-num em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--x-subtle);
+}
+.ogr-sim-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ogr-sim-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--x-accent);
+  white-space: nowrap;
+}
+.ogr-sim-row:hover .ogr-sim-cta {
+  text-decoration: underline;
+}
+
+/* Compact clickable result row inside OrgLearnerDetail */
+.og-row.is-result {
+  grid-template-columns: minmax(0, 2fr) minmax(90px, 0.9fr) 92px 110px auto;
+}
+@container og (max-width: 820px) {
+  .og-row.is-result {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+
+/* ══════════ Responsive ══════════ */
+@container og (max-width: 1060px) {
+  .ogr-skill-strip,
+  .ogr-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ogr-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ogr-hero-block:last-child {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ogr-hero-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ogr-row {
+    grid-template-columns: minmax(190px, 1.8fr) 82px repeat(4, minmax(76px, 0.85fr)) 96px 20px;
+    gap: 8px;
+    padding: 11px 12px;
+  }
+  .ogr-sim-row {
+    grid-template-columns: minmax(170px, 2fr) 98px 112px 108px 104px;
+  }
+  .ogr-sim-row > :nth-child(3) {
+    display: none;
+  }
+}
+
+@container og (max-width: 780px) {
+  .ogr-row.is-head,
+  .ogr-sim-row.is-head {
+    display: none;
+  }
+  .ogr-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 13px 14px;
+  }
+  .ogr-row > .ogr-hide-md {
+    display: none;
+  }
+  .ogr-row-mobile-skills {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ogr-mobile-sk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 1px solid var(--x-line-soft);
+    border-radius: 8px;
+    background: var(--x-soft);
+  }
+  .ogr-mobile-sk b {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--sk);
+  }
+  .ogr-mobile-sk span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--x-ink);
+  }
+  .ogr-mobile-sk em {
+    font-size: 10px;
+    font-style: normal;
+    color: var(--x-subtle);
+  }
+
+  .ogr-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ogr-hero-block + .ogr-hero-block {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ogr-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ogr-sim-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+    padding: 13px 14px;
+  }
+  .ogr-sim-row > :nth-child(2) {
+    font-size: 12px;
+    color: var(--x-subtle);
+  }
+  .ogr-sim-row > :nth-child(5) {
+    justify-self: end;
+  }
+  .ogr-sim-row > :nth-child(6) {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    padding-top: 2px;
+  }
+}
+
+@container og (max-width: 500px) {
+  .ogr-skill-strip,
+  .ogr-skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ogr-sk-tile,
+  .ogr-skill-card,
+  .ogr-sk-bar > span,
+  .ogr-scale-fill,
+  .ogr-row,
+  .ogr-sim-row {
+    transition: none;
+  }
+  .ogr-sk-tile:hover,
+  .ogr-skill-card:hover {
+    transform: none;
+  }
+}

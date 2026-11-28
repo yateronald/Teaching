@@ -34,23 +34,88 @@ async function learnersWithHistory(db, orgId) {
     );
     const byLearner = await historyOf(db, rows.map(r => r.id));
     const seen = await lastSeen(db, rows.map(r => r.id));
+    const since30 = Date.now() - 30 * 86400e3;
     const learners = rows.map(r => {
         const attempts = byLearner.get(Number(r.id)) || [];
         const skills = SKILLS.map(k => skillSummary(k, attempts.filter(a => a.skill === k)));
         const estimates = skills.filter(s => s.estimate);
         const withNclc = estimates.filter(s => s.estimate.nclc != null);
+        const skillCounts = Object.fromEntries(skills.map(s => [s.skill, s.attempts]));
+        const totalMinutes = Math.round(attempts.reduce((sum, a) => sum + (a.duration_seconds || 0), 0) / 60);
+        const attempts30 = attempts.filter(a => new Date(a.at).getTime() >= since30).length;
         return {
             ...r,
             invitation_pending: !!r.must_change_password,
             attempts: attempts.length,
+            attempts_30_days: attempts30,
+            total_minutes: totalMinutes,
             last_practice_at: attempts[0]?.at || null,
             last_seen_at: seen.get(Number(r.id)) || null,
             // Immigration files are judged on the weakest skill.
             nclc: withNclc.length === 4 ? Math.min(...withNclc.map(s => s.estimate.nclc)) : null,
-            skills: Object.fromEntries(skills.map(s => [s.skill, s.estimate ? { nclc: s.estimate.nclc, cefr: s.estimate.cefr, percent: s.estimate.percent } : null])),
+            below_4: estimates.length === 4 && withNclc.length < 4,
+            skills_measured: estimates.length,
+            skill_counts: skillCounts,
+            skills: Object.fromEntries(skills.map(s => [s.skill, s.estimate ? {
+                nclc: s.estimate.nclc,
+                cefr: s.estimate.cefr,
+                percent: s.estimate.percent,
+                score: s.estimate.score,
+                max: s.estimate.max,
+                attempts: s.attempts,
+                best_score: s.best?.score ?? null,
+                best_cefr: s.best?.cefr ?? null,
+                best_nclc: s.best?.nclc ?? null,
+                latest_score: s.latest?.score ?? null,
+                latest_at: s.last_at ?? null,
+            } : null])),
         };
     }).map(({ must_change_password, ...r }) => r);
     return { learners, byLearner };
+}
+
+/** Company-wide student results directory with aggregate per-skill stats. */
+async function resultsOverviewOf(db, orgId) {
+    const [{ learners, byLearner }, groups] = await Promise.all([
+        learnersWithHistory(db, orgId),
+        groupsOf(db, orgId),
+    ]);
+    const now = Date.now();
+    const since30 = now - 30 * 86400e3;
+    const allAttempts = learners.flatMap(l => byLearner.get(Number(l.id)) || []);
+    const bySkill = Object.fromEntries(SKILLS.map(skill => {
+        const skillAttempts = allAttempts.filter(a => a.skill === skill);
+        const measured = learners.map(l => l.skills[skill]).filter(Boolean);
+        const max = skill === 'ce' || skill === 'co' ? 699 : 20;
+        const avgPercent = measured.length
+            ? Math.round(measured.reduce((sum, s) => sum + s.percent, 0) / measured.length)
+            : null;
+        const avgScore = measured.length
+            ? (max === 699
+                ? Math.round(measured.reduce((sum, s) => sum + Number(s.score || 0), 0) / measured.length)
+                : Math.round((measured.reduce((sum, s) => sum + Number(s.score || 0), 0) / measured.length) * 10) / 10)
+            : null;
+        return [skill, {
+            attempts: skillAttempts.length,
+            learners_measured: measured.length,
+            avg_percent: avgPercent,
+            avg_score: avgScore,
+            max,
+        }];
+    }));
+    return {
+        summary: {
+            total_learners: learners.length,
+            active_learners: learners.filter(l => l.is_active).length,
+            learners_with_results: learners.filter(l => l.attempts > 0).length,
+            total_attempts: allAttempts.length,
+            attempts_30_days: allAttempts.filter(a => new Date(a.at).getTime() >= since30).length,
+            total_minutes: Math.round(allAttempts.reduce((sum, a) => sum + (a.duration_seconds || 0), 0) / 60),
+            by_skill: bySkill,
+        },
+        learners,
+        groups,
+    };
 }
 
 /** When each account was last seen on a device. */
@@ -361,6 +426,6 @@ async function companyHistorySummary(db, org) {
 
 module.exports = {
     INACTIVE_DAYS, IDLE_MINUTES,
-    learnersOf, managersOf, groupsOf, countsOf, describe, contentOf, dashboardOf, creditTransactions, auditOf,
+    learnersOf, resultsOverviewOf, managersOf, groupsOf, countsOf, describe, contentOf, dashboardOf, creditTransactions, auditOf,
     HISTORY_CATEGORIES, companyHistory, companyHistorySummary,
 };

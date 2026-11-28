@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as AntApp, Button, Checkbox, Dropdown, Input, Modal, Segmented, Select, Skeleton, Tooltip, Upload } from 'antd';
 import {
-  ApartmentOutlined, CheckCircleOutlined, DeleteOutlined, DownloadOutlined, MailOutlined, MoreOutlined, ReloadOutlined, SearchOutlined, SendOutlined,
+  ApartmentOutlined, BarChartOutlined, CheckCircleOutlined, DeleteOutlined, DownloadOutlined, MailOutlined, MoreOutlined, ReloadOutlined, SearchOutlined, SendOutlined,
   StopOutlined, TeamOutlined, ThunderboltOutlined, UploadOutlined, UserAddOutlined, WarningOutlined,
 } from '@ant-design/icons';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -198,8 +198,14 @@ const OrgLearners: React.FC = () => {
                 <span className="og-hide-sm"><Credits ee={l.ee_credits} eo={l.eo_credits} /></span>
                 <span className="og-hide-sm og-muted">{l.last_practice_at ? ago(l.last_practice_at, tr) : tr('never', 'jamais')}</span>
                 <span className="og-row-actions" onClick={e => e.stopPropagation()}>
+                  <Tooltip title={tr('View results & feedback', 'Voir résultats & bilans')}>
+                    <Button type="text" size="small" icon={<BarChartOutlined />} aria-label={tr('View results', 'Voir résultats')}
+                      onClick={() => navigate(`/app/org/results/${l.id}`)} />
+                  </Tooltip>
                   <Dropdown trigger={['click']} menu={{
                     items: [
+                      { key: 'results', icon: <BarChartOutlined />, label: tr('Results & feedback', 'Résultats & corrections'), onClick: () => navigate(`/app/org/results/${l.id}`) },
+                      { type: 'divider' as const },
                       ...(l.is_active ? [
                         { key: 'credits', icon: <ThunderboltOutlined />, label: tr('Give credits', 'Donner des crédits'), disabled: !open, onClick: () => setGiveFor([l.id]) },
                         { key: 'invite', icon: <MailOutlined />, label: tr('Send the invitation again', 'Renvoyer l’invitation'), disabled: !open, onClick: () => resend(l) },
