@@ -1,0 +1,283 @@
+// Difficulty-graded Study Path modules organizing the 150 expansion courses
+// cleanly across CEFR levels A1 -> C2 inside buildCompleteModules.
+import { b, type Level } from '../types';
+import type { ModuleBlueprints } from './builder';
+
+export const EXPANSION_MODULES: Record<Level, ModuleBlueprints[]> = {
+  A1: [
+    {
+      title: b('Daily Routine, Bakery & City Life', 'Routine, boulangerie et trajets en ville'),
+      theme: b('Navigate mornings, artisan bakeries, metro rides and supermarket aisles like a local.', 'Gérer le matin, commander à la boulangerie, prendre le métro et faire les courses.'),
+      courseId: 'bg-morning-routine',
+      practiceId: 'bg-bakery-patisserie',
+      moreIds: ['bg-metro-bus-bike', 'bg-supermarket-aisles'],
+    },
+    {
+      title: b('Home, Weather, Hobbies & Everyday Apps', 'Maison, météo, loisirs et applis'),
+      theme: b('Name rooms and furniture, dress for the forecast, talk hobbies and manage phone basics.', 'Nommer pièces et meubles, s’adapter à la météo, parler loisirs et gérer son téléphone.'),
+      courseId: 'bg-home-rooms-furniture',
+      practiceId: 'bg-weather-clothes',
+      moreIds: ['bg-hobbies-free-time', 'bg-phone-wifi-apps'],
+    },
+    {
+      title: b('First Small Talk, Shops & Core Verb Phrases', 'Premiers échanges, commerces et tournures'),
+      theme: b('Break the ice warmly, make polite shop requests and master être, aller, mettre and prendre idioms.', 'Briser la glace, demander poliment en magasin et manier être, aller, mettre et prendre.'),
+      courseId: 'cv-icebreakers-smalltalk',
+      practiceId: 'cv-shops-polite-requests',
+      moreIds: ['ex2-etre-aller-daily', 'ex2-mettre-prendre'],
+    },
+    {
+      title: b('A1 Articles, Comparisons & Core Verb Families', 'Articles, nuances et familles de verbes A1'),
+      theme: b('Lock in de/du/des, bon vs bien, -ger/-cer/-yer stems and high-frequency irregular verbs.', 'Verrouiller de/du/des, bon/bien, les particularités en -er et les irréguliers de base.'),
+      courseId: 'gr2-de-du-des-clinic',
+      practiceId: 'gr2-bon-bien-meilleur',
+      moreIds: ['cj2-er-stem-changers', 'cj2-boire-voir-croire', 'cj2-prendre-mettre-family'],
+    },
+    {
+      title: b('Beginner Recipes, City Guides & Market Listening', 'Recettes, guides et écoute pratique'),
+      theme: b('Read simple recipes and city brochures while catching market prices and station details.', 'Lire recettes simples et brochures tout en captant prix, commandes et annonces simples.'),
+      courseId: 'rd-recipes-food-blogs',
+      practiceId: 'rd-city-guides-itineraries',
+      moreIds: ['ls-bakery-market-talk', 'ls-hotel-station-basics'],
+    },
+    {
+      title: b('Pure A1 Sounds & First Spelling Reflexes', 'Voyelles pures et premiers réflexes écrits'),
+      theme: b('Keep vowels pure, separate é/è/e, unlock silent final letters and place accents cleanly.', 'Stabiliser ses voyelles, distinguer é/è/e, repérer les lettres muettes et placer les accents.'),
+      courseId: 'pr-pure-vowels-no-glide',
+      practiceId: 'pr-minimal-pairs-e',
+      moreIds: ['sp2-silent-letters-families', 'sp2-accents-cedilla'],
+    },
+  ],
+
+  A2: [
+    {
+      title: b('Kitchen, Pharmacy, Errands & Moving In', 'Cuisine, pharmacie, démarches et logement'),
+      theme: b('Cook in French, ask pharmacy advice, handle bank/post errands and set up utilities.', 'Cuisiner, consulter en pharmacie, gérer poste et banque et installer son logement.'),
+      courseId: 'bg-cooking-kitchen',
+      practiceId: 'bg-pharmacy-remedies',
+      moreIds: ['bg-post-bank-admin', 'bg-moving-home-setup'],
+    },
+    {
+      title: b('Food Choices, Family Gatherings & Memories', 'Goûts à table, fêtes et souvenirs d’enfance'),
+      theme: b('Clarify allergies, join family celebrations, share childhood memories and use donner/tenir.', 'Signaler une allergie, fêter en famille, raconter son enfance et manier donner et tenir.'),
+      courseId: 'bg-eating-diet-allergies',
+      practiceId: 'bg-family-celebrations',
+      moreIds: ['bg-childhood-memories', 'ex2-donner-tenir'],
+    },
+    {
+      title: b('Calls, Apologies, Warmth & Everyday Idioms', 'Appels, excuses, accueil et images courantes'),
+      theme: b('Manage everyday phone/video calls, smooth over mishaps, give warm thanks and speak figuratively.', 'Gérer appels et visio, dissiper un malentendu, complimenter et utiliser des expressions imagées.'),
+      courseId: 'cv-phone-video-calls',
+      practiceId: 'cv-apologies-excuses',
+      moreIds: ['cv-compliments-gratitude', 'ex2-clothes-fashion', 'ex2-home-doors-walls'],
+    },
+    {
+      title: b('A2 Workplace Basics, Clients & Office Threads', 'Télétravail, accueil client et échanges pro'),
+      theme: b('Master video call etiquette, client care, business bookings and everyday workplace chats.', 'Adopter les codes de la visio, accueillir un client, planifier un trajet et lire un fil d’équipe.'),
+      courseId: 'bs-remote-hybrid-work',
+      practiceId: 'bs-customer-onboarding',
+      moreIds: ['bs-scheduling-travel', 'rd-workplace-chat-emails'],
+    },
+    {
+      title: b('A2 Time Markers, Prepositions & Modals', 'Repères temporels, prépositions et modaux A2'),
+      theme: b('Choose pour/par/pendant, master depuis/il y a, use rendre + adjective and juggle modal tenses.', 'Choisir pour/par/pendant, situer avec depuis/il y a, employer rendre et conjuguer les modaux.'),
+      courseId: 'gr2-pour-par-pendant',
+      practiceId: 'gr2-depuis-il-y-a-ca-fait',
+      moreIds: ['gr2-rendre-devenir-rester', 'cj2-modals-across-tenses'],
+    },
+    {
+      title: b('Reflexive Verbs, Past Traps, Reviews & Voicemails', 'Pronominaux, auxiliaires, avis et répondeur'),
+      theme: b('Master reflexive agreements, être/avoir past switches, travel reviews and scheduling voicemails.', 'Accorder les pronominaux, éviter les pièges être/avoir, lire des avis et noter un rendez-vous.'),
+      courseId: 'cj2-reflexives-past-present',
+      practiceId: 'cj2-etre-vs-avoir-traps',
+      moreIds: ['rd-travel-reviews-tips', 'ls-scheduling-voicemails'],
+    },
+    {
+      title: b('Friend Chats, Nasals, French R & Core Homophones', 'Discussions, nasales, R et homophones clés'),
+      theme: b('Follow spontaneous friend chats, nail nasal pairs and smooth R clusters, and eliminate homophone slips.', 'Suivre un échange amical, distinguer on/an/in, fluidifier le R et verrouiller les homophones.'),
+      courseId: 'ls-friends-catching-up',
+      practiceId: 'pr-nasal-contrasts',
+      moreIds: ['pr-french-r-clusters', 'sp2-core-homophones-1', 'sp2-core-homophones-2'],
+    },
+    {
+      title: b('A2 Exam Readiness (TCF, TEF & DELF)', 'Cap examens A2 (TCF, TEF et DELF)'),
+      theme: b('Consolidate all A2 skills for TCF everyday tasks, TEF Canada essentials and DELF A2 role-plays.', 'Sécuriser les points A2 au TCF, au TEF Canada et aux jeux de rôle du DELF A2.'),
+      courseId: 'tcf2-a2-everyday-sprint',
+      practiceId: 'tef2-a2-canada-essentials',
+      moreIds: ['delf2-a2-oral-interaction'],
+    },
+  ],
+
+  B1: [
+    {
+      title: b('Anecdotes, Boundaries, Choices & Table Talk', 'Anecdotes, limites, dilemmes et dîners'),
+      theme: b('Tell vivid stories, say no with tact, weigh options and keep lively dinner conversation flowing.', 'Raconter avec rythme, dire non poliment, peser le pour et le contre et animer un repas.'),
+      courseId: 'cv-funny-mishaps',
+      practiceId: 'cv-setting-boundaries',
+      moreIds: ['cv-everyday-dilemmas', 'cv-hosting-dinner-table'],
+    },
+    {
+      title: b('B1 Career French: Emails, Healthcare, STAR & Freelance', 'Carrière B1 : courriels, santé, entretien et devis'),
+      theme: b('Write natural emails, handle clinic conversations, shine in job interviews and scope freelance briefs.', 'Rédiger des courriels clairs, communiquer en clinique, réussir un entretien et cadrer un devis.'),
+      courseId: 'bs-crisp-pro-emails',
+      practiceId: 'bs-healthcare-clinic',
+      moreIds: ['bs-job-interviews-star', 'bs-freelance-proposals'],
+    },
+    {
+      title: b('Metaphors of Travel, Arts, Sport & Action Aspect', 'Images de voyage, arts, sport et aspect verbal'),
+      theme: b('Bring natural colour to speech with travel, stage and sports idioms plus aspectual verb constructions.', 'Enrichir son propos d’images de mer, scène et sport tout en maîtrisant l’aspect verbal.'),
+      courseId: 'ex2-travel-road-sea',
+      practiceId: 'ex2-music-theatre-stage',
+      moreIds: ['ex2-sports-games-luck', 'gr2-aspect-trio-tenses'],
+    },
+    {
+      title: b('B1 Relatives, Si Logic & Story Past/Future Tenses', 'Relatifs, logique de si et temps du récit B1'),
+      theme: b('Link ideas cleanly with qui/que/où/dont, master si/quand tenses and contrast past and future choices.', 'Relier avec qui/que/où/dont, fixer la logique après si et nuancer récits passés et projets futurs.'),
+      courseId: 'gr2-relatives-qui-que-dont',
+      practiceId: 'gr2-si-quand-lorsque',
+      moreIds: ['cj2-story-past-contrast', 'cj2-future-choices'],
+    },
+    {
+      title: b('Polite Conditionals & Authentic B1 Press/Contracts', 'Conditionnel poli et lectures authentiques B1'),
+      theme: b('Use the conditional gracefully and read consumer contracts, tech/AI explainers and climate news.', 'Formuler demandes et conseils au conditionnel, puis lire baux, garanties, articles tech et climat.'),
+      courseId: 'cj2-polite-conditional',
+      practiceId: 'rd-leases-consumer-rights',
+      moreIds: ['rd-tech-ai-explainers', 'rd-climate-energy-news'],
+    },
+    {
+      title: b('B1 Podcasts, Stand-Ups, Service Calls & Liaison Flow', 'Balados, réunions, SAV et liaisons fluides'),
+      theme: b('Follow fast stand-ups, podcasts and service hotlines while mastering natural B1 liaisons.', 'Suivre points d’équipe, balados et appels SAV tout en pratiquant les liaisons naturelles.'),
+      courseId: 'ls-team-standups-updates',
+      practiceId: 'ls-lifestyle-tech-podcasts',
+      moreIds: ['ls-bank-delivery-calls', 'pr-liaison-everyday'],
+    },
+    {
+      title: b('Mute E Flow, Spoken Numbers & B1 Spelling Lab', 'E caduc, nombres oraux et orthographe B1'),
+      theme: b('Speak smoothly with caduc elisions and natural numbers while eliminating verb-ending and prefix errors.', 'Alléger le e caduc, dire nombres et prix avec aisance et corriger terminaisons et consonnes doubles.'),
+      courseId: 'pr-caduc-natural-flow',
+      practiceId: 'pr-numbers-dates-spoken',
+      moreIds: ['sp2-verb-endings-lab', 'sp2-prefixes-double-letters'],
+    },
+    {
+      title: b('B1 Exam Mastery (TCF Canada, TEF Section A & DELF)', 'Maîtrise examens B1 (TCF, TEF et DELF)'),
+      theme: b('Target high B1 scores on community themes, vivid TEF Section A stories and DELF dilemma role-plays.', 'Viser le haut du B1 en thèmes TCF Canada, récits vifs section A du TEF et débats DELF B1.'),
+      courseId: 'tcf2-b1-canada-themes',
+      practiceId: 'tef2-b1-section-a-vivid',
+      moreIds: ['delf2-b1-dilemma-viewpoint'],
+    },
+  ],
+
+  B2: [
+    {
+      title: b('Tactful Feedback, Career Pivots & Modern Spoken Code', 'Retours constructifs, reconversion et français actuel'),
+      theme: b('Deliver diplomatic feedback, frame career transitions, question claims softly and decode verlan.', 'Formuler critiques constructives, raconter une reconversion, nuancer le doute et décoder le verlan.'),
+      courseId: 'cv-giving-feedback',
+      practiceId: 'cv-career-life-pivots',
+      moreIds: ['cv-scepticism-tact', 'ex2-verlan-youth-slang'],
+    },
+    {
+      title: b('Modern Workplaces: Product/UX, Salary, ESG & Global Teams', 'Produit/UX, salaire, RSE et équipes interculturelles'),
+      theme: b('Lead B2 business talks across product roadmaps, salary reviews, climate reporting and Francophone cultures.', 'Mener échanges produit/UX, négocier son salaire, parler RSE et coopérer en milieu interculturel.'),
+      courseId: 'bs-product-ux-startup',
+      practiceId: 'bs-salary-promotion',
+      moreIds: ['bs-sustainability-esg', 'bs-cross-cultural-teams'],
+    },
+    {
+      title: b('Vivid B2 Metaphors, Modal Probability & Causatives', 'Images fortes, probabilité et causatif B2'),
+      theme: b('Use elemental and courage idioms fluently alongside modal probability nuances and causative faire.', 'Manier images des éléments et du courage tout en maîtrisant devoir/pouvoir et le causatif.'),
+      courseId: 'ex2-fire-water-elements',
+      practiceId: 'ex2-heart-nerves-courage',
+      moreIds: ['gr2-devoir-probability', 'gr2-faire-causative-clinic'],
+    },
+    {
+      title: b('Subjunctive Fluency, Regrets & Complex Verb Families', 'Subjonctif vivant, regrets et familles irrégulières'),
+      theme: b('Deploy irregular subjunctives automatically, express unreal regrets and master -indre/-soudre/-uire.', 'Automatiser les subjonctifs irréguliers, exprimer le regret et conjuguer -indre/-soudre/-uire.'),
+      courseId: 'gr2-subjunctive-real-talk',
+      practiceId: 'cj2-subjunctive-irregulars',
+      moreIds: ['cj2-regrets-pluperfect', 'cj2-indre-soudre-uire'],
+    },
+    {
+      title: b('Cultural Reviews, Investigations & Francophone Radio', 'Critiques culturelles, enquêtes et radio francophone'),
+      theme: b('Read arts criticism and long-form journalism while tracking studio debates and global Francophone accents.', 'Lire critiques et enquêtes tout en suivant débats radio et accents du Québec à l’Afrique.'),
+      courseId: 'rd-cinema-arts-magazines',
+      practiceId: 'rd-investigative-profiles',
+      moreIds: ['ls-radio-panels-stance', 'ls-francophone-varieties'],
+    },
+    {
+      title: b('Rhythm Groups, Spoken Contractions & B2 Orthography', 'Groupes rythmiques, réductions orales et accords B2'),
+      theme: b('Refine phrasing and rapid speech decoding alongside past participle, tout/même/quelque and hyphen rules.', 'Travailler groupes rythmiques et contractions orales tout en verrouillant les accords délicats.'),
+      courseId: 'pr-rhythm-breath-groups',
+      practiceId: 'pr-spoken-contractions',
+      moreIds: ['sp2-participle-clinic', 'sp2-tout-meme-quelque-lab', 'sp2-hyphens-numbers'],
+    },
+    {
+      title: b('B2 / NCLC 7 Exam Mastery (TCF, TEF & DELF)', 'Maîtrise B2 / NCLC 7 (TCF, TEF et DELF)'),
+      theme: b('Nail TCF Task 3 syntheses, persuasive TEF Section B reader letters and DELF B2 jury debates.', 'Réussir la tâche 3 du TCF, les lettres argumentées du TEF et l’oral du DELF B2.'),
+      courseId: 'tcf2-b2-task3-synthesis',
+      practiceId: 'tef2-b2-section-b-persuasion',
+      moreIds: ['delf2-b2-formal-letter-debate'],
+    },
+  ],
+
+  C1: [
+    {
+      title: b('Panel Moderation, Oral Rhythm, Diplomacy & Wordplay', 'Modération, art du récit, diplomatie et double sens'),
+      theme: b('Steer live panels, craft captivating oral narratives, soften high-stakes claims and catch puns.', 'Animer une table ronde, rythmer un récit oral, nuancer avec diplomatie et saisir les jeux de mots.'),
+      courseId: 'cv-moderating-groups',
+      practiceId: 'cv-storytelling-rhythm',
+      moreIds: ['ex2-diplomatic-formulas', 'ex2-wordplay-double-sense'],
+    },
+    {
+      title: b('C1 Executive Leadership, PR & Nominal Style', 'Direction C1, relations presse et concision nominale'),
+      theme: b('Draft press releases, mediate team conflicts, deliver boardroom strategy memos and compress prose cleanly.', 'Rédiger communiqués et notes de direction, mener une médiation et condenser les titres.'),
+      courseId: 'bs-pr-press-releases',
+      practiceId: 'bs-conflict-leadership',
+      moreIds: ['bs-boardroom-strategy', 'gr2-headlines-nominal'],
+    },
+    {
+      title: b('C1 Syntax, Complex Voices & Literary Passé Simple', 'Syntaxe C1, voix complexes et passé simple'),
+      theme: b('Master cleft emphasis, compound passive/pronominal agreements, rapid passé simple and archive prose.', 'Maîtriser mise en relief, temps composés du passif, passé simple en lecture et archives.'),
+      courseId: 'gr2-oral-dislocation',
+      practiceId: 'cj2-passive-pronominal-tenses',
+      moreIds: ['cj2-passe-simple-reading', 'rd-history-chronicles'],
+    },
+    {
+      title: b('Francophone Essays, Documentaries & Keynote Clarity', 'Essais francophones, documentaires et conférences'),
+      theme: b('Engage with contemporary essays, science documentaries and keynotes while mastering pitch and mic delivery.', 'Lire essais actuels, suivre documentaires et conférences et doser mélodie et diction au micro.'),
+      courseId: 'rd-francophone-essays',
+      practiceId: 'ls-documentary-narration',
+      moreIds: ['ls-keynotes-conferences', 'pr-emotion-irony-pitch', 'pr-stage-mic-delivery'],
+    },
+    {
+      title: b('Editorial Proofing & C1 Exam Precision (TCF / TEF)', 'Relecture éditoriale et excellence C1 (TCF / TEF)'),
+      theme: b('Apply French typographic rules, zero-slip editing and high-band C1 precision for TCF and TEF.', 'Appliquer typographie française, relecture fine et précision lexicale de niveau NCLC 9–10.'),
+      courseId: 'sp2-punctuation-typography',
+      practiceId: 'sp2-academic-editing',
+      moreIds: ['tcf2-c1-high-band-style', 'tef2-c1-fast-inference'],
+    },
+  ],
+
+  C2: [
+    {
+      title: b('Salon Wit, Learned Locutions & International Governance', 'Esprit C2, locutions savantes et droit international'),
+      theme: b('Blend sparkling repartee, regional literary idioms, Latin locutions and multilateral treaty French.', 'Allier repartie fine, locutions latines, perles francophones et français des traités.'),
+      courseId: 'cv-repartee-salons',
+      practiceId: 'bs-treaties-governance',
+      moreIds: ['ex2-latin-learned-phrases', 'ex2-regional-gems-c2'],
+    },
+    {
+      title: b('C2 Stylistic Symmetry, Mood Subtleties & Literary Critique', 'Style soutenu, subtilités modales et critique littéraire'),
+      theme: b('Control high-register connectors, indicative/subjunctive shifts, rare defective verbs and literary criticism.', 'Manier symétries C2, nuances modales, verbes défectifs et analyse littéraire approfondie.'),
+      courseId: 'gr2-literary-connectors',
+      practiceId: 'gr2-subtleties-mood-c2',
+      moreIds: ['cj2-rare-defective-verbs', 'rd-literary-criticism-c2'],
+    },
+    {
+      title: b('Rapid Cinema Dialogue, Verse Diction & DALF C2 Defence', 'Cinéma vif, diction poétique, étymologie et DALF C2'),
+      theme: b('Decode overlapping screen banter, speak verse with classical poise, master etymology and ace DALF C2.', 'Suivre dialogues rapides, dire alexandrins et prose, maîtriser racines savantes et soutenir au C2.'),
+      courseId: 'ls-rapid-cinema-banter',
+      practiceId: 'pr-verse-literary-diction',
+      moreIds: ['sp2-etymology-mastery-c2', 'delf2-c2-dossier-defence'],
+    },
+  ],
+};

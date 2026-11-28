@@ -14,6 +14,7 @@ import { DICTATIONS, dictationCoursePath } from '../practice/dictation/catalog';
 import type { DictationCourse, DictationMethod } from '../practice/dictation/types';
 import { LEVELS, b, tx, type CourseMeta, type Lang, type Level, type T } from '../types';
 import { VERB_COURSES, VERB_ROWS } from '../verbCatalog';
+import { EXPANSION_MODULES } from './expansionModules';
 import type { StudyGoalId, StudyModule, StudyPlan, StudyStep } from './types';
 
 export interface LevelActivityStats {
@@ -66,7 +67,7 @@ const METHOD_LABEL: Record<DictationMethod, T> = {
   exam: b('Timed exam drill', 'Défi examen'),
 };
 
-interface ModuleBlueprints {
+export interface ModuleBlueprints {
   title: T;
   theme: T;
   courseId?: string;
@@ -832,7 +833,19 @@ function buildCompleteModules(level: Level, lang: Lang, pool: LevelPool): StudyM
     ],
     lang,
   ));
-  modules.splice(afterConjugation, 0, ...verbModules, ...grammarModules, ...expressionModules);
+  const expansionModules = EXPANSION_MODULES[level].map((spec, idx) => makeModule(
+    0,
+    `expansion-${level}-${idx + 1}`,
+    spec.title,
+    spec.theme,
+    [
+      spec.courseId ? pool.courseStep(spec.courseId) : null,
+      spec.practiceId ? pool.courseStep(spec.practiceId) : null,
+      ...(spec.moreIds ?? []).map(id => pool.courseStep(id)),
+    ],
+    lang,
+  ));
+  modules.splice(afterConjugation, 0, ...verbModules, ...grammarModules, ...expressionModules, ...expansionModules);
   return modules.map((module, index) => ({ ...module, index: index + 1 }));
 }
 
@@ -842,10 +855,10 @@ function buildCompleteModules(level: Level, lang: Lang, pool: LevelPool): StudyM
  * sixth module (only where such courses exist).
  */
 const EXAM_EXTRAS: Partial<Record<Level, string[][]>> = {
-  A2: [[], [], ['tcf-ee-task1'], ['tcf-eo-task1'], ['tef-citizenship'], []],
-  B1: [['tcf-exam-day'], ['tcf-canada-vocab', 'tef-vocab'], ['tcf-ee-task2'], ['tcf-eo-task2', 'tefaq-quebec'], ['tef-ee-a', 'tef-eo-a'], ['tcf-clb7', 'tef-nclc7', 'tcf-mock-b1', 'tef-mock-b1']],
-  B2: [['tcf-co-strategies', 'tef-co-strategies'], ['tcf-ce-strategies', 'tef-ce-strategies'], ['tcf-ee-task3', 'tef-connectors'], ['tcf-eo-task3', 'tef-eo-b'], ['tef-ee-b'], ['tcf-mock-b2', 'tef-mock-b2']],
-  C1: [[], [], [], [], [], ['tcf-mock-c1', 'tef-mock-c1']],
+  A2: [['tef2-a2-canada-essentials'], [], ['tcf-ee-task1'], ['tcf-eo-task1'], ['tef-citizenship'], ['tcf2-a2-everyday-sprint']],
+  B1: [['tcf-exam-day'], ['tcf-canada-vocab', 'tef-vocab', 'tcf2-b1-canada-themes'], ['tcf-ee-task2'], ['tcf-eo-task2', 'tefaq-quebec'], ['tef-ee-a', 'tef2-b1-section-a-vivid', 'tef-eo-a'], ['tcf-clb7', 'tef-nclc7', 'tcf-mock-b1', 'tef-mock-b1']],
+  B2: [['tcf-co-strategies', 'tef-co-strategies'], ['tcf-ce-strategies', 'tef-ce-strategies'], ['tcf-ee-task3', 'tcf2-b2-task3-synthesis', 'tef-connectors'], ['tcf-eo-task3', 'tef-eo-b'], ['tef-ee-b', 'tef2-b2-section-b-persuasion'], ['tcf-mock-b2', 'tef-mock-b2']],
+  C1: [[], [], ['tcf2-c1-high-band-style'], ['tef2-c1-fast-inference'], [], ['tcf-mock-c1', 'tef-mock-c1']],
 };
 
 function buildExamModules(level: Level, lang: Lang, pool: LevelPool): StudyModule[] {
@@ -902,6 +915,13 @@ const DIPLOMA_SKILLS: Partial<Record<Level, (string | undefined)[]>> = {
   C2: [undefined, undefined, 'dalf-c2-writing'],
 };
 
+const DIPLOMA_EXTRAS: Partial<Record<Level, Partial<Record<number, string[]>>>> = {
+  A2: { 3: ['delf2-a2-oral-interaction'] },
+  B1: { 3: ['delf2-b1-dilemma-viewpoint'] },
+  B2: { 2: ['delf2-b2-formal-letter-debate'] },
+  C2: { 0: ['delf2-c2-dossier-defence'] },
+};
+
 function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyModule[] {
   const delfMap: Record<Level, string> = { A1: 'delf-a1', A2: 'delf-a2', B1: 'delf-b1', B2: 'delf-b2', C1: 'dalf-c1', C2: 'dalf-c2' };
   const mainDiplomaCourse = delfMap[level];
@@ -910,6 +930,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
     const id = DIPLOMA_SKILLS[level]?.[i];
     return id ? pool.courseStep(id) : null;
   };
+  const extraSkills = (i: number) => (DIPLOMA_EXTRAS[level]?.[i] ?? []).map(id => pool.courseStep(id));
 
   const specs: { title: T; theme: T; steps: () => (StudyStep | null)[] }[] = [
     {
@@ -918,6 +939,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
       steps: () => [
         pool.courseStep(mainDiplomaCourse) ?? pool.nextCourse(['beginner', 'grammar']),
         skill(0),
+        ...extraSkills(0),
         pool.docStep() ?? pool.earStep(),
         pool.dialogueStep() ?? pool.earStep(),
         pool.dictationStep('story'),
@@ -928,6 +950,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
       theme: b('Read authentic texts, identify key arguments and spot homophone nuances.', 'Lisez des documents authentiques, repérez l’essentiel et évitez les homophones.'),
       steps: () => [
         skill(1) ?? pool.nextCourse(['reading', 'tcf', 'tef-quebec']),
+        ...extraSkills(1),
         pool.nextRead(false),
         pool.nextRead(true),
         pool.dictationStep('homophones'),
@@ -941,6 +964,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
         const conjugation = pool.courseStep(DIPLOMA_CONJUGATION[level]);
         return [
           writing,
+          ...extraSkills(2),
           pool.nextCourse(['grammar', 'tcf']),
           conjugation ?? (writing ? null : pool.nextCourse(['spelling', 'tef-quebec'])),
           pool.dictationStep('conjugation'),
@@ -953,6 +977,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
       theme: b('Practice realistic dialogues, polite questioning, debating and native rhythm.', 'Pratiquez dialogues réalistes, questions nuancées et rythme naturel.'),
       steps: () => [
         skill(3) ?? pool.nextCourse(['conversation', 'pronunciation', 'tcf']),
+        ...extraSkills(3),
         pool.dialogueStep() ?? pool.docStep(),
         pool.earStep() ?? pool.docStep(),
         pool.nextRead(false),
@@ -963,6 +988,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
       theme: b('Put all four exam skills together under realistic timed conditions.', 'Réunissez les quatre compétences dans des conditions proches de l’examen officiel.'),
       steps: () => [
         pool.nextCourse(['business', 'listening', 'tcf', 'tef-quebec']),
+        ...extraSkills(4),
         pool.docStep() ?? pool.earStep(),
         pool.dictationStep('exam'),
         pool.dictationStep('conjugation'),

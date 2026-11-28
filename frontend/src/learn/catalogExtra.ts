@@ -4,6 +4,7 @@
 // so the plan can be written in batches. Lean on purpose: the description and
 // the outcomes live with the lessons (`export const about`). Image: course-<id>;
 // three lessons of 13 minutes unless a row sets its number of lessons.
+import { EXPANSION_PLAN } from './catalogExpansion';
 import { hasCourseContent } from './content/registry';
 import { b, type CategoryId, type CourseMeta, type Level } from './types';
 
@@ -461,6 +462,7 @@ const PLAN: CourseMeta[] = [
     ['exp-formal-rhetoric-locutions', 'C2', 'formal-rhetorical-locutions-c2', 'locutions-soutenues-et-rhetorique-c2', ['High-Register & Rhetorical Locutions (C2)', 'Locutions soutenues et tournures rhétoriques (C2)'], ['À plus forte raison, force est de constater, loin s’en faut, au demeurant, bon gré mal gré, sans tambour ni trompette.', 'À plus forte raison, force est de constater, loin s’en faut, au demeurant, bon gré mal gré, sans tambour ni trompette.']],
     ['exp-rare-vivid-idioms-c2', 'C2', 'rare-vivid-french-idioms-c2', 'perles-rares-expressions-savoureuses-c2', ['Rare, Colourful & Untranslatable Gems (C2)', 'Perles rares, expressions savoureuses et tournures fines (C2)'], ['Avoir maille à partir avec, faire long feu, couper l’herbe sous le pied, à brûle-pourpoint, de but en blanc.', 'Avoir maille à partir avec, faire long feu, couper l’herbe sous le pied, à brûle-pourpoint, de but en blanc.']],
   ]),
+  ...EXPANSION_PLAN,
 ];
 
 /** Published courses: those whose lessons are written. */
