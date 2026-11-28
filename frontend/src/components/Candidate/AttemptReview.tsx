@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Drawer, Skeleton } from 'antd';
 import {
-    AudioOutlined, CheckCircleFilled, CloseCircleFilled, CloseOutlined, FileImageOutlined, FormOutlined,
-    LoadingOutlined, MinusCircleFilled, PlayCircleOutlined, ReadOutlined, ReloadOutlined, SoundOutlined,
+    AudioOutlined, CheckOutlined, CloseOutlined, FileImageOutlined, FormOutlined,
+    LoadingOutlined, MinusOutlined, PlayCircleOutlined, ReadOutlined, ReloadOutlined, RightOutlined, SoundOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTr } from '../../utils/useTr';
@@ -157,6 +157,11 @@ const SecureAudio: React.FC<{ path: string }> = ({ path }) => {
     );
 };
 
+const previewOf = (q: McqQuestion): string => {
+    const raw = (q.question_text || q.passage_text || '').replace(/\s+/g, ' ').trim();
+    return raw.length > 96 ? `${raw.slice(0, 96).trimEnd()}...` : raw;
+};
+
 const McqReview: React.FC<{
     skill: 'ce' | 'co';
     data: McqCorrection;
@@ -165,22 +170,56 @@ const McqReview: React.FC<{
     coMediaUrlFor?: (questionId: number, kind: 'image' | 'audio') => string;
 }> = ({ skill, data, viewer, ceImageUrlFor, coMediaUrlFor }) => {
     const { tr, locale } = useTr();
-    const [filter, setFilter] = useState<'all' | 'wrong'>('all');
-    const answers = new Map((data.answers || []).map(a => [Number(a.question_id), a]));
+    const [filter, setFilter] = useState<'all' | 'wrong' | 'right'>('all');
+    const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
+    const meta = SKILLS[skill];
+    const answers = useMemo(
+        () => new Map((data.answers || []).map(a => [Number(a.question_id), a])),
+        [data.answers]
+    );
     const byLevel = LEVELS.map(level => {
         const qs = data.questions.filter(q => q.cefr_level === level);
         const ok = qs.filter(q => answers.get(q.id)?.is_correct).length;
         return { level, total: qs.length, ok };
     }).filter(l => l.total > 0);
-    const shown = data.questions.filter(q => filter === 'all' || !answers.get(q.id)?.is_correct);
+    const shown = useMemo(
+        () => data.questions.filter(q => {
+            const ok = !!answers.get(q.id)?.is_correct;
+            if (filter === 'wrong') return !ok;
+            if (filter === 'right') return ok;
+            return true;
+        }),
+        [data.questions, answers, filter]
+    );
+    const allExpanded = shown.length > 0 && shown.every(q => expanded.has(q.id));
+    const toggleOne = (id: number) => {
+        setExpanded(prev => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
+    };
+    const toggleAll = () => {
+        if (allExpanded) {
+            setExpanded(new Set());
+        } else {
+            setExpanded(new Set(shown.map(q => q.id)));
+        }
+    };
+
     const earned = Number(data.earned_points) || 0;
     const totalPts = Math.round(Number(data.total_points)) || 699;
+    const wrongCount = Math.max(0, data.questions.length - data.correct_count);
     const pickedLabel = viewer === 'manager'
         ? tr('Learner’s answer', 'Réponse de l’apprenant')
         : tr('Your answer', 'Votre réponse');
 
     return (
-        <div className="cx-review">
+        <div
+            className="cx-review"
+            style={{ '--sk': meta.color, '--sk-soft': meta.soft, '--sk-line': meta.line } as React.CSSProperties}
+        >
             <div className="cx-review-summary">
                 <div className="cx-review-score">
                     <b>{Math.round(earned)}</b><span>/ {totalPts} pts</span>
@@ -202,7 +241,7 @@ const McqReview: React.FC<{
                 <div className="cx-review-levels" aria-label={tr('Correct answers by level', 'Bonnes réponses par niveau')}>
                     {byLevel.map(l => (
                         <div key={l.level} className="cx-review-level">
-                            <span className="cx-level-tag">{l.level}</span>
+                            <span className="cx-cefr-pill">{l.level}</span>
                             <div className="cx-meter"><span style={{ width: `${(l.ok / l.total) * 100}%` }} /></div>
                             <b>{l.ok}/{l.total}</b>
                         </div>
@@ -211,59 +250,118 @@ const McqReview: React.FC<{
             )}
 
             <div className="cx-review-toolbar">
-                <h3>{tr('Question-by-question correction', 'Correction question par question')}</h3>
-                <div className="cx-seg">
-                    <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
-                        {tr('All', 'Toutes')} {data.questions.length}
-                    </button>
-                    <button type="button" aria-pressed={filter === 'wrong'} onClick={() => setFilter('wrong')}>
-                        {tr('To review', 'À revoir')} {Math.max(0, data.questions.length - data.correct_count)}
-                    </button>
+                <div>
+                    <h3>{tr('Question-by-question correction', 'Correction question par question')}</h3>
+                    <span className="cx-review-hint">
+                        {tr('Click a question to view the prompt, options and explanation', 'Cliquez sur une question pour voir l’énoncé, les réponses et l’explication')}
+                    </span>
+                </div>
+                <div className="cx-review-controls">
+                    <div className="cx-seg">
+                        <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
+                            {tr('All', 'Toutes')} {data.questions.length}
+                        </button>
+                        <button type="button" aria-pressed={filter === 'wrong'} onClick={() => setFilter('wrong')}>
+                            {tr('To review', 'À revoir')} {wrongCount}
+                        </button>
+                        <button type="button" aria-pressed={filter === 'right'} onClick={() => setFilter('right')}>
+                            {tr('Correct', 'Justes')} {data.correct_count}
+                        </button>
+                    </div>
+                    {shown.length > 0 && (
+                        <button type="button" className="cx-expand-btn" onClick={toggleAll}>
+                            {allExpanded ? tr('Collapse all', 'Tout replier') : tr('Expand all', 'Tout déplier')}
+                        </button>
+                    )}
                 </div>
             </div>
+
             <ol className="cx-qs">
                 {shown.map(q => {
                     const a = answers.get(q.id);
                     const options = [q.option_a, q.option_b, q.option_c, q.option_d];
                     const status = !a?.selected_answer ? 'blank' : a.is_correct ? 'ok' : 'ko';
+                    const isOpen = expanded.has(q.id);
+                    const preview = previewOf(q);
                     return (
-                        <li key={q.id} className={`cx-q is-${status}`}>
-                            <div className="cx-q-head">
-                                <span className="cx-q-icon">{status === 'ok' ? <CheckCircleFilled /> : status === 'ko' ? <CloseCircleFilled /> : <MinusCircleFilled />}</span>
-                                <span className="cx-q-no">Question {q.question_order}</span>
-                                <span className="cx-level-tag">{q.cefr_level}</span>
-                                <span className="cx-q-pts">{status === 'ok' ? `+${Number(q.points)}` : 0} pts</span>
-                            </div>
-                            {skill === 'ce' && q.passage_text && (
-                                <div className="cx-doc-text">
-                                    <CeDocument text={q.passage_text} renderImage={q.has_image ? () => <SecureImage path={ceImageUrlFor(q.id)} /> : undefined} />
-                                    {q.has_image && !ceDocumentHasImageSlot(q.passage_text) && <SecureImage path={ceImageUrlFor(q.id)} />}
+                        <li key={q.id} className={`cx-q is-${status}${isOpen ? ' is-open' : ''}`}>
+                            <button
+                                type="button"
+                                className="cx-q-trigger"
+                                aria-expanded={isOpen}
+                                onClick={() => toggleOne(q.id)}
+                            >
+                                <span className={`cx-q-state is-${status}`} aria-hidden>
+                                    {status === 'ok' ? <CheckOutlined /> : status === 'ko' ? <CloseOutlined /> : <MinusOutlined />}
+                                </span>
+                                <span className="cx-q-no">Q{q.question_order}</span>
+                                <span className="cx-cefr-pill">{q.cefr_level}</span>
+                                <span className="cx-q-preview">
+                                    {preview || (skill === 'co' ? tr('Audio question', 'Question audio') : tr('Reading document', 'Document écrit'))}
+                                </span>
+                                <span className="cx-q-chip-group">
+                                    {status === 'ok' ? (
+                                        <span className="cx-ans-chip is-ok">{q.correct_answer}</span>
+                                    ) : (
+                                        <span className="cx-ans-diff">
+                                            <span className={`cx-ans-chip ${status === 'ko' ? 'is-ko' : 'is-blank'}`}>
+                                                {a?.selected_answer || '-'}
+                                            </span>
+                                            <span className="cx-ans-arrow" aria-hidden>→</span>
+                                            <span className="cx-ans-chip is-ok">{q.correct_answer}</span>
+                                        </span>
+                                    )}
+                                    <span className="cx-q-pts">{status === 'ok' ? `+${Number(q.points)}` : '0'} pts</span>
+                                    <RightOutlined className={`cx-q-chev${isOpen ? ' is-open' : ''}`} />
+                                </span>
+                            </button>
+
+                            {isOpen && (
+                                <div className="cx-q-body">
+                                    {skill === 'ce' && q.passage_text && (
+                                        <div className="cx-doc-text">
+                                            <CeDocument text={q.passage_text} renderImage={q.has_image ? () => <SecureImage path={ceImageUrlFor(q.id)} /> : undefined} />
+                                            {q.has_image && !ceDocumentHasImageSlot(q.passage_text) && <SecureImage path={ceImageUrlFor(q.id)} />}
+                                        </div>
+                                    )}
+                                    {skill === 'ce' && !q.passage_text && q.has_image && <SecureImage path={ceImageUrlFor(q.id)} />}
+                                    {skill === 'co' && coMediaUrlFor && (q.has_audio || q.has_image) && (
+                                        <div className="cx-q-media">
+                                            {q.has_audio && <SecureAudio path={coMediaUrlFor(q.id, 'audio')} />}
+                                            {q.has_image && <SecureImage path={coMediaUrlFor(q.id, 'image')} label={tr('Show question image', 'Afficher l’image')} />}
+                                        </div>
+                                    )}
+                                    {q.question_text && <p className="cx-q-text">{q.question_text}</p>}
+                                    <ul className="cx-q-options">
+                                        {OPTION_KEYS.map((k, i) => {
+                                            const correct = q.correct_answer === k;
+                                            const picked = a?.selected_answer === k;
+                                            return (
+                                                <li key={k} className={`${correct ? 'is-correct' : ''}${picked && !correct ? ' is-picked' : ''}`}>
+                                                    <span className="cx-q-key">{k}</span>
+                                                    <span className="cx-q-opt">{options[i]}</span>
+                                                    {correct && (
+                                                        <span className="cx-q-mark">
+                                                            <CheckOutlined style={{ fontSize: 10, marginRight: 4 }} />
+                                                            {picked
+                                                                ? (viewer === 'manager' ? tr('Learner’s answer · Correct', 'Réponse de l’apprenant · Juste') : tr('Your answer · Correct', 'Votre réponse · Juste'))
+                                                                : tr('Correct answer', 'Bonne réponse')}
+                                                        </span>
+                                                    )}
+                                                    {picked && !correct && <span className="cx-q-mark">{pickedLabel}</span>}
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                    {!a?.selected_answer && <p className="cx-q-blank">{tr('Not answered', 'Sans réponse')}</p>}
+                                    {q.explanation && (
+                                        <div className="cx-expl">
+                                            <span>{tr('Explanation', 'Explication')}</span>
+                                            <p>{q.explanation}</p>
+                                        </div>
+                                    )}
                                 </div>
                             )}
-                            {skill === 'ce' && !q.passage_text && q.has_image && <SecureImage path={ceImageUrlFor(q.id)} />}
-                            {skill === 'co' && coMediaUrlFor && (q.has_audio || q.has_image) && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                                    {q.has_audio && <SecureAudio path={coMediaUrlFor(q.id, 'audio')} />}
-                                    {q.has_image && <SecureImage path={coMediaUrlFor(q.id, 'image')} label={tr('Show question image', 'Afficher l’image')} />}
-                                </div>
-                            )}
-                            {q.question_text && <p className="cx-q-text">{q.question_text}</p>}
-                            <ul className="cx-q-options">
-                                {OPTION_KEYS.map((k, i) => {
-                                    const correct = q.correct_answer === k;
-                                    const picked = a?.selected_answer === k;
-                                    return (
-                                        <li key={k} className={`${correct ? 'is-correct' : ''}${picked && !correct ? ' is-picked' : ''}`}>
-                                            <span className="cx-q-key">{k}</span>
-                                            <span className="cx-q-opt">{options[i]}</span>
-                                            {correct && <span className="cx-q-mark">{tr('Correct answer', 'Bonne réponse')}</span>}
-                                            {picked && !correct && <span className="cx-q-mark">{pickedLabel}</span>}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                            {!a?.selected_answer && <p className="cx-q-blank">{tr('Not answered', 'Sans réponse')}</p>}
-                            {q.explanation && <div className="cx-expl"><span>{tr('Explanation', 'Explication')}</span><p>{q.explanation}</p></div>}
                         </li>
                     );
                 })}
