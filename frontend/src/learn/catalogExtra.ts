@@ -5,6 +5,7 @@
 // the outcomes live with the lessons (`export const about`). Image: course-<id>;
 // three lessons of 13 minutes unless a row sets its number of lessons.
 import { EXPANSION_PLAN } from './catalogExpansion';
+import { SITUATION_COURSES } from './catalogSituations';
 import { hasCourseContent } from './content/registry';
 import { b, type CategoryId, type CourseMeta, type Level } from './types';
 
@@ -463,6 +464,7 @@ const PLAN: CourseMeta[] = [
     ['exp-rare-vivid-idioms-c2', 'C2', 'rare-vivid-french-idioms-c2', 'perles-rares-expressions-savoureuses-c2', ['Rare, Colourful & Untranslatable Gems (C2)', 'Perles rares, expressions savoureuses et tournures fines (C2)'], ['Avoir maille à partir avec, faire long feu, couper l’herbe sous le pied, à brûle-pourpoint, de but en blanc.', 'Avoir maille à partir avec, faire long feu, couper l’herbe sous le pied, à brûle-pourpoint, de but en blanc.']],
   ]),
   ...EXPANSION_PLAN,
+  ...SITUATION_COURSES,
 ];
 
 /** Published courses: those whose lessons are written. */

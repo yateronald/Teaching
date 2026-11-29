@@ -4,6 +4,7 @@
 //
 // Usage:
 //   node scripts/sync-r2-media.mjs [--dry-run] [--verify] [--delete] [--concurrency=32] [--prefix=learn/img]
+//   node scripts/sync-r2-media.mjs --keys-file=<file> [--verify]
 
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -33,6 +34,7 @@ function parseArgs(argv) {
     del: false,
     concurrency: 32,
     prefix: '',
+    keysFile: '',
   };
   for (const arg of argv) {
     if (arg === '--dry-run') opts.dryRun = true;
@@ -43,6 +45,9 @@ function parseArgs(argv) {
       if (Number.isFinite(n) && n >= 1 && n <= 128) opts.concurrency = Math.floor(n);
     } else if (arg.startsWith('--prefix=')) {
       opts.prefix = arg.slice('--prefix='.length).replace(/^\/+|\/+$/g, '');
+    } else if (arg.startsWith('--keys-file=')) {
+      opts.keysFile = arg.slice('--keys-file='.length);
+      if (!opts.keysFile) throw new Error('--keys-file requires a file path.');
     }
   }
   return opts;
@@ -218,7 +223,7 @@ async function listRemoteObjects(cfg, prefix) {
   return { remote, pages };
 }
 
-async function collectLocalFiles(prefix) {
+async function collectLocalFiles(prefix, keys) {
   const files = [];
   async function walk(dir) {
     let entries;
@@ -234,6 +239,7 @@ async function collectLocalFiles(prefix) {
       } else if (entry.isFile()) {
         const key = path.relative(PUBLIC_ROOT, full).split(path.sep).join('/');
         if (prefix && !key.startsWith(prefix)) continue;
+        if (keys && !keys.has(key)) continue;
         const st = await fs.stat(full);
         files.push({ localPath: full, key, size: st.size });
       }
@@ -296,6 +302,12 @@ async function verifyLiveSamples(publicUrl, localFiles) {
 async function main() {
   const t0 = Date.now();
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.keysFile && opts.del) throw new Error('--keys-file cannot be used with --delete.');
+  const listed = opts.keysFile ? JSON.parse(await fs.readFile(opts.keysFile, 'utf8')) : null;
+  if (opts.keysFile && (!Array.isArray(listed) || !listed.length || listed.some(key => typeof key !== 'string'))) {
+    throw new Error('The keys file must be a nonempty JSON array of media object names.');
+  }
+  const keys = listed ? new Set(listed) : null;
   const env = await loadEnvFiles();
 
   const accessKey = env.R2_ACCESS_KEY_ID || env.Access_Key_ID || '';
@@ -313,7 +325,8 @@ async function main() {
   const cfg = { accessKey, secretKey, bucket, host };
 
   console.log(`▸ Scanning local media in public/learn/{audio,img,texts}${opts.prefix ? ` (prefix: ${opts.prefix})` : ''}…`);
-  const localFiles = await collectLocalFiles(opts.prefix);
+  const localFiles = await collectLocalFiles(opts.prefix, keys);
+  if (keys && localFiles.length !== keys.size) throw new Error('The keys file names objects outside the scan or missing locally.');
   const totalBytes = localFiles.reduce((s, f) => s + f.size, 0);
   console.log(`  Found ${localFiles.length} local files (${(totalBytes / (1024 * 1024)).toFixed(1)} MB)`);
 

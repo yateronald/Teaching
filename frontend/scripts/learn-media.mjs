@@ -6,6 +6,7 @@
 //   node scripts/learn-media.mjs              pictures + audio
 //   node scripts/learn-media.mjs --images     pictures only
 //   node scripts/learn-media.mjs --audio      audio only
+//   node scripts/learn-media.mjs --audio --course-prefix scene- --keys-file <file>
 //   node scripts/learn-media.mjs --video      the hub video (Veo)
 //   node scripts/learn-media.mjs --only key1,key2 --force   regenerate some pictures
 //   node scripts/learn-media.mjs --audio --max-words 3 --before 2026-11-12T07:50   new takes of the short phrases recorded before that time
@@ -31,6 +32,9 @@ const { GoogleGenAI } = req('@google/genai');
 
 const args = process.argv.slice(2);
 const has = f => args.includes(f);
+const opt = f => has(f) ? args[args.indexOf(f) + 1] : undefined;
+const coursePrefix = opt('--course-prefix');
+const keysFile = opt('--keys-file');
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
 const force = has('--force');
 // Short phrases are the ones the voice can misread: they can be recorded again in bulk.
@@ -40,6 +44,13 @@ const wordCount = t => t.split(/[\s’'-]+/).filter(w => /\p{L}/u.test(w)).lengt
 const doImages = has('--images') || (!has('--audio') && !has('--video'));
 const doAudio = has('--audio') || (!has('--images') && !has('--video'));
 const doVideo = has('--video');
+
+if (has('--course-prefix') && (!coursePrefix || coursePrefix.startsWith('--') || !has('--audio') || doImages || doVideo)) {
+  throw new Error('--course-prefix requires a prefix and an audio-only run.');
+}
+if (has('--keys-file') && (!keysFile || keysFile.startsWith('--') || !doAudio)) {
+  throw new Error('--keys-file requires a path and audio generation.');
+}
 
 const KEY = process.env.VERTEX_API_KEY || process.env.GOOGLE_CLOUD_API_KEY || process.env.Google_cloud_key;
 const PROJECT = process.env.VERTEX_PROJECT;
@@ -95,9 +106,19 @@ async function retry(fn, tries = 4) {
 
 // ── Load the content through Vite (TypeScript, import.meta.glob) ──
 const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
-const { collectMedia } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
+const { collectMedia, lessonAudioKeys } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
 const media = collectMedia();
+const courseAudioKeys = new Set();
+if (coursePrefix) {
+  const courseFiles = await fs.readdir(path.join(root, 'src/learn/content/courses'));
+  for (const file of courseFiles.filter(f => f.startsWith(coursePrefix) && f.endsWith('.ts'))) {
+    const { default: lessons } = await vite.ssrLoadModule(`/src/learn/content/courses/${file}`);
+    for (const lesson of lessons) for (const key of lessonAudioKeys(lesson)) courseAudioKeys.add(key);
+  }
+  if (courseAudioKeys.size === 0) throw new Error(`No audio for courses with prefix ${coursePrefix}`);
+}
 await vite.close();
+const selectedAudio = coursePrefix ? media.audio.filter(a => courseAudioKeys.has(a.key)) : media.audio;
 console.log(`Content: ${media.images.length} pictures, ${media.audio.length} audio phrases.`);
 
 // ── Pictures ──
@@ -198,17 +219,22 @@ async function genAudio({ key, text, voice, sealed }) {
 
 // A recording kept from before is put in the form its phrase needs (sealed or
 // not), whatever this run does: never recorded again for that.
-if (existsSync(AUDIO_DIR)) for (const a of media.audio) await settle(a);
+if (existsSync(AUDIO_DIR)) for (const a of selectedAudio) await settle(a);
 
 if (doAudio) {
   await fs.mkdir(AUDIO_DIR, { recursive: true });
-  const todo = media.audio.filter(a => {
+  const todo = selectedAudio.filter(a => {
     if (force || !recorded(a)) return true;
     return maxWords > 0 && wordCount(a.text) <= maxWords && statSync(fileOf(a)).mtimeMs < before;
   });
   console.log(`Audio to generate: ${todo.length}`);
   const r = await pool(todo, 2, genAudio);
   console.log(`✓ audio: ${r.done} generated, ${r.failed} failed (model ${TTS_MODELS[ttsModel]})`);
+  if (r.failed) process.exitCode = 1;
+  if (keysFile) {
+    const objects = selectedAudio.filter(recorded).map(a => `learn/audio/${a.key}.${a.sealed ? 'dat' : 'mp3'}`);
+    await fs.writeFile(keysFile, `${JSON.stringify(objects.sort(), null, 2)}\n`);
+  }
 }
 
 // The manifest lists the recordings that exist, whatever this run did.
@@ -220,7 +246,7 @@ if (doAudio) {
   const keys = files.filter(fits).map(f => f.slice(0, -4)).sort();
   const sealed = keys.filter(k => used.get(k).sealed);
   // Recordings no phrase uses any more (text edited) are removed.
-  const unused = files.filter(f => !used.has(f.slice(0, -4)));
+  const unused = coursePrefix ? [] : files.filter(f => !used.has(f.slice(0, -4)));
   for (const f of unused) await fs.rm(path.join(AUDIO_DIR, f));
   await fs.writeFile(MANIFEST, `${JSON.stringify({ keys, sealed })}\n`);
   console.log(`✓ audio manifest: ${keys.length} recordings, ${sealed.length} sealed (${unused.length} unused removed)`);

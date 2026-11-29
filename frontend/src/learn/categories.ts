@@ -3,6 +3,7 @@
 import { b, type CategoryMeta, type Lang } from './types';
 import { mediaUrl } from './mediaUrl';
 import versions from './image-versions.json';
+import { SITUATION_CATEGORIES } from './situationTopics';
 
 export const LEARN_BASE: Record<Lang, string> = { en: '/learn/', fr: '/fr/apprendre/' };
 
@@ -189,6 +190,7 @@ export const CATEGORIES: CategoryMeta[] = [
     image: 'cat-business',
     topic: 'business',
   },
+  ...SITUATION_CATEGORIES,
 ];
 
 export const categoryById = (id: string) => CATEGORIES.find(c => c.id === id);

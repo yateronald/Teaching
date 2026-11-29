@@ -15,6 +15,8 @@ import type { DictationCourse, DictationMethod } from '../practice/dictation/typ
 import { LEVELS, b, tx, type CourseMeta, type Lang, type Level, type T } from '../types';
 import { VERB_COURSES, VERB_ROWS } from '../verbCatalog';
 import { EXPANSION_MODULES } from './expansionModules';
+import { SITUATION_COURSES } from '../catalogSituations';
+import { SITUATION_TOPICS } from '../situationTopics';
 import type { StudyGoalId, StudyModule, StudyPlan, StudyStep } from './types';
 
 export interface LevelActivityStats {
@@ -846,6 +848,14 @@ function buildCompleteModules(level: Level, lang: Lang, pool: LevelPool): StudyM
     lang,
   ));
   modules.splice(afterConjugation, 0, ...verbModules, ...grammarModules, ...expressionModules, ...expansionModules);
+  for (const topic of Object.values(SITUATION_TOPICS)) {
+    const steps = SITUATION_COURSES
+      .filter(course => course.category === topic.id && course.level === level)
+      .map(course => pool.courseStep(course.id));
+    if (steps.some(Boolean)) {
+      modules.push(makeModule(0, `situations-${level}-${topic.id}`, topic.name, topic.description, steps, lang));
+    }
+  }
   return modules.map((module, index) => ({ ...module, index: index + 1 }));
 }
 
