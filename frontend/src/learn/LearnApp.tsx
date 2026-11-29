@@ -6,6 +6,8 @@ import { resolveLearnPath } from './paths';
 import { pathCourses } from './catalog';
 import type { Lang } from './types';
 import HubPage from './pages/HubPage';
+import LibraryPage from './pages/LibraryPage';
+import LibraryCollectionPage from './pages/LibraryCollectionPage';
 import CategoryPage from './pages/CategoryPage';
 import LevelPage, { ladderCoursesFor } from './pages/LevelPage';
 import CoursePage from './pages/CoursePage';
@@ -54,6 +56,8 @@ export default function LearnApp({ lang }: { lang: Lang }) {
   switch (route.type) {
     case 'account': return <AccountRoute lang={route.lang} page={route.page} />;
     case 'hub': return <HubPage lang={route.lang} />;
+    case 'library': return <LibraryPage lang={route.lang} />;
+    case 'library-collection': return <LibraryCollectionPage key={route.collection.id} lang={route.lang} collection={route.collection} />;
     case 'placement': return <PlacementPage lang={route.lang} />;
     case 'progress': return <ProgressPage lang={route.lang} />;
     case 'games': return <GamesHubPage lang={route.lang} />;

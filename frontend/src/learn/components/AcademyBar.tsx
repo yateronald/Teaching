@@ -8,11 +8,12 @@ import {
   ReadOutlined, SearchOutlined, ThunderboltOutlined,
   TrophyOutlined,
 } from '@ant-design/icons';
-import { CATEGORIES, categoryPath } from '../categories';
+import { CATEGORIES } from '../categories';
 import { COURSES } from '../catalog';
 import { GAMES, gamesPath } from '../games/meta';
+import { THEME_COLLECTIONS } from '../libraryCatalog';
 import { LEVEL_COPY, levelPath } from '../levels';
-import { hubPath, placementPath, progressPath, resolveLearnPath } from '../paths';
+import { hubPath, libraryCollectionPath, libraryPath, placementPath, progressPath, resolveLearnPath } from '../paths';
 import { TEXTS, practicePath, readingPath } from '../practice/meta';
 import { MISSIONS } from '../practice/missions';
 import { DIALOGUES } from '../practice/dialogues/meta';
@@ -240,6 +241,8 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
 
   const isLevel = route.type === 'level';
   const isLibraryArea =
+    route.type === 'library' ||
+    route.type === 'library-collection' ||
     route.type === 'category' ||
     route.type === 'course' ||
     route.type === 'lesson' ||
@@ -359,10 +362,32 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
           </div>
         )}
 
-        {/* ── Popover: Free Library (4 Clean Pillars) ── */}
+        {/* ── Popover: Free Library (4 Clean Pillars + Real-life Topics) ── */}
         {menu === 'library' && (
           <div className="ac-popover">
             <div className="lp-wrap ac-pop-in">
+              <div className="ac-lib-banner">
+                <div>
+                  <strong>{c.libraryMenuTitle}</strong>
+                  <span>{lang === 'fr' ? 'Parcours, compétences et thèmes concrets (voyage, cuisine, sport, culture...)' : 'Explore paths, skills and real-life topics (travel, food, sport, culture...)'}</span>
+                </div>
+                <Link to={libraryPath(lang)} className="ac-lib-open-btn" onClick={() => setMenu(null)}>
+                  {c.openAllLibrary} <ArrowRightOutlined />
+                </Link>
+              </div>
+
+              <div className="ac-lib-themes">
+                <span>{lang === 'fr' ? 'Thèmes :' : 'Topics:'}</span>
+                {THEME_COLLECTIONS.slice(0, 7).map(t => (
+                  <Link key={t.id} to={libraryCollectionPath(t, lang)} className="ac-theme-chip" onClick={() => setMenu(null)}>
+                    {tx(t.name, lang)}
+                  </Link>
+                ))}
+                <Link to={libraryPath(lang)} className="ac-theme-chip is-all" onClick={() => setMenu(null)}>
+                  {lang === 'fr' ? `Tous (${THEME_COLLECTIONS.length})` : `All (${THEME_COLLECTIONS.length})`} →
+                </Link>
+              </div>
+
               <div className="ac-lib-cols">
                 <div className="ac-lib-col is-courses">
                   <p className="ac-pop-k"><BookOutlined aria-hidden /> {c.libraryCourses}</p>
@@ -375,9 +400,10 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
                             const cat = CATEGORIES.find(x => x.id === catId);
                             if (!cat) return null;
                             const count = COURSES.filter(x => x.category === cat.id).length;
+                            const colSlug = { en: cat.slug.en, fr: cat.slug.fr };
                             return (
                               <li key={cat.id}>
-                                <Link to={categoryPath(cat, lang)} onClick={() => setMenu(null)}>
+                                <Link to={libraryCollectionPath({ slug: colSlug }, lang)} onClick={() => setMenu(null)}>
                                   <span>{tx(cat.name, lang)}</span>
                                   <em>{count}</em>
                                 </Link>

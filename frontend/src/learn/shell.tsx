@@ -58,12 +58,13 @@ function useLearnMeta(lang: Lang) {
     const course = 'course' in route ? route.course : undefined;
     const game = route.type === 'game' ? route.game : undefined;
     const text = route.type === 'text' ? route.text : undefined;
+    const col = route.type === 'library-collection' ? route.collection : undefined;
     return {
       area: 'learn' as const,
       kind: route.type,
-      topic: course?.id ?? game?.id ?? text?.id,
-      title: course ? tx(course.title, lang) : game ? tx(game.title, lang) : text?.title,
-      category: course?.category ?? (route.type === 'text' || route.type === 'reading' ? 'reading' as const : undefined),
+      topic: course?.id ?? col?.id ?? game?.id ?? text?.id,
+      title: course ? tx(course.title, lang) : col ? tx(col.name, lang) : game ? tx(game.title, lang) : text?.title,
+      category: course?.category ?? col?.categoryId ?? (route.type === 'text' || route.type === 'reading' ? 'reading' as const : undefined),
     };
   }, [pathname, lang]);
 }

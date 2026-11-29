@@ -18,7 +18,7 @@ import { chime, speak, usePlaying } from '../audio';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { COURSES, courseById, coursePath } from '../catalog';
-import { AUTOSTART, hubPath, placementPath } from '../paths';
+import { AUTOSTART, hubPath, libraryPath, placementPath } from '../paths';
 import { hubJsonLd } from '../schema';
 import { LEVEL_COPY, levelPath } from '../levels';
 import { G } from '../games/copy';
@@ -523,6 +523,9 @@ export default function HubPage({ lang }: { lang: Lang }) {
               <button type="button" className="lp-btn lp-btn-primary lp-btn-lg ah-pill-btn ah-cta-navy" onClick={() => scrollTo('paths')}>
                 {fr ? 'Explorer nos programmes' : 'Explore our programs'} <ArrowRightOutlined />
               </button>
+              <Link to={libraryPath(lang)} className="lp-btn lp-btn-ghost lp-btn-lg ah-pill-btn ah-cta-library">
+                <BookOutlined aria-hidden /> {fr ? 'Bibliothèque de cours' : 'Browse library'}
+              </Link>
               <Link to={placementPath(lang)} className="lp-btn lp-btn-ghost lp-btn-lg ah-pill-btn ah-cta-light">
                 <PlayCircleOutlined aria-hidden /> {fr ? 'Trouver mon niveau' : 'Find my level'}
               </Link>
@@ -804,9 +807,14 @@ export default function HubPage({ lang }: { lang: Lang }) {
       {/* ── Categories as picture tiles ── */}
       <section className="ah-sec" aria-labelledby="ah-cats-title">
         <div className="lp-wrap">
-          <Reveal className="ah-head">
-            <p className="lp-eyebrow">{fr ? 'Thèmes' : 'Topics'}</p>
-            <h2 id="ah-cats-title">{fr ? 'Explorez par thème' : 'Explore by topic'}</h2>
+          <Reveal className="ah-head is-row">
+            <div>
+              <p className="lp-eyebrow">{fr ? 'Thèmes' : 'Topics'}</p>
+              <h2 id="ah-cats-title">{fr ? 'Explorez par thème' : 'Explore by topic'}</h2>
+            </div>
+            <Link to={libraryPath(lang)} className="lp-btn lp-btn-ghost lp-btn-sm">
+              {fr ? 'Ouvrir toute la bibliothèque' : 'Open full library'} <ArrowRightOutlined />
+            </Link>
           </Reveal>
           <ul className="ah-cats">
             {CATEGORIES.map((c, i) => {

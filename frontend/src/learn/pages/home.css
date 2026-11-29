@@ -288,14 +288,14 @@
 .ah-hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 24px;
 }
 .ah-pill-btn {
-  height: 48px;
-  padding: 0 24px;
+  height: 46px;
+  padding: 0 20px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 .ah-cta-navy {
@@ -306,6 +306,14 @@
 .ah-cta-navy:hover {
   background: linear-gradient(135deg, #1d4791, #122d61);
 }
+.ah-cta-library {
+  background: #eff5ff;
+  border-color: #bdd0f1;
+  color: #153978;
+  box-shadow: 0 6px 16px -10px rgba(21, 57, 120, 0.24);
+}
+.ah-cta-library .anticon { color: #1d4ed8; font-size: 16px; }
+.ah-cta-library:hover { border-color: #7ca4e8; color: #0f234c; background: #ffffff; }
 .ah-cta-light {
   background: #fff;
   border-color: #d3dfef;

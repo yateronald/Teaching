@@ -11,6 +11,7 @@
 //   /learn/tcf-canada/level-b2/               /fr/apprendre/tcf-canada/niveau-b2/
 import { CATEGORIES, LEARN_BASE, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
+import { collectionBySlug, type LibraryCollection } from './libraryCatalog';
 import { categoryLevels, LEVEL_SLUG, levelFromSlug } from './levels';
 import { GAMES, GAMES_SLUG, type GameMeta } from './games/meta';
 import { PRACTICE_SLUG, TEXTS, skillById } from './practice/meta';
@@ -31,6 +32,7 @@ export { LEARN_BASE, categoryPath, coursePath };
 
 export const PLACEMENT_SLUG: Record<Lang, string> = { en: 'french-level-test', fr: 'test-de-niveau' };
 export const PROGRESS_SLUG: Record<Lang, string> = { en: 'my-progress', fr: 'ma-progression' };
+export const LIBRARY_SLUG: Record<Lang, string> = { en: 'library', fr: 'bibliotheque' };
 
 /** Link state: open the lesson player straight away (one click from a course to the exercise). */
 export const AUTOSTART = { autostart: true } as const;
@@ -39,6 +41,8 @@ export const hasAutostart = (state: unknown) => !!(state as { autostart?: boolea
 export const hubPath = (lang: Lang) => LEARN_BASE[lang];
 export const placementPath = (lang: Lang) => `${LEARN_BASE[lang]}${PLACEMENT_SLUG[lang]}/`;
 export const progressPath = (lang: Lang) => `${LEARN_BASE[lang]}${PROGRESS_SLUG[lang]}/`;
+export const libraryPath = (lang: Lang) => `${LEARN_BASE[lang]}${LIBRARY_SLUG[lang]}/`;
+export const libraryCollectionPath = (col: Pick<LibraryCollection, 'slug'>, lang: Lang) => `${libraryPath(lang)}${col.slug[lang]}/`;
 export const lessonPath = (course: CourseMeta, lesson: Lesson, lang: Lang) => `${coursePath(course, lang)}${lesson.slug[lang]}/`;
 /** The final assessment of a course has its own address. */
 export const FINAL_SLUG: Record<Lang, string> = { en: 'final-assessment', fr: 'evaluation-finale' };
@@ -46,6 +50,8 @@ export const finalPath = (course: CourseMeta, lang: Lang) => `${coursePath(cours
 
 export type LearnRoute =
   | { type: 'hub'; lang: Lang }
+  | { type: 'library'; lang: Lang }
+  | { type: 'library-collection'; lang: Lang; collection: LibraryCollection }
   | { type: 'placement'; lang: Lang }
   | { type: 'progress'; lang: Lang }
   | { type: 'category'; lang: Lang; category: CategoryMeta }
@@ -75,6 +81,11 @@ export function resolveLearnPath(pathname: string): LearnRoute {
   if (rest.length === 0) return { type: 'hub', lang };
   if (rest.length === 1 && rest[0] === PLACEMENT_SLUG[lang]) return { type: 'placement', lang };
   if (rest.length === 1 && rest[0] === PROGRESS_SLUG[lang]) return { type: 'progress', lang };
+  if (rest[0] === LIBRARY_SLUG[lang]) {
+    if (rest.length === 1) return { type: 'library', lang };
+    const collection = rest.length === 2 ? collectionBySlug(rest[1], lang) : undefined;
+    return collection ? { type: 'library-collection', lang, collection } : { type: 'none', lang };
+  }
   const accountPage = rest.length === 1 ? accountPageOf(rest[0], lang) : null;
   if (accountPage) return { type: 'account', lang, page: accountPage };
   if (rest[0] === GAMES_SLUG[lang]) {

@@ -3,7 +3,8 @@
 // the hub as a list of courses with its FAQ, breadcrumbs everywhere.
 import { CATEGORIES, categoryPath, imageUrl } from './categories';
 import { COURSES, courseAbout, coursePath } from './catalog';
-import { hubPath, lessonPath, placementPath } from './paths';
+import { ALL_LIBRARY_COLLECTIONS, THEME_COLLECTIONS, type LibraryCollection } from './libraryCatalog';
+import { hubPath, lessonPath, libraryCollectionPath, libraryPath, placementPath } from './paths';
 import { tx, type CategoryMeta, type CourseMeta, type Lang, type Lesson } from './types';
 import { UI } from './ui';
 import { courseTier, lessonTier } from './access';
@@ -184,6 +185,67 @@ export function gameJsonLd(o: { lang: Lang; path: string; name: string; descript
       },
       ...(o.items ? [{ '@type': 'ItemList', itemListElement: o.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: abs(it.path) })) }] : []),
       crumbs(o.trail),
+    ],
+  };
+}
+
+export function libraryJsonLd(lang: Lang) {
+  const ui = UI[lang];
+  const label = lang === 'fr' ? 'Bibliothèque de cours' : 'Course library';
+  const desc = lang === 'fr'
+    ? 'Explorez nos 744 cours de français par thème de vie réelle, compétence linguistique, examen ou parcours guidé.'
+    : 'Explore 744 interactive French courses by real-life theme, language skill, exam target or guided study path.';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG,
+      {
+        '@type': 'CollectionPage',
+        url: abs(libraryPath(lang)),
+        name: label,
+        description: desc,
+        inLanguage: lang,
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: [...THEME_COLLECTIONS, ...ALL_LIBRARY_COLLECTIONS.filter(c => c.kind !== 'theme')]
+          .map((col, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: tx(col.name, lang),
+            url: abs(libraryCollectionPath(col, lang)),
+          })),
+      },
+      crumbs([[ui.home, lang === 'fr' ? '/fr/' : '/'], [ui.learnHome, hubPath(lang)], [label, libraryPath(lang)]]),
+    ],
+  };
+}
+
+export function libraryCollectionJsonLd(col: LibraryCollection, lang: Lang) {
+  const ui = UI[lang];
+  const libLabel = lang === 'fr' ? 'Bibliothèque' : 'Library';
+  const title = tx(col.name, lang);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG,
+      {
+        '@type': 'CollectionPage',
+        url: abs(libraryCollectionPath(col, lang)),
+        name: title,
+        description: tx(col.description, lang),
+        inLanguage: lang,
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: col.courses.slice(0, 60).map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: courseNode(c, lang) })),
+      },
+      crumbs([
+        [ui.home, lang === 'fr' ? '/fr/' : '/'],
+        [ui.learnHome, hubPath(lang)],
+        [libLabel, libraryPath(lang)],
+        [title, libraryCollectionPath(col, lang)],
+      ]),
     ],
   };
 }

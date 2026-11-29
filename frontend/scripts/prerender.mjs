@@ -96,6 +96,8 @@ function pickLearnRepresentatives(learnPages) {
   };
 
   add(learnPages.find(p => p.path === '/learn/'));
+  add(learnPages.find(p => p.path === '/learn/library/'));
+  add(learnPages.find(p => p.path.startsWith('/learn/library/') && p.path !== '/learn/library/'));
   add(learnPages.find(p => p.path === '/learn/practice/'));
   add(learnPages.find(p => p.path === '/learn/practice/reading/'));
   add(learnPages.find(p => p.path === '/learn/practice/listening/'));
@@ -116,7 +118,7 @@ function pickLearnRepresentatives(learnPages) {
     return segs[0] === 'learn' && segs.length === 4 && !['practice', 'games', 'level'].includes(segs[1]);
   }));
   add(learnPages.find(p => p.path.startsWith('/learn/practice/reading/') && p.path !== '/learn/practice/reading/'));
-  return picked.slice(0, 10);
+  return picked.slice(0, 12);
 }
 
 /**

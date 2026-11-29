@@ -7,7 +7,8 @@ import { registerLessons, registerPlacement } from './content/registry';
 import { PLACEMENT } from './content/placement';
 import { CATEGORIES, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
-import { finalPath, hubPath, lessonPath, placementPath, progressPath } from './paths';
+import { finalPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, placementPath, progressPath } from './paths';
+import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
 import { LEVELS, tx, type CourseAbout, type Lang, type Lesson } from './types';
 import { allLevelPages, categoryLevelPath, levelPath } from './levels';
 import { GAMES, gamePath, gamesPath } from './games/meta';
@@ -111,6 +112,8 @@ export function learnPages(): LearnPage[] {
     (['en', 'fr'] as Lang[]).forEach(lang => pages.push({ path: alternates[lang], lang, alternates, priority, sitemap }));
   };
   both(hubPath, '0.9');
+  both(libraryPath, '0.9');
+  ALL_LIBRARY_COLLECTIONS.forEach(col => both(l => libraryCollectionPath(col, l), '0.8'));
   both(placementPath, '0.8');
   both(progressPath, '0.1', false);
   // The account pages (sign in, sign up…): pre-rendered as empty forms, never in the sitemap.
