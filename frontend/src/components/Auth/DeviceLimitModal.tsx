@@ -17,14 +17,20 @@ interface Props {
   /** False once the account has used up today's takeovers. */
   canSignOutOthers: boolean;
 }
-
-
 /**
  * Shown when an exam account is already signed in on all the devices it is
  * allowed. It names the devices so the real owner recognises them — and sees
  * at once when someone else is using their password.
  */
-const DeviceLimitModal: React.FC<Props> = ({ open, onClose, onSignOutOthers, busy, limit, devices, canSignOutOthers }) => {
+const DeviceLimitModal: React.FC<Props> = ({
+  open,
+  onClose,
+  onSignOutOthers,
+  busy,
+  limit,
+  devices,
+  canSignOutOthers,
+}) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
 
@@ -40,7 +46,9 @@ const DeviceLimitModal: React.FC<Props> = ({ open, onClose, onSignOutOthers, bus
       title={null}
     >
       <div className="dlm-head">
-        <span className="dlm-ic" aria-hidden="true"><SafetyCertificateOutlined /></span>
+        <span className="dlm-ic" aria-hidden="true">
+          <SafetyCertificateOutlined />
+        </span>
         <h3>{t('login.devices.title')}</h3>
         <p>{t('login.devices.body', { limit })}</p>
       </div>
@@ -48,7 +56,9 @@ const DeviceLimitModal: React.FC<Props> = ({ open, onClose, onSignOutOthers, bus
       <ul className="dlm-list">
         {devices.map((d) => (
           <li key={d.id}>
-            <span className="dlm-list-ic" aria-hidden="true"><DesktopOutlined /></span>
+            <span className="dlm-list-ic" aria-hidden="true">
+              <DesktopOutlined />
+            </span>
             <span className="dlm-list-text">
               <strong>{deviceText(d.device, lang)}</strong>
               <em>{t('login.devices.last_used', { when: sinceText(d.idle_seconds, lang) })}</em>
