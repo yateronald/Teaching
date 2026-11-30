@@ -50,6 +50,12 @@ export interface AccountState {
   payments: boolean;
   /** free: everything open to everyone (set by an administrator); premium: the access levels apply; null: not known yet. */
   mode: 'free' | 'premium' | null;
+  /** Admin controls: whether final path certificates are currently enabled. */
+  certificatesEnabled: boolean;
+  /** Required score (%) on each module assessment to unlock the next module. */
+  modulePassPercent: number;
+  /** Required score (%) on the final path exam to earn the certificate. */
+  finalPassPercent: number;
   /** Non-null right after an active session was downgraded (e.g. Admin enabled Premium mid-lesson). */
   revokedNotice: { at: number; reason: 'mode' | 'access' } | null;
 }
@@ -64,6 +70,9 @@ const INITIAL: AccountState = {
   google: false,
   payments: false,
   mode: null,
+  certificatesEnabled: true,
+  modulePassPercent: 80,
+  finalPassPercent: 80,
   revokedNotice: null,
 };
 
@@ -74,6 +83,11 @@ const listeners = new Set<() => void>();
 const revokeListeners = new Set<(nextLevel: AccessLevel, mode: 'free' | 'premium' | null) => void>();
 const emit = () => listeners.forEach(l => l());
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+
+export const getAccountSnapshot = (): AccountState => state;
+export const isSignedIn = (): boolean => !!state.user;
+export const signedInUserId = (): number | null => state.user?.id ?? null;
+export const subscribeAccount = subscribe;
 
 export const effectiveLevel = (s: AccountState): AccessLevel => (s.mode === 'free' ? 'premium' : s.access.level);
 export const currentPlan = (s: AccountState): PlanTier => {
@@ -155,6 +169,9 @@ interface MePayload {
   mode?: 'free' | 'premium';
   google?: boolean;
   payments?: boolean;
+  certificates_enabled?: boolean;
+  module_pass_percent?: number;
+  final_pass_percent?: number;
 }
 
 /** Reads the live account, mode, and portal bridge (`force` re-reads fresh from server). */
@@ -164,10 +181,24 @@ export function loadAccount(force = false): Promise<void> {
   const run = (async () => {
     try {
       let me = await siteApi<MePayload>('/site-auth/me');
-      // Fallback for older API responses that omit mode/google/payments on /me.
-      let config: { google?: boolean; payments?: boolean; mode?: 'free' | 'premium' } | null = null;
-      if (me.mode === undefined) {
-        config = await siteApi<{ google: boolean; payments?: boolean; mode?: 'free' | 'premium' }>('/site-auth/config').catch(() => null);
+      // Fallback for older API responses that omit mode/google/payments/certificates on /me.
+      let config: {
+        google?: boolean;
+        payments?: boolean;
+        mode?: 'free' | 'premium';
+        certificates_enabled?: boolean;
+        module_pass_percent?: number;
+        final_pass_percent?: number;
+      } | null = null;
+      if (me.mode === undefined || me.certificates_enabled === undefined) {
+        config = await siteApi<{
+          google: boolean;
+          payments?: boolean;
+          mode?: 'free' | 'premium';
+          certificates_enabled?: boolean;
+          module_pass_percent?: number;
+          final_pass_percent?: number;
+        }>('/site-auth/config').catch(() => null);
       }
       // If no website cookie yet, check if the person is logged into the portal (Admin / Teacher / Student).
       let syncedPortal = false;
@@ -188,6 +219,9 @@ export function loadAccount(force = false): Promise<void> {
       const rawMode = me.mode ?? config?.mode;
       // Fail closed: unless server explicitly returns 'free', enforce 'premium'.
       const mode: 'free' | 'premium' = rawMode === 'free' ? 'free' : 'premium';
+      const certEnabled = me.certificates_enabled ?? config?.certificates_enabled;
+      const modPass = me.module_pass_percent ?? config?.module_pass_percent;
+      const finPass = me.final_pass_percent ?? config?.final_pass_percent;
       applyState({
         status: 'ready',
         user: me.user,
@@ -197,6 +231,9 @@ export function loadAccount(force = false): Promise<void> {
         google: me.google ?? !!config?.google,
         payments: me.payments ?? !!config?.payments,
         mode,
+        ...(typeof certEnabled === 'boolean' ? { certificatesEnabled: certEnabled } : {}),
+        ...(typeof modPass === 'number' && Number.isFinite(modPass) ? { modulePassPercent: modPass } : {}),
+        ...(typeof finPass === 'number' && Number.isFinite(finPass) ? { finalPassPercent: finPass } : {}),
       });
       if (syncedPortal) reconnectAccessStream?.();
     } catch {
@@ -209,7 +246,16 @@ export function loadAccount(force = false): Promise<void> {
 }
 
 /** After a website sign-in or sign-up. */
-export function signedIn(data: { user: SiteUser; access: SiteAccess; mode?: 'free' | 'premium'; google?: boolean; payments?: boolean }) {
+export function signedIn(data: {
+  user: SiteUser;
+  access: SiteAccess;
+  mode?: 'free' | 'premium';
+  google?: boolean;
+  payments?: boolean;
+  certificates_enabled?: boolean;
+  module_pass_percent?: number;
+  final_pass_percent?: number;
+}) {
   applyState({
     status: 'ready',
     user: data.user,
@@ -220,6 +266,9 @@ export function signedIn(data: { user: SiteUser; access: SiteAccess; mode?: 'fre
     ...(data.mode ? { mode: data.mode } : {}),
     ...(data.google !== undefined ? { google: data.google } : {}),
     ...(data.payments !== undefined ? { payments: data.payments } : {}),
+    ...(typeof data.certificates_enabled === 'boolean' ? { certificatesEnabled: data.certificates_enabled } : {}),
+    ...(typeof data.module_pass_percent === 'number' ? { modulePassPercent: data.module_pass_percent } : {}),
+    ...(typeof data.final_pass_percent === 'number' ? { finalPassPercent: data.final_pass_percent } : {}),
   });
   loading = Promise.resolve();
   reconnectAccessStream?.();
@@ -279,11 +328,43 @@ export function startAccessWatcher() {
       });
       es.addEventListener('state', (ev: MessageEvent) => {
         try {
-          const data = JSON.parse(String(ev.data || '{}')) as { mode?: string };
+          const data = JSON.parse(String(ev.data || '{}')) as {
+            mode?: string;
+            certificates_enabled?: boolean;
+            module_pass_percent?: number;
+            final_pass_percent?: number;
+          };
+          const certPatch: Partial<AccountState> = {};
+          if (typeof data.certificates_enabled === 'boolean') certPatch.certificatesEnabled = data.certificates_enabled;
+          if (typeof data.module_pass_percent === 'number') certPatch.modulePassPercent = data.module_pass_percent;
+          if (typeof data.final_pass_percent === 'number') certPatch.finalPassPercent = data.final_pass_percent;
           if ((data.mode === 'free' || data.mode === 'premium') && state.status === 'ready' && state.mode !== data.mode) {
-            applyState({ mode: data.mode });
+            applyState({ mode: data.mode, ...certPatch });
             void loadAccount(true);
+          } else if (Object.keys(certPatch).length) {
+            applyState(certPatch);
           }
+        } catch { /* ignore */ }
+      });
+      es.addEventListener('certificates', (ev: MessageEvent) => {
+        try {
+          const data = JSON.parse(String(ev.data || '{}')) as {
+            certificatesEnabled?: boolean;
+            certificates_enabled?: boolean;
+            modulePassPercent?: number;
+            module_pass_percent?: number;
+            finalPassPercent?: number;
+            passPercent?: number;
+            final_pass_percent?: number;
+          };
+          const enabled = data.certificatesEnabled ?? data.certificates_enabled;
+          const modPass = data.modulePassPercent ?? data.module_pass_percent;
+          const finPass = data.finalPassPercent ?? data.passPercent ?? data.final_pass_percent;
+          applyState({
+            ...(typeof enabled === 'boolean' ? { certificatesEnabled: enabled } : {}),
+            ...(typeof modPass === 'number' && Number.isFinite(modPass) ? { modulePassPercent: modPass } : {}),
+            ...(typeof finPass === 'number' && Number.isFinite(finPass) ? { finalPassPercent: finPass } : {}),
+          });
         } catch { /* ignore */ }
       });
       es.addEventListener('access', () => { void loadAccount(true); });

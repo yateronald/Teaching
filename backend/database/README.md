@@ -35,6 +35,18 @@ The system comes with three default user accounts:
 
 ## Usage
 
+### Learning path certificates
+
+Apply migration 038 before restarting the API with certificate support. From the repository root, run:
+
+```bash
+node backend/database/run-learning-path-certificates-migration.js
+```
+
+The API writes PDFs under `certication/` using the existing R2 credentials. Set `R2_CERTIFICATES_BUCKET` to use a dedicated private bucket, or leave it unset to use the configured `R2_BUCKET`. Grant the API credentials object read and write access to that bucket. Keep the bucket configuration consistent so previously issued PDFs remain downloadable.
+
+The certificate QR code points to `/verify` on `https://www.learnfrenchwithnatives.com` by default. `CERTIFICATE_PUBLIC_ORIGIN` can override the origin for another deployment. Deploy the prerendered frontend to serve the public verification page.
+
 ### Seed Default Users
 
 To create the default user accounts, run:

@@ -115,6 +115,9 @@ try {
 
   const courseFiles = fs.readdirSync(path.join(root, 'src/learn/content/courses')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
   const published = new Set(COURSES.map(c => c.id));
+  const courseMetaMap = new Map(COURSES.map(c => [c.id, c]));
+  const courseLessonsMap = new Map();
+  const readingTextsMap = new Map();
 
   removeDir(`${OUT}.tmp`);
   const TMP = `${OUT}.tmp`;
@@ -164,6 +167,7 @@ try {
   for (const id of courseFiles) {
     const mod = await vite.ssrLoadModule(`/src/learn/content/courses/${id}.ts`);
     const lessons = mod.default;
+    courseLessonsMap.set(id, lessons);
     const ids = new Set();
     for (const l of lessons) {
       if (ids.has(l.id)) throw new Error(`course ${id}: two lessons share the id ${l.id}`);
@@ -212,6 +216,7 @@ try {
   const textFiles = fs.readdirSync(path.join(root, 'src/learn/practice/texts')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
   for (const id of textFiles) {
     const text = (await vite.ssrLoadModule(`/src/learn/practice/texts/${id}.ts`)).default;
+    readingTextsMap.set(id, text);
     const tier = itemTierOf('text', id);
     practiceCounts[tier]++;
     const keys = collectKeys([...text.glossary.map(g => [g.fr, 'f']), ...text.focus.examples.map(e => [e.fr, 'f'])]);
@@ -416,6 +421,129 @@ try {
       }));
     }
   }
+
+  // ── 4h. Private Study-Path Module Manifest & Question Pools (server-only) ──
+  const toBi = (v) => (typeof v === 'string' ? { en: v, fr: v } : (v && typeof v === 'object' ? { en: String(v.en ?? v.fr ?? ''), fr: String(v.fr ?? v.en ?? '') } : { en: '', fr: '' }));
+  const cleanStr = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const sectionOfCategory = (cat) => {
+    if (cat === 'grammar' || cat === 'conjugation' || cat === 'verbs' || cat === 'spelling') return 'grammar';
+    if (cat === 'expressions' || cat === 'beginner' || cat === 'pronunciation') return 'vocabulary';
+    if (cat === 'reading') return 'reading';
+    return 'applied';
+  };
+  const AUDIO_PROMPT_RE = /écoutez|entendez|quelle phrase.*entend|what you hear|listen carefully|listen and|audio only/i;
+
+  const collectModulePool = (steps) => {
+    const raw = [];
+    const seen = new Set();
+    const pushQ = (q) => {
+      const pKey = cleanStr(q.prompt.fr || q.prompt.en).toLowerCase();
+      if (!pKey || q.options.length < 3) return;
+      if (q.answer < 0 || q.answer >= q.options.length) return;
+      const sig = `${pKey}|${[...q.options].map(o => o.toLowerCase()).sort().join('|')}`;
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      raw.push(q);
+    };
+
+    for (const step of steps) {
+      const src = step.source;
+      if (src.type === 'course' || src.type === 'ladder') {
+        const meta = courseMetaMap.get(src.id);
+        const lessons = courseLessonsMap.get(src.id) || [];
+        const list = src.type === 'ladder' ? lessons.filter(l => l.level === src.level) : lessons;
+        for (const lesson of list) {
+          for (const st of lesson.steps || []) {
+            if (st.kind === 'mcq') {
+              if (st.listen) continue;
+              const pBi = toBi(st.prompt);
+              if (AUDIO_PROMPT_RE.test(`${pBi.en} ${pBi.fr}`) && !st.fr && !st.doc) continue;
+              const options = (st.options || []).map(o => cleanStr(typeof o === 'string' ? o : (o.fr ?? o.en ?? '')));
+              if (options.some(o => !o) || new Set(options).size !== options.length) continue;
+              const passage = st.doc ? String(st.doc.text || '').trim() : undefined;
+              const frLine = st.fr ? cleanStr(st.fr) : '';
+              const prompt = {
+                en: frLine ? `${cleanStr(pBi.en)}\n« ${frLine} »` : cleanStr(pBi.en),
+                fr: frLine ? `${cleanStr(pBi.fr)}\n« ${frLine} »` : cleanStr(pBi.fr),
+              };
+              const explain = st.explain ? toBi(st.explain) : { en: '', fr: '' };
+              pushQ({
+                section: st.doc ? 'reading' : sectionOfCategory(meta?.category),
+                prompt,
+                ...(passage ? { passage, ...(st.doc?.title ? { passageTitle: toBi(st.doc.title) } : {}) } : {}),
+                options,
+                answer: st.answer,
+                explain,
+              });
+            } else if (st.kind === 'fill' && !st.strict) {
+              const txt = cleanStr(st.text || '');
+              const blanks = txt.split('___').length - 1;
+              const choiceList = blanks === 1 && Array.isArray(st.choices?.[0]) ? st.choices[0].map(c => cleanStr(c)) : [];
+              const canonical = cleanStr(st.answers?.[0]?.[0] || '');
+              const ansIdx = choiceList.indexOf(canonical);
+              if (blanks === 1 && choiceList.length >= 3 && ansIdx >= 0 && new Set(choiceList).size === choiceList.length) {
+                const pBi = toBi(st.prompt);
+                const explain = st.explain ? toBi(st.explain) : { en: '', fr: '' };
+                pushQ({
+                  section: 'grammar',
+                  prompt: {
+                    en: `${cleanStr(pBi.en) || 'Complete the sentence.'}\n« ${txt} »`,
+                    fr: `${cleanStr(pBi.fr) || 'Complétez la phrase.'}\n« ${txt} »`,
+                  },
+                  options: choiceList,
+                  answer: ansIdx,
+                  explain,
+                });
+              }
+            }
+          }
+        }
+      } else if (src.type === 'text') {
+        const text = readingTextsMap.get(src.id);
+        if (text && Array.isArray(text.questions)) {
+          const fullPassage = (text.paras || [])
+            .map(p => (p.s || []).map(pair => pair[0]).join(' '))
+            .filter(Boolean)
+            .join('\n\n')
+            .slice(0, 1200)
+            .trim();
+          for (const q of text.questions) {
+            const options = (q.options || []).map(o => cleanStr(o));
+            if (options.some(o => !o) || new Set(options).size !== options.length) continue;
+            pushQ({
+              section: 'reading',
+              prompt: q.qEn ? { en: cleanStr(q.qEn), fr: cleanStr(q.q) } : { en: cleanStr(q.q), fr: cleanStr(q.q) },
+              passage: fullPassage,
+              options,
+              answer: q.answer,
+              explain: q.explain ? toBi(q.explain) : { en: '', fr: '' },
+            });
+          }
+        }
+      }
+    }
+    return raw.slice(0, 30);
+  };
+
+  const pathModules = {};
+  for (const goal of GOALS) {
+    for (const level of LEVELS) {
+      const planEn = buildStudyPlan(goal, level, 'en');
+      const planFr = buildStudyPlan(goal, level, 'fr');
+      pathModules[`${goal}:${level}`] = planEn.modules.map((modEn, i) => {
+        const modFr = planFr.modules[i] || modEn;
+        return {
+          id: modEn.id,
+          index: modEn.index,
+          title: { en: modEn.title, fr: modFr.title },
+          theme: { en: modEn.theme, fr: modFr.theme },
+          stepCount: modEn.steps.length,
+          questionPool: collectModulePool(modEn.steps),
+        };
+      });
+    }
+  }
+  fs.writeFileSync(path.join(TMP, 'path-modules.json'), JSON.stringify({ generatedAt: new Date().toISOString(), paths: pathModules }));
 
   // ── 5. Recordings: keep ONLY open visitor + Hub/Placement demo recordings in public audio-manifest.json ──
   const hubDemoPhrases = [

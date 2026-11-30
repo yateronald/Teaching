@@ -27,6 +27,7 @@ const site = require('../services/siteSession');
 const google = require('../services/googleAuth');
 const billing = require('../services/billing');
 const learnMode = require('../services/learnMode');
+const certificates = require('../services/learnPathCertificates');
 const learnEvents = require('../services/learnEvents');
 const templates = require('../emails/templates/learnAccount');
 const { sendEmail } = require('../emails/brevoService');
@@ -157,17 +158,31 @@ async function createLearner(db, p) {
     }
 }
 
+async function certConfigOf(db) {
+    try {
+        const s = await certificates.getSettings(db);
+        return {
+            certificates_enabled: s.certificatesEnabled,
+            module_pass_percent: s.modulePassPercent,
+            final_pass_percent: s.passPercent,
+        };
+    } catch {
+        return { certificates_enabled: true, module_pass_percent: 80, final_pass_percent: 80 };
+    }
+}
+
 /** Signs a person in on the website and answers with who they are and what they may use. */
 async function signedIn(req, res, user, extra = {}) {
     await site.openSiteSession(req.db, req, res, user);
-    const [fresh, payments, mode] = await Promise.all([
+    const [fresh, payments, mode, certCfg] = await Promise.all([
         req.db.get(`SELECT ${site.USER_FIELDS} FROM users WHERE id = $1`, [user.id]),
         billing.enabled(req.db).catch(() => false),
         learnMode.getMode(req.db, { fresh: true }),
+        certConfigOf(req.db),
     ]);
     const a = await access.accessFor(req.db, fresh);
     res.setHeader('X-Learn-Mode', mode);
-    return res.json({ user: site.publicUser(fresh), access: access.publicAccess(a), mode, google: google.config().enabled, payments, ...extra });
+    return res.json({ user: site.publicUser(fresh), access: access.publicAccess(a), mode, google: google.config().enabled, payments, ...certCfg, ...extra });
 }
 
 /** Why an existing account cannot sign in on the website, if it cannot. */
@@ -192,12 +207,13 @@ async function websiteRefusal(db, user) {
 
 // ═══ Configuration the website needs ═══
 router.get('/config', async (req, res) => {
-    const [payments, mode] = await Promise.all([
+    const [payments, mode, certs] = await Promise.all([
         billing.enabled(req.db).catch(() => false),
         learnMode.getMode(req.db, { fresh: true }),
+        certConfigOf(req.db),
     ]);
     res.setHeader('X-Learn-Mode', mode);
-    res.json({ google: google.config().enabled, payments, mode, terms_version: TERMS_VERSION });
+    res.json({ google: google.config().enabled, payments, mode, ...certs, terms_version: TERMS_VERSION });
 });
 
 // ═══ Who is signed in ═══
@@ -208,9 +224,10 @@ router.get('/me', site.siteAuth(), async (req, res) => {
         request = await req.db.get(
             "SELECT status, created_at FROM learn_premium_requests WHERE user_id = $1 AND status = 'open'", [user.id]);
     }
-    const [payments, mode] = await Promise.all([
+    const [payments, mode, certs] = await Promise.all([
         billing.enabled(req.db).catch(() => false),
         learnMode.getMode(req.db, { fresh: true }),
+        certConfigOf(req.db),
     ]);
     res.setHeader('X-Learn-Mode', mode);
     res.json({
@@ -218,6 +235,7 @@ router.get('/me', site.siteAuth(), async (req, res) => {
         access: access.publicAccess(req.siteAccess),
         premium_request: request || null,
         mode,
+        ...certs,
         google: google.config().enabled,
         payments,
     });
@@ -226,10 +244,11 @@ router.get('/me', site.siteAuth(), async (req, res) => {
 // ═══ Bridge an active portal session (Admin / Teacher / Student / Candidate / Org Admin) ═══
 router.post('/portal-sync', authenticateToken, async (req, res) => {
     try {
-        const [fresh, payments, mode] = await Promise.all([
+        const [fresh, payments, mode, certs] = await Promise.all([
             req.db.get(`SELECT ${site.USER_FIELDS} FROM users WHERE id = $1 AND is_active = true`, [req.user.id]),
             billing.enabled(req.db).catch(() => false),
             learnMode.getMode(req.db, { fresh: true }),
+            certConfigOf(req.db),
         ]);
         res.setHeader('X-Learn-Mode', mode);
         if (!fresh) return fail(res, 401, 'SESSION_ENDED', 'Account unavailable.');
@@ -250,6 +269,7 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
                 portal_only: false,
                 premium_request: request || null,
                 mode,
+                ...certs,
                 google: google.config().enabled,
                 payments,
             });
@@ -268,6 +288,7 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
             portal_only: true,
             premium_request: null,
             mode,
+            ...certs,
             google: google.config().enabled,
             payments,
         });
@@ -280,7 +301,10 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
 // ═══ Live mode & entitlement stream (SSE) ═══
 router.get('/events', site.siteAuth(), async (req, res) => {
     try {
-        const mode = await learnMode.getMode(req.db, { fresh: true });
+        const [mode, certs] = await Promise.all([
+            learnMode.getMode(req.db, { fresh: true }),
+            certConfigOf(req.db),
+        ]);
         res.setHeader('Content-Type', 'text/event-stream');
         res.setHeader('Cache-Control', 'no-cache, no-store, no-transform');
         res.setHeader('Connection', 'keep-alive');
@@ -288,6 +312,7 @@ router.get('/events', site.siteAuth(), async (req, res) => {
         res.flushHeaders?.();
         res.write(`event: state\ndata: ${JSON.stringify({
             mode,
+            ...certs,
             level: req.siteAccess?.level || 'visitor',
             userId: req.siteUser?.id || null,
         })}\n\n`);

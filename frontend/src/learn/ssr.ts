@@ -7,7 +7,7 @@ import { registerLessons, registerPlacement } from './content/registry';
 import { PLACEMENT } from './content/placement';
 import { CATEGORIES, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
-import { finalPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, placementPath, progressPath } from './paths';
+import { finalPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, pathAssessmentPath, placementPath, progressPath, STUDY_GOALS } from './paths';
 import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
 import { LEVELS, tx, type CourseAbout, type Lang, type Lesson } from './types';
 import { allLevelPages, categoryLevelPath, levelPath } from './levels';
@@ -37,7 +37,7 @@ const textModules = import.meta.glob<{ default: ReadingText }>('./practice/texts
 const earModules = import.meta.glob<{ default: EarCourse }>('./practice/ear/courses/*.ts', { eager: true });
 const dialogueModules = import.meta.glob<{ default: Record<string, Dialogue> }>('./practice/dialogues/content/*.ts', { eager: true });
 
-export interface LearnPage { path: string; lang: Lang; alternates: Record<Lang, string>; priority: string; sitemap: boolean }
+export interface LearnPage { path: string; lang: Lang; alternates: Record<Lang, string>; priority: string; sitemap: boolean; prerender: boolean }
 
 export function prepareLearn(): string[] {
   setLearnApp(LearnApp);
@@ -107,15 +107,17 @@ export function prepareLearn(): string[] {
 
 export function learnPages(): LearnPage[] {
   const pages: LearnPage[] = [];
-  const both = (f: (l: Lang) => string, priority: string, sitemap = true) => {
+  const both = (f: (l: Lang) => string, priority: string, sitemap = true, prerender = sitemap) => {
     const alternates = { en: f('en'), fr: f('fr') };
-    (['en', 'fr'] as Lang[]).forEach(lang => pages.push({ path: alternates[lang], lang, alternates, priority, sitemap }));
+    (['en', 'fr'] as Lang[]).forEach(lang => pages.push({ path: alternates[lang], lang, alternates, priority, sitemap, prerender }));
   };
   both(hubPath, '0.9');
   both(libraryPath, '0.9');
   ALL_LIBRARY_COLLECTIONS.forEach(col => both(l => libraryCollectionPath(col, l), '0.8'));
   both(placementPath, '0.8');
   both(progressPath, '0.1', false);
+  // Assessment URLs must resolve directly even on deployments that serve real 404s.
+  STUDY_GOALS.forEach(goal => LEVELS.forEach(level => both(l => pathAssessmentPath(goal, level, l), '0.1', false, true)));
   // The account pages (sign in, sign up…): pre-rendered as empty forms, never in the sitemap.
   (['signIn', 'signUp', 'forgot', 'account', 'subscription', 'complete'] as AccountPage[]).forEach(pg => both(l => accountPath(pg, l), '0.1', false));
   both(gamesPath, '0.8');

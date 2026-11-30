@@ -24,6 +24,7 @@ import { useEar } from './registry';
 import { useUnlockedPractice } from '../unlocked';
 import type { EarCourse, EarItem, EarMeta, EarStep } from './types';
 import { SLOW, judge, plainOf, readBest, saveBest } from './util';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import './ear.css';
 
 const SITE = 'https://www.learnfrenchwithnatives.com';
@@ -208,6 +209,7 @@ function Results({ course, meta, results, lang, onRetry }: { course: EarCourse; 
           ? <Link to={earPath(next, lang)} className="lp-btn lp-btn-primary">{c.nextCourse} <ArrowRightOutlined aria-hidden /></Link>
           : <Link to={listeningPath(lang)} className="lp-btn lp-btn-primary">{c.library} <ArrowRightOutlined aria-hidden /></Link>}
       </div>
+      <LoginTrackReminder lang={lang} context="practice" variant="compact" />
     </section>
   );
 }

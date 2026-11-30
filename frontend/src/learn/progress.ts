@@ -1,9 +1,11 @@
-// Progress in the free courses, kept in this browser only (localStorage): no
-// account, nothing sent anywhere. Read through useProgress(), which renders the
-// empty state on the server and during hydration, then the stored one.
+// Progress in the Academy courses: persisted strictly per signed-in account
+// and synchronized with /api/learn/progress. Signed-out visitors experience live
+// feedback in-session without local or server tracking.
 import { useSyncExternalStore } from 'react';
 import { LEVELS, type Level } from './types';
 import { trackLearning } from '../utils/siteAnalytics';
+import { isSignedIn, signedInUserId } from './account/store';
+import { notifyProgressChanged, notifyProgressReset } from './account/progressSyncBus';
 
 export interface LessonRecord { best: number; at: number; attempts: number }
 export interface FinalRecord { best: number; passed: boolean; at: number }
@@ -38,15 +40,27 @@ export interface Progress {
 const KEY = 'lfwn-learn-v1';
 const EMPTY: Progress = { v: 1, lessons: {}, finals: {}, xp: 0, days: [], badges: [] };
 
+const scopedKey = () => {
+  const uid = signedInUserId();
+  return uid ? `${KEY}:u:${uid}` : null;
+};
+
 let state: Progress = EMPTY;
-let loaded = false;
+let loadedForKey: string | null = null;
 const listeners = new Set<() => void>();
 
 function load(): Progress {
-  if (loaded) return state;
-  loaded = true;
+  const k = scopedKey();
+  if (!k || typeof window === 'undefined') {
+    state = EMPTY;
+    loadedForKey = null;
+    return state;
+  }
+  if (loadedForKey === k) return state;
+  loadedForKey = k;
+  state = EMPTY;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(k);
     if (raw) {
       const parsed = JSON.parse(raw) as Progress;
       if (parsed && parsed.v === 1) state = { ...EMPTY, ...parsed };
@@ -56,20 +70,129 @@ function load(): Progress {
 }
 
 function save(next: Progress) {
+  const k = scopedKey();
+  if (!k || typeof window === 'undefined') return;
   state = next;
-  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* private mode: progress lives for this visit */ }
+  loadedForKey = k;
+  try { localStorage.setItem(k, JSON.stringify(next)); } catch { /* private mode */ }
   listeners.forEach(l => l());
+  notifyProgressChanged();
 }
 
 function subscribe(l: () => void) {
   listeners.add(l);
-  const onStorage = (e: StorageEvent) => { if (e.key === KEY) { loaded = false; load(); listeners.forEach(x => x()); } };
+  const onStorage = (e: StorageEvent) => {
+    const k = scopedKey();
+    if (k && e.key === k) {
+      loadedForKey = null;
+      load();
+      listeners.forEach(x => x());
+    }
+  };
   window.addEventListener('storage', onStorage);
   return () => { listeners.delete(l); window.removeEventListener('storage', onStorage); };
 }
 
 export function useProgress(): Progress {
   return useSyncExternalStore(subscribe, load, () => EMPTY);
+}
+
+export function getProgressSnapshot(): Progress {
+  return load();
+}
+
+export function clearProgressCache() {
+  state = EMPTY;
+  loadedForKey = null;
+  listeners.forEach(l => l());
+}
+
+export function reloadProgressForUser() {
+  loadedForKey = null;
+  load();
+  listeners.forEach(l => l());
+}
+
+function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progress {
+  const lessons: Record<string, LessonRecord> = { ...cur.lessons };
+  for (const [id, r] of Object.entries(inc.lessons ?? {})) {
+    const prev = lessons[id];
+    lessons[id] = {
+      best: Math.max(prev?.best ?? 0, r?.best ?? 0),
+      at: Math.max(prev?.at ?? 0, r?.at ?? 0),
+      attempts: Math.max(prev?.attempts ?? 0, r?.attempts ?? 1),
+    };
+  }
+  const finals: Record<string, FinalRecord> = { ...cur.finals };
+  for (const [id, r] of Object.entries(inc.finals ?? {})) {
+    const prev = finals[id];
+    finals[id] = {
+      best: Math.max(prev?.best ?? 0, r?.best ?? 0),
+      passed: Boolean(prev?.passed) || Boolean(r?.passed),
+      at: Math.max(prev?.at ?? 0, r?.at ?? 0),
+    };
+  }
+  const texts: Record<string, TextRecord> = { ...(cur.texts ?? {}) };
+  for (const [id, r] of Object.entries(inc.texts ?? {})) {
+    const prev = texts[id];
+    const total = Math.max(prev?.total ?? 1, r?.total ?? 1);
+    texts[id] = {
+      best: Math.max(prev?.best ?? 0, r?.best ?? 0),
+      total,
+      at: Math.max(prev?.at ?? 0, r?.at ?? 0),
+      attempts: Math.max(prev?.attempts ?? 0, r?.attempts ?? 1),
+    };
+  }
+  const courseTests = { ...(cur.courseTests ?? {}), ...(inc.courseTests ?? {}) };
+  const games = { ...(cur.games ?? {}) };
+  for (const [id, r] of Object.entries(inc.games ?? {})) {
+    const prev = games[id];
+    games[id] = {
+      best: Math.max(prev?.best ?? 0, r?.best ?? 0),
+      plays: Math.max(prev?.plays ?? 0, r?.plays ?? 0),
+      at: Math.max(prev?.at ?? 0, r?.at ?? 0),
+    };
+  }
+  const story = { ...(cur.story ?? {}) };
+  for (const [id, stars] of Object.entries(inc.story ?? {})) {
+    story[id] = Math.max(story[id] ?? 0, Number(stars) || 0);
+  }
+  const days = [...new Set([...(cur.days ?? []), ...(inc.days ?? [])])].sort().slice(-120);
+  const badges = [...new Set([...(cur.badges ?? []), ...(inc.badges ?? [])])];
+  const placement = !inc.placement ? cur.placement : (!cur.placement || inc.placement.at >= cur.placement.at ? inc.placement : cur.placement);
+  const last = !inc.last ? cur.last : (!cur.last || inc.last.at >= cur.last.at ? inc.last : cur.last);
+  const daily = !inc.daily ? cur.daily : (!cur.daily || inc.daily.day >= cur.daily.day ? inc.daily : cur.daily);
+  return {
+    ...EMPTY,
+    v: 1,
+    lessons,
+    finals,
+    xp: Math.max(cur.xp ?? 0, inc.xp ?? 0),
+    days,
+    badges,
+    ...(Object.keys(texts).length ? { texts } : {}),
+    ...(Object.keys(courseTests).length ? { courseTests } : {}),
+    ...(Object.keys(games).length ? { games } : {}),
+    ...(Object.keys(story).length ? { story } : {}),
+    ...(placement ? { placement } : {}),
+    ...(daily ? { daily } : {}),
+    ...(last ? { last } : {}),
+    ...(inc.name || cur.name ? { name: inc.name || cur.name } : {}),
+    storyVoice: inc.storyVoice ?? cur.storyVoice ?? 'f',
+  };
+}
+
+export function hydrateServerProgress(server: Partial<Progress> | null | undefined, mergeLocal = false) {
+  const k = scopedKey();
+  if (!k || typeof window === 'undefined') return;
+  const cur = load();
+  const next: Progress = server
+    ? (mergeLocal ? mergeProgressLocal(cur, server) : { ...EMPTY, ...server, v: 1 })
+    : (mergeLocal ? cur : EMPTY);
+  state = next;
+  loadedForKey = k;
+  try { localStorage.setItem(k, JSON.stringify(next)); } catch { /* ignore */ }
+  listeners.forEach(l => l());
 }
 
 export const today = () => {
@@ -114,6 +237,7 @@ function awardBadges(p: Progress, extra: BadgeId[] = []): { next: Progress; fres
 }
 
 export function recordLesson(id: string, score: number, xp: number, last: Progress['last']): { fresh: BadgeId[]; improved: boolean } {
+  if (!isSignedIn()) return { fresh: [], improved: false };
   const p = load();
   const prev = p.lessons[id];
   const rec: LessonRecord = { best: Math.max(prev?.best ?? 0, score), at: Date.now(), attempts: (prev?.attempts ?? 0) + 1 };
@@ -123,6 +247,7 @@ export function recordLesson(id: string, score: number, xp: number, last: Progre
 }
 
 export function recordFinal(courseId: string, score: number, passed: boolean, xp: number, courseDone: boolean): BadgeId[] {
+  if (!isSignedIn()) return [];
   const p = load();
   const prev = p.finals[courseId];
   const rec: FinalRecord = { best: Math.max(prev?.best ?? 0, score), passed: passed || !!prev?.passed, at: Date.now() };
@@ -132,6 +257,7 @@ export function recordFinal(courseId: string, score: number, passed: boolean, xp
 }
 
 export function recordPlacement(level: Level, score: number): BadgeId[] {
+  if (!isSignedIn()) return [];
   trackLearning({ kind: 'placement', action: 'finish', item: level, score });
   const p = load();
   const { next, fresh } = awardBadges(withDay({ ...p, placement: { level, score, at: Date.now() }, xp: p.xp + 50 }));
@@ -140,6 +266,7 @@ export function recordPlacement(level: Level, score: number): BadgeId[] {
 }
 
 export function recordCourseTest(courseId: string, level: Level) {
+  if (!isSignedIn()) return;
   trackLearning({ kind: 'course_test', action: 'finish', course: courseId, item: level });
   const p = load();
   save(withDay({ ...p, courseTests: { ...(p.courseTests ?? {}), [courseId]: { level, at: Date.now() } }, xp: p.xp + 30 }));
@@ -178,6 +305,7 @@ export function ladderState(p: Progress, courseId: string): LadderState {
 // ── Games ──
 /** Records a game result; returns whether it is a new best score. */
 export function recordGame(id: string, score: number, xp: number): boolean {
+  if (!isSignedIn()) return false;
   // A game's score is in its own points: the play is counted, not the score.
   trackLearning({ kind: 'game', action: 'finish', item: id });
   const p = load();
@@ -188,12 +316,16 @@ export function recordGame(id: string, score: number, xp: number): boolean {
 }
 
 export function recordEpisode(id: string, stars: number, xp: number) {
+  if (!isSignedIn()) return;
   trackLearning({ kind: 'story', action: 'finish', item: id, score: Math.max(0, Math.min(3, stars)) / 3 });
   const p = load();
   save(withDay({ ...p, story: { ...(p.story ?? {}), [id]: Math.max(p.story?.[id] ?? 0, stars) }, xp: p.xp + xp }));
 }
 
-export function setStoryVoice(v: 'f' | 'm') { save({ ...load(), storyVoice: v }); }
+export function setStoryVoice(v: 'f' | 'm') {
+  if (!isSignedIn()) return;
+  save({ ...load(), storyVoice: v });
+}
 
 // ── Reading texts ──
 /** A text counts as mastered from this share of right answers. */
@@ -204,6 +336,7 @@ export const TEXT_MASTERED = 0.8;
  * answers better than the best earlier attempt add to the learner's points.
  */
 export function recordText(id: string, correct: number, total: number, last: Progress['last']): { improved: boolean; xp: number } {
+  if (!isSignedIn()) return { improved: false, xp: 0 };
   const p = load();
   const prev = p.texts?.[id];
   const xp = Math.max(0, correct - (prev?.best ?? 0)) * 2;
@@ -213,13 +346,32 @@ export function recordText(id: string, correct: number, total: number, last: Pro
 }
 
 export function saveDaily(d: NonNullable<Progress['daily']>, xp = 0) {
+  if (!isSignedIn()) return;
   const p = load();
   save(withDay({ ...p, daily: d, xp: p.xp + xp }));
 }
 
-export function addXp(n: number) { const p = load(); save(withDay({ ...p, xp: p.xp + n })); }
-export function setName(name: string) { save({ ...load(), name: name.slice(0, 60) }); }
-export function resetProgress() { save(EMPTY); }
+export function addXp(n: number) {
+  if (!isSignedIn()) return;
+  const p = load();
+  save(withDay({ ...p, xp: p.xp + n }));
+}
+
+export function setName(name: string) {
+  if (!isSignedIn()) return;
+  save({ ...load(), name: name.slice(0, 60) });
+}
+
+export function resetProgress() {
+  const k = scopedKey();
+  state = EMPTY;
+  loadedForKey = k;
+  if (k && typeof window !== 'undefined') {
+    try { localStorage.removeItem(k); } catch { /* ignore */ }
+  }
+  listeners.forEach(l => l());
+  notifyProgressReset();
+}
 
 /** Lessons done in a course, given its lesson ids. */
 export const doneCount = (p: Progress, lessonIds: string[]) => lessonIds.filter(id => p.lessons[id]).length;

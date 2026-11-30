@@ -20,6 +20,7 @@ import { absoluteMediaUrl } from '../../mediaUrl';
 import { AudioButton, Phrase, Rich, RichBlock } from '../../player/common';
 import { hubPath } from '../../paths';
 import { recordText, useProgress } from '../../progress';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../../shell';
 import { gloss, tx, type Lang } from '../../types';
 import { UI } from '../../ui';
@@ -344,6 +345,7 @@ function Quiz({ text, meta, lang, where, onWhere, onProgress }: {
               <button type="button" className="lp-btn lp-btn-ghost" onClick={retry}><ReloadOutlined />{c.retry}</button>
               {following && <Link to={textPath(following, lang)} className="lp-btn lp-btn-primary">{c.next}<ArrowRightOutlined /></Link>}
             </div>
+            <LoginTrackReminder lang={lang} context="practice" variant="compact" />
           </div>
         </div>
       )}

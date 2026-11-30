@@ -36,6 +36,7 @@ import {
   type SearchKind,
 } from '../studyPath/searchIndex';
 import { AccountButton } from '../account/AccountButton';
+import { accountPath } from '../account/paths';
 import { openPremiumModal } from '../account/premiumModal';
 import { isTierLocked, useAccount } from '../account/store';
 import { AcademySearchResults } from './AcademySearch';
@@ -323,12 +324,21 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
               <kbd aria-hidden>⌘K</kbd>
             </button>
 
-            {activeSummary && (
+            {activeSummary && account.user ? (
               <Link to={hubPath(lang)} className="ac-status-pill" title={`${activeSummary.goalShort} · ${activeSummary.level}`}>
                 <span className={`ac-status-lvl ${levelBand(activeSummary.level)}`}>{activeSummary.level}</span>
                 <span className="ac-status-pct">{activeSummary.pct}%</span>
               </Link>
-            )}
+            ) : mounted && account.status !== 'unknown' && !account.user ? (
+              <Link
+                to={accountPath('signIn', lang, pathname)}
+                className="ac-status-pill is-guest"
+                title={lang === 'fr' ? 'Connectez-vous pour enregistrer votre progression et obtenir vos certificats' : 'Sign in to track your performance and earn certificates'}
+              >
+                <span className={`ac-status-lvl ${levelBand(saved.level)}`}>{saved.level}</span>
+                <span className="ac-status-pct">{lang === 'fr' ? 'Hors suivi' : 'Not saved'}</span>
+              </Link>
+            ) : null}
 
             {!account.user && !account.portalUser && <AccountButton lang={lang} />}
           </div>

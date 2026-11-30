@@ -27,6 +27,7 @@ import type { DictationCourse } from './practice/dictation/types';
 import type { TextMeta } from './practice/types';
 import type { CategoryMeta, CourseMeta, Lang, Lesson, Level } from './types';
 import { accountPageOf, type AccountPage } from './account/paths';
+import type { StudyGoalId } from './studyPath/types';
 
 export { LEARN_BASE, categoryPath, coursePath };
 
@@ -47,6 +48,13 @@ export const lessonPath = (course: CourseMeta, lesson: Lesson, lang: Lang) => `$
 /** The final assessment of a course has its own address. */
 export const FINAL_SLUG: Record<Lang, string> = { en: 'final-assessment', fr: 'evaluation-finale' };
 export const finalPath = (course: CourseMeta, lang: Lang) => `${coursePath(course, lang)}${FINAL_SLUG[lang]}/`;
+export const PATH_ASSESSMENT_SLUG: Record<Lang, string> = { en: 'path-assessment', fr: 'evaluation-du-parcours' };
+export const MODULE_ASSESSMENT_SLUG: Record<Lang, string> = { en: 'module-assessment', fr: 'evaluation-du-module' };
+export const STUDY_GOALS = ['complete', 'exams', 'diploma', 'fluency'] as const;
+export const pathAssessmentPath = (goal: StudyGoalId, level: Level, lang: Lang) =>
+  `${LEARN_BASE[lang]}${PATH_ASSESSMENT_SLUG[lang]}/${goal}/${level.toLowerCase()}/`;
+export const moduleAssessmentPath = (goal: StudyGoalId, level: Level, moduleId: string, lang: Lang) =>
+  `${LEARN_BASE[lang]}${MODULE_ASSESSMENT_SLUG[lang]}/${goal}/${level.toLowerCase()}/${encodeURIComponent(moduleId)}/`;
 
 export type LearnRoute =
   | { type: 'hub'; lang: Lang }
@@ -61,6 +69,8 @@ export type LearnRoute =
   | { type: 'course'; lang: Lang; category: CategoryMeta; course: CourseMeta }
   | { type: 'lesson'; lang: Lang; category: CategoryMeta; course: CourseMeta; lessonSlug: string }
   | { type: 'final'; lang: Lang; category: CategoryMeta; course: CourseMeta }
+  | { type: 'module-assessment'; lang: Lang; goal: StudyGoalId; level: Level; moduleId: string }
+  | { type: 'path-assessment'; lang: Lang; goal: StudyGoalId; level: Level }
   | { type: 'practice'; lang: Lang }
   | { type: 'reading'; lang: Lang }
   | { type: 'text'; lang: Lang; text: TextMeta }
@@ -81,6 +91,19 @@ export function resolveLearnPath(pathname: string): LearnRoute {
   if (rest.length === 0) return { type: 'hub', lang };
   if (rest.length === 1 && rest[0] === PLACEMENT_SLUG[lang]) return { type: 'placement', lang };
   if (rest.length === 1 && rest[0] === PROGRESS_SLUG[lang]) return { type: 'progress', lang };
+  if (rest[0] === MODULE_ASSESSMENT_SLUG[lang]) {
+    const goal = STUDY_GOALS.find(id => id === rest[1]);
+    const level = rest.length === 4 ? levelFromSlug(rest[2]) : undefined;
+    const rawId = rest.length === 4 ? rest[3] : '';
+    let moduleId = rawId;
+    try { moduleId = decodeURIComponent(rawId); } catch { moduleId = rawId; }
+    return goal && level && moduleId ? { type: 'module-assessment', lang, goal, level, moduleId } : { type: 'none', lang };
+  }
+  if (rest[0] === PATH_ASSESSMENT_SLUG[lang]) {
+    const goal = STUDY_GOALS.find(id => id === rest[1]);
+    const level = rest.length === 3 ? levelFromSlug(rest[2]) : undefined;
+    return goal && level ? { type: 'path-assessment', lang, goal, level } : { type: 'none', lang };
+  }
   if (rest[0] === LIBRARY_SLUG[lang]) {
     if (rest.length === 1) return { type: 'library', lang };
     const collection = rest.length === 2 ? collectionBySlug(rest[1], lang) : undefined;

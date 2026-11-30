@@ -45,6 +45,12 @@ function broadcastMode(mode, updatedAt = new Date().toISOString()) {
     for (const c of [...clients]) send(c, 'mode', payload);
 }
 
+/** Notifies every open tab that certificate settings (enabled/thresholds) changed. */
+function broadcastCertificates(settings) {
+    const payload = { ...settings, updated_at: new Date().toISOString() };
+    for (const c of [...clients]) send(c, 'certificates', payload);
+}
+
 /** Notifies open tabs belonging to one user to re-check their access. */
 function notifyUser(userId, reason = 'access') {
     const uid = Number(userId);
@@ -65,4 +71,4 @@ function notifyOrg(orgId, reason = 'org_access') {
     }
 }
 
-module.exports = { subscribe, broadcastMode, notifyUser, notifyOrg };
+module.exports = { subscribe, broadcastMode, broadcastCertificates, notifyUser, notifyOrg };

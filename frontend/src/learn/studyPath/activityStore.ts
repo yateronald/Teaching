@@ -1,10 +1,12 @@
-// SSR-safe localStorage stores for the Guided Study Path and unified
+// SSR-safe, account-scoped stores for the Guided Study Path and unified
 // cross-activity completion tracking across courses, reading, listening,
 // dialogues, ear labs, dictations, missions, and games.
 import { useSyncExternalStore } from 'react';
 import { LEVELS, type Lang, type Level } from '../types';
 import { PASS_MARK, courseDone, useProgress, type Progress } from '../progress';
 import { formatGrade, type DictationBest } from '../practice/dictation/diff';
+import { isSignedIn, signedInUserId } from '../account/store';
+import { notifyProgressChanged } from '../account/progressSyncBus';
 import type { SavedStudyPath, StepCompletion, StudyGoalId, StudyStep } from './types';
 
 const PATH_KEY = 'lfwn-study-path-v1';
@@ -15,6 +17,13 @@ const EAR_KEY = 'lfwn-ear';
 const DICTATION_KEY = 'lfwn-dictation-v1';
 const ACTIVITY_EVENT = 'lfwn-activity-update';
 
+const ALL_PRACTICE_PREFIXES = [DIALOGUE_KEY, EAR_KEY, DICTATION_KEY, DOCS_KEY, MISSIONS_KEY];
+
+function scopedKey(base: string): string | null {
+  const uid = signedInUserId();
+  return uid ? `${base}:u:${uid}` : null;
+}
+
 const DEFAULT_PATH: SavedStudyPath = {
   goal: 'complete',
   level: 'A1',
@@ -22,8 +31,9 @@ const DEFAULT_PATH: SavedStudyPath = {
   updatedAt: 0,
 };
 
+let guestPath: SavedStudyPath = DEFAULT_PATH;
 let pathCache: SavedStudyPath = DEFAULT_PATH;
-let pathLoaded = false;
+let pathLoadedForKey: string | null = null;
 const pathListeners = new Set<() => void>();
 
 function isGoal(x: unknown): x is StudyGoalId {
@@ -35,11 +45,17 @@ function isLevel(x: unknown): x is Level {
 }
 
 function readStudyPath(): SavedStudyPath {
-  if (typeof window === 'undefined') return DEFAULT_PATH;
-  if (pathLoaded) return pathCache;
-  pathLoaded = true;
+  const k = scopedKey(PATH_KEY);
+  if (!k || typeof window === 'undefined') {
+    pathLoadedForKey = null;
+    pathCache = guestPath;
+    return pathCache;
+  }
+  if (pathLoadedForKey === k) return pathCache;
+  pathLoadedForKey = k;
+  pathCache = DEFAULT_PATH;
   try {
-    const raw = localStorage.getItem(PATH_KEY);
+    const raw = localStorage.getItem(k);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SavedStudyPath>;
       pathCache = {
@@ -56,21 +72,32 @@ function readStudyPath(): SavedStudyPath {
 }
 
 function writeStudyPath(next: SavedStudyPath) {
+  const k = scopedKey(PATH_KEY);
+  if (!k || typeof window === 'undefined') {
+    // Allow signed-out visitors to browse paths in-session without persisting anything.
+    guestPath = next;
+    pathCache = next;
+    pathLoadedForKey = null;
+    pathListeners.forEach(fn => fn());
+    return;
+  }
   pathCache = next;
-  pathLoaded = true;
+  pathLoadedForKey = k;
   try {
-    localStorage.setItem(PATH_KEY, JSON.stringify(next));
+    localStorage.setItem(k, JSON.stringify(next));
   } catch {
     /* private window */
   }
   pathListeners.forEach(fn => fn());
+  notifyProgressChanged();
 }
 
 function subscribePath(cb: () => void) {
   pathListeners.add(cb);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === PATH_KEY) {
-      pathLoaded = false;
+    const k = scopedKey(PATH_KEY);
+    if (k && e.key === k) {
+      pathLoadedForKey = null;
       readStudyPath();
       pathListeners.forEach(fn => fn());
     }
@@ -84,6 +111,11 @@ function subscribePath(cb: () => void) {
 
 export function useStudyPath(): SavedStudyPath {
   return useSyncExternalStore(subscribePath, readStudyPath, () => DEFAULT_PATH);
+}
+
+export function getStudyPathSnapshot(): SavedStudyPath | null {
+  if (!isSignedIn()) return null;
+  return readStudyPath();
 }
 
 export function setStudyPath(goal: StudyGoalId, level: Level, picked = true) {
@@ -125,10 +157,11 @@ const EMPTY_PRACTICE: PracticeActivitySnapshot = {
 };
 
 let practiceCache: PracticeActivitySnapshot = EMPTY_PRACTICE;
-let practiceLoaded = false;
+let practiceLoadedForKey: string | null = null;
 const practiceListeners = new Set<() => void>();
 
-function safeParse<T>(key: string, fallback: T): T {
+function safeParse<T>(key: string | null, fallback: T): T {
+  if (!key) return fallback;
   try {
     const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
@@ -138,22 +171,144 @@ function safeParse<T>(key: string, fallback: T): T {
 }
 
 function readPracticeSnapshot(): PracticeActivitySnapshot {
-  if (typeof window === 'undefined') return EMPTY_PRACTICE;
-  if (practiceLoaded) return practiceCache;
-  practiceLoaded = true;
+  const uid = signedInUserId();
+  if (!uid || typeof window === 'undefined') {
+    practiceLoadedForKey = null;
+    practiceCache = EMPTY_PRACTICE;
+    return EMPTY_PRACTICE;
+  }
+  const tag = String(uid);
+  if (practiceLoadedForKey === tag) return practiceCache;
+  practiceLoadedForKey = tag;
   practiceCache = {
-    dialogues: safeParse<Record<string, [number, number]>>(DIALOGUE_KEY, {}),
-    ear: safeParse<Record<string, number>>(EAR_KEY, {}),
-    dictations: safeParse<Record<string, DictationBest>>(DICTATION_KEY, {}),
-    docs: safeParse<Record<string, ListeningDocRecord>>(DOCS_KEY, {}),
-    missions: safeParse<Record<string, number>>(MISSIONS_KEY, {}),
+    dialogues: safeParse<Record<string, [number, number]>>(scopedKey(DIALOGUE_KEY), {}),
+    ear: safeParse<Record<string, number>>(scopedKey(EAR_KEY), {}),
+    dictations: safeParse<Record<string, DictationBest>>(scopedKey(DICTATION_KEY), {}),
+    docs: safeParse<Record<string, ListeningDocRecord>>(scopedKey(DOCS_KEY), {}),
+    missions: safeParse<Record<string, number>>(scopedKey(MISSIONS_KEY), {}),
   };
   return practiceCache;
 }
 
+export function getPracticeSnapshot(): PracticeActivitySnapshot {
+  return readPracticeSnapshot();
+}
+
+export function clearActivityCaches() {
+  practiceLoadedForKey = null;
+  practiceCache = EMPTY_PRACTICE;
+  pathLoadedForKey = null;
+  pathCache = guestPath;
+  practiceListeners.forEach(fn => fn());
+  pathListeners.forEach(fn => fn());
+}
+
+export function reloadActivityForUser() {
+  practiceLoadedForKey = null;
+  pathLoadedForKey = null;
+  readPracticeSnapshot();
+  readStudyPath();
+  practiceListeners.forEach(fn => fn());
+  pathListeners.forEach(fn => fn());
+}
+
+export function resetStudyActivityStorage() {
+  const uid = signedInUserId();
+  if (uid && typeof window !== 'undefined') {
+    for (const base of [...ALL_PRACTICE_PREFIXES, PATH_KEY]) {
+      try { localStorage.removeItem(`${base}:u:${uid}`); } catch { /* ignore */ }
+    }
+  }
+  guestPath = DEFAULT_PATH;
+  clearActivityCaches();
+}
+
+function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<PracticeActivitySnapshot>): PracticeActivitySnapshot {
+  const dialogues: Record<string, [number, number]> = { ...cur.dialogues };
+  for (const [k, v] of Object.entries(inc.dialogues ?? {})) {
+    if (!dialogues[k] || (Array.isArray(v) && v[0] >= dialogues[k][0])) dialogues[k] = v;
+  }
+  const ear: Record<string, number> = { ...cur.ear };
+  for (const [k, v] of Object.entries(inc.ear ?? {})) {
+    ear[k] = Math.max(ear[k] ?? 0, Number(v) || 0);
+  }
+  const dictations: Record<string, DictationBest> = { ...cur.dictations };
+  for (const [k, v] of Object.entries(inc.dictations ?? {})) {
+    const prev = dictations[k];
+    if (!prev) { dictations[k] = v; continue; }
+    dictations[k] = {
+      grade: Math.max(prev.grade, v.grade),
+      pct: Math.max(prev.pct, v.pct),
+      mode: v.grade >= prev.grade ? v.mode : prev.mode,
+      attempts: Math.max(prev.attempts, v.attempts),
+      at: Math.max(prev.at, v.at),
+    };
+  }
+  const docs: Record<string, ListeningDocRecord> = { ...cur.docs };
+  for (const [k, v] of Object.entries(inc.docs ?? {})) {
+    const prev = docs[k];
+    if (!prev || v.correct >= prev.correct) {
+      docs[k] = { correct: Math.max(prev?.correct ?? 0, v.correct), total: Math.max(prev?.total ?? 1, v.total), at: Math.max(prev?.at ?? 0, v.at) };
+    }
+  }
+  const missions: Record<string, number> = { ...cur.missions };
+  for (const [k, v] of Object.entries(inc.missions ?? {})) {
+    if (!missions[k] || v < missions[k]) missions[k] = v;
+  }
+  return { dialogues, ear, dictations, docs, missions };
+}
+
+export function hydrateServerActivity(
+  serverPractice: Partial<PracticeActivitySnapshot> | null | undefined,
+  serverStudyPath: Partial<SavedStudyPath> | null | undefined,
+  mergeLocal = false,
+) {
+  const uid = signedInUserId();
+  if (!uid || typeof window === 'undefined') return;
+  const curPractice = readPracticeSnapshot();
+  const nextPractice: PracticeActivitySnapshot = serverPractice
+    ? (mergeLocal ? mergePracticeLocal(curPractice, serverPractice) : {
+        dialogues: { ...(serverPractice.dialogues ?? {}) },
+        ear: { ...(serverPractice.ear ?? {}) },
+        dictations: { ...(serverPractice.dictations ?? {}) },
+        docs: { ...(serverPractice.docs ?? {}) },
+        missions: { ...(serverPractice.missions ?? {}) },
+      })
+    : (mergeLocal ? curPractice : EMPTY_PRACTICE);
+
+  try {
+    localStorage.setItem(`${DIALOGUE_KEY}:u:${uid}`, JSON.stringify(nextPractice.dialogues));
+    localStorage.setItem(`${EAR_KEY}:u:${uid}`, JSON.stringify(nextPractice.ear));
+    localStorage.setItem(`${DICTATION_KEY}:u:${uid}`, JSON.stringify(nextPractice.dictations));
+    localStorage.setItem(`${DOCS_KEY}:u:${uid}`, JSON.stringify(nextPractice.docs));
+    localStorage.setItem(`${MISSIONS_KEY}:u:${uid}`, JSON.stringify(nextPractice.missions));
+  } catch { /* ignore */ }
+  practiceCache = nextPractice;
+  practiceLoadedForKey = String(uid);
+  practiceListeners.forEach(fn => fn());
+
+  const curPath = readStudyPath();
+  let nextPath = curPath;
+  if (serverStudyPath && isGoal(serverStudyPath.goal) && isLevel(serverStudyPath.level)) {
+    const srvPath: SavedStudyPath = {
+      goal: serverStudyPath.goal,
+      level: serverStudyPath.level,
+      picked: Boolean(serverStudyPath.picked),
+      updatedAt: typeof serverStudyPath.updatedAt === 'number' ? serverStudyPath.updatedAt : 0,
+    };
+    nextPath = (!mergeLocal || srvPath.updatedAt >= curPath.updatedAt) ? srvPath : curPath;
+  } else if (!mergeLocal) {
+    nextPath = DEFAULT_PATH;
+  }
+  try { localStorage.setItem(`${PATH_KEY}:u:${uid}`, JSON.stringify(nextPath)); } catch { /* ignore */ }
+  pathCache = nextPath;
+  pathLoadedForKey = String(uid);
+  pathListeners.forEach(fn => fn());
+}
+
 /** Notify any mounted Study Path / Academy Bar / Progress views that a practice activity was saved. */
 export function notifyActivityChanged() {
-  practiceLoaded = false;
+  practiceLoadedForKey = null;
   if (typeof window !== 'undefined') {
     readPracticeSnapshot();
     practiceListeners.forEach(fn => fn());
@@ -162,13 +317,15 @@ export function notifyActivityChanged() {
 }
 
 export function saveListeningDocBest(id: string, correct: number, total: number) {
-  if (typeof window === 'undefined') return;
+  const k = scopedKey(DOCS_KEY);
+  if (!k || typeof window === 'undefined') return;
   try {
-    const all = safeParse<Record<string, ListeningDocRecord>>(DOCS_KEY, {});
+    const all = safeParse<Record<string, ListeningDocRecord>>(k, {});
     const prev = all[id];
     if (!prev || correct >= prev.correct) {
       all[id] = { correct: Math.max(prev?.correct ?? 0, correct), total, at: Date.now() };
-      localStorage.setItem(DOCS_KEY, JSON.stringify(all));
+      localStorage.setItem(k, JSON.stringify(all));
+      notifyProgressChanged();
     }
   } catch {
     /* private window */
@@ -177,12 +334,14 @@ export function saveListeningDocBest(id: string, correct: number, total: number)
 }
 
 export function saveMissionDone(id: string) {
-  if (typeof window === 'undefined') return;
+  const k = scopedKey(MISSIONS_KEY);
+  if (!k || typeof window === 'undefined') return;
   try {
-    const all = safeParse<Record<string, number>>(MISSIONS_KEY, {});
+    const all = safeParse<Record<string, number>>(k, {});
     if (!all[id]) {
       all[id] = Date.now();
-      localStorage.setItem(MISSIONS_KEY, JSON.stringify(all));
+      localStorage.setItem(k, JSON.stringify(all));
+      notifyProgressChanged();
     }
   } catch {
     /* private window */
@@ -193,12 +352,13 @@ export function saveMissionDone(id: string) {
 function subscribePractice(cb: () => void) {
   practiceListeners.add(cb);
   const refresh = () => {
-    practiceLoaded = false;
+    practiceLoadedForKey = null;
     readPracticeSnapshot();
     cb();
   };
   const onStorage = (e: StorageEvent) => {
-    if (!e.key || [DIALOGUE_KEY, EAR_KEY, DICTATION_KEY, DOCS_KEY, MISSIONS_KEY].includes(e.key)) {
+    const uid = signedInUserId();
+    if (!e.key || (uid && ALL_PRACTICE_PREFIXES.some(p => e.key === `${p}:u:${uid}`))) {
       refresh();
     }
   };

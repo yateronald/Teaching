@@ -1,5 +1,7 @@
 // Helpers of the ear-training pages: plain transcripts, the slowed-down rate,
-// checking a typed answer, and the best scores kept in this browser.
+// checking a typed answer, and best scores persisted only while signed in.
+import { signedInUserId } from '../../account/store';
+import { notifyProgressChanged } from '../../account/progressSyncBus';
 
 /** The text of a transcript without its marks (for titles and screen readers). */
 export const plainOf = (text: string) => text.replace(/[{}]/g, '').replace(/~[^~]*~/g, '').replace(/‿/g, ' ').replace(/\s+/g, ' ').trim();
@@ -22,15 +24,29 @@ export function judge(given: string, answers: string[]): { ok: boolean; exact: b
   return { ok: answers.some(a => bare(a) === bare(given)), exact: false };
 }
 
-// ── Best scores, in this browser only ──
+// ── Best scores, only persisted while signed in ──
 const KEY = 'lfwn-ear';
+const userKey = () => {
+  const uid = signedInUserId();
+  return uid ? `${KEY}:u:${uid}` : null;
+};
+
 export function readBest(): Record<string, number> {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Record<string, number>; } catch { return {}; }
+  const k = userKey();
+  if (!k || typeof window === 'undefined') return {};
+  try { return JSON.parse(localStorage.getItem(k) || '{}') as Record<string, number>; } catch { return {}; }
 }
+
 export function saveBest(id: string, score: number) {
+  const k = userKey();
+  if (!k || typeof window === 'undefined') return;
   try {
     const all = readBest();
-    if (!(all[id] >= score)) { all[id] = score; localStorage.setItem(KEY, JSON.stringify(all)); }
+    if (!(all[id] >= score)) {
+      all[id] = score;
+      localStorage.setItem(k, JSON.stringify(all));
+      notifyProgressChanged();
+    }
     window.dispatchEvent(new Event('lfwn-activity-update'));
   } catch { /* private window: nothing kept */ }
 }

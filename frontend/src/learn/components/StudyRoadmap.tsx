@@ -5,16 +5,19 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRightOutlined, BookOutlined, CheckCircleFilled, CheckOutlined,
   ClockCircleOutlined, CrownFilled, CustomerServiceOutlined, DownOutlined, EditOutlined,
-  LockOutlined, PlayCircleFilled, ReadOutlined, RocketOutlined, ThunderboltOutlined,
-  TrophyOutlined, UpOutlined,
+  LockOutlined, PauseCircleOutlined, PlayCircleFilled, ReadOutlined, RocketOutlined,
+  SafetyCertificateOutlined, ThunderboltOutlined, TrophyOutlined, UpOutlined,
 } from '@ant-design/icons';
 import { stepTier } from '../access';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
+import { accountPath } from '../account/paths';
 import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { isTierLocked, useAccount } from '../account/store';
+import { usePathMastery } from '../certificates/usePathMastery';
 import { imageUrl } from '../categories';
 import { LEVEL_COPY, levelPath } from '../levels';
-import { AUTOSTART } from '../paths';
+import { AUTOSTART, moduleAssessmentPath, pathAssessmentPath } from '../paths';
 import { readingPath } from '../practice/meta';
 import { listeningPath } from '../practice/listening/catalog';
 import { dictationPath } from '../practice/dictation/catalog';
@@ -62,12 +65,24 @@ export function StudyRoadmap({
   showClassroomLink = true,
 }: StudyRoadmapProps) {
   const c = STUDY_COPY[lang].roadmap;
+  const fr = lang === 'fr';
   const account = useAccount();
+  const signedIn = mounted && account.status === 'ready' && !!account.user;
   const snap = useActivitySnapshot();
   const { openDemo } = useDemo();
   const goal = goalById(plan.goal);
+  const mastery = usePathMastery(plan.goal, plan.level);
+  const modPassPct = mastery.status?.modulePassPercent ?? account.modulePassPercent;
+  const finalPassPct = mastery.status?.finalPassPercent ?? account.finalPassPercent;
+  const certsEnabled = mastery.status?.certificatesEnabled ?? account.certificatesEnabled;
 
-  // Evaluate live completion for every module & step (SSR renders 0 completed cleanly)
+  const masteryById = useMemo(() => {
+    const map = new Map<string, NonNullable<typeof mastery.status>['modules'][number]>();
+    for (const m of mastery.status?.modules ?? []) map.set(m.id, m);
+    return map;
+  }, [mastery.status]);
+
+  // Evaluate live completion + module assessment mastery (SSR renders 0 completed cleanly)
   const evaluated = useMemo(() => {
     let completedSteps = 0;
     let firstIncompleteMod = -1;
@@ -75,8 +90,9 @@ export function StudyRoadmap({
     let nextStepModIndex = 1;
 
     const modules = plan.modules.map((mod, mIdx) => {
+      const mMastery = signedIn ? masteryById.get(mod.id) : undefined;
       const steps = mod.steps.map(step => {
-        const comp = mounted ? getStepCompletion(step, snap, lang) : { done: false, started: false };
+        const comp = signedIn ? getStepCompletion(step, snap, lang) : { done: false, started: false };
         if (comp.done) {
           completedSteps++;
         } else if (!nextStep) {
@@ -88,14 +104,14 @@ export function StudyRoadmap({
       const doneInMod = steps.filter(x => x.comp.done).length;
       const startedInMod = steps.some(x => x.comp.started);
       const isComplete = steps.length > 0 && doneInMod === steps.length;
-      if (!isComplete && firstIncompleteMod === -1) firstIncompleteMod = mIdx;
-      return { mod, steps, doneInMod, startedInMod, isComplete };
+      const modQuizPassed = Boolean(mMastery?.passed);
+      if ((!isComplete || !modQuizPassed) && firstIncompleteMod === -1) firstIncompleteMod = mIdx;
+      return { mod, steps, doneInMod, startedInMod, isComplete, mMastery, modQuizPassed };
     });
 
     const activeModIdx = firstIncompleteMod === -1 ? 0 : firstIncompleteMod;
     const pct = plan.totalSteps > 0 ? Math.round((completedSteps / plan.totalSteps) * 100) : 0;
     const allComplete = plan.totalSteps > 0 && completedSteps === plan.totalSteps;
-    const checkpointComp = mounted ? getStepCompletion(plan.checkpoint, snap, lang) : { done: false, started: false };
 
     return {
       modules,
@@ -105,9 +121,8 @@ export function StudyRoadmap({
       activeModIdx,
       nextStep: (nextStep ?? plan.modules[0]?.steps[0] ?? null) as StudyStep | null,
       nextStepModIndex,
-      checkpointComp,
     };
-  }, [plan, snap, lang, mounted]);
+  }, [plan, snap, lang, signedIn, masteryById]);
 
   // Track which modules are expanded; auto-open the active module when plan/goal/level changes
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => {
@@ -159,7 +174,7 @@ export function StudyRoadmap({
               <h2>
                 {evaluated.allComplete
                   ? c.allDoneTitle(plan.level)
-                  : `${c.progressLabel(plan.level)} — ${tx(goal.shortTitle, lang)}`}
+                  : `${c.progressLabel(plan.level)} · ${tx(goal.shortTitle, lang)}`}
               </h2>
               <p className="sp-plan-sub">{tx(LEVEL_COPY[plan.level].focus, lang)}</p>
             </div>
@@ -252,18 +267,31 @@ export function StudyRoadmap({
           )}
         </header>
 
+        {/* Remind signed-out learners that tracking, module unlocking & certificates require login */}
+        <LoginTrackReminder lang={lang} context="roadmap" variant="banner" />
+
         {/* Numbered Mixed-Skill Module Stepper (Modules 1 → N) */}
         <ol className="sp-modules">
-          {evaluated.modules.map(({ mod, steps, doneInMod, startedInMod, isComplete }, mIdx) => {
-            const isActive = mIdx === evaluated.activeModIdx && !evaluated.allComplete;
+          {evaluated.modules.map(({ mod, steps, doneInMod, startedInMod, isComplete, mMastery, modQuizPassed }, mIdx) => {
+            const isActive = mIdx === evaluated.activeModIdx && !(evaluated.allComplete && modQuizPassed);
             const isOpen = !!openMap[mod.id];
-            const stateClass = isComplete ? 'is-done' : isActive ? 'is-active' : 'is-upcoming';
+            const prevMod = mIdx > 0 ? plan.modules[mIdx - 1] : null;
+            const prevModEntry = prevMod ? masteryById.get(prevMod.id) : undefined;
+            const modUnlocked = mIdx === 0
+              ? true
+              : signedIn
+                ? (mMastery ? mMastery.unlocked : Boolean(prevModEntry?.passed))
+                : false;
+            const modSeqLocked = mIdx > 0 && !modUnlocked;
+            const stateClass = modQuizPassed ? 'is-done' : isActive ? 'is-active' : 'is-upcoming';
             const stepTiers = steps.map(({ step }) => stepTier(step));
             const modAllLocked = steps.length > 0 && stepTiers.every(t => isTierLocked(account, t));
             const modNeedsPremium = stepTiers.some(t => t === 'premium');
+            const assessHref = moduleAssessmentPath(plan.goal, plan.level, mod.id, lang);
+            const prevAssessHref = prevMod ? moduleAssessmentPath(plan.goal, plan.level, prevMod.id, lang) : '';
 
             return (
-              <li key={mod.id} className={`sp-module ${stateClass}${isOpen ? ' is-open' : ''}${modAllLocked ? ' is-locked' : ''}`}>
+              <li key={mod.id} className={`sp-module ${stateClass}${isOpen ? ' is-open' : ''}${modAllLocked ? ' is-locked' : ''}${modSeqLocked ? ' is-seq-locked' : ''}`}>
                 <button
                   type="button"
                   className="sp-mod-head"
@@ -271,14 +299,36 @@ export function StudyRoadmap({
                   onClick={() => toggleMod(mod.id)}
                 >
                   <span className="sp-mod-node" aria-hidden>
-                    {isComplete ? <CheckOutlined /> : modAllLocked ? <LockOutlined /> : String(mod.index).padStart(2, '0')}
+                    {modQuizPassed ? <CheckOutlined /> : (modSeqLocked || modAllLocked) ? <LockOutlined /> : String(mod.index).padStart(2, '0')}
                   </span>
 
                   <span className="sp-mod-info">
                     <span className="sp-mod-kicker">
                       <b>{c.moduleLabel(mod.index)}</b>
-                      {isComplete && <span className="sp-mod-pill is-done"><CheckCircleFilled /> {c.statusDone}</span>}
-                      {isActive && !modAllLocked && (
+                      {modQuizPassed && (
+                        <span className="sp-mod-pill is-done">
+                          <CheckCircleFilled /> {fr ? `Validé · ${mMastery?.bestPercent ?? modPassPct}%` : `Quiz passed · ${mMastery?.bestPercent ?? modPassPct}%`}
+                        </span>
+                      )}
+                      {!modQuizPassed && mMastery && mMastery.unlocked && mMastery.bestPercent != null && (
+                        <span className="sp-mod-pill is-retry">
+                          {fr ? `Meilleur : ${mMastery.bestPercent}% (${modPassPct}% requis)` : `Best ${mMastery.bestPercent}% (${modPassPct}% needed)`}
+                        </span>
+                      )}
+                      {modSeqLocked && prevMod && (
+                        <span className="sp-mod-pill is-seq-locked">
+                          <LockOutlined aria-hidden />{' '}
+                          {signedIn
+                            ? (fr ? `Validez le Module ${prevMod.index} (${modPassPct}%)` : `Pass Module ${prevMod.index} (${modPassPct}%) first`)
+                            : (fr ? `Connexion + Module ${prevMod.index}` : `Sign in · Pass Module ${prevMod.index}`)}
+                        </span>
+                      )}
+                      {isActive && !modAllLocked && !modSeqLocked && isComplete && (
+                        <span className="sp-mod-pill is-active">
+                          {fr ? `Évaluation requise (${modPassPct}%)` : `Quiz required (${modPassPct}%)`}
+                        </span>
+                      )}
+                      {isActive && !modAllLocked && !modSeqLocked && !isComplete && (
                         <span className="sp-mod-pill is-active">
                           {startedInMod ? c.statusProgress : c.statusActive}
                         </span>
@@ -286,7 +336,7 @@ export function StudyRoadmap({
                       {modAllLocked && (
                         <span className={`ax-badge ${modNeedsPremium ? 'is-premium' : 'is-account'}`}>
                           {modNeedsPremium ? <CrownFilled aria-hidden /> : <LockOutlined aria-hidden />}
-                          {modNeedsPremium ? 'Premium' : (lang === 'fr' ? 'Compte gratuit' : 'Free account')}
+                          {modNeedsPremium ? 'Premium' : (fr ? 'Compte gratuit' : 'Free account')}
                         </span>
                       )}
                       <span className="sp-mod-count">{doneInMod}/{steps.length}</span>
@@ -297,7 +347,7 @@ export function StudyRoadmap({
                     <span className="sp-mod-bar" aria-hidden><i style={{ transform: `scaleX(${steps.length ? doneInMod / steps.length : 0})` }} /></span>
                   </span>
 
-                  <span className={`sp-mod-thumbs${modAllLocked ? ' is-locked' : ''}`} aria-hidden>
+                  <span className={`sp-mod-thumbs${modAllLocked || modSeqLocked ? ' is-locked' : ''}`} aria-hidden>
                     {steps.slice(0, 4).map(({ step }) => {
                       const img = stepImage(step);
                       return img
@@ -312,68 +362,147 @@ export function StudyRoadmap({
                 </button>
 
                 {isOpen && (
-                  <ul className="sp-steps">
-                    {steps.map(({ step, comp }) => {
-                      const isNextStep = evaluated.nextStep?.id === step.id && !evaluated.allComplete;
-                      const tier = stepTier(step);
-                      const locked = isTierLocked(account, tier);
-                      const img = stepImage(step);
-                      const openModal = (e: React.MouseEvent) => {
-                        if (!locked) return;
-                        e.preventDefault();
-                        openPremiumModal({
-                          title: step.title,
-                          subtitle: step.subtitle,
-                          tier,
-                          level: step.level,
-                          to: step.to,
-                        });
-                      };
-                      return (
-                        <li key={step.id} className={`sp-step${comp.done ? ' is-done' : ''}${isNextStep && !locked ? ' is-next' : ''}${locked ? ' is-locked' : ''}`}>
-                          <Link to={step.to} state={step.autostart && !locked ? AUTOSTART : undefined} onClick={openModal} className="sp-step-link">
-                            <span className={`sp-step-check${comp.done ? ' is-done' : comp.started ? ' is-part' : locked ? ' is-locked' : ''}`} aria-hidden>
-                              {comp.done ? <CheckOutlined /> : locked ? <LockOutlined /> : null}
-                            </span>
-
-                            <span className={`sp-step-thumb is-${step.kind}${locked ? ' ax-locked-media' : ''}`} aria-hidden>
-                              {img
-                                ? <img src={imageUrl(img, 640)} alt="" loading="lazy" decoding="async" width="640" height="360" />
-                                : <span className="sp-step-thumb-ico">{KIND_ICON[step.kind]}</span>}
-                              {locked && (
-                                <span className={`sp-step-lock-badge${tier === 'premium' ? ' is-premium' : ''}`}>
-                                  {tier === 'premium' ? <CrownFilled /> : <LockOutlined />}
-                                </span>
-                              )}
-                            </span>
-
-                            <span className="sp-step-copy">
-                              <span className={`sp-skill-tag is-${step.kind}`}>
-                                {KIND_ICON[step.kind]}
-                                <span>{tx(STEP_KIND_LABEL[step.kind], lang)}</span>
-                              </span>
-                              <strong>{step.title}</strong>
-                              {locked
-                                ? <small className="sp-step-lock-note">{lockNote(tier)}</small>
-                                : <small>{step.badge} · ~{step.minutes} min</small>}
-                            </span>
-
-                            <span className="sp-step-end">
-                              {comp.detail && !locked && <span className={`sp-step-score${comp.done ? ' is-done' : ''}`}>{comp.detail}</span>}
-                              {locked ? (
-                                <LockActionPill lang={lang} tier={tier} compact />
-                              ) : (
-                                <span className={`sp-step-action${isNextStep ? ' is-next' : ''}`}>
-                                  {comp.done ? c.reviewStep : comp.started ? c.continueStep : c.startStep}
-                                  <ArrowRightOutlined aria-hidden />
-                                </span>
-                              )}
-                            </span>
+                  <>
+                    {modSeqLocked && prevMod && (
+                      <div className="sp-seq-banner">
+                        <p>
+                          <strong>
+                            {signedIn
+                              ? (fr ? `Module ${mod.index} verrouillé.` : `Module ${mod.index} is locked.`)
+                              : (fr ? `Module ${mod.index} : progression séquentielle.` : `Module ${mod.index} requires sequential mastery.`)}
+                          </strong>{' '}
+                          {signedIn
+                            ? (fr
+                                ? `Réussissez l’évaluation du Module ${prevMod.index} avec au moins ${modPassPct} % pour passer au module suivant.`
+                                : `Score at least ${modPassPct}% on the Module ${prevMod.index} assessment before moving on to Module ${mod.index}.`)
+                            : (fr
+                                ? `Connectez-vous puis validez les modules précédents (${modPassPct}% requis) pour débloquer ce module.`
+                                : `Sign in and pass previous module assessments (${modPassPct}%+ required) to unlock this module.`)}
+                        </p>
+                        {signedIn ? (
+                          <Link to={prevAssessHref} className="lp-btn lp-btn-primary lp-btn-sm">
+                            {fr ? `Évaluer le Module ${prevMod.index}` : `Take Module ${prevMod.index} Quiz`} <ArrowRightOutlined />
                           </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                        ) : (
+                          <Link to={accountPath('signIn', lang, assessHref)} className="lp-btn lp-btn-primary lp-btn-sm">
+                            {fr ? 'Se connecter' : 'Sign in'} <ArrowRightOutlined />
+                          </Link>
+                        )}
+                      </div>
+                    )}
+
+                    <ul className="sp-steps">
+                      {steps.map(({ step, comp }) => {
+                        const isNextStep = evaluated.nextStep?.id === step.id && !evaluated.allComplete;
+                        const tier = stepTier(step);
+                        const lockedByTier = isTierLocked(account, tier);
+                        const lockedBySeq = signedIn && modSeqLocked;
+                        const locked = lockedByTier || lockedBySeq;
+                        const img = stepImage(step);
+                        const stepDest = lockedBySeq && prevAssessHref ? prevAssessHref : step.to;
+                        const openModal = (e: React.MouseEvent) => {
+                          if (!lockedByTier || lockedBySeq) return;
+                          e.preventDefault();
+                          openPremiumModal({
+                            title: step.title,
+                            subtitle: step.subtitle,
+                            tier,
+                            level: step.level,
+                            to: step.to,
+                          });
+                        };
+                        return (
+                          <li key={step.id} className={`sp-step${comp.done ? ' is-done' : ''}${isNextStep && !locked ? ' is-next' : ''}${locked ? ' is-locked' : ''}`}>
+                            <Link to={stepDest} state={step.autostart && !locked ? AUTOSTART : undefined} onClick={openModal} className="sp-step-link">
+                              <span className={`sp-step-check${comp.done ? ' is-done' : comp.started ? ' is-part' : locked ? ' is-locked' : ''}`} aria-hidden>
+                                {comp.done ? <CheckOutlined /> : locked ? <LockOutlined /> : null}
+                              </span>
+
+                              <span className={`sp-step-thumb is-${step.kind}${locked ? ' ax-locked-media' : ''}`} aria-hidden>
+                                {img
+                                  ? <img src={imageUrl(img, 640)} alt="" loading="lazy" decoding="async" width="640" height="360" />
+                                  : <span className="sp-step-thumb-ico">{KIND_ICON[step.kind]}</span>}
+                                {locked && (
+                                  <span className={`sp-step-lock-badge${lockedByTier && tier === 'premium' ? ' is-premium' : ''}`}>
+                                    {lockedByTier && tier === 'premium' ? <CrownFilled /> : <LockOutlined />}
+                                  </span>
+                                )}
+                              </span>
+
+                              <span className="sp-step-copy">
+                                <span className={`sp-skill-tag is-${step.kind}`}>
+                                  {KIND_ICON[step.kind]}
+                                  <span>{tx(STEP_KIND_LABEL[step.kind], lang)}</span>
+                                </span>
+                                <strong>{step.title}</strong>
+                                {lockedBySeq && prevMod
+                                  ? <small className="sp-step-lock-note">{fr ? `Validez le Module ${prevMod.index} (${modPassPct}%) d’abord` : `Pass Module ${prevMod.index} (${modPassPct}%) first`}</small>
+                                  : lockedByTier
+                                    ? <small className="sp-step-lock-note">{lockNote(tier)}</small>
+                                    : <small>{step.badge} · ~{step.minutes} min</small>}
+                              </span>
+
+                              <span className="sp-step-end">
+                                {comp.detail && !locked && <span className={`sp-step-score${comp.done ? ' is-done' : ''}`}>{comp.detail}</span>}
+                                {lockedByTier ? (
+                                  <LockActionPill lang={lang} tier={tier} compact />
+                                ) : lockedBySeq && prevMod ? (
+                                  <span className="sp-step-action">
+                                    <LockOutlined aria-hidden /> {fr ? `Module ${prevMod.index}` : `Module ${prevMod.index}`}
+                                  </span>
+                                ) : (
+                                  <span className={`sp-step-action${isNextStep ? ' is-next' : ''}`}>
+                                    {comp.done ? c.reviewStep : comp.started ? c.continueStep : c.startStep}
+                                    <ArrowRightOutlined aria-hidden />
+                                  </span>
+                                )}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+
+                      {/* Mandatory Sequential Module Assessment Step */}
+                      <li className={`sp-mod-assess ${modQuizPassed ? 'is-pass' : modSeqLocked ? 'is-locked' : 'is-ready'}`}>
+                        <div className="sp-mod-assess-copy">
+                          <span className="sp-mod-assess-ico" aria-hidden>
+                            {modQuizPassed ? <CheckCircleFilled /> : modSeqLocked ? <LockOutlined /> : <SafetyCertificateOutlined />}
+                          </span>
+                          <div>
+                            <strong>
+                              {fr ? `Évaluation du Module ${mod.index}` : `Module ${mod.index} Mastery Quiz`}
+                              {modQuizPassed && mMastery?.bestPercent != null ? ` (${mMastery.bestPercent}%)` : ''}
+                            </strong>
+                            <small>
+                              {modQuizPassed
+                                ? (fr
+                                    ? `Validé avec ${mMastery?.bestPercent ?? modPassPct}% (seuil : ${modPassPct}%). Module suivant débloqué.`
+                                    : `Passed with ${mMastery?.bestPercent ?? modPassPct}% (${modPassPct}% required). Next step unlocked.`)
+                                : fr
+                                  ? `10 questions · 15 min · Score minimal ${modPassPct}% requis pour débloquer la suite.`
+                                  : `10 questions · 15 min · Score ${modPassPct}%+ required to unlock the next module.`}
+                            </small>
+                          </div>
+                        </div>
+                        {!signedIn ? (
+                          <Link to={accountPath('signIn', lang, assessHref)} className="lp-btn lp-btn-primary lp-btn-sm">
+                            {fr ? 'Se connecter pour évaluer' : 'Sign in to take quiz'} <ArrowRightOutlined />
+                          </Link>
+                        ) : modSeqLocked && prevMod ? (
+                          <Link to={prevAssessHref} className="lp-btn lp-btn-ghost lp-btn-sm">
+                            <LockOutlined /> {fr ? `Module ${prevMod.index} requis` : `Pass Module ${prevMod.index}`}
+                          </Link>
+                        ) : (
+                          <Link to={assessHref} className={`lp-btn lp-btn-sm ${modQuizPassed ? 'lp-btn-ghost' : 'lp-btn-primary'}`}>
+                            {modQuizPassed
+                              ? (fr ? 'Revoir / Améliorer' : 'Review / Retake')
+                              : (fr ? `Passer l’évaluation (${modPassPct}%+)` : `Take Module Quiz (${modPassPct}%+)`)}
+                            <ArrowRightOutlined />
+                          </Link>
+                        )}
+                      </li>
+                    </ul>
+                  </>
                 )}
               </li>
             );
@@ -384,25 +513,69 @@ export function StudyRoadmap({
         <PremiumInfoWidget lang={lang} variant="banner" />
       </div>
 
-      {/* ── Right Companion Column: Step 3 Checkpoint, Next Level & Quick Practice ── */}
+      {/* ── Right Companion Column: Final Exam & Certificate, Next Level & Quick Practice ── */}
       <aside className="sp-side">
-        {/* Step 3: Level Checkpoint */}
+        {/* Final Path Examination & Certificate Status */}
         <section className="sp-side-card is-checkpoint">
           <div className="sp-side-media">
             <img className="sp-side-photo" src={imageUrl('placement', 640)} alt="" decoding="async" width="640" height="360" />
           </div>
-          <p className="sp-side-eyebrow"><ThunderboltOutlined aria-hidden /> {c.checkpointEyebrow}</p>
-          <h3>{c.checkpointTitle(plan.level)}</h3>
-          <p>{c.checkpointDesc}</p>
-          <Link to={plan.checkpoint.to} className="lp-btn lp-btn-primary lp-btn-sm sp-side-btn">
-            <span>{plan.checkpoint.title}</span>
+          {!certsEnabled ? (
+            <span className="sp-side-cert-status is-paused">
+              <PauseCircleOutlined aria-hidden /> {fr ? 'Certificats en pause' : 'Certificates paused'}
+            </span>
+          ) : mastery.status?.certificate ? (
+            <span className="sp-side-cert-status is-pass">
+              <SafetyCertificateOutlined aria-hidden /> {fr ? 'Certificat obtenu' : 'Certificate earned'}
+            </span>
+          ) : mastery.status?.allModulesPassed ? (
+            <span className="sp-side-cert-status is-pass">
+              <CheckCircleFilled aria-hidden /> {fr ? 'Examen final débloqué' : 'Final exam unlocked'}
+            </span>
+          ) : (
+            <span className="sp-side-cert-status">
+              {fr
+                ? `${mastery.status?.passedCount ?? 0}/${mastery.status?.totalModules ?? plan.modules.length} modules (${modPassPct}%+)`
+                : `${mastery.status?.passedCount ?? 0}/${mastery.status?.totalModules ?? plan.modules.length} modules (${modPassPct}%+)`}
+            </span>
+          )}
+          <h3>{fr ? 'Examen final et certificat' : 'Final Path Exam & Certificate'}</h3>
+          <div className="sp-side-cert-bar" aria-hidden>
+            <i
+              style={{
+                width: `${(() => {
+                  const tot = mastery.status?.totalModules ?? plan.modules.length;
+                  const passedN = mastery.status?.passedCount ?? 0;
+                  return tot > 0 ? Math.max(4, Math.round((passedN / tot) * 100)) : 4;
+                })()}%`,
+              }}
+            />
+          </div>
+          <p>
+            {!certsEnabled
+              ? (fr
+                  ? 'La délivrance des certificats est temporairement suspendue par l’administrateur. Continuez vos modules en attendant.'
+                  : 'Certificate issuance is temporarily paused by the administrator. You can still finish every module meanwhile.')
+              : signedIn
+                ? (mastery.status?.certificate
+                    ? (fr ? 'Votre certificat officiel PDF est prêt au téléchargement.' : 'Your official verifiable PDF certificate is ready.')
+                    : mastery.status?.allModulesPassed
+                      ? (fr ? `Tous vos modules sont validés ! Passez l’examen final (${finalPassPct}% requis) pour recevoir votre certificat.` : `All modules passed! Take the final exam (${finalPassPct}% required) to earn your certificate.`)
+                      : (fr ? `Validez chaque module à ${modPassPct}%+ pour débloquer l’examen final de 20 questions (${finalPassPct}% requis).` : `Pass every module at ${modPassPct}%+ to unlock the 20-question final exam (${finalPassPct}% required).`))
+                : (fr
+                    ? `Connectez-vous, validez tous les modules à ${modPassPct}%+ et réussissez l’examen final (${finalPassPct}%) pour obtenir votre certificat.`
+                    : `Sign in, pass every module at ${modPassPct}%+, and pass the final exam (${finalPassPct}%) to earn your certificate.`)}
+          </p>
+          <Link to={pathAssessmentPath(plan.goal, plan.level, lang)} className="lp-btn lp-btn-primary lp-btn-sm sp-side-btn">
+            <span>
+              {mastery.status?.certificate
+                ? (fr ? 'Télécharger le certificat' : 'View & Download Certificate')
+                : mastery.status?.allModulesPassed && certsEnabled
+                  ? (fr ? 'Passer l’examen final' : 'Start Final Path Exam')
+                  : (fr ? 'Voir la progression certificat' : 'View certificate checklist')}
+            </span>
             <ArrowRightOutlined />
           </Link>
-          {evaluated.checkpointComp.done && evaluated.checkpointComp.detail && (
-            <p className="sp-side-status">
-              <CheckCircleFilled /> {lang === 'fr' ? `Dernier bilan : ${evaluated.checkpointComp.detail}` : `Latest check: ${evaluated.checkpointComp.detail}`}
-            </p>
-          )}
         </section>
 
         {/* Milestone / Advance to Next Level */}

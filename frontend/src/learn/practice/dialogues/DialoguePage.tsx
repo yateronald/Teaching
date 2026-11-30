@@ -25,6 +25,7 @@ import { useDialogue } from './registry';
 import { useUnlockedPractice } from '../unlocked';
 import type { Dialogue, DialogueMeta } from './types';
 import { optionOrder, readBest, saveBest } from './util';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import '../ear/ear.css';
 import './dialogues.css';
 
@@ -201,6 +202,7 @@ function Body({ d, meta, lang }: { d: Dialogue; meta: DialogueMeta; lang: Lang }
             <ol className="dlg-dots" aria-hidden>
               {d.questions.map((q, i) => <li key={i} className={answers[i] === q.answer ? 'is-right' : 'is-wrong'}>{i + 1}</li>)}
             </ol>
+            <LoginTrackReminder lang={lang} context="practice" variant="compact" />
           </div>
         )}
         <div className="dlg-section-head">

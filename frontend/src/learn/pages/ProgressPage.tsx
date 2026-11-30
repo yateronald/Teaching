@@ -1,15 +1,19 @@
 // /learn/my-progress/: unified local progress across Study Path, Courses,
 // Dictations, Listening (Dialogues, Ear, Docs), Reading (Texts & Missions),
-// XP, streak, certificates and badges (browser-only, not indexed).
-import { useMemo } from 'react';
+// XP, streak and badges, together with the learner’s issued certificates.
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightOutlined, CompassOutlined, CustomerServiceOutlined, EditOutlined,
   FireFilled, ReadOutlined, SafetyCertificateOutlined, StarFilled,
 } from '@ant-design/icons';
-import { COURSES, coursePath, courseById } from '../catalog';
+import { COURSES, coursePath } from '../catalog';
 import { LEVEL_COPY, levelPath } from '../levels';
-import { finalPath, hubPath, placementPath, progressPath } from '../paths';
+import { hubPath, pathAssessmentPath, placementPath, progressPath } from '../paths';
+import { siteApi } from '../account/api';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
+import { useAccount } from '../account/store';
+import { CERTIFICATES_API, type EarnedCertificate } from '../certificates/model';
 import { BADGES, courseDone, resetProgress, streak, today, useProgress } from '../progress';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { countTotalCompleted, getStepCompletion, useActivitySnapshot, useStudyPath } from '../studyPath/activityStore';
@@ -43,19 +47,32 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   const snap = useActivitySnapshot();
 
   const started = COURSES.filter(c => courseDone(p, c.id, c.lessonCount) > 0 || p.finals[c.id]);
-  const certs = Object.entries(p.finals).filter(([, f]) => f.passed);
+  const account = useAccount();
+  const userId = account.user?.id;
+  const ready = mounted && account.status !== 'unknown';
+  const signedIn = ready && !!userId;
+  const [issued, setIssued] = useState<{ userId: number; certificates: EarnedCertificate[] } | null>(null);
+  const certs = issued && issued.userId === userId ? issued.certificates : [];
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    siteApi<{ certificates: EarnedCertificate[] }>(CERTIFICATES_API).then(({ certificates }) => {
+      if (active) setIssued({ userId, certificates });
+    }, () => { if (active) setIssued(null); });
+    return () => { active = false; };
+  }, [userId]);
 
   const studySummary = useMemo(() => {
     const plan = buildStudyPlan(saved.goal, saved.level, lang);
     let done = 0;
     for (const m of plan.modules) {
       for (const s of m.steps) {
-        if (mounted && getStepCompletion(s, snap, lang).done) done++;
+        if (signedIn && getStepCompletion(s, snap, lang).done) done++;
       }
     }
     const pct = plan.totalSteps > 0 ? Math.round((done / plan.totalSteps) * 100) : 0;
     return { plan, done, total: plan.totalSteps, pct, goalTitle: tx(goalById(saved.goal).title, lang) };
-  }, [saved, snap, lang, mounted]);
+  }, [saved, snap, lang, signedIn]);
 
   const counts = useMemo(() => countTotalCompleted(snap), [snap]);
 
@@ -66,7 +83,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
           <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [pr.title]]} />
           <h1>{pr.title}</h1>
           <p className="lx-hero-sub">{pr.sub}</p>
-          {mounted && (
+          {signedIn && (
             <dl className="lx-pstats">
               <div><dt><StarFilled /> {pr.xp}</dt><dd>{p.xp}</dd></div>
               <div><dt><FireFilled /> {pr.streak}</dt><dd>{streak(p)}</dd></div>
@@ -82,7 +99,35 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
           )}
         </div>
       </section>
-      {mounted && (
+      {ready && !userId && (
+        <section className="lp-section">
+          <div className="lp-wrap lx-cat-layout">
+            <div>
+              <LoginTrackReminder lang={lang} context="progress" variant="banner" />
+              <div className="sp-plan-head" style={{ marginTop: 12 }}>
+                <div className="sp-plan-flag" aria-hidden><i /><i /><i /></div>
+                <div className="sp-plan-top">
+                  <div className="sp-plan-identity">
+                    <h2>{fr ? 'Ce que débloque votre compte apprenant' : 'What your learner account unlocks'}</h2>
+                    <ul style={{ margin: '10px 0 0', paddingLeft: 18, color: '#dbeafe', lineHeight: 1.7 }}>
+                      <li>{fr ? 'Suivi synchronisé des XP, séries quotidiennes et cours terminés' : 'Synced XP & daily streak across every device'}</li>
+                      <li>{fr ? `Validation séquentielle des modules (${account.modulePassPercent}%+ requis par quiz)` : `Sequential module mastery (${account.modulePassPercent}%+ required per module quiz)`}</li>
+                      <li>{fr ? 'Certificats PDF officiels avec vérification en ligne par QR code' : 'Official verifiable PDF certificates upon passing the final exam'}</li>
+                    </ul>
+                  </div>
+                  <div className="sp-plan-cta-box">
+                    <Link to={hubPath(lang)} className="lp-btn lp-btn-light lp-btn-sm">
+                      <CompassOutlined /> {fr ? 'Explorer les parcours' : 'Explore study paths'} <ArrowRightOutlined />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside className="lx-side"><TeacherCta lang={lang} compact /></aside>
+          </div>
+        </section>
+      )}
+      {signedIn && (
         <section className="lp-section">
           <div className="lp-wrap lx-cat-layout">
             <div>
@@ -147,10 +192,12 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 <>
                   <h2 className="lx-h2">{pr.certificates}</h2>
                   <ul className="lx-prog-list">
-                    {certs.map(([id, f]) => {
-                      const c = courseById(id);
-                      return c ? <li key={id}><Link to={finalPath(c, lang)}><SafetyCertificateOutlined /><strong>{tx(c.title, lang)}</strong><span>{Math.round(f.best * 100)}%</span><ArrowRightOutlined /></Link></li> : null;
-                    })}
+                    {certs.map(c => <li key={c.id}>
+                      <Link to={pathAssessmentPath(c.goal, c.level, lang)}>
+                        <SafetyCertificateOutlined /><strong>{tx(goalById(c.goal).title, lang)} · {c.level}</strong>
+                        <span>{Math.round(c.correct * 100 / c.total)}%</span><ArrowRightOutlined />
+                      </Link>
+                    </li>)}
                   </ul>
                 </>
               )}

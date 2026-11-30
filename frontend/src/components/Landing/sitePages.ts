@@ -53,6 +53,7 @@ const LANGS: Lang[] = ['en', 'fr'];
 
 export const PUBLIC_PAGES: PublicPage[] = [
   ...LANGS.map(lang => ({ path: PATHS[lang], lang, alternates: PATHS })),
+  { path: '/verify/', lang: 'en', alternates: { en: '/verify/', fr: '/verify/' }, sitemap: false },
   ...TOPIC_IDS.flatMap(topic => LANGS.map(lang => ({ path: TOPIC_PATHS[topic][lang], lang, topic, alternates: TOPIC_PATHS[topic] }))),
   ...LANGS.map(lang => ({ path: OFFERS_PATHS[lang], lang, offers: true, priority: '0.7', alternates: OFFERS_PATHS })),
   // The page an email's form button opens (?t=…): a file of its own, so it answers whatever the server's rules for unknown addresses.

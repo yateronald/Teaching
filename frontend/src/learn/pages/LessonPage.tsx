@@ -28,6 +28,7 @@ import { AccessGate } from '../account/AccessGate';
 import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
 /** Locks the page behind the player. */
 export function useScrollLock(on: boolean) {
@@ -161,6 +162,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
               {rec && <span className="lx-best"><CheckCircleFilled /> {l.best(Math.round(rec.best * 100))}</span>}
             </div>
             )}
+            <LoginTrackReminder lang={lang} context="lesson" variant="inline" />
             <noscript><p className="lx-note">{l.noJs}</p></noscript>
           </div>
           <div className="lx-objectives">

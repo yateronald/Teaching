@@ -148,6 +148,8 @@ app.use('/api/public/demo-availability', express.json({ limit: '16kb' }));
 // Paystack's payment notifications are signed over their exact bytes: that one
 // route keeps the raw body (read before the JSON parser below).
 app.use('/api/learn/billing/webhook', express.raw({ type: '*/*', limit: '256kb' }));
+app.use('/api/learn/certificates', express.json({ limit: '16kb' }));
+app.use('/api/learn/progress', express.json({ limit: '256kb' }));
 
 app.use(express.json({ limit: '200mb' }));
 app.use(express.urlencoded({ extended: true, limit: '200mb' }));
@@ -283,6 +285,8 @@ app.use('/api/public/email', require('./routes/emailPublic'));
 // lessons, and the administrator's page for website learners and Premium.
 app.use('/api/site-auth', require('./routes/siteAuth'));
 app.use('/api/learn/billing', require('./routes/billing'));
+app.use('/api/learn/certificates', require('./routes/learnPathCertificates'));
+app.use('/api/learn/progress', require('./routes/learnProgress'));
 app.use('/api/learn', require('./routes/learnContent'));
 app.use('/api/admin/learners', require('./routes/adminLearners'));
 

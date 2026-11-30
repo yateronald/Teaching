@@ -10,6 +10,7 @@ import { practicePath, readingPath } from '../meta';
 import { missionAudio, missionCoverKey, missionPath, missionVoice, type ReadingMission } from '../missions';
 import { useUnlockedPractice } from '../unlocked';
 import { saveMissionDone } from '../../studyPath/activityStore';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import '../mission.css';
 
 const labels = {
@@ -162,6 +163,7 @@ function ReadingMissionBody({ lang, mission }: { lang: Lang; mission: ReadingMis
                   ))}</ul>
                 </details>
                 <button className="lp-btn lp-btn-ghost" type="button" onClick={() => goTo(0)}>{c.retry}</button>
+                <LoginTrackReminder lang={lang} context="practice" variant="compact" />
               </section>
             )}
           </div>

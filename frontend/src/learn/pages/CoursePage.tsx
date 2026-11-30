@@ -29,6 +29,7 @@ import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { useCourseUnlock } from '../account/useCourseUnlock';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
 export const KIND_ICON: Record<StepKind, React.ReactNode> = {
   concept: <ReadOutlined />, mcq: <CheckOutlined />, fill: <EditOutlined />, order: <DragOutlined />, match: <TagsOutlined />, categorize: <TagsOutlined />,
@@ -300,7 +301,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
           <li><span className="cp-strip-ico" aria-hidden><ReadOutlined /></span><div><strong>{course.ladder ? (fr ? '6 niveaux, A1 → C2' : '6 levels, A1 → C2') : ui.lessons(course.lessonCount)}</strong><small>{ui.minutes(course.minutes)} {fr ? 'au total' : 'in total'}</small></div></li>
           <li><span className="cp-strip-ico" aria-hidden><RiseOutlined /></span><div><strong>{course.level} · {levelLabel}</strong><small>{fr ? 'Niveau du CECRL' : 'CEFR level'}</small></div></li>
           <li><span className="cp-strip-ico" aria-hidden><ClockCircleOutlined /></span><div><strong>{fr ? 'À votre rythme' : 'Flexible schedule'}</strong><small>{fr ? 'Pause et reprise à tout moment' : 'Pause and resume at any time'}</small></div></li>
-          <li><span className="cp-strip-ico" aria-hidden>{course.ladder ? <ThunderboltOutlined /> : <SafetyCertificateOutlined />}</span><div><strong>{course.ladder ? (fr ? 'Test adaptatif' : 'Adaptive test') : c.certificate}</strong><small>{course.ladder ? (fr ? 'Commencez à votre vrai niveau' : 'Start at your real level') : (fr ? 'Après l’évaluation finale' : 'After the final assessment')}</small></div></li>
+          <li><span className="cp-strip-ico" aria-hidden>{course.ladder ? <ThunderboltOutlined /> : <SafetyCertificateOutlined />}</span><div><strong>{course.ladder ? (fr ? 'Test adaptatif' : 'Adaptive test') : c.final}</strong><small>{course.ladder ? (fr ? 'Commencez à votre vrai niveau' : 'Start at your real level') : (fr ? 'Vérifiez vos acquis' : 'Check what you learned')}</small></div></li>
         </ul>
       </div>
 
@@ -332,6 +333,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               {(startLocked || lessons.some(l => isTierLocked(account, lessonTier(course.id, l)))) && (
                 <PremiumInfoWidget lang={lang} variant="card" tier={startLocked ? startTier : 'premium'} title={title} />
               )}
+              <LoginTrackReminder lang={lang} context="course" variant="inline" />
             </section>
 
             <section id="syllabus" className="cp-block" aria-labelledby="lx-syllabus">
@@ -414,32 +416,14 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
             </section>
 
             {!course.ladder && (
-              <section id="certificate" className="cp-block cp-cert" aria-labelledby="cp-cert-title">
+              <section id="certificate" className="cp-block" aria-labelledby="cp-cert-title">
                 <div className="cp-cert-copy">
                   <p className="lp-eyebrow">{c.certificate}</p>
-                  <h2 id="cp-cert-title">{final?.passed ? c.certificateEarned : (fr ? 'Obtenez votre certificat' : 'Earn your certificate')}</h2>
-                  <p>{c.finalDesc}</p>
-                  {finalLocked ? (
-                    <button
-                      type="button"
-                      onClick={() => openPremiumModal({ title: `${c.certificate} — ${title}`, tier: 'premium', kind: 'course', level: course.level, to: finalPath(course, lang) })}
-                      className="lp-btn lp-btn-primary"
-                    >
-                      <CrownFilled /> {fr ? 'Débloquer avec Premium' : 'Unlock with Premium'} <ArrowRightOutlined />
-                    </button>
-                  ) : (
-                    <Link to={finalPath(course, lang)} className="lp-btn lp-btn-primary">
-                      {final?.passed ? <><SafetyCertificateOutlined /> {c.certificateEarned}</> : <>{c.finalStart} <ArrowRightOutlined /></>}
-                    </Link>
-                  )}
-                </div>
-                <div className="cp-cert-card" aria-hidden>
-                  <span className="cp-cert-flag"><i /><i /><i /></span>
-                  <span className="cp-cert-seal"><SafetyCertificateOutlined /></span>
-                  <small>{c.certificate}</small>
-                  <strong>{title}</strong>
-                  <span className="cp-cert-meta">{course.level} · Learn French with Natives</span>
-                  <span className="cp-cert-lines"><i /><i /></span>
+                  <h2 id="cp-cert-title">{fr ? 'Certificat de fin de parcours' : 'Learning path certificate'}</h2>
+                  <p>{fr ? 'Terminez un parcours guidé et réussissez son évaluation finale pour obtenir un certificat vérifiable.' : 'Complete a guided study path and pass its final assessment to earn a verifiable certificate.'}</p>
+                  <Link to={hubPath(lang)} className="lp-btn lp-btn-ghost">
+                    {fr ? 'Voir les parcours' : 'View study paths'} <ArrowRightOutlined />
+                  </Link>
                 </div>
               </section>
             )}

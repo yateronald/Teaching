@@ -20,6 +20,7 @@ import { PromoBar, PromoNudge } from '../promo/placements';
 import type { Audience } from '../promo/model';
 import { AcademyBar } from './components/AcademyBar';
 import { loadAccount, isTierLocked, startAccessWatcher, useAccount } from './account/store';
+import { startProgressSync } from './account/progressSync';
 import { courseTier } from './access';
 import { TierBadge } from './account/AccessGate';
 import { openPremiumModal } from './account/premiumModal';
@@ -72,8 +73,9 @@ function useLearnMeta(lang: Lang) {
 export function LearnShell({ lang, alternates, seo, children, bare = false }: ShellProps) {
   const { openDemo, openExamOffer, modal } = useDemoModal();
   const mounted = useMounted();
-  // Keep account + live mode SSE watcher active across the learning space.
+  // Keep account + live mode SSE watcher and authenticated progress sync active.
   useEffect(() => {
+    startProgressSync();
     void loadAccount();
     startAccessWatcher();
   }, []);

@@ -1,8 +1,8 @@
 /**
  * The courses' mode, chosen by an administrator (Online courses page):
  *
- *   free     every lesson, exercise, game and certificate is open to everyone,
- *            with or without an account; online payment is closed.
+ *   free     lessons, exercises and games are open to everyone. Path certificates
+ *            require a signed-in learner. Online payment is closed.
  *   premium  the access levels apply: visitor / free account / Premium.
  *
  * Until an administrator chooses, the courses are free for everyone.

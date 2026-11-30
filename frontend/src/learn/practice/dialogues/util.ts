@@ -1,5 +1,7 @@
 // Helpers of the dialogue pages: the order of the options and the best scores
-// kept in this browser.
+// persisted only for signed-in learners.
+import { signedInUserId } from '../../account/store';
+import { notifyProgressChanged } from '../../account/progressSyncBus';
 
 /**
  * The options of a question in a fixed, mixed order (the right answer is
@@ -18,15 +20,29 @@ export function optionOrder(n: number, seed: string): number[] {
   return order;
 }
 
-// ── Best scores (right answers, questions), in this browser only ──
+// ── Best scores (right answers, questions), only persisted while signed in ──
 const KEY = 'lfwn-dialogue';
+const userKey = () => {
+  const uid = signedInUserId();
+  return uid ? `${KEY}:u:${uid}` : null;
+};
+
 export function readBest(): Record<string, [number, number]> {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Record<string, [number, number]>; } catch { return {}; }
+  const k = userKey();
+  if (!k || typeof window === 'undefined') return {};
+  try { return JSON.parse(localStorage.getItem(k) || '{}') as Record<string, [number, number]>; } catch { return {}; }
 }
+
 export function saveBest(id: string, score: number, total: number) {
+  const k = userKey();
+  if (!k || typeof window === 'undefined') return;
   try {
     const all = readBest();
-    if (!(all[id]?.[0] >= score)) { all[id] = [score, total]; localStorage.setItem(KEY, JSON.stringify(all)); }
+    if (!(all[id]?.[0] >= score)) {
+      all[id] = [score, total];
+      localStorage.setItem(k, JSON.stringify(all));
+      notifyProgressChanged();
+    }
     window.dispatchEvent(new Event('lfwn-activity-update'));
   } catch { /* private window: nothing kept */ }
 }

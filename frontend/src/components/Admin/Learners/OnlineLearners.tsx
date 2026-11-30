@@ -14,7 +14,7 @@ import {
   ArrowRightOutlined, BankOutlined, CloseOutlined, CopyOutlined,
   CreditCardOutlined, CrownFilled, DownloadOutlined, ExportOutlined,
   FieldTimeOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
-  NotificationOutlined, ReloadOutlined, RightOutlined, SearchOutlined,
+  NotificationOutlined, ReloadOutlined, RightOutlined, SafetyCertificateOutlined, SearchOutlined,
   StopOutlined, TeamOutlined, UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
 import dayjs, { type Dayjs } from 'dayjs';
@@ -23,6 +23,7 @@ import useResponsive from '../../../hooks/useResponsive';
 import { headerHeight } from '../../Layout/layoutMetrics';
 import { ago, call, fmtDate } from '../../Org/orgModel';
 import BillingAdmin from './BillingAdmin';
+import CertificatesAdmin from './CertificatesAdmin';
 import CoursesModeSwitch from './CoursesModeSwitch';
 import './OnlineLearners.css';
 
@@ -134,7 +135,7 @@ export default function OnlineLearners() {
   const { message } = App.useApp();
   const r = useResponsive();
 
-  const [view, setView] = useState<'people' | 'companies' | 'payments'>('people');
+  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates'>('people');
   const [learnMode, setLearnMode] = useState<'free' | 'premium' | null>(null);
 
   // Server-backed People filters & pagination
@@ -450,7 +451,7 @@ export default function OnlineLearners() {
             <Button icon={<ExportOutlined />} href="/learn/" target="_blank" rel="noopener noreferrer">
               {r.isMobile ? 'Academy' : 'Open Academy'}
             </Button>
-            {view !== 'payments' && (
+            {(view === 'people' || view === 'companies') && (
               <Button icon={<ReloadOutlined />} onClick={() => (view === 'people' ? void load() : void loadOrgs())}>
                 Refresh
               </Button>
@@ -523,6 +524,11 @@ export default function OnlineLearners() {
             >
               <CreditCardOutlined />
               <span>Plans &amp; payments</span>
+            </button>
+            <button type="button" role="tab" aria-selected={view === 'certificates'}
+              className={`ol-nav-tab${view === 'certificates' ? ' is-active' : ''}`}
+              onClick={() => setView('certificates')}>
+              <SafetyCertificateOutlined /><span>Certificates</span>
             </button>
           </div>
         </div>
@@ -720,6 +726,8 @@ export default function OnlineLearners() {
           </section>
         ) : view === 'companies' ? (
           <Companies orgs={orgs} reload={loadOrgs} isMobile={r.isMobile} />
+        ) : view === 'certificates' ? (
+          <CertificatesAdmin />
         ) : (
           <BillingAdmin learnMode={learnMode} />
         )}

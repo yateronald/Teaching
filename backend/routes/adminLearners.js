@@ -17,6 +17,8 @@ const { authenticateToken } = require('../middleware/auth');
 const access = require('../services/learnAccess');
 const { endWebsiteSessions } = require('../services/siteSession');
 const learnEvents = require('../services/learnEvents');
+const certificates = require('../services/learnPathCertificates');
+const storage = require('../services/certificateStorage');
 
 const router = express.Router();
 
@@ -185,6 +187,107 @@ router.post('/organizations/:id/premium/revoke', async (req, res) => {
 });
 
 // ── The courses' mode: free for everyone, or the Premium levels ──
+
+router.get('/certificates', async (req, res) => {
+    res.setHeader('Cache-Control', 'private, no-store');
+    const query = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 120) : '';
+    const goal = certificates.PATHS[req.query.goal] ? req.query.goal : '';
+    const level = certificates.LEVELS.includes(req.query.level) ? req.query.level : '';
+    const page = Math.min(10000, Math.max(1, Number.parseInt(req.query.page, 10) || 1));
+    const pageSize = 25;
+    const condition = `WHERE ($1 = '' OR position(lower($1) in lower(c.recipient)) > 0
+        OR position(upper($1) in c.id) > 0 OR position(lower($1) in lower(c.path_title)) > 0)
+        AND ($2 = '' OR c.goal = $2) AND ($3 = '' OR c.level = $3)`;
+    const [rows, count, settings, stats, attempts] = await Promise.all([
+        req.db.all(`SELECT c.* FROM learn_path_certificates c ${condition}
+            ORDER BY c.issued_at DESC, c.id DESC LIMIT $4 OFFSET $5`, [query, goal, level, pageSize, (page - 1) * pageSize]),
+        req.db.get(`SELECT COUNT(*)::int AS total FROM learn_path_certificates c ${condition}`, [query, goal, level]),
+        certificates.getSettings(req.db),
+        req.db.get(`SELECT
+            (SELECT COUNT(*)::int FROM learn_path_certificates) AS total_issued,
+            (SELECT COUNT(DISTINCT user_id)::int FROM learn_path_certificates WHERE user_id IS NOT NULL) AS certified_learners,
+            (SELECT COUNT(*)::int FROM learn_path_assessment_attempts WHERE submitted_at IS NOT NULL) AS attempts_total,
+            (SELECT COUNT(*)::int FROM learn_path_assessment_attempts WHERE submitted_at IS NOT NULL AND passed) AS attempts_passed,
+            (SELECT COUNT(*)::int FROM learn_module_mastery WHERE passed) AS modules_mastered_total`),
+        req.db.all(`SELECT a.id, a.user_id, COALESCE(NULLIF(trim(u.first_name || ' ' || u.last_name), ''), u.email) AS recipient,
+                a.goal, a.level, a.correct, a.question_count, a.score_percent, a.pass_percent, a.passed,
+                a.section_breakdown, a.submitted_at
+            FROM learn_path_assessment_attempts a
+            JOIN users u ON u.id = a.user_id
+            WHERE a.submitted_at IS NOT NULL
+            ORDER BY a.submitted_at DESC LIMIT 20`),
+    ]);
+    res.json({
+        rows: rows.map(row => ({ ...certificates.privateRecord(row), learnerId: row.user_id })),
+        total: count.total,
+        page,
+        pageSize,
+        stats,
+        attempts: attempts.map(a => ({
+            id: a.id,
+            userId: a.user_id,
+            recipient: a.recipient,
+            goal: a.goal,
+            pathTitle: certificates.PATHS[a.goal] || a.goal,
+            level: a.level,
+            correct: a.correct,
+            total: a.question_count,
+            scorePercent: a.score_percent ?? (a.question_count > 0 ? Math.round((a.correct * 100) / a.question_count) : 0),
+            passPercent: a.pass_percent,
+            passed: !!a.passed,
+            sectionBreakdown: a.section_breakdown || [],
+            submittedAt: a.submitted_at,
+        })),
+        ...settings,
+    });
+});
+
+router.put('/certificates/settings', async (req, res) => {
+    const patch = {};
+    if (req.body?.certificatesEnabled !== undefined) {
+        if (typeof req.body.certificatesEnabled !== 'boolean') {
+            return res.status(400).json({ error: 'certificatesEnabled must be true or false.' });
+        }
+        patch.certificatesEnabled = req.body.certificatesEnabled;
+    }
+    if (req.body?.passPercent !== undefined) {
+        const percent = Number(req.body.passPercent);
+        if (!Number.isInteger(percent) || percent < 1 || percent > 100) {
+            return res.status(400).json({ error: 'Enter a whole final exam passing score from 1 to 100.' });
+        }
+        patch.passPercent = percent;
+    }
+    if (req.body?.modulePassPercent !== undefined) {
+        const modPercent = Number(req.body.modulePassPercent);
+        if (!Number.isInteger(modPercent) || modPercent < 1 || modPercent > 100) {
+            return res.status(400).json({ error: 'Enter a whole module assessment passing score from 1 to 100.' });
+        }
+        patch.modulePassPercent = modPercent;
+    }
+    if (!Object.keys(patch).length) {
+        return res.status(400).json({ error: 'Provide at least one setting to update.' });
+    }
+    const next = await certificates.updateSettings(req.db, patch, req.user.id);
+    await access.logAccess(req.db, { actorId: req.user.id, action: 'certificate_settings', detail: patch });
+    res.json(next);
+});
+
+router.get('/certificates/:id/pdf', async (req, res) => {
+    const id = String(req.params.id || '').toUpperCase();
+    if (!certificates.certificateIdPattern.test(id)) return notFound(res);
+    const row = await req.db.get('SELECT * FROM learn_path_certificates WHERE id = $1', [id]);
+    if (!row) return notFound(res);
+    const ready = await certificates.ensureStored(req.db, row);
+    if (!ready.stored_at) return res.status(503).json({ error: 'PDF storage is temporarily unavailable.' });
+    try {
+        const pdf = await storage.get(ready.object_key);
+        res.setHeader('Content-Disposition', `attachment; filename="${ready.id}.pdf"`);
+        res.setHeader('Content-Type', 'application/pdf');
+        res.send(pdf);
+    } catch {
+        res.status(503).json({ error: 'Could not download the certificate PDF.' });
+    }
+});
 const learnMode = require('../services/learnMode');
 
 router.get('/mode', async (req, res) => {

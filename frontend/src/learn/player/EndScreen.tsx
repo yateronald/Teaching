@@ -10,6 +10,7 @@ import { AUTOSTART } from '../paths';
 import type { Lang } from '../types';
 import type { Audience } from '../../promo/model';
 import { UI } from '../ui';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { Rich } from './common';
 import { stepTitle, type PlayerOutcome } from './Player';
 
@@ -90,6 +91,7 @@ export default function EndScreen({ lang, outcome, badges, nextHref, nextLabel, 
           {verdict?.tone !== 'almost' && <button type="button" className="lp-btn lp-btn-ghost" onClick={onRetry}><RedoOutlined />{e.retry}</button>}
           <Link to={courseHref} className="lx-link">{e.toCourse}</Link>
         </div>
+        <LoginTrackReminder lang={lang} context="lesson" variant="compact" />
       </motion.div>
 
       <div className="lx-end-side">

@@ -21,6 +21,7 @@ import { chime, prefetchRecording, speak, stop } from '../../audio';
 import { imageUrl } from '../../categories';
 import { absoluteMediaUrl } from '../../mediaUrl';
 import { LearnShell, LevelChip } from '../../shell';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { tx, type Lang } from '../../types';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { ScoreRing } from '../parts';
@@ -744,6 +745,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
                       </button>
                     )}
                   </div>
+                  <LoginTrackReminder lang={lang} context="practice" variant="compact" />
                 </div>
               </section>
 

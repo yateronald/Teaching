@@ -1451,3 +1451,96 @@
   .ax-card, .ax-modal-backdrop, .ax-modal, .ax-modal-stat, .ax-prof-head, .ax-prof-card { animation: none !important; }
   .ax-tab, .ax-lvl-btn, .ax-offer-mini, .ax-lock-cta, .ax-google, .ax-sub-plan { transition: none !important; }
 }
+
+/* ── Signed-out progress tracking & certificate reminder ── */
+.ax-track-rem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid #bfd3ee;
+  background: linear-gradient(135deg, #f3f7fe 0%, #ffffff 65%, #f8fbff 100%);
+  color: #0b1f44;
+  box-shadow: 0 12px 28px -24px rgba(15, 35, 76, 0.35);
+}
+.ax-track-rem.is-banner {
+  margin: 0 0 20px;
+}
+.ax-track-rem.is-compact {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 14px 16px;
+  margin: 14px 0 0;
+  gap: 12px;
+}
+.ax-track-rem.is-inline {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+}
+.ax-track-rem-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.ax-track-rem-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #16448e;
+  color: #ffffff;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ax-track-rem-body {
+  flex: 1;
+  min-width: 0;
+}
+.ax-track-rem-body strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b1733;
+  line-height: 1.32;
+}
+.ax-track-rem-body p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #465775;
+}
+.ax-track-rem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.ax-track-rem-actions .lp-btn {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .ax-track-rem {
+    padding: 14px;
+    gap: 12px;
+  }
+  .ax-track-rem-main {
+    flex-basis: 100%;
+    gap: 11px;
+  }
+  .ax-track-rem-ico {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .ax-track-rem-actions {
+    width: 100%;
+  }
+}

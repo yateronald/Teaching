@@ -1,16 +1,14 @@
-// The final assessment of a course and its certificate of completion
-// (Premium: the assessment and the certificate open with Premium only).
+// Course-level practice review. Issued certificates belong to guided paths.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRightOutlined, LoadingOutlined, PrinterOutlined, RedoOutlined, SafetyCertificateFilled, TrophyOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, LoadingOutlined, RedoOutlined, TrophyOutlined } from '@ant-design/icons';
 import { stop as stopAudio } from '../audio';
-import { BRAND_LOGO } from '../../components/Landing/landingContent';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { coursePath } from '../catalog';
 import { finalPath, hubPath } from '../paths';
-import { recordFinal, setName, useProgress, type BadgeId } from '../progress';
-import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
+import { recordFinal, useProgress, type BadgeId } from '../progress';
+import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { tx, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { audienceOfCategory } from '../../promo/model';
 import { UI } from '../ui';
@@ -32,29 +30,6 @@ const PASS = 0.7;
 export function finalSteps(courseId: string, lessons: Lesson[]): Step[] {
   const pool = lessons.flatMap(l => l.steps.filter(s => s.kind === 'mcq' || s.kind === 'fill' || s.kind === 'order' || s.kind === 'conjugate'));
   return seededShuffle(pool, `final-${courseId}`).slice(0, 10);
-}
-
-export function Certificate({ lang, course, score, name, date }: { lang: Lang; course: CourseMeta; score: number; name: string; date: number }) {
-  const f = UI[lang].final;
-  const when = new Date(date).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
-  return (
-    <div className="lx-cert" id="lx-certificate">
-      <div className="lx-cert-border">
-        <img src={BRAND_LOGO} alt="Learn French with Natives" width="64" height="64" className="lx-cert-logo" />
-        <p className="lx-cert-k">{f.certTitle}</p>
-        <p className="lx-cert-intro">{f.certIntro}</p>
-        <p className="lx-cert-name">{name || '—'}</p>
-        <p className="lx-cert-body">{f.certBody(tx(course.title, lang))}</p>
-        <p className="lx-cert-score"><LevelChip level={course.level} size="sm" /> {f.certScore(Math.round(score * 100))}</p>
-        <div className="lx-cert-foot">
-          <span>{when}</span>
-          <span className="lx-cert-seal"><SafetyCertificateFilled /></span>
-          <span>Learn French with Natives</span>
-        </div>
-        <p className="lx-cert-note">{f.certNote}</p>
-      </div>
-    </div>
-  );
 }
 
 export default function FinalPage({ lang, course }: { lang: Lang; course: CourseMeta }) {
@@ -104,7 +79,7 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
       <section className="lx-lesson-hero" aria-labelledby="lx-final-title">
         <div className="lp-wrap lx-final">
           <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [tx(cat.name, lang), categoryPath(cat, lang)], [title, coursePath(course, lang)], [f.title]]} />
-          <div className="lx-final-grid">
+          <div>
             <div>
               <p className="lx-lesson-k"><TrophyOutlined /> {f.title}</p>
               <h1 id="lx-final-title">{title}</h1>
@@ -124,20 +99,6 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
                 <Link to={coursePath(course, lang)} className="lp-btn lp-btn-ghost lp-btn-lg">{ui.lesson.backToCourse}</Link>
               </div>
             </div>
-            {passed && mounted ? (
-              <div className="lx-final-cert">
-                <label className="lx-cert-name-input">
-                  <span>{f.namePrompt}</span>
-                  <input defaultValue={p.name ?? ''} placeholder={f.namePlaceholder} onChange={e => setName(e.target.value)} maxLength={60} />
-                </label>
-                <Certificate lang={lang} course={course} score={shownScore} name={p.name ?? ''} date={best?.at ?? Date.now()} />
-                <button type="button" className="lp-btn lp-btn-ghost" onClick={() => window.print()}><PrinterOutlined />{f.print}</button>
-              </div>
-            ) : (
-              <div className="lx-final-preview" aria-hidden>
-                <Certificate lang={lang} course={course} score={0.85} name={f.namePlaceholder} date={0} />
-              </div>
-            )}
           </div>
         </div>
       </section>

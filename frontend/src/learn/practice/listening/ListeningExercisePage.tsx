@@ -16,6 +16,7 @@ import { usePinnedPlayer } from '../pinned';
 import { useFullExercise } from './advanced';
 import { useUnlockedPractice } from '../unlocked';
 import { saveListeningDocBest } from '../../studyPath/activityStore';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import './listening.css';
 
 function Clip({ text, voice, lang, label, rate, description }: { text: string; voice: ListeningVoice; lang: Lang; label: string; rate: number; description?: string }) {
@@ -213,6 +214,7 @@ function ExerciseBody({ exercise: e, lang }: { exercise: ListeningExercise; lang
             }}>{c.retry}</button>
             {next && <Link to={exercisePath(next, lang)} className="lp-btn lp-btn-primary">{c.next} <ArrowRightOutlined aria-hidden /></Link>}
           </div>
+          <LoginTrackReminder lang={lang} context="practice" variant="inline" />
         </section>}
       </div>
     </div>

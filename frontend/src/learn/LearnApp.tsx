@@ -13,6 +13,8 @@ import LevelPage, { ladderCoursesFor } from './pages/LevelPage';
 import CoursePage from './pages/CoursePage';
 import LessonPage from './pages/LessonPage';
 import FinalPage from './pages/FinalPage';
+import ModuleAssessmentPage from './certificates/ModuleAssessmentPage';
+import PathAssessmentPage from './certificates/PathAssessmentPage';
 import PlacementPage from './pages/PlacementPage';
 import ProgressPage from './pages/ProgressPage';
 import GamesHubPage from './pages/GamesHubPage';
@@ -67,6 +69,8 @@ export default function LearnApp({ lang }: { lang: Lang }) {
     case 'course': return <CoursePage key={route.course.id} lang={route.lang} course={route.course} />;
     case 'lesson': return <LessonPage key={route.course.id} lang={route.lang} course={route.course} lessonSlug={route.lessonSlug} />;
     case 'final': return <FinalPage key={route.course.id} lang={route.lang} course={route.course} />;
+    case 'module-assessment': return <ModuleAssessmentPage key={`${route.goal}-${route.level}-${route.moduleId}`} lang={route.lang} goal={route.goal} level={route.level} moduleId={route.moduleId} />;
+    case 'path-assessment': return <PathAssessmentPage key={`${route.goal}-${route.level}`} lang={route.lang} goal={route.goal} level={route.level} />;
     case 'practice': return <PracticeHubPage lang={route.lang} />;
     case 'reading': return <ReadingLibraryPage lang={route.lang} />;
     case 'text': return gate(`text:${route.text.id}`, route.text.title, both(route.text, textPath), <ReadingTextPage key={route.text.id} lang={route.lang} meta={route.text} />, route.text.image);

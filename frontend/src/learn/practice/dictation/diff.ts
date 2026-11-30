@@ -2,6 +2,8 @@
 // guided-blank, homophone-duel & grammar-cue parsers, /20 French grader,
 // and local progress storage.
 import type { DictationMode, GrammarSlot, HomophoneSlot } from './types';
+import { signedInUserId } from '../../account/store';
+import { notifyProgressChanged } from '../../account/progressSyncBus';
 
 export type DiffStatus = 'ok' | 'accent' | 'wrong' | 'missing' | 'extra';
 
@@ -281,8 +283,13 @@ export const formatGrade = (grade: number, lang: 'en' | 'fr') => {
   return lang === 'fr' ? s.replace('.', ',') : s;
 };
 
-// ── Local progress storage (same privacy-first pattern as ear-training) ──
+// ── Account-scoped progress storage (persisted only while signed in) ──
+
 const STORAGE_KEY = 'lfwn-dictation-v1';
+const userKey = () => {
+  const uid = signedInUserId();
+  return uid ? `${STORAGE_KEY}:u:${uid}` : null;
+};
 
 export interface DictationBest {
   grade: number;
@@ -293,9 +300,10 @@ export interface DictationBest {
 }
 
 function readAll(): Record<string, DictationBest> {
-  if (typeof window === 'undefined') return {};
+  const k = userKey();
+  if (!k || typeof window === 'undefined') return {};
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(k);
     return raw ? (JSON.parse(raw) as Record<string, DictationBest>) : {};
   } catch {
     return {};
@@ -307,6 +315,10 @@ export function readDictationBest(id: string): DictationBest | undefined {
 }
 
 export function saveDictationBest(id: string, grade: number, pct: number, mode: DictationMode): DictationBest {
+  const k = userKey();
+  if (!k || typeof window === 'undefined') {
+    return { grade, pct, mode, attempts: 1, at: Date.now() };
+  }
   const all = readAll();
   const prev = all[id];
   const next: DictationBest = {
@@ -318,7 +330,8 @@ export function saveDictationBest(id: string, grade: number, pct: number, mode: 
   };
   all[id] = next;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    localStorage.setItem(k, JSON.stringify(all));
+    notifyProgressChanged();
     window.dispatchEvent(new Event('lfwn-activity-update'));
   } catch { /* ignore private mode */ }
   return next;

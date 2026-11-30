@@ -156,6 +156,15 @@
 .ac-status-lvl.is-b, .ac-lvl-badge.is-b, .ac-search-lvl.is-b { background: var(--b); }
 .ac-status-lvl.is-c, .ac-lvl-badge.is-c, .ac-search-lvl.is-c { background: var(--c); }
 .ac-status-pct { color: var(--blue); }
+.ac-status-pill.is-guest {
+  border-color: var(--blue-line);
+  background: #f5f9ff;
+  white-space: nowrap;
+}
+.ac-status-pill.is-guest .ac-status-pct {
+  font-size: 11.5px;
+  font-weight: 700;
+}
 
 /* ── Academy Dropdown Popovers ── */
 .ac-popover {
@@ -1663,7 +1672,7 @@
   .sp-side { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .ac-search-label, .ac-search-btn kbd { display: none; }
   .ac-search-short { display: inline; }
 }

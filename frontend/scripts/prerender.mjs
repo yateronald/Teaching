@@ -239,8 +239,8 @@ async function main() {
   });
   const { render, renderNotFound, PUBLIC_PAGES, prepare, LEARN_PAGES } = await import(pathToFileURL(path.join(cache, 'entry-prerender.js')).href);
   for (const w of prepare()) console.warn(`  ⚠ learn: ${w}`);
-  // Only pre-render indexable learn SEO pages; sitemap: false app/account routes hydrate via SPA fallback.
-  const learn = LEARN_PAGES().filter(p => p.sitemap !== false);
+  // Pre-render learning pages and assessment URLs. Other account routes use SPA fallback.
+  const learn = LEARN_PAGES().filter(p => p.prerender);
   const pages = [...PUBLIC_PAGES, ...learn];
   console.log(`  server bundle ready in ${secondsSince(started)}s`);
 
@@ -366,7 +366,7 @@ async function main() {
   const listed = publicJobs.map(o => o.path).join(', ');
   const s = ms => (ms / 1000).toFixed(0);
   console.log(`  rendering ${s(msRender)}s · inlining CSS + writing ${s(msCss)}s`);
-  console.log(`✓ Pre-rendered ${total} pages (${listed}, and ${learn.length} learn SEO pages) and sitemap.xml in ${secondsSince(started)}s`);
+  console.log(`✓ Pre-rendered ${total} pages (${listed}, and ${learn.length} learn pages) and sitemap.xml in ${secondsSince(started)}s`);
 }
 
 main().catch(async err => {

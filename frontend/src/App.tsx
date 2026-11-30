@@ -14,6 +14,7 @@ import LearnEntry from './learn/entry';
 // The offers page (live campaigns): pre-rendered like the other public pages.
 import OffersPage from './promo/OffersPage';
 import EmailFormPage from './promo/EmailFormPage';
+import VerifyCertificatePage from './learn/certificates/VerifyCertificatePage';
 
 // Everything behind /login and /app (antd, authentication, the app's
 // translations) lives in AppShell and is downloaded only when needed: the
@@ -107,6 +108,7 @@ export function SiteRoutes() {
               {/* Public pages: no antd, no authentication, pre-rendered. */}
               <Route path="/" element={<LandingPage lang="en" />} />
               <Route path="/fr" element={<LandingPage lang="fr" />} />
+              <Route path="/verify" element={<VerifyCertificatePage />} />
               <Route path="/learn/*" element={<LearnEntry lang="en" />} />
               <Route path="/fr/apprendre/*" element={<LearnEntry lang="fr" />} />
               {PUBLIC_PAGES.filter(p => p.topic).map(p => (
