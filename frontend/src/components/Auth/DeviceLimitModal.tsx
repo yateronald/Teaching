@@ -18,6 +18,7 @@ interface Props {
   canSignOutOthers: boolean;
 }
 
+
 /**
  * Shown when an exam account is already signed in on all the devices it is
  * allowed. It names the devices so the real owner recognises them — and sees
