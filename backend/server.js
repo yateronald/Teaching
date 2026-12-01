@@ -149,7 +149,7 @@ app.use('/api/public/demo-availability', express.json({ limit: '16kb' }));
 // route keeps the raw body (read before the JSON parser below).
 app.use('/api/learn/billing/webhook', express.raw({ type: '*/*', limit: '256kb' }));
 app.use('/api/learn/certificates', express.json({ limit: '16kb' }));
-app.use('/api/learn/progress', express.json({ limit: '256kb' }));
+app.use('/api/learn/progress', express.json({ limit: '1mb' }));
 
 app.use(express.json({ limit: '200mb' }));
 app.use(express.urlencoded({ extended: true, limit: '200mb' }));

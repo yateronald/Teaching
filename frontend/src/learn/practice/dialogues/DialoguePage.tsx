@@ -26,6 +26,7 @@ import { useUnlockedPractice } from '../unlocked';
 import type { Dialogue, DialogueMeta } from './types';
 import { optionOrder, readBest, saveBest } from './util';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
+import { recordPracticeActivity } from '../../progress';
 import '../ear/ear.css';
 import './dialogues.css';
 
@@ -159,7 +160,30 @@ function Body({ d, meta, lang }: { d: Dialogue; meta: DialogueMeta; lang: Lang }
   const check = () => {
     if (count < total) return;
     player.pause();
+    const prev = readBest()[meta.id];
     saveBest(meta.id, score, total);
+    const pct = total > 0 ? Math.round((score * 100) / total) : 0;
+    const xp = !prev || score > prev[0] ? 15 : 5;
+    recordPracticeActivity(
+      {
+        id: meta.id,
+        kind: 'dialogue',
+        title: meta.title,
+        subtitle: meta.level,
+        path: dialoguePath(meta, lang),
+        score,
+        maxScore: total,
+        pct,
+        xp,
+      },
+      xp,
+      {
+        path: dialoguePath(meta, lang),
+        title: meta.title,
+        course: lang === 'fr' ? 'Dialogues' : 'Dialogues',
+        at: Date.now(),
+      },
+    );
     trackLearning({ kind: 'lesson', action: 'finish', course: 'practice-dialogue', item: meta.id, score: score / total, passed: score / total >= 0.8, title: 'Dialogues', itemTitle: meta.title });
     setChecked(true);
   };

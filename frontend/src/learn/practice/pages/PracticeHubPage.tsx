@@ -13,6 +13,7 @@ import { itemTier, type Tier } from '../../access';
 import { openPremiumModal } from '../../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../../account/PremiumWidget';
 import { freeForAllCopy, isTierLocked, useAccount } from '../../account/store';
+import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { imageUrl } from '../../categories';
 import { absoluteMediaUrl } from '../../mediaUrl';
 import { hubPath, placementPath } from '../../paths';
@@ -260,6 +261,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
       {/* ── Flagship Open Skills + Compact Upcoming Roadmap ── */}
       <section className="lp-section px-skills-sec" aria-labelledby="px-skills-title">
         <div className="lp-wrap">
+          <LoginTrackReminder lang={lang} context="practice" variant="banner" />
           <header className="px-sec-head">
             <div>
               <p className="rxl-sec-k">{lang === 'fr' ? 'Ateliers ouverts' : 'Open studios'}</p>

@@ -25,6 +25,7 @@ import { useUnlockedPractice } from '../unlocked';
 import type { EarCourse, EarItem, EarMeta, EarStep } from './types';
 import { SLOW, judge, plainOf, readBest, saveBest } from './util';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
+import { recordPracticeActivity } from '../../progress';
 import './ear.css';
 
 const SITE = 'https://www.learnfrenchwithnatives.com';
@@ -236,7 +237,31 @@ export default function EarCoursePage({ lang, meta }: { lang: Lang; meta: EarMet
     setResults(all);
     if (course && all.length >= course.items.length) {
       const score = all.filter(x => x.ok).length;
+      const total = all.length;
+      const prev = readBest()[meta.id];
       saveBest(meta.id, score);
+      const pct = total > 0 ? Math.round((score * 100) / total) : 0;
+      const xp = prev === undefined || score > prev ? 15 : 5;
+      recordPracticeActivity(
+        {
+          id: meta.id,
+          kind: 'ear',
+          title: meta.title,
+          subtitle: meta.level,
+          path: earPath(meta, lang),
+          score,
+          maxScore: total,
+          pct,
+          xp,
+        },
+        xp,
+        {
+          path: earPath(meta, lang),
+          title: meta.title,
+          course: lang === 'fr' ? 'Entraînement de l’oreille' : 'Ear training',
+          at: Date.now(),
+        },
+      );
       trackLearning({ kind: 'lesson', action: 'finish', course: 'practice-ear', item: meta.id, score: score / all.length, passed: score / all.length >= 0.8, title: 'Ear training', itemTitle: meta.title });
       setPhase('done');
     } else setI(x => x + 1);

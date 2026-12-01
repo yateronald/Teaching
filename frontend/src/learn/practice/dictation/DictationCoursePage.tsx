@@ -22,6 +22,7 @@ import { imageUrl } from '../../categories';
 import { absoluteMediaUrl } from '../../mediaUrl';
 import { LearnShell, LevelChip } from '../../shell';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
+import { recordPracticeActivity } from '../../progress';
 import { tx, type Lang } from '../../types';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { ScoreRing } from '../parts';
@@ -365,6 +366,27 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
     const grade = gradeOutOf20(overall.points, overall.totalWords);
     const pct = overall.totalWords > 0 ? Math.round((overall.points / overall.totalWords) * 100) : 0;
     saveDictationBest(course.id, grade, pct, mode);
+    const xp = grade >= 16 ? 25 : grade >= 10 ? 20 : 10;
+    recordPracticeActivity(
+      {
+        id: course.id,
+        kind: 'dictation',
+        title: course.title,
+        subtitle: `${course.level} · ${grade}/20`,
+        path: dictationCoursePath(course, lang),
+        score: grade,
+        maxScore: 20,
+        pct,
+        xp,
+      },
+      xp,
+      {
+        path: dictationCoursePath(course, lang),
+        title: course.title,
+        course: lang === 'fr' ? 'Dictées' : 'Dictation',
+        at: Date.now(),
+      },
+    );
     trackLearning({ kind: 'lesson', action: 'finish', course: 'practice-dictation', item: course.id, score: pct / 100, passed: pct >= 70, title: 'Dictation', itemTitle: course.title });
     chime(grade >= 16 ? 'done' : grade >= 10 ? 'right' : 'wrong');
     setChecked({ overall, grade, pct });

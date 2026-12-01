@@ -1,11 +1,21 @@
 /**
- * Authenticated learner progress synchronization (/api/learn/progress).
+ * Authenticated learner progress synchronization (/api/learn/progress)
+ * and unified Learner Dashboard aggregation (/api/learn/progress/dashboard).
  * Progress tracking is restricted strictly to signed-in users: visitors never
  * call this router and their browser sessions are never stored.
  */
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const site = require('../services/siteSession');
+const certificates = require('../services/learnPathCertificates');
+const {
+    EMPTY_PROGRESS,
+    EMPTY_PRACTICE,
+    mergeProgress,
+    mergePractice,
+    mergeStudyPath,
+    extractActivityEvents,
+} = require('../services/learnProgressMerge');
 
 const router = express.Router();
 router.use(site.siteWriteGuard, (req, res, next) => {
@@ -16,264 +26,177 @@ router.use(site.siteAuth({ required: true }));
 
 const syncLimit = rateLimit({
     windowMs: 60 * 1000,
-    limit: 120,
+    limit: 180,
     keyGenerator: req => String(req.siteUser.id),
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { error: 'Too many progress updates. Please wait a moment.', code: 'TOO_MANY' },
 });
 
-const EMPTY_PROGRESS = Object.freeze({ v: 1, lessons: {}, finals: {}, xp: 0, days: [], badges: [] });
-const EMPTY_PRACTICE = Object.freeze({ dialogues: {}, ear: {}, dictations: {}, docs: {}, missions: {} });
-const VALID_GOALS = new Set(['complete', 'exams', 'diploma', 'fluency']);
-const VALID_LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
-const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
-const SAFE_KEY_RE = /^[a-zA-Z0-9:_-]{1,100}$/;
-
-const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
-const cleanNum = (v, min, max, fallback = 0) => {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return fallback;
-    return Math.min(max, Math.max(min, n));
-};
-const cleanStr = (v, max = 160) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, '').trim().slice(0, max) : '');
-
-function mergeProgress(curRaw, incRaw) {
-    const cur = isObj(curRaw) ? curRaw : EMPTY_PROGRESS;
-    const inc = isObj(incRaw) ? incRaw : {};
-
-    const lessons = { ...(isObj(cur.lessons) ? cur.lessons : {}) };
-    if (isObj(inc.lessons)) {
-        for (const [k, v] of Object.entries(inc.lessons).slice(0, 2500)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = lessons[k];
-            const best = cleanNum(v.best, 0, 1, 0);
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            const attempts = Math.round(cleanNum(v.attempts, 0, 100000, 1));
-            lessons[k] = {
-                best: Math.max(cleanNum(prev?.best, 0, 1, 0), best),
-                at: Math.max(cleanNum(prev?.at, 0, 1e14, 0), at),
-                attempts: Math.max(cleanNum(prev?.attempts, 0, 100000, 0), attempts),
-            };
-        }
+// Auto-ensure learn_user_progress and learn_activity_events once per process (resets on error).
+let tableReadyPromise = null;
+function ensureProgressTables(db) {
+    if (!tableReadyPromise) {
+        tableReadyPromise = (async () => {
+            await db.run(`
+                CREATE TABLE IF NOT EXISTS learn_user_progress (
+                    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+                    progress JSONB NOT NULL DEFAULT '{"v":1,"lessons":{},"finals":{},"xp":0,"days":[],"badges":[]}'::jsonb,
+                    practice JSONB NOT NULL DEFAULT '{"dialogues":{},"ear":{},"dictations":{},"docs":{},"missions":{}}'::jsonb,
+                    study_path JSONB,
+                    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                )
+            `);
+            await db.run(`
+                CREATE TABLE IF NOT EXISTS learn_activity_events (
+                    id BIGSERIAL PRIMARY KEY,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    event_key VARCHAR(160) NOT NULL,
+                    kind VARCHAR(24) NOT NULL,
+                    item_id VARCHAR(120) NOT NULL,
+                    title VARCHAR(200) NOT NULL,
+                    subtitle VARCHAR(180),
+                    path VARCHAR(260),
+                    score REAL,
+                    max_score REAL,
+                    pct SMALLINT,
+                    xp INTEGER NOT NULL DEFAULT 0,
+                    occurred_at TIMESTAMPTZ NOT NULL,
+                    recorded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    UNIQUE (user_id, event_key)
+                )
+            `);
+            await db.run(`
+                CREATE INDEX IF NOT EXISTS learn_activity_events_user_time
+                    ON learn_activity_events(user_id, occurred_at DESC)
+            `);
+        })().catch((err) => {
+            tableReadyPromise = null;
+            throw err;
+        });
     }
-
-    const finals = { ...(isObj(cur.finals) ? cur.finals : {}) };
-    if (isObj(inc.finals)) {
-        for (const [k, v] of Object.entries(inc.finals).slice(0, 1000)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = finals[k];
-            const best = cleanNum(v.best, 0, 1, 0);
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            finals[k] = {
-                best: Math.max(cleanNum(prev?.best, 0, 1, 0), best),
-                passed: Boolean(prev?.passed) || Boolean(v.passed),
-                at: Math.max(cleanNum(prev?.at, 0, 1e14, 0), at),
-            };
-        }
-    }
-
-    const texts = { ...(isObj(cur.texts) ? cur.texts : {}) };
-    if (isObj(inc.texts)) {
-        for (const [k, v] of Object.entries(inc.texts).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = texts[k];
-            const total = Math.round(cleanNum(v.total, 1, 100, prev?.total || 5));
-            const best = Math.round(cleanNum(v.best, 0, total, 0));
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            const attempts = Math.round(cleanNum(v.attempts, 0, 100000, 1));
-            texts[k] = {
-                best: Math.max(cleanNum(prev?.best, 0, total, 0), best),
-                total: Math.max(cleanNum(prev?.total, 1, 100, 1), total),
-                at: Math.max(cleanNum(prev?.at, 0, 1e14, 0), at),
-                attempts: Math.max(cleanNum(prev?.attempts, 0, 100000, 0), attempts),
-            };
-        }
-    }
-
-    const courseTests = { ...(isObj(cur.courseTests) ? cur.courseTests : {}) };
-    if (isObj(inc.courseTests)) {
-        for (const [k, v] of Object.entries(inc.courseTests).slice(0, 200)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v) || !VALID_LEVELS.has(v.level)) continue;
-            const prev = courseTests[k];
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            if (!prev || at >= cleanNum(prev.at, 0, 1e14, 0)) courseTests[k] = { level: v.level, at };
-        }
-    }
-
-    const games = { ...(isObj(cur.games) ? cur.games : {}) };
-    if (isObj(inc.games)) {
-        for (const [k, v] of Object.entries(inc.games).slice(0, 50)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = games[k];
-            games[k] = {
-                best: Math.max(cleanNum(prev?.best, 0, 1e6, 0), cleanNum(v.best, 0, 1e6, 0)),
-                plays: Math.max(Math.round(cleanNum(prev?.plays, 0, 1e6, 0)), Math.round(cleanNum(v.plays, 0, 1e6, 0))),
-                at: Math.max(cleanNum(prev?.at, 0, 1e14, 0), cleanNum(v.at, 0, 1e14, Date.now())),
-            };
-        }
-    }
-
-    const story = { ...(isObj(cur.story) ? cur.story : {}) };
-    if (isObj(inc.story)) {
-        for (const [k, v] of Object.entries(inc.story).slice(0, 200)) {
-            if (!SAFE_KEY_RE.test(k)) continue;
-            story[k] = Math.max(cleanNum(story[k], 0, 3, 0), Math.round(cleanNum(v, 0, 3, 0)));
-        }
-    }
-
-    const daySet = new Set([
-        ...(Array.isArray(cur.days) ? cur.days : []).filter(d => typeof d === 'string' && DAY_RE.test(d)),
-        ...(Array.isArray(inc.days) ? inc.days : []).filter(d => typeof d === 'string' && DAY_RE.test(d)),
-    ]);
-    const days = [...daySet].sort().slice(-120);
-
-    const badgeSet = new Set([
-        ...(Array.isArray(cur.badges) ? cur.badges : []).filter(b => typeof b === 'string' && SAFE_KEY_RE.test(b)),
-        ...(Array.isArray(inc.badges) ? inc.badges : []).filter(b => typeof b === 'string' && SAFE_KEY_RE.test(b)),
-    ]);
-    const badges = [...badgeSet].slice(0, 40);
-
-    let placement = isObj(cur.placement) ? cur.placement : undefined;
-    if (isObj(inc.placement) && VALID_LEVELS.has(inc.placement.level)) {
-        const incAt = cleanNum(inc.placement.at, 0, 1e14, Date.now());
-        if (!placement || incAt >= cleanNum(placement.at, 0, 1e14, 0)) {
-            placement = { level: inc.placement.level, score: cleanNum(inc.placement.score, 0, 1, 0), at: incAt };
-        }
-    }
-
-    let last = isObj(cur.last) ? cur.last : undefined;
-    if (isObj(inc.last) && typeof inc.last.path === 'string') {
-        const incAt = cleanNum(inc.last.at, 0, 1e14, Date.now());
-        if (!last || incAt >= cleanNum(last.at, 0, 1e14, 0)) {
-            last = {
-                path: cleanStr(inc.last.path, 220),
-                title: cleanStr(inc.last.title, 160),
-                course: cleanStr(inc.last.course, 160),
-                at: incAt,
-            };
-        }
-    }
-
-    let daily = isObj(cur.daily) ? cur.daily : undefined;
-    if (isObj(inc.daily) && typeof inc.daily.day === 'string' && DAY_RE.test(inc.daily.day)) {
-        if (!daily || inc.daily.day >= (daily.day || '')) {
-            daily = {
-                day: inc.daily.day,
-                guesses: Array.isArray(inc.daily.guesses) ? inc.daily.guesses.slice(0, 12).map(g => cleanStr(g, 60)) : [],
-                won: Boolean(inc.daily.won),
-                streak: Math.max(Math.round(cleanNum(daily?.streak, 0, 5000, 0)), Math.round(cleanNum(inc.daily.streak, 0, 5000, 0))),
-                ...(typeof inc.daily.lastWin === 'string' && DAY_RE.test(inc.daily.lastWin) ? { lastWin: inc.daily.lastWin } : (daily?.lastWin ? { lastWin: daily.lastWin } : {})),
-                wins: Math.max(Math.round(cleanNum(daily?.wins, 0, 5000, 0)), Math.round(cleanNum(inc.daily.wins, 0, 5000, 0))),
-            };
-        }
-    }
-
-    const storyVoice = inc.storyVoice === 'm' || inc.storyVoice === 'f' ? inc.storyVoice : (cur.storyVoice === 'm' ? 'm' : 'f');
-    const name = cleanStr(inc.name, 60) || cleanStr(cur.name, 60) || undefined;
-
-    return {
-        v: 1,
-        lessons,
-        finals,
-        xp: Math.round(Math.max(cleanNum(cur.xp, 0, 1e8, 0), cleanNum(inc.xp, 0, 1e8, 0))),
-        days,
-        badges,
-        ...(Object.keys(texts).length ? { texts } : {}),
-        ...(Object.keys(courseTests).length ? { courseTests } : {}),
-        ...(Object.keys(games).length ? { games } : {}),
-        ...(Object.keys(story).length ? { story } : {}),
-        ...(placement ? { placement } : {}),
-        ...(daily ? { daily } : {}),
-        ...(last ? { last } : {}),
-        ...(name ? { name } : {}),
-        storyVoice,
-    };
+    return tableReadyPromise;
 }
 
-function mergePractice(curRaw, incRaw) {
-    const cur = isObj(curRaw) ? curRaw : EMPTY_PRACTICE;
-    const inc = isObj(incRaw) ? incRaw : {};
-
-    const dialogues = { ...(isObj(cur.dialogues) ? cur.dialogues : {}) };
-    if (isObj(inc.dialogues)) {
-        for (const [k, v] of Object.entries(inc.dialogues).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k) || !Array.isArray(v) || v.length < 2) continue;
-            const prev = dialogues[k];
-            const score = Math.round(cleanNum(v[0], 0, 100, 0));
-            const total = Math.round(cleanNum(v[1], 1, 100, 1));
-            if (!Array.isArray(prev) || score >= cleanNum(prev[0], 0, 100, 0)) dialogues[k] = [score, total];
+async function syncActivityEvents(db, userId, progress, practice) {
+    const events = extractActivityEvents(progress, practice);
+    if (!events.length) return;
+    try {
+        const values = [];
+        const params = [];
+        for (const ev of events) {
+            const base = params.length;
+            values.push(
+                `($${base + 1}::int, $${base + 2}::varchar, $${base + 3}::varchar, $${base + 4}::varchar, `
+                + `$${base + 5}::varchar, $${base + 6}::varchar, $${base + 7}::varchar, $${base + 8}::real, `
+                + `$${base + 9}::real, $${base + 10}::smallint, $${base + 11}::int, $${base + 12}::timestamptz)`,
+            );
+            params.push(
+                userId,
+                ev.eventKey,
+                ev.kind,
+                ev.itemId,
+                ev.title,
+                ev.subtitle,
+                ev.path,
+                ev.score,
+                ev.maxScore,
+                ev.pct,
+                ev.xp,
+                ev.occurredAtIso,
+            );
         }
+        await db.run(
+            `INSERT INTO learn_activity_events
+                (user_id, event_key, kind, item_id, title, subtitle, path, score, max_score, pct, xp, occurred_at)
+             VALUES ${values.join(', ')}
+             ON CONFLICT (user_id, event_key) DO UPDATE SET
+                title = EXCLUDED.title,
+                subtitle = COALESCE(EXCLUDED.subtitle, learn_activity_events.subtitle),
+                path = COALESCE(EXCLUDED.path, learn_activity_events.path),
+                score = CASE
+                    WHEN EXCLUDED.score IS NULL THEN learn_activity_events.score
+                    WHEN learn_activity_events.score IS NULL THEN EXCLUDED.score
+                    ELSE GREATEST(learn_activity_events.score, EXCLUDED.score)
+                END,
+                max_score = CASE
+                    WHEN EXCLUDED.max_score IS NULL THEN learn_activity_events.max_score
+                    WHEN learn_activity_events.max_score IS NULL THEN EXCLUDED.max_score
+                    ELSE GREATEST(learn_activity_events.max_score, EXCLUDED.max_score)
+                END,
+                pct = CASE
+                    WHEN EXCLUDED.pct IS NULL THEN learn_activity_events.pct
+                    WHEN learn_activity_events.pct IS NULL THEN EXCLUDED.pct
+                    ELSE GREATEST(learn_activity_events.pct, EXCLUDED.pct)
+                END,
+                xp = GREATEST(learn_activity_events.xp, EXCLUDED.xp),
+                occurred_at = GREATEST(learn_activity_events.occurred_at, EXCLUDED.occurred_at),
+                recorded_at = now()`,
+            params,
+        );
+    } catch (err) {
+        console.warn('[learn-progress] activity log sync warning:', err.message);
     }
-
-    const ear = { ...(isObj(cur.ear) ? cur.ear : {}) };
-    if (isObj(inc.ear)) {
-        for (const [k, v] of Object.entries(inc.ear).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k)) continue;
-            ear[k] = Math.max(cleanNum(ear[k], 0, 100, 0), Math.round(cleanNum(v, 0, 100, 0)));
-        }
-    }
-
-    const dictations = { ...(isObj(cur.dictations) ? cur.dictations : {}) };
-    if (isObj(inc.dictations)) {
-        for (const [k, v] of Object.entries(inc.dictations).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = dictations[k];
-            const grade = cleanNum(v.grade, 0, 20, 0);
-            const pct = cleanNum(v.pct, 0, 100, 0);
-            const attempts = Math.round(cleanNum(v.attempts, 0, 100000, 1));
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            const mode = ['guided', 'sentence', 'challenge', 'exam'].includes(v.mode) ? v.mode : (prev?.mode || 'guided');
-            dictations[k] = {
-                grade: Math.max(cleanNum(prev?.grade, 0, 20, 0), grade),
-                pct: Math.max(cleanNum(prev?.pct, 0, 100, 0), pct),
-                mode: grade >= cleanNum(prev?.grade, 0, 20, 0) ? mode : (prev?.mode || mode),
-                attempts: Math.max(cleanNum(prev?.attempts, 0, 100000, 0), attempts),
-                at: Math.max(cleanNum(prev?.at, 0, 1e14, 0), at),
-            };
-        }
-    }
-
-    const docs = { ...(isObj(cur.docs) ? cur.docs : {}) };
-    if (isObj(inc.docs)) {
-        for (const [k, v] of Object.entries(inc.docs).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
-            const prev = docs[k];
-            const total = Math.round(cleanNum(v.total, 1, 100, prev?.total || 1));
-            const correct = Math.round(cleanNum(v.correct, 0, total, 0));
-            const at = cleanNum(v.at, 0, 1e14, Date.now());
-            if (!prev || correct >= cleanNum(prev.correct, 0, 100, 0)) {
-                docs[k] = { correct: Math.max(cleanNum(prev?.correct, 0, total, 0), correct), total, at };
-            }
-        }
-    }
-
-    const missions = { ...(isObj(cur.missions) ? cur.missions : {}) };
-    if (isObj(inc.missions)) {
-        for (const [k, v] of Object.entries(inc.missions).slice(0, 500)) {
-            if (!SAFE_KEY_RE.test(k)) continue;
-            const at = cleanNum(v, 0, 1e14, Date.now());
-            if (!missions[k] || at < cleanNum(missions[k], 0, 1e14, at)) missions[k] = at;
-        }
-    }
-
-    return { dialogues, ear, dictations, docs, missions };
 }
 
-function mergeStudyPath(cur, inc) {
-    const valid = (x) => isObj(x) && VALID_GOALS.has(x.goal) && VALID_LEVELS.has(x.level);
-    const c = valid(cur) ? cur : null;
-    const i = valid(inc) ? inc : null;
-    if (!i) return c;
-    if (!c) return { goal: i.goal, level: i.level, picked: Boolean(i.picked), updatedAt: cleanNum(i.updatedAt, 0, 1e14, Date.now()) };
-    const iAt = cleanNum(i.updatedAt, 0, 1e14, Date.now());
-    const cAt = cleanNum(c.updatedAt, 0, 1e14, 0);
-    if (iAt >= cAt) return { goal: i.goal, level: i.level, picked: Boolean(i.picked), updatedAt: iAt };
-    return c;
+// Per-user in-process mutex so rapid concurrent PUT/PATCH requests serialize
+// cleanly without needing SQL transactions over a shared connection client.
+const userQueues = new Map();
+function withUserLock(userId, fn) {
+    const key = String(userId);
+    const prev = userQueues.get(key) || Promise.resolve();
+    const run = prev.catch(() => {}).then(fn);
+    const tail = run.finally(() => {
+        if (userQueues.get(key) === tail) userQueues.delete(key);
+    });
+    userQueues.set(key, tail);
+    return run;
+}
+
+async function handleMergeSave(req, res) {
+    const userId = req.siteUser.id;
+    try {
+        await ensureProgressTables(req.db);
+        const saved = await withUserLock(userId, async () => {
+            const existing = await req.db.get(
+                'SELECT progress, practice, study_path FROM learn_user_progress WHERE user_id = $1',
+                [userId],
+            );
+            const nextProgress = mergeProgress(existing?.progress, req.body?.progress);
+            const nextPractice = mergePractice(existing?.practice, req.body?.practice);
+            const nextStudyPath = mergeStudyPath(existing?.study_path, req.body?.studyPath);
+
+            const row = await req.db.get(
+                `INSERT INTO learn_user_progress (user_id, progress, practice, study_path, updated_at)
+                 VALUES ($1, $2::jsonb, $3::jsonb, $4::jsonb, now())
+                 ON CONFLICT (user_id) DO UPDATE SET
+                    progress = EXCLUDED.progress,
+                    practice = EXCLUDED.practice,
+                    study_path = EXCLUDED.study_path,
+                    updated_at = now()
+                 RETURNING progress, practice, study_path, updated_at`,
+                [userId, JSON.stringify(nextProgress), JSON.stringify(nextPractice), nextStudyPath ? JSON.stringify(nextStudyPath) : null],
+            );
+            await syncActivityEvents(req.db, userId, nextProgress, nextPractice);
+            return row;
+        });
+
+        res.json({
+            ok: true,
+            progress: saved.progress,
+            practice: saved.practice,
+            studyPath: saved.study_path,
+            updatedAt: saved.updated_at,
+        });
+    } catch (err) {
+        console.error('[learn-progress] save failed:', err.message);
+        res.status(500).json({ error: 'Could not save your progress.' });
+    }
 }
 
 router.get('/', async (req, res) => {
     try {
+        await ensureProgressTables(req.db);
         const row = await req.db.get(
             'SELECT progress, practice, study_path, updated_at FROM learn_user_progress WHERE user_id = $1',
             [req.siteUser.id],
@@ -290,45 +213,165 @@ router.get('/', async (req, res) => {
     }
 });
 
-router.put('/', syncLimit, async (req, res) => {
+router.get('/dashboard', async (req, res) => {
     const userId = req.siteUser.id;
     try {
-        const existing = await req.db.get(
-            'SELECT progress, practice, study_path FROM learn_user_progress WHERE user_id = $1',
-            [userId],
-        );
-        const nextProgress = mergeProgress(existing?.progress, req.body?.progress);
-        const nextPractice = mergePractice(existing?.practice, req.body?.practice);
-        const nextStudyPath = mergeStudyPath(existing?.study_path, req.body?.studyPath);
+        await ensureProgressTables(req.db);
+        const safeAll = (sql, params) => req.db.all(sql, params).catch(() => []);
+        const safeGet = (sql, params) => req.db.get(sql, params).catch(() => null);
 
-        const saved = await req.db.get(
-            `INSERT INTO learn_user_progress (user_id, progress, practice, study_path, updated_at)
-             VALUES ($1, $2::jsonb, $3::jsonb, $4::jsonb, now())
-             ON CONFLICT (user_id) DO UPDATE SET
-                progress = EXCLUDED.progress,
-                practice = EXCLUDED.practice,
-                study_path = EXCLUDED.study_path,
-                updated_at = now()
-             RETURNING progress, practice, study_path, updated_at`,
-            [userId, JSON.stringify(nextProgress), JSON.stringify(nextPractice), nextStudyPath ? JSON.stringify(nextStudyPath) : null],
+        const [progressRow, masteryRows, moduleAttemptRows, finalAttemptRows, certRows, settings, dailyEventRows, totalEventsRow] = await Promise.all([
+            req.db.get(
+                'SELECT progress, practice, study_path, updated_at FROM learn_user_progress WHERE user_id = $1',
+                [userId],
+            ),
+            safeAll(
+                `SELECT goal, level, module_id, module_index, best_correct, question_count,
+                        best_percent, pass_percent, passed, attempts_count, passed_at, updated_at
+                   FROM learn_module_mastery
+                  WHERE user_id = $1
+                  ORDER BY updated_at DESC`,
+                [userId],
+            ),
+            safeAll(
+                `SELECT id, goal, level, module_id, module_index, correct, question_count,
+                        score_percent, passed, pass_percent, section_breakdown, submitted_at
+                   FROM learn_module_assessment_attempts
+                  WHERE user_id = $1 AND submitted_at IS NOT NULL
+                  ORDER BY submitted_at DESC
+                  LIMIT 25`,
+                [userId],
+            ),
+            safeAll(
+                `SELECT id, goal, level, correct, question_count, score_percent, passed,
+                        pass_percent, section_breakdown, submitted_at
+                   FROM learn_path_assessment_attempts
+                  WHERE user_id = $1 AND submitted_at IS NOT NULL
+                  ORDER BY submitted_at DESC
+                  LIMIT 20`,
+                [userId],
+            ),
+            safeAll(
+                'SELECT * FROM learn_path_certificates WHERE user_id = $1 ORDER BY issued_at DESC',
+                [userId],
+            ),
+            certificates.getSettings(req.db).catch(() => ({
+                certificatesEnabled: true,
+                modulePassPercent: 80,
+                passPercent: 80,
+            })),
+            safeAll(
+                `SELECT to_char(occurred_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day, COUNT(*)::int AS cnt
+                   FROM learn_activity_events
+                  WHERE user_id = $1 AND occurred_at >= now() - interval '84 days'
+                  GROUP BY 1`,
+                [userId],
+            ),
+            safeGet(
+                'SELECT COUNT(*)::int AS total FROM learn_activity_events WHERE user_id = $1',
+                [userId],
+            ),
+        ]);
+
+        const computePct = (r) => (
+            Number.isInteger(r.score_percent)
+                ? r.score_percent
+                : (Number(r.question_count) > 0 ? Math.round((Number(r.correct) * 100) / Number(r.question_count)) : 0)
         );
+
+        const dailyActivityCounts = {};
+        const addDayCount = (dayStr, n = 1) => {
+            if (typeof dayStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dayStr)) return;
+            dailyActivityCounts[dayStr] = (dailyActivityCounts[dayStr] || 0) + (Number(n) || 1);
+        };
+        for (const r of dailyEventRows) addDayCount(r.day, r.cnt);
+        for (const r of moduleAttemptRows) {
+            if (r.submitted_at) addDayCount(new Date(r.submitted_at).toISOString().slice(0, 10), 1);
+        }
+        for (const r of finalAttemptRows) {
+            if (r.submitted_at) addDayCount(new Date(r.submitted_at).toISOString().slice(0, 10), 1);
+        }
+        for (const r of certRows) {
+            if (r.issued_at) addDayCount(new Date(r.issued_at).toISOString().slice(0, 10), 1);
+        }
+
+        const totalEvents = Number(totalEventsRow?.total) || 0;
 
         res.json({
-            ok: true,
-            progress: saved.progress,
-            practice: saved.practice,
-            studyPath: saved.study_path,
-            updatedAt: saved.updated_at,
+            progress: progressRow?.progress || EMPTY_PROGRESS,
+            practice: progressRow?.practice || EMPTY_PRACTICE,
+            studyPath: progressRow?.study_path || null,
+            updatedAt: progressRow?.updated_at || null,
+            dailyActivityCounts,
+            dbStats: {
+                totalEvents,
+                lastSavedAt: progressRow?.updated_at || null,
+                verified: true,
+            },
+            moduleMastery: masteryRows.map(r => ({
+                goal: r.goal,
+                level: r.level,
+                moduleId: r.module_id,
+                moduleIndex: r.module_index,
+                bestCorrect: Number(r.best_correct) || 0,
+                questionCount: Number(r.question_count) || 10,
+                bestPercent: Number(r.best_percent) || 0,
+                passPercent: Number(r.pass_percent) || settings.modulePassPercent || 80,
+                passed: Boolean(r.passed),
+                attemptsCount: Number(r.attempts_count) || 0,
+                passedAt: r.passed_at || null,
+                updatedAt: r.updated_at || null,
+            })),
+            moduleAttempts: moduleAttemptRows.map(r => ({
+                id: r.id,
+                goal: r.goal,
+                level: r.level,
+                moduleId: r.module_id,
+                moduleIndex: r.module_index,
+                correct: Number(r.correct) || 0,
+                questionCount: Number(r.question_count) || 0,
+                scorePercent: computePct(r),
+                passed: Boolean(r.passed),
+                passPercent: Number(r.pass_percent) || settings.modulePassPercent || 80,
+                sectionBreakdown: Array.isArray(r.section_breakdown) ? r.section_breakdown : null,
+                submittedAt: r.submitted_at,
+            })),
+            finalAttempts: finalAttemptRows.map(r => ({
+                id: r.id,
+                goal: r.goal,
+                level: r.level,
+                correct: Number(r.correct) || 0,
+                questionCount: Number(r.question_count) || 0,
+                scorePercent: computePct(r),
+                passed: Boolean(r.passed),
+                passPercent: Number(r.pass_percent) || settings.passPercent || 80,
+                sectionBreakdown: Array.isArray(r.section_breakdown) ? r.section_breakdown : null,
+                submittedAt: r.submitted_at,
+            })),
+            certificates: certRows.map(certificates.privateRecord),
+            settings: {
+                certificatesEnabled: Boolean(settings.certificatesEnabled),
+                modulePassPercent: Number(settings.modulePassPercent) || 80,
+                finalPassPercent: Number(settings.passPercent) || 80,
+            },
         });
     } catch (err) {
-        console.error('[learn-progress] save failed:', err.message);
-        res.status(500).json({ error: 'Could not save your progress.' });
+        console.error('[learn-progress] dashboard failed:', err.message);
+        res.status(500).json({ error: 'Could not load your learner dashboard.' });
     }
 });
 
+router.put('/', syncLimit, handleMergeSave);
+router.patch('/', syncLimit, handleMergeSave);
+
 router.delete('/', syncLimit, async (req, res) => {
+    const userId = req.siteUser.id;
     try {
-        await req.db.run('DELETE FROM learn_user_progress WHERE user_id = $1', [req.siteUser.id]);
+        await ensureProgressTables(req.db);
+        await withUserLock(userId, async () => {
+            await req.db.run('DELETE FROM learn_user_progress WHERE user_id = $1', [userId]);
+            await req.db.run('DELETE FROM learn_activity_events WHERE user_id = $1', [userId]);
+        });
         res.json({ ok: true, progress: EMPTY_PROGRESS, practice: EMPTY_PRACTICE });
     } catch (err) {
         console.error('[learn-progress] reset failed:', err.message);

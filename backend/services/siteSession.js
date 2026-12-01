@@ -185,7 +185,15 @@ function isSiteOrigin(origin) {
 /** Changes must come from the website, as JSON (no form or image on another site can send that). */
 function siteWriteGuard(req, res, next) {
     if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
-    if (!isSiteOrigin(req.headers.origin)) return res.status(403).json({ error: 'Request refused.', code: 'BAD_ORIGIN' });
+    let origin = req.headers.origin;
+    if (!origin && typeof req.headers.referer === 'string') {
+        try {
+            origin = new URL(req.headers.referer).origin;
+        } catch {
+            origin = '';
+        }
+    }
+    if (!isSiteOrigin(origin)) return res.status(403).json({ error: 'Request refused.', code: 'BAD_ORIGIN' });
     if (!req.is('application/json')) return res.status(415).json({ error: 'Request refused.', code: 'BAD_CONTENT_TYPE' });
     return next();
 }

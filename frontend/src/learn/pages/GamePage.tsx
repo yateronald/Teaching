@@ -9,6 +9,7 @@ import { itemTier } from '../access';
 import { stop as stopAudio } from '../audio';
 import { G } from '../games/copy';
 import { freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import DailyWord from '../games/DailyWord';
 import { GameArt, Stars } from '../games/frame';
 import GenderBlitz from '../games/GenderBlitz';
@@ -110,6 +111,7 @@ export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta })
             {mounted && game.id === 'daily' && p.daily && (
               <p className="gx-best"><TrophyOutlined /> {g.dailyStreak} : <b>{g.dailyDays(p.daily.streak)}</b> · {g.dailyWins} : <b>{p.daily.wins}</b></p>
             )}
+            <LoginTrackReminder lang={lang} context="game" variant="inline" />
             <noscript><p className="lx-note">{ui.lesson.noJs}</p></noscript>
           </div>
           <div className="gx-hero-art">

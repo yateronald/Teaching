@@ -24,6 +24,7 @@ import type { StepHandle } from '../player/stepTypes';
 import { chime, stop as stopAudio } from '../audio';
 import { celebrate } from '../player/EndScreen';
 import { Overlay, useScrollLock } from './LessonPage';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
 const PER_LEVEL = 4;
 
@@ -217,6 +218,7 @@ export default function PlacementPage({ lang }: { lang: Lang }) {
                 <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={() => setPhase('test')}>{pl.start}<ArrowRightOutlined /></button>
               </>
             )}
+            <LoginTrackReminder lang={lang} context="placement" variant="inline" />
           </div>
           <figure className="lx-cat-img"><img src={imageUrl('placement')} alt="" width="1200" height="675" fetchPriority="high" /></figure>
         </div>
@@ -234,7 +236,7 @@ export default function PlacementPage({ lang }: { lang: Lang }) {
 
       {phase === 'test' && (
         <Overlay>
-          <Test lang={lang} onExit={() => setPhase('intro')} onDone={(lvl, score) => { recordPlacement(lvl, score); setStudyLevel(lvl, true); setFresh(lvl); setPhase('intro'); celebrate(); window.scrollTo({ top: 0 }); }} />
+          <Test lang={lang} onExit={() => setPhase('intro')} onDone={(lvl, score) => { recordPlacement(lvl, score, { title: `${pl.eyebrow}: ${lvl}`, path: placementPath(lang) }); setStudyLevel(lvl, true); setFresh(lvl); setPhase('intro'); celebrate(); window.scrollTo({ top: 0 }); }} />
         </Overlay>
       )}
     </LearnShell>

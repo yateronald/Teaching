@@ -26,27 +26,36 @@ export function judge(given: string, answers: string[]): { ok: boolean; exact: b
 
 // ── Best scores, only persisted while signed in ──
 const KEY = 'lfwn-ear';
-const userKey = () => {
+const AT_KEY = 'lfwn-ear-at';
+const userKey = (base = KEY) => {
   const uid = signedInUserId();
-  return uid ? `${KEY}:u:${uid}` : null;
+  return uid ? `${base}:u:${uid}` : null;
 };
 
 export function readBest(): Record<string, number> {
-  const k = userKey();
+  const k = userKey(KEY);
   if (!k || typeof window === 'undefined') return {};
   try { return JSON.parse(localStorage.getItem(k) || '{}') as Record<string, number>; } catch { return {}; }
 }
 
 export function saveBest(id: string, score: number) {
-  const k = userKey();
+  const k = userKey(KEY);
+  const ak = userKey(AT_KEY);
   if (!k || typeof window === 'undefined') return;
   try {
     const all = readBest();
-    if (!(all[id] >= score)) {
+    const prev = all[id];
+    if (prev === undefined || score > prev) {
       all[id] = score;
       localStorage.setItem(k, JSON.stringify(all));
-      notifyProgressChanged();
     }
+    if (ak) {
+      let atMap: Record<string, number> = {};
+      try { atMap = JSON.parse(localStorage.getItem(ak) || '{}') as Record<string, number>; } catch { atMap = {}; }
+      atMap[id] = Date.now();
+      localStorage.setItem(ak, JSON.stringify(atMap));
+    }
+    notifyProgressChanged();
     window.dispatchEvent(new Event('lfwn-activity-update'));
   } catch { /* private window: nothing kept */ }
 }

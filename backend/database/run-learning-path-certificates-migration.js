@@ -7,7 +7,11 @@ async function migrate() {
     const db = new Database();
     try {
         await db.initialize();
-        for (const file of ['038_learning_path_certificates.sql', '039_learning_path_assessments_and_progress.sql']) {
+        for (const file of [
+            '038_learning_path_certificates.sql',
+            '039_learning_path_assessments_and_progress.sql',
+            '040_learn_activity_events.sql',
+        ]) {
             await db.run(await fs.readFile(path.join(__dirname, 'migrations', file), 'utf8'));
             console.log(`Applied migration: ${file}`);
         }

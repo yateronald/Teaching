@@ -325,7 +325,11 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
             </button>
 
             {activeSummary && account.user ? (
-              <Link to={hubPath(lang)} className="ac-status-pill" title={`${activeSummary.goalShort} · ${activeSummary.level}`}>
+              <Link
+                to={progressPath(lang)}
+                className="ac-status-pill"
+                title={lang === 'fr' ? `${activeSummary.goalShort} · ${activeSummary.level} · Ouvrir mon tableau de bord` : `${activeSummary.goalShort} · ${activeSummary.level} · Open my dashboard`}
+              >
                 <span className={`ac-status-lvl ${levelBand(activeSummary.level)}`}>{activeSummary.level}</span>
                 <span className="ac-status-pct">{activeSummary.pct}%</span>
               </Link>
@@ -333,10 +337,10 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
               <Link
                 to={accountPath('signIn', lang, pathname)}
                 className="ac-status-pill is-guest"
-                title={lang === 'fr' ? 'Connectez-vous pour enregistrer votre progression et obtenir vos certificats' : 'Sign in to track your performance and earn certificates'}
+                title={lang === 'fr' ? 'Mode invité : votre progression sera perdue sans connexion. Connectez-vous pour tout sauvegarder.' : 'Guest mode: your progress will be lost. Sign in to save everything.'}
               >
                 <span className={`ac-status-lvl ${levelBand(saved.level)}`}>{saved.level}</span>
-                <span className="ac-status-pct">{lang === 'fr' ? 'Hors suivi' : 'Not saved'}</span>
+                <span className="ac-status-pct">{lang === 'fr' ? 'Non sauvegardé' : 'Not saved'}</span>
               </Link>
             ) : null}
 

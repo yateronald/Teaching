@@ -96,11 +96,15 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
       title: next ? tx(next.title, lang) : ladder ? tx(course.title, lang) : UI[lang].course.final,
       course: tx(course.title, lang),
       at: Date.now(),
+    }, {
+      title,
+      course: tx(course.title, lang),
+      path: lessonPath(course, lesson, lang),
     });
     setBadges(r.fresh);
     setOutcome(o);
     setPhase('end');
-  }, [lesson.id, next, course, lang, afterHref, ladder]);
+  }, [lesson, next, course, lang, afterHref, ladder, title]);
 
   const start = () => {
     trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: tx(course.title, lang), itemTitle: title });

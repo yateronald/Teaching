@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
+  BarChartOutlined, CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
 } from '@ant-design/icons';
+import { progressPath } from '../paths';
 import type { Lang } from '../types';
 import { resolveUserBadge } from './identity';
 import { accountPath } from './paths';
@@ -13,6 +14,7 @@ import { signOut, useAccount } from './store';
 const LABEL = {
   en: {
     menu: 'Account menu',
+    dashboard: 'My Dashboard',
     profile: 'Profile',
     subscription: 'Subscription',
     portal: (badge: string) => `${badge} portal`,
@@ -22,6 +24,7 @@ const LABEL = {
   },
   fr: {
     menu: 'Menu du compte',
+    dashboard: 'Mon tableau de bord',
     profile: 'Profil',
     subscription: 'Abonnement',
     portal: (badge: string) => `Portail ${badge}`,
@@ -106,6 +109,17 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
           </div>
 
           <div className="lp-um-list">
+            {account.user && (
+              <Link
+                to={progressPath(lang)}
+                role="menuitem"
+                className="lp-um-item"
+                onClick={() => setOpen(false)}
+              >
+                <BarChartOutlined aria-hidden />
+                <span>{t.dashboard}</span>
+              </Link>
+            )}
             {account.user ? (
               <Link
                 to={accountPath('account', lang)}

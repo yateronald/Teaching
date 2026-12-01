@@ -23,6 +23,7 @@ import { AccessGate } from '../account/AccessGate';
 import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, useAccount } from '../account/store';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
 const PASS = 0.7;
 
@@ -67,7 +68,10 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
     const ok = o.score >= PASS;
     trackLearning({ kind: 'final', action: 'finish', course: course.id, score: o.score, passed: ok });
     const allLessons = (lessons ?? []).every(l => p.lessons[l.id]);
-    setFresh(recordFinal(course.id, o.score, ok, Math.round(o.score * 100), ok && allLessons));
+    setFresh(recordFinal(course.id, o.score, ok, Math.round(o.score * 100), ok && allLessons, {
+      title,
+      path: finalPath(course, lang),
+    }));
     setResult(o);
     setPhase('intro');
     if (ok) celebrate();
@@ -98,6 +102,7 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
                 </button>}
                 <Link to={coursePath(course, lang)} className="lp-btn lp-btn-ghost lp-btn-lg">{ui.lesson.backToCourse}</Link>
               </div>
+              <LoginTrackReminder lang={lang} context="course" variant="inline" />
             </div>
           </div>
         </div>

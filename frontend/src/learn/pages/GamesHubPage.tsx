@@ -17,6 +17,7 @@ import { Crumbs, LearnShell, useDemo, useMounted } from '../shell';
 import { tx, type Lang } from '../types';
 import { UI } from '../ui';
 import { freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
 const WHY_ICONS = [<CustomerServiceOutlined />, <EditOutlined />, <SafetyCertificateOutlined />];
 
@@ -122,6 +123,9 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
 
       <div className="lp-wrap">
         <PremiumInfoWidget lang={lang} variant="banner" />
+        <div style={{ marginTop: 14 }}>
+          <LoginTrackReminder lang={lang} context="game" variant="banner" />
+        </div>
       </div>
 
       <section className="lp-section" aria-labelledby="gx-all">

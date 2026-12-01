@@ -5,12 +5,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ArrowRightOutlined, CheckCircleFilled, CrownFilled, EyeInvisibleOutlined, EyeOutlined,
+  ArrowRightOutlined, BarChartOutlined, CheckCircleFilled, CrownFilled, EyeInvisibleOutlined, EyeOutlined,
   LaptopOutlined, LoadingOutlined, LockOutlined, LogoutOutlined, MailOutlined,
   UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
 import { LearnShell, useMounted } from '../shell';
-import { hubPath } from '../paths';
+import { hubPath, progressPath } from '../paths';
 import type { Lang } from '../types';
 import { apiUrl, siteApi, type ApiError } from './api';
 import { ACCOUNT_COPY, errorText } from './copy';
@@ -899,6 +899,14 @@ export function AccountPage({ lang }: { lang: Lang }) {
             </div>
 
             <div className="ax-prof-actions">
+              <Link
+                to={progressPath(lang)}
+                className="lp-btn lp-btn-primary lp-btn-sm"
+              >
+                <BarChartOutlined aria-hidden />
+                <span>{lang === 'fr' ? 'Tableau de bord' : 'Learning Dashboard'}</span>
+                <ArrowRightOutlined aria-hidden />
+              </Link>
               <Link
                 to={accountPath('subscription', lang)}
                 className={`lp-btn ${showUpgradeCta ? 'lp-btn-primary' : 'lp-btn-ghost'} lp-btn-sm`}

@@ -13,11 +13,21 @@ const PATH_KEY = 'lfwn-study-path-v1';
 const DOCS_KEY = 'lfwn-listening-v1';
 const MISSIONS_KEY = 'lfwn-mission-v1';
 const DIALOGUE_KEY = 'lfwn-dialogue';
+const DIALOGUE_AT_KEY = 'lfwn-dialogue-at';
 const EAR_KEY = 'lfwn-ear';
+const EAR_AT_KEY = 'lfwn-ear-at';
 const DICTATION_KEY = 'lfwn-dictation-v1';
 const ACTIVITY_EVENT = 'lfwn-activity-update';
 
-const ALL_PRACTICE_PREFIXES = [DIALOGUE_KEY, EAR_KEY, DICTATION_KEY, DOCS_KEY, MISSIONS_KEY];
+const ALL_PRACTICE_PREFIXES = [
+  DIALOGUE_KEY,
+  DIALOGUE_AT_KEY,
+  EAR_KEY,
+  EAR_AT_KEY,
+  DICTATION_KEY,
+  DOCS_KEY,
+  MISSIONS_KEY,
+];
 
 function scopedKey(base: string): string | null {
   const uid = signedInUserId();
@@ -146,6 +156,8 @@ export interface PracticeActivitySnapshot {
   dictations: Record<string, DictationBest>;
   docs: Record<string, ListeningDocRecord>;
   missions: Record<string, number>;
+  dialogueAt?: Record<string, number>;
+  earAt?: Record<string, number>;
 }
 
 const EMPTY_PRACTICE: PracticeActivitySnapshot = {
@@ -180,12 +192,16 @@ function readPracticeSnapshot(): PracticeActivitySnapshot {
   const tag = String(uid);
   if (practiceLoadedForKey === tag) return practiceCache;
   practiceLoadedForKey = tag;
+  const dialogueAt = safeParse<Record<string, number>>(scopedKey(DIALOGUE_AT_KEY), {});
+  const earAt = safeParse<Record<string, number>>(scopedKey(EAR_AT_KEY), {});
   practiceCache = {
     dialogues: safeParse<Record<string, [number, number]>>(scopedKey(DIALOGUE_KEY), {}),
     ear: safeParse<Record<string, number>>(scopedKey(EAR_KEY), {}),
     dictations: safeParse<Record<string, DictationBest>>(scopedKey(DICTATION_KEY), {}),
     docs: safeParse<Record<string, ListeningDocRecord>>(scopedKey(DOCS_KEY), {}),
     missions: safeParse<Record<string, number>>(scopedKey(MISSIONS_KEY), {}),
+    ...(Object.keys(dialogueAt).length ? { dialogueAt } : {}),
+    ...(Object.keys(earAt).length ? { earAt } : {}),
   };
   return practiceCache;
 }
@@ -223,14 +239,27 @@ export function resetStudyActivityStorage() {
   clearActivityCaches();
 }
 
-function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<PracticeActivitySnapshot>): PracticeActivitySnapshot {
+export function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<PracticeActivitySnapshot>): PracticeActivitySnapshot {
   const dialogues: Record<string, [number, number]> = { ...cur.dialogues };
   for (const [k, v] of Object.entries(inc.dialogues ?? {})) {
-    if (!dialogues[k] || (Array.isArray(v) && v[0] >= dialogues[k][0])) dialogues[k] = v;
+    if (!Array.isArray(v) || v.length < 2) continue;
+    const prev = dialogues[k];
+    if (!prev) { dialogues[k] = [v[0], v[1]]; continue; }
+    dialogues[k] = [Math.max(prev[0], v[0]), Math.max(prev[1], v[1])];
+  }
+  const dialogueAt: Record<string, number> = { ...(cur.dialogueAt ?? {}) };
+  for (const [k, v] of Object.entries(inc.dialogueAt ?? {})) {
+    const n = Number(v) || 0;
+    if (n > 0) dialogueAt[k] = Math.max(dialogueAt[k] ?? 0, n);
   }
   const ear: Record<string, number> = { ...cur.ear };
   for (const [k, v] of Object.entries(inc.ear ?? {})) {
     ear[k] = Math.max(ear[k] ?? 0, Number(v) || 0);
+  }
+  const earAt: Record<string, number> = { ...(cur.earAt ?? {}) };
+  for (const [k, v] of Object.entries(inc.earAt ?? {})) {
+    const n = Number(v) || 0;
+    if (n > 0) earAt[k] = Math.max(earAt[k] ?? 0, n);
   }
   const dictations: Record<string, DictationBest> = { ...cur.dictations };
   for (const [k, v] of Object.entries(inc.dictations ?? {})) {
@@ -247,21 +276,33 @@ function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<Practice
   const docs: Record<string, ListeningDocRecord> = { ...cur.docs };
   for (const [k, v] of Object.entries(inc.docs ?? {})) {
     const prev = docs[k];
-    if (!prev || v.correct >= prev.correct) {
-      docs[k] = { correct: Math.max(prev?.correct ?? 0, v.correct), total: Math.max(prev?.total ?? 1, v.total), at: Math.max(prev?.at ?? 0, v.at) };
-    }
+    if (!prev) { docs[k] = v; continue; }
+    docs[k] = {
+      correct: Math.max(prev.correct, v.correct),
+      total: Math.max(prev.total, v.total),
+      at: Math.max(prev.at, v.at),
+    };
   }
   const missions: Record<string, number> = { ...cur.missions };
   for (const [k, v] of Object.entries(inc.missions ?? {})) {
-    if (!missions[k] || v < missions[k]) missions[k] = v;
+    const n = Number(v) || 0;
+    if (n > 0 && (!missions[k] || n < missions[k])) missions[k] = n;
   }
-  return { dialogues, ear, dictations, docs, missions };
+  return {
+    dialogues,
+    ear,
+    dictations,
+    docs,
+    missions,
+    ...(Object.keys(dialogueAt).length ? { dialogueAt } : {}),
+    ...(Object.keys(earAt).length ? { earAt } : {}),
+  };
 }
 
 export function hydrateServerActivity(
   serverPractice: Partial<PracticeActivitySnapshot> | null | undefined,
   serverStudyPath: Partial<SavedStudyPath> | null | undefined,
-  mergeLocal = false,
+  mergeLocal = true,
 ) {
   const uid = signedInUserId();
   if (!uid || typeof window === 'undefined') return;
@@ -273,6 +314,8 @@ export function hydrateServerActivity(
         dictations: { ...(serverPractice.dictations ?? {}) },
         docs: { ...(serverPractice.docs ?? {}) },
         missions: { ...(serverPractice.missions ?? {}) },
+        ...(serverPractice.dialogueAt ? { dialogueAt: { ...serverPractice.dialogueAt } } : {}),
+        ...(serverPractice.earAt ? { earAt: { ...serverPractice.earAt } } : {}),
       })
     : (mergeLocal ? curPractice : EMPTY_PRACTICE);
 
@@ -282,6 +325,8 @@ export function hydrateServerActivity(
     localStorage.setItem(`${DICTATION_KEY}:u:${uid}`, JSON.stringify(nextPractice.dictations));
     localStorage.setItem(`${DOCS_KEY}:u:${uid}`, JSON.stringify(nextPractice.docs));
     localStorage.setItem(`${MISSIONS_KEY}:u:${uid}`, JSON.stringify(nextPractice.missions));
+    if (nextPractice.dialogueAt) localStorage.setItem(`${DIALOGUE_AT_KEY}:u:${uid}`, JSON.stringify(nextPractice.dialogueAt));
+    if (nextPractice.earAt) localStorage.setItem(`${EAR_AT_KEY}:u:${uid}`, JSON.stringify(nextPractice.earAt));
   } catch { /* ignore */ }
   practiceCache = nextPractice;
   practiceLoadedForKey = String(uid);
@@ -296,7 +341,10 @@ export function hydrateServerActivity(
       picked: Boolean(serverStudyPath.picked),
       updatedAt: typeof serverStudyPath.updatedAt === 'number' ? serverStudyPath.updatedAt : 0,
     };
-    nextPath = (!mergeLocal || srvPath.updatedAt >= curPath.updatedAt) ? srvPath : curPath;
+    const keepLocalPicked = curPath.picked && !srvPath.picked && srvPath.updatedAt === 0;
+    if (!keepLocalPicked && (!mergeLocal || srvPath.updatedAt >= curPath.updatedAt || (srvPath.picked && !curPath.picked))) {
+      nextPath = { ...srvPath, picked: srvPath.picked || (mergeLocal && curPath.picked) };
+    }
   } else if (!mergeLocal) {
     nextPath = DEFAULT_PATH;
   }

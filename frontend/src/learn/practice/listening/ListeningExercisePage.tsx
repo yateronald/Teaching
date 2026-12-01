@@ -17,6 +17,7 @@ import { useFullExercise } from './advanced';
 import { useUnlockedPractice } from '../unlocked';
 import { saveListeningDocBest } from '../../studyPath/activityStore';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
+import { recordPracticeActivity } from '../../progress';
 import './listening.css';
 
 function Clip({ text, voice, lang, label, rate, description }: { text: string; voice: ListeningVoice; lang: Lang; label: string; rate: number; description?: string }) {
@@ -62,7 +63,32 @@ function ExerciseBody({ exercise: e, lang }: { exercise: ListeningExercise; lang
 
   function advance(nextPhase: typeof phase) {
     pause(); stop();
-    if (nextPhase === 'review') saveListeningDocBest(e.id, correct, e.questions.length);
+    if (nextPhase === 'review') {
+      const total = e.questions.length;
+      saveListeningDocBest(e.id, correct, total);
+      const pct = total > 0 ? Math.round((correct * 100) / total) : 0;
+      const xp = correct === total ? 20 : 12;
+      recordPracticeActivity(
+        {
+          id: e.id,
+          kind: 'doc',
+          title: e.title,
+          subtitle: `${e.level} · ${tx(e.format, lang)}`,
+          path: exercisePath(e, lang),
+          score: correct,
+          maxScore: total,
+          pct,
+          xp,
+        },
+        xp,
+        {
+          path: exercisePath(e, lang),
+          title: e.title,
+          course: c.library,
+          at: Date.now(),
+        },
+      );
+    }
     focus.current = true;
     setPhase(nextPhase);
   }

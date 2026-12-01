@@ -11,6 +11,7 @@ import { missionAudio, missionCoverKey, missionPath, missionVoice, type ReadingM
 import { useUnlockedPractice } from '../unlocked';
 import { saveMissionDone } from '../../studyPath/activityStore';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
+import { recordPracticeActivity } from '../../progress';
 import '../mission.css';
 
 const labels = {
@@ -66,7 +67,29 @@ function ReadingMissionBody({ lang, mission }: { lang: Lang; mission: ReadingMis
 
   function goTo(next: number) {
     stop();
-    if (next >= total) saveMissionDone(mission.id);
+    if (next >= total) {
+      saveMissionDone(mission.id);
+      recordPracticeActivity(
+        {
+          id: mission.id,
+          kind: 'mission',
+          title: tx(mission.title, lang),
+          subtitle: mission.level,
+          path: missionPath(mission, lang),
+          score: total,
+          maxScore: total,
+          pct: 100,
+          xp: 20,
+        },
+        20,
+        {
+          path: missionPath(mission, lang),
+          title: tx(mission.title, lang),
+          course: c.mission,
+          at: Date.now(),
+        },
+      );
+    }
     moveFocus.current = true;
     setPicked(null);
     setHint(false);

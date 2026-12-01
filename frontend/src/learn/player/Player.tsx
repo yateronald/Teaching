@@ -9,6 +9,7 @@ import { chime, hasRecording, setMuted, stop as stopAudio } from '../audio';
 import { isGraded, tx, type Lang, type Step } from '../types';
 import { UI } from '../ui';
 import { setShowTranslations, useShowTranslations } from './translations';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { Rich } from './common';
 import { Concept, Conjugate, Dictation, Fill, Mcq } from './stepsBasic';
 import { Categorize, Hotspot, Match, Order } from './stepsBuild';
@@ -212,6 +213,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
           </div>
         </div>
       </header>
+      <LoginTrackReminder lang={lang} context="lesson" variant="player" />
 
       <AnimatePresence>
         {menu && menuOpen && (
