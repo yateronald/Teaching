@@ -1,479 +1,1326 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Drawer, Modal, Skeleton, message } from 'antd';
+import { Button, Drawer, Image, Modal, Segmented, Skeleton, message } from 'antd';
 import {
-  SoundOutlined, ClockCircleOutlined, LeftOutlined, RightOutlined, CheckOutlined, CloseOutlined,
-  AppstoreOutlined, LoadingOutlined, TrophyOutlined, CheckCircleFilled, CloseCircleFilled,
+  AppstoreOutlined, CheckCircleFilled, ClockCircleOutlined, CloseCircleFilled, ExpandOutlined,
+  FileSearchOutlined, FlagFilled, FlagOutlined, LeftOutlined, LoadingOutlined, MinusCircleFilled,
+  ReloadOutlined, RightOutlined, SendOutlined, SoundOutlined, TrophyOutlined, WarningOutlined,
+  ZoomInOutlined, ZoomOutOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
+import { useTr } from '../../utils/useTr';
 import useResponsive from '../../hooks/useResponsive';
 import useExamGuard from '../../hooks/useExamGuard';
+import { NCLC_MIN_SCORE } from '../Candidate/candidateModel';
+import ExamFrame, { useExamRoot } from '../ExamSim/ExamFrame';
+import CoAudioPlayer from '../ExamSim/CoAudioPlayer';
+import { useCoMedia } from '../ExamSim/coMediaEngine';
+import { clock } from '../ExamSim/examModel';
 import './COQuizTaking.css';
 
 /* ══════════════════════════════════════════
-   TCF — Compréhension orale player.
-   Behaviour kept from the previous version: attempt started on the server,
-   local countdown with auto-submit, media fetched as blobs (served as
-   octet-stream to discourage download managers), copy/context menu blocked.
-   New: the whole series' audio/images download in the background (4 at a
-   time) while the student reads the intro, so questions open instantly.
+   TCF — Compréhension orale, the listening exam room.
+   Built on ExamFrame (`skill="co"`): full-viewport workstation with
+   2-stage priority audio preloading, custom branded CoAudioPlayer,
+   docked bottom rail, flagged review map, and expandable audio results.
 ══════════════════════════════════════════ */
 
-interface Question { id: number; question_order: number; question_text: string; option_a: string; option_b: string; option_c: string; option_d: string; cefr_level: string; points: number; has_audio: boolean; has_image: boolean; }
-interface SeriesInfo { id: number; name: string; description?: string; duration_minutes: number; total_questions: number; total_points: number; questions: Question[]; best_attempt: any; attempt_count: number; max_attempts: number; intro_audio_kdrive_file_id?: number; }
-interface GradedAnswer { question_id: number; selected_answer: string | null; correct_answer: string; is_correct: boolean; points: number; cefr_level: string; }
-interface SubmitResult { attempt_id: number; correct_count: number; total_questions: number; earned_points: number; total_points: number; score_percentage: number; cefr_level: string; time_spent_seconds: number; answers: GradedAnswer[]; is_auto_submitted: boolean; }
-interface Props { seriesId: number; onBack: () => void; }
+interface Question {
+  id: number;
+  question_order: number;
+  question_text: string;
+  option_a: string;
+  option_b: string;
+  option_c: string;
+  option_d: string;
+  cefr_level: string;
+  points: number | string;
+  has_audio: boolean;
+  has_image: boolean;
+}
+interface BestAttempt {
+  score_percentage: number;
+  cefr_level: string;
+  earned_points: number | string;
+  total_points: number | string;
+  nclc?: number | null;
+}
+interface SeriesInfo {
+  id: number;
+  name: string;
+  description?: string | null;
+  duration_minutes: number;
+  total_questions: number;
+  total_points: number | string;
+  questions: Question[];
+  best_attempt: BestAttempt | null;
+  attempt_count: number;
+  max_attempts: number;
+  intro_audio_kdrive_file_id?: number | null;
+}
+interface GradedAnswer {
+  question_id: number;
+  selected_answer: string | null;
+  correct_answer: string;
+  is_correct: boolean;
+  points: number;
+  cefr_level: string;
+}
+interface LevelStat {
+  level: string;
+  questions: number;
+  correct: number;
+  points: number;
+  max_points: number;
+}
+interface NextStep {
+  cefr: { level: string; points: number; missing: number } | null;
+  nclc: { nclc: number; points: number; missing: number } | null;
+}
+interface SubmitResult {
+  attempt_id: number;
+  correct_count: number;
+  total_questions: number;
+  earned_points: number;
+  total_points: number;
+  score_percentage: number;
+  cefr_level: string;
+  nclc?: number | null;
+  next?: NextStep;
+  levels?: LevelStat[];
+  time_spent_seconds: number;
+  answers: GradedAnswer[];
+  is_auto_submitted: boolean;
+}
+interface Props {
+  seriesId: number;
+  onBack: () => void;
+}
+type Phase = 'loading' | 'brief' | 'exam' | 'review' | 'submitting' | 'results' | 'error';
+type OptionKey = 'A' | 'B' | 'C' | 'D';
+type MapFilter = 'all' | 'todo' | 'flagged';
 
-const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
-const PRELOAD_CONCURRENCY = 4;
-/** A media file that failed to download: say so and offer to try again. */
-const MediaRetry: React.FC<{ label: string; onRetry: () => void }> = ({ label, onRetry }) => (
-  <div className="co-media-failed" role="alert">
-    <span>{label}</span>
-    <Button size="small" onClick={onRetry}>Try again</Button>
-  </div>
-);
+const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D'];
+const CO_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const LEVEL_NAME: Record<string, { en: string; fr: string }> = {
+  A1: { en: 'Breakthrough', fr: 'Découverte' },
+  A2: { en: 'Waystage', fr: 'Survie' },
+  B1: { en: 'Threshold', fr: 'Seuil' },
+  B2: { en: 'Vantage', fr: 'Avancé' },
+  C1: { en: 'Operational', fr: 'Autonome' },
+  C2: { en: 'Mastery', fr: 'Maîtrise' },
+};
+const CEFR_MIN_CO: { level: string; min: number }[] = [
+  { level: 'C2', min: 600 },
+  { level: 'C1', min: 500 },
+  { level: 'B2', min: 400 },
+  { level: 'B1', min: 300 },
+  { level: 'A2', min: 200 },
+  { level: 'A1', min: 0 },
+];
 
-const fmtClock = (s: number) => `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
+const optionText = (q: Question, k: OptionKey) => ({ A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d }[k]);
+const toneOfLevel = (level?: string | null) =>
+  !level ? 'is-none' : ['A1', 'A2'].includes(level) ? 'is-low' : level === 'B1' ? 'is-mid' : level === 'B2' ? 'is-good' : 'is-top';
+const fmtMin = (s: number) => `${Math.max(1, Math.round(s / 60))} min`;
 
+function nclcForCo(points: number): number | null {
+  const cutoffs = NCLC_MIN_SCORE.co;
+  let reached: number | null = null;
+  for (let band = 4; band <= 10; band++) {
+    if (points >= (cutoffs[band] ?? Infinity)) reached = band;
+  }
+  return reached;
+}
+
+function nextStepsForCo(points: number): NextStep {
+  const curCefrIdx = CEFR_MIN_CO.findIndex(c => points >= c.min);
+  const nextCefrEntry = curCefrIdx > 0 ? CEFR_MIN_CO[curCefrIdx - 1] : null;
+  const curNclc = nclcForCo(points);
+  const targetNclc = curNclc == null ? 4 : curNclc < 10 ? curNclc + 1 : null;
+  const targetNclcPts = targetNclc != null ? NCLC_MIN_SCORE.co[targetNclc] : null;
+  return {
+    cefr: nextCefrEntry ? { level: nextCefrEntry.level, points: nextCefrEntry.min, missing: Math.max(0, Math.round(nextCefrEntry.min - points)) } : null,
+    nclc: targetNclc != null && targetNclcPts != null ? { nclc: targetNclc, points: targetNclcPts, missing: Math.max(0, Math.round(targetNclcPts - points)) } : null,
+  };
+}
+
+function levelsForCo(graded: GradedAnswer[], byId: Map<number, Question>): LevelStat[] {
+  return CO_LEVELS.map(level => {
+    const items = graded.filter(a => (a.cefr_level || byId.get(a.question_id)?.cefr_level) === level);
+    const right = items.filter(a => a.is_correct);
+    return {
+      level,
+      questions: items.length,
+      correct: right.length,
+      points: right.reduce((sum, a) => sum + Number(a.points || 0), 0),
+      max_points: items.reduce((sum, a) => sum + Number(a.points || 0), 0),
+    };
+  }).filter(l => l.questions > 0);
+}
+
+function isPlaceholderOptions(q: Question): boolean {
+  const vals = [q.option_a, q.option_b, q.option_c, q.option_d];
+  return vals.every((opt, i) => {
+    const clean = (opt || '').trim().toUpperCase();
+    const k = OPTION_KEYS[i];
+    return !clean || clean === k || clean === `PROPOSITION ${k}` || clean === `OPTION ${k}`;
+  });
+}
+
+function parseSeriesLead(raw: string | null | undefined, tr: (en: string, fr: string) => string) {
+  const fallback = tr(
+    'Listen closely to each recording and select the best answer from four options. Recordings gradually progress from short everyday situations (A1) to complex interviews and broadcasts (C2).',
+    'Écoutez attentivement chaque enregistrement et choisissez la bonne réponse parmi quatre propositions. Le niveau progresse de A1 à C2.',
+  );
+  const text = (raw || '').trim();
+  if (!text) return { badge: null as string | null, body: fallback };
+  let cleaned = text.replace(/bien lire chaque document avant de répondre/gi, 'bien écouter chaque enregistrement avant de répondre');
+  const tipMatch = cleaned.match(/^Conseil stratégique\s*:?\s*(.*)$/is);
+  if (tipMatch) {
+    return {
+      badge: tr('Strategy tip', 'Conseil stratégique'),
+      body: tipMatch[1]?.trim() || fallback,
+    };
+  }
+  return { badge: null as string | null, body: cleaned };
+}
+
+/* ── Visual picture card with zoom & fullscreen preview ── */
+const VisualCard: React.FC<{
+  q: Question;
+  totalQuestions: number;
+  url?: string;
+  failed?: boolean;
+  onRetry: () => void;
+  compact?: boolean;
+}> = ({ q, totalQuestions, url, failed, onRetry, compact }) => {
+  const { tr } = useTr();
+  const examRoot = useExamRoot();
+  const [zoom, setZoom] = useState(1);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => { setZoom(1); }, [q.id]);
+  if (!q.has_image) return null;
+
+  return (
+    <section className={`co-visual${compact ? ' is-compact' : ''}`} aria-label={tr(`Image for question ${q.question_order}`, `Image de la question ${q.question_order}`)}>
+      <header className="co-visual-bar">
+        <span className="co-visual-title">
+          <FileSearchOutlined />
+          <span>{tr('Visual', 'Illustration')} {q.question_order}</span>
+          <em> / {totalQuestions}</em>
+        </span>
+        {url && (
+          <span className="co-visual-tools">
+            <Button size="small" type="text" icon={<ZoomOutOutlined />} disabled={zoom <= 1} onClick={() => setZoom(z => Math.max(1, z - 0.25))} aria-label={tr('Zoom out', 'Réduire')} />
+            <button type="button" className="co-visual-zoom" onClick={() => setZoom(1)} aria-label={tr('Reset zoom', 'Réinitialiser le zoom')}>
+              {Math.round(zoom * 100)}%
+            </button>
+            <Button size="small" type="text" icon={<ZoomInOutlined />} disabled={zoom >= 2.25} onClick={() => setZoom(z => Math.min(2.25, z + 0.25))} aria-label={tr('Zoom in', 'Agrandir')} />
+            <Button size="small" type="text" icon={<ExpandOutlined />} onClick={() => setFull(true)} aria-label={tr('Full screen', 'Plein écran')} />
+          </span>
+        )}
+      </header>
+      <div className="co-visual-view">
+        {url ? (
+          <img
+            src={url}
+            alt={tr(`Illustration for question ${q.question_order}`, `Illustration de la question ${q.question_order}`)}
+            draggable={false}
+            style={zoom > 1 ? { width: `${zoom * 100}%`, maxWidth: 'none', flexShrink: 0 } : undefined}
+            onClick={() => setFull(true)}
+            onContextMenu={e => e.preventDefault()}
+          />
+        ) : failed ? (
+          <div className="co-visual-state is-error" role="alert">
+            <WarningOutlined />
+            <span>{tr('The image could not be loaded.', 'L’image n’a pas pu être chargée.')}</span>
+            <Button size="small" icon={<ReloadOutlined />} onClick={onRetry}>{tr('Try again', 'Réessayer')}</Button>
+          </div>
+        ) : (
+          <div className="co-visual-state">
+            <LoadingOutlined />
+            <span>{tr('Loading image…', 'Chargement de l’image…')}</span>
+          </div>
+        )}
+      </div>
+      {url && (
+        <Image
+          src={url}
+          style={{ display: 'none' }}
+          preview={{
+            visible: full,
+            onVisibleChange: setFull,
+            src: url,
+            getContainer: () => examRoot || document.body,
+          }}
+        />
+      )}
+    </section>
+  );
+};
+
+/* ── Question Map (Drawer & Review screen) ── */
+const QuestionNavigator: React.FC<{
+  questions: Question[];
+  answers: Record<number, OptionKey>;
+  flags: Set<number>;
+  cur: number;
+  onGo: (i: number) => void;
+  filter: MapFilter;
+}> = ({ questions, answers, flags, cur, onGo, filter }) => {
+  const { tr, lang } = useTr();
+  const indexed = questions.map((q, idx) => ({ q, idx }));
+  const filtered = filter === 'todo'
+    ? indexed.filter(x => !answers[x.q.id])
+    : filter === 'flagged'
+      ? indexed.filter(x => flags.has(x.q.id))
+      : indexed;
+
+  if (!filtered.length) {
+    return (
+      <p className="co-map-empty">
+        {filter === 'todo'
+          ? tr('All questions have been answered.', 'Toutes les questions ont une réponse.')
+          : tr('No flagged questions yet.', 'Aucune question marquée à relire.')}
+      </p>
+    );
+  }
+
+  return (
+    <div className="co-nav">
+      {CO_LEVELS.map(level => {
+        const items = filtered.filter(x => x.q.cefr_level === level);
+        if (!items.length) return null;
+        const doneInBand = items.filter(x => answers[x.q.id]).length;
+        return (
+          <section key={level} className="co-nav-group">
+            <header className="co-nav-band">
+              <span className={`co-nav-level ${toneOfLevel(level)}`}>
+                <b>{level}</b>
+                <em>{LEVEL_NAME[level][lang]}</em>
+              </span>
+              <span className="co-nav-ratio">{doneInBand}/{items.length}</span>
+            </header>
+            <div className="co-nav-cells">
+              {items.map(({ q, idx }) => (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => onGo(idx)}
+                  aria-current={idx === cur ? 'step' : undefined}
+                  aria-label={`${tr('Question', 'Question')} ${q.question_order}`}
+                  className={`co-cell${answers[q.id] ? ' is-answered' : ''}${flags.has(q.id) ? ' is-flagged' : ''}${idx === cur ? ' is-current' : ''}`}
+                >
+                  {q.question_order}
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+};
+
+/* ══════════════════════════════════════════
+   MAIN EXAM COMPONENT
+══════════════════════════════════════════ */
 const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
   const { apiCall, token } = useAuth();
+  const { tr } = useTr();
   const r = useResponsive();
   const isNarrow = r.width < 1024;
-  const [messageApi, contextHolder] = message.useMessage();
-  useExamGuard(true, t => messageApi.warning({ content: t, key: 'exam-guard' }));
   const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
-  const [phase, setPhase] = useState<'loading' | 'intro' | 'quiz' | 'results'>('loading');
+  const [msg, msgHolder] = message.useMessage();
+  useExamGuard(true, t => msg.warning({ content: t, key: 'exam-guard' }));
+
+  const [phase, setPhase] = useState<Phase>('loading');
+  const [loadError, setLoadError] = useState('');
   const [series, setSeries] = useState<SeriesInfo | null>(null);
   const [attemptId, setAttemptId] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useState<Record<number, OptionKey>>({});
+  const [flags, setFlags] = useState<Set<number>>(() => new Set());
   const [cur, setCur] = useState(0);
   const [timeLeft, setTimeLeft] = useState(0);
   const [starting, setStarting] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [confirm, setConfirm] = useState<'submit' | 'exit' | null>(null);
+  const [submitError, setSubmitError] = useState('');
   const [navOpen, setNavOpen] = useState(false);
+  const [navFilter, setNavFilter] = useState<MapFilter>('all');
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
-  const [media, setMedia] = useState<Record<string, string>>({});
-  const [failed, setFailed] = useState<Record<string, boolean>>({});
-  const [preload, setPreload] = useState({ done: 0, total: 0 });
+  const [expandedCorrIdx, setExpandedCorrIdx] = useState<number>(-1);
 
   const timerRef = useRef<number | null>(null);
   const autoRef = useRef(false);
   const submitRef = useRef<(auto: boolean) => void>(() => {});
-  const mediaJobs = useRef(new Map<string, Promise<string>>());
-  const blobUrls = useRef<string[]>([]);
+  const railBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  /* ── Media: fetched once per file, shared by the preloader and the current question ── */
-  const loadMedia = useCallback((key: string, url: string, mime?: string) => {
-    const existing = mediaJobs.current.get(key);
-    if (existing) return existing;
-    const job = (async () => {
-      try {
-        const res = await fetch(`${API}${url}`, { headers: { Authorization: `Bearer ${token}` } });
-        if (!res.ok) throw new Error();
-        const blob = new Blob([await res.arrayBuffer()], mime ? { type: mime } : undefined);
-        const objectUrl = URL.createObjectURL(blob);
-        blobUrls.current.push(objectUrl);
-        setMedia(m => ({ ...m, [key]: objectUrl }));
-        setFailed(f => (f[key] ? { ...f, [key]: false } : f));
-        return objectUrl;
-      } catch {
-        mediaJobs.current.delete(key); // allow a retry when the question is opened
-        setFailed(f => ({ ...f, [key]: true }));
-        return '';
+  const questions = useMemo(() => series?.questions ?? [], [series]);
+  const focusIndex = phase === 'exam' ? cur : phase === 'results' ? expandedCorrIdx : -1;
+  const media = useCoMedia({
+    seriesId,
+    introFileId: series?.intro_audio_kdrive_file_id,
+    questions,
+    active: !!series && phase !== 'loading' && phase !== 'error',
+    focusIndex,
+    token,
+    apiBase: API,
+  });
+
+  const loadSeries = useCallback(async () => {
+    setPhase('loading');
+    setLoadError('');
+    try {
+      const res = await apiCall(`/tcf/student/co/series/${seriesId}`);
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.error || tr('This listening series could not be loaded.', 'Cette série n’a pas pu être ouverte.'));
       }
-    })();
-    mediaJobs.current.set(key, job);
-    return job;
-  }, [API, token]);
+      const data: SeriesInfo = await res.json();
+      setSeries(data);
+      setPhase('brief');
+    } catch (e) {
+      setLoadError((e as Error).message || tr('This listening series could not be loaded.', 'Cette série n’a pas pu être ouverte.'));
+      setPhase('error');
+    }
+  }, [apiCall, seriesId, tr]);
 
-  useEffect(() => () => { blobUrls.current.forEach(u => URL.revokeObjectURL(u)); }, []);
-
-  /* ── Load the series ── */
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await apiCall(`/tcf/student/co/series/${seriesId}`);
-        if (!res.ok) throw new Error();
-        const data: SeriesInfo = await res.json();
-        if (cancelled) return;
-        setSeries(data);
-        setPhase('intro');
-      } catch {
-        if (!cancelled) { message.error('This series could not be loaded.'); onBack(); }
-      }
-    })();
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seriesId]);
-
-  /* ── Background preload: intro first, then every question's media ── */
-  useEffect(() => {
-    if (!series) return;
-    let cancelled = false;
-    if (series.intro_audio_kdrive_file_id) void loadMedia('intro', `/tcf/student/co/series/${seriesId}/intro-audio`, 'audio/mpeg');
-    const jobs: [string, string, string?][] = [];
-    series.questions.forEach(q => {
-      if (q.has_audio) jobs.push([`a${q.id}`, `/tcf/student/co/questions/${q.id}/audio`, 'audio/mpeg']);
-      if (q.has_image) jobs.push([`i${q.id}`, `/tcf/student/co/questions/${q.id}/image`]);
-    });
-    setPreload({ done: 0, total: jobs.length });
-    let next = 0;
-    const worker = async () => {
-      while (!cancelled && next < jobs.length) {
-        const [key, url, mime] = jobs[next++];
-        await loadMedia(key, url, mime);
-        if (!cancelled) setPreload(p => ({ ...p, done: Math.min(p.total, p.done + 1) }));
-      }
+    void loadSeries();
+    return () => {
+      if (timerRef.current) window.clearInterval(timerRef.current);
     };
-    void Promise.all(Array.from({ length: PRELOAD_CONCURRENCY }, worker));
-    return () => { cancelled = true; };
-  }, [series, seriesId, loadMedia]);
+  }, [loadSeries]);
 
-  // The question on screen always jumps the queue.
-  useEffect(() => {
-    if (phase !== 'quiz' || !series) return;
-    const q = series.questions[cur];
-    if (!q) return;
-    if (q.has_audio) void loadMedia(`a${q.id}`, `/tcf/student/co/questions/${q.id}/audio`, 'audio/mpeg');
-    if (q.has_image) void loadMedia(`i${q.id}`, `/tcf/student/co/questions/${q.id}/image`);
-  }, [phase, series, cur, loadMedia]);
-
-  /* ── Start / timer / submit ── */
   const startQuiz = async () => {
     if (!series) return;
     setStarting(true);
     try {
       const res = await apiCall(`/tcf/student/co/series/${seriesId}/start`, { method: 'POST' });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.error || tr('The exam could not be started.', 'L’épreuve n’a pas pu démarrer.'));
+      }
       const d = await res.json();
       setAttemptId(d.attempt_id);
       setTimeLeft(series.duration_minutes * 60);
       setAnswers({});
+      setFlags(new Set());
       setCur(0);
+      setSubmitError('');
       autoRef.current = false;
-      setPhase('quiz');
-    } catch {
-      messageApi.error('The exam could not be started. Please try again.');
+      setPhase('exam');
+    } catch (e) {
+      msg.error((e as Error).message || tr('The exam could not be started. Please try again.', 'Impossible de démarrer l’épreuve.'));
     } finally {
       setStarting(false);
     }
   };
 
   const handleSubmit = useCallback(async (auto = false) => {
-    if (submitting || !series || !attemptId) return;
-    setSubmitting(true);
-    if (timerRef.current) clearInterval(timerRef.current);
-    try {
-      const res = await apiCall(`/tcf/student/co/series/${seriesId}/submit`, {
-        method: 'POST',
-        body: JSON.stringify({
-          attempt_id: attemptId,
-          answers: series.questions.map(q => ({ question_id: q.id, selected_answer: answers[q.id] || null })),
-          is_auto_submitted: auto,
-        }),
-      });
-      if (!res.ok) throw new Error();
-      setResult(await res.json());
-      setConfirm(null);
-      setPhase('results');
-    } catch {
-      messageApi.error('Submission failed — check your connection and try again.');
-    } finally {
-      setSubmitting(false);
+    if (!series || !attemptId || phase === 'submitting') return;
+    if (timerRef.current) window.clearInterval(timerRef.current);
+    setPhase('submitting');
+    setSubmitError('');
+    const payload = JSON.stringify({
+      attempt_id: attemptId,
+      answers: series.questions.map(q => ({ question_id: q.id, selected_answer: answers[q.id] || null })),
+      is_auto_submitted: auto,
+    });
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await apiCall(`/tcf/student/co/series/${seriesId}/submit`, { method: 'POST', body: payload });
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body?.error || tr('Submission failed.', 'La copie n’a pas pu être remise.'));
+        }
+        setResult(await res.json());
+        setExpandedCorrIdx(-1);
+        setPhase('results');
+        return;
+      } catch (e) {
+        if (attempt === 2) {
+          setSubmitError((e as Error).message || tr('Submission failed — check your connection and try again.', 'La copie n’a pas pu être remise. Vérifiez votre connexion et réessayez.'));
+          setPhase('review');
+          return;
+        }
+        await new Promise(resolve => setTimeout(resolve, 1400 * (attempt + 1)));
+      }
     }
-  }, [submitting, series, attemptId, answers, apiCall, seriesId, messageApi]);
+  }, [series, attemptId, phase, answers, apiCall, seriesId, tr]);
 
-  useEffect(() => { submitRef.current = handleSubmit; }, [handleSubmit]);
+  submitRef.current = handleSubmit;
 
   useEffect(() => {
-    if (phase !== 'quiz' || !series) return;
+    if (phase !== 'exam' && phase !== 'review') return;
     timerRef.current = window.setInterval(() => {
-      setTimeLeft(p => {
-        if (p <= 1) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          if (!autoRef.current) { autoRef.current = true; submitRef.current(true); }
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          if (timerRef.current) window.clearInterval(timerRef.current);
+          if (!autoRef.current) {
+            autoRef.current = true;
+            msg.warning(tr('Time is up — submitting your answers automatically.', 'Temps écoulé : votre copie est remise automatiquement.'));
+            submitRef.current(true);
+          }
           return 0;
         }
-        return p - 1;
+        return prev - 1;
       });
     }, 1000);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [phase, series]);
+    return () => { if (timerRef.current) window.clearInterval(timerRef.current); };
+  }, [phase, msg, tr]);
 
-  const answered = useMemo(() => (series ? series.questions.filter(q => answers[q.id]).length : 0), [answers, series]);
-  const goTo = (i: number) => { if (series && i >= 0 && i < series.questions.length) { setCur(i); setNavOpen(false); } };
+  const answered = useMemo(() => questions.filter(q => answers[q.id]).length, [answers, questions]);
+  const goTo = useCallback((i: number) => {
+    if (i >= 0 && i < questions.length) {
+      setCur(i);
+      setNavOpen(false);
+    }
+  }, [questions.length]);
 
-  /* ── Keyboard: ← → to move, A–D to answer ── */
+  const toggleFlag = useCallback((qId: number) => {
+    setFlags(prev => {
+      const next = new Set(prev);
+      if (next.has(qId)) next.delete(qId);
+      else next.add(qId);
+      return next;
+    });
+  }, []);
+
+  // Auto-scroll bottom navigation rail button into center view.
   useEffect(() => {
-    if (phase !== 'quiz' || !series || confirm) return;
+    if (phase !== 'exam' || isNarrow) return;
+    const el = railBtnRefs.current[cur];
+    if (!el) return;
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+  }, [cur, phase, isNarrow]);
+
+  // Keyboard shortcuts during exam: ← → to move, A–D / 1–4 to answer, R to flag, Esc to close map.
+  useEffect(() => {
+    if (phase !== 'exam' || !questions.length || confirmOpen) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && navOpen) { e.preventDefault(); setNavOpen(false); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const q = series.questions[cur];
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('input:not(.co-seek), textarea, .ant-modal, .ant-drawer, .ant-image-preview-root')) return;
+      const q = questions[cur];
       if (!q) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); return; }
       const k = e.key.toUpperCase();
-      const idx = OPTION_KEYS.indexOf(k as typeof OPTION_KEYS[number]) >= 0 ? k : /^[1-4]$/.test(e.key) ? OPTION_KEYS[Number(e.key) - 1] : null;
-      if (idx) setAnswers(p => ({ ...p, [q.id]: idx }));
+      if (k === 'R') { e.preventDefault(); toggleFlag(q.id); return; }
+      const picked = (OPTION_KEYS as string[]).includes(k)
+        ? (k as OptionKey)
+        : /^[1-4]$/.test(e.key)
+          ? OPTION_KEYS[Number(e.key) - 1]
+          : null;
+      if (picked) {
+        setAnswers(prev => ({ ...prev, [q.id]: picked }));
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, series, cur, confirm]);
+  }, [phase, questions, cur, navOpen, confirmOpen, goTo, toggleFlag]);
 
-  /* ═══════════ LOADING ═══════════ */
-  if (phase === 'loading' || !series) return (
-    <Modal open centered width={560} footer={null} closable={false} wrapClassName="co-modal">
-      <div className="co-pad"><Skeleton active paragraph={{ rows: 6 }} /></div>
+  const inExam = phase === 'exam' || phase === 'review';
+  const totalSeconds = (series?.duration_minutes || 35) * 60;
+  const q = questions[cur];
+
+  const handleExit = () => {
+    if (inExam) {
+      setConfirmOpen(true);
+      return;
+    }
+    if (phase === 'submitting') return;
+    onBack();
+  };
+
+  return (
+    <ExamFrame
+      skill="co"
+      title={series?.name || tr('Listening comprehension', 'Compréhension orale')}
+      subtitle={`TCF Canada${series ? ` · ${series.total_questions} questions` : ` · ${tr('Listening comprehension', 'Compréhension orale')}`}`}
+      onExit={handleExit}
+      exitLabel={inExam ? tr('Leave the exam', 'Quitter l’épreuve') : tr('Close', 'Fermer')}
+      timer={inExam ? { seconds: timeLeft, total: totalSeconds, label: tr('Time left', 'Temps restant') } : null}
+      stageMode={phase === 'exam' ? 'locked' : 'scroll'}
+      right={inExam ? (
+        <>
+          <span className="co-answered-pill">{answered}/{questions.length}</span>
+          {phase === 'exam' && (
+            <Button type="primary" icon={<SendOutlined />} onClick={() => setPhase('review')} className="xs-submit">
+              {tr('Finish', 'Terminer')}
+            </Button>
+          )}
+        </>
+      ) : null}
+    >
+      {msgHolder}
+
+      {phase === 'loading' && (
+        <div className="xs-pad"><Skeleton active paragraph={{ rows: 8 }} /></div>
+      )}
+
+      {phase === 'error' && (
+        <div className="xs-pad co-center">
+          <WarningOutlined className="co-big-icon is-bad" />
+          <h2>{tr('Series unavailable', 'La série n’a pas pu être ouverte')}</h2>
+          <p className="xs-lead">{loadError}</p>
+          <div className="xs-actions">
+            <Button onClick={onBack}>{tr('Close', 'Fermer')}</Button>
+            <Button type="primary" icon={<ReloadOutlined />} onClick={() => void loadSeries()}>{tr('Try again', 'Réessayer')}</Button>
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════ BRIEFING ═══════════ */}
+      {phase === 'brief' && series && (() => {
+        const lead = parseSeriesLead(series.description, tr);
+        const totalPts = Math.round(Number(series.total_points)) || 699;
+        const bestNclc = series.best_attempt
+          ? (series.best_attempt.nclc ?? nclcForCo(Number(series.best_attempt.earned_points)))
+          : null;
+        return (
+          <div className="xs-brief">
+            <div className="xs-brief-main">
+              <span className="xs-eyebrow">
+                {tr('Listening comprehension · TCF Canada format', 'Épreuve de compréhension orale · format TCF Canada')}
+              </span>
+              <h1>
+                {tr(`${series.total_questions} recordings, ${series.duration_minutes} minutes.`, `${series.total_questions} enregistrements, ${series.duration_minutes} minutes.`)}
+              </h1>
+              <p className="xs-lead co-lead">
+                {lead.badge && <span className="co-tip-tag">{lead.badge}</span>}
+                <span>{lead.body}</span>
+              </p>
+
+              <div className="co-facts">
+                <div><b>{series.total_questions}</b><span>{tr('questions', 'questions')}</span></div>
+                <div><b>{series.duration_minutes} min</b><span>{tr('total time', 'au total')}</span></div>
+                <div><b>{totalPts}</b><span>{tr('points', 'points')}</span></div>
+                <div><b>A1 → C2</b><span>{tr('levels', 'niveaux')}</span></div>
+              </div>
+
+              {series.intro_audio_kdrive_file_id ? (
+                <div className="co-intro-player">
+                  <CoAudioPlayer
+                    src={media.urls.intro}
+                    failed={media.failed.intro}
+                    onRetry={() => void media.loadNow('intro')}
+                    label={tr('Exam introduction recording', 'Enregistrement d’introduction')}
+                    hotkeyEnabled={!confirmOpen && !isNarrow}
+                  />
+                </div>
+              ) : null}
+
+              <ol className="co-ladder" aria-label={tr('Difficulty progression', 'Progression de l’épreuve')}>
+                {CO_LEVELS.map(level => {
+                  const items = series.questions.filter(x => x.cefr_level === level);
+                  if (!items.length) return null;
+                  return (
+                    <li key={level} className={toneOfLevel(level)}>
+                      <b>{level}</b>
+                      <span>Q{items[0].question_order}–Q{items[items.length - 1].question_order}</span>
+                      <em>{Number(items[0].points)} {tr('pts each', 'pts / question')}</em>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <aside className="xs-brief-side">
+              <div className="xs-card is-accent">
+                <h3 className="xs-side-title"><SoundOutlined /> {tr('Ready to start?', 'Prêt à commencer ?')}</h3>
+                <p className="xs-side-text">
+                  {tr(
+                    'The countdown starts when you launch the exam. Remaining audio files continue loading smoothly in the background.',
+                    'Le chronomètre démarre dès l’ouverture. Les enregistrements restants continuent de charger en arrière-plan.',
+                  )}
+                </p>
+
+                {media.total > 0 && (
+                  <div className={`co-preload-box${media.readyToStart ? ' is-ready' : ''}`} aria-live="polite">
+                    <div className="co-preload-head">
+                      <span className="co-preload-status">
+                        {media.readyToStart
+                          ? <><CheckCircleFilled /> {tr('Opening tracks ready', 'Premières pistes prêtes')}</>
+                          : <><LoadingOutlined /> {tr(`Preparing opening tracks · ${media.initialDone}/${media.initialTotal}`, `Préparation des premières pistes · ${media.initialDone}/${media.initialTotal}`)}</>}
+                      </span>
+                      <span className="co-preload-count">
+                        {media.done >= media.total
+                          ? tr('100% cached', '100% en cache')
+                          : `${media.done}/${media.total} ${tr('cached', 'en cache')}`}
+                      </span>
+                    </div>
+                    <i className="co-preload-bar">
+                      <b style={{ width: `${media.total ? Math.round((media.done / media.total) * 100) : 100}%` }} />
+                    </i>
+                  </div>
+                )}
+
+                <Button type="primary" block size="large" loading={starting} onClick={startQuiz}>
+                  {tr('Start the exam', 'Commencer l’épreuve')}
+                </Button>
+                <div className="co-attempt-note">
+                  {tr(`Attempt #${Number(series.attempt_count) + 1}`, `Tentative n°${Number(series.attempt_count) + 1}`)}
+                </div>
+              </div>
+
+              <div className="xs-card">
+                <h3 className="xs-side-title"><FileSearchOutlined /> {tr('Before you start', 'Consignes & raccourcis')}</h3>
+                <ul className="xs-rules">
+                  <li><CheckCircleFilled /><span>{tr('Questions progress from A1 to C2; later questions carry more points.', 'Les questions progressent de A1 à C2 ; les dernières rapportent plus de points.')}</span></li>
+                  <li><CheckCircleFilled /><span>{tr('Shortcuts: Space to play/pause audio, A–D to answer, ← → to navigate, R to flag.', 'Raccourcis : Espace pour lire/mettre en pause, A–D pour répondre, ← → pour naviguer, R pour marquer.')}</span></li>
+                  <li><CheckCircleFilled /><span>{tr('Your copy is submitted automatically when the timer reaches 0:00.', 'À la fin du chronomètre, votre copie est remise automatiquement.')}</span></li>
+                </ul>
+              </div>
+
+              {series.best_attempt && (
+                <div className="xs-card co-best">
+                  <TrophyOutlined />
+                  <div className="co-best-info">
+                    <span>{tr(`Best score · ${series.attempt_count} attempt${series.attempt_count > 1 ? 's' : ''}`, `Meilleur résultat · ${series.attempt_count} tentative${series.attempt_count > 1 ? 's' : ''}`)}</span>
+                    <b>{Math.round(Number(series.best_attempt.earned_points))} / {Math.round(Number(series.best_attempt.total_points)) || 699}</b>
+                  </div>
+                  <div className="co-best-tags">
+                    <span className={`xs-badge ${toneOfLevel(series.best_attempt.cefr_level)}`}>{series.best_attempt.cefr_level}</span>
+                    {bestNclc != null && <span className="xs-badge is-nclc">NCLC {bestNclc}</span>}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+        );
+      })()}
+
+      {/* ═══════════ ACTIVE EXAM WORKSPACE ═══════════ */}
+      {phase === 'exam' && q && (() => {
+        const audioUrl = media.urls[`a${q.id}`];
+        const imageUrl = media.urls[`i${q.id}`];
+        const compactTiles = isPlaceholderOptions(q);
+        const promptText = q.question_text?.trim()
+          || (q.has_image
+            ? tr('Listen to the four propositions and choose the one that best describes the picture.', 'Écoutez les quatre propositions et choisissez celle qui correspond à l’image.')
+            : tr('Listen carefully to the recording and choose the best answer.', 'Écoutez attentivement l’enregistrement et choisissez la bonne réponse.'));
+
+        return (
+          <div className="co-shell">
+            <div className={`co-workspace${q.has_image ? ' has-image' : ' is-audio-only'}`}>
+              <div className="co-workspace-inner">
+                {q.has_image && (
+                  <div className="co-media-col">
+                    <VisualCard
+                      q={q}
+                      totalQuestions={questions.length}
+                      url={imageUrl}
+                      failed={media.failed[`i${q.id}`]}
+                      onRetry={() => void media.loadNow(`i${q.id}`)}
+                      compact={isNarrow}
+                    />
+                    {!isNarrow && q.has_audio && (
+                      <CoAudioPlayer
+                        src={audioUrl}
+                        failed={media.failed[`a${q.id}`]}
+                        onRetry={() => void media.loadNow(`a${q.id}`)}
+                        label={tr(`Recording ${q.question_order}`, `Enregistrement ${q.question_order}`)}
+                        hotkeyEnabled={!confirmOpen && !navOpen && !isNarrow}
+                      />
+                    )}
+                  </div>
+                )}
+
+                <section className="co-q-pane" aria-labelledby={`co-q-${q.id}`}>
+                  <header className="co-q-head">
+                    <span className="co-q-no" id={`co-q-${q.id}`}>Question {q.question_order} <em>/ {questions.length}</em></span>
+                    <span className={`xs-badge ${toneOfLevel(q.cefr_level)}`}>{q.cefr_level}</span>
+                    <span className="co-q-pts">{Number(q.points)} pts</span>
+                    <button
+                      type="button"
+                      className={`co-flag${flags.has(q.id) ? ' is-on' : ''}`}
+                      onClick={() => toggleFlag(q.id)}
+                      aria-pressed={flags.has(q.id)}
+                    >
+                      {flags.has(q.id) ? <FlagFilled /> : <FlagOutlined />}
+                      <span>{flags.has(q.id) ? tr('Flagged', 'À relire') : tr('Flag', 'Marquer')}</span>
+                    </button>
+                  </header>
+
+                  <div className="co-q-body">
+                    {q.has_audio && (!q.has_image || isNarrow) && (
+                      <CoAudioPlayer
+                        src={audioUrl}
+                        failed={media.failed[`a${q.id}`]}
+                        onRetry={() => void media.loadNow(`a${q.id}`)}
+                        label={tr(`Recording ${q.question_order}`, `Enregistrement ${q.question_order}`)}
+                        hotkeyEnabled={!confirmOpen && !navOpen && !isNarrow}
+                      />
+                    )}
+
+                    <p className="co-q-text">{promptText}</p>
+
+                    <div
+                      className={`co-options${compactTiles ? ' is-compact-tiles' : ''}`}
+                      role="radiogroup"
+                      aria-label={tr('Answer options', 'Propositions de réponse')}
+                    >
+                      {OPTION_KEYS.map(k => {
+                        const sel = answers[q.id] === k;
+                        const label = compactTiles ? tr(`Proposition ${k}`, `Proposition ${k}`) : optionText(q, k);
+                        return (
+                          <button
+                            key={k}
+                            type="button"
+                            role="radio"
+                            aria-checked={sel}
+                            className={`co-option${sel ? ' is-on' : ''}`}
+                            onClick={() => setAnswers(prev => ({ ...prev, [q.id]: k }))}
+                          >
+                            <span className="co-option-key">{k}</span>
+                            <span className="co-option-text">{label}</span>
+                            {sel && <CheckCircleFilled className="co-option-check" aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {answers[q.id] && (
+                      <button
+                        type="button"
+                        className="co-clear"
+                        onClick={() => setAnswers(prev => {
+                          const next = { ...prev };
+                          delete next[q.id];
+                          return next;
+                        })}
+                      >
+                        {tr('Clear answer', 'Effacer ma réponse')}
+                      </button>
+                    )}
+                  </div>
+
+                  {!isNarrow && (
+                    <footer className="co-q-foot">
+                      <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>
+                        {tr('Previous', 'Précédente')}
+                      </Button>
+                      <span className="co-kbd-hint" aria-hidden="true">
+                        {tr('Shortcuts:', 'Raccourcis :')} <b>Space</b> · <b>A–D</b> · <b><LeftOutlined /> <RightOutlined /></b> · <b>R</b>
+                      </span>
+                      {cur === questions.length - 1
+                        ? <Button type="primary" onClick={() => setPhase('review')}>{tr('Review & submit', 'Vérifier ma copie')} <RightOutlined /></Button>
+                        : <Button type="primary" onClick={() => goTo(cur + 1)}>{tr('Next', 'Suivante')} <RightOutlined /></Button>}
+                    </footer>
+                  )}
+                </section>
+              </div>
+            </div>
+
+            <footer className="co-rail" aria-label={tr('Question navigation', 'Navigation de l’épreuve')}>
+              {isNarrow ? (
+                <div className="co-rail-mobile">
+                  <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>
+                    {tr('Prev.', 'Préc.')}
+                  </Button>
+                  <button
+                    type="button"
+                    className="co-rail-mobile-btn"
+                    onClick={() => { setNavFilter('all'); setNavOpen(true); }}
+                  >
+                    <b><AppstoreOutlined /> {q.question_order} / {questions.length}</b>
+                    <span>{answered} {tr('answered', 'rép.')}{flags.size > 0 ? ` · ${flags.size} ${tr('flagged', 'à relire')}` : ''}</span>
+                  </button>
+                  {cur === questions.length - 1
+                    ? <Button type="primary" onClick={() => setPhase('review')}>{tr('Finish', 'Vérifier')} <RightOutlined /></Button>
+                    : <Button type="primary" onClick={() => goTo(cur + 1)}>{tr('Next', 'Suiv.')} <RightOutlined /></Button>}
+                </div>
+              ) : (
+                <div className="co-rail-inner">
+                  <div className="co-rail-left">
+                    <button
+                      type="button"
+                      className="co-rail-map-btn"
+                      onClick={() => { setNavFilter('all'); setNavOpen(true); }}
+                    >
+                      <AppstoreOutlined />
+                      <span>{tr('Grid', 'Grille')}</span>
+                      <b>{answered}/{questions.length}</b>
+                    </button>
+                    <span className="co-rail-prog" aria-hidden="true">
+                      <b style={{ width: `${(answered / Math.max(1, questions.length)) * 100}%` }} />
+                    </span>
+                    {flags.size > 0 && (
+                      <button
+                        type="button"
+                        className="co-rail-flag-btn"
+                        onClick={() => { setNavFilter('flagged'); setNavOpen(true); }}
+                        title={tr('View flagged questions', 'Voir les questions marquées')}
+                      >
+                        <FlagFilled /><span>{flags.size}</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="co-rail-strip" role="navigation" aria-label={tr('Quick jump to questions', 'Accès rapide aux questions')}>
+                    {CO_LEVELS.map(level => {
+                      const items = questions.map((item, idx) => ({ item, idx })).filter(x => x.item.cefr_level === level);
+                      if (!items.length) return null;
+                      return (
+                        <React.Fragment key={level}>
+                          <span className="co-rail-lvl">{level}</span>
+                          {items.map(({ item, idx }) => (
+                            <button
+                              key={item.id}
+                              ref={el => { railBtnRefs.current[idx] = el; }}
+                              type="button"
+                              onClick={() => goTo(idx)}
+                              aria-current={idx === cur ? 'step' : undefined}
+                              aria-label={`${tr('Question', 'Question')} ${item.question_order}`}
+                              className={`co-rail-num${answers[item.id] ? ' is-answered' : ''}${flags.has(item.id) ? ' is-flagged' : ''}${idx === cur ? ' is-current' : ''}`}
+                            >
+                              {item.question_order}
+                            </button>
+                          ))}
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </footer>
+
+            <QuestionMapDrawer
+              open={navOpen}
+              narrow={isNarrow}
+              onClose={() => setNavOpen(false)}
+              questions={questions}
+              answers={answers}
+              flags={flags}
+              cur={cur}
+              filter={navFilter}
+              setFilter={setNavFilter}
+              answeredCount={answered}
+              onGo={goTo}
+            />
+          </div>
+        );
+      })()}
+
+      {/* ═══════════ PRE-SUBMISSION REVIEW ═══════════ */}
+      {(phase === 'review' || phase === 'submitting') && series && (
+        <div className="xs-pad co-review">
+          <span className="xs-eyebrow">{tr('Before submitting your exam', 'Avant de remettre votre copie')}</span>
+          <h1>
+            {answered === questions.length
+              ? tr('Every question has an answer.', 'Toutes les questions ont une réponse.')
+              : tr(`${questions.length - answered} unanswered question${questions.length - answered > 1 ? 's' : ''}.`, `${questions.length - answered} question${questions.length - answered > 1 ? 's' : ''} sans réponse.`)}
+          </h1>
+          <p className="xs-lead">
+            {tr(
+              'Unanswered questions score 0 points just like wrong answers. Click any question number to review it before final submission.',
+              'Une question sans réponse rapporte 0 point, comme une réponse fausse : mieux vaut toujours choisir. Cliquez sur un numéro pour y revenir.',
+            )}
+          </p>
+
+          <div className="co-review-stats">
+            <div className="is-ok"><b>{answered}</b><span>{tr('answered', 'répondues')}</span></div>
+            <div className={questions.length - answered ? 'is-warn' : ''}><b>{questions.length - answered}</b><span>{tr('unanswered', 'sans réponse')}</span></div>
+            <div className={flags.size ? 'is-flag' : ''}><b>{flags.size}</b><span>{tr('flagged', 'à relire')}</span></div>
+            <div><b>{clock(timeLeft)}</b><span>{tr('remaining', 'restantes')}</span></div>
+          </div>
+
+          <div className="xs-card">
+            <QuestionNavigator
+              questions={questions}
+              answers={answers}
+              flags={flags}
+              cur={-1}
+              filter="all"
+              onGo={idx => { goTo(idx); setPhase('exam'); }}
+            />
+          </div>
+
+          {submitError && (
+            <p className="xs-note is-warn" role="alert"><WarningOutlined /> {submitError}</p>
+          )}
+
+          <div className="xs-actions">
+            <Button size="large" onClick={() => setPhase('exam')} disabled={phase === 'submitting'}>
+              {tr('Back to exam', 'Revenir à l’épreuve')}
+            </Button>
+            <Button size="large" type="primary" icon={<SendOutlined />} loading={phase === 'submitting'} onClick={() => void handleSubmit(false)}>
+              {tr('Submit exam', 'Remettre ma copie')}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════ RESULTS & AUDIO CORRECTION ═══════════ */}
+      {phase === 'results' && result && series && (
+        <CoResults
+          result={result}
+          series={series}
+          media={media}
+          expandedQIdx={expandedCorrIdx}
+          setExpandedQIdx={setExpandedCorrIdx}
+          onClose={onBack}
+          onRetry={() => {
+            setResult(null);
+            setAnswers({});
+            setFlags(new Set());
+            void loadSeries();
+          }}
+        />
+      )}
+
+      {/* Confirm Exit Modal (scoped to ExamFrame theme) */}
+      <ConfirmLeaveModal
+        open={confirmOpen}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => {
+          setConfirmOpen(false);
+          if (timerRef.current) window.clearInterval(timerRef.current);
+          onBack();
+        }}
+      />
+    </ExamFrame>
+  );
+};
+
+/* ── Drawer wrapper scoped to ExamFrame root ── */
+const QuestionMapDrawer: React.FC<{
+  open: boolean;
+  narrow: boolean;
+  onClose: () => void;
+  questions: Question[];
+  answers: Record<number, OptionKey>;
+  flags: Set<number>;
+  cur: number;
+  filter: MapFilter;
+  setFilter: (f: MapFilter) => void;
+  answeredCount: number;
+  onGo: (i: number) => void;
+}> = ({ open, narrow, onClose, questions, answers, flags, cur, filter, setFilter, answeredCount, onGo }) => {
+  const { tr } = useTr();
+  const examRoot = useExamRoot();
+
+  return (
+    <Drawer
+      open={open}
+      onClose={onClose}
+      placement={narrow ? 'bottom' : 'right'}
+      height={narrow ? '78dvh' : undefined}
+      width={narrow ? undefined : 390}
+      getContainer={examRoot ? () => examRoot : undefined}
+      className="co-drawer"
+      title={tr(`Questions · ${answeredCount}/${questions.length} answered`, `Questions · ${answeredCount}/${questions.length} répondues`)}
+    >
+      <div className="co-map">
+        <div className="co-map-top">
+          <Segmented
+            block
+            size="small"
+            value={filter}
+            onChange={v => setFilter(v as MapFilter)}
+            options={[
+              { value: 'all', label: `${tr('All', 'Toutes')} (${questions.length})` },
+              { value: 'todo', label: `${tr('Unanswered', 'Sans réponse')} (${questions.length - answeredCount})` },
+              { value: 'flagged', label: `${tr('Flagged', 'À relire')} (${flags.size})` },
+            ]}
+          />
+          <div className="co-map-legend" aria-hidden="true">
+            <span><i className="is-current" /> {tr('Current', 'Actuelle')}</span>
+            <span><i className="is-answered" /> {tr('Answered', 'Répondue')}</span>
+            <span><i className="is-flagged" /> {tr('Flagged', 'À relire')}</span>
+            <span><i /> {tr('Todo', 'À faire')}</span>
+          </div>
+        </div>
+        <QuestionNavigator
+          questions={questions}
+          answers={answers}
+          flags={flags}
+          cur={cur}
+          filter={filter}
+          onGo={onGo}
+        />
+      </div>
+    </Drawer>
+  );
+};
+
+/* ── Leave Confirmation Modal scoped to ExamFrame root ── */
+const ConfirmLeaveModal: React.FC<{ open: boolean; onCancel: () => void; onConfirm: () => void }> = ({ open, onCancel, onConfirm }) => {
+  const { tr } = useTr();
+  const examRoot = useExamRoot();
+  return (
+    <Modal
+      open={open}
+      onCancel={onCancel}
+      footer={null}
+      centered
+      width={420}
+      zIndex={1100}
+      getContainer={examRoot ? () => examRoot : undefined}
+    >
+      <div className="co-confirm">
+        <h3>{tr('Leave the exam?', 'Quitter l’épreuve ?')}</h3>
+        <p>{tr('Your current answers will not be saved and this attempt will not be scored.', 'Vos réponses en cours ne seront pas enregistrées et cette tentative ne sera pas comptabilisée.')}</p>
+        <div className="co-confirm-actions">
+          <Button onClick={onCancel}>{tr('Stay in exam', 'Rester')}</Button>
+          <Button danger type="primary" onClick={onConfirm}>{tr('Leave exam', 'Quitter')}</Button>
+        </div>
+      </div>
     </Modal>
   );
+};
 
-  /* ═══════════ INTRO ═══════════ */
-  if (phase === 'intro') {
-    const pct = preload.total ? Math.round((preload.done / preload.total) * 100) : 100;
-    const ready = preload.done >= preload.total;
-    return (
-      <Modal open centered width={580} footer={null} onCancel={onBack} wrapClassName="co-modal" closable={false}>
-        {contextHolder}
-        <div className="co-intro">
-          <div className="co-overline"><SoundOutlined /> Compréhension orale</div>
-          <h2 className="co-intro-title">{series.name}</h2>
-          {series.description && <p className="co-intro-desc">{series.description}</p>}
+/* ── Results & Expandable Audio Correction ── */
+const CoResults: React.FC<{
+  result: SubmitResult;
+  series: SeriesInfo;
+  media: ReturnType<typeof useCoMedia>;
+  expandedQIdx: number;
+  setExpandedQIdx: (idx: number) => void;
+  onClose: () => void;
+  onRetry: () => void;
+}> = ({ result, series, media, expandedQIdx, setExpandedQIdx, onClose, onRetry }) => {
+  const { tr, lang } = useTr();
+  const [filter, setFilter] = useState<'wrong' | 'blank' | 'all'>('wrong');
+  const [openId, setOpenId] = useState<number | null>(null);
 
-          <dl className="co-facts">
-            <div><dt>Questions</dt><dd>{series.total_questions}</dd></div>
-            <div><dt>Duration</dt><dd>{series.duration_minutes} min</dd></div>
-            <div><dt>Points</dt><dd>{series.total_points}</dd></div>
-          </dl>
+  const byId = useMemo(() => new Map(series.questions.map(q => [q.id, q])), [series]);
+  const indexById = useMemo(() => new Map(series.questions.map((q, i) => [q.id, i])), [series]);
 
-          {series.intro_audio_kdrive_file_id ? (
-            <div className="co-audio">
-              <div className="co-label">Introduction</div>
-              {media.intro
-                ? <audio controls controlsList="nodownload noplaybackrate" onContextMenu={e => e.preventDefault()} src={media.intro} />
-                : <div className="co-audio-wait"><LoadingOutlined /> Loading the introduction…</div>}
-            </div>
-          ) : null}
+  const earned = Math.round(Number(result.earned_points));
+  const max = Math.round(Number(result.total_points)) || 699;
+  const nclc = result.nclc !== undefined ? result.nclc : nclcForCo(earned);
+  const next = result.next ?? nextStepsForCo(earned);
+  const levels = result.levels && result.levels.length ? result.levels : levelsForCo(result.answers, byId);
 
-          <div className="co-rules">
-            <div className="co-label">Before you start</div>
-            <ul>
-              <li>Questions get harder as you go, from A1 to C2.</li>
-              <li>Listen carefully to each recording before answering.</li>
-              <li>The timer starts as soon as you begin.</li>
-              <li>Your answers are submitted automatically when time runs out.</li>
-            </ul>
+  const wrong = result.answers.filter(a => !a.is_correct && a.selected_answer).length;
+  const blank = result.answers.filter(a => !a.selected_answer).length;
+  const shown = result.answers.filter(a =>
+    filter === 'all' ? true : filter === 'wrong' ? !a.is_correct && a.selected_answer : !a.selected_answer,
+  );
+
+  // Sync default filter cleanly when candidate achieved zero errors.
+  useEffect(() => {
+    if (wrong === 0 && blank > 0) setFilter('blank');
+    else if (wrong === 0 && blank === 0) setFilter('all');
+  }, [wrong, blank]);
+
+  return (
+    <div className="xs-report">
+      <section className="xs-hero" aria-label={tr('Exam result', 'Résultat')}>
+        <div className="xs-hero-score">
+          <span className="xs-eyebrow">{tr('Score · Listening comprehension', 'Score · Compréhension orale')}</span>
+          <div className="xs-bigscore"><strong>{earned}</strong><span>/ {max}</span></div>
+          <div className="xs-badges">
+            <span className={`xs-badge ${toneOfLevel(result.cefr_level)}`}>
+              {tr('CEFR', 'CECR')} {result.cefr_level}
+              <em>{LEVEL_NAME[result.cefr_level]?.[lang] || ''}</em>
+            </span>
+            <span className="xs-badge is-nclc">{nclc != null ? `NCLC ${nclc}` : tr('Below NCLC 4', 'Sous NCLC 4')}</span>
           </div>
-
-          {series.best_attempt && (
-            <div className="co-best">
-              <TrophyOutlined />
-              <span>Best result: <strong>{series.best_attempt.score_percentage}%</strong> · {series.best_attempt.earned_points}/{series.best_attempt.total_points} pts</span>
-              <span className="co-level">{series.best_attempt.cefr_level}</span>
-            </div>
-          )}
-
-          {preload.total > 0 && (
-            <div className="co-preload" aria-live="polite">
-              <div className="co-preload-text">
-                {ready ? <><CheckOutlined /> Audio ready</> : <><LoadingOutlined /> Preparing audio · {preload.done}/{preload.total}</>}
-              </div>
-              <div className="co-bar"><span style={{ width: `${pct}%` }} /></div>
-            </div>
-          )}
-
-          <div className="co-actions">
-            <Button onClick={onBack}>Back</Button>
-            <Button type="primary" onClick={startQuiz} loading={starting}>Start the exam</Button>
-          </div>
-          <div className="co-attempt">Attempt {Number(series.attempt_count) + 1} of {series.max_attempts}</div>
         </div>
-      </Modal>
-    );
-  }
 
-  /* ═══════════ QUIZ (full screen) ═══════════ */
-  if (phase === 'quiz') {
-    const q = series.questions[cur];
-    const total = series.questions.length;
-    const totalSeconds = series.duration_minutes * 60;
-    const tone = timeLeft <= 60 ? 'danger' : timeLeft <= 300 || (totalSeconds && timeLeft / totalSeconds <= 0.2) ? 'warn' : 'normal';
-    const audioUrl = media[`a${q.id}`];
-    const imageUrl = media[`i${q.id}`];
-    const options = [q.option_a, q.option_b, q.option_c, q.option_d];
-
-    const navigator = (
-      <div className="co-navigator">
-        <div className="co-nav-summary">
-          <div><strong>{answered}</strong><span>Answered</span></div>
-          <div><strong>{total - answered}</strong><span>Left</span></div>
+        <div className="xs-hero-text">
+          <h2>
+            {tr(
+              `${result.correct_count} correct answer${result.correct_count > 1 ? 's' : ''} out of ${result.total_questions}`,
+              `${result.correct_count} bonne${result.correct_count > 1 ? 's' : ''} réponse${result.correct_count > 1 ? 's' : ''} sur ${result.total_questions}`,
+            )}
+          </h2>
+          <p>
+            {tr(
+              `Time spent: ${fmtMin(result.time_spent_seconds)} of ${series.duration_minutes} min. ${wrong ? `${wrong} error${wrong > 1 ? 's' : ''}` : 'No errors'}${blank ? ` and ${blank} unanswered.` : '.'}`,
+              `Temps utilisé : ${fmtMin(result.time_spent_seconds)} sur ${series.duration_minutes}. ${wrong ? `${wrong} erreur${wrong > 1 ? 's' : ''}` : 'Aucune erreur'}${blank ? ` et ${blank} question${blank > 1 ? 's' : ''} sans réponse.` : '.'}`,
+            )}
+          </p>
+          {result.is_auto_submitted && (
+            <p className="xs-note is-warn">
+              <ClockCircleOutlined /> {tr('Time expired: your exam was submitted automatically.', 'Temps écoulé : copie remise automatiquement.')}
+            </p>
+          )}
+          <ul className="co-next">
+            {next.cefr && (
+              <li>
+                <TrophyOutlined />
+                <span>
+                  {tr(
+                    `+${next.cefr.missing} points needed for ${next.cefr.level} (${next.cefr.points} pts).`,
+                    `Encore ${next.cefr.missing} points pour atteindre ${next.cefr.level} (${next.cefr.points} points).`,
+                  )}
+                </span>
+              </li>
+            )}
+            {next.nclc && (
+              <li>
+                <TrophyOutlined />
+                <span>
+                  {tr(
+                    `+${next.nclc.missing} points needed for NCLC ${next.nclc.nclc} (${next.nclc.points} pts).`,
+                    `Encore ${next.nclc.missing} points pour NCLC ${next.nclc.nclc} (${next.nclc.points} points).`,
+                  )}
+                </span>
+              </li>
+            )}
+            {!next.cefr && !next.nclc && (
+              <li>
+                <TrophyOutlined />
+                <span>{tr('Top exam tier reached.', 'Niveau maximal de l’épreuve atteint.')}</span>
+              </li>
+            )}
+          </ul>
         </div>
-        <div className="co-grid">
-          {series.questions.map((qq, i) => (
-            <button key={qq.id} type="button" onClick={() => goTo(i)} aria-current={i === cur ? 'step' : undefined}
-              className={`co-grid-item${answers[qq.id] ? ' is-answered' : ''}${i === cur ? ' is-current' : ''}`}>
-              {i + 1}
-            </button>
+      </section>
+
+      <section className="xs-card">
+        <header className="xs-card-head">
+          <TrophyOutlined />
+          <h3>{tr('Breakdown by CEFR level', 'Résultat par niveau')}</h3>
+          <span className="xs-card-note">{tr('Points earned out of possible points', 'Points obtenus sur les points possibles')}</span>
+        </header>
+        <div className="co-levels">
+          {levels.map(l => (
+            <div key={l.level} className={`co-level ${toneOfLevel(l.level)}`}>
+              <b className="co-level-tag">{l.level}</b>
+              <span className="co-level-name">
+                {LEVEL_NAME[l.level]?.[lang] || l.level}
+                <em>{l.correct}/{l.questions} {tr('correct', 'bonnes réponses')}</em>
+              </span>
+              <i className="co-level-bar">
+                <b style={{ width: `${l.max_points ? (l.points / l.max_points) * 100 : 0}%` }} />
+              </i>
+              <span className="co-level-pts">{l.points}<em> / {l.max_points}</em></span>
+            </div>
           ))}
         </div>
-        <Button type="primary" block onClick={() => { setNavOpen(false); setConfirm('submit'); }}>Submit the exam</Button>
-      </div>
-    );
+      </section>
 
-    return (
-      <Modal open footer={null} closable={false} keyboard={false} maskClosable={false} width="100%"
-        wrapClassName="co-modal co-full" styles={{ content: { padding: 0, borderRadius: 0 }, body: { padding: 0 } }}>
-        {contextHolder}
-        <div className="co-run" onContextMenu={e => e.preventDefault()} onCopy={e => e.preventDefault()}>
-          <header className="co-top">
-            <div className="co-top-info">
-              <div className="co-top-title">{series.name}</div>
-              <div className="co-top-meta">Question {cur + 1} of {total} · {answered} answered</div>
-            </div>
-            <div className={`co-timer is-${tone}`} role="timer"><ClockCircleOutlined /> {fmtClock(timeLeft)}</div>
-            {isNarrow && <Button icon={<AppstoreOutlined />} onClick={() => setNavOpen(true)} aria-label="All questions" />}
-            {!isNarrow && <Button type="primary" onClick={() => setConfirm('submit')}>Submit</Button>}
-            <Button icon={<CloseOutlined />} onClick={() => setConfirm('exit')} aria-label="Leave the exam">{!r.isMobile && 'Leave'}</Button>
-          </header>
-          <div className="co-progress"><span style={{ width: `${(answered / total) * 100}%` }} /></div>
+      <section className="xs-card">
+        <header className="xs-card-head co-corr-head">
+          <FileSearchOutlined />
+          <h3>{tr('Question-by-question review', 'Correction détaillée')}</h3>
+          <Segmented
+            size="small"
+            value={filter}
+            onChange={v => setFilter(v as typeof filter)}
+            options={[
+              { value: 'wrong', label: `${tr('Errors', 'Erreurs')} ${wrong}` },
+              { value: 'blank', label: `${tr('Unanswered', 'Sans réponse')} ${blank}` },
+              { value: 'all', label: `${tr('All', 'Toutes')} ${result.answers.length}` },
+            ]}
+          />
+        </header>
 
-          <div className="co-body">
-            <main className="co-main">
-              <article className="co-question" key={q.id}>
-                <header className="co-q-head">
-                  <span className="co-q-no">Question {cur + 1}</span>
-                  <span className="co-level">{q.cefr_level}</span>
-                  <span className="co-q-pts">{q.points} pts</span>
-                </header>
-                {q.has_image && (
-                  <div className="co-image">
-                    {imageUrl
-                      ? <img src={imageUrl} alt="" draggable={false} onContextMenu={e => e.preventDefault()} />
-                      : failed[`i${q.id}`]
-                        ? <MediaRetry label="The image could not be loaded." onRetry={() => void loadMedia(`i${q.id}`, `/tcf/student/co/questions/${q.id}/image`)} />
-                        : <div className="co-media-wait"><LoadingOutlined /> Loading image…</div>}
-                  </div>
-                )}
-                {q.has_audio && (
-                  <div className="co-audio">
-                    <div className="co-label"><SoundOutlined /> Recording</div>
-                    {audioUrl
-                      ? <audio key={audioUrl} controls controlsList="nodownload noplaybackrate" onContextMenu={e => e.preventDefault()} src={audioUrl} />
-                      : failed[`a${q.id}`]
-                        ? <MediaRetry label="The recording could not be loaded." onRetry={() => void loadMedia(`a${q.id}`, `/tcf/student/co/questions/${q.id}/audio`, 'audio/mpeg')} />
-                        : <div className="co-audio-wait"><LoadingOutlined /> Loading the recording…</div>}
-                  </div>
-                )}
-                {q.question_text && <p className="co-q-text">{q.question_text}</p>}
-                <div className="co-options" role="radiogroup" aria-label="Answer">
-                  {OPTION_KEYS.map((k, i) => {
-                    const sel = answers[q.id] === k;
-                    return (
-                      <button key={k} type="button" role="radio" aria-checked={sel}
-                        className={`co-option${sel ? ' is-selected' : ''}`} onClick={() => setAnswers(p => ({ ...p, [q.id]: k }))}>
-                        <span className="co-option-key">{k}</span>
-                        <span className="co-option-text">{options[i]}</span>
-                        <span className="co-option-check">{sel && <CheckOutlined />}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </article>
-              <footer className="co-nav-bar">
-                <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>Previous</Button>
-                {!isNarrow && <span className="co-hint">Use ← → to move, A–D to answer</span>}
-                {cur === total - 1
-                  ? <Button type="primary" onClick={() => setConfirm('submit')}>Review &amp; submit</Button>
-                  : <Button type="primary" onClick={() => goTo(cur + 1)}>Next <RightOutlined /></Button>}
-              </footer>
-            </main>
-            {!isNarrow && <aside className="co-side">{navigator}</aside>}
-          </div>
+        {shown.length === 0 ? (
+          <p className="co-empty">
+            {filter === 'wrong'
+              ? tr('No errors! Great listening work.', 'Aucune erreur : bravo !')
+              : filter === 'blank'
+                ? tr('Every question was answered.', 'Vous avez répondu à toutes les questions.')
+                : tr('No questions to display.', 'Aucune question.')}
+          </p>
+        ) : (
+          <ol className="co-corr">
+            {shown.map(a => {
+              const qq = byId.get(a.question_id);
+              if (!qq) return null;
+              const status = !a.selected_answer ? 'blank' : a.is_correct ? 'ok' : 'ko';
+              const isOpen = openId === qq.id;
+              const qIdx = indexById.get(qq.id) ?? -1;
+              const compactTiles = isPlaceholderOptions(qq);
 
-          <Drawer placement="bottom" open={isNarrow && navOpen} onClose={() => setNavOpen(false)} title="Questions" height="auto"
-            rootClassName="co-modal" styles={{ body: { padding: 16 } }}>
-            {navigator}
-          </Drawer>
-
-          <Modal open={confirm !== null} onCancel={() => !submitting && setConfirm(null)} footer={null} centered width={420}
-            wrapClassName="co-modal" closable={!submitting}>
-            {confirm === 'submit' ? (
-              <div className="co-confirm">
-                <h3>Submit the exam?</h3>
-                <p>You answered <strong>{answered}</strong> of <strong>{total}</strong> questions. Unanswered questions score zero.</p>
-                <div className="co-actions">
-                  <Button onClick={() => setConfirm(null)} disabled={submitting}>Keep going</Button>
-                  <Button type="primary" loading={submitting} onClick={() => handleSubmit(false)}>Submit now</Button>
-                </div>
-              </div>
-            ) : (
-              <div className="co-confirm">
-                <h3>Leave the exam?</h3>
-                <p>Your answers will not be saved and this attempt will not count.</p>
-                <div className="co-actions">
-                  <Button onClick={() => setConfirm(null)}>Stay</Button>
-                  <Button danger type="primary" onClick={() => { if (timerRef.current) clearInterval(timerRef.current); onBack(); }}>Leave</Button>
-                </div>
-              </div>
-            )}
-          </Modal>
-        </div>
-      </Modal>
-    );
-  }
-
-  /* ═══════════ RESULTS ═══════════ */
-  if (phase === 'results' && result) {
-    const pct = result.score_percentage;
-    return (
-      <Modal open centered width={680} footer={null} closable={false} wrapClassName="co-modal">
-        <div className="co-results">
-          <div className="co-results-head">
-            <div className="co-overline">{result.is_auto_submitted ? "Time's up — submitted automatically" : 'Exam submitted'}</div>
-            <div className="co-score">
-              <strong>{pct}%</strong>
-              <span className="co-level is-lg">{result.cefr_level}</span>
-            </div>
-            <dl className="co-facts">
-              <div><dt>Correct</dt><dd>{result.correct_count}/{result.total_questions}</dd></div>
-              <div><dt>Points</dt><dd>{result.earned_points}/{result.total_points}</dd></div>
-              <div><dt>Time</dt><dd>{fmtClock(result.time_spent_seconds)}</dd></div>
-            </dl>
-          </div>
-          <div className="co-correction">
-            <div className="co-label">Correction</div>
-            <ol>
-              {result.answers.map((a, i) => {
-                const q = series.questions.find(x => x.id === a.question_id) ?? series.questions[i];
-                return (
-                  <li key={a.question_id} className={a.is_correct ? 'is-correct' : 'is-wrong'}>
-                    <span className="co-corr-icon">{a.is_correct ? <CheckCircleFilled /> : <CloseCircleFilled />}</span>
-                    <span className="co-corr-main">
-                      <span className="co-corr-q">{i + 1}. {q?.question_text || `Question ${i + 1}`}</span>
-                      <span className="co-corr-a">
-                        Your answer: <strong>{a.selected_answer || '—'}</strong>
-                        {!a.is_correct && <> · Correct: <strong>{a.correct_answer}</strong></>}
-                      </span>
+              return (
+                <li key={qq.id} className={`co-corr-item is-${status}${isOpen ? ' is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className="co-corr-row"
+                    aria-expanded={isOpen}
+                    onClick={() => {
+                      const nextOpen = !isOpen;
+                      setOpenId(nextOpen ? qq.id : null);
+                      setExpandedQIdx(nextOpen ? qIdx : -1);
+                      if (nextOpen) {
+                        if (qq.has_audio) void media.loadNow(`a${qq.id}`);
+                        if (qq.has_image) void media.loadNow(`i${qq.id}`);
+                      }
+                    }}
+                  >
+                    <span className="co-corr-icon">
+                      {status === 'ok' ? <CheckCircleFilled /> : status === 'ko' ? <CloseCircleFilled /> : <MinusCircleFilled />}
                     </span>
-                    <span className="co-level">{a.cefr_level}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-          <div className="co-actions">
-            <Button onClick={onBack}>Back to the series</Button>
-            <Button type="primary" onClick={() => { setResult(null); setPhase('intro'); }}>Try again</Button>
-          </div>
-        </div>
-      </Modal>
-    );
-  }
-  return null;
+                    <span className="co-corr-main">
+                      <strong>Question {qq.question_order}</strong>
+                      <em>
+                        {status === 'blank'
+                          ? tr('Unanswered', 'Sans réponse')
+                          : `${tr('Your answer', 'Votre réponse')} : ${a.selected_answer}`}
+                        {status !== 'ok' && ` · ${tr('Correct', 'Bonne réponse')} : ${a.correct_answer}`}
+                      </em>
+                    </span>
+                    <span className={`co-status-pill is-${status}`}>
+                      {status === 'ok' ? tr('Correct', 'Correcte') : status === 'ko' ? tr('Incorrect', 'Incorrecte') : tr('Blank', 'Sans réponse')}
+                    </span>
+                    <span className={`xs-badge ${toneOfLevel(qq.cefr_level)}`}>{qq.cefr_level}</span>
+                    <span className="co-corr-pts">
+                      {a.is_correct ? `+${a.points}` : '0'} pt{a.is_correct && Number(a.points) > 1 ? 's' : ''}
+                    </span>
+                    <RightOutlined className="co-corr-chev" />
+                  </button>
+
+                  {isOpen && (
+                    <div className="co-corr-body" data-focused-idx={expandedQIdx}>
+                      {qq.has_image && (
+                        <VisualCard
+                          q={qq}
+                          totalQuestions={series.total_questions}
+                          url={media.urls[`i${qq.id}`]}
+                          failed={media.failed[`i${qq.id}`]}
+                          onRetry={() => void media.loadNow(`i${qq.id}`)}
+                          compact
+                        />
+                      )}
+                      {qq.has_audio && (
+                        <CoAudioPlayer
+                          compact
+                          src={media.urls[`a${qq.id}`]}
+                          failed={media.failed[`a${qq.id}`]}
+                          onRetry={() => void media.loadNow(`a${qq.id}`)}
+                          label={tr(`Replay Question ${qq.question_order}`, `Réécouter la question ${qq.question_order}`)}
+                        />
+                      )}
+                      {qq.question_text?.trim() && <p className="co-q-text">{qq.question_text}</p>}
+                      <ul className="co-corr-options">
+                        {OPTION_KEYS.map(k => (
+                          <li
+                            key={k}
+                            className={`${k === a.correct_answer ? 'is-correct' : ''}${k === a.selected_answer && !a.is_correct ? ' is-picked' : ''}`}
+                          >
+                            <span className="co-option-key">{k}</span>
+                            <span>{compactTiles ? tr(`Proposition ${k}`, `Proposition ${k}`) : optionText(qq, k)}</span>
+                            {k === a.correct_answer && <em>{tr('Correct answer', 'Bonne réponse')}</em>}
+                            {k === a.selected_answer && !a.is_correct && <em>{tr('Your answer', 'Votre réponse')}</em>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
+
+      <div className="xs-actions is-end">
+        <Button size="large" onClick={onClose}>{tr('Back to series', 'Fermer')}</Button>
+        <Button size="large" type="primary" icon={<ReloadOutlined />} onClick={onRetry}>{tr('Practise again', 'Refaire la série')}</Button>
+      </div>
+    </div>
+  );
 };
 
 export default COQuizTaking;

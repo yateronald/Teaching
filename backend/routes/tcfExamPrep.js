@@ -7,6 +7,24 @@ const { authenticateToken } = require('../middleware/auth');
 const { getKDriveService } = require('../services/kdriveService');
 const { checkExamAccess, hasAnyActiveAssignmentForCategory, learnerAssignments } = require('../services/examAccessService');
 const { hasColumn, hasTable } = require('../services/schemaFeatures');
+const examScale = require('../services/examScale');
+
+const CE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+/** Results per CEFR level: questions, correct answers and points earned out of points possible. */
+function ceLevels(graded) {
+  return CE_LEVELS.map(level => {
+    const items = graded.filter(a => a.cefr_level === level);
+    const right = items.filter(a => a.is_correct);
+    return {
+      level,
+      questions: items.length,
+      correct: right.length,
+      points: right.reduce((s, a) => s + a.points, 0),
+      max_points: items.reduce((s, a) => s + a.points, 0),
+    };
+  }).filter(l => l.questions > 0);
+}
 
 const router = express.Router();
 
@@ -3790,7 +3808,7 @@ router.get('/student/co/series/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
-    const hasAccess = await checkExamAccess(req.db, req.user.id, 'co_series', id);
+    const hasAccess = await canUseCoSeries(req.db, req.user.id, id);
     if (!hasAccess) {
       return res.status(403).json({ error: 'Access denied: Exam content is not assigned or has expired.' });
     }
@@ -3798,24 +3816,53 @@ router.get('/student/co/series/:id', async (req, res) => {
     const series = await req.db.get('SELECT * FROM tcf_co_series WHERE id = $1', [id]);
     if (!series) return res.status(404).json({ error: 'Series not found' });
 
-    const questions = await req.db.all(`
+    const rawQuestions = await req.db.all(`
       SELECT id, question_order, question_text, option_a, option_b, option_c, option_d,
-        cefr_level, points,
-        CASE WHEN audio_kdrive_file_id IS NOT NULL THEN true ELSE false END AS has_audio,
-        CASE WHEN image_kdrive_file_id IS NOT NULL THEN true ELSE false END AS has_image
+        cefr_level, points, audio_kdrive_file_id, image_kdrive_file_id, image_file_name
       FROM tcf_co_questions WHERE series_id = $1 ORDER BY question_order ASC
     `, [id]);
+
+    const now = Date.now();
+    rememberSeriesIntroMeta(series.id, series.intro_audio_kdrive_file_id, now);
+    const questions = rawQuestions.map(({ audio_kdrive_file_id, image_kdrive_file_id, image_file_name, ...q }) => {
+      rememberCoQuestionMeta(q.id, {
+        series_id: series.id,
+        audio_kdrive_file_id,
+        image_kdrive_file_id,
+        image_file_name,
+      }, now);
+      return {
+        ...q,
+        has_audio: !!audio_kdrive_file_id,
+        has_image: !!image_kdrive_file_id,
+      };
+    });
+
+    // Warm intro + first 6 questions in background while learner reads the briefing
+    const warmIds = [];
+    if (series.intro_audio_kdrive_file_id) warmIds.push(series.intro_audio_kdrive_file_id);
+    for (const rq of rawQuestions.slice(0, 6)) {
+      if (rq.audio_kdrive_file_id) warmIds.push(rq.audio_kdrive_file_id);
+      if (rq.image_kdrive_file_id) warmIds.push(rq.image_kdrive_file_id);
+    }
+    if (warmIds.length) void warmExamMedia(warmIds, 4);
 
     // Get student's best attempt
     const userId = req.user?.id;
     let bestAttempt = null;
     let attemptCount = 0;
     if (userId) {
-      bestAttempt = await req.db.get(
+      const bestRow = await req.db.get(
         `SELECT score_percentage, cefr_level, earned_points, total_points 
          FROM tcf_co_quiz_attempts WHERE series_id = $1 AND student_id = $2 AND completed_at IS NOT NULL
          ORDER BY earned_points DESC LIMIT 1`, [id, userId]
       );
+      if (bestRow) {
+        bestAttempt = {
+          ...bestRow,
+          nclc: examScale.nclcForPoints('co', Number(bestRow.earned_points)),
+        };
+      }
       const countRes = await req.db.get(
         'SELECT COUNT(*) AS cnt FROM tcf_co_quiz_attempts WHERE series_id = $1 AND student_id = $2 AND completed_at IS NOT NULL',
         [id, userId]
@@ -3902,6 +3949,9 @@ router.post('/student/co/series/:id/submit', async (req, res) => {
     const totalPoints = questions.reduce((s, q) => s + parseFloat(q.points), 0);
     const scorePercentage = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
     const cefrLevel = computeCefrLevel(earnedPoints);
+    const nclc = examScale.nclcForPoints('co', earnedPoints);
+    const next = examScale.nextPointSteps('co', earnedPoints);
+    const levels = ceLevels(gradedAnswers);
 
     // Calculate time spent
     const startedAt = new Date(attempt.started_at);
@@ -3926,6 +3976,9 @@ router.post('/student/co/series/:id/submit', async (req, res) => {
       total_points: totalPoints,
       score_percentage: scorePercentage,
       cefr_level: cefrLevel,
+      nclc,
+      next,
+      levels,
       time_spent_seconds: timeSpent,
       is_auto_submitted: is_auto_submitted || false,
       answers: gradedAnswers,
@@ -4104,50 +4157,202 @@ router.get('/student/co/attempts/:attemptId/correction', async (req, res) => {
 });
 
 // ── Exam media (question audio / images, intro audio) ─────────────────────
-// Every student of a series downloads the same files, so recently used files
-// are kept in memory instead of making a kDrive round trip for each question.
-// Least-recently-used entries are evicted past the size budget.
-const MEDIA_CACHE_MAX_BYTES = (Number(process.env.EXAM_MEDIA_CACHE_MB) || 150) * 1024 * 1024;
-const MEDIA_CACHE_TTL_MS = 60 * 60 * 1000;
+// Two-tier cache (L1 RAM LRU + L2 local disk) so CO audio/images and CE docs
+// don't hit kDrive repeatedly across workers, restarts, or students.
+const MEDIA_CACHE_MAX_BYTES = (Number(process.env.EXAM_MEDIA_CACHE_MB) || 250) * 1024 * 1024;
+const MEDIA_CACHE_TTL_MS = 4 * 60 * 60 * 1000;
 const MEDIA_MAX_ITEM_BYTES = 25 * 1024 * 1024;
+const MEDIA_DISK_DIR = process.env.EXAM_MEDIA_CACHE_DIR || path.join(os.tmpdir(), 'lfn-exam-media-cache');
+const MEDIA_DISK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const MEDIA_DISK_MAX_BYTES = 1024 * 1024 * 1024; // 1 GB
+const CO_META_TTL_MS = 5 * 60 * 1000;
+
 const mediaCache = new Map(); // fileId → { buf, at }; Map order doubles as LRU order
-const mediaInflight = new Map(); // fileId → Promise<Buffer>, so concurrent requests share one download
+const mediaInflight = new Map(); // fileId → Promise<Buffer>
+const coQuestionMetaCache = new Map(); // questionId → { meta, at }
+const coSeriesIntroCache = new Map(); // seriesId → { fileId, at }
 let mediaCacheBytes = 0;
+let mediaDiskWrites = 0;
+let mediaDiskDirReady = null;
+let mediaDiskPruning = false;
+
+function safeMediaKey(fileId) {
+  const key = String(fileId ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+  return key || null;
+}
+
+function rememberMediaRam(key, buf) {
+  if (!buf || buf.length > MEDIA_MAX_ITEM_BYTES) return;
+  const prev = mediaCache.get(key);
+  if (prev) {
+    mediaCacheBytes -= prev.buf.length;
+    mediaCache.delete(key);
+  }
+  mediaCache.set(key, { buf, at: Date.now() });
+  mediaCacheBytes += buf.length;
+  for (const [k, v] of mediaCache) {
+    if (mediaCacheBytes <= MEDIA_CACHE_MAX_BYTES) break;
+    mediaCache.delete(k);
+    mediaCacheBytes -= v.buf.length;
+  }
+}
+
+function rememberCoQuestionMeta(questionId, meta, now = Date.now()) {
+  if (coQuestionMetaCache.size > 10000) coQuestionMetaCache.clear();
+  coQuestionMetaCache.set(Number(questionId), { meta, at: now });
+}
+
+function rememberSeriesIntroMeta(seriesId, fileId, now = Date.now()) {
+  if (coSeriesIntroCache.size > 2000) coSeriesIntroCache.clear();
+  coSeriesIntroCache.set(Number(seriesId), { fileId: fileId || null, at: now });
+}
+
+function getCachedCoQuestionMeta(questionId) {
+  const hit = coQuestionMetaCache.get(Number(questionId));
+  if (!hit) return null;
+  if (Date.now() - hit.at < CO_META_TTL_MS) return hit.meta;
+  coQuestionMetaCache.delete(Number(questionId));
+  return null;
+}
+
+function getCachedSeriesIntroMeta(seriesId) {
+  const hit = coSeriesIntroCache.get(Number(seriesId));
+  if (!hit) return null;
+  if (Date.now() - hit.at < CO_META_TTL_MS) return hit;
+  coSeriesIntroCache.delete(Number(seriesId));
+  return null;
+}
+
+function ensureMediaDiskDir() {
+  if (!mediaDiskDirReady) {
+    mediaDiskDirReady = fs.promises.mkdir(MEDIA_DISK_DIR, { recursive: true }).catch(() => {});
+  }
+  return mediaDiskDirReady;
+}
+
+async function readDiskMedia(key) {
+  try {
+    await ensureMediaDiskDir();
+    const filePath = path.join(MEDIA_DISK_DIR, key);
+    const st = await fs.promises.stat(filePath);
+    if (Date.now() - st.mtimeMs > MEDIA_DISK_TTL_MS) {
+      void fs.promises.unlink(filePath).catch(() => {});
+      return null;
+    }
+    const buf = await fs.promises.readFile(filePath);
+    const now = new Date();
+    void fs.promises.utimes(filePath, now, now).catch(() => {});
+    return buf;
+  } catch {
+    return null;
+  }
+}
+
+async function pruneMediaDiskCache() {
+  if (mediaDiskPruning) return;
+  mediaDiskPruning = true;
+  try {
+    const names = await fs.promises.readdir(MEDIA_DISK_DIR);
+    const stats = await Promise.all(
+      names
+        .filter(n => !n.startsWith('.'))
+        .map(async n => {
+          const p = path.join(MEDIA_DISK_DIR, n);
+          try {
+            const st = await fs.promises.stat(p);
+            return { p, size: st.size, mtimeMs: st.mtimeMs };
+          } catch {
+            return null;
+          }
+        })
+    );
+    const valid = stats.filter(Boolean).sort((a, b) => a.mtimeMs - b.mtimeMs);
+    const now = Date.now();
+    let total = valid.reduce((sum, f) => sum + f.size, 0);
+    for (const f of valid) {
+      if (now - f.mtimeMs > MEDIA_DISK_TTL_MS || total > MEDIA_DISK_MAX_BYTES) {
+        await fs.promises.unlink(f.p).catch(() => {});
+        total -= f.size;
+      }
+    }
+  } catch {
+    // best effort cleanup only
+  } finally {
+    mediaDiskPruning = false;
+  }
+}
+
+async function writeDiskMedia(key, buf) {
+  if (!buf || buf.length > MEDIA_MAX_ITEM_BYTES) return;
+  try {
+    await ensureMediaDiskDir();
+    const finalPath = path.join(MEDIA_DISK_DIR, key);
+    const tmpPath = path.join(MEDIA_DISK_DIR, `.${key}.${process.pid}.${Date.now()}.tmp`);
+    await fs.promises.writeFile(tmpPath, buf);
+    await fs.promises.rename(tmpPath, finalPath).catch(async () => {
+      await fs.promises.unlink(tmpPath).catch(() => {});
+    });
+    if (++mediaDiskWrites % 30 === 0) void pruneMediaDiskCache();
+  } catch {
+    // disk cache failure is non-fatal
+  }
+}
 
 async function getExamMedia(fileId) {
-  const key = String(fileId);
+  const key = safeMediaKey(fileId);
+  if (!key) throw new Error('Invalid media id');
   const hit = mediaCache.get(key);
   if (hit) {
     mediaCache.delete(key);
     if (Date.now() - hit.at < MEDIA_CACHE_TTL_MS) {
-      mediaCache.set(key, hit); // mark as most recently used
+      mediaCache.set(key, hit);
       return hit.buf;
     }
     mediaCacheBytes -= hit.buf.length;
   }
   if (mediaInflight.has(key)) return mediaInflight.get(key);
-  const job = getKDriveService().downloadFileAsBuffer(fileId)
-    .then((buf) => {
-      if (buf.length <= MEDIA_MAX_ITEM_BYTES) {
-        mediaCache.set(key, { buf, at: Date.now() });
-        mediaCacheBytes += buf.length;
-        for (const [k, v] of mediaCache) {
-          if (mediaCacheBytes <= MEDIA_CACHE_MAX_BYTES) break;
-          mediaCache.delete(k);
-          mediaCacheBytes -= v.buf.length;
-        }
-      }
-      return buf;
-    })
-    .finally(() => mediaInflight.delete(key));
+  const job = (async () => {
+    const diskBuf = await readDiskMedia(key);
+    if (diskBuf) {
+      rememberMediaRam(key, diskBuf);
+      return diskBuf;
+    }
+    const buf = await getKDriveService().downloadFileAsBuffer(fileId);
+    rememberMediaRam(key, buf);
+    void writeDiskMedia(key, buf);
+    return buf;
+  })().finally(() => mediaInflight.delete(key));
   mediaInflight.set(key, job);
   return job;
+}
+
+async function warmExamMedia(fileIds, concurrency = 4) {
+  const pending = [];
+  const seen = new Set();
+  for (const id of fileIds || []) {
+    const key = safeMediaKey(id);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const hit = mediaCache.get(key);
+    if (hit && Date.now() - hit.at < MEDIA_CACHE_TTL_MS) continue;
+    if (mediaInflight.has(key)) continue;
+    pending.push(id);
+  }
+  if (!pending.length) return;
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(concurrency, pending.length) }, async () => {
+    while (idx < pending.length) {
+      const id = pending[idx++];
+      await getExamMedia(id).catch(() => {});
+    }
+  });
+  await Promise.all(workers);
 }
 
 // Per-student access to a series, remembered briefly so preloading a series'
 // media doesn't re-check assignments for every file.
 const SERIES_ACCESS_TTL_MS = 5 * 60 * 1000;
-const seriesAccessCache = new Map(); // "studentId:seriesId" → { ok, at }
+const seriesAccessCache = new Map(); // "type:studentId:seriesId" → { ok, at }
 
 async function canUseSeries(db, studentId, type, seriesId) {
   const key = `${type}:${studentId}:${seriesId}`;
@@ -4160,28 +4365,41 @@ async function canUseSeries(db, studentId, type, seriesId) {
 }
 const canUseCoSeries = (db, studentId, seriesId) => canUseSeries(db, studentId, 'co_series', seriesId);
 
-function sendExamMedia(res, buf, contentType) {
-  res.setHeader('Content-Type', contentType);
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-  res.setHeader('Pragma', 'no-cache');
+function sendExamMedia(req, res, buf, contentType, fileId = null) {
+  const safeKey = safeMediaKey(fileId);
+  const etag = safeKey ? `"kf-${safeKey}-${buf.length}"` : null;
+  res.setHeader('Cache-Control', 'private, max-age=3600');
+  res.setHeader('Vary', 'Authorization');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  if (etag) {
+    res.setHeader('ETag', etag);
+    if (req.headers['if-none-match'] === etag) {
+      return res.status(304).end();
+    }
+  }
+  res.setHeader('Content-Type', contentType);
   res.setHeader('Content-Length', buf.length);
-  res.end(buf);
+  return res.end(buf);
 }
 
 // GET /student/co/questions/:id/audio — SECURE audio
 router.get('/student/co/questions/:id/audio', async (req, res) => {
   try {
-    const question = await req.db.get(
-      'SELECT series_id, audio_kdrive_file_id FROM tcf_co_questions WHERE id = $1', [req.params.id]
-    );
+    let question = getCachedCoQuestionMeta(req.params.id);
+    if (!question) {
+      question = await req.db.get(
+        'SELECT series_id, audio_kdrive_file_id, image_kdrive_file_id, image_file_name FROM tcf_co_questions WHERE id = $1',
+        [req.params.id]
+      );
+      if (question) rememberCoQuestionMeta(req.params.id, question);
+    }
     if (!question || !question.audio_kdrive_file_id) return res.status(404).json({ error: 'Audio not found' });
     if (!(await canUseCoSeries(req.db, req.user.id, question.series_id))) {
       return res.status(403).json({ error: 'Access denied: Exam content is not assigned or has expired.' });
     }
     const buf = await getExamMedia(question.audio_kdrive_file_id);
     // Served as generic binary to discourage download managers; the player applies the audio MIME type.
-    sendExamMedia(res, buf, 'application/octet-stream');
+    sendExamMedia(req, res, buf, 'application/octet-stream', question.audio_kdrive_file_id);
   } catch (error) {
     console.error('GET /student/co/questions/:id/audio error:', error);
     if (!res.headersSent) res.status(500).json({ error: 'Internal server error' });
@@ -4191,9 +4409,14 @@ router.get('/student/co/questions/:id/audio', async (req, res) => {
 // GET /student/co/questions/:id/image — question image
 router.get('/student/co/questions/:id/image', async (req, res) => {
   try {
-    const question = await req.db.get(
-      'SELECT series_id, image_kdrive_file_id, image_file_name FROM tcf_co_questions WHERE id = $1', [req.params.id]
-    );
+    let question = getCachedCoQuestionMeta(req.params.id);
+    if (!question) {
+      question = await req.db.get(
+        'SELECT series_id, audio_kdrive_file_id, image_kdrive_file_id, image_file_name FROM tcf_co_questions WHERE id = $1',
+        [req.params.id]
+      );
+      if (question) rememberCoQuestionMeta(req.params.id, question);
+    }
     if (!question || !question.image_kdrive_file_id) return res.status(404).json({ error: 'Image not found' });
     if (!(await canUseCoSeries(req.db, req.user.id, question.series_id))) {
       return res.status(403).json({ error: 'Access denied: Exam content is not assigned or has expired.' });
@@ -4201,7 +4424,7 @@ router.get('/student/co/questions/:id/image', async (req, res) => {
     const ext = path.extname(question.image_file_name || '').toLowerCase();
     const mimeMap = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp' };
     const buf = await getExamMedia(question.image_kdrive_file_id);
-    sendExamMedia(res, buf, mimeMap[ext] || 'image/jpeg');
+    sendExamMedia(req, res, buf, mimeMap[ext] || 'image/jpeg', question.image_kdrive_file_id);
   } catch (error) {
     console.error('GET /student/co/questions/:id/image error:', error);
     if (!res.headersSent) res.status(500).json({ error: 'Internal server error' });
@@ -4213,17 +4436,24 @@ router.get('/student/co/series/:id/intro-audio', async (req, res) => {
   try {
     const { id } = req.params;
 
-    const hasAccess = await checkExamAccess(req.db, req.user.id, 'co_series', id);
+    const hasAccess = await canUseCoSeries(req.db, req.user.id, id);
     if (!hasAccess) {
       return res.status(403).json({ error: 'Access denied: Exam content is not assigned or has expired.' });
     }
 
-    const series = await req.db.get('SELECT intro_audio_kdrive_file_id, intro_audio_file_name FROM tcf_co_series WHERE id = $1', [id]);
-    if (!series || !series.intro_audio_kdrive_file_id) return res.status(404).json({ error: 'Intro audio not found' });
+    let introMeta = getCachedSeriesIntroMeta(id);
+    if (!introMeta) {
+      const series = await req.db.get('SELECT intro_audio_kdrive_file_id FROM tcf_co_series WHERE id = $1', [id]);
+      if (series) {
+        rememberSeriesIntroMeta(id, series.intro_audio_kdrive_file_id);
+        introMeta = { fileId: series.intro_audio_kdrive_file_id || null };
+      }
+    }
+    if (!introMeta || !introMeta.fileId) return res.status(404).json({ error: 'Intro audio not found' });
 
     // Served as generic binary to discourage download managers.
-    const buf = await getExamMedia(series.intro_audio_kdrive_file_id);
-    sendExamMedia(res, buf, 'application/octet-stream');
+    const buf = await getExamMedia(introMeta.fileId);
+    sendExamMedia(req, res, buf, 'application/octet-stream', introMeta.fileId);
   } catch (error) {
     console.error('GET /student/co/series/:id/intro-audio error:', error);
     if (!res.headersSent) res.status(500).json({ error: 'Internal server error' });
@@ -4239,11 +4469,9 @@ router.get('/student/co/series/:id/intro-audio', async (req, res) => {
 // collected automatically the next time the series is opened.
 // ============================================================
 
-const examScale = require('../services/examScale');
 const ACCESS_DENIED = { error: 'Access denied: Exam content is not assigned or has expired.' };
 const CE_NOT_READY = { error: 'Reading practice is not available yet. Please contact the administrator.' };
 const CE_GRACE_SECONDS = 90;
-const CE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const CE_MAX_DRAFT = 200;
 
 async function ceReady(req, res) {
@@ -4297,21 +4525,6 @@ async function openCeAttempt(db, seriesId, userId) {
      ORDER BY a.id DESC LIMIT 1`, [seriesId, userId]);
 }
 const secondsLeft = (a) => Math.max(0, Number(a.limit_seconds) - Number(a.elapsed_seconds));
-
-/** Results per CEFR level: questions, correct answers and points earned out of points possible. */
-function ceLevels(graded) {
-  return CE_LEVELS.map(level => {
-    const items = graded.filter(a => a.cefr_level === level);
-    const right = items.filter(a => a.is_correct);
-    return {
-      level,
-      questions: items.length,
-      correct: right.length,
-      points: right.reduce((s, a) => s + a.points, 0),
-      max_points: items.reduce((s, a) => s + a.points, 0),
-    };
-  }).filter(l => l.questions > 0);
-}
 
 /** Level, NCLC and next steps for a reading score (TCF points out of 699). */
 const ceOutcome = (earned) => ({
@@ -4575,7 +4788,7 @@ router.get('/student/ce/questions/:id/image', async (req, res) => {
     if (!(await canUseSeries(req.db, req.user.id, 'ce_series', question.series_id))) return res.status(403).json(ACCESS_DENIED);
     const mimeMap = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif' };
     const buf = await getExamMedia(ref.fileId);
-    sendExamMedia(res, buf, mimeMap[ref.ext] || 'image/png');
+    sendExamMedia(req, res, buf, mimeMap[ref.ext] || 'image/png', ref.fileId);
   } catch (error) {
     console.error('GET /student/ce/questions/:id/image error:', error);
     if (!res.headersSent) res.status(500).json({ error: 'Internal server error' });

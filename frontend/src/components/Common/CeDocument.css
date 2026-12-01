@@ -1,13 +1,21 @@
 /* A reading document rendered from its markup (tables, titles, lists, image). */
 .cedoc { font-size: inherit; line-height: inherit; color: inherit; white-space: normal; overflow-wrap: anywhere; }
-.cedoc > * + * { margin-top: 0.75em; }
+.cedoc > * + * { margin-top: 0.85em; }
 .cedoc-text { margin: 0; }
-.cedoc-title { display: inline-block; font-weight: 750; }
+.cedoc-title { display: inline-block; font-weight: 700; color: var(--xs-ink, #0b1733); }
 .cedoc-list { margin: 0; padding-left: 1.3em; }
-.cedoc-list li + li { margin-top: 0.2em; }
-.cedoc-table-wrap { max-width: 100%; overflow-x: auto; }
-.cedoc-table { width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.45; }
-.cedoc-table th, .cedoc-table td { padding: 0.5em 0.7em; border: 1px solid #94a3b8; text-align: left; vertical-align: top; }
-.cedoc-table th { background: #f1f5f9; font-weight: 700; }
+.cedoc-list li + li { margin-top: 0.25em; }
+.cedoc-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--xs-line, #dcd6ca); border-radius: 10px; }
+.cedoc-table { width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.5; }
+.cedoc-table th, .cedoc-table td {
+  padding: 0.55em 0.8em;
+  border-bottom: 1px solid var(--xs-line-soft, #ebe6dc);
+  border-right: 1px solid var(--xs-line-soft, #ebe6dc);
+  text-align: left;
+  vertical-align: top;
+}
+.cedoc-table tr:last-child td { border-bottom: 0; }
+.cedoc-table th:last-child, .cedoc-table td:last-child { border-right: 0; }
+.cedoc-table th { background: var(--xs-soft, #f7f4ee); font-weight: 650; color: var(--xs-ink, #0b1733); }
 .cedoc-image { display: flex; justify-content: center; }
-.cedoc-image img { display: block; max-width: 100%; max-height: 520px; height: auto; border-radius: 8px; }
+.cedoc-image img { display: block; max-width: 100%; max-height: 520px; height: auto; border-radius: 10px; border: 1px solid var(--xs-line-soft, #ebe6dc); }

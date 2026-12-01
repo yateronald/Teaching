@@ -1,13 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, Tooltip } from 'antd';
+import { Button, ConfigProvider, Tooltip } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
+import { useAuth } from '../../contexts/AuthContext';
+import { apiAsset } from '../../utils/apiAsset';
+import { examFrameVars, normalizePortalBranding, portalAntdTheme } from '../../utils/portalTheme';
+import brandLogo from '../../assets/brand/logo-128.webp';
 import { clock } from './examModel';
 import './ExamSim.css';
 
+const ExamRootContext = createContext<HTMLDivElement | null>(null);
+export const useExamRoot = () => useContext(ExamRootContext);
+
 export interface FrameStep { key: string | number; label: string; state: 'done' | 'current' | 'todo' }
 interface Props {
-  skill: 'eo' | 'ee' | 'ce';
+  skill: 'eo' | 'ee' | 'ce' | 'co';
   title: string;
   subtitle?: string;
   steps?: FrameStep[];
@@ -16,11 +23,38 @@ interface Props {
   right?: React.ReactNode;
   onExit: () => void;
   exitLabel?: string;
+  /** `'locked'` pins the main stage to the viewport height for split-pane rooms with a docked footer. */
+  stageMode?: 'scroll' | 'locked';
   children: React.ReactNode;
 }
 
-/** Full-screen exam room: a quiet top bar and one scrolling stage. */
-export default function ExamFrame({ skill, title, subtitle, steps, timer, right, onExit, exitLabel = 'Quitter', children }: Props) {
+const SKILL_NAME: Record<Props['skill'], string> = {
+  ce: 'Compréhension écrite',
+  co: 'Compréhension orale',
+  ee: 'Expression écrite',
+  eo: 'Expression orale',
+};
+
+/** Full-screen exam room: branded header, quiet timer/actions, and a configurable stage. */
+export default function ExamFrame({
+  skill,
+  title,
+  subtitle,
+  steps,
+  timer,
+  right,
+  onExit,
+  exitLabel = 'Quitter',
+  stageMode = 'scroll',
+  children,
+}: Props) {
+  const { user } = useAuth();
+  const [rootEl, setRootEl] = useState<HTMLDivElement | null>(null);
+  const org = user?.organization || null;
+  const orgBranding = useMemo(() => (org ? normalizePortalBranding(org.branding) : null), [org]);
+  const brandStyle = useMemo(() => (orgBranding ? examFrameVars(orgBranding) : undefined), [orgBranding]);
+  const antdTheme = useMemo(() => (orgBranding ? portalAntdTheme(orgBranding) : undefined), [orgBranding]);
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -28,17 +62,38 @@ export default function ExamFrame({ skill, title, subtitle, steps, timer, right,
   }, []);
 
   const urgency = timer ? (timer.seconds <= 10 ? ' is-critical' : timer.seconds <= Math.min(60, timer.total * 0.15) ? ' is-warn' : '') : '';
-  return createPortal(
-    <div className={`xs-root xs-${skill}`} role="dialog" aria-modal="true" aria-label={title}>
-      <header className="xs-bar">
+  const hasSteps = !!(steps && steps.length > 0);
+  const brandName = org ? org.name : 'Learn French with Natives';
+  const fullSubtitle = subtitle ? `${brandName} · ${subtitle}` : `${brandName} · ${SKILL_NAME[skill]}`;
+
+  const frame = (
+    <div
+      ref={setRootEl}
+      className={`xs-root xs-${skill}${orgBranding ? ' is-company-branded' : ''}`}
+      style={brandStyle}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      <header className={`xs-bar${hasSteps ? ' has-steps' : ''}`}>
         <div className="xs-bar-id">
-          <span className="xs-mark-logo" aria-hidden>{skill.toUpperCase()}</span>
-          <div>
-            <strong>{title}</strong>
-            {subtitle && <span>{subtitle}</span>}
+          <span className={`xs-brand-tile${org ? ' is-company' : ''}`} aria-hidden="true">
+            {org ? (
+              org.logo_url ? <img src={apiAsset(org.logo_url)} alt="" /> : <b>{org.name.slice(0, 1).toUpperCase()}</b>
+            ) : (
+              <img src={brandLogo} alt="" />
+            )}
+          </span>
+          <span className="xs-brand-sep" aria-hidden="true" />
+          <div className="xs-bar-text">
+            <div className="xs-bar-title-row">
+              <strong>{title}</strong>
+              <span className="xs-skill-pill">{skill.toUpperCase()}</span>
+            </div>
+            <span className="xs-bar-sub" title={fullSubtitle}>{fullSubtitle}</span>
           </div>
         </div>
-        {steps && steps.length > 0 && (
+        {hasSteps && (
           <ol className="xs-steps" aria-label="Progression">
             {steps.map((s, i) => (
               <li key={s.key} className={`is-${s.state}`} aria-current={s.state === 'current' ? 'step' : undefined}>
@@ -62,8 +117,14 @@ export default function ExamFrame({ skill, title, subtitle, steps, timer, right,
         </div>
         {timer && <span className={`xs-bar-progress${urgency}`} style={{ width: `${Math.max(0, Math.min(100, (timer.seconds / Math.max(1, timer.total)) * 100))}%` }} aria-hidden />}
       </header>
-      <main className="xs-stage">{children}</main>
-    </div>,
+      <main className={`xs-stage${stageMode === 'locked' ? ' is-locked' : ''}`}>
+        <ExamRootContext.Provider value={rootEl}>{children}</ExamRootContext.Provider>
+      </main>
+    </div>
+  );
+
+  return createPortal(
+    antdTheme ? <ConfigProvider theme={antdTheme}>{frame}</ConfigProvider> : frame,
     document.body,
   );
 }

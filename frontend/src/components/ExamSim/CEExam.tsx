@@ -7,7 +7,7 @@ import {
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
 import useExamGuard from '../../hooks/useExamGuard';
-import ExamFrame from './ExamFrame';
+import ExamFrame, { useExamRoot } from './ExamFrame';
 import { clock } from './examModel';
 import CeDocument from '../Common/CeDocument';
 import { ceDocumentHasImageSlot } from '../Common/ceDocumentModel';
@@ -107,7 +107,7 @@ function useDocuments(questions: Question[], active: boolean) {
 }
 
 /* ── Document viewer: fit to width, zoom, full screen ── */
-const DocViewer: React.FC<{ q: Question; url?: string; failed?: boolean; onRetry: () => void; compact?: boolean }> = ({ q, url, failed, onRetry, compact }) => {
+const DocViewer: React.FC<{ q: Question; totalQuestions?: number; url?: string; failed?: boolean; onRetry: () => void; compact?: boolean }> = ({ q, totalQuestions, url, failed, onRetry, compact }) => {
   const [zoom, setZoom] = useState(1);
   const [full, setFull] = useState(false);
   useEffect(() => { setZoom(1); }, [q.id]);
@@ -115,7 +115,11 @@ const DocViewer: React.FC<{ q: Question; url?: string; failed?: boolean; onRetry
   return (
     <section className={`ce-doc${compact ? ' is-compact' : ''}`} aria-label={`Document de la question ${q.question_order}`}>
       <header className="ce-doc-bar">
-        <span className="ce-doc-title"><FileSearchOutlined /> Document {q.question_order}</span>
+        <span className="ce-doc-title">
+          <FileSearchOutlined />
+          <span>Document {q.question_order}</span>
+          {totalQuestions ? <em> / {totalQuestions}</em> : null}
+        </span>
         {url && (
           <span className="ce-doc-tools">
             <Button size="small" type="text" icon={<ZoomOutOutlined />} disabled={zoom <= 1} onClick={() => setZoom(z => Math.max(1, z - 0.25))} aria-label="Réduire" />
@@ -147,36 +151,58 @@ const DocViewer: React.FC<{ q: Question; url?: string; failed?: boolean; onRetry
 
 /* ── Text document: the text itself, with a reading size the learner chooses (kept on this device) ── */
 const DOC_SIZES = [15, 16.5, 18, 20];
+const DOC_DEFAULT_SIZE = DOC_SIZES[1];
 const DOC_SIZE_KEY = 'ce-doc-size';
 function useDocSize() {
   const [size, setSize] = useState<number>(() => {
-    try { const v = Number(localStorage.getItem(DOC_SIZE_KEY)); return DOC_SIZES.includes(v) ? v : DOC_SIZES[1]; } catch { return DOC_SIZES[1]; }
+    try { const v = Number(localStorage.getItem(DOC_SIZE_KEY)); return DOC_SIZES.includes(v) ? v : DOC_DEFAULT_SIZE; } catch { return DOC_DEFAULT_SIZE; }
   });
   const change = (dir: 1 | -1) => setSize(cur => {
     const next = DOC_SIZES[Math.min(DOC_SIZES.length - 1, Math.max(0, DOC_SIZES.indexOf(cur) + dir))] ?? cur;
     try { localStorage.setItem(DOC_SIZE_KEY, String(next)); } catch { /* size stays for this visit */ }
     return next;
   });
-  return { size, change };
+  const reset = () => {
+    setSize(DOC_DEFAULT_SIZE);
+    try { localStorage.setItem(DOC_SIZE_KEY, String(DOC_DEFAULT_SIZE)); } catch { /* size stays for this visit */ }
+  };
+  return { size, change, reset };
 }
 
 const TextDocument: React.FC<{
-  q: Question; size: number; onSize?: (dir: 1 | -1) => void; compact?: boolean;
+  q: Question; totalQuestions?: number; size: number; onSize?: (dir: 1 | -1) => void; onResetSize?: () => void; compact?: boolean;
   imageUrl?: string; imageFailed?: boolean; onRetry?: () => void;
-}> = ({ q, size, onSize, compact, imageUrl, imageFailed, onRetry }) => {
+}> = ({ q, totalQuestions, size, onSize, onResetSize, compact, imageUrl, imageFailed, onRetry }) => {
   // The document's image (when it needs one) sits where the text says, or after it.
   const image = () => (imageUrl
     ? <img src={imageUrl} alt={`Image du document ${q.question_order}`} draggable={false} />
     : imageFailed
       ? <span className="ce-doc-state is-error" role="alert"><WarningOutlined /> L’image n’a pas pu être chargée. <Button size="small" icon={<ReloadOutlined />} onClick={onRetry}>Réessayer</Button></span>
       : <span className="ce-doc-state"><LoadingOutlined /> Chargement de l’image…</span>);
+  const scalePct = Math.round((size / DOC_DEFAULT_SIZE) * 100);
   return (
     <section className={`ce-doc is-text${compact ? ' is-compact' : ''}`} aria-label={`Document de la question ${q.question_order}`}>
       <header className="ce-doc-bar">
-        <span className="ce-doc-title"><FileSearchOutlined /> Document {q.question_order}</span>
+        <span className="ce-doc-title">
+          <ReadOutlined />
+          <span>Document {q.question_order}</span>
+          {totalQuestions ? <em> / {totalQuestions}</em> : null}
+        </span>
         {onSize && (
-          <span className="ce-doc-tools" role="group" aria-label="Taille du texte">
+          <span className="ce-doc-tools ce-size-group" role="group" aria-label="Taille du texte">
             <Button size="small" type="text" onClick={() => onSize(-1)} disabled={size <= DOC_SIZES[0]} aria-label="Texte plus petit">A−</Button>
+            {onResetSize && (
+              <button
+                type="button"
+                className="ce-doc-zoom"
+                onClick={onResetSize}
+                disabled={size === DOC_DEFAULT_SIZE}
+                aria-label="Taille de texte par défaut"
+                title="Réinitialiser la taille du texte"
+              >
+                {scalePct} %
+              </button>
+            )}
             <Button size="small" type="text" onClick={() => onSize(1)} disabled={size >= DOC_SIZES[DOC_SIZES.length - 1]} aria-label="Texte plus grand"><b>A+</b></Button>
           </span>
         )}
@@ -191,43 +217,133 @@ const TextDocument: React.FC<{
 
 /** The document of a question, whichever form it has. */
 const QuestionDocument: React.FC<{
-  q: Question; docs: ReturnType<typeof useDocuments>; size: number; onSize?: (dir: 1 | -1) => void; compact?: boolean;
-}> = ({ q, docs, size, onSize, compact }) => (q.passage_text
-  ? <TextDocument q={q} size={size} onSize={onSize} compact={compact} imageUrl={docs.urls[q.id]} imageFailed={docs.failed[q.id]} onRetry={() => void docs.load(q.id)} />
-  : <DocViewer q={q} url={docs.urls[q.id]} failed={docs.failed[q.id]} onRetry={() => void docs.load(q.id)} compact={compact} />);
+  q: Question; totalQuestions?: number; docs: ReturnType<typeof useDocuments>; size: number; onSize?: (dir: 1 | -1) => void; onResetSize?: () => void; compact?: boolean;
+}> = ({ q, totalQuestions, docs, size, onSize, onResetSize, compact }) => (q.passage_text
+  ? <TextDocument q={q} totalQuestions={totalQuestions} size={size} onSize={onSize} onResetSize={onResetSize} compact={compact} imageUrl={docs.urls[q.id]} imageFailed={docs.failed[q.id]} onRetry={() => void docs.load(q.id)} />
+  : <DocViewer q={q} totalQuestions={totalQuestions} url={docs.urls[q.id]} failed={docs.failed[q.id]} onRetry={() => void docs.load(q.id)} compact={compact} />);
 
-/* ── Question navigator, grouped by level like the exam's progression ── */
+/* ── Question navigator, grouped by CEFR level with filters & legend ── */
+type MapFilter = 'all' | 'unanswered' | 'flagged';
 const Navigator: React.FC<{
   questions: Question[]; answers: Record<number, Option>; flags: Set<number>; cur: number; onGo: (i: number) => void;
-}> = ({ questions, answers, flags, cur, onGo }) => (
-  <div className="ce-nav" role="navigation" aria-label="Questions">
-    {LEVELS.map(level => {
-      const items = questions.map((q, i) => ({ q, i })).filter(x => x.q.cefr_level === level);
-      if (!items.length) return null;
-      return (
-        <div key={level} className="ce-nav-group">
-          <span className="ce-nav-level">{level}</span>
-          <div className="ce-nav-cells">
-            {items.map(({ q, i }) => (
-              <button key={q.id} type="button" onClick={() => onGo(i)} aria-current={i === cur ? 'step' : undefined}
-                aria-label={`Question ${q.question_order}${answers[q.id] ? ', répondue' : ', sans réponse'}${flags.has(q.id) ? ', à relire' : ''}`}
-                className={`ce-cell${answers[q.id] ? ' is-answered' : ''}${flags.has(q.id) ? ' is-flagged' : ''}${i === cur ? ' is-current' : ''}`}>
-                {q.question_order}
-              </button>
-            ))}
+  initialFilter?: MapFilter; showControls?: boolean;
+}> = ({ questions, answers, flags, cur, onGo, initialFilter = 'all', showControls = true }) => {
+  const [filter, setFilter] = useState<MapFilter>(initialFilter);
+  useEffect(() => { setFilter(initialFilter); }, [initialFilter]);
+
+  const answeredCount = questions.filter(q => answers[q.id]).length;
+  const unansweredCount = questions.length - answeredCount;
+  const flaggedCount = flags.size;
+
+  const groups = LEVELS.map(level => {
+    const allItems = questions.map((q, i) => ({ q, i })).filter(x => x.q.cefr_level === level);
+    if (!allItems.length) return null;
+    const items = allItems.filter(({ q }) => (
+      filter === 'all' ? true : filter === 'unanswered' ? !answers[q.id] : flags.has(q.id)
+    ));
+    if (!items.length) return null;
+    const bandAnswered = allItems.filter(({ q }) => answers[q.id]).length;
+    return { level, items, bandAnswered, bandTotal: allItems.length };
+  }).filter(Boolean) as { level: string; items: { q: Question; i: number }[]; bandAnswered: number; bandTotal: number }[];
+
+  return (
+    <div className="ce-map" role="navigation" aria-label="Grille des questions">
+      {showControls && (
+        <div className="ce-map-top">
+          <Segmented
+            size="small"
+            value={filter}
+            onChange={v => setFilter(v as MapFilter)}
+            options={[
+              { value: 'all', label: `Toutes (${questions.length})` },
+              { value: 'unanswered', label: `Sans réponse (${unansweredCount})` },
+              { value: 'flagged', label: `À relire (${flaggedCount})` },
+            ]}
+          />
+          <div className="ce-map-legend" aria-hidden="true">
+            <span><i className="is-current" />Actuelle</span>
+            <span><i className="is-answered" />Répondue</span>
+            <span><i className="is-flagged" />À relire</span>
+            <span><i className="is-blank" />Sans réponse</span>
           </div>
         </div>
-      );
-    })}
-  </div>
-);
+      )}
+      {groups.length === 0 ? (
+        <p className="ce-map-empty">
+          {filter === 'unanswered' ? 'Toutes les questions ont reçu une réponse.' : 'Aucune question marquée à relire.'}
+        </p>
+      ) : (
+        <div className="ce-nav">
+          {groups.map(({ level, items, bandAnswered, bandTotal }) => (
+            <div key={level} className="ce-nav-group">
+              <div className="ce-nav-band">
+                <span className={`ce-nav-level ${toneOfLevel(level)}`}>
+                  <b>{level}</b>
+                  <em>{LEVEL_NAME[level]}</em>
+                </span>
+                <span className="ce-nav-ratio">{bandAnswered}/{bandTotal}</span>
+              </div>
+              <div className="ce-nav-cells">
+                {items.map(({ q, i }) => (
+                  <button key={q.id} type="button" onClick={() => onGo(i)} aria-current={i === cur ? 'step' : undefined}
+                    aria-label={`Question ${q.question_order}${answers[q.id] ? ', répondue' : ', sans réponse'}${flags.has(q.id) ? ', à relire' : ''}`}
+                    className={`ce-cell${answers[q.id] ? ' is-answered' : ''}${flags.has(q.id) ? ' is-flagged' : ''}${i === cur ? ' is-current' : ''}`}>
+                    {q.question_order}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const SAVE_TEXT: Record<SaveState, string> = {
+  saving: 'Enregistrement…',
+  offline: 'Hors ligne · nouvel essai',
+  dirty: 'Modifications…',
+  saved: 'Enregistré',
+};
 
 const SaveBadge: React.FC<{ state: SaveState }> = ({ state }) => (
-  <span className={`xs-save is-${state}`} aria-live="polite">
+  <span className={`xs-save is-${state}`} aria-live="polite" title={SAVE_TEXT[state]}>
     {state === 'saving' ? <CloudSyncOutlined /> : <CloudOutlined />}
-    {state === 'saving' ? 'Enregistrement…' : state === 'offline' ? 'Hors ligne — nouvel essai' : state === 'dirty' ? 'Modifications…' : 'Réponses enregistrées'}
+    <span className="xs-save-label">{SAVE_TEXT[state]}</span>
   </span>
 );
+
+/** Mounted inside ExamFrame so Drawer inherits --xs-* and org white-label CSS tokens. */
+const ExamMapDrawer: React.FC<{
+  narrow: boolean;
+  open: boolean;
+  onClose: () => void;
+  answeredCount: number;
+  questions: Question[];
+  answers: Record<number, Option>;
+  flags: Set<number>;
+  cur: number;
+  onGo: (i: number) => void;
+  initialFilter: MapFilter;
+}> = ({ narrow, open, onClose, answeredCount, questions, answers, flags, cur, onGo, initialFilter }) => {
+  const examRoot = useExamRoot();
+  return (
+    <Drawer
+      placement={narrow ? 'bottom' : 'right'}
+      open={open}
+      onClose={onClose}
+      title={`Grille des questions · ${answeredCount}/${questions.length} répondues`}
+      width={narrow ? undefined : 460}
+      height={narrow ? '78vh' : undefined}
+      zIndex={1020}
+      getContainer={examRoot ? () => examRoot : undefined}
+      rootClassName="ce-drawer"
+    >
+      <Navigator questions={questions} answers={answers} flags={flags} cur={cur} onGo={onGo} initialFilter={initialFilter} showControls />
+    </Drawer>
+  );
+};
 
 /* ══════════════════════════════════════════ */
 export default function CEExam({ seriesId, open, onClose }: Props) {
@@ -250,7 +366,8 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
   const [submitError, setSubmitError] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [navOpen, setNavOpen] = useState(false);
-  const [narrow, setNarrow] = useState(() => window.innerWidth < 960);
+  const [navFilter, setNavFilter] = useState<MapFilter>('all');
+  const [narrow, setNarrow] = useState(() => window.innerWidth < 1024);
 
   const questions = useMemo(() => series?.questions || [], [series]);
   const docs = useDocuments(questions, open && !!series);
@@ -258,12 +375,26 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
   const submitted = useRef(false);
   const saveTimer = useRef<number | null>(null);
   const saveSeq = useRef(0);
+  const railBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
 
   useEffect(() => {
-    const onResize = () => setNarrow(window.innerWidth < 960);
+    const onResize = () => setNarrow(window.innerWidth < 1024);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    if (phase !== 'exam' || narrow) return;
+    const el = railBtnRefs.current[cur];
+    if (!el) return;
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+  }, [cur, phase, narrow]);
+
+  const openMap = (f: MapFilter = 'all') => {
+    setNavFilter(f);
+    setNavOpen(true);
+  };
 
   /* ── Load the series ── */
   const loadSeries = useCallback(async () => {
@@ -412,11 +543,12 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
     }
   }, [remaining, phase, deadline, msg]);
 
-  /* ── Keyboard: ← → to move, A–D (or 1–4) to answer, R to flag ── */
+  /* ── Keyboard: ← → to move, A–D (or 1–4) to answer, R to flag, Esc to close map ── */
   useEffect(() => {
     if (phase !== 'exam') return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest?.('input, textarea, .ant-modal, .ant-image-preview-root')) return;
+      if (e.key === 'Escape' && navOpen) { e.preventDefault(); setNavOpen(false); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest?.('input, textarea, .ant-modal, .ant-drawer, .ant-image-preview-root')) return;
       const q = questions[cur];
       if (!q) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); return; }
@@ -440,7 +572,7 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
     if (phase === 'exam' || phase === 'review') {
       modal.confirm({
         title: 'Quitter l’épreuve ?',
-        content: 'Vos réponses sont enregistrées. Vous pourrez reprendre tant que le temps n’est pas écoulé — le chronomètre continue pendant votre absence.',
+        content: 'Vos réponses sont enregistrées. Vous pourrez reprendre tant que le temps n’est pas écoulé. Le chronomètre continue pendant votre absence.',
         okText: 'Quitter', cancelText: 'Rester',
         onOk: async () => { await pushSave(); onClose(); },
       });
@@ -460,10 +592,11 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
     <ExamFrame
       skill="ce"
       title={series?.name || 'Compréhension écrite'}
-      subtitle={`TCF Canada · Compréhension écrite${series ? ` · ${series.total_questions} questions` : ''}`}
+      subtitle={`TCF Canada${series ? ` · ${series.total_questions} questions` : ' · Compréhension écrite'}`}
       onExit={exit}
       exitLabel={inExam ? 'Quitter (le temps continue)' : 'Fermer'}
       timer={inExam ? { seconds: remaining, total } : null}
+      stageMode={phase === 'exam' ? 'locked' : 'scroll'}
       right={inExam ? (
         <>
           <SaveBadge state={save} />
@@ -565,58 +698,133 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
 
       {/* ═══════════ EXAM ═══════════ */}
       {phase === 'exam' && q && (
-        <div className={`ce-room${q.has_image || q.passage_text ? '' : ' is-textonly'}`}>
-          <div className="ce-progress" aria-hidden><b style={{ width: `${(answeredCount / questions.length) * 100}%` }} /></div>
+        <div className="ce-shell">
+          <div className={`ce-workspace${q.has_image || q.passage_text ? '' : ' is-textonly'}`}>
+            <div className="ce-workspace-inner">
+              <QuestionDocument
+                q={q}
+                totalQuestions={questions.length}
+                docs={docs}
+                size={docSize.size}
+                onSize={docSize.change}
+                onResetSize={docSize.reset}
+                compact={narrow}
+              />
 
-          <QuestionDocument q={q} docs={docs} size={docSize.size} onSize={docSize.change} compact={narrow} />
-
-          <section className="ce-question" aria-labelledby={`ce-q-${q.id}`}>
-            <header className="ce-q-head">
-              <span className="ce-q-no" id={`ce-q-${q.id}`}>Question {q.question_order} <em>/ {questions.length}</em></span>
-              <span className={`xs-badge ${toneOfLevel(q.cefr_level)}`}>{q.cefr_level}</span>
-              <span className="ce-q-pts">{Number(q.points)} pts</span>
-              <button type="button" className={`ce-flag${flags.has(q.id) ? ' is-on' : ''}`} onClick={() => toggleFlag(q)} aria-pressed={flags.has(q.id)}>
-                {flags.has(q.id) ? <FlagFilled /> : <FlagOutlined />}<span>{flags.has(q.id) ? 'À relire' : 'Marquer'}</span>
-              </button>
-            </header>
-
-            {q.question_text?.trim()
-              ? <p className="ce-q-text">{q.question_text}</p>
-              : q.passage_text
-                ? <p className="ce-q-text is-hint"><FileSearchOutlined /> Lisez le document, puis choisissez la bonne réponse.</p>
-                : <p className="ce-q-text is-hint"><FileSearchOutlined /> La question est écrite sous le document.</p>}
-
-            <div className="ce-options" role="radiogroup" aria-label="Réponses">
-              {OPTIONS.map(k => {
-                const on = answers[q.id] === k;
-                return (
-                  <button key={k} type="button" role="radio" aria-checked={on} className={`ce-option${on ? ' is-on' : ''}`} onClick={() => choose(q, k)}>
-                    <span className="ce-option-key">{k}</span>
-                    <span className="ce-option-text">{optionText(q, k)}</span>
+              <section className="ce-question" aria-labelledby={`ce-q-${q.id}`}>
+                <header className="ce-q-head">
+                  <span className="ce-q-no" id={`ce-q-${q.id}`}>Question {q.question_order} <em>/ {questions.length}</em></span>
+                  <span className={`xs-badge ${toneOfLevel(q.cefr_level)}`}>{q.cefr_level}</span>
+                  <span className="ce-q-pts">{Number(q.points)} pts</span>
+                  <button type="button" className={`ce-flag${flags.has(q.id) ? ' is-on' : ''}`} onClick={() => toggleFlag(q)} aria-pressed={flags.has(q.id)}>
+                    {flags.has(q.id) ? <FlagFilled /> : <FlagOutlined />}<span>{flags.has(q.id) ? 'À relire' : 'Marquer'}</span>
                   </button>
-                );
-              })}
-            </div>
-            {answers[q.id] && <button type="button" className="ce-clear" onClick={() => clearAnswer(q)}>Effacer ma réponse</button>}
+                </header>
 
-            <footer className="ce-q-foot">
-              <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>Précédente</Button>
-              {narrow && <Button icon={<AppstoreOutlined />} onClick={() => setNavOpen(true)}>{answeredCount}/{questions.length}</Button>}
-              {cur === questions.length - 1
-                ? <Button type="primary" onClick={() => setPhase('review')}>Vérifier ma copie <RightOutlined /></Button>
-                : <Button type="primary" onClick={() => goTo(cur + 1)}>Suivante <RightOutlined /></Button>}
-            </footer>
-          </section>
+                <div className="ce-q-body">
+                  {q.question_text?.trim()
+                    ? <p className="ce-q-text">{q.question_text}</p>
+                    : q.passage_text
+                      ? <p className="ce-q-text is-hint"><FileSearchOutlined /> Lisez le document, puis choisissez la bonne réponse.</p>
+                      : <p className="ce-q-text is-hint"><FileSearchOutlined /> La question est écrite sous le document.</p>}
 
-          {!narrow && (
-            <div className="ce-nav-bar">
-              <div className="ce-nav-summary"><b>{answeredCount}</b> / {questions.length} répondues{flags.size > 0 && <> · <FlagFilled /> {flags.size} à relire</>}</div>
-              <Navigator questions={questions} answers={answers} flags={flags} cur={cur} onGo={goTo} />
+                  <div className="ce-options" role="radiogroup" aria-label="Réponses">
+                    {OPTIONS.map(k => {
+                      const on = answers[q.id] === k;
+                      return (
+                        <button key={k} type="button" role="radio" aria-checked={on} className={`ce-option${on ? ' is-on' : ''}`} onClick={() => choose(q, k)}>
+                          <span className="ce-option-key">{k}</span>
+                          <span className="ce-option-text">{optionText(q, k)}</span>
+                          {on && <CheckCircleFilled className="ce-option-check" aria-hidden="true" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {answers[q.id] && <button type="button" className="ce-clear" onClick={() => clearAnswer(q)}>Effacer ma réponse</button>}
+                </div>
+
+                {!narrow && (
+                  <footer className="ce-q-foot">
+                    <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>Précédente</Button>
+                    <span className="ce-kbd-hint" aria-hidden="true">Raccourcis : <b>A–D</b> · <b><LeftOutlined /> <RightOutlined /></b> · <b>R</b></span>
+                    {cur === questions.length - 1
+                      ? <Button type="primary" onClick={() => setPhase('review')}>Vérifier ma copie <RightOutlined /></Button>
+                      : <Button type="primary" onClick={() => goTo(cur + 1)}>Suivante <RightOutlined /></Button>}
+                  </footer>
+                )}
+              </section>
             </div>
-          )}
-          <Drawer placement="bottom" open={narrow && navOpen} onClose={() => setNavOpen(false)} title={`${answeredCount} / ${questions.length} répondues`} height="auto" rootClassName="ce-drawer">
-            <Navigator questions={questions} answers={answers} flags={flags} cur={cur} onGo={goTo} />
-          </Drawer>
+          </div>
+
+          <footer className="ce-rail" aria-label="Navigation de l’épreuve">
+            {narrow ? (
+              <div className="ce-rail-mobile">
+                <Button icon={<LeftOutlined />} onClick={() => goTo(cur - 1)} disabled={cur === 0}>Préc.</Button>
+                <button type="button" className="ce-rail-mobile-btn" onClick={() => openMap('all')}>
+                  <b><AppstoreOutlined /> {q.question_order} / {questions.length}</b>
+                  <span>{answeredCount} rép.{flags.size > 0 ? ` · ${flags.size} à relire` : ''}</span>
+                </button>
+                {cur === questions.length - 1
+                  ? <Button type="primary" onClick={() => setPhase('review')}>Vérifier <RightOutlined /></Button>
+                  : <Button type="primary" onClick={() => goTo(cur + 1)}>Suiv. <RightOutlined /></Button>}
+              </div>
+            ) : (
+              <div className="ce-rail-inner">
+                <div className="ce-rail-left">
+                  <button type="button" className="ce-rail-map-btn" onClick={() => openMap('all')}>
+                    <AppstoreOutlined />
+                    <span>Grille</span>
+                    <b>{answeredCount}/{questions.length}</b>
+                  </button>
+                  <span className="ce-rail-prog" aria-hidden="true">
+                    <b style={{ width: `${(answeredCount / Math.max(1, questions.length)) * 100}%` }} />
+                  </span>
+                  {flags.size > 0 && (
+                    <button type="button" className="ce-rail-flag-btn" onClick={() => openMap('flagged')} title="Voir les questions marquées à relire">
+                      <FlagFilled /><span>{flags.size}</span>
+                    </button>
+                  )}
+                </div>
+                <div className="ce-rail-strip" role="navigation" aria-label="Accès rapide aux questions">
+                  {LEVELS.map(level => {
+                    const items = questions.map((item, idx) => ({ item, idx })).filter(x => x.item.cefr_level === level);
+                    if (!items.length) return null;
+                    return (
+                      <React.Fragment key={level}>
+                        <span className="ce-rail-lvl">{level}</span>
+                        {items.map(({ item, idx }) => (
+                          <button
+                            key={item.id}
+                            ref={el => { railBtnRefs.current[idx] = el; }}
+                            type="button"
+                            onClick={() => goTo(idx)}
+                            aria-current={idx === cur ? 'step' : undefined}
+                            aria-label={`Question ${item.question_order}${answers[item.id] ? ', répondue' : ', sans réponse'}${flags.has(item.id) ? ', à relire' : ''}`}
+                            className={`ce-rail-num${answers[item.id] ? ' is-answered' : ''}${flags.has(item.id) ? ' is-flagged' : ''}${idx === cur ? ' is-current' : ''}`}
+                          >
+                            {item.question_order}
+                          </button>
+                        ))}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </footer>
+
+          <ExamMapDrawer
+            narrow={narrow}
+            open={navOpen}
+            onClose={() => setNavOpen(false)}
+            answeredCount={answeredCount}
+            questions={questions}
+            answers={answers}
+            flags={flags}
+            cur={cur}
+            onGo={goTo}
+            initialFilter={navFilter}
+          />
         </div>
       )}
 
@@ -632,7 +840,7 @@ export default function CEExam({ seriesId, open, onClose }: Props) {
             <div className={flags.size ? 'is-flag' : ''}><b>{flags.size}</b><span>à relire</span></div>
             <div><b>{clock(remaining)}</b><span>restantes</span></div>
           </div>
-          <div className="xs-card"><Navigator questions={questions} answers={answers} flags={flags} cur={-1} onGo={i => { goTo(i); setPhase('exam'); }} /></div>
+          <div className="xs-card"><Navigator questions={questions} answers={answers} flags={flags} cur={-1} onGo={i => { goTo(i); setPhase('exam'); }} showControls /></div>
           {submitError && <p className="xs-note is-warn" role="alert"><WarningOutlined /> {submitError} Vos réponses restent enregistrées : réessayez.</p>}
           <div className="xs-actions">
             <Button size="large" onClick={() => setPhase('exam')} disabled={phase === 'submitting'}>Revenir à l’épreuve</Button>
@@ -727,13 +935,14 @@ const Results: React.FC<{
                       <strong>Question {qq.question_order}</strong>
                       <em>{status === 'blank' ? 'Sans réponse' : `Votre réponse : ${a.selected_answer}`}{status !== 'ok' && ` · Bonne réponse : ${a.correct_answer}`}</em>
                     </span>
+                    <span className={`ce-status-pill is-${status}`}>{status === 'ok' ? 'Correcte' : status === 'ko' ? 'Incorrecte' : 'Sans réponse'}</span>
                     <span className={`xs-badge ${toneOfLevel(qq.cefr_level)}`}>{qq.cefr_level}</span>
                     <span className="ce-corr-pts">{a.is_correct ? `+${a.points}` : '0'} pt{a.is_correct && a.points > 1 ? 's' : ''}</span>
                     <RightOutlined className="ce-corr-chev" />
                   </button>
                   {isOpen && (
                     <div className="ce-corr-body">
-                      <QuestionDocument q={qq} docs={docs} size={docSize.size} compact />
+                      <QuestionDocument q={qq} totalQuestions={series.total_questions} docs={docs} size={docSize.size} compact />
                       {qq.question_text?.trim() && <p className="ce-q-text">{qq.question_text}</p>}
                       <ul className="ce-corr-options">
                         {OPTIONS.map(k => (

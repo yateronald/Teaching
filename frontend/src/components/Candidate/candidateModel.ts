@@ -18,12 +18,87 @@ export interface SkillMeta {
 
 /** The four TCF skills, in exam order. Colours match the practice page. */
 export const SKILLS: Record<SkillKey, SkillMeta> = {
-    ce: { key: 'ce', english: 'Reading', french: 'Compréhension écrite', short: 'CE', max: 699, unit: 'pts', color: '#1d4ed8', soft: '#eff6ff', line: '#bfdbfe', format: '39 questions · 60 min' },
+    ce: { key: 'ce', english: 'Reading', french: 'Compréhension écrite', short: 'CE', max: 699, unit: 'pts', color: '#183961', soft: '#edf2f7', line: '#c2d1e2', format: '39 questions · 60 min' },
     co: { key: 'co', english: 'Listening', french: 'Compréhension orale', short: 'CO', max: 699, unit: 'pts', color: '#6d28d9', soft: '#f5f3ff', line: '#ddd6fe', format: '39 questions · 35 min' },
-    ee: { key: 'ee', english: 'Writing', french: 'Expression écrite', short: 'EE', max: 20, unit: '/20', color: '#be123c', soft: '#fff1f2', line: '#fecdd3', format: '3 tasks · 60 min · AI correction' },
-    eo: { key: 'eo', english: 'Speaking', french: 'Expression orale', short: 'EO', max: 20, unit: '/20', color: '#047857', soft: '#ecfdf5', line: '#a7f3d0', format: '3 tasks · 12 min · AI examiner' },
+    ee: { key: 'ee', english: 'Writing', french: 'Expression écrite', short: 'EE', max: 20, unit: '/20', color: '#a83342', soft: '#fdf2f3', line: '#ecc5ca', format: '3 tasks · 60 min · AI correction' },
+    eo: { key: 'eo', english: 'Speaking', french: 'Expression orale', short: 'EO', max: 20, unit: '/20', color: '#0f766e', soft: '#ecf8f4', line: '#b4e3d6', format: '3 tasks · 12 min · AI examiner' },
 };
 export const SKILL_ORDER: SkillKey[] = ['ce', 'co', 'ee', 'eo'];
+
+/** Official TCF Canada -> NCLC minimum score cutoffs (mirrors backend/services/examScale.js). */
+export const NCLC_MIN_SCORE: Record<SkillKey, Record<number, number>> = {
+    ce: { 4: 342, 5: 375, 6: 406, 7: 453, 8: 499, 9: 524, 10: 549 },
+    co: { 4: 331, 5: 369, 6: 398, 7: 458, 8: 503, 9: 523, 10: 549 },
+    ee: { 4: 4, 5: 6, 6: 7, 7: 10, 8: 12, 9: 14, 10: 16 },
+    eo: { 4: 4, 5: 6, 6: 7, 7: 10, 8: 12, 9: 14, 10: 16 },
+};
+export const NCLC_GUIDE_LEVELS = [4, 5, 7, 9, 10];
+
+export const nclcMinScore = (skill: SkillKey, nclc: number): number => NCLC_MIN_SCORE[skill]?.[nclc] ?? 0;
+
+export const nclcMinPercent = (skill: SkillKey, nclc: number): number =>
+    Math.min(100, Math.round((nclcMinScore(skill, nclc) / SKILLS[skill].max) * 100));
+
+/** Shared horizontal position (0-100%) for each official NCLC band across all skills. */
+export const nclcBandPercent = (nclc: number): number =>
+    Math.max(0, Math.min(100, 35 + (Math.max(4, Math.min(10, Math.round(nclc))) - 4) * 10));
+
+/** Maps any raw skill score onto the shared 0 -> NCLC 10 -> max horizontal axis. */
+export function nclcScalePercent(skill: SkillKey, score: number | null | undefined): number {
+    if (score == null || !Number.isFinite(score) || score <= 0) return 0;
+    const max = SKILLS[skill].max;
+    const s = Math.max(0, Math.min(max, score));
+    const knots: [number, number][] = [
+        [0, 0],
+        [nclcMinScore(skill, 4), 35],
+        [nclcMinScore(skill, 5), 45],
+        [nclcMinScore(skill, 6), 55],
+        [nclcMinScore(skill, 7), 65],
+        [nclcMinScore(skill, 8), 75],
+        [nclcMinScore(skill, 9), 85],
+        [nclcMinScore(skill, 10), 95],
+        [max, 100],
+    ];
+    for (let i = 0; i < knots.length - 1; i++) {
+        const [x0, y0] = knots[i];
+        const [x1, y1] = knots[i + 1];
+        if (s <= x1 || i === knots.length - 2) {
+            const span = Math.max(1e-6, x1 - x0);
+            const raw = y0 + ((s - x0) / span) * (y1 - y0);
+            return Math.round(Math.max(1.5, Math.min(100, raw)) * 10) / 10;
+        }
+    }
+    return 100;
+}
+
+export interface SkillMilestone {
+    goalNclc: number;
+    goalScore: number;
+    missing: number;
+    progressPct: number;
+    reached: boolean;
+    isTarget: boolean;
+}
+
+export function skillMilestone(
+    skill: SkillKey,
+    currentScore: number | null | undefined,
+    currentNclc: number | null | undefined,
+    targetNclc: number | null | undefined,
+): SkillMilestone {
+    const score = Math.max(0, Number(currentScore) || 0);
+    const max = SKILLS[skill].max;
+    const isTarget = targetNclc != null && targetNclc >= 4 && targetNclc <= 10;
+    const goalNclc = isTarget ? targetNclc! : (currentNclc == null ? 4 : Math.min(10, currentNclc + 1));
+    const goalScore = nclcMinScore(skill, goalNclc) || (max === 699 ? 342 : 4);
+    const reached = isTarget
+        ? (currentNclc != null && currentNclc >= goalNclc)
+        : (currentNclc != null && currentNclc >= 10);
+    const rawMissing = Math.max(0, goalScore - score);
+    const missing = reached ? 0 : (max === 699 ? Math.round(rawMissing) : Math.round(rawMissing * 10) / 10);
+    const progressPct = reached ? 100 : Math.max(0, Math.min(100, Math.round((score / goalScore) * 100)));
+    return { goalNclc, goalScore, missing, progressPct, reached, isTarget };
+}
 
 export type Lang = 'en' | 'fr';
 type Tr = (en: string, fr: string) => string;

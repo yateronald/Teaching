@@ -384,3 +384,27 @@ export function shellAccentVars(brandingOrHex?: PortalBranding | string | null):
     '--fp-paper': SURFACE_MAP[b.surface_tone] || SURFACE_MAP.clean,
   };
 }
+
+/** CSS custom properties for the full-screen TCF exam room (.xs-root) when white-labeled. */
+export function examFrameVars(branding: PortalBranding): React.CSSProperties {
+  const b = normalizePortalBranding(branding);
+  const primary = HEX_RE.test(b.primary_color) ? b.primary_color : DEFAULT_PORTAL_BRANDING.primary_color;
+  const secondary = HEX_RE.test(b.secondary_color) ? b.secondary_color : DEFAULT_PORTAL_BRANDING.secondary_color;
+  const hoverColor = relativeLuminance(primary) > 0.55
+    ? mixHex(primary, '#000000', 0.14)
+    : mixHex(primary, '#070D19', 0.22);
+  const btnRadius = b.button_style === 'pill' ? '999px' : b.button_style === 'sharp' ? '6px' : '10px';
+
+  return {
+    '--xs-accent': primary,
+    '--xs-accent-strong': hoverColor,
+    '--xs-accent-fg': contrastForeground(primary),
+    '--xs-accent-soft': hexToRgba(primary, 0.08),
+    '--xs-accent-line': hexToRgba(primary, 0.28),
+    '--xs-accent-ring': hexToRgba(primary, 0.14),
+    '--xs-secondary': secondary,
+    '--xs-bg': SHELL_SURFACE_MAP[b.surface_tone] || SHELL_SURFACE_MAP.warm,
+    '--xs-brand-bar': `linear-gradient(90deg, ${primary}, ${secondary})`,
+    '--xs-btn-radius': btnRadius,
+  } as React.CSSProperties;
+}

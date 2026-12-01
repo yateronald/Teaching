@@ -34,15 +34,94 @@ interface ContentNode {
   progress?: { attempts: number; best: number | null; last_at: string | null; running: boolean };
 }
 
-type Skill = { key: 'ce' | 'co' | 'ee' | 'eo'; english: string; icon: React.ReactNode; summary: string; format: string; session: string; credit?: string };
+type SkillKey = 'ce' | 'co' | 'ee' | 'eo';
+type Skill = {
+  key: SkillKey;
+  code: string;
+  order: number;
+  number: string;
+  group: string;
+  english: string;
+  french: string;
+  icon: React.ReactNode;
+  summary: string;
+  format: string;
+  session: string;
+  duration: string;
+  tasks: string;
+  scale: string;
+  credit?: string;
+};
 type Tr = (en: string, fr: string) => string;
 
-/** The four TCF skills, keyed by the category names used by the backend, in the reader's language. */
+/** The four TCF skills, keyed by the category names used by the backend, in official exam order. */
 const skillsIn = (tr: Tr): Record<string, Skill> => ({
-  'Compréhension Écrite': { key: 'ce', english: tr('Reading', 'Compréhension écrite'), icon: <ReadOutlined />, summary: tr('Read and understand written documents of increasing difficulty.', 'Lire et comprendre des documents écrits de difficulté croissante.'), format: tr('Multiple choice', 'QCM'), session: tr('Multiple-choice series', 'Séries de QCM') },
-  'Compréhension Orale': { key: 'co', english: tr('Listening', 'Compréhension orale'), icon: <SoundOutlined />, summary: tr('Timed listening series, scored from A1 to C2.', 'Séries d’écoute chronométrées, notées de A1 à C2.'), format: tr('Timed series', 'Séries chronométrées'), session: tr('Timed listening series · scored on 699', 'Séries d’écoute chronométrées · notées sur 699') },
-  'Expression Écrite': { key: 'ee', english: tr('Writing', 'Expression écrite'), icon: <FormOutlined />, summary: tr('Write the three official tasks and get an AI correction.', 'Rédigez les trois tâches officielles et recevez une correction par l’IA.'), format: tr('AI-corrected', 'Corrigé par l’IA'), session: tr('3 tasks · 60 minutes · corrected on the official grid', '3 tâches · 60 minutes · corrigé selon la grille officielle'), credit: tr('writing', 'expression écrite') },
-  'Expression Orale': { key: 'eo', english: tr('Speaking', 'Expression orale'), icon: <AudioOutlined />, summary: tr('Talk with an AI examiner, then review detailed feedback.', 'Échangez avec un examinateur IA, puis lisez un retour détaillé.'), format: tr('Live AI examiner', 'Examinateur IA en direct'), session: tr('3 tasks · about 12 minutes · live AI examiner', '3 tâches · environ 12 minutes · examinateur IA en direct'), credit: tr('speaking', 'expression orale') },
+  'Compréhension Écrite': {
+    key: 'ce',
+    code: 'CE',
+    order: 1,
+    number: '01',
+    group: tr('Comprehension', 'Compréhension'),
+    english: tr('Reading', 'Compréhension écrite'),
+    french: 'Compréhension écrite',
+    icon: <ReadOutlined />,
+    summary: tr('Read and understand written documents of increasing difficulty.', 'Lire et comprendre des documents écrits de difficulté croissante.'),
+    format: tr('Multiple choice', 'QCM'),
+    session: tr('Multiple-choice series · scored on 699', 'Séries de QCM · notées sur 699'),
+    duration: '60 min',
+    tasks: tr('39 questions', '39 questions'),
+    scale: tr('699 pts · A1–C2', '699 pts · A1–C2'),
+  },
+  'Compréhension Orale': {
+    key: 'co',
+    code: 'CO',
+    order: 2,
+    number: '02',
+    group: tr('Comprehension', 'Compréhension'),
+    english: tr('Listening', 'Compréhension orale'),
+    french: 'Compréhension orale',
+    icon: <SoundOutlined />,
+    summary: tr('Timed audio recordings from daily exchanges to academic interviews.', 'Séries d’écoute chronométrées, notées de A1 à C2.'),
+    format: tr('Timed series', 'Séries chronométrées'),
+    session: tr('Timed listening series · scored on 699', 'Séries d’écoute chronométrées · notées sur 699'),
+    duration: '35 min',
+    tasks: tr('39 recordings', '39 enregistrements'),
+    scale: tr('699 pts · A1–C2', '699 pts · A1–C2'),
+  },
+  'Expression Écrite': {
+    key: 'ee',
+    code: 'EE',
+    order: 3,
+    number: '03',
+    group: tr('Production', 'Expression'),
+    english: tr('Writing', 'Expression écrite'),
+    french: 'Expression écrite',
+    icon: <FormOutlined />,
+    summary: tr('Compose the three official tasks with detailed double AI correction.', 'Rédigez les trois tâches officielles et recevez une correction détaillée.'),
+    format: tr('AI-corrected', 'Corrigé par l’IA'),
+    session: tr('3 tasks · 60 minutes · corrected on the official grid', '3 tâches · 60 minutes · corrigé selon la grille officielle'),
+    duration: '60 min',
+    tasks: tr('3 written tasks', '3 tâches écrites'),
+    scale: tr('/ 20 · AI evaluated', '/ 20 · Évaluation IA'),
+    credit: tr('writing', 'expression écrite'),
+  },
+  'Expression Orale': {
+    key: 'eo',
+    code: 'EO',
+    order: 4,
+    number: '04',
+    group: tr('Production', 'Expression'),
+    english: tr('Speaking', 'Expression orale'),
+    french: 'Expression orale',
+    icon: <AudioOutlined />,
+    summary: tr('Practise with a live AI examiner and inspect phrase-level feedback.', 'Échangez avec un examinateur IA en direct, puis analysez vos retours.'),
+    format: tr('Live AI examiner', 'Examinateur IA en direct'),
+    session: tr('3 tasks · about 12 minutes · live AI examiner', '3 tâches · environ 12 minutes · examinateur IA en direct'),
+    duration: '12 min',
+    tasks: tr('3 speaking tasks', '3 tâches orales'),
+    scale: tr('/ 20 · AI examiner', '/ 20 · Examinateur IA'),
+    credit: tr('speaking', 'expression orale'),
+  },
 });
 
 const LEAF_TYPES = ['ce_series', 'co_series', 'ee_combinaison', 'eo_partie'];
@@ -100,11 +179,10 @@ type Filter = 'all' | 'available' | 'new' | 'running' | 'done' | 'locked';
 
 const StudentExamPreparation: React.FC = () => {
   const { apiCall, isCandidate, user } = useAuth();
-  const { tr, locale } = useTr();
+  const { tr, lang, locale } = useTr();
   const SKILLS = skillsIn(tr);
   const LEVEL_LABEL = levelLabels(tr);
   const skillOf = (name?: string): Skill | null => (name ? SKILLS[name] ?? null : null);
-  // Company learners are opened content by their company; other candidates by the school's administrator.
   const who = user?.organization ? tr('your company', 'votre entreprise') : isCandidate ? tr('your administrator', 'votre administrateur') : tr('your teacher', 'votre professeur');
   const [searchParams, setSearchParams] = useSearchParams();
   const [messageApi, contextHolder] = message.useMessage();
@@ -234,6 +312,9 @@ const StudentExamPreparation: React.FC = () => {
   };
 
   /* ── Figures ── */
+  const homeNodes = path.length === 0
+    ? [...current].sort((a, b) => (skillOf(a.name)?.order ?? 99) - (skillOf(b.name)?.order ?? 99))
+    : current;
   const available = current.filter(isAvailable).length;
   const levelWord = LEVEL_LABEL[current[0]?.type] ?? tr('items', 'éléments');
   const isLeafLevel = current.length > 0 && current.every(n => LEAF_TYPES.includes(n.type));
@@ -282,7 +363,7 @@ const StudentExamPreparation: React.FC = () => {
     return true;
   });
 
-  /* ── Pieces ── */
+  /* ── Architectural Exam Dossier Card ── */
   const SkillCard = ({ node }: { node: ContentNode }) => {
     const s = skillOf(node.name);
     const open = isAvailable(node);
@@ -290,33 +371,62 @@ const StudentExamPreparation: React.FC = () => {
     const avail = node.available_count ?? 0;
     const opening = openingKey === keyOf(node);
     const unit = LEVEL_LABEL[node.child_type || ''] ?? tr('items', 'éléments');
+    const creditCount = s?.key === 'ee' ? credits?.ee_credits : s?.key === 'eo' ? credits?.eo_credits : undefined;
+
     return (
-      <article className={`ep-skill ep-skill-${s?.key ?? 'other'}${open ? '' : ' is-locked'}`}
-        onMouseEnter={() => prefetch(node)} onFocus={() => prefetch(node)}>
-        <div className="ep-skill-head">
-          <span className="ep-skill-icon">{s?.icon ?? <FolderOutlined />}</span>
-          <div className="ep-skill-head-text">
-            <span className="ep-skill-tag">{s?.english ?? tr('Practice', 'Entraînement')}</span>
-            <span className="ep-skill-format">{s?.format}</span>
+      <article
+        className={`ep-paper ep-skill-${s?.key ?? 'other'}${open ? '' : ' is-locked'}`}
+        onMouseEnter={() => prefetch(node)}
+        onFocus={() => prefetch(node)}
+      >
+        <div className="ep-paper-top">
+          <div className="ep-paper-id">
+            <span className="ep-paper-num">{s?.number ?? '·'}</span>
+            <span className="ep-paper-icon" aria-hidden>{s?.icon ?? <FolderOutlined />}</span>
+            <div className="ep-paper-tags">
+              {s?.code && <span className="ep-paper-code">{s.code}</span>}
+              {s?.group && <span className="ep-paper-group">{s.group}</span>}
+            </div>
           </div>
-          <span className={`ep-state${open ? ' is-open' : ''}`}>
-            {open ? <><CheckCircleFilled /> {tr('Open', 'Ouvert')}</> : <><LockOutlined /> {tr('Locked', 'Verrouillé')}</>}
+          <span className={`ep-paper-status${open ? ' is-open' : ' is-locked'}`}>
+            {open ? <><i className="ep-dot" aria-hidden /> {tr('Open', 'Ouvert')}</> : <><LockOutlined /> {tr('Locked', 'Verrouillé')}</>}
           </span>
         </div>
-        <div className="ep-skill-body">
-          <h3 className="ep-skill-title">{node.name}</h3>
-          <p className="ep-skill-sub">{s?.summary ?? node.description}</p>
-          <div className="ep-skill-stats">
-            <div><strong>{avail}</strong><span>{tr('available', 'disponibles')}</span></div>
-            <div><strong>{total}</strong><span>{tr(`${unit} in total`, `${unit} au total`)}</span></div>
+
+        <div className="ep-paper-body">
+          <div className="ep-paper-heading">
+            <h3 className="ep-paper-title">{s?.english ?? node.name}</h3>
+            {lang === 'en' && s?.french && <span className="ep-paper-alt">{s.french}</span>}
           </div>
-          <div className="ep-bar"><span style={{ width: `${total ? (avail / total) * 100 : 0}%` }} /></div>
+          <p className="ep-paper-desc">{s?.summary ?? node.description}</p>
+
+          {s && (
+            <dl className="ep-paper-specs">
+              <div><dt>{tr('Format', 'Format')}</dt><dd>{s.tasks}</dd></div>
+              <div><dt>{tr('Duration', 'Durée')}</dt><dd>{s.duration}</dd></div>
+              <div><dt>{tr('Scoring', 'Barème')}</dt><dd>{s.scale}</dd></div>
+            </dl>
+          )}
         </div>
-        <div className="ep-skill-foot">
+
+        <div className="ep-paper-foot">
           {open ? (
-            <Button type="primary" block onClick={() => openNode(node)} loading={opening}>
-              {opening ? tr('Opening…', 'Ouverture…') : <>{tr('Open', 'Ouvrir')} {s?.english.toLowerCase() ?? tr('section', 'la section')} <RightOutlined /></>}
-            </Button>
+            <>
+              <div className="ep-paper-avail">
+                <div className="ep-paper-avail-head">
+                  <span><strong>{avail}</strong> / {total} {unit} {tr('open', 'ouverts')}</span>
+                  {creditCount !== undefined && (
+                    <span className={`ep-paper-credit${creditCount <= 0 ? ' is-empty' : ''}`}>
+                      {creditCount} {tr(creditCount === 1 ? 'credit' : 'credits', creditCount === 1 ? 'crédit' : 'crédits')}
+                    </span>
+                  )}
+                </div>
+                <div className="ep-bar"><span style={{ width: `${total ? (avail / total) * 100 : 0}%` }} /></div>
+              </div>
+              <Button className="ep-paper-btn" onClick={() => openNode(node)} loading={opening}>
+                {opening ? tr('Opening…', 'Ouverture…') : <>{tr('Practise', 'Ouvrir')} <ArrowRightOutlined /></>}
+              </Button>
+            </>
           ) : (
             <span className="ep-lock-note"><InfoCircleOutlined /> {lockReason(node, who, tr)}</span>
           )}
@@ -373,7 +483,7 @@ const StudentExamPreparation: React.FC = () => {
           : node.total_questions ? `${node.total_questions} questions${node.total_points ? ` · ${node.total_points} points` : ''}` : node.description || '');
     const cta = st === 'running' ? tr('Resume', 'Reprendre') : st === 'done' ? tr('Retake', 'Refaire')
       : node.type === 'co_series' || node.type === 'ce_series' ? tr('Start series', 'Commencer la série') : tr('Start', 'Commencer');
-    const ctaTip = st === 'running' ? tr('Continue where you stopped — no credit used.', 'Reprenez là où vous vous êtes arrêté — aucun crédit utilisé.')
+    const ctaTip = st === 'running' ? tr('Continue where you left off. No credit used.', 'Reprenez là où vous vous êtes arrêté. Aucun crédit utilisé.')
       : credit ? tr(`Uses 1 ${credit} credit.`, `Utilise 1 crédit ${credit}.`) : undefined;
 
     return (
@@ -442,7 +552,7 @@ const StudentExamPreparation: React.FC = () => {
 
   const examTheme = user?.organization
     ? portalAntdTheme(normalizePortalBranding(user.organization.branding), { fontSize: 13 })
-    : { token: { colorPrimary: isCandidate ? '#0e7490' : '#047857', fontSize: 13 } };
+    : { token: { colorPrimary: '#183961', fontSize: 13 } };
 
   /* ═══════════ RENDER ═══════════ */
   return (
@@ -450,35 +560,51 @@ const StudentExamPreparation: React.FC = () => {
       <div className={`ep${isCandidate ? ' is-candidate' : ''}${skill ? ` ep-in-${skill.key}` : ''}`}>
         {contextHolder}
 
-        {/* ── Hero (Shown ONLY on main page) ── */}
+        {/* ── Architectural Practice Studio Masthead ── */}
         {path.length === 0 && (
-          <header className="ep-hero">
-            <div className="ep-hero-main">
-              <div className="ep-overline">{user?.organization ? `${user.organization.name} · ${tr('Exam preparation', 'Préparation aux examens')}` : tr('Exam preparation', 'Préparation aux examens')}</div>
-              <h1 className="ep-title">TCF Canada</h1>
-              <p className="ep-subtitle">{tr('Practise the four skills of the exam in the official format.', 'Entraînez-vous aux quatre compétences de l’examen, au format officiel.')} {tr(`${who.charAt(0).toUpperCase()}${who.slice(1)} decides which parts are open to you.`, `${who.charAt(0).toUpperCase()}${who.slice(1)} décide des parties qui vous sont ouvertes.`)}</p>
-              {!treeLoading && !treeError && (
-                <div className="ep-hero-stats">
-                  <div><strong>{skillsOpen}<small>/{tree.length || 4}</small></strong><span>{tr('skills open', 'compétences ouvertes')}</span></div>
-                  <div><strong>{sectionsOpen}</strong><span>{tr('sections available', 'sections disponibles')}</span></div>
-                </div>
-              )}
+          <header className="ep-studio-head">
+            <div className="ep-studio-copy">
+              <div className="ep-overline">
+                {user?.organization
+                  ? `${user.organization.name} · ${tr('Exam preparation', 'Préparation aux examens')}`
+                  : tr('Exam preparation', 'Préparation aux examens')}
+              </div>
+              <h1 className="ep-title">{tr('TCF Canada practice studio', 'Espace d’entraînement TCF Canada')}</h1>
+              <p className="ep-subtitle">
+                {tr(
+                  `Official-format exam simulations across all four skills, managed by ${who}.`,
+                  `Simulations au format officiel sur les quatre compétences, gérées par ${who}.`,
+                )}
+              </p>
             </div>
-            {credits && (
-              <div className="ep-credits" aria-label={tr('AI correction credits', 'Crédits de correction IA')}>
-                <div className="ep-credits-title"><ThunderboltOutlined /> {tr('AI credits', 'Crédits IA')}</div>
-                <Tooltip title={tr('Each Expression écrite attempt corrected by AI uses one credit.', 'Chaque essai d’expression écrite corrigé par l’IA utilise un crédit.')}>
-                  <div className={`ep-credit is-ee${credits.ee_credits <= 0 ? ' is-empty' : ''}`}>
-                    <span className="ep-credit-icon"><FormOutlined /></span>
-                    <div><strong>{credits.ee_credits}</strong><span>{tr('Writing', 'Écrit')}</span></div>
-                  </div>
-                </Tooltip>
-                <Tooltip title={tr('Each Expression orale session with the AI examiner uses one credit.', 'Chaque session d’expression orale avec l’examinateur IA utilise un crédit.')}>
-                  <div className={`ep-credit is-eo${credits.eo_credits <= 0 ? ' is-empty' : ''}`}>
-                    <span className="ep-credit-icon"><AudioOutlined /></span>
-                    <div><strong>{credits.eo_credits}</strong><span>{tr('Speaking', 'Oral')}</span></div>
-                  </div>
-                </Tooltip>
+
+            {!treeLoading && !treeError && (
+              <div className="ep-studio-console">
+                <div className="ep-console-cell">
+                  <strong>{skillsOpen}<small>/{tree.length || 4}</small></strong>
+                  <span>{tr('Skills open', 'Compétences')}</span>
+                </div>
+                <div className="ep-console-cell">
+                  <strong>{sectionsOpen}</strong>
+                  <span>{tr('Sections open', 'Sections ouvertes')}</span>
+                </div>
+                {credits && (
+                  <>
+                    <div className="ep-console-div" aria-hidden />
+                    <Tooltip title={tr('Each new Expression écrite attempt corrected by AI uses one credit.', 'Chaque nouvelle épreuve d’expression écrite corrigée par l’IA utilise un crédit.')}>
+                      <div className={`ep-console-cell is-credit${credits.ee_credits <= 0 ? ' is-empty' : ''}`}>
+                        <strong>{credits.ee_credits}</strong>
+                        <span><FormOutlined /> {tr('Writing credits', 'Crédits écrit')}</span>
+                      </div>
+                    </Tooltip>
+                    <Tooltip title={tr('Each new Expression orale session with the AI examiner uses one credit.', 'Chaque nouvelle session d’expression orale avec l’examinateur IA utilise un crédit.')}>
+                      <div className={`ep-console-cell is-credit${credits.eo_credits <= 0 ? ' is-empty' : ''}`}>
+                        <strong>{credits.eo_credits}</strong>
+                        <span><AudioOutlined /> {tr('Speaking credits', 'Crédits oral')}</span>
+                      </div>
+                    </Tooltip>
+                  </>
+                )}
               </div>
             )}
           </header>
@@ -505,7 +631,7 @@ const StudentExamPreparation: React.FC = () => {
             <div className="ep-head-main">
               <span className="ep-head-icon" aria-hidden>{skill?.icon ?? <FolderOutlined />}</span>
               <div className="ep-head-text">
-                <span className="ep-head-eyebrow">{skill ? `${skill.english} · ${path[0]?.name}` : 'TCF Canada'}</span>
+                <span className="ep-head-eyebrow">{skill ? `${skill.code} · ${skill.english}` : 'TCF Canada'}</span>
                 <h2 className="ep-head-title">{sectionTitle}</h2>
                 <p className="ep-head-meta">
                   {current.length} {levelWord}{skill ? ` · ${skill.session}` : ''}
@@ -566,11 +692,10 @@ const StudentExamPreparation: React.FC = () => {
 
         {/* ── Content ── */}
         {treeLoading && path.length === 0 ? (
-          <div className="ep-skills" aria-busy="true">
+          <div className="ep-papers" aria-busy="true">
             {['ce', 'co', 'ee', 'eo'].map(k => (
-              <div key={k} className={`ep-skill ep-skill-${k} is-loading`}>
-                <div className="ep-skill-head"><Skeleton.Avatar active shape="square" size={44} /></div>
-                <div className="ep-skill-body"><Skeleton active title={{ width: '60%' }} paragraph={{ rows: 3 }} /></div>
+              <div key={k} className="ep-paper is-loading">
+                <Skeleton active title={{ width: '48%' }} paragraph={{ rows: 3 }} />
               </div>
             ))}
           </div>
@@ -583,7 +708,26 @@ const StudentExamPreparation: React.FC = () => {
         ) : current.length === 0 ? (
           <div className="ep-empty"><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={tr('Nothing here yet.', 'Rien pour le moment.')} /></div>
         ) : path.length === 0 ? (
-          <div className="ep-skills">{current.map(n => <SkillCard key={keyOf(n)} node={n} />)}</div>
+          <>
+            <div className="ep-papers">
+              {homeNodes.map(n => <SkillCard key={keyOf(n)} node={n} />)}
+            </div>
+
+            <footer className="ep-guide" aria-label={tr('Official TCF Canada overview', 'Repères TCF Canada')}>
+              <div>
+                <strong>{tr('Official timing', 'Durées officielles')}</strong>
+                <span>{tr('Reading 60 min · Listening 35 min · Writing 60 min · Speaking 12 min.', 'Écrit 60 min · Oral 35 min · Rédaction 60 min · Entretien 12 min.')}</span>
+              </div>
+              <div>
+                <strong>{tr('NCLC & CEFR scoring', 'Barème NCLC & CECR')}</strong>
+                <span>{tr('Comprehension is scored on 699 points; Writing and Speaking are graded out of 20.', 'La compréhension est notée sur 699 points ; l’expression est notée sur 20.')}</span>
+              </div>
+              <div>
+                <strong>{tr('AI evaluation credits', 'Crédits d’évaluation IA')}</strong>
+                <span>{tr('Comprehension series are unlimited. Writing and Speaking use 1 credit per new evaluation.', 'Les séries de compréhension sont illimitées. L’expression utilise 1 crédit par nouvelle évaluation.')}</span>
+              </div>
+            </footer>
+          </>
         ) : displayItems.length === 0 ? (
           <div className="ep-empty">
             <Empty
