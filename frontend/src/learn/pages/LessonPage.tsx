@@ -29,6 +29,8 @@ import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
+import { collectLessonWords, recordLessonMistakes } from '../habits/store';
+import { LessonEndNote, SaveWordButton } from '../habits/LessonBits';
 
 /** Locks the page behind the player. */
 export function useScrollLock(on: boolean) {
@@ -62,6 +64,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   const [run, setRun] = useState(0);
   const [outcome, setOutcome] = useState<PlayerOutcome | null>(null);
   const [badges, setBadges] = useState<BadgeId[]>([]);
+  const [habitNote, setHabitNote] = useState({ words: 0, mistakes: 0 });
   const [force, setForce] = useState(false);
   useScrollLock(phase !== 'intro');
   // A new lesson (next lesson link) starts on its introduction.
@@ -101,10 +104,15 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
       course: tx(course.title, lang),
       path: lessonPath(course, lesson, lang),
     });
+    // The lesson's words join "My words"; missed questions go to "My mistakes" (signed-in learners).
+    const here = lessonPath(course, lesson, lang);
+    const words = collectLessonWords(lesson, here);
+    recordLessonMistakes(course, lesson, here, o.mistakes, lang);
+    setHabitNote(account.user ? { words, mistakes: o.mistakes.length } : { words: 0, mistakes: 0 });
     setBadges(r.fresh);
     setOutcome(o);
     setPhase('end');
-  }, [lesson, next, course, lang, afterHref, ladder, title]);
+  }, [lesson, next, course, lang, afterHref, ladder, title, account.user]);
 
   const start = () => {
     trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: tx(course.title, lang), itemTitle: title });
@@ -192,7 +200,19 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
                   <tbody>
                     {lesson.notes.vocab.map(([fr, g]) => (
                       <tr key={fr}>
-                        <td className="lx-vocab-fr">{mounted && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span></td>
+                        <td className="lx-vocab-fr">
+                          {mounted && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span>
+                          {mounted && !gated && (
+                            <SaveWordButton
+                              lang={lang}
+                              w={fr}
+                              e={typeof g === 'string' ? g : g.en}
+                              f={typeof g === 'string' ? undefined : g.fr}
+                              s={lesson.id}
+                              p={lessonPath(course, lesson, lang)}
+                            />
+                          )}
+                        </td>
                         <td>{gloss(g, lang) || (typeof g === 'string' ? g : g.en)}</td>
                       </tr>
                     ))}
@@ -244,6 +264,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
         <Overlay>
           <div className="lx-end-wrap">
             <button type="button" className="lx-end-close" onClick={() => setPhase('intro')} aria-label={l.backToCourse}>×</button>
+            <LessonEndNote lang={lang} words={habitNote.words} mistakes={habitNote.mistakes} />
             <EndScreen
               lang={lang}
               outcome={outcome}

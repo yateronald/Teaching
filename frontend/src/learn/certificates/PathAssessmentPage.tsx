@@ -57,7 +57,7 @@ export default function PathAssessmentPage({ lang, goal, level }: Props) {
         title: `${fr ? 'Examen final du parcours' : 'Path Final Examination'} · ${title} ${level}`,
         description: fr
           ? 'Validez chaque module du parcours puis passez l’examen final pour obtenir votre certificat.'
-          : 'Complete all module assessments and pass the comprehensive final exam to earn your official certificate.',
+          : 'Complete all module assessments and pass the comprehensive final exam to earn your certificate of completion.',
         path,
         noindex: true,
       }}
@@ -93,8 +93,8 @@ export default function PathAssessmentPage({ lang, goal, level }: Props) {
             <h2>{fr ? 'Connectez-vous pour passer l’examen final et obtenir le certificat' : 'Sign in to take the final exam and earn your certificate'}</h2>
             <p>
               {fr
-                ? 'Le certificat officiel nominatif, le suivi de vos modules et la vérification publique par QR code sont liés à votre compte connecté.'
-                : 'Your official certificate, module mastery requirements, and public QR verification record are tied securely to your signed-in learner account.'}
+                ? 'Votre certificat nominatif, le suivi de vos modules et la vérification publique par QR code sont liés à votre compte connecté.'
+                : 'Your named certificate, module requirements and public QR verification record are tied to your signed-in learner account.'}
             </p>
             <LoginTrackReminder lang={lang} context="certificate" variant="banner" nextPath={path} />
             <Link className="lp-btn lp-btn-ghost lp-btn-sm" to={levelPath(level, lang)} onClick={() => setStudyPath(goal, level)}>
@@ -486,7 +486,7 @@ function CertificateCard({ certificate, lang, busy, retry }: {
     <section className="lfc-panel lfc-earned">
       <img src={BRAND_LOGO} alt="" width="64" height="64" />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <h2><SafetyCertificateOutlined /> {fr ? 'Certificat officiel de parcours' : 'Certificate of Learning Path Completion'}</h2>
+        <h2><SafetyCertificateOutlined /> {fr ? 'Certificat de réussite du parcours' : 'Certificate of Learning Path Completion'}</h2>
         <p style={{ marginBottom: 6 }}>
           <strong>{certificate.recipient}</strong> · {certificate.pathTitle} · {certificate.level}
         </p>
@@ -515,7 +515,7 @@ function CertificateCard({ certificate, lang, busy, retry }: {
         </dl>
         <p role="status">
           {certificate.ready
-            ? (fr ? 'Votre certificat PDF officiel est prêt au téléchargement et vérifiable en ligne.' : 'Your official PDF certificate is ready for download and online verification.')
+            ? (fr ? 'Votre certificat PDF est prêt au téléchargement et vérifiable en ligne.' : 'Your PDF certificate is ready to download and can be verified online.')
             : (fr ? 'Votre certificat a été enregistré. Le PDF est en cours de génération.' : 'Your certificate has been recorded. The PDF archive is being generated.')}
         </p>
         <div className="lfc-actions">

@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  BarChartOutlined, CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
+  BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
 } from '@ant-design/icons';
-import { progressPath } from '../paths';
+import { habitPath, progressPath } from '../paths';
 import type { Lang } from '../types';
 import { resolveUserBadge } from './identity';
 import { accountPath } from './paths';
@@ -15,6 +15,7 @@ const LABEL = {
   en: {
     menu: 'Account menu',
     dashboard: 'My Dashboard',
+    words: 'My words',
     profile: 'Profile',
     subscription: 'Subscription',
     portal: (badge: string) => `${badge} portal`,
@@ -25,6 +26,7 @@ const LABEL = {
   fr: {
     menu: 'Menu du compte',
     dashboard: 'Mon tableau de bord',
+    words: 'Mes mots',
     profile: 'Profil',
     subscription: 'Abonnement',
     portal: (badge: string) => `Portail ${badge}`,
@@ -120,6 +122,17 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
                 <span>{t.dashboard}</span>
               </Link>
             )}
+            {account.user && (
+              <Link
+                to={habitPath('words', lang)}
+                role="menuitem"
+                className="lp-um-item"
+                onClick={() => setOpen(false)}
+              >
+                <BookOutlined aria-hidden />
+                <span>{t.words}</span>
+              </Link>
+            )}
             {account.user ? (
               <Link
                 to={accountPath('account', lang)}
@@ -150,7 +163,10 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
             >
               <CrownOutlined aria-hidden />
               <span>{t.subscription}</span>
-              <em className={`lp-um-tag is-${identity.variant}`}>{subTag}</em>
+              {/* The plan only: a staff role is already shown in the menu head. */}
+              {['premium', 'standard', 'free'].includes(identity.variant) && (
+                <em className={`lp-um-tag is-${identity.variant}`}>{subTag}</em>
+              )}
             </Link>
 
             {identity.external && (

@@ -387,6 +387,10 @@ const en = {
     'xp-2000': ['2,000 XP', 'You reached 2,000 XP.'],
     placement: ['Know thyself', 'You took the level test.'],
     certificate: ['Course review passed', 'You passed a course review.'],
+    'daily-goal': ['Goal reached', 'You reached your daily goal.'],
+    'streak-30': ['A month strong', 'Thirty days in a row.'],
+    'first-module': ['Module complete', 'You completed a module of your study path.'],
+    'words-100': ['Word collector', '100 words reviewed in “My words”.'],
   } as Record<string, [string, string]>,
 
   cta: {
@@ -782,6 +786,10 @@ const fr: UiCopy = {
     'xp-2000': ['2 000 XP', 'Vous avez atteint 2 000 XP.'],
     placement: ['Connais-toi toi-même', 'Vous avez passé le test de niveau.'],
     certificate: ['Bilan réussi', 'Vous avez réussi un bilan de cours.'],
+    'daily-goal': ['Objectif atteint', 'Vous avez atteint votre objectif du jour.'],
+    'streak-30': ['Un mois sans faillir', 'Trente jours d’affilée.'],
+    'first-module': ['Module terminé', 'Vous avez terminé un module de votre parcours.'],
+    'words-100': ['Collectionneur de mots', '100 mots révisés dans « Mes mots ».'],
   },
 
   cta: {

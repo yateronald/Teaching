@@ -44,6 +44,18 @@ import { earPath } from './practice/ear/meta';
 import { dialogueCoverKey, dialoguePath } from './practice/dialogues/meta';
 import { dictationCoursePath } from './practice/dictation/catalog';
 import { gamePath } from './games/meta';
+import WordsPage from './habits/WordsPage';
+import MistakesPage from './habits/MistakesPage';
+import WelcomePage from './habits/WelcomePage';
+import EmailPrefsPage from './habits/EmailPrefsPage';
+import { HabitsBoot } from './habits/HabitsBoot';
+import { useStudyClock } from './habits/useStudyClock';
+
+/** Pages where time counts as study time (lessons count inside their player). */
+const STUDY_ROUTES = new Set<string>([
+  'game', 'text', 'reading-mission', 'listening-exercise', 'ear-course', 'dialogue', 'dictation-course',
+  'placement', 'module-assessment', 'path-assessment', 'final',
+]);
 
 /** Both languages' addresses of an item. */
 const both = <X,>(x: X, f: (x: X, l: Lang) => string) => ({ en: f(x, 'en'), fr: f(x, 'fr') });
@@ -51,6 +63,16 @@ const both = <X,>(x: X, f: (x: X, l: Lang) => string) => ({ en: f(x, 'en'), fr: 
 export default function LearnApp({ lang }: { lang: Lang }) {
   const { pathname } = useLocation();
   const route = resolveLearnPath(pathname);
+  useStudyClock(STUDY_ROUTES.has(route.type));
+  return (
+    <>
+      <HabitsBoot lang={route.lang} />
+      <LearnPage lang={lang} route={route} />
+    </>
+  );
+}
+
+function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resolveLearnPath> }) {
   // Practice exercises and games outside the free modules need an account or Premium.
   const gate = (key: string, title: string, alternates: Record<Lang, string>, page: React.ReactNode, image?: string) => (
     <ItemGate key={key} lang={route.lang} itemKey={key} title={title} alternates={alternates} image={image}>{page}</ItemGate>
@@ -62,6 +84,15 @@ export default function LearnApp({ lang }: { lang: Lang }) {
     case 'library-collection': return <LibraryCollectionPage key={route.collection.id} lang={route.lang} collection={route.collection} />;
     case 'placement': return <PlacementPage lang={route.lang} />;
     case 'progress': return <ProgressPage lang={route.lang} />;
+    case 'habit':
+      switch (route.page) {
+        case 'words': return <WordsPage lang={route.lang} />;
+        case 'mistakes': return <MistakesPage lang={route.lang} />;
+        case 'welcome': return <WelcomePage lang={route.lang} />;
+        // 'conversation' (AI partner): disabled, see AI_PARTNER_ENABLED in paths.ts.
+        case 'emails': return <EmailPrefsPage lang={route.lang} />;
+      }
+      return <NotFound lang={lang} />;
     case 'games': return <GamesHubPage lang={route.lang} />;
     case 'game': return gate(`game:${route.game.id}`, tx(route.game.title, route.lang), both(route.game, gamePath), <GamePage key={route.game.id} lang={route.lang} game={route.game} />, route.game.id === 'story' ? 'story-airport' : 'games-hero');
     case 'category': return <CategoryPage lang={route.lang} category={route.category} />;

@@ -650,9 +650,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                   {untilDate && !freeForAll && <span>{t.until(untilDate)}</span>}
                   {viaCompany && !access.staff && <span>{t.viaCompany}</span>}
                 </div>
-                <Link to={hubPath(lang)} className="ax-plan-pillbar-link">
-                  {t.goToCourses} <ArrowRightOutlined aria-hidden />
-                </Link>
+                <div className="ax-plan-pillbar-links">
+                  <Link to={hubPath(lang)} className="ax-plan-pillbar-link">
+                    {t.goToCourses} <ArrowRightOutlined aria-hidden />
+                  </Link>
+                  <Link to={accountPath('account', lang)} className="ax-plan-pillbar-link is-subtle">
+                    {t.myProfile}
+                  </Link>
+                </div>
               </div>
             )}
           </header>

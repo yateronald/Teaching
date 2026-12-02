@@ -6,6 +6,7 @@ import { LEVELS, type Level } from './types';
 import { trackLearning } from '../utils/siteAnalytics';
 import { isSignedIn, signedInUserId } from './account/store';
 import { notifyProgressChanged, notifyProgressReset } from './account/progressSyncBus';
+import { applyFreezes, mergeHabits, streakFrom, type HabitFields } from './habits/model';
 
 export interface LessonRecord { best: number; at: number; attempts: number }
 export interface FinalRecord { best: number; passed: boolean; at: number }
@@ -39,7 +40,7 @@ export interface RecentActivityItem {
   at: number;
 }
 
-export interface Progress {
+export interface Progress extends HabitFields {
   v: 1;
   lessons: Record<string, LessonRecord>;
   finals: Record<string, FinalRecord>;
@@ -256,6 +257,8 @@ export function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progr
     }
   }
 
+  const habits = mergeHabits(cur, inc);
+
   const curGoalAt = cur.weeklyGoalAt ?? 0;
   const incGoalAt = inc.weeklyGoalAt ?? 0;
   const validGoal = (g: unknown): g is number => Number.isInteger(Number(g)) && Number(g) >= 1 && Number(g) <= 7;
@@ -284,6 +287,7 @@ export function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progr
     ...(last ? { last } : {}),
     ...(inc.name || cur.name ? { name: inc.name || cur.name } : {}),
     ...(weeklyGoal ? { weeklyGoal, weeklyGoalAt } : {}),
+    ...habits,
     storyVoice: inc.storyVoice ?? cur.storyVoice ?? 'f',
   };
 }
@@ -306,25 +310,24 @@ export const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-function withDay(p: Progress): Progress {
+/** Marks today as active; a streak freeze covers one or two missed days (habits/model.ts). */
+export function withDay(p: Progress): Progress {
   const t = today();
   if (p.days[p.days.length - 1] === t || p.days.includes(t)) return p;
-  return { ...p, days: [...p.days, t].sort().slice(-MAX_DAYS) };
+  const freeze = applyFreezes(p.days, p.freeze, t);
+  return { ...p, days: [...p.days, t].sort().slice(-MAX_DAYS), ...(freeze.earned.length || freeze.used.length ? { freeze } : {}) };
 }
 
-/** Consecutive days up to today (or yesterday: the streak is not lost before midnight). */
+/** Consecutive days up to today (or yesterday: the streak is not lost before midnight). Freezes count. */
 export function streak(p: Progress): number {
   if (!p.days.length) return 0;
-  const set = new Set(p.days);
-  const d = new Date();
-  const key = (x: Date) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-  if (!set.has(key(d))) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (set.has(key(d))) { n++; d.setDate(d.getDate() - 1); }
-  return n;
+  return streakFrom(p.days, p.freeze, today());
 }
 
-export const BADGES = ['first-lesson', 'perfect', 'first-course', 'streak-3', 'streak-7', 'xp-500', 'xp-2000', 'placement', 'certificate'] as const;
+export const BADGES = [
+  'first-lesson', 'perfect', 'first-course', 'streak-3', 'streak-7', 'xp-500', 'xp-2000', 'placement', 'certificate',
+  'daily-goal', 'streak-30', 'first-module', 'words-100',
+] as const;
 export type BadgeId = typeof BADGES[number];
 
 function awardBadges(p: Progress, extra: BadgeId[] = []): { next: Progress; fresh: BadgeId[] } {
@@ -336,6 +339,8 @@ function awardBadges(p: Progress, extra: BadgeId[] = []): { next: Progress; fres
   const s = streak(p);
   if (s >= 3) want.push('streak-3');
   if (s >= 7) want.push('streak-7');
+  if (s >= 30) want.push('streak-30');
+  if (Object.values(p.words ?? {}).filter(c => !c.x0 && c.r >= 1).length >= 100) want.push('words-100');
   if (p.xp >= 500) want.push('xp-500');
   if (p.xp >= 2000) want.push('xp-2000');
   if (p.placement) want.push('placement');
@@ -646,6 +651,21 @@ export function saveDaily(d: NonNullable<Progress['daily']>, xp = 0) {
     ...(entry ? { recent: appendRecent(p.recent, entry) } : {}),
   }));
   save(next);
+}
+
+/**
+ * Changes the signed-in learner's progress with `fn` and saves it (synced to
+ * the account). `active` also marks today as a study day. Returns the new
+ * badges. Does nothing for visitors.
+ */
+export function updateProgress(fn: (p: Progress) => Progress, { active = false, badges = [] as BadgeId[] } = {}): BadgeId[] {
+  if (!isSignedIn()) return [];
+  const cur = load();
+  const changed = fn(cur);
+  if (changed === cur && !active && !badges.length) return [];
+  const { next, fresh } = awardBadges(active ? withDay(changed) : changed, badges);
+  save(next);
+  return fresh;
 }
 
 export function addXp(n: number) {

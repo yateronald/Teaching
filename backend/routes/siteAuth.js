@@ -41,7 +41,7 @@ router.use((req, res, next) => {
     next();
 });
 
-const TERMS_VERSION = process.env.LEARN_TERMS_VERSION || '2026-11';
+const TERMS_VERSION = process.env.LEARN_TERMS_VERSION || '2026-12';
 const CODE_MINUTES = 15;
 const SIGNUP_HOURS = 24;
 const MAX_TRIES = 5;
@@ -617,6 +617,11 @@ router.delete('/sessions/:id', site.siteAuth({ required: true }), async (req, re
     await sessions.endSessions(req.db, [id], 'logout');
     if (id === Number(req.siteSession.id)) await site.closeSiteSession(req.db, req, res, 'logout');
     res.json({ ok: true });
+});
+
+router.post('/sessions/revoke-others', site.siteAuth({ required: true }), async (req, res) => {
+    const ended = await site.endWebsiteSessions(req.db, req.siteUser.id, 'logout', req.siteSession.id);
+    res.json({ ok: true, ended });
 });
 
 // Change (or, for a Google-only account, choose) the password

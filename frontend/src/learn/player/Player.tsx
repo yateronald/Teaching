@@ -15,13 +15,15 @@ import { Concept, Conjugate, Dictation, Fill, Mcq } from './stepsBasic';
 import { Categorize, Hotspot, Match, Order } from './stepsBuild';
 import { Dialogue, Flashcards, Speak, Write } from './stepsVoice';
 import type { Result, StepHandle, StepMode } from './stepTypes';
+import { useStudyClock } from '../habits/useStudyClock';
 
 export interface PlayerOutcome {
   /** 0–1, first attempts only. */
   score: number;
   xp: number;
   seconds: number;
-  mistakes: { step: Step; answer?: string }[];
+  /** `index`: the step's place among the playable steps (the mistakes notebook finds it again). */
+  mistakes: { step: Step; answer?: string; index: number }[];
   /** Per graded step, in order: first attempt right or wrong. */
   graded: boolean[];
 }
@@ -94,7 +96,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
   const handle = useRef<StepHandle | null>(null);
   const inlineScore = useRef<number | null>(null);
   const first = useRef<Map<number, number>>(new Map());
-  const mistakes = useRef<{ step: Step; answer?: string }[]>([]);
+  const mistakes = useRef<{ step: Step; answer?: string; index: number }[]>([]);
   const started = useRef(Date.now());
   const footRef = useRef<HTMLButtonElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
@@ -105,6 +107,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
   const gradedCount = useMemo(() => steps.filter(s => modeOf(s) !== 'self').length, [steps]);
   const praise = useMemo(() => ui.correct[(pos * 7 + seed.length) % ui.correct.length], [pos, seed, ui.correct]);
 
+  useStudyClock();
   useEffect(() => { setMuted(!sound); }, [sound]);
   useEffect(() => () => { stopAudio(); }, []);
   useEffect(() => { stageRef.current?.scrollTo({ top: 0 }); }, [pos]);
@@ -151,7 +154,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
     } else {
       chime('wrong');
       setCombo(0);
-      if (!item.retry) mistakes.current.push({ step: item.step, answer: r.answer });
+      if (!item.retry) mistakes.current.push({ step: item.step, answer: r.answer, index: item.index });
       // A missed question comes back once, at the end (not in the final assessment).
       if (!exam && !item.retry) setQueue(q => [...q, { ...item, retry: true }]);
     }

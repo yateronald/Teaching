@@ -26,6 +26,7 @@ import {
   type PracticeActivitySnapshot,
 } from '../studyPath/activityStore';
 import type { SavedStudyPath } from '../studyPath/types';
+import { habitsAhead, recentEntries } from '../habits/model';
 
 export type SyncStateKind = 'idle' | 'hydrating' | 'syncing' | 'saved' | 'offline' | 'error';
 
@@ -134,6 +135,10 @@ function hasAnyLocalData(
     || Object.keys(p.story ?? {}).length > 0
     || Boolean(p.placement)
     || Boolean(p.daily)
+    || Boolean(p.onboarding)
+    || Object.keys(p.words ?? {}).length > 0
+    || Object.keys(p.mistakes ?? {}).length > 0
+    || Object.keys(p.time ?? {}).length > 0
     || (p.recent?.length ?? 0) > 0
     || Object.keys(pr.dialogues ?? {}).length > 0
     || Object.keys(pr.ear ?? {}).length > 0
@@ -237,6 +242,14 @@ function buildCompactPatchPayload() {
       ...(p.name ? { name: p.name } : {}),
       ...(p.weeklyGoal ? { weeklyGoal: p.weeklyGoal, weeklyGoalAt: p.weeklyGoalAt } : {}),
       ...(p.storyVoice ? { storyVoice: p.storyVoice } : {}),
+      // Habits: the latest changes only (the full copy goes with the next normal save).
+      ...(p.dailyGoal ? { dailyGoal: p.dailyGoal, dailyGoalAt: p.dailyGoalAt } : {}),
+      ...(p.time ? { time: Object.fromEntries(Object.entries(p.time).sort().slice(-7)) } : {}),
+      ...(p.freeze ? { freeze: p.freeze } : {}),
+      ...(p.onboarding ? { onboarding: p.onboarding } : {}),
+      ...(p.celebrated?.length ? { celebrated: p.celebrated.slice(-40) } : {}),
+      ...(p.words ? { words: recentEntries(p.words, 40, c => Math.max(c.t, c.a)) } : {}),
+      ...(p.mistakes ? { mistakes: recentEntries(p.mistakes, 20, m => m.t) } : {}),
     },
     practice: {
       dictations: topRecentMap(pr.dictations, 12) ?? {},
@@ -269,6 +282,7 @@ function mergedDiffersFromServer(
   if (mergedP.placement && (!sp.placement || mergedP.placement.at > (sp.placement.at ?? 0))) return true;
   if (mergedP.last && (!sp.last || mergedP.last.at > (sp.last.at ?? 0))) return true;
   if (mergedP.daily && (!sp.daily || mergedP.daily.day > sp.daily.day || mergedP.daily.wins > (sp.daily.wins ?? 0) || mergedP.daily.guesses.length > (sp.daily.guesses?.length ?? 0))) return true;
+  if (habitsAhead(mergedP, sp)) return true;
 
   for (const [id, rec] of Object.entries(mergedP.lessons)) {
     const sRec = sp.lessons?.[id];

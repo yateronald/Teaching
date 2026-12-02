@@ -33,7 +33,7 @@ export const GOALS: GoalMeta[] = [
   },
   {
     id: 'diploma',
-    badge: b('Official diploma · A1–C2', 'Diplôme officiel · A1–C2'),
+    badge: b('DELF & DALF prep · A1–C2', 'Préparation DELF & DALF · A1–C2'),
     title: b('DELF & DALF Prep', 'Préparation DELF / DALF'),
     shortTitle: b('DELF / DALF', 'DELF / DALF'),
     subtitle: b(

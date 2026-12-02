@@ -48,12 +48,12 @@ const COPY: Record<Lang, Record<TrackReminderContext, { title: string; body: str
     },
     progress: {
       title: 'Sign in to save all your learning progress',
-      body: 'As a guest, everything you complete is temporary and will be lost. Sign in to track every course, practice studio, daily streak, and official certificate in one dashboard.',
+      body: 'As a guest, everything you complete is temporary and will be lost. Sign in to track every course, practice studio, daily streak and certificate in one dashboard.',
       player: 'Sign in to save your progress.',
     },
     certificate: {
       title: 'Sign in required to save module quizzes and earn certificates',
-      body: 'Module progress, final exams, and official PDF certificates are permanently stored only on a signed-in learner account.',
+      body: 'Module progress, final exams and PDF certificates are stored only on a signed-in learner account.',
       player: 'Sign in required for module quizzes and certificates.',
     },
     game: {
@@ -95,7 +95,7 @@ const COPY: Record<Lang, Record<TrackReminderContext, { title: string; body: str
     },
     certificate: {
       title: 'Connexion requise pour sauvegarder les quiz et obtenir un certificat',
-      body: 'La validation des modules, l’examen final et les certificats PDF officiels sont enregistrés uniquement sur un compte connecté.',
+      body: 'La validation des modules, l’examen final et les certificats PDF sont enregistrés uniquement sur un compte connecté.',
       player: 'Connexion requise pour les évaluations.',
     },
     game: {

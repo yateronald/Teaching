@@ -20,12 +20,12 @@ const EMAIL = 'support@learnfrenchwithnatives.com';
 const MAIL = `[${EMAIL}](mailto:${EMAIL})`;
 
 /** Version of the Terms (the same value as LEARN_TERMS_VERSION, kept with each sign-up). */
-export const TERMS_VERSION = '2026-11';
+export const TERMS_VERSION = '2026-12';
 
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
   metaDescription: 'How Learn French with Natives collects, uses, shares and protects your personal information, and how to exercise your rights.',
-  updated: 'Last updated: November 23, 2026',
+  updated: 'Last updated: December 1, 2026',
   intro: [
     'Learn French with Natives (“we”, “us”) is an online French school based in Québec, Canada. This policy explains what personal information we collect when you use learnfrenchwithnatives.com, our online courses, the student portal and our live classes, why we collect it, who receives it, how long we keep it, and the rights you have over it.',
     'We collect only what we need to teach you and to run the service. We do not sell your personal information, and we do not use advertising trackers.',
@@ -51,7 +51,10 @@ const privacyEn: LegalDoc = {
           'the date and version of the Terms you accepted, and whether you agreed to receive our news by email;',
           'if you sign up or sign in with Google: your Google account identifier, name and email address. We never receive your Google password.',
         ],
-        'When you use the online courses, we record which locked lessons your account opened and when (kept 180 days), to apply the access you paid for and to detect abuse such as mass copying. Your progress, scores and preferences in the courses are stored in your own browser, not on our servers; clearing your browser data erases them.',
+        'When you use the online courses, we record which locked lessons your account opened and when (kept 180 days), to apply the access you paid for and to detect abuse such as mass copying.',
+        'When you study with your account, we save your learning progress on our servers so you find it on all your devices: the lessons, exercises, quizzes and exams you completed and their scores, your study path, your certificates, your daily goal and the minutes you studied each day (only while a lesson, exercise or review is open and you are active), your streak, the words in “My words” and when you reviewed them, the questions you missed (“My mistakes”), and your answers to the welcome questions (why you learn French, your level, your daily time). We use it to show your dashboard and to send the learning emails you keep on. You can reset your progress from your dashboard.',
+        'Learning emails: unless you turn them off, we use your progress (streak, last activity, minutes, lessons and words of the week) and your time zone to send a streak reminder, a comeback email after a few days away, or a Monday progress report. Each email has a one-click link to stop them, and you can change them at any time in your email preferences.',
+        'Invitations: if you invite friends with your personal link, we record who invited whom, and whether the invitation qualified for a reward. The link contains a random code, never your name or email.',
         'To keep your account safe, we record the devices signed in to it (for example “Chrome on Windows”), the IP address and the dates of each sign-in, and failed sign-in attempts.',
         'When you pay for Premium, the payment is made on Paystack’s secure page. We never receive your card number, its security code or your mobile money PIN. We keep the offer, amount, currency, date, status and reference of the payment, the customer and payment-method type Paystack gives us (for example “card”), and the status of any subscription.',
         'If you are a student of our live classes or part of a company program, your account is created by us or by your company. We then also process your class enrolment, attendance, quiz and exam-practice answers (including written texts and voice recordings of speaking practice), results, notifications, the optional profile photo, and recordings of live classes.',
@@ -64,6 +67,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         'The exam simulator and some speaking and writing exercises use artificial intelligence services (Google Gemini and Google Cloud Vertex AI) to act as an examiner and to score your answers. Your answers (texts and voice recordings) are sent to Google for this processing only.',
         `These scores are produced automatically. They are practice estimates, not official exam results, and no other decision about you is made from them alone. You can ask that a member of our team review an automatic score by writing to ${MAIL}.`,
+        'When you tap a microphone in a speaking exercise of the online courses, your browser’s own speech recognition turns your voice into text to compare it with the expected sentence. Depending on your browser, the audio is processed by its provider (for example Google for Chrome); we never receive the audio.',
       ],
     },
     {
@@ -74,7 +78,9 @@ const privacyEn: LegalDoc = {
           'One sign-in cookie for the website, needed for your account to work. It cannot be read by the page’s scripts and lasts up to 60 days, or until you sign out.',
           'Two short-lived cookies during “Continue with Google” (10 to 15 minutes), to protect the sign-in against forgery.',
           'The student portal keeps its sign-in in your browser’s storage until you sign out.',
-          'Your progress, scores and preferences in the courses (for example showing translations) are kept in your browser’s storage.',
+          'A copy of your progress and your preferences in the courses (for example showing translations) is kept in your browser’s storage, so the courses work fast and offline for a moment; the reference copy is the one saved to your account.',
+          'If you install the website as an app, your device keeps the website’s own files (code, icons) to open faster. It never stores your personal information or anything from your account.',
+          'An invitation code from a friend’s link is kept in your browser for 30 days, until you create an account.',
         ],
         'We use no advertising or social-network cookies. The printable mark sheet of the student portal loads a font from Google Fonts.',
       ],
@@ -110,6 +116,8 @@ const privacyEn: LegalDoc = {
           'Sign-ups never confirmed and one-time codes: deleted within two days of expiring.',
           'Signed-in devices: 60 days after the end of each session. Lessons opened: 180 days.',
           'Visit statistics: 180 days, without any identifier after two days.',
+          'Learning progress (words, mistakes, time, streak, welcome answers): as long as your account exists, or until you reset it.',
+          'Record of learning emails sent (date and type only): 12 months.',
           'Live-class recordings: 30 days.',
           'Payment records: for the time tax and accounting laws require (generally six years).',
           'Messages from forms and emails: as long as needed to answer you and follow up, then deleted.',
@@ -159,7 +167,7 @@ const privacyEn: LegalDoc = {
 const privacyFr: LegalDoc = {
   title: 'Politique de confidentialité',
   metaDescription: 'Comment Learn French with Natives recueille, utilise, communique et protège vos renseignements personnels, et comment exercer vos droits.',
-  updated: 'Dernière mise à jour : 23 novembre 2026',
+  updated: 'Dernière mise à jour : 1er décembre 2026',
   intro: [
     'Learn French with Natives (« nous ») est une école de français en ligne établie au Québec, Canada. Cette politique explique quels renseignements personnels nous recueillons lorsque vous utilisez learnfrenchwithnatives.com, nos cours en ligne, l’espace étudiant et nos cours en direct, pourquoi nous les recueillons, à qui nous les communiquons, combien de temps nous les conservons et quels droits vous avez sur eux.',
     'Nous recueillons seulement ce qui est nécessaire pour vous enseigner et faire fonctionner le service. Nous ne vendons pas vos renseignements personnels et n’utilisons aucun traceur publicitaire.',
@@ -185,7 +193,10 @@ const privacyFr: LegalDoc = {
           'la date et la version des Conditions acceptées, et si vous acceptez de recevoir nos nouvelles par courriel ;',
           'si vous vous inscrivez ou vous connectez avec Google : l’identifiant de votre compte Google, votre nom et votre adresse courriel. Nous ne recevons jamais votre mot de passe Google.',
         ],
-        'Lorsque vous utilisez les cours en ligne, nous enregistrons quelles leçons verrouillées votre compte a ouvertes et quand (conservé 180 jours), pour appliquer l’accès que vous avez payé et détecter les abus, comme la copie massive. Votre progression, vos scores et vos préférences dans les cours sont enregistrés dans votre propre navigateur, et non sur nos serveurs ; effacer les données de votre navigateur les efface.',
+        'Lorsque vous utilisez les cours en ligne, nous enregistrons quelles leçons verrouillées votre compte a ouvertes et quand (conservé 180 jours), pour appliquer l’accès que vous avez payé et détecter les abus, comme la copie massive.',
+        'Lorsque vous étudiez avec votre compte, nous enregistrons votre progression sur nos serveurs pour que vous la retrouviez sur tous vos appareils : les leçons, exercices, quiz et examens terminés et leurs résultats, votre parcours, vos certificats, votre objectif quotidien et les minutes étudiées chaque jour (seulement quand une leçon, un exercice ou une révision est ouvert et que vous êtes actif), votre série, les mots de « Mes mots » et leurs dates de révision, les questions manquées (« Mes erreurs ») et vos réponses aux questions d’accueil (pourquoi vous apprenez le français, votre niveau, votre temps quotidien). Nous l’utilisons pour afficher votre tableau de bord et envoyer les emails d’apprentissage que vous gardez activés. Vous pouvez réinitialiser votre progression depuis votre tableau de bord.',
+        'Emails d’apprentissage : sauf si vous les désactivez, nous utilisons votre progression (série, dernière activité, minutes, leçons et mots de la semaine) et votre fuseau horaire pour envoyer un rappel de série, un email de reprise après quelques jours d’absence ou un bilan le lundi. Chaque email contient un lien pour les arrêter en un clic, et vous pouvez les modifier à tout moment dans vos préférences email.',
+        'Invitations : si vous invitez des amis avec votre lien personnel, nous enregistrons qui a invité qui, et si l’invitation donne droit à une récompense. Le lien contient un code aléatoire, jamais votre nom ni votre courriel.',
         'Pour protéger votre compte, nous enregistrons les appareils qui y sont connectés (par exemple « Chrome sur Windows »), l’adresse IP et les dates de chaque connexion, ainsi que les tentatives de connexion échouées.',
         'Lorsque vous payez Premium, le paiement se fait sur la page sécurisée de Paystack. Nous ne recevons jamais votre numéro de carte, son code de sécurité ni votre code mobile money. Nous conservons l’offre, le montant, la devise, la date, l’état et la référence du paiement, le type de client et de moyen de paiement que Paystack nous transmet (par exemple « carte ») et l’état d’un éventuel abonnement.',
         'Si vous êtes étudiant de nos cours en direct ou inscrit à un programme d’entreprise, votre compte est créé par nous ou par votre entreprise. Nous traitons alors aussi votre inscription aux cours, vos présences, vos réponses aux quiz et aux entraînements d’examen (y compris les textes écrits et les enregistrements vocaux de l’oral), vos résultats, vos notifications, la photo de profil facultative et les enregistrements des cours en direct.',
@@ -198,6 +209,7 @@ const privacyFr: LegalDoc = {
       blocks: [
         'Le simulateur d’examen et certains exercices d’oral et d’écrit utilisent des services d’intelligence artificielle (Google Gemini et Google Cloud Vertex AI) pour jouer le rôle d’examinateur et noter vos réponses. Vos réponses (textes et enregistrements vocaux) sont envoyées à Google uniquement pour ce traitement.',
         `Ces notes sont produites automatiquement. Ce sont des estimations d’entraînement, et non des résultats officiels d’examen, et aucune autre décision vous concernant n’est prise sur cette seule base. Vous pouvez demander qu’un membre de notre équipe révise une note automatique en écrivant à ${MAIL}.`,
+        'Lorsque vous touchez un micro dans un exercice d’oral des cours en ligne, la reconnaissance vocale de votre navigateur transforme votre voix en texte pour la comparer à la phrase attendue. Selon votre navigateur, l’audio est traité par son fournisseur (par exemple Google pour Chrome) ; nous ne recevons jamais l’audio.',
       ],
     },
     {
@@ -208,7 +220,9 @@ const privacyFr: LegalDoc = {
           'Un témoin de connexion pour le site, nécessaire au fonctionnement de votre compte. Il ne peut pas être lu par les scripts de la page et dure au plus 60 jours, ou jusqu’à votre déconnexion.',
           'Deux témoins de courte durée pendant « Continuer avec Google » (10 à 15 minutes), pour protéger la connexion contre la falsification.',
           'L’espace étudiant conserve votre connexion dans le stockage de votre navigateur jusqu’à votre déconnexion.',
-          'Votre progression, vos scores et vos préférences dans les cours (par exemple l’affichage des traductions) sont conservés dans le stockage de votre navigateur.',
+          'Une copie de votre progression et de vos préférences dans les cours (par exemple l’affichage des traductions) est conservée dans le stockage de votre navigateur, pour que les cours restent rapides ; la copie de référence est celle enregistrée sur votre compte.',
+          'Si vous installez le site comme une application, votre appareil garde les fichiers du site (code, icônes) pour l’ouvrir plus vite. Il ne conserve jamais vos renseignements personnels ni rien de votre compte.',
+          'Un code d’invitation venant du lien d’un ami est conservé 30 jours dans votre navigateur, jusqu’à la création de votre compte.',
         ],
         'Nous n’utilisons aucun témoin publicitaire ni de réseau social. Le relevé de notes imprimable de l’espace étudiant charge une police de caractères depuis Google Fonts.',
       ],
@@ -244,6 +258,8 @@ const privacyFr: LegalDoc = {
           'Inscriptions jamais confirmées et codes à usage unique : supprimés dans les deux jours suivant leur expiration.',
           'Appareils connectés : 60 jours après la fin de chaque session. Leçons ouvertes : 180 jours.',
           'Statistiques de visite : 180 jours, sans aucun identifiant après deux jours.',
+          'Progression d’apprentissage (mots, erreurs, temps, série, réponses d’accueil) : tant que votre compte existe, ou jusqu’à ce que vous la réinitialisiez.',
+          'Historique des emails d’apprentissage envoyés (date et type seulement) : 12 mois.',
           'Enregistrements des cours en direct : 30 jours.',
           'Dossiers de paiement : la durée exigée par les lois fiscales et comptables (en général six ans).',
           'Messages des formulaires et courriels : le temps nécessaire pour vous répondre et assurer le suivi, puis supprimés.',
@@ -293,7 +309,7 @@ const privacyFr: LegalDoc = {
 const termsEn: LegalDoc = {
   title: 'Terms of Service',
   metaDescription: 'The rules for using Learn French with Natives: accounts, free and Premium access, payments, renewals, refunds and your rights.',
-  updated: `Last updated: November 23, 2026 (version ${TERMS_VERSION})`,
+  updated: `Last updated: December 1, 2026 (version ${TERMS_VERSION})`,
   intro: [
     'These Terms govern your use of learnfrenchwithnatives.com, its online courses, website accounts and Premium access, offered by Learn French with Natives (“we”, “us”), an online French school based in Québec, Canada. By creating an account or using the service, you accept these Terms and our [Privacy Policy](/privacy-policy/).',
     'Live classes, exam preparation programs and company programs are also covered by the quote or agreement you receive for them; where that document differs from these Terms, it prevails for that program.',
@@ -322,6 +338,7 @@ const termsEn: LegalDoc = {
           'Premium gives access to every lesson of every path, the practice library, the games and the certificates of completion, for the period you paid for or that we granted.',
         ],
         'We regularly add and improve lessons. We may change which content is free, but never reduce what a Premium period already paid for includes while it lasts.',
+        'Invitations: when a friend you invite creates their own account with your link and completes three lessons, you both receive the number of Premium days shown on your dashboard. While the courses are free for everyone, these days are kept and added when Premium opens. You can be rewarded for up to 12 friends a year. Rewards have no cash value, cannot be transferred or exchanged, and are cancelled if they were obtained with fake, duplicate or self-created accounts. We may change or end the invitation program; rewards already earned are kept.',
       ],
     },
     {
@@ -366,7 +383,8 @@ const termsEn: LegalDoc = {
           'use robots, scripts or any automated means to access, copy or collect content;',
           'get around the access limits, the locks or the security of the service;',
           'share your account, or let several people use it;',
-          'send unlawful, offensive or misleading content in forms, messages or exercises.',
+          'send unlawful, offensive or misleading content in forms, messages or exercises;',
+          'create several or fake accounts, or invite yourself, to obtain invitation rewards.',
         ],
         'If you do, we may suspend or close your account. If we close it for a serious breach, a Premium period already paid is not refunded, unless the law requires it.',
       ],
@@ -425,7 +443,7 @@ const termsEn: LegalDoc = {
 const termsFr: LegalDoc = {
   title: 'Conditions d’utilisation',
   metaDescription: 'Les règles d’utilisation de Learn French with Natives : comptes, accès gratuit et Premium, paiements, renouvellements, remboursements et vos droits.',
-  updated: `Dernière mise à jour : 23 novembre 2026 (version ${TERMS_VERSION})`,
+  updated: `Dernière mise à jour : 1er décembre 2026 (version ${TERMS_VERSION})`,
   intro: [
     'Les présentes Conditions régissent l’utilisation de learnfrenchwithnatives.com, de ses cours en ligne, des comptes du site et de l’accès Premium, offerts par Learn French with Natives (« nous »), une école de français en ligne établie au Québec, Canada. En créant un compte ou en utilisant le service, vous acceptez ces Conditions et notre [Politique de confidentialité](/fr/politique-de-confidentialite/).',
     'Les cours en direct, les programmes de préparation aux examens et les programmes d’entreprise sont aussi régis par la soumission ou l’entente que vous recevez pour eux ; lorsque ce document diffère des présentes Conditions, il prévaut pour ce programme.',
@@ -454,6 +472,7 @@ const termsFr: LegalDoc = {
           'Premium donne accès à toutes les leçons de tous les parcours, à la bibliothèque d’exercices, aux jeux et aux certificats de réussite, pour la période payée ou que nous avons accordée.',
         ],
         'Nous ajoutons et améliorons régulièrement des leçons. Nous pouvons modifier le contenu gratuit, mais jamais réduire ce qu’inclut une période Premium déjà payée tant qu’elle dure.',
+        'Invitations : lorsqu’un ami que vous invitez crée son propre compte avec votre lien et termine trois leçons, vous recevez tous les deux le nombre de jours Premium indiqué sur votre tableau de bord. Tant que les cours sont gratuits pour tous, ces jours sont conservés et ajoutés à l’ouverture de Premium. Vous pouvez être récompensé pour 12 amis au plus par an. Les récompenses n’ont aucune valeur en argent, ne peuvent être ni cédées ni échangées, et sont annulées si elles ont été obtenues avec des comptes fictifs, en double ou créés par vous-même. Nous pouvons modifier ou arrêter le programme d’invitation ; les récompenses déjà acquises sont conservées.',
       ],
     },
     {
@@ -498,7 +517,8 @@ const termsFr: LegalDoc = {
           'utiliser des robots, des scripts ou tout moyen automatisé pour accéder au contenu, le copier ou le recueillir ;',
           'contourner les limites d’accès, les verrous ou la sécurité du service ;',
           'partager votre compte ou le laisser utiliser par plusieurs personnes ;',
-          'envoyer un contenu illégal, offensant ou trompeur dans les formulaires, messages ou exercices.',
+          'envoyer un contenu illégal, offensant ou trompeur dans les formulaires, messages ou exercices ;',
+          'créer plusieurs comptes ou des comptes fictifs, ou vous inviter vous-même, pour obtenir des récompenses d’invitation.',
         ],
         'Dans ce cas, nous pouvons suspendre ou fermer votre compte. Si nous le fermons pour un manquement grave, une période Premium déjà payée n’est pas remboursée, sauf si la loi l’exige.',
       ],

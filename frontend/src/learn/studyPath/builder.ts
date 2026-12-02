@@ -944,7 +944,7 @@ function buildDiplomaModules(level: Level, lang: Lang, pool: LevelPool): StudyMo
 
   const specs: { title: T; theme: T; steps: () => (StudyStep | null)[] }[] = [
     {
-      title: b(`Official ${level} Foundations & Listening`, `Bases diplôme ${level} & compréhension orale`),
+      title: b(`${level} Exam Foundations & Listening`, `Bases de l’examen ${level} & compréhension orale`),
       theme: b('Master the expectations of the diploma and sharpen single-pass listening.', 'Maîtrisez les attendus du diplôme et affûtez votre compréhension orale.'),
       steps: () => [
         pool.courseStep(mainDiplomaCourse) ?? pool.nextCourse(['beginner', 'grammar']),

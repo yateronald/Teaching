@@ -459,6 +459,10 @@
 .lx-speak-result { width: 100%; margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: #fff7e0; text-align: left; }
 .lx-speak-result.is-good { background: var(--ok-soft); }
 .lx-speak-result p { color: var(--ink); }
+.lx-speak-missed { margin: 8px 0 0; font-size: 14px; }
+.lx-speak-missed b { color: var(--red, #a83342); }
+.lx-speak-best { display: block; margin-top: 6px; color: var(--muted, #5d687d); font-size: 12.5px; }
+.lx-speak-again { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; }
 .lx-speak-result p span { font-weight: 700; }
 .lx-speak-result strong { display: block; margin-top: 6px; font-family: var(--display); color: var(--ink); }
 .lx-speak-result em { font-style: normal; font-size: 14px; color: var(--muted); }

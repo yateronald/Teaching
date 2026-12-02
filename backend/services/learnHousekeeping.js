@@ -12,6 +12,10 @@ async function sweep(db) {
     await db.run("DELETE FROM learn_pending_signups WHERE expires_at < now() - INTERVAL '2 days' OR used_at < now() - INTERVAL '2 days'");
     await db.run("DELETE FROM learn_codes WHERE expires_at < now() - INTERVAL '2 days'");
     await db.run("DELETE FROM learn_content_log WHERE created_at < now() - INTERVAL '180 days'");
+    // Learning emails sent (date and type only): 12 months. AI partner reply counts: 90 days.
+    const habits = await db.get("SELECT to_regclass('learn_reminder_log') AS log, to_regclass('learn_ai_chat_usage') AS ai");
+    if (habits?.log) await db.run("DELETE FROM learn_reminder_log WHERE sent_at < now() - INTERVAL '365 days'");
+    if (habits?.ai) await db.run("DELETE FROM learn_ai_chat_usage WHERE day < CURRENT_DATE - 90");
     reloadDomainLists();
 }
 

@@ -16,13 +16,16 @@ export async function siteApi<T = Record<string, unknown>>(
   init: { method?: string; body?: unknown; headers?: Record<string, string> } = {},
 ): Promise<T> {
   let res: Response;
+  const method = (init.method || (init.body === undefined ? 'GET' : 'POST')).toUpperCase();
+  const isWrite = method !== 'GET' && method !== 'HEAD';
   try {
     res = await fetch(apiUrl(path), {
-      method: init.method || (init.body === undefined ? 'GET' : 'POST'),
+      method,
       credentials: 'include',
       cache: 'no-store',
       headers: {
-        ...(init.body === undefined ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }),
+        Accept: 'application/json',
+        ...(isWrite || init.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(init.headers || {}),
       },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),

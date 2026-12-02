@@ -7,7 +7,7 @@ import { registerLessons, registerPlacement } from './content/registry';
 import { PLACEMENT } from './content/placement';
 import { CATEGORIES, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
-import { finalPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, pathAssessmentPath, placementPath, progressPath, STUDY_GOALS } from './paths';
+import { finalPath, habitPages, habitPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, pathAssessmentPath, placementPath, progressPath, STUDY_GOALS } from './paths';
 import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
 import { LEVELS, tx, type CourseAbout, type Lang, type Lesson } from './types';
 import { allLevelPages, categoryLevelPath, levelPath } from './levels';
@@ -116,6 +116,8 @@ export function learnPages(): LearnPage[] {
   ALL_LIBRARY_COLLECTIONS.forEach(col => both(l => libraryCollectionPath(col, l), '0.8'));
   both(placementPath, '0.8');
   both(progressPath, '0.1', false);
+  // The learner's own spaces (words, mistakes, welcome, email choices): reachable directly, never in the sitemap.
+  habitPages().forEach(pg => both(l => habitPath(pg, l), '0.1', false, true));
   // Assessment URLs must resolve directly even on deployments that serve real 404s.
   STUDY_GOALS.forEach(goal => LEVELS.forEach(level => both(l => pathAssessmentPath(goal, level, l), '0.1', false, true)));
   // The account pages (sign in, sign up…): pre-rendered as empty forms, never in the sitemap.

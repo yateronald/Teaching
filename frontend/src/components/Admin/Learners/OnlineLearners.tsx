@@ -11,7 +11,7 @@ import {
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
-  ArrowRightOutlined, BankOutlined, CloseOutlined, CopyOutlined,
+  ArrowRightOutlined, BankOutlined, BarChartOutlined, CloseOutlined, CopyOutlined,
   CreditCardOutlined, CrownFilled, DownloadOutlined, ExportOutlined,
   FieldTimeOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
   NotificationOutlined, ReloadOutlined, RightOutlined, SafetyCertificateOutlined, SearchOutlined,
@@ -25,6 +25,7 @@ import { ago, call, fmtDate } from '../../Org/orgModel';
 import BillingAdmin from './BillingAdmin';
 import CertificatesAdmin from './CertificatesAdmin';
 import CoursesModeSwitch from './CoursesModeSwitch';
+import LearnerInsights from './LearnerInsights';
 import './OnlineLearners.css';
 
 type Filter = 'all' | 'learners' | 'portal' | 'premium' | 'requests';
@@ -135,7 +136,7 @@ export default function OnlineLearners() {
   const { message } = App.useApp();
   const r = useResponsive();
 
-  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates'>('people');
+  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates' | 'insights'>('people');
   const [learnMode, setLearnMode] = useState<'free' | 'premium' | null>(null);
 
   // Server-backed People filters & pagination
@@ -530,6 +531,11 @@ export default function OnlineLearners() {
               onClick={() => setView('certificates')}>
               <SafetyCertificateOutlined /><span>Certificates</span>
             </button>
+            <button type="button" role="tab" aria-selected={view === 'insights'}
+              className={`ol-nav-tab${view === 'insights' ? ' is-active' : ''}`}
+              onClick={() => setView('insights')}>
+              <BarChartOutlined /><span>Insights</span>
+            </button>
           </div>
         </div>
 
@@ -728,6 +734,8 @@ export default function OnlineLearners() {
           <Companies orgs={orgs} reload={loadOrgs} isMobile={r.isMobile} />
         ) : view === 'certificates' ? (
           <CertificatesAdmin />
+        ) : view === 'insights' ? (
+          <LearnerInsights />
         ) : (
           <BillingAdmin learnMode={learnMode} />
         )}

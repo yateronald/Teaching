@@ -150,6 +150,10 @@ app.use('/api/public/demo-availability', express.json({ limit: '16kb' }));
 app.use('/api/learn/billing/webhook', express.raw({ type: '*/*', limit: '256kb' }));
 app.use('/api/learn/certificates', express.json({ limit: '16kb' }));
 app.use('/api/learn/progress', express.json({ limit: '1mb' }));
+// Learning emails, invitations, AI partner: small JSON only (the one-click unsubscribe is a tiny form).
+app.use('/api/learn/habits', express.json({ limit: '32kb' }));
+app.use('/api/learn/habits', express.urlencoded({ extended: false, limit: '2kb' }));
+app.use('/api/admin/learn-insights', express.json({ limit: '8kb' }));
 
 app.use(express.json({ limit: '200mb' }));
 app.use(express.urlencoded({ extended: true, limit: '200mb' }));
@@ -287,8 +291,10 @@ app.use('/api/site-auth', require('./routes/siteAuth'));
 app.use('/api/learn/billing', require('./routes/billing'));
 app.use('/api/learn/certificates', require('./routes/learnPathCertificates'));
 app.use('/api/learn/progress', require('./routes/learnProgress'));
+app.use('/api/learn/habits', require('./routes/learnHabits'));
 app.use('/api/learn', require('./routes/learnContent'));
 app.use('/api/admin/learners', require('./routes/adminLearners'));
+app.use('/api/admin/learn-insights', require('./routes/adminLearnInsights'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -577,6 +583,9 @@ async function startServer() {
 
         // Website accounts: expired sign-ups and codes are forgotten once a day
         require('./services/learnHousekeeping').start(database);
+
+        // Learning emails (streak, comeback, weekly report; off until an admin turns them on) and invitation rewards
+        require('./services/learnReminders').start(database);
 
         server.listen(PORT, () => {
             console.log(`🚀 Server running on port ${PORT}`);

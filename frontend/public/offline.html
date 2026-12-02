@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0e1f4d" />
+  <title>Offline · Learn French with Natives</title>
+  <link rel="icon" href="/favicon.png" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #fbf9f5;
+      color: #0b1733;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      width: min(460px, 100%);
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid #e6e0d4;
+      text-align: center;
+      box-shadow: 0 20px 50px -30px rgba(11, 23, 51, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1b4d9b 0 33.33%, #fbf9f5 33.33% 66.66%, #a83342 66.66%);
+    }
+    img { width: 64px; height: 64px; }
+    h1 { font-size: 22px; margin: 12px 0 6px; }
+    p { margin: 0 0 8px; color: #5d687d; line-height: 1.55; font-size: 15px; }
+    button {
+      margin-top: 14px;
+      min-height: 42px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 12px;
+      background: #183961;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icons/icon-192.png" alt="" width="64" height="64" />
+    <h1>You are offline · Vous êtes hors ligne</h1>
+    <p>Check your connection, then try again. Your progress is saved on your account.</p>
+    <p lang="fr">Vérifiez votre connexion, puis réessayez. Votre progression est enregistrée sur votre compte.</p>
+    <button type="button" onclick="location.reload()">Try again · Réessayer</button>
+  </main>
+</body>
+</html>

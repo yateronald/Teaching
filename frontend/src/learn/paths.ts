@@ -34,6 +34,24 @@ export { LEARN_BASE, categoryPath, coursePath };
 export const PLACEMENT_SLUG: Record<Lang, string> = { en: 'french-level-test', fr: 'test-de-niveau' };
 export const PROGRESS_SLUG: Record<Lang, string> = { en: 'my-progress', fr: 'ma-progression' };
 export const LIBRARY_SLUG: Record<Lang, string> = { en: 'library', fr: 'bibliotheque' };
+/** The learner's own spaces (signed in): word review, mistakes, welcome flow, AI conversation, email choices. */
+export const HABIT_SLUG = {
+  words: { en: 'my-words', fr: 'mes-mots' },
+  mistakes: { en: 'my-mistakes', fr: 'mes-erreurs' },
+  welcome: { en: 'welcome', fr: 'bienvenue' },
+  conversation: { en: 'ai-conversation', fr: 'conversation-ia' },
+  emails: { en: 'email-preferences', fr: 'preferences-email' },
+} as const satisfies Record<string, Record<Lang, string>>;
+export type HabitPage = keyof typeof HABIT_SLUG;
+/**
+ * The AI conversation partner is disabled on the website (owner's decision,
+ * 2026-12-02): no page, no dashboard tile, the server refuses it too
+ * (AI_PARTNER_ENABLED in backend/services/learnConversation.js). To bring it
+ * back, set both to true.
+ */
+export const AI_PARTNER_ENABLED: boolean = false;
+/** The learner pages that exist right now. */
+export const habitPages = () => (Object.keys(HABIT_SLUG) as HabitPage[]).filter(k => k !== 'conversation' || AI_PARTNER_ENABLED);
 
 /** Link state: open the lesson player straight away (one click from a course to the exercise). */
 export const AUTOSTART = { autostart: true } as const;
@@ -43,6 +61,7 @@ export const hubPath = (lang: Lang) => LEARN_BASE[lang];
 export const placementPath = (lang: Lang) => `${LEARN_BASE[lang]}${PLACEMENT_SLUG[lang]}/`;
 export const progressPath = (lang: Lang) => `${LEARN_BASE[lang]}${PROGRESS_SLUG[lang]}/`;
 export const libraryPath = (lang: Lang) => `${LEARN_BASE[lang]}${LIBRARY_SLUG[lang]}/`;
+export const habitPath = (page: HabitPage, lang: Lang) => `${LEARN_BASE[lang]}${HABIT_SLUG[page][lang]}/`;
 export const libraryCollectionPath = (col: Pick<LibraryCollection, 'slug'>, lang: Lang) => `${libraryPath(lang)}${col.slug[lang]}/`;
 export const lessonPath = (course: CourseMeta, lesson: Lesson, lang: Lang) => `${coursePath(course, lang)}${lesson.slug[lang]}/`;
 /** The final assessment of a course has its own address. */
@@ -62,6 +81,7 @@ export type LearnRoute =
   | { type: 'library-collection'; lang: Lang; collection: LibraryCollection }
   | { type: 'placement'; lang: Lang }
   | { type: 'progress'; lang: Lang }
+  | { type: 'habit'; lang: Lang; page: HabitPage }
   | { type: 'category'; lang: Lang; category: CategoryMeta }
   | { type: 'level'; lang: Lang; level: Level; category?: CategoryMeta }
   | { type: 'games'; lang: Lang }
@@ -91,6 +111,10 @@ export function resolveLearnPath(pathname: string): LearnRoute {
   if (rest.length === 0) return { type: 'hub', lang };
   if (rest.length === 1 && rest[0] === PLACEMENT_SLUG[lang]) return { type: 'placement', lang };
   if (rest.length === 1 && rest[0] === PROGRESS_SLUG[lang]) return { type: 'progress', lang };
+  if (rest.length === 1) {
+    const habit = habitPages().find(k => HABIT_SLUG[k][lang] === rest[0]);
+    if (habit) return { type: 'habit', lang, page: habit };
+  }
   if (rest[0] === MODULE_ASSESSMENT_SLUG[lang]) {
     const goal = STUDY_GOALS.find(id => id === rest[1]);
     const level = rest.length === 4 ? levelFromSlug(rest[2]) : undefined;

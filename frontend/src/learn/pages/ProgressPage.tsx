@@ -1,7 +1,6 @@
-// /learn/my-progress/ and /fr/apprendre/ma-progression/: Executive Learner Dashboard
-// summarizing all PostgreSQL-synced courses, study paths, module assessments, official
-// diplomas, practice labs (listening, dictation, reading), daily games, weekly goals,
-// 12-week heatmap, and deduplicated activity timeline.
+// /learn/my-progress/ and /fr/apprendre/ma-progression/: the learner dashboard.
+// Today (daily goal, streak, words to review, mistakes to fix), the study path,
+// certificates of completion, skills, courses, practice, consistency and history.
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -50,6 +49,10 @@ import {
   type TimelineGroup,
 } from './progressModel';
 import './progressDashboard.css';
+import { TodayPanel } from '../habits/TodayPanel';
+import { CanDoCard } from '../habits/CanDoCard';
+import { InviteCard } from '../habits/InviteCard';
+import { ShareCertificate } from '../habits/ShareCertificate';
 
 const SKILL_ICON: Record<SkillPerformanceRow['id'], React.ReactNode> = {
   courses: <BookOutlined aria-hidden />,
@@ -210,21 +213,21 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
       return {
         cls: 'is-syncing',
         icon: <SyncOutlined spin aria-hidden />,
-        label: fr ? 'Sauvegarde en base...' : 'Saving to database...',
+        label: fr ? 'Enregistrement…' : 'Saving…',
       };
     }
     if (sync.status === 'offline' || sync.status === 'error' || sync.pendingChanges) {
       return {
         cls: 'is-warn',
         icon: <WarningFilled aria-hidden />,
-        label: fr ? 'En attente de connexion' : 'Pending sync · Retry',
+        label: fr ? 'Pas encore enregistré · Réessayer' : 'Not saved yet · Retry',
       };
     }
     return {
       cls: 'is-saved',
       icon: <CloudSyncOutlined aria-hidden />,
       label: lastSavedClock
-        ? (fr ? `Enregistré en base · ${lastSavedClock}` : `Saved in cloud DB · ${lastSavedClock}`)
+        ? (fr ? `Progression enregistrée · ${lastSavedClock}` : `Progress saved · ${lastSavedClock}`)
         : (fr ? 'Enregistré sur votre compte' : 'Saved to your account'),
     };
   })();
@@ -281,14 +284,14 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
           </div>
 
           {signedIn && syncDrawerOpen && (
-            <div className="ld-db-drawer" role="region" aria-label={fr ? 'État de la base de données' : 'Database sync status'}>
+            <div className="ld-db-drawer" role="region" aria-label={fr ? 'Progression enregistrée' : 'Saved progress'}>
               <div className="ld-db-drawer-head">
                 <div>
                   <strong>
                     <DatabaseOutlined aria-hidden />{' '}
                     {vm.dbOverview.verified
-                      ? (fr ? 'Base PostgreSQL vérifiée et synchronisée' : 'PostgreSQL cloud persistence active')
-                      : (fr ? 'Sauvegarde locale sécurisée prête à synchroniser' : 'Local backup queued for PostgreSQL sync')}
+                      ? (fr ? 'Votre progression est enregistrée sur votre compte' : 'Your progress is saved to your account')
+                      : (fr ? 'Des changements attendent d’être enregistrés' : 'Some changes are waiting to be saved')}
                   </strong>
                   <span>
                     {lastSavedClock
@@ -302,10 +305,10 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                     className="ld-db-btn"
                     onClick={() => { sync.retrySyncNow(); setDashRev(n => n + 1); }}
                   >
-                    <SyncOutlined aria-hidden /> {fr ? 'Synchroniser' : 'Sync now'}
+                    <SyncOutlined aria-hidden /> {fr ? 'Enregistrer maintenant' : 'Save now'}
                   </button>
                   <button type="button" className="ld-db-btn is-light" onClick={handleExportJson}>
-                    <DownloadOutlined aria-hidden /> {fr ? 'Exporter JSON' : 'Export JSON'}
+                    <DownloadOutlined aria-hidden /> {fr ? 'Télécharger mes données' : 'Download my data'}
                   </button>
                 </div>
               </div>
@@ -313,8 +316,8 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 <div><dt>{fr ? 'Leçons et examens' : 'Lessons & finals'}</dt><dd>{vm.dbOverview.lessonsSaved}</dd></div>
                 <div><dt>{fr ? 'Ateliers de pratique' : 'Practice labs'}</dt><dd>{vm.dbOverview.practiceSaved}</dd></div>
                 <div><dt>{fr ? 'Quiz de modules' : 'Module quizzes'}</dt><dd>{vm.dbOverview.quizzesSaved}</dd></div>
-                <div><dt>{fr ? 'Certificats PDF' : 'PDF diplomas'}</dt><dd>{vm.dbOverview.certificatesSaved}</dd></div>
-                <div><dt>{fr ? 'Événements enregistrés' : 'Logged events'}</dt><dd>{vm.dbOverview.totalEvents}</dd></div>
+                <div><dt>{fr ? 'Certificats' : 'Certificates'}</dt><dd>{vm.dbOverview.certificatesSaved}</dd></div>
+                <div><dt>{fr ? 'Activités enregistrées' : 'Activities recorded'}</dt><dd>{vm.dbOverview.totalEvents}</dd></div>
               </dl>
             </div>
           )}
@@ -340,11 +343,11 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
               <p className="ld-hero-sub">
                 {signedIn
                   ? (fr
-                      ? 'Tous vos cours, parcours, quiz de modules, ateliers et diplômes officiels sont sauvegardés dans votre base personnelle.'
-                      : 'All your courses, study paths, module quizzes, practice studios, and official diplomas are safely saved to your database profile.')
+                      ? 'Vos cours, parcours, quiz de modules, ateliers et certificats sont enregistrés sur votre compte, sur tous vos appareils.'
+                      : 'Your courses, study paths, module quizzes, practice and certificates are saved to your account, on all your devices.')
                   : (fr
-                      ? 'Connectez-vous pour enregistrer vos cours, dictées, exercices d’écoute, modules et certificats officiels sans jamais les perdre.'
-                      : 'Sign in to save every course, dictation, listening lab, module quiz, and official certificate without losing your progress.')}
+                      ? 'Connectez-vous pour enregistrer vos cours, dictées, exercices d’écoute, modules et certificats sans jamais les perdre.'
+                      : 'Sign in to save every course, dictation, listening lab, module quiz and certificate without losing your progress.')}
               </p>
 
               {signedIn && (
@@ -413,7 +416,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 <dd>{vm.kpis.cefrLevel}</dd>
                 <p className="ld-kpi-foot">
                   {vm.kpis.cefrSource === 'placement' && vm.kpis.placementScorePct !== null
-                    ? (fr ? `Testé (${vm.kpis.placementScorePct}%)` : `Tested (${vm.kpis.placementScorePct}%)`)
+                    ? <Link to={placementPath(lang)}>{fr ? 'Refaire le test de niveau' : 'Retake the level test'} →</Link>
                     : <Link to={placementPath(lang)}>{pr.takeTest} →</Link>}
                 </p>
               </div>
@@ -449,7 +452,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 <dd>{vm.kpis.certificatesCount}</dd>
                 <p className="ld-kpi-foot">
                   {vm.kpis.certificatesCount > 0
-                    ? (fr ? 'Certificats PDF vérifiés' : 'Verified PDF diplomas')
+                    ? (fr ? 'Certificats vérifiables' : 'Verifiable certificates')
                     : (fr ? 'Examen de parcours' : 'Path final exam')}
                 </p>
               </div>
@@ -505,7 +508,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   <article className="ld-guest-feat">
                     <span className="ld-guest-ico"><SafetyCertificateOutlined /></span>
                     <div>
-                      <h3>{fr ? 'Certificats PDF officiels' : 'Official PDF certificates'}</h3>
+                      <h3>{fr ? 'Certificats de réussite' : 'Certificates of completion'}</h3>
                       <p>{fr ? 'Téléchargez votre certificat vérifiable par code QR dès que vous réussissez un parcours.' : 'Download verifiable PDF certificates with QR code lookup whenever you pass a path exam.'}</p>
                     </div>
                   </article>
@@ -525,15 +528,18 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
         <section className="ld-body">
           <div className="lp-wrap ld-workspace">
             <div className="ld-main">
-              {/* 0. Official Diplomas & Certificates Vault (Highlighted when earned) */}
+              {/* Today: daily goal, streak, words to review, mistakes to fix, AI partner */}
+              <TodayPanel lang={lang} streak={vm.kpis.currentStreak} />
+
+              {/* 0. Certificates of completion (shown once earned) */}
               {vm.vaultCertificates.length > 0 && (
                 <section className="ld-card ld-vault" aria-labelledby="ld-vault-h">
                   <div className="ld-card-head">
                     <div>
                       <span className="ld-kicker-red">
-                        {fr ? 'Diplômes officiels vérifiés' : 'Verified Official Diplomas'}
+                        {fr ? 'Certificats vérifiables' : 'Verifiable certificates'}
                       </span>
-                      <h2 id="ld-vault-h">{fr ? 'Vos certificats obtenus' : 'Your Official Certificates'}</h2>
+                      <h2 id="ld-vault-h">{fr ? 'Vos certificats de réussite' : 'Your certificates of completion'}</h2>
                     </div>
                     <span className="ld-vault-count">
                       <SafetyCertificateOutlined aria-hidden /> {vm.vaultCertificates.length}
@@ -589,18 +595,25 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                               </a>
                             )}
                             <Link to={v.verifyHref} className="lp-btn lp-btn-ghost lp-btn-sm">
-                              {fr ? 'Vérifier le diplôme' : 'Verify certificate'}
+                              {fr ? 'Vérifier le certificat' : 'Verify certificate'}
                             </Link>
                             <Link to={v.finalHref} className="lp-btn lp-btn-ghost lp-btn-sm">
                               {fr ? 'Détail de l’examen' : 'View exam'}
                             </Link>
                           </div>
+                          <ShareCertificate lang={lang} id={v.cert.id} pathTitle={v.pathTitle} level={v.cert.level} issuedAt={v.cert.issuedAt} />
                         </article>
                       );
                     })}
                   </div>
                 </section>
               )}
+
+              {/* What the learner can now do in French, module by module */}
+              {(() => {
+                const card = vm.pathCards.find(c => c.isActive) ?? vm.pathCards[0];
+                return card ? <CanDoCard lang={lang} goal={card.goal} level={card.level} modules={card.modules} /> : null;
+              })()}
 
               {/* 1. Performance by Skill Matrix + 3 Smart Coaching Insights */}
               <section className="ld-card" aria-labelledby="ld-skills-h">
@@ -796,7 +809,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                               <SafetyCertificateOutlined aria-hidden />
                               <div>
                                 <strong>
-                                  {fr ? 'Certificat officiel obtenu' : 'Official certificate earned'} · {Math.round((card.certificate.correct * 100) / Math.max(1, card.certificate.total))}%
+                                  {fr ? 'Certificat obtenu' : 'Certificate earned'} · {Math.round((card.certificate.correct * 100) / Math.max(1, card.certificate.total))}%
                                 </strong>
                                 <span>
                                   ID {card.certificate.id} · {certificateDate(card.certificate.issuedAt, lang === 'fr' ? 'fr-FR' : 'en-US')}
@@ -841,7 +854,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                                 <span>
                                   {card.latestFinal
                                     ? (fr ? `Dernier essai : ${card.latestFinal.scorePercent}% (${card.finalPassPercent}% requis)` : `Latest attempt: ${card.latestFinal.scorePercent}% (${card.finalPassPercent}% required)`)
-                                    : (fr ? `Obtenez ${card.finalPassPercent}%+ pour générer votre certificat PDF.` : `Score ${card.finalPassPercent}%+ to earn your official PDF certificate.`)}
+                                    : (fr ? `Obtenez ${card.finalPassPercent}%+ pour générer votre certificat PDF.` : `Score ${card.finalPassPercent}%+ to earn your PDF certificate of completion.`)}
                                 </span>
                               </div>
                             </div>
@@ -1255,7 +1268,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   <div>
                     <h2 id="ld-tl-h">{fr ? 'Activité récente' : 'Recent activity'}</h2>
                     <p className="ld-card-sub">
-                      {fr ? 'Historique dédupliqué et synchronisé.' : 'Deduplicated synced learning feed.'}
+                      {fr ? 'Vos dernières leçons, pratiques et évaluations.' : 'Your latest lessons, practice and exams.'}
                     </p>
                   </div>
                 </div>
@@ -1345,6 +1358,8 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 </ul>
               </section>
 
+              <InviteCard lang={lang} />
+
               <TeacherCta lang={lang} compact />
 
               {vm.hasAnyActivity && (
@@ -1355,8 +1370,8 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                     onClick={() => {
                       if (window.confirm(
                         fr
-                          ? 'Effacer vos cours, notes de pratique et séries synchronisées ? Les certificats PDF officiels déjà délivrés restent conservés.'
-                          : 'Reset your synced course scores, practice history, and streak? Official PDF certificates remain preserved.',
+                          ? 'Effacer vos résultats de cours, votre historique de pratique et votre série ? Les certificats déjà obtenus restent sur votre compte.'
+                          : 'Reset your course scores, practice history and streak? Certificates you already earned stay on your account.',
                       )) {
                         resetProgress();
                       }

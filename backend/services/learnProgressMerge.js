@@ -7,6 +7,8 @@
  * history.
  */
 
+const { mergeHabits } = require('./learnHabitsMerge');
+
 const EMPTY_PROGRESS = Object.freeze({ v: 1, lessons: {}, finals: {}, xp: 0, days: [], badges: [] });
 const EMPTY_PRACTICE = Object.freeze({ dialogues: {}, ear: {}, dictations: {}, docs: {}, missions: {} });
 
@@ -285,6 +287,8 @@ function mergeProgress(curRaw, incRaw) {
         ...(last ? { last } : {}),
         ...(name ? { name } : {}),
         ...(weeklyGoal ? { weeklyGoal, weeklyGoalAt } : {}),
+        // Daily goal, time, freezes, welcome answers, word deck, mistakes (learnHabitsMerge.js).
+        ...mergeHabits(cur, inc),
         storyVoice,
     };
 }

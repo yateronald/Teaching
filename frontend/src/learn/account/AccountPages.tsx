@@ -2,12 +2,14 @@
 // forgotten password, the last step of a Google sign-up, and "My account".
 // Pre-rendered as empty forms (never indexed); what depends on the person
 // appears once the page runs in the browser.
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ArrowRightOutlined, BarChartOutlined, CheckCircleFilled, CrownFilled, EyeInvisibleOutlined, EyeOutlined,
-  LaptopOutlined, LoadingOutlined, LockOutlined, LogoutOutlined, MailOutlined,
-  UserOutlined, WhatsAppOutlined,
+  ArrowRightOutlined, BarChartOutlined, CalendarOutlined, CheckCircleFilled,
+  CreditCardOutlined, CrownFilled, DesktopOutlined, DownOutlined, EyeInvisibleOutlined,
+  EyeOutlined, InfoCircleOutlined, LaptopOutlined, LoadingOutlined, LockOutlined,
+  LogoutOutlined, MailOutlined, MobileOutlined, ReadOutlined,
+  SafetyCertificateOutlined, UpOutlined, UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
 import { LearnShell, useMounted } from '../shell';
 import { hubPath, progressPath } from '../paths';
@@ -19,7 +21,7 @@ import { resolveUserBadge } from './identity';
 import { accountPath, safeNext, type AccountPage } from './paths';
 import {
   countryFlag, FRENCH_LEVEL_OPTIONS, phoneRule, splitWhatsAppNumber, validateWhatsAppInput,
-  type FrenchLevelValue,
+  type FrenchLevelOption, type FrenchLevelValue,
 } from './phone';
 import SubscriptionPage from './SubscriptionPage';
 import { loadAccount, setAccount, signedIn, signOut, useAccount, type SiteAccess, type SiteUser } from './store';
@@ -259,16 +261,22 @@ function ExistingAccountAlert({ lang, next }: { lang: Lang; next: string }) {
   );
 }
 
+function GoogleMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
+
 function GoogleButton({ lang, next, label, mode = 'signin' }: { lang: Lang; next: string; label: string; mode?: 'signin' | 'signup' }) {
   const href = apiUrl(`/site-auth/google/start?lang=${lang}&mode=${mode}&next=${encodeURIComponent(next)}`);
   return (
     <a className="ax-google" href={href}>
-      <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden>
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-      </svg>
+      <GoogleMark />
       {label}
     </a>
   );
@@ -802,14 +810,51 @@ export function CompletePage({ lang }: { lang: Lang }) {
 
 // ── My account ──
 
-interface Device { id: number; device: string; idle_seconds: number; current: boolean }
+interface Device {
+  id: number;
+  device: string;
+  idle_seconds: number;
+  age_seconds?: number;
+  current: boolean;
+}
 
-function ago(lang: Lang, seconds: number) {
+const INITIAL_VISIBLE_SESSIONS = 3;
+
+function classifyDevice(label: string): { kind: 'mobile' | 'desktop'; browser: string; os: string } {
+  const lower = label.toLowerCase();
+  const kind = /android|iphone|ipad|ipod|mobile|phone/.test(lower) ? 'mobile' : 'desktop';
+  const onIdx = label.indexOf(' on ');
+  if (onIdx > 0) {
+    return { kind, browser: label.slice(0, onIdx).trim(), os: label.slice(onIdx + 4).trim() };
+  }
+  return { kind, browser: label, os: '' };
+}
+
+function formatLevelSummary(opt: FrenchLevelOption | null, lang: Lang): string {
+  if (!opt) return '';
+  if (opt.value === 'beginner') return `${opt.badge} · ${opt.label[lang]}`;
+  const descriptor = opt.desc[lang].split('—')[0]?.trim();
+  return descriptor ? `${opt.badge} · ${descriptor}` : opt.badge;
+}
+
+function formatShortDate(iso: string | null | undefined, lang: Lang, withDay = false): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(
+    lang === 'fr' ? 'fr-CA' : 'en-CA',
+    withDay ? { year: 'numeric', month: 'short', day: 'numeric' } : { year: 'numeric', month: 'short' },
+  );
+}
+
+function ago(lang: Lang, seconds: number, justNowLabel?: string) {
+  if (seconds < 60 && justNowLabel) return justNowLabel;
+  if (typeof Intl === 'undefined' || typeof Intl.RelativeTimeFormat === 'undefined') return '';
   const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   if (seconds < 60) return rtf.format(0, 'minute');
-  if (seconds < 3600) return rtf.format(-Math.round(seconds / 60), 'minute');
-  if (seconds < 86400) return rtf.format(-Math.round(seconds / 3600), 'hour');
-  return rtf.format(-Math.round(seconds / 86400), 'day');
+  if (seconds < 3600) return rtf.format(-Math.max(1, Math.round(seconds / 60)), 'minute');
+  if (seconds < 86400) return rtf.format(-Math.max(1, Math.round(seconds / 3600)), 'hour');
+  return rtf.format(-Math.max(1, Math.round(seconds / 86400)), 'day');
 }
 
 export function AccountPage({ lang }: { lang: Lang }) {
@@ -819,6 +864,7 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const q = useQuery();
   const { user, access, mode } = account;
   const identity = resolveUserBadge(account, lang);
+  const [sessionCount, setSessionCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (account.status !== 'unknown' && !user) navigate(accountPath('signIn', lang, accountPath('account', lang)), { replace: true });
@@ -836,21 +882,35 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const notice = q.get('google') === 'linked' ? c.googleLinked : q.get('error') ? errorText(lang, { code: q.get('error') || '' }) : '';
   const fullName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.email;
   const countryLabel = user.country ? countries(lang).find(x => x.code === user.country)?.name || user.country : '';
-  const levelBadge = user.french_level ? FRENCH_LEVEL_OPTIONS.find(o => o.value === user.french_level) : null;
+  const levelBadge = user.french_level ? FRENCH_LEVEL_OPTIONS.find(o => o.value === user.french_level) || null : null;
+  const levelSummaryText = formatLevelSummary(levelBadge, lang);
+  const memberSince = formatShortDate(user.created_at, lang);
+  const untilDate = formatShortDate(access.premium?.until, lang, true);
   const hasPaidPlan = access.level === 'premium';
   const isStandard = hasPaidPlan && (access.plan === 'standard' || access.premium?.tier === 'standard');
   const isPremium = hasPaidPlan && !isStandard;
   const showUpgradeCta = !isPremium && mode === 'premium' && !access.staff;
   const variant = identity?.variant ?? (isStandard ? 'standard' : isPremium ? 'premium' : 'free');
-  const tierLabel = mode === 'free' && !hasPaidPlan
-    ? c.freeForAllTitle
-    : access.staff
-      ? (identity?.badge || 'Team')
-      : isStandard
-        ? 'Standard'
-        : isPremium
-          ? c.levelPremium
-          : c.levelFree;
+  const tierLabel = access.staff
+    ? (identity?.badge || 'Team')
+    : hasPaidPlan
+      ? (isStandard ? 'Standard' : c.levelPremium)
+      : mode === 'free'
+        ? c.freeBadge
+        : c.levelFree;
+  const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan)
+    ? c.allAccessUnlocked
+    : untilDate
+      ? c.until(untilDate)
+      : access.premium?.via === 'company'
+        ? c.viaCompany
+        : c.levelFreeText;
+  const emailLangName = (user.lang || lang) === 'fr' ? 'Français' : 'English';
+  const sessionHeadline = sessionCount === null
+    ? c.checkingSessions
+    : `${sessionCount} ${sessionCount === 1
+      ? (lang === 'fr' ? 'session active' : 'active session')
+      : (lang === 'fr' ? 'sessions actives' : 'active sessions')}`;
 
   return (
     <LearnShell
@@ -858,74 +918,127 @@ export function AccountPage({ lang }: { lang: Lang }) {
       alternates={alternates}
       seo={{ title: `${c.profileTitle} | Learn French with Natives`, description: c.profileSub, path: alternates[lang], noindex: true }}
     >
-      <section className="ax-wrap ax-prof-wrap">
+      <header className="ax-prof-hero">
+        <div className="lp-wrap ax-prof-hero-in">
+          <div className="ax-prof-who">
+            <span className={`ax-prof-ava is-${variant}`} aria-hidden>
+              {(user.first_name || user.email).slice(0, 1).toUpperCase()}
+            </span>
+            <div className="ax-prof-id">
+              <span className="ax-prof-eyebrow">
+                {lang === 'fr' ? 'LEARN FRENCH WITH NATIVES · COMPTE' : 'LEARN FRENCH WITH NATIVES · ACCOUNT'}
+              </span>
+              <div className="ax-prof-title-row">
+                <h1>{fullName}</h1>
+                <span className={`ax-prof-tier is-${variant}`}>
+                  {isPremium && <CrownFilled aria-hidden />}
+                  {tierLabel}
+                </span>
+              </div>
+              <p className="ax-prof-email">
+                <span>{user.email}</span>
+                {user.email_verified && (
+                  <span className="ax-prof-ver">
+                    <CheckCircleFilled aria-hidden /> {c.accountVerified}
+                  </span>
+                )}
+              </p>
+              {(countryLabel || levelSummaryText || memberSince) && (
+                <div className="ax-prof-chips">
+                  {countryLabel && (
+                    <span className="ax-prof-chip">
+                      <span aria-hidden>{countryFlag(user.country || '')}</span> {countryLabel}
+                    </span>
+                  )}
+                  {levelSummaryText && (
+                    <span className="ax-prof-chip is-lvl">{levelSummaryText}</span>
+                  )}
+                  {memberSince && (
+                    <span className="ax-prof-chip">
+                      <CalendarOutlined aria-hidden /> {c.memberSince(memberSince)}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="ax-prof-actions">
+            <Link to={progressPath(lang)} className="ax-prof-btn-primary">
+              <BarChartOutlined aria-hidden />
+              <span>{c.dashboardBtn}</span>
+              <ArrowRightOutlined aria-hidden />
+            </Link>
+            <Link
+              to={accountPath('subscription', lang)}
+              className={`ax-prof-btn-glass${showUpgradeCta ? ' is-accent' : ''}`}
+            >
+              {showUpgradeCta ? <CrownFilled aria-hidden /> : <CreditCardOutlined aria-hidden />}
+              <span>{showUpgradeCta ? c.upgradeToPremium : c.manageSubscription}</span>
+            </Link>
+            {user.portal && (
+              <a className="ax-prof-btn-glass" href="/app">
+                <span>{c.portalLink}</span>
+                <ArrowRightOutlined aria-hidden />
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="ax-prof-wrap">
         <div className="lp-wrap ax-prof-shell">
           {notice && <p className={`ax-note${q.get('error') ? ' is-warn' : ' is-ok'}`} role="status">{notice}</p>}
 
-          <header className="ax-prof-head">
-            <div className="ax-prof-who">
-              <span className={`ax-prof-ava is-${variant}`} aria-hidden>
-                {(user.first_name || user.email).slice(0, 1).toUpperCase()}
-              </span>
-              <div className="ax-prof-id">
-                <div className="ax-prof-title-row">
-                  <h1>{fullName}</h1>
-                  <span className={`ax-prof-tier is-${variant}`}>
-                    {isPremium && <CrownFilled aria-hidden />}
-                    {tierLabel}
-                  </span>
-                </div>
-                <p className="ax-prof-email">
-                  <span>{user.email}</span>
-                  {user.email_verified && (
-                    <span className="ax-prof-ver">
-                      <CheckCircleFilled aria-hidden /> {c.accountVerified}
-                    </span>
-                  )}
-                </p>
-                {(countryLabel || levelBadge) && (
-                  <div className="ax-prof-chips">
-                    {countryLabel && (
-                      <span className="ax-prof-chip">
-                        <span aria-hidden>{countryFlag(user.country || '')}</span> {countryLabel}
-                      </span>
-                    )}
-                    {levelBadge && (
-                      <span className="ax-prof-chip is-lvl">{levelBadge.badge} · {levelBadge.label[lang]}</span>
-                    )}
-                  </div>
-                )}
+          <div className="ax-prof-summary">
+            <article className="ax-sum-card">
+              <div className="ax-sum-top">
+                <span className="ax-sum-ico is-navy" aria-hidden><CreditCardOutlined /></span>
+                <span className="ax-sum-lbl">{c.summaryPlan}</span>
               </div>
-            </div>
+              <strong className="ax-sum-val">{tierLabel}</strong>
+              <p className="ax-sum-sub">{planSummarySub}</p>
+              <Link to={accountPath('subscription', lang)} className="ax-sum-link">
+                {showUpgradeCta ? c.upgradeToPremium : c.manageSubscription} <ArrowRightOutlined aria-hidden />
+              </Link>
+            </article>
 
-            <div className="ax-prof-actions">
-              <Link
-                to={progressPath(lang)}
-                className="lp-btn lp-btn-primary lp-btn-sm"
-              >
-                <BarChartOutlined aria-hidden />
-                <span>{lang === 'fr' ? 'Tableau de bord' : 'Learning Dashboard'}</span>
-                <ArrowRightOutlined aria-hidden />
-              </Link>
-              <Link
-                to={accountPath('subscription', lang)}
-                className={`lp-btn ${showUpgradeCta ? 'lp-btn-primary' : 'lp-btn-ghost'} lp-btn-sm`}
-              >
-                {showUpgradeCta && <CrownFilled aria-hidden />}
-                <span>{showUpgradeCta ? c.upgradeToPremium : c.manageSubscription}</span>
-                <ArrowRightOutlined aria-hidden />
-              </Link>
-              {user.portal && (
-                <a className="lp-btn lp-btn-ghost lp-btn-sm" href="/app">
-                  {c.portalLink} <ArrowRightOutlined aria-hidden />
-                </a>
-              )}
-            </div>
-          </header>
+            <article className="ax-sum-card">
+              <div className="ax-sum-top">
+                <span className="ax-sum-ico is-crimson" aria-hidden><ReadOutlined /></span>
+                <span className="ax-sum-lbl">{c.summaryLearning}</span>
+              </div>
+              <strong className="ax-sum-val">
+                {levelSummaryText || c.levelNotSet}
+              </strong>
+              <p className="ax-sum-sub">
+                {countryLabel ? `${countryFlag(user.country || '')} ${countryLabel} · ` : ''}{emailLangName}
+              </p>
+            </article>
+
+            <article className="ax-sum-card">
+              <div className="ax-sum-top">
+                <span className="ax-sum-ico is-emerald" aria-hidden><SafetyCertificateOutlined /></span>
+                <span className="ax-sum-lbl">{c.summarySecurity}</span>
+              </div>
+              <strong className="ax-sum-val">{sessionHeadline}</strong>
+              <p className="ax-sum-sub">
+                {user.has_password ? c.passwordSetShort : c.passwordMissingShort}
+                {' · '}
+                {user.google_linked ? c.googleOnShort : c.googleOffShort}
+              </p>
+            </article>
+          </div>
 
           <div className="ax-prof-grid">
             <DetailsCard lang={lang} c={c} user={user} />
-            <SecurityCard lang={lang} c={c} user={user} google={account.google} />
+            <SecurityCard
+              lang={lang}
+              c={c}
+              user={user}
+              google={account.google}
+              onSessionCountChange={setSessionCount}
+            />
           </div>
         </div>
       </section>
@@ -934,19 +1047,31 @@ export function AccountPage({ lang }: { lang: Lang }) {
 }
 
 function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser }) {
+  const initialCountry = user.country || '';
+  const initialWhatsapp = splitWhatsAppNumber(user.whatsapp, initialCountry);
+  const initialLevel = (user.french_level as FrenchLevelValue | null) || '';
+  const initialLang = user.lang || lang;
+
   const [f, setF] = useState({
     first_name: user.first_name,
     last_name: user.last_name,
-    country: user.country || '',
-    whatsapp: splitWhatsAppNumber(user.whatsapp, user.country || ''),
-    french_level: (user.french_level as FrenchLevelValue | null) || '',
-    lang: user.lang || lang,
+    country: initialCountry,
+    whatsapp: initialWhatsapp,
+    french_level: initialLevel,
+    lang: initialLang,
     marketing_opt_in: user.marketing_opt_in,
   });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
   const learner = !user.portal;
+
+  const isDirty = (learner && (f.first_name !== user.first_name || f.last_name !== user.last_name))
+    || f.country !== initialCountry
+    || f.whatsapp !== initialWhatsapp
+    || f.french_level !== initialLevel
+    || f.lang !== initialLang
+    || f.marketing_opt_in !== user.marketing_opt_in;
 
   const save = async (ev: FormEvent) => {
     ev.preventDefault();
@@ -992,30 +1117,63 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
   return (
     <section className="ax-prof-card">
       <div className="ax-prof-card-head">
-        <h2>{c.detailsTitle}</h2>
+        <span className="ax-prof-card-ico" aria-hidden><UserOutlined /></span>
+        <div>
+          <h2>{c.detailsTitle}</h2>
+          <p>{c.detailsSub}</p>
+        </div>
       </div>
+
       <form className="ax-form ax-form-grid ax-prof-form" onSubmit={save}>
-        <Field label={c.firstName}><input value={f.first_name} disabled={!learner} onChange={e => setF(x => ({ ...x, first_name: e.target.value }))} maxLength={50} required /></Field>
-        <Field label={c.lastName}><input value={f.last_name} disabled={!learner} onChange={e => setF(x => ({ ...x, last_name: e.target.value }))} maxLength={50} /></Field>
-        <Field label={c.country}><CountrySelect lang={lang} c={c} value={f.country} onChange={v => setF(x => ({ ...x, country: v }))} /></Field>
+        <div className="ax-span ax-prof-sec-lbl">{c.detailsSectionIdentity}</div>
+
+        <Field label={c.firstName}>
+          <input value={f.first_name} disabled={!learner} onChange={e => setF(x => ({ ...x, first_name: e.target.value }))} maxLength={50} required />
+        </Field>
+        <Field label={c.lastName}>
+          <input value={f.last_name} disabled={!learner} onChange={e => setF(x => ({ ...x, last_name: e.target.value }))} maxLength={50} />
+        </Field>
+
+        {!learner && (
+          <p className="ax-span ax-prof-managed">
+            <InfoCircleOutlined aria-hidden />
+            <span>{c.managedNameHint}</span>
+          </p>
+        )}
+
+        <Field label={c.country}>
+          <CountrySelect lang={lang} c={c} value={f.country} onChange={v => setF(x => ({ ...x, country: v }))} />
+        </Field>
         <Field label={c.langLabel}>
           <select value={f.lang} onChange={e => setF(x => ({ ...x, lang: e.target.value as Lang }))}>
             <option value="en">English</option>
             <option value="fr">Français</option>
           </select>
         </Field>
+
         <div className="ax-span">
           <WhatsAppInput lang={lang} c={c} country={f.country} value={f.whatsapp} onChange={v => setF(x => ({ ...x, whatsapp: v }))} required={!!user.whatsapp} />
         </div>
+
+        <div className="ax-span ax-prof-sec-lbl is-spaced">{c.detailsSectionLearning}</div>
+
         <div className="ax-span">
           <FrenchLevelPicker lang={lang} c={c} value={f.french_level} onChange={v => setF(x => ({ ...x, french_level: v }))} />
         </div>
-        <label className="ax-check ax-span">
+
+        <label className="ax-check ax-span ax-prof-optin">
           <input type="checkbox" checked={f.marketing_opt_in} onChange={e => setF(x => ({ ...x, marketing_opt_in: e.target.checked }))} />
           <span>{c.marketing}</span>
         </label>
+
         <div className="ax-span ax-prof-savebar">
-          <button type="submit" className="lp-btn lp-btn-primary" disabled={busy}>{busy ? <LoadingOutlined /> : null}{c.save}</button>
+          <button type="submit" className="lp-btn lp-btn-primary" disabled={busy}>
+            {busy ? <LoadingOutlined /> : null}
+            <span>{c.saveChanges}</span>
+          </button>
+          {isDirty && !busy && !msg && (
+            <span className="ax-prof-dirty"><i aria-hidden /> {c.unsavedHint}</span>
+          )}
           {msg && <span className="ax-ok" role="status"><CheckCircleFilled /> {msg}</span>}
         </div>
         <div className="ax-span"><ErrorLine text={error} /></div>
@@ -1024,17 +1182,56 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
   );
 }
 
-function SecurityCard({ lang, c, user, google }: { lang: Lang; c: Copy; user: SiteUser; google: boolean }) {
+function SecurityCard({
+  lang,
+  c,
+  user,
+  google,
+  onSessionCountChange,
+}: {
+  lang: Lang;
+  c: Copy;
+  user: SiteUser;
+  google: boolean;
+  onSessionCountChange: (count: number) => void;
+}) {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
-  const [open, setOpen] = useState(false);
+  const [pwOpen, setPwOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
-  const [devices, setDevices] = useState<Device[]>([]);
 
-  const loadDevices = () => siteApi<{ sessions: Device[] }>('/site-auth/sessions').then(d => setDevices(d.sessions)).catch(() => {});
-  useEffect(() => { loadDevices(); }, []);
+  const [devices, setDevices] = useState<Device[]>([]);
+  const [sessionsLoading, setSessionsLoading] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const [filter, setFilter] = useState<'all' | 'desktop' | 'mobile'>('all');
+  const [revokingId, setRevokingId] = useState<number | null>(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [sessMsg, setSessMsg] = useState('');
+  const [sessError, setSessError] = useState('');
+
+  const loadDevices = useCallback(async () => {
+    try {
+      const data = await siteApi<{ sessions: Device[] }>('/site-auth/sessions');
+      const list = Array.isArray(data.sessions) ? data.sessions : [];
+      setDevices(list);
+    } catch {
+      // Keep prior state on transient network errors.
+    } finally {
+      setSessionsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadDevices();
+  }, [loadDevices]);
+
+  useEffect(() => {
+    if (!sessionsLoading) {
+      onSessionCountChange(devices.length);
+    }
+  }, [devices.length, sessionsLoading, onSessionCountChange]);
 
   const changePassword = async (ev: FormEvent) => {
     ev.preventDefault();
@@ -1046,15 +1243,16 @@ function SecurityCard({ lang, c, user, google }: { lang: Lang; c: Copy; user: Si
       setMsg(c.passwordChanged);
       setCurrent('');
       setNext('');
-      setOpen(false);
+      setPwOpen(false);
       await loadAccount(true);
-      loadDevices();
+      await loadDevices();
     } catch (e) {
       setError(errorText(lang, asError(e)));
     } finally {
       setBusy(false);
     }
   };
+
   const unlinkGoogle = async () => {
     setError('');
     try {
@@ -1064,69 +1262,284 @@ function SecurityCard({ lang, c, user, google }: { lang: Lang; c: Copy; user: Si
       setError(errorText(lang, asError(e)));
     }
   };
+
   const endDevice = async (d: Device) => {
-    await siteApi(`/site-auth/sessions/${d.id}`, { method: 'DELETE' }).catch(() => {});
-    if (d.current) window.location.reload(); else loadDevices();
+    setRevokingId(d.id);
+    setSessMsg('');
+    setSessError('');
+    try {
+      await siteApi(`/site-auth/sessions/${d.id}`, { method: 'DELETE' });
+      if (d.current) {
+        window.location.reload();
+        return;
+      }
+      setDevices(prev => prev.filter(item => item.id !== d.id));
+    } catch (e) {
+      setSessError(errorText(lang, asError(e)));
+    } finally {
+      setRevokingId(null);
+    }
   };
 
+  const revokeAllOthers = async () => {
+    setBulkBusy(true);
+    setSessMsg('');
+    setSessError('');
+    try {
+      const res = await siteApi<{ ok: boolean; ended?: number }>('/site-auth/sessions/revoke-others', {
+        method: 'POST',
+        body: {},
+      });
+      const removedCount = typeof res.ended === 'number' ? res.ended : otherDevices.length;
+      setDevices(prev => prev.filter(d => d.current));
+      setFilter('all');
+      setExpanded(false);
+      setSessMsg(c.signOutOthersDone(removedCount));
+    } catch (e) {
+      setSessError(errorText(lang, asError(e)));
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const currentDevice = devices.find(d => d.current) || null;
+  const otherDevices = devices.filter(d => !d.current);
+  const desktopCount = otherDevices.filter(d => classifyDevice(d.device).kind === 'desktop').length;
+  const mobileCount = otherDevices.length - desktopCount;
+  const showFilters = otherDevices.length >= 4 && desktopCount > 0 && mobileCount > 0;
+  const activeFilter = showFilters ? filter : 'all';
+  const filteredOthers = activeFilter === 'all'
+    ? otherDevices
+    : otherDevices.filter(d => classifyDevice(d.device).kind === activeFilter);
+  const visibleOthers = expanded ? filteredOthers : filteredOthers.slice(0, INITIAL_VISIBLE_SESSIONS);
+  const hiddenCount = Math.max(0, filteredOthers.length - INITIAL_VISIBLE_SESSIONS);
+
   return (
-    <section className="ax-prof-card ax-prof-security">
-      <div className="ax-prof-card-head">
-        <h2>{c.securityTitle}</h2>
-      </div>
-
-      <div className="ax-sec-block">
-        {!open ? (
-          <div className="ax-sec-row">
-            <span><LockOutlined aria-hidden /> {c.password}</span>
-            <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => setOpen(true)}>
-              {user.has_password ? c.changePassword : c.setPassword}
-            </button>
+    <div className="ax-prof-side">
+      <section className="ax-prof-card ax-prof-security">
+        <div className="ax-prof-card-head">
+          <span className="ax-prof-card-ico" aria-hidden><SafetyCertificateOutlined /></span>
+          <div>
+            <h2>{c.securityTitle}</h2>
+            <p>{c.securitySub}</p>
           </div>
-        ) : (
-          <form className="ax-form ax-sec-pwform" onSubmit={changePassword}>
-            {user.has_password && <Field label={c.currentPassword}><PasswordInput c={c} value={current} onChange={setCurrent} autoComplete="current-password" /></Field>}
-            <Field label={c.newPassword} hint={c.passwordHint}>
-              <PasswordInput c={c} value={next} onChange={setNext} autoComplete="new-password" />
-              <PasswordStrengthMeter password={next} c={c} />
-            </Field>
-            <div className="ax-row">
-              <button type="submit" className="lp-btn lp-btn-primary lp-btn-sm" disabled={busy}>{busy ? <LoadingOutlined /> : null}{c.save}</button>
-              <button type="button" className="ax-linkbtn" onClick={() => setOpen(false)}>{lang === 'fr' ? 'Annuler' : 'Cancel'}</button>
-            </div>
-          </form>
-        )}
-        {msg && <p className="ax-note is-ok" role="status">{msg}</p>}
-        <ErrorLine text={error} />
-      </div>
-
-      {(google || user.google_linked) && (
-        <div className="ax-google-row ax-prof-google">
-          <p>{user.google_linked ? c.googleLinked : c.googleNotLinked}</p>
-          {user.google_linked
-            ? <button type="button" className="ax-linkbtn" onClick={unlinkGoogle}>{c.unlinkGoogle}</button>
-            : <a className="ax-linkbtn" href={apiUrl(`/site-auth/google/start?lang=${lang}&mode=link&next=${encodeURIComponent(accountPath('account', lang))}`)}>{c.linkGoogle}</a>}
         </div>
-      )}
 
-      <div className="ax-sec-devices">
-        <h3>{c.devicesTitle}</h3>
-        <ul className="ax-devices">
-          {devices.map(d => (
-            <li key={d.id}>
-              <LaptopOutlined aria-hidden />
-              <span><strong>{d.device}</strong><small>{d.current ? c.thisDevice : c.lastSeen(ago(lang, d.idle_seconds))}</small></span>
-              <button type="button" className="ax-linkbtn" onClick={() => endDevice(d)}>{c.signOutDevice}</button>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div className="ax-sec-block">
+          {!pwOpen ? (
+            <div className="ax-sec-tile">
+              <span className="ax-sec-ico" aria-hidden><LockOutlined /></span>
+              <div className="ax-sec-tile-meta">
+                <strong>{c.password}</strong>
+                <small>{user.has_password ? c.passwordActive : c.passwordUnset}</small>
+              </div>
+              <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => setPwOpen(true)}>
+                {user.has_password ? c.changePassword : c.setPassword}
+              </button>
+            </div>
+          ) : (
+            <form className="ax-form ax-sec-pwform" onSubmit={changePassword}>
+              {user.has_password && (
+                <Field label={c.currentPassword}>
+                  <PasswordInput c={c} value={current} onChange={setCurrent} autoComplete="current-password" />
+                </Field>
+              )}
+              <Field label={c.newPassword} hint={c.passwordHint}>
+                <PasswordInput c={c} value={next} onChange={setNext} autoComplete="new-password" />
+                <PasswordStrengthMeter password={next} c={c} />
+              </Field>
+              <div className="ax-row">
+                <button type="submit" className="lp-btn lp-btn-primary lp-btn-sm" disabled={busy}>
+                  {busy ? <LoadingOutlined /> : null}
+                  <span>{c.save}</span>
+                </button>
+                <button type="button" className="ax-linkbtn" onClick={() => setPwOpen(false)}>
+                  {lang === 'fr' ? 'Annuler' : 'Cancel'}
+                </button>
+              </div>
+            </form>
+          )}
 
-      <div className="ax-row ax-prof-signout">
-        <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => signOut(false)}><LogoutOutlined />{c.signOut}</button>
-        <button type="button" className="ax-linkbtn" onClick={() => signOut(true)}>{c.signOutEverywhere}</button>
-      </div>
-    </section>
+          {(google || user.google_linked) && (
+            <div className="ax-sec-tile">
+              <span className="ax-sec-ico is-google" aria-hidden><GoogleMark size={18} /></span>
+              <div className="ax-sec-tile-meta">
+                <strong>{c.googleTitle}</strong>
+                <small>
+                  <span className={`ax-sec-pill ${user.google_linked ? 'is-on' : 'is-off'}`}>
+                    {user.google_linked ? c.googleConnectedBadge : c.googleOffBadge}
+                  </span>
+                </small>
+              </div>
+              {user.google_linked ? (
+                <button type="button" className="ax-linkbtn" onClick={unlinkGoogle}>{c.unlinkGoogle}</button>
+              ) : (
+                <a className="lp-btn lp-btn-ghost lp-btn-sm" href={apiUrl(`/site-auth/google/start?lang=${lang}&mode=link&next=${encodeURIComponent(accountPath('account', lang))}`)}>
+                  {c.linkGoogle}
+                </a>
+              )}
+            </div>
+          )}
+
+          {msg && <p className="ax-note is-ok" role="status">{msg}</p>}
+          <ErrorLine text={error} />
+        </div>
+      </section>
+
+      <section className="ax-prof-card ax-sess-card">
+        <div className="ax-sess-head">
+          <div className="ax-sess-head-top">
+            <div className="ax-sess-head-left">
+              <span className="ax-prof-card-ico" aria-hidden><LaptopOutlined /></span>
+              <div className="ax-sess-title-row">
+                <h2>{c.sessionsTitle}</h2>
+                {!sessionsLoading && (
+                  <span className="ax-sess-badge">{c.sessionsCount(devices.length)}</span>
+                )}
+              </div>
+            </div>
+
+            {otherDevices.length > 0 && (
+              <button
+                type="button"
+                className="ax-sess-revoke-all"
+                disabled={bulkBusy || sessionsLoading}
+                onClick={() => void revokeAllOthers()}
+              >
+                {bulkBusy && <LoadingOutlined />}
+                <span>{c.signOutOthers(otherDevices.length)}</span>
+              </button>
+            )}
+          </div>
+          <p>{c.sessionsSub}</p>
+        </div>
+
+        {sessMsg && <p className="ax-note is-ok ax-sess-notice" role="status">{sessMsg}</p>}
+        <ErrorLine text={sessError} />
+
+        {sessionsLoading ? (
+          <p className="ax-loading" role="status"><LoadingOutlined /></p>
+        ) : (
+          <div className="ax-sess-body">
+            {currentDevice && (() => {
+              const info = classifyDevice(currentDevice.device);
+              return (
+                <div className="ax-sess-current">
+                  <span className="ax-sess-ico is-current" aria-hidden>
+                    {info.kind === 'mobile' ? <MobileOutlined /> : <DesktopOutlined />}
+                  </span>
+                  <div className="ax-sess-meta">
+                    <div className="ax-sess-name-row">
+                      <strong>{currentDevice.device}</strong>
+                      <span className="ax-sess-live"><i aria-hidden /> {c.thisDevice}</span>
+                    </div>
+                    <small>
+                      {c.activeNow}
+                      {typeof currentDevice.age_seconds === 'number' && currentDevice.age_seconds >= 60
+                        ? ` · ${c.signedInAgo(ago(lang, currentDevice.age_seconds, c.justNow))}`
+                        : ''}
+                    </small>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {otherDevices.length === 0 ? (
+              <p className="ax-sess-empty">
+                <CheckCircleFilled aria-hidden />
+                <span>{c.noOtherDevices}</span>
+              </p>
+            ) : (
+              <div className="ax-sess-others">
+                <div className="ax-sess-subbar">
+                  <span className="ax-sess-sublbl">{c.otherDevicesLabel(otherDevices.length)}</span>
+                  {showFilters && (
+                    <div className="ax-sess-filters" role="group" aria-label={c.sessionsTitle}>
+                      <button
+                        type="button"
+                        className={`ax-sess-fbtn${activeFilter === 'all' ? ' is-active' : ''}`}
+                        onClick={() => setFilter('all')}
+                      >
+                        {c.filterAll}
+                      </button>
+                      <button
+                        type="button"
+                        className={`ax-sess-fbtn${activeFilter === 'desktop' ? ' is-active' : ''}`}
+                        onClick={() => setFilter('desktop')}
+                      >
+                        {c.filterDesktop} ({desktopCount})
+                      </button>
+                      <button
+                        type="button"
+                        className={`ax-sess-fbtn${activeFilter === 'mobile' ? ' is-active' : ''}`}
+                        onClick={() => setFilter('mobile')}
+                      >
+                        {c.filterMobile} ({mobileCount})
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <ul className={`ax-sess-list${expanded ? ' is-expanded' : ''}`}>
+                  {visibleOthers.map(d => {
+                    const info = classifyDevice(d.device);
+                    const isRevoking = revokingId === d.id;
+                    return (
+                      <li key={d.id} className="ax-sess-row">
+                        <span className={`ax-sess-ico is-${info.kind}`} aria-hidden>
+                          {info.kind === 'mobile' ? <MobileOutlined /> : <DesktopOutlined />}
+                        </span>
+                        <div className="ax-sess-meta">
+                          <strong>{d.device}</strong>
+                          <small>{c.lastSeen(ago(lang, d.idle_seconds, c.justNow))}</small>
+                        </div>
+                        <button
+                          type="button"
+                          className="ax-sess-revoke"
+                          disabled={isRevoking || bulkBusy}
+                          onClick={() => void endDevice(d)}
+                        >
+                          {isRevoking ? <LoadingOutlined /> : c.signOutDevice}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {hiddenCount > 0 && (
+                  <button
+                    type="button"
+                    className="ax-sess-toggle"
+                    onClick={() => setExpanded(v => !v)}
+                  >
+                    {expanded ? <UpOutlined aria-hidden /> : <DownOutlined aria-hidden />}
+                    <span>{expanded ? c.showFewerDevices : c.showAllDevices(filteredOthers.length, hiddenCount)}</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="ax-row ax-prof-signout">
+          <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => void signOut(false)}>
+            <LogoutOutlined aria-hidden />
+            <span>{c.signOutThisDevice}</span>
+          </button>
+          <button
+            type="button"
+            className="ax-sess-all-link"
+            onClick={() => {
+              if (typeof window !== 'undefined' && window.confirm(c.signOutEverywhereConfirm)) {
+                void signOut(true);
+              }
+            }}
+          >
+            {c.signOutEverywhere}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }
 

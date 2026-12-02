@@ -59,8 +59,17 @@ export const Speak = forwardRef<StepHandle, StepProps<SpeakStep>>(function Speak
 
   const diff = transcript ? wordDiff(transcript, step.text) : null;
   const pct = diff ? Math.round((diff.filter(w => w.ok).length / diff.length) * 100) : 0;
+  // Pronunciation feedback across attempts: the best score, and the words still to work on.
+  const [tries, setTries] = useState(0);
+  const [best, setBest] = useState(0);
+  const missed = diff ? [...new Set(diff.filter(w => !w.ok).map(w => w.word.replace(/[.,!?;:«»"]/g, '')).filter(Boolean))] : [];
   useEffect(() => {
-    if (!listening && transcript) { setAttempted(true); if (pct >= 80) chime('right'); }
+    if (!listening && transcript) {
+      setAttempted(true);
+      setTries(n => n + 1);
+      setBest(b => Math.max(b, pct));
+      if (pct >= 80) chime('right');
+    }
   }, [listening, transcript, pct]);
   useEffect(() => { if (error) setAttempted(true); }, [error]);
 
@@ -98,6 +107,17 @@ export const Speak = forwardRef<StepHandle, StepProps<SpeakStep>>(function Speak
                 <p><span>{ui.speakHeard}</span> « {transcript} »</p>
                 <strong>{ui.speakScore(pct)}</strong>
                 <em>{pct >= 80 ? ui.speakGreat : ui.speakRetry}</em>
+                {missed.length > 0 && (
+                  <p className="lx-speak-missed">
+                    {lang === 'fr' ? 'Mots à retravailler :' : 'Words to work on:'} <b lang="fr">{missed.slice(0, 6).join(' · ')}</b>
+                  </p>
+                )}
+                {tries > 1 && <small className="lx-speak-best">{lang === 'fr' ? `Meilleur score : ${best} % · essai ${tries}` : `Best: ${best}% · attempt ${tries}`}</small>}
+                {pct < 100 && (
+                  <button type="button" className="lx-link lx-speak-again" onClick={() => { stopAudio(); start(); }}>
+                    <ReloadOutlined /> {lang === 'fr' ? 'Réessayer' : 'Try again'}
+                  </button>
+                )}
               </motion.div>
             )}
           </AnimatePresence>

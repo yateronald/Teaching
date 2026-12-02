@@ -194,7 +194,9 @@ function siteWriteGuard(req, res, next) {
         }
     }
     if (!isSiteOrigin(origin)) return res.status(403).json({ error: 'Request refused.', code: 'BAD_ORIGIN' });
-    if (!req.is('application/json')) return res.status(415).json({ error: 'Request refused.', code: 'BAD_CONTENT_TYPE' });
+    const ct = String(req.headers['content-type'] || '');
+    const isJson = Boolean(req.is('application/json')) || (req.method === 'DELETE' && /\bapplication\/json\b/i.test(ct));
+    if (!isJson) return res.status(415).json({ error: 'Request refused.', code: 'BAD_CONTENT_TYPE' });
     return next();
 }
 

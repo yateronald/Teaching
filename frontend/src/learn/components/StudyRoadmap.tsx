@@ -33,6 +33,10 @@ import { getStepCompletion, useActivitySnapshot } from '../studyPath/activitySto
 import { STEP_KIND_LABEL, STUDY_COPY, goalById } from '../studyPath/copy';
 import type { StudyPlan, StudyStep, StudyStepKind } from '../studyPath/types';
 import { stepImage } from '../studyPath/stepImage';
+import { useProgress } from '../progress';
+import { useSyncStatus } from '../account/progressSync';
+import { markCelebrated } from '../habits/store';
+import { ModuleCelebration } from '../habits/ModuleCelebration';
 import './roadmap.css';
 
 const KIND_ICON: Record<StudyStepKind, ReactNode> = {
@@ -123,6 +127,74 @@ export function StudyRoadmap({
       nextStepModIndex,
     };
   }, [plan, snap, lang, signedIn, masteryById]);
+
+  // The next milestone is the next real step of this path: finish the current
+  // module (its activities, then its quiz). The next level only becomes the
+  // milestone once this path is nearly done (80%) or certified.
+  const milestone = useMemo(() => {
+    if (mastery.status?.certificate || evaluated.pct >= 80) return null;
+    const active = evaluated.modules[evaluated.activeModIdx];
+    if (!active) return null;
+    const n = active.mod.index;
+    const modTitle = active.mod.title;
+    const passPct = modPassPct ?? 80;
+    const left = active.steps.length - active.doneInMod;
+    if (left > 0) {
+      const next = active.steps.find(x => !x.comp.done)?.step;
+      return {
+        title: fr ? `Terminer le module ${n}` : `Finish Module ${n}`,
+        text: fr
+          ? `${modTitle} : encore ${left} activité${left > 1 ? 's' : ''}, puis le quiz du module (${passPct} % pour le valider).`
+          : `${modTitle}: ${left} ${left > 1 ? 'activities' : 'activity'} left, then the module quiz (${passPct}% to pass).`,
+        to: next?.to,
+        autostart: Boolean(next?.autostart),
+        cta: fr ? 'Continuer' : 'Continue',
+      };
+    }
+    if (!active.modQuizPassed) {
+      return {
+        title: fr ? `Valider le module ${n}` : `Pass the Module ${n} quiz`,
+        text: fr
+          ? `Toutes les activités sont faites. Obtenez ${passPct} % au quiz pour valider « ${modTitle} ».`
+          : `Every activity is done. Score ${passPct}% on the quiz to complete “${modTitle}”.`,
+        to: moduleAssessmentPath(plan.goal, plan.level, active.mod.id, lang),
+        autostart: false,
+        cta: fr ? 'Passer le quiz' : 'Take the quiz',
+      };
+    }
+    return null;
+  }, [mastery.status?.certificate, evaluated, modPassPct, fr, plan.goal, plan.level, lang]);
+
+  // A module just completed (activities done, quiz passed): celebrate it once.
+  // Every module already complete is marked at the same time, so older ones
+  // never pop up one after the other.
+  const progressNow = useProgress();
+  const sync = useSyncStatus();
+  const [celebrate, setCelebrate] = useState<null | {
+    index: number; title: string; theme: string; steps: number;
+    next: { to: string; autostart?: boolean; title: string } | null; finalHref: string | null;
+  }>(null);
+  useEffect(() => {
+    if (!signedIn || !mounted || sync.lastSyncedAt === null || celebrate) return;
+    const keyOf = (id: string) => `${plan.goal}:${plan.level}:${id}`.replace(/[^a-zA-Z0-9.:_-]/g, '').slice(0, 120);
+    const complete = evaluated.modules.filter(m => m.isComplete && m.modQuizPassed);
+    const fresh = complete.filter(m => !(progressNow.celebrated ?? []).includes(keyOf(m.mod.id)));
+    if (!fresh.length) return;
+    const last = fresh[fresh.length - 1];
+    const idx = evaluated.modules.indexOf(last);
+    const nextMod = evaluated.modules[idx + 1];
+    const nextStep = nextMod ? (nextMod.steps.find(x => !x.comp.done)?.step ?? nextMod.steps[0]?.step) : undefined;
+    const allDone = complete.length === evaluated.modules.length;
+    fresh.forEach(m => markCelebrated(keyOf(m.mod.id)));
+    setCelebrate({
+      index: last.mod.index,
+      title: last.mod.title,
+      theme: last.mod.theme,
+      steps: last.steps.length,
+      next: nextStep && nextMod ? { to: nextStep.to, autostart: nextStep.autostart, title: nextMod.mod.title } : null,
+      finalHref: allDone && certsEnabled && !mastery.status?.certificate ? pathAssessmentPath(plan.goal, plan.level, lang) : null,
+    });
+  }, [signedIn, mounted, sync.lastSyncedAt, celebrate, evaluated, progressNow.celebrated, plan.goal, plan.level, certsEnabled, mastery.status?.certificate, lang]);
 
   // Track which modules are expanded; auto-open the active module when plan/goal/level changes
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => {
@@ -558,7 +630,7 @@ export function StudyRoadmap({
                   : 'Certificate issuance is temporarily paused by the administrator. You can still finish every module meanwhile.')
               : signedIn
                 ? (mastery.status?.certificate
-                    ? (fr ? 'Votre certificat officiel PDF est prêt au téléchargement.' : 'Your official verifiable PDF certificate is ready.')
+                    ? (fr ? 'Votre certificat PDF est prêt au téléchargement.' : 'Your verifiable PDF certificate is ready.')
                     : mastery.status?.allModulesPassed
                       ? (fr ? `Tous vos modules sont validés ! Passez l’examen final (${finalPassPct}% requis) pour recevoir votre certificat.` : `All modules passed! Take the final exam (${finalPassPct}% required) to earn your certificate.`)
                       : (fr ? `Validez chaque module à ${modPassPct}%+ pour débloquer l’examen final de 20 questions (${finalPassPct}% requis).` : `Pass every module at ${modPassPct}%+ to unlock the 20-question final exam (${finalPassPct}% required).`))
@@ -578,9 +650,33 @@ export function StudyRoadmap({
           </Link>
         </section>
 
-        {/* Milestone / Advance to Next Level */}
+        {/* Milestone: the next real step of this path; the next level only once this one is nearly done */}
         <section className="sp-side-card is-milestone">
-          {plan.nextLevel ? (
+          {milestone ? (
+            <>
+              <p className="sp-side-eyebrow"><TrophyOutlined aria-hidden /> {c.nextLevelEyebrow}</p>
+              <h3>{milestone.title}</h3>
+              <p>{milestone.text}</p>
+              <div className="sp-side-actions">
+                {milestone.to && (
+                  <Link to={milestone.to} state={milestone.autostart ? AUTOSTART : undefined} className="lp-btn lp-btn-ghost lp-btn-sm sp-side-btn">
+                    <PlayCircleFilled /> {milestone.cta} <ArrowRightOutlined />
+                  </Link>
+                )}
+                {plan.nextLevel && (
+                  onAdvanceLevel ? (
+                    <button type="button" className="lx-link sp-side-sublink" onClick={() => onAdvanceLevel(plan.nextLevel!)}>
+                      {fr ? `Vous connaissez déjà ce niveau ? Passer au ${plan.nextLevel}` : `Already know this level? Switch to ${plan.nextLevel}`} →
+                    </button>
+                  ) : (
+                    <Link to={levelPath(plan.nextLevel, lang)} className="lx-link sp-side-sublink">
+                      {fr ? `Vous connaissez déjà ce niveau ? Passer au ${plan.nextLevel}` : `Already know this level? Switch to ${plan.nextLevel}`} →
+                    </Link>
+                  )
+                )}
+              </div>
+            </>
+          ) : plan.nextLevel ? (
             <>
               <p className="sp-side-eyebrow"><TrophyOutlined aria-hidden /> {c.nextLevelEyebrow}</p>
               <h3>{c.nextLevelTitle(plan.nextLevel)}</h3>
@@ -672,6 +768,19 @@ export function StudyRoadmap({
           </div>
         </section>
       </aside>
+      {celebrate && (
+        <ModuleCelebration
+          lang={lang}
+          moduleIndex={celebrate.index}
+          moduleTitle={celebrate.title}
+          theme={celebrate.theme}
+          steps={celebrate.steps}
+          next={celebrate.next}
+          finalHref={celebrate.finalHref}
+          onClose={() => setCelebrate(null)}
+          onDemo={openDemo}
+        />
+      )}
     </div>
   );
 }
