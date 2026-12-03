@@ -199,7 +199,15 @@ app.post(/^\/api\/public\/promotions\/[^/]+\/register$/, limiter(60, 12, 'Too ma
 app.use('/api/public/promotions/track', limiter(5, 300, 'Too many requests', { handler: (_req, res) => res.status(204).end() }));
 // The website beacon: generous enough for a real visitor reading several
 // pages, and silent when exceeded so a flood learns nothing from the answer.
-app.use('/api/site', limiter(5, 300, 'Too many requests', { handler: (_req, res) => res.status(204).end() }));
+const quietBeaconLimit = (_req, res) => res.status(204).end();
+app.use('/api/site', limiter(5, 300, 'Too many requests', {
+    handler: quietBeaconLimit,
+    skip: req => req.body?.kind === 'presence',
+}));
+app.use('/api/site', limiter(1, require('./services/analyticsService').MAX_PRESENCE_HITS_PER_MINUTE, 'Too many requests', {
+    handler: quietBeaconLimit,
+    skip: req => req.body?.kind !== 'presence',
+}));
 // Email campaigns: opens and clicks come from people (and their mail programs' proxies);
 // unsubscribing and the Brevo events are rare.
 app.use('/api/public/email/u', limiter(15, 60, 'Too many requests. Please try again later.'));

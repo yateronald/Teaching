@@ -107,9 +107,9 @@ const MonitoringOverview: React.FC<{ data: Overview | null }> = ({ data }) => {
                     );
                 })}
                 <div className="mon-kpi is-live">
-                    <span className="mon-kpi-label">Right now</span>
-                    <strong><span className="mon-dot" aria-hidden="true" />{kpis.live_visitors}</strong>
-                    <span className="mon-delta is-flat">in the last 5 minutes</span>
+                    <span className="mon-kpi-label">Estimated visitors</span>
+                    <strong>{kpis.live_visitors}</strong>
+                    <span className="mon-delta is-flat">Last 5 minutes</span>
                 </div>
             </section>
 

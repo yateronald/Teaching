@@ -3,12 +3,14 @@
  *
  * What leaves the visitor's browser: the page they opened, the referring site,
  * any utm_* tags on the link, their language, screen width, time zone (which
- * is how the country is worked out — no IP lookup anywhere), and how the page
- * performed. That is all. There is no cookie, no browser storage, no id that
+ * can help estimate the country), how the page performed and whether it is
+ * visible. There is no cookie, no browser storage, no id that
  * survives the page, and nothing a visitor types is ever read.
  *
  * A visitor with Do Not Track or Global Privacy Control on is still counted,
  * but with no identifier at all.
+ * Visible pages with an identifier also send short-lived presence updates
+ * tied to the current page view.
  *
  * The public site moves between its pages without reloading, so every page
  * shown is counted, not only the first one: the first page of the tab is the
@@ -21,6 +23,7 @@
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 const ENDPOINT = `${API_BASE}/site/collect`;
+const PRESENCE_INTERVAL_MS = 25_000;
 
 /** text/plain keeps this a simple request — no preflight, so it survives page unload. */
 const TYPE = 'text/plain;charset=UTF-8';
@@ -30,12 +33,14 @@ const newId = () =>
         '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) =>
             (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16)));
 
+const postBeacon = (body: string) =>
+    fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': TYPE }, keepalive: true, mode: 'cors' });
+
 function send(payload: Record<string, unknown>) {
     try {
         const body = JSON.stringify(payload);
         if (navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: TYPE }))) return;
-        void fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': TYPE }, keepalive: true, mode: 'cors' })
-            .catch(() => { /* measurement never matters more than the page */ });
+        void postBeacon(body).catch(() => { /* measurement never matters more than the page */ });
     } catch { /* ignore */ }
 }
 
@@ -71,12 +76,15 @@ const observe = (type: string, cb: (entries: PerformanceEntry[]) => void, extra:
 
 interface View {
     id: string;
+    registered: Promise<void>;
     path: string;
     /** The first page of the tab: the only one with loading figures and a referrer. */
     entrance: boolean;
     /** Time the page was actually on screen (a hidden tab does not count). */
     visibleMs: number;
     visibleSince: number | null;
+    presenceTimer: number | null;
+    presenceSequence: number;
     /** The slowest real interaction (stands in for INP). */
     inp?: number;
     /** Layout shift, in session windows as Core Web Vitals define it. */
@@ -124,8 +132,34 @@ function report(view: View) {
     send(payload);
 }
 
+function startPresence(view: View, announce = true) {
+    if (anonymous || !isVisible() || view.presenceTimer !== null) return;
+    const pulse = () => {
+        if (current === view && isVisible()) {
+            markPresence(view, true);
+        }
+    };
+    if (announce) pulse();
+    view.presenceTimer = window.setInterval(pulse, PRESENCE_INTERVAL_MS);
+}
+
+function stopPresence(view: View) {
+    if (view.presenceTimer === null) return;
+    window.clearInterval(view.presenceTimer);
+    view.presenceTimer = null;
+    markPresence(view, false);
+}
+
+function markPresence(view: View, visible: boolean) {
+    const seq = ++view.presenceSequence;
+    // A quick departure can happen before the page-view insert. Wait for its
+    // response, then let the sequence number handle out-of-order delivery.
+    void view.registered.then(() => send({ kind: 'presence', id: view.id, visible, seq }));
+}
+
 function close(view: View | null) {
     if (!view) return;
+    stopPresence(view);
     if (view.visibleSince !== null) {
         view.visibleMs += now() - view.visibleSince;
         view.visibleSince = null;
@@ -196,15 +230,18 @@ function listen() {
         if (!view) return;
         if (isVisible()) {
             if (view.visibleSince === null) view.visibleSince = now();
+            startPresence(view);
         } else {
-            if (view.visibleSince !== null) {
-                view.visibleMs += now() - view.visibleSince;
-                view.visibleSince = null;
-            }
-            report(view);
+            close(view);
         }
     });
     window.addEventListener('pagehide', () => close(current));
+    window.addEventListener('pageshow', event => {
+        if (event.persisted && current && isVisible()) {
+            if (current.visibleSince === null) current.visibleSince = now();
+            startPresence(current);
+        }
+    });
 }
 
 /**
@@ -245,19 +282,17 @@ export function trackPageView(path?: string, lang?: string, meta?: PageMeta): vo
         if (views === 0) anonymous = optedOut();
         const entrance = views === 0;
         views += 1;
-        const view: View = {
-            id: newId(), path: where, entrance, visibleMs: 0, visibleSince: isVisible() ? now() : null, cls: 0, shiftWindow: null,
-        };
-        current = view;
-
-        send({
+        const visible = isVisible();
+        const id = newId();
+        const payload = {
             kind: 'page',
-            id: view.id,
+            id,
             path: where,
             lang: (lang || document.documentElement.lang || navigator.language || '').slice(0, 2).toLowerCase() || undefined,
             tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
             sw: window.screen?.width,
             dnt: anonymous || undefined,
+            visible: !anonymous && visible,
             area: meta?.area,
             pkind: meta?.kind,
             topic: meta?.topic,
@@ -265,7 +300,16 @@ export function trackPageView(path?: string, lang?: string, meta?: PageMeta): vo
             cat: meta?.category,
             // Only the entrance says where the visitor came from; the next pages are moves inside the site.
             ...(entrance ? { ref: document.referrer || undefined, ...campaign() } : { nav: 'inside' }),
-        });
+        };
+        const registered = anonymous
+            ? Promise.resolve(send(payload))
+            : postBeacon(JSON.stringify(payload)).then(() => {}, () => send(payload));
+        const view: View = {
+            id, registered, path: where, entrance, visibleMs: 0, visibleSince: visible ? now() : null,
+            presenceTimer: null, presenceSequence: 0, cls: 0, shiftWindow: null,
+        };
+        current = view;
+        startPresence(view, false);
     } catch { /* never break the page */ }
 }
 

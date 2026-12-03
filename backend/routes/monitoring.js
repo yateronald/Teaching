@@ -161,8 +161,9 @@ router.get('/overview', async (req, res) => {
             totals(req.db, hours, 0),
             totals(req.db, hours * 2, hours),
             req.db.get(
-                `SELECT ${VISITORS} AS visitors, COUNT(*)::int AS views
-                   FROM site_visits WHERE created_at >= LOCALTIMESTAMP - INTERVAL '5 minutes' AND NOT is_bot`),
+                `SELECT COUNT(DISTINCT visitor_hash)::int AS visitors
+                   FROM site_visits WHERE created_at >= LOCALTIMESTAMP - INTERVAL '5 minutes'
+                    AND created_at < LOCALTIMESTAMP AND NOT is_bot`),
             req.db.all(
                 `WITH ${bucketsCte(bucket, 3)},
                  counts AS (
@@ -341,42 +342,67 @@ router.get('/geo', async (req, res) => {
 // ── Live ───────────────────────────────────────────────────────────────────
 
 router.get('/live', async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
     try {
         if (!(await analytics.ready(req.db))) return res.json({ ready: false });
-        const tz = await zoneOf(req.db, req.query.tz);
-        const RECENT = `created_at >= date_trunc('minute', LOCALTIMESTAMP - INTERVAL '29 minutes') AND NOT is_bot`;
+        const hasPresence = await hasTable(req.db, 'site_live_presence');
+        // Read one snapshot. The last five minute buckets always add up to views,
+        // and the full chart always adds up to views_30m, even while new visits arrive.
+        const snapshot = await req.db.get(
+            `WITH clock AS (
+                SELECT statement_timestamp() AS at
+            )${hasPresence ? `, active AS (
+                SELECT v.visitor_hash, v.path
+                  FROM site_live_presence p JOIN site_visits v ON v.id = p.visit_id
+                  CROSS JOIN clock
+                 WHERE p.visible AND p.signaled_at > clock.at - make_interval(secs => ${analytics.PRESENCE_TTL_SECONDS})
+                   AND p.signaled_at <= clock.at
+            )` : ''}, window_views AS MATERIALIZED (
+                SELECT id, created_at AT TIME ZONE current_setting('TimeZone') AS viewed_at,
+                       visitor_hash, path, country, country_from, device, browser, channel, referrer_host
+                  FROM site_visits, clock
+                 WHERE created_at >= (clock.at - INTERVAL '30 minutes') AT TIME ZONE current_setting('TimeZone')
+                   AND created_at < clock.at AT TIME ZONE current_setting('TimeZone')
+                   AND NOT is_bot
+            ), buckets AS (
+                SELECT FLOOR(EXTRACT(EPOCH FROM viewed_at - (clock.at - INTERVAL '30 minutes')) / 60)::int AS slot,
+                       COUNT(*)::int AS visits
+                  FROM window_views, clock GROUP BY 1
+            ), summary AS (
+                SELECT COUNT(*)::int AS views_30m,
+                       COUNT(*) FILTER (WHERE viewed_at >= clock.at - INTERVAL '5 minutes')::int AS views,
+                       COUNT(DISTINCT visitor_hash) FILTER (WHERE viewed_at >= clock.at - INTERVAL '5 minutes')::int AS visitors,
+                       COUNT(*) FILTER (WHERE visitor_hash IS NULL AND viewed_at >= clock.at - INTERVAL '5 minutes')::int AS anonymous_views
+                  FROM window_views, clock
+            )
+            SELECT clock.at AS as_of, summary.*,
+                   ${hasPresence ? '(SELECT COUNT(DISTINCT visitor_hash)::int FROM active)' : 'NULL'} AS active_visitors,
+                   ${hasPresence ? `COALESCE((SELECT jsonb_agg(p ORDER BY p.visitors DESC, p.path) FROM (
+                       SELECT path, COUNT(DISTINCT visitor_hash)::int AS visitors
+                         FROM active GROUP BY path ORDER BY visitors DESC, path LIMIT 8
+                   ) p), '[]')` : "'[]'::jsonb"} AS active_pages,
+                   (SELECT jsonb_agg(
+                       jsonb_build_object('at', clock.at - (30 - series.slot) * INTERVAL '1 minute',
+                                          'visits', COALESCE(b.visits, 0)) ORDER BY series.slot)
+                      FROM generate_series(0, 29) AS series(slot)
+                      LEFT JOIN buckets b USING (slot)) AS minutes,
+                   COALESCE((SELECT jsonb_agg(p ORDER BY p.visits DESC, p.path) FROM (
+                       SELECT path, COUNT(*)::int AS visits
+                         FROM window_views GROUP BY path ORDER BY visits DESC, path LIMIT 8
+                   ) p), '[]') AS pages,
+                   COALESCE((SELECT jsonb_agg(c ORDER BY c.visits DESC, c.country) FROM (
+                       SELECT COALESCE(country, '??') AS country, COUNT(*)::int AS visits,
+                              COUNT(*) FILTER (WHERE country_from = 'timezone')::int AS estimated
+                         FROM window_views GROUP BY 1 ORDER BY visits DESC, country LIMIT 8
+                   ) c), '[]') AS countries,
+                   COALESCE((SELECT jsonb_agg(to_jsonb(r) - 'sort_id' ORDER BY r.viewed_at DESC, r.sort_id DESC) FROM (
+                       SELECT id::text, id AS sort_id, viewed_at, path, country, country_from, device, browser, channel, referrer_host,
+                              FLOOR(EXTRACT(EPOCH FROM (clock.at - viewed_at)))::int AS seconds_ago
+                         FROM window_views ORDER BY viewed_at DESC, sort_id DESC LIMIT 20
+                   ) r), '[]') AS recent
+              FROM clock CROSS JOIN summary`);
 
-        const [now, minutes, pages, countries, recent] = await Promise.all([
-            req.db.get(
-                `SELECT ${VISITORS} AS visitors, COUNT(*)::int AS views
-                   FROM site_visits WHERE created_at >= LOCALTIMESTAMP - INTERVAL '5 minutes' AND NOT is_bot`),
-            // All 30 minutes, the quiet ones at zero.
-            req.db.all(
-                `WITH buckets AS (
-                    SELECT generate_series(date_trunc('minute', LOCALTIMESTAMP - INTERVAL '29 minutes'),
-                                           date_trunc('minute', LOCALTIMESTAMP), INTERVAL '1 minute') AS at
-                 ), counts AS (
-                    SELECT date_trunc('minute', created_at) AS at, COUNT(*)::int AS visits
-                      FROM site_visits WHERE ${RECENT} GROUP BY 1
-                 )
-                 SELECT ${stamp(local('b.at', 1))} AS at, COALESCE(c.visits, 0) AS visits
-                   FROM buckets b LEFT JOIN counts c ON c.at = b.at ORDER BY b.at`, [tz]),
-            req.db.all(
-                `SELECT path, COUNT(*)::int AS visits FROM site_visits
-                  WHERE ${RECENT}
-                  GROUP BY 1 ORDER BY visits DESC LIMIT 8`),
-            req.db.all(
-                `SELECT COALESCE(country, '??') AS country, COUNT(*)::int AS visits FROM site_visits
-                  WHERE ${RECENT}
-                  GROUP BY 1 ORDER BY visits DESC LIMIT 8`),
-            req.db.all(
-                `SELECT path, country, device, browser, channel, referrer_host,
-                        EXTRACT(EPOCH FROM (LOCALTIMESTAMP - created_at))::int AS seconds_ago
-                   FROM site_visits WHERE ${RECENT}
-                  ORDER BY created_at DESC LIMIT 20`),
-        ]);
-
-        res.json({ ready: true, visitors: now?.visitors || 0, views: now?.views || 0, minutes, pages, countries, recent });
+        res.json({ ready: true, ...snapshot });
     } catch (error) {
         console.error('Monitoring live error:', error);
         res.status(500).json({ error: 'Failed to load live activity' });

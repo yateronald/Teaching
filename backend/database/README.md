@@ -35,6 +35,16 @@ The system comes with three default user accounts:
 
 ## Usage
 
+### Live website monitoring
+
+After migration 022, apply migration 044 before deploying the live-presence collector and dashboard:
+
+~~~bash
+node backend/database/run-site-live-presence-migration.js
+~~~
+
+Visible website pages send a signal on open and every 25 seconds. A departure clears the signal immediately when it arrives. Missing signals expire after 65 seconds. Counts use the existing daily visitor identifier, and privacy opt-outs are included only in aggregate page views. The collector stores only the latest state for each page and removes expired state automatically.
+
 ### Learning path certificates
 
 Apply migration 038 before restarting the API with certificate support. From the repository root, run:

@@ -29,6 +29,8 @@ const RETAIN_METRIC_DAYS = 45;
 const VITALS_WINDOW_MINUTES = 60;
 /** Per-address ceiling, on top of the route's rate limiter (a page and its reports). */
 const MAX_HITS_PER_MINUTE = 60;
+const MAX_PRESENCE_HITS_PER_MINUTE = 300;
+const PRESENCE_TTL_SECONDS = 65;
 
 const ready = (db) => hasTable(db, 'site_visits');
 
@@ -140,7 +142,7 @@ const channelFor = ({ referrerHost, source, medium }) => {
 
 // ── Validation of the beacon ───────────────────────────────────────────────
 
-const KINDS = ['page', 'vitals', 'learn'];
+const KINDS = ['page', 'vitals', 'learn', 'presence'];
 
 // ── The free courses ───────────────────────────────────────────────────────
 
@@ -172,6 +174,11 @@ function readBeacon(body) {
 
     const eventKey = str(body.id, 40);
     if (!eventKey || !UUID_OK.test(eventKey)) return null;
+
+    if (kind === 'presence') {
+        if (typeof body.visible !== 'boolean' || !Number.isInteger(body.seq) || body.seq < 1 || body.seq > 2147483647) return null;
+        return { kind, eventKey, visible: body.visible, sequence: body.seq };
+    }
 
     if (kind === 'learn') {
         const type = oneOf(str(body.type, 12), LEARN_KINDS);
@@ -230,6 +237,7 @@ function readBeacon(body) {
         campaign: !inside && str(body.utm_campaign, 60)?.match(UTM_OK) ? str(body.utm_campaign, 60) : null,
         screen_w: clampInt(body.sw, 0, 20_000),
         anonymous: body.dnt === true,
+        visible: body.visible === true,
         pageKind: oneOf(str(body.pkind, 16), PAGE_KINDS),
         topic: idOf(body.topic),
         topicTitle: titleOf(body.ttl),
@@ -241,16 +249,31 @@ function readBeacon(body) {
 
 const hits = new Map(); // ip → { minute, count }
 
-function withinLimit(ip) {
+function withinLimit(ip, limit = MAX_HITS_PER_MINUTE) {
     const minute = Math.floor(Date.now() / 60_000);
     if (hits.size > 5000) hits.clear();         // bounded: a flood cannot grow memory
     const seen = hits.get(ip);
     if (!seen || seen.minute !== minute) { hits.set(ip, { minute, count: 1 }); return true; }
     seen.count += 1;
-    return seen.count <= MAX_HITS_PER_MINUTE;
+    return seen.count <= limit;
 }
 
 // ── Writing ────────────────────────────────────────────────────────────────
+
+/** Visibility is attached to an existing page and never extends page-view counts. */
+async function recordPresence(db, req, { eventKey, visible, sequence }) {
+    if (!withinLimit(`presence:${clientIp(req)}`, MAX_PRESENCE_HITS_PER_MINUTE)) return;
+    if (!(await hasTable(db, 'site_live_presence'))) return;
+    await db.run(
+        `INSERT INTO site_live_presence (visit_id, sequence, visible, signaled_at)
+         SELECT id, $2::int, $3::boolean, statement_timestamp()
+           FROM site_visits
+          WHERE event_key = $1 AND visitor_hash IS NOT NULL AND NOT is_bot
+         ON CONFLICT (visit_id) DO UPDATE SET sequence = EXCLUDED.sequence, visible = EXCLUDED.visible,
+             signaled_at = EXCLUDED.signaled_at
+         WHERE EXCLUDED.sequence > site_live_presence.sequence`,
+        [eventKey, sequence, visible]);
+}
 
 /** Records one page view. Returns false when it was dropped (bot, flood, unknown). */
 async function recordVisit(db, req, beacon, ownHosts) {
@@ -275,7 +298,8 @@ async function recordVisit(db, req, beacon, ownHosts) {
     // views, never as arrivals from a search engine, a site or a campaign.
     const channel = beacon.inside ? 'internal' : channelFor({ referrerHost, source: beacon.source, medium: beacon.medium });
 
-    const hash = beacon.anonymous ? null : visitorHash(ip, userAgent, await dailySalt(db));
+    const anonymous = beacon.anonymous || req.headers.dnt === '1' || req.headers['sec-gpc'] === '1';
+    const hash = anonymous ? null : visitorHash(ip, userAgent, await dailySalt(db));
 
     const values = [beacon.eventKey, hash, beacon.path, beacon.lang, country,
         country ? (fromHeader ? 'header' : 'timezone') : null, referrerHost,
@@ -408,11 +432,19 @@ function startAnalyticsSweeper(db) {
     tick();
     const timer = setInterval(tick, 12 * 60 * 60 * 1000);
     timer.unref?.();
+    const sweepPresence = async () => {
+        if (await hasTable(db, 'site_live_presence')) {
+            await db.run(`DELETE FROM site_live_presence WHERE signaled_at < NOW() - INTERVAL '10 minutes'`);
+        }
+    };
+    const prune = () => sweepPresence().catch(e => console.error('Live presence sweep failed:', e.message));
+    prune();
+    setInterval(prune, 5 * 60 * 1000).unref?.();
     return timer;
 }
 
 module.exports = {
-    RETAIN_VISIT_DAYS, RETAIN_METRIC_DAYS, MAX_HITS_PER_MINUTE,
+    RETAIN_VISIT_DAYS, RETAIN_METRIC_DAYS, MAX_HITS_PER_MINUTE, MAX_PRESENCE_HITS_PER_MINUTE, PRESENCE_TTL_SECONDS,
     readBeacon, recordVisit, attachVitals, recordLearning, readAgent, readReferrerHost, channelFor, LEARN_PATH,
-    clientIp, visitorHash, dailySalt, sweep, startAnalyticsSweeper, ready,
+    clientIp, visitorHash, dailySalt, sweep, startAnalyticsSweeper, ready, recordPresence,
 };

@@ -12,6 +12,7 @@ const MIGRATION_HINT = {
   promotions: 'backend/database/run-promotions-migration.js',
   'promotions.seats_offline': 'backend/database/run-promotion-seats-migration.js',
   site_visits: 'backend/database/run-site-monitoring-migration.js',
+  site_live_presence: 'backend/database/run-site-live-presence-migration.js',
   'site_visits.area': 'backend/database/run-learning-analytics-migration.js',
   learn_events: 'backend/database/run-learning-analytics-migration.js',
   email_campaigns: 'backend/database/run-email-campaigns-migration.js',

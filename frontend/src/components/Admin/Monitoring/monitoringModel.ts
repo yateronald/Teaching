@@ -187,15 +187,29 @@ export interface GeoData {
 
 export interface Live {
     ready: boolean;
+    as_of: string;
+    active_visitors: number | null;
+    active_pages: { path: string; visitors: number }[];
     visitors: number;
     views: number;
+    views_30m: number;
+    anonymous_views: number;
     minutes: { at: string; visits: number }[];
     pages: { path: string; visits: number }[];
-    countries: { country: string; visits: number }[];
-    recent: {
-        path: string; country: string | null; device: string | null; browser: string | null;
-        channel: string; referrer_host: string | null; seconds_ago: number;
-    }[];
+    countries: { country: string; visits: number; estimated: number }[];
+    recent: LivePageView[];
+}
+
+export interface LivePageView {
+    id: string;
+    viewed_at: string;
+    path: string;
+    country: string | null;
+    country_from: 'header' | 'timezone' | null;
+    device: string | null;
+    browser: string | null;
+    channel: string;
+    referrer_host: string | null;
 }
 
 // ── Formatting ─────────────────────────────────────────────────────────────

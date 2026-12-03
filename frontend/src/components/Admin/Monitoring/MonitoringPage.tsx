@@ -32,7 +32,7 @@ const TABS: { key: TabKey; label: string; icon: React.ReactNode }[] = [
     { key: 'live', label: 'Live', icon: <DashboardOutlined /> },
 ];
 
-const LIVE_REFRESH_MS = 20_000;
+const LIVE_REFRESH_MS = 5_000;
 
 const MonitoringPage: React.FC = () => {
     const { apiCall, user } = useAuth();
@@ -50,15 +50,20 @@ const MonitoringPage: React.FC = () => {
     const [denied, setDenied] = useState(false);
     const [auto, setAuto] = useState(true);
     const [refreshedAt, setRefreshedAt] = useState<Date | null>(null);
-    const busy = useRef(false);
+    const [liveRefreshError, setLiveRefreshError] = useState(false);
+    const hasLiveSnapshot = useRef(false);
+    const inFlight = useRef<AbortController | null>(null);
     // Only the latest request may fill the page: an older answer arriving late
     // (another period, another tab) is dropped.
     const latest = useRef(0);
 
     const load = useCallback(async (which: TabKey, silent = false) => {
-        if (busy.current && silent) return;
-        busy.current = true;
+        if (inFlight.current && silent) return;
+        inFlight.current?.abort();
+        const controller = new AbortController();
+        inFlight.current = controller;
         const mine = ++latest.current;
+        const timeout = which === 'live' ? window.setTimeout(() => controller.abort(), 12_000) : undefined;
         if (!silent) setLoading(true);
         try {
             // Days and hours are cut in the viewer's own time zone.
@@ -67,12 +72,21 @@ const MonitoringPage: React.FC = () => {
                 : which === 'map' ? `/monitoring/geo?range=${range}`
                 : which === 'learning' ? `/monitoring/learning?range=${range}&${tz}`
                     : which === 'performance' ? `/monitoring/performance?range=${range}&${tz}`
-                        : `/monitoring/live?${tz}`;
-            const res = await apiCall(path);
+                        : '/monitoring/live';
+            const res = await apiCall(path, { signal: controller.signal });
             if (mine !== latest.current) return;
             if (!res.ok) {
                 const body = await res.json().catch(() => ({}));
-                if (res.status === 403) { setDenied(true); setError(body?.error || null); return; }
+                if (mine !== latest.current) return;
+                if (res.status === 403) {
+                    setDenied(true);
+                    setError(body?.error || null);
+                    if (which === 'live') {
+                        hasLiveSnapshot.current = false;
+                        setLive(null);
+                    }
+                    return;
+                }
                 throw new Error(body?.error || `The server answered ${res.status}.`);
             }
             const data = await res.json();
@@ -81,28 +95,53 @@ const MonitoringPage: React.FC = () => {
             else if (which === 'map') setGeo(data);
             else if (which === 'learning') setLearning(data);
             else if (which === 'performance') setPerformance(data);
-            else setLive(data);
+            else {
+                if (data.ready !== false && !Number.isFinite(Date.parse(data.as_of))) {
+                    throw new Error('The live traffic response is unavailable.');
+                }
+                hasLiveSnapshot.current = data.ready !== false;
+                setLive(data);
+                setLiveRefreshError(false);
+            }
             setRefreshedAt(new Date());
             setError(null);
             setDenied(false);
         } catch (e) {
             if (mine !== latest.current) return;
-            // A failed refresh in the background keeps the figures on screen.
-            if (!silent) setError((e instanceof Error && e.message) || 'Monitoring data could not be loaded.');
+            if (which === 'live' && hasLiveSnapshot.current) {
+                setLiveRefreshError(true);
+            } else {
+                setError((e instanceof Error && e.message) || 'Monitoring data could not be loaded.');
+            }
         } finally {
-            busy.current = false;
-            if (mine === latest.current) setLoading(false);
+            window.clearTimeout(timeout);
+            if (mine === latest.current) {
+                inFlight.current = null;
+                setLoading(false);
+            }
         }
     }, [apiCall, range]);
 
     useEffect(() => { load(tab); }, [load, tab]);
 
-    // The live view keeps itself current; the other two refresh on demand.
+    useEffect(() => () => {
+        ++latest.current;
+        inFlight.current?.abort();
+    }, []);
+
+    // Pause requests in background tabs and refresh as soon as they are shown again.
     useEffect(() => {
-        if (!auto || tab !== 'live') return;
-        const timer = window.setInterval(() => load('live', true), LIVE_REFRESH_MS);
-        return () => window.clearInterval(timer);
-    }, [auto, tab, load]);
+        if (!auto || tab !== 'live' || denied) return;
+        const refreshVisible = () => {
+            if (document.visibilityState === 'visible') void load('live', true);
+        };
+        const timer = window.setInterval(refreshVisible, LIVE_REFRESH_MS);
+        document.addEventListener('visibilitychange', refreshVisible);
+        return () => {
+            window.clearInterval(timer);
+            document.removeEventListener('visibilitychange', refreshVisible);
+        };
+    }, [auto, tab, denied, load]);
 
     const exportCsv = async () => {
         try {
@@ -120,8 +159,8 @@ const MonitoringPage: React.FC = () => {
         }
     };
 
-    const notReady = (overview && overview.ready === false) || (performance && performance.ready === false)
-        || (geo && geo.ready === false) || (learning && learning.ready === false);
+    const activeData = { overview, performance, learning, live, map: geo }[tab];
+    const notReady = activeData?.ready === false;
 
     return (
         <div className="mon">
@@ -129,11 +168,11 @@ const MonitoringPage: React.FC = () => {
 
             <header className="mon-head">
                 <div className="mon-head-text">
-                    <span className="mon-eyebrow"><SafetyOutlined /> Admin console · Website</span>
+                    {tab !== 'live' && <span className="mon-eyebrow"><SafetyOutlined /> Admin console · Website</span>}
                     <h1>Monitoring</h1>
                     <p>
-                        Visitors on learnfrenchwithnatives.com, how the pages perform for them, and the health of the
-                        platform behind it. No cookies, no addresses and no names are collected — only counts.
+                        {tab === 'live' ? 'Website activity on learnfrenchwithnatives.com.'
+                            : 'Visitors on learnfrenchwithnatives.com, how the pages perform for them, and the health of the platform behind it.'}
                     </p>
                 </div>
                 <div className="mon-head-actions">
@@ -147,8 +186,11 @@ const MonitoringPage: React.FC = () => {
                     )}
                     {tab === 'live' && (
                         <span className="mon-auto">
-                            <Switch size="small" checked={auto} onChange={setAuto} aria-label="Refresh automatically" />
-                            Auto
+                            <Switch size="small" checked={auto} onChange={checked => {
+                                setAuto(checked);
+                                if (checked) void load('live', true);
+                            }} aria-label="Refresh automatically" />
+                            Auto-refresh
                         </span>
                     )}
                     <Tooltip title="Refresh">
@@ -166,17 +208,21 @@ const MonitoringPage: React.FC = () => {
                         key={t.key}
                         type="button"
                         className={`mon-tab${tab === t.key ? ' is-active' : ''}`}
-                        onClick={() => setTab(t.key)}
+                        onClick={() => {
+                            if (t.key === tab) return;
+                            setError(null);
+                            setRefreshedAt(null);
+                            setTab(t.key);
+                        }}
                         aria-current={tab === t.key}
                     >
                         {t.icon}
                         <span>{t.label}</span>
-                        {t.key === 'live' && !!live?.visitors && <em className="mon-tab-live">{live.visitors}</em>}
                     </button>
                 ))}
-                <span className="mon-refreshed">
+                {tab !== 'live' && <span className="mon-refreshed">
                     {refreshedAt ? `Updated ${refreshedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : ''}
-                </span>
+                </span>}
             </nav>
 
             {denied ? (
@@ -205,7 +251,7 @@ const MonitoringPage: React.FC = () => {
                     </p>
                     <code>node backend/database/run-site-monitoring-migration.js</code>
                 </div>
-            ) : loading && !overview && !performance && !live && !geo && !learning ? (
+            ) : loading && !activeData ? (
                 <div className="mon-grid">
                     {[0, 1, 2, 3].map(i => <div key={i} className="mon-card"><Skeleton active paragraph={{ rows: 3 }} /></div>)}
                 </div>
@@ -215,13 +261,14 @@ const MonitoringPage: React.FC = () => {
                     {tab === 'map' && <MonitoringMap data={geo} loading={loading} />}
                     {tab === 'learning' && <MonitoringLearning data={learning} />}
                     {tab === 'performance' && <MonitoringPerformance data={performance} />}
-                    {tab === 'live' && <MonitoringLive data={live} />}
+                    {tab === 'live' && live && <MonitoringLive data={live} auto={auto} loading={loading}
+                        refreshError={liveRefreshError} refreshSeconds={LIVE_REFRESH_MS / 1000} />}
                 </>
             )}
 
             <footer className="mon-foot">
                 Signed in as {user?.first_name} · visits are kept for {performance?.retention_days ?? 180} days, then deleted.
-                A visitor is only ever a daily hash — it cannot be traced to a person, and never leaves this page.
+                {' '}Visitor estimates use a daily identifier.
             </footer>
         </div>
     );
