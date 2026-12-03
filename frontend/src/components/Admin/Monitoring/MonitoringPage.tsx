@@ -24,15 +24,16 @@ import './Monitoring.css';
 
 type TabKey = 'overview' | 'map' | 'learning' | 'performance' | 'live';
 
-const TABS: { key: TabKey; label: string; icon: React.ReactNode }[] = [
-    { key: 'overview', label: 'Audience', icon: <AreaChartOutlined /> },
-    { key: 'map', label: 'Map', icon: <GlobalOutlined /> },
-    { key: 'learning', label: 'Free courses', icon: <ReadOutlined /> },
-    { key: 'performance', label: 'Performance', icon: <ThunderboltOutlined /> },
-    { key: 'live', label: 'Live', icon: <DashboardOutlined /> },
+const TABS: { key: TabKey; label: string; short?: string; icon: React.ReactNode; about: string }[] = [
+    { key: 'overview', label: 'Audience', icon: <AreaChartOutlined />, about: 'Who visits the website, how they arrive and what they read.' },
+    { key: 'map', label: 'Map', icon: <GlobalOutlined />, about: 'Where visitors are, country by country.' },
+    { key: 'learning', label: 'Free courses', short: 'Courses', icon: <ReadOutlined />, about: 'How visitors use the free courses: lessons, scores and how far they get.' },
+    { key: 'performance', label: 'Performance', short: 'Speed', icon: <ThunderboltOutlined />, about: 'How fast pages load for real visitors, and the health of the platform behind them.' },
+    { key: 'live', label: 'Live', icon: <DashboardOutlined />, about: 'What is happening on the website right now.' },
 ];
 
 const LIVE_REFRESH_MS = 5_000;
+const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
 const MonitoringPage: React.FC = () => {
     const { apiCall, user } = useAuth();
@@ -56,6 +57,9 @@ const MonitoringPage: React.FC = () => {
     // Only the latest request may fill the page: an older answer arriving late
     // (another period, another tab) is dropped.
     const latest = useRef(0);
+    const anchorRef = useRef<HTMLDivElement>(null);
+    const barRef = useRef<HTMLDivElement>(null);
+    const [stuck, setStuck] = useState(false);
 
     const load = useCallback(async (which: TabKey, silent = false) => {
         if (inFlight.current && silent) return;
@@ -124,6 +128,29 @@ const MonitoringPage: React.FC = () => {
 
     useEffect(() => { load(tab); }, [load, tab]);
 
+    // The toolbar stays pinned under the console header; it takes a shadow once
+    // the page scrolls beneath it.
+    useEffect(() => {
+        const anchor = anchorRef.current;
+        const bar = barRef.current;
+        if (!anchor || !bar) return;
+        let frame = 0;
+        const check = () => {
+            frame = 0;
+            const pinAt = parseFloat(getComputedStyle(bar).top) || 0;
+            setStuck(anchor.getBoundingClientRect().top < pinAt - 1);
+        };
+        const schedule = () => { if (!frame) frame = window.requestAnimationFrame(check); };
+        check();
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+        };
+    }, []);
+
     useEffect(() => () => {
         ++latest.current;
         inFlight.current?.abort();
@@ -161,110 +188,167 @@ const MonitoringPage: React.FC = () => {
 
     const activeData = { overview, performance, learning, live, map: geo }[tab];
     const notReady = activeData?.ready === false;
+    const current = TABS.find(t => t.key === tab) ?? TABS[0];
+
+    // The live state the toolbar reports: refreshing on its own, paused, or late.
+    const liveState: 'on' | 'paused' | 'late' = liveRefreshError ? 'late' : auto ? 'on' : 'paused';
+    const liveLabel = liveState === 'late' ? 'Refresh delayed'
+        : liveState === 'on' ? `Live · every ${LIVE_REFRESH_MS / 1000}s` : 'Paused';
+    const liveAt = live && live.ready !== false ? new Date(live.as_of) : null;
+    const stamp = tab === 'live'
+        ? (liveAt && Number.isFinite(liveAt.getTime()) ? liveAt : null)
+        : refreshedAt;
+
+    const pick = (key: TabKey) => {
+        if (key === tab) return;
+        setError(null);
+        setRefreshedAt(null);
+        setTab(key);
+        // Read the new section from its top while the toolbar stays pinned.
+        const anchor = anchorRef.current;
+        const bar = barRef.current;
+        if (anchor && bar) {
+            const pinAt = parseFloat(getComputedStyle(bar).top) || 0;
+            const top = anchor.getBoundingClientRect().top + window.scrollY - pinAt;
+            if (window.scrollY > top) window.scrollTo({ top });
+        }
+    };
+
+    // Arrow keys move between the sections, as in any tab list.
+    const onTabKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        const at = TABS.findIndex(t => t.key === tab);
+        const next = event.key === 'ArrowRight' ? (at + 1) % TABS.length
+            : event.key === 'ArrowLeft' ? (at - 1 + TABS.length) % TABS.length
+                : event.key === 'Home' ? 0
+                    : event.key === 'End' ? TABS.length - 1 : -1;
+        if (next < 0) return;
+        event.preventDefault();
+        pick(TABS[next].key);
+        document.getElementById(`mon-tab-${TABS[next].key}`)?.focus();
+    };
 
     return (
         <div className="mon">
             {msgHolder}
 
             <header className="mon-head">
-                <div className="mon-head-text">
-                    {tab !== 'live' && <span className="mon-eyebrow"><SafetyOutlined /> Admin console · Website</span>}
-                    <h1>Monitoring</h1>
-                    <p>
-                        {tab === 'live' ? 'Website activity on learnfrenchwithnatives.com.'
-                            : 'Visitors on learnfrenchwithnatives.com, how the pages perform for them, and the health of the platform behind it.'}
-                    </p>
+                <span className="mon-eyebrow"><SafetyOutlined /> Admin console · Website</span>
+                <h1>Monitoring</h1>
+                <p>
+                    {current.about}{' '}
+                    <a href="https://www.learnfrenchwithnatives.com" target="_blank" rel="noreferrer">learnfrenchwithnatives.com</a>
+                </p>
+            </header>
+
+            <div ref={anchorRef} className="mon-bar-anchor" aria-hidden="true" />
+            <div ref={barRef} className={`mon-bar${stuck ? ' is-stuck' : ''}`}>
+                <div className="mon-tabs" role="tablist" aria-label="Monitoring sections" onKeyDown={onTabKey}>
+                    {TABS.map(t => (
+                        <button
+                            key={t.key}
+                            id={`mon-tab-${t.key}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={tab === t.key}
+                            aria-controls="mon-panel"
+                            tabIndex={tab === t.key ? 0 : -1}
+                            className={`mon-tab${tab === t.key ? ' is-active' : ''}`}
+                            onClick={() => pick(t.key)}
+                            aria-label={t.label}
+                        >
+                            {t.icon}
+                            <span className="mon-tab-label">{t.label}</span>
+                            <span className="mon-tab-short" aria-hidden="true">{t.short ?? t.label}</span>
+                            {t.key === 'live' && <i className={`mon-tab-dot${tab === 'live' ? ` is-${liveState}` : ''}`} aria-hidden="true" />}
+                        </button>
+                    ))}
                 </div>
-                <div className="mon-head-actions">
-                    {tab !== 'live' && (
-                        <Segmented
-                            value={range}
-                            onChange={(value) => setRange(value as RangeKey)}
-                            options={RANGES.map(r => ({ label: r.short, value: r.key }))}
-                            aria-label="Period"
-                        />
+
+                <div className="mon-bar-tools">
+                    {tab === 'live' && !denied && (
+                        <span className={`mon-status is-${liveState}`} role="status">
+                            <i aria-hidden="true" />{liveLabel}
+                        </span>
                     )}
-                    {tab === 'live' && (
+                    {stamp && !denied && (
+                        <time className="mon-stamp" dateTime={stamp.toISOString()}>Updated {clock.format(stamp)}</time>
+                    )}
+                    {tab === 'live' ? (
                         <span className="mon-auto">
                             <Switch size="small" checked={auto} onChange={checked => {
                                 setAuto(checked);
                                 if (checked) void load('live', true);
                             }} aria-label="Refresh automatically" />
-                            Auto-refresh
+                            <span>Auto-refresh</span>
                         </span>
+                    ) : (
+                        <Segmented
+                            value={range}
+                            onChange={(value) => setRange(value as RangeKey)}
+                            options={RANGES.map(r => ({ label: <Tooltip title={r.label}><span>{r.short}</span></Tooltip>, value: r.key }))}
+                            aria-label="Period"
+                        />
                     )}
-                    <Tooltip title="Refresh">
-                        <Button icon={<ReloadOutlined />} onClick={() => load(tab)} loading={loading} aria-label="Refresh" />
-                    </Tooltip>
-                    <Tooltip title="Download a daily summary (CSV)">
-                        <Button icon={<CloudDownloadOutlined />} onClick={exportCsv} aria-label="Export CSV" />
-                    </Tooltip>
+                    <span className="mon-bar-buttons">
+                        <Tooltip title="Refresh now">
+                            <Button icon={<ReloadOutlined />} onClick={() => load(tab)} loading={loading} aria-label="Refresh" />
+                        </Tooltip>
+                        {tab !== 'live' && (
+                            <Tooltip title="Download a daily summary of this period (CSV)">
+                                <Button icon={<CloudDownloadOutlined />} onClick={exportCsv} aria-label="Export CSV" />
+                            </Tooltip>
+                        )}
+                    </span>
                 </div>
-            </header>
+            </div>
 
-            <nav className="mon-tabs" aria-label="Monitoring sections">
-                {TABS.map(t => (
-                    <button
-                        key={t.key}
-                        type="button"
-                        className={`mon-tab${tab === t.key ? ' is-active' : ''}`}
-                        onClick={() => {
-                            if (t.key === tab) return;
-                            setError(null);
-                            setRefreshedAt(null);
-                            setTab(t.key);
-                        }}
-                        aria-current={tab === t.key}
-                    >
-                        {t.icon}
-                        <span>{t.label}</span>
-                    </button>
-                ))}
-                {tab !== 'live' && <span className="mon-refreshed">
-                    {refreshedAt ? `Updated ${refreshedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : ''}
-                </span>}
-            </nav>
-
-            {denied ? (
-                <div className="mon-empty">
-                    <LockOutlined />
-                    <h3>Website monitoring is not open to you</h3>
-                    <p>
-                        {error || 'Website monitoring is not part of your access.'} Another administrator can turn it
-                        on for your account from Users — edit the account and switch on "Website monitoring".
-                    </p>
-                </div>
-            ) : error ? (
-                <div className="mon-empty is-error">
-                    <LineChartOutlined />
-                    <h3>Monitoring is unavailable</h3>
-                    <p>{error}</p>
-                    <Button type="primary" onClick={() => load(tab)}>Try again</Button>
-                </div>
-            ) : notReady ? (
-                <div className="mon-empty">
-                    <LineChartOutlined />
-                    <h3>Not set up yet</h3>
-                    <p>
-                        The monitoring tables are missing. Run the website-monitoring migration on the server, and
-                        visits will start appearing here within a minute.
-                    </p>
-                    <code>node backend/database/run-site-monitoring-migration.js</code>
-                </div>
-            ) : loading && !activeData ? (
-                <div className="mon-grid">
-                    {[0, 1, 2, 3].map(i => <div key={i} className="mon-card"><Skeleton active paragraph={{ rows: 3 }} /></div>)}
-                </div>
-            ) : (
-                <>
-                    {tab === 'overview' && <MonitoringOverview data={overview} />}
-                    {tab === 'map' && <MonitoringMap data={geo} loading={loading} />}
-                    {tab === 'learning' && <MonitoringLearning data={learning} />}
-                    {tab === 'performance' && <MonitoringPerformance data={performance} />}
-                    {tab === 'live' && live && <MonitoringLive data={live} auto={auto} loading={loading}
-                        refreshError={liveRefreshError} refreshSeconds={LIVE_REFRESH_MS / 1000} />}
-                </>
-            )}
+            <div id="mon-panel" className="mon-panel" role="tabpanel" aria-labelledby={`mon-tab-${tab}`}>
+                {denied ? (
+                    <div className="mon-empty">
+                        <LockOutlined />
+                        <h3>Website monitoring is not open to you</h3>
+                        <p>
+                            {error || 'Website monitoring is not part of your access.'} Another administrator can turn it
+                            on for your account from Users: edit the account and switch on "Website monitoring".
+                        </p>
+                    </div>
+                ) : error ? (
+                    <div className="mon-empty is-error">
+                        <LineChartOutlined />
+                        <h3>Monitoring is unavailable</h3>
+                        <p>{error}</p>
+                        <Button type="primary" onClick={() => load(tab)}>Try again</Button>
+                    </div>
+                ) : notReady ? (
+                    <div className="mon-empty">
+                        <LineChartOutlined />
+                        <h3>Not set up yet</h3>
+                        <p>
+                            The monitoring tables are missing. Run the website-monitoring migration on the server, and
+                            visits will start appearing here within a minute.
+                        </p>
+                        <code>node backend/database/run-site-monitoring-migration.js</code>
+                    </div>
+                ) : loading && !activeData ? (
+                    <div className="mon-body" aria-busy="true">
+                        <div className="mon-kpis">
+                            {[0, 1, 2, 3].map(i => <div key={i} className="mon-kpi"><Skeleton active title={false} paragraph={{ rows: 2 }} /></div>)}
+                        </div>
+                        <div className="mon-card"><Skeleton active paragraph={{ rows: 6 }} /></div>
+                        <div className="mon-grid">
+                            {[0, 1].map(i => <div key={i} className="mon-card"><Skeleton active paragraph={{ rows: 4 }} /></div>)}
+                        </div>
+                    </div>
+                ) : (
+                    <>
+                        {tab === 'overview' && <MonitoringOverview data={overview} />}
+                        {tab === 'map' && <MonitoringMap data={geo} loading={loading} />}
+                        {tab === 'learning' && <MonitoringLearning data={learning} />}
+                        {tab === 'performance' && <MonitoringPerformance data={performance} />}
+                        {tab === 'live' && live && <MonitoringLive data={live} auto={auto} refreshError={liveRefreshError} />}
+                    </>
+                )}
+            </div>
 
             <footer className="mon-foot">
                 Signed in as {user?.first_name} · visits are kept for {performance?.retention_days ?? 180} days, then deleted.

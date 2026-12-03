@@ -149,10 +149,11 @@ const MonitoringMap: React.FC<{ data: GeoData | null; loading?: boolean }> = ({ 
     const totals = data.totals;
     const ranked = (data.countries || []).filter(c => c.country !== '??').slice(0, 10);
     const unplaced = data.countries?.find(c => c.country === '??');
+    const tiles = 2 + (ranked[0] ? 1 : 0) + (unplaced ? 1 : 0);
 
     return (
         <div className="mon-body">
-            <section className="mon-kpis">
+            <section className={`mon-kpis is-${tiles}`}>
                 <div className="mon-kpi">
                     <span className="mon-kpi-label"><GlobalOutlined /> Countries</span>
                     <strong>{totals.countries}</strong>

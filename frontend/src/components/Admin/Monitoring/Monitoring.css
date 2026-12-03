@@ -21,25 +21,91 @@
 }
 
 /* ── Header ── */
-.mon-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.mon-head-text { min-width: 0; }
+.mon-head { margin-bottom: 14px; }
 .mon-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mon-accent); }
 .mon-head h1 { margin: 6px 0 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--mon-ink); }
-.mon-head p { margin: 0; max-width: 70ch; font-size: 13px; line-height: 1.6; color: var(--mon-muted); }
-.mon-head-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.mon-auto { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--mon-muted); }
+.mon-head p { margin: 0; max-width: 80ch; font-size: 13px; line-height: 1.6; color: var(--mon-muted); }
+.mon-head p a { color: var(--mon-text); font-weight: 600; }
+.mon-head p a:hover { color: var(--mon-accent); }
 
-/* ── Tabs ── */
-.mon-tabs { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--mon-line); overflow-x: auto; }
+/* ── Toolbar: sections on the left, the controls of the section on the right.
+   It stays pinned under the console header (60px, 56px on phones). Its
+   background runs edge to edge of the content card (which clips it), so the
+   page scrolls beneath it at any width. ── */
+.mon { --mon-pin: 60px; }
+.mon-bar-anchor { height: 0; }
+.mon-bar {
+    container: mon-bar / inline-size;
+    position: sticky;
+    top: var(--mon-pin);
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: 0 0 18px;
+    padding: 10px 0;
+}
+.mon-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0 -100vmax;
+    z-index: -1;
+    border-top: 1px solid var(--mon-line);
+    border-bottom: 1px solid var(--mon-line);
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: saturate(180%) blur(8px);
+    transition: box-shadow .2s ease;
+}
+.mon-bar.is-stuck::before { border-top-color: transparent; box-shadow: 0 6px 16px -10px rgba(15, 23, 42, .28); }
+
+.mon-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 3px;
+    border-radius: 11px;
+    background: #f1f3f8;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.mon-tabs::-webkit-scrollbar { display: none; }
 .mon-tab {
+    position: relative;
     display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 14px; border: 0; border-bottom: 2px solid transparent; background: none;
-    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--mon-muted);
-    cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s;
+    height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: none;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--mon-muted);
+    cursor: pointer; white-space: nowrap; transition: color .15s, background .15s, box-shadow .15s;
 }
 .mon-tab:hover { color: var(--mon-ink); }
-.mon-tab.is-active { color: var(--mon-accent); border-bottom-color: var(--mon-accent); }
-.mon-refreshed { margin-left: auto; padding-right: 4px; font-size: 11.5px; color: #94a3b8; white-space: nowrap; }
+.mon-tab.is-active { background: #fff; color: var(--mon-accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 1px 1px rgba(15, 23, 42, .04); }
+.mon-tab:focus-visible { outline: 2px solid var(--mon-accent); outline-offset: 1px; }
+.mon-tab-short { display: none; }
+.mon-tab-dot { width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1; }
+.mon-tab-dot.is-on { background: var(--mon-good); box-shadow: 0 0 0 3px rgba(14, 159, 110, .16); }
+.mon-tab-dot.is-late { background: var(--mon-fair); }
+
+.mon-bar-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin-left: auto; }
+.mon-bar-buttons { display: inline-flex; gap: 6px; }
+.mon-stamp { font-size: 12px; color: #94a3b8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mon-auto { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--mon-text); white-space: nowrap; }
+.mon-status {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 26px; padding: 0 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.mon-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.mon-status.is-on { background: #e7f8f1; color: #047857; }
+.mon-status.is-on i { animation: mon-blink 2s ease-in-out infinite; }
+.mon-status.is-paused { background: #f1f3f8; color: var(--mon-muted); }
+.mon-status.is-late { background: #fff4db; color: #92400e; }
+@keyframes mon-blink { 50% { opacity: .35; } }
+
+.mon-panel { container: mon-panel / inline-size; min-width: 0; }
+.mon-panel:focus-visible { outline: none; }
 
 /* ── Cards ── */
 /* One column that never grows past the page: a wide table scrolls inside its card instead. */
@@ -53,6 +119,10 @@
 
 /* ── Numbers ── */
 .mon-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+/* Rows with fewer tiles fill the width too, instead of leaving empty slots. */
+.mon-kpis.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mon-kpis.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mon-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mon-kpis.is-tight { margin-bottom: 16px; }
 .mon-kpi { padding: 14px; border: 1px solid var(--mon-line); border-radius: 14px; background: #fff; min-width: 0; }
 .mon-kpis.is-tight .mon-kpi { background: var(--mon-soft); border-color: transparent; }
@@ -155,11 +225,34 @@
     .mon-grid { grid-template-columns: minmax(0, 1fr); }
     .mon-head h1 { font-size: 22px; }
 }
+@media (max-width: 767px) {
+    .mon { --mon-pin: 56px; }
+    .mon-bar { padding-top: 8px; padding-bottom: 8px; }
+}
+
+/* The room the page really has (the sidebar takes its share), not the window. */
+@container mon-bar (max-width: 600px) {
+    .mon-tabs { flex: 1 1 100%; }
+    .mon-bar-tools { flex: 1 1 100%; justify-content: space-between; }
+}
+@container mon-bar (max-width: 520px) {
+    /* Five equal sections, icon over a short name, all visible at once. */
+    .mon-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; }
+    .mon-tab { flex-direction: column; justify-content: center; gap: 3px; height: auto; min-height: 44px; padding: 6px 2px; font-size: 11.5px; }
+    .mon-tab > .anticon { font-size: 15px; }
+    .mon-tab-label { display: none; }
+    .mon-tab-short { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .mon-tab-dot { position: absolute; top: 7px; right: calc(50% - 16px); }
+}
+@container mon-panel (max-width: 760px) {
+    .mon-kpis.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 560px) {
-    .mon-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mon-kpis, .mon-kpis.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mon-kpis.is-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .mon-stamp { display: none; }
     .mon-vitals { grid-template-columns: minmax(0, 1fr); }
     .mon-split { grid-template-columns: minmax(0, 1fr); }
-    .mon-head-actions { width: 100%; flex-wrap: wrap; }
     .mon-kpi strong { font-size: 22px; }
     .mon-bars em { display: none; }
 }

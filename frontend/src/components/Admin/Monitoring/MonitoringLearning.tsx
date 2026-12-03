@@ -342,7 +342,7 @@ const MonitoringLearning: React.FC<{ data: Learning | null }> = ({ data }) => {
                         <h3><NotificationOutlined /> From free courses to classes</h3>
                         <span>the campaign card shown in the courses (Marketing)</span>
                     </header>
-                    <div className="mon-kpis is-tight">
+                    <div className="mon-kpis is-tight is-3">
                         <div className="mon-kpi"><span className="mon-kpi-label">Card seen</span><strong>{compact(promotions.views)}</strong></div>
                         <div className="mon-kpi"><span className="mon-kpi-label">Clicks</span><strong>{compact(promotions.clicks)}</strong>
                             <small className="mon-kpi-sub">{promotions.views ? `${Math.round((promotions.clicks / promotions.views) * 1000) / 10}% of views` : '—'}</small></div>
