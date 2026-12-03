@@ -1,7 +1,18 @@
 // Core types for the Guided Study-Path Platform (Architecture #2).
 import type { Level, T } from '../types';
 
-export type StudyGoalId = 'complete' | 'exams' | 'diploma' | 'fluency';
+export const ACTIVE_STUDY_GOALS = ['complete', 'tcf', 'tef', 'diploma', 'fluency'] as const;
+// "exams" still resolves saved paths, assessment links and issued certificates.
+export const STUDY_GOALS = [...ACTIVE_STUDY_GOALS, 'exams'] as const;
+export type StudyGoalId = (typeof STUDY_GOALS)[number];
+export type CanadaExamGoal = Extract<StudyGoalId, 'tcf' | 'tef'>;
+
+export const isStudyGoal = (value: unknown): value is StudyGoalId =>
+  STUDY_GOALS.some(goal => goal === value);
+
+export const isCanadaExamGoal = (goal: StudyGoalId): goal is CanadaExamGoal => goal === 'tcf' || goal === 'tef';
+
+export type ExamModuleSkill = 'listening' | 'reading' | 'writing' | 'speaking' | 'grammar' | 'tracks';
 
 export type StudyStepKind = 'course' | 'listen' | 'read' | 'write' | 'game' | 'checkpoint';
 
@@ -35,6 +46,7 @@ export interface StudyModule {
   id: string;
   title: string;
   theme: string;
+  examSkill?: ExamModuleSkill;
   steps: StudyStep[];
   minutes: number;
 }

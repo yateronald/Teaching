@@ -7,7 +7,7 @@
 //
 // Access, computed from the study paths (studyPath/builder.ts):
 //   visitor  (no account)  module 1 of the "Complete" A1 path
-//   free     (an account)  module 1 of every path (4 goals × 6 levels)
+//   free     (an account)  module 1 of each study path
 //   premium                every other lesson, practice exercise, dictation, and game
 //
 // Writes frontend/learn-private/ (never published by the web server):
@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { canadaExamQuestions } from './canada-exam-questions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'learn-private');
@@ -33,6 +34,7 @@ const vite = await createServer({ root, configFile: false, optimizeDeps: { noDis
 try {
   await vite.ssrLoadModule('/src/learn/ssr.ts');
   const { buildStudyPlan } = await vite.ssrLoadModule('/src/learn/studyPath/builder.ts');
+  const { STUDY_GOALS } = await vite.ssrLoadModule('/src/learn/studyPath/types.ts');
   const { COURSES } = await vite.ssrLoadModule('/src/learn/catalog.ts');
   const { lessonAudioKeys } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
   const { audioKey, normalizeForAudio, NO_AUDIO } = await vite.ssrLoadModule('/src/learn/audio.ts');
@@ -50,7 +52,6 @@ try {
   const { countWords } = await vite.ssrLoadModule('/src/learn/practice/dictation/diff.ts');
 
   // ── 1. The access lists, from module 1 of each path ──
-  const GOALS = ['complete', 'exams', 'diploma', 'fluency'];
   const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   const empty = () => ({ courses: new Set(), ladders: new Map(), items: new Set() });
   const visitor = empty();
@@ -64,7 +65,7 @@ try {
     } else if (src.id) lists.items.add(`${src.type}:${src.id}`);
   };
   for (const lang of ['en', 'fr']) {
-    for (const goal of GOALS) {
+    for (const goal of STUDY_GOALS) {
       for (const level of LEVELS) {
         const plan = buildStudyPlan(goal, level, lang);
         const first = plan.modules[0];
@@ -433,7 +434,7 @@ try {
   };
   const AUDIO_PROMPT_RE = /écoutez|entendez|quelle phrase.*entend|what you hear|listen carefully|listen and|audio only/i;
 
-  const collectModulePool = (steps) => {
+  const collectModulePool = (steps, examSkill) => {
     const raw = [];
     const seen = new Set();
     const pushQ = (q) => {
@@ -451,25 +452,33 @@ try {
       if (src.type === 'course' || src.type === 'ladder') {
         const meta = courseMetaMap.get(src.id);
         const lessons = courseLessonsMap.get(src.id) || [];
-        const list = src.type === 'ladder' ? lessons.filter(l => l.level === src.level) : lessons;
+        const list = src.type === 'ladder'
+          ? lessons.filter(l => l.level === src.level)
+          : examSkill ? lessons.slice(0, src.lessonCount) : lessons;
         for (const lesson of list) {
           for (const st of lesson.steps || []) {
             if (st.kind === 'mcq') {
-              if (st.listen) continue;
+              const key = examSkill && st.listen && st.audio ? keyFor(st.audio, st.voice) : null;
+              const recording = key ? { key, sealed: sealed.has(key) } : null;
+              if (st.listen && !recording) continue;
               const pBi = toBi(st.prompt);
-              if (AUDIO_PROMPT_RE.test(`${pBi.en} ${pBi.fr}`) && !st.fr && !st.doc) continue;
+              if (!recording && AUDIO_PROMPT_RE.test(`${pBi.en} ${pBi.fr}`) && !st.fr && !st.doc) continue;
               const options = (st.options || []).map(o => cleanStr(typeof o === 'string' ? o : (o.fr ?? o.en ?? '')));
               if (options.some(o => !o) || new Set(options).size !== options.length) continue;
-              const passage = st.doc ? String(st.doc.text || '').trim() : undefined;
-              const frLine = st.fr ? cleanStr(st.fr) : '';
+              const passage = st.doc && !recording ? String(st.doc.text || '').trim() : undefined;
+              const frLine = st.fr && !recording ? cleanStr(st.fr) : '';
               const prompt = {
                 en: frLine ? `${cleanStr(pBi.en)}\n« ${frLine} »` : cleanStr(pBi.en),
                 fr: frLine ? `${cleanStr(pBi.fr)}\n« ${frLine} »` : cleanStr(pBi.fr),
               };
               const explain = st.explain ? toBi(st.explain) : { en: '', fr: '' };
               pushQ({
-                section: st.doc ? 'reading' : sectionOfCategory(meta?.category),
+                section: recording ? 'listening'
+                  : examSkill === 'writing' || examSkill === 'speaking' ? examSkill
+                  : st.doc || examSkill === 'reading' ? 'reading'
+                  : examSkill === 'grammar' ? 'grammar' : sectionOfCategory(meta?.category),
                 prompt,
+                ...(recording ? { audio: recording } : {}),
                 ...(passage ? { passage, ...(st.doc?.title ? { passageTitle: toBi(st.doc.title) } : {}) } : {}),
                 options,
                 answer: st.answer,
@@ -485,7 +494,7 @@ try {
                 const pBi = toBi(st.prompt);
                 const explain = st.explain ? toBi(st.explain) : { en: '', fr: '' };
                 pushQ({
-                  section: 'grammar',
+                  section: examSkill === 'writing' || examSkill === 'speaking' ? examSkill : 'grammar',
                   prompt: {
                     en: `${cleanStr(pBi.en) || 'Complete the sentence.'}\n« ${txt} »`,
                     fr: `${cleanStr(pBi.fr) || 'Complétez la phrase.'}\n« ${txt} »`,
@@ -525,8 +534,16 @@ try {
     return raw.slice(0, 30);
   };
 
+  // Sample from every assigned course before taking a second question from it.
+  const collectExamModulePool = (steps, skill) => {
+    const pools = steps.map(step => collectModulePool([step], skill));
+    return Array.from({ length: Math.max(0, ...pools.map(pool => pool.length)) }, (_, i) =>
+      pools.flatMap(pool => pool[i] ? [pool[i]] : [])
+    ).flat();
+  };
+
   const pathModules = {};
-  for (const goal of GOALS) {
+  for (const goal of STUDY_GOALS) {
     for (const level of LEVELS) {
       const planEn = buildStudyPlan(goal, level, 'en');
       const planFr = buildStudyPlan(goal, level, 'fr');
@@ -538,9 +555,25 @@ try {
           title: { en: modEn.title, fr: modFr.title },
           theme: { en: modEn.theme, fr: modFr.theme },
           stepCount: modEn.steps.length,
-          questionPool: collectModulePool(modEn.steps),
+          ...(modEn.examSkill ? { examSkill: modEn.examSkill } : {}),
+          questionPool: modEn.examSkill
+            ? [...collectExamModulePool(modEn.steps, modEn.examSkill), ...(canadaExamQuestions[modEn.id] ?? [])]
+            : collectModulePool(modEn.steps),
         };
       });
+      if (goal === 'tcf' || goal === 'tef') {
+        const modules = pathModules[`${goal}:${level}`];
+        const pool = modules.flatMap(module => module.questionPool);
+        const uniquePrompts = questions => new Set(questions.map(q => q.prompt.fr.trim().toLowerCase())).size;
+        for (const module of modules) {
+          if (uniquePrompts(module.questionPool) < 5) throw new Error(`Insufficient questions for ${module.id}`);
+        }
+        for (const section of ['listening', 'reading', 'writing', 'speaking']) {
+          if (uniquePrompts(pool.filter(q => q.section === section)) < 5) {
+            throw new Error(`Insufficient ${section} questions for the ${goal} ${level} final`);
+          }
+        }
+      }
     }
   }
   fs.writeFileSync(path.join(TMP, 'path-modules.json'), JSON.stringify({ generatedAt: new Date().toISOString(), paths: pathModules }));

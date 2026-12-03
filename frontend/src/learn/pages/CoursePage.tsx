@@ -133,23 +133,30 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   useScrollLock(testing);
   // "Take the adaptive test" links from a locked level land on #test.
   const location = useLocation();
+  const pathLevel = course.ladder ? new URLSearchParams(location.search).get('pathLevel') : null;
   useEffect(() => { if (course.ladder && location.hash === '#test' && lessons.length) setTesting(true); }, [course.ladder, location.hash, lessons.length]);
   // “Start” on a course card: go straight to the lesson to do now, or open Premium modal if locked.
   const navigate = useNavigate();
   useEffect(() => {
-    if (!hasAutostart(location.state) || !mounted || !lessons.length) return;
-    const target = course.ladder ? ladderNext : next;
+    if ((!hasAutostart(location.state) && !pathLevel) || !mounted || !lessons.length) return;
+    if (pathLevel && account.status === 'unknown') return;
+    const target = pathLevel
+      ? lessons.find(l => l.level === pathLevel)
+      : course.ladder ? ladderNext : next;
     if (target) {
       const targetTier = lessonTier(course.id, target);
       if (isTierLocked(account, targetTier)) {
         navigate(location.pathname, { replace: true, state: null });
-        openPremiumModal({ title, tier: targetTier, kind: 'course', level: course.level, to: coursePath(course, lang) });
+        openPremiumModal({ title, tier: targetTier, kind: 'course', level: pathLevel ?? course.level, to: coursePath(course, lang) + location.search });
         return;
       }
-      navigate(lessonPath(course, target, lang), { replace: true, state: AUTOSTART });
+      navigate(lessonPath(course, target, lang), {
+        replace: true,
+        state: pathLevel ? { ...AUTOSTART, assignedLevel: target.level } : AUTOSTART,
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.state, mounted, lessons.length]);
+  }, [location.state, mounted, lessons.length, pathLevel, account.status]);
   const st = course.ladder && mounted ? ladderState(p, course.id) : null;
   const ladderNext = course.ladder ? lessons.find(l => l.level === LEVELS[st?.current ?? 0]) : undefined;
 

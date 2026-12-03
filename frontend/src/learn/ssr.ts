@@ -7,7 +7,9 @@ import { registerLessons, registerPlacement } from './content/registry';
 import { PLACEMENT } from './content/placement';
 import { CATEGORIES, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
-import { finalPath, habitPages, habitPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, pathAssessmentPath, placementPath, progressPath, STUDY_GOALS } from './paths';
+import { finalPath, habitPages, habitPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, moduleAssessmentPath, pathAssessmentPath, placementPath, progressPath } from './paths';
+import { canadaExamModules } from './studyPath/canadaExamTracks';
+import { STUDY_GOALS } from './studyPath/types';
 import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
 import { LEVELS, tx, type CourseAbout, type Lang, type Lesson } from './types';
 import { allLevelPages, categoryLevelPath, levelPath } from './levels';
@@ -113,13 +115,20 @@ export function learnPages(): LearnPage[] {
   };
   both(hubPath, '0.9');
   both(libraryPath, '0.9');
-  ALL_LIBRARY_COLLECTIONS.forEach(col => both(l => libraryCollectionPath(col, l), '0.8'));
+  ALL_LIBRARY_COLLECTIONS.forEach(col => both(l => libraryCollectionPath(col, l), '0.8', col.goalId !== 'exams', true));
   both(placementPath, '0.8');
   both(progressPath, '0.1', false);
   // The learner's own spaces (words, mistakes, welcome, email choices): reachable directly, never in the sitemap.
   habitPages().forEach(pg => both(l => habitPath(pg, l), '0.1', false, true));
   // Assessment URLs must resolve directly even on deployments that serve real 404s.
   STUDY_GOALS.forEach(goal => LEVELS.forEach(level => both(l => pathAssessmentPath(goal, level, l), '0.1', false, true)));
+  for (const goal of ['tcf', 'tef'] as const) {
+    for (const level of LEVELS) {
+      for (const module of canadaExamModules(goal, level)) {
+        both(l => moduleAssessmentPath(goal, level, module.id, l), '0.1', false, true);
+      }
+    }
+  }
   // The account pages (sign in, sign up…): pre-rendered as empty forms, never in the sitemap.
   (['signIn', 'signUp', 'forgot', 'account', 'subscription', 'complete'] as AccountPage[]).forEach(pg => both(l => accountPath(pg, l), '0.1', false));
   both(gamesPath, '0.8');

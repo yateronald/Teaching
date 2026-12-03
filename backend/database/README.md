@@ -47,6 +47,16 @@ The API writes PDFs under `certication/` using the existing R2 credentials. Set 
 
 The certificate QR code points to `/verify` on `https://www.learnfrenchwithnatives.com` by default. `CERTIFICATE_PUBLIC_ORIGIN` can override the origin for another deployment. Deploy the prerendered frontend to serve the public verification page.
 
+### Separate TCF Canada and TEF Canada paths
+
+Apply migration 043 to a database with the module and final assessment tables (038 and 039). Run it before deploying the split paths.
+
+~~~bash
+node backend/database/run-canada-exam-paths-migration.js
+~~~
+
+Deploy the frontend build together with its server-only `learn-private` pack. The assessment API uses the new TCF and TEF module pools in `path-modules.json`.
+
 ### Seed Default Users
 
 To create the default user accounts, run:

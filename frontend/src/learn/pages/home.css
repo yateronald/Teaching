@@ -541,7 +541,7 @@
 /* Scroll reveal (Reveal component): see learn.css .rv for the base rule. */
 
 /* ── Learning paths ─────────────────────────────────────────────────── */
-.ah-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ah-paths { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .ah-paths > .rv { display: flex; }
 .ah-path { position: relative; display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: inherit; text-align: left; box-shadow: var(--shadow-sm); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.25s; }
 .ah-path:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -22px rgba(11, 23, 51, 0.4); }
@@ -635,11 +635,16 @@
 .ah-lvcard em { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--band); font-size: 12.5px; font-style: normal; font-weight: 750; }
 
 /* ── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 1250px) {
+  .ah-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 1100px) {
-  .ah-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ah-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ah-lvcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ah-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .ah-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1060px) {
   .ah-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

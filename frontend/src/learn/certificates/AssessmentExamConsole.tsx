@@ -4,11 +4,14 @@ import {
   CloseCircleFilled, FlagFilled, FlagOutlined, RedoOutlined, SafetyCertificateOutlined,
 } from '@ant-design/icons';
 import type { Lang } from '../types';
+import { mediaUrl } from '../mediaUrl';
+import { loadSealed } from '../sealedAudio';
 import {
   examText,
   type AssessmentAttempt,
   type AssessmentResult,
   type ExamReviewItem,
+  type ExamRecording,
   type ExamSectionId,
 } from './model';
 
@@ -16,18 +19,60 @@ const SECTION_LABELS: Record<Lang, Record<ExamSectionId, string>> = {
   en: {
     grammar: 'Grammar & Structure',
     vocabulary: 'Vocabulary & Precision',
+    listening: 'Listening Comprehension',
     reading: 'Reading Comprehension',
+    writing: 'Writing Strategies',
+    speaking: 'Speaking Strategies',
     applied: 'Applied French',
   },
   fr: {
     grammar: 'Grammaire et structure',
     vocabulary: 'Vocabulaire et précision',
+    listening: 'Compréhension orale',
     reading: 'Compréhension écrite',
+    writing: 'Stratégies à l’écrit',
+    speaking: 'Stratégies à l’oral',
     applied: 'Français appliqué',
   },
 };
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+function QuestionRecording({ audio, lang }: { audio: ExamRecording; lang: Lang }) {
+  const url = mediaUrl(`/learn/audio/${audio.key}.${audio.sealed ? 'dat' : 'mp3'}`);
+  const [source, setSource] = useState(audio.sealed ? '' : url);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const fr = lang === 'fr';
+
+  useEffect(() => {
+    let active = true;
+    if (audio.sealed) {
+      loadSealed(url).then(
+        value => { if (active) setSource(value); },
+        () => { if (active) setFailed(true); },
+      );
+    }
+    return () => { active = false; };
+  }, [audio.sealed, url, retry]);
+
+  return (
+    <div className="lfc-recording">
+      <strong>{fr ? 'Document sonore' : 'Audio recording'}</strong>
+      {failed ? (
+        <p role="status">
+          {fr ? 'Le son est indisponible.' : 'Audio is unavailable.'}{' '}
+          <button className="lx-link" type="button" onClick={() => { setFailed(false); setRetry(n => n + 1); }}>
+            {fr ? 'Réessayer' : 'Retry'}
+          </button>
+        </p>
+      ) : source ? (
+        <audio key={retry} aria-label={fr ? 'Écouter le document' : 'Play the recording'} controls
+          controlsList="nodownload" preload="metadata" src={source} onError={() => setFailed(true)} />
+      ) : <p role="status">{fr ? 'Chargement du son…' : 'Loading audio…'}</p>}
+    </div>
+  );
+}
 
 function formatCountdown(totalSec: number): string {
   const s = Math.max(0, Math.floor(totalSec));
@@ -204,6 +249,7 @@ export function AssessmentExamConsole({
               </button>
             </div>
 
+            {currentQ.audio && <QuestionRecording key={currentQ.id} audio={currentQ.audio} lang={lang} />}
             {currentQ.passage && (
               <div className="lfc-passage" lang="fr">
                 <p className="lfc-passage-label">

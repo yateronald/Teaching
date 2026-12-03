@@ -10,7 +10,7 @@ import { useAccount } from '../account/store';
 import { AUTOSTART, habitPath, hubPath, placementPath, progressPath } from '../paths';
 import { useProgress } from '../progress';
 import { Crumbs, LearnShell, useMounted } from '../shell';
-import { setStudyPath } from '../studyPath/activityStore';
+import { setStudyPath, useStudyPath } from '../studyPath/activityStore';
 import { buildStudyPlan } from '../studyPath/builder';
 import { goalById } from '../studyPath/copy';
 import type { StudyGoalId } from '../studyPath/types';
@@ -25,8 +25,11 @@ import './habits.css';
 type LevelChoice = Level | 'test' | 'beginner';
 const MINUTES = [5, 10, 15, 20, 30];
 
-function goalFor(reason: OnboardReason, exam: 'tcf' | 'delf'): StudyGoalId {
-  if (reason === 'exam') return exam === 'delf' ? 'diploma' : 'exams';
+const EXAM_CHOICES = ['tcf', 'tef', 'delf'] as const;
+type ExamChoice = (typeof EXAM_CHOICES)[number];
+
+function goalFor(reason: OnboardReason, exam: ExamChoice): StudyGoalId {
+  if (reason === 'exam') return exam === 'delf' ? 'diploma' : exam;
   if (reason === 'travel' || reason === 'culture') return 'fluency';
   return 'complete';
 }
@@ -43,14 +46,16 @@ export default function WelcomePage({ lang }: { lang: Lang }) {
 
   const [step, setStep] = useState(0);
   const [reason, setReason] = useState<OnboardReason | null>(prev?.reason ?? null);
-  const [exam, setExam] = useState<'tcf' | 'delf'>('tcf');
+  const savedGoal = useStudyPath().goal;
+  const [exam, setExam] = useState<ExamChoice | null>(null);
   const [level, setLevel] = useState<LevelChoice | null>(prev ? (prev.level === 'test' ? 'test' : prev.level) : null);
   const [minutes, setMinutes] = useState<number>(prev?.minutes ?? 10);
   const [reminders, setReminders] = useState(true);
   const [done, setDone] = useState(false);
 
   const chosenLevel: Level = level && level !== 'test' && level !== 'beginner' ? level : 'A1';
-  const goal = goalFor(reason ?? 'life', exam);
+  const selectedExam = exam ?? (savedGoal === 'tef' ? 'tef' : savedGoal === 'diploma' ? 'delf' : 'tcf');
+  const goal = goalFor(reason ?? 'life', selectedExam);
   const plan = useMemo(() => (done ? buildStudyPlan(goal, chosenLevel, lang) : null), [done, goal, chosenLevel, lang]);
   const firstStep = plan?.modules[0]?.steps[0];
 
@@ -124,8 +129,8 @@ export default function WelcomePage({ lang }: { lang: Lang }) {
                     <>
                       <p className="hb-q" style={{ fontSize: 18, marginTop: 18 }}>{t.examQ}</p>
                       <div className="hb-choices">
-                        {(['tcf', 'delf'] as const).map(x => (
-                          <button key={x} type="button" className={`hb-choice${exam === x ? ' is-on' : ''}`} aria-pressed={exam === x} onClick={() => setExam(x)}>
+                        {EXAM_CHOICES.map(x => (
+                          <button key={x} type="button" className={`hb-choice${selectedExam === x ? ' is-on' : ''}`} aria-pressed={selectedExam === x} onClick={() => setExam(x)}>
                             <strong>{t.exams[x]}</strong>
                           </button>
                         ))}

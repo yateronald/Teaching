@@ -1,4 +1,4 @@
-// Deterministic Study-Path Builder for all 24 tracks (4 Goals × 6 CEFR Levels).
+// Deterministic Study-Path Builder across the six CEFR levels.
 // Combines real catalog items across Courses, Listening (Dialogues, Ear, Audio Docs),
 // Reading (Texts & Missions), Dictations (all 4 methods), and Games into crisp,
 // mixed-skill numbered Modules with zero duplicates and zero broken links.
@@ -17,6 +17,7 @@ import { VERB_COURSES, VERB_ROWS } from '../verbCatalog';
 import { EXPANSION_MODULES } from './expansionModules';
 import { SITUATION_COURSES } from '../catalogSituations';
 import { SITUATION_TOPICS } from '../situationTopics';
+import { canadaExamModules } from './canadaExamTracks';
 import type { StudyGoalId, StudyModule, StudyPlan, StudyStep } from './types';
 
 export interface LevelActivityStats {
@@ -860,6 +861,7 @@ function buildCompleteModules(level: Level, lang: Lang, pool: LevelPool): StudyM
 }
 
 /**
+ * Legacy combined path. These modules retain their IDs for existing mastery records.
  * TCF / TEF courses added to each exam module, per level: task, strategy and
  * vocabulary courses in modules 1–5, practice tests and score targets in a
  * sixth module (only where such courses exist).
@@ -1106,6 +1108,16 @@ export function buildStudyPlan(goal: StudyGoalId, level: Level, lang: Lang): Stu
   switch (goal) {
     case 'exams':
       modules = buildExamModules(level, lang, pool);
+      break;
+    case 'tcf':
+    case 'tef':
+      modules = canadaExamModules(goal, level).map((spec, index) => ({
+        ...makeModule(index + 1, spec.id, spec.title, spec.theme, spec.courses.map(course => {
+          const step = pool.courseStep(course.id);
+          return step && course.ladder ? { ...step, to: `${step.to}?pathLevel=${level}` } : step;
+        }), lang),
+        examSkill: spec.examSkill,
+      }));
       break;
     case 'diploma':
       modules = buildDiplomaModules(level, lang, pool);

@@ -21,15 +21,26 @@ export const GOALS: GoalMeta[] = [
     image: 'scene-greetings',
   },
   {
-    id: 'exams',
+    id: 'tcf',
     badge: b('NCLC 7+ · Express Entry', 'NCLC 7+ · Immigration'),
-    title: b('TCF & TEF Canada', 'TCF & TEF Canada'),
-    shortTitle: b('TCF / TEF Exam', 'TCF / TEF'),
+    title: b('TCF Canada', 'TCF Canada'),
+    shortTitle: b('TCF Canada', 'TCF Canada'),
     subtitle: b(
-      'Targeted exam track across listening, reading, writing & speaking at your target level.',
-      'Préparation ciblée en compréhension orale, écrite, rédaction et oral à votre niveau.',
+      'Practise timed comprehension and the three TCF Canada tasks in writing and speaking.',
+      'Travaillez la compréhension chronométrée et les trois tâches du TCF Canada à l’écrit et à l’oral.',
     ),
     image: 'cat-tcf',
+  },
+  {
+    id: 'tef',
+    badge: b('NCLC 7+ · Express Entry', 'NCLC 7+ · Immigration'),
+    title: b('TEF Canada', 'TEF Canada'),
+    shortTitle: b('TEF Canada', 'TEF Canada'),
+    subtitle: b(
+      'Practise TEF Canada comprehension and the Section A and B tasks in writing and speaking.',
+      'Travaillez la compréhension et les sections A et B du TEF Canada à l’écrit et à l’oral.',
+    ),
+    image: 'cat-tef',
   },
   {
     id: 'diploma',
@@ -55,7 +66,17 @@ export const GOALS: GoalMeta[] = [
   },
 ];
 
-export const goalById = (id: StudyGoalId): GoalMeta => GOALS.find(g => g.id === id) ?? GOALS[0];
+export const LEGACY_EXAM_GOAL: GoalMeta = {
+  id: 'exams',
+  badge: b('Previous study path', 'Ancien parcours'),
+  title: b('TCF & TEF Canada', 'TCF et TEF Canada'),
+  shortTitle: b('TCF & TEF', 'TCF et TEF'),
+  subtitle: b('Combined exam study path.', 'Parcours commun de préparation aux examens.'),
+  image: 'cat-tcf',
+};
+
+export const goalById = (id: StudyGoalId): GoalMeta =>
+  id === 'exams' ? LEGACY_EXAM_GOAL : GOALS.find(g => g.id === id) ?? GOALS[0];
 
 export interface CourseTrackGroup {
   id: 'foundations' | 'grammar' | 'skills' | 'exams';

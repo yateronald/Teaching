@@ -2,12 +2,12 @@
 // organizes all 744 courses into:
 //   1. Real-life Topics & Themes (12 curated cross-catalog collections)
 //   2. Core Language Skills (10 categories) & Exams / Career (4 categories)
-//   3. Guided Learning Paths (4 level-by-level goals from A1 to C2)
+//   3. Guided Learning Paths from A1 to C2
 import { CATEGORIES } from './categories';
 import { COURSES, courseById, pathCourses } from './catalog';
 import { buildStudyPlan } from './studyPath/builder';
-import { GOALS } from './studyPath/copy';
-import type { StudyGoalId } from './studyPath/types';
+import { GOALS, LEGACY_EXAM_GOAL } from './studyPath/copy';
+import type { GoalMeta, StudyGoalId } from './studyPath/types';
 import { LEVELS, b, type CategoryId, type CourseMeta, type Lang, type T } from './types';
 
 export type LibraryKind = 'theme' | 'skill' | 'exam' | 'path';
@@ -410,11 +410,13 @@ export const EXAM_COLLECTIONS: LibraryCollection[] = EXAM_CATEGORY_IDS.map(id =>
   makeCategoryCollection(id, 'exam', RELATED_BY_CAT[id] ?? [])
 );
 
-// ── 3. Guided Learning Paths (4 collections) ─────────────────────────────────
+// ── 3. Guided Learning Paths ─────────────────────────────────────────────────
 
 const PATH_SLUG: Record<StudyGoalId, Record<Lang, string>> = {
   complete: { en: 'path-complete-french', fr: 'parcours-francais-complet' },
   exams: { en: 'path-tcf-tef-canada', fr: 'parcours-tcf-tef-canada' },
+  tcf: { en: 'path-tcf-canada', fr: 'parcours-tcf-canada' },
+  tef: { en: 'path-tef-canada', fr: 'parcours-tef-canada' },
   diploma: { en: 'path-delf-dalf', fr: 'parcours-delf-dalf' },
   fluency: { en: 'path-daily-fluency', fr: 'parcours-aisance-quotidienne' },
 };
@@ -425,9 +427,11 @@ const PATH_DESC: Record<StudyGoalId, T> = {
     'Tous les cours du parcours Français complet du A1 au C2 : bases, grammaire, conjugaison, lecture, écoute et aisance au quotidien.',
   ),
   exams: b(
-    'Targeted courses drawn from the TCF & TEF Canada study track across A1 to C2: comprehension strategies, immigration themes, grammar precision and expression.',
-    'Les cours du parcours TCF & TEF Canada du A1 au C2 : stratégies de compréhension, thèmes d’immigration, précision grammaticale et expression.',
+    'Courses from the previous combined path. Find the current TCF Canada and TEF Canada paths in the related collections.',
+    'Cours de l’ancien parcours commun. Retrouvez les parcours TCF Canada et TEF Canada dans les collections associées.',
   ),
+  tcf: b('The TCF Canada syllabus from A1 to C2, with comprehension strategies, three writing and speaking tasks, and practice tests.', 'Le programme du TCF Canada du A1 au C2, avec stratégies de compréhension, trois tâches à l’écrit et à l’oral et tests blancs.'),
+  tef: b('The TEF Canada syllabus from A1 to C2, with comprehension drills, Section A and B practice, and practice tests.', 'Le programme du TEF Canada du A1 au C2, avec exercices de compréhension, entraînements aux sections A et B et tests blancs.'),
   diploma: b(
     'Every course curated for the DELF & DALF track across levels A1 to C2: structured argumentation, synthesis writing, grammar accuracy and listening.',
     'Les cours du parcours DELF & DALF du A1 au C2 : argumentation structurée, synthèse de documents, grammaire et compréhension.',
@@ -440,7 +444,9 @@ const PATH_DESC: Record<StudyGoalId, T> = {
 
 const PATH_RELATED: Record<StudyGoalId, string[]> = {
   complete: ['beginner', 'grammar', 'conversation', 'travel-transport'],
-  exams: ['tcf', 'tef-quebec', 'canada-quebec', 'listening'],
+  exams: ['path-tcf', 'path-tef'],
+  tcf: ['tcf', 'canada-quebec', 'listening'],
+  tef: ['tef-quebec', 'canada-quebec', 'listening'],
   diploma: ['delf-dalf', 'reading', 'grammar', 'study-education'],
   fluency: ['conversation', 'listening', 'expressions', 'social-relationships'],
 };
@@ -474,26 +480,31 @@ function coursesForStudyGoal(goalId: StudyGoalId): CourseMeta[] {
   return sorted;
 }
 
-export const PATH_COLLECTIONS: LibraryCollection[] = GOALS.map(g => ({
-  id: `path-${g.id}`,
-  kind: 'path',
-  slug: PATH_SLUG[g.id],
-  name: g.title,
-  tagline: g.subtitle,
-  description: PATH_DESC[g.id],
-  image: g.image,
-  get courses() {
-    return coursesForStudyGoal(g.id);
-  },
-  relatedIds: PATH_RELATED[g.id],
-  goalId: g.id,
-}));
+function makePathCollection(g: GoalMeta): LibraryCollection {
+  return {
+    id: `path-${g.id}`,
+    kind: 'path',
+    slug: PATH_SLUG[g.id],
+    name: g.title,
+    tagline: g.subtitle,
+    description: PATH_DESC[g.id],
+    image: g.image,
+    get courses() {
+      return coursesForStudyGoal(g.id);
+    },
+    relatedIds: PATH_RELATED[g.id],
+    goalId: g.id,
+  };
+}
+
+export const PATH_COLLECTIONS = GOALS.map(makePathCollection);
 
 export const ALL_LIBRARY_COLLECTIONS: LibraryCollection[] = [
   ...THEME_COLLECTIONS,
   ...SKILL_COLLECTIONS,
   ...EXAM_COLLECTIONS,
   ...PATH_COLLECTIONS,
+  makePathCollection(LEGACY_EXAM_GOAL),
 ];
 
 export const collectionById = (id: string): LibraryCollection | undefined =>

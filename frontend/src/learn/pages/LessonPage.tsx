@@ -60,6 +60,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   const { openDemo } = useDemo();
   const p = useProgress();
   const mounted = useMounted();
+  const location = useLocation();
   const [phase, setPhase] = useState<'intro' | 'play' | 'end'>('intro');
   const [run, setRun] = useState(0);
   const [outcome, setOutcome] = useState<PlayerOutcome | null>(null);
@@ -89,7 +90,8 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   // Levelled course: where this level stands for the learner.
   const ladder = !!course.ladder && !!lesson.level;
   const lvlIdx = lesson.level ? LEVELS.indexOf(lesson.level) : -1;
-  const locked = ladder && mounted && lvlIdx > ladderState(p, course.id).unlocked && !force;
+  const assigned = ladder && location.state?.assignedLevel === lesson.level;
+  const locked = ladder && mounted && lvlIdx > ladderState(p, course.id).unlocked && !force && !assigned;
   const afterHref = next ? lessonPath(course, next, lang) : ladder ? coursePath(course, lang) : finalPath(course, lang);
 
   const finish = useCallback((o: PlayerOutcome) => {
@@ -122,15 +124,15 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
 
   // Arriving from “Start the course”, a lesson in the list or “Next lesson”:
   // the player opens at once. The state is cleared so a reload shows the page.
-  const location = useLocation();
   const navigate = useNavigate();
   const autostart = hasAutostart(location.state);
   useEffect(() => {
     if (!autostart || !mounted || locked || gated) return;
+    if (assigned) setForce(true);
     navigate(location.pathname, { replace: true, state: null });
     start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autostart, mounted, locked, gated, lesson.id]);
+  }, [autostart, mounted, locked, gated, lesson.id, assigned]);
 
   const t = ui.ladder;
   const end = (() => {

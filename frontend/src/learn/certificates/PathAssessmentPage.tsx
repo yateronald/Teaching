@@ -15,7 +15,7 @@ import { moduleAssessmentPath, pathAssessmentPath } from '../paths';
 import { Crumbs, LearnShell, LevelChip } from '../shell';
 import { setStudyPath } from '../studyPath/activityStore';
 import { goalById } from '../studyPath/copy';
-import type { StudyGoalId } from '../studyPath/types';
+import { isCanadaExamGoal, type StudyGoalId } from '../studyPath/types';
 import { UI } from '../ui';
 import { tx, type Lang, type Level } from '../types';
 import { AssessmentExamConsole } from './AssessmentExamConsole';
@@ -387,6 +387,9 @@ function Assessment({ lang, goal, level }: Props) {
       {/* Final Examination Blueprint & Action Card */}
       <section className="lfc-panel">
         <h2>{fr ? 'Format de l’examen final' : 'Final Examination Blueprint'}</h2>
+        {isCanadaExamGoal(goal) && <p>{fr
+          ? 'Cette évaluation du parcours combine des enregistrements, des textes et des questions sur les stratégies à l’écrit et à l’oral.'
+          : 'This path assessment combines recorded listening, reading passages, and questions about writing and speaking strategies.'}</p>}
         <dl className="lfc-facts lfc-facts-4">
           <div>
             <dt><QuestionCircleOutlined aria-hidden /> {fr ? 'Questions' : 'Questions'}</dt>

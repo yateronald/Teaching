@@ -5,7 +5,12 @@ export type BiText = { en: string; fr: string };
 
 export const CERTIFICATES_API = '/learn/certificates';
 
-export type ExamSectionId = 'grammar' | 'vocabulary' | 'reading' | 'applied';
+export type ExamSectionId = 'grammar' | 'vocabulary' | 'listening' | 'reading' | 'writing' | 'speaking' | 'applied';
+
+export interface ExamRecording {
+  key: string;
+  sealed: boolean;
+}
 
 export interface ExamSectionMeta {
   id: ExamSectionId;
@@ -52,6 +57,7 @@ export interface ExamQuestion {
   section?: ExamSectionId;
   passage?: string;
   passageTitle?: BiText | string;
+  audio?: ExamRecording;
   prompt: BiText | string;
   options: (BiText | string)[];
 }

@@ -96,6 +96,10 @@
 .lfc-sec-pill.is-vocabulary { background: #ecfeff; color: #155e75; }
 .lfc-sec-pill.is-reading { background: #fef3c7; color: #92400e; }
 .lfc-sec-pill.is-applied { background: #eff6ff; color: #1d4ed8; }
+.lfc-sec-pill.is-listening, .lfc-sec-pill.is-writing, .lfc-sec-pill.is-speaking { background: #eff6ff; color: #1e3a5f; }
+.lfc-recording { display: grid; gap: 8px; margin: 0 0 18px; }
+.lfc-recording audio { width: min(100%, 420px); }
+.lfc-recording p { margin: 0; }
 
 /* Paused banner & Gate notice */
 .lfc-paused-banner {

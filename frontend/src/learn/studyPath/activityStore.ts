@@ -7,7 +7,7 @@ import { PASS_MARK, courseDone, useProgress, type Progress } from '../progress';
 import { formatGrade, type DictationBest } from '../practice/dictation/diff';
 import { isSignedIn, signedInUserId } from '../account/store';
 import { notifyProgressChanged } from '../account/progressSyncBus';
-import type { SavedStudyPath, StepCompletion, StudyGoalId, StudyStep } from './types';
+import { isStudyGoal, type SavedStudyPath, type StepCompletion, type StudyGoalId, type StudyStep } from './types';
 
 const PATH_KEY = 'lfwn-study-path-v1';
 const DOCS_KEY = 'lfwn-listening-v1';
@@ -46,10 +46,6 @@ let pathCache: SavedStudyPath = DEFAULT_PATH;
 let pathLoadedForKey: string | null = null;
 const pathListeners = new Set<() => void>();
 
-function isGoal(x: unknown): x is StudyGoalId {
-  return x === 'complete' || x === 'exams' || x === 'diploma' || x === 'fluency';
-}
-
 function isLevel(x: unknown): x is Level {
   return typeof x === 'string' && (LEVELS as readonly string[]).includes(x);
 }
@@ -69,7 +65,7 @@ function readStudyPath(): SavedStudyPath {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SavedStudyPath>;
       pathCache = {
-        goal: isGoal(parsed.goal) ? parsed.goal : 'complete',
+        goal: isStudyGoal(parsed.goal) ? parsed.goal : 'complete',
         level: isLevel(parsed.level) ? parsed.level : 'A1',
         picked: Boolean(parsed.picked),
         updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
@@ -334,7 +330,7 @@ export function hydrateServerActivity(
 
   const curPath = readStudyPath();
   let nextPath = curPath;
-  if (serverStudyPath && isGoal(serverStudyPath.goal) && isLevel(serverStudyPath.level)) {
+  if (serverStudyPath && isStudyGoal(serverStudyPath.goal) && isLevel(serverStudyPath.level)) {
     const srvPath: SavedStudyPath = {
       goal: serverStudyPath.goal,
       level: serverStudyPath.level,

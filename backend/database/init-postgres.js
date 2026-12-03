@@ -387,7 +387,7 @@ class PostgreSQLDatabase {
                         CREATE TABLE IF NOT EXISTS learn_path_assessment_attempts (
                             id UUID PRIMARY KEY,
                             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'diploma', 'fluency')),
+                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'tcf', 'tef', 'diploma', 'fluency')),
                             level CHAR(2) NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
                             questions JSONB NOT NULL,
                             pass_percent SMALLINT NOT NULL CHECK (pass_percent BETWEEN 1 AND 100),
@@ -460,7 +460,7 @@ class PostgreSQLDatabase {
                         CREATE TABLE IF NOT EXISTS learn_module_assessment_attempts (
                             id UUID PRIMARY KEY,
                             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'diploma', 'fluency')),
+                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'tcf', 'tef', 'diploma', 'fluency')),
                             level CHAR(2) NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
                             module_id VARCHAR(80) NOT NULL,
                             module_index SMALLINT NOT NULL CHECK (module_index >= 1),
@@ -489,7 +489,7 @@ class PostgreSQLDatabase {
                     await this.client.query(`
                         CREATE TABLE IF NOT EXISTS learn_module_mastery (
                             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'diploma', 'fluency')),
+                            goal VARCHAR(10) NOT NULL CHECK (goal IN ('complete', 'exams', 'tcf', 'tef', 'diploma', 'fluency')),
                             level CHAR(2) NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
                             module_id VARCHAR(80) NOT NULL,
                             module_index SMALLINT NOT NULL CHECK (module_index >= 1),

@@ -59,6 +59,8 @@ const ACTIVITY_ICONS = [<CustomerServiceOutlined />, <AudioOutlined />, <DragOut
 const GOAL_ICON: Record<StudyGoalId, ReactNode> = {
   complete: <RocketOutlined />,
   exams: <TrophyOutlined />,
+  tcf: <TrophyOutlined />,
+  tef: <TrophyOutlined />,
   diploma: <BookOutlined />,
   fluency: <CustomerServiceOutlined />,
 };
@@ -684,7 +686,7 @@ export default function HubPage({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {/* ── Learning paths: four goals as picture cards, then the starting level ── */}
+      {/* ── Learning paths, then the starting level ── */}
       {/* Learners who already chose a path see a one-line summary instead (pathFolded). */}
       <section className={`ah-sec${pathFolded ? ' is-folded' : ''}`} id="paths" aria-labelledby="ah-paths-title">
         <div className="lp-wrap">
@@ -703,7 +705,9 @@ export default function HubPage({ lang }: { lang: Lang }) {
                   {fr ? 'Voir mes modules' : 'See my modules'} <ArrowRightOutlined />
                 </button>
                 <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setEditPath(true)}>
-                  <SwapOutlined /> {fr ? 'Changer d’objectif ou de niveau' : 'Change goal or level'}
+                  <SwapOutlined /> {activeGoal === 'exams'
+                    ? (fr ? 'Choisir le TCF ou le TEF' : 'Choose TCF or TEF')
+                    : (fr ? 'Changer d’objectif ou de niveau' : 'Change goal or level')}
                 </button>
               </div>
             </div>
@@ -712,7 +716,7 @@ export default function HubPage({ lang }: { lang: Lang }) {
               <Reveal className="ah-head">
                 <p className="lp-eyebrow">{fr ? 'Étape 1 · Votre objectif' : 'Step 1 · Your goal'}</p>
                 <h2 id="ah-paths-title">{fr ? 'Choisissez votre parcours' : 'Choose your learning path'}</h2>
-                <p>{fr ? 'Chaque parcours assemble cours, dialogues, lectures et dictées en modules, niveau par niveau.' : 'Each path brings courses, dialogues, reading and dictations together in modules, level by level.'}</p>
+                <p>{fr ? 'Choisissez votre objectif et avancez par modules, avec des activités et des évaluations adaptées à votre niveau.' : 'Choose your goal and work through modules with activities and assessments for your level.'}</p>
               </Reveal>
               <div className="ah-paths" role="radiogroup" aria-label={fr ? 'Votre objectif' : 'Your goal'}>
                 {GOALS.map((g, i) => {
@@ -729,7 +733,7 @@ export default function HubPage({ lang }: { lang: Lang }) {
                           <span className="ah-path-k">{tx(g.badge, lang)}</span>
                           <strong>{tx(g.title, lang)}</strong>
                           <span className="ah-path-sub">{tx(g.subtitle, lang)}</span>
-                          <span className="ah-path-meta">{fr ? '6 niveaux · À votre rythme · Gratuit' : '6 levels · Self-paced · Free'}</span>
+                          <span className="ah-path-meta">{fr ? `6 niveaux · ${freeAll ? 'Gratuit' : 'Module 1 gratuit'}` : `6 levels · ${freeAll ? 'Free' : 'Free first module'}`}</span>
                         </span>
                       </button>
                     </Reveal>

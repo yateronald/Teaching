@@ -16,6 +16,7 @@ import { AUTOSTART, hubPath, libraryCollectionPath, libraryPath } from '../paths
 import { courseDone, useProgress } from '../progress';
 import { libraryCollectionJsonLd } from '../schema';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
+import { setStudyGoal } from '../studyPath/activityStore';
 import { LEVELS, tx, type CategoryId, type CourseMeta, type Lang, type Level } from '../types';
 import { UI } from '../ui';
 import './library.css';
@@ -297,6 +298,12 @@ export default function LibraryCollectionPage({ lang, collection }: { lang: Lang
                 </div>
 
                 <div className="lib-col-cta-row">
+                  {(collection.goalId === 'tcf' || collection.goalId === 'tef') && (
+                    <Link className="lp-btn lp-btn-ghost lp-btn-lg" to={`${hubPath(lang)}#roadmap`}
+                      onClick={() => setStudyGoal(collection.goalId!, true)}>
+                      {fr ? 'Voir le parcours guidé' : 'View guided path'} <ArrowRightOutlined />
+                    </Link>
+                  )}
                   {nextCourse && (
                     nextLocked ? (
                       <button

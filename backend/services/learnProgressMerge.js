@@ -12,7 +12,7 @@ const { mergeHabits } = require('./learnHabitsMerge');
 const EMPTY_PROGRESS = Object.freeze({ v: 1, lessons: {}, finals: {}, xp: 0, days: [], badges: [] });
 const EMPTY_PRACTICE = Object.freeze({ dialogues: {}, ear: {}, dictations: {}, docs: {}, missions: {} });
 
-const VALID_GOALS = new Set(['complete', 'exams', 'diploma', 'fluency']);
+const VALID_GOALS = new Set(['complete', 'exams', 'tcf', 'tef', 'diploma', 'fluency']);
 const VALID_LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 const VALID_RECENT_KINDS = new Set([
     'lesson', 'final', 'course_test', 'placement',

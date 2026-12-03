@@ -15,11 +15,21 @@ const FINAL_TIME_MINUTES = 35;
 const PATHS = Object.freeze({
     complete: 'Complete French',
     exams: 'TCF & TEF Canada',
+    tcf: 'TCF Canada',
+    tef: 'TEF Canada',
     diploma: 'DELF & DALF Prep',
     fluency: 'Daily Fluency Studio',
 });
 
 const LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+const CANADA_EXAM_SECTIONS = Object.freeze([
+    { id: 'listening', label: { en: 'Listening comprehension', fr: 'Compréhension orale' } },
+    bank.SECTIONS.find(section => section.id === 'reading'),
+    { id: 'writing', label: { en: 'Writing strategies', fr: 'Stratégies à l’écrit' } },
+    { id: 'speaking', label: { en: 'Speaking strategies', fr: 'Stratégies à l’oral' } },
+]);
+const RESULT_SECTIONS = [...bank.SECTIONS, ...CANADA_EXAM_SECTIONS.filter(section => section.id !== 'reading')];
+const isCanadaExam = goal => goal === 'tcf' || goal === 'tef';
 const idAlphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const certificateIdPattern = /^LFWN-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/;
 
@@ -152,6 +162,7 @@ function hydratePoolQuestion(item) {
         section: item.section || 'applied',
         ...(item.passage ? { passage: item.passage } : {}),
         ...(item.passageTitle ? { passageTitle: item.passageTitle } : {}),
+        ...(item.audio ? { audio: item.audio } : {}),
         prompt: item.prompt,
         options,
         correct: options.indexOf(correctText),
@@ -159,26 +170,54 @@ function hydratePoolQuestion(item) {
     };
 }
 
-function buildModuleQuestions(spec, goal, level) {
-    const pool = shuffled(spec.questionPool || []);
-    const selected = [];
-    const usedPrompts = new Set();
+function promptKey(item) {
+    return (typeof item.prompt === 'string' ? item.prompt : (item.prompt?.fr || item.prompt?.en || '')).trim().toLowerCase();
+}
 
+function selectQuestions(pool, count, usedPrompts = new Set()) {
+    const selected = [];
     for (const item of pool) {
-        if (selected.length >= MODULE_QUESTION_COUNT) break;
-        const pText = typeof item.prompt === 'string' ? item.prompt : (item.prompt?.fr || item.prompt?.en || '');
-        const key = pText.trim().toLowerCase();
+        if (selected.length >= count) break;
+        const key = promptKey(item);
         if (!key || usedPrompts.has(key)) continue;
         usedPrompts.add(key);
         selected.push(hydratePoolQuestion(item));
     }
+    return selected;
+}
 
-    if (selected.length < MODULE_QUESTION_COUNT) {
+function moduleQuestionCount(spec) {
+    if (!spec.examSkill) return MODULE_QUESTION_COUNT;
+    const unique = new Set((spec.questionPool || []).map(promptKey).filter(Boolean));
+    return Math.min(MODULE_QUESTION_COUNT, unique.size);
+}
+
+function buildModuleQuestions(spec, goal, level) {
+    const pool = shuffled(spec.questionPool || []);
+    const usedPrompts = new Set();
+    const prioritized = spec.examSkill
+        ? [...pool.filter(q => q.section === spec.examSkill), ...pool.filter(q => q.section !== spec.examSkill)]
+        : pool;
+    const selected = selectQuestions(prioritized, MODULE_QUESTION_COUNT, usedPrompts);
+
+    if (!spec.examSkill && selected.length < MODULE_QUESTION_COUNT) {
         const extra = bank.buildModuleSupplementQuestions(goal, level, usedPrompts, MODULE_QUESTION_COUNT - selected.length);
         selected.push(...extra);
     }
 
     return selected;
+}
+
+function buildCanadaExamQuestions(goal, level) {
+    const pool = getPathModules(goal, level).flatMap(mod => mod.questionPool || []);
+    const usedPrompts = new Set();
+    const target = FINAL_QUESTION_COUNT / CANADA_EXAM_SECTIONS.length;
+    const questions = CANADA_EXAM_SECTIONS.flatMap(({ id }) =>
+        selectQuestions(shuffled(pool.filter(q => q.section === id)), target, usedPrompts));
+    if (questions.length !== FINAL_QUESTION_COUNT) {
+        throw new Error(`Incomplete final assessment pool for ${goal} ${level}`);
+    }
+    return questions;
 }
 
 function publicAttempt(row) {
@@ -189,11 +228,12 @@ function publicAttempt(row) {
         passPercent: row.pass_percent,
         moduleId: row.module_id || undefined,
         moduleIndex: row.module_index || undefined,
-        questions: (row.questions || []).map(({ id, section, passage, passageTitle, prompt, options }) => ({
+        questions: (row.questions || []).map(({ id, section, passage, passageTitle, audio, prompt, options }) => ({
             id,
             section: section || 'applied',
             ...(passage ? { passage } : {}),
             ...(passageTitle ? { passageTitle } : {}),
+            ...(audio ? { audio } : {}),
             prompt,
             options,
         })),
@@ -289,7 +329,7 @@ async function getPathModulesStatus(db, userId, goal, level) {
             title: spec.title,
             theme: spec.theme,
             stepCount: spec.stepCount,
-            questionCount: MODULE_QUESTION_COUNT,
+            questionCount: moduleQuestionCount(spec),
             timeLimitMinutes: MODULE_TIME_MINUTES,
             passPercent: m?.pass_percent ?? settings.modulePassPercent,
             currentPassPercent: settings.modulePassPercent,
@@ -350,7 +390,7 @@ async function getModuleAssessmentStatus(db, userId, goal, level, moduleId, effe
         certificatesEnabled: pathStatus.certificatesEnabled,
         finalPassPercent: pathStatus.finalPassPercent,
         passPercent: pathStatus.modulePassPercent,
-        questionCount: MODULE_QUESTION_COUNT,
+        questionCount: modEntry.questionCount,
         timeLimitMinutes: MODULE_TIME_MINUTES,
         canStart: hasAccess && modEntry.unlocked,
         accessRequired: !hasAccess ? 'premium' : null,
@@ -393,6 +433,7 @@ async function startModuleAttempt(db, userId, goal, level, moduleId) {
     if (count.total >= 6) return { limited: true };
 
     const questions = buildModuleQuestions(spec, goal, level);
+    if (questions.length === 0) throw new Error(`Empty module assessment pool for ${moduleId}`);
     const inserted = await db.get(
         `INSERT INTO learn_module_assessment_attempts
             (id, user_id, goal, level, module_id, module_index, questions, pass_percent, expires_at)
@@ -441,7 +482,7 @@ function gradeQuestions(questions, answers) {
         });
     }
 
-    const sectionBreakdown = bank.SECTIONS
+    const sectionBreakdown = RESULT_SECTIONS
         .filter(s => sectionTotals.has(s.id))
         .map(s => {
             const st = sectionTotals.get(s.id);
@@ -574,7 +615,8 @@ async function getFinalAssessmentStatus(db, userId, goal, level, effectiveLevel)
         modulePassPercent: modCheck.settings.modulePassPercent,
         questionCount: FINAL_QUESTION_COUNT,
         timeLimitMinutes: FINAL_TIME_MINUTES,
-        sections: bank.SECTIONS,
+        sections: (isCanadaExam(goal) ? CANADA_EXAM_SECTIONS : bank.SECTIONS)
+            .map(section => ({ ...section, target: FINAL_QUESTION_COUNT / 4 })),
         canStart: effectiveLevel === 'premium',
         allModulesPassed: modCheck.allPassed,
         passedModulesCount: modCheck.passedCount,
@@ -617,7 +659,9 @@ async function startAttempt(db, userId, goal, level) {
     );
     if (count.total >= 4) return { limited: true };
 
-    const questions = bank.buildFinalExamQuestions(goal, level, FINAL_QUESTION_COUNT);
+    const questions = isCanadaExam(goal)
+        ? buildCanadaExamQuestions(goal, level)
+        : bank.buildFinalExamQuestions(goal, level, FINAL_QUESTION_COUNT);
     const inserted = await db.get(
         `INSERT INTO learn_path_assessment_attempts
             (id, user_id, goal, level, questions, pass_percent, expires_at)

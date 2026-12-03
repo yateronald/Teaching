@@ -27,7 +27,7 @@ import type { DictationCourse } from './practice/dictation/types';
 import type { TextMeta } from './practice/types';
 import type { CategoryMeta, CourseMeta, Lang, Lesson, Level } from './types';
 import { accountPageOf, type AccountPage } from './account/paths';
-import type { StudyGoalId } from './studyPath/types';
+import { STUDY_GOALS, type StudyGoalId } from './studyPath/types';
 
 export { LEARN_BASE, categoryPath, coursePath };
 
@@ -70,7 +70,6 @@ export const FINAL_SLUG: Record<Lang, string> = { en: 'final-assessment', fr: 'e
 export const finalPath = (course: CourseMeta, lang: Lang) => `${coursePath(course, lang)}${FINAL_SLUG[lang]}/`;
 export const PATH_ASSESSMENT_SLUG: Record<Lang, string> = { en: 'path-assessment', fr: 'evaluation-du-parcours' };
 export const MODULE_ASSESSMENT_SLUG: Record<Lang, string> = { en: 'module-assessment', fr: 'evaluation-du-module' };
-export const STUDY_GOALS = ['complete', 'exams', 'diploma', 'fluency'] as const;
 export const pathAssessmentPath = (goal: StudyGoalId, level: Level, lang: Lang) =>
   `${LEARN_BASE[lang]}${PATH_ASSESSMENT_SLUG[lang]}/${goal}/${level.toLowerCase()}/`;
 export const moduleAssessmentPath = (goal: StudyGoalId, level: Level, moduleId: string, lang: Lang) =>
