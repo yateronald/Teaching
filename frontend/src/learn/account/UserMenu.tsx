@@ -6,6 +6,8 @@ import {
   BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { habitPath, progressPath } from '../paths';
+import { PointsCoin, PointsPill } from '../points/PointsPill';
+import { usePoints } from '../points/store';
 import type { Lang } from '../types';
 import { resolveUserBadge } from './identity';
 import { accountPath } from './paths';
@@ -16,6 +18,7 @@ const LABEL = {
     menu: 'Account menu',
     dashboard: 'My Dashboard',
     words: 'My words',
+    points: 'My points',
     profile: 'Profile',
     subscription: 'Subscription',
     portal: (badge: string) => `${badge} portal`,
@@ -27,6 +30,7 @@ const LABEL = {
     menu: 'Menu du compte',
     dashboard: 'Mon tableau de bord',
     words: 'Mes mots',
+    points: 'Mes points',
     profile: 'Profil',
     subscription: 'Abonnement',
     portal: (badge: string) => `Portail ${badge}`,
@@ -43,6 +47,9 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  // The points program: website learner accounts only (not team or portal accounts).
+  const pointsUser = account.user && identity && !['staff', 'portal'].includes(identity.variant) ? account.user.id : null;
+  const points = usePoints(pointsUser);
 
   useEffect(() => {
     setOpen(false);
@@ -81,6 +88,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
 
   return (
     <div className="lp-um" ref={rootRef}>
+      {pointsUser && <PointsPill lang={lang} userId={pointsUser} variant={variant} />}
       <button
         type="button"
         className={triggerClass}
@@ -131,6 +139,18 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
               >
                 <BookOutlined aria-hidden />
                 <span>{t.words}</span>
+              </Link>
+            )}
+            {pointsUser && points?.enabled && (
+              <Link
+                to={habitPath('points', lang)}
+                role="menuitem"
+                className="lp-um-item"
+                onClick={() => setOpen(false)}
+              >
+                <PointsCoin size={16} />
+                <span>{t.points}</span>
+                <em className="lp-um-tag is-points">{points.balance.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')}</em>
               </Link>
             )}
             {account.user ? (

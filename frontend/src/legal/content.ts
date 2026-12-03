@@ -25,7 +25,7 @@ export const TERMS_VERSION = '2026-12';
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
   metaDescription: 'How Learn French with Natives collects, uses, shares and protects your personal information, and how to exercise your rights.',
-  updated: 'Last updated: December 1, 2026',
+  updated: 'Last updated: December 2, 2026',
   intro: [
     'Learn French with Natives (“we”, “us”) is an online French school based in Québec, Canada. This policy explains what personal information we collect when you use learnfrenchwithnatives.com, our online courses, the student portal and our live classes, why we collect it, who receives it, how long we keep it, and the rights you have over it.',
     'We collect only what we need to teach you and to run the service. We do not sell your personal information, and we do not use advertising trackers.',
@@ -54,7 +54,7 @@ const privacyEn: LegalDoc = {
         'When you use the online courses, we record which locked lessons your account opened and when (kept 180 days), to apply the access you paid for and to detect abuse such as mass copying.',
         'When you study with your account, we save your learning progress on our servers so you find it on all your devices: the lessons, exercises, quizzes and exams you completed and their scores, your study path, your certificates, your daily goal and the minutes you studied each day (only while a lesson, exercise or review is open and you are active), your streak, the words in “My words” and when you reviewed them, the questions you missed (“My mistakes”), and your answers to the welcome questions (why you learn French, your level, your daily time). We use it to show your dashboard and to send the learning emails you keep on. You can reset your progress from your dashboard.',
         'Learning emails: unless you turn them off, we use your progress (streak, last activity, minutes, lessons and words of the week) and your time zone to send a streak reminder, a comeback email after a few days away, or a Monday progress report. Each email has a one-click link to stop them, and you can change them at any time in your email preferences.',
-        'Invitations: if you invite friends with your personal link, we record who invited whom, and whether the invitation qualified for a reward. The link contains a random code, never your name or email.',
+        'Invitations and points: if you invite friends with your personal link, we record who invited whom, how many times your link was opened (a count only: nothing is kept about the visitor), and the steps each invited friend reached (email confirmed, lessons completed, a module test passed, a first paid plan). Your points are kept in a history: each line shows what earned or used them, its date and its status. To prevent fake invitations, we compare the internet addresses already recorded for the signed-in devices of the person who invites and of the friend; nothing new is collected for this check. The link contains a random code, never your name or email.',
         'To keep your account safe, we record the devices signed in to it (for example “Chrome on Windows”), the IP address and the dates of each sign-in, and failed sign-in attempts.',
         'When you pay for Premium, the payment is made on Paystack’s secure page. We never receive your card number, its security code or your mobile money PIN. We keep the offer, amount, currency, date, status and reference of the payment, the customer and payment-method type Paystack gives us (for example “card”), and the status of any subscription.',
         'If you are a student of our live classes or part of a company program, your account is created by us or by your company. We then also process your class enrolment, attendance, quiz and exam-practice answers (including written texts and voice recordings of speaking practice), results, notifications, the optional profile photo, and recordings of live classes.',
@@ -97,7 +97,7 @@ const privacyEn: LegalDoc = {
           'Infomaniak kDrive (file storage): course resources and profile photos;',
           'the providers of the servers on which our website, database, live-class video and class recordings run.',
         ],
-        'Your company sees the progress and results of the program it pays for, if you are part of one. We may disclose information when the law requires it. We never sell or rent your personal information.',
+        'If a friend joined with your invitation link, you see their first name, the initial of their last name, the date they joined and the steps they reached, never their email or their lessons; the person who invited you sees the same about you. Your company sees the progress and results of the program it pays for, if you are part of one. We may disclose information when the law requires it. We never sell or rent your personal information.',
       ],
     },
     {
@@ -117,6 +117,7 @@ const privacyEn: LegalDoc = {
           'Signed-in devices: 60 days after the end of each session. Lessons opened: 180 days.',
           'Visit statistics: 180 days, without any identifier after two days.',
           'Learning progress (words, mistakes, time, streak, welcome answers): as long as your account exists, or until you reset it.',
+          'Invitations and points history: as long as your account exists (points themselves expire as the Terms say).',
           'Record of learning emails sent (date and type only): 12 months.',
           'Live-class recordings: 30 days.',
           'Payment records: for the time tax and accounting laws require (generally six years).',
@@ -167,7 +168,7 @@ const privacyEn: LegalDoc = {
 const privacyFr: LegalDoc = {
   title: 'Politique de confidentialité',
   metaDescription: 'Comment Learn French with Natives recueille, utilise, communique et protège vos renseignements personnels, et comment exercer vos droits.',
-  updated: 'Dernière mise à jour : 1er décembre 2026',
+  updated: 'Dernière mise à jour : 2 décembre 2026',
   intro: [
     'Learn French with Natives (« nous ») est une école de français en ligne établie au Québec, Canada. Cette politique explique quels renseignements personnels nous recueillons lorsque vous utilisez learnfrenchwithnatives.com, nos cours en ligne, l’espace étudiant et nos cours en direct, pourquoi nous les recueillons, à qui nous les communiquons, combien de temps nous les conservons et quels droits vous avez sur eux.',
     'Nous recueillons seulement ce qui est nécessaire pour vous enseigner et faire fonctionner le service. Nous ne vendons pas vos renseignements personnels et n’utilisons aucun traceur publicitaire.',
@@ -196,7 +197,7 @@ const privacyFr: LegalDoc = {
         'Lorsque vous utilisez les cours en ligne, nous enregistrons quelles leçons verrouillées votre compte a ouvertes et quand (conservé 180 jours), pour appliquer l’accès que vous avez payé et détecter les abus, comme la copie massive.',
         'Lorsque vous étudiez avec votre compte, nous enregistrons votre progression sur nos serveurs pour que vous la retrouviez sur tous vos appareils : les leçons, exercices, quiz et examens terminés et leurs résultats, votre parcours, vos certificats, votre objectif quotidien et les minutes étudiées chaque jour (seulement quand une leçon, un exercice ou une révision est ouvert et que vous êtes actif), votre série, les mots de « Mes mots » et leurs dates de révision, les questions manquées (« Mes erreurs ») et vos réponses aux questions d’accueil (pourquoi vous apprenez le français, votre niveau, votre temps quotidien). Nous l’utilisons pour afficher votre tableau de bord et envoyer les emails d’apprentissage que vous gardez activés. Vous pouvez réinitialiser votre progression depuis votre tableau de bord.',
         'Emails d’apprentissage : sauf si vous les désactivez, nous utilisons votre progression (série, dernière activité, minutes, leçons et mots de la semaine) et votre fuseau horaire pour envoyer un rappel de série, un email de reprise après quelques jours d’absence ou un bilan le lundi. Chaque email contient un lien pour les arrêter en un clic, et vous pouvez les modifier à tout moment dans vos préférences email.',
-        'Invitations : si vous invitez des amis avec votre lien personnel, nous enregistrons qui a invité qui, et si l’invitation donne droit à une récompense. Le lien contient un code aléatoire, jamais votre nom ni votre courriel.',
+        'Invitations et points : si vous invitez des amis avec votre lien personnel, nous enregistrons qui a invité qui, combien de fois votre lien a été ouvert (un simple nombre : rien n’est conservé sur le visiteur) et les étapes atteintes par chaque ami invité (courriel confirmé, leçons terminées, test de module réussi, première formule payante). Vos points sont conservés dans un historique : chaque ligne indique ce qui les a rapportés ou utilisés, sa date et son statut. Pour éviter les fausses invitations, nous comparons les adresses Internet déjà enregistrées pour les appareils connectés de la personne qui invite et de l’ami ; rien de nouveau n’est recueilli pour cette vérification. Le lien contient un code aléatoire, jamais votre nom ni votre courriel.',
         'Pour protéger votre compte, nous enregistrons les appareils qui y sont connectés (par exemple « Chrome sur Windows »), l’adresse IP et les dates de chaque connexion, ainsi que les tentatives de connexion échouées.',
         'Lorsque vous payez Premium, le paiement se fait sur la page sécurisée de Paystack. Nous ne recevons jamais votre numéro de carte, son code de sécurité ni votre code mobile money. Nous conservons l’offre, le montant, la devise, la date, l’état et la référence du paiement, le type de client et de moyen de paiement que Paystack nous transmet (par exemple « carte ») et l’état d’un éventuel abonnement.',
         'Si vous êtes étudiant de nos cours en direct ou inscrit à un programme d’entreprise, votre compte est créé par nous ou par votre entreprise. Nous traitons alors aussi votre inscription aux cours, vos présences, vos réponses aux quiz et aux entraînements d’examen (y compris les textes écrits et les enregistrements vocaux de l’oral), vos résultats, vos notifications, la photo de profil facultative et les enregistrements des cours en direct.',
@@ -239,7 +240,7 @@ const privacyFr: LegalDoc = {
           'Infomaniak kDrive (stockage de fichiers) : ressources de cours et photos de profil ;',
           'les fournisseurs des serveurs qui hébergent notre site, notre base de données, la vidéo des cours en direct et leurs enregistrements.',
         ],
-        'Si vous suivez un programme payé par votre entreprise, celle-ci voit votre progression et vos résultats dans ce programme. Nous pouvons communiquer des renseignements lorsque la loi l’exige. Nous ne vendons ni ne louons jamais vos renseignements personnels.',
+        'Si un ami s’est inscrit avec votre lien d’invitation, vous voyez son prénom, l’initiale de son nom, la date de son inscription et les étapes atteintes, jamais son courriel ni ses leçons ; la personne qui vous a invité voit la même chose à votre sujet. Si vous suivez un programme payé par votre entreprise, celle-ci voit votre progression et vos résultats dans ce programme. Nous pouvons communiquer des renseignements lorsque la loi l’exige. Nous ne vendons ni ne louons jamais vos renseignements personnels.',
       ],
     },
     {
@@ -259,6 +260,7 @@ const privacyFr: LegalDoc = {
           'Appareils connectés : 60 jours après la fin de chaque session. Leçons ouvertes : 180 jours.',
           'Statistiques de visite : 180 jours, sans aucun identifiant après deux jours.',
           'Progression d’apprentissage (mots, erreurs, temps, série, réponses d’accueil) : tant que votre compte existe, ou jusqu’à ce que vous la réinitialisiez.',
+          'Historique des invitations et des points : tant que votre compte existe (les points eux-mêmes expirent comme le prévoient les Conditions).',
           'Historique des emails d’apprentissage envoyés (date et type seulement) : 12 mois.',
           'Enregistrements des cours en direct : 30 jours.',
           'Dossiers de paiement : la durée exigée par les lois fiscales et comptables (en général six ans).',
@@ -309,7 +311,7 @@ const privacyFr: LegalDoc = {
 const termsEn: LegalDoc = {
   title: 'Terms of Service',
   metaDescription: 'The rules for using Learn French with Natives: accounts, free and Premium access, payments, renewals, refunds and your rights.',
-  updated: `Last updated: December 1, 2026 (version ${TERMS_VERSION})`,
+  updated: `Last updated: December 2, 2026 (version ${TERMS_VERSION})`,
   intro: [
     'These Terms govern your use of learnfrenchwithnatives.com, its online courses, website accounts and Premium access, offered by Learn French with Natives (“we”, “us”), an online French school based in Québec, Canada. By creating an account or using the service, you accept these Terms and our [Privacy Policy](/privacy-policy/).',
     'Live classes, exam preparation programs and company programs are also covered by the quote or agreement you receive for them; where that document differs from these Terms, it prevails for that program.',
@@ -338,7 +340,7 @@ const termsEn: LegalDoc = {
           'Premium gives access to every lesson of every path, the practice library, the games and the certificates of completion, for the period you paid for or that we granted.',
         ],
         'We regularly add and improve lessons. We may change which content is free, but never reduce what a Premium period already paid for includes while it lasts.',
-        'Invitations: when a friend you invite creates their own account with your link and completes three lessons, you both receive the number of Premium days shown on your dashboard. While the courses are free for everyone, these days are kept and added when Premium opens. You can be rewarded for up to 12 friends a year. Rewards have no cash value, cannot be transferred or exchanged, and are cancelled if they were obtained with fake, duplicate or self-created accounts. We may change or end the invitation program; rewards already earned are kept.',
+        'Invitations and points: you can earn points by inviting friends and by learning, and exchange them for Premium days, under the rules of section 6 (Points program).',
       ],
     },
     {
@@ -374,8 +376,19 @@ const termsEn: LegalDoc = {
       ],
     },
     {
+      id: 'points',
+      title: '6. Points program',
+      blocks: [
+        'With a website account, you can earn points: when a friend you invited with your personal link creates an account, confirms their email, learns and, if they choose, takes a paid plan; and with your own learning (daily goal, streaks, module tests, certificates). The number of points for each step is shown on your “My points” page. An invited friend can also receive welcome points.',
+        'Points first stay on hold for a check period shown on your “My points” page (longer for points that come from a payment). Points are cancelled, or taken back if they were already counted, when the payment they came from is refunded or disputed, when an invitation uses fake, duplicate or self-created accounts, or when an account breaks these Terms. We may hold an invitation for review and, in case of abuse, pause the points of an account.',
+        'Points can be exchanged on your “My points” page for days of the plan shown there. The days start at the end of your current plan of the same level, so nothing you paid for is lost, within the yearly limit shown on that page. Exchanges are possible while the rewards are open; while the courses are free for everyone, you can keep collecting points and exchange them once Premium opens. An exchange cannot be cancelled or refunded in money.',
+        'Points have no cash value: they cannot be bought, sold, transferred to another person or exchanged for money. They expire after 12 months without any activity on your account, and when the account is closed.',
+        'We may change the number of points, the rewards or the rules of the program, or end it, with notice on the “My points” page. Points already counted keep their amount; before ending the program, we announce it in advance on that page so you can exchange your points.',
+      ],
+    },
+    {
       id: 'use',
-      title: '6. Acceptable use',
+      title: '7. Acceptable use',
       blocks: [
         'The service is for your personal learning. You agree not to:',
         [
@@ -391,7 +404,7 @@ const termsEn: LegalDoc = {
     },
     {
       id: 'content',
-      title: '7. Our content and yours',
+      title: '8. Our content and yours',
       blocks: [
         'The courses, texts, audio, images, exercises and software of the service belong to Learn French with Natives or to its licensors and are protected by copyright. We give you a personal, non-transferable right to use them for your learning while your access lasts.',
         'What you write or record in exercises remains yours. You allow us to use it to provide the service to you: to correct and score it, give you feedback and show you your history.',
@@ -399,42 +412,42 @@ const termsEn: LegalDoc = {
     },
     {
       id: 'service',
-      title: '8. Availability of the service',
+      title: '9. Availability of the service',
       blocks: [
         'We work to keep the service available and secure, but it may be interrupted for maintenance or for reasons beyond our control. If a serious interruption prevents you from using Premium for a long time, contact us and we will extend your period accordingly.',
       ],
     },
     {
       id: 'closing',
-      title: '9. Closing your account',
+      title: '10. Closing your account',
       blocks: [
         `You can stop using the service at any time and ask us to close your account by writing to ${MAIL}. A subscription is stopped when the account is closed. Refunds follow section 4.`,
       ],
     },
     {
       id: 'liability',
-      title: '10. Liability',
+      title: '11. Liability',
       blocks: [
         'We provide the service with care. To the extent the law allows, we are not responsible for indirect losses, such as a missed exam result or lost opportunities, resulting from the use of the service. Nothing in these Terms excludes or limits a liability or a right that the law does not allow us to exclude or limit, including your rights as a consumer.',
       ],
     },
     {
       id: 'law',
-      title: '11. Applicable law',
+      title: '12. Applicable law',
       blocks: [
         'These Terms are governed by the laws of Québec and the federal laws of Canada that apply there. Disputes are heard by the courts of Québec. If you are a consumer, nothing in these Terms takes away your right to bring a claim before the court of your place of residence or the protection given to you by the law of your country of residence.',
       ],
     },
     {
       id: 'changes',
-      title: '12. Changes to these Terms',
+      title: '13. Changes to these Terms',
       blocks: [
         'We may update these Terms. If a change is important, we tell account holders by email at least 30 days before it applies. If you do not accept the change, you can close your account before that date; the unused part of a Premium period that has not started yet is then refunded.',
       ],
     },
     {
       id: 'contact',
-      title: '13. Contact',
+      title: '14. Contact',
       blocks: [`For any question about these Terms: ${MAIL}.`],
     },
   ],
@@ -443,7 +456,7 @@ const termsEn: LegalDoc = {
 const termsFr: LegalDoc = {
   title: 'Conditions d’utilisation',
   metaDescription: 'Les règles d’utilisation de Learn French with Natives : comptes, accès gratuit et Premium, paiements, renouvellements, remboursements et vos droits.',
-  updated: `Dernière mise à jour : 1er décembre 2026 (version ${TERMS_VERSION})`,
+  updated: `Dernière mise à jour : 2 décembre 2026 (version ${TERMS_VERSION})`,
   intro: [
     'Les présentes Conditions régissent l’utilisation de learnfrenchwithnatives.com, de ses cours en ligne, des comptes du site et de l’accès Premium, offerts par Learn French with Natives (« nous »), une école de français en ligne établie au Québec, Canada. En créant un compte ou en utilisant le service, vous acceptez ces Conditions et notre [Politique de confidentialité](/fr/politique-de-confidentialite/).',
     'Les cours en direct, les programmes de préparation aux examens et les programmes d’entreprise sont aussi régis par la soumission ou l’entente que vous recevez pour eux ; lorsque ce document diffère des présentes Conditions, il prévaut pour ce programme.',
@@ -472,7 +485,7 @@ const termsFr: LegalDoc = {
           'Premium donne accès à toutes les leçons de tous les parcours, à la bibliothèque d’exercices, aux jeux et aux certificats de réussite, pour la période payée ou que nous avons accordée.',
         ],
         'Nous ajoutons et améliorons régulièrement des leçons. Nous pouvons modifier le contenu gratuit, mais jamais réduire ce qu’inclut une période Premium déjà payée tant qu’elle dure.',
-        'Invitations : lorsqu’un ami que vous invitez crée son propre compte avec votre lien et termine trois leçons, vous recevez tous les deux le nombre de jours Premium indiqué sur votre tableau de bord. Tant que les cours sont gratuits pour tous, ces jours sont conservés et ajoutés à l’ouverture de Premium. Vous pouvez être récompensé pour 12 amis au plus par an. Les récompenses n’ont aucune valeur en argent, ne peuvent être ni cédées ni échangées, et sont annulées si elles ont été obtenues avec des comptes fictifs, en double ou créés par vous-même. Nous pouvons modifier ou arrêter le programme d’invitation ; les récompenses déjà acquises sont conservées.',
+        'Invitations et points : vous pouvez gagner des points en invitant des amis et en apprenant, et les échanger contre des jours Premium, selon les règles de l’article 6 (Programme de points).',
       ],
     },
     {
@@ -508,8 +521,19 @@ const termsFr: LegalDoc = {
       ],
     },
     {
+      id: 'points',
+      title: '6. Programme de points',
+      blocks: [
+        'Avec un compte du site, vous pouvez gagner des points : lorsqu’un ami que vous avez invité avec votre lien personnel crée un compte, confirme son courriel, apprend et, s’il le souhaite, prend une formule payante ; et par votre propre apprentissage (objectif du jour, séries, tests de module, certificats). Le nombre de points de chaque étape est indiqué sur votre page « Mes points ». Un ami invité peut aussi recevoir des points de bienvenue.',
+        'Les points restent d’abord en attente pendant une période de vérification indiquée sur votre page « Mes points » (plus longue pour les points issus d’un paiement). Les points sont annulés, ou retirés s’ils étaient déjà comptés, lorsque le paiement dont ils viennent est remboursé ou contesté, lorsqu’une invitation utilise des comptes fictifs, en double ou créés par vous-même, ou lorsqu’un compte enfreint les présentes Conditions. Nous pouvons mettre une invitation en vérification et, en cas d’abus, suspendre les points d’un compte.',
+        'Les points s’échangent sur votre page « Mes points » contre des jours de la formule qui y est indiquée. Les jours commencent à la fin de votre formule en cours de même niveau, pour que rien de ce que vous avez payé ne soit perdu, dans la limite annuelle indiquée sur cette page. Les échanges sont possibles tant que les récompenses sont ouvertes ; tant que les cours sont gratuits pour tous, vous pouvez continuer à cumuler des points et les échanger à l’ouverture de Premium. Un échange ne peut être ni annulé ni remboursé en argent.',
+        'Les points n’ont aucune valeur en argent : ils ne peuvent être ni achetés, ni vendus, ni cédés à une autre personne, ni échangés contre de l’argent. Ils expirent après 12 mois sans aucune activité sur votre compte, et à la fermeture du compte.',
+        'Nous pouvons modifier le nombre de points, les récompenses ou les règles du programme, ou y mettre fin, avec un avis sur la page « Mes points ». Les points déjà comptés gardent leur valeur ; avant de mettre fin au programme, nous l’annonçons à l’avance sur cette page pour que vous puissiez échanger vos points.',
+      ],
+    },
+    {
       id: 'use',
-      title: '6. Utilisation acceptable',
+      title: '7. Utilisation acceptable',
       blocks: [
         'Le service est destiné à votre apprentissage personnel. Vous vous engagez à ne pas :',
         [
@@ -525,7 +549,7 @@ const termsFr: LegalDoc = {
     },
     {
       id: 'content',
-      title: '7. Notre contenu et le vôtre',
+      title: '8. Notre contenu et le vôtre',
       blocks: [
         'Les cours, textes, audios, images, exercices et logiciels du service appartiennent à Learn French with Natives ou à ses concédants de licence et sont protégés par le droit d’auteur. Nous vous accordons un droit personnel et non transférable de les utiliser pour votre apprentissage pendant la durée de votre accès.',
         'Ce que vous écrivez ou enregistrez dans les exercices vous appartient. Vous nous autorisez à l’utiliser pour vous rendre le service : le corriger et le noter, vous faire un retour et vous montrer votre historique.',
@@ -533,42 +557,42 @@ const termsFr: LegalDoc = {
     },
     {
       id: 'service',
-      title: '8. Disponibilité du service',
+      title: '9. Disponibilité du service',
       blocks: [
         'Nous faisons le nécessaire pour que le service reste disponible et sûr, mais il peut être interrompu pour maintenance ou pour des raisons indépendantes de notre volonté. Si une interruption importante vous empêche d’utiliser Premium pendant longtemps, contactez-nous et nous prolongerons votre période en conséquence.',
       ],
     },
     {
       id: 'closing',
-      title: '9. Fermeture de votre compte',
+      title: '10. Fermeture de votre compte',
       blocks: [
         `Vous pouvez cesser d’utiliser le service à tout moment et nous demander de fermer votre compte en écrivant à ${MAIL}. Un abonnement est arrêté à la fermeture du compte. Les remboursements suivent la section 4.`,
       ],
     },
     {
       id: 'liability',
-      title: '10. Responsabilité',
+      title: '11. Responsabilité',
       blocks: [
         'Nous fournissons le service avec soin. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes, comme un résultat d’examen manqué ou une occasion perdue, découlant de l’utilisation du service. Rien dans les présentes Conditions n’exclut ni ne limite une responsabilité ou un droit que la loi ne nous permet pas d’exclure ou de limiter, y compris vos droits de consommateur.',
       ],
     },
     {
       id: 'law',
-      title: '11. Loi applicable',
+      title: '12. Loi applicable',
       blocks: [
         'Les présentes Conditions sont régies par les lois du Québec et les lois fédérales du Canada qui s’y appliquent. Les litiges relèvent des tribunaux du Québec. Si vous êtes un consommateur, rien dans les présentes Conditions ne vous retire le droit de vous adresser au tribunal de votre lieu de résidence ni la protection que vous accorde la loi de votre pays de résidence.',
       ],
     },
     {
       id: 'changes',
-      title: '12. Modifications des Conditions',
+      title: '13. Modifications des Conditions',
       blocks: [
         'Nous pouvons mettre à jour ces Conditions. Si un changement est important, nous en avisons les titulaires de compte par courriel au moins 30 jours avant qu’il s’applique. Si vous n’acceptez pas le changement, vous pouvez fermer votre compte avant cette date ; une période Premium payée qui n’a pas encore commencé est alors remboursée.',
       ],
     },
     {
       id: 'contact',
-      title: '13. Nous joindre',
+      title: '14. Nous joindre',
       blocks: [`Pour toute question sur ces Conditions : ${MAIL}.`],
     },
   ],

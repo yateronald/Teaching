@@ -41,6 +41,7 @@ export const HABIT_SLUG = {
   welcome: { en: 'welcome', fr: 'bienvenue' },
   conversation: { en: 'ai-conversation', fr: 'conversation-ia' },
   emails: { en: 'email-preferences', fr: 'preferences-email' },
+  points: { en: 'my-points', fr: 'mes-points' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type HabitPage = keyof typeof HABIT_SLUG;
 /**

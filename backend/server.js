@@ -154,6 +154,9 @@ app.use('/api/learn/progress', express.json({ limit: '1mb' }));
 app.use('/api/learn/habits', express.json({ limit: '32kb' }));
 app.use('/api/learn/habits', express.urlencoded({ extended: false, limit: '2kb' }));
 app.use('/api/admin/learn-insights', express.json({ limit: '8kb' }));
+// Points program: tiny learner requests; the administrator's rules fit in 32 kB.
+app.use('/api/learn/points', express.json({ limit: '4kb' }));
+app.use('/api/admin/learn-points', express.json({ limit: '32kb' }));
 
 app.use(express.json({ limit: '200mb' }));
 app.use(express.urlencoded({ extended: true, limit: '200mb' }));
@@ -292,9 +295,11 @@ app.use('/api/learn/billing', require('./routes/billing'));
 app.use('/api/learn/certificates', require('./routes/learnPathCertificates'));
 app.use('/api/learn/progress', require('./routes/learnProgress'));
 app.use('/api/learn/habits', require('./routes/learnHabits'));
+app.use('/api/learn/points', require('./routes/learnPoints'));
 app.use('/api/learn', require('./routes/learnContent'));
 app.use('/api/admin/learners', require('./routes/adminLearners'));
 app.use('/api/admin/learn-insights', require('./routes/adminLearnInsights'));
+app.use('/api/admin/learn-points', require('./routes/adminLearnPoints'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

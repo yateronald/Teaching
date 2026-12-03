@@ -244,9 +244,14 @@ function start(db) {
         running = true;
         try {
             await runOnce(db);
-            await require('./learnReferrals').processRewards(db);
         } catch (err) {
             console.error('[learn-reminders] pass failed:', err.message);
+        }
+        // The points program runs on its own: a failing email never holds it back.
+        try {
+            await require('./learnReferrals').processRewards(db);
+        } catch (err) {
+            console.error('[learn-points] pass failed:', err.message);
         } finally {
             running = false;
         }

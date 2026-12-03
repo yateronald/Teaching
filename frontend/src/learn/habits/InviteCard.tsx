@@ -1,8 +1,14 @@
-// "Invite friends": the learner's personal link, ways to share it, and how
-// many friends joined. Rewards are granted by the server once a friend
-// qualifies (backend/services/learnReferrals.js).
+// "Invite friends" on the dashboard: the learner's personal link, ways to
+// share it, how many friends joined, the points balance and the way to
+// "My points" (backend/services/learnPoints.js grants the points).
 import { useEffect, useState } from 'react';
-import { CheckOutlined, CopyOutlined, GiftOutlined, MailOutlined, WhatsAppOutlined } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
+import { CheckOutlined, CopyOutlined, GiftOutlined, MailOutlined, RightOutlined, WhatsAppOutlined } from '@ant-design/icons';
+import { useAccount } from '../account/store';
+import { habitPath } from '../paths';
+import { inviteLinkIn } from '../points/api';
+import { PointsCoin } from '../points/PointsPill';
+import { usePoints } from '../points/store';
 import type { Lang } from '../types';
 import { getReferral, type ReferralInfo } from './api';
 import { habitsCopy } from './copy';
@@ -10,6 +16,8 @@ import './habits.css';
 
 export function InviteCard({ lang }: { lang: Lang }) {
   const t = habitsCopy(lang).invite;
+  const account = useAccount();
+  const points = usePoints(account.user?.id ?? null);
   const [info, setInfo] = useState<ReferralInfo | null>(null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -20,8 +28,8 @@ export function InviteCard({ lang }: { lang: Lang }) {
     return () => { alive = false; };
   }, []);
 
-  if (failed) return null;
-  const link = info?.link ?? '';
+  if (failed || points?.enabled === false) return null;
+  const link = info?.link ? inviteLinkIn(info.link, lang) : '';
   const message = t.message(link);
 
   const copy = async () => {
@@ -38,7 +46,7 @@ export function InviteCard({ lang }: { lang: Lang }) {
       <h2 id="hb-invite-h" className="hb-h2" style={{ fontSize: 18 }}>{t.title}</h2>
       {!info ? <p className="hb-sub">{t.loading}</p> : (
         <>
-          <p className="hb-sub">{info.mode === 'premium' ? t.text(info.rewardDays) : t.textFree(info.rewardDays)}</p>
+          <p className="hb-sub">{t.text}</p>
           <div className="hb-invite-link">
             <input className="hb-input" readOnly value={link} aria-label={t.copy} onFocus={e => e.currentTarget.select()} />
             <button type="button" className="hb-btn hb-btn-primary hb-btn-sm" onClick={() => { void copy(); }}>
@@ -50,7 +58,12 @@ export function InviteCard({ lang }: { lang: Lang }) {
             <a className="hb-btn hb-btn-ghost hb-btn-sm" href={`mailto:?subject=${encodeURIComponent(t.emailSubject)}&body=${encodeURIComponent(message)}`}><MailOutlined aria-hidden /> {t.email}</a>
           </div>
           <p className="hb-invite-stats">{t.stats(info.invited, info.qualified)}</p>
-          {info.bankedDays > 0 && <p className="hb-invite-stats" style={{ color: '#0f7a52', fontWeight: 700 }}>{t.banked(info.bankedDays)}</p>}
+          <Link to={habitPath('points', lang)} className="hb-invite-points">
+            <PointsCoin size={22} />
+            <span>{points ? t.balance(points.balance.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')) : t.open}</span>
+            <small>{t.open}</small>
+            <RightOutlined aria-hidden />
+          </Link>
         </>
       )}
     </section>

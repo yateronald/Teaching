@@ -1,11 +1,15 @@
 // Runs once in the learning space: the installable app, an invitation code
-// brought by a friend's link (?ref=…), the learner's time zone for reminders,
-// and the welcome flow for a brand-new account.
-import { useEffect } from 'react';
+// brought by a friend's link (?ref=…, with its banner until the account
+// exists), the learner's time zone for reminders, and the welcome flow for a
+// brand-new account.
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { accountPath } from '../account/paths';
 import { useSyncStatus } from '../account/progressSync';
 import { useAccount } from '../account/store';
 import { habitPath, hubPath, progressPath } from '../paths';
+import { countInviteVisit } from '../points/api';
+import { InviteBanner } from '../points/InviteBanner';
 import { useProgress } from '../progress';
 import type { Lang } from '../types';
 import { browserTimeZone, claimReferral, saveReminderPrefs } from './api';
@@ -21,6 +25,14 @@ const store = {
   del(k: string) { try { localStorage.removeItem(k); } catch { /* ignore */ } },
 };
 
+type SavedRef = { code: string; at: number; welcome?: number; closed?: boolean };
+function readRef(): SavedRef | null {
+  try {
+    const v = JSON.parse(store.get(REF_KEY) || 'null') as SavedRef | null;
+    return v && typeof v.code === 'string' && REF_RE.test(v.code) && Date.now() - (v.at ?? 0) < 30 * DAY ? v : null;
+  } catch { return null; }
+}
+
 export function HabitsBoot({ lang }: { lang: Lang }) {
   const { search, pathname } = useLocation();
   const navigate = useNavigate();
@@ -31,12 +43,36 @@ export function HabitsBoot({ lang }: { lang: Lang }) {
 
   useEffect(() => { startPwa(); }, []);
 
-  // A friend's link: keep the code (30 days) until an account claims it.
+  // A friend's link: keep the code (30 days) until an account claims it, and
+  // count the opening once per browser session (the server counts once a day).
+  const [invite, setInvite] = useState<SavedRef | null>(null);
   useEffect(() => {
     let code = '';
     try { code = (new URLSearchParams(search).get('ref') || '').toUpperCase(); } catch { /* ignore */ }
-    if (REF_RE.test(code)) store.set(REF_KEY, JSON.stringify({ code, at: Date.now() }));
+    if (REF_RE.test(code)) {
+      const prev = readRef();
+      const entry: SavedRef = prev?.code === code ? { ...prev, at: Date.now() } : { code, at: Date.now() };
+      store.set(REF_KEY, JSON.stringify(entry));
+      const seenKey = `lfwn-ref-visit:${code}`;
+      let seen = false;
+      try { seen = sessionStorage.getItem(seenKey) === '1'; sessionStorage.setItem(seenKey, '1'); } catch { /* private window */ }
+      if (!seen) {
+        countInviteVisit(code).then(r => {
+          const cur = readRef();
+          if (cur?.code !== code) return;
+          const next = { ...cur, welcome: Number(r.welcome) || 0 };
+          store.set(REF_KEY, JSON.stringify(next));
+          setInvite(next);
+        }).catch(() => { /* offline: the banner simply shows no amount */ });
+      }
+    }
+    setInvite(readRef());
   }, [search]);
+  const closeInvite = useCallback(() => {
+    const cur = readRef();
+    if (cur) store.set(REF_KEY, JSON.stringify({ ...cur, closed: true }));
+    setInvite(null);
+  }, []);
 
   // A new account claims the code once (the server checks everything again).
   useEffect(() => {
@@ -48,7 +84,7 @@ export function HabitsBoot({ lang }: { lang: Lang }) {
     const fresh = Date.now() - (saved.at ?? 0) < 30 * DAY;
     const newAccount = Date.now() - Date.parse(user.created_at) < 14 * DAY;
     if (!saved.code || !REF_RE.test(saved.code) || !fresh || !newAccount) { store.del(REF_KEY); return; }
-    claimReferral(saved.code).catch(() => { /* not eligible: nothing to do */ }).finally(() => store.del(REF_KEY));
+    claimReferral(saved.code).catch(() => { /* not eligible: nothing to do */ }).finally(() => { store.del(REF_KEY); setInvite(null); });
   }, [user]);
 
   // Reminders arrive at the learner's local evening: the server keeps the time zone.
@@ -71,5 +107,6 @@ export function HabitsBoot({ lang }: { lang: Lang }) {
     navigate(habitPath('welcome', lang));
   }, [user, sync.lastSyncedAt, p.onboarding, pathname, lang, navigate]);
 
-  return null;
+  if (!invite || invite.closed || account.status === 'unknown' || account.user || account.portalUser) return null;
+  return <InviteBanner lang={lang} welcome={invite.welcome ?? 0} onSignUpPage={pathname === accountPath('signUp', lang)} onClose={closeInvite} />;
 }

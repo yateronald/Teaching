@@ -140,11 +140,9 @@ router.put('/reminders/me', userLimit(20), async (req, res) => {
 router.get('/referrals/me', userLimit(30), async (req, res) => {
     try {
         const s = await referrals.summary(req.db, req.siteUser.id);
-        const base = String(process.env.LEARN_SITE_URL || process.env.FRONTEND_URL || 'https://www.learnfrenchwithnatives.com').replace(/\/+$/, '');
-        const fr = req.siteUser.preferred_lang === 'fr';
         return res.json({
             ...s,
-            link: `${base}${fr ? '/fr/apprendre/inscription/' : '/learn/sign-up/'}?ref=${s.code}`,
+            link: referrals.linkFor(s.code, req.siteUser.preferred_lang === 'fr' ? 'fr' : 'en'),
             mode: await getMode(req.db),
         });
     } catch (err) {

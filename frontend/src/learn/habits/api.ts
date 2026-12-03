@@ -12,14 +12,13 @@ export const getPrefsByToken = (t: string) => siteApi<ReminderPrefs>(`/learn/hab
 export const savePrefsByToken = (t: string, patch: { reminders: boolean; weekly: boolean }) =>
   siteApi<{ ok: true }>('/learn/habits/reminders/token', { method: 'POST', body: { t, ...patch } });
 
+/** The invitation link and counts (the points themselves: ../points/api.ts). */
 export interface ReferralInfo {
   code: string;
   link: string;
   invited: number;
   qualified: number;
-  rewardedDays: number;
-  bankedDays: number;
-  rewardDays: number;
+  clicks: number;
   mode: 'free' | 'premium';
 }
 export const getReferral = () => siteApi<ReferralInfo>('/learn/habits/referrals/me');

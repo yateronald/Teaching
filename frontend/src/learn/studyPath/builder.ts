@@ -865,10 +865,10 @@ function buildCompleteModules(level: Level, lang: Lang, pool: LevelPool): StudyM
  * sixth module (only where such courses exist).
  */
 const EXAM_EXTRAS: Partial<Record<Level, string[][]>> = {
-  A2: [['tef2-a2-canada-essentials'], [], ['tcf-ee-task1'], ['tcf-eo-task1'], ['tef-citizenship'], ['tcf2-a2-everyday-sprint']],
-  B1: [['tcf-exam-day'], ['tcf-canada-vocab', 'tef-vocab', 'tcf2-b1-canada-themes'], ['tcf-ee-task2'], ['tcf-eo-task2', 'tefaq-quebec'], ['tef-ee-a', 'tef2-b1-section-a-vivid', 'tef-eo-a'], ['tcf-clb7', 'tef-nclc7', 'tcf-mock-b1', 'tef-mock-b1']],
-  B2: [['tcf-co-strategies', 'tef-co-strategies'], ['tcf-ce-strategies', 'tef-ce-strategies'], ['tcf-ee-task3', 'tcf2-b2-task3-synthesis', 'tef-connectors'], ['tcf-eo-task3', 'tef-eo-b'], ['tef-ee-b', 'tef2-b2-section-b-persuasion'], ['tcf-mock-b2', 'tef-mock-b2']],
-  C1: [[], [], ['tcf2-c1-high-band-style'], ['tef2-c1-fast-inference'], [], ['tcf-mock-c1', 'tef-mock-c1']],
+  A2: [['tef2-a2-canada-essentials'], [], ['tcf-ee-task1'], ['tcf-eo-task1'], ['tef-citizenship', 'tef26-tr-01'], ['tcf2-a2-everyday-sprint']],
+  B1: [['tcf-exam-day'], ['tcf-canada-vocab', 'tef-vocab', 'tcf2-b1-canada-themes'], ['tcf-ee-task2'], ['tcf-eo-task2', 'tefaq-quebec', 'tef26-co-09'], ['tef-ee-a', 'tef2-b1-section-a-vivid', 'tef-eo-a', 'tef26-tr-02'], ['tcf-clb7', 'tef-nclc7', 'tcf-mock-b1', 'tef-mock-b1']],
+  B2: [['tcf-co-strategies', 'tef-co-strategies'], ['tcf-ce-strategies', 'tef-ce-strategies'], ['tcf-ee-task3', 'tcf2-b2-task3-synthesis', 'tef-connectors', 'tef26-eeb-03'], ['tcf-eo-task3', 'tef-eo-b'], ['tef-ee-b', 'tef2-b2-section-b-persuasion', 'tef26-tr-04'], ['tcf-mock-b2', 'tef-mock-b2', 'tef26-tr-05']],
+  C1: [[], [], ['tcf2-c1-high-band-style', 'tef26-ce-15'], ['tef2-c1-fast-inference'], [], ['tcf-mock-c1', 'tef-mock-c1', 'tef26-tr-08']],
 };
 
 function buildExamModules(level: Level, lang: Lang, pool: LevelPool): StudyModule[] {

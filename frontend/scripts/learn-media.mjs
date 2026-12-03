@@ -122,15 +122,19 @@ const selectedAudio = coursePrefix ? media.audio.filter(a => courseAudioKeys.has
 console.log(`Content: ${media.images.length} pictures, ${media.audio.length} audio phrases.`);
 
 // ── Pictures ──
-const STYLE = 'Editorial documentary photograph, natural light, 35mm lens, shallow depth of field, realistic skin and textures, warm muted colours with deep navy and cream accents, calm and premium, candid (people not looking at the camera unless stated). Absolutely no text, letters, words, captions, logos or watermarks anywhere in the image. Laptops, phones and objects are plain and unbranded, with no logo of any kind (no apple on a laptop lid, no brand name on headphones, radios or screens). Natural anatomy: each person has exactly two arms and two hands, every hand fully visible or naturally hidden.';
+const PHOTO_STYLE = 'Editorial documentary photograph, natural light, 35mm lens, shallow depth of field, realistic skin and textures, warm muted colours with deep navy and cream accents, calm and premium, candid (people not looking at the camera unless stated). Absolutely no text, letters, words, captions, logos or watermarks anywhere in the image. Laptops, phones and objects are plain and unbranded, with no logo of any kind (no apple on a laptop lid, no brand name on headphones, radios or screens). Natural anatomy: each person has exactly two arms and two hands, every hand fully visible or naturally hidden.';
+const GRAPHIC_STYLE = 'Modern award-winning editorial graphic poster design and tactile studio illustration for a prestigious French language academy, 16:9 widescreen composition. Bold, razor-sharp, perfectly spelled French typography as the central hero element, paired with rich multi-color geometric color-blocking, subtle tactile paper/ceramic/matte-acrylic textures, and clean minimalist symbolic objects. Display ONLY the exact quoted text specified in the prompt, rendered once; leave all surrounding tiles, ribbons, banners, blocks, and background shapes completely blank with zero extra words, filler text, or random letters. Vibrant harmonious palette (deep French navy, crimson, warm cream, cobalt, teal, saffron gold, coral, emerald), generous uncluttered safe margins so every letter is effortlessly legible at small card thumbnail size. STRICTLY NO human beings, NO busts, NO statues, NO faces, NO silhouettes of people, NO hands, no watermarks, no third-party brand logos.';
 
 // Nano Banana 2 (gemini-3.1-flash-image): far more photographic than 2.5.
 const IMAGE_MODEL = process.env.LEARN_IMAGE_MODEL || 'gemini-3.1-flash-image';
 
 async function genImage(key, prompt) {
+  const isGraphic = prompt.startsWith('GRAPHIC:');
+  const body = isGraphic ? prompt.slice(8).trim() : prompt;
+  const style = isGraphic ? GRAPHIC_STYLE : PHOTO_STYLE;
   const res = await retry(() => ai.models.generateContent({
     model: IMAGE_MODEL,
-    contents: [{ role: 'user', parts: [{ text: `${prompt}\n\n${STYLE}` }] }],
+    contents: [{ role: 'user', parts: [{ text: `${body}\n\n${style}` }] }],
     config: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9' } },
   }));
   const part = res.candidates?.[0]?.content?.parts?.find(p => p.inlineData);

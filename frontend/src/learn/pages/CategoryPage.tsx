@@ -16,6 +16,7 @@ import { TOPIC_PATHS } from '../../components/Landing/sitePages';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { COURSES, coursePath, pathCourses } from '../catalog';
+import { TEF_PILLARS, tefPillarOf, type TefPillarId } from '../catalogTef100';
 import { AUTOSTART, hubPath, placementPath } from '../paths';
 import { courseDone, useProgress } from '../progress';
 import { categoryJsonLd } from '../schema';
@@ -151,15 +152,23 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
   const total = courses.reduce((n, c) => n + c.minutes, 0);
   const totalLessons = courses.reduce((n, c) => n + c.lessonCount, 0);
 
+  const [pillarFilter, setPillarFilter] = useState<TefPillarId>('all');
   const [levelFilter, setLevelFilter] = useState<Level | 'all'>('all');
   const [q, setQ] = useState('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [expandedStages, setExpandedStages] = useState<Record<string, boolean>>({});
+  const isTef = category.id === 'tef-quebec';
+  const activePillar: TefPillarId = isTef ? pillarFilter : 'all';
 
-  // Levels that exist among this category's courses (for in-page filter pills).
+  const pillarCourses = useMemo(
+    () => (activePillar === 'all' ? courses : courses.filter(c => tefPillarOf(c.id) === activePillar)),
+    [courses, activePillar],
+  );
+
+  // Levels that exist among the active pillar/category courses (for in-page filter pills).
   const availableLevels = useMemo(
-    () => LEVELS.filter(l => courses.some(c => c.levels.includes(l))),
-    [courses],
+    () => LEVELS.filter(l => pillarCourses.some(c => c.levels.includes(l))),
+    [pillarCourses],
   );
 
   // Starting levels (first level of each course) to decide if we group into progressive stages.
@@ -196,16 +205,18 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
   // Filtered courses
   const filtered = useMemo(() => {
     const words = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter(Boolean);
-    return courses.filter(c => {
+    const list = pillarCourses.filter(c => {
       if (levelFilter !== 'all' && !c.levels.includes(levelFilter)) return false;
       if (!words.length) return true;
       const hay = `${tx(c.title, lang)} ${tx(c.subtitle, lang)} ${c.level}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       return words.every(w => hay.includes(w));
     });
-  }, [courses, levelFilter, q, lang]);
+    if (!isTef) return list;
+    return [...list].sort((a, b) => LEVELS.indexOf(a.levels[0]) - LEVELS.indexOf(b.levels[0]));
+  }, [pillarCourses, levelFilter, q, lang, isTef]);
 
-  // Group into stages when viewing "all" with no search and at least 2 distinct starting levels & >= 6 courses.
-  const useStages = levelFilter === 'all' && !q.trim() && distinctStartLevels.length >= 2 && courses.length >= 6;
+  // Group into stages when viewing "all" with no pillar/search and at least 2 distinct starting levels & >= 6 courses.
+  const useStages = levelFilter === 'all' && activePillar === 'all' && !q.trim() && distinctStartLevels.length >= 2 && courses.length >= 6;
 
   const stages = useMemo(() => {
     if (!useStages) return [];
@@ -411,6 +422,29 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
               </div>
             </div>
 
+            {isTef && (
+              <div className="lx-cat-filter-row">
+                <span className="lx-cat-filter-label">{lang === 'fr' ? 'Compétence' : 'Skill pillar'}</span>
+                <div className="lx-levels lx-cat-pillar-tabs" role="group" aria-label={lang === 'fr' ? 'Filtrer par compétence TEF' : 'Filter by TEF skill'}>
+                  {TEF_PILLARS.map(pillar => {
+                    const cnt = pillar.id === 'all' ? courses.length : courses.filter(c => tefPillarOf(c.id) === pillar.id).length;
+                    const on = activePillar === pillar.id;
+                    return (
+                      <button
+                        key={pillar.id}
+                        type="button"
+                        className={on ? 'is-on' : ''}
+                        onClick={() => { setPillarFilter(pillar.id); setLevelFilter('all'); }}
+                        aria-pressed={on}
+                      >
+                        {tx(pillar.label, lang)}<span>{cnt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {availableLevels.length > 1 && !courses.every(c => c.ladder) && (
               <div className="lx-levels lx-cat-level-tabs" role="group" aria-label={ui.level}>
                 <button
@@ -419,10 +453,10 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
                   onClick={() => setLevelFilter('all')}
                   aria-pressed={levelFilter === 'all'}
                 >
-                  {ui.allLevels}<span>{courses.length}</span>
+                  {ui.allLevels}<span>{pillarCourses.length}</span>
                 </button>
                 {availableLevels.map(l => {
-                  const cnt = courses.filter(c => c.levels.includes(l)).length;
+                  const cnt = pillarCourses.filter(c => c.levels.includes(l)).length;
                   return (
                     <button
                       key={l}

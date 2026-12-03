@@ -6,6 +6,7 @@
 // three lessons of 13 minutes unless a row sets its number of lessons.
 import { EXPANSION_PLAN } from './catalogExpansion';
 import { SITUATION_COURSES } from './catalogSituations';
+import { TEF_2026_PLAN } from './catalogTef100';
 import { hasCourseContent } from './content/registry';
 import { b, type CategoryId, type CourseMeta, type Level } from './types';
 
@@ -465,6 +466,7 @@ const PLAN: CourseMeta[] = [
   ]),
   ...EXPANSION_PLAN,
   ...SITUATION_COURSES,
+  ...TEF_2026_PLAN,
 ];
 
 /** Published courses: those whose lessons are written. */

@@ -454,6 +454,15 @@
 .hb-invite-link input { flex: 1; min-width: 0; font-size: 13px; }
 .hb-invite-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .hb-invite-stats { margin: 8px 0 0; font-size: 12.5px; color: #5d687d; }
+.hb-invite-points {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px;
+  border-radius: 12px; border: 1px solid #ecd9ae; background: linear-gradient(180deg, #fffaf0, #fff4dc);
+  color: #6b4a00; text-decoration: none; font-weight: 800; font-size: 14px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.hb-invite-points:hover { border-color: #d49a2a; color: #5a3d00; box-shadow: 0 8px 18px -12px rgba(168, 110, 0, 0.6); }
+.hb-invite-points > span { font-variant-numeric: tabular-nums; }
+.hb-invite-points small { flex: 1; text-align: right; font-size: 12.5px; font-weight: 700; color: #8a6a2a; }
 
 /* Lesson end note, save word */
 .hb-endnote {

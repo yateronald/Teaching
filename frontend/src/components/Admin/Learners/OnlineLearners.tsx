@@ -15,7 +15,7 @@ import {
   CreditCardOutlined, CrownFilled, DownloadOutlined, ExportOutlined,
   FieldTimeOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
   NotificationOutlined, ReloadOutlined, RightOutlined, SafetyCertificateOutlined, SearchOutlined,
-  StopOutlined, TeamOutlined, UserOutlined, WhatsAppOutlined,
+  StopOutlined, TeamOutlined, TrophyOutlined, UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -26,6 +26,9 @@ import BillingAdmin from './BillingAdmin';
 import CertificatesAdmin from './CertificatesAdmin';
 import CoursesModeSwitch from './CoursesModeSwitch';
 import LearnerInsights from './LearnerInsights';
+import PointsAdmin from './points/PointsAdmin';
+import PointsLearnerDrawer from './points/PointsLearnerDrawer';
+import type { PeopleSummary } from './points/pointsModel';
 import './OnlineLearners.css';
 
 type Filter = 'all' | 'learners' | 'portal' | 'premium' | 'requests';
@@ -90,6 +93,9 @@ const ACTION_LABEL: Record<string, string> = {
   signup: 'Signed up', premium_granted: 'Plan activated', premium_revoked: 'Plan ended', premium_requested: 'Asked for Premium',
   premium_request_dismissed: 'Request dismissed', website_access: 'Website access changed', google_linked: 'Google sign-in added',
   google_unlinked: 'Google sign-in removed', password_changed: 'Password changed', password_reset: 'Password reset', suspended: 'Suspended', restored: 'Restored',
+  points_adjusted: 'Points adjusted', points_frozen: 'Points frozen', points_unfrozen: 'Points unfrozen',
+  points_entry_approve: 'Points line approved', points_entry_release: 'Points hold ended', points_entry_cancel: 'Points line cancelled',
+  points_entry_reverse: 'Points taken back', referral_approved: 'Invitation approved', referral_rejected: 'Invitation rejected',
 };
 const L = 'en-CA';
 const enTr = (en: string) => en;
@@ -136,7 +142,9 @@ export default function OnlineLearners() {
   const { message } = App.useApp();
   const r = useResponsive();
 
-  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates' | 'insights'>('people');
+  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates' | 'insights' | 'points'>('people');
+  // Points and friends of the people on the current page (one call per page).
+  const [pts, setPts] = useState<PeopleSummary>({});
   const [learnMode, setLearnMode] = useState<'free' | 'premium' | null>(null);
 
   // Server-backed People filters & pagination
@@ -188,6 +196,16 @@ export default function OnlineLearners() {
     if (view === 'people') void load();
     else if (view === 'companies') void loadOrgs();
   }, [view, load, loadOrgs]);
+
+  useEffect(() => {
+    const ids = (data?.rows || []).filter(x => x.role === 'learner').map(x => x.id);
+    if (!ids.length) { setPts({}); return; }
+    let alive = true;
+    call<{ people: PeopleSummary }>(apiCall, `/admin/learn-points/summary?ids=${ids.join(',')}`)
+      .then(r => { if (alive) setPts(r.people || {}); })
+      .catch(() => { if (alive) setPts({}); });
+    return () => { alive = false; };
+  }, [data, apiCall]);
 
   useEffect(() => {
     const t = window.setTimeout(() => { setQuery(q.trim()); setPage(1); }, 280);
@@ -333,6 +351,27 @@ export default function OnlineLearners() {
       ),
     },
     {
+      title: 'Points',
+      key: 'points',
+      align: 'right',
+      width: 110,
+      render: (_, row) => {
+        const p = pts[row.id];
+        if (!p || (!p.balance && !p.pending && !p.invited && !p.earned)) return <span style={{ color: 'var(--ol-subtle)' }}>—</span>;
+        const n = (v: number) => v.toLocaleString('en-CA');
+        return (
+          <Tooltip title={[p.pending ? `${n(p.pending)} on hold` : '', p.earned ? `${n(p.earned)} earned in total` : '', `${p.invited} invited · ${p.learning} learning`].filter(Boolean).join(' · ')}>
+            <div className="ol-when" style={{ textAlign: 'right' }}>
+              <span style={{ fontWeight: 700, color: p.balance < 0 ? '#b42318' : 'var(--ol-ink)', fontVariantNumeric: 'tabular-nums' }}>
+                {p.frozen && <StopOutlined style={{ color: '#b42318', marginRight: 4 }} />}{n(p.balance)}
+              </span>
+              <em>{p.invited ? `${p.learning}/${p.invited} friends` : p.pending ? `+${n(p.pending)} on hold` : 'no friend yet'}</em>
+            </div>
+          </Tooltip>
+        );
+      },
+    },
+    {
       title: 'Joined',
       key: 'joined',
       render: (_, row) => (
@@ -370,7 +409,7 @@ export default function OnlineLearners() {
         </div>
       ),
     },
-  ], [copyText]);
+  ], [copyText, pts]);
 
   const s = data?.stats;
   const kpiTiles: {
@@ -530,6 +569,11 @@ export default function OnlineLearners() {
               className={`ol-nav-tab${view === 'certificates' ? ' is-active' : ''}`}
               onClick={() => setView('certificates')}>
               <SafetyCertificateOutlined /><span>Certificates</span>
+            </button>
+            <button type="button" role="tab" aria-selected={view === 'points'}
+              className={`ol-nav-tab${view === 'points' ? ' is-active' : ''}`}
+              onClick={() => setView('points')}>
+              <TrophyOutlined /><span>Points</span>
             </button>
             <button type="button" role="tab" aria-selected={view === 'insights'}
               className={`ol-nav-tab${view === 'insights' ? ' is-active' : ''}`}
@@ -700,7 +744,7 @@ export default function OnlineLearners() {
                 dataSource={data?.rows || []}
                 loading={loading}
                 sticky={{ offsetHeader: headerHeight(r.isMobile) }}
-                scroll={{ x: 980 }}
+                scroll={{ x: 1100 }}
                 onRow={row => ({
                   onClick: () => setOpen(row.id),
                   className: `ol-row${row.request_id ? ' is-request' : ''}${!row.is_active ? ' is-suspended' : ''}`,
@@ -736,6 +780,8 @@ export default function OnlineLearners() {
           <CertificatesAdmin />
         ) : view === 'insights' ? (
           <LearnerInsights />
+        ) : view === 'points' ? (
+          <PointsAdmin />
         ) : (
           <BillingAdmin learnMode={learnMode} />
         )}
@@ -810,6 +856,8 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
   const { message } = App.useApp();
   const [d, setD] = useState<Detail | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pts, setPts] = useState<PeopleSummary[string] | null>(null);
+  const [ptsOpen, setPtsOpen] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -821,6 +869,14 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
     }
   }, [id, apiCall, message]);
   useEffect(() => { void load(); }, [load]);
+
+  const loadPoints = useCallback(() => {
+    if (!id) return;
+    call<{ people: PeopleSummary }>(apiCall, `/admin/learn-points/summary?ids=${id}`)
+      .then(r => setPts(r.people?.[id] ?? null))
+      .catch(() => setPts(null));
+  }, [id, apiCall]);
+  useEffect(() => { setPts(null); loadPoints(); }, [loadPoints]);
 
   const act = async (fn: () => Promise<unknown>, done: string) => {
     setBusy(true);
@@ -1008,6 +1064,23 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
             )}
 
             {u.role === 'learner' && (
+              <div className="ol-dcard ol-points-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                  <h4 style={{ margin: 0 }}><TrophyOutlined style={{ color: '#b7791f' }} /> Points &amp; invitations</h4>
+                  <Button size="small" onClick={() => setPtsOpen(u.id)}>Open points</Button>
+                </div>
+                {pts ? (
+                  <div className="ol-meta-grid" style={{ marginTop: 10 }}>
+                    <div className="ol-meta-box"><span>Balance</span><strong style={{ color: pts.balance < 0 ? '#b42318' : undefined }}>{pts.balance.toLocaleString('en-CA')} pts{pts.frozen ? ' · frozen' : ''}</strong></div>
+                    <div className="ol-meta-box"><span>On hold</span><strong>{pts.pending.toLocaleString('en-CA')} pts</strong></div>
+                    <div className="ol-meta-box"><span>Friends invited</span><strong>{pts.invited}</strong></div>
+                    <div className="ol-meta-box"><span>Friends learning</span><strong>{pts.learning}</strong></div>
+                  </div>
+                ) : <p style={{ margin: '8px 0 0', color: 'var(--ol-subtle)' }}>Loading…</p>}
+              </div>
+            )}
+
+            {u.role === 'learner' && (
               <div className="ol-dcard" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <div>
                   <h4 style={{ margin: 0 }}>Account status</h4>
@@ -1051,6 +1124,7 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
           </div>
         </div>
       )}
+      <PointsLearnerDrawer userId={ptsOpen} onClose={() => { setPtsOpen(null); loadPoints(); }} isMobile={isMobile} onSelect={setPtsOpen} />
     </Drawer>
   );
 }

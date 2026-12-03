@@ -48,6 +48,7 @@ import WordsPage from './habits/WordsPage';
 import MistakesPage from './habits/MistakesPage';
 import WelcomePage from './habits/WelcomePage';
 import EmailPrefsPage from './habits/EmailPrefsPage';
+import PointsPage from './points/PointsPage';
 import { HabitsBoot } from './habits/HabitsBoot';
 import { useStudyClock } from './habits/useStudyClock';
 
@@ -91,6 +92,7 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
         case 'welcome': return <WelcomePage lang={route.lang} />;
         // 'conversation' (AI partner): disabled, see AI_PARTNER_ENABLED in paths.ts.
         case 'emails': return <EmailPrefsPage lang={route.lang} />;
+        case 'points': return <PointsPage lang={route.lang} />;
       }
       return <NotFound lang={lang} />;
     case 'games': return <GamesHubPage lang={route.lang} />;
