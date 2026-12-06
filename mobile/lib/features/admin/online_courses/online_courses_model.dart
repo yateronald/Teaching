@@ -4,6 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../common/admin_kit.dart';
 
 bool _flag(dynamic v) => v == true || v == 1 || v == 'true';
+String _normTier(String s) => (s == 'standard' || s == 'exam') ? s : 'premium';
 
 class LearnModeInfo {
   final String mode; // 'free' | 'premium'
@@ -28,6 +29,7 @@ class OnlineStats {
   final int newWeek;
   final int premiumPeople;
   final int standardPeople;
+  final int examPeople;
   final int premiumTierPeople;
   final int active7d;
   final int openRequests;
@@ -39,6 +41,7 @@ class OnlineStats {
     required this.newWeek,
     required this.premiumPeople,
     required this.standardPeople,
+    required this.examPeople,
     required this.premiumTierPeople,
     required this.active7d,
     required this.openRequests,
@@ -51,6 +54,7 @@ class OnlineStats {
         newWeek: J.i(m['new_week']),
         premiumPeople: J.i(m['premium_people']),
         standardPeople: J.i(m['standard_people']),
+        examPeople: J.i(m['exam_people']),
         premiumTierPeople: J.i(m['premium_tier_people'] ?? m['premium_people']),
         active7d: J.i(m['active_7d'] ?? m['new_week']),
         openRequests: J.i(m['open_requests']),
@@ -141,7 +145,7 @@ class LearnerRow {
         organization: J.s(m['organization']),
         organizationAccess: J.s(m['organization_access']),
         premium: _flag(m['premium']),
-        premiumTier: J.s(m['premium_tier']) == 'standard' ? 'standard' : 'premium',
+        premiumTier: _normTier(J.s(m['premium_tier'])),
         premiumUntil: J.date(m['premium_until']),
         premiumSource: J.s(m['premium_source']),
         premiumViaCompany: _flag(m['premium_via_company']),
@@ -183,7 +187,7 @@ class LearnerLicense {
 
   factory LearnerLicense.fromJson(Map<String, dynamic> m) => LearnerLicense(
         id: J.i(m['id']),
-        tier: J.s(m['tier']) == 'standard' ? 'standard' : 'premium',
+        tier: _normTier(J.s(m['tier'])),
         source: J.s(m['source']),
         startsAt: J.date(m['starts_at']),
         endsAt: J.date(m['ends_at']),
@@ -239,6 +243,45 @@ class LearnerRequest {
       );
 }
 
+class CreditScheduleInfo {
+  final String tier;
+  final String grantMode; // 'upfront' | 'monthly_drip'
+  final int monthlyEe;
+  final int monthlyEo;
+  final int cyclesGranted;
+  final int totalCycles;
+  final int cyclesRemaining;
+  final DateTime? lastGrantedAt;
+  final DateTime? nextRenewalAt;
+  final DateTime? expiresAt;
+
+  const CreditScheduleInfo({
+    required this.tier,
+    required this.grantMode,
+    required this.monthlyEe,
+    required this.monthlyEo,
+    required this.cyclesGranted,
+    required this.totalCycles,
+    required this.cyclesRemaining,
+    this.lastGrantedAt,
+    this.nextRenewalAt,
+    this.expiresAt,
+  });
+
+  factory CreditScheduleInfo.fromJson(Map<String, dynamic> m) => CreditScheduleInfo(
+        tier: J.s(m['tier']) == 'exam' ? 'exam' : 'premium',
+        grantMode: J.s(m['grant_mode']) == 'upfront' ? 'upfront' : 'monthly_drip',
+        monthlyEe: J.i(m['monthly_ee']),
+        monthlyEo: J.i(m['monthly_eo']),
+        cyclesGranted: J.i(m['cycles_granted']),
+        totalCycles: J.i(m['total_cycles']),
+        cyclesRemaining: J.i(m['cycles_remaining']),
+        lastGrantedAt: J.date(m['last_granted_at']),
+        nextRenewalAt: J.date(m['next_renewal_at']),
+        expiresAt: J.date(m['expires_at']),
+      );
+}
+
 class LearnerDetail {
   final int id;
   final String firstName;
@@ -260,12 +303,19 @@ class LearnerDetail {
   final String orgName;
   final String orgLearnAccess;
 
-  final String accessLevel; // 'visitor' | 'free' | 'premium'
-  final String accessPlan; // 'visitor' | 'free' | 'standard' | 'premium'
+  final String accessLevel; // 'visitor' | 'free' | 'exam' | 'premium'
+  final String accessPlan; // 'visitor' | 'free' | 'standard' | 'exam' | 'premium'
   final bool accessWebsite;
   final DateTime? accessUntil;
   final String accessVia;
   final String accessTier;
+  final DateTime? examUntil;
+  final String examVia;
+  final bool hasExamAccess;
+  final String examTier;
+  final int? aiCreditsEe;
+  final int? aiCreditsEo;
+  final CreditScheduleInfo? creditSchedule;
 
   final List<LearnerLicense> licenses;
   final List<LearnerHistoryItem> history;
@@ -299,6 +349,13 @@ class LearnerDetail {
     required this.accessUntil,
     required this.accessVia,
     required this.accessTier,
+    this.examUntil,
+    this.examVia = '',
+    this.hasExamAccess = false,
+    this.examTier = '',
+    this.aiCreditsEe,
+    this.aiCreditsEo,
+    this.creditSchedule,
     required this.licenses,
     required this.history,
     required this.requests,
@@ -316,6 +373,10 @@ class LearnerDetail {
     final org = J.map(u['organization']);
     final access = J.map(m['access']);
     final prem = J.map(access['premium']);
+    final examMap = access['exam'] is Map ? J.map(access['exam']) : null;
+    final exam = examMap ?? const <String, dynamic>{};
+    final creditsMap = m['ai_credits'] is Map ? J.map(m['ai_credits']) : null;
+    final schedMap = m['credit_schedule'] is Map ? J.map(m['credit_schedule']) : null;
     final tier = J.s(access['plan']).isNotEmpty
         ? J.s(access['plan'])
         : (J.s(prem['tier']).isNotEmpty ? J.s(prem['tier']) : 'free');
@@ -342,9 +403,16 @@ class LearnerDetail {
       accessLevel: J.s(access['level']),
       accessPlan: tier,
       accessWebsite: _flag(access['website']),
-      accessUntil: J.date(prem['until']),
-      accessVia: J.s(prem['via']),
-      accessTier: J.s(prem['tier']) == 'standard' ? 'standard' : 'premium',
+      accessUntil: J.date(prem['until']) ?? J.date(exam['until']),
+      accessVia: J.s(prem['via']).isNotEmpty ? J.s(prem['via']) : J.s(exam['via']),
+      accessTier: _normTier(J.s(prem['tier']).isNotEmpty ? J.s(prem['tier']) : tier),
+      examUntil: J.date(exam['until']),
+      examVia: J.s(exam['via']),
+      hasExamAccess: examMap != null && examMap.isNotEmpty,
+      examTier: J.s(exam['tier']),
+      aiCreditsEe: creditsMap == null ? null : J.i(creditsMap['ee']),
+      aiCreditsEo: creditsMap == null ? null : J.i(creditsMap['eo']),
+      creditSchedule: schedMap == null ? null : CreditScheduleInfo.fromJson(schedMap),
       licenses: J.list(m['licenses']).map(LearnerLicense.fromJson).toList(),
       history: J.list(m['history']).map(LearnerHistoryItem.fromJson).toList(),
       requests: J.list(m['requests']).map(LearnerRequest.fromJson).toList(),
@@ -382,7 +450,7 @@ class OnlineCompanyRow {
         learnAccess: J.s(m['learn_access']) == 'free' ? 'free' : 'off',
         accounts: J.i(m['accounts']),
         premium: _flag(m['premium']),
-        premiumTier: J.s(m['premium_tier']) == 'standard' ? 'standard' : 'premium',
+        premiumTier: _normTier(J.s(m['premium_tier'])),
         premiumUntil: J.date(m['premium_until']),
       );
 }
@@ -393,6 +461,8 @@ class PeriodCatalog {
   final String currency;
   final int days;
   final int discountPct;
+  final int eeCredits;
+  final int eoCredits;
   final bool recurring;
   final bool active;
   final String paystackPlanCode;
@@ -403,20 +473,32 @@ class PeriodCatalog {
     required this.currency,
     required this.days,
     required this.discountPct,
+    this.eeCredits = 0,
+    this.eoCredits = 0,
     required this.recurring,
     required this.active,
     this.paystackPlanCode = '',
   });
 
-  factory PeriodCatalog.fromJson(Map<String, dynamic> m, {required String fallbackCode, required int fallbackDays, required int fallbackAmount}) =>
+  factory PeriodCatalog.fromJson(
+    Map<String, dynamic> m, {
+    required String fallbackCode,
+    required int fallbackDays,
+    required int fallbackAmount,
+    int fallbackEe = 0,
+    int fallbackEo = 0,
+    bool fallbackActive = true,
+  }) =>
       PeriodCatalog(
         code: J.s(m['code']).isEmpty ? fallbackCode : J.s(m['code']),
         amount: m['amount'] == null ? fallbackAmount : J.i(m['amount']),
         currency: J.s(m['currency']).isEmpty ? 'USD' : J.s(m['currency']),
         days: m['days'] == null ? fallbackDays : J.i(m['days']),
         discountPct: J.i(m['discount_pct']),
+        eeCredits: m['ee_credits'] == null ? fallbackEe : J.i(m['ee_credits']),
+        eoCredits: m['eo_credits'] == null ? fallbackEo : J.i(m['eo_credits']),
         recurring: _flag(m['recurring']),
-        active: m['active'] == null ? true : _flag(m['active']),
+        active: m['active'] == null ? fallbackActive : _flag(m['active']),
         paystackPlanCode: J.s(m['paystack_plan_code']),
       );
 }
@@ -425,17 +507,20 @@ class TierCatalog {
   final bool active;
   final PeriodCatalog monthly;
   final PeriodCatalog quarterly;
+  final PeriodCatalog semiannual;
   final PeriodCatalog yearly;
 
   const TierCatalog({
     required this.active,
     required this.monthly,
     required this.quarterly,
+    required this.semiannual,
     required this.yearly,
   });
 
   PeriodCatalog period(String key) => switch (key) {
         'quarterly' => quarterly,
+        'semiannual' => semiannual,
         'yearly' => yearly,
         _ => monthly,
       };
@@ -443,11 +528,42 @@ class TierCatalog {
   factory TierCatalog.fromJson(Map<String, dynamic> m, String tierKey) {
     final p = J.map(m['periods']);
     final std = tierKey == 'standard';
+    final exm = tierKey == 'exam';
     return TierCatalog(
       active: m['active'] == null ? true : _flag(m['active']),
-      monthly: PeriodCatalog.fromJson(J.map(p['monthly']), fallbackCode: '$tierKey-monthly', fallbackDays: 30, fallbackAmount: std ? 999 : 1499),
-      quarterly: PeriodCatalog.fromJson(J.map(p['quarterly']), fallbackCode: '$tierKey-quarterly', fallbackDays: 90, fallbackAmount: std ? 2697 : 4047),
-      yearly: PeriodCatalog.fromJson(J.map(p['yearly']), fallbackCode: '$tierKey-yearly', fallbackDays: 365, fallbackAmount: std ? 9590 : 14390),
+      monthly: PeriodCatalog.fromJson(
+        J.map(p['monthly']),
+        fallbackCode: '$tierKey-monthly',
+        fallbackDays: 30,
+        fallbackAmount: std ? 999 : (exm ? 1299 : 1499),
+        fallbackEe: exm ? 15 : 0,
+        fallbackEo: exm ? 15 : 0,
+      ),
+      quarterly: PeriodCatalog.fromJson(
+        J.map(p['quarterly']),
+        fallbackCode: '$tierKey-quarterly',
+        fallbackDays: 90,
+        fallbackAmount: std ? 2697 : (exm ? 3507 : 4047),
+        fallbackEe: exm ? 35 : 0,
+        fallbackEo: exm ? 35 : 0,
+        fallbackActive: !exm,
+      ),
+      semiannual: PeriodCatalog.fromJson(
+        J.map(p['semiannual']),
+        fallbackCode: '$tierKey-semiannual',
+        fallbackDays: 180,
+        fallbackAmount: std ? 5095 : (exm ? 6625 : 7645),
+        fallbackEe: exm ? 60 : 0,
+        fallbackEo: exm ? 60 : 0,
+      ),
+      yearly: PeriodCatalog.fromJson(
+        J.map(p['yearly']),
+        fallbackCode: '$tierKey-yearly',
+        fallbackDays: 365,
+        fallbackAmount: std ? 9590 : (exm ? 12470 : 14390),
+        fallbackEe: exm ? 120 : 0,
+        fallbackEo: exm ? 120 : 0,
+      ),
     );
   }
 }
@@ -456,18 +572,26 @@ class PlanCatalog {
   final bool configured;
   final String currency;
   final int quarterlyDiscount;
+  final int semiannualDiscount;
   final int yearlyDiscount;
   final int premiumAiCredits;
+  final int premiumEeCredits;
+  final int premiumEoCredits;
   final TierCatalog standard;
+  final TierCatalog exam;
   final TierCatalog premium;
 
   const PlanCatalog({
     required this.configured,
     required this.currency,
     required this.quarterlyDiscount,
+    required this.semiannualDiscount,
     required this.yearlyDiscount,
     required this.premiumAiCredits,
+    required this.premiumEeCredits,
+    required this.premiumEoCredits,
     required this.standard,
+    required this.exam,
     required this.premium,
   });
 
@@ -475,22 +599,33 @@ class PlanCatalog {
         configured: false,
         currency: 'USD',
         quarterlyDiscount: 10,
+        semiannualDiscount: 15,
         yearlyDiscount: 20,
         premiumAiCredits: 30,
+        premiumEeCredits: 30,
+        premiumEoCredits: 30,
         standard: TierCatalog.fromJson(const {}, 'standard'),
+        exam: TierCatalog.fromJson(const {}, 'exam'),
         premium: TierCatalog.fromJson(const {}, 'premium'),
       );
 
   factory PlanCatalog.fromJson(Map<String, dynamic> m) {
     final disc = J.map(m['discounts']);
     final tiers = J.map(m['tiers']);
+    final aiBase = m['premium_ai_credits'] == null ? 30 : J.i(m['premium_ai_credits']);
+    final ee = m['premium_ee_credits'] == null ? aiBase : J.i(m['premium_ee_credits']);
+    final eo = m['premium_eo_credits'] == null ? aiBase : J.i(m['premium_eo_credits']);
     return PlanCatalog(
       configured: _flag(m['configured']),
       currency: J.s(m['currency']).isEmpty ? 'USD' : J.s(m['currency']),
       quarterlyDiscount: m.containsKey('discounts') ? J.i(disc['quarterly']) : 10,
+      semiannualDiscount: disc.containsKey('semiannual') ? J.i(disc['semiannual']) : 15,
       yearlyDiscount: m.containsKey('discounts') ? J.i(disc['yearly']) : 20,
-      premiumAiCredits: m['premium_ai_credits'] == null ? 30 : J.i(m['premium_ai_credits']),
+      premiumAiCredits: aiBase,
+      premiumEeCredits: ee,
+      premiumEoCredits: eo,
       standard: TierCatalog.fromJson(J.map(tiers['standard']), 'standard'),
+      exam: TierCatalog.fromJson(J.map(tiers['exam']), 'exam'),
       premium: TierCatalog.fromJson(J.map(tiers['premium']), 'premium'),
     );
   }
@@ -506,6 +641,8 @@ class OfferRow {
   final String planTier;
   final String? billingPeriod;
   final int discountPct;
+  final int eeCredits;
+  final int eoCredits;
   final int days;
   final int amount;
   final String currency;
@@ -524,6 +661,8 @@ class OfferRow {
     required this.planTier,
     required this.billingPeriod,
     required this.discountPct,
+    this.eeCredits = 0,
+    this.eoCredits = 0,
     required this.days,
     required this.amount,
     required this.currency,
@@ -540,9 +679,11 @@ class OfferRow {
         nameFr: J.s(m['name_fr']),
         descriptionEn: J.s(m['description_en']),
         descriptionFr: J.s(m['description_fr']),
-        planTier: J.s(m['plan_tier']) == 'standard' ? 'standard' : 'premium',
+        planTier: _normTier(J.s(m['plan_tier'])),
         billingPeriod: J.s(m['billing_period']).isEmpty ? null : J.s(m['billing_period']),
         discountPct: J.i(m['discount_pct']),
+        eeCredits: J.i(m['ee_credits']),
+        eoCredits: J.i(m['eo_credits']),
         days: J.i(m['days']),
         amount: J.i(m['amount']),
         currency: J.s(m['currency']).isEmpty ? 'USD' : J.s(m['currency']),
@@ -724,6 +865,9 @@ class PeriodDraft {
   double price;
   int discountPct;
   int days;
+  bool active;
+  int eeCredits;
+  int eoCredits;
   bool recurring;
   String paystackPlanCode;
 
@@ -731,6 +875,9 @@ class PeriodDraft {
     required this.price,
     required this.discountPct,
     required this.days,
+    this.active = true,
+    this.eeCredits = 0,
+    this.eoCredits = 0,
     required this.recurring,
     required this.paystackPlanCode,
   });
@@ -739,6 +886,9 @@ class PeriodDraft {
         price: price,
         discountPct: discountPct,
         days: days,
+        active: active,
+        eeCredits: eeCredits,
+        eoCredits: eoCredits,
         recurring: recurring,
         paystackPlanCode: paystackPlanCode,
       );
@@ -747,6 +897,9 @@ class PeriodDraft {
         'amount': (price * 100).round(),
         'days': days,
         'discount_pct': discountPct,
+        'active': active,
+        'ee_credits': eeCredits,
+        'eo_credits': eoCredits,
         'recurring': recurring,
         'paystack_plan_code': paystackPlanCode.trim().isEmpty ? null : paystackPlanCode.trim(),
       };
@@ -756,17 +909,20 @@ class TierDraft {
   bool active;
   final PeriodDraft monthly;
   final PeriodDraft quarterly;
+  final PeriodDraft semiannual;
   final PeriodDraft yearly;
 
   TierDraft({
     required this.active,
     required this.monthly,
     required this.quarterly,
+    required this.semiannual,
     required this.yearly,
   });
 
   PeriodDraft period(String key) => switch (key) {
         'quarterly' => quarterly,
+        'semiannual' => semiannual,
         'yearly' => yearly,
         _ => monthly,
       };
@@ -775,6 +931,7 @@ class TierDraft {
         active: active,
         monthly: monthly.copy(),
         quarterly: quarterly.copy(),
+        semiannual: semiannual.copy(),
         yearly: yearly.copy(),
       );
 
@@ -783,6 +940,7 @@ class TierDraft {
         'periods': {
           'monthly': {...monthly.toPayload(), 'days': monthly.days > 0 ? monthly.days : 30, 'discount_pct': 0},
           'quarterly': {...quarterly.toPayload(), 'days': quarterly.days > 0 ? quarterly.days : 90},
+          'semiannual': {...semiannual.toPayload(), 'days': semiannual.days > 0 ? semiannual.days : 180},
           'yearly': {...yearly.toPayload(), 'days': yearly.days > 0 ? yearly.days : 365},
         },
       };
@@ -791,39 +949,58 @@ class TierDraft {
 class PlanDraft {
   String currency;
   int quarterlyDiscount;
+  int semiannualDiscount;
   int yearlyDiscount;
   int premiumAiCredits;
+  int premiumEeCredits;
+  int premiumEoCredits;
   final TierDraft standard;
+  final TierDraft exam;
   final TierDraft premium;
 
   PlanDraft({
     required this.currency,
     required this.quarterlyDiscount,
+    required this.semiannualDiscount,
     required this.yearlyDiscount,
     required this.premiumAiCredits,
+    required this.premiumEeCredits,
+    required this.premiumEoCredits,
     required this.standard,
+    required this.exam,
     required this.premium,
   });
 
-  TierDraft tier(String key) => key == 'standard' ? standard : premium;
+  TierDraft tier(String key) => switch (key) {
+        'standard' => standard,
+        'exam' => exam,
+        _ => premium,
+      };
 
   PlanDraft copy() => PlanDraft(
         currency: currency,
         quarterlyDiscount: quarterlyDiscount,
+        semiannualDiscount: semiannualDiscount,
         yearlyDiscount: yearlyDiscount,
         premiumAiCredits: premiumAiCredits,
+        premiumEeCredits: premiumEeCredits,
+        premiumEoCredits: premiumEoCredits,
         standard: standard.copy(),
+        exam: exam.copy(),
         premium: premium.copy(),
       );
 
   factory PlanDraft.fromCatalog(PlanCatalog? c) {
     final src = c ?? PlanCatalog.defaults();
-    TierDraft mapTier(TierCatalog t, int qDisc, int yDisc) => TierDraft(
+    TierDraft mapTier(TierCatalog t, int qDisc, int sDisc, int yDisc) => TierDraft(
           active: t.active,
           monthly: PeriodDraft(
             price: t.monthly.amount / 100.0,
             discountPct: 0,
             days: t.monthly.days,
+            active: t.monthly.active,
+            eeCredits: t.monthly.eeCredits,
+            eoCredits: t.monthly.eoCredits,
             recurring: t.monthly.recurring,
             paystackPlanCode: t.monthly.paystackPlanCode,
           ),
@@ -831,13 +1008,29 @@ class PlanDraft {
             price: t.quarterly.amount / 100.0,
             discountPct: t.quarterly.discountPct > 0 || src.configured ? t.quarterly.discountPct : qDisc,
             days: t.quarterly.days,
+            active: t.quarterly.active,
+            eeCredits: t.quarterly.eeCredits,
+            eoCredits: t.quarterly.eoCredits,
             recurring: t.quarterly.recurring,
             paystackPlanCode: t.quarterly.paystackPlanCode,
+          ),
+          semiannual: PeriodDraft(
+            price: t.semiannual.amount / 100.0,
+            discountPct: t.semiannual.discountPct > 0 || src.configured ? t.semiannual.discountPct : sDisc,
+            days: t.semiannual.days,
+            active: t.semiannual.active,
+            eeCredits: t.semiannual.eeCredits,
+            eoCredits: t.semiannual.eoCredits,
+            recurring: t.semiannual.recurring,
+            paystackPlanCode: t.semiannual.paystackPlanCode,
           ),
           yearly: PeriodDraft(
             price: t.yearly.amount / 100.0,
             discountPct: t.yearly.discountPct > 0 || src.configured ? t.yearly.discountPct : yDisc,
             days: t.yearly.days,
+            active: t.yearly.active,
+            eeCredits: t.yearly.eeCredits,
+            eoCredits: t.yearly.eoCredits,
             recurring: t.yearly.recurring,
             paystackPlanCode: t.yearly.paystackPlanCode,
           ),
@@ -845,19 +1038,30 @@ class PlanDraft {
     return PlanDraft(
       currency: src.currency,
       quarterlyDiscount: src.quarterlyDiscount,
+      semiannualDiscount: src.semiannualDiscount,
       yearlyDiscount: src.yearlyDiscount,
       premiumAiCredits: src.premiumAiCredits,
-      standard: mapTier(src.standard, src.quarterlyDiscount, src.yearlyDiscount),
-      premium: mapTier(src.premium, src.quarterlyDiscount, src.yearlyDiscount),
+      premiumEeCredits: src.premiumEeCredits,
+      premiumEoCredits: src.premiumEoCredits,
+      standard: mapTier(src.standard, src.quarterlyDiscount, src.semiannualDiscount, src.yearlyDiscount),
+      exam: mapTier(src.exam, src.quarterlyDiscount, src.semiannualDiscount, src.yearlyDiscount),
+      premium: mapTier(src.premium, src.quarterlyDiscount, src.semiannualDiscount, src.yearlyDiscount),
     );
   }
 
   Map<String, dynamic> toPayload() => {
         'currency': currency,
-        'discounts': {'quarterly': quarterlyDiscount, 'yearly': yearlyDiscount},
-        'premium_ai_credits': premiumAiCredits,
+        'discounts': {
+          'quarterly': quarterlyDiscount,
+          'semiannual': semiannualDiscount,
+          'yearly': yearlyDiscount,
+        },
+        'premium_ai_credits': premiumEeCredits,
+        'premium_ee_credits': premiumEeCredits,
+        'premium_eo_credits': premiumEoCredits,
         'tiers': {
           'standard': standard.toPayload(),
+          'exam': exam.toPayload(),
           'premium': premium.toPayload(),
         },
       };
@@ -867,6 +1071,18 @@ class OnlineFmt {
   OnlineFmt._();
 
   static const zeroDecimalCurrencies = {'XOF', 'RWF'};
+
+  static String tierLabel(String tier, bool fr) => switch (tier) {
+        'standard' => 'Standard',
+        'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
+        _ => 'Premium',
+      };
+
+  static Color tierColor(String tier) => switch (tier) {
+        'standard' => const Color(0xFF2563EB),
+        'exam' => const Color(0xFF0F766E),
+        _ => AppColors.frenchGold,
+      };
 
   static String roleLabel(String role, bool fr) => switch (role) {
         'learner' => fr ? 'Apprenant site' : 'Website learner',
@@ -896,6 +1112,7 @@ class OnlineFmt {
         'signup' => fr ? 'Inscription' : 'Signed up',
         'premium_granted' => fr ? 'Forfait activé' : 'Plan activated',
         'premium_revoked' => fr ? 'Forfait terminé' : 'Plan ended',
+        'exam_access_granted' => fr ? 'Accès Simulateur activé' : 'Exam Portal enabled',
         'premium_requested' => fr ? 'A demandé Premium' : 'Asked for Premium',
         'premium_request_dismissed' => fr ? 'Demande classée' : 'Request dismissed',
         'website_access' => fr ? 'Accès site modifié' : 'Website access changed',

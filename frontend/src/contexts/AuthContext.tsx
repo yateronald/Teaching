@@ -11,8 +11,9 @@ interface User {
     email: string;
     first_name: string;
     last_name: string;
-    role: 'admin' | 'teacher' | 'student' | 'candidate' | 'org_admin';
+    role: 'admin' | 'teacher' | 'student' | 'candidate' | 'org_admin' | 'learner';
     created_at: string;
+    exam_access?: { active: boolean; tier: 'exam' | 'premium'; until: string | null } | null;
     // IANA timezone identifier (e.g. 'America/Toronto'). Defaults to 'UTC'
     // if the user hasn't set one. Used to localize all displayed times.
     timezone?: string;
@@ -210,7 +211,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 return { success: true, signed_out_others: data.signed_out_others };
             } else {
                 // Don't show message here for security errors - let the component handle it
-                if (data.code === 'ACCOUNT_DISABLED' || data.code === 'ACCOUNT_LOCKED' || data.code === 'ORG_SUSPENDED' || data.code === 'LEARNER_ACCOUNT' || data.code === 'NOT_ORG_MEMBER' || data.code === 'ORG_NOT_FOUND') {
+                if (data.code === 'ACCOUNT_DISABLED' || data.code === 'ACCOUNT_LOCKED' || data.code === 'ORG_SUSPENDED' || data.code === 'LEARNER_ACCOUNT' || data.code === 'EXAM_ACCESS_EXPIRED' || data.code === 'NOT_ORG_MEMBER' || data.code === 'ORG_NOT_FOUND') {
                     return {
                         success: false,
                         error: data.error,
@@ -469,6 +470,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                         : 'Your company’s account is disabled. Please contact the administrator.');
                     throw new Error('Company account disabled.');
                 }
+                if (body?.code === 'EXAM_ACCESS_EXPIRED' || body?.code === 'LEARNER_ACCOUNT') {
+                    clearSession();
+                    message.warning(body?.message || (i18n.language?.startsWith('fr')
+                        ? 'Votre accès au Simulateur d’examen a expiré. Renouvelez votre abonnement.'
+                        : 'Your Exam Simulator plan has expired. Renew on the subscription page.'));
+                    window.location.assign(i18n.language?.startsWith('fr') ? '/fr/apprendre/abonnement/' : '/learn/subscription/');
+                    throw new Error('Exam access expired.');
+                }
             }
             return response;
         } catch (error) {
@@ -577,7 +586,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         isAdmin: user?.role === 'admin',
         isTeacher: user?.role === 'teacher',
         isStudent: user?.role === 'student',
-        isCandidate: user?.role === 'candidate',
+        isCandidate: user?.role === 'candidate' || user?.role === 'learner',
         isOrgAdmin: user?.role === 'org_admin',
         canViewMonitoring: user?.role === 'admin' && !!user?.can_view_monitoring,
         isForcePasswordChange: !!user?.force_password_change,

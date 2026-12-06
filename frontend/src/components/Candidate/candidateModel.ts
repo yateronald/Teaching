@@ -166,10 +166,24 @@ export interface SkillSummary {
     trend: { at: string; percent: number; score: number }[];
 }
 export interface AccessItem { type: string; id: number; name: string; skill: SkillKey | null; expires_at: string | null; assigned_at: string | null; active: boolean }
+export interface CreditScheduleSummary {
+    tier: 'exam' | 'premium';
+    grant_mode: 'upfront' | 'monthly_drip';
+    monthly_ee: number;
+    monthly_eo: number;
+    cycles_granted: number;
+    total_cycles: number;
+    cycles_remaining: number;
+    last_granted_at: string | null;
+    next_renewal_at: string | null;
+    expires_at: string | null;
+}
+
 export interface Overview {
-    role: 'candidate' | 'student';
+    role: 'candidate' | 'student' | 'learner';
     goal: Goal | null;
     credits: { ee: number; eo: number } | null;
+    credit_schedule?: CreditScheduleSummary | null;
     skills: SkillSummary[];
     level: { nclc: number | null; skills_measured: number; below_4?: boolean; weakest: SkillKey | null };
     activity: { total: number; last_30_days: number; minutes: number; last_at: string | null };

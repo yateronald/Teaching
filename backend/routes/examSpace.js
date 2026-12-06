@@ -15,10 +15,11 @@ const { hasTable } = require('../services/schemaFeatures');
 const scale = require('../services/examScale');
 const candidates = require('../services/candidateService');
 const aiCredits = require('../services/aiCreditService');
+const creditRenewals = require('../services/creditRenewalService');
 const { learnerAssignments } = require('../services/examAccessService');
 
 const router = express.Router();
-router.use(authenticateToken, authorizeRoles('candidate', 'student'));
+router.use(authenticateToken, authorizeRoles('candidate', 'student', 'learner'));
 
 const SKILLS = ['ce', 'co', 'ee', 'eo'];
 const SKILL_OF_TYPE = {
@@ -183,11 +184,13 @@ async function accessList(db, userId) {
 
 /** Everything the exam dashboard shows for one learner (also used by their company's space). */
 async function buildOverview(db, userId, role) {
-    const [all, access, credits, goal] = await Promise.all([
+    await creditRenewals.syncUserCredits(db, userId).catch(() => []);
+    const [all, access, credits, creditSchedule, goal] = await Promise.all([
         history(db, userId, { limit: 400 }),
         accessList(db, userId),
         aiCredits.getBalance(db, userId).catch(() => null),
-        role === 'candidate' ? candidates.getGoal(db, userId) : Promise.resolve(null),
+        creditRenewals.getUserCreditScheduleSummary(db, userId).catch(() => null),
+        (role === 'candidate' || role === 'learner') ? candidates.getGoal(db, userId) : Promise.resolve(null),
     ]);
 
     const skills = SKILLS.map(k => skillSummary(k, all.filter(a => a.skill === k)));
@@ -201,6 +204,7 @@ async function buildOverview(db, userId, role) {
         role,
         goal,
         credits: credits ? { ee: Number(credits.ee_credits) || 0, eo: Number(credits.eo_credits) || 0 } : null,
+        credit_schedule: creditSchedule,
         skills,
         level: {
             // Immigration files are judged on the weakest skill, so the overall level is the lowest one.
@@ -255,7 +259,7 @@ router.get('/results', async (req, res) => {
 });
 
 // GET /goal — the candidate's exam goal
-router.get('/goal', authorizeRoles('candidate'), async (req, res) => {
+router.get('/goal', authorizeRoles('candidate', 'learner'), async (req, res) => {
     try {
         res.json(await candidates.getGoal(req.db, req.user.id) || { target_exam: 'tcf_canada', target_nclc: null, exam_date: null });
     } catch (error) {
@@ -265,7 +269,7 @@ router.get('/goal', authorizeRoles('candidate'), async (req, res) => {
 });
 
 // PUT /goal — target exam, target NCLC and exam date (the admin note stays private)
-router.put('/goal', authorizeRoles('candidate'), async (req, res) => {
+router.put('/goal', authorizeRoles('candidate', 'learner'), async (req, res) => {
     try {
         const { goal, error } = candidates.readGoal(req.body || {}, { withNotes: false });
         if (error) return res.status(400).json({ error });

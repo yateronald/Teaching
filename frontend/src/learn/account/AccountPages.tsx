@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRightOutlined, BarChartOutlined, CalendarOutlined, CheckCircleFilled,
-  CreditCardOutlined, CrownFilled, DesktopOutlined, DownOutlined, EyeInvisibleOutlined,
+  CreditCardOutlined, CrownFilled, DesktopOutlined, DownOutlined, ExperimentOutlined, EyeInvisibleOutlined,
   EyeOutlined, InfoCircleOutlined, LaptopOutlined, LoadingOutlined, LockOutlined,
   LogoutOutlined, MailOutlined, MobileOutlined, ReadOutlined,
   SafetyCertificateOutlined, UpOutlined, UserOutlined, WhatsAppOutlined,
@@ -15,8 +15,10 @@ import { LearnShell, useMounted } from '../shell';
 import { hubPath, progressPath } from '../paths';
 import type { Lang } from '../types';
 import { apiUrl, siteApi, type ApiError } from './api';
+import { launchExamPortalWithConfirm } from './billingApi';
 import { ACCOUNT_COPY, errorText } from './copy';
 import { countries, guessCountry } from './countries';
+import { GoogleButton, GoogleMark } from './GoogleButton';
 import { resolveUserBadge } from './identity';
 import { accountPath, safeNext, type AccountPage } from './paths';
 import {
@@ -261,27 +263,6 @@ function ExistingAccountAlert({ lang, next }: { lang: Lang; next: string }) {
   );
 }
 
-function GoogleMark({ size = 18 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-    </svg>
-  );
-}
-
-function GoogleButton({ lang, next, label, mode = 'signin' }: { lang: Lang; next: string; label: string; mode?: 'signin' | 'signup' }) {
-  const href = apiUrl(`/site-auth/google/start?lang=${lang}&mode=${mode}&next=${encodeURIComponent(next)}`);
-  return (
-    <a className="ax-google" href={href}>
-      <GoogleMark />
-      {label}
-    </a>
-  );
-}
-
 function CountrySelect({ lang, c, value, onChange }: { lang: Lang; c: Copy; value: string; onChange: (v: string) => void }) {
   const list = countries(lang);
   return (
@@ -302,10 +283,86 @@ function TermsLine({ c, lang }: { c: Copy; lang: Lang }) {
   );
 }
 
-/** Where to go after signing in: the page the person came from, else My account. */
+/** A return address persisted across email link / OTP / Google redirects when heading into checkout. */
+const POST_AUTH_NEXT_KEY = 'lfwn_post_auth_next';
+const POST_AUTH_NEXT_TTL_MS = 30 * 60 * 1000;
+
+function savePostAuthNext(nextPath: string) {
+  if (typeof window === 'undefined' || !nextPath.includes('checkout=1')) return;
+  try {
+    window.sessionStorage.setItem(POST_AUTH_NEXT_KEY, JSON.stringify({ next: nextPath, ts: Date.now() }));
+  } catch { /* ignore */ }
+}
+
+function readPostAuthNext(lang: Lang): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const raw = window.sessionStorage.getItem(POST_AUTH_NEXT_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as { next?: string; ts?: number };
+    if (!parsed?.next || typeof parsed.ts !== 'number' || Date.now() - parsed.ts > POST_AUTH_NEXT_TTL_MS) {
+      window.sessionStorage.removeItem(POST_AUTH_NEXT_KEY);
+      return '';
+    }
+    const safe = safeNext(parsed.next, lang);
+    return safe.includes('checkout=1') ? safe : '';
+  } catch {
+    return '';
+  }
+}
+
+function clearPostAuthNext() {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(POST_AUTH_NEXT_KEY);
+  } catch { /* ignore */ }
+}
+
+/** Where to go after signing in: the page the person came from, else stored checkout intent, else My account. */
 function useNext(lang: Lang) {
   const q = useQuery();
-  return safeNext(q.get('next'), lang);
+  const raw = q.get('next');
+  return useMemo(() => {
+    if (raw) {
+      const safe = safeNext(raw, lang);
+      if (safe.includes('checkout=1')) savePostAuthNext(safe);
+      return safe;
+    }
+    return readPostAuthNext(lang) || accountPath('account', lang);
+  }, [raw, lang]);
+}
+
+function CheckoutIntentBanner({ lang, next }: { lang: Lang; next: string }) {
+  const qs = next.includes('?') ? next.split('?')[1] : '';
+  const p = useMemo(() => new URLSearchParams(qs), [qs]);
+  if (p.get('checkout') !== '1') return null;
+
+  const plan = p.get('plan') === 'standard' ? 'standard' : p.get('plan') === 'exam' ? 'exam' : 'premium';
+  const period = p.get('period');
+  const planName = lang === 'fr'
+    ? ({ standard: 'Standard', exam: 'Simulateur d’examen', premium: 'Premium' }[plan])
+    : ({ standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium' }[plan]);
+  const periodLabel = lang === 'fr'
+    ? ({ monthly: '1 mois', quarterly: '3 mois', semiannual: '6 mois', yearly: '12 mois' }[period || 'monthly'] || '1 mois')
+    : ({ monthly: '1 month', quarterly: '3 months', semiannual: '6 months', yearly: '12 months' }[period || 'monthly'] || '1 month');
+
+  return (
+    <div className={`ax-next-banner is-${plan}`} role="status">
+      <LockOutlined className="ax-next-ico" aria-hidden />
+      <div className="ax-next-copy">
+        <strong>
+          {lang === 'fr'
+            ? `Finalisation pour : ${planName} · ${periodLabel}`
+            : `Continuing to checkout: ${planName} · ${periodLabel}`}
+        </strong>
+        <span>
+          {lang === 'fr'
+            ? 'Le paiement sécurisé s’ouvrira automatiquement juste après cette étape.'
+            : 'Secure checkout will open automatically as soon as this step is done.'}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 // ── Sign in ──
@@ -327,8 +384,17 @@ export function SignInPage({ lang }: { lang: Lang }) {
     if (e) setError(errorText(lang, { code: e }));
     if (linking && q.get('email')) setEmail(q.get('email') || '');
   }, [q, lang, linking]);
-  // Already signed in: straight on.
-  useEffect(() => { if (account.user && !linking) navigate(next, { replace: true }); }, [account.user, linking, next, navigate]);
+  // Already signed in: exam-only learners entering the login screen go straight to the Exam Simulator Portal.
+  useEffect(() => {
+    if (!account.user || linking) return;
+    const isDefaultTarget =
+      next === accountPath('account', lang) || next === accountPath('account', 'en') || next === accountPath('account', 'fr');
+    if (account.user.role === 'learner' && account.access.plan === 'exam' && isDefaultTarget && !q.get('next')) {
+      navigate(`${accountPath('account', lang)}?launch_portal=1`, { replace: true });
+      return;
+    }
+    navigate(next, { replace: true });
+  }, [account.user, account.access.plan, linking, next, q, lang, navigate]);
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
@@ -337,7 +403,19 @@ export function SignInPage({ lang }: { lang: Lang }) {
     try {
       const data = await siteApi<{ user: SiteUser; access: SiteAccess; next?: string }>(linking ? '/site-auth/google/link' : '/site-auth/login', { body: linking ? { password } : { email, password } });
       signedIn(data);
-      navigate(data.next ? safeNext(data.next, lang) : next, { replace: true });
+      const target = data.next ? safeNext(data.next, lang) : next;
+      clearPostAuthNext();
+      const isDefaultAccount =
+        target === accountPath('account', lang) || target === accountPath('account', 'en') || target === accountPath('account', 'fr');
+      if (data.user?.role === 'learner' && data.access?.plan === 'exam' && isDefaultAccount) {
+        const res = await launchExamPortalWithConfirm(lang);
+        if (res.ok) return;
+        if (res.error) {
+          navigate(`${accountPath('account', lang)}?portal_error=${encodeURIComponent(res.error)}`, { replace: true });
+          return;
+        }
+      }
+      navigate(target, { replace: true });
     } catch (e) {
       setError(errorText(lang, asError(e)));
       setBusy(false);
@@ -347,6 +425,7 @@ export function SignInPage({ lang }: { lang: Lang }) {
   return (
     <Frame lang={lang} page="signIn" title={linking ? c.linkGoogleTitle : c.signInTitle} sub={linking ? c.linkGoogleText(email) : c.signInSub}>
       {!linking && <AuthTabs lang={lang} active="signIn" next={next} />}
+      {!linking && <CheckoutIntentBanner lang={lang} next={next} />}
       {!linking && account.google && (
         <>
           <GoogleButton lang={lang} next={next} label={c.google} />
@@ -466,6 +545,7 @@ export function SignUpPage({ lang }: { lang: Lang }) {
           lang,
           keep_email: keepEmail,
           elapsed_ms: Date.now() - shownAt.current,
+          ...(next !== accountPath('account', lang) ? { next } : {}),
         },
       });
       setHandle(data.handle);
@@ -483,6 +563,11 @@ export function SignUpPage({ lang }: { lang: Lang }) {
 
   const finished = (data: { user: SiteUser; access: SiteAccess }) => {
     signedIn(data);
+    clearPostAuthNext();
+    if (next.includes('checkout=1')) {
+      navigate(next, { replace: true });
+      return;
+    }
     setName(data.user.first_name);
     setStep('done');
   };
@@ -503,7 +588,9 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   const resend = async () => {
     setError('');
     try {
-      const data = await siteApi<{ resend_in: number }>('/site-auth/signup/resend', { body: { handle } });
+      const data = await siteApi<{ resend_in: number }>('/site-auth/signup/resend', {
+        body: { handle, ...(next !== accountPath('account', lang) ? { next } : {}) },
+      });
       setWait(data.resend_in || 60);
     } catch (e) {
       const err = asError(e);
@@ -538,11 +625,12 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   if (step === 'confirm') {
     return (
       <Frame lang={lang} page="signUp" title={c.codeTitle} sub={c.confirming} aside={false}>
+        <CheckoutIntentBanner lang={lang} next={next} />
         <ErrorLine text={error} />
         <button type="button" className="lp-btn lp-btn-primary ax-submit" onClick={confirmLink} disabled={busy}>
           {busy ? <LoadingOutlined /> : <MailOutlined />}{lang === 'fr' ? 'Confirmer mon adresse' : 'Confirm my email'}
         </button>
-        {error && <div className="ax-links"><Link to={accountPath('signIn', lang)}>{c.signIn}</Link><Link to={accountPath('signUp', lang)}>{c.signUp}</Link></div>}
+        {error && <div className="ax-links"><Link to={accountPath('signIn', lang, next)}>{c.signIn}</Link><Link to={accountPath('signUp', lang, next)}>{c.signUp}</Link></div>}
       </Frame>
     );
   }
@@ -550,6 +638,7 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   if (step === 'code') {
     return (
       <Frame lang={lang} page="signUp" title={c.codeTitle} sub={c.codeSub(f.email)}>
+        <CheckoutIntentBanner lang={lang} next={next} />
         <form className="ax-form" onSubmit={verify}>
           <Field label={c.codeLabel}>
             <input className="ax-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code}
@@ -572,6 +661,7 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   return (
     <Frame lang={lang} page="signUp" title={c.signUpTitle} sub={c.signUpSub}>
       <AuthTabs lang={lang} active="signUp" next={next} />
+      <CheckoutIntentBanner lang={lang} next={next} />
       {existingEmail && <ExistingAccountAlert lang={lang} next={next} />}
       {account.google && (
         <>
@@ -717,7 +807,7 @@ export function ForgotPage({ lang }: { lang: Lang }) {
 export function CompletePage({ lang }: { lang: Lang }) {
   const c = ACCOUNT_COPY[lang];
   const navigate = useNavigate();
-  const [pending, setPending] = useState<{ email: string; first_name: string; last_name: string } | null>(null);
+  const [pending, setPending] = useState<{ email: string; first_name: string; last_name: string; next?: string | null } | null>(null);
   const [f, setF] = useState({
     first_name: '',
     last_name: '',
@@ -732,10 +822,15 @@ export function CompletePage({ lang }: { lang: Lang }) {
   const [existingEmail, setExistingEmail] = useState(false);
 
   useEffect(() => {
-    siteApi<{ email: string; first_name: string; last_name: string }>('/site-auth/google/pending')
+    siteApi<{ email: string; first_name: string; last_name: string; next?: string | null }>('/site-auth/google/pending')
       .then(p => { setPending(p); setF(x => ({ ...x, first_name: p.first_name, last_name: p.last_name, country: guessCountry() })); })
       .catch(e => setError(errorText(lang, asError(e))));
   }, [lang]);
+
+  const googleNext = useMemo(() => {
+    if (pending?.next) return safeNext(pending.next, lang);
+    return readPostAuthNext(lang) || accountPath('account', lang);
+  }, [pending?.next, lang]);
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
@@ -763,7 +858,10 @@ export function CompletePage({ lang }: { lang: Lang }) {
         body: { ...f, whatsapp: wp.e164, french_level: f.french_level, lang },
       });
       signedIn(data);
-      navigate(safeNext(data.next, lang) === accountPath('account', lang) ? hubPath(lang) : safeNext(data.next, lang), { replace: true });
+      const fallback = readPostAuthNext(lang);
+      const resolvedNext = data.next ? safeNext(data.next, lang) : (fallback || accountPath('account', lang));
+      clearPostAuthNext();
+      navigate(resolvedNext === accountPath('account', lang) ? hubPath(lang) : resolvedNext, { replace: true });
     } catch (e) {
       const err = asError(e);
       if (err.code === 'EMAIL_TAKEN') setExistingEmail(true);
@@ -774,6 +872,7 @@ export function CompletePage({ lang }: { lang: Lang }) {
 
   return (
     <Frame lang={lang} page="complete" title={c.completeTitle} sub={pending ? c.completeSub(pending.email) : undefined}>
+      <CheckoutIntentBanner lang={lang} next={googleNext} />
       {existingEmail && <ExistingAccountAlert lang={lang} next={hubPath(lang)} />}
       {pending ? (
         <form className="ax-form" onSubmit={submit}>
@@ -865,10 +964,37 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const { user, access, mode } = account;
   const identity = resolveUserBadge(account, lang);
   const [sessionCount, setSessionCount] = useState<number | null>(null);
+  const [launchingPortal, setLaunchingPortal] = useState(false);
+  const [portalError, setPortalError] = useState('');
+  const autoLaunchRef = useRef(false);
 
   useEffect(() => {
     if (account.status !== 'unknown' && !user) navigate(accountPath('signIn', lang, accountPath('account', lang)), { replace: true });
   }, [account.status, user, lang, navigate]);
+
+  const openExamPortal = useCallback(async () => {
+    setLaunchingPortal(true);
+    setPortalError('');
+    const res = await launchExamPortalWithConfirm(lang);
+    if (!res.ok) {
+      setLaunchingPortal(false);
+      if (res.error) setPortalError(res.error);
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    const errParam = q.get('portal_error');
+    if (errParam) {
+      setPortalError(errParam);
+      navigate(accountPath('account', lang), { replace: true });
+      return;
+    }
+    if (user && access.exam && q.get('launch_portal') === '1' && !autoLaunchRef.current) {
+      autoLaunchRef.current = true;
+      navigate(accountPath('account', lang), { replace: true });
+      void openExamPortal();
+    }
+  }, [user, access.exam, q, lang, navigate, openExamPortal]);
 
   if (!user) {
     return (
@@ -885,26 +1011,36 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const levelBadge = user.french_level ? FRENCH_LEVEL_OPTIONS.find(o => o.value === user.french_level) || null : null;
   const levelSummaryText = formatLevelSummary(levelBadge, lang);
   const memberSince = formatShortDate(user.created_at, lang);
-  const untilDate = formatShortDate(access.premium?.until, lang, true);
+  const untilDate = formatShortDate(access.premium?.until || access.exam?.until, lang, true);
   const hasPaidPlan = access.level === 'premium';
   const isStandard = hasPaidPlan && (access.plan === 'standard' || access.premium?.tier === 'standard');
+  const isExamOnly = !hasPaidPlan && Boolean(access.exam);
+  const hasExamPortal = Boolean(access.exam);
   const isPremium = hasPaidPlan && !isStandard;
-  const showUpgradeCta = !isPremium && mode === 'premium' && !access.staff;
-  const variant = identity?.variant ?? (isStandard ? 'standard' : isPremium ? 'premium' : 'free');
+  const showUpgradeCta = !isPremium && !access.staff;
+  const variant = identity?.variant ?? (isStandard ? 'standard' : isPremium ? 'premium' : isExamOnly ? 'exam' : 'free');
   const tierLabel = access.staff
     ? (identity?.badge || 'Team')
     : hasPaidPlan
       ? (isStandard ? 'Standard' : c.levelPremium)
-      : mode === 'free'
-        ? c.freeBadge
-        : c.levelFree;
-  const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan)
+      : isExamOnly
+        ? (lang === 'fr' ? 'Simulateur d’examen' : 'Exam Simulator')
+        : mode === 'free'
+          ? c.freeBadge
+          : c.levelFree;
+  const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan && !isExamOnly)
     ? c.allAccessUnlocked
-    : untilDate
-      ? c.until(untilDate)
-      : access.premium?.via === 'company'
-        ? c.viaCompany
-        : c.levelFreeText;
+    : isStandard && hasExamPortal
+      ? (untilDate
+          ? (lang === 'fr' ? `Cours jusqu’au ${untilDate} · Simulateur d’examen actif` : `Courses until ${untilDate} · Exam Portal active`)
+          : (lang === 'fr' ? 'Cours Standard et Simulateur d’examen actifs' : 'Standard courses and Exam Portal active'))
+      : untilDate
+        ? (isExamOnly
+            ? (lang === 'fr' ? `Portail d’examen jusqu’au ${untilDate} · Cours gratuits uniquement` : `Exam Portal until ${untilDate} · Courses not included`)
+            : c.until(untilDate))
+        : access.premium?.via === 'company'
+          ? c.viaCompany
+          : c.levelFreeText;
   const emailLangName = (user.lang || lang) === 'fr' ? 'Français' : 'English';
   const sessionHeadline = sessionCount === null
     ? c.checkingSessions
@@ -964,7 +1100,19 @@ export function AccountPage({ lang }: { lang: Lang }) {
           </div>
 
           <div className="ax-prof-actions">
-            <Link to={progressPath(lang)} className="ax-prof-btn-primary">
+            {hasExamPortal && (
+              <button
+                type="button"
+                className="ax-prof-btn-primary"
+                disabled={launchingPortal}
+                onClick={() => void openExamPortal()}
+              >
+                {launchingPortal ? <LoadingOutlined aria-hidden /> : <ExperimentOutlined aria-hidden />}
+                <span>{lang === 'fr' ? 'Ouvrir le simulateur d’examen' : 'Open Exam Simulator'}</span>
+                <ArrowRightOutlined aria-hidden />
+              </button>
+            )}
+            <Link to={progressPath(lang)} className={hasExamPortal ? 'ax-prof-btn-glass' : 'ax-prof-btn-primary'}>
               <BarChartOutlined aria-hidden />
               <span>{c.dashboardBtn}</span>
               <ArrowRightOutlined aria-hidden />
@@ -989,6 +1137,7 @@ export function AccountPage({ lang }: { lang: Lang }) {
       <section className="ax-prof-wrap">
         <div className="lp-wrap ax-prof-shell">
           {notice && <p className={`ax-note${q.get('error') ? ' is-warn' : ' is-ok'}`} role="status">{notice}</p>}
+          <ErrorLine text={portalError} />
 
           <div className="ax-prof-summary">
             <article className="ax-sum-card">

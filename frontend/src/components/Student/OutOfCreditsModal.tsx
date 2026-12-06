@@ -14,9 +14,10 @@ const SUPPORT_EMAIL = 'support@learnfrenchwithnatives.com';
 
 const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClose }) => {
   const { user } = useAuth();
-  const { tr } = useTr();
+  const { tr, lang } = useTr();
   // A company learner gets credits from their company, not from us.
   const company = user?.organization?.name || null;
+  const isOnlineLearner = user?.role === 'learner';
   const isEE = type === 'ee';
   const accent = isEE ? '#f43f5e' : '#10b981';
   const accentLight = isEE ? '#fb7185' : '#34d399';
@@ -114,8 +115,10 @@ const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClo
           }}>
             {tr('You’ve used all your ', 'Vous avez utilisé tous vos crédits IA ')}<strong style={{ color: '#0f172a' }}>{skillName}</strong>{tr(' AI credits.', '.')}{' '}
             {company
-              ? tr(`Each attempt uses one credit — ask ${company} to give you more.`, `Chaque essai utilise un crédit — demandez-en à ${company}.`)
-              : tr('Each attempt uses one credit — please contact your administrator to add more.', 'Chaque essai utilise un crédit — contactez votre administrateur pour en obtenir davantage.')}
+              ? tr(`Each attempt uses one credit. Ask ${company} to give you more.`, `Chaque essai utilise un crédit. Demandez-en à ${company}.`)
+              : isOnlineLearner
+                ? tr('Each attempt uses one credit. Multi-month Premium passes renew credits every 30 days, or you can extend from your subscription page.', 'Chaque essai utilise un crédit. Les formules Premium renouvellent les crédits chaque mois, ou prolongez sur votre page abonnement.')
+                : tr('Each attempt uses one credit. Please contact your administrator to add more.', 'Chaque essai utilise un crédit. Contactez votre administrateur pour en obtenir davantage.')}
           </p>
 
           {/* Info bullet list */}
@@ -137,8 +140,8 @@ const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClo
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {[
                 { icon: '✓', text: tr('Each AI-graded attempt consumes 1 credit', 'Chaque essai corrigé par l’IA utilise 1 crédit') },
-                { icon: '✓', text: tr('Credits never expire — they stay until used', 'Les crédits n’expirent pas — ils restent jusqu’à leur utilisation') },
-                { icon: '✓', text: company ? tr(`${company} can hand out more credits`, `${company} peut vous distribuer des crédits`) : tr('Your administrator can add credits anytime', 'Votre administrateur peut ajouter des crédits à tout moment') },
+                { icon: '✓', text: tr('Credits stay in your balance until used', 'Les crédits restent disponibles jusqu’à leur utilisation') },
+                { icon: '✓', text: company ? tr(`${company} can hand out more credits`, `${company} peut vous distribuer des crédits`) : isOnlineLearner ? tr('Premium plans automatically refill credits every 30 days', 'Les abonnements Premium rechargent automatiquement vos crédits tous les 30 jours') : tr('Your administrator can add credits anytime', 'Votre administrateur peut ajouter des crédits à tout moment') },
               ].map((b, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13, color: '#334155' }}>
                   <span style={{
@@ -156,32 +159,53 @@ const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClo
 
           {/* Action buttons */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-            {!company && <a
-              href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Request more ${skillName} credits`)}&body=${encodeURIComponent(`Hello,\n\nI'd like to request more ${skillName} credits to continue practicing on the platform.\n\nThank you.`)}`}
-              style={{
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-                padding: '13px 28px',
-                background: `linear-gradient(135deg, ${accent} 0%, ${accentLight} 100%)`,
-                color: '#fff', textDecoration: 'none',
-                borderRadius: 100,
-                fontSize: 14, fontWeight: 700,
-                letterSpacing: -0.1,
-                boxShadow: `0 10px 22px -8px ${accent}66, inset 0 1px 0 rgba(255,255,255,0.2)`,
-                transition: 'transform 0.18s ease, box-shadow 0.18s ease',
-                fontFamily: '"Manrope", "Inter", sans-serif',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-1px)';
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 14px 28px -8px ${accent}80, inset 0 1px 0 rgba(255,255,255,0.25)`;
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)';
-                (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 10px 22px -8px ${accent}66, inset 0 1px 0 rgba(255,255,255,0.2)`;
-              }}
-            >
-              <MailOutlined /> {tr('Email administrator', 'Écrire à l’administrateur')}
-            </a>}
+            {!company && (isOnlineLearner ? (
+              <a
+                href={lang === 'fr' ? '/fr/apprendre/abonnement/' : '/learn/subscription/'}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+                  padding: '13px 28px',
+                  background: `linear-gradient(135deg, ${accent} 0%, ${accentLight} 100%)`,
+                  color: '#fff', textDecoration: 'none',
+                  borderRadius: 100,
+                  fontSize: 14, fontWeight: 700,
+                  letterSpacing: -0.1,
+                  boxShadow: `0 10px 22px -8px ${accent}66, inset 0 1px 0 rgba(255,255,255,0.2)`,
+                  transition: 'transform 0.18s ease, box-shadow 0.18s ease',
+                  fontFamily: '"Manrope", "Inter", sans-serif',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {tr('View plans & renewal', 'Voir mon abonnement')}
+              </a>
+            ) : (
+              <a
+                href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Request more ${skillName} credits`)}&body=${encodeURIComponent(`Hello,\n\nI'd like to request more ${skillName} credits to continue practicing on the platform.\n\nThank you.`)}`}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+                  padding: '13px 28px',
+                  background: `linear-gradient(135deg, ${accent} 0%, ${accentLight} 100%)`,
+                  color: '#fff', textDecoration: 'none',
+                  borderRadius: 100,
+                  fontSize: 14, fontWeight: 700,
+                  letterSpacing: -0.1,
+                  boxShadow: `0 10px 22px -8px ${accent}66, inset 0 1px 0 rgba(255,255,255,0.2)`,
+                  transition: 'transform 0.18s ease, box-shadow 0.18s ease',
+                  fontFamily: '"Manrope", "Inter", sans-serif',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-1px)';
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 14px 28px -8px ${accent}80, inset 0 1px 0 rgba(255,255,255,0.25)`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)';
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 10px 22px -8px ${accent}66, inset 0 1px 0 rgba(255,255,255,0.2)`;
+                }}
+              >
+                <MailOutlined /> {tr('Email administrator', 'Écrire à l’administrateur')}
+              </a>
+            ))}
             <button
               onClick={onClose}
               style={{

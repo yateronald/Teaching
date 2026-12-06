@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CalendarOutlined, CloseOutlined, CrownOutlined, ExportOutlined, GlobalOutlined, LogoutOutlined,
+  CalendarOutlined, CloseOutlined, CrownOutlined, ExperimentOutlined, ExportOutlined, GlobalOutlined, LogoutOutlined,
   MenuOutlined, RightOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { BRAND_LOGO, LANDING, PATHS, type Lang } from './landingContent';
 import { LEARN_HOME } from '../../learn/entry';
+import { launchExamPortalWithConfirm } from '../../learn/account/billingApi';
 import { UserMenu } from '../../learn/account/UserMenu';
 import { resolveUserBadge } from '../../learn/account/identity';
 import { accountPath } from '../../learn/account/paths';
@@ -91,6 +92,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
     const person = account.user ?? account.portalUser;
     const profLabel = lang === 'fr' ? 'Profil' : 'Profile';
     const subLabel = lang === 'fr' ? 'Abonnement' : 'Subscription';
+    const examLabel = lang === 'fr' ? 'Simulateur d’examen' : 'Exam Simulator';
     const portalLabel = lang === 'fr' ? `Portail ${identity.badge}` : `${identity.badge} portal`;
     const signOutLabel = lang === 'fr' ? 'Déconnexion' : 'Log out';
     return (
@@ -104,6 +106,22 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
           <span className={`lp-user-role is-${identity.variant}`}>{identity.badge}</span>
         </div>
         <div className="lp-mobile-account-actions">
+          {account.user && !identity.external && account.access.exam && (
+            <button
+              type="button"
+              className="lp-btn lp-btn-primary"
+              style={{ gridColumn: '1 / -1' }}
+              onClick={async () => {
+                const res = await launchExamPortalWithConfirm(lang);
+                if (!res.ok && !res.cancelled && res.error) {
+                  setMenuOpen(false);
+                  window.location.assign(`${accountPath('account', lang)}?portal_error=${encodeURIComponent(res.error)}`);
+                }
+              }}
+            >
+              <ExperimentOutlined aria-hidden /> {examLabel}
+            </button>
+          )}
           {account.user ? (
             <Link to={accountPath('account', lang)} className="lp-btn lp-btn-ghost" onClick={() => setMenuOpen(false)}>
               <UserOutlined aria-hidden /> {profLabel}

@@ -362,19 +362,19 @@ export function SiteRoutes() {
                   </ProtectedRoute>
                 } />
 
-                {/* Exam candidate routes (exam preparation only) */}
+                {/* Exam candidate & exam-plan routes (exam preparation only) */}
                 <Route path="exam-home" element={
-                  <ProtectedRoute requiredRole="candidate">
+                  <ProtectedRoute requiredRole={['candidate', 'learner']}>
                     <CandidateDashboard />
                   </ProtectedRoute>
                 } />
                 <Route path="exam-practice" element={
-                  <ProtectedRoute requiredRole="candidate">
+                  <ProtectedRoute requiredRole={['candidate', 'learner']}>
                     <StudentExamPreparation />
                   </ProtectedRoute>
                 } />
                 <Route path="exam-results" element={
-                  <ProtectedRoute requiredRole="candidate">
+                  <ProtectedRoute requiredRole={['candidate', 'learner']}>
                     <CandidateResults />
                   </ProtectedRoute>
                 } />

@@ -4,6 +4,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { leavePage, trackPageView, type PageMeta } from '../../utils/siteAnalytics';
+import type { BillingPeriod, PaidPlanTier, PlanCatalog } from '../../learn/account/billingApi';
 import type { Lang } from './landingContent';
 
 // The booking form is only needed after a click: it stays out of the first
@@ -11,11 +12,20 @@ import type { Lang } from './landingContent';
 const loadDemoModal = () => import('./DemoRequestModal');
 const DemoRequestModal = lazy(loadDemoModal);
 
-export function useDemoModal() {
+export interface DemoModalOptions {
+  lang?: Lang;
+  isPremiumMode?: boolean;
+  catalog?: PlanCatalog | null;
+  paymentsEnabled?: boolean;
+  onPurchasePlan?: (tier: PaidPlanTier, period: BillingPeriod) => void;
+}
+
+export function useDemoModal(options?: DemoModalOptions) {
   const [open, setOpen] = useState(false);
   // Mounted on first open and kept, so its success message can outlive the form.
   const [mounted, setMounted] = useState(false);
   const [offer, setOffer] = useState<string>();
+  const [initialInterest, setInitialInterest] = useState<'classes' | 'exam' | undefined>();
   useEffect(() => { if (open) setMounted(true); }, [open]);
   useEffect(() => {
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
@@ -24,13 +34,36 @@ export function useDemoModal() {
   }, []);
   // A link with ?demo=1 (an email's « Book my trial class ») opens the form at once.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('demo') === '1') { setOffer(undefined); setOpen(true); }
+    if (new URLSearchParams(window.location.search).get('demo') === '1') {
+      setOffer(undefined);
+      setInitialInterest(undefined);
+      setOpen(true);
+    }
   }, []);
-  const openDemo = useCallback(() => { setOffer(undefined); setOpen(true); }, []);
-  const openExamOffer = useCallback((label: string) => { setOffer(label); setOpen(true); }, []);
+  const openDemo = useCallback(() => {
+    setOffer(undefined);
+    setInitialInterest(undefined);
+    setOpen(true);
+  }, []);
+  const openExamOffer = useCallback((label: string) => {
+    setOffer(label);
+    setInitialInterest('exam');
+    setOpen(true);
+  }, []);
   const modal = (open || mounted) ? (
     <Suspense fallback={null}>
-      <DemoRequestModal key={offer ?? 'demo'} isOpen={open} onClose={() => setOpen(false)} initialInterest={offer ? 'exam' : undefined} offerLabel={offer} />
+      <DemoRequestModal
+        key={offer ?? 'demo'}
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        initialInterest={initialInterest ?? (offer ? 'exam' : undefined)}
+        offerLabel={offer}
+        lang={options?.lang}
+        isPremiumMode={options?.isPremiumMode}
+        catalog={options?.catalog}
+        paymentsEnabled={options?.paymentsEnabled}
+        onPurchasePlan={options?.onPurchasePlan}
+      />
     </Suspense>
   ) : null;
   return { openDemo, openExamOffer, modal };

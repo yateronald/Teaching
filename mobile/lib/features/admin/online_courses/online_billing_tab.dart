@@ -26,8 +26,10 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
   static const _periods = [
     ('monthly', 'Monthly', 'Mensuel', 1, 30),
     ('quarterly', 'Quarterly', 'Trimestriel', 3, 90),
+    ('semiannual', 'Semiannual', 'Semestriel', 6, 180),
     ('yearly', 'Yearly', 'Annuel', 12, 365),
   ];
+  static const _paidTiers = ['standard', 'exam', 'premium'];
 
   BillingInfo? _info;
   PlanDraft _draft = PlanDraft.fromCatalog(null);
@@ -38,15 +40,23 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
 
   // Plan form text controllers
   late final _qDiscCtrl = TextEditingController();
+  late final _sDiscCtrl = TextEditingController();
   late final _yDiscCtrl = TextEditingController();
-  late final _aiCreditsCtrl = TextEditingController();
+  late final _eeCreditsCtrl = TextEditingController();
+  late final _eoCreditsCtrl = TextEditingController();
   late final Map<String, TextEditingController> _priceCtrls = {
-    for (final t in ['standard', 'premium'])
+    for (final t in _paidTiers)
       for (final p in _periods) '${t}_${p.$1}': TextEditingController(),
   };
   late final Map<String, TextEditingController> _plnCtrls = {
-    for (final t in ['standard', 'premium'])
+    for (final t in _paidTiers)
       for (final p in _periods) '${t}_${p.$1}': TextEditingController(),
+  };
+  late final Map<String, TextEditingController> _examEeCtrls = {
+    for (final p in _periods) p.$1: TextEditingController(),
+  };
+  late final Map<String, TextEditingController> _examEoCtrls = {
+    for (final p in _periods) p.$1: TextEditingController(),
   };
 
   // Payments ledger state
@@ -78,13 +88,21 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
   void dispose() {
     _searchDebounce?.cancel();
     _qDiscCtrl.dispose();
+    _sDiscCtrl.dispose();
     _yDiscCtrl.dispose();
-    _aiCreditsCtrl.dispose();
+    _eeCreditsCtrl.dispose();
+    _eoCreditsCtrl.dispose();
     _paySearchCtrl.dispose();
     for (final c in _priceCtrls.values) {
       c.dispose();
     }
     for (final c in _plnCtrls.values) {
+      c.dispose();
+    }
+    for (final c in _examEeCtrls.values) {
+      c.dispose();
+    }
+    for (final c in _examEoCtrls.values) {
       c.dispose();
     }
     super.dispose();
@@ -152,14 +170,20 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
 
   void _syncAllControllers() {
     _qDiscCtrl.text = '${_draft.quarterlyDiscount}';
+    _sDiscCtrl.text = '${_draft.semiannualDiscount}';
     _yDiscCtrl.text = '${_draft.yearlyDiscount}';
-    _aiCreditsCtrl.text = '${_draft.premiumAiCredits}';
-    for (final t in ['standard', 'premium']) {
+    _eeCreditsCtrl.text = '${_draft.premiumEeCredits}';
+    _eoCreditsCtrl.text = '${_draft.premiumEoCredits}';
+    for (final t in _paidTiers) {
       final tier = _draft.tier(t);
       for (final p in _periods) {
         final pd = tier.period(p.$1);
         _priceCtrls['${t}_${p.$1}']!.text = OnlineFmt.inputPriceText(pd.price, _draft.currency);
         _plnCtrls['${t}_${p.$1}']!.text = pd.paystackPlanCode;
+        if (t == 'exam') {
+          _examEeCtrls[p.$1]!.text = '${pd.eeCredits}';
+          _examEoCtrls[p.$1]!.text = '${pd.eoCredits}';
+        }
       }
     }
   }
@@ -168,14 +192,16 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     final parsed = int.tryParse(raw.trim());
     if (parsed == null) return;
     final pct = parsed.clamp(0, 80);
-    final months = period == 'quarterly' ? 3 : 12;
+    final months = period == 'quarterly' ? 3 : (period == 'semiannual' ? 6 : 12);
     setState(() {
       if (period == 'quarterly') {
         _draft.quarterlyDiscount = pct;
+      } else if (period == 'semiannual') {
+        _draft.semiannualDiscount = pct;
       } else {
         _draft.yearlyDiscount = pct;
       }
-      for (final t in ['standard', 'premium']) {
+      for (final t in _paidTiers) {
         final td = _draft.tier(t);
         final pd = td.period(period);
         pd.discountPct = pct;
@@ -187,20 +213,23 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
 
   void _recalculateAllFromDiscounts(bool fr) {
     setState(() {
-      for (final t in ['standard', 'premium']) {
+      for (final t in _paidTiers) {
         final td = _draft.tier(t);
         final m = td.monthly.price;
         td.quarterly.discountPct = _draft.quarterlyDiscount;
         td.quarterly.price = OnlineFmt.discountedPrice(m, 3, _draft.quarterlyDiscount, _draft.currency);
+        td.semiannual.discountPct = _draft.semiannualDiscount;
+        td.semiannual.price = OnlineFmt.discountedPrice(m, 6, _draft.semiannualDiscount, _draft.currency);
         td.yearly.discountPct = _draft.yearlyDiscount;
         td.yearly.price = OnlineFmt.discountedPrice(m, 12, _draft.yearlyDiscount, _draft.currency);
         _priceCtrls['${t}_quarterly']!.text = OnlineFmt.inputPriceText(td.quarterly.price, _draft.currency);
+        _priceCtrls['${t}_semiannual']!.text = OnlineFmt.inputPriceText(td.semiannual.price, _draft.currency);
         _priceCtrls['${t}_yearly']!.text = OnlineFmt.inputPriceText(td.yearly.price, _draft.currency);
       }
     });
     adminToast(
       context,
-      fr ? 'Prix trimestriels et annuels recalculés' : 'Quarterly and yearly prices recalculated from %',
+      fr ? 'Prix multi-mois recalculés depuis les remises' : 'Quarterly, 6-month and yearly prices recalculated from %',
     );
   }
 
@@ -215,12 +244,15 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         td.monthly.discountPct = 0;
         td.quarterly.discountPct = _draft.quarterlyDiscount;
         td.quarterly.price = OnlineFmt.discountedPrice(rounded, 3, _draft.quarterlyDiscount, _draft.currency);
+        td.semiannual.discountPct = _draft.semiannualDiscount;
+        td.semiannual.price = OnlineFmt.discountedPrice(rounded, 6, _draft.semiannualDiscount, _draft.currency);
         td.yearly.discountPct = _draft.yearlyDiscount;
         td.yearly.price = OnlineFmt.discountedPrice(rounded, 12, _draft.yearlyDiscount, _draft.currency);
         _priceCtrls['${tierKey}_quarterly']!.text = OnlineFmt.inputPriceText(td.quarterly.price, _draft.currency);
+        _priceCtrls['${tierKey}_semiannual']!.text = OnlineFmt.inputPriceText(td.semiannual.price, _draft.currency);
         _priceCtrls['${tierKey}_yearly']!.text = OnlineFmt.inputPriceText(td.yearly.price, _draft.currency);
       } else {
-        final months = periodKey == 'quarterly' ? 3 : 12;
+        final months = periodKey == 'quarterly' ? 3 : (periodKey == 'semiannual' ? 6 : 12);
         final baseline = td.monthly.price * months;
         final effPct = baseline > 0 ? ((1 - parsed / baseline) * 100).round().clamp(0, 95) : 0;
         final pd = td.period(periodKey);
@@ -441,15 +473,15 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                     color: effectiveMode == 'premium' ? AppColors.good : const Color(0xFF2563EB),
                   ),
                   if (!info.catalog.configured)
-                    Pill(fr ? 'Valeurs par défaut — Enregistrez pour publier' : 'Defaults — Save to publish', color: AppColors.warn),
+                    Pill(fr ? 'Valeurs par défaut : enregistrez pour publier' : 'Defaults: save to publish', color: AppColors.warn),
                   if (isDirty) Pill(fr ? 'Modifications non enregistrées' : 'Unsaved changes', color: const Color(0xFFD97706)),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
                 fr
-                    ? 'Configurez Gratuit, Standard (cours seuls) et Premium (cours + simulateur d’examen & crédits IA) en mensuel, trimestriel et annuel.'
-                    : 'Configure Free, Standard (courses only), and Premium (courses + Exam Simulator & AI credits) across Monthly, Quarterly, and Yearly periods.',
+                    ? 'Configurez Gratuit, Standard (cours), Simulateur d’examen seul et Premium (tous cours + simulateur & crédits IA mensuels) sur 1, 3, 6 et 12 mois.'
+                    : 'Configure Free, Standard (courses), Exam Simulator Only, and Premium (courses + Exam Simulator & monthly AI credits) across 1, 3, 6 and 12 months.',
                 style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
               ),
               if (effectiveMode == 'free') ...[
@@ -459,20 +491,20 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   bg: AppColors.adminAccentBg,
                   border: AppColors.adminAccentLine,
                   text: fr
-                      ? 'Les cours sont actuellement en mode Gratuit pour tous. Vous pouvez déjà enregistrer les tarifs : ils s’afficheront dès que les forfaits payants seront activés.'
-                      : 'Courses are currently in Free for everyone mode. You can save all 3 tiers & discounts now; they go live once Paid Plans is switched on.',
+                      ? 'Les cours du site sont gratuits. Le Simulateur d’examen seul reste payant ; Standard et Premium s’activeront dès que les forfaits payants seront activés.'
+                      : 'Website courses are currently Free. Exam Simulator passes remain paid; Standard and Premium go live when Paid Plans is turned on.',
                 ),
               ],
               const SizedBox(height: 14),
 
-              // Global currency, quarterly discount %, yearly discount %, AI credits
+              // Global currency, 3/6/12m discount %, Premium EE/EO credits per 30 days
               AdminGrid(
                 minTileWidth: 150,
-                maxColumns: 4,
+                maxColumns: 3,
                 spacing: 10,
                 children: [
                   AdminSelect<String>(
-                    label: fr ? 'Devise d’affichage' : 'Display Currency',
+                    label: fr ? 'Devise' : 'Display Currency',
                     value: _draft.currency,
                     options: [
                       for (final c in info.currencies)
@@ -493,8 +525,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                       controller: _qDiscCtrl,
                       keyboardType: TextInputType.number,
                       style: AppTypography.bodyMedium,
-                      decoration: adminInputDecoration(fr ? 'Réduc. Trimestre (%)' : 'Quarterly Disc. (%)', hint: '0–80'),
+                      decoration: adminInputDecoration(fr ? 'Remise 3 mois (%)' : '3-mo Disc. (%)', hint: '0-80'),
                       onChanged: (v) => _onDiscountChanged('quarterly', v),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: TextFormField(
+                      key: const Key('billing-s-disc'),
+                      controller: _sDiscCtrl,
+                      keyboardType: TextInputType.number,
+                      style: AppTypography.bodyMedium,
+                      decoration: adminInputDecoration(fr ? 'Remise 6 mois (%)' : '6-mo Disc. (%)', hint: '0-80'),
+                      onChanged: (v) => _onDiscountChanged('semiannual', v),
                     ),
                   ),
                   Padding(
@@ -504,22 +547,40 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                       controller: _yDiscCtrl,
                       keyboardType: TextInputType.number,
                       style: AppTypography.bodyMedium,
-                      decoration: adminInputDecoration(fr ? 'Réduc. Annuelle (%)' : 'Yearly Disc. (%)', hint: '0–80'),
+                      decoration: adminInputDecoration(fr ? 'Remise 12 mois (%)' : '12-mo Disc. (%)', hint: '0-80'),
                       onChanged: (v) => _onDiscountChanged('yearly', v),
                     ),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: TextFormField(
-                      key: const Key('billing-ai-credits'),
-                      controller: _aiCreditsCtrl,
+                      key: const Key('billing-ee-credits'),
+                      controller: _eeCreditsCtrl,
                       keyboardType: TextInputType.number,
                       style: AppTypography.bodyMedium,
-                      decoration: adminInputDecoration(fr ? 'Crédits IA / mois (EE/EO)' : 'AI Credits / mo (EE/EO)', hint: '30'),
+                      decoration: adminInputDecoration(fr ? 'Premium EE / 30j' : 'Premium EE / mo', hint: '30'),
                       onChanged: (v) {
                         final parsed = int.tryParse(v.trim());
                         if (parsed == null) return;
-                        setState(() => _draft.premiumAiCredits = parsed.clamp(0, 9999));
+                        setState(() {
+                          _draft.premiumEeCredits = parsed.clamp(0, 9999);
+                          _draft.premiumAiCredits = _draft.premiumEeCredits;
+                        });
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: TextFormField(
+                      key: const Key('billing-eo-credits'),
+                      controller: _eoCreditsCtrl,
+                      keyboardType: TextInputType.number,
+                      style: AppTypography.bodyMedium,
+                      decoration: adminInputDecoration(fr ? 'Premium EO / 30j' : 'Premium EO / mo', hint: '30'),
+                      onChanged: (v) {
+                        final parsed = int.tryParse(v.trim());
+                        if (parsed == null) return;
+                        setState(() => _draft.premiumEoCredits = parsed.clamp(0, 9999));
                       },
                     ),
                   ),
@@ -556,14 +617,14 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
               ),
               const SizedBox(height: 16),
 
-              // 3 Plan Cards: Free, Standard, Premium
+              // 4 Plan Cards: Free, Standard, Exam Simulator, Premium
               AdminGrid(
                 minTileWidth: 280,
-                maxColumns: 3,
+                maxColumns: 2,
                 spacing: 12,
                 children: [
                   _FreePlanAdminCard(currency: _draft.currency, fr: fr),
-                  for (final tierKey in ['standard', 'premium']) _buildPaidTierCard(info, tierKey, fr),
+                  for (final tierKey in _paidTiers) _buildPaidTierCard(info, tierKey, fr),
                 ],
               ),
               const SizedBox(height: 14),
@@ -584,10 +645,10 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 10),
-                  for (final tierKey in ['standard', 'premium']) ...[
+                  for (final tierKey in _paidTiers) ...[
                     Padding(
                       padding: const EdgeInsets.only(top: 6, bottom: 4),
-                      child: Text(tierKey == 'premium' ? 'Premium' : 'Standard', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w800)),
+                      child: Text(OnlineFmt.tierLabel(tierKey, fr), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w800)),
                     ),
                     for (final p in _periods)
                       Padding(
@@ -660,7 +721,9 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                                     runSpacing: 4,
                                     children: [
                                       Pill(o.code, color: AppColors.textMuted),
-                                      Pill(o.planTier == 'standard' ? 'Standard' : 'Premium', color: o.planTier == 'standard' ? const Color(0xFF2563EB) : AppColors.frenchGold),
+                                      Pill(OnlineFmt.tierLabel(o.planTier, fr), color: OnlineFmt.tierColor(o.planTier)),
+                                      if (o.eeCredits > 0 || o.eoCredits > 0)
+                                        Pill('${o.eeCredits} EE · ${o.eoCredits} EO', color: const Color(0xFF0F766E)),
                                       Pill('${OnlineFmt.money(o.amount, o.currency, fr)} / ${o.days}d', color: AppColors.good),
                                       Pill(o.active ? (fr ? 'Actif' : 'Active') : (fr ? 'Masqué' : 'Hidden'), color: o.active ? AppColors.good : AppColors.textMuted),
                                     ],
@@ -761,9 +824,13 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
 
   Widget _buildPaidTierCard(BillingInfo info, String tierKey, bool fr) {
     final isPremium = tierKey == 'premium';
+    final isExam = tierKey == 'exam';
     final td = _draft.tier(tierKey);
     final mPrice = td.monthly.price;
     final showAutoXof = _draft.currency == 'USD' && info.canAutoConvertUsd && info.fxUsdXofRate != null;
+    final borderColor = isExam
+        ? const Color(0xFF99F6E4)
+        : (isPremium ? const Color(0xFFC7D2FE) : const Color(0xFFBFDBFE));
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -771,8 +838,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         color: AppColors.pureWhite,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isPremium ? const Color(0xFFC7D2FE) : const Color(0xFFBFDBFE),
-          width: isPremium ? 1.5 : 1,
+          color: borderColor,
+          width: (isPremium || isExam) ? 1.5 : 1,
         ),
       ),
       child: Column(
@@ -790,13 +857,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          isPremium ? 'Premium' : 'Standard',
+                          OnlineFmt.tierLabel(tierKey, fr),
                           style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
                         ),
                         Pill(
-                          isPremium ? (fr ? 'Populaire' : 'Most Popular') : (fr ? 'Cours seuls' : 'Courses only'),
-                          color: isPremium ? AppColors.frenchGold : const Color(0xFF2563EB),
-                          icon: isPremium ? Icons.workspace_premium : null,
+                          isPremium
+                              ? (fr ? 'Populaire' : 'Most Popular')
+                              : isExam
+                                  ? (fr ? 'Portail seul' : 'Portal Only')
+                                  : (fr ? 'Cours seuls' : 'Courses only'),
+                          color: OnlineFmt.tierColor(tierKey),
+                          icon: isPremium
+                              ? Icons.workspace_premium
+                              : (isExam ? Icons.assignment_turned_in_outlined : null),
                         ),
                       ],
                     ),
@@ -804,9 +877,13 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                     Text(
                       isPremium
                           ? (fr
-                              ? 'Tous les cours + simulateur TCF/TEF, annales & ${_draft.premiumAiCredits} crédits IA/mois (EE/EO)'
-                              : 'All courses + TCF/TEF Simulator, CO/CE past subjects & ${_draft.premiumAiCredits} AI credits/mo')
-                          : (fr ? 'Accès complet aux 464+ cours, 407 ateliers, dictées & certificats' : 'Full access to 464+ courses, 407 practice labs & certificates'),
+                              ? 'Tous les cours + simulateur TCF/TEF & +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO tous les 30 jours'
+                              : 'All courses + TCF/TEF Simulator & +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO every 30 days')
+                          : isExam
+                              ? (fr
+                                  ? 'Simulateur d’examen TCF/TEF uniquement (cours payants exclus)'
+                                  : 'TCF/TEF Exam Simulator Portal only (excludes paid website courses)')
+                              : (fr ? 'Accès complet aux 844+ cours, 400+ ateliers, dictées & certificats' : 'Full access to 844+ courses, 400+ labs & verifiable certificates'),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
                   ],
@@ -839,9 +916,9 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceSoft,
+                  color: pd.active ? AppColors.surfaceSoft : AppColors.surfaceSoft.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: pd.active ? AppColors.border : AppColors.borderSoft),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -862,18 +939,63 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                           const SizedBox(width: 6),
                           Pill('-$livePct%', color: AppColors.good),
                         ],
+                        if (isExam) ...[
+                          const SizedBox(width: 6),
+                          SizedBox(
+                            height: 28,
+                            child: Switch.adaptive(
+                              value: pd.active,
+                              onChanged: (v) => setState(() => pd.active = v),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 8),
                     TextFormField(
                       key: Key('price-$tierKey-$periodKey'),
                       controller: _priceCtrls['${tierKey}_$periodKey'],
+                      enabled: !isExam || pd.active,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700),
                       decoration: adminInputDecoration('${fr ? 'Prix' : 'Price'} (${_draft.currency})'),
                       onChanged: (v) => _onTierPriceChanged(tierKey, periodKey, v),
                     ),
-                    if (xofEst != null) ...[
+                    if (isExam && pd.active) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextFormField(
+                              controller: _examEeCtrls[periodKey],
+                              keyboardType: TextInputType.number,
+                              style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700),
+                              decoration: adminInputDecoration(fr ? 'Crédits EE' : 'EE credits'),
+                              onChanged: (v) {
+                                final parsed = int.tryParse(v.trim());
+                                if (parsed == null) return;
+                                setState(() => pd.eeCredits = parsed.clamp(0, 9999));
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: TextFormField(
+                              controller: _examEoCtrls[periodKey],
+                              keyboardType: TextInputType.number,
+                              style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700),
+                              decoration: adminInputDecoration(fr ? 'Crédits EO' : 'EO credits'),
+                              onChanged: (v) {
+                                final parsed = int.tryParse(v.trim());
+                                if (parsed == null) return;
+                                setState(() => pd.eoCredits = parsed.clamp(0, 9999));
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                    if (xofEst != null && (!isExam || pd.active)) ...[
                       const SizedBox(height: 4),
                       Text(
                         '${fr ? 'Paiement auto Paystack :' : 'Auto Paystack checkout:'} ~${OnlineFmt.money(xofEst, 'XOF', fr)}',

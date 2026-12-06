@@ -16,7 +16,11 @@
 const express = require('express');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
-const { authenticateToken, verifyPassword, recordFailedLogin, resetFailedLogins, isAccountLocked } = require('../middleware/auth');
+const {
+    authenticateToken, generateToken, tokenExpiry, TOKEN_DAYS = 7,
+    verifyPassword, recordFailedLogin, resetFailedLogins, isAccountLocked,
+} = require('../middleware/auth');
+const { createNotification } = require('../services/notificationService');
 const hints = require('../services/signInHints');
 const sessions = require('../services/sessionService');
 const { checkEmail, cleanEmail, emailKey, maskEmail } = require('../services/emailIdentity');
@@ -298,6 +302,129 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
     }
 });
 
+// ═══ One-click website -> Exam Simulator Portal session bridge ═══
+router.post('/exam-portal-token', site.siteAuth({ required: true }), async (req, res) => {
+    try {
+        const fresh = await req.db.get(
+            `SELECT id, username, email, role, first_name, last_name, timezone, is_active,
+                    profile_photo_kdrive_file_id, organization_id, created_at
+               FROM users
+              WHERE id = $1 AND is_active = true`,
+            [req.siteUser.id],
+        );
+        if (!fresh) return fail(res, 401, 'SESSION_ENDED', 'Account unavailable.');
+
+        let examAccess = null;
+        if (fresh.role === 'learner') {
+            const examLic = await access.activeExamLicense(req.db, fresh);
+            if (!examLic) {
+                const expired = await access.hadExpiredExamLicense(req.db, fresh.id);
+                return fail(
+                    res,
+                    403,
+                    expired ? 'EXAM_ACCESS_EXPIRED' : 'EXAM_PLAN_REQUIRED',
+                    expired
+                        ? 'Your Exam Simulator access has expired. Renew your plan to continue.'
+                        : 'An Exam Simulator or Premium plan is required to open the Exam Portal.',
+                );
+            }
+            examAccess = { active: true, tier: examLic.tier, until: examLic.until || null };
+        }
+
+        const limit = sessions.limitFor(fresh.role);
+        const tracked = await sessions.ready(req.db);
+        let signedOutOthers = 0;
+        if (limit !== null && tracked) {
+            const live = await sessions.activeSessions(req.db, fresh.id);
+            if (live.length >= limit) {
+                const used = await sessions.takeoversToday(req.db, fresh.id);
+                const mayTakeOver = used < sessions.TAKEOVERS_PER_DAY;
+                const devices = live.map(s => sessions.publicView(s));
+                if (req.body?.sign_out_others !== true) {
+                    return res.status(403).json({
+                        error: 'Device limit reached',
+                        message: `This account may be signed in on ${limit} devices at a time, and both are in use.`,
+                        code: 'SESSION_LIMIT',
+                        limit,
+                        can_sign_out_others: mayTakeOver,
+                        sessions: devices,
+                    });
+                }
+                if (!mayTakeOver) {
+                    return res.status(403).json({
+                        error: 'Device limit reached',
+                        message: 'This account has already signed out its other devices too many times today.',
+                        code: 'SESSION_TAKEOVER_BLOCKED',
+                        limit,
+                        can_sign_out_others: false,
+                        sessions: devices,
+                    });
+                }
+                signedOutOthers = await sessions.endAllForUser(req.db, fresh.id, 'takeover', null, { portal: true });
+            }
+        }
+
+        const jti = tracked ? sessions.newId() : null;
+        const tokenDays = Number.isInteger(TOKEN_DAYS) ? TOKEN_DAYS : 7;
+        const token = generateToken(fresh.id, fresh.role, jti, tokenDays);
+        if (jti) {
+            try {
+                await sessions.openSession(req.db, {
+                    userId: fresh.id,
+                    jti,
+                    expiresAt: tokenExpiry(tokenDays),
+                    req,
+                    tookOver: signedOutOthers,
+                });
+            } catch (err) {
+                console.error('[site-auth] exam portal session failed:', err.message);
+                if (limit !== null) {
+                    return fail(res, 503, 'UNAVAILABLE', 'Sign-in is temporarily unavailable. Please try again in a moment.');
+                }
+            }
+        }
+
+        if (signedOutOthers) {
+            await createNotification(req.db, {
+                user_id: fresh.id,
+                type: 'session_takeover',
+                title: 'Your other devices were signed out',
+                message: `A new sign-in on ${sessions.describeDevice(req.headers['user-agent'])} signed out ${signedOutOthers === 1 ? 'the other device' : `${signedOutOthers} other devices`} on your exam space.`,
+            }).catch(() => {});
+        }
+
+        const redirectMap = {
+            admin: '/app/dashboard',
+            teacher: '/app/teacher-dashboard',
+            student: '/app/student-dashboard',
+            org_admin: '/app/org',
+            candidate: '/app/exam-home',
+            learner: '/app/exam-home',
+        };
+        return res.json({
+            token,
+            redirect: redirectMap[fresh.role] || '/app/exam-home',
+            signed_out_others: signedOutOthers || undefined,
+            user: {
+                id: fresh.id,
+                username: fresh.username,
+                email: fresh.email,
+                role: fresh.role,
+                first_name: fresh.first_name,
+                last_name: fresh.last_name || '',
+                timezone: fresh.timezone || 'UTC',
+                profile_photo_kdrive_file_id: fresh.profile_photo_kdrive_file_id || null,
+                organization_id: fresh.organization_id || null,
+                created_at: fresh.created_at,
+                ...(examAccess ? { exam_access: examAccess } : {}),
+            },
+        });
+    } catch (err) {
+        console.error('[site-auth] exam portal token failed:', err.message);
+        return fail(res, 500, 'FAILED', 'Could not open the exam portal right now.');
+    }
+});
+
 // ═══ Live mode & entitlement stream (SSE) ═══
 router.get('/events', site.siteAuth(), async (req, res) => {
     try {
@@ -405,11 +532,13 @@ router.post('/signup', async (req, res) => {
         const expires = new Date(Date.now() + SIGNUP_HOURS * 3600 * 1000);
         const code = newCode();
         const link = newHandle();
+        const nextUrl = b.next ? safeNext(b.next, lang) : '';
+        const nextQuery = nextUrl && nextUrl !== PAGES[lang].account ? `&next=${encodeURIComponent(nextUrl)}` : '';
         await req.db.run(
             `INSERT INTO learn_pending_signups (handle_hash, link_hash, code_hash, email, email_key, first_name, password_hash, country, whatsapp, french_level, lang, marketing_opt_in, terms_version, expires_at, ip)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
             [sha256(handle), sha256(link), hmac(`${handle}:${code}`), check.email, check.key, firstName, passwordHash, country, profile.whatsapp, profile.frenchLevel, lang, !!b.marketing, TERMS_VERSION, expires, ipOf(req)]);
-        mail(check.email, templates.signupCode({ lang, name: firstName, code, confirmUrl: pageUrl(lang, 'signUp', `?confirm=${encodeURIComponent(link)}`) }));
+        mail(check.email, templates.signupCode({ lang, name: firstName, code, confirmUrl: pageUrl(lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }));
         return res.json({ handle, email: check.email, resend_in: RESEND_SECONDS });
     } catch (err) {
         console.error('[site-auth] sign-up failed:', err.message);
@@ -490,10 +619,13 @@ router.post('/signup/resend', async (req, res) => {
         if (row.sends >= MAX_SENDS) return fail(res, 429, 'TOO_MANY', 'Too many codes sent. Please start again in an hour.');
         const code = newCode();
         const link = newHandle();
+        const resendLang = langOf(row.lang);
+        const nextUrl = req.body?.next ? safeNext(req.body.next, resendLang) : '';
+        const nextQuery = nextUrl && nextUrl !== PAGES[resendLang].account ? `&next=${encodeURIComponent(nextUrl)}` : '';
         await req.db.run(
             'UPDATE learn_pending_signups SET code_hash = $2, link_hash = $3, attempts = 0, sends = sends + 1, last_sent_at = now() WHERE id = $1',
             [row.id, hmac(`${handle}:${code}`), sha256(link)]);
-        mail(row.email, templates.signupCode({ lang: row.lang, name: row.first_name, code, confirmUrl: pageUrl(row.lang, 'signUp', `?confirm=${encodeURIComponent(link)}`) }));
+        mail(row.email, templates.signupCode({ lang: row.lang, name: row.first_name, code, confirmUrl: pageUrl(row.lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }));
         return res.json({ ok: true, resend_in: RESEND_SECONDS });
     } catch (err) {
         console.error('[site-auth] resend failed:', err.message);
@@ -795,7 +927,11 @@ router.get('/google/callback', async (req, res) => {
             if (refusal) return back('signIn', refusal.code === 'WEBSITE_ACCESS_OFF' ? 'website_off' : 'account_disabled', nextQ);
             await resetFailedLogins(req.db, user.id);
             await site.openSiteSession(req.db, req, res, user);
-            return res.redirect(302, `${siteBase()}${safeNext(flow.next, lang)}`);
+            const dest = safeNext(flow.next, lang);
+            const a = await access.accessFor(req.db, user);
+            const isDefaultAccount = dest === PAGES[lang].account || dest === PAGES.en.account || dest === PAGES.fr.account;
+            const suffix = user.role === 'learner' && a.plan === 'exam' && isDefaultAccount ? '?launch_portal=1' : '';
+            return res.redirect(302, `${siteBase()}${dest}${suffix}`);
         };
 
         const byGoogle = await req.db.get('SELECT * FROM users WHERE google_sub = $1', [person.sub]);
@@ -843,7 +979,7 @@ router.get('/google/callback', async (req, res) => {
 router.get('/google/pending', (req, res) => {
     const g = site.readFlowCookie(req, 'lfwn_gn');
     if (!g) return fail(res, 404, 'EXPIRED', 'This step has expired. Please continue with Google again.');
-    res.json({ email: g.email, first_name: g.given || '', last_name: g.family || '' });
+    res.json({ email: g.email, first_name: g.given || '', last_name: g.family || '', next: g.next || null });
 });
 
 router.post('/google/complete', async (req, res) => {

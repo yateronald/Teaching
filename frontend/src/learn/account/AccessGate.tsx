@@ -7,6 +7,7 @@ import { canOpen, type Tier } from '../access';
 import type { Lang } from '../types';
 import { siteApi } from './api';
 import { ACCOUNT_COPY, errorText } from './copy';
+import { GoogleButton } from './GoogleButton';
 import { accountPath } from './paths';
 import { freeForAllCopy, setAccount, useAccount } from './store';
 import './account.css';
@@ -69,9 +70,12 @@ export function AccessGate({ lang, tier, kind = 'lesson' }: { lang: Lang; tier: 
           ? <div className="lp-hero-ctas"><Link to={accountPath('subscription', lang)} className="lp-btn lp-btn-primary"><CrownFilled />{c.seePrices}</Link></div>
           : <PremiumRequest lang={lang} />
       ) : (
-        <div className="lp-hero-ctas">
-          <Link to={accountPath('signUp', lang, pathname)} className="lp-btn lp-btn-primary"><UnlockOutlined />{c.signUp}</Link>
-          <Link to={accountPath('signIn', lang, pathname)} className="lp-btn lp-btn-ghost">{c.signIn}</Link>
+        <div className="ax-gate-actions">
+          <div className="lp-hero-ctas">
+            <Link to={accountPath('signUp', lang, pathname)} className="lp-btn lp-btn-primary"><UnlockOutlined />{c.signUp}</Link>
+            <Link to={accountPath('signIn', lang, pathname)} className="lp-btn lp-btn-ghost">{c.signIn}</Link>
+          </div>
+          {account.google && <GoogleButton lang={lang} next={pathname} label={c.google} />}
         </div>
       )}
     </div>

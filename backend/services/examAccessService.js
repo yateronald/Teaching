@@ -7,12 +7,33 @@
  */
 const { hasColumn } = require('./schemaFeatures');
 const orgs = require('./organizationService');
+const learnAccess = require('./learnAccess');
 
 const PAST = new Date(0);
 
 /**
- * Every assignment that reaches the learner — direct, through a class batch or
- * through a company group — with its effective end date:
+ * Builds category-level assignment entries when a user holds an active personal
+ * paid 'exam' or 'premium' license in learn_licenses. Never triggered by 'standard'
+ * licenses or courses-free mode.
+ */
+async function paidExamLicenseAssignments(db, userId) {
+  const examLic = await learnAccess.activeExamLicense(db, { id: userId, organization_id: null }).catch(() => null);
+  if (!examLic) return [];
+  const cats = await db.all('SELECT id FROM tcf_categories').catch(() => []);
+  return cats.map(c => ({
+    content_type: 'category',
+    content_id: Number(c.id),
+    expires_at: examLic.until,
+    assigned_at: examLic.starts_at,
+    group_name: examLic.tier === 'premium' ? 'Premium' : 'Exam Simulator',
+    organization_id: null,
+  }));
+}
+
+/**
+ * Every assignment that reaches the learner — direct, through a class batch,
+ * through a company group, or via an active personal Exam Simulator / Premium plan —
+ * with its effective end date:
  *  - a company learner's access never outlasts the company's own end date, and
  *    is closed while the company is not open (expired, not started, suspended);
  *  - an assignment the company made counts only while the company may still use
@@ -21,18 +42,21 @@ const PAST = new Date(0);
  */
 async function learnerAssignments(db, userId) {
   const withOrgs = await hasColumn(db, 'tcf_exam_assignments', 'org_group_id');
-  const rows = await db.all(`
-    SELECT a.content_type, a.content_id, a.expires_at, a.assigned_at, a.group_name
-           ${withOrgs ? ', a.organization_id' : ', NULL::int AS organization_id'}
-      FROM tcf_exam_assignments a
-     WHERE a.student_id = $1
-        OR a.batch_id IN (SELECT batch_id FROM batch_students WHERE student_id = $1)
-        ${withOrgs ? 'OR a.org_group_id IN (SELECT group_id FROM organization_group_members WHERE user_id = $1)' : ''}
-  `, [userId]);
-  if (!withOrgs) return rows;
+  const [rows, paidRows] = await Promise.all([
+    db.all(`
+      SELECT a.content_type, a.content_id, a.expires_at, a.assigned_at, a.group_name
+             ${withOrgs ? ', a.organization_id' : ', NULL::int AS organization_id'}
+        FROM tcf_exam_assignments a
+       WHERE a.student_id = $1
+          OR a.batch_id IN (SELECT batch_id FROM batch_students WHERE student_id = $1)
+          ${withOrgs ? 'OR a.org_group_id IN (SELECT group_id FROM organization_group_members WHERE user_id = $1)' : ''}
+    `, [userId]),
+    paidExamLicenseAssignments(db, userId),
+  ]);
+  if (!withOrgs) return [...rows, ...paidRows];
 
   const org = await orgs.orgOfUser(db, userId);
-  if (!org) return rows.filter(r => r.organization_id == null);
+  if (!org) return [...rows.filter(r => r.organization_id == null), ...paidRows];
 
   const open = orgs.stateOf(org) === 'active';
   const orgEnd = new Date(org.access_ends_at);
@@ -43,7 +67,7 @@ async function learnerAssignments(db, userId) {
     allowed = await orgs.entitlementKeys(db, org.id);
     keysOf = await orgs.ancestorKeys(db, made);
   }
-  return rows
+  const scoped = rows
     .filter(r => r.organization_id == null
       || (Number(r.organization_id) === Number(org.id) && orgs.covered(keysOf.get(`${r.content_type}:${r.content_id}`), allowed)))
     .map(r => {
@@ -51,6 +75,7 @@ async function learnerAssignments(db, userId) {
       const own = r.expires_at ? new Date(r.expires_at) : null;
       return { ...r, expires_at: own && own < orgEnd ? own : orgEnd };
     });
+  return [...scoped, ...paidRows];
 }
 
 const isLive = (row, now = Date.now()) => !row.expires_at || new Date(row.expires_at).getTime() > now;

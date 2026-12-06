@@ -122,7 +122,11 @@ class _AiCreditsScreenState extends ConsumerState<AiCreditsScreen> {
                     leading: InitialsAvatar(J.name(b)),
                     title: Text(J.name(b), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text(
-                      [J.s(b['email']), if (J.s(b['role']) == 'candidate') (fr ? 'candidat' : 'candidate')].where((s) => s.isNotEmpty).join(' · '),
+                      [
+                        J.s(b['email']),
+                        if (J.s(b['role']) == 'candidate') (fr ? 'candidat' : 'candidate'),
+                        if (J.s(b['role']) == 'learner') (fr ? 'Abonné Simulateur' : 'Exam Subscriber'),
+                      ].where((s) => s.isNotEmpty).join(' · '),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

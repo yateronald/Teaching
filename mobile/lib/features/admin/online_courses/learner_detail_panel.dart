@@ -9,21 +9,29 @@ import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import 'online_courses_model.dart';
 
-/// Shared form for activating or changing a Standard / Premium license
+/// Shared form for activating or changing a Standard / Exam Simulator / Premium license
 /// (used inside [LearnerDetailPanel] and the Company plan modal).
 class GrantPlanForm extends StatefulWidget {
   final String initialTier;
   final DateTime? initialEnd;
   final bool defaultNoEnd;
+  final bool allowExam;
   final bool busy;
   final String? submitLabel;
-  final Future<void> Function(String tier, String? endsAtIso, String reason) onSubmit;
+  final Future<void> Function(
+    String tier,
+    String? endsAtIso,
+    String reason,
+    int? eeCredits,
+    int? eoCredits,
+  ) onSubmit;
 
   const GrantPlanForm({
     super.key,
     this.initialTier = 'premium',
     this.initialEnd,
     this.defaultNoEnd = false,
+    this.allowExam = true,
     required this.busy,
     this.submitLabel,
     required this.onSubmit,
@@ -34,10 +42,20 @@ class GrantPlanForm extends StatefulWidget {
 }
 
 class _GrantPlanFormState extends State<GrantPlanForm> {
-  late String _tier = widget.initialTier == 'standard' ? 'standard' : 'premium';
+  late String _tier = _normalizeInitialTier();
   late DateTime? _end = widget.initialEnd ?? _addMonths(DateTime.now(), 1);
   late bool _noEnd = widget.defaultNoEnd;
   final _reason = TextEditingController();
+  late final _eeCtrl = TextEditingController(text: _defaultCreditsFor(_tier));
+  late final _eoCtrl = TextEditingController(text: _defaultCreditsFor(_tier));
+
+  String _normalizeInitialTier() {
+    if (widget.initialTier == 'standard') return 'standard';
+    if (widget.initialTier == 'exam' && widget.allowExam) return 'exam';
+    return 'premium';
+  }
+
+  static String _defaultCreditsFor(String tier) => tier == 'exam' ? '15' : (tier == 'premium' ? '30' : '0');
 
   static DateTime _addMonths(DateTime d, int months) {
     final targetMonth = d.month + months;
@@ -50,6 +68,8 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
   @override
   void dispose() {
     _reason.dispose();
+    _eeCtrl.dispose();
+    _eoCtrl.dispose();
     super.dispose();
   }
 
@@ -81,9 +101,12 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final buttonText = widget.submitLabel ??
-        (_tier == 'standard'
-            ? (fr ? 'Activer Standard' : 'Activate Standard')
-            : (fr ? 'Activer Premium' : 'Activate Premium'));
+        switch (_tier) {
+          'standard' => fr ? 'Activer Standard' : 'Activate Standard',
+          'exam' => fr ? 'Activer Simulateur' : 'Activate Exam Pass',
+          _ => fr ? 'Activer Premium' : 'Activate Premium',
+        };
+    final hasCredits = _tier == 'exam' || _tier == 'premium';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -91,15 +114,27 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
         SegmentedButton<String>(
           showSelectedIcon: false,
           selected: {_tier},
-          onSelectionChanged: widget.busy ? null : (v) => setState(() => _tier = v.first),
+          onSelectionChanged: widget.busy
+              ? null
+              : (v) => setState(() {
+                    _tier = v.first;
+                    final def = _defaultCreditsFor(_tier);
+                    _eeCtrl.text = def;
+                    _eoCtrl.text = def;
+                  }),
           segments: [
             ButtonSegment(
               value: 'standard',
-              label: Text(fr ? 'Standard (Cours)' : 'Standard (Courses)', overflow: TextOverflow.ellipsis),
+              label: Text(fr ? 'Standard' : 'Standard', overflow: TextOverflow.ellipsis),
             ),
-            ButtonSegment(
+            if (widget.allowExam)
+              ButtonSegment(
+                value: 'exam',
+                label: Text(fr ? 'Simulateur' : 'Exam Only', overflow: TextOverflow.ellipsis),
+              ),
+            const ButtonSegment(
               value: 'premium',
-              label: Text(fr ? 'Premium (Cours + Examens)' : 'Premium (Courses + Exams)', overflow: TextOverflow.ellipsis),
+              label: Text('Premium', overflow: TextOverflow.ellipsis),
             ),
           ],
         ),
@@ -110,6 +145,7 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
           children: [
             _presetChip(fr ? '+1 mois' : '+1 month', () => _pickPreset(1)),
             _presetChip(fr ? '+3 mois' : '+3 months', () => _pickPreset(3)),
+            _presetChip(fr ? '+6 mois' : '+6 months', () => _pickPreset(6)),
             _presetChip(fr ? '+1 an' : '+1 year', () => _pickPreset(12)),
             _presetChip(fr ? 'Sans fin' : 'No end date', () => setState(() => _noEnd = true), selected: _noEnd),
           ],
@@ -161,6 +197,42 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
           ],
         ),
         const SizedBox(height: 12),
+        if (hasCredits && widget.allowExam) ...[
+          Row(
+            children: [
+              Expanded(
+                child: AdminField(
+                  label: _tier == 'exam'
+                      ? (fr ? 'Crédits EE (total)' : 'EE credits (upfront)')
+                      : (fr ? 'Crédits EE / mois' : 'EE credits / mo'),
+                  controller: _eeCtrl,
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: AdminField(
+                  label: _tier == 'exam'
+                      ? (fr ? 'Crédits EO (total)' : 'EO credits (upfront)')
+                      : (fr ? 'Crédits EO / mois' : 'EO credits / mo'),
+                  controller: _eoCtrl,
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            _tier == 'exam'
+                ? (fr
+                    ? 'Simulateur seul : crédits ajoutés en totalité dès l’activation.'
+                    : 'Exam Simulator Only: total credits unlocked immediately.')
+                : (fr
+                    ? 'Premium : cycle 1 versé immédiatement, puis renouvellement tous les 30 jours.'
+                    : 'Premium: Cycle 1 unlocked immediately, renewing every 30 days.'),
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 10),
+        ],
         AdminField(
           label: fr ? 'Motif (optionnel)' : 'Reason (optional)',
           controller: _reason,
@@ -168,7 +240,11 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
         ),
         AdminButton(
           buttonText,
-          icon: _tier == 'premium' ? Icons.workspace_premium_outlined : Icons.layers_outlined,
+          icon: _tier == 'premium'
+              ? Icons.workspace_premium_outlined
+              : _tier == 'exam'
+                  ? Icons.assignment_turned_in_outlined
+                  : Icons.layers_outlined,
           busy: widget.busy,
           onPressed: (!_noEnd && _end == null)
               ? null
@@ -176,6 +252,8 @@ class _GrantPlanFormState extends State<GrantPlanForm> {
                     _tier,
                     _noEnd ? null : _end!.toUtc().toIso8601String(),
                     _reason.text.trim(),
+                    hasCredits ? int.tryParse(_eeCtrl.text.trim()) : null,
+                    hasCredits ? int.tryParse(_eoCtrl.text.trim()) : null,
                   ),
         ),
       ],
@@ -381,27 +459,63 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (d.accessLevel == 'premium') ...[
+              if (d.accessLevel == 'premium' || d.accessPlan == 'exam' || d.hasExamAccess) ...[
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Pill(
-                      d.accessPlan == 'standard' ? (fr ? 'Forfait Standard' : 'Standard Plan') : (fr ? 'Forfait Premium' : 'Premium Plan'),
-                      color: d.accessPlan == 'standard' ? const Color(0xFF1D4ED8) : AppColors.frenchGold,
-                      icon: d.accessPlan == 'standard' ? Icons.layers_outlined : Icons.workspace_premium,
+                      OnlineFmt.tierLabel(d.accessPlan == 'free' || d.accessPlan == 'visitor' ? d.accessTier : d.accessPlan, fr),
+                      color: OnlineFmt.tierColor(d.accessPlan == 'free' || d.accessPlan == 'visitor' ? d.accessTier : d.accessPlan),
+                      icon: d.accessPlan == 'standard'
+                          ? Icons.layers_outlined
+                          : d.accessPlan == 'exam'
+                              ? Icons.assignment_turned_in_outlined
+                              : Icons.workspace_premium,
                       solid: true,
                     ),
                     Text(
-                      (d.accessUntil != null
-                              ? (fr ? 'Actif jusqu’au ${AdminFmt.day(context, d.accessUntil)}' : 'Active until ${AdminFmt.day(context, d.accessUntil)}')
+                      ((d.accessUntil ?? d.examUntil) != null
+                              ? (fr
+                                  ? 'Actif jusqu’au ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}'
+                                  : 'Active until ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}')
                               : (fr ? 'Sans date de fin' : 'No end date')) +
                           (d.accessVia == 'company' ? (fr ? ' (via entreprise)' : ' (via company)') : ''),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
                   ],
                 ),
+                if (d.accessPlan == 'standard' && d.hasExamAccess) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Pill(
+                        fr ? 'Portail Simulateur d’examen' : 'Exam Simulator Portal',
+                        color: const Color(0xFF0F766E),
+                        icon: Icons.assignment_turned_in_outlined,
+                      ),
+                      Text(
+                        d.examUntil != null
+                            ? (fr ? 'Actif jusqu’au ${AdminFmt.day(context, d.examUntil)}' : 'Active until ${AdminFmt.day(context, d.examUntil)}')
+                            : (fr ? 'Sans date de fin' : 'No end date'),
+                        style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                      ),
+                    ],
+                  ),
+                ],
+                if (d.accessPlan == 'exam') ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    fr
+                        ? 'Accès portail Simulateur uniquement (les cours payants du site nécessitent Standard ou Premium).'
+                        : 'Exam Simulator Portal access only (paid website courses require Standard or Premium).',
+                    style: AppTypography.caption.copyWith(color: const Color(0xFF0F766E), fontWeight: FontWeight.w600),
+                  ),
+                ],
               ] else if (d.accessWebsite) ...[
                 Wrap(
                   spacing: 8,
@@ -466,6 +580,84 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
             ],
           ),
         ),
+        if (d.aiCreditsEe != null || d.creditSchedule != null) ...[
+          PanelSection(fr ? 'Crédits IA & renouvellement' : 'AI Credits & Drip Schedule'),
+          AdminCard(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (d.aiCreditsEe != null || d.aiCreditsEo != null)
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      Pill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
+                      Pill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
+                    ],
+                  ),
+                if (d.creditSchedule != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    d.creditSchedule!.grantMode == 'monthly_drip'
+                        ? (fr
+                            ? 'Renouvellement mensuel (${d.creditSchedule!.cyclesGranted}/${d.creditSchedule!.totalCycles} cycles · +${d.creditSchedule!.monthlyEe} EE / +${d.creditSchedule!.monthlyEo} EO)'
+                            : 'Monthly drip (${d.creditSchedule!.cyclesGranted}/${d.creditSchedule!.totalCycles} cycles · +${d.creditSchedule!.monthlyEe} EE / +${d.creditSchedule!.monthlyEo} EO per cycle)')
+                        : (fr
+                            ? 'Attribution immédiate (${d.creditSchedule!.monthlyEe} EE / ${d.creditSchedule!.monthlyEo} EO)'
+                            : 'Upfront credit allocation (${d.creditSchedule!.monthlyEe} EE / ${d.creditSchedule!.monthlyEo} EO)'),
+                    style: AppTypography.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
+                  ),
+                  if (d.creditSchedule!.nextRenewalAt != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      fr
+                          ? 'Prochain versement le ${AdminFmt.day(context, d.creditSchedule!.nextRenewalAt)}'
+                          : 'Next credit drop: ${AdminFmt.day(context, d.creditSchedule!.nextRenewalAt)}',
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+        ],
+        PanelSection(fr ? 'Portail Simulateur & Crédits IA' : 'Exam Simulator Portal & AI Credits'),
+        AdminCard(
+          padding: const EdgeInsets.all(14),
+          child: _ManualExamAccessCard(
+            key: ValueKey('exam-${d.id}-${d.examUntil?.millisecondsSinceEpoch ?? 0}-${d.hasExamAccess}-${d.aiCreditsEe ?? 0}-${d.aiCreditsEo ?? 0}'),
+            detail: d,
+            busy: _busy,
+            onGrant: (endsAtIso, creditMode, eeCredits, eoCredits, reason) => _act(
+              () => ref.read(apiClientProvider).post('/admin/learners/${d.id}/exam-access', data: {
+                'ends_at': endsAtIso,
+                'credit_mode': creditMode,
+                'ee_credits': eeCredits,
+                'eo_credits': eoCredits,
+                'reason': reason,
+              }),
+              fr ? 'Accès Simulateur & crédits enregistrés' : 'Exam Simulator Portal & credits updated',
+            ),
+            onRevoke: () async {
+              final ok = await confirmAdmin(
+                context,
+                title: fr ? 'Désactiver le Simulateur d’examen ?' : 'Disable standalone Exam Simulator access?',
+                message: fr
+                    ? 'Met fin à l’accès manuel/Simulateur seul sans toucher aux cours Standard ou Premium.'
+                    : 'Ends their manual/exam-only pass right now. Any Standard or Premium courses stay untouched.',
+                confirmLabel: fr ? 'Désactiver' : 'Disable Exam Access',
+              );
+              if (!ok || !mounted) return;
+              await _act(
+                () => ref.read(apiClientProvider).post('/admin/learners/${d.id}/exam-access/revoke', data: {
+                  'reason': 'Exam access revoked by administrator',
+                }),
+                fr ? 'Accès Simulateur désactivé' : 'Exam Portal access disabled',
+              );
+            },
+          ),
+        ),
         PanelSection(fr ? 'Activer ou changer le forfait' : 'Activate or change plan license'),
         AdminCard(
           padding: const EdgeInsets.all(14),
@@ -473,15 +665,21 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               GrantPlanForm(
-                initialTier: d.accessPlan == 'standard' ? 'standard' : 'premium',
+                initialTier: d.accessPlan == 'standard' || d.accessPlan == 'exam' ? d.accessPlan : 'premium',
                 busy: _busy,
-                onSubmit: (tier, endsAtIso, reason) => _act(
+                onSubmit: (tier, endsAtIso, reason, eeCredits, eoCredits) => _act(
                   () => ref.read(apiClientProvider).post('/admin/learners/${d.id}/premium', data: {
                     'tier': tier,
                     'ends_at': endsAtIso,
                     'reason': reason,
+                    'ee_credits': ?eeCredits,
+                    'eo_credits': ?eoCredits,
                   }),
-                  tier == 'standard' ? (fr ? 'Standard activé' : 'Standard activated') : (fr ? 'Premium activé' : 'Premium activated'),
+                  switch (tier) {
+                    'standard' => fr ? 'Standard activé' : 'Standard activated',
+                    'exam' => fr ? 'Simulateur activé' : 'Exam Simulator activated',
+                    _ => fr ? 'Premium activé' : 'Premium activated',
+                  },
                 ),
               ),
               if (hasDirectActiveLicense) ...[
@@ -666,7 +864,7 @@ class _HistoryRow extends StatelessWidget {
                 '${AdminFmt.dateTime(context, item.createdAt)}${item.actorName.isNotEmpty ? ' · ${item.actorName}' : ''}',
                 style: AppTypography.caption.copyWith(color: AppColors.textMuted),
               ),
-              if (reason.isNotEmpty)
+                if (reason.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(reason, style: AppTypography.caption.copyWith(color: AppColors.text)),
@@ -685,4 +883,304 @@ class _HistoryRow extends StatelessWidget {
       ],
     );
   }
+}
+
+class _ManualExamAccessCard extends StatefulWidget {
+  final LearnerDetail detail;
+  final bool busy;
+  final Future<void> Function(
+    String? endsAtIso,
+    String creditMode,
+    int eeCredits,
+    int eoCredits,
+    String reason,
+  ) onGrant;
+  final Future<void> Function() onRevoke;
+
+  const _ManualExamAccessCard({
+    super.key,
+    required this.detail,
+    required this.busy,
+    required this.onGrant,
+    required this.onRevoke,
+  });
+
+  @override
+  State<_ManualExamAccessCard> createState() => _ManualExamAccessCardState();
+}
+
+class _ManualExamAccessCardState extends State<_ManualExamAccessCard> {
+  late DateTime? _end = _initialEnd();
+  late bool _noEnd = widget.detail.hasExamAccess && widget.detail.examUntil == null;
+  String _creditMode = 'add';
+  late final _eeCtrl = TextEditingController(text: '15');
+  late final _eoCtrl = TextEditingController(text: '15');
+  final _reasonCtrl = TextEditingController();
+
+  DateTime _initialEnd() {
+    final existing = widget.detail.examUntil;
+    final now = DateTime.now();
+    if (existing != null && existing.isAfter(now)) return existing;
+    return _addMonths(now, 1);
+  }
+
+  static DateTime _addMonths(DateTime d, int months) {
+    final targetMonth = d.month + months;
+    final y = d.year + ((targetMonth - 1) ~/ 12);
+    final m = ((targetMonth - 1) % 12) + 1;
+    final maxDay = DateTime(y, m + 1, 0).day;
+    return DateTime(y, m, d.day.clamp(1, maxDay), 23, 59, 59);
+  }
+
+  @override
+  void dispose() {
+    _eeCtrl.dispose();
+    _eoCtrl.dispose();
+    _reasonCtrl.dispose();
+    super.dispose();
+  }
+
+  void _pickPreset(int months) {
+    setState(() {
+      _noEnd = false;
+      _end = _addMonths(DateTime.now(), months);
+    });
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final minDate = DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+    final initial = _end != null && !_end!.isBefore(minDate) ? _end! : minDate.add(const Duration(days: 29));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: minDate,
+      lastDate: DateTime(now.year + 10, now.month, now.day),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _noEnd = false;
+      _end = DateTime(picked.year, picked.month, picked.day, 23, 59, 59);
+    });
+  }
+
+  void _switchCreditMode(String next) {
+    setState(() {
+      _creditMode = next;
+      if (next == 'set') {
+        _eeCtrl.text = '${widget.detail.aiCreditsEe ?? 0}';
+        _eoCtrl.text = '${widget.detail.aiCreditsEo ?? 0}';
+      } else {
+        _eeCtrl.text = '15';
+        _eoCtrl.text = '15';
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final d = widget.detail;
+    final viaPremium = d.hasExamAccess && d.examTier == 'premium';
+    final hasDirectExam = d.licenses.any((l) => l.active && l.tier == 'exam' && !l.viaCompany);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (viaPremium)
+              Pill(
+                fr ? 'Inclus via Premium' : 'Included via Premium',
+                color: AppColors.frenchGold,
+                icon: Icons.workspace_premium,
+                solid: true,
+              )
+            else if (d.hasExamAccess)
+              Pill(
+                fr ? 'Portail actif' : 'Portal active',
+                color: const Color(0xFF0F766E),
+                icon: Icons.assignment_turned_in_outlined,
+                solid: true,
+              )
+            else
+              Pill(fr ? 'Non activé' : 'Not enabled', color: AppColors.textMuted),
+            Text(
+              d.hasExamAccess
+                  ? (d.examUntil != null
+                      ? (fr ? 'Jusqu’au ${AdminFmt.day(context, d.examUntil)}' : 'Until ${AdminFmt.day(context, d.examUntil)}')
+                      : (fr ? 'Sans date de fin' : 'No end date'))
+                  : (fr ? 'Aucun accès Simulateur actif' : 'No active Exam Simulator pass'),
+              style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          fr
+              ? 'Activez le portail Simulateur d’examen et les crédits IA (EE/EO) indépendamment des cours Standard.'
+              : 'Enable the Exam Simulator Portal and AI credits (EE/EO) without replacing a Standard courses plan.',
+          style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceSoft,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  fr ? 'Solde IA actuel' : 'Current AI balance',
+                  style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600),
+                ),
+              ),
+              Pill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
+              const SizedBox(width: 6),
+              Pill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            _presetChip(fr ? '+1 mois' : '+1 mo', () => _pickPreset(1)),
+            _presetChip(fr ? '+3 mois' : '+3 mo', () => _pickPreset(3)),
+            _presetChip(fr ? '+6 mois' : '+6 mo', () => _pickPreset(6)),
+            _presetChip(fr ? '+1 an' : '+1 yr', () => _pickPreset(12)),
+            _presetChip(fr ? 'Sans fin' : 'No end', () => setState(() => _noEnd = true), selected: _noEnd),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: widget.busy || _noEnd ? null : _pickDate,
+                borderRadius: BorderRadius.circular(10),
+                child: InputDecorator(
+                  decoration: adminInputDecoration(fr ? 'Date de fin portail' : 'Portal end date'),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.event_outlined, size: 17, color: AppColors.textMuted),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _noEnd ? (fr ? 'Sans fin' : 'No end date') : AdminFmt.day(context, _end),
+                          style: AppTypography.bodyMedium.copyWith(color: _noEnd ? AppColors.textMuted : AppColors.ink),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            InkWell(
+              onTap: widget.busy ? null : () => setState(() => _noEnd = !_noEnd),
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Checkbox(
+                      value: _noEnd,
+                      onChanged: widget.busy ? null : (v) => setState(() => _noEnd = v == true),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    Text(fr ? 'Illimité' : 'No end', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SegmentedButton<String>(
+          showSelectedIcon: false,
+          selected: {_creditMode},
+          onSelectionChanged: widget.busy ? null : (v) => _switchCreditMode(v.first),
+          segments: [
+            ButtonSegment(value: 'add', label: Text(fr ? 'Ajouter crédits' : 'Add credits', overflow: TextOverflow.ellipsis)),
+            ButtonSegment(value: 'set', label: Text(fr ? 'Définir le solde' : 'Set balance', overflow: TextOverflow.ellipsis)),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: AdminField(
+                label: _creditMode == 'set' ? (fr ? 'Solde EE' : 'EE total') : (fr ? '+ Crédits EE' : '+EE credits'),
+                controller: _eeCtrl,
+                keyboardType: TextInputType.number,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: AdminField(
+                label: _creditMode == 'set' ? (fr ? 'Solde EO' : 'EO total') : (fr ? '+ Crédits EO' : '+EO credits'),
+                controller: _eoCtrl,
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
+        ),
+        AdminField(
+          label: fr ? 'Note (optionnel)' : 'Note (optional)',
+          controller: _reasonCtrl,
+          hint: fr ? 'ex. accès manuel Simulateur' : 'e.g. manual exam portal access',
+        ),
+        AdminButton(
+          d.hasExamAccess
+              ? (fr ? 'Mettre à jour Portail & crédits' : 'Update Exam Portal & Credits')
+              : (fr ? 'Activer Portail & crédits' : 'Enable Exam Portal & Credits'),
+          icon: Icons.assignment_turned_in_outlined,
+          busy: widget.busy,
+          onPressed: (!_noEnd && _end == null)
+              ? null
+              : () {
+                  final ee = (int.tryParse(_eeCtrl.text.trim()) ?? 0).clamp(0, 9999);
+                  final eo = (int.tryParse(_eoCtrl.text.trim()) ?? 0).clamp(0, 9999);
+                  widget.onGrant(
+                    _noEnd ? null : _end!.toUtc().toIso8601String(),
+                    _creditMode,
+                    ee,
+                    eo,
+                    _reasonCtrl.text.trim(),
+                  );
+                },
+        ),
+        if (hasDirectExam) ...[
+          const SizedBox(height: 8),
+          AdminButton(
+            fr ? 'Désactiver l’accès Simulateur seul' : 'Revoke standalone Exam access',
+            icon: Icons.block,
+            primary: false,
+            danger: true,
+            busy: widget.busy,
+            onPressed: widget.onRevoke,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _presetChip(String label, VoidCallback onTap, {bool selected = false}) => ActionChip(
+        label: Text(label, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: selected ? AppColors.adminAccent : AppColors.text)),
+        backgroundColor: selected ? AppColors.adminAccentBg : AppColors.surfaceSoft,
+        side: BorderSide(color: selected ? AppColors.adminAccent : AppColors.border),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        visualDensity: VisualDensity.compact,
+        onPressed: widget.busy ? null : onTap,
+      );
 }

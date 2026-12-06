@@ -168,11 +168,20 @@ router.post('/start', async (req, res) => {
     const [s2, s3, points] = await Promise.all([drawSujet('interaction'), drawSujet('argumentation'), loadT1Points(req.db, tache1?.id)]);
 
     const aiCredits = require('../services/aiCreditService');
+    const creditRenewals = require('../services/creditRenewalService');
+    await creditRenewals.syncUserCredits(req.db, studentId).catch(() => []);
     try {
       await aiCredits.consumeCredit(req.db, studentId, 'eo', { reason: 'eo_attempt', related_entity_type: 'eo_simulation', related_entity_id: null });
     } catch (creditErr) {
       if (creditErr.code === 'INSUFFICIENT_CREDITS') {
-        return res.status(402).json({ error: 'INSUFFICIENT_CREDITS', credit_type: 'eo', message: 'Vous n’avez plus de crédits d’expression orale.' });
+        const schedule = await creditRenewals.getUserCreditScheduleSummary(req.db, studentId).catch(() => null);
+        return res.status(402).json({
+          error: 'INSUFFICIENT_CREDITS',
+          credit_type: 'eo',
+          message: 'Vous n’avez plus de crédits d’expression orale.',
+          next_renewal_at: schedule?.next_renewal_at || null,
+          schedule,
+        });
       }
       throw creditErr;
     }

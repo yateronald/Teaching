@@ -1,23 +1,38 @@
-// Editorial Premium upgrade dialog, inline banners, and lock pills.
-// Shown ONLY when an administrator enables Premium mode AND the current
-// visitor/free account does not already hold Premium or staff access.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+// Editorial Premium upgrade dialog (desktop split / mobile bottom sheet),
+// inline banners, course lock cards, and lock pills.
+// Synced live with the Admin 3-Tier x 3-Period billing catalog.
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowRightOutlined, CloseOutlined, CrownFilled, LockOutlined, UnlockOutlined,
+  ArrowRightOutlined, CheckOutlined, CloseOutlined, CrownFilled,
+  LockOutlined, SafetyCertificateOutlined, UnlockOutlined,
 } from '@ant-design/icons';
 import type { Tier } from '../access';
+import { COURSES } from '../catalog';
+import { DICTATIONS } from '../practice/dictation/catalog';
 import type { Lang } from '../types';
 import { PremiumRequest } from './AccessGate';
-import { siteApi } from './api';
-import { formatPrice, type Offer } from './billingApi';
+import {
+  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog,
+  formatPeriodMeta, formatPrice, getLowestMonthlyPrice,
+  type BillingPeriod, type Offer, type PlanCatalog, type PlanPeriodOffer,
+} from './billingApi';
+import { CheckoutReviewModal } from './CheckoutReviewModal';
 import { ACCOUNT_COPY } from './copy';
+import { GoogleButton } from './GoogleButton';
 import { accountPath } from './paths';
 import {
   closePremiumModal, getPremiumModalCtx, openPremiumModal, subscribePremiumModal,
 } from './premiumModal';
 import { effectiveLevel, useAccount } from './store';
 import './account.css';
+
+const COURSE_COUNT = COURSES.length;
+const LESSON_COUNT = COURSES.reduce((sum, c) => sum + c.lessonCount, 0);
+const ROUNDED_LESSONS = Math.floor(LESSON_COUNT / 50) * 50;
+const DICTATION_COUNT = DICTATIONS.length;
+const PERIOD_KEYS: BillingPeriod[] = ['monthly', 'quarterly', 'semiannual', 'yearly'];
+type CoursePaidTier = 'standard' | 'premium';
 
 interface HighlightMetric {
   value: string;
@@ -27,97 +42,181 @@ interface HighlightMetric {
 
 const HIGHLIGHTS: Record<Lang, HighlightMetric[]> = {
   en: [
-    { value: '644+', label: 'Guided courses (A1 → C2)', detail: '2,050+ interactive lessons with native audio & progress sync' },
-    { value: '400+', label: 'Practice & listening labs', detail: 'Everyday dialogues, ear training & reading missions' },
-    { value: '186', label: 'Studio dictations /20', detail: 'Recorded in two native voices (Claire & Thomas)' },
-    { value: 'Exams', label: 'TCF, TEF & DELF/DALF', detail: 'Exam preparation tracks & verified completion certificates' },
+    {
+      value: `${COURSE_COUNT}+`,
+      label: 'Guided courses (A1 to C2)',
+      detail: `${ROUNDED_LESSONS.toLocaleString('en-US')}+ interactive lessons with native audio & progress sync`,
+    },
+    {
+      value: '400+',
+      label: 'Practice & listening labs',
+      detail: 'Everyday dialogues, ear training & reading missions',
+    },
+    {
+      value: String(DICTATION_COUNT),
+      label: 'Studio dictations /20',
+      detail: 'Recorded in two native voices (Claire & Thomas)',
+    },
+    {
+      value: 'Exams',
+      label: 'TCF, TEF & DELF/DALF',
+      detail: 'Exam Simulator, TEF 2026 prep & verified certificates',
+    },
   ],
   fr: [
-    { value: '644+', label: 'Cours guidés (A1 → C2)', detail: 'Plus de 2 050 leçons interactives avec voix natives' },
-    { value: '400+', label: 'Ateliers de pratique', detail: 'Dialogues quotidiens, entraînement de l’oreille et lectures' },
-    { value: '186', label: 'Dictées studio notées /20', detail: 'Enregistrées à deux voix natives (Claire et Thomas)' },
-    { value: 'Examens', label: 'TCF, TEF & DELF/DALF', detail: 'Préparation structurée et certificats de réussite' },
+    {
+      value: `${COURSE_COUNT}+`,
+      label: 'Cours guidés (A1 à C2)',
+      detail: `Plus de ${ROUNDED_LESSONS.toLocaleString('fr-CA')} leçons interactives avec voix natives`,
+    },
+    {
+      value: '400+',
+      label: 'Ateliers de pratique',
+      detail: 'Dialogues quotidiens, entraînement de l’oreille et lectures',
+    },
+    {
+      value: String(DICTATION_COUNT),
+      label: 'Dictées studio notées /20',
+      detail: 'Enregistrées à deux voix natives (Claire et Thomas)',
+    },
+    {
+      value: 'Examens',
+      label: 'TCF, TEF & DELF/DALF',
+      detail: 'Simulateur TCF/TEF, parcours TEF 2026 et certificats',
+    },
   ],
 };
 
-let offersCache: Offer[] | null = null;
-function usePublicOffers(enabled: boolean): Offer[] {
-  const [offers, setOffers] = useState<Offer[]>(offersCache ?? []);
+function useBillingCatalog(active: boolean) {
+  const [catalog, setCatalog] = useState<PlanCatalog | null>(null);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [checkoutEnabled, setCheckoutEnabled] = useState(false);
+
   useEffect(() => {
-    if (!enabled || offersCache) return;
+    if (!active) return;
     let alive = true;
-    siteApi<{ enabled?: boolean; offers?: Offer[] }>('/learn/billing/offers')
-      .then(r => {
-        const list = Array.isArray(r.offers) ? r.offers : [];
-        offersCache = list;
-        if (alive) setOffers(list);
-      })
-      .catch(() => {});
+    void fetchPublicBillingCatalog(false).then((res) => {
+      if (!alive || !res) return;
+      setCatalog(res.catalog);
+      setOffers(res.offers);
+      setCheckoutEnabled(res.enabled);
+    });
     return () => { alive = false; };
-  }, [enabled]);
-  return offers;
+  }, [active]);
+
+  return { catalog, offers, checkoutEnabled };
 }
 
 const COPY = {
   en: {
-    pillPremium: 'Premium access',
     pillFree: 'Free account',
-    eyebrowPremium: 'Premium membership',
-    eyebrowFree: 'Free member access',
+    contextUnlock: 'Unlock access',
     modalFreeTitle: 'Unlock all 24 Module 1 paths free',
-    modalPremiumTitle: 'Full access to every course & studio',
-    modalFreeDesc: 'Create your free account to open the first module of each study path at any level from A1 to C2.',
-    modalPremiumDesc: 'Upgrade to Premium to unlock every lesson, native dictation studio, listening lab, mock exam and certificate.',
-    pricingTitle: 'Available plans',
+    modalPremiumTitle: 'Choose your learning plan',
+    modalFreeDesc: 'Create your free account to open the first module of every guided path from A1 to C2 and keep your progress saved.',
+    modalPremiumDesc: 'Pick a billing cycle and plan to unlock lessons, audio studios, exam practice, and certificates.',
+    freePerks: [
+      'First module of all 24 guided study paths (A1 to C2)',
+      'Cloud sync so your scores, streak, and words stay saved',
+      'Adaptive CEFR level placement test & sample labs',
+    ],
+    standardPerks: [
+      `All ${COURSE_COUNT}+ courses and ${ROUNDED_LESSONS.toLocaleString('en-US')}+ interactive lessons`,
+      `400+ listening & speaking labs plus ${DICTATION_COUNT} studio dictations`,
+      'Verifiable completion certificates & detailed analytics',
+    ],
+    premiumPerks: (credits: number) => [
+      `Everything in Standard (${COURSE_COUNT}+ courses, labs & certificates)`,
+      'Full TCF / TEF Exam Simulator with past CO & CE subjects',
+      credits > 0 ? `${credits} AI credits/mo for Writing (EE) & Speaking (EO) correction` : 'AI credits for Writing (EE) & Speaking (EO) feedback',
+    ],
+    tierNames: { standard: 'Standard', premium: 'Premium' },
+    tierSummary: {
+      standard: `All ${COURSE_COUNT}+ courses, ${DICTATION_COUNT} dictations & certificates`,
+      premium: (credits: number) => `All courses + TCF/TEF Simulator & ${credits > 0 ? `${credits} AI credits/mo` : 'AI feedback'}`,
+    },
+    popularTag: 'Most popular',
+    oneTime: 'One-time pass',
+    autoRenews: 'Auto-renews',
+    xofShort: (amt: string) => `Settled ~${amt} at checkout`,
     signUpFree: 'Create a free account',
-    signUpPremium: 'Sign up & unlock Premium',
+    signUpTier: (tier: string) => `Sign up for ${tier}`,
     signIn: 'I already have an account',
-    upgradeNow: 'Upgrade to Premium',
+    continueCheckout: (tier: string, price: string) => `Continue with ${tier} · ${price}`,
+    compareAll: 'Compare all plans & features',
     previewSyllabus: 'Preview syllabus',
     bannerBadge: 'Premium access',
-    bannerTitle: 'Open all 644+ French courses, 186 dictations & TCF/TEF prep',
-    bannerFreeSub: 'A1 Module 1 is open to everyone. Create a free account for all 24 Module 1 tracks, or upgrade for full access.',
-    bannerAccountSub: 'Your free account opens every Module 1. Upgrade to Premium to continue seamlessly from A1 to C2.',
-    bannerCta: 'Explore Premium',
+    bannerTitle: `Open all ${COURSE_COUNT}+ French courses, ${DICTATION_COUNT} dictations & TCF/TEF prep`,
+    bannerFreeSub: 'A1 Module 1 is open to everyone. Create a free account for all 24 Module 1 tracks, or choose a plan for full access.',
+    bannerAccountSub: 'Your free account opens every Module 1. Upgrade to continue seamlessly across all A1 to C2 tracks and exam prep.',
+    bannerCta: 'Explore plans',
+    fromPrice: (p: string) => `From ${p}/mo`,
     lockPillPremium: 'Premium',
     lockPillFree: 'Free account',
-    cardTitle: 'Unlock the complete course with Premium',
+    cardTitle: 'Unlock every course, dictation & exam studio',
     cardFreeTitle: 'Create a free account to open this module',
-    cardSub: 'Unlimited access to every interactive lesson, native voice recording, final test and certificate.',
-    close: 'Close',
-    reassurance: 'Instant activation · Cancel or switch anytime',
+    cardSub: 'Unlimited access to interactive lessons, native dual-voice audio, mock assessments and verifiable certificates.',
+    close: 'Close modal',
+    reassurance: 'Secure Paystack checkout · Instant activation & PDF invoice',
+    reassuranceFree: 'No card required · Takes less than a minute',
+    noPaidPlansNote: 'Online plans are temporarily hidden. Send a request or view your subscription options.',
   },
   fr: {
-    pillPremium: 'Accès Premium',
     pillFree: 'Compte gratuit',
-    eyebrowPremium: 'Membre Premium',
-    eyebrowFree: 'Accès membre gratuit',
+    contextUnlock: 'Débloquer l’accès',
     modalFreeTitle: 'Ouvrez les 24 modules 1 gratuitement',
-    modalPremiumTitle: 'Accès complet aux cours et ateliers',
-    modalFreeDesc: 'Créez votre compte gratuit pour accéder au premier module de chaque parcours, du niveau A1 au C2.',
-    modalPremiumDesc: 'Passez à Premium pour débloquer toutes les leçons, dictées studio, dialogues, entraînements et certificats.',
-    pricingTitle: 'Formules disponibles',
+    modalPremiumTitle: 'Choisissez votre formule',
+    modalFreeDesc: 'Créez votre compte gratuit pour ouvrir le premier module de chaque parcours A1 à C2 et sauvegarder votre progression.',
+    modalPremiumDesc: 'Sélectionnez une durée et une formule pour débloquer tous les cours, ateliers d’écoute, examens et certificats.',
+    freePerks: [
+      'Premier module des 24 parcours guidés (du niveau A1 au C2)',
+      'Synchronisation cloud pour garder vos scores et votre progression',
+      'Test de niveau CECR adaptatif et ateliers d’essai',
+    ],
+    standardPerks: [
+      `Les ${COURSE_COUNT}+ cours et plus de ${ROUNDED_LESSONS.toLocaleString('fr-CA')} leçons interactives`,
+      `400+ ateliers pratiques et ${DICTATION_COUNT} dictées studio notées /20`,
+      'Certificats de fin de parcours vérifiables et analytiques',
+    ],
+    premiumPerks: (credits: number) => [
+      `Tout le plan Standard (${COURSE_COUNT}+ cours, ateliers et certificats)`,
+      'Accès complet au Simulateur d’examen TCF / TEF et annales CO / CE',
+      credits > 0 ? `${credits} crédits IA/mois pour correction EE et EO` : 'Crédits IA pour correction EE et EO',
+    ],
+    tierNames: { standard: 'Standard', premium: 'Premium' },
+    tierSummary: {
+      standard: `Tous les ${COURSE_COUNT}+ cours, ${DICTATION_COUNT} dictées et certificats`,
+      premium: (credits: number) => `Tous les cours + Simulateur TCF/TEF et ${credits > 0 ? `${credits} crédits IA/mois` : 'correction IA'}`,
+    },
+    popularTag: 'Le plus choisi',
+    oneTime: 'Paiement unique',
+    autoRenews: 'Renouvellement auto',
+    xofShort: (amt: string) => `Débité ~${amt} au paiement`,
     signUpFree: 'Créer un compte gratuit',
-    signUpPremium: 'Créer mon compte et continuer',
+    signUpTier: (tier: string) => `S’inscrire avec ${tier}`,
     signIn: 'J’ai déjà un compte',
-    upgradeNow: 'Passer à Premium',
+    continueCheckout: (tier: string, price: string) => `Continuer avec ${tier} · ${price}`,
+    compareAll: 'Comparer toutes les formules',
     previewSyllabus: 'Aperçu du programme',
     bannerBadge: 'Accès Premium',
-    bannerTitle: 'Accédez aux 644+ cours, 186 dictées studio et parcours TCF/TEF',
-    bannerFreeSub: 'Le module 1 A1 est ouvert à tous. Créez un compte gratuit pour les 24 modules 1, ou passez à Premium.',
-    bannerAccountSub: 'Votre compte gratuit ouvre chaque Module 1. Passez à Premium pour débloquer tout le programme A1 à C2.',
-    bannerCta: 'Découvrir Premium',
+    bannerTitle: `Accédez aux ${COURSE_COUNT}+ cours, ${DICTATION_COUNT} dictées studio et parcours TCF/TEF`,
+    bannerFreeSub: 'Le module 1 A1 est ouvert à tous. Créez un compte gratuit pour les 24 modules 1, ou choisissez une formule.',
+    bannerAccountSub: 'Votre compte gratuit ouvre chaque Module 1. Passez à la formule supérieure pour débloquer tout le programme A1 à C2.',
+    bannerCta: 'Voir les formules',
+    fromPrice: (p: string) => `Dès ${p}/mois`,
     lockPillPremium: 'Premium',
     lockPillFree: 'Compte gratuit',
-    cardTitle: 'Débloquez l’intégralité du cours avec Premium',
+    cardTitle: 'Débloquez tous les cours, dictées et simulateurs',
     cardFreeTitle: 'Créez un compte gratuit pour ouvrir ce module',
-    cardSub: 'Accès complet à toutes les leçons, enregistrements natifs, tests finaux et certificats.',
-    close: 'Fermer',
-    reassurance: 'Activation immédiate · Accès multi-appareils',
+    cardSub: 'Accès complet aux leçons interactives, voix natives, entraînements et certificats vérifiables.',
+    close: 'Fermer la fenêtre',
+    reassurance: 'Paiement sécurisé Paystack · Activation immédiate & facture PDF',
+    reassuranceFree: 'Aucune carte requise · Inscription en moins d’une minute',
+    noPaidPlansNote: 'Les formules en ligne sont momentanément masquées. Envoyez une demande ou consultez la page abonnement.',
   },
-};
+} as const;
 
-/** Refined understated lock pill shown on gated cards instead of "Start ->". */
+/** Understated lock pill shown on gated cards instead of "Start ->". */
 export function LockActionPill({ lang, tier, compact = false }: { lang: Lang; tier: Tier; compact?: boolean }) {
   const c = COPY[lang];
   const premium = tier === 'premium';
@@ -138,6 +237,9 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
 }) {
   const account = useAccount();
   const { pathname } = useLocation();
+  const shouldFetch = account.mode === 'premium' && effectiveLevel(account) !== 'premium' && account.payments;
+  const { catalog } = useBillingCatalog(shouldFetch);
+
   if (account.mode !== 'premium' || effectiveLevel(account) === 'premium') return null;
 
   const c = COPY[lang];
@@ -145,12 +247,18 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
   const signedIn = !!account.user;
   const needPremium = tier === 'premium' || signedIn;
   const metrics = HIGHLIGHTS[lang];
+  const startPrice = getLowestMonthlyPrice(catalog, lang);
 
   if (variant === 'banner') {
     return (
       <aside className="ax-pw-banner" aria-label={c.bannerBadge}>
         <div className="ax-pw-banner-copy">
-          <span className="lp-eyebrow is-light">{c.bannerBadge}</span>
+          <div className="ax-pw-banner-top">
+            <span className="ax-pw-banner-badge">
+              <CrownFilled aria-hidden /> {c.bannerBadge}
+            </span>
+            {startPrice && <span className="ax-pw-price-note">{c.fromPrice(startPrice)}</span>}
+          </div>
           <strong>{c.bannerTitle}</strong>
           <p>{signedIn ? c.bannerAccountSub : c.bannerFreeSub}</p>
         </div>
@@ -177,9 +285,11 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
   }
 
   return (
-    <section className="ax-pw-card" aria-label={c.eyebrowPremium}>
+    <section className="ax-pw-card" aria-label={c.bannerBadge}>
       <div className="ax-pw-card-head">
-        <span className="lp-eyebrow">{needPremium ? c.eyebrowPremium : c.eyebrowFree}</span>
+        {startPrice && needPremium && (
+          <span className="ax-pw-card-price">{c.fromPrice(startPrice)}</span>
+        )}
         <h3>{needPremium ? c.cardTitle : c.cardFreeTitle}</h3>
         <p>{c.cardSub}</p>
       </div>
@@ -197,18 +307,19 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
           account.payments
             ? (
               <Link to={accountPath('subscription', lang)} className="lp-btn lp-btn-primary">
-                {c.upgradeNow} <ArrowRightOutlined aria-hidden />
+                {c.compareAll} <ArrowRightOutlined aria-hidden />
               </Link>
             )
             : <PremiumRequest lang={lang} />
         ) : (
           <>
             <Link to={accountPath('signUp', lang, pathname)} className="lp-btn lp-btn-primary">
-              <UnlockOutlined aria-hidden /> {needPremium ? c.signUpPremium : c.signUpFree}
+              <UnlockOutlined aria-hidden /> {needPremium ? c.bannerCta : c.signUpFree}
             </Link>
             <Link to={accountPath('signIn', lang, pathname)} className="lp-btn lp-btn-ghost">
               {ac.signIn}
             </Link>
+            {account.google && <GoogleButton lang={lang} next={pathname} label={ac.google} />}
           </>
         )}
       </div>
@@ -216,19 +327,31 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
   );
 }
 
-/** Global split-panel dialog (desktop) / bottom sheet (mobile) for locked courses & practice. */
+/** Global split-panel dialog (desktop) / bottom sheet (mobile) synced live with Admin plan catalog. */
 export function PremiumModalHost({ lang }: { lang: Lang }) {
   const ctx = useSyncExternalStore(subscribePremiumModal, getPremiumModalCtx, () => null);
   const account = useAccount();
   const { pathname } = useLocation();
   const isVisible = Boolean(ctx && account.mode === 'premium' && effectiveLevel(account) !== 'premium');
-  const offers = usePublicOffers(Boolean(isVisible && account.payments));
+  const { catalog: loadedCatalog, offers, checkoutEnabled } = useBillingCatalog(Boolean(isVisible && account.payments));
+  const catalog = loadedCatalog ?? DEFAULT_PLAN_CATALOG;
+
   const [closing, setClosing] = useState(false);
-  const [selectedOffer, setSelectedOffer] = useState<string>('');
+  const [period, setPeriod] = useState<BillingPeriod>('monthly');
+  const [selectedTier, setSelectedTier] = useState<CoursePaidTier>('premium');
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isVisible) {
+      setCheckoutOpen(false);
+      setPeriod('monthly');
+    }
+  }, [isVisible]);
 
   const requestClose = useCallback(() => {
     if (closeTimerRef.current) return;
+    setCheckoutOpen(false);
     setClosing(true);
     closeTimerRef.current = window.setTimeout(() => {
       closeTimerRef.current = null;
@@ -247,7 +370,9 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
       return;
     }
     if (!isVisible) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') requestClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !checkoutOpen) requestClose();
+    };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -255,7 +380,7 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [ctx, isVisible, requestClose]);
+  }, [ctx, isVisible, checkoutOpen, requestClose]);
 
   if (!isVisible || !ctx) return null;
 
@@ -263,122 +388,324 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
   const signedIn = !!account.user;
   const needPremium = ctx.tier === 'premium' || signedIn;
   const nextPath = ctx.to || pathname;
-  const metrics = HIGHLIGHTS[lang];
-  const activeOfferCode = selectedOffer && offers.some(o => o.code === selectedOffer)
-    ? selectedOffer
-    : (offers[0]?.code ?? '');
+  const aiCredits = catalog.premium_ai_credits ?? 30;
+  const premEe = catalog.premium_ee_credits ?? aiCredits;
+  const premEo = catalog.premium_eo_credits ?? aiCredits;
+
+  const availableTiers = (['standard', 'premium'] as CoursePaidTier[]).filter(t => catalog.tiers[t].active);
+  const activeTier: CoursePaidTier | null = availableTiers.includes(selectedTier)
+    ? selectedTier
+    : (availableTiers.includes('premium') ? 'premium' : availableTiers[0] ?? null);
+
+  const buildTierPricing = (tierKey: CoursePaidTier) => {
+    const tierData = catalog.tiers[tierKey];
+    const monthlyOffer = tierData.periods.monthly;
+    const offer: PlanPeriodOffer = tierData.periods[period];
+    const months = PERIOD_MONTHS[period];
+    const perMoAmount = period === 'monthly' ? offer.amount : Math.round(offer.amount / months);
+    const perMoFormatted = formatPrice(perMoAmount, offer.currency, lang);
+    const totalFormatted = formatPrice(offer.amount, offer.currency, lang);
+    const baselineFormatted = period !== 'monthly' && monthlyOffer.amount * months > offer.amount
+      ? formatPrice(monthlyOffer.amount, monthlyOffer.currency, lang)
+      : null;
+    const savedPct = period === 'monthly'
+      ? 0
+      : (offer.discount_pct || (monthlyOffer.amount > 0
+        ? Math.max(0, Math.round((1 - offer.amount / (monthlyOffer.amount * months)) * 100))
+        : 0));
+    return { tierData, monthlyOffer, offer, perMoFormatted, totalFormatted, baselineFormatted, savedPct };
+  };
+
+  const selectedView = activeTier ? buildTierPricing(activeTier) : null;
+  const canCheckoutSelected = Boolean(
+    signedIn
+    && account.payments
+    && checkoutEnabled
+    && selectedView
+    && selectedView.offer.active
+    && offers.some(o => o.code === selectedView.offer.code),
+  );
+
+  const asideBullets = !needPremium
+    ? c.freePerks
+    : activeTier === 'standard'
+      ? c.standardPerks
+      : c.premiumPerks(aiCredits);
+
+  const postAuthSubscriptionUrl = activeTier
+    ? `${accountPath('subscription', lang)}?period=${period}&plan=${activeTier}&checkout=1&auto=1`
+    : accountPath('subscription', lang);
 
   return (
-    <div
-      className={`ax-modal-backdrop${closing ? ' is-closing' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="ax-premium-modal-title"
-      onClick={(e) => { if (e.target === e.currentTarget) requestClose(); }}
-    >
-      <div className={`ax-modal${closing ? ' is-closing' : ''}`}>
-        <div className="ax-sheet-grab" aria-hidden />
-        <button type="button" className="ax-modal-close" onClick={requestClose} aria-label={c.close}>
-          <CloseOutlined />
-        </button>
+    <>
+      <div
+        className={`ax-modal-backdrop${closing ? ' is-closing' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ax-premium-modal-title"
+        onClick={(e) => { if (e.target === e.currentTarget) requestClose(); }}
+      >
+        <div className={`ax-modal${closing ? ' is-closing' : ''}`}>
+          <div className="ax-sheet-grab" aria-hidden />
 
-        <aside className="ax-modal-aside">
-          <div className="ax-modal-context">
-            <span className="lp-eyebrow is-light">{needPremium ? c.eyebrowPremium : c.eyebrowFree}</span>
-            <div className="ax-modal-item">
-              {ctx.level && <span className="ax-modal-lvl">{ctx.level}</span>}
-              <strong>{ctx.title}</strong>
+          <aside className="ax-modal-aside">
+            <div className="ax-modal-context">
+              <span className="ax-modal-ctx-k">{c.contextUnlock}</span>
+              <div className="ax-modal-item">
+                {ctx.level && <span className="ax-modal-lvl">{ctx.level}</span>}
+                <strong>{ctx.title}</strong>
+              </div>
+              {ctx.subtitle && <p className="ax-modal-ctx-sub">{ctx.subtitle}</p>}
             </div>
-          </div>
 
-          <div className="ax-modal-stats">
-            {metrics.map((m, i) => (
-              <div key={m.value} className="ax-modal-stat" style={{ '--ax-i': i } as CSSProperties}>
-                <b>{m.value}</b>
-                <div>
-                  <strong>{m.label}</strong>
-                  <span>{m.detail}</span>
+            <ul className="ax-modal-benefits" aria-label={needPremium ? c.tierNames[activeTier ?? 'premium'] : c.pillFree}>
+              {asideBullets.map((item) => (
+                <li key={item}>
+                  <CheckOutlined aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="ax-modal-foot">
+              <SafetyCertificateOutlined aria-hidden />
+              <span>{needPremium ? c.reassurance : c.reassuranceFree}</span>
+            </p>
+          </aside>
+
+          <div className="ax-modal-main">
+            <div className="ax-modal-scroll">
+              <div className="ax-modal-head">
+                <h2 id="ax-premium-modal-title">{needPremium ? c.modalPremiumTitle : c.modalFreeTitle}</h2>
+                <p>{needPremium ? c.modalPremiumDesc : c.modalFreeDesc}</p>
+              </div>
+
+              {!needPremium ? (
+                <ul className="ax-modal-free-mobile">
+                  {c.freePerks.map((item) => (
+                    <li key={item}>
+                      <CheckOutlined aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : availableTiers.length > 0 && activeTier ? (
+                <div className="ax-modal-picker">
+                  <div className="ax-seg-bar is-four" role="tablist" aria-label={lang === 'fr' ? 'Période de facturation' : 'Billing cycle'}>
+                    {PERIOD_KEYS.map((pKey) => {
+                      const pMeta = formatPeriodMeta(pKey, lang);
+                      const disc = pKey === 'monthly' ? 0 : (catalog.discounts[pKey] || 0);
+                      const isOn = period === pKey;
+                      return (
+                        <button
+                          key={pKey}
+                          type="button"
+                          role="tab"
+                          aria-selected={isOn}
+                          className={`ax-seg-btn${isOn ? ' is-active' : ''}`}
+                          onClick={() => setPeriod(pKey)}
+                        >
+                          <span>{pMeta.shortLabel}</span>
+                          {disc > 0 && <em className="ax-seg-save">-{disc}%</em>}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="ax-plan-opts" role="radiogroup" aria-label={c.modalPremiumTitle}>
+                    {availableTiers.map((tierKey) => {
+                      const v = buildTierPricing(tierKey);
+                      const isOn = activeTier === tierKey;
+                      const pMeta = formatPeriodMeta(period, lang);
+                      const isPrem = tierKey === 'premium';
+                      const subSummary = isPrem ? c.tierSummary.premium(aiCredits) : c.tierSummary.standard;
+                      return (
+                        <button
+                          key={tierKey}
+                          type="button"
+                          role="radio"
+                          aria-checked={isOn}
+                          className={`ax-plan-opt${isPrem ? ' is-premium' : ''}${isOn ? ' is-selected' : ''}`}
+                          onClick={() => setSelectedTier(tierKey)}
+                        >
+                          <div className="ax-plan-opt-left">
+                            <span className="ax-plan-radio" aria-hidden />
+                            <div className="ax-plan-opt-copy">
+                              <div className="ax-plan-opt-title">
+                                <strong>{c.tierNames[tierKey]}</strong>
+                                {isPrem && (
+                                  <span className="ax-plan-pop">
+                                    <CrownFilled aria-hidden /> {c.popularTag}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="ax-plan-opt-sub">{subSummary}</p>
+                              <p className="ax-plan-opt-meta">
+                                {period === 'monthly'
+                                  ? `${v.offer.days} ${lang === 'fr' ? 'jours' : 'days'} · ${v.offer.recurring ? c.autoRenews : c.oneTime}`
+                                  : `${pMeta.billed(v.totalFormatted)} · ${v.offer.days} ${lang === 'fr' ? 'jours' : 'days'}`}
+                              </p>
+                              {v.offer.charge && (
+                                <p className="ax-plan-opt-fx">
+                                  {c.xofShort(formatPrice(v.offer.charge.amount, v.offer.charge.currency, lang))}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="ax-plan-opt-price">
+                            <div className="ax-plan-opt-amt">
+                              <strong>{v.perMoFormatted}</strong>
+                              <span>{pMeta.unit}</span>
+                            </div>
+                            {(v.baselineFormatted || v.savedPct > 0) && (
+                              <div className="ax-plan-opt-disc">
+                                {v.baselineFormatted && <s>{v.baselineFormatted}</s>}
+                                {v.savedPct > 0 && <em>-{v.savedPct}%</em>}
+                              </div>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="ax-modal-foot">{c.reassurance}</p>
-        </aside>
-
-        <div className="ax-modal-main">
-          <div className="ax-modal-head">
-            <span className={`ax-pw-tag${needPremium ? ' is-premium' : ' is-free'}`}>
-              {needPremium ? <CrownFilled aria-hidden /> : <LockOutlined aria-hidden />}
-              {needPremium ? c.pillPremium : c.pillFree}
-            </span>
-            <h2 id="ax-premium-modal-title">{needPremium ? c.modalPremiumTitle : c.modalFreeTitle}</h2>
-            <p>{needPremium ? c.modalPremiumDesc : c.modalFreeDesc}</p>
-          </div>
-
-          {offers.length > 0 && needPremium && (
-            <div className="ax-modal-offers">
-              <p className="ax-modal-sec-k">{c.pricingTitle}</p>
-              <div className="ax-offer-grid">
-                {offers.slice(0, 3).map(o => {
-                  const active = o.code === activeOfferCode;
-                  return (
-                    <button
-                      type="button"
-                      key={o.code}
-                      className={`ax-offer-mini${active ? ' is-active' : ''}`}
-                      onClick={() => setSelectedOffer(o.code)}
-                      aria-pressed={active}
-                    >
-                      <span>{o.name[lang] || o.name.en}</span>
-                      <b>{formatPrice(o.amount, o.currency, lang)}</b>
-                      <small>{o.days} {lang === 'fr' ? 'jours' : 'days'}</small>
-                    </button>
-                  );
-                })}
-              </div>
+              ) : (
+                <p className="ax-hint">{c.noPaidPlansNote}</p>
+              )}
             </div>
-          )}
 
-          <div className="ax-modal-actions">
-            {signedIn ? (
-              account.payments
-                ? (
+            <div className="ax-modal-actions">
+              {!needPremium ? (
+                <>
                   <Link
-                    to={accountPath('subscription', lang)}
-                    className="lp-btn lp-btn-primary lp-btn-lg ax-modal-primary"
+                    to={accountPath('signUp', lang, nextPath)}
+                    className="ax-tier-btn is-navy ax-modal-primary"
                     onClick={closePremiumModal}
                   >
-                    {c.upgradeNow} <ArrowRightOutlined aria-hidden />
+                    {c.signUpFree} <ArrowRightOutlined aria-hidden />
                   </Link>
+                  {account.google && (
+                    <GoogleButton
+                      lang={lang}
+                      next={nextPath}
+                      label={ACCOUNT_COPY[lang].google}
+                      onClick={closePremiumModal}
+                    />
+                  )}
+                  <div className="ax-modal-sec-links">
+                    <Link to={accountPath('signIn', lang, nextPath)} onClick={closePremiumModal}>
+                      {c.signIn}
+                    </Link>
+                    {ctx.to && ctx.kind === 'course' && ctx.to !== pathname && (
+                      <Link to={ctx.to} onClick={closePremiumModal}>
+                        {c.previewSyllabus}
+                      </Link>
+                    )}
+                  </div>
+                </>
+              ) : signedIn ? (
+                canCheckoutSelected && activeTier && selectedView ? (
+                  <>
+                    <button
+                      type="button"
+                      className={`ax-tier-btn ${activeTier === 'premium' ? 'is-crimson' : 'is-navy'} ax-modal-primary`}
+                      onClick={() => setCheckoutOpen(true)}
+                    >
+                      <LockOutlined aria-hidden />
+                      <span>{c.continueCheckout(c.tierNames[activeTier], selectedView.totalFormatted)}</span>
+                    </button>
+                    <div className="ax-modal-sec-links">
+                      <Link to={postAuthSubscriptionUrl.replace('&checkout=1&auto=1', '')} onClick={closePremiumModal}>
+                        {c.compareAll} <ArrowRightOutlined aria-hidden />
+                      </Link>
+                      {ctx.to && ctx.kind === 'course' && ctx.to !== pathname && (
+                        <Link to={ctx.to} onClick={closePremiumModal}>
+                          {c.previewSyllabus}
+                        </Link>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {!account.payments ? (
+                      <PremiumRequest lang={lang} />
+                    ) : (
+                      <Link
+                        to={postAuthSubscriptionUrl.replace('&checkout=1&auto=1', '')}
+                        className="ax-tier-btn is-crimson ax-modal-primary"
+                        onClick={closePremiumModal}
+                      >
+                        {c.compareAll} <ArrowRightOutlined aria-hidden />
+                      </Link>
+                    )}
+                    <div className="ax-modal-sec-links">
+                      <Link to={postAuthSubscriptionUrl.replace('&checkout=1&auto=1', '')} onClick={closePremiumModal}>
+                        {c.compareAll}
+                      </Link>
+                    </div>
+                  </>
                 )
-                : <PremiumRequest lang={lang} />
-            ) : (
-              <>
-                <Link
-                  to={accountPath('signUp', lang, nextPath)}
-                  className="lp-btn lp-btn-primary lp-btn-lg ax-modal-primary"
-                  onClick={closePremiumModal}
-                >
-                  {needPremium ? c.signUpPremium : c.signUpFree} <ArrowRightOutlined aria-hidden />
-                </Link>
-                <Link
-                  to={accountPath('signIn', lang, nextPath)}
-                  className="lp-btn lp-btn-ghost lp-btn-lg"
-                  onClick={closePremiumModal}
-                >
-                  {c.signIn}
-                </Link>
-              </>
-            )}
-            {ctx.to && ctx.kind === 'course' && ctx.to !== pathname && (
-              <Link to={ctx.to} className="ax-modal-preview" onClick={closePremiumModal}>
-                {c.previewSyllabus} <ArrowRightOutlined aria-hidden />
-              </Link>
-            )}
+              ) : (
+                <>
+                  <Link
+                    to={accountPath('signUp', lang, postAuthSubscriptionUrl)}
+                    className={`ax-tier-btn ${activeTier === 'standard' ? 'is-navy' : 'is-crimson'} ax-modal-primary`}
+                    onClick={closePremiumModal}
+                  >
+                    <span>
+                      {activeTier ? c.signUpTier(c.tierNames[activeTier]) : c.signUpFree}
+                    </span>
+                    <ArrowRightOutlined aria-hidden />
+                  </Link>
+                  {account.google && (
+                    <GoogleButton
+                      lang={lang}
+                      next={postAuthSubscriptionUrl}
+                      label={ACCOUNT_COPY[lang].google}
+                      onClick={closePremiumModal}
+                    />
+                  )}
+                  <div className="ax-modal-sec-links">
+                    <Link to={accountPath('signIn', lang, postAuthSubscriptionUrl)} onClick={closePremiumModal}>
+                      {c.signIn}
+                    </Link>
+                    <Link to={postAuthSubscriptionUrl.replace('&checkout=1&auto=1', '')} onClick={closePremiumModal}>
+                      {c.compareAll}
+                    </Link>
+                    {ctx.to && ctx.kind === 'course' && ctx.to !== pathname && (
+                      <Link to={ctx.to} onClick={closePremiumModal}>
+                        {c.previewSyllabus}
+                      </Link>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
+
+          <button type="button" className="ax-modal-close" onClick={requestClose} aria-label={c.close}>
+            <CloseOutlined />
+          </button>
         </div>
       </div>
-    </div>
+
+      {checkoutOpen && signedIn && account.user && activeTier && selectedView && (
+        <CheckoutReviewModal
+          open={checkoutOpen}
+          lang={lang}
+          tier={activeTier}
+          period={period}
+          offer={selectedView.offer}
+          baselineMonthlyAmount={selectedView.monthlyOffer.amount}
+          eeCredits={premEe}
+          eoCredits={premEo}
+          userEmail={account.user.email}
+          availablePeriods={selectedView.tierData.periods}
+          onSwitchPeriod={setPeriod}
+          onClose={() => setCheckoutOpen(false)}
+        />
+      )}
+    </>
   );
 }

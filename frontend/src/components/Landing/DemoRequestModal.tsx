@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   CloseOutlined,
   RightOutlined,
@@ -9,7 +10,9 @@ import {
   CalendarOutlined,
   CheckCircleOutlined,
   CheckCircleFilled,
+  ExperimentOutlined,
   LoadingOutlined,
+  LockOutlined,
   ExclamationCircleOutlined,
   AimOutlined,
   AudioOutlined,
@@ -21,7 +24,17 @@ import {
   WhatsAppOutlined,
 } from '@ant-design/icons';
 import { countries } from '../../learn/account/countries';
+import { GoogleButton } from '../../learn/account/GoogleButton';
 import { phoneRule, validateWhatsAppInput } from '../../learn/account/phone';
+import {
+  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, formatPeriodMeta, formatPrice, launchExamPortal,
+  type BillingPeriod, type PaidPlanTier, type PlanCatalog,
+} from '../../learn/account/billingApi';
+import { accountPath } from '../../learn/account/paths';
+import { useAccount } from '../../learn/account/store';
+import type { ApiError } from '../../learn/account/api';
+import { errorText } from '../../learn/account/copy';
+import type { Lang } from './landingContent';
 import './DemoRequestModal.css';
 
 interface DemoRequestModalProps {
@@ -29,6 +42,11 @@ interface DemoRequestModalProps {
   onClose: () => void;
   initialInterest?: Interest;
   offerLabel?: string;
+  lang?: Lang;
+  isPremiumMode?: boolean;
+  catalog?: PlanCatalog | null;
+  paymentsEnabled?: boolean;
+  onPurchasePlan?: (tier: PaidPlanTier, period: BillingPeriod) => void;
 }
 
 interface FormData {
@@ -230,7 +248,21 @@ const COMMON_TIMEZONES: { value: string; label: string }[] = [
   { value: 'America/Argentina/Buenos_Aires', label: 'America/Argentina/Buenos_Aires (ART/UTC-3)' },
 ];
 
-const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, initialInterest, offerLabel }) => {
+const ALL_PERIODS: BillingPeriod[] = ['monthly', 'quarterly', 'semiannual', 'yearly'];
+
+const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
+  isOpen,
+  onClose,
+  initialInterest,
+  offerLabel,
+  lang = 'en',
+  isPremiumMode = false,
+  catalog,
+  paymentsEnabled = true,
+  onPurchasePlan,
+}) => {
+  const account = useAccount();
+  const navigate = useNavigate();
   // Nothing is asked until the visitor says what they came for.
   const [interest, setInterest] = useState<Interest | ''>(initialInterest ?? '');
   const [currentStep, setCurrentStep] = useState(1);
@@ -240,6 +272,10 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
   const [errorMessage, setErrorMessage] = useState('');
   const [customTimezone, setCustomTimezone] = useState('');
   const [phoneTouched, setPhoneTouched] = useState(false);
+  const [selectedExamPeriod, setSelectedExamPeriod] = useState<BillingPeriod>('monthly');
+  const [manualExamInquiry, setManualExamInquiry] = useState(false);
+  const [portalBusy, setPortalBusy] = useState(false);
+  const [portalErr, setPortalErr] = useState('');
   const [submittedReceipt, setSubmittedReceipt] = useState<{
     firstName: string;
     email: string;
@@ -406,15 +442,29 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
     if (!isLoading) {
       onClose();
       setShowSuccessModal(false);
-    setSubmittedReceipt(null);
       setSubmittedReceipt(null);
       setShowErrorModal(false);
       setErrorMessage('');
       setPhoneTouched(false);
       setInterest(initialInterest ?? '');
       setCurrentStep(1);
+      setManualExamInquiry(false);
+      setPortalErr('');
+      setPortalBusy(false);
     }
   };
+
+  const resolvedCatalog = catalog || DEFAULT_PLAN_CATALOG;
+  const examPeriodsObj = resolvedCatalog.tiers.exam?.periods || DEFAULT_PLAN_CATALOG.tiers.exam!.periods;
+  const activeExamPeriods = useMemo(
+    () => ALL_PERIODS.filter(p => Boolean(examPeriodsObj[p]?.active)),
+    [examPeriodsObj],
+  );
+  const effExamPeriod: BillingPeriod = activeExamPeriods.includes(selectedExamPeriod)
+    ? selectedExamPeriod
+    : (activeExamPeriods[0] || 'monthly');
+  const examTierActive = Boolean(resolvedCatalog.tiers.exam?.active && activeExamPeriods.length > 0);
+  const showDirectExamPurchase = Boolean(isPremiumMode && isExam && examTierActive && !manualExamInquiry);
 
   const handleSuccessClose = () => {
     setShowSuccessModal(false);
@@ -1176,7 +1226,7 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
               <span className="modal-eyebrow">Request confirmed</span>
               <h2 id="demo-modal-title">Request received</h2>
             </div>
-            <button className="close-button" onClick={handleSuccessClose} aria-label="Close">
+            <button type="button" className="close-button" onClick={handleSuccessClose} aria-label="Close">
               <CloseOutlined />
             </button>
           </div>
@@ -1248,7 +1298,7 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
               <span className="modal-eyebrow">Submission issue</span>
               <h2 id="demo-modal-title">Something went wrong</h2>
             </div>
-            <button className="close-button" onClick={handleErrorClose} aria-label="Close">
+            <button type="button" className="close-button" onClick={handleErrorClose} aria-label="Close">
               <CloseOutlined />
             </button>
           </div>
@@ -1286,7 +1336,7 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
               <h2 id="demo-modal-title">Book a free demo</h2>
               <p className="modal-subtitle">Tell us what you are looking for. It takes two minutes.</p>
             </div>
-            <button className="close-button" onClick={handleCloseModal} aria-label="Close">
+            <button type="button" className="close-button" onClick={handleCloseModal} aria-label="Close">
               <CloseOutlined />
             </button>
           </div>
@@ -1313,20 +1363,253 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
               </button>
 
               <button type="button" className="intent-card is-exam" onClick={() => chooseInterest('exam')}>
+                {isPremiumMode && <span className="intent-badge is-exam">{lang === 'fr' ? 'Accès immédiat' : 'Instant online pass'}</span>}
                 <span className="intent-icon"><TrophyOutlined /></span>
-                <span className="intent-title">Exam preparation only</span>
+                <span className="intent-title">{lang === 'fr' ? 'Préparation d’examen uniquement' : 'Exam preparation only'}</span>
                 <span className="intent-arrow" aria-hidden="true"><RightOutlined /></span>
-                <span className="intent-desc">No classes. Full mock exams of the four papers, scored like the real thing, with corrections.</span>
+                <span className="intent-desc">
+                  {isPremiumMode
+                    ? (lang === 'fr'
+                        ? 'Sans cours. Choisissez votre pass Simulateur TCF/TEF et activez votre portail immédiatement.'
+                        : 'No classes needed. Pick a TCF/TEF Exam Simulator pass and activate portal access online.')
+                    : 'No classes. Full mock exams of the four papers, scored like the real thing, with corrections.'}
+                </span>
                 <span className="intent-points">
                   <span className="intent-point"><CheckCircleOutlined /> TCF, TEF, TEFAQ, DELF, DALF</span>
-                  <span className="intent-point"><CheckCircleOutlined /> Listening, reading, writing and speaking</span>
-                  <span className="intent-point"><CheckCircleOutlined /> A score and a correction on every attempt</span>
+                  <span className="intent-point"><CheckCircleOutlined /> {lang === 'fr' ? 'Compréhension, écrit & oral corrigé' : 'Listening, reading, writing and speaking'}</span>
+                  <span className="intent-point">
+                    <CheckCircleOutlined /> {isPremiumMode
+                      ? (lang === 'fr' ? 'Activation instantanée après paiement' : 'Instant portal unlock after checkout')
+                      : 'A score and a correction on every attempt'}
+                  </span>
                 </span>
-                <span className="intent-go">Prepare my exam <RightOutlined /></span>
+                <span className="intent-go">
+                  {isPremiumMode
+                    ? (lang === 'fr' ? 'Choisir mon pass Simulateur' : 'Get instant Exam Pass')
+                    : 'Prepare my exam'} <RightOutlined />
+                </span>
               </button>
             </div>
 
             <p className="intent-note">Not sure? Choose live classes: exam practice comes with them.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Direct Exam Simulator Purchase inside Demo Modal when Paid Mode is active ──
+  if (showDirectExamPurchase) {
+    const selectedOffer = examPeriodsObj[effExamPeriod] || examPeriodsObj.monthly;
+    const selectedMeta = formatPeriodMeta(effExamPeriod, lang);
+    const totalPrice = formatPrice(selectedOffer.amount, selectedOffer.currency, lang);
+    const months = PERIOD_MONTHS[effExamPeriod];
+    const perMonth = formatPrice(Math.round(selectedOffer.amount / months), selectedOffer.currency, lang);
+    const checkoutNext = `${accountPath('subscription', lang)}?plan=exam&period=${effExamPeriod}&checkout=1&auto=1`;
+    const signUpCheckoutUrl = accountPath('signUp', lang, checkoutNext);
+    const signInCheckoutUrl = accountPath('signIn', lang, checkoutNext);
+    const hasActiveExamAccess = Boolean(account.user && account.access.exam);
+    const viaCompany = account.access.premium?.via === 'company';
+    const canPurchaseDirectly = Boolean(paymentsEnabled && selectedOffer.active);
+
+    const openPortalFromModal = async () => {
+      setPortalBusy(true);
+      setPortalErr('');
+      try {
+        await launchExamPortal(false);
+      } catch (e) {
+        const apiErr = e as ApiError;
+        if (
+          apiErr?.code === 'PORTAL_DEVICE_LIMIT'
+          && window.confirm(
+            lang === 'fr'
+              ? 'Limite d’appareils atteinte. Déconnecter votre autre appareil et continuer ?'
+              : 'Device limit reached. Sign out your other device and open here?',
+          )
+        ) {
+          try {
+            await launchExamPortal(true);
+          } catch (e2) {
+            setPortalErr(errorText(lang, e2 as ApiError));
+          }
+        } else {
+          setPortalErr(errorText(lang, apiErr));
+        }
+      } finally {
+        setPortalBusy(false);
+      }
+    };
+
+    const proceedToCheckout = () => {
+      handleCloseModal();
+      if (!account.user) {
+        navigate(signUpCheckoutUrl);
+        return;
+      }
+      if (onPurchasePlan && canPurchaseDirectly) {
+        onPurchasePlan('exam', effExamPeriod);
+        return;
+      }
+      navigate(checkoutNext);
+    };
+
+    return (
+      <div className="modal-overlay" onClick={handleCloseModal}>
+        <div className="demo-modal is-exam is-exam-checkout" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+          <span className="sheet-grabber" aria-hidden="true" />
+          <div className="modal-header">
+            <div className="modal-heading">
+              <span className="modal-eyebrow">{lang === 'fr' ? 'Simulateur d’examen TCF & TEF' : 'Exam Simulator Portal'}</span>
+              <h2 id="demo-modal-title">{lang === 'fr' ? 'Choisissez votre pass d’examen' : 'Choose your Exam Simulator pass'}</h2>
+              <p className="modal-subtitle">
+                {lang === 'fr'
+                  ? 'Activation instantanée après paiement. Les cours payants du site restent optionnels.'
+                  : 'Instant portal access right after Paystack confirmation. No form waiting.'}
+              </p>
+            </div>
+            <button type="button" className="close-button" onClick={handleCloseModal} aria-label="Close">
+              <CloseOutlined />
+            </button>
+          </div>
+
+          <div className="modal-body">
+            <div className="dm-exam-list" role="radiogroup" aria-label={lang === 'fr' ? 'Durées disponibles' : 'Exam Simulator pass duration'}>
+              {activeExamPeriods.map((pKey) => {
+                const pOffer = examPeriodsObj[pKey];
+                const pMeta = formatPeriodMeta(pKey, lang);
+                const pMonths = PERIOD_MONTHS[pKey];
+                const pTotal = formatPrice(pOffer.amount, pOffer.currency, lang);
+                const pPerMo = formatPrice(Math.round(pOffer.amount / pMonths), pOffer.currency, lang);
+                const pEe = pOffer.ee_credits ?? 0;
+                const pEo = pOffer.eo_credits ?? 0;
+                const checked = pKey === effExamPeriod;
+                return (
+                  <label key={pKey} className={`dm-exam-opt${checked ? ' is-selected' : ''}`}>
+                    <input
+                      type="radio"
+                      name="dmExamPeriod"
+                      value={pKey}
+                      checked={checked}
+                      onChange={() => setSelectedExamPeriod(pKey)}
+                    />
+                    <div className="dm-exam-opt-main">
+                      <div className="dm-exam-opt-head">
+                        <strong>{pMeta.label}</strong>
+                        {pKey !== 'monthly' && pOffer.discount_pct > 0 && (
+                          <span className="dm-exam-disc">-{pOffer.discount_pct}%</span>
+                        )}
+                      </div>
+                      <small>
+                        {lang === 'fr'
+                          ? `${pOffer.days} jours · CE/CO illimités · +${pEe} EE & +${pEo} EO crédits IA`
+                          : `${pOffer.days} days · Unlimited CE/CO · +${pEe} EE & +${pEo} EO AI credits`}
+                      </small>
+                    </div>
+                    <div className="dm-exam-opt-price">
+                      <b>{pTotal}</b>
+                      {pMonths > 1 && <small>{pPerMo}{pMeta.unit}</small>}
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="dm-exam-scope">
+              <CheckCircleOutlined />
+              <span>
+                {lang === 'fr'
+                  ? 'Inclut le Simulateur CE, CO, EE et EO uniquement. Besoin des cours complets ? Découvrez l’offre Premium dans les tarifs.'
+                  : 'Grants access to the Exam Simulator Portal only. Paid website courses stay on Starter unless you upgrade to Premium.'}
+              </span>
+            </div>
+
+            {selectedOffer.charge && (
+              <p className="dm-exam-fx">
+                {lang === 'fr'
+                  ? `Facturation Paystack estimée : ~${formatPrice(selectedOffer.charge.amount, selectedOffer.charge.currency, lang)} (facture officielle en ${selectedOffer.currency}).`
+                  : `Estimated Paystack charge: ~${formatPrice(selectedOffer.charge.amount, selectedOffer.charge.currency, lang)} (official ${selectedOffer.currency} invoice).`}
+              </p>
+            )}
+
+            {portalErr && <p className="dm-exam-err" role="alert">{portalErr}</p>}
+
+            <div className="dm-exam-ctas">
+              {hasActiveExamAccess ? (
+                <>
+                  <button type="button" className="btn-primary dm-exam-primary" disabled={portalBusy} onClick={() => void openPortalFromModal()}>
+                    {portalBusy ? <LoadingOutlined /> : <ExperimentOutlined />}
+                    <span>{lang === 'fr' ? 'Ouvrir le Simulateur maintenant' : 'Open Exam Portal now'}</span>
+                    <RightOutlined />
+                  </button>
+                  {!account.access.staff && !viaCompany && canPurchaseDirectly && (
+                    <button type="button" className="btn-secondary dm-exam-secondary" onClick={proceedToCheckout}>
+                      {lang === 'fr' ? `Prolonger (+${selectedMeta.label} · ${totalPrice})` : `Extend current pass (${selectedMeta.label} · ${totalPrice})`}
+                    </button>
+                  )}
+                </>
+              ) : account.user ? (
+                <button type="button" className="btn-primary dm-exam-primary" onClick={proceedToCheckout} disabled={!canPurchaseDirectly && paymentsEnabled}>
+                  <LockOutlined />
+                  <span>
+                    {lang === 'fr'
+                      ? `Passer au paiement (${totalPrice})`
+                      : `Continue to checkout (${totalPrice})`}
+                  </span>
+                  <RightOutlined />
+                </button>
+              ) : (
+                <>
+                  <Link to={signUpCheckoutUrl} className="btn-primary dm-exam-primary" onClick={handleCloseModal}>
+                    <UserOutlined />
+                    <span>
+                      {lang === 'fr'
+                        ? `Créer un compte & payer (${totalPrice})`
+                        : `Create account & checkout (${totalPrice})`}
+                    </span>
+                    <RightOutlined />
+                  </Link>
+                  {account.google && (
+                    <GoogleButton
+                      lang={lang}
+                      next={checkoutNext}
+                      mode="signin"
+                      label={lang === 'fr' ? 'Continuer avec Google' : 'Continue with Google'}
+                      className="dm-exam-google"
+                      onClick={handleCloseModal}
+                    />
+                  )}
+                  <div className="dm-exam-signin">
+                    <span>{lang === 'fr' ? 'Déjà inscrit ?' : 'Already have an account?'}</span>
+                    <Link to={signInCheckoutUrl} onClick={handleCloseModal}>
+                      {lang === 'fr' ? 'Se connecter et payer' : 'Sign in & checkout'}
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="dm-exam-fallback">
+              <button type="button" className="dm-exam-fallback-btn" onClick={() => setManualExamInquiry(true)}>
+                {lang === 'fr'
+                  ? 'Besoin d’un renseignement ou d’un devis école ? Envoyer une demande'
+                  : 'Have a question or need a group quote first? Send a manual inquiry instead'}
+              </button>
+            </div>
+          </div>
+
+          <div className="modal-footer">
+            <div className="step-indicator">
+              {selectedMeta.label} · {totalPrice}{months > 1 ? ` (${perMonth}${selectedMeta.unit})` : ''}
+            </div>
+            <div className="footer-buttons">
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={initialInterest ? handleCloseModal : () => setInterest('')}
+              >
+                <LeftOutlined /> {lang === 'fr' ? 'Retour' : 'Back'}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1348,7 +1631,7 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({ isOpen, onClose, in
                 : 'A free trial class with a native teacher'}
             </p>
           </div>
-          <button className="close-button" onClick={handleCloseModal} disabled={isLoading} aria-label="Close">
+          <button type="button" className="close-button" onClick={handleCloseModal} disabled={isLoading} aria-label="Close">
             <CloseOutlined />
           </button>
         </div>

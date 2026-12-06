@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { canOpen, type AccessLevel, type Tier } from '../access';
 import { apiUrl, setModeHeaderObserver, siteApi } from './api';
+import { invalidateBillingCatalogCache } from './billingApi';
 
 export interface SiteUser {
   id: number;
@@ -31,13 +32,14 @@ export interface PortalUser {
   role: string;
 }
 
-export type PlanTier = 'visitor' | 'free' | 'standard' | 'premium';
+export type PlanTier = 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
 export interface SiteAccess {
   level: AccessLevel;
   plan?: PlanTier;
   website: boolean;
   staff: boolean;
   premium: { until: string | null; via: string; tier?: 'standard' | 'premium' } | null;
+  exam?: { until: string | null; via: string; tier?: 'exam' | 'premium' } | null;
 }
 export interface AccountState {
   status: 'unknown' | 'ready' | 'offline';
@@ -96,6 +98,7 @@ export const currentPlan = (s: AccountState): PlanTier => {
     if (s.access.plan === 'standard' || s.access.premium?.tier === 'standard') return 'standard';
     return 'premium';
   }
+  if (s.access.exam) return 'exam';
   return s.user ? 'free' : 'visitor';
 };
 export const freeForAllCopy = (s: AccountState) => s.mode !== 'premium';
@@ -116,6 +119,9 @@ function applyState(patch: Partial<AccountState>) {
     || (prev.mode === 'free' && next.mode === 'premium' && RANK[nextLevel] < RANK.premium);
   if (downgraded) {
     next.revokedNotice = { at: Date.now(), reason: prev.mode !== next.mode ? 'mode' : 'access' };
+  }
+  if (prev.mode !== next.mode || prev.payments !== next.payments) {
+    invalidateBillingCatalogCache();
   }
   state = next;
   if (downgraded) {
@@ -190,7 +196,7 @@ export function loadAccount(force = false): Promise<void> {
         module_pass_percent?: number;
         final_pass_percent?: number;
       } | null = null;
-      if (me.mode === undefined || me.certificates_enabled === undefined) {
+      if (me.mode === undefined || me.google === undefined || me.certificates_enabled === undefined) {
         config = await siteApi<{
           google: boolean;
           payments?: boolean;
@@ -237,8 +243,26 @@ export function loadAccount(force = false): Promise<void> {
       });
       if (syncedPortal) reconnectAccessStream?.();
     } catch {
-      // Server unreachable: fail closed (never grant extra unlocked content).
-      applyState({ status: 'offline', user: null, portalUser: null, access: VISITOR, mode: 'premium' });
+      const cfg = await siteApi<{
+        google?: boolean;
+        payments?: boolean;
+        mode?: 'free' | 'premium';
+        certificates_enabled?: boolean;
+        module_pass_percent?: number;
+        final_pass_percent?: number;
+      }>('/site-auth/config').catch(() => null);
+      // Server unreachable: fail closed on paid content while preserving public Google/config flags when reachable.
+      applyState({
+        status: 'offline',
+        user: null,
+        portalUser: null,
+        access: VISITOR,
+        mode: cfg?.mode === 'free' ? 'free' : 'premium',
+        ...(cfg ? { google: !!cfg.google, payments: !!cfg.payments } : {}),
+        ...(typeof cfg?.certificates_enabled === 'boolean' ? { certificatesEnabled: cfg.certificates_enabled } : {}),
+        ...(typeof cfg?.module_pass_percent === 'number' && Number.isFinite(cfg.module_pass_percent) ? { modulePassPercent: cfg.module_pass_percent } : {}),
+        ...(typeof cfg?.final_pass_percent === 'number' && Number.isFinite(cfg.final_pass_percent) ? { finalPassPercent: cfg.final_pass_percent } : {}),
+      });
     }
   })();
   loading = run;
@@ -256,6 +280,7 @@ export function signedIn(data: {
   module_pass_percent?: number;
   final_pass_percent?: number;
 }) {
+  invalidateBillingCatalogCache();
   applyState({
     status: 'ready',
     user: data.user,

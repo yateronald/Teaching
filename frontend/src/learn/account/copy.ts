@@ -467,5 +467,8 @@ const FR_SERVER: Record<string, string> = {
   FAILED: 'Une erreur est survenue. Réessayez.',
   NOT_READY: 'Les comptes ne sont pas encore disponibles.',
   ALREADY_PREMIUM: 'Vous avez déjà Premium.',
+  COURSES_FREE: 'Tous les cours sont actuellement gratuits. Seuls le Simulateur d’examen et Premium nécessitent un paiement.',
+  EXAM_PLAN_REQUIRED: 'Un abonnement Simulateur d’examen ou Premium actif est requis pour ouvrir le portail d’examen.',
+  EXAM_ACCESS_EXPIRED: 'Votre accès au Simulateur d’examen est arrivé à échéance. Renouvelez votre formule sur le site.',
   CURRENCY_UNSUPPORTED: 'Le paiement en ligne dans cette devise n’est pas encore activé. Contactez notre équipe ou réessayez bientôt.',
 };

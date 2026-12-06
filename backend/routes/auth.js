@@ -179,12 +179,14 @@ router.post('/login', [
         // Successful login - reset failed attempts
         await resetFailedLogins(req.db, user.id);
 
-        // A website learner's account is for the online courses only: the
-        // portal never opens for it (told only to someone who knows the password).
+        // Student/portal /login is strictly for portal accounts created by teachers, admins, or companies
+        // (student, candidate/exam-only, teacher, admin, org_admin). Website learners always sign in
+        // through the Learner Login on the website to open courses or the Exam Simulator.
+        // Told only after password verification so unknown emails reveal nothing.
         if (user.role === 'learner') {
             return res.status(403).json({
-                error: 'Website account',
-                message: 'This account is for our online courses. Please sign in on the website.',
+                error: 'Website learner account',
+                message: 'Website learner accounts must sign in through the Learner Login on the website to access courses and the Exam Simulator.',
                 code: 'LEARNER_ACCOUNT',
             });
         }

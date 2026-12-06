@@ -17,26 +17,31 @@ import useResponsive from '../../../hooks/useResponsive';
 import { headerHeight } from '../../Layout/layoutMetrics';
 import { call, fmtDate } from '../../Org/orgModel';
 
-type PaidTier = 'standard' | 'premium';
-type BillingPeriod = 'monthly' | 'quarterly' | 'yearly';
+type PaidTier = 'standard' | 'exam' | 'premium';
+type BillingPeriod = 'monthly' | 'quarterly' | 'semiannual' | 'yearly';
 
 interface OfferRow {
   id: number; code: string; name_en: string; name_fr: string; description_en: string | null; description_fr: string | null;
   plan_tier?: PaidTier; billing_period?: BillingPeriod | null; discount_pct?: number;
+  ee_credits?: number; eo_credits?: number;
   days: number; amount: number; currency: string; recurring: boolean; paystack_plan_code: string | null; active: boolean; sort: number;
 }
 interface CatalogPeriod {
   code: string; amount: number; currency: string; days: number; discount_pct: number;
+  ee_credits?: number; eo_credits?: number;
   recurring: boolean; active: boolean; configured?: boolean; paystack_plan_code?: string | null;
 }
 interface PlanCatalog {
   configured: boolean;
   currency: string;
-  discounts: { quarterly: number; yearly: number };
+  discounts: { quarterly: number; semiannual?: number; yearly: number };
   premium_ai_credits: number;
+  premium_ee_credits?: number;
+  premium_eo_credits?: number;
   tiers: {
     free: { active: boolean };
     standard: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
+    exam?: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
     premium: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
   };
 }
@@ -73,26 +78,37 @@ interface PaymentsResponse {
 }
 
 interface PeriodDraft {
+  active: boolean;
   price: number;
   discount_pct: number;
   days: number;
+  ee_credits: number;
+  eo_credits: number;
   recurring: boolean;
   paystack_plan_code: string;
 }
 interface PlanDraft {
   currency: string;
-  discounts: { quarterly: number; yearly: number };
-  premium_ai_credits: number;
+  discounts: { quarterly: number; semiannual: number; yearly: number };
+  premium_ee_credits: number;
+  premium_eo_credits: number;
   tiers: Record<PaidTier, { active: boolean; periods: Record<BillingPeriod, PeriodDraft> }>;
 }
 
 const L = 'en-CA';
 const PERIODS: { key: BillingPeriod; label: string; months: number; defaultDays: number }[] = [
-  { key: 'monthly', label: 'Monthly', months: 1, defaultDays: 30 },
-  { key: 'quarterly', label: 'Quarterly', months: 3, defaultDays: 90 },
-  { key: 'yearly', label: 'Yearly', months: 12, defaultDays: 365 },
+  { key: 'monthly', label: '1 Month', months: 1, defaultDays: 30 },
+  { key: 'quarterly', label: '3 Months', months: 3, defaultDays: 90 },
+  { key: 'semiannual', label: '6 Months', months: 6, defaultDays: 180 },
+  { key: 'yearly', label: '12 Months', months: 12, defaultDays: 365 },
 ];
+const PAID_TIERS: PaidTier[] = ['standard', 'exam', 'premium'];
 const ZERO_DECIMAL_INPUT = new Set(['XOF', 'RWF']);
+const CANONICAL_CODES = new Set([
+  'standard-monthly', 'standard-quarterly', 'standard-semiannual', 'standard-yearly',
+  'exam-monthly', 'exam-quarterly', 'exam-semiannual', 'exam-yearly',
+  'premium-monthly', 'premium-quarterly', 'premium-semiannual', 'premium-yearly',
+]);
 
 const roundPrice = (val: number, cur: string) => {
   const safe = Math.max(0.01, Number.isFinite(val) ? val : 0.01);
@@ -124,11 +140,22 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 function catalogToDraft(c?: PlanCatalog): PlanDraft {
+  const defaultExam = {
+    active: true,
+    periods: {
+      monthly: { code: 'exam-monthly', amount: 1299, currency: 'USD', days: 30, discount_pct: 0, ee_credits: 15, eo_credits: 15, recurring: false, active: true },
+      quarterly: { code: 'exam-quarterly', amount: 3507, currency: 'USD', days: 90, discount_pct: 10, ee_credits: 35, eo_credits: 35, recurring: false, active: false },
+      semiannual: { code: 'exam-semiannual', amount: 6625, currency: 'USD', days: 180, discount_pct: 15, ee_credits: 60, eo_credits: 60, recurring: false, active: true },
+      yearly: { code: 'exam-yearly', amount: 12470, currency: 'USD', days: 365, discount_pct: 20, ee_credits: 120, eo_credits: 120, recurring: false, active: true },
+    },
+  };
   const src: PlanCatalog = c || {
     configured: false,
     currency: 'USD',
-    discounts: { quarterly: 10, yearly: 20 },
+    discounts: { quarterly: 10, semiannual: 15, yearly: 20 },
     premium_ai_credits: 30,
+    premium_ee_credits: 30,
+    premium_eo_credits: 30,
     tiers: {
       free: { active: true },
       standard: {
@@ -136,50 +163,64 @@ function catalogToDraft(c?: PlanCatalog): PlanDraft {
         periods: {
           monthly: { code: 'standard-monthly', amount: 999, currency: 'USD', days: 30, discount_pct: 0, recurring: false, active: true },
           quarterly: { code: 'standard-quarterly', amount: 2697, currency: 'USD', days: 90, discount_pct: 10, recurring: false, active: true },
+          semiannual: { code: 'standard-semiannual', amount: 5095, currency: 'USD', days: 180, discount_pct: 15, recurring: false, active: true },
           yearly: { code: 'standard-yearly', amount: 9590, currency: 'USD', days: 365, discount_pct: 20, recurring: false, active: true },
         },
       },
+      exam: defaultExam,
       premium: {
         active: true,
         periods: {
-          monthly: { code: 'premium-monthly', amount: 1499, currency: 'USD', days: 30, discount_pct: 0, recurring: false, active: true },
-          quarterly: { code: 'premium-quarterly', amount: 4047, currency: 'USD', days: 90, discount_pct: 10, recurring: false, active: true },
-          yearly: { code: 'premium-yearly', amount: 14390, currency: 'USD', days: 365, discount_pct: 20, recurring: false, active: true },
+          monthly: { code: 'premium-monthly', amount: 1499, currency: 'USD', days: 30, discount_pct: 0, ee_credits: 30, eo_credits: 30, recurring: false, active: true },
+          quarterly: { code: 'premium-quarterly', amount: 4047, currency: 'USD', days: 90, discount_pct: 10, ee_credits: 30, eo_credits: 30, recurring: false, active: true },
+          semiannual: { code: 'premium-semiannual', amount: 7645, currency: 'USD', days: 180, discount_pct: 15, ee_credits: 30, eo_credits: 30, recurring: false, active: true },
+          yearly: { code: 'premium-yearly', amount: 14390, currency: 'USD', days: 365, discount_pct: 20, ee_credits: 30, eo_credits: 30, recurring: false, active: true },
         },
       },
     },
   };
-  const mapTier = (tier: PaidTier) => ({
-    active: src.tiers[tier].active,
-    periods: {
-      monthly: {
-        price: src.tiers[tier].periods.monthly.amount / 100,
-        discount_pct: 0,
-        days: src.tiers[tier].periods.monthly.days,
-        recurring: src.tiers[tier].periods.monthly.recurring,
-        paystack_plan_code: src.tiers[tier].periods.monthly.paystack_plan_code || '',
+  const discSemiannual = src.discounts?.semiannual ?? 15;
+  const mapPeriod = (tier: PaidTier, p: BillingPeriod, pObj?: CatalogPeriod): PeriodDraft => {
+    const fallback = (tier === 'exam' ? defaultExam.periods[p] : src.tiers.premium.periods[p]) || defaultExam.periods[p];
+    const row = pObj || fallback;
+    const discFallback = p === 'monthly' ? 0 : p === 'quarterly' ? src.discounts.quarterly : p === 'semiannual' ? discSemiannual : src.discounts.yearly;
+    return {
+      active: row.active ?? true,
+      price: (row.amount ?? fallback.amount) / 100,
+      discount_pct: row.discount_pct ?? discFallback,
+      days: row.days ?? fallback.days,
+      ee_credits: row.ee_credits ?? (tier === 'exam' ? (defaultExam.periods[p].ee_credits ?? 0) : (src.premium_ee_credits ?? src.premium_ai_credits ?? 30)),
+      eo_credits: row.eo_credits ?? (tier === 'exam' ? (defaultExam.periods[p].eo_credits ?? 0) : (src.premium_eo_credits ?? src.premium_ai_credits ?? 30)),
+      recurring: !!row.recurring,
+      paystack_plan_code: pObj?.paystack_plan_code || '',
+    };
+  };
+  const mapTier = (tier: PaidTier) => {
+    const tObj = tier === 'exam' ? (src.tiers.exam || defaultExam) : src.tiers[tier];
+    return {
+      active: tObj.active,
+      periods: {
+        monthly: mapPeriod(tier, 'monthly', tObj.periods.monthly),
+        quarterly: mapPeriod(tier, 'quarterly', tObj.periods.quarterly),
+        semiannual: mapPeriod(tier, 'semiannual', tObj.periods.semiannual),
+        yearly: mapPeriod(tier, 'yearly', tObj.periods.yearly),
       },
-      quarterly: {
-        price: src.tiers[tier].periods.quarterly.amount / 100,
-        discount_pct: src.tiers[tier].periods.quarterly.discount_pct ?? src.discounts.quarterly,
-        days: src.tiers[tier].periods.quarterly.days,
-        recurring: src.tiers[tier].periods.quarterly.recurring,
-        paystack_plan_code: src.tiers[tier].periods.quarterly.paystack_plan_code || '',
-      },
-      yearly: {
-        price: src.tiers[tier].periods.yearly.amount / 100,
-        discount_pct: src.tiers[tier].periods.yearly.discount_pct ?? src.discounts.yearly,
-        days: src.tiers[tier].periods.yearly.days,
-        recurring: src.tiers[tier].periods.yearly.recurring,
-        paystack_plan_code: src.tiers[tier].periods.yearly.paystack_plan_code || '',
-      },
-    },
-  });
+    };
+  };
   return {
     currency: src.currency || 'USD',
-    discounts: { ...src.discounts },
-    premium_ai_credits: src.premium_ai_credits ?? 30,
-    tiers: { standard: mapTier('standard'), premium: mapTier('premium') },
+    discounts: {
+      quarterly: src.discounts.quarterly ?? 10,
+      semiannual: discSemiannual,
+      yearly: src.discounts.yearly ?? 20,
+    },
+    premium_ee_credits: src.premium_ee_credits ?? src.premium_ai_credits ?? 30,
+    premium_eo_credits: src.premium_eo_credits ?? src.premium_ai_credits ?? 30,
+    tiers: {
+      standard: mapTier('standard'),
+      exam: mapTier('exam'),
+      premium: mapTier('premium'),
+    },
   };
 }
 
@@ -277,42 +318,37 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
   const unsupportedOffers = merchantCurrencies.length > 0
     ? info.offers.filter(o => o.active && !merchantCurrencies.includes(o.currency) && !isAutoConverted(o.currency, o.recurring))
     : [];
+  const hasActiveLegacy = info.offers.some(o => o.active && !CANONICAL_CODES.has(o.code));
   const approxXofSubunits = (usdSubunits: number) => {
     if (!info.fx_usd_xof?.rate) return null;
     return Math.max(100, Math.round((((usdSubunits / 100) * info.fx_usd_xof.rate) / 50)) * 50) * 100;
   };
 
-  const updateGlobalDiscount = (period: 'quarterly' | 'yearly', rawVal: number | null) => {
+  const updateGlobalDiscount = (period: 'quarterly' | 'semiannual' | 'yearly', rawVal: number | null) => {
     const pct = Math.max(0, Math.min(80, Math.round(Number(rawVal ?? 0))));
-    const months = period === 'quarterly' ? 3 : 12;
-    setDraft(prev => ({
-      ...prev,
-      discounts: { ...prev.discounts, [period]: pct },
-      tiers: {
-        standard: {
-          ...prev.tiers.standard,
-          periods: {
-            ...prev.tiers.standard.periods,
-            [period]: {
-              ...prev.tiers.standard.periods[period],
-              discount_pct: pct,
-              price: discountedPrice(prev.tiers.standard.periods.monthly.price, months, pct, prev.currency),
-            },
+    const months = period === 'quarterly' ? 3 : period === 'semiannual' ? 6 : 12;
+    setDraft(prev => {
+      const patchTier = (tier: PaidTier) => ({
+        ...prev.tiers[tier],
+        periods: {
+          ...prev.tiers[tier].periods,
+          [period]: {
+            ...prev.tiers[tier].periods[period],
+            discount_pct: pct,
+            price: discountedPrice(prev.tiers[tier].periods.monthly.price, months, pct, prev.currency),
           },
         },
-        premium: {
-          ...prev.tiers.premium,
-          periods: {
-            ...prev.tiers.premium.periods,
-            [period]: {
-              ...prev.tiers.premium.periods[period],
-              discount_pct: pct,
-              price: discountedPrice(prev.tiers.premium.periods.monthly.price, months, pct, prev.currency),
-            },
-          },
+      });
+      return {
+        ...prev,
+        discounts: { ...prev.discounts, [period]: pct },
+        tiers: {
+          standard: patchTier('standard'),
+          exam: patchTier('exam'),
+          premium: patchTier('premium'),
         },
-      },
-    }));
+      };
+    });
   };
 
   const recalculateAllFromDiscounts = () => {
@@ -328,6 +364,11 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
               discount_pct: prev.discounts.quarterly,
               price: discountedPrice(m, 3, prev.discounts.quarterly, prev.currency),
             },
+            semiannual: {
+              ...prev.tiers[tier].periods.semiannual,
+              discount_pct: prev.discounts.semiannual,
+              price: discountedPrice(m, 6, prev.discounts.semiannual, prev.currency),
+            },
             yearly: {
               ...prev.tiers[tier].periods.yearly,
               discount_pct: prev.discounts.yearly,
@@ -336,9 +377,9 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           },
         };
       };
-      return { ...prev, tiers: { standard: nextTier('standard'), premium: nextTier('premium') } };
+      return { ...prev, tiers: { standard: nextTier('standard'), exam: nextTier('exam'), premium: nextTier('premium') } };
     });
-    message.success('Quarterly and yearly prices recalculated from discount %');
+    message.success('3, 6, and 12-month prices recalculated from discount %');
   };
 
   const updateTierPeriodPrice = (tier: PaidTier, period: BillingPeriod, rawVal: number | null) => {
@@ -360,6 +401,11 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                   discount_pct: prev.discounts.quarterly,
                   price: discountedPrice(rounded, 3, prev.discounts.quarterly, prev.currency),
                 },
+                semiannual: {
+                  ...currentTier.periods.semiannual,
+                  discount_pct: prev.discounts.semiannual,
+                  price: discountedPrice(rounded, 6, prev.discounts.semiannual, prev.currency),
+                },
                 yearly: {
                   ...currentTier.periods.yearly,
                   discount_pct: prev.discounts.yearly,
@@ -370,7 +416,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           },
         };
       }
-      const months = period === 'quarterly' ? 3 : 12;
+      const months = period === 'quarterly' ? 3 : period === 'semiannual' ? 6 : 12;
       const baseline = currentTier.periods.monthly.price * months;
       const effPct = baseline > 0 ? Math.max(0, Math.min(95, Math.round((1 - nextPrice / baseline) * 100))) : 0;
       return {
@@ -393,7 +439,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
     setDraft(prev => ({ ...prev, tiers: { ...prev.tiers, [tier]: { ...prev.tiers[tier], active } } }));
   };
 
-  const updatePeriodRecurring = (tier: PaidTier, period: BillingPeriod, patch: Partial<PeriodDraft>) => {
+  const updatePeriodField = (tier: PaidTier, period: BillingPeriod, patch: Partial<PeriodDraft>) => {
     setDraft(prev => ({
       ...prev,
       tiers: {
@@ -409,44 +455,45 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
   const savePlans = async () => {
     setSavingPlans(true);
     try {
+      const serializePeriod = (tier: PaidTier, period: BillingPeriod, fallbackDays: number) => {
+        const pd = draft.tiers[tier].periods[period];
+        return {
+          active: pd.active,
+          amount: Math.round(pd.price * 100),
+          days: pd.days || fallbackDays,
+          discount_pct: period === 'monthly' ? 0 : pd.discount_pct,
+          ...(tier === 'exam' ? {
+            ee_credits: Math.max(0, Math.round(Number(pd.ee_credits ?? 0))),
+            eo_credits: Math.max(0, Math.round(Number(pd.eo_credits ?? 0))),
+          } : {}),
+          recurring: pd.recurring,
+          paystack_plan_code: pd.paystack_plan_code.trim() || null,
+        };
+      };
       const serializeTier = (tier: PaidTier) => ({
         active: draft.tiers[tier].active,
         periods: {
-          monthly: {
-            amount: Math.round(draft.tiers[tier].periods.monthly.price * 100),
-            days: draft.tiers[tier].periods.monthly.days || 30,
-            discount_pct: 0,
-            recurring: draft.tiers[tier].periods.monthly.recurring,
-            paystack_plan_code: draft.tiers[tier].periods.monthly.paystack_plan_code.trim() || null,
-          },
-          quarterly: {
-            amount: Math.round(draft.tiers[tier].periods.quarterly.price * 100),
-            days: draft.tiers[tier].periods.quarterly.days || 90,
-            discount_pct: draft.tiers[tier].periods.quarterly.discount_pct,
-            recurring: draft.tiers[tier].periods.quarterly.recurring,
-            paystack_plan_code: draft.tiers[tier].periods.quarterly.paystack_plan_code.trim() || null,
-          },
-          yearly: {
-            amount: Math.round(draft.tiers[tier].periods.yearly.price * 100),
-            days: draft.tiers[tier].periods.yearly.days || 365,
-            discount_pct: draft.tiers[tier].periods.yearly.discount_pct,
-            recurring: draft.tiers[tier].periods.yearly.recurring,
-            paystack_plan_code: draft.tiers[tier].periods.yearly.paystack_plan_code.trim() || null,
-          },
+          monthly: serializePeriod(tier, 'monthly', 30),
+          quarterly: serializePeriod(tier, 'quarterly', 90),
+          semiannual: serializePeriod(tier, 'semiannual', 180),
+          yearly: serializePeriod(tier, 'yearly', 365),
         },
       });
       const res = await call<{ catalog: PlanCatalog; offers: OfferRow[] }>(apiCall, '/admin/learners/billing/plans', 'PUT', {
         currency: draft.currency,
         discounts: draft.discounts,
-        premium_ai_credits: draft.premium_ai_credits,
+        premium_ee_credits: draft.premium_ee_credits,
+        premium_eo_credits: draft.premium_eo_credits,
+        premium_ai_credits: Math.max(draft.premium_ee_credits, draft.premium_eo_credits),
         tiers: {
           standard: serializeTier('standard'),
+          exam: serializeTier('exam'),
           premium: serializeTier('premium'),
         },
       });
       setInfo(prev => (prev ? { ...prev, catalog: res.catalog, offers: res.offers } : prev));
       setDraft(catalogToDraft(res.catalog));
-      message.success('Subscription plans & discounts saved');
+      message.success('Subscription plans & credits saved');
     } catch (e) {
       message.error((e as Error).message);
     } finally {
@@ -606,20 +653,20 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
         />
       )}
 
-      {/* ── 3-Tier x 3-Period Subscription Plans & Discounts Configurator ── */}
+      {/* ── 4-Tier x 4-Period Subscription Plans & Credits Configurator ── */}
       <section className="ol-plans-card" aria-label="Subscription plans and billing periods">
         <div className="ol-plans-head">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <h3>Subscription Plans &amp; Billing Periods</h3>
+              <h3>Subscription Plans, Exam Simulator &amp; AI Credits</h3>
               {effectiveLearnMode === 'premium'
                 ? <Tag color="green">Live on learner portal</Tag>
-                : <Tag color="blue">Courses free right now</Tag>}
+                : <Tag color="blue">Courses free · Exam plans active</Tag>}
               {!info.catalog?.configured && <Tag color="orange">Defaults — click Save to publish prices</Tag>}
               {isDirty && <Tag color="gold">Unsaved changes</Tag>}
             </div>
             <p>
-              Configure Free, Standard (courses only), and Premium (courses + Exam Simulator &amp; AI credits) across Monthly, Quarterly, and Yearly periods.
+              Configure Free, Standard (courses only), Exam Simulator (portal only, 1/3/6/12m with per-period EE &amp; EO credits), and Premium (courses + Exam Portal with monthly-renewing EE &amp; EO credits).
             </p>
           </div>
           <div className="ol-plans-actions">
@@ -639,27 +686,27 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
             type="info"
             showIcon
             message="Website courses are currently in 'Free for everyone' mode"
-            description="You can configure and save all 3 tiers, period prices, and discounts now. Learners will see the 3-tier pricing page as soon as you switch to Paid Plans above."
+            description="Standard is automatically hidden while courses are free. Exam Simulator and Premium plans remain purchasable online because free courses never unlock the Exam Simulator Portal."
           />
         )}
 
         {/* Global billing parameters row */}
         <div className="ol-params-grid">
           <div>
-            <div className="ol-param-label">Display &amp; Invoice Currency</div>
+            <div className="ol-param-label">Currency</div>
             <Select
               value={draft.currency}
               style={{ width: '100%' }}
               onChange={cur => setDraft(prev => ({ ...prev, currency: cur }))}
               options={info.currencies.map(c => ({
                 value: c,
-                label: c === 'USD' && canAutoConvertUsd ? 'USD (Auto → XOF at checkout)' : c,
+                label: c === 'USD' && canAutoConvertUsd ? 'USD (Auto → XOF)' : c,
               }))}
             />
           </div>
           <div>
             <div className="ol-param-label">
-              <span>Quarterly Discount (%)</span>
+              <span>3-Mo Disc</span>
               <Tag color="green" style={{ margin: 0 }}>-{draft.discounts.quarterly}%</Tag>
             </div>
             <InputNumber
@@ -674,7 +721,22 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           </div>
           <div>
             <div className="ol-param-label">
-              <span>Yearly Discount (%)</span>
+              <span>6-Mo Disc</span>
+              <Tag color="green" style={{ margin: 0 }}>-{draft.discounts.semiannual}%</Tag>
+            </div>
+            <InputNumber
+              style={{ width: '100%' }}
+              min={0}
+              max={80}
+              precision={0}
+              addonAfter="%"
+              value={draft.discounts.semiannual}
+              onChange={v => updateGlobalDiscount('semiannual', v)}
+            />
+          </div>
+          <div>
+            <div className="ol-param-label">
+              <span>12-Mo Disc</span>
               <Tag color="green" style={{ margin: 0 }}>-{draft.discounts.yearly}%</Tag>
             </div>
             <InputNumber
@@ -688,24 +750,43 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
             />
           </div>
           <div>
-            <div className="ol-param-label">Premium AI Credits / mo (EE &amp; EO)</div>
+            <div className="ol-param-label">
+              <Tooltip title="Unlocked every 30 days on active Premium passes (including 3, 6, and 12-month plans).">
+                <span>Premium EE / mo</span>
+              </Tooltip>
+            </div>
             <InputNumber
               style={{ width: '100%' }}
               min={0}
               max={9999}
               precision={0}
-              value={draft.premium_ai_credits}
-              onChange={v => setDraft(prev => ({ ...prev, premium_ai_credits: Math.max(0, Math.round(Number(v ?? 0))) }))}
+              value={draft.premium_ee_credits}
+              onChange={v => setDraft(prev => ({ ...prev, premium_ee_credits: Math.max(0, Math.round(Number(v ?? 0))) }))}
+            />
+          </div>
+          <div>
+            <div className="ol-param-label">
+              <Tooltip title="Unlocked every 30 days on active Premium passes (including 3, 6, and 12-month plans).">
+                <span>Premium EO / mo</span>
+              </Tooltip>
+            </div>
+            <InputNumber
+              style={{ width: '100%' }}
+              min={0}
+              max={9999}
+              precision={0}
+              value={draft.premium_eo_credits}
+              onChange={v => setDraft(prev => ({ ...prev, premium_eo_credits: Math.max(0, Math.round(Number(v ?? 0))) }))}
             />
           </div>
           <div>
             <Button icon={<CalculatorOutlined />} block onClick={recalculateAllFromDiscounts}>
-              Recalculate from %
+              Recalculate %
             </Button>
           </div>
         </div>
 
-        {/* 3 Plan Cards */}
+        {/* 4 Plan Cards */}
         <div className="ol-tier-grid">
           {/* Free Card */}
           <div className="ol-tier-card is-free">
@@ -723,33 +804,43 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                 {money(0, draft.currency)} <span>/month</span>
               </div>
               <ul className="ol-free-list">
-                <li><CheckOutlined /><span>Starter lessons across A1–C2 (Module 1 paths)</span></li>
+                <li><CheckOutlined /><span>Starter lessons across A1-C2 (Module 1 paths)</span></li>
                 <li><CheckOutlined /><span>Adaptive CEFR level placement test</span></li>
                 <li><CheckOutlined /><span>Sample practice &amp; listening labs</span></li>
                 <li><CheckOutlined /><span>Progress tracking synced to account</span></li>
+                <li><CheckOutlined /><span>No Exam Simulator Portal or AI credits</span></li>
               </ul>
             </div>
           </div>
 
-          {(['standard', 'premium'] as PaidTier[]).map(tierKey => {
+          {PAID_TIERS.map(tierKey => {
             const isPremiumTier = tierKey === 'premium';
+            const isExamTier = tierKey === 'exam';
             const tierDraft = draft.tiers[tierKey];
             const mPrice = tierDraft.periods.monthly.price;
             const autoXofNote = draft.currency === 'USD' && canAutoConvertUsd && info.fx_usd_xof?.rate;
+            const cardTone = isPremiumTier ? 'is-premium' : isExamTier ? 'is-exam' : 'is-standard';
+            const tierTitle = isPremiumTier ? 'Premium' : isExamTier ? 'Exam Simulator' : 'Standard';
             return (
-              <div key={tierKey} className={`ol-tier-card ${isPremiumTier ? 'is-premium' : 'is-standard'}`}>
+              <div key={tierKey} className={`ol-tier-card ${cardTone}`}>
                 <div className="ol-tier-head">
                   <div>
                     <div className="ol-tier-title">
-                      <strong>{isPremiumTier ? 'Premium' : 'Standard'}</strong>
-                      {isPremiumTier
-                        ? <Tag color="gold" icon={<CrownFilled />} style={{ margin: 0 }}>Most Popular</Tag>
-                        : <Tag color="geekblue" style={{ margin: 0 }}>Courses only</Tag>}
+                      <strong>{tierTitle}</strong>
+                      {isPremiumTier ? (
+                        <Tag color="gold" icon={<CrownFilled />} style={{ margin: 0 }}>Most Popular</Tag>
+                      ) : isExamTier ? (
+                        <Tag color="cyan" style={{ margin: 0 }}>Exam Portal Only</Tag>
+                      ) : (
+                        <Tag color="geekblue" style={{ margin: 0 }}>Courses Only</Tag>
+                      )}
                     </div>
                     <div className="ol-tier-desc">
                       {isPremiumTier
-                        ? `All courses + TCF/TEF Exam Simulator, CO/CE past subjects & ${draft.premium_ai_credits > 0 ? `${draft.premium_ai_credits} AI credits/mo` : 'AI credits'} (EE/EO)`
-                        : 'Full access to all 464+ guided courses, 407 practice labs, dictations & certificates'}
+                        ? `All courses + Exam Simulator Portal. Credits renew every 30 days (+${draft.premium_ee_credits} EE / +${draft.premium_eo_credits} EO per month).`
+                        : isExamTier
+                          ? 'Exam Portal access (CE & CO unlimited series + configured EE & EO credits upfront). Courses not included.'
+                          : 'Full access to all 844+ guided courses, 400+ practice labs, dictations & certificates. No Exam Portal.'}
                     </div>
                   </div>
                   <div className="ol-tier-switch">
@@ -769,14 +860,20 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                       : 0;
                     const xofEst = autoXofNote ? approxXofSubunits(totalSubunits) : null;
                     return (
-                      <div key={p.key} className="ol-period-row">
+                      <div key={p.key} className={`ol-period-row${!pDraft.active ? ' is-off' : ''}`}>
                         <div className="ol-period-top">
                           <span className="ol-period-name">
                             {p.label} <span>({pDraft.days}d)</span>
                           </span>
                           <span className="ol-period-meta">
-                            <span>{p.months > 1 ? `${money(perMonthSubunits, draft.currency)}/mo` : 'Base rate'}</span>
+                            <span>{p.months > 1 ? `${money(perMonthSubunits, draft.currency)}/mo` : 'Base'}</span>
                             {liveSavedPct > 0 && <Tag color="green" style={{ margin: 0 }}>-{liveSavedPct}%</Tag>}
+                            <Switch
+                              size="small"
+                              checked={tierDraft.active && pDraft.active}
+                              disabled={!tierDraft.active}
+                              onChange={checked => updatePeriodField(tierKey, p.key, { active: checked })}
+                            />
                           </span>
                         </div>
                         <InputNumber
@@ -787,6 +884,30 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                           value={pDraft.price}
                           onChange={v => updateTierPeriodPrice(tierKey, p.key, v)}
                         />
+                        {isExamTier && (
+                          <div className="ol-credit-pair">
+                            <InputNumber
+                              size="small"
+                              style={{ width: '100%' }}
+                              min={0}
+                              max={9999}
+                              precision={0}
+                              addonBefore="EE"
+                              value={pDraft.ee_credits}
+                              onChange={v => updatePeriodField('exam', p.key, { ee_credits: Math.max(0, Math.round(Number(v ?? 0))) })}
+                            />
+                            <InputNumber
+                              size="small"
+                              style={{ width: '100%' }}
+                              min={0}
+                              max={9999}
+                              precision={0}
+                              addonBefore="EO"
+                              value={pDraft.eo_credits}
+                              onChange={v => updatePeriodField('exam', p.key, { eo_credits: Math.max(0, Math.round(Number(v ?? 0))) })}
+                            />
+                          </div>
+                        )}
                         {xofEst && (
                           <div className="ol-xof-est">
                             Auto Paystack checkout: ~{money(xofEst, 'XOF')}
@@ -795,6 +916,11 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                       </div>
                     );
                   })}
+                  {isPremiumTier && (
+                    <div className="ol-drip-note">
+                      Multi-month passes (e.g. 6m / 12m) unlock {draft.premium_ee_credits} EE &amp; {draft.premium_eo_credits} EO on purchase and renew every 30 days thereafter.
+                    </div>
+                  )}
                 </div>
               </div>
             );
@@ -814,7 +940,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                     Leave Auto-renew off for one-time payments (recommended for USD → automatic XOF checkout). Only turn on Auto-renew if you created a matching plan code in Paystack in your settlement currency.
                   </p>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
-                    {(['standard', 'premium'] as PaidTier[]).map(tierKey => (
+                    {PAID_TIERS.map(tierKey => (
                       <div key={tierKey} style={{ display: 'grid', gap: 8 }}>
                         <strong style={{ textTransform: 'capitalize', color: 'var(--ol-ink)' }}>{tierKey}</strong>
                         {PERIODS.map(p => {
@@ -827,14 +953,14 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                                 checked={pd.recurring}
                                 checkedChildren="Auto"
                                 unCheckedChildren="Once"
-                                onChange={v => updatePeriodRecurring(tierKey, p.key, { recurring: v })}
+                                onChange={v => updatePeriodField(tierKey, p.key, { recurring: v })}
                               />
                               <Input
                                 size="small"
                                 placeholder="PLN_..."
                                 disabled={!pd.recurring}
                                 value={pd.paystack_plan_code}
-                                onChange={e => updatePeriodRecurring(tierKey, p.key, { paystack_plan_code: e.target.value })}
+                                onChange={e => updatePeriodField(tierKey, p.key, { paystack_plan_code: e.target.value })}
                               />
                             </div>
                           );
@@ -850,6 +976,15 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
               label: `All Offer Rows (Advanced · ${info.offers.length})`,
               children: (
                 <div>
+                  {hasActiveLegacy && (
+                    <Alert
+                      type="info"
+                      showIcon
+                      style={{ marginBottom: 12 }}
+                      message="Legacy custom offer rows are excluded from learner checkout once canonical plans exist."
+                      description="Clicking Save Plans & Pricing publishes the 4-tier catalog above and automatically deactivates active legacy rows."
+                    />
+                  )}
                   <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 10 }}>
                     <Button size="small" icon={<PlusOutlined />} onClick={() => setEdit('new')}>Add custom offer row</Button>
                   </div>
@@ -859,7 +994,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                     size="small"
                     dataSource={info.offers}
                     pagination={false}
-                    scroll={{ x: 760 }}
+                    scroll={{ x: 840 }}
                     locale={{ emptyText: 'No offer rows saved yet.' }}
                     columns={[
                       {
@@ -870,8 +1005,12 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
                             <strong style={{ color: 'var(--ol-ink)' }}>{o.name_en}</strong>
                             <div style={{ color: 'var(--ol-muted)', fontSize: 12, marginTop: 2, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                               <span className="ol-ref-pill">{o.code}</span>
-                              <Tag color={o.plan_tier === 'standard' ? 'blue' : 'gold'} style={{ margin: 0 }}>{o.plan_tier || 'premium'}</Tag>
+                              {!CANONICAL_CODES.has(o.code) && <Tag color="orange" style={{ margin: 0 }}>Legacy / custom</Tag>}
+                              <Tag color={o.plan_tier === 'standard' ? 'blue' : o.plan_tier === 'exam' ? 'cyan' : 'gold'} style={{ margin: 0 }}>{o.plan_tier || 'premium'}</Tag>
                               {o.billing_period && <Tag style={{ margin: 0 }}>{o.billing_period}</Tag>}
+                              {((o.ee_credits ?? 0) > 0 || (o.eo_credits ?? 0) > 0) && (
+                                <Tag color="purple" style={{ margin: 0 }}>{o.ee_credits ?? 0} EE · {o.eo_credits ?? 0} EO</Tag>
+                              )}
                             </div>
                           </div>
                         ),
@@ -1183,8 +1322,16 @@ function OfferModal({ offer, currencies, merchantCurrencies, onClose, onSaved }:
         form={form}
         layout="vertical"
         initialValues={offer
-          ? { ...offer, plan_tier: offer.plan_tier || 'premium', billing_period: offer.billing_period || null, discount_pct: offer.discount_pct ?? 0, price: offer.amount / 100 }
-          : { plan_tier: 'premium', billing_period: 'monthly', discount_pct: 0, days: 30, currency: defaultCurrency, recurring: false, active: false, sort: 0 }}
+          ? {
+              ...offer,
+              plan_tier: offer.plan_tier || 'premium',
+              billing_period: offer.billing_period || null,
+              discount_pct: offer.discount_pct ?? 0,
+              ee_credits: offer.ee_credits ?? 0,
+              eo_credits: offer.eo_credits ?? 0,
+              price: offer.amount / 100,
+            }
+          : { plan_tier: 'premium', billing_period: 'monthly', discount_pct: 0, ee_credits: 0, eo_credits: 0, days: 30, currency: defaultCurrency, recurring: false, active: false, sort: 0 }}
       >
         {currencyMismatch && (
           <Alert
@@ -1195,16 +1342,27 @@ function OfferModal({ offer, currencies, merchantCurrencies, onClose, onSaved }:
           />
         )}
         <div className="ol-modal-grid">
-          <Form.Item name="name_en" label="Name (English)" rules={[{ required: true, max: 80 }]}><Input placeholder="Premium — Monthly" /></Form.Item>
-          <Form.Item name="name_fr" label="Name (French)" rules={[{ required: true, max: 80 }]}><Input placeholder="Premium — Mensuel" /></Form.Item>
+          <Form.Item name="name_en" label="Name (English)" rules={[{ required: true, max: 80 }]}><Input placeholder="Premium · Monthly" /></Form.Item>
+          <Form.Item name="name_fr" label="Name (French)" rules={[{ required: true, max: 80 }]}><Input placeholder="Premium · Mensuel" /></Form.Item>
           <Form.Item name="description_en" label="Short line (English)"><Input maxLength={300} /></Form.Item>
           <Form.Item name="description_fr" label="Short line (French)"><Input maxLength={300} /></Form.Item>
           <Form.Item name="plan_tier" label="Plan Tier" rules={[{ required: true }]}>
-            <Select options={[{ value: 'standard', label: 'Standard (Courses only)' }, { value: 'premium', label: 'Premium (Courses + Exams & AI)' }]} />
+            <Select options={[
+              { value: 'standard', label: 'Standard (Courses only)' },
+              { value: 'exam', label: 'Exam Simulator (Exam Portal only)' },
+              { value: 'premium', label: 'Premium (Courses + Exams & AI)' },
+            ]} />
           </Form.Item>
           <Form.Item name="billing_period" label="Billing Period">
-            <Select allowClear options={[{ value: 'monthly', label: 'Monthly' }, { value: 'quarterly', label: 'Quarterly' }, { value: 'yearly', label: 'Yearly' }]} />
+            <Select allowClear options={[
+              { value: 'monthly', label: '1 Month (Monthly)' },
+              { value: 'quarterly', label: '3 Months (Quarterly)' },
+              { value: 'semiannual', label: '6 Months (Semiannual)' },
+              { value: 'yearly', label: '12 Months (Yearly)' },
+            ]} />
           </Form.Item>
+          <Form.Item name="ee_credits" label="Writing Credits (EE)"><InputNumber style={{ width: '100%' }} min={0} max={9999} /></Form.Item>
+          <Form.Item name="eo_credits" label="Speaking Credits (EO)"><InputNumber style={{ width: '100%' }} min={0} max={9999} /></Form.Item>
           <Form.Item name="price" label="Price" rules={[{ required: true, type: 'number', min: 0.01 }]}>
             <InputNumber style={{ width: '100%' }} min={0.01} step={1} />
           </Form.Item>

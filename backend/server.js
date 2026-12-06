@@ -600,6 +600,9 @@ async function startServer() {
         // Learning emails (streak, comeback, weekly report; off until an admin turns them on) and invitation rewards
         require('./services/learnReminders').start(database);
 
+        // Monthly-drip AI credit refills (every 30 days on active multi-month Premium licenses)
+        require('./services/creditRenewalService').start(database);
+
         server.listen(PORT, () => {
             console.log(`🚀 Server running on port ${PORT}`);
         });
@@ -627,6 +630,7 @@ process.on('SIGINT', async () => {
     try { require('./services/recordingCleanupService').stop(); } catch {}
     try { require('./services/meetingLifecycle').stopMeetingSweeper(); } catch {}
     try { require('./services/emailCampaignSender').stop(); } catch {}
+    try { require('./services/creditRenewalService').stop(); } catch {}
     // The API timings of the last minute or two, before the restart loses them.
     try { await require('./middleware/apiMetrics').flush(database, { all: true }); } catch {}
     await database.close();
@@ -639,6 +643,7 @@ process.on('SIGTERM', async () => {
     try { require('./services/recordingCleanupService').stop(); } catch {}
     try { require('./services/meetingLifecycle').stopMeetingSweeper(); } catch {}
     try { require('./services/emailCampaignSender').stop(); } catch {}
+    try { require('./services/creditRenewalService').stop(); } catch {}
     // The API timings of the last minute or two, before the restart loses them.
     try { await require('./middleware/apiMetrics').flush(database, { all: true }); } catch {}
     await database.close();

@@ -28,6 +28,8 @@ import { homeFor } from '../../utils/roles';
 import { emailStepFor, readPresentation, welcomeFor } from './signInAudience';
 import type { CompanyBrand, Presentation } from './signInAudience';
 import CompanyLoginShell from './CompanyLoginShell';
+import { GoogleButton } from '../../learn/account/GoogleButton';
+import { accountPath } from '../../learn/account/paths';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -73,6 +75,7 @@ const Login: React.FC = () => {
     canSignOutOthers: boolean;
   } | null>(null);
   const [takingOver, setTakingOver] = useState(false);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
 
   const { t, i18n } = useTranslation();
   const { tr } = useTr();
@@ -146,6 +149,19 @@ const Login: React.FC = () => {
   const company = shown.company || null;
   const welcome = welcomeFor(shown, tr);
   const head = step === 'password' ? welcome : emailStepFor(slugCompany, tr);
+
+  // Discover whether "Continue with Google" is configured for direct learner/exam accounts.
+  useEffect(() => {
+    if (slug) return;
+    let alive = true;
+    fetch(`${API_BASE}/site-auth/config`, { credentials: 'include' })
+      .then(r => (r.ok ? r.json() : null))
+      .then((d: { google?: boolean } | null) => {
+        if (alive && d?.google) setGoogleEnabled(true);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [slug]);
 
   useEffect(() => {
     const tag = company?.branding?.tagline;
@@ -252,9 +268,15 @@ const Login: React.FC = () => {
         });
         setAccountDisabledOpen(true);
       } else if (result.code === 'LEARNER_ACCOUNT') {
-        // A website account (online courses): its sign-in is on the website.
-        message.info(tr('This account is for our online courses: sign in on the website.', 'Ce compte sert aux cours en ligne : connectez-vous sur le site.'));
+        // /login is reserved for teacher/admin/company portal accounts; website learners sign in on the website.
+        message.info(tr(
+          'Website learner accounts sign in through the Learner Login to access courses and the Exam Simulator.',
+          'Les comptes apprenants du site se connectent via l’espace Apprenant pour accéder aux cours et au Simulateur d’examen.',
+        ));
         window.location.assign(tr('/learn/sign-in/', '/fr/apprendre/connexion/'));
+      } else if (result.code === 'EXAM_ACCESS_EXPIRED') {
+        message.warning(tr('Your Exam Simulator access has expired. Renew your plan to re-enter the exam portal.', 'Votre accès au Simulateur d’examen a expiré. Renouvelez votre formule pour continuer.'));
+        window.location.assign(tr('/learn/subscription/', '/fr/apprendre/abonnement/'));
       } else if (result.code === 'ACCOUNT_LOCKED') {
         setAccountDisabledData({
           type: 'locked', message: result.message,
@@ -359,6 +381,24 @@ const Login: React.FC = () => {
               {tr('Continue', 'Continuer')} {!identifying && <ArrowRightOutlined />}
             </Button>
           </Form.Item>
+          {!isCompany && googleEnabled && (
+            <div className="login-google-wrap">
+              <div className="login-or"><span>{tr('or', 'ou')}</span></div>
+              <GoogleButton
+                lang={i18n.language === 'fr' ? 'fr' : 'en'}
+                next={accountPath('account', i18n.language === 'fr' ? 'fr' : 'en')}
+                mode="signin"
+                label={tr('Continue with Google', 'Continuer avec Google')}
+                className="login-google-btn"
+              />
+              <p className="login-google-hint">
+                {tr(
+                  'For online courses & Exam Simulator learners',
+                  'Pour les comptes cours en ligne et Simulateur d’examen',
+                )}
+              </p>
+            </div>
+          )}
         </>
       ) : (
         <>

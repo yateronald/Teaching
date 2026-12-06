@@ -37,6 +37,8 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
   );
   late final _days = TextEditingController(text: '${_o?.days ?? 30}');
   late final _discount = TextEditingController(text: '${_o?.discountPct ?? 0}');
+  late final _eeCredits = TextEditingController(text: '${_o?.eeCredits ?? 0}');
+  late final _eoCredits = TextEditingController(text: '${_o?.eoCredits ?? 0}');
   late final _code = TextEditingController(text: _o?.code ?? '');
   late final _sort = TextEditingController(text: '${_o?.sort ?? 0}');
   late final _planCode = TextEditingController(text: _o?.paystackPlanCode ?? '');
@@ -57,7 +59,7 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
 
   @override
   void dispose() {
-    for (final c in [_nameEn, _nameFr, _descEn, _descFr, _price, _days, _discount, _code, _sort, _planCode]) {
+    for (final c in [_nameEn, _nameFr, _descEn, _descFr, _price, _days, _discount, _eeCredits, _eoCredits, _code, _sort, _planCode]) {
       c.dispose();
     }
     super.dispose();
@@ -78,6 +80,8 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
       'currency': _currency,
       'days': int.tryParse(_days.text.trim()) ?? 30,
       'discount_pct': int.tryParse(_discount.text.trim()) ?? 0,
+      'ee_credits': int.tryParse(_eeCredits.text.trim()) ?? 0,
+      'eo_credits': int.tryParse(_eoCredits.text.trim()) ?? 0,
       'code': _code.text.trim(),
       'sort': int.tryParse(_sort.text.trim()) ?? 0,
       'recurring': _recurring,
@@ -152,13 +156,13 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
               AdminField(
                 label: fr ? 'Nom (anglais) *' : 'Name (English) *',
                 controller: _nameEn,
-                hint: 'Premium — Monthly',
+                hint: 'Premium - Monthly',
                 validator: (v) => (v == null || v.trim().isEmpty) ? (fr ? 'Requis' : 'Required') : null,
               ),
               AdminField(
                 label: fr ? 'Nom (français) *' : 'Name (French) *',
                 controller: _nameFr,
-                hint: 'Premium — Mensuel',
+                hint: 'Premium - Mensuel',
                 validator: (v) => (v == null || v.trim().isEmpty) ? (fr ? 'Requis' : 'Required') : null,
               ),
               AdminField(label: fr ? 'Description (anglais)' : 'Short line (English)', controller: _descEn),
@@ -168,6 +172,7 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                 value: _tier,
                 options: [
                   FilterOption('standard', fr ? 'Standard (Cours seuls)' : 'Standard (Courses only)'),
+                  FilterOption('exam', fr ? 'Simulateur d’examen seul' : 'Exam Simulator Only'),
                   FilterOption('premium', fr ? 'Premium (Cours + Examens & IA)' : 'Premium (Courses + Exams & AI)'),
                 ],
                 onChanged: (v) => setState(() => _tier = v ?? 'premium'),
@@ -177,9 +182,10 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                 value: _period,
                 options: [
                   FilterOption('', fr ? 'Aucune / personnalisée' : 'None / Custom'),
-                  FilterOption('monthly', fr ? 'Mensuel' : 'Monthly'),
-                  FilterOption('quarterly', fr ? 'Trimestriel' : 'Quarterly'),
-                  FilterOption('yearly', fr ? 'Annuel' : 'Yearly'),
+                  FilterOption('monthly', fr ? 'Mensuel (1 mois)' : 'Monthly (1 mo)'),
+                  FilterOption('quarterly', fr ? 'Trimestriel (3 mois)' : 'Quarterly (3 mo)'),
+                  FilterOption('semiannual', fr ? 'Semestriel (6 mois)' : 'Semiannual (6 mo)'),
+                  FilterOption('yearly', fr ? 'Annuel (12 mois)' : 'Yearly (12 mo)'),
                 ],
                 onChanged: (v) => setState(() => _period = v ?? ''),
               ),
@@ -241,6 +247,35 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                       validator: (v) {
                         final n = int.tryParse((v ?? '').trim());
                         if (n == null || n < 0 || n > 95) return '0–95';
+                        return null;
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: AdminField(
+                      label: fr ? 'Crédits EE (écrit)' : 'EE credits',
+                      controller: _eeCredits,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        final n = int.tryParse((v ?? '').trim());
+                        if (n == null || n < 0 || n > 9999) return '0-9999';
+                        return null;
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: AdminField(
+                      label: fr ? 'Crédits EO (oral)' : 'EO credits',
+                      controller: _eoCredits,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        final n = int.tryParse((v ?? '').trim());
+                        if (n == null || n < 0 || n > 9999) return '0-9999';
                         return null;
                       },
                     ),

@@ -101,10 +101,10 @@ async function presentationFor(db, email, options = {}) {
     const params = hasEmailKey ? [email, typedEmail] : [email];
     const row = await db.get(
         companies
-            ? `SELECT u.role, ${orgCols}
+            ? `SELECT u.id, u.role, ${orgCols}
                  FROM users u LEFT JOIN organizations o ON o.id = u.organization_id
                 WHERE ${whereClause}`
-            : `SELECT u.role FROM users u WHERE ${whereClause}`,
+            : `SELECT u.id, u.role FROM users u WHERE ${whereClause}`,
         params
     );
     if (!row) return { audience: 'platform' };
@@ -123,6 +123,7 @@ async function presentationFor(db, email, options = {}) {
     switch (row.role) {
         case 'org_admin': return row.org_id ? { audience: 'company_manager', company: company() } : { audience: 'platform' };
         case 'candidate': return row.org_id ? { audience: 'company_learner', company: company() } : { audience: 'exam' };
+        case 'learner': return { audience: 'platform' };
         case 'student': return { audience: 'student' };
         case 'teacher': return { audience: 'teacher' };
         default: return { audience: 'platform' }; // admin, and anything else

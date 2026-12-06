@@ -21,6 +21,7 @@ const paystack = require('./paystack');
 const fxRate = require('./fxRate');
 const invoicePdf = require('./invoicePdf');
 const access = require('./learnAccess');
+const creditRenewals = require('./creditRenewalService');
 const { isFreeForAll } = require('./learnMode');
 const { maskEmail } = require('./emailIdentity');
 const { paymentInvoice } = require('../emails/templates/learnInvoice');
@@ -28,43 +29,97 @@ const { sendEmail } = require('../emails/brevoService');
 
 const CURRENCIES = ['NGN', 'GHS', 'ZAR', 'KES', 'USD', 'XOF', 'EGP', 'RWF'];
 const COMPANY_ROLES = new Set(['candidate', 'org_admin']);
-const PLAN_TIERS = ['standard', 'premium'];
-const BILLING_PERIODS = ['monthly', 'quarterly', 'yearly'];
-const PERIOD_DAYS = { monthly: 30, quarterly: 90, yearly: 365 };
+const PLAN_TIERS = ['standard', 'exam', 'premium'];
+const BILLING_PERIODS = ['monthly', 'quarterly', 'semiannual', 'yearly'];
+const PERIOD_DAYS = { monthly: 30, quarterly: 90, semiannual: 180, yearly: 365 };
 const CANONICAL_PLAN_CODES = [
-    'standard-monthly', 'standard-quarterly', 'standard-yearly',
-    'premium-monthly', 'premium-quarterly', 'premium-yearly',
+    'standard-monthly', 'standard-quarterly', 'standard-semiannual', 'standard-yearly',
+    'exam-monthly', 'exam-quarterly', 'exam-semiannual', 'exam-yearly',
+    'premium-monthly', 'premium-quarterly', 'premium-semiannual', 'premium-yearly',
 ];
-const PLAN_SETTINGS_KEYS = ['plan_currency', 'plan_quarterly_discount', 'plan_yearly_discount', 'plan_premium_ai_credits'];
+const PLAN_SETTINGS_KEYS = [
+    'plan_currency', 'plan_quarterly_discount', 'plan_semiannual_discount', 'plan_yearly_discount',
+    'plan_premium_ai_credits', 'plan_premium_ee_credits', 'plan_premium_eo_credits',
+];
 const DEFAULT_PLAN_CONFIG = {
     currency: 'USD',
-    discounts: { quarterly: 10, yearly: 20 },
+    discounts: { quarterly: 10, semiannual: 15, yearly: 20 },
     premium_ai_credits: 30,
-    standard: { active: true, monthly: 999, quarterly: 2697, yearly: 9590 },
-    premium: { active: true, monthly: 1499, quarterly: 4047, yearly: 14390 },
+    premium_ee_credits: 30,
+    premium_eo_credits: 30,
+    standard: { active: true, monthly: 999, quarterly: 2697, semiannual: 5095, yearly: 9590 },
+    exam: {
+        active: true,
+        monthly: { amount: 1299, ee_credits: 15, eo_credits: 15, active: true },
+        quarterly: { amount: 3507, ee_credits: 35, eo_credits: 35, active: false },
+        semiannual: { amount: 6625, ee_credits: 60, eo_credits: 60, active: true },
+        yearly: { amount: 12470, ee_credits: 120, eo_credits: 120, active: true },
+    },
+    premium: { active: true, monthly: 1499, quarterly: 4047, semiannual: 7645, yearly: 14390 },
 };
 const CANONICAL_COPY = {
     standard: {
         en: {
-            name: { monthly: 'Standard — Monthly', quarterly: 'Standard — Quarterly', yearly: 'Standard — Yearly' },
-            desc: 'Full access to all 464+ guided French courses (A1–C2), practice & listening labs, studio dictations and certificates.',
+            name: {
+                monthly: 'Standard · Monthly',
+                quarterly: 'Standard · 3 Months',
+                semiannual: 'Standard · 6 Months',
+                yearly: 'Standard · Yearly',
+            },
+            desc: 'Full access to all 844+ guided French courses (A1-C2), practice & listening labs, studio dictations and certificates.',
         },
         fr: {
-            name: { monthly: 'Standard — Mensuel', quarterly: 'Standard — Trimestriel', yearly: 'Standard — Annuel' },
-            desc: 'Accès complet aux 464+ cours de français (A1–C2), ateliers d’écoute, dictées studio et certificats.',
+            name: {
+                monthly: 'Standard · Mensuel',
+                quarterly: 'Standard · 3 mois',
+                semiannual: 'Standard · 6 mois',
+                yearly: 'Standard · Annuel',
+            },
+            desc: 'Accès complet aux 844+ cours de français (A1-C2), ateliers d’écoute, dictées studio et certificats.',
         },
         sortBase: 10,
     },
-    premium: {
+    exam: {
         en: {
-            name: { monthly: 'Premium — Monthly', quarterly: 'Premium — Quarterly', yearly: 'Premium — Yearly' },
-            desc: 'All Standard courses plus TCF / TEF Exam Simulator, CO & CE past exam subjects, and AI credits for EE & EO.',
+            name: {
+                monthly: 'Exam Simulator · 1 Month',
+                quarterly: 'Exam Simulator · 3 Months',
+                semiannual: 'Exam Simulator · 6 Months',
+                yearly: 'Exam Simulator · 12 Months',
+            },
+            desc: 'Exam Simulator Portal access (CE & CO series + configured EE & EO AI credits). Courses not included.',
         },
         fr: {
-            name: { monthly: 'Premium — Mensuel', quarterly: 'Premium — Trimestriel', yearly: 'Premium — Annuel' },
-            desc: 'Tous les cours Standard plus Simulateur d’examen TCF / TEF, sujets CO / CE et crédits IA pour EE / EO.',
+            name: {
+                monthly: 'Simulateur d’examen · 1 mois',
+                quarterly: 'Simulateur d’examen · 3 mois',
+                semiannual: 'Simulateur d’examen · 6 mois',
+                yearly: 'Simulateur d’examen · 12 mois',
+            },
+            desc: 'Accès au portail Simulateur TCF / TEF (séries CE & CO + crédits IA EE & EO). Cours non inclus.',
         },
-        sortBase: 40,
+        sortBase: 60,
+    },
+    premium: {
+        en: {
+            name: {
+                monthly: 'Premium · Monthly',
+                quarterly: 'Premium · 3 Months',
+                semiannual: 'Premium · 6 Months',
+                yearly: 'Premium · Yearly',
+            },
+            desc: 'All Standard courses plus TCF / TEF Exam Simulator Portal access and monthly renewing EE & EO AI credits.',
+        },
+        fr: {
+            name: {
+                monthly: 'Premium · Mensuel',
+                quarterly: 'Premium · 3 mois',
+                semiannual: 'Premium · 6 mois',
+                yearly: 'Premium · Annuel',
+            },
+            desc: 'Tous les cours Standard plus Simulateur d’examen TCF / TEF et crédits IA EE & EO renouvelés chaque mois.',
+        },
+        sortBase: 110,
     },
 };
 
@@ -81,27 +136,57 @@ class BillingError extends Error {
 }
 
 let planSchemaReady = false;
-/** Ensures migration 034 columns & constraints exist when migration 031 tables are present (idempotent, memoized once applied). */
+/** Ensures migration 034 & 045 columns, constraints & credit schedule tables exist (idempotent, memoized once applied). */
 async function ensurePlanSchema(db) {
     if (planSchemaReady) return true;
     try {
         const hasOffers = await db.get("SELECT 1 AS ok FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'learn_offers'");
         if (!hasOffers) return false;
-        const col = await db.get("SELECT 1 AS ok FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'learn_offers' AND column_name = 'plan_tier'");
-        if (!col) {
+        const [eeCol, schedTbl] = await Promise.all([
+            db.get("SELECT 1 AS ok FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'learn_offers' AND column_name = 'ee_credits'"),
+            db.get("SELECT 1 AS ok FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'learn_credit_schedules'"),
+        ]);
+        if (!eeCol || !schedTbl) {
             await db.run(`
                 ALTER TABLE learn_licenses DROP CONSTRAINT IF EXISTS learn_licenses_tier_check;
-                ALTER TABLE learn_licenses ADD CONSTRAINT learn_licenses_tier_check CHECK (tier IN ('standard', 'premium'));
+                ALTER TABLE learn_licenses ADD CONSTRAINT learn_licenses_tier_check CHECK (tier IN ('standard', 'exam', 'premium'));
                 ALTER TABLE learn_offers
                     ADD COLUMN IF NOT EXISTS plan_tier VARCHAR(20) NOT NULL DEFAULT 'premium',
                     ADD COLUMN IF NOT EXISTS billing_period VARCHAR(20),
-                    ADD COLUMN IF NOT EXISTS discount_pct SMALLINT NOT NULL DEFAULT 0;
+                    ADD COLUMN IF NOT EXISTS discount_pct SMALLINT NOT NULL DEFAULT 0,
+                    ADD COLUMN IF NOT EXISTS ee_credits INTEGER NOT NULL DEFAULT 0,
+                    ADD COLUMN IF NOT EXISTS eo_credits INTEGER NOT NULL DEFAULT 0;
                 ALTER TABLE learn_offers DROP CONSTRAINT IF EXISTS learn_offers_plan_tier_check;
-                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_plan_tier_check CHECK (plan_tier IN ('standard', 'premium'));
+                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_plan_tier_check CHECK (plan_tier IN ('standard', 'exam', 'premium'));
                 ALTER TABLE learn_offers DROP CONSTRAINT IF EXISTS learn_offers_billing_period_check;
-                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_billing_period_check CHECK (billing_period IS NULL OR billing_period IN ('monthly', 'quarterly', 'yearly'));
+                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_billing_period_check CHECK (billing_period IS NULL OR billing_period IN ('monthly', 'quarterly', 'semiannual', 'yearly'));
                 ALTER TABLE learn_offers DROP CONSTRAINT IF EXISTS learn_offers_discount_pct_check;
                 ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_discount_pct_check CHECK (discount_pct BETWEEN 0 AND 95);
+                ALTER TABLE learn_offers DROP CONSTRAINT IF EXISTS learn_offers_ee_credits_check;
+                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_ee_credits_check CHECK (ee_credits BETWEEN 0 AND 9999);
+                ALTER TABLE learn_offers DROP CONSTRAINT IF EXISTS learn_offers_eo_credits_check;
+                ALTER TABLE learn_offers ADD CONSTRAINT learn_offers_eo_credits_check CHECK (eo_credits BETWEEN 0 AND 9999);
+                CREATE TABLE IF NOT EXISTS learn_credit_schedules (
+                    id SERIAL PRIMARY KEY,
+                    license_id INTEGER NOT NULL UNIQUE REFERENCES learn_licenses(id) ON DELETE CASCADE,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    tier VARCHAR(20) NOT NULL CHECK (tier IN ('exam', 'premium')),
+                    grant_mode VARCHAR(20) NOT NULL CHECK (grant_mode IN ('upfront', 'monthly_drip')),
+                    ee_per_cycle INTEGER NOT NULL DEFAULT 0 CHECK (ee_per_cycle BETWEEN 0 AND 9999),
+                    eo_per_cycle INTEGER NOT NULL DEFAULT 0 CHECK (eo_per_cycle BETWEEN 0 AND 9999),
+                    cycle_days SMALLINT NOT NULL DEFAULT 30 CHECK (cycle_days BETWEEN 1 AND 3660),
+                    total_cycles INTEGER NOT NULL DEFAULT 1 CHECK (total_cycles BETWEEN 1 AND 120),
+                    cycles_granted INTEGER NOT NULL DEFAULT 0 CHECK (cycles_granted >= 0),
+                    starts_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    last_granted_at TIMESTAMPTZ,
+                    next_grant_at TIMESTAMPTZ,
+                    expires_at TIMESTAMPTZ,
+                    status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'completed', 'revoked')),
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                );
+                CREATE INDEX IF NOT EXISTS idx_learn_credit_schedules_due ON learn_credit_schedules (next_grant_at) WHERE status = 'active' AND next_grant_at IS NOT NULL;
+                CREATE INDEX IF NOT EXISTS idx_learn_credit_schedules_user ON learn_credit_schedules (user_id, status, created_at DESC);
                 CREATE TABLE IF NOT EXISTS learn_settings (
                     key VARCHAR(40) PRIMARY KEY,
                     value VARCHAR(200) NOT NULL,
@@ -118,10 +203,9 @@ async function ensurePlanSchema(db) {
     }
 }
 
-/** Payments are possible: Paystack configured, migration 031 applied, and the courses not free for everyone. */
+/** Payments are possible: Paystack configured and migration 031 applied. (Available in free-courses mode for Exam Simulator & Premium.) */
 async function enabled(db) {
     if (!paystack.config().enabled) return false;
-    if (await isFreeForAll(db)) return false;
     const t = await db.get("SELECT 1 AS ok FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'learn_offers'").catch(() => null);
     return !!t;
 }
@@ -147,9 +231,11 @@ const publicOffer = (o, chargePreview = null) => ({
     code: o.code,
     name: { en: o.name_en, fr: o.name_fr },
     description: { en: o.description_en || '', fr: o.description_fr || '' },
-    plan_tier: o.plan_tier === 'standard' ? 'standard' : 'premium',
+    plan_tier: PLAN_TIERS.includes(o.plan_tier) ? o.plan_tier : 'premium',
     billing_period: BILLING_PERIODS.includes(o.billing_period) ? o.billing_period : null,
     discount_pct: Number(o.discount_pct || 0),
+    ee_credits: Number(o.ee_credits || 0),
+    eo_credits: Number(o.eo_credits || 0),
     days: o.days,
     amount: Number(o.amount),
     currency: o.currency,
@@ -162,9 +248,20 @@ const publicOffer = (o, chargePreview = null) => ({
         },
     } : {}),
 });
-const activeOffers = async (db) => {
+const activeOffers = async (db, { coursesFree = false } = {}) => {
     await ensurePlanSchema(db);
-    return db.all('SELECT * FROM learn_offers WHERE active ORDER BY sort, amount');
+    const hasCanonical = await db.get(
+        'SELECT 1 AS ok FROM learn_offers WHERE code = ANY($1::text[]) LIMIT 1',
+        [CANONICAL_PLAN_CODES],
+    );
+    const excludeStd = coursesFree ? " AND COALESCE(plan_tier, 'premium') <> 'standard'" : '';
+    if (hasCanonical) {
+        return db.all(
+            `SELECT * FROM learn_offers WHERE active AND code = ANY($1::text[])${excludeStd} ORDER BY sort, amount`,
+            [CANONICAL_PLAN_CODES],
+        );
+    }
+    return db.all(`SELECT * FROM learn_offers WHERE active${excludeStd} ORDER BY sort, amount`);
 };
 
 async function enrichOffersWithCharge(offers) {
@@ -176,7 +273,7 @@ async function enrichOffersWithCharge(offers) {
     }));
 }
 
-/** Reads the structured 3-tier x 3-period plan catalog from learn_settings + learn_offers (with sensible defaults). */
+/** Reads the structured 4-tier x 4-period plan catalog from learn_settings + learn_offers (with sensible defaults). */
 async function getPlanCatalog(db, { includeInactive = false, withCharge = false } = {}) {
     const schemaOk = await ensurePlanSchema(db);
     const settingsMap = {};
@@ -188,14 +285,19 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
     const rawCurrency = String(settingsMap.plan_currency || DEFAULT_PLAN_CONFIG.currency).toUpperCase();
     const defaultCurrency = CURRENCIES.includes(rawCurrency) ? rawCurrency : DEFAULT_PLAN_CONFIG.currency;
     const parseClamp = (v, fallback, min, max) => {
+        if (v === undefined || v === null || v === '') return fallback;
         const n = Number(v);
         return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
     };
     const discounts = {
         quarterly: parseClamp(settingsMap.plan_quarterly_discount, DEFAULT_PLAN_CONFIG.discounts.quarterly, 0, 80),
+        semiannual: parseClamp(settingsMap.plan_semiannual_discount, DEFAULT_PLAN_CONFIG.discounts.semiannual, 0, 80),
         yearly: parseClamp(settingsMap.plan_yearly_discount, DEFAULT_PLAN_CONFIG.discounts.yearly, 0, 80),
     };
-    const premium_ai_credits = parseClamp(settingsMap.plan_premium_ai_credits, DEFAULT_PLAN_CONFIG.premium_ai_credits, 0, 9999);
+    const legacyAiCredits = parseClamp(settingsMap.plan_premium_ai_credits, DEFAULT_PLAN_CONFIG.premium_ai_credits, 0, 9999);
+    const premium_ee_credits = parseClamp(settingsMap.plan_premium_ee_credits, legacyAiCredits, 0, 9999);
+    const premium_eo_credits = parseClamp(settingsMap.plan_premium_eo_credits, legacyAiCredits, 0, 9999);
+    const premium_ai_credits = Math.max(premium_ee_credits, premium_eo_credits);
 
     let rows = [];
     if (schemaOk) {
@@ -212,8 +314,17 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
         for (const period of BILLING_PERIODS) {
             const code = `${tier}-${period}`;
             const row = byCode.get(code);
-            const fallbackAmount = DEFAULT_PLAN_CONFIG[tier][period];
-            const discountFallback = period === 'monthly' ? 0 : discounts[period];
+            const defEntry = DEFAULT_PLAN_CONFIG[tier][period];
+            const fallbackAmount = typeof defEntry === 'object' ? defEntry.amount : defEntry;
+            const fallbackActive = typeof defEntry === 'object' ? defEntry.active !== false : true;
+            const fallbackEe = tier === 'exam' && typeof defEntry === 'object'
+                ? defEntry.ee_credits
+                : tier === 'premium' ? premium_ee_credits : 0;
+            const fallbackEo = tier === 'exam' && typeof defEntry === 'object'
+                ? defEntry.eo_credits
+                : tier === 'premium' ? premium_eo_credits : 0;
+            const discountFallback = period === 'monthly' ? 0 : (discounts[period] ?? 0);
+            const isPeriodActive = row ? !!row.active : (tierActive && fallbackActive);
             const offerObj = {
                 amount: row ? Number(row.amount) : fallbackAmount,
                 currency: row ? String(row.currency).toUpperCase() : defaultCurrency,
@@ -221,7 +332,7 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
                 recurring: row ? !!row.recurring : false,
             };
             let charge = null;
-            if (withCharge && (row ? row.active : tierActive)) {
+            if (withCharge && isPeriodActive) {
                 const conv = await fxRate.convertOfferForCharge(offerObj, merchantCurrencies).catch(() => null);
                 if (conv?.converted) {
                     charge = { amount: conv.chargeAmount, currency: conv.chargeCurrency, fx_rate: conv.fxRate };
@@ -233,8 +344,10 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
                 currency: offerObj.currency,
                 days: offerObj.days,
                 discount_pct: row ? Number(row.discount_pct ?? discountFallback) : discountFallback,
+                ee_credits: row ? Number(row.ee_credits ?? fallbackEe) : fallbackEe,
+                eo_credits: row ? Number(row.eo_credits ?? fallbackEo) : fallbackEo,
                 recurring: offerObj.recurring,
-                active: row ? !!row.active : tierActive,
+                active: isPeriodActive,
                 configured: !!row,
                 ...(charge ? { charge } : {}),
                 ...(includeInactive ? { paystack_plan_code: row?.paystack_plan_code || null } : {}),
@@ -243,24 +356,31 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
         return { active: tierActive, periods };
     };
 
-    const [standard, premium] = await Promise.all([buildTier('standard'), buildTier('premium')]);
+    const [standard, exam, premium] = await Promise.all([
+        buildTier('standard'),
+        buildTier('exam'),
+        buildTier('premium'),
+    ]);
     return {
         configured,
-        currency: standard.periods.monthly.currency || defaultCurrency,
+        currency: premium.periods.monthly.currency || defaultCurrency,
         discounts,
         premium_ai_credits,
+        premium_ee_credits,
+        premium_eo_credits,
         tiers: {
             free: { active: true },
             standard,
+            exam,
             premium,
         },
     };
 }
 
-/** Validates and saves the 3-tier x 3-period plan catalog into learn_settings & learn_offers. */
+/** Validates and saves the 4-tier x 4-period plan catalog into learn_settings & learn_offers. */
 async function savePlanCatalog(db, body, actorId) {
     const schemaOk = await ensurePlanSchema(db);
-    if (!schemaOk) throw new BillingError(503, 'NOT_READY', 'Run backend/database/run-payments-migration.js first.');
+    if (!schemaOk) throw new BillingError(503, 'NOT_READY', 'Run backend/database/run-exam-plan-migration.js first.');
 
     const currency = String(body?.currency || DEFAULT_PLAN_CONFIG.currency).trim().toUpperCase();
     if (!CURRENCIES.includes(currency)) {
@@ -268,20 +388,30 @@ async function savePlanCatalog(db, body, actorId) {
     }
 
     const qDisc = Number(body?.discounts?.quarterly ?? DEFAULT_PLAN_CONFIG.discounts.quarterly);
+    const sDisc = Number(body?.discounts?.semiannual ?? DEFAULT_PLAN_CONFIG.discounts.semiannual);
     const yDisc = Number(body?.discounts?.yearly ?? DEFAULT_PLAN_CONFIG.discounts.yearly);
     if (!Number.isInteger(qDisc) || qDisc < 0 || qDisc > 80) {
-        throw new BillingError(400, 'BAD_DISCOUNT', 'Quarterly discount must be a whole number from 0% to 80%.');
+        throw new BillingError(400, 'BAD_DISCOUNT', '3-month discount must be a whole number from 0% to 80%.');
+    }
+    if (!Number.isInteger(sDisc) || sDisc < 0 || sDisc > 80) {
+        throw new BillingError(400, 'BAD_DISCOUNT', '6-month discount must be a whole number from 0% to 80%.');
     }
     if (!Number.isInteger(yDisc) || yDisc < 0 || yDisc > 80) {
-        throw new BillingError(400, 'BAD_DISCOUNT', 'Yearly discount must be a whole number from 0% to 80%.');
+        throw new BillingError(400, 'BAD_DISCOUNT', '12-month discount must be a whole number from 0% to 80%.');
     }
 
-    const aiCredits = Number(body?.premium_ai_credits ?? DEFAULT_PLAN_CONFIG.premium_ai_credits);
-    if (!Number.isInteger(aiCredits) || aiCredits < 0 || aiCredits > 9999) {
-        throw new BillingError(400, 'BAD_CREDITS', 'Monthly Premium AI credits must be an integer between 0 and 9999.');
+    const legacyCreditsIn = Number(body?.premium_ai_credits ?? DEFAULT_PLAN_CONFIG.premium_ai_credits);
+    const premEeCredits = Number(body?.premium_ee_credits ?? legacyCreditsIn);
+    const premEoCredits = Number(body?.premium_eo_credits ?? legacyCreditsIn);
+    if (!Number.isInteger(premEeCredits) || premEeCredits < 0 || premEeCredits > 9999) {
+        throw new BillingError(400, 'BAD_CREDITS', 'Monthly Premium EE credits must be an integer between 0 and 9999.');
     }
+    if (!Number.isInteger(premEoCredits) || premEoCredits < 0 || premEoCredits > 9999) {
+        throw new BillingError(400, 'BAD_CREDITS', 'Monthly Premium EO credits must be an integer between 0 and 9999.');
+    }
+    const aiCredits = Math.max(premEeCredits, premEoCredits);
 
-    const discounts = { quarterly: qDisc, yearly: yDisc };
+    const discounts = { quarterly: qDisc, semiannual: sDisc, yearly: yDisc };
     const validatedOffers = [];
     for (const tier of PLAN_TIERS) {
         const tierIn = body?.tiers?.[tier] || body?.[tier] || {};
@@ -302,6 +432,22 @@ async function savePlanCatalog(db, body, actorId) {
                 : Number.isInteger(Number(pIn.discount_pct)) && Number(pIn.discount_pct) >= 0 && Number(pIn.discount_pct) <= 95
                     ? Number(pIn.discount_pct)
                     : discounts[period];
+            let ee_credits = 0;
+            let eo_credits = 0;
+            if (tier === 'exam') {
+                ee_credits = Number(pIn.ee_credits ?? 0);
+                eo_credits = Number(pIn.eo_credits ?? 0);
+                if (!Number.isInteger(ee_credits) || ee_credits < 0 || ee_credits > 9999) {
+                    throw new BillingError(400, 'BAD_CREDITS', `exam (${period}) EE credits must be an integer between 0 and 9999.`);
+                }
+                if (!Number.isInteger(eo_credits) || eo_credits < 0 || eo_credits > 9999) {
+                    throw new BillingError(400, 'BAD_CREDITS', `exam (${period}) EO credits must be an integer between 0 and 9999.`);
+                }
+            } else if (tier === 'premium') {
+                ee_credits = premEeCredits;
+                eo_credits = premEoCredits;
+            }
+            const periodActive = tierActive && (pIn.active !== false);
             const recurring = pIn.recurring === true;
             const rawPlan = String(pIn.paystack_plan_code || '').trim();
             if (rawPlan && !/^PLN_[A-Za-z0-9]+$/.test(rawPlan)) {
@@ -320,12 +466,14 @@ async function savePlanCatalog(db, body, actorId) {
                 plan_tier: tier,
                 billing_period: period,
                 discount_pct,
+                ee_credits,
+                eo_credits,
                 days,
                 amount,
                 currency,
                 recurring,
                 paystack_plan_code: rawPlan || null,
-                active: tierActive,
+                active: periodActive,
                 sort: copy.sortBase + (pIdx + 1) * 10,
             });
         });
@@ -334,8 +482,11 @@ async function savePlanCatalog(db, body, actorId) {
     const settingsPairs = [
         ['plan_currency', currency],
         ['plan_quarterly_discount', String(qDisc)],
+        ['plan_semiannual_discount', String(sDisc)],
         ['plan_yearly_discount', String(yDisc)],
         ['plan_premium_ai_credits', String(aiCredits)],
+        ['plan_premium_ee_credits', String(premEeCredits)],
+        ['plan_premium_eo_credits', String(premEoCredits)],
     ];
     for (const [k, v] of settingsPairs) {
         await db.run(
@@ -346,8 +497,8 @@ async function savePlanCatalog(db, body, actorId) {
 
     for (const o of validatedOffers) {
         await db.run(
-            `INSERT INTO learn_offers (code, name_en, name_fr, description_en, description_fr, days, amount, currency, recurring, paystack_plan_code, active, sort, plan_tier, billing_period, discount_pct)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+            `INSERT INTO learn_offers (code, name_en, name_fr, description_en, description_fr, days, amount, currency, recurring, paystack_plan_code, active, sort, plan_tier, billing_period, discount_pct, ee_credits, eo_credits)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
              ON CONFLICT (code) DO UPDATE SET
                  name_en = EXCLUDED.name_en,
                  name_fr = EXCLUDED.name_fr,
@@ -363,9 +514,17 @@ async function savePlanCatalog(db, body, actorId) {
                  plan_tier = EXCLUDED.plan_tier,
                  billing_period = EXCLUDED.billing_period,
                  discount_pct = EXCLUDED.discount_pct,
+                 ee_credits = EXCLUDED.ee_credits,
+                 eo_credits = EXCLUDED.eo_credits,
                  updated_at = now()`,
-            [o.code, o.name_en, o.name_fr, o.description_en, o.description_fr, o.days, o.amount, o.currency, o.recurring, o.paystack_plan_code, o.active, o.sort, o.plan_tier, o.billing_period, o.discount_pct]);
+            [o.code, o.name_en, o.name_fr, o.description_en, o.description_fr, o.days, o.amount, o.currency, o.recurring, o.paystack_plan_code, o.active, o.sort, o.plan_tier, o.billing_period, o.discount_pct, o.ee_credits, o.eo_credits]);
     }
+
+    // Deactivate legacy non-canonical rows so old test offers never leak alongside the catalog.
+    await db.run(
+        'UPDATE learn_offers SET active = false, updated_at = now() WHERE code <> ALL($1::text[]) AND active = true',
+        [CANONICAL_PLAN_CODES],
+    );
 
     await access.logAccess(db, {
         actorId,
@@ -373,9 +532,11 @@ async function savePlanCatalog(db, body, actorId) {
         detail: {
             currency,
             discounts,
-            premium_ai_credits: aiCredits,
-            standard_active: validatedOffers.find(x => x.code === 'standard-monthly')?.active ?? false,
-            premium_active: validatedOffers.find(x => x.code === 'premium-monthly')?.active ?? false,
+            premium_ee_credits: premEeCredits,
+            premium_eo_credits: premEoCredits,
+            standard_active: validatedOffers.some(x => x.plan_tier === 'standard' && x.active),
+            exam_active: validatedOffers.some(x => x.plan_tier === 'exam' && x.active),
+            premium_active: validatedOffers.some(x => x.plan_tier === 'premium' && x.active),
         },
     });
     require('./learnEvents').broadcastMode(await require('./learnMode').getMode(db, { fresh: true }));
@@ -400,13 +561,23 @@ function cleanOffer(b, { partial = false } = {}) {
     for (const k of ['description_en', 'description_fr']) if (!partial || b[k] !== undefined) out[k] = text(b[k], 300) || null;
     if (!partial || b.plan_tier !== undefined) {
         const pt = String(b.plan_tier || 'premium').toLowerCase();
-        if (!PLAN_TIERS.includes(pt)) throw new BillingError(400, 'BAD_TIER', 'Plan tier must be standard or premium.');
+        if (!PLAN_TIERS.includes(pt)) throw new BillingError(400, 'BAD_TIER', 'Plan tier must be standard, exam, or premium.');
         out.plan_tier = pt;
     }
     if (!partial || b.billing_period !== undefined) {
         const bp = b.billing_period === null || b.billing_period === '' ? null : String(b.billing_period).toLowerCase();
-        if (bp !== null && !BILLING_PERIODS.includes(bp)) throw new BillingError(400, 'BAD_PERIOD', 'Billing period must be monthly, quarterly, or yearly.');
+        if (bp !== null && !BILLING_PERIODS.includes(bp)) throw new BillingError(400, 'BAD_PERIOD', 'Billing period must be monthly, quarterly, semiannual, or yearly.');
         out.billing_period = bp;
+    }
+    if (!partial || b.ee_credits !== undefined) {
+        const ee = Number(b.ee_credits ?? 0);
+        if (!Number.isInteger(ee) || ee < 0 || ee > 9999) throw new BillingError(400, 'BAD_CREDITS', 'EE credits must be an integer between 0 and 9999.');
+        out.ee_credits = ee;
+    }
+    if (!partial || b.eo_credits !== undefined) {
+        const eo = Number(b.eo_credits ?? 0);
+        if (!Number.isInteger(eo) || eo < 0 || eo > 9999) throw new BillingError(400, 'BAD_CREDITS', 'EO credits must be an integer between 0 and 9999.');
+        out.eo_credits = eo;
     }
     if (!partial || b.discount_pct !== undefined) {
         const dp = Number(b.discount_pct ?? 0);
@@ -448,6 +619,9 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
     if (user.signup_source && !user.email_verified_at) throw new BillingError(403, 'EMAIL_UNVERIFIED', 'Confirm your email first.');
     const offer = await db.get('SELECT * FROM learn_offers WHERE code = $1 AND active', [String(offerCode || '')]);
     if (!offer) throw new BillingError(404, 'NO_OFFER', 'This offer is not available.');
+    if (offer.plan_tier === 'standard' && (await isFreeForAll(db))) {
+        throw new BillingError(400, 'COURSES_FREE', 'All website courses are currently free. Only Exam Simulator or Premium plans require payment.');
+    }
     if (offer.recurring) {
         const sub = await db.get("SELECT 1 AS x FROM learn_subscriptions WHERE user_id = $1 AND plan_code = $2 AND status IN ('active', 'attention')", [user.id, offer.paystack_plan_code]);
         if (sub) throw new BillingError(409, 'ALREADY_SUBSCRIBED', 'You already have this subscription.');
@@ -559,22 +733,48 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
 
     return withUserLock(payment.user_id, async () => {
         await ensurePlanSchema(db);
-        const offer = payment.offer_id ? await db.get('SELECT name_en, plan_tier FROM learn_offers WHERE id = $1', [payment.offer_id]) : null;
-        const grantTier = offer?.plan_tier === 'standard' ? 'standard' : 'premium';
-        // Stack only within the same plan tier so upgrading from Standard to Premium takes effect immediately.
-        const last = await db.get(
-            'SELECT max(ends_at) AS end FROM learn_licenses WHERE user_id = $1 AND tier = $2 AND revoked_at IS NULL AND ends_at > now()',
-            [payment.user_id, grantTier]);
-        const start = last?.end && new Date(last.end) > new Date() ? new Date(last.end) : new Date();
+        const offer = payment.offer_id
+            ? await db.get('SELECT name_en, plan_tier, ee_credits, eo_credits FROM learn_offers WHERE id = $1', [payment.offer_id])
+            : null;
+        const grantTier = PLAN_TIERS.includes(offer?.plan_tier) ? offer.plan_tier : 'premium';
+        // Stack only within the same plan tier so upgrading or buying Exam alongside Standard activates immediately.
+        const [last, dbClock] = await Promise.all([
+            db.get(
+                'SELECT max(ends_at) AS end FROM learn_licenses WHERE user_id = $1 AND tier = $2 AND revoked_at IS NULL AND ends_at > now()',
+                [payment.user_id, grantTier]),
+            db.get('SELECT now() AS now'),
+        ]);
+        const dbNow = dbClock?.now ? new Date(dbClock.now) : new Date();
+        const start = last?.end && new Date(last.end) > dbNow ? new Date(last.end) : dbNow;
         const end = new Date(start.getTime() + payment.days * 864e5);
+        const tierLabel = grantTier === 'standard' ? 'Standard' : grantTier === 'exam' ? 'Exam Simulator' : 'Premium';
         let license = await db.get(
             `INSERT INTO learn_licenses (user_id, tier, source, starts_at, ends_at, reason, external_ref)
              VALUES ($1, $2, 'paystack', $3, $4, $5, $6)
              ON CONFLICT (source, external_ref) WHERE external_ref IS NOT NULL DO NOTHING
              RETURNING id, tier, starts_at, ends_at`,
-            [payment.user_id, grantTier, start.toISOString(), end.toISOString(), `Paid online: ${offer?.name_en || (grantTier === 'standard' ? 'Standard' : 'Premium')}`.slice(0, 200), reference]);
+            [payment.user_id, grantTier, start.toISOString(), end.toISOString(), `Paid online: ${offer?.name_en || tierLabel}`.slice(0, 200), reference]);
         const fresh = !!license;
         if (!license) license = await db.get("SELECT id, tier, starts_at, ends_at FROM learn_licenses WHERE source = 'paystack' AND external_ref = $1", [reference]);
+        if (fresh && (grantTier === 'exam' || grantTier === 'premium')) {
+            let eeCredits = Number(offer?.ee_credits) || 0;
+            let eoCredits = Number(offer?.eo_credits) || 0;
+            if (grantTier === 'premium' && eeCredits === 0 && eoCredits === 0) {
+                const cat = await getPlanCatalog(db).catch(() => null);
+                eeCredits = Number(cat?.premium_ee_credits) || 0;
+                eoCredits = Number(cat?.premium_eo_credits) || 0;
+            }
+            await creditRenewals.createScheduleForLicense(db, {
+                licenseId: license.id,
+                userId: payment.user_id,
+                tier: grantTier,
+                days: payment.days,
+                startsAt: license.starts_at,
+                endsAt: license.ends_at,
+                eeCredits,
+                eoCredits,
+            });
+        }
         const paidAt = tx.paid_at || tx.paidAt || new Date().toISOString();
         const invoiceNumber = payment.invoice_number || invoicePdf.formatInvoiceNumber(payment.id, paidAt);
         await db.run(
@@ -596,11 +796,23 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
     });
 }
 
-/** Ends the Premium a payment gave (refund, dispute). */
+/** Ends the license, credit schedule, and portal access that a payment gave (refund, dispute). */
 async function reversePayment(db, reference, status, reason) {
     const p = await db.get("UPDATE learn_payments SET status = $2, status_detail = $3, updated_at = now() WHERE reference = $1 AND status IN ('success', 'review', 'initialized') RETURNING id, user_id", [reference, status, reason.slice(0, 200)]);
     if (!p) return false;
-    await db.run("UPDATE learn_licenses SET revoked_at = now(), revoke_reason = $2 WHERE source = 'paystack' AND external_ref = $1 AND revoked_at IS NULL", [reference, status]);
+    const revoked = await db.all(
+        "UPDATE learn_licenses SET revoked_at = now(), revoke_reason = $2 WHERE source = 'paystack' AND external_ref = $1 AND revoked_at IS NULL RETURNING id",
+        [reference, status]);
+    if (revoked.length) {
+        await creditRenewals.revokeSchedulesForLicenses(db, revoked.map(r => r.id), { reason: status }).catch(() => []);
+        const u = await db.get('SELECT id, role FROM users WHERE id = $1', [p.user_id]).catch(() => null);
+        if (u?.role === 'learner') {
+            const stillExam = await access.activeExamLicense(db, { id: p.user_id, organization_id: null }).catch(() => null);
+            if (!stillExam) {
+                await require('./sessionService').endAllForUser(db, p.user_id, status, null, { portal: true }).catch(() => 0);
+            }
+        }
+    }
     await access.logAccess(db, { userId: p.user_id, action: status === 'refunded' ? 'premium_refunded' : 'premium_disputed', detail: { reference, reason } });
     require('./learnEvents').notifyUser(p.user_id, status);
     return true;

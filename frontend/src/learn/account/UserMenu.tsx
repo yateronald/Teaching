@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExportOutlined, LogoutOutlined, UserOutlined,
+  BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExperimentOutlined, ExportOutlined, LoadingOutlined, LogoutOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { habitPath, progressPath } from '../paths';
 import { PointsCoin, PointsPill } from '../points/PointsPill';
 import { usePoints } from '../points/store';
 import type { Lang } from '../types';
+import { launchExamPortalWithConfirm } from './billingApi';
 import { resolveUserBadge } from './identity';
 import { accountPath } from './paths';
 import { signOut, useAccount } from './store';
@@ -21,9 +22,13 @@ const LABEL = {
     points: 'My points',
     profile: 'Profile',
     subscription: 'Subscription',
+    examPortal: 'Exam Simulator Portal',
+    examPortalTag: 'TCF / TEF',
+    opening: 'Opening Exam Portal...',
     portal: (badge: string) => `${badge} portal`,
     signOut: 'Log out',
     free: 'Free',
+    exam: 'Exam',
     premium: 'Premium',
   },
   fr: {
@@ -33,9 +38,13 @@ const LABEL = {
     points: 'Mes points',
     profile: 'Profil',
     subscription: 'Abonnement',
+    examPortal: 'Portail Simulateur d’examen',
+    examPortalTag: 'TCF / TEF',
+    opening: 'Ouverture du portail...',
     portal: (badge: string) => `Portail ${badge}`,
     signOut: 'Déconnexion',
     free: 'Gratuit',
+    exam: 'Examen',
     premium: 'Premium',
   },
 } as const;
@@ -46,6 +55,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
   const person = account.user ?? account.portalUser;
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [launchingPortal, setLaunchingPortal] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   // The points program: website learner accounts only (not team or portal accounts).
   const pointsUser = account.user && identity && !['staff', 'portal'].includes(identity.variant) ? account.user.id : null;
@@ -79,9 +89,11 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
     ? t.premium
     : identity.variant === 'standard'
       ? 'Standard'
-      : identity.variant === 'free'
-        ? t.free
-        : identity.badge;
+      : identity.variant === 'exam'
+        ? t.exam
+        : identity.variant === 'free'
+          ? t.free
+          : identity.badge;
   const triggerClass = isHeader
     ? `lp-user-pill is-${identity.variant}${open ? ' is-open' : ''}`
     : `ax-acct-btn is-in is-${identity.variant}${open ? ' is-open' : ''}`;
@@ -119,6 +131,31 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
           </div>
 
           <div className="lp-um-list">
+            {account.user && !identity.external && account.access.exam && (
+              <button
+                type="button"
+                role="menuitem"
+                className="lp-um-item is-exam"
+                disabled={launchingPortal}
+                onClick={async () => {
+                  setLaunchingPortal(true);
+                  const res = await launchExamPortalWithConfirm(lang);
+                  if (!res.ok) {
+                    setLaunchingPortal(false);
+                    setOpen(false);
+                    if (res.error) {
+                      window.location.assign(`${accountPath('account', lang)}?portal_error=${encodeURIComponent(res.error)}`);
+                    }
+                  }
+                }}
+              >
+                {launchingPortal ? <LoadingOutlined aria-hidden /> : <ExperimentOutlined aria-hidden />}
+                <span>{launchingPortal ? t.opening : t.examPortal}</span>
+                <em className="lp-um-tag is-exam">{t.examPortalTag}</em>
+                <ExportOutlined style={{ opacity: 0.7, fontSize: 12 }} aria-hidden />
+              </button>
+            )}
+
             {account.user && (
               <Link
                 to={progressPath(lang)}
@@ -184,7 +221,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
               <CrownOutlined aria-hidden />
               <span>{t.subscription}</span>
               {/* The plan only: a staff role is already shown in the menu head. */}
-              {['premium', 'standard', 'free'].includes(identity.variant) && (
+              {['premium', 'standard', 'exam', 'free'].includes(identity.variant) && (
                 <em className={`lp-um-tag is-${identity.variant}`}>{subTag}</em>
               )}
             </Link>

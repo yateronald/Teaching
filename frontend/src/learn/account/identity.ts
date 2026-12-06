@@ -11,7 +11,7 @@ export interface UserBadgeInfo {
   badge: string;
   href: string;
   accountHref: string;
-  variant: 'staff' | 'portal' | 'premium' | 'standard' | 'free';
+  variant: 'staff' | 'portal' | 'premium' | 'standard' | 'exam' | 'free';
   external: boolean;
 }
 
@@ -68,12 +68,13 @@ export function resolveUserBadge(account: AccountState, lang: Lang): UserBadgeIn
   }
   const hasPaid = account.access.level === 'premium';
   const isStandard = hasPaid && (account.access.plan === 'standard' || account.access.premium?.tier === 'standard');
-  const variant = isStandard ? 'standard' : hasPaid ? 'premium' : 'free';
+  const isExamOnly = !hasPaid && Boolean(account.access.exam);
+  const variant = isStandard ? 'standard' : hasPaid ? 'premium' : isExamOnly ? 'exam' : 'free';
   return {
     name,
     fullName,
     initial,
-    badge: isStandard ? 'Standard' : hasPaid ? 'Premium' : (fr ? 'Gratuit' : 'Free'),
+    badge: isStandard ? 'Standard' : hasPaid ? 'Premium' : isExamOnly ? (fr ? 'Examen' : 'Exam') : (fr ? 'Gratuit' : 'Free'),
     href: acct,
     accountHref: acct,
     variant,

@@ -1,14 +1,19 @@
 const express = require('express');
 const { authenticateToken, adminOnly } = require('../middleware/auth');
 const aiCredits = require('../services/aiCreditService');
+const creditRenewals = require('../services/creditRenewalService');
 
 const router = express.Router();
 
-// GET /api/ai-credits/me — current student's balance
+// GET /api/ai-credits/me — current student's balance (syncs due monthly Premium renewals first)
 router.get('/me', authenticateToken, async (req, res) => {
   try {
-    const balance = await aiCredits.getBalance(req.db, req.user.id);
-    res.json(balance);
+    await creditRenewals.syncUserCredits(req.db, req.user.id).catch(() => []);
+    const [balance, schedule] = await Promise.all([
+      aiCredits.getBalance(req.db, req.user.id),
+      creditRenewals.getUserCreditScheduleSummary(req.db, req.user.id).catch(() => null),
+    ]);
+    res.json({ ...balance, schedule });
   } catch (err) {
     console.error('[GET /ai-credits/me]', err);
     res.status(500).json({ error: 'Failed to load credits' });
@@ -117,7 +122,7 @@ router.get('/balances', authenticateToken, adminOnly, async (req, res) => {
              sac.updated_at
       FROM users u
       LEFT JOIN student_ai_credits sac ON u.id = sac.user_id
-      WHERE u.role IN ('student', 'candidate')
+      WHERE u.role IN ('student', 'candidate') OR sac.user_id IS NOT NULL
       ORDER BY u.first_name ASC, u.last_name ASC
     `;
     const rows = await req.db.all(sql);

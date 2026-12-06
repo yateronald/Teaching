@@ -19,6 +19,7 @@ const { endWebsiteSessions } = require('../services/siteSession');
 const learnEvents = require('../services/learnEvents');
 const certificates = require('../services/learnPathCertificates');
 const storage = require('../services/certificateStorage');
+const aiCredits = require('../services/aiCreditService');
 
 const router = express.Router();
 
@@ -70,7 +71,7 @@ router.get('/', async (req, res) => {
     try {
         const filter = ['learners', 'portal', 'premium', 'requests'].includes(req.query.filter) ? req.query.filter : 'all';
         const level = ['beginner', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'none'].includes(req.query.level) ? req.query.level : '';
-        const tier = ['premium', 'standard', 'free', 'off'].includes(req.query.tier) ? req.query.tier : '';
+        const tier = ['premium', 'standard', 'exam', 'free', 'off'].includes(req.query.tier) ? req.query.tier : '';
         const source = ['google', 'email', 'portal'].includes(req.query.source) ? req.query.source : '';
         const sort = Object.prototype.hasOwnProperty.call(SORT_SQL, req.query.sort) ? req.query.sort : 'recent';
         const page = Math.max(1, intParam(req.query.page) || 1);
@@ -86,6 +87,7 @@ router.get('/', async (req, res) => {
         else if (level) { params.push(level); where.push(`u.french_level = $${params.length}`); }
         if (tier === 'premium') where.push("l.id IS NOT NULL AND COALESCE(l.tier, 'premium') = 'premium'");
         if (tier === 'standard') where.push("l.id IS NOT NULL AND l.tier = 'standard'");
+        if (tier === 'exam') where.push("l.id IS NOT NULL AND l.tier = 'exam'");
         if (tier === 'free') where.push("l.id IS NULL AND (u.role = 'learner' OR u.learn_access = 'free' OR o.learn_access = 'free')");
         if (tier === 'off') where.push("l.id IS NULL AND u.role <> 'learner' AND u.learn_access <> 'free' AND COALESCE(o.learn_access, 'off') <> 'free'");
         if (source === 'google') where.push("(u.signup_source = 'google' OR u.google_sub IS NOT NULL)");
@@ -102,7 +104,7 @@ router.get('/', async (req, res) => {
             LEFT JOIN LATERAL (
                 SELECT id, tier, ends_at, source, user_id FROM learn_licenses
                  WHERE ${ACTIVE} AND (user_id = u.id OR (u.organization_id IS NOT NULL AND organization_id = u.organization_id))
-                 ORDER BY (tier = 'premium') DESC, (user_id IS NOT NULL) DESC, ends_at DESC NULLS FIRST LIMIT 1) l ON true
+                 ORDER BY (tier = 'premium') DESC, (tier = 'standard') DESC, (user_id IS NOT NULL) DESC, ends_at DESC NULLS FIRST LIMIT 1) l ON true
             LEFT JOIN learn_premium_requests r ON r.user_id = u.id AND r.status = 'open'
             WHERE ${where.join(' AND ')}`;
         const total = await req.db.get(`SELECT COUNT(*)::int AS n ${from}`, params);
@@ -126,6 +128,7 @@ router.get('/', async (req, res) => {
                     (SELECT COUNT(*) FROM users WHERE role = 'learner' AND created_at > now() - INTERVAL '7 days')::int AS new_week,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND ${ACTIVE})::int AS premium_people,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND tier = 'standard' AND ${ACTIVE})::int AS standard_people,
+                    (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND tier = 'exam' AND ${ACTIVE})::int AS exam_people,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND COALESCE(tier, 'premium') = 'premium' AND ${ACTIVE})::int AS premium_tier_people,
                     (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '7 days')::int AS active_7d,
                     (SELECT COUNT(*) FROM learn_premium_requests WHERE status = 'open')::int AS open_requests`,
@@ -548,7 +551,12 @@ router.get('/:id', async (req, res) => {
             req.db.get("SELECT COUNT(*)::int AS n FROM user_sessions WHERE user_id = $1 AND door = 'website' AND ended_at IS NULL AND expires_at > LOCALTIMESTAMP", [u.id]),
             req.db.get("SELECT COUNT(*)::int AS n FROM learn_content_log WHERE user_id = $1 AND created_at > now() - INTERVAL '30 days'", [u.id]),
         ]);
-        const org = u.organization_id ? await req.db.get('SELECT id, name, learn_access FROM organizations WHERE id = $1', [u.organization_id]) : null;
+        const creditRenewals = require('../services/creditRenewalService');
+        const [org, credits, creditSchedule] = await Promise.all([
+            u.organization_id ? req.db.get('SELECT id, name, learn_access FROM organizations WHERE id = $1', [u.organization_id]) : Promise.resolve(null),
+            aiCredits.getBalance(req.db, u.id).catch(() => null),
+            creditRenewals.getUserCreditScheduleSummary(req.db, u.id).catch(() => null),
+        ]);
         const a = await access.accessFor(req.db, u);
         res.json({
             user: {
@@ -559,6 +567,8 @@ router.get('/:id', async (req, res) => {
                 learn_access: u.learn_access, organization: org,
             },
             access: access.publicAccess(a),
+            ai_credits: { ee: Number(credits?.ee_credits) || 0, eo: Number(credits?.eo_credits) || 0 },
+            credit_schedule: creditSchedule,
             licenses, history, requests,
             devices: devices.n,
             lessons_opened_30d: contentCount.n,
@@ -575,9 +585,30 @@ router.post('/:id/premium', async (req, res) => {
     if (!u) return notFound(res);
     const end = endDate(req.body?.ends_at);
     if (!end.ok) return res.status(400).json({ error: 'Choose an end date in the future, or no end date.' });
-    const tier = req.body?.tier === 'standard' ? 'standard' : 'premium';
-    if (tier === 'standard') await billing.ensurePlanSchema(req.db);
+    const tier = access.PLAN_TIERS.includes(req.body?.tier) ? req.body.tier : 'premium';
+    await billing.ensurePlanSchema(req.db);
     const row = await access.grantPremium(req.db, { userId: u.id, tier, endsAt: end.value, reason: cleanReason(req.body?.reason), actorId: req.user.id });
+    if ((tier === 'exam' || tier === 'premium') && req.body?.grant_credits !== false) {
+        const creditRenewals = require('../services/creditRenewalService');
+        const cat = await billing.getPlanCatalog(req.db).catch(() => null);
+        const eeIn = req.body?.ee_credits !== undefined ? Math.max(0, Math.min(9999, Math.floor(Number(req.body.ee_credits) || 0))) : null;
+        const eoIn = req.body?.eo_credits !== undefined ? Math.max(0, Math.min(9999, Math.floor(Number(req.body.eo_credits) || 0))) : null;
+        const ee = eeIn ?? (tier === 'exam' ? Number(cat?.tiers?.exam?.periods?.monthly?.ee_credits ?? 15) : Number(cat?.premium_ee_credits ?? 30));
+        const eo = eoIn ?? (tier === 'exam' ? Number(cat?.tiers?.exam?.periods?.monthly?.eo_credits ?? 15) : Number(cat?.premium_eo_credits ?? 30));
+        const days = end.value ? Math.max(1, Math.round((new Date(end.value).getTime() - Date.now()) / 864e5)) : 30;
+        if (ee > 0 || eo > 0) {
+            await creditRenewals.createScheduleForLicense(req.db, {
+                licenseId: row.id,
+                userId: u.id,
+                tier,
+                days,
+                startsAt: row.starts_at,
+                endsAt: row.ends_at,
+                eeCredits: ee,
+                eoCredits: eo,
+            }).catch(err => console.warn('[admin-learners] credit schedule skipped:', err.message));
+        }
+    }
     learnEvents.notifyUser(u.id, 'premium_granted');
     res.json({ ok: true, license: row });
 });
@@ -589,6 +620,132 @@ router.post('/:id/premium/revoke', async (req, res) => {
     const n = await access.revokePremium(req.db, { userId: u.id, source: null, reason: cleanReason(req.body?.reason), actorId: req.user.id });
     learnEvents.notifyUser(u.id, 'premium_revoked');
     res.json({ ok: true, ended: n });
+});
+
+// Manually enable/update standalone Exam Simulator Portal access & AI credits (preserves any existing Standard courses license)
+router.post('/:id/exam-access', async (req, res) => {
+    try {
+        const id = intParam(req.params.id);
+        const u = id && await websiteAccount(req.db, id);
+        if (!u) return notFound(res);
+        const end = endDate(req.body?.ends_at);
+        if (!end.ok) return res.status(400).json({ error: 'Choose an end date in the future, or no end date.' });
+        const creditMode = req.body?.credit_mode === 'set' ? 'set' : 'add';
+        const parseCredits = (v) => (v !== undefined && v !== null && v !== ''
+            ? Math.max(0, Math.min(9999, Math.floor(Number(v) || 0)))
+            : 0);
+        const eeIn = parseCredits(req.body?.ee_credits);
+        const eoIn = parseCredits(req.body?.eo_credits);
+        const reason = cleanReason(req.body?.reason);
+        await billing.ensurePlanSchema(req.db);
+
+        const row = await access.grantPremium(req.db, {
+            userId: u.id,
+            tier: 'exam',
+            endsAt: end.value,
+            reason: reason || 'Manual Exam Simulator Portal access',
+            source: 'admin_exam',
+            actorId: req.user.id,
+        });
+
+        const currentBal = await aiCredits.getBalance(req.db, u.id);
+        if (creditMode === 'set') {
+            const deltaEe = eeIn - currentBal.ee_credits;
+            const deltaEo = eoIn - currentBal.eo_credits;
+            await req.db.run(
+                `INSERT INTO student_ai_credits (user_id, ee_credits, eo_credits)
+                 VALUES ($1, $2, $3)
+                 ON CONFLICT (user_id) DO UPDATE
+                    SET ee_credits = EXCLUDED.ee_credits,
+                        eo_credits = EXCLUDED.eo_credits,
+                        updated_at = CURRENT_TIMESTAMP`,
+                [u.id, eeIn, eoIn],
+            );
+            const note = reason || 'Manual Exam Portal balance set';
+            if (deltaEe !== 0) {
+                await req.db.run(
+                    `INSERT INTO ai_credit_transactions
+                       (user_id, credit_type, delta, reason, actor_id, related_entity_type, related_entity_id, notes)
+                     VALUES ($1, 'ee', $2, 'admin_exam_set', $3, 'learn_license', $4, $5)`,
+                    [u.id, deltaEe, req.user.id, row.id, note],
+                );
+            }
+            if (deltaEo !== 0) {
+                await req.db.run(
+                    `INSERT INTO ai_credit_transactions
+                       (user_id, credit_type, delta, reason, actor_id, related_entity_type, related_entity_id, notes)
+                     VALUES ($1, 'eo', $2, 'admin_exam_set', $3, 'learn_license', $4, $5)`,
+                    [u.id, deltaEo, req.user.id, row.id, note],
+                );
+            }
+        } else {
+            const note = reason || 'Manual Exam Portal grant';
+            if (eeIn > 0) {
+                await aiCredits.grantCredits(req.db, u.id, 'ee', eeIn, {
+                    reason: 'admin_exam_grant',
+                    actor_id: req.user.id,
+                    related_entity_type: 'learn_license',
+                    related_entity_id: row.id,
+                    notes: note,
+                });
+            }
+            if (eoIn > 0) {
+                await aiCredits.grantCredits(req.db, u.id, 'eo', eoIn, {
+                    reason: 'admin_exam_grant',
+                    actor_id: req.user.id,
+                    related_entity_type: 'learn_license',
+                    related_entity_id: row.id,
+                    notes: note,
+                });
+            }
+        }
+
+        const updatedCredits = await aiCredits.getBalance(req.db, u.id);
+        await access.logAccess(req.db, {
+            userId: u.id,
+            actorId: req.user.id,
+            action: 'exam_access_granted',
+            detail: {
+                license: row.id,
+                ends_at: end.value,
+                credit_mode: creditMode,
+                ee_credits: eeIn,
+                eo_credits: eoIn,
+                balance: { ee: updatedCredits.ee_credits, eo: updatedCredits.eo_credits },
+                reason,
+            },
+        });
+        learnEvents.notifyUser(u.id, 'premium_granted');
+        return res.json({
+            ok: true,
+            license: row,
+            ai_credits: { ee: updatedCredits.ee_credits, eo: updatedCredits.eo_credits },
+        });
+    } catch (err) {
+        console.error('[admin-learners] manual exam access failed:', err.message);
+        return res.status(500).json({ error: 'Could not update Exam Simulator Portal access.' });
+    }
+});
+
+// Revoke standalone Exam Simulator Portal access ('exam' tier only, keeping Standard/Premium courses intact)
+router.post('/:id/exam-access/revoke', async (req, res) => {
+    try {
+        const id = intParam(req.params.id);
+        const u = id && await websiteAccount(req.db, id);
+        if (!u) return notFound(res);
+        const ended = await access.revokePremium(req.db, {
+            userId: u.id,
+            source: null,
+            tiers: ['exam'],
+            reason: cleanReason(req.body?.reason) || 'Exam access revoked by administrator',
+            actorId: req.user.id,
+        });
+        learnEvents.notifyUser(u.id, 'premium_revoked');
+        return res.json({ ok: true, ended });
+    } catch (err) {
+        console.error('[admin-learners] exam access revoke failed:', err.message);
+        return res.status(500).json({ error: 'Could not revoke Exam Simulator Portal access.' });
+    }
 });
 
 // Website access of a student, company learner or manager

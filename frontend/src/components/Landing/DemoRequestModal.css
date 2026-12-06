@@ -1757,3 +1757,243 @@
     .form-row > .form-group > label { align-self: end; }
   }
 }
+
+/* ── Direct Exam Simulator Pass Checkout in Demo Modal (Paid Mode) ── */
+.intent-badge.is-exam {
+  background: #f0fdfa;
+  color: #0f766e;
+  border-color: #99f6e4;
+}
+
+.dm-exam-list {
+  display: grid;
+  gap: 10px;
+}
+
+.dm-exam-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1.5px solid var(--dm-line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dm-exam-opt:hover {
+  border-color: #99f6e4;
+  background: #f8fffe;
+}
+
+.dm-exam-opt.is-selected {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.dm-exam-opt input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #0f766e;
+  cursor: pointer;
+}
+
+.dm-exam-opt-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dm-exam-opt-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dm-exam-opt-head strong {
+  font-size: 14.5px;
+  font-weight: 750;
+  color: var(--dm-ink);
+}
+
+.dm-exam-disc {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-exam-opt-main small {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--dm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-exam-opt-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.dm-exam-opt-price b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--dm-ink);
+  white-space: nowrap;
+}
+
+.dm-exam-opt-price small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--dm-muted);
+  white-space: nowrap;
+}
+
+.dm-exam-scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #d5e6e3;
+  border-radius: 10px;
+  background: #f5fbfa;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #115e59;
+}
+
+.dm-exam-scope .anticon {
+  margin-top: 2px;
+  color: #0f766e;
+  flex-shrink: 0;
+}
+
+.dm-exam-fx {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0e7490;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-exam-err {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dm-exam-ctas {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dm-exam-primary,
+.dm-exam-secondary {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.dm-exam-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--dm-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--dm-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dm-exam-google:hover {
+  border-color: #99f6e4;
+  background: #f8fffe;
+  box-shadow: 0 6px 14px -10px rgba(11, 23, 51, 0.28);
+}
+
+.demo-modal.is-exam-checkout .dm-exam-primary {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+
+.demo-modal.is-exam-checkout .dm-exam-primary:hover {
+  background: #115e59;
+  border-color: #115e59;
+}
+
+.dm-exam-signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dm-muted);
+}
+
+.dm-exam-signin a {
+  font-weight: 700;
+  color: #0f766e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dm-exam-fallback {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dm-line);
+  text-align: center;
+}
+
+.dm-exam-fallback-btn {
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dm-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dm-exam-fallback-btn:hover {
+  color: var(--dm-ink);
+}
+
+@media (max-width: 480px) {
+  .dm-exam-opt {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+  .dm-exam-opt-price b {
+    font-size: 15.5px;
+  }
+}

@@ -3,6 +3,7 @@ const bcrypt = require('bcryptjs');
 const sessions = require('../services/sessionService');
 const { hasColumn } = require('../services/schemaFeatures');
 const orgs = require('../services/organizationService');
+const learnAccess = require('../services/learnAccess');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret_key';
 const TOKEN_DAYS = 7;
@@ -113,13 +114,23 @@ async function authenticateToken(req, res, next) {
             return res.status(401).json({ error: 'Invalid token: user not found' });
         }
 
-        // Website learners (public sign-up) use the courses on the website and
-        // never the student portal.
+        // Website learners may ONLY enter the portal when holding an active
+        // Exam Simulator ('exam') or Premium ('premium') license, and ONLY inside
+        // the deny-by-default exam candidate sandbox.
         if (user.role === 'learner') {
-            return res.status(403).json({
-                error: 'This account is for the online courses on the website.',
-                code: 'LEARNER_ACCOUNT',
-            });
+            const examLic = await learnAccess.activeExamLicense(req.db, user);
+            if (!examLic) {
+                const expired = await learnAccess.hadExpiredExamLicense(req.db, user.id);
+                return res.status(403).json(expired ? {
+                    error: 'Exam plan expired',
+                    message: 'Your Exam Simulator access has ended. Renew your plan on the website to continue.',
+                    code: 'EXAM_ACCESS_EXPIRED',
+                } : {
+                    error: 'This account is for the online courses on the website.',
+                    code: 'LEARNER_ACCOUNT',
+                });
+            }
+            user.exam_access = { active: true, tier: examLic.tier, until: examLic.until || null };
         }
 
         // Check if account is active
@@ -183,7 +194,7 @@ async function authenticateToken(req, res, next) {
             });
         }
 
-        if (user.role === 'candidate' && !candidateMayUse(req)) {
+        if ((user.role === 'candidate' || user.role === 'learner') && !candidateMayUse(req)) {
             return res.status(403).json({ error: 'This area is not part of your exam preparation space.', code: 'ROLE_NOT_ALLOWED' });
         }
         if (user.role === 'org_admin' && !orgAdminMayUse(req)) {

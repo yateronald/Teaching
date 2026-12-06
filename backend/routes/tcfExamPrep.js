@@ -3312,7 +3312,7 @@ router.post('/exam-assignments', adminOnly, async (req, res) => {
             type: 'exam_assigned',
             title: 'New exam practice available',
             message: `${groupName} is now open to you until ${until}.`,
-            link: person.role === 'candidate' ? '/app/exam-practice' : '/app/my-exams',
+            link: (person.role === 'candidate' || person.role === 'learner') ? '/app/exam-practice' : '/app/my-exams',
             entity_type: 'tcf_exam_assignment',
             sender_id: req.user.id,
           });
@@ -5120,11 +5120,20 @@ router.post('/ee/simulation/start', async (req, res) => {
     if (running) await req.db.run(`UPDATE tcf_ee_simulations SET status = 'abandoned' WHERE id = $1`, [running.id]);
 
     const aiCredits = require('../services/aiCreditService');
+    const creditRenewals = require('../services/creditRenewalService');
+    await creditRenewals.syncUserCredits(req.db, studentId).catch(() => []);
     try {
       await aiCredits.consumeCredit(req.db, studentId, 'ee', { reason: 'ee_attempt', related_entity_type: 'tcf_ee_simulation', related_entity_id: null });
     } catch (creditErr) {
       if (creditErr.code === 'INSUFFICIENT_CREDITS') {
-        return res.status(402).json({ error: 'INSUFFICIENT_CREDITS', credit_type: 'ee', message: 'Vous n’avez plus de crédits d’expression écrite.' });
+        const schedule = await creditRenewals.getUserCreditScheduleSummary(req.db, studentId).catch(() => null);
+        return res.status(402).json({
+          error: 'INSUFFICIENT_CREDITS',
+          credit_type: 'ee',
+          message: 'Vous n’avez plus de crédits d’expression écrite.',
+          next_renewal_at: schedule?.next_renewal_at || null,
+          schedule,
+        });
       }
       throw creditErr;
     }

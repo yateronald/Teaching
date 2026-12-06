@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const { hasTable, hasColumn } = require('./schemaFeatures');
 
 /** How many devices may be signed in at the same time (null = no cap). */
-const DEVICE_LIMIT = { candidate: 2 };
+const DEVICE_LIMIT = { candidate: 2, learner: 2 };
 /** A session untouched for this long frees its slot (only matters where there is a cap). */
 const IDLE_MINUTES = 6 * 60;
 /**

@@ -11,14 +11,18 @@ import '../common/admin_kit.dart';
 import '../common/admin_state.dart';
 import 'learner_detail_panel.dart';
 import 'online_billing_tab.dart';
+import 'online_certificates_tab.dart';
 import 'online_courses_model.dart';
+import 'online_points_tab.dart';
 
 /// Executive Admin workspace for Website Online Courses:
-///  - Live Free vs Paid Plans (Free · Standard · Premium) mode switcher
+///  - Live Free courses vs Paid Plans (Free · Standard · Exam Simulator · Premium) mode switcher
 ///  - 4 clickable KPI overview tiles
 ///  - People directory with server filters, search & WhatsApp quick action
 ///  - Companies directory with website access & company-wide plans
 ///  - Plans & Payments studio (delegated to [OnlineBillingTab])
+///  - Certificates & Thresholds Admin (delegated to [OnlineCertificatesTab])
+///  - Points & Referrals Admin (delegated to [OnlinePointsTab])
 class OnlineCoursesScreen extends ConsumerStatefulWidget {
   const OnlineCoursesScreen({super.key});
 
@@ -27,10 +31,12 @@ class OnlineCoursesScreen extends ConsumerStatefulWidget {
 }
 
 class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
-  String _tab = 'people'; // 'people' | 'companies' | 'payments'
+  String _tab = 'people'; // 'people' | 'companies' | 'payments' | 'certificates' | 'points'
   LearnModeInfo? _modeInfo;
   bool _modeBusy = false;
   int _billingRefresh = 0;
+  int _certsRefresh = 0;
+  int _pointsRefresh = 0;
 
   // People directory state
   List<LearnerRow> _people = [];
@@ -75,8 +81,12 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
       await _loadPeople(reset: true);
     } else if (_tab == 'companies') {
       await _loadOrgs();
-    } else {
+    } else if (_tab == 'payments') {
       setState(() => _billingRefresh += 1);
+    } else if (_tab == 'certificates') {
+      setState(() => _certsRefresh += 1);
+    } else {
+      setState(() => _pointsRefresh += 1);
     }
   }
 
@@ -162,16 +172,16 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
     final ok = await confirmAdmin(
       context,
       title: toPremium
-          ? (fr ? 'Activer les forfaits payants (Gratuit · Standard · Premium) ?' : 'Turn on Paid Plans (Free · Standard · Premium)?')
-          : (fr ? 'Rendre tous les cours gratuits pour tous ?' : 'Make every course free for everyone?'),
+          ? (fr ? 'Activer les forfaits payants (4 formules) ?' : 'Turn on Paid Plans (Free · Standard · Exam · Premium)?')
+          : (fr ? 'Rendre tous les cours du site gratuits ?' : 'Make website courses free for everyone?'),
       message: toPremium
           ? (fr
-              ? 'Gratuit : Module 1 · Standard : 464+ cours & ateliers · Premium : Cours + Simulateur d’examen (TCF/TEF), annales & crédits IA. Les tarifs configurés prennent effet immédiatement.'
-              : 'Free: Module 1 starters · Standard: all 464+ courses & labs · Premium: Courses + Exam Simulator (TCF/TEF), past papers & AI credits. Configured prices go live right away.')
+              ? 'Gratuit : Module 1 · Standard : 844+ cours & certificats · Simulateur seul : portail TCF/TEF & crédits IA · Premium : tout inclus + crédits IA renouvelés tous les 30 jours.'
+              : 'Free: Module 1 starters · Standard: 844+ courses & certificates · Exam Simulator Only: standalone TCF/TEF portal · Premium: all courses + Exam Simulator & monthly AI credits.')
           : (fr
-              ? 'Chaque leçon, exercice et certificat ouvre à tous gratuitement et la page des tarifs passe en mode Gratuit.'
-              : 'Every lesson, exercise and certificate opens to everyone for free, and online checkout pauses.'),
-      confirmLabel: toPremium ? (fr ? 'Activer les forfaits' : 'Enable Paid Plans') : (fr ? 'Tout rendre gratuit' : 'Make everything free'),
+              ? 'Chaque cours et certificat du site ouvre gratuitement. L’accès au Simulateur d’examen reste réservé aux abonnés Simulateur seul ou Premium.'
+              : 'Every website course & certificate opens for free. Exam Simulator Portal access still requires an active Exam Simulator or Premium pass.'),
+      confirmLabel: toPremium ? (fr ? 'Activer les forfaits' : 'Enable Paid Plans') : (fr ? 'Rendre les cours gratuits' : 'Make courses free'),
       danger: false,
     );
     if (!ok || !mounted) return;
@@ -251,9 +261,10 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
               child: SingleChildScrollView(
                 child: GrantPlanForm(
                   initialTier: org.premiumTier == 'standard' ? 'standard' : 'premium',
+                  allowExam: false,
                   busy: busy,
                   submitLabel: fr ? 'Activer pour l’entreprise' : 'Activate Company Plan',
-                  onSubmit: (tier, endsAtIso, reason) async {
+                  onSubmit: (tier, endsAtIso, reason, _, _) async {
                     setDlgState(() => busy = true);
                     try {
                       await ref.read(apiClientProvider).post(
@@ -351,7 +362,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
               StatTile(
                 label: fr ? 'Forfaits payants' : 'Paid plans',
                 value: AdminFmt.number(context, s.premiumPeople),
-                sub: '${s.standardPeople} Standard · ${s.premiumTierPeople} Premium',
+                sub: '${s.standardPeople} Standard · ${s.examPeople} ${fr ? 'Sim.' : 'Exam'} · ${s.premiumTierPeople} Premium',
                 icon: Icons.workspace_premium_outlined,
                 color: AppColors.good,
                 onTap: () {
@@ -381,7 +392,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
           const SizedBox(height: 16),
         ],
 
-        // Primary 3-Tab Switcher
+        // Primary 5-Tab Switcher
         Container(
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
@@ -419,13 +430,36 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
                   label: fr ? 'Forfaits & paiements' : 'Plans & payments',
                   onTap: () => setState(() => _tab = 'payments'),
                 ),
+                const SizedBox(width: 6),
+                _TabPill(
+                  selected: _tab == 'certificates',
+                  icon: Icons.verified_outlined,
+                  label: fr ? 'Certificats' : 'Certificates',
+                  onTap: () => setState(() => _tab = 'certificates'),
+                ),
+                const SizedBox(width: 6),
+                _TabPill(
+                  selected: _tab == 'points',
+                  icon: Icons.stars_outlined,
+                  label: fr ? 'Points & parrainage' : 'Points',
+                  onTap: () => setState(() => _tab = 'points'),
+                ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 14),
 
-        if (_tab == 'people') _buildPeopleTab(fr) else if (_tab == 'companies') _buildCompaniesTab(fr) else OnlineBillingTab(learnMode: _modeInfo?.mode, refreshSignal: _billingRefresh),
+        if (_tab == 'people')
+          _buildPeopleTab(fr)
+        else if (_tab == 'companies')
+          _buildCompaniesTab(fr)
+        else if (_tab == 'payments')
+          OnlineBillingTab(learnMode: _modeInfo?.mode, refreshSignal: _billingRefresh)
+        else if (_tab == 'certificates')
+          OnlineCertificatesTab(refreshSignal: _certsRefresh)
+        else
+          OnlinePointsTab(refreshSignal: _pointsRefresh),
       ],
     );
   }
@@ -480,6 +514,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
                       items: [
                         FilterOption('', fr ? 'Accès : Tous' : 'Access: All tiers'),
                         const FilterOption('premium', 'Premium'),
+                        FilterOption('exam', fr ? 'Simulateur seul' : 'Exam Only'),
                         const FilterOption('standard', 'Standard'),
                         FilterOption('free', fr ? 'Gratuit' : 'Free website'),
                         FilterOption('off', fr ? 'Site off' : 'Website off'),
@@ -738,14 +773,14 @@ class _ModeBanner extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(fr ? 'Mode des cours du site' : 'Website courses mode', style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
-                        Pill(free ? (fr ? 'Gratuit pour tous' : 'Free for everyone') : 'Free · Standard · Premium', color: accent),
+                        Pill(free ? (fr ? 'Cours gratuits' : 'Courses free') : 'Free · Std · Exam · Prem', color: accent),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
                       (free
-                              ? (fr ? 'Chaque leçon est ouverte à tous, avec ou sans compte. Aucun paiement.' : 'Every lesson is open to everyone, with or without an account. No payment.')
-                              : (fr ? 'Gratuit : Module 1 · Standard : tous les cours · Premium : cours + Simulateur d’examen & IA.' : 'Free: Module 1 starters · Standard: all courses · Premium: courses + Exam Simulator & AI credits.')) +
+                              ? (fr ? 'Chaque cours est ouvert gratuitement. Le Simulateur d’examen reste réservé aux abonnés.' : 'Every course is open for free. Exam Simulator still requires a paid Exam or Premium pass.')
+                              : (fr ? 'Gratuit : Module 1 · Standard : cours · Simulateur : portail TCF/TEF · Premium : tout inclus + IA mensuelle.' : 'Free: Module 1 · Standard: courses · Exam Only: simulator portal · Premium: everything + monthly AI.')) +
                           (info.updatedAt != null
                               ? ' · ${fr ? 'Modifié le' : 'Changed'} ${AdminFmt.day(context, info.updatedAt)}${info.updatedBy.isNotEmpty ? ' ${fr ? 'par' : 'by'} ${info.updatedBy}' : ''}'
                               : ''),
@@ -964,9 +999,13 @@ class _PersonCard extends StatelessWidget {
                 children: [
                   if (row.premium)
                     Pill(
-                      row.premiumTier == 'standard' ? 'Standard' : 'Premium',
-                      color: row.premiumTier == 'standard' ? const Color(0xFF2563EB) : AppColors.frenchGold,
-                      icon: row.premiumTier == 'standard' ? Icons.layers_outlined : Icons.workspace_premium,
+                      OnlineFmt.tierLabel(row.premiumTier, fr),
+                      color: OnlineFmt.tierColor(row.premiumTier),
+                      icon: row.premiumTier == 'standard'
+                          ? Icons.layers_outlined
+                          : row.premiumTier == 'exam'
+                              ? Icons.assignment_turned_in_outlined
+                              : Icons.workspace_premium,
                       solid: true,
                     )
                   else

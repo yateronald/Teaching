@@ -186,7 +186,7 @@ const NAV: Record<Role, NavGroup[]> = {
 };
 
 /** The two bilingual spaces: an exam candidate's and a company manager's. */
-const bilingualNav = (role: Role, tr: Tr): NavGroup[] => role === 'org_admin' ? [
+const bilingualNav = (role: Role, tr: Tr, isOnlineLearner = false): NavGroup[] => role === 'org_admin' ? [
     {
         label: tr('My company', 'Mon entreprise'),
         items: [
@@ -216,13 +216,18 @@ const bilingualNav = (role: Role, tr: Tr): NavGroup[] => role === 'org_admin' ? 
     },
     {
         label: tr('Account', 'Compte'),
-        items: [{ key: '/app/profile', icon: <SettingOutlined />, label: tr('Profile settings', 'Mon profil') }],
+        items: [
+            { key: '/app/profile', icon: <SettingOutlined />, label: tr('Profile settings', 'Mon profil') },
+            ...(isOnlineLearner
+                ? [{ key: tr('/learn/subscription/', '/fr/apprendre/abonnement/'), icon: <CrownOutlined />, label: tr('Subscription & plans', 'Abonnement & formules') }]
+                : []),
+        ],
     },
 ];
 
 /** The navigation this account actually sees: entries needing a key they don't hold are dropped. */
-function navFor(role: Role, keys: { monitoring: boolean }, tr: Tr): NavGroup[] {
-    const groups = role === 'candidate' || role === 'org_admin' ? bilingualNav(role, tr) : NAV[role];
+function navFor(role: Role, keys: { monitoring: boolean; onlineLearner?: boolean }, tr: Tr): NavGroup[] {
+    const groups = role === 'candidate' || role === 'org_admin' ? bilingualNav(role, tr, !!keys.onlineLearner) : NAV[role];
     return groups
         .map(group => ({ ...group, items: group.items.filter(item => !item.needs || keys[item.needs]) }))
         .filter(group => group.items.length > 0);
@@ -641,7 +646,7 @@ const Layout: React.FC = () => {
         return () => { if (prev) link.setAttribute('href', prev); };
     }, [org?.logo_url]);
 
-    const nav = navFor(role, { monitoring: canViewMonitoring }, tr);
+    const nav = navFor(role, { monitoring: canViewMonitoring, onlineLearner: user?.role === 'learner' }, tr);
     const allItems = nav.flatMap(g => g.items);
     const firstSegment = '/app/' + (location.pathname.replace(/^\/app\/?/, '').split('/')[0] || '');
     const activeKey = allItems

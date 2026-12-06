@@ -16,6 +16,8 @@ const site = require('../services/siteSession');
 const paystack = require('../services/paystack');
 const billing = require('../services/billing');
 const learnMode = require('../services/learnMode');
+const aiCredits = require('../services/aiCreditService');
+const creditRenewals = require('../services/creditRenewalService');
 
 const router = express.Router();
 const noStore = (req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); };
@@ -32,10 +34,9 @@ const fail = (res, err) => {
 router.get('/offers', noStore, async (req, res) => {
     try {
         const mode = await learnMode.getMode(req.db, { fresh: true });
-        if (mode === 'free') return res.json({ enabled: false, mode: 'free', offers: [], catalog: null });
         const checkoutEnabled = await billing.enabled(req.db);
         const [rawOffers, catalog] = await Promise.all([
-            checkoutEnabled ? billing.activeOffers(req.db) : Promise.resolve([]),
+            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free' }) : Promise.resolve([]),
             billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
         ]);
         const offers = checkoutEnabled ? await billing.enrichOffersWithCharge(rawOffers) : [];
@@ -51,9 +52,10 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
         const checkoutEnabled = await billing.enabled(req.db);
         const uid = req.siteUser.id;
         const canPay = !['candidate', 'org_admin', 'admin', 'teacher'].includes(req.siteUser.role);
-        const [rawOffers, catalog, payments, sub] = await Promise.all([
-            checkoutEnabled ? billing.activeOffers(req.db) : Promise.resolve([]),
-            mode === 'premium' ? billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }) : Promise.resolve(null),
+        await creditRenewals.syncUserCredits(req.db, uid).catch(() => []);
+        const [rawOffers, catalog, payments, sub, creditSchedule, balance] = await Promise.all([
+            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free' }) : Promise.resolve([]),
+            billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
             req.db.all(
                 `SELECT p.reference, p.amount, p.currency, p.display_amount, p.display_currency, p.fx_rate, p.invoice_number,
                         p.days, p.status, p.created_at, p.paid_at, p.renewal,
@@ -67,6 +69,8 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
                 `SELECT s.status, s.next_payment_date, s.plan_code, o.name_en, o.name_fr, o.plan_tier, o.billing_period
                    FROM learn_subscriptions s LEFT JOIN learn_offers o ON o.id = s.offer_id
                   WHERE s.user_id = $1 AND s.status IN ('active', 'non-renewing', 'attention') ORDER BY s.updated_at DESC LIMIT 1`, [uid]).catch(() => null),
+            creditRenewals.getUserCreditScheduleSummary(req.db, uid).catch(() => null),
+            aiCredits.getBalance(req.db, uid).catch(() => null),
         ]);
         const enrichedOffers = checkoutEnabled ? await billing.enrichOffersWithCharge(rawOffers) : [];
         res.json({
@@ -74,6 +78,8 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
             mode,
             catalog,
             offers: enrichedOffers,
+            credits: balance ? { ee: balance.ee_credits, eo: balance.eo_credits } : null,
+            credit_schedule: creditSchedule,
             payments: payments.map(p => ({
                 reference: p.reference,
                 amount: Number(p.display_amount ?? p.amount),

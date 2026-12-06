@@ -869,8 +869,33 @@ const CandidateDashboard: React.FC = () => {
                                         );
                                     })}
                                 </div>
-                                {(data.credits.ee <= 0 || data.credits.eo <= 0) && (
-                                    <div className="cx-card-foot"><span className="cx-muted">{tr(`Out of credits? ${Opener} can add more.`, `Plus de crédits ? ${Opener} peut en ajouter.`)}</span></div>
+                                {(data.credits.ee <= 0 || data.credits.eo <= 0 || data.credit_schedule?.next_renewal_at) && (
+                                    <div className="cx-card-foot" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}>
+                                        {data.credit_schedule?.next_renewal_at ? (
+                                            <span className="cx-muted">
+                                                {tr(
+                                                    `Next monthly refill (+${data.credit_schedule.monthly_ee} EE · +${data.credit_schedule.monthly_eo} EO): ${dateText(data.credit_schedule.next_renewal_at, true, lang === 'fr' ? 'fr-FR' : 'en-GB')} (cycle ${data.credit_schedule.cycles_granted}/${data.credit_schedule.total_cycles})`,
+                                                    `Prochain renouvellement (+${data.credit_schedule.monthly_ee} EE · +${data.credit_schedule.monthly_eo} EO) : ${dateText(data.credit_schedule.next_renewal_at, true, 'fr-FR')} (mois ${data.credit_schedule.cycles_granted}/${data.credit_schedule.total_cycles})`,
+                                                )}
+                                            </span>
+                                        ) : (data.credits.ee <= 0 || data.credits.eo <= 0) ? (
+                                            <span className="cx-muted">
+                                                {data.role === 'learner'
+                                                    ? tr('Out of credits? Renew or upgrade your plan to add more.', 'Plus de crédits ? Renouvelez ou mettez à niveau votre formule.')
+                                                    : tr(`Out of credits? ${Opener} can add more.`, `Plus de crédits ? ${Opener} peut en ajouter.`)}
+                                            </span>
+                                        ) : null}
+                                        {data.role === 'learner' && (data.credits.ee <= 0 || data.credits.eo <= 0) && (
+                                            <Button
+                                                size="small"
+                                                type="link"
+                                                style={{ padding: 0, height: 'auto', fontWeight: 700 }}
+                                                href={lang === 'fr' ? '/fr/apprendre/abonnement/' : '/learn/subscription/'}
+                                            >
+                                                {tr('Manage plan', 'Gérer l’abonnement')}
+                                            </Button>
+                                        )}
+                                    </div>
                                 )}
                             </section>
                         )}

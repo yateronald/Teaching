@@ -6,13 +6,13 @@
 // - Plans & Payments studio (delegated to BillingAdmin)
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  App, Button, Checkbox, ConfigProvider, DatePicker, Drawer, Input,
+  App, Button, Checkbox, ConfigProvider, DatePicker, Drawer, Input, InputNumber,
   Popconfirm, Segmented, Select, Skeleton, Table, Tag, Timeline, Tooltip,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
   ArrowRightOutlined, BankOutlined, BarChartOutlined, CloseOutlined, CopyOutlined,
-  CreditCardOutlined, CrownFilled, DownloadOutlined, ExportOutlined,
+  CreditCardOutlined, CrownFilled, DownloadOutlined, ExperimentOutlined, ExportOutlined,
   FieldTimeOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
   NotificationOutlined, ReloadOutlined, RightOutlined, SafetyCertificateOutlined, SearchOutlined,
   StopOutlined, TeamOutlined, TrophyOutlined, UserOutlined, WhatsAppOutlined,
@@ -32,11 +32,11 @@ import type { PeopleSummary } from './points/pointsModel';
 import './OnlineLearners.css';
 
 type Filter = 'all' | 'learners' | 'portal' | 'premium' | 'requests';
-type TierFilter = '' | 'premium' | 'standard' | 'free' | 'off';
+type TierFilter = '' | 'premium' | 'standard' | 'exam' | 'free' | 'off';
 type LevelFilter = '' | 'beginner' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2' | 'none';
 type SourceFilter = '' | 'google' | 'email' | 'portal';
 type SortKey = 'recent' | 'seen_desc' | 'joined_desc' | 'joined_asc' | 'name_asc';
-type PlanTier = 'standard' | 'premium';
+type PlanTier = 'standard' | 'exam' | 'premium';
 type OrgAccessFilter = 'all' | 'paid' | 'free' | 'off';
 
 interface Row {
@@ -55,6 +55,7 @@ interface Stats {
   new_week: number;
   premium_people: number;
   standard_people?: number;
+  exam_people?: number;
   premium_tier_people?: number;
   active_7d?: number;
   open_requests: number;
@@ -70,7 +71,15 @@ interface Detail {
     marketing_opt_in: boolean; learn_access: 'off' | 'free';
     organization: { id: number; name: string; learn_access: string } | null;
   };
-  access: { level: 'visitor' | 'free' | 'premium'; plan?: 'visitor' | 'free' | 'standard' | 'premium'; website: boolean; premium: { until: string | null; via: string; tier?: PlanTier } | null };
+  access: {
+    level: 'visitor' | 'free' | 'premium';
+    plan?: 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
+    website: boolean;
+    premium: { until: string | null; via: string; tier?: PlanTier } | null;
+    exam?: { until: string | null; via: string; tier?: 'exam' | 'premium' } | null;
+  };
+  ai_credits?: { ee: number; eo: number } | null;
+  credit_schedule?: { grant_mode: string; monthly_ee: number; monthly_eo: number; cycles_granted: number; total_cycles: number; next_renewal_at: string | null } | null;
   licenses: { id: number; tier?: PlanTier; source: string; starts_at: string; ends_at: string | null; reason: string | null; created_at: string; revoked_at: string | null; revoke_reason: string | null; via_company: boolean; active: boolean; created_by_name: string | null }[];
   history: { action: string; detail: Record<string, unknown> | null; created_at: string; actor_name: string | null }[];
   requests: { id: number; message: string | null; status: string; created_at: string }[];
@@ -90,7 +99,7 @@ const ROLE_LABEL: Record<string, string> = {
   org_admin: 'Company manager',
 };
 const ACTION_LABEL: Record<string, string> = {
-  signup: 'Signed up', premium_granted: 'Plan activated', premium_revoked: 'Plan ended', premium_requested: 'Asked for Premium',
+  signup: 'Signed up', premium_granted: 'Plan activated', premium_revoked: 'Plan ended', exam_access_granted: 'Exam Portal enabled manually', premium_requested: 'Asked for Premium',
   premium_request_dismissed: 'Request dismissed', website_access: 'Website access changed', google_linked: 'Google sign-in added',
   google_unlinked: 'Google sign-in removed', password_changed: 'Password changed', password_reset: 'Password reset', suspended: 'Suspended', restored: 'Restored',
   points_adjusted: 'Points adjusted', points_frozen: 'Points frozen', points_unfrozen: 'Points unfrozen',
@@ -114,11 +123,14 @@ const levelText = (lv: string) => (lv === 'beginner' ? 'Beginner' : lv);
 function AccessBadge({ row }: { row: Row }) {
   if (row.premium) {
     const isStd = row.premium_tier === 'standard';
+    const isExam = row.premium_tier === 'exam';
+    const pillClass = isStd ? 'is-standard' : isExam ? 'is-exam' : 'is-premium';
+    const label = isStd ? 'Standard' : isExam ? 'Exam Simulator' : 'Premium';
     return (
       <div className="ol-access-cell">
-        <span className={`ol-access-pill ${isStd ? 'is-standard' : 'is-premium'}`}>
-          {!isStd && <CrownFilled aria-hidden />}
-          {isStd ? 'Standard' : 'Premium'}
+        <span className={`ol-access-pill ${pillClass}`}>
+          {!isStd && !isExam && <CrownFilled aria-hidden />}
+          {label}
         </span>
         <span className="ol-access-sub">
           {row.premium_until ? `Until ${fmtDate(row.premium_until, L)}` : 'No end date'}
@@ -245,7 +257,7 @@ export default function OnlineLearners() {
         row.email,
         ROLE_LABEL[row.role] || row.role,
         row.organization || '',
-        row.premium ? (row.premium_tier === 'standard' ? 'Standard' : 'Premium') : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
+        row.premium ? (row.premium_tier === 'standard' ? 'Standard' : row.premium_tier === 'exam' ? 'Exam Simulator' : 'Premium') : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
         row.premium_until ? dayjs(row.premium_until).format('YYYY-MM-DD') : '',
         row.french_level ? levelText(row.french_level) : '',
         row.whatsapp || '',
@@ -447,8 +459,8 @@ export default function OnlineLearners() {
       label: 'Paid plans (people)',
       value: s.premium_people,
       sub: s.standard_people !== undefined
-        ? `${s.standard_people} Standard · ${s.premium_tier_people ?? s.premium_people} Premium`
-        : 'Standard & Premium licenses',
+        ? `${s.standard_people} Standard · ${s.exam_people ?? 0} Exam · ${s.premium_tier_people ?? s.premium_people} Premium`
+        : 'Standard, Exam & Premium licenses',
       tone: 'green',
       icon: <CrownFilled />,
       active: view === 'people' && filter === 'premium',
@@ -625,6 +637,7 @@ export default function OnlineLearners() {
                   { value: '', label: 'Access: All tiers' },
                   { value: 'premium', label: 'Premium plan' },
                   { value: 'standard', label: 'Standard plan' },
+                  { value: 'exam', label: 'Exam Simulator only' },
                   { value: 'free', label: 'Free website access' },
                   { value: 'off', label: 'Website off' },
                 ]}
@@ -792,12 +805,20 @@ export default function OnlineLearners() {
   );
 }
 
-/** Plan license: Standard or Premium, end date presets (or custom / none) and a reason. */
-function GrantPremium({ onGrant, busy }: { onGrant: (tier: PlanTier, endsAt: string | null, reason: string) => void; busy: boolean }) {
+/** Plan license: Standard, Exam Simulator, or Premium, end date presets, optional AI credits, and reason. */
+function GrantPremium({ onGrant, busy }: { onGrant: (tier: PlanTier, endsAt: string | null, reason: string, eeCredits?: number, eoCredits?: number) => void; busy: boolean }) {
   const [tier, setTier] = useState<PlanTier>('premium');
   const [end, setEnd] = useState<Dayjs | null>(dayjs().add(1, 'month'));
   const [noEnd, setNoEnd] = useState(false);
   const [reason, setReason] = useState('');
+  const [eeCredits, setEeCredits] = useState<number>(30);
+  const [eoCredits, setEoCredits] = useState<number>(30);
+
+  const changeTier = (next: PlanTier) => {
+    setTier(next);
+    if (next === 'exam') { setEeCredits(15); setEoCredits(15); }
+    else if (next === 'premium') { setEeCredits(30); setEoCredits(30); }
+  };
 
   const pickDuration = (months: number) => {
     setNoEnd(false);
@@ -809,15 +830,16 @@ function GrantPremium({ onGrant, busy }: { onGrant: (tier: PlanTier, endsAt: str
       <Segmented
         block
         value={tier}
-        onChange={v => setTier(v as PlanTier)}
+        onChange={v => changeTier(v as PlanTier)}
         options={[
-          { label: 'Standard (Courses)', value: 'standard' },
-          { label: 'Premium (Courses + Exams)', value: 'premium' },
+          { label: 'Standard', value: 'standard' },
+          { label: 'Exam Only', value: 'exam' },
+          { label: 'Premium', value: 'premium' },
         ]}
       />
       <div className="ol-presets">
         <button type="button" className="ol-preset-btn" onClick={() => pickDuration(1)}>+1 month</button>
-        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(3)}>+3 months</button>
+        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(6)}>+6 months</button>
         <button type="button" className="ol-preset-btn" onClick={() => pickDuration(12)}>+1 year</button>
         <button type="button" className="ol-preset-btn" onClick={() => setNoEnd(true)}>No end date</button>
       </div>
@@ -832,6 +854,30 @@ function GrantPremium({ onGrant, busy }: { onGrant: (tier: PlanTier, endsAt: str
         />
         <Checkbox checked={noEnd} onChange={e => setNoEnd(e.target.checked)}>Lifetime / No end</Checkbox>
       </div>
+      {(tier === 'exam' || tier === 'premium') && (
+        <div className="ol-credit-pair">
+          <InputNumber
+            size="small"
+            style={{ width: '100%' }}
+            min={0}
+            max={9999}
+            precision={0}
+            addonBefore={tier === 'premium' ? 'EE / mo' : 'EE credits'}
+            value={eeCredits}
+            onChange={v => setEeCredits(Math.max(0, Math.round(Number(v ?? 0))))}
+          />
+          <InputNumber
+            size="small"
+            style={{ width: '100%' }}
+            min={0}
+            max={9999}
+            precision={0}
+            addonBefore={tier === 'premium' ? 'EO / mo' : 'EO credits'}
+            value={eoCredits}
+            onChange={v => setEoCredits(Math.max(0, Math.round(Number(v ?? 0))))}
+          />
+        </div>
+      )}
       <Input
         placeholder="Reason (e.g. paid by bank transfer, scholarship)"
         value={reason}
@@ -843,10 +889,166 @@ function GrantPremium({ onGrant, busy }: { onGrant: (tier: PlanTier, endsAt: str
         icon={<CrownFilled />}
         loading={busy}
         disabled={!noEnd && !end}
-        onClick={() => onGrant(tier, noEnd ? null : end!.endOf('day').toISOString(), reason)}
+        onClick={() => onGrant(tier, noEnd ? null : end!.endOf('day').toISOString(), reason, eeCredits, eoCredits)}
       >
-        Activate {tier === 'standard' ? 'Standard' : 'Premium'}
+        Activate {tier === 'standard' ? 'Standard' : tier === 'exam' ? 'Exam Simulator' : 'Premium'}
       </Button>
+    </div>
+  );
+}
+
+/** Dedicated manual Exam Simulator Portal enablement & AI credit control (independent of course tier). */
+function ExamAccessManager({
+  detail,
+  busy,
+  onGrant,
+  onRevoke,
+}: {
+  detail: Detail;
+  busy: boolean;
+  onGrant: (endsAt: string | null, creditMode: 'add' | 'set', eeCredits: number, eoCredits: number, reason: string) => void;
+  onRevoke?: () => void;
+}) {
+  const initialEnd = detail.access.exam?.until ? dayjs(detail.access.exam.until) : dayjs().add(1, 'month');
+  const [end, setEnd] = useState<Dayjs | null>(initialEnd.isAfter(dayjs()) ? initialEnd : dayjs().add(1, 'month'));
+  const [noEnd, setNoEnd] = useState<boolean>(Boolean(detail.access.exam && !detail.access.exam.until));
+  const [creditMode, setCreditMode] = useState<'add' | 'set'>('add');
+  const [eeCredits, setEeCredits] = useState<number>(15);
+  const [eoCredits, setEoCredits] = useState<number>(15);
+  const [reason, setReason] = useState('');
+
+  const pickDuration = (months: number) => {
+    setNoEnd(false);
+    setEnd(dayjs().add(months, 'month'));
+  };
+
+  const changeMode = (next: 'add' | 'set') => {
+    setCreditMode(next);
+    if (next === 'set') {
+      setEeCredits(detail.ai_credits?.ee ?? 0);
+      setEoCredits(detail.ai_credits?.eo ?? 0);
+    } else {
+      setEeCredits(15);
+      setEoCredits(15);
+    }
+  };
+
+  const examAccess = detail.access.exam;
+  const viaPremium = examAccess?.tier === 'premium';
+  const hasDirectExam = detail.licenses.some(l => l.active && l.tier === 'exam' && !l.via_company);
+
+  return (
+    <div style={{ display: 'grid', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+        {viaPremium ? (
+          <span className="ol-access-pill is-premium">
+            <CrownFilled /> Included via Premium
+          </span>
+        ) : examAccess ? (
+          <span className="ol-access-pill is-exam">
+            <ExperimentOutlined /> Portal Active
+          </span>
+        ) : (
+          <span className="ol-access-pill is-off">Portal Not Enabled</span>
+        )}
+        <span style={{ fontSize: 12, color: 'var(--ol-muted)' }}>
+          {examAccess
+            ? (examAccess.until ? `Until ${fmtDate(examAccess.until, L)}` : 'No end date')
+            : 'No active Exam Simulator pass'}
+        </span>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: '8px 10px', borderRadius: 8, background: 'var(--ol-bg-soft, #f8fafc)', border: '1px solid var(--ol-line-soft)' }}>
+        <span style={{ fontSize: 12, color: 'var(--ol-muted)' }}>Current AI balance</span>
+        <strong style={{ fontSize: 12.5, color: 'var(--ol-ink)' }}>
+          {detail.ai_credits?.ee ?? 0} EE · {detail.ai_credits?.eo ?? 0} EO
+        </strong>
+      </div>
+
+      <div className="ol-presets">
+        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(1)}>+1 month</button>
+        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(3)}>+3 months</button>
+        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(6)}>+6 months</button>
+        <button type="button" className="ol-preset-btn" onClick={() => pickDuration(12)}>+1 year</button>
+        <button type="button" className="ol-preset-btn" onClick={() => setNoEnd(true)}>No end date</button>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <DatePicker
+          value={end}
+          onChange={setEnd}
+          disabled={noEnd}
+          disabledDate={d => d.isBefore(dayjs().add(1, 'day'), 'day')}
+          format="YYYY-MM-DD"
+          style={{ flex: 1, minWidth: 160 }}
+        />
+        <Checkbox checked={noEnd} onChange={e => setNoEnd(e.target.checked)}>Lifetime / No end</Checkbox>
+      </div>
+
+      <Segmented
+        block
+        value={creditMode}
+        onChange={v => changeMode(v as 'add' | 'set')}
+        options={[
+          { label: 'Add EE / EO credits', value: 'add' },
+          { label: 'Set exact balance', value: 'set' },
+        ]}
+      />
+
+      <div className="ol-credit-pair">
+        <InputNumber
+          size="small"
+          style={{ width: '100%' }}
+          min={0}
+          max={9999}
+          precision={0}
+          addonBefore={creditMode === 'set' ? 'EE total' : '+EE'}
+          value={eeCredits}
+          onChange={v => setEeCredits(Math.max(0, Math.round(Number(v ?? 0))))}
+        />
+        <InputNumber
+          size="small"
+          style={{ width: '100%' }}
+          min={0}
+          max={9999}
+          precision={0}
+          addonBefore={creditMode === 'set' ? 'EO total' : '+EO'}
+          value={eoCredits}
+          onChange={v => setEoCredits(Math.max(0, Math.round(Number(v ?? 0))))}
+        />
+      </div>
+
+      <Input
+        placeholder="Note (e.g. Manual exam access, bonus credits)"
+        value={reason}
+        onChange={e => setReason(e.target.value)}
+        maxLength={300}
+      />
+
+      <Button
+        type="primary"
+        icon={<ExperimentOutlined />}
+        loading={busy}
+        disabled={!noEnd && !end}
+        style={{ background: '#0f766e', borderColor: '#0f766e' }}
+        onClick={() => onGrant(noEnd ? null : end!.endOf('day').toISOString(), creditMode, eeCredits, eoCredits, reason)}
+      >
+        {examAccess ? 'Update Exam Portal & Credits' : 'Enable Exam Portal & Grant Credits'}
+      </Button>
+
+      {hasDirectExam && onRevoke && (
+        <Popconfirm
+          title="Disable standalone Exam Simulator access?"
+          description="Ends their manual/exam-only pass right now. Any Standard or Premium courses stay untouched."
+          okText="Disable Exam Access"
+          okButtonProps={{ danger: true }}
+          onConfirm={onRevoke}
+        >
+          <Button danger block icon={<StopOutlined />} disabled={busy}>
+            Revoke standalone Exam Portal access
+          </Button>
+        </Popconfirm>
+      )}
     </div>
   );
 }
@@ -979,22 +1181,39 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
             )}
 
             <div className="ol-dcard">
-              <h4>Current website access</h4>
+              <h4>Current website &amp; exam access</h4>
               {d.access.level === 'premium' ? (() => {
                 const isStd = (d.access.plan || d.access.premium?.tier) === 'standard';
                 return (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-                    <span className={`ol-access-pill ${isStd ? 'is-standard' : 'is-premium'}`}>
-                      {!isStd && <CrownFilled />}
-                      {isStd ? 'Standard Plan' : 'Premium Plan'}
-                    </span>
-                    <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
-                      {d.access.premium?.until ? `Active until ${fmtDate(d.access.premium.until, L)}` : 'No end date'}
-                      {d.access.premium?.via === 'company' ? ' (via company)' : ''}
-                    </span>
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                      <span className={`ol-access-pill ${isStd ? 'is-standard' : 'is-premium'}`}>
+                        {!isStd && <CrownFilled />}
+                        {isStd ? 'Standard Plan' : 'Premium Plan'}
+                      </span>
+                      <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
+                        {d.access.premium?.until ? `Active until ${fmtDate(d.access.premium.until, L)}` : 'No end date'}
+                        {d.access.premium?.via === 'company' ? ' (via company)' : ''}
+                      </span>
+                    </div>
+                    {isStd && d.access.exam && (
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                        <span className="ol-access-pill is-exam">Exam Simulator Portal</span>
+                        <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
+                          {d.access.exam.until ? `Active until ${fmtDate(d.access.exam.until, L)}` : 'No end date'}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 );
-              })() : d.access.website ? (
+              })() : d.access.exam ? (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <span className="ol-access-pill is-exam">Exam Simulator Only</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
+                    {d.access.exam.until ? `Exam Portal until ${fmtDate(d.access.exam.until, L)} (Courses remain free tier)` : 'No end date'}
+                  </span>
+                </div>
+              ) : d.access.website ? (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <span className="ol-access-pill is-free">Free account</span>
                   <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>Starter Module 1 access across A1–C2 paths</span>
@@ -1003,6 +1222,17 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <span className="ol-access-pill is-off">Website off</span>
                   <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>Student / company portal only</span>
+                </div>
+              )}
+
+              {(d.ai_credits || d.credit_schedule) && (
+                <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--ol-line-soft)', display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: 12, color: 'var(--ol-text)' }}>
+                  {d.ai_credits && <span>AI credits: <strong>{d.ai_credits.ee} EE</strong> · <strong>{d.ai_credits.eo} EO</strong></span>}
+                  {d.credit_schedule?.next_renewal_at && (
+                    <span style={{ color: '#0e7490' }}>
+                      Next refill ({d.credit_schedule.cycles_granted}/{d.credit_schedule.total_cycles}): {fmtDate(d.credit_schedule.next_renewal_at, L)}
+                    </span>
+                  )}
                 </div>
               )}
 
@@ -1023,11 +1253,49 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
             </div>
 
             <div className="ol-dcard">
+              <h4>Manual Exam Simulator Portal &amp; AI Credits</h4>
+              <p style={{ color: 'var(--ol-muted)', fontSize: 12.5, margin: '0 0 10px' }}>
+                Grant or update Exam Simulator Portal access and EE/EO AI credits without altering a Standard course subscription.
+              </p>
+              <ExamAccessManager
+                key={`exam-${u.id}-${d.access.exam?.until ?? 'none'}-${d.ai_credits?.ee ?? 0}-${d.ai_credits?.eo ?? 0}`}
+                detail={d}
+                busy={busy}
+                onGrant={(endsAt, creditMode, eeCredits, eoCredits, reason) =>
+                  void act(
+                    () => call(apiCall, `/admin/learners/${u.id}/exam-access`, 'POST', {
+                      ends_at: endsAt,
+                      credit_mode: creditMode,
+                      ee_credits: eeCredits,
+                      eo_credits: eoCredits,
+                      reason,
+                    }),
+                    'Exam Simulator Portal & credits updated',
+                  )
+                }
+                onRevoke={() =>
+                  void act(
+                    () => call(apiCall, `/admin/learners/${u.id}/exam-access/revoke`, 'POST', {
+                      reason: 'Exam access revoked by administrator',
+                    }),
+                    'Standalone Exam Portal access revoked',
+                  )
+                }
+              />
+            </div>
+
+            <div className="ol-dcard">
               <h4>Activate or change plan license</h4>
               <GrantPremium
                 busy={busy}
-                onGrant={(tier, endsAt, reason) =>
-                  void act(() => call(apiCall, `/admin/learners/${u.id}/premium`, 'POST', { tier, ends_at: endsAt, reason }), `${tier === 'standard' ? 'Standard' : 'Premium'} activated`)
+                onGrant={(tier, endsAt, reason, eeCredits, eoCredits) =>
+                  void act(
+                    () => call(apiCall, `/admin/learners/${u.id}/premium`, 'POST', {
+                      tier, ends_at: endsAt, reason,
+                      ...(tier === 'exam' || tier === 'premium' ? { ee_credits: eeCredits, eo_credits: eoCredits } : {}),
+                    }),
+                    `${tier === 'standard' ? 'Standard' : tier === 'exam' ? 'Exam Simulator' : 'Premium'} activated`,
+                  )
                 }
               />
               {d.licenses.some(l => l.active && !l.via_company) && (

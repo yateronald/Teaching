@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRightOutlined, AudioOutlined, CalendarOutlined, CheckOutlined, CloseOutlined, CompassOutlined,
-  CustomerServiceOutlined, DashboardOutlined, EditOutlined, ExperimentOutlined, FileTextOutlined, FolderOpenOutlined,
-  ClockCircleOutlined, GlobalOutlined, LeftOutlined, MailOutlined, MessageOutlined, PlayCircleFilled, RightOutlined,
-  RiseOutlined, SafetyCertificateOutlined, StarFilled, TeamOutlined, TrophyOutlined, VideoCameraOutlined,
+  CustomerServiceOutlined, DashboardOutlined, EditOutlined, ExperimentOutlined, FileTextOutlined,
+  FolderOpenOutlined, ClockCircleOutlined, GlobalOutlined, LeftOutlined, LoadingOutlined, MailOutlined,
+  MessageOutlined, PlayCircleFilled, RightOutlined, RiseOutlined, SafetyCertificateOutlined, StarFilled,
+  TeamOutlined, TrophyOutlined, VideoCameraOutlined,
 } from '@ant-design/icons';
 import SEO from '../SEO/SEO';
 import { CONTACT_EMAIL, EXAM_NAMES, LANDING, PATHS, type Lang } from './landingContent';
@@ -18,6 +19,17 @@ import ExamPricing from './ExamPricing';
 import { PRICING_COPY } from './examPlanContent';
 import { useDemoModal, usePublicPage } from './publicPage';
 import { imageUrl } from '../../learn/categories';
+import { useMounted } from '../../learn/shell';
+import { CheckoutReviewModal } from '../../learn/account/CheckoutReviewModal';
+import {
+  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog, formatPeriodMeta,
+  formatPrice, getLowestMonthlyPrice, launchExamPortal, type BillingPeriod,
+  type PaidPlanTier, type PublicCatalogResponse,
+} from '../../learn/account/billingApi';
+import { accountPath } from '../../learn/account/paths';
+import { currentPlan, useAccount } from '../../learn/account/store';
+import type { ApiError } from '../../learn/account/api';
+import { errorText } from '../../learn/account/copy';
 import './LandingPage.css';
 // Imported (not in public/) so their file names carry a content hash: browsers
 // can then keep them for a year, and a new version always has a new name.
@@ -122,14 +134,109 @@ function Counter({ value, suffix, lang }: { value: number; suffix: string; lang:
 
 interface Props { lang?: Lang }
 
+const ALL_PERIODS: BillingPeriod[] = ['monthly', 'quarterly', 'semiannual', 'yearly'];
+
 const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
   const c = LANDING[lang];
   const other: Lang = lang === 'en' ? 'fr' : 'en';
   const rootRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
   const shotsRef = useRef<HTMLDivElement | null>(null);
+  const mounted = useMounted();
+  const account = useAccount();
+  const navigate = useNavigate();
   const [active, setActive] = useState('');
-  const { openDemo, openExamOffer, modal } = useDemoModal();
+  const [catalogRes, setCatalogRes] = useState<PublicCatalogResponse | null>(null);
+  const [simPeriod, setSimPeriod] = useState<BillingPeriod>('monthly');
+  const [reviewState, setReviewState] = useState<{ tier: PaidPlanTier; period: BillingPeriod; isExtension: boolean } | null>(null);
+  const [portalBusy, setPortalBusy] = useState(false);
+  const [portalError, setPortalError] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    fetchPublicBillingCatalog(false).then((res) => {
+      if (alive && res) setCatalogRes(res);
+    });
+    return () => { alive = false; };
+  }, []);
+
+  const isPremiumMode = Boolean(mounted && catalogRes?.mode === 'premium');
+  const catalog = catalogRes?.catalog || DEFAULT_PLAN_CATALOG;
+  const paymentsEnabled = Boolean(catalogRes?.enabled);
+
+  const examPeriods = catalog.tiers.exam?.periods || DEFAULT_PLAN_CATALOG.tiers.exam!.periods;
+  const activeExamPeriods = useMemo(
+    () => ALL_PERIODS.filter(p => Boolean(examPeriods[p]?.active)),
+    [examPeriods],
+  );
+  const effSimPeriod: BillingPeriod = activeExamPeriods.includes(simPeriod)
+    ? simPeriod
+    : (activeExamPeriods[0] || 'monthly');
+
+  const userPlan = currentPlan(account);
+  const viaCompany = account.access.premium?.via === 'company';
+
+  const handleDirectPurchase = useCallback((tier: PaidPlanTier, targetPeriod: BillingPeriod) => {
+    const checkoutUrl = `${accountPath('subscription', lang)}?plan=${tier}&period=${targetPeriod}&checkout=1&auto=1`;
+    if (!account.user) {
+      navigate(accountPath('signUp', lang, checkoutUrl));
+      return;
+    }
+    if (account.access.staff || viaCompany) {
+      navigate(accountPath('subscription', lang));
+      return;
+    }
+    if (userPlan === 'premium' && tier !== 'premium') {
+      navigate(accountPath('subscription', lang));
+      return;
+    }
+    const tierData = catalog.tiers[tier];
+    const offer = tierData?.periods?.[targetPeriod];
+    if (!paymentsEnabled || !tierData?.active || !offer?.active) {
+      navigate(accountPath('subscription', lang));
+      return;
+    }
+    const isExtension = (tier === 'exam' && userPlan === 'exam')
+      || (tier === 'standard' && userPlan === 'standard')
+      || (tier === 'premium' && userPlan === 'premium');
+    setReviewState({ tier, period: targetPeriod, isExtension });
+  }, [account.user, account.access.staff, viaCompany, userPlan, catalog, paymentsEnabled, lang, navigate]);
+
+  const openExamPortalFromLanding = useCallback(async () => {
+    setPortalBusy(true);
+    setPortalError('');
+    try {
+      await launchExamPortal(false);
+    } catch (e) {
+      const apiErr = e as ApiError;
+      if (
+        apiErr?.code === 'PORTAL_DEVICE_LIMIT'
+        && window.confirm(
+          lang === 'fr'
+            ? 'Limite d’appareils atteinte sur le Simulateur. Déconnecter l’autre appareil et continuer ici ?'
+            : 'Device limit reached on the Exam Simulator. Sign out your other device and open here?',
+        )
+      ) {
+        try {
+          await launchExamPortal(true);
+        } catch (e2) {
+          setPortalError(errorText(lang, e2 as ApiError));
+        }
+      } else {
+        setPortalError(errorText(lang, apiErr));
+      }
+    } finally {
+      setPortalBusy(false);
+    }
+  }, [lang]);
+
+  const { openDemo, openExamOffer, modal } = useDemoModal({
+    lang,
+    isPremiumMode,
+    catalog: catalogRes?.catalog ?? null,
+    paymentsEnabled,
+    onPurchasePlan: handleDirectPurchase,
+  });
   usePublicPage(lang);
   const [program, setProgram] = useState(0);
   const [simMode, setSimMode] = useState<'eo' | 'ee'>('eo');
@@ -261,6 +368,21 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
   const closeAnnounce = () => { setAnnounce(false); try { localStorage.setItem('lp_announce', 'closed'); } catch { /* ignore */ } };
 
   const q = c.reviews.quotes[quote];
+  const lowestPrice = isPremiumMode ? getLowestMonthlyPrice(catalog, lang) : null;
+  const simOffer = examPeriods[effSimPeriod] || examPeriods.monthly;
+  const simMonths = PERIOD_MONTHS[effSimPeriod];
+  const simTotal = formatPrice(simOffer.amount, simOffer.currency, lang);
+  const simPerMo = formatPrice(Math.round(simOffer.amount / simMonths), simOffer.currency, lang);
+  const simMeta = formatPeriodMeta(effSimPeriod, lang);
+  const simEe = simOffer.ee_credits ?? 15;
+  const simEo = simOffer.eo_credits ?? 15;
+  const reviewTierObj = reviewState ? (catalog.tiers[reviewState.tier] || DEFAULT_PLAN_CATALOG.tiers[reviewState.tier]!) : null;
+  const reviewEe = reviewState?.tier === 'premium'
+    ? (catalog.premium_ee_credits ?? catalog.premium_ai_credits ?? 30)
+    : (reviewTierObj?.periods[reviewState?.period || 'monthly']?.ee_credits ?? 0);
+  const reviewEo = reviewState?.tier === 'premium'
+    ? (catalog.premium_eo_credits ?? catalog.premium_ai_credits ?? 30)
+    : (reviewTierObj?.periods[reviewState?.period || 'monthly']?.eo_credits ?? 0);
 
   return (
     <PromoProvider lang={lang}>
@@ -288,9 +410,19 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
       <PromoBar fallback={announce && (
         <div className="lp-announce">
           <div className="lp-wrap">
-            <span className="lp-announce-tag">{c.announce.tag}</span>
-            <span className="lp-announce-text">{c.announce.text}</span>
-            <a href="#simulator" className="lp-announce-link">{c.announce.link} <ArrowRightOutlined /></a>
+            <span className="lp-announce-tag">
+              {isPremiumMode ? (lang === 'fr' ? 'Offres en ligne' : 'Plans live') : c.announce.tag}
+            </span>
+            <span className="lp-announce-text">
+              {isPremiumMode && lowestPrice
+                ? (lang === 'fr'
+                    ? `Académie complète & Simulateur TCF/TEF dès ${lowestPrice}/mois. Activation instantanée.`
+                    : `Full Academy & TCF/TEF Exam Simulator from ${lowestPrice}/month. Instant activation.`)
+                : c.announce.text}
+            </span>
+            <a href={isPremiumMode ? '#pricing' : '#simulator'} className="lp-announce-link">
+              {isPremiumMode ? (lang === 'fr' ? 'Voir les tarifs' : 'See plans') : c.announce.link} <ArrowRightOutlined />
+            </a>
             <button type="button" className="lp-announce-close" onClick={closeAnnounce} aria-label={c.langSuggest.dismiss}><CloseOutlined /></button>
           </div>
         </div>
@@ -316,6 +448,20 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
                 <li><CheckOutlined aria-hidden /> {c.hero.pass}</li>
                 <li><CheckOutlined aria-hidden /> {c.hero.students}</li>
               </ul>
+              {isPremiumMode && lowestPrice && (
+                <div className="lp-hero-plans-strip">
+                  <span>
+                    {lang === 'fr'
+                      ? `Formules dès ${lowestPrice}/mois`
+                      : `Self-paced passes from ${lowestPrice}/mo`}
+                  </span>
+                  <span className="lp-hero-plans-sep" aria-hidden>·</span>
+                  <a href="#pricing">
+                    {lang === 'fr' ? 'Comparer Standard, Simulateur & Premium' : 'Compare Standard, Exam Only & Premium'}
+                    <ArrowRightOutlined />
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="lp-hero-visual lp-hero-editorial">
@@ -458,8 +604,8 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
           </div>
         </section>
 
-        {/* ── Free courses ── */}
-        <LearnTeaser lang={lang} />
+        {/* ── Courses ── */}
+        <LearnTeaser lang={lang} isPremiumMode={isPremiumMode} />
 
         {/* ── Simulator ── */}
         <section id="simulator" className="lp-section lp-dark" aria-labelledby="lp-sim-title">
@@ -477,8 +623,108 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
                   </li>
                 ))}
               </ul>
-              <p className="lp-sim-sub">{c.simulator.accessNote}</p>
-              <button type="button" className="lp-btn lp-btn-light" onClick={() => openExamOffer(PRICING_COPY[lang].demoRequestLabel)}>{c.simulator.cta}<ArrowRightOutlined /></button>
+              {isPremiumMode && catalog.tiers.exam?.active ? (
+                <div className="lp-sim-buy">
+                  <div className="lp-sim-buy-top">
+                    <div>
+                      <span className="lp-sim-buy-kicker">
+                        {lang === 'fr' ? 'Pass Simulateur seul' : 'Exam Simulator Only Pass'}
+                      </span>
+                      <div className="lp-sim-buy-price">
+                        <strong>{simTotal}</strong>
+                        <span>/ {simMeta.label}</span>
+                        {simOffer.discount_pct > 0 && effSimPeriod !== 'monthly' && (
+                          <em>-{simOffer.discount_pct}%</em>
+                        )}
+                      </div>
+                      <small className="lp-sim-buy-meta">
+                        {effSimPeriod !== 'monthly' ? `${simPerMo}${simMeta.unit} · ` : ''}
+                        {lang === 'fr'
+                          ? `${simOffer.days} jours · CE & CO illimités · +${simEe} EE & +${simEo} EO`
+                          : `${simOffer.days} days · Unlimited CE & CO · +${simEe} EE & +${simEo} EO credits`}
+                      </small>
+                    </div>
+                    {activeExamPeriods.length > 1 && (
+                      <div className="lp-sim-buy-periods" role="tablist" aria-label={lang === 'fr' ? 'Durée du pass' : 'Pass duration'}>
+                        {activeExamPeriods.map((pKey) => {
+                          const pOffer = examPeriods[pKey];
+                          const pMeta = formatPeriodMeta(pKey, lang);
+                          const isSel = pKey === effSimPeriod;
+                          return (
+                            <button
+                              key={pKey}
+                              type="button"
+                              role="tab"
+                              aria-selected={isSel}
+                              className={isSel ? 'is-on' : ''}
+                              onClick={() => setSimPeriod(pKey)}
+                            >
+                              {pMeta.shortLabel}
+                              {pKey !== 'monthly' && pOffer.discount_pct > 0 && (
+                                <span>-{pOffer.discount_pct}%</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                  <p className="lp-sim-buy-note">
+                    {lang === 'fr'
+                      ? 'Accès au Simulateur d’examen uniquement (les cours payants nécessitent Standard ou Premium).'
+                      : 'Exam Simulator Portal access only (paid website courses remain separate unless you choose Premium).'}
+                  </p>
+                  {portalError && <p className="lp-sim-buy-err" role="alert">{portalError}</p>}
+                  <div className="lp-sim-buy-actions">
+                    {account.user && account.access.exam ? (
+                      <>
+                        <button
+                          type="button"
+                          className="lp-btn lp-btn-light"
+                          disabled={portalBusy}
+                          onClick={() => void openExamPortalFromLanding()}
+                        >
+                          {portalBusy ? <LoadingOutlined /> : <ExperimentOutlined />}
+                          <span>{lang === 'fr' ? 'Ouvrir le Simulateur' : 'Open Exam Portal'}</span>
+                          <ArrowRightOutlined />
+                        </button>
+                        {!account.access.staff && !viaCompany && (
+                          <button
+                            type="button"
+                            className="lp-sim-buy-link"
+                            onClick={() => handleDirectPurchase('exam', effSimPeriod)}
+                          >
+                            {lang === 'fr' ? 'Prolonger ce pass' : 'Extend pass'}
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className="lp-btn lp-btn-light"
+                          onClick={() => handleDirectPurchase('exam', effSimPeriod)}
+                        >
+                          <span>
+                            {account.user
+                              ? (lang === 'fr' ? `Acheter ce pass (${simTotal})` : `Buy Exam Pass (${simTotal})`)
+                              : (lang === 'fr' ? `Créer un compte & acheter (${simTotal})` : `Get Exam Pass (${simTotal})`)}
+                          </span>
+                          <ArrowRightOutlined />
+                        </button>
+                        <a href="#pricing" className="lp-sim-buy-link">
+                          {lang === 'fr' ? 'Comparer avec Premium' : 'Compare with Premium'}
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="lp-sim-sub">{c.simulator.accessNote}</p>
+                  <button type="button" className="lp-btn lp-btn-light" onClick={() => openExamOffer(PRICING_COPY[lang].demoRequestLabel)}>{c.simulator.cta}<ArrowRightOutlined /></button>
+                </>
+              )}
             </div>
             <figure className="lp-report" data-reveal aria-label={c.simulator.report.title}>
               <div className="lp-report-flag" aria-hidden><i /><i /><i /></div>
@@ -558,7 +804,16 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
           </div>
         </section>
 
-        <ExamPricing lang={lang} onRequest={openExamOffer} onDemo={openDemo} />
+        <ExamPricing
+          lang={lang}
+          onRequest={openExamOffer}
+          onDemo={openDemo}
+          isPremiumMode={isPremiumMode}
+          catalog={catalogRes?.catalog ?? null}
+          paymentsEnabled={paymentsEnabled}
+          onPurchase={handleDirectPurchase}
+          onOpenPortal={openExamPortalFromLanding}
+        />
 
         <section id="method" className="lp-section" aria-labelledby="lp-method-title">
           <div className="lp-wrap">
@@ -754,6 +1009,26 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
       <SiteFooter lang={lang} onDemo={openDemo} />
 
       {modal}
+
+      {reviewState && account.user && reviewTierObj && (
+        <CheckoutReviewModal
+          open={Boolean(reviewState)}
+          lang={lang}
+          tier={reviewState.tier}
+          period={reviewState.period}
+          offer={reviewTierObj.periods[reviewState.period]}
+          baselineMonthlyAmount={reviewTierObj.periods.monthly.amount}
+          eeCredits={reviewEe}
+          eoCredits={reviewEo}
+          userEmail={account.user.email}
+          isExtension={reviewState.isExtension}
+          availablePeriods={reviewTierObj.periods}
+          onSwitchPeriod={(nextP) => {
+            setReviewState(prev => (prev ? { ...prev, period: nextP } : prev));
+          }}
+          onClose={() => setReviewState(null)}
+        />
+      )}
     </div>
     </PromoProvider>
   );

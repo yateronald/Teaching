@@ -699,6 +699,11 @@
   background: #eef2ff;
   color: #4338ca;
 }
+.ol-access-pill.is-exam {
+  border: 1px solid #99f6e4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
 .ol-access-pill.is-free {
   border: 1px solid #a7f3d0;
   background: #ecfdf5;
@@ -1101,8 +1106,8 @@
 }
 .ol-params-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
   align-items: end;
   padding: 14px 16px;
   border: 1px solid var(--ol-line);
@@ -1122,7 +1127,7 @@
 
 .ol-tier-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   align-items: stretch;
 }
@@ -1140,6 +1145,10 @@
 }
 .ol-tier-card.is-standard {
   border-top: 3px solid #4f46e5;
+}
+.ol-tier-card.is-exam {
+  border-top: 3px solid #0d9488;
+  background: linear-gradient(180deg, #f5fdfa 0%, #fff 130px);
 }
 .ol-tier-card.is-premium {
   border: 2px solid #4f46e5;
@@ -1234,6 +1243,27 @@
   border: 1px solid var(--ol-line);
   border-radius: 11px;
   background: var(--ol-soft);
+}
+.ol-period-row.is-off {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.ol-credit-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 7px;
+}
+.ol-drip-note {
+  margin-top: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #3730a3;
+  font-weight: 500;
 }
 .ol-period-top {
   display: flex;
@@ -1334,7 +1364,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ol-params-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .ol-tier-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
