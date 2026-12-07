@@ -7,6 +7,7 @@ import { chime, speak } from '../audio';
 import { AudioButton, seededShuffle } from '../player/common';
 import { celebrate } from '../player/EndScreen';
 import { recordGame, useProgress } from '../progress';
+import { loc } from '../../locale/core';
 import type { Lang } from '../types';
 import { G } from './copy';
 import { GameFrame } from './frame';
@@ -114,7 +115,7 @@ export default function GenderBlitz({ lang, onClose }: { lang: Lang; onClose: ()
             {mistakes.current.length === 0 ? <p className="lx-note">{g.genderNoMistakes}</p> : (
               <ul className="is-grid">
                 {mistakes.current.map(([noun, gender, en]) => (
-                  <li key={noun}><AudioButton text={withArticle(noun, gender)} lang={lang} size="sm" /><span lang="fr"><b className={gender === 'm' ? 'gx-m' : 'gx-f'}>{gender === 'm' ? 'le' : 'la'}</b> {noun}</span>{lang === 'en' && <em>{en}</em>}</li>
+                  <li key={noun}><AudioButton text={withArticle(noun, gender)} lang={lang} size="sm" /><span lang="fr"><b className={gender === 'm' ? 'gx-m' : 'gx-f'}>{gender === 'm' ? 'le' : 'la'}</b> {noun}</span>{lang === 'en' && <em>{loc(en, noun)}</em>}</li>
                 ))}
               </ul>
             )}
@@ -156,7 +157,7 @@ export default function GenderBlitz({ lang, onClose }: { lang: Lang; onClose: ()
               <motion.p key={flash ? `f${n}` : n} lang="fr" className="gx-blitz-word" initial={{ opacity: 0, y: flash ? 0 : 14, scale: flash ? 1.04 : 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.16 }}>
                 {flash ? flash.text : item[0]}
               </motion.p>
-              {lang === 'en' && <p className="gx-blitz-tr">{item[2]}</p>}
+              {lang === 'en' && <p className="gx-blitz-tr">{loc(item[2], item[0])}</p>}
             </div>
             <div className="gx-blitz-btns">
               <button type="button" className="gx-le" onClick={() => answer('m')}><b>LE</b><small>←</small></button>

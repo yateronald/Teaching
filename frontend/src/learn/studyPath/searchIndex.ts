@@ -12,6 +12,7 @@ import { DIALOGUES, dialogueCoverKey, dialoguePath } from '../practice/dialogues
 import { EAR, earPath } from '../practice/ear/meta';
 import { LISTENING, exercisePath, listeningCoverKey } from '../practice/listening/catalog';
 import { DICTATIONS, dictationCoursePath } from '../practice/dictation/catalog';
+import { locale, sourceOf } from '../../locale/core';
 import { tx, type Lang, type Level } from '../types';
 
 export type SearchKind = 'course' | 'dictation' | 'listening' | 'reading' | 'game';
@@ -274,6 +275,10 @@ export function getSearchIndex(lang: Lang): SearchEntry[] {
     });
   }
 
+  // Hindi and Punjabi readers also find things by their English name.
+  if (!fr && locale() !== 'en') {
+    for (const x of out) x.haystack += ` ${foldSearch(`${sourceOf(x.title)} ${sourceOf(x.subtitle)} ${sourceOf(x.sublabel)}`)}`;
+  }
   cache[lang] = out;
   return out;
 }

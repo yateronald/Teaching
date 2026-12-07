@@ -29,6 +29,7 @@ import { LISTENING, exercisePath, listeningPath } from '../listening/catalog';
 import { DICTATIONS, dictationCoursePath, dictationPath } from '../dictation/catalog';
 import { skillOverview } from '../overview';
 import { SkillTabs } from '../parts';
+import { minutesText } from '../../minutes';
 import '../practice.css';
 
 const SITE = 'https://www.learnfrenchwithnatives.com';
@@ -89,7 +90,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
         badge: lang === 'fr' ? 'Mission de lecture' : 'Reading mission',
         title: tx(mis.title, lang),
         summary: tx(mis.summary, lang),
-        meta: `${mis.documentCount ?? mis.documents.length} ${lang === 'fr' ? 'étapes' : 'steps'} · ${mis.minutes} min`,
+        meta: `${mis.documentCount ?? mis.documents.length} ${lang === 'fr' ? 'étapes' : 'steps'} · ${minutesText(mis.minutes, lang)}`,
         level: mis.level,
         to: missionPath(mis, lang),
       });
@@ -118,7 +119,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
         badge: lang === 'fr' ? 'Entraîner son oreille' : 'Ear training',
         title: e.title,
         summary: tx(e.summary, lang),
-        meta: `${e.items} ex. · ${e.minutes} min`,
+        meta: `${e.items} ex. · ${minutesText(e.minutes, lang)}`,
         level: e.level,
         to: earPath(e, lang),
         sample: e.sample,
@@ -148,7 +149,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
         badge: lang === 'fr' ? 'Entraîner son oreille' : 'Ear training',
         title: e.title,
         summary: tx(e.summary, lang),
-        meta: `${e.items} ex. · ${e.minutes} min`,
+        meta: `${e.items} ex. · ${minutesText(e.minutes, lang)}`,
         level: e.level,
         to: earPath(e, lang),
         sample: e.sample,

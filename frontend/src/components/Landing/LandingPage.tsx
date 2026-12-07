@@ -43,6 +43,7 @@ import video2Poster from '../../assets/landing/video2-poster.webp';
 import lesson720 from '../../assets/landing/french-study-hero-indian-v4-720.webp';
 import lesson1200 from '../../assets/landing/french-study-hero-indian-v4-1200.webp';
 import { PromoProvider } from '../../promo/PromoProvider';
+import { htmlLang } from '../../locale/core';
 import { PromoBar, PromoHome } from '../../promo/placements';
 
 // ============================================================
@@ -386,7 +387,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
 
   return (
     <PromoProvider lang={lang}>
-    <div className="lp" ref={rootRef} lang={lang}>
+    <div className="lp" ref={rootRef} lang={htmlLang(lang)}>
       <SEO
         lang={lang}
         title={c.meta.title}

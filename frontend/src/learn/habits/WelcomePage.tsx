@@ -20,6 +20,7 @@ import { browserTimeZone, saveReminderPrefs } from './api';
 import { habitsCopy } from './copy';
 import { ONBOARD_REASONS, type OnboardReason } from './model';
 import { saveOnboarding } from './store';
+import { minutesText } from '../minutes';
 import './habits.css';
 
 type LevelChoice = Level | 'test' | 'beginner';
@@ -166,7 +167,7 @@ export default function WelcomePage({ lang }: { lang: Lang }) {
                   <div className="hb-choices is-3">
                     {MINUTES.map(m => (
                       <button key={m} type="button" className={`hb-choice${minutes === m ? ' is-on' : ''}`} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>
-                        <strong>{m} min</strong><small>{t.minutes[m]}</small>
+                        <strong>{minutesText(m, lang)}</strong><small>{t.minutes[m]}</small>
                       </button>
                     ))}
                   </div>

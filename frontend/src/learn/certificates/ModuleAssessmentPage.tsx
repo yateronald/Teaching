@@ -16,6 +16,7 @@ import { goalById } from '../studyPath/copy';
 import type { StudyGoalId } from '../studyPath/types';
 import { UI } from '../ui';
 import { tx, type Lang, type Level } from '../types';
+import { loadQuizTexts } from '../../locale/packs';
 import { AssessmentExamConsole } from './AssessmentExamConsole';
 import {
   CERTIFICATES_API,
@@ -27,6 +28,7 @@ import {
   type ModuleSubmitResponse,
 } from './model';
 import { notifyMasteryUpdated } from './usePathMastery';
+import { minutesText } from '../minutes';
 import './certificates.css';
 
 interface Props {
@@ -120,6 +122,7 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
     let active = true;
     setLoading(true);
     siteApi<ModuleAssessmentStatus>(endpoint)
+      .then(loadQuizTexts)
       .then(data => {
         if (!active) return;
         setStatus(data);
@@ -139,7 +142,7 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
     setError('');
     setBusy(true);
     try {
-      const res = await siteApi<{ attempt: AssessmentAttempt }>(`${endpoint}/start`, { body: {} });
+      const res = await siteApi<{ attempt: AssessmentAttempt }>(`${endpoint}/start`, { body: {} }).then(loadQuizTexts);
       setResult(null);
       setReview(null);
       setSubmitMeta(null);
@@ -168,7 +171,7 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
       const res = await siteApi<ModuleSubmitResponse>(
         `${CERTIFICATES_API}/module-assessment/${attempt.id}/submit`,
         { body: { answers } },
-      );
+      ).then(loadQuizTexts);
       setAttempt(null);
       setResult(res.result);
       setReview(res.review ?? []);
@@ -310,7 +313,7 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
         </div>
         <div>
           <dt><ClockCircleOutlined aria-hidden /> {fr ? 'Durée limite' : 'Time limit'}</dt>
-          <dd>{status.timeLimitMinutes} min</dd>
+          <dd>{minutesText(status.timeLimitMinutes, lang)}</dd>
         </div>
         <div>
           <dt><SafetyCertificateOutlined aria-hidden /> {fr ? 'Seuil requis' : 'Pass mark'}</dt>

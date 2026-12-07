@@ -9,6 +9,7 @@ import { UI } from '../ui';
 import { AccentKeys, AudioButton, Rich, RichBlock, seededShuffle, speechSupported, useSpeech, wordDiff } from './common';
 import type { StepHandle, StepProps } from './stepTypes';
 // English translations of the flashcards' example sentences (shown on English pages).
+import { loc } from '../../locale/core';
 import { EXAMPLE_EN } from '../content/examples';
 
 
@@ -81,7 +82,7 @@ export const Speak = forwardRef<StepHandle, StepProps<SpeakStep>>(function Speak
           {diff && !listening
             ? <p>{diff.map((w, i) => <span key={i} className={w.ok ? 'is-ok' : 'is-miss'}>{w.word} </span>)}</p>
             : <p>{step.text}</p>}
-          {gloss(step.tr, lang) && <span className="lx-tr">{gloss(step.tr, lang)}</span>}
+          {gloss(step.tr, lang, step.text) && <span className="lx-tr">{gloss(step.tr, lang, step.text)}</span>}
         </div>
         <div className="lx-speak-audio">
           <AudioButton text={step.text} lang={lang} />
@@ -235,7 +236,7 @@ export const Dialogue = forwardRef<StepHandle, StepProps<DialogueStep>>(function
           const spk = step.speakers[line.s];
           if (isChoice(line) && answers[i] === undefined) return null;
           const text = textOf(i);
-          const tr = isChoice(line) ? undefined : gloss(line.tr, lang);
+          const tr = isChoice(line) ? undefined : gloss(line.tr, lang, line.fr);
           const hidden = !reveal && !isChoice(line);
           return (
             <motion.div key={i} className={`lx-bubble-row is-${spk.side}`} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}>
@@ -323,9 +324,9 @@ export const Flashcards = forwardRef<StepHandle, StepProps<FlashcardsStep>>(func
                 </div>
                 <div className="lx-card-face is-back">
                   <span className="lx-card-kicker">{lang === 'en' ? 'EN' : 'Sens'}</span>
-                  <strong>{gloss(step.cards[current].tr, lang) || tx(step.cards[current].tr as never, 'en')}</strong>
+                  <strong>{gloss(step.cards[current].tr, lang, step.cards[current].fr) || tx(step.cards[current].tr as never, 'en')}</strong>
                   {step.cards[current].ex && <p><Rich text={step.cards[current].ex!} /></p>}
-                  {lang === 'en' && step.cards[current].ex && EXAMPLE_EN[step.cards[current].ex!] && <em className="lx-card-ex-tr">{EXAMPLE_EN[step.cards[current].ex!]}</em>}
+                  {lang === 'en' && step.cards[current].ex && EXAMPLE_EN[step.cards[current].ex!] && <em className="lx-card-ex-tr">{loc(EXAMPLE_EN[step.cards[current].ex!], step.cards[current].ex)}</em>}
                 </div>
               </motion.div>
             </motion.div>

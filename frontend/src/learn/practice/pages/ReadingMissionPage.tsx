@@ -12,6 +12,7 @@ import { useUnlockedPractice } from '../unlocked';
 import { saveMissionDone } from '../../studyPath/activityStore';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { recordPracticeActivity } from '../../progress';
+import { minutesText } from '../../minutes';
 import '../mission.css';
 
 const labels = {
@@ -108,7 +109,7 @@ function ReadingMissionBody({ lang, mission }: { lang: Lang; mission: ReadingMis
             <Link to={readingPath(lang)} className="rxm-back"><ArrowLeftOutlined aria-hidden /> {c.back}</Link>
             <div className="rxm-hero-grid">
               <div>
-                <p className="rxm-tags"><LevelChip level={mission.level} size="sm" /> {c.mission} · {mission.minutes} min</p>
+                <p className="rxm-tags"><LevelChip level={mission.level} size="sm" /> {c.mission} · {minutesText(mission.minutes, lang)}</p>
                 <h1>{tx(mission.title, lang)}</h1>
                 <p className="rxm-objective">{tx(mission.brief, lang)}</p>
               </div>

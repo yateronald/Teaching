@@ -7,6 +7,7 @@ import { chime, speak, stop as stopAudio } from '../audio';
 import { AudioButton, seededShuffle } from '../player/common';
 import { celebrate } from '../player/EndScreen';
 import { recordGame, useProgress } from '../progress';
+import { loc } from '../../locale/core';
 import type { Lang } from '../types';
 import { G } from './copy';
 import { GameFrame } from './frame';
@@ -114,7 +115,7 @@ export default function PairsGame({ lang, onClose }: { lang: Lang; onClose: () =
           <section className="gx-review">
             <h3>{g.pairsWords}</h3>
             <ul className="is-grid">
-              {deck.words.map(([fr, en]) => <li key={fr}><AudioButton text={fr} lang={lang} size="sm" /><span lang="fr">{fr}</span>{lang === 'en' && <em>{en}</em>}</li>)}
+              {deck.words.map(([fr, en]) => <li key={fr}><AudioButton text={fr} lang={lang} size="sm" /><span lang="fr">{fr}</span>{lang === 'en' && <em>{loc(en, fr)}</em>}</li>)}
             </ul>
           </section>
         </motion.div>

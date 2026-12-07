@@ -118,6 +118,12 @@ body:has(.lp) { min-width: 0; }
 .lp-suggest a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--blue); white-space: nowrap; }
 .lp-suggest button { display: inline-flex; padding: 6px; border: 0; border-radius: 8px; background: transparent; color: var(--subtle); }
 .lp-suggest button:hover { background: var(--paper-2); color: var(--ink); }
+/* The language was found from the visitor's place: they can change it. */
+.lp-lang-notice { align-items: flex-start; max-width: min(420px, calc(100vw - 40px)); }
+.lp-lang-notice p { margin: 0 0 8px; line-height: 1.5; }
+.lp-lang-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lp-suggest .lp-lang-notice-pick { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-weight: 650; color: var(--blue); cursor: pointer; }
+.lp-suggest .lp-lang-credit { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--subtle); }
 @keyframes lp-rise { from { opacity: 0; transform: translateY(12px); } }
 
 .lp-announce { background: var(--navy); color: #dfe6ff; font-size: 13.5px; }
@@ -145,8 +151,36 @@ body:has(.lp) { min-width: 0; }
 .lp-nav a.is-active::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--blue); }
 .lp-header-end { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-/* Language — a segmented control, sized like the buttons beside it so the
-   two letters are readable at a glance and comfortable to tap. */
+/* Language: a menu in the header, sized like the buttons beside it… */
+.lp-langs { position: relative; display: inline-flex; }
+.lp-langs-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  font-family: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.lp-langs-btn > .anticon:first-child { font-size: 15px; color: var(--subtle); }
+.lp-langs-btn:hover, .lp-langs-btn.is-open { border-color: var(--blue); color: var(--blue); box-shadow: 0 4px 14px -8px rgba(15, 23, 42, .25); }
+.lp-langs-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.lp-langs-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 90;
+  min-width: 190px; margin: 0; padding: 6px; list-style: none;
+  border: 1px solid var(--line); border-radius: 16px; background: #fff;
+  box-shadow: 0 22px 48px -18px rgba(11, 23, 51, 0.34);
+  animation: lp-um-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lp-langs-panel[hidden] { display: none; }
+.lp-langs-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 42px; padding: 6px 12px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--ink);
+  font-family: inherit; font-size: 15px; font-weight: 650; line-height: 1.3; text-align: left; cursor: pointer;
+}
+.lp-langs-item small { margin-left: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.lp-langs-item .anticon { font-size: 13px; color: var(--blue); }
+.lp-langs-item:hover, .lp-langs-item:focus-visible { background: var(--paper); color: var(--blue); outline: none; }
+.lp-langs-item.is-current { color: var(--blue); cursor: default; }
+
+/* … and the languages side by side in the menu of phones. */
 .lp-lang {
   display: inline-flex;
   align-items: center;
@@ -159,8 +193,11 @@ body:has(.lp) { min-width: 0; }
   color: var(--subtle);
   font-size: 15px;
 }
-.lp-lang > .anticon { margin-right: 6px; font-size: 15px; }
-.lp-lang a {
+.lp-lang :is(a, button) {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   height: 30px;
@@ -172,9 +209,9 @@ body:has(.lp) { min-width: 0; }
   color: var(--muted);
   transition: background .18s ease, color .18s ease;
 }
-.lp-lang a:hover { background: var(--paper); color: var(--ink); }
-.lp-lang a.is-current { background: var(--ink); color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .22); }
-.lp-lang a.is-current:hover { background: var(--ink); color: #fff; }
+.lp-lang :is(a, button):hover { background: var(--paper); color: var(--ink); }
+.lp-lang :is(a, button).is-current { background: var(--ink); color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .22); }
+.lp-lang :is(a, button).is-current:hover { background: var(--ink); color: #fff; }
 
 /* Sign in — a real button, not a word floating between two buttons. */
 .lp-signin {
@@ -741,15 +778,14 @@ body:has(.lp) { min-width: 0; }
 /* ── Responsive ── */
 @media (max-width: 1180px) {
   .lp-header-end { gap: 8px; }
-  .lp-lang { padding-left: 8px; }
-  .lp-lang > .anticon { display: none; }
+  .lp-langs-btn { padding: 0 10px; gap: 6px; }
+  .lp-langs-btn > .anticon:first-child { display: none; }
 }
 @media (max-width: 1080px) {
   .lp-nav { gap: 0; }
   .lp-nav a { padding: 8px 9px; font-size: 14px; }
   /* Signing in matters to returning students, so it stays — it only gets narrower. */
   .lp-signin { padding: 0 12px; }
-  .lp-lang a { padding: 0 9px; }
   .lp-btn-sm { padding: 0 13px; }
 }
 @media (max-width: 1080px) {
@@ -765,7 +801,7 @@ body:has(.lp) { min-width: 0; }
   /* Phones: no blur behind the sticky header, which would be redrawn on every scroll. */
   .lp-header { background: rgba(251, 249, 245, 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .lp-header.is-scrolled { background: rgba(251, 249, 245, 0.98); }
-  .lp-nav, .lp-header-end > .lp-lang { display: none; }
+  .lp-nav, .lp-header-end > .lp-langs { display: none; }
   .lp-header-end > .lp-btn-demo { height: 38px; padding: 0 13px; font-size: 13.5px; }
   .lp-header-end { margin-left: auto; }
   .lp-burger { display: inline-flex; }
@@ -781,7 +817,7 @@ body:has(.lp) { min-width: 0; }
   .lp-mobile nav a .anticon { font-size: 13px; color: var(--subtle); }
   .lp-mobile-foot { display: flex; flex-direction: column; gap: 12px; }
   .lp-mobile-foot .lp-lang { align-self: stretch; justify-content: center; height: 48px; padding: 5px; }
-  .lp-mobile-foot .lp-lang a { flex: 1; justify-content: center; height: 38px; font-size: 15px; }
+  .lp-mobile-foot .lp-lang :is(a, button) { flex: 1 1 auto; justify-content: center; height: 38px; padding: 0 4px; font-size: 14.5px; }
   .lp-mobile-foot .lp-btn { width: 100%; height: 50px; }
 
   .lp-hero-grid, .lp-sim-grid, .lp-platform-grid, .lp-reviews-grid, .lp-faq-grid, .lp-program { grid-template-columns: minmax(0, 1fr); }

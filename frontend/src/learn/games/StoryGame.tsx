@@ -142,7 +142,7 @@ export default function StoryGame({ lang, episode, voice, hasNext, onClose, onNe
   });
 
   const you = g.storyYou;
-  const trOf = (t?: string | { en: string; fr: string }) => gloss(t, lang) || undefined;
+  const trOf = (t?: string | { en: string; fr: string }, fr?: string) => gloss(t, lang, fr) || undefined;
 
   /** A beat already played, in its final form. */
   const past = (bt: Beat, n: number) => {
@@ -157,10 +157,10 @@ export default function StoryGame({ lang, episode, voice, hasNext, onClose, onNe
             </div>
           </motion.section>
         );
-      case 'say': return <Bubble key={n} who={CAST[bt.who].name} voice={CAST[bt.who].voice} text={bt.fr} lang={lang} tr={trOf(bt.tr)} />;
-      case 'listen': return <Bubble key={n} who={CAST[bt.who].name} voice={CAST[bt.who].voice} text={bt.fr} lang={lang} tr={trOf(bt.tr)} />;
-      case 'choice': return <Bubble key={n} who={you} voice={voice} text={bt.options[0]} lang={lang} tr={trOf(bt.tr)} mine />;
-      case 'build': return <Bubble key={n} who={you} voice={voice} text={bt.words.join(' ')} lang={lang} tr={trOf(bt.tr)} mine />;
+      case 'say': return <Bubble key={n} who={CAST[bt.who].name} voice={CAST[bt.who].voice} text={bt.fr} lang={lang} tr={trOf(bt.tr, bt.fr)} />;
+      case 'listen': return <Bubble key={n} who={CAST[bt.who].name} voice={CAST[bt.who].voice} text={bt.fr} lang={lang} tr={trOf(bt.tr, bt.fr)} />;
+      case 'choice': return <Bubble key={n} who={you} voice={voice} text={bt.options[0]} lang={lang} tr={trOf(bt.tr, bt.options[0])} mine />;
+      case 'build': return <Bubble key={n} who={you} voice={voice} text={bt.words.join(' ')} lang={lang} tr={trOf(bt.tr, bt.words.join(' '))} mine />;
       case 'note':
         return (
           <motion.aside key={n} className="gx-note" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>

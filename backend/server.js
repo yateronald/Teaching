@@ -196,6 +196,7 @@ app.use('/api/password-reset', limiter(15, 40, 'Too many attempts. Please wait 1
 app.post('/api/demo-requests', limiter(60, 10, 'Too many requests. Please try again later.'));
 // Marketing campaigns: registrations are rare and typed by hand; views and clicks are beacons.
 app.post(/^\/api\/public\/promotions\/[^/]+\/register$/, limiter(60, 12, 'Too many registrations from this connection. Please try again later.'));
+app.use('/api/public/language', limiter(5, 120, 'Too many requests'));
 app.use('/api/public/promotions/track', limiter(5, 300, 'Too many requests', { handler: (_req, res) => res.status(204).end() }));
 // The website beacon: generous enough for a real visitor reading several
 // pages, and silent when exceeded so a flood learns nothing from the answer.
@@ -305,6 +306,8 @@ app.use('/api/learn/progress', require('./routes/learnProgress'));
 app.use('/api/learn/habits', require('./routes/learnHabits'));
 app.use('/api/learn/points', require('./routes/learnPoints'));
 app.use('/api/learn', require('./routes/learnContent'));
+// The language of a visitor's region (Hindi, Punjabi or English).
+app.use('/api/public/language', require('./routes/publicLanguage'));
 app.use('/api/admin/learners', require('./routes/adminLearners'));
 app.use('/api/admin/learn-insights', require('./routes/adminLearnInsights'));
 app.use('/api/admin/learn-points', require('./routes/adminLearnPoints'));

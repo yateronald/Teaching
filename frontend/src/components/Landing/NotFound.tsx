@@ -9,6 +9,7 @@ import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import { useDemoModal, usePublicPage } from './publicPage';
 import './LandingPage.css';
+import { htmlLang } from '../../locale/core';
 import './TopicPage.css';
 
 // ============================================================
@@ -43,7 +44,7 @@ const NotFound: React.FC<{ lang?: Lang }> = ({ lang: forced }) => {
   usePublicPage(lang);
 
   return (
-    <div className="lp tp" lang={lang}>
+    <div className="lp tp" lang={htmlLang(lang)}>
       <SEO lang={lang} title={c.title} description={c.text} path={pathname} noindex />
       <SiteHeader lang={lang} alternates={PATHS} sectionBase={PATHS[lang]} onDemo={openDemo} />
 

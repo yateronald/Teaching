@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { canadaExamQuestions } from './canada-exam-questions.mjs';
+import { createLocalePacks } from './locale/pack.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'learn-private');
@@ -32,6 +33,13 @@ if (process.argv.includes('--check')) {
 
 const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 try {
+  // The lessons first, a few at a time: ssr.ts imports every course at once, and on
+  // a busy machine one of them could wait longer than the minute Vite allows.
+  await vite.ssrLoadModule('/src/learn/types.ts');
+  const allCourses = fs.readdirSync(path.join(root, 'src', 'learn', 'content', 'courses')).filter(f => f.endsWith('.ts'));
+  for (let i = 0; i < allCourses.length; i += 12) {
+    await Promise.all(allCourses.slice(i, i + 12).map(f => vite.ssrLoadModule(`/src/learn/content/courses/${f}`)));
+  }
   await vite.ssrLoadModule('/src/learn/ssr.ts');
   const { buildStudyPlan } = await vite.ssrLoadModule('/src/learn/studyPath/builder.ts');
   const { STUDY_GOALS } = await vite.ssrLoadModule('/src/learn/studyPath/types.ts');
@@ -140,6 +148,8 @@ try {
   const samples = [];
   const counts = { visitor: 0, free: 0, premium: 0 };
   const practiceCounts = { visitor: 0, free: 0, premium: 0 };
+  // Hindi and Punjabi, behind the same wall as the lessons (locale/pack.mjs).
+  const locales = createLocalePacks();
 
   const SAMPLE_RE = /[A-Za-z0-9 ,.;:!?()-]{32,}/g;
   const allStrings = (v) => {
@@ -189,6 +199,7 @@ try {
     const courseExamples = Object.fromEntries(Object.entries(examples).filter(([fr]) => fullJson.includes(JSON.stringify(fr).slice(1, -1))));
     if (allOpen) {
       Object.assign(publicExamples, courseExamples);
+      locales.course(id, { about: mod.about, lessons, tiers });
       continue;
     }
     const outline = lessons.map(l => (tiers[l.id] === 'visitor' ? l : {
@@ -199,6 +210,7 @@ try {
       locked: tiers[l.id],
     }));
     fs.writeFileSync(path.join(TMP, 'public', 'courses', `${id}.json`), JSON.stringify({ about: mod.about ?? null, lessons: outline }));
+    locales.course(id, { outline, about: mod.about, lessons, tiers, examples: courseExamples });
     publishedTexts.push(JSON.stringify(outline));
     fs.writeFileSync(path.join(TMP, 'courses', `${id}.json`), JSON.stringify({
       id, about: mod.about ?? null, lessons, tiers, audio,
@@ -220,6 +232,7 @@ try {
     readingTextsMap.set(id, text);
     const tier = itemTierOf('text', id);
     practiceCounts[tier]++;
+    locales.practice('text', id, text, tier);
     const keys = collectKeys([...text.glossary.map(g => [g.fr, 'f']), ...text.focus.examples.map(e => [e.fr, 'f'])]);
     if (tier === 'visitor') {
       keys.forEach(k => openKeys.add(k));
@@ -245,6 +258,7 @@ try {
     const course = (await vite.ssrLoadModule(`/src/learn/practice/ear/courses/${id}.ts`)).default;
     const tier = itemTierOf('ear', id);
     practiceCounts[tier]++;
+    locales.practice('ear', id, course, tier);
     const pairs = [
       ...course.examples.flatMap(e => (e.natural ? [[e.say, e.voice], [e.natural, e.voice]] : [[e.say, e.voice]])),
       ...course.items.map(it => [it.say, it.voice]),
@@ -274,6 +288,7 @@ try {
     for (const [id, dlg] of Object.entries(mod)) {
       const tier = itemTierOf('dialogue', id);
       practiceCounts[tier]++;
+      locales.practice('dialogue', id, dlg, tier);
       const keys = collectKeys(dlg.lines.map(l => [l.fr, dlg.speakers[l.who].voice]));
       if (tier === 'visitor') {
         pub[id] = dlg;
@@ -301,6 +316,7 @@ try {
   for (const m of MISSIONS) {
     const tier = itemTierOf('mission', m.id);
     practiceCounts[tier]++;
+    locales.practice('mission', m.id, m, tier);
     const keys = collectKeys(m.documents.map(d => [missionAudio(d), missionVoice(d)]));
     if (tier === 'visitor') {
       pubMissions.push(m);
@@ -333,6 +349,7 @@ try {
   for (const e of allDocs.values()) {
     const tier = itemTierOf('doc', e.id);
     practiceCounts[tier]++;
+    locales.practice('doc', e.id, e, tier);
     const pairs = [
       ...LISTENING_VOICES.map(v => [passageAudio(e), v]),
       ...e.segments.map(seg => [seg, e.voice]),
@@ -372,6 +389,7 @@ try {
   for (const d of DICTATIONS) {
     const tier = itemTierOf('dictation', d.id);
     practiceCounts[tier]++;
+    locales.practice('dictation', d.id, d, tier);
     const pairs = DICTATION_VOICES.flatMap(v => [[d.text, v], ...d.rules.flatMap(r => r.examples.map(ex => [ex.fr, v]))]);
     const keys = collectKeys(pairs);
     if (tier === 'visitor') {
@@ -605,6 +623,9 @@ try {
   }
   fs.writeFileSync(path.join(TMP, 'public', 'example-translations.json'), JSON.stringify(publicExamples));
 
+  // ── 5b. The same content in Hindi and Punjabi ──
+  const localeReport = locales.write(TMP, { quiz: pathModules, examples, publicExamples });
+
   // ── 6. The access lists (public: the website shows locks with them) ──
   const lists = (l) => ({
     courses: [...l.courses].sort(),
@@ -627,6 +648,7 @@ try {
 
   console.log(`✓ Learn access: ${counts.visitor} lessons open to visitors, ${counts.free} with a free account, ${counts.premium} Premium`);
   console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+  console.log(`  ${localeReport}`);
 } finally {
   await vite.close();
 }

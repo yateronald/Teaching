@@ -13,6 +13,8 @@ import { siteApi, type ApiError } from '../account/api';
 import { loadAccount, registerAccessRevokeListener } from '../account/store';
 import { registerRecordings } from '../audio';
 import { addExampleTranslations } from './examples';
+import { addTranslations, locale } from '../../locale/core';
+import { loadCourseTexts } from '../../locale/packs';
 
 type CourseModule = { default: Lesson[]; about?: CourseAbout };
 const loaders = import.meta.glob<CourseModule>('./courses/*.ts');
@@ -46,7 +48,7 @@ export function loadLessons(courseId: string): Promise<Lesson[]> {
   if (!p) {
     const loader = loaders[`./courses/${courseId}.ts`];
     p = loader
-      ? loader().then(m => {
+      ? Promise.all([loader(), loadCourseTexts(courseId)]).then(([m]) => {
         if (!outlines.has(courseId)) outlines.set(courseId, m.default);
         if (!cache.has(courseId)) registerLessons(courseId, m.default, m.about);
         return cache.get(courseId)!;
@@ -100,14 +102,15 @@ export function loadFullCourse(courseId: string, { retry = false } = {}): Promis
   const p = (async (): Promise<FullResult> => {
     await loadLessons(courseId);
     try {
-      const data = await siteApi<{ lessons: Lesson[]; about: CourseAbout | null; audio: { keys: string[]; sealed: string[] }; examples: Record<string, string> }>(
-        `/learn/content/courses/${encodeURIComponent(courseId)}`);
+      const data = await siteApi<{ lessons: Lesson[]; about: CourseAbout | null; audio: { keys: string[]; sealed: string[] }; examples: Record<string, string>; texts?: Record<string, string> }>(
+        `/learn/content/courses/${encodeURIComponent(courseId)}${locale() === 'en' ? '' : `?language=${locale()}`}`);
       if (myEpoch !== revokeEpoch) {
         full.delete(courseId);
         return 'premium';
       }
       registerRecordings(data.audio?.keys, data.audio?.sealed);
       addExampleTranslations(data.examples);
+      addTranslations(data.texts, 'lessons');
       const byId = new Map(data.lessons.map(l => [l.id, l]));
       const merged = (cache.get(courseId) ?? []).map(l => byId.get(l.id) ?? l);
       registerLessons(courseId, merged, data.about ?? undefined);

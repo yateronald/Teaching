@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MailOutlined } from '@ant-design/icons';
 import { BRAND_LOGO, CONTACT_EMAIL, LANDING, PATHS, type Lang } from './landingContent';
+import { LanguageLinks } from './LanguageMenu';
 import { OFFERS_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
 import { TOPICS } from './topicContent';
 import { LEARN_HOME } from '../../learn/entry';
@@ -63,10 +64,7 @@ const SiteFooter: React.FC<Props> = ({ lang, sectionBase = '', onDemo }) => {
               ))}
             </ul>
             <p className="lp-footer-title is-spaced">{f.languages}</p>
-            <ul className="lp-footer-langs">
-              <li><Link to={PATHS.en} hrefLang="en" lang="en">English</Link></li>
-              <li><Link to={PATHS.fr} hrefLang="fr" lang="fr">Français</Link></li>
-            </ul>
+            <LanguageLinks lang={lang} />
           </nav>
         </div>
         <div className="lp-footer-bottom">

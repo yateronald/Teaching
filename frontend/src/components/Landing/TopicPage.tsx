@@ -15,6 +15,7 @@ import { useDemoModal, usePublicPage } from './publicPage';
 import './LandingPage.css';
 import { PromoProvider } from '../../promo/PromoProvider';
 import { PromoBar } from '../../promo/placements';
+import { htmlLang } from '../../locale/core';
 import './TopicPage.css';
 
 // ============================================================
@@ -30,7 +31,7 @@ interface Props { topic: TopicId; lang?: Lang }
 const TopicPage: React.FC<Props> = ({ topic, lang = 'en' }) => {
   const t = TOPICS[lang][topic];
   const ui = TOPIC_UI[lang];
-  const home = LANDING[lang];
+  const landing = LANDING[lang];
   const { openDemo, modal } = useDemoModal();
   usePublicPage(lang);
   const quote = t.quote === undefined ? null : QUOTES[t.quote];
@@ -38,17 +39,17 @@ const TopicPage: React.FC<Props> = ({ topic, lang = 'en' }) => {
 
   return (
     <PromoProvider lang={lang}>
-    <div className="lp tp" lang={lang}>
+    <div className="lp tp" lang={htmlLang(lang)}>
       <SEO
         lang={lang}
         title={t.meta.title}
         description={t.meta.description}
         path={TOPIC_PATHS[topic][lang]}
-        imageAlt={home.meta.ogAlt}
+        imageAlt={landing.meta.ogAlt}
         alternates={TOPIC_PATHS[topic]}
         jsonLd={topicJsonLd(topic, lang)}
       />
-      <a href="#main" className="lp-skip">{home.skip}</a>
+      <a href="#main" className="lp-skip">{landing.skip}</a>
 
       <PromoBar />
       <SiteHeader lang={lang} alternates={TOPIC_PATHS[topic]} sectionBase={PATHS[lang]} onDemo={openDemo} />
@@ -180,7 +181,7 @@ const TopicPage: React.FC<Props> = ({ topic, lang = 'en' }) => {
             <header className="lp-head is-left">
               <p className="lp-eyebrow">{ui.faqEyebrow}</p>
               <h2 id="tp-faq-title">{t.faqTitle}</h2>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="lp-faq-mail"><MailOutlined /> {home.faq.more}</a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="lp-faq-mail"><MailOutlined /> {landing.faq.more}</a>
             </header>
             <div className="lp-faq-list">
               {t.faq.map((item, i) => (
@@ -221,9 +222,9 @@ const TopicPage: React.FC<Props> = ({ topic, lang = 'en' }) => {
             <p>{ui.finale.sub}</p>
             <div className="lp-finale-ctas">
               <button type="button" className="lp-btn lp-btn-light lp-btn-lg" onClick={openDemo}>{ui.demo}<ArrowRightOutlined /></button>
-              <a href="/login" className="lp-finale-login">{home.finale.login}</a>
+              <a href="/login" className="lp-finale-login">{landing.finale.login}</a>
             </div>
-            <p className="lp-finale-trust"><SafetyCertificateOutlined /> {home.finale.trust}</p>
+            <p className="lp-finale-trust"><SafetyCertificateOutlined /> {landing.finale.trust}</p>
           </div>
         </section>
       </main>

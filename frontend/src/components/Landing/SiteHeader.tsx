@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CalendarOutlined, CloseOutlined, CrownOutlined, ExperimentOutlined, ExportOutlined, GlobalOutlined, LogoutOutlined,
+  CalendarOutlined, CloseOutlined, CrownOutlined, ExperimentOutlined, ExportOutlined, LogoutOutlined,
   MenuOutlined, RightOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { BRAND_LOGO, LANDING, PATHS, type Lang } from './landingContent';
+import { LanguageMenu, LanguageNotice, LanguageRow } from './LanguageMenu';
 import { LEARN_HOME } from '../../learn/entry';
 import { launchExamPortalWithConfirm } from '../../learn/account/billingApi';
 import { UserMenu } from '../../learn/account/UserMenu';
@@ -74,16 +75,6 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
   const demo = () => { setMenuOpen(false); onDemo(); };
   const learnActive = typeof alternates[lang] === 'string' && alternates[lang].startsWith(LEARN_HOME[lang]);
   const navItems = SECTIONS.map(id => ({ id, label: c.nav[id], href: `${sectionBase}#${id}` }));
-  const langSwitch = (
-    <div className="lp-lang" role="group" aria-label={c.nav.language}>
-      <GlobalOutlined aria-hidden />
-      {(['en', 'fr'] as Lang[]).map(l => (
-        <Link key={l} to={alternates[l]} hrefLang={l} lang={l} className={l === lang ? 'is-current' : ''} aria-current={l === lang ? 'page' : undefined}>
-          {l.toUpperCase()}
-        </Link>
-      ))}
-    </div>
-  );
 
   const mobileAccount = () => {
     if (!identity) {
@@ -156,6 +147,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
 
   return (
     <>
+      <LanguageNotice lang={lang} />
       <header ref={headerRef} className={`lp-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-open' : ''}`}>
         <div className="lp-wrap lp-header-row">
           <Link to={PATHS[lang]} className="lp-brand" aria-label="Learn French with Natives">
@@ -167,7 +159,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
             <Link to={LEARN_HOME[lang]} className={`lp-nav-learn${learnActive ? ' is-active' : ''}`}>{learnLabel}</Link>
           </nav>
           <div className="lp-header-end">
-            {langSwitch}
+            <LanguageMenu lang={lang} alternates={alternates} label={c.nav.language} />
             {identity ? <UserMenu lang={lang} variant="header" /> : <a href="/login" className="lp-signin">{c.nav.signIn}</a>}
             <button type="button" className="lp-btn lp-btn-demo lp-btn-sm" onClick={demo} aria-label={c.nav.demo}>
               <CalendarOutlined aria-hidden />
@@ -187,7 +179,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
           <Link to={LEARN_HOME[lang]} onClick={() => setMenuOpen(false)} className="lp-mobile-learn">{learnLabel}<RightOutlined /></Link>
         </nav>
         <div className="lp-mobile-foot">
-          {langSwitch}
+          <LanguageRow lang={lang} alternates={alternates} label={c.nav.language} />
           {mobileAccount()}
           <button type="button" className="lp-btn lp-btn-demo" onClick={demo}><CalendarOutlined aria-hidden /> {c.nav.demo}</button>
         </div>

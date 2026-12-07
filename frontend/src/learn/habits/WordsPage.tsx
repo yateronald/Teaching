@@ -12,6 +12,7 @@ import { habitPath, hubPath, progressPath } from '../paths';
 import { useProgress } from '../progress';
 import { Crumbs, LearnShell, useMounted } from '../shell';
 import { UI } from '../ui';
+import { loadWordTexts } from '../../locale/packs';
 import type { Lang } from '../types';
 import { habitsCopy } from './copy';
 import { DAY_MS, dueQueue, endOfToday, isMastered, liveWords, previewIntervals, type Grade, type WordCard } from './model';
@@ -129,12 +130,20 @@ export default function WordsPage({ lang }: { lang: Lang }) {
   const now = Date.now();
   const queue = useMemo(() => dueQueue(p.words, now, 20), [p.words, now]);
 
+  // Hindi and Punjabi readers: the meanings of their words.
+  const [, setTexts] = useState(0);
+  useEffect(() => {
+    let on = true;
+    void loadWordTexts(liveWords(p.words).map(([, c]) => c)).then(() => { if (on) setTexts(n => n + 1); });
+    return () => { on = false; };
+  }, [p.words]);
+
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return liveWords(p.words)
-      .filter(([, c]) => !q || c.w.toLowerCase().includes(q) || (c.e ?? '').toLowerCase().includes(q) || (c.f ?? '').toLowerCase().includes(q))
+      .filter(([, c]) => !q || c.w.toLowerCase().includes(q) || (c.e ?? '').toLowerCase().includes(q) || (c.f ?? '').toLowerCase().includes(q) || wordMeaning(c, lang).toLowerCase().includes(q))
       .sort((a, b) => (a[1].t === 0 ? 1 : 0) - (b[1].t === 0 ? 1 : 0) || a[1].d - b[1].d);
-  }, [p.words, query]);
+  }, [p.words, query, lang]);
 
   const dueLabel = (c: WordCard) => {
     if (isMastered(c)) return { cls: 'is-mastered', text: `★ ${t.next(Math.ceil((c.d - now) / DAY_MS))}` };

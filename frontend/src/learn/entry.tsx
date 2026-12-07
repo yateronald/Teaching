@@ -3,11 +3,15 @@
 // pre-rendered learning page, main.tsx calls preloadLearn() so React finds the
 // same tree as the HTML; the build-time pre-render calls setLearnApp().
 import { lazy, Suspense, type ComponentType } from 'react';
+import { locale } from '../locale/core';
+import { loadCatalog } from '../locale/packs';
 import type { Lang } from './types';
 
 type AppComponent = ComponentType<{ lang: Lang }>;
 let Loaded: AppComponent | null = null;
-const load = () => import('./LearnApp');
+const loadApp = () => import('./LearnApp');
+/** With its titles in Hindi or Punjabi, for those who read in one of them. */
+const load = () => (locale() === 'en' ? loadApp() : Promise.all([loadApp(), loadCatalog()]).then(([m]) => m));
 const Lazy = lazy(load);
 
 /** Home of the free courses, in each language (the site header links to it). */

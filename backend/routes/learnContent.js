@@ -13,6 +13,7 @@ const { ipKeyGenerator } = require('express-rate-limit');
 const site = require('../services/siteSession');
 const { reaches } = require('../services/learnAccess');
 const { getMode } = require('../services/learnMode');
+const texts = require('../services/learnTexts');
 
 const router = express.Router();
 
@@ -72,6 +73,8 @@ router.get('/content/courses/:id', site.siteAuth(), perAccount, async (req, res)
         return res.status(403).json({ error: 'This course is part of Premium.', code: 'PREMIUM', needed });
     }
 
+    // Hindi or Punjabi readers: the translation of these very lessons.
+    const language = texts.languageAsked(req.query.language);
     const audioKeys = new Set();
     for (const l of allowed) for (const k of (course.audio?.[l.id] || [])) audioKeys.add(k);
     const sealed = (course.sealed || []).filter(k => audioKeys.has(k));
@@ -86,6 +89,7 @@ router.get('/content/courses/:id', site.siteAuth(), perAccount, async (req, res)
         lessons: allowed,
         audio: { keys: [...audioKeys], sealed },
         examples: course.examples || {},
+        ...(language ? { texts: texts.courseTexts(readPack, language, id, allowed.map(l => l.id)) } : {}),
     });
 });
 
@@ -107,6 +111,7 @@ router.get('/content/practice/:kind/:id', site.siteAuth(), perAccount, async (re
     if (!item) return res.status(404).json({ error: 'Not found', code: 'NOT_FOUND' });
 
     const level = mode === 'free' ? 'premium' : req.siteAccess.level;
+    const language = texts.languageAsked(req.query.language);
     const needed = item.tier || 'premium';
     if (!reaches(level, needed)) {
         if (!req.siteUser) return res.status(401).json({ error: 'Please sign in.', code: 'SIGN_IN', needed });
@@ -124,7 +129,20 @@ router.get('/content/practice/:kind/:id', site.siteAuth(), perAccount, async (re
         data: item.data ?? null,
         audio: item.audio || { keys: [], sealed: [] },
         textAudio: item.textAudio || null,
+        ...(language ? { texts: texts.practiceTexts(readPack, language, kind, id) } : {}),
     });
+});
+
+// The words of a review and the questions of a quiz come from many lessons at
+// once: their translations are asked for by key (frontend/src/locale/packs.ts).
+router.post('/content/texts', site.siteWriteGuard, site.siteAuth({ required: true }), perAccount, (req, res) => {
+    res.setHeader('Cache-Control', 'private, no-store');
+    const language = texts.languageAsked(req.body?.language);
+    const keys = Array.isArray(req.body?.keys) ? req.body.keys : null;
+    if (!language || !keys || keys.length > 1500 || keys.some(k => typeof k !== 'string' || !/^[a-z0-9]{1,12}$/.test(k))) {
+        return res.status(400).json({ error: 'Invalid request', code: 'INVALID' });
+    }
+    return res.json({ texts: texts.textsFor(readPack, language, keys) });
 });
 
 module.exports = router;

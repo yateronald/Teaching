@@ -22,6 +22,7 @@ import {
   type SearchEntry,
   type SearchKind,
 } from '../studyPath/searchIndex';
+import { sourceOf } from '../../locale/core';
 import { LEVELS, type Lang, type Level } from '../types';
 
 const INITIAL_LIMIT = 20;
@@ -136,7 +137,7 @@ export function AcademySearchResults({
               key={term}
               type="button"
               className="acs-sug-chip"
-              onClick={() => onQueryChange(term)}
+              onClick={() => onQueryChange(sourceOf(term))}
             >
               {term}
             </button>

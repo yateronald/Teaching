@@ -30,6 +30,7 @@ import { countWords, formatGrade, readDictationBest } from './diff';
 import {
   courseMethod, DICTATION_METHODS, type DictationMethod, type DictationVoice,
 } from './types';
+import { minutesText } from '../../minutes';
 import '../practice.css';
 import './dictation.css';
 
@@ -310,7 +311,7 @@ export default function DictationLibraryPage({ lang }: { lang: Lang }) {
                           <p className="dx-card-focus">{d.focus.map(f => tx(f, lang)).join(' · ')}</p>
 
                           <div className="dx-card-foot">
-                            <span className="dx-card-meta">{c.words(words)} · {d.minutes} min</span>
+                            <span className="dx-card-meta">{c.words(words)} · {minutesText(d.minutes, lang)}</span>
                             {locked ? (
                               <LockActionPill lang={lang} tier={tier} compact />
                             ) : (

@@ -51,6 +51,9 @@
     -->
     <style>
       .app-route #root > .lp { display: none; }
+      /* A visitor who reads in Hindi or Punjabi (src/locale): the English page is not shown first. Never more than 6 seconds. */
+      .lang-wait #root { visibility: hidden; animation: lang-show 0s 6s forwards; }
+      @keyframes lang-show { to { visibility: visible; } }
     </style>
     <!--app-head-->
     <script>
@@ -61,6 +64,15 @@
         if ((page && page !== '*' && path.replace(/\/?$/, '/') !== page) || (page === '*' && isKnownSpa)) {
           document.documentElement.classList.add('app-route');
           document.title = 'Learn French with Natives';
+        }
+        // The same rules as src/locale/choice.ts, which decides.
+        if (!isKnownSpa && !/^\/fr(\/|$)/.test(path)) {
+          try {
+            var asked = /[?&]lang=(en|hi|pa)/.exec(location.search);
+            var saved = JSON.parse(localStorage.getItem('lfwn-locale') || 'null');
+            var lang = asked ? asked[1] : saved ? saved.locale : /^(hi|pa)/i.test(navigator.language) || /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? '?' : 'en';
+            if (lang !== 'en') document.documentElement.classList.add('lang-wait');
+          } catch (e) { /* English */ }
         }
       })();
     </script>

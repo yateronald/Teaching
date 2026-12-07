@@ -20,6 +20,7 @@ import { PromoBar } from './placements';
 import { PromoProvider } from './PromoProvider';
 import { usePromo } from './context';
 import '../components/Landing/LandingPage.css';
+import { htmlLang } from '../locale/core';
 import '../components/Landing/TopicPage.css';
 
 const WHY_ICONS = [<VideoCameraOutlined />, <TeamOutlined />, <CalendarOutlined />, <SafetyCertificateOutlined />];
@@ -71,7 +72,7 @@ export default function OffersPage({ lang = 'en' }: { lang?: Lang }) {
   usePublicPage(lang);
   return (
     <PromoProvider lang={lang} area="offers">
-      <div className="lp tp" lang={lang}>
+      <div className="lp tp" lang={htmlLang(lang)}>
         <SEO lang={lang} title={c.metaTitle} description={c.metaDescription} path={OFFERS_PATH[lang]} alternates={OFFERS_PATH} />
         <a href="#main" className="lp-skip">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
         <PromoBar />

@@ -12,8 +12,9 @@ import { coursePath } from '../catalog';
 import { finalPath, hasAutostart, hubPath, lessonPath } from '../paths';
 import { ladderState, PASS_MARK, recordLesson, REVIEW_MARK, useProgress, type BadgeId } from '../progress';
 import { lessonJsonLd } from '../schema';
-import { Crumbs, LearnShell, LevelChip, TeacherCta, useDemo, useMounted } from '../shell';
-import { gloss, LEVELS, tx, type CourseMeta, type Lang, type Lesson } from '../types';
+import { Crumbs, KEEP_FRENCH, LearnShell, LevelChip, TeacherCta, useDemo, useMounted } from '../shell';
+import { sourceOf } from '../../locale/core';
+import { gloss, LEVELS, tx, txSource, type CourseMeta, type Lang, type Lesson } from '../types';
 import { audienceOfCategory } from '../../promo/model';
 import { UI } from '../ui';
 import { useLessons } from '../useLessons';
@@ -43,7 +44,7 @@ export function useScrollLock(on: boolean) {
 }
 
 export function Overlay({ children }: { children: React.ReactNode }) {
-  return createPortal(<div className="lp lx lx-overlay">{children}</div>, document.body);
+  return createPortal(<div className={`lp lx lx-overlay ${KEEP_FRENCH.className}`} translate={KEEP_FRENCH.translate}>{children}</div>, document.body);
 }
 
 function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; course: CourseMeta; lesson: Lesson; lessons: Lesson[]; unlock: ReturnType<typeof useCourseUnlock> }) {
@@ -117,7 +118,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   }, [lesson, next, course, lang, afterHref, ladder, title, account.user]);
 
   const start = () => {
-    trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: tx(course.title, lang), itemTitle: title });
+    trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: txSource(course.title, lang), itemTitle: sourceOf(title) });
     setRun(n => n + 1);
     setPhase('play');
   };
@@ -215,7 +216,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
                             />
                           )}
                         </td>
-                        <td>{gloss(g, lang) || (typeof g === 'string' ? g : g.en)}</td>
+                        <td>{gloss(g, lang, fr) || (typeof g === 'string' ? g : g.en)}</td>
                       </tr>
                     ))}
                   </tbody>

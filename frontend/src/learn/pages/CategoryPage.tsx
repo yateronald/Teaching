@@ -28,6 +28,7 @@ import { ReadingPromo } from '../practice/parts';
 import { Reveal } from '../components/Reveal';
 import { UI } from '../ui';
 import { useCourseAbout } from '../useLessons';
+import { minutesText } from '../minutes';
 
 const STAGE_COLLAPSE_LIMIT = 6;
 
@@ -604,7 +605,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
               <Link to={placementPath(lang)} className="lx-cat-test-card">
                 <span className="lx-cat-test-media" aria-hidden>
                   <img src={imageUrl('placement', 640)} alt="" loading="lazy" decoding="async" width="640" height="360" />
-                  <span className="lx-cat-test-badge"><ClockCircleOutlined /> ≈ 10 min</span>
+                  <span className="lx-cat-test-badge"><ClockCircleOutlined /> ≈ {minutesText(10, lang)}</span>
                 </span>
                 <span className="lx-cat-test-body">
                   <span className="lx-cat-test-eyebrow">{ui.placement.eyebrow}</span>

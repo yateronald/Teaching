@@ -13,6 +13,7 @@ import { DAILY_GOALS } from './model';
 import { setDailyGoal, useHabits } from './store';
 import { promptInstall, useCanInstall } from './pwa';
 import { getChatQuota } from './api';
+import { minutesText } from '../minutes';
 import './habits.css';
 
 /** Snowflake, drawn here (no matching icon in the set). */
@@ -35,7 +36,7 @@ function GoalRing({ minutes, goal, lang }: { minutes: number; goal: number; lang
       </svg>
       <span className="hb-ring-label" aria-hidden>
         {done ? <CheckCircleFilled style={{ fontSize: 26, color: '#0f7a52', margin: '0 auto 2px' }} /> : <strong>{minutes}</strong>}
-        <small>{done ? `${minutes} min` : `/ ${goal} min`}</small>
+        <small>{done ? minutesText(minutes, lang) : `/ ${minutesText(goal, lang)}`}</small>
       </span>
     </div>
   );
@@ -89,7 +90,7 @@ export function TodayPanel({ lang, streak }: { lang: Lang; streak?: number }) {
                   aria-pressed={h.goal === g}
                   onClick={() => { setDailyGoal(g); setEditGoal(false); }}
                 >
-                  {g} min
+                  {minutesText(g, lang)}
                 </button>
               ))}
             </div>

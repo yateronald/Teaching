@@ -1,0 +1,6 @@
+/* Hindi (Devanagari) and Punjabi (Gurmukhi), with hi.css or pa.css.
+
+   The letters of a word hang from one line: spacing them out, or tightening them,
+   breaks it. Vowel signs above and below need room that Latin titles do not. */
+:is(html:lang(hi), html:lang(pa)) .lp *:not(:lang(fr)) { letter-spacing: normal !important; }
+:is(html:lang(hi), html:lang(pa)) .lp :is(h1, h2, h3, h4):not(:lang(fr)) { line-height: 1.32 !important; }

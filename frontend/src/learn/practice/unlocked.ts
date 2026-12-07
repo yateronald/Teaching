@@ -7,6 +7,7 @@ import { canOpen, itemTier } from '../access';
 import { siteApi, type ApiError } from '../account/api';
 import { effectiveLevel, loadAccount, registerAccessRevokeListener, useAccount } from '../account/store';
 import { registerRecordings } from '../audio';
+import { addTranslations, locale } from '../../locale/core';
 import { registerTextAudio } from './useNarration';
 import type { Narration, NarrationId } from './types';
 
@@ -19,6 +20,8 @@ interface PracticeApiResponse<T> {
   data: T | null;
   audio?: { keys?: string[]; sealed?: string[] };
   textAudio?: Partial<Record<NarrationId, Narration>> | null;
+  /** Its texts in Hindi or Punjabi (src/locale). */
+  texts?: Record<string, string>;
 }
 
 const unlocked = new Map<string, unknown>();
@@ -52,8 +55,9 @@ async function fetchUnlocked<T>(kind: PracticeKind, id: string): Promise<{ statu
     const myEpoch = revokeEpoch;
     p = (async () => {
       try {
-        const res = await siteApi<PracticeApiResponse<T>>(`/learn/content/practice/${kind}/${encodeURIComponent(id)}`);
+        const res = await siteApi<PracticeApiResponse<T>>(`/learn/content/practice/${kind}/${encodeURIComponent(id)}${locale() === 'en' ? '' : `?language=${locale()}`}`);
         if (myEpoch !== revokeEpoch) return { status: 'locked' as const };
+        addTranslations(res.texts, 'lessons');
         if (res.audio) registerRecordings(res.audio.keys, res.audio.sealed);
         if (kind === 'text' && res.textAudio) registerTextAudio(id, res.textAudio);
         unlocked.set(key, res.data);

@@ -3,6 +3,7 @@
 // updateProgress (progress.ts), so it is saved on the account and synced like
 // the rest of the progress. Visitors keep nothing.
 import { useMemo } from 'react';
+import { loc } from '../../locale/core';
 import { tx, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { getProgressSnapshot, streak, updateProgress, useProgress, type Progress } from '../progress';
 import { isSignedIn } from '../account/store';
@@ -251,5 +252,5 @@ export function useHabits(): HabitSummary {
 }
 
 /** Meaning of a word in the page's language (French pages: the French explanation when there is one). */
-export const wordMeaning = (c: Pick<WordCard, 'e' | 'f'>, lang: Lang) => (lang === 'fr' ? c.f || c.e || '' : c.e || c.f || '');
+export const wordMeaning = (c: Pick<WordCard, 'w' | 'e' | 'f'>, lang: Lang) => (lang === 'fr' ? c.f || c.e || '' : loc(c.e || '', c.f || c.w) || c.f || '');
 

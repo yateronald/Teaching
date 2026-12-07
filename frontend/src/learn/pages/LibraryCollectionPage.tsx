@@ -19,6 +19,7 @@ import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell'
 import { setStudyGoal } from '../studyPath/activityStore';
 import { LEVELS, tx, type CategoryId, type CourseMeta, type Lang, type Level } from '../types';
 import { UI } from '../ui';
+import { minutesText } from '../minutes';
 import './library.css';
 
 /* ══════════════════════════════════════════
@@ -33,7 +34,7 @@ const FLAT_PAGE = 18;
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const formatTotalTime = (mins: number, lang: Lang): string => {
-  if (mins < 60) return `${mins} min`;
+  if (mins < 60) return minutesText(mins, lang);
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   return lang === 'fr' ? `${h} h${m ? ` ${m}` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;

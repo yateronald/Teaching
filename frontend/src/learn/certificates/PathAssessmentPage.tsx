@@ -18,6 +18,7 @@ import { goalById } from '../studyPath/copy';
 import { isCanadaExamGoal, type StudyGoalId } from '../studyPath/types';
 import { UI } from '../ui';
 import { tx, type Lang, type Level } from '../types';
+import { loadQuizTexts } from '../../locale/packs';
 import { AssessmentExamConsole } from './AssessmentExamConsole';
 import {
   CERTIFICATES_API,
@@ -32,6 +33,7 @@ import {
   type FinalSubmitResponse,
 } from './model';
 import { notifyMasteryUpdated, usePathMastery } from './usePathMastery';
+import { minutesText } from '../minutes';
 import './certificates.css';
 
 interface Props {
@@ -124,7 +126,7 @@ function Assessment({ lang, goal, level }: Props) {
 
   useEffect(() => {
     let active = true;
-    siteApi<AssessmentStatus>(endpoint).then(data => {
+    siteApi<AssessmentStatus>(endpoint).then(loadQuizTexts).then(data => {
       if (!active) return;
       setStatus(data);
       setError('');
@@ -171,7 +173,7 @@ function Assessment({ lang, goal, level }: Props) {
   };
 
   const start = () => perform(async () => {
-    const next = await siteApi<{ attempt: AssessmentAttempt } | { certificate: EarnedCertificate }>(`${endpoint}/start`, { body: {} });
+    const next = await siteApi<{ attempt: AssessmentAttempt } | { certificate: EarnedCertificate }>(`${endpoint}/start`, { body: {} }).then(loadQuizTexts);
     if ('certificate' in next) {
       setStatus(prev => prev ? { ...prev, certificate: next.certificate } : prev);
     } else {
@@ -186,7 +188,7 @@ function Assessment({ lang, goal, level }: Props) {
     const next = await siteApi<FinalSubmitResponse>(
       `${CERTIFICATES_API}/assessment/${attempt.id}/submit`,
       { body: { answers } },
-    );
+    ).then(loadQuizTexts);
     setAttempt(null);
     setResult(next.result);
     setReview(next.review ?? []);
@@ -397,7 +399,7 @@ function Assessment({ lang, goal, level }: Props) {
           </div>
           <div>
             <dt><ClockCircleOutlined aria-hidden /> {fr ? 'Durée limite' : 'Time limit'}</dt>
-            <dd>{status.timeLimitMinutes} min</dd>
+            <dd>{minutesText(status.timeLimitMinutes, lang)}</dd>
           </div>
           <div>
             <dt><SafetyCertificateOutlined aria-hidden /> {fr ? 'Seuil certificat' : 'Final pass mark'}</dt>

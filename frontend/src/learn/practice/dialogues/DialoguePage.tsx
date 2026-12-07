@@ -12,6 +12,7 @@ import { ACCESS_GENERATED, itemTier } from '../../access';
 import { beforeSpeak, prefetchRecording, speak, stop } from '../../audio';
 import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
+import { loc } from '../../../locale/core';
 import { tx, type Lang } from '../../types';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { practicePath } from '../meta';
@@ -300,7 +301,7 @@ function Body({ d, meta, lang }: { d: Dialogue; meta: DialogueMeta; lang: Lang }
                     <div className="dlg-line-body">
                       <p className="dlg-line-who" lang="fr">{s.name}</p>
                       <p className="dlg-line-fr" lang="fr">{l.fr}</p>
-                      {lang === 'en' && <p className="dlg-line-en">{l.en}</p>}
+                      {lang === 'en' && <p className="dlg-line-en">{loc(l.en, l.fr)}</p>}
                     </div>
                     <PlayButton text={l.fr} voice={s.voice} label={String(i + 1)} stopLabel={c.stop} />
                   </li>
@@ -318,7 +319,7 @@ function Body({ d, meta, lang }: { d: Dialogue; meta: DialogueMeta; lang: Lang }
                     <li key={p}>
                       <div>
                         <p className="dlg-line-fr" lang="fr">{l.fr}</p>
-                        {lang === 'en' && <p className="dlg-line-en">{l.en}</p>}
+                        {lang === 'en' && <p className="dlg-line-en">{loc(l.en, l.fr)}</p>}
                       </div>
                       <PlayButton text={l.fr} voice={d.speakers[l.who].voice} label={c.start} stopLabel={c.stop} />
                     </li>

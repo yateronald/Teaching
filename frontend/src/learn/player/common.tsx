@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SoundOutlined } from '@ant-design/icons';
 import { hasRecording, speak, usePlaying } from '../audio';
+import { htmlLang, loc } from '../../locale/core';
 import type { Lang, T, Voice } from '../types';
 import { UI } from '../ui';
 import { useShowTranslations } from './translations';
@@ -32,10 +33,11 @@ export function FrT({ t, lang }: { t: T; lang: Lang }) {
   const fr = typeof t === 'string' ? t : t.fr;
   const en = typeof t === 'string' ? '' : t.en;
   if (lang !== 'en' || !en || en.trim() === fr.trim()) return <span lang="fr"><Rich text={fr} /></span>;
+  const meaning = loc(en, fr);
   return (
-    <span className={`lx-trw${show ? ' is-shown' : ''}`} data-tr={en.replace(/\*\*|__/g, '')}>
+    <span className={`lx-trw${show ? ' is-shown' : ''}`} data-tr={meaning.replace(/\*\*|__/g, '')}>
       <span lang="fr"><Rich text={fr} /></span>
-      {show && <small className="lx-tr" lang="en"><Rich text={en} /></small>}
+      {show && <small className="lx-tr" lang={htmlLang('en')}><Rich text={meaning} /></small>}
     </span>
   );
 }
@@ -43,7 +45,7 @@ export function FrT({ t, lang }: { t: T; lang: Lang }) {
 /** The plain French of a bilingual text, with the English after it in the English interface. */
 export const frWithEn = (t: T, lang: Lang): string => {
   if (typeof t === 'string') return t;
-  return lang === 'en' && t.en.trim() !== t.fr.trim() ? `${t.fr} (${t.en})` : t.fr;
+  return lang === 'en' && t.en.trim() !== t.fr.trim() ? `${t.fr} (${loc(t.en, t.fr)})` : t.fr;
 };
 
 /** Paragraphs separated by blank lines, each with rich text. */

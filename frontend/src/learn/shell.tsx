@@ -13,7 +13,8 @@ import { CATEGORIES, imageUrl } from './categories';
 import { coursePath } from './catalog';
 import { AUTOSTART, resolveLearnPath } from './paths';
 import { useProgress, courseDone } from './progress';
-import { tx, type CourseMeta, type Lang } from './types';
+import { htmlLang } from '../locale/core';
+import { tx, txSource, type CourseMeta, type Lang } from './types';
 import { UI } from './ui';
 import { PromoProvider } from '../promo/PromoProvider';
 import { PromoBar, PromoNudge } from '../promo/placements';
@@ -64,11 +65,23 @@ function useLearnMeta(lang: Lang) {
       area: 'learn' as const,
       kind: route.type,
       topic: course?.id ?? col?.id ?? game?.id ?? text?.id,
-      title: course ? tx(course.title, lang) : col ? tx(col.name, lang) : game ? tx(game.title, lang) : text?.title,
+      title: course ? txSource(course.title, lang) : col ? txSource(col.name, lang) : game ? txSource(game.title, lang) : text?.title,
       category: course?.category ?? col?.categoryId ?? (route.type === 'text' || route.type === 'reading' ? 'reading' as const : undefined),
     };
   }, [pathname, lang]);
 }
+
+/**
+ * Pages with exercises. The browser's own translator (Chrome on a phone set to
+ * another language) must leave them alone: it reads the French as English and
+ * turns "mon, ton, son" into "lun, tonne, fils". The site has its own languages.
+ */
+const EXERCISES = new Set<string>([
+  'lesson', 'final', 'placement', 'module-assessment', 'path-assessment', 'game', 'text', 'reading-mission',
+  'listening-exercise', 'ear-course', 'dialogue', 'dictation-course', 'habit',
+]);
+/** For the element around an exercise: Google's class, and the HTML attribute for the other translators. */
+export const KEEP_FRENCH = { className: 'notranslate', translate: 'no' } as const;
 
 export function LearnShell({ lang, alternates, seo, children, bare = false }: ShellProps) {
   const { openDemo, openExamOffer, modal } = useDemoModal();
@@ -79,17 +92,18 @@ export function LearnShell({ lang, alternates, seo, children, bare = false }: Sh
     void loadAccount();
     startAccessWatcher();
   }, []);
-  usePublicPage(lang, useLearnMeta(lang));
+  const meta = useLearnMeta(lang);
+  usePublicPage(lang, meta);
   return (
     <PromoProvider lang={lang} area="learn">
     <DemoCtx.Provider value={{ openDemo, openOffer: openExamOffer }}>
-      <div className="lp lx" lang={lang}>
+      <div className="lp lx" lang={htmlLang(lang)}>
         <SEO lang={lang} title={seo.title} description={seo.description} path={seo.path} alternates={alternates} jsonLd={seo.jsonLd} noindex={seo.noindex} image={seo.image} />
         <a href="#main" className="lp-skip">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
         {!bare && <PromoBar />}
         {!bare && <SiteHeader lang={lang} alternates={alternates} sectionBase={PATHS[lang]} onDemo={openDemo} />}
         {!bare && <AcademyBar lang={lang} mounted={mounted} />}
-        <main id="main">{children}</main>
+        <main id="main" {...(EXERCISES.has(meta.kind) ? KEEP_FRENCH : null)}>{children}</main>
         {!bare && <SiteFooter lang={lang} sectionBase={PATHS[lang]} onDemo={openDemo} />}
         <PremiumModalHost lang={lang} />
         {modal}

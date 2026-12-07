@@ -22,6 +22,7 @@ import { hubPath } from '../../paths';
 import { recordText, useProgress } from '../../progress';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../../shell';
+import { htmlLang, loc } from '../../../locale/core';
 import { gloss, tx, type Lang } from '../../types';
 import { UI } from '../../ui';
 import { trackLearning } from '../../../utils/siteAnalytics';
@@ -176,7 +177,7 @@ const TextBody = memo(function TextBody({ text, sentences, current, translate, g
                 );
               })}
             </p>
-            {translate && <p className="rx-tr" lang="en">{para.s.map(x => x[1]).join(' ')}</p>}
+            {translate && <p className="rx-tr" lang={htmlLang('en')}>{para.s.map(x => loc(x[1], x[0])).join(' ')}</p>}
           </div>
         );
       })}
@@ -301,7 +302,7 @@ function Quiz({ text, meta, lang, where, onWhere, onProgress }: {
             <li key={qi} className="rx-q">
               <p className="rx-q-k"><span className="rx-q-n">{qi + 1}</span><span>{c.skill[q.skill]}</span></p>
               <h3 id={`rx-q-${qi}`} className="rx-q-t">{q.q}</h3>
-              {lang === 'en' && q.qEn && <p className="rx-q-en">{q.qEn}</p>}
+              {lang === 'en' && q.qEn && <p className="rx-q-en">{loc(q.qEn, q.q)}</p>}
               <div className={`lx-options rx-opts${short ? ' is-many' : ''}`} role="radiogroup" aria-labelledby={`rx-q-${qi}`}>
                 {q.options.map((o, oi) => {
                   const picked = answers[qi] === oi;
@@ -640,7 +641,7 @@ function TextView({ text, meta, lang }: { text: ReadingText; meta: TextMeta; lan
             <RichBlock text={tx(text.focus.body, lang)} className="rx-focus-body" />
             <ul className="rx-examples">
               {text.focus.examples.map(e => (
-                <li key={e.fr}><Phrase fr={e.fr} lang={lang} />{gloss(e.tr, lang) && <span>{gloss(e.tr, lang)}</span>}</li>
+                <li key={e.fr}><Phrase fr={e.fr} lang={lang} />{gloss(e.tr, lang, e.fr) && <span>{gloss(e.tr, lang, e.fr)}</span>}</li>
               ))}
             </ul>
           </article>

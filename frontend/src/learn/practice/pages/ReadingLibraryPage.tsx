@@ -26,6 +26,7 @@ import { SkillTabs, TextCard } from '../parts';
 import { libraryJsonLd } from '../schema';
 import { textStatus } from '../stats';
 import { MISSIONS, missionCoverKey, missionPath } from '../missions';
+import { minutesText } from '../../minutes';
 import '../practice.css';
 import '../mission.css';
 
@@ -316,12 +317,12 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
                         />
                         <LevelChip level={m.level} size="sm" />
                         <span className="rxm-tags-pill">
-                          <ClockCircleOutlined aria-hidden /> {lang === 'fr' ? `${docCount} étapes` : `${docCount} steps`} · {m.minutes} min
+                          <ClockCircleOutlined aria-hidden /> {lang === 'fr' ? `${docCount} étapes` : `${docCount} steps`} · {minutesText(m.minutes, lang)}
                         </span>
                       </div>
                       <div className={`rxm-feature-copy${locked ? ' ax-locked-copy' : ''}`}>
                         <span className="rxm-tags-inline">
-                          {lang === 'fr' ? `${docCount} étapes` : `${docCount} steps`} · {m.minutes} min
+                          {lang === 'fr' ? `${docCount} étapes` : `${docCount} steps`} · {minutesText(m.minutes, lang)}
                         </span>
                         <h3>{title}</h3>
                         <p>{tx(m.summary, lang)}</p>

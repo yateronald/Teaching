@@ -7,6 +7,7 @@ import { chime } from '../audio';
 import { AudioButton } from '../player/common';
 import { celebrate } from '../player/EndScreen';
 import { saveDaily, useProgress } from '../progress';
+import { loc } from '../../locale/core';
 import type { Lang } from '../types';
 import { G } from './copy';
 import { GameFrame } from './frame';
@@ -142,7 +143,7 @@ export default function DailyWord({ lang, onClose, startInPractice = false }: { 
           <motion.section className="gx-reveal" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
             <p className="gx-reveal-k">{won ? g.dailyWon[Math.min(guesses.length, 6) - 1] : g.dailyLost}</p>
             <h2 lang="fr">{word.w}</h2>
-            {lang === 'en' && <p className="gx-reveal-tr">{word.tr}</p>}
+            {lang === 'en' && <p className="gx-reveal-tr">{loc(word.tr, word.w)}</p>}
             <dl>
               <div><dt>{g.dailyMeaning}</dt><dd lang="fr">{word.def}</dd></div>
               <div><dt>{g.dailyExample}</dt><dd lang="fr" className="gx-reveal-ex"><AudioButton text={word.ex} lang={lang} size="sm" /><span>{word.ex}</span></dd></div>

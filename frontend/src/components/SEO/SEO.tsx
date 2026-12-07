@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { SITE_URL, type Lang } from '../Landing/landingContent';
+import { htmlLang } from '../../locale/core';
 
 /**
  * Head tags for one page: title, description, robots, canonical, hreflang
@@ -44,7 +45,7 @@ const SEO: React.FC<SEOProps> = ({
   const alt = alternates ? (Object.entries(alternates) as [Lang, string][]) : [];
   return (
     <Helmet>
-      <html lang={lang} />
+      <html lang={htmlLang(lang)} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />

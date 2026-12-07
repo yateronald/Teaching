@@ -37,6 +37,7 @@ import { useProgress } from '../progress';
 import { useSyncStatus } from '../account/progressSync';
 import { markCelebrated } from '../habits/store';
 import { ModuleCelebration } from '../habits/ModuleCelebration';
+import { minutesText } from '../minutes';
 import './roadmap.css';
 
 const KIND_ICON: Record<StudyStepKind, ReactNode> = {
@@ -412,7 +413,7 @@ export function StudyRoadmap({
                         </span>
                       )}
                       <span className="sp-mod-count">{doneInMod}/{steps.length}</span>
-                      <span className="sp-mod-time"><ClockCircleOutlined aria-hidden /> ~{mod.minutes} min</span>
+                      <span className="sp-mod-time"><ClockCircleOutlined aria-hidden /> ~{minutesText(mod.minutes, lang)}</span>
                     </span>
                     <strong>{mod.title}</strong>
                     <small>{mod.theme}</small>
@@ -511,7 +512,7 @@ export function StudyRoadmap({
                                   ? <small className="sp-step-lock-note">{fr ? `Validez le Module ${prevMod.index} (${modPassPct}%) d’abord` : `Pass Module ${prevMod.index} (${modPassPct}%) first`}</small>
                                   : lockedByTier
                                     ? <small className="sp-step-lock-note">{lockNote(tier)}</small>
-                                    : <small>{step.badge} · ~{step.minutes} min</small>}
+                                    : <small>{step.badge} · ~{minutesText(step.minutes, lang)}</small>}
                               </span>
 
                               <span className="sp-step-end">

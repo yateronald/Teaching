@@ -6,6 +6,8 @@
 // the interface comes in English and French; the French being taught is the
 // same on both sides.
 
+import { loc } from '../locale/core';
+
 export type Lang = 'en' | 'fr';
 
 /** Interface text: a plain string is the same in both languages (French content). */
@@ -278,8 +280,11 @@ export interface CategoryMeta {
   topic?: 'tcf-canada' | 'tef-canada' | 'quebec' | 'delf-dalf' | 'online' | 'business' | 'kids';
 }
 
-export const tx = (t: T | undefined, lang: Lang): string => (t === undefined ? '' : typeof t === 'string' ? t : t[lang]);
-/** Glosses: a plain string is English only. */
-export const gloss = (g: Gloss | undefined, lang: Lang): string => (g === undefined ? '' : typeof g === 'string' ? (lang === 'en' ? g : '') : g[lang]);
+/** On English pages, `loc` gives the text in Hindi or Punjabi when the visitor reads in that language (src/locale). */
+export const tx = (t: T | undefined, lang: Lang): string => (t === undefined ? '' : typeof t === 'string' ? t : lang === 'en' ? loc(t.en, t.fr) : t[lang]);
+/** The English or French of a text, never Hindi or Punjabi: for statistics and saved data. */
+export const txSource = (t: T | undefined, lang: Lang): string => (t === undefined ? '' : typeof t === 'string' ? t : t[lang]);
+/** Glosses: a plain string is English only. `word` is the French it explains (« light »: léger or lumière?). */
+export const gloss = (g: Gloss | undefined, lang: Lang, word?: string): string => (g === undefined ? '' : typeof g === 'string' ? (lang === 'en' ? loc(g, word) : '') : tx(g, lang));
 /** Bilingual text, terse to write in content files. */
 export const b = (en: string, fr: string): { en: string; fr: string } => ({ en, fr });

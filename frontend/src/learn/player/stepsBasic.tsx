@@ -71,7 +71,7 @@ function ConceptExampleRow({
         >
           <Rich text={ex.fr} />
         </button>
-        {gloss(ex.tr, lang) && <p className="lx-ex-tr">{gloss(ex.tr, lang)}</p>}
+        {gloss(ex.tr, lang, ex.fr) && <p className="lx-ex-tr">{gloss(ex.tr, lang, ex.fr)}</p>}
         {ex.note && <p className="lx-ex-note"><Rich text={tx(ex.note, lang)} /></p>}
       </div>
       {heard && <span className="lx-ex-done" aria-hidden><CheckCircleFilled /></span>}
@@ -449,7 +449,7 @@ export const Fill = forwardRef<StepHandle, StepProps<FillStep>>(function Fill({ 
           </span>
         ))}
       </p>
-      {gloss(step.tr, lang) && <p className="lx-tr">{gloss(step.tr, lang)}</p>}
+      {gloss(step.tr, lang, step.text) && <p className="lx-tr">{gloss(step.tr, lang, step.text)}</p>}
       {chips && !locked && (
         <div className="lx-chip-rows">
           {chips.map((row, i) => (

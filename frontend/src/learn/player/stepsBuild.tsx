@@ -47,7 +47,7 @@ export const Order = forwardRef<StepHandle, StepProps<OrderStep>>(function Order
   return (
     <div className="lx-order">
       <h2 className="lx-prompt"><Rich text={tx(step.prompt, lang)} /></h2>
-      {gloss(step.tr, lang) && <p className="lx-order-tr">{gloss(step.tr, lang)}</p>}
+      {gloss(step.tr, lang, step.words.join(' ')) && <p className="lx-order-tr">{gloss(step.tr, lang, step.words.join(' '))}</p>}
       <LayoutGroup id={seed}>
         <div className={`lx-order-line${locked ? (verdict ? ' is-ok' : ' is-no') : ''}`} aria-label={ui.chooseWords}>
           {answer.length === 0 && <span className="lx-order-placeholder">{ui.chooseWords}</span>}
@@ -296,7 +296,7 @@ export const Hotspot = forwardRef<StepHandle, StepProps<HotspotStep>>(function H
               {(open === i || (phase !== 'explore' && found.includes(i))) && (
                 <motion.div className={`lx-spot-label${s.x > 60 ? ' is-left' : ''}${s.y > 70 ? ' is-up' : ''}`} style={{ left: `${s.x}%`, top: `${s.y}%` }} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
                   <strong>{s.fr}</strong>
-                  {phase === 'explore' && gloss(s.tr, lang) && <span>{gloss(s.tr, lang)}</span>}
+                  {phase === 'explore' && gloss(s.tr, lang, s.fr) && <span>{gloss(s.tr, lang, s.fr)}</span>}
                 </motion.div>
               )}
             </React.Fragment>

@@ -23,6 +23,7 @@ import { absoluteMediaUrl } from '../../mediaUrl';
 import { LearnShell, LevelChip } from '../../shell';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { recordPracticeActivity } from '../../progress';
+import { loc } from '../../../locale/core';
 import { tx, type Lang } from '../../types';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { ScoreRing } from '../parts';
@@ -38,6 +39,7 @@ import {
 import {
   courseMethod, type DictationCourse, type DictationMode, type DictationVoice,
 } from './types';
+import { minutesText } from '../../minutes';
 import '../practice.css';
 import './dictation.css';
 
@@ -483,7 +485,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
           <div className="dx-desk-meta">
             <span className="dx-desk-theme">
               <span className={`dx-method-chip is-${method}`}>{c.methodLabel[method]}</span>
-              {tx(course.theme, lang)} · {c.words(targetWordCount)} · {course.minutes} min
+              {tx(course.theme, lang)} · {c.words(targetWordCount)} · {minutesText(course.minutes, lang)}
             </span>
             <ul className="dx-focus-inline">
               {course.focus.map(f => <li key={tx(f, lang)}>{tx(f, lang)}</li>)}
@@ -794,7 +796,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
                   <p className="dx-transcript-sub">{c.referenceSub}</p>
                   <div className="dx-ref-passage">
                     <p className="dx-ref-fr" lang="fr">{course.text}</p>
-                    <p className="dx-ref-en">{course.translation}</p>
+                    <p className="dx-ref-en">{loc(course.translation)}</p>
                   </div>
 
                   {course.traps.length > 0 && (

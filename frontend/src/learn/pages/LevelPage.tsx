@@ -34,6 +34,7 @@ import { levelJsonLd } from '../schema';
 import { CourseCard, Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { LEVELS, tx, type CategoryMeta, type CourseMeta, type Lang, type Lesson, type Level } from '../types';
 import { UI } from '../ui';
+import { minutesText } from '../minutes';
 
 /** The levelled courses (TCF, TEF) shown on a level page. */
 export const ladderCoursesFor = (level: Level, category?: CategoryMeta): CourseMeta[] =>
@@ -148,7 +149,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
       tag: tx(d.theme, lang),
       title: d.title,
       summary: tx(d.subtitle, lang),
-      meta: `${d.minutes} min`,
+      meta: minutesText(d.minutes, lang),
       to: dictationCoursePath(d, lang),
     }));
   }, [category, level, lang]);
@@ -163,7 +164,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
         tag: fr ? 'Dialogue · 2 voix' : 'Dialogue · 2 voices',
         title: d.title,
         summary: tx(d.summary, lang),
-        meta: '6 min',
+        meta: minutesText(6, lang),
         to: dialoguePath(d, lang),
       });
     }
@@ -174,7 +175,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
         tag: fr ? `Oreille · ${tx(e.tag, lang)}` : `Ear lab · ${tx(e.tag, lang)}`,
         title: e.title,
         summary: tx(e.summary, lang),
-        meta: `${e.minutes} min`,
+        meta: minutesText(e.minutes, lang),
         to: earPath(e, lang),
       });
     }
@@ -202,7 +203,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
         tag: fr ? 'Mission de lecture' : 'Reading mission',
         title: tx(m.title, lang),
         summary: tx(m.summary, lang),
-        meta: `${m.minutes} min`,
+        meta: minutesText(m.minutes, lang),
         to: missionPath(m, lang),
       });
     }

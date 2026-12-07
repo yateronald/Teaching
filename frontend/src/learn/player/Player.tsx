@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRightOutlined, CheckCircleFilled, CloseCircleFilled, CloseOutlined, FireFilled, LockOutlined, PlayCircleFilled, SoundOutlined, StarFilled, TranslationOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { AUTOSTART } from '../paths';
 import { chime, hasRecording, setMuted, stop as stopAudio } from '../audio';
+import { locale } from '../../locale/core';
 import { isGraded, tx, type Lang, type Step } from '../types';
 import { UI } from '../ui';
 import { setShowTranslations, useShowTranslations } from './translations';
@@ -209,7 +210,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
             )}
             {lang === 'en' && (
               <button type="button" className={`lx-icon-btn lx-tr-btn${showTr ? ' is-on' : ''}`} onClick={() => setShowTranslations(!showTr)} aria-pressed={showTr} aria-label={showTr ? ui.hideTranslations : ui.showTranslations} title={showTr ? ui.hideTranslations : ui.showTranslations}>
-                <TranslationOutlined /><small>EN</small>
+                <TranslationOutlined /><small>{locale().toUpperCase()}</small>
               </button>
             )}
             <button type="button" className={`lx-icon-btn${sound ? '' : ' is-off'}`} onClick={() => setSound(s => !s)} aria-pressed={sound} aria-label={sound ? ui.soundOn : ui.soundOff} title={sound ? ui.soundOn : ui.soundOff}><SoundOutlined /></button>
