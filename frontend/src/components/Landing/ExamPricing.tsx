@@ -5,6 +5,7 @@ import {
   ExperimentOutlined, SafetyCertificateOutlined,
 } from '@ant-design/icons';
 import type { Lang } from './landingContent';
+import { EXAM_SIMULATOR_PATHS } from './sitePages';
 import {
   CURRENCY_LABELS, EXAM_PLANS, formatPlanPrice, PRICING_COPY,
   PRICING_CURRENCIES, type PricingCurrency,
@@ -25,6 +26,7 @@ interface Props {
   onRequest: (offer: string) => void;
   onDemo: () => void;
   isPremiumMode?: boolean;
+  examSalesEnabled?: boolean;
   catalog?: PlanCatalog | null;
   paymentsEnabled?: boolean;
   onPurchase?: (tier: PaidPlanTier, period: BillingPeriod) => void;
@@ -165,6 +167,7 @@ export default function ExamPricing({
   onRequest,
   onDemo,
   isPremiumMode = false,
+  examSalesEnabled = false,
   catalog,
   paymentsEnabled = true,
   onPurchase,
@@ -313,7 +316,7 @@ export default function ExamPricing({
             )}
 
             {/* Exam Simulator Only */}
-            {examView.tData.active && (
+            {examView.tData.active && examSalesEnabled && (
               <article className="lp-live-card is-exam" aria-labelledby="lp-live-exam">
                 <header>
                   <div className="lp-live-card-title">
@@ -454,6 +457,133 @@ export default function ExamPricing({
     );
   }
 
+  if (!isPremiumMode && examSalesEnabled && catalog?.tiers?.exam?.active) {
+    const examTier = catalog.tiers.exam;
+    const examPeriods = ALL_PERIODS.filter(p => Boolean(examTier.periods[p]?.active));
+    if (examPeriods.length > 0) {
+      const selPeriod = examPeriods.includes(activePeriod) ? activePeriod : examPeriods[0];
+      const examView = computeCardView('exam', selPeriod);
+      const examEe = examView.offer.ee_credits ?? 15;
+      const examEo = examView.offer.eo_credits ?? 15;
+      const periodMetaExam = formatPeriodMeta(selPeriod, lang);
+
+      return (
+        <section id="pricing" className="lp-section lp-pricing lp-pricing-live" aria-labelledby="lp-pricing-title">
+          <div className="lp-wrap">
+            <div className="lp-pricing-intro">
+              <header className="lp-head is-left" data-reveal>
+                <h2 id="lp-pricing-title">
+                  {lang === 'fr' ? 'Pass Simulateur d’examen TCF & TEF' : 'TCF & TEF Exam Simulator Passes'}
+                </h2>
+                <p>
+                  {lang === 'fr'
+                    ? 'Tous les cours du site sont ouverts gratuitement. Choisissez la durée de votre pass Simulateur pour débloquer le portail et vos crédits IA.'
+                    : 'All website courses are open for free. Choose your standalone Exam Simulator pass to unlock the TCF & TEF portal and AI grading credits.'}
+                </p>
+              </header>
+              <figure className="lp-pricing-photo" data-reveal>
+                <img src={study1000} srcSet={`${study640} 640w, ${study1000} 1000w`} sizes="(max-width: 640px) 92vw, (max-width: 960px) 40vw, 400px" width="1000" height="750" alt={c.imageAlt} loading="lazy" decoding="async" />
+              </figure>
+            </div>
+
+            <div className="lp-live-toolbar" data-reveal>
+              <span className="lp-live-toolbar-k">{live.periodLabel}</span>
+              <div className="lp-period-switch" role="tablist" aria-label={live.periodLabel}>
+                {examPeriods.map((pKey) => {
+                  const pMeta = formatPeriodMeta(pKey, lang);
+                  const disc = pKey === 'monthly' ? 0 : (examTier.periods[pKey]?.discount_pct || 0);
+                  const selected = pKey === selPeriod;
+                  return (
+                    <button
+                      key={pKey}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      className={`lp-period-btn${selected ? ' is-active' : ''}`}
+                      onClick={() => setPeriod(pKey)}
+                    >
+                      <span>{pMeta.label}</span>
+                      {disc > 0 && <em>-{disc}%</em>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lp-exam-standalone-wrap">
+              <article className="lp-live-card is-exam" aria-labelledby="lp-live-exam-only">
+                <header>
+                  <div className="lp-live-card-title">
+                    <ExperimentOutlined className="lp-live-ico is-exam" aria-hidden />
+                    <h3 id="lp-live-exam-only">{live.cards.exam.name}</h3>
+                  </div>
+                  <p>{live.cards.exam.tagline}</p>
+                </header>
+                <div className="lp-live-price">
+                  <div className="lp-live-price-row">
+                    <strong>{examView.totalPrice}</strong>
+                    <span>/ {periodMetaExam.label}</span>
+                    {examView.savedPct > 0 && <em className="lp-live-save">-{examView.savedPct}%</em>}
+                  </div>
+                  <small>
+                    {selPeriod !== 'monthly'
+                      ? `${examView.headlinePrice}${live.perMonth} · ${examView.offer.days}d pass`
+                      : periodMetaExam.billed(examView.totalPrice)}
+                  </small>
+                </div>
+                <ul className="lp-live-list">
+                  {live.cards.exam.bullets(examEe, examEo).map((line) => (
+                    <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>
+                  ))}
+                </ul>
+                {account.user && account.access.exam ? (
+                  <button
+                    type="button"
+                    className="lp-btn lp-live-btn is-teal"
+                    onClick={() => (onOpenPortal ? onOpenPortal() : (onPurchase ? onPurchase('exam', selPeriod) : onRequest(`exam (${selPeriod})`)))}
+                  >
+                    <ExperimentOutlined />
+                    <span>{live.openPortalCta}</span>
+                    <ArrowRightOutlined />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="lp-btn lp-live-btn is-teal"
+                    onClick={() => (onPurchase ? onPurchase('exam', selPeriod) : onRequest(`exam (${selPeriod})`))}
+                  >
+                    <span>{live.cards.exam.cta}</span>
+                    <ArrowRightOutlined />
+                  </button>
+                )}
+              </article>
+
+              <aside className="lp-free-strip" style={{ marginTop: 0, alignItems: 'flex-start', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div>
+                  <strong>{lang === 'fr' ? 'Tous les détails du Simulateur TCF & TEF' : 'Explore every detail before purchasing'}</strong>
+                  <p style={{ marginTop: 6 }}>
+                    {lang === 'fr'
+                      ? 'Découvrez les 4 épreuves interactives (CO, CE, EE, EO), les barèmes NCLC et comparez les durées 1 à 12 mois sur la page dédiée.'
+                      : 'Inspect interactive previews across all 4 papers (CO, CE, EE, EO), official CLB targets, and all pass durations on our dedicated simulator page.'}
+                  </p>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-btn lp-btn-primary">
+                    <span>{lang === 'fr' ? 'Voir la page Simulateur dédiée' : 'Visit Exam Simulator Page'}</span>
+                    <ArrowRightOutlined />
+                  </Link>
+                  <button type="button" className="lp-btn lp-btn-ghost" onClick={onDemo}>
+                    <span>{live.footnoteCta}</span>
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      );
+    }
+  }
+
   return (
     <section id="pricing" className="lp-section lp-pricing" aria-labelledby="lp-pricing-title">
       <div className="lp-wrap">
@@ -470,10 +600,27 @@ export default function ExamPricing({
 
         <aside className="lp-exam-demo" aria-labelledby="lp-exam-demo-title" data-reveal>
           <div>
-            <h3 id="lp-exam-demo-title">{c.demoTitle}</h3>
-            <p>{c.demoText}</p>
+            <h3 id="lp-exam-demo-title">
+              {examSalesEnabled
+                ? (lang === 'fr' ? 'Les pass Simulateur d’examen en ligne sont ouverts' : 'Self-serve Exam Simulator passes are now open')
+                : c.demoTitle}
+            </h3>
+            <p>
+              {examSalesEnabled
+                ? (lang === 'fr'
+                    ? 'Tous les cours du site sont gratuits. Activez un pass Simulateur seul (1, 3, 6 ou 12 mois) pour accéder aussitôt au portail TCF et TEF.'
+                    : 'All website courses are free right now. Pick a standalone Exam Simulator pass (1, 3, 6, or 12 months) to unlock the TCF & TEF portal immediately.')
+                : c.demoText}
+            </p>
           </div>
-          <button type="button" className="lp-btn lp-btn-ghost" onClick={() => onRequest(c.demoRequestLabel)}>{c.demoCta}<ArrowRightOutlined /></button>
+          {examSalesEnabled && catalog?.tiers?.exam?.active ? (
+            <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-btn lp-btn-primary">
+              <span>{lang === 'fr' ? 'Voir le Simulateur et payer en ligne' : 'Explore Simulator & Buy Pass'}</span>
+              <ArrowRightOutlined />
+            </Link>
+          ) : (
+            <button type="button" className="lp-btn lp-btn-ghost" onClick={() => onRequest(c.demoRequestLabel)}>{c.demoCta}<ArrowRightOutlined /></button>
+          )}
         </aside>
 
         <div className="lp-pricing-toolbar" data-reveal>

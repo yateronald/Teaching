@@ -31,7 +31,9 @@ if (process.argv.includes('--check')) {
   process.exit(0);
 }
 
-const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+// No file watcher: watching the whole folder (thousands of media files) held module
+// loading past Vite's one-minute limit on this machine, and the script only reads once.
+const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 try {
   // The lessons first, a few at a time: ssr.ts imports every course at once, and on
   // a busy machine one of them could wait longer than the minute Vite allows.

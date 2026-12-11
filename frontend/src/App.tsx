@@ -5,6 +5,7 @@ import LandingPage from './components/Landing/LandingPage';
 // Loaded with the landing page (not on demand): these pages arrive pre-rendered,
 // and a loading screen would replace their text while the code downloads.
 import TopicPage from './components/Landing/TopicPage';
+import ExamSimulatorPage from './components/Landing/ExamSimulatorPage';
 import NotFound from './components/Landing/NotFound';
 import { PUBLIC_PAGES } from './components/Landing/sitePages';
 import LegalEntry from './legal/entry';
@@ -113,6 +114,10 @@ export function SiteRoutes() {
               <Route path="/fr/apprendre/*" element={<LearnEntry lang="fr" />} />
               {PUBLIC_PAGES.filter(p => p.topic).map(p => (
                 <Route key={p.path} path={p.path} element={<TopicPage key={p.path} topic={p.topic!} lang={p.lang} />} />
+              ))}
+
+              {PUBLIC_PAGES.filter(p => p.examSimulator).map(p => (
+                <Route key={p.path} path={p.path} element={<ExamSimulatorPage lang={p.lang} />} />
               ))}
 
               {PUBLIC_PAGES.filter(p => p.offers).map(p => (

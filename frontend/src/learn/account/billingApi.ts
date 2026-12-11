@@ -123,6 +123,7 @@ export const formatPrice = (amount: number, currency: string, lang: Lang) => {
 export interface PublicCatalogResponse {
   enabled: boolean;
   mode: 'free' | 'premium';
+  exam_sales_enabled: boolean;
   offers: Offer[];
   catalog: PlanCatalog | null;
 }
@@ -180,6 +181,24 @@ export function getLowestMonthlyPrice(catalog: PlanCatalog | null | undefined, l
   return Number.isFinite(bestAmount) ? formatPrice(bestAmount, bestCurrency, lang) : null;
 }
 
+/** Lowest monthly-equivalent price across active Exam Simulator Only periods. */
+export function getLowestExamMonthlyPrice(catalog: PlanCatalog | null | undefined, lang: Lang): string | null {
+  const examTier = catalog?.tiers?.exam;
+  if (!examTier?.active) return null;
+  let bestAmount = Infinity;
+  let bestCurrency = catalog?.currency || 'USD';
+  for (const p of ['yearly', 'semiannual', 'quarterly', 'monthly'] as BillingPeriod[]) {
+    const offer = examTier.periods?.[p];
+    if (!offer?.active || offer.amount <= 0) continue;
+    const perMo = Math.round(offer.amount / PERIOD_MONTHS[p]);
+    if (perMo < bestAmount) {
+      bestAmount = perMo;
+      bestCurrency = offer.currency;
+    }
+  }
+  return Number.isFinite(bestAmount) ? formatPrice(bestAmount, bestCurrency, lang) : null;
+}
+
 const CATALOG_TTL_MS = 30_000;
 let catalogCache: { at: number; data: PublicCatalogResponse } | null = null;
 let catalogInflight: Promise<PublicCatalogResponse | null> | null = null;
@@ -200,6 +219,7 @@ export async function fetchPublicBillingCatalog(force = false): Promise<PublicCa
         const normalized: PublicCatalogResponse = {
           enabled: !!res.enabled,
           mode: res.mode === 'free' ? 'free' : 'premium',
+          exam_sales_enabled: Boolean(res.exam_sales_enabled),
           offers: Array.isArray(res.offers) ? res.offers : [],
           catalog: res.catalog ?? null,
         };

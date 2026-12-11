@@ -57,6 +57,7 @@ interface Payment {
 interface BillingState {
   enabled: boolean;
   mode?: 'free' | 'premium';
+  exam_sales_enabled?: boolean;
   catalog?: PlanCatalog | null;
   offers: Offer[];
   payments: Payment[];
@@ -552,6 +553,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   const [publicOffers, setPublicOffers] = useState<Offer[]>([]);
   const [publicCatalog, setPublicCatalog] = useState<PlanCatalog | null>(null);
   const [publicMode, setPublicMode] = useState<'free' | 'premium' | null>(null);
+  const [publicExamSales, setPublicExamSales] = useState<boolean | null>(null);
   const [offersEnabled, setOffersEnabled] = useState(false);
   const [loadingBilling, setLoadingBilling] = useState(false);
   const [portalBusy, setPortalBusy] = useState(false);
@@ -597,10 +599,12 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       if (res) {
         setOffersEnabled(res.enabled);
         setPublicMode(res.mode);
+        setPublicExamSales(res.exam_sales_enabled);
         setPublicCatalog(res.catalog);
         setPublicOffers(res.offers);
       } else {
         setOffersEnabled(false);
+        setPublicExamSales(false);
         setPublicOffers([]);
       }
     }
@@ -623,6 +627,9 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     return 'premium';
   })();
   const freeForAll = effectiveMode === 'free';
+  const examSalesEnabled = user
+    ? Boolean(billingData?.exam_sales_enabled ?? account.examSalesEnabled)
+    : Boolean(publicExamSales ?? account.examSalesEnabled);
   const catalog: PlanCatalog = (user ? billingData?.catalog : publicCatalog) || DEFAULT_PLAN_CATALOG;
   const activeSub = billingData?.subscription ?? null;
   const checkoutOffers = user ? (billingData?.offers ?? []) : publicOffers;
@@ -705,18 +712,20 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       : (activeOffer.discount_pct || (monthlyOffer.amount > 0
         ? Math.max(0, Math.round((1 - activeOffer.amount / (monthlyOffer.amount * months)) * 100))
         : 0));
-    const blockedByFreeCourses = freeForAll && tier === 'standard';
+    const blockedByFreeCourses = freeForAll && (tier === 'standard' || tier === 'premium');
+    const blockedByExamSalesOff = tier === 'exam' && !examSalesEnabled;
     const canCheckoutOffer = onlineCheckoutReady
       && !blockedByFreeCourses
+      && !blockedByExamSalesOff
       && tierData.active
       && activeOffer.active
       && checkoutOffers.some(o => o.code === activeOffer.code);
     const isRecurringBlocked = Boolean(activeOffer.recurring && activeSub && activeSub.status !== 'non-renewing');
     return {
       effPeriod, months, tierData, monthlyOffer, activeOffer, headlinePrice, totalPrice,
-      baselinePrice, savedPct, canCheckoutOffer, isRecurringBlocked, blockedByFreeCourses,
+      baselinePrice, savedPct, canCheckoutOffer, isRecurringBlocked, blockedByFreeCourses, blockedByExamSalesOff,
     };
-  }, [catalog, period, lang, onlineCheckoutReady, checkoutOffers, activeSub, freeForAll]);
+  }, [catalog, period, lang, onlineCheckoutReady, checkoutOffers, activeSub, freeForAll, examSalesEnabled]);
 
   const stdView = paidPriceView('standard');
   const examView = paidPriceView('exam', resolvedExamPeriod);
@@ -755,7 +764,8 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     if (!mounted || !user || !billingData || !queryCheckout || autoOpenedRef.current) return;
     if (access.staff || viaCompany) return;
     const targetTier: PaidPlanTier = queryPlan === 'standard' ? 'standard' : queryPlan === 'exam' ? 'exam' : 'premium';
-    if (freeForAll && targetTier === 'standard') return;
+    if (freeForAll && (targetTier === 'standard' || targetTier === 'premium')) return;
+    if (targetTier === 'exam' && !examSalesEnabled) return;
     if (userPlan === 'premium') return;
     if (targetTier === 'standard' && userPlan === 'standard') return;
     if (targetTier === 'exam' && userPlan === 'exam') return;
@@ -769,7 +779,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       setReviewState({ tier: targetTier, period: targetPeriod, isExtension: false, auto: queryAuto });
     }
   }, [
-    mounted, user, billingData, queryCheckout, queryAuto, queryPlan, freeForAll, access.staff,
+    mounted, user, billingData, queryCheckout, queryAuto, queryPlan, freeForAll, examSalesEnabled, access.staff,
     viaCompany, userPlan, stdView, examView, premView, period, resolvedExamPeriod,
   ]);
 
@@ -853,6 +863,18 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
         <span className="ax-tier-btn is-muted" aria-disabled="true">
           {t.unavailable}
         </span>
+      );
+    }
+    if (view.blockedByExamSalesOff) {
+      return isSignedIn ? (
+        <button type="button" className={btnClass} onClick={openManualRequest}>
+          {t.cards.exam.ctaRequest}
+        </button>
+      ) : (
+        <Link to={lang === 'fr' ? '/fr/simulateur-examen/' : '/exam-simulator/'} className={btnClass}>
+          <span>{lang === 'fr' ? 'Voir le simulateur & démo' : 'Explore Exam Simulator'}</span>
+          <ArrowRightOutlined aria-hidden />
+        </Link>
       );
     }
     if (!isSignedIn) {

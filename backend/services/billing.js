@@ -22,7 +22,7 @@ const fxRate = require('./fxRate');
 const invoicePdf = require('./invoicePdf');
 const access = require('./learnAccess');
 const creditRenewals = require('./creditRenewalService');
-const { isFreeForAll } = require('./learnMode');
+const { getExamSalesEnabled, isFreeForAll } = require('./learnMode');
 const { maskEmail } = require('./emailIdentity');
 const { paymentInvoice } = require('../emails/templates/learnInvoice');
 const { sendEmail } = require('../emails/brevoService');
@@ -248,20 +248,29 @@ const publicOffer = (o, chargePreview = null) => ({
         },
     } : {}),
 });
-const activeOffers = async (db, { coursesFree = false } = {}) => {
+const activeOffers = async (db, { coursesFree = false, examSalesEnabled = true } = {}) => {
     await ensurePlanSchema(db);
+    if (coursesFree && !examSalesEnabled) return [];
     const hasCanonical = await db.get(
         'SELECT 1 AS ok FROM learn_offers WHERE code = ANY($1::text[]) LIMIT 1',
         [CANONICAL_PLAN_CODES],
     );
-    const excludeStd = coursesFree ? " AND COALESCE(plan_tier, 'premium') <> 'standard'" : '';
+    const filters = [];
+    if (coursesFree) {
+        filters.push("COALESCE(plan_tier, 'premium') <> 'standard'");
+        filters.push("COALESCE(plan_tier, 'premium') <> 'premium'");
+    }
+    if (!examSalesEnabled) {
+        filters.push("COALESCE(plan_tier, 'premium') <> 'exam'");
+    }
+    const extraWhere = filters.length ? ` AND ${filters.join(' AND ')}` : '';
     if (hasCanonical) {
         return db.all(
-            `SELECT * FROM learn_offers WHERE active AND code = ANY($1::text[])${excludeStd} ORDER BY sort, amount`,
+            `SELECT * FROM learn_offers WHERE active AND code = ANY($1::text[])${extraWhere} ORDER BY sort, amount`,
             [CANONICAL_PLAN_CODES],
         );
     }
-    return db.all(`SELECT * FROM learn_offers WHERE active${excludeStd} ORDER BY sort, amount`);
+    return db.all(`SELECT * FROM learn_offers WHERE active${extraWhere} ORDER BY sort, amount`);
 };
 
 async function enrichOffersWithCharge(offers) {
@@ -619,8 +628,15 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
     if (user.signup_source && !user.email_verified_at) throw new BillingError(403, 'EMAIL_UNVERIFIED', 'Confirm your email first.');
     const offer = await db.get('SELECT * FROM learn_offers WHERE code = $1 AND active', [String(offerCode || '')]);
     if (!offer) throw new BillingError(404, 'NO_OFFER', 'This offer is not available.');
-    if (offer.plan_tier === 'standard' && (await isFreeForAll(db))) {
-        throw new BillingError(400, 'COURSES_FREE', 'All website courses are currently free. Only Exam Simulator or Premium plans require payment.');
+    const [coursesFree, examSalesEnabled] = await Promise.all([
+        isFreeForAll(db, { fresh: true }),
+        getExamSalesEnabled(db, { fresh: true }),
+    ]);
+    if (offer.plan_tier === 'exam' && !examSalesEnabled) {
+        throw new BillingError(403, 'EXAM_SALES_OFF', 'Online Exam Simulator passes are not currently open for direct purchase.');
+    }
+    if ((offer.plan_tier === 'standard' || offer.plan_tier === 'premium') && coursesFree) {
+        throw new BillingError(400, 'COURSES_FREE', 'All website courses are currently free. Choose an Exam Simulator pass if you want exam portal access.');
     }
     if (offer.recurring) {
         const sub = await db.get("SELECT 1 AS x FROM learn_subscriptions WHERE user_id = $1 AND plan_code = $2 AND status IN ('active', 'attention')", [user.id, offer.paystack_plan_code]);

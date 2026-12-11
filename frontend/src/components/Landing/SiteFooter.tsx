@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { MailOutlined } from '@ant-design/icons';
 import { BRAND_LOGO, CONTACT_EMAIL, LANDING, PATHS, type Lang } from './landingContent';
 import { LanguageLinks } from './LanguageMenu';
-import { OFFERS_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
+import { EXAM_SIMULATOR_PATHS, OFFERS_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
 import { TOPICS } from './topicContent';
 import { LEARN_HOME } from '../../learn/entry';
 import { LEGAL_PATHS } from '../../legal/paths';
@@ -16,6 +16,7 @@ const LEARN_LINKS: Record<Lang, [string, string][]> = {
 const COURSE_TOPICS: TopicId[] = ['online', 'business', 'kids'];
 /** The page of upcoming groups and current offers. */
 const OFFERS_LABEL: Record<Lang, string> = { en: 'Upcoming groups and offers', fr: 'Prochains groupes et offres' };
+const SIM_PAGE_LABEL: Record<Lang, string> = { en: 'TCF & TEF Exam Simulator', fr: 'Simulateur d’examen TCF & TEF' };
 
 interface Props {
   lang: Lang;
@@ -45,7 +46,10 @@ const SiteFooter: React.FC<Props> = ({ lang, sectionBase = '', onDemo }) => {
           </div>
           <nav aria-label={f.exams}>
             <p className="lp-footer-title">{f.exams}</p>
-            <ul>{f.examLinks.map(x => <li key={x.topic}><Link to={TOPIC_PATHS[x.topic][lang]}>{x.label}</Link></li>)}</ul>
+            <ul>
+              <li><Link to={EXAM_SIMULATOR_PATHS[lang]}>{SIM_PAGE_LABEL[lang]}</Link></li>
+              {f.examLinks.map(x => <li key={x.topic}><Link to={TOPIC_PATHS[x.topic][lang]}>{x.label}</Link></li>)}
+            </ul>
           </nav>
           <nav aria-label={f.courses}>
             <p className="lp-footer-title">{f.courses}</p>

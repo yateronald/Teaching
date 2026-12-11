@@ -34,6 +34,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   String _tab = 'people'; // 'people' | 'companies' | 'payments' | 'certificates' | 'points'
   LearnModeInfo? _modeInfo;
   bool _modeBusy = false;
+  bool _examSalesBusy = false;
   int _billingRefresh = 0;
   int _certsRefresh = 0;
   int _pointsRefresh = 0;
@@ -203,6 +204,44 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
     }
   }
 
+  Future<void> _switchExamSales(bool nextEnabled) async {
+    final cur = _modeInfo;
+    if (cur == null || cur.examSalesEnabled == nextEnabled || _examSalesBusy) return;
+    final fr = context.isFrench;
+    final ok = await confirmAdmin(
+      context,
+      title: nextEnabled
+          ? (fr ? 'Activer l’achat du Simulateur d’examen ?' : 'Enable Online Exam Simulator Purchases?')
+          : (fr ? 'Mettre l’achat du Simulateur en pause ?' : 'Pause Online Exam Simulator Purchases?'),
+      message: nextEnabled
+          ? (fr
+              ? 'Les pass Simulateur seul (1 à 12 mois) seront achetables en ligne sur la page dédiée et l’accueil, même si les cours restent gratuits.'
+              : 'Standalone Exam Simulator passes (1-12 months) become purchasable online on the dedicated Exam Simulator page and landing spotlight, even while courses remain free.')
+          : (fr
+              ? 'Les visiteurs verront à nouveau « Demander un accès démo ». Les abonnés actuels gardent leur accès.'
+              : 'Visitors return to Demo Request Only. Existing active Exam Simulator subscribers keep their access.'),
+      confirmLabel: nextEnabled ? (fr ? 'Activer les achats' : 'Enable Purchases') : (fr ? 'Mettre en pause' : 'Pause Purchases'),
+      danger: false,
+    );
+    if (!ok || !mounted) return;
+    setState(() => _examSalesBusy = true);
+    try {
+      final res = await ref.read(apiClientProvider).put('/admin/learners/exam-sales', data: {'enabled': nextEnabled});
+      if (!mounted) return;
+      setState(() => _modeInfo = LearnModeInfo.fromJson(J.map(res.data)));
+      adminToast(
+        context,
+        nextEnabled
+            ? (fr ? 'Achats Simulateur activés en ligne' : 'Online Exam Simulator purchases enabled')
+            : (fr ? 'Achats Simulateur mis en pause' : 'Online Exam Simulator purchases paused'),
+      );
+    } catch (e) {
+      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _examSalesBusy = false);
+    }
+  }
+
   Future<void> _openLearner(int id) async {
     await showAdminPanel(
       context,
@@ -320,9 +359,13 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
           ],
         ),
 
-        // Website Courses Mode Switcher Banner
-        if (_modeInfo != null) _ModeBanner(info: _modeInfo!, busy: _modeBusy, fr: fr, onSwitch: _switchMode),
-        if (_modeInfo != null) const SizedBox(height: 14),
+        // Website Courses Mode & Independent Exam Simulator Store Toggles
+        if (_modeInfo != null) ...[
+          _ModeBanner(info: _modeInfo!, busy: _modeBusy, fr: fr, onSwitch: _switchMode),
+          const SizedBox(height: 10),
+          _ExamSalesBanner(info: _modeInfo!, busy: _examSalesBusy, fr: fr, onSwitch: _switchExamSales),
+          const SizedBox(height: 14),
+        ],
 
         // 4 Clickable KPI Tiles
         if (s != null) ...[
@@ -809,6 +852,99 @@ class _ModeBanner extends StatelessWidget {
                 value: 'premium',
                 icon: const Icon(Icons.workspace_premium, size: 16),
                 label: Text(fr ? 'Forfaits payants' : 'Paid Plans', overflow: TextOverflow.ellipsis, maxLines: 1),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExamSalesBanner extends StatelessWidget {
+  final LearnModeInfo info;
+  final bool busy;
+  final bool fr;
+  final ValueChanged<bool> onSwitch;
+
+  const _ExamSalesBanner({required this.info, required this.busy, required this.fr, required this.onSwitch});
+
+  @override
+  Widget build(BuildContext context) {
+    final live = info.examSalesEnabled;
+    final bg = live ? const Color(0xFFF0FDFA) : AppColors.surfaceSoft;
+    final border = live ? const Color(0xFF99F6E4) : AppColors.border;
+    final accent = live ? const Color(0xFF0F766E) : AppColors.textMuted;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
+                child: Icon(live ? Icons.assignment_turned_in : Icons.lock_outline, size: 19, color: accent),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(fr ? 'Boutique Simulateur d’examen' : 'Exam Simulator store', style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
+                        Pill(live ? (fr ? 'Achat activé' : 'Purchase live') : (fr ? 'Démo uniquement' : 'Demo only'), color: accent),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      (live
+                              ? (fr
+                                  ? 'Les pass Simulateur seul (1 à 12 mois) sont achetables en ligne sur le site.'
+                                  : 'Standalone Exam Simulator passes (1-12 mo) are purchasable online on the website.')
+                              : (fr
+                                  ? 'L’achat direct du Simulateur est en pause (demande de démo uniquement).'
+                                  : 'Direct Exam Simulator purchases are paused (demo request only).')) +
+                          (info.examSalesUpdatedAt != null
+                              ? ' · ${fr ? 'Modifié le' : 'Changed'} ${AdminFmt.day(context, info.examSalesUpdatedAt)}${info.examSalesUpdatedBy.isNotEmpty ? ' ${fr ? 'par' : 'by'} ${info.examSalesUpdatedBy}' : ''}'
+                              : ''),
+                      style: AppTypography.caption.copyWith(color: AppColors.text),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<String>(
+            showSelectedIcon: false,
+            style: SegmentedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
+            selected: {live ? 'on' : 'off'},
+            onSelectionChanged: busy ? null : (v) => onSwitch(v.first == 'on'),
+            segments: [
+              ButtonSegment(
+                value: 'off',
+                icon: const Icon(Icons.lock_outline, size: 16),
+                label: Text(fr ? 'Démo uniquement' : 'Demo only', overflow: TextOverflow.ellipsis, maxLines: 1),
+              ),
+              ButtonSegment(
+                value: 'on',
+                icon: const Icon(Icons.assignment_turned_in_outlined, size: 16),
+                label: Text(fr ? 'Achat Simulateur ON' : 'Exam purchase on', overflow: TextOverflow.ellipsis, maxLines: 1),
               ),
             ],
           ),

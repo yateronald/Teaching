@@ -13,6 +13,7 @@ const MODES = ['free', 'premium'];
 const DEFAULT_MODE = 'free';
 const TTL = 1000;
 let cache = { mode: null, at: 0 };
+let examSalesCache = { enabled: null, at: 0 };
 
 async function ensureTable(db) {
     await db.run(`CREATE TABLE IF NOT EXISTS learn_settings (
@@ -37,6 +38,22 @@ async function getMode(db, { fresh = false } = {}) {
     return mode;
 }
 
+/** Independent toggle: whether self-serve Exam Simulator Only passes are open for online purchase. */
+async function getExamSalesEnabled(db, { fresh = false } = {}) {
+    if (!fresh && examSalesCache.enabled !== null && Date.now() - examSalesCache.at < TTL) {
+        return examSalesCache.enabled;
+    }
+    let enabled = false;
+    try {
+        const row = await db.get("SELECT value FROM learn_settings WHERE key = 'exam_sales_enabled'");
+        if (row) enabled = row.value === 'true';
+    } catch {
+        // The table does not exist yet: default closed until enabled in Admin.
+    }
+    examSalesCache = { enabled, at: Date.now() };
+    return enabled;
+}
+
 const isFreeForAll = async (db, opts) => (await getMode(db, opts)) === 'free';
 
 /** The level the content checks use: everything when the courses are free for everyone. */
@@ -52,21 +69,59 @@ async function setMode(db, mode, actorId) {
          ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), updated_by = EXCLUDED.updated_by`,
         [mode, actorId]);
     cache = { mode, at: Date.now() };
-    require('./learnEvents').broadcastMode(mode, new Date().toISOString());
+    const examSalesEnabled = await getExamSalesEnabled(db, { fresh: true });
+    require('./learnEvents').broadcastMode(mode, new Date().toISOString(), examSalesEnabled);
     return mode;
 }
 
-/** When and by whom the mode was last changed. */
+async function setExamSalesEnabled(db, enabled, actorId) {
+    const clean = enabled === true;
+    await ensureTable(db);
+    await db.run(
+        `INSERT INTO learn_settings (key, value, updated_by) VALUES ('exam_sales_enabled', $1, $2)
+         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), updated_by = EXCLUDED.updated_by`,
+        [clean ? 'true' : 'false', actorId]);
+    examSalesCache = { enabled: clean, at: Date.now() };
+    const mode = await getMode(db, { fresh: true });
+    require('./learnEvents').broadcastMode(mode, new Date().toISOString(), clean);
+    return clean;
+}
+
+/** When and by whom the course mode and Exam Simulator store toggle were last changed. */
 async function modeInfo(db) {
-    const mode = await getMode(db);
+    const [mode, examSalesEnabled] = await Promise.all([
+        getMode(db),
+        getExamSalesEnabled(db),
+    ]);
     try {
-        const row = await db.get(
-            `SELECT s.updated_at, u.first_name || ' ' || u.last_name AS by
-               FROM learn_settings s LEFT JOIN users u ON u.id = s.updated_by WHERE s.key = 'mode'`);
-        return { mode, updated_at: row?.updated_at || null, updated_by: row?.by || null };
+        const rows = await db.all(
+            `SELECT s.key, s.updated_at, u.first_name || ' ' || u.last_name AS by
+               FROM learn_settings s LEFT JOIN users u ON u.id = s.updated_by
+              WHERE s.key IN ('mode', 'exam_sales_enabled')`);
+        const byKey = new Map(rows.map(r => [r.key, r]));
+        const mRow = byKey.get('mode');
+        const eRow = byKey.get('exam_sales_enabled');
+        return {
+            mode,
+            updated_at: mRow?.updated_at || null,
+            updated_by: mRow?.by || null,
+            exam_sales_enabled: examSalesEnabled,
+            exam_sales_updated_at: eRow?.updated_at || null,
+            exam_sales_updated_by: eRow?.by || null,
+        };
     } catch {
-        return { mode, updated_at: null, updated_by: null };
+        return {
+            mode,
+            updated_at: null,
+            updated_by: null,
+            exam_sales_enabled: examSalesEnabled,
+            exam_sales_updated_at: null,
+            exam_sales_updated_by: null,
+        };
     }
 }
 
-module.exports = { MODES, DEFAULT_MODE, getMode, isFreeForAll, contentLevel, setMode, modeInfo };
+module.exports = {
+    MODES, DEFAULT_MODE, getMode, isFreeForAll, contentLevel, setMode,
+    getExamSalesEnabled, setExamSalesEnabled, modeInfo,
+};

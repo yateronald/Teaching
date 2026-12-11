@@ -1,8 +1,9 @@
 // Schema.org structured data for the public pages, built from the same copy the
 // page displays (Google requires structured data to match visible content).
 import { CONTACT_EMAIL, LANDING, PATHS, SITE_URL, type Lang } from './landingContent';
-import { TOPIC_PATHS, type TopicId } from './sitePages';
+import { EXAM_SIMULATOR_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
 import { TOPICS, TOPIC_UI } from './topicContent';
+import { EXAM_SIMULATOR_COPY } from './examSimulatorContent';
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
@@ -128,6 +129,58 @@ export function topicJsonLd(topic: TopicId, lang: Lang) {
         '@id': `${url}#faq`,
         inLanguage: lang,
         mainEntity: t.faq.map(item => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function examSimulatorJsonLd(lang: Lang) {
+  const copy = EXAM_SIMULATOR_COPY[lang];
+  const url = `${SITE_URL}${EXAM_SIMULATOR_PATHS[lang]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...siteNodes(),
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: copy.meta.title,
+        description: copy.meta.description,
+        inLanguage: lang,
+        isPartOf: { '@id': SITE_ID },
+        about: { '@id': ORG_ID },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}/assets/og-image.png` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: copy.breadcrumbHome, item: `${SITE_URL}${PATHS[lang]}` },
+          { '@type': 'ListItem', position: 2, name: copy.breadcrumbCurrent, item: url },
+        ],
+      },
+      {
+        '@type': 'Course',
+        '@id': `${url}#simulator`,
+        name: copy.meta.title,
+        description: copy.meta.description,
+        url,
+        provider: { '@id': ORG_ID },
+        inLanguage: 'fr',
+        availableLanguage: ['en', 'fr'],
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: copy.faqs.map(item => ({
           '@type': 'Question',
           name: item.q,
           acceptedAnswer: { '@type': 'Answer', text: item.a },

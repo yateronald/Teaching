@@ -39,9 +39,13 @@ function subscribe(res, { userId = null, orgId = null } = {}) {
     return cleanup;
 }
 
-/** Notifies every open tab that the global courses mode changed. */
-function broadcastMode(mode, updatedAt = new Date().toISOString()) {
-    const payload = { mode, updated_at: updatedAt };
+/** Notifies every open tab that the global courses mode or Exam Simulator store toggle changed. */
+function broadcastMode(mode, updatedAt = new Date().toISOString(), examSalesEnabled = undefined) {
+    const payload = {
+        mode,
+        updated_at: updatedAt,
+        ...(examSalesEnabled !== undefined ? { exam_sales_enabled: !!examSalesEnabled } : {}),
+    };
     for (const c of [...clients]) send(c, 'mode', payload);
 }
 

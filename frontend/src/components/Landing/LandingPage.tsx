@@ -10,7 +10,7 @@ import {
 import SEO from '../SEO/SEO';
 import { CONTACT_EMAIL, EXAM_NAMES, LANDING, PATHS, type Lang } from './landingContent';
 import { landingJsonLd } from './landingSchema';
-import { TOPIC_PATHS, type TopicId } from './sitePages';
+import { EXAM_SIMULATOR_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
 import { TOPICS } from './topicContent';
 import SiteHeader, { SECTIONS } from './SiteHeader';
 import LearnTeaser from './LearnTeaser';
@@ -23,7 +23,7 @@ import { useMounted } from '../../learn/shell';
 import { CheckoutReviewModal } from '../../learn/account/CheckoutReviewModal';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog, formatPeriodMeta,
-  formatPrice, getLowestMonthlyPrice, launchExamPortal, type BillingPeriod,
+  formatPrice, getLowestExamMonthlyPrice, getLowestMonthlyPrice, launchExamPortal, type BillingPeriod,
   type PaidPlanTier, type PublicCatalogResponse,
 } from '../../learn/account/billingApi';
 import { accountPath } from '../../learn/account/paths';
@@ -170,6 +170,12 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
     () => ALL_PERIODS.filter(p => Boolean(examPeriods[p]?.active)),
     [examPeriods],
   );
+  const examSalesLive = Boolean(
+    mounted
+    && (catalogRes?.exam_sales_enabled || account.examSalesEnabled)
+    && catalog.tiers.exam?.active
+    && activeExamPeriods.length > 0,
+  );
   const effSimPeriod: BillingPeriod = activeExamPeriods.includes(simPeriod)
     ? simPeriod
     : (activeExamPeriods[0] || 'monthly');
@@ -234,6 +240,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
   const { openDemo, openExamOffer, modal } = useDemoModal({
     lang,
     isPremiumMode,
+    examSalesEnabled: examSalesLive,
     catalog: catalogRes?.catalog ?? null,
     paymentsEnabled,
     onPurchasePlan: handleDirectPurchase,
@@ -370,6 +377,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
 
   const q = c.reviews.quotes[quote];
   const lowestPrice = isPremiumMode ? getLowestMonthlyPrice(catalog, lang) : null;
+  const examLowestPrice = examSalesLive ? getLowestExamMonthlyPrice(catalog, lang) : null;
   const simOffer = examPeriods[effSimPeriod] || examPeriods.monthly;
   const simMonths = PERIOD_MONTHS[effSimPeriod];
   const simTotal = formatPrice(simOffer.amount, simOffer.currency, lang);
@@ -412,18 +420,34 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
         <div className="lp-announce">
           <div className="lp-wrap">
             <span className="lp-announce-tag">
-              {isPremiumMode ? (lang === 'fr' ? 'Offres en ligne' : 'Plans live') : c.announce.tag}
+              {examSalesLive
+                ? (lang === 'fr' ? 'Simulateur en direct' : 'Exam Simulator live')
+                : isPremiumMode
+                  ? (lang === 'fr' ? 'Offres en ligne' : 'Plans live')
+                  : c.announce.tag}
             </span>
             <span className="lp-announce-text">
-              {isPremiumMode && lowestPrice
+              {examSalesLive && examLowestPrice
                 ? (lang === 'fr'
-                    ? `Académie complète & Simulateur TCF/TEF dès ${lowestPrice}/mois. Activation instantanée.`
-                    : `Full Academy & TCF/TEF Exam Simulator from ${lowestPrice}/month. Instant activation.`)
-                : c.announce.text}
+                    ? `Vivez les vraies épreuves TCF & TEF dès ${examLowestPrice}/mois. Séries CO & CE illimitées + correction IA.`
+                    : `Practice real TCF & TEF simulations from ${examLowestPrice}/month. Instant CEFR & CLB scoring.`)
+                : isPremiumMode && lowestPrice
+                  ? (lang === 'fr'
+                      ? `Académie complète & Simulateur TCF/TEF dès ${lowestPrice}/mois. Activation instantanée.`
+                      : `Full Academy & TCF/TEF Exam Simulator from ${lowestPrice}/month. Instant activation.`)
+                  : c.announce.text}
             </span>
-            <a href={isPremiumMode ? '#pricing' : '#simulator'} className="lp-announce-link">
-              {isPremiumMode ? (lang === 'fr' ? 'Voir les tarifs' : 'See plans') : c.announce.link} <ArrowRightOutlined />
-            </a>
+            {examSalesLive || !isPremiumMode ? (
+              <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-announce-link">
+                {examSalesLive
+                  ? (lang === 'fr' ? 'Accéder au Simulateur' : 'Explore & get pass')
+                  : c.announce.link} <ArrowRightOutlined />
+              </Link>
+            ) : (
+              <a href="#pricing" className="lp-announce-link">
+                {lang === 'fr' ? 'Voir les tarifs' : 'See plans'} <ArrowRightOutlined />
+              </a>
+            )}
             <button type="button" className="lp-announce-close" onClick={closeAnnounce} aria-label={c.langSuggest.dismiss}><CloseOutlined /></button>
           </div>
         </div>
@@ -533,6 +557,71 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
           </div>
         </section>
 
+        {/* Exam Simulator Spotlight Banner */}
+        <section className="lp-exam-spotlight" aria-labelledby="lp-spotlight-title">
+          <div className="lp-wrap">
+            <div className="lp-spotlight-card" data-reveal>
+              <div className="lp-spotlight-tricolore" aria-hidden><i /><i /><i /></div>
+              <div className="lp-spotlight-copy">
+                <h2 id="lp-spotlight-title">
+                  {lang === 'fr'
+                    ? 'Passez le vrai TCF et TEF en conditions réelles avant le jour J.'
+                    : 'Experience the real TCF and TEF exam before test day.'}
+                </h2>
+                <p>
+                  {lang === 'fr'
+                    ? 'Entretien oral en direct, rédaction chronométrée 60 min, séries CO et CE illimitées et bilan CECR / NCLC instantané dans notre Simulateur officiel.'
+                    : 'Timed speaking, writing, listening, and reading simulations with instant CEFR and CLB diagnostic reports before you book your official sitting.'}
+                </p>
+                {examSalesLive && examLowestPrice && (
+                  <p className="lp-spotlight-offer">
+                    {lang === 'fr'
+                      ? `Pass Simulateur ouverts dès ${examLowestPrice}/mois. Activation automatique dès le paiement.`
+                      : `Self-serve Exam Simulator passes open from ${examLowestPrice}/mo. Instant portal activation after payment.`}
+                  </p>
+                )}
+                <div className="lp-spotlight-actions">
+                  <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-btn lp-btn-light lp-btn-lg">
+                    <span>
+                      {examSalesLive
+                        ? (lang === 'fr' ? 'Voir le Simulateur et payer' : 'Explore & get Exam Pass')
+                        : (lang === 'fr' ? 'Découvrir le Simulateur' : 'Explore Exam Simulator')}
+                    </span>
+                    <ArrowRightOutlined />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lp-spotlight-stage" aria-hidden>
+                <div className="lp-spotlight-score">
+                  <div>
+                    <span>{lang === 'fr' ? 'Estimation d’examen blanc' : 'Sample diagnostic score'}</span>
+                    <strong>13<small>/20</small></strong>
+                  </div>
+                  <div className="lp-spotlight-clb">
+                    <b>{lang === 'fr' ? 'NCLC 8' : 'CLB 8'}</b>
+                    <em>{lang === 'fr' ? 'CECR B2' : 'CEFR B2'}</em>
+                  </div>
+                </div>
+                <ul className="lp-spotlight-track">
+                  {[4, 5, 6, 7, 8, 9, 10].map((s) => (
+                    <li key={s} className={s === 8 ? 'is-here' : s < 8 ? 'is-on' : undefined}>
+                      <i />
+                      <span>{s === 8 ? (lang === 'fr' ? 'NCLC 8' : 'CLB 8') : s}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="lp-spotlight-papers">
+                  <li className="is-co"><span className="lp-sp-code"><i />CO</span><strong>{lang === 'fr' ? 'Écoute · 35 min' : 'Listening · 35 min'}</strong><em>{lang === 'fr' ? 'Illimité' : 'Unlimited'}</em></li>
+                  <li className="is-ce"><span className="lp-sp-code"><i />CE</span><strong>{lang === 'fr' ? 'Lecture · 60 min' : 'Reading · 60 min'}</strong><em>{lang === 'fr' ? 'Illimité' : 'Unlimited'}</em></li>
+                  <li className="is-ee"><span className="lp-sp-code"><i />EE</span><strong>{lang === 'fr' ? 'Écrit · 60 min' : 'Writing · 60 min'}</strong><em>{lang === 'fr' ? 'Corrigé IA' : 'AI scored'}</em></li>
+                  <li className="is-eo"><span className="lp-sp-code"><i />EO</span><strong>{lang === 'fr' ? 'Oral · 12 min' : 'Speaking · 12 min'}</strong><em>{lang === 'fr' ? 'Examinateur IA' : 'AI examiner'}</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ── Programs ── */}
         {/* ── Live campaigns: upcoming groups and offers (nothing when none is live) ── */}
         <PromoHome />
@@ -624,7 +713,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
                   </li>
                 ))}
               </ul>
-              {isPremiumMode && catalog.tiers.exam?.active ? (
+              {examSalesLive ? (
                 <div className="lp-sim-buy">
                   <div className="lp-sim-buy-top">
                     <div>
@@ -713,9 +802,9 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
                           </span>
                           <ArrowRightOutlined />
                         </button>
-                        <a href="#pricing" className="lp-sim-buy-link">
-                          {lang === 'fr' ? 'Comparer avec Premium' : 'Compare with Premium'}
-                        </a>
+                        <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-sim-buy-link">
+                          {lang === 'fr' ? 'Tous les détails du Simulateur' : 'Full Exam Simulator details'}
+                        </Link>
                       </>
                     )}
                   </div>
@@ -723,7 +812,12 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
               ) : (
                 <>
                   <p className="lp-sim-sub">{c.simulator.accessNote}</p>
-                  <button type="button" className="lp-btn lp-btn-light" onClick={() => openExamOffer(PRICING_COPY[lang].demoRequestLabel)}>{c.simulator.cta}<ArrowRightOutlined /></button>
+                  <div className="lp-sim-buy-actions">
+                    <button type="button" className="lp-btn lp-btn-light" onClick={() => openExamOffer(PRICING_COPY[lang].demoRequestLabel)}>{c.simulator.cta}<ArrowRightOutlined /></button>
+                    <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-sim-buy-link">
+                      {lang === 'fr' ? 'Découvrir la page dédiée' : 'Explore full simulator guide'}
+                    </Link>
+                  </div>
                 </>
               )}
             </div>
@@ -810,6 +904,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
           onRequest={openExamOffer}
           onDemo={openDemo}
           isPremiumMode={isPremiumMode}
+          examSalesEnabled={examSalesLive}
           catalog={catalogRes?.catalog ?? null}
           paymentsEnabled={paymentsEnabled}
           onPurchase={handleDirectPurchase}

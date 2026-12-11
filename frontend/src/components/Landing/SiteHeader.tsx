@@ -5,6 +5,7 @@ import {
   MenuOutlined, RightOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { BRAND_LOGO, LANDING, PATHS, type Lang } from './landingContent';
+import { EXAM_SIMULATOR_PATHS } from './sitePages';
 import { LanguageMenu, LanguageNotice, LanguageRow } from './LanguageMenu';
 import { LEARN_HOME } from '../../learn/entry';
 import { launchExamPortalWithConfirm } from '../../learn/account/billingApi';
@@ -155,7 +156,19 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
             <span><strong>Learn French</strong><em>with Natives</em></span>
           </Link>
           <nav className="lp-nav" aria-label="Main">
-            {navItems.map(n => <a key={n.id} href={n.href} className={active === n.id ? 'is-active' : ''}>{n.label}</a>)}
+            {navItems.map(n => (
+              n.id === 'simulator'
+                ? (
+                    <Link
+                      key={n.id}
+                      to={EXAM_SIMULATOR_PATHS[lang]}
+                      className={active === 'simulator' ? 'is-active' : ''}
+                    >
+                      {n.label}
+                    </Link>
+                  )
+                : <a key={n.id} href={n.href} className={active === n.id ? 'is-active' : ''}>{n.label}</a>
+            ))}
             <Link to={LEARN_HOME[lang]} className={`lp-nav-learn${learnActive ? ' is-active' : ''}`}>{learnLabel}</Link>
           </nav>
           <div className="lp-header-end">
@@ -175,7 +188,15 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
 
       <div id="lp-mobile-menu" className="lp-mobile" hidden={!menuOpen} style={{ '--lp-menu-top': `${menuTop}px` } as React.CSSProperties}>
         <nav aria-label="Mobile">
-          {navItems.map(n => <a key={n.id} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}<RightOutlined /></a>)}
+          {navItems.map(n => (
+            n.id === 'simulator'
+              ? (
+                  <Link key={n.id} to={EXAM_SIMULATOR_PATHS[lang]} onClick={() => setMenuOpen(false)}>
+                    {n.label}<RightOutlined />
+                  </Link>
+                )
+              : <a key={n.id} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}<RightOutlined /></a>
+          ))}
           <Link to={LEARN_HOME[lang]} onClick={() => setMenuOpen(false)} className="lp-mobile-learn">{learnLabel}<RightOutlined /></Link>
         </nav>
         <div className="lp-mobile-foot">

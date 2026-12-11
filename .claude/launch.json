@@ -53,6 +53,19 @@
         "--strictPort"
       ],
       "port": 5176
+    },
+    {
+      "name": "platform-tour-studio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "hyperframes@0.9.107",
+        "preview",
+        "videos/platform-tour",
+        "--port",
+        "3002"
+      ],
+      "port": 3002
     }
   ]
 }

@@ -33,14 +33,17 @@ const fail = (res, err) => {
 // ── Prices & Plan Catalog ──
 router.get('/offers', noStore, async (req, res) => {
     try {
-        const mode = await learnMode.getMode(req.db, { fresh: true });
+        const [mode, examSalesEnabled] = await Promise.all([
+            learnMode.getMode(req.db, { fresh: true }),
+            learnMode.getExamSalesEnabled(req.db, { fresh: true }),
+        ]);
         const checkoutEnabled = await billing.enabled(req.db);
         const [rawOffers, catalog] = await Promise.all([
-            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free' }) : Promise.resolve([]),
+            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free', examSalesEnabled }) : Promise.resolve([]),
             billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
         ]);
         const offers = checkoutEnabled ? await billing.enrichOffersWithCharge(rawOffers) : [];
-        res.json({ enabled: checkoutEnabled, mode, offers, catalog });
+        res.json({ enabled: checkoutEnabled, mode, exam_sales_enabled: examSalesEnabled, offers, catalog });
     } catch (err) { fail(res, err); }
 });
 
@@ -48,13 +51,16 @@ router.get('/offers', noStore, async (req, res) => {
 router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) => {
     try {
         await billing.ensurePlanSchema(req.db);
-        const mode = await learnMode.getMode(req.db, { fresh: true });
+        const [mode, examSalesEnabled] = await Promise.all([
+            learnMode.getMode(req.db, { fresh: true }),
+            learnMode.getExamSalesEnabled(req.db, { fresh: true }),
+        ]);
         const checkoutEnabled = await billing.enabled(req.db);
         const uid = req.siteUser.id;
         const canPay = !['candidate', 'org_admin', 'admin', 'teacher'].includes(req.siteUser.role);
         await creditRenewals.syncUserCredits(req.db, uid).catch(() => []);
         const [rawOffers, catalog, payments, sub, creditSchedule, balance] = await Promise.all([
-            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free' }) : Promise.resolve([]),
+            checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free', examSalesEnabled }) : Promise.resolve([]),
             billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
             req.db.all(
                 `SELECT p.reference, p.amount, p.currency, p.display_amount, p.display_currency, p.fx_rate, p.invoice_number,
@@ -76,6 +82,7 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
         res.json({
             enabled: checkoutEnabled,
             mode,
+            exam_sales_enabled: examSalesEnabled,
             catalog,
             offers: enrichedOffers,
             credits: balance ? { ee: balance.ee_credits, eo: balance.eo_credits } : null,

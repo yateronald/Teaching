@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Incremental, parallel uploader from frontend/public/learn/{audio,img,texts}
+// Incremental, parallel uploader from frontend/public/learn/{audio,img,texts,video}
 // to Cloudflare R2 using S3-compatible AWS SigV4 with zero external packages.
 //
 // Usage:
@@ -14,11 +14,13 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_ROOT = path.resolve(__dirname, '..');
 const PUBLIC_ROOT = path.join(FRONTEND_ROOT, 'public');
-const MEDIA_FOLDERS = ['learn/audio', 'learn/img', 'learn/texts'];
+const MEDIA_FOLDERS = ['learn/audio', 'learn/img', 'learn/texts', 'learn/video'];
 
 const MIME_TYPES = {
   '.webp': 'image/webp',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.dat': 'application/octet-stream',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',

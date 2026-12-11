@@ -15,6 +15,7 @@ const DemoRequestModal = lazy(loadDemoModal);
 export interface DemoModalOptions {
   lang?: Lang;
   isPremiumMode?: boolean;
+  examSalesEnabled?: boolean;
   catalog?: PlanCatalog | null;
   paymentsEnabled?: boolean;
   onPurchasePlan?: (tier: PaidPlanTier, period: BillingPeriod) => void;
@@ -60,6 +61,7 @@ export function useDemoModal(options?: DemoModalOptions) {
         offerLabel={offer}
         lang={options?.lang}
         isPremiumMode={options?.isPremiumMode}
+        examSalesEnabled={options?.examSalesEnabled}
         catalog={options?.catalog}
         paymentsEnabled={options?.paymentsEnabled}
         onPurchasePlan={options?.onPurchasePlan}

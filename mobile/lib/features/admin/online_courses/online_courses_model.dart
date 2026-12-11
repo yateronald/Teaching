@@ -10,8 +10,18 @@ class LearnModeInfo {
   final String mode; // 'free' | 'premium'
   final DateTime? updatedAt;
   final String updatedBy;
+  final bool examSalesEnabled;
+  final DateTime? examSalesUpdatedAt;
+  final String examSalesUpdatedBy;
 
-  const LearnModeInfo({required this.mode, this.updatedAt, this.updatedBy = ''});
+  const LearnModeInfo({
+    required this.mode,
+    this.updatedAt,
+    this.updatedBy = '',
+    this.examSalesEnabled = false,
+    this.examSalesUpdatedAt,
+    this.examSalesUpdatedBy = '',
+  });
 
   bool get isFree => mode == 'free';
 
@@ -19,6 +29,9 @@ class LearnModeInfo {
         mode: J.s(m['mode']) == 'premium' ? 'premium' : 'free',
         updatedAt: J.date(m['updated_at']),
         updatedBy: J.s(m['updated_by']),
+        examSalesEnabled: _flag(m['exam_sales_enabled']),
+        examSalesUpdatedAt: J.date(m['exam_sales_updated_at']),
+        examSalesUpdatedBy: J.s(m['exam_sales_updated_by']),
       );
 }
 

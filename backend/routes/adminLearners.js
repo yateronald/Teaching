@@ -306,6 +306,23 @@ router.put('/mode', async (req, res) => {
     res.json(await learnMode.modeInfo(req.db));
 });
 
+router.put('/exam-sales', async (req, res) => {
+    if (typeof req.body?.enabled !== 'boolean') {
+        return res.status(400).json({ error: 'Choose enabled: true or false.' });
+    }
+    const enabled = req.body.enabled;
+    const before = await learnMode.getExamSalesEnabled(req.db, { fresh: true });
+    await learnMode.setExamSalesEnabled(req.db, enabled, req.user.id);
+    if (before !== enabled) {
+        await access.logAccess(req.db, {
+            actorId: req.user.id,
+            action: 'exam_sales_mode',
+            detail: { from: before, to: enabled },
+        });
+    }
+    res.json(await learnMode.modeInfo(req.db));
+});
+
 // ── Online payment (Paystack): prices and payments ──
 const billing = require('../services/billing');
 const paystack = require('../services/paystack');
@@ -323,10 +340,11 @@ router.get('/billing', async (req, res) => {
         if (!(await billingReady(req, res))) return;
         await billing.ensurePlanSchema(req.db);
         const api = String(process.env.API_PUBLIC_URL || '').replace(/\/+$/, '').replace(/\/api$/, '');
-        const [offers, catalog, currentMode, stats, merchantCurrencies, fx] = await Promise.all([
+        const [offers, catalog, currentMode, examSalesEnabled, stats, merchantCurrencies, fx] = await Promise.all([
             req.db.all('SELECT * FROM learn_offers ORDER BY sort, amount'),
             billing.getPlanCatalog(req.db, { includeInactive: true, withCharge: true }),
             learnMode.getMode(req.db, { fresh: true }),
+            learnMode.getExamSalesEnabled(req.db, { fresh: true }),
             req.db.get(`SELECT (SELECT COUNT(*) FROM learn_payments WHERE status = 'success')::int AS paid,
                                (SELECT COUNT(*) FROM learn_payments WHERE status = 'review')::int AS review,
                                (SELECT COUNT(*) FROM learn_subscriptions WHERE status IN ('active', 'attention'))::int AS subscriptions,
@@ -337,6 +355,7 @@ router.get('/billing', async (req, res) => {
         res.json({
             mode: paystack.config().mode,
             learn_mode: currentMode,
+            exam_sales_enabled: examSalesEnabled,
             callback_url: api ? `${api}/api/learn/billing/callback` : null,
             webhook_url: api ? `${api}/api/learn/billing/webhook/paystack` : null,
             currencies: billing.CURRENCIES,

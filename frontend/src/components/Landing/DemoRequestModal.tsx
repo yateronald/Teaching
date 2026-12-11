@@ -44,6 +44,7 @@ interface DemoRequestModalProps {
   offerLabel?: string;
   lang?: Lang;
   isPremiumMode?: boolean;
+  examSalesEnabled?: boolean;
   catalog?: PlanCatalog | null;
   paymentsEnabled?: boolean;
   onPurchasePlan?: (tier: PaidPlanTier, period: BillingPeriod) => void;
@@ -257,6 +258,7 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
   offerLabel,
   lang = 'en',
   isPremiumMode = false,
+  examSalesEnabled = false,
   catalog,
   paymentsEnabled = true,
   onPurchasePlan,
@@ -464,7 +466,8 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
     ? selectedExamPeriod
     : (activeExamPeriods[0] || 'monthly');
   const examTierActive = Boolean(resolvedCatalog.tiers.exam?.active && activeExamPeriods.length > 0);
-  const showDirectExamPurchase = Boolean(isPremiumMode && isExam && examTierActive && !manualExamInquiry);
+  const directExamCheckoutOpen = Boolean((examSalesEnabled || isPremiumMode) && examSalesEnabled);
+  const showDirectExamPurchase = Boolean(directExamCheckoutOpen && isExam && examTierActive && !manualExamInquiry);
 
   const handleSuccessClose = () => {
     setShowSuccessModal(false);
@@ -1363,12 +1366,12 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
               </button>
 
               <button type="button" className="intent-card is-exam" onClick={() => chooseInterest('exam')}>
-                {isPremiumMode && <span className="intent-badge is-exam">{lang === 'fr' ? 'Accès immédiat' : 'Instant online pass'}</span>}
+                {directExamCheckoutOpen && <span className="intent-badge is-exam">{lang === 'fr' ? 'Accès immédiat' : 'Instant online pass'}</span>}
                 <span className="intent-icon"><TrophyOutlined /></span>
                 <span className="intent-title">{lang === 'fr' ? 'Préparation d’examen uniquement' : 'Exam preparation only'}</span>
                 <span className="intent-arrow" aria-hidden="true"><RightOutlined /></span>
                 <span className="intent-desc">
-                  {isPremiumMode
+                  {directExamCheckoutOpen
                     ? (lang === 'fr'
                         ? 'Sans cours. Choisissez votre pass Simulateur TCF/TEF et activez votre portail immédiatement.'
                         : 'No classes needed. Pick a TCF/TEF Exam Simulator pass and activate portal access online.')
@@ -1378,13 +1381,13 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
                   <span className="intent-point"><CheckCircleOutlined /> TCF, TEF, TEFAQ, DELF, DALF</span>
                   <span className="intent-point"><CheckCircleOutlined /> {lang === 'fr' ? 'Compréhension, écrit & oral corrigé' : 'Listening, reading, writing and speaking'}</span>
                   <span className="intent-point">
-                    <CheckCircleOutlined /> {isPremiumMode
+                    <CheckCircleOutlined /> {directExamCheckoutOpen
                       ? (lang === 'fr' ? 'Activation instantanée après paiement' : 'Instant portal unlock after checkout')
                       : 'A score and a correction on every attempt'}
                   </span>
                 </span>
                 <span className="intent-go">
-                  {isPremiumMode
+                  {directExamCheckoutOpen
                     ? (lang === 'fr' ? 'Choisir mon pass Simulateur' : 'Get instant Exam Pass')
                     : 'Prepare my exam'} <RightOutlined />
                 </span>

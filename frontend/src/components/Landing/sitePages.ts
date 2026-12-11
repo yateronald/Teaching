@@ -27,6 +27,9 @@ export const TOPIC_PATHS: Record<TopicId, Record<Lang, string>> = {
 /** The page that lists the live campaigns (src/promo/OffersPage.tsx). */
 export const OFFERS_PATHS: Record<Lang, string> = { en: '/offers/', fr: '/fr/offres/' };
 
+/** The dedicated TCF & TEF Exam Simulator landing & pass page. */
+export const EXAM_SIMULATOR_PATHS: Record<Lang, string> = { en: '/exam-simulator/', fr: '/fr/simulateur-examen/' };
+
 /** The form of an email campaign (src/promo/EmailFormPage.tsx), opened from an email with ?t=… */
 export const FORM_PATHS: Record<Lang, string> = { en: '/form/', fr: '/fr/formulaire/' };
 
@@ -37,6 +40,8 @@ export interface PublicPage {
   topic?: TopicId;
   /** The offers page. */
   offers?: boolean;
+  /** The dedicated Exam Simulator page. */
+  examSimulator?: boolean;
   /** The form of an email campaign (src/promo/EmailFormPage.tsx): pre-rendered, never indexed. */
   form?: boolean;
   /** The Privacy Policy or the Terms of Service (src/legal). */
@@ -55,6 +60,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
   ...LANGS.map(lang => ({ path: PATHS[lang], lang, alternates: PATHS })),
   { path: '/verify/', lang: 'en', alternates: { en: '/verify/', fr: '/verify/' }, sitemap: false },
   ...TOPIC_IDS.flatMap(topic => LANGS.map(lang => ({ path: TOPIC_PATHS[topic][lang], lang, topic, alternates: TOPIC_PATHS[topic] }))),
+  ...LANGS.map(lang => ({ path: EXAM_SIMULATOR_PATHS[lang], lang, examSimulator: true, priority: '0.95', alternates: EXAM_SIMULATOR_PATHS })),
   ...LANGS.map(lang => ({ path: OFFERS_PATHS[lang], lang, offers: true, priority: '0.7', alternates: OFFERS_PATHS })),
   // The page an email's form button opens (?t=…): a file of its own, so it answers whatever the server's rules for unknown addresses.
   ...LANGS.map(lang => ({ path: FORM_PATHS[lang], lang, form: true, sitemap: false, alternates: FORM_PATHS })),

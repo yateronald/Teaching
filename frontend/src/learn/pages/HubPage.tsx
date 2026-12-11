@@ -33,6 +33,7 @@ import { DICTATIONS, dictationPath } from '../practice/dictation/catalog';
 import { openAcademySearch } from '../studyPath/searchIndex';
 import { HeroSearch } from '../components/AcademySearch';
 import { StudyRoadmap } from '../components/StudyRoadmap';
+import { PlatformTourCard, PlatformTourModal } from '../components/PlatformTour';
 import { CountUp, Reveal } from '../components/Reveal';
 import { CourseRow } from '../components/CourseRow';
 import { countTotalCompleted, setStudyGoal, setStudyLevel, setStudyPath, useActivitySnapshot, useStudyPath } from '../studyPath/activityStore';
@@ -451,6 +452,7 @@ export default function HubPage({ lang }: { lang: Lang }) {
   const levelStats = useMemo(() => LEVELS.map(lv => levelActivityStats(lv)), []);
   // Returning learners who already chose a path see it summed up; they can reopen the picker.
   const [editPath, setEditPath] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const pathFolded = mounted && saved.picked && !editPath;
 
   const readingTotal = TEXTS.length + MISSIONS.length;
@@ -531,6 +533,9 @@ export default function HubPage({ lang }: { lang: Lang }) {
               <Link to={placementPath(lang)} className="lp-btn lp-btn-ghost lp-btn-lg ah-pill-btn ah-cta-light">
                 <PlayCircleOutlined aria-hidden /> {fr ? 'Trouver mon niveau' : 'Find my level'}
               </Link>
+              <button type="button" className="lp-btn lp-btn-ghost lp-btn-lg ah-pill-btn ah-cta-light pt-hero-watch" onClick={() => setTourOpen(true)}>
+                <PlayCircleFilled aria-hidden /> {fr ? 'Visite vidéo (5 min)' : 'Watch platform tour'}
+              </button>
             </div>
           </div>
 
@@ -685,6 +690,9 @@ export default function HubPage({ lang }: { lang: Lang }) {
           </div>
         </section>
       )}
+
+      {/* ── Platform walkthrough video card ── */}
+      <PlatformTourCard lang={lang} onOpen={() => setTourOpen(true)} />
 
       {/* ── Learning paths, then the starting level ── */}
       {/* Learners who already chose a path see a one-line summary instead (pathFolded). */}
@@ -952,6 +960,7 @@ export default function HubPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+      <PlatformTourModal lang={lang} open={tourOpen} onClose={() => setTourOpen(false)} />
     </LearnShell>
   );
 }

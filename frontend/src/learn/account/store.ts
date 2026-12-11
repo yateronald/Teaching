@@ -52,6 +52,8 @@ export interface AccountState {
   payments: boolean;
   /** free: everything open to everyone (set by an administrator); premium: the access levels apply; null: not known yet. */
   mode: 'free' | 'premium' | null;
+  /** Independent toggle: true when Admin opened self-serve Exam Simulator Only purchases. */
+  examSalesEnabled: boolean;
   /** Admin controls: whether final path certificates are currently enabled. */
   certificatesEnabled: boolean;
   /** Required score (%) on each module assessment to unlock the next module. */
@@ -72,6 +74,7 @@ const INITIAL: AccountState = {
   google: false,
   payments: false,
   mode: null,
+  examSalesEnabled: false,
   certificatesEnabled: true,
   modulePassPercent: 80,
   finalPassPercent: 80,
@@ -120,7 +123,7 @@ function applyState(patch: Partial<AccountState>) {
   if (downgraded) {
     next.revokedNotice = { at: Date.now(), reason: prev.mode !== next.mode ? 'mode' : 'access' };
   }
-  if (prev.mode !== next.mode || prev.payments !== next.payments) {
+  if (prev.mode !== next.mode || prev.payments !== next.payments || prev.examSalesEnabled !== next.examSalesEnabled) {
     invalidateBillingCatalogCache();
   }
   state = next;
@@ -173,6 +176,7 @@ interface MePayload {
   access: SiteAccess;
   premium_request: AccountState['premiumRequest'];
   mode?: 'free' | 'premium';
+  exam_sales_enabled?: boolean;
   google?: boolean;
   payments?: boolean;
   certificates_enabled?: boolean;
@@ -192,15 +196,17 @@ export function loadAccount(force = false): Promise<void> {
         google?: boolean;
         payments?: boolean;
         mode?: 'free' | 'premium';
+        exam_sales_enabled?: boolean;
         certificates_enabled?: boolean;
         module_pass_percent?: number;
         final_pass_percent?: number;
       } | null = null;
-      if (me.mode === undefined || me.google === undefined || me.certificates_enabled === undefined) {
+      if (me.mode === undefined || me.exam_sales_enabled === undefined || me.google === undefined || me.certificates_enabled === undefined) {
         config = await siteApi<{
           google: boolean;
           payments?: boolean;
           mode?: 'free' | 'premium';
+          exam_sales_enabled?: boolean;
           certificates_enabled?: boolean;
           module_pass_percent?: number;
           final_pass_percent?: number;
@@ -225,6 +231,7 @@ export function loadAccount(force = false): Promise<void> {
       const rawMode = me.mode ?? config?.mode;
       // Fail closed: unless server explicitly returns 'free', enforce 'premium'.
       const mode: 'free' | 'premium' = rawMode === 'free' ? 'free' : 'premium';
+      const examSales = me.exam_sales_enabled ?? config?.exam_sales_enabled;
       const certEnabled = me.certificates_enabled ?? config?.certificates_enabled;
       const modPass = me.module_pass_percent ?? config?.module_pass_percent;
       const finPass = me.final_pass_percent ?? config?.final_pass_percent;
@@ -237,6 +244,7 @@ export function loadAccount(force = false): Promise<void> {
         google: me.google ?? !!config?.google,
         payments: me.payments ?? !!config?.payments,
         mode,
+        ...(typeof examSales === 'boolean' ? { examSalesEnabled: examSales } : {}),
         ...(typeof certEnabled === 'boolean' ? { certificatesEnabled: certEnabled } : {}),
         ...(typeof modPass === 'number' && Number.isFinite(modPass) ? { modulePassPercent: modPass } : {}),
         ...(typeof finPass === 'number' && Number.isFinite(finPass) ? { finalPassPercent: finPass } : {}),
@@ -247,6 +255,7 @@ export function loadAccount(force = false): Promise<void> {
         google?: boolean;
         payments?: boolean;
         mode?: 'free' | 'premium';
+        exam_sales_enabled?: boolean;
         certificates_enabled?: boolean;
         module_pass_percent?: number;
         final_pass_percent?: number;
@@ -258,6 +267,7 @@ export function loadAccount(force = false): Promise<void> {
         portalUser: null,
         access: VISITOR,
         mode: cfg?.mode === 'free' ? 'free' : 'premium',
+        examSalesEnabled: Boolean(cfg?.exam_sales_enabled),
         ...(cfg ? { google: !!cfg.google, payments: !!cfg.payments } : {}),
         ...(typeof cfg?.certificates_enabled === 'boolean' ? { certificatesEnabled: cfg.certificates_enabled } : {}),
         ...(typeof cfg?.module_pass_percent === 'number' && Number.isFinite(cfg.module_pass_percent) ? { modulePassPercent: cfg.module_pass_percent } : {}),
@@ -274,6 +284,7 @@ export function signedIn(data: {
   user: SiteUser;
   access: SiteAccess;
   mode?: 'free' | 'premium';
+  exam_sales_enabled?: boolean;
   google?: boolean;
   payments?: boolean;
   certificates_enabled?: boolean;
@@ -289,6 +300,7 @@ export function signedIn(data: {
     premiumRequest: null,
     revokedNotice: null,
     ...(data.mode ? { mode: data.mode } : {}),
+    ...(typeof data.exam_sales_enabled === 'boolean' ? { examSalesEnabled: data.exam_sales_enabled } : {}),
     ...(data.google !== undefined ? { google: data.google } : {}),
     ...(data.payments !== undefined ? { payments: data.payments } : {}),
     ...(typeof data.certificates_enabled === 'boolean' ? { certificatesEnabled: data.certificates_enabled } : {}),
@@ -344,9 +356,12 @@ export function startAccessWatcher() {
       es.onerror = () => { sseOpen = false; };
       es.addEventListener('mode', (ev: MessageEvent) => {
         try {
-          const data = JSON.parse(String(ev.data || '{}')) as { mode?: string };
-          if (data.mode === 'free' || data.mode === 'premium') {
-            applyState({ mode: data.mode });
+          const data = JSON.parse(String(ev.data || '{}')) as { mode?: string; exam_sales_enabled?: boolean };
+          const patch: Partial<AccountState> = {};
+          if (data.mode === 'free' || data.mode === 'premium') patch.mode = data.mode;
+          if (typeof data.exam_sales_enabled === 'boolean') patch.examSalesEnabled = data.exam_sales_enabled;
+          if (Object.keys(patch).length) {
+            applyState(patch);
             void loadAccount(true);
           }
         } catch { /* ignore */ }
