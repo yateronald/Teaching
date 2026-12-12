@@ -1,4 +1,4 @@
-// /learn/games/ and /fr/apprendre/jeux/: the five games.
+// /learn/games/ and /fr/apprendre/jeux/: the six games.
 import { Link } from 'react-router-dom';
 import { ArrowRightOutlined, CheckOutlined, ClockCircleOutlined, CrownFilled, CustomerServiceOutlined, EditOutlined, LockOutlined, PlayCircleFilled, SafetyCertificateOutlined, TrophyOutlined } from '@ant-design/icons';
 import { imageUrl } from '../categories';
@@ -135,7 +135,8 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
             <p>{g.hubAllSub}</p>
           </header>
           <ul className="gx-gcards">
-            {GAMES.map((x, i) => <li key={x.id} className={i === 0 ? 'is-wide' : ''}><GameCard game={x} lang={lang} wide={i === 0} /></li>)}
+            {/* The story and La Tour lead, side by side; the four short games below. */}
+            {GAMES.map((x, i) => <li key={x.id} className={i < 2 ? 'is-feature' : ''}><GameCard game={x} lang={lang} wide={i < 2} /></li>)}
           </ul>
         </div>
       </section>

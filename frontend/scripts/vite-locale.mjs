@@ -13,7 +13,7 @@ import { applyEdits, scan } from './locale/scan.mjs';
 
 /** The public site: its pages, the learning space, the campaigns. Not the portal, not the lessons (content goes through tx()). */
 export const COVERED = /\/src\/(?:learn|promo|components\/Landing)\/.+\.tsx?$/;
-export const CONTENT = /\/src\/learn\/(?:content\/(?!registry)|practice\/(?:texts|ear\/courses|dialogues\/content|listening\/(?:catalog|c1|c2)|dictation\/data)|catalog\w*\.ts$|types\.ts$|paths\.ts$|games\/(?:words|story)\.ts$)/;
+export const CONTENT = /\/src\/learn\/(?:content\/(?!registry)|practice\/(?:texts|ear\/courses|dialogues\/content|listening\/(?:catalog|c1|c2)|dictation\/data)|catalog\w*\.ts$|types\.ts$|paths\.ts$|games\/(?:words|story|tower)\.ts$)/;
 
 export default function locale() {
   let root = '';

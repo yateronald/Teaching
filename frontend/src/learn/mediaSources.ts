@@ -6,6 +6,7 @@ import { COURSES } from './catalog';
 import { PLACEMENT } from './content/placement';
 import { CAST, EPISODES, playerLines } from './games/story';
 import { DAILY_WORDS, GENDER_NOUNS, PAIR_DECKS, numberCall, withArticle } from './games/words';
+import { towerAudio } from './games/tower';
 import { TEXTS } from './practice/meta';
 import { MISSIONS, missionAudio, missionCoverKey, missionVoice } from './practice/missions';
 import { LISTENING, listeningCoverKey } from './practice/listening/catalog';
@@ -111,6 +112,8 @@ export function collectMedia({ courses = true }: { courses?: boolean } = {}) {
   for (let n = 0; n <= 100; n++) add(numberCall(n));
   PAIR_DECKS.forEach(d => d.words.forEach(([fr]) => add(fr)));
   DAILY_WORDS.forEach(w => add(w.ex));
+  // La Tour: what the listening questions say, and every right answer in French.
+  towerAudio().forEach(([text, voice]) => add(text, voice));
 
   // ── Reading texts: their picture, the words explained and the language-point
   // examples (the texts themselves are read by scripts/practice-audio.mjs). ──

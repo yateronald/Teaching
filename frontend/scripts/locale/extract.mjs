@@ -102,6 +102,8 @@ export async function extract() {
     await practice('listening', 9, [LISTENING, c1Listening, c2Listening]);
     await practice('dictations', 9, [DICTATIONS]);
     await practice('missions', 9, [MISSIONS]);
+    // La Tour: its questions, explanations and floors.
+    await practice('games', 9, [(await load('games/tower')).FLOORS]);
   } finally {
     await vite.close();
   }

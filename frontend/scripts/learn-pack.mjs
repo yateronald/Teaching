@@ -52,6 +52,7 @@ try {
   const { GAMES } = await vite.ssrLoadModule('/src/learn/games/meta.ts');
   const { CAST, EPISODES, playerLines } = await vite.ssrLoadModule('/src/learn/games/story.ts');
   const { DAILY_WORDS, GENDER_NOUNS, PAIR_DECKS, numberCall, withArticle } = await vite.ssrLoadModule('/src/learn/games/words.ts');
+  const { FLOORS: TOWER_FLOORS, towerAudio } = await vite.ssrLoadModule('/src/learn/games/tower.ts');
   const { MISSIONS, missionAudio, missionVoice } = await vite.ssrLoadModule('/src/learn/practice/missions.ts');
   const { LISTENING } = await vite.ssrLoadModule('/src/learn/practice/listening/catalog.ts');
   const { c1Listening } = await vite.ssrLoadModule('/src/learn/practice/listening/c1.ts');
@@ -428,10 +429,13 @@ try {
     numbers: Array.from({ length: 101 }, (_, n) => [numberCall(n), 'f']),
     pairs: PAIR_DECKS.flatMap(d => d.words.map(([fr]) => [fr, 'f'])),
     daily: DAILY_WORDS.map(w => [w.ex, 'f']),
+    tower: towerAudio(),
   };
   for (const g of GAMES) {
     const tier = itemTierOf('game', g.id);
     const keys = collectKeys(gamePairs[g.id] || []);
+    // La Tour's questions in Hindi and Punjabi come with the game, like a lesson.
+    if (g.id === 'tower') locales.practice('game', g.id, TOWER_FLOORS, tier);
     if (tier === 'visitor') {
       keys.forEach(k => alwaysPublicAudio.add(k));
     } else {

@@ -1,6 +1,6 @@
 // The page of a game (/learn/games/<game>/): what it is, how to play, the best
 // score, and the game itself, which opens over the page.
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRightOutlined, CheckOutlined, ClockCircleOutlined, LockOutlined, PlayCircleFilled, RiseOutlined, TrophyOutlined } from '@ant-design/icons';
 import { imageUrl } from '../categories';
@@ -18,6 +18,7 @@ import NumberBingo from '../games/NumberBingo';
 import PairsGame from '../games/PairsGame';
 import { EPISODES } from '../games/story';
 import StoryGame from '../games/StoryGame';
+import { TowerFloors } from '../games/TowerFloors';
 import { dayStamp } from '../games/words';
 import { hasAutostart, hubPath } from '../paths';
 import { setStoryVoice, useProgress } from '../progress';
@@ -26,6 +27,9 @@ import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { tx, type Lang } from '../types';
 import { UI } from '../ui';
 import { Overlay, useScrollLock } from './LessonPage';
+
+// La Tour carries its own question bank: loaded only when it opens.
+const LaTour = lazy(() => import('../games/LaTour'));
 
 export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta }) {
   const ui = UI[lang];
@@ -157,6 +161,8 @@ export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta })
               </>
             )}
 
+            {game.id === 'tower' && <TowerFloors lang={lang} onPlay={() => play()} />}
+
             <h2 id="gx-how" className="lx-h2">{g.howTitle}</h2>
             <ol className="lx-outcomes gx-how">
               {game.how.map((h, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span>{tx(h, lang)}</li>)}
@@ -193,6 +199,11 @@ export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta })
               onClose={() => setPlaying(false)}
               onNext={() => play(episode + 1)}
             />
+          )}
+          {game.id === 'tower' && (
+            <Suspense fallback={<div className="gx-loading" role="status" aria-label={g.play} />}>
+              <LaTour key={run} lang={lang} onClose={() => setPlaying(false)} />
+            </Suspense>
           )}
           {game.id === 'gender' && <GenderBlitz key={run} lang={lang} onClose={() => setPlaying(false)} />}
           {game.id === 'numbers' && <NumberBingo key={run} lang={lang} onClose={() => setPlaying(false)} />}

@@ -2,11 +2,11 @@
 // lists, addresses and search engines need. Small on purpose: the games
 // themselves (words, story, components) are in their own files.
 import { LEARN_BASE } from '../categories';
-import { b, type Lang, type T } from '../types';
+import { b, type Lang, type Level, type T } from '../types';
 
 export const GAMES_SLUG: Record<Lang, string> = { en: 'games', fr: 'jeux' };
 
-export type GameId = 'story' | 'gender' | 'numbers' | 'pairs' | 'daily';
+export type GameId = 'story' | 'tower' | 'gender' | 'numbers' | 'pairs' | 'daily';
 
 export interface GameMeta {
   id: GameId;
@@ -24,6 +24,23 @@ export interface GameMeta {
   level: string;
   duration: T;
 }
+
+/** The floors of La Tour, as lists show them (the questions are in tower.ts). */
+export interface TowerFloorMeta {
+  level: Level;
+  /** The button in the lift. */
+  lift: string;
+  name: T;
+  room: T;
+}
+export const TOWER_FLOORS: TowerFloorMeta[] = [
+  { level: 'A1', lift: 'RDC', name: b('Ground floor', 'Rez-de-chaussée'), room: b('Reception', 'L’accueil') },
+  { level: 'A2', lift: '1', name: b('1st floor', '1er étage'), room: b('The neighbourhood', 'Le quartier') },
+  { level: 'B1', lift: '2', name: b('2nd floor', '2e étage'), room: b('The office', 'Le bureau') },
+  { level: 'B2', lift: '3', name: b('3rd floor', '3e étage'), room: b('The debate', 'Le débat') },
+  { level: 'C1', lift: '4', name: b('4th floor', '4e étage'), room: b('Ideas', 'Les idées') },
+  { level: 'C2', lift: '5', name: b('5th floor', '5e étage'), room: b('The summit', 'Le sommet') },
+];
 
 export const GAMES: GameMeta[] = [
   {
@@ -44,6 +61,25 @@ export const GAMES: GameMeta[] = [
     skills: [b('Listening', 'Compréhension orale'), b('Everyday conversation', 'Conversation du quotidien'), b('Politeness and register', 'Politesse et registre')],
     level: 'A1 → A2',
     duration: b('5 episodes · about 6 min each', '5 épisodes · environ 6 min chacun'),
+  },
+  {
+    id: 'tower',
+    slug: { en: 'la-tour', fr: 'la-tour' },
+    title: b('La Tour', 'La Tour'),
+    tag: b('Level climb · A1 → C2', 'Ascension · A1 → C2'),
+    tagline: b('Six floors, one per level. How high can your French climb?', 'Six étages, un par niveau. Jusqu’où votre français peut-il monter ?'),
+    description: b(
+      'A climbing game that estimates your French level. Each floor of the tower is a level, from the ground floor (A1) to the summit (C2): six quick challenges (grammar, listening, vocabulary, reading, a twist and a mini-game: dictation, pairs, quick sort or a chat reply), then a gate that decides whether you take the lift. Three hearts, a timer, combos and three helps. At the end you see the level you reached, your skills, your mistakes explained and the courses to go further. A new tower of the day every day.',
+      'Un jeu d’ascension qui estime votre niveau de français. Chaque étage de la tour est un niveau, du rez-de-chaussée (A1) au sommet (C2) : six défis rapides (grammaire, écoute, vocabulaire, lecture, un défi surprise et un mini-jeu : dictée, paires, tri rapide ou réponse à un message), puis une porte qui décide si vous prenez l’ascenseur. Trois cœurs, un chrono, des combos et trois aides. À la fin, vous découvrez le niveau atteint, vos compétences, vos erreurs expliquées et les cours pour aller plus loin. Une nouvelle tour du jour chaque jour.',
+    ),
+    how: [
+      b('Answer six challenges per floor: grammar, listening with native voices, vocabulary, reading, a twist and a mini-game.', 'Relevez six défis par étage : grammaire, écoute avec des voix natives, vocabulaire, lecture, un défi surprise et un mini-jeu.'),
+      b('Pass the gate to take the lift. A wrong answer or a timeout costs one of your three hearts.', 'Franchissez la porte pour prendre l’ascenseur. Une erreur ou un temps écoulé coûte l’un de vos trois cœurs.'),
+      b('See the level you reached, your skills and every mistake explained, then climb again.', 'Découvrez le niveau atteint, vos compétences et chaque erreur expliquée, puis remontez.'),
+    ],
+    skills: [b('Listening', 'Compréhension orale'), b('Reading', 'Compréhension écrite'), b('Grammar', 'Grammaire'), b('Vocabulary', 'Vocabulaire')],
+    level: 'A1 → C2',
+    duration: b('20 minutes', '20 minutes'),
   },
   {
     id: 'gender',

@@ -105,7 +105,8 @@ async function retry(fn, tries = 4) {
 }
 
 // ── Load the content through Vite (TypeScript, import.meta.glob) ──
-const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+// No file watcher: on this OneDrive folder it makes module loading time out.
+const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 const { collectMedia, lessonAudioKeys } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
 const media = collectMedia();
 const courseAudioKeys = new Set();

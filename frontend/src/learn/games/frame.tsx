@@ -8,7 +8,7 @@ import { G } from './copy';
 import type { GameId } from './meta';
 import './games.css';
 
-export function GameFrame({ lang, title, onClose, guard = false, progress, right, children, footer }: {
+export function GameFrame({ lang, title, onClose, guard = false, progress, right, children, footer, wide = false }: {
   lang: Lang;
   title: string;
   onClose: () => void;
@@ -19,6 +19,8 @@ export function GameFrame({ lang, title, onClose, guard = false, progress, right
   right?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** A wider stage (La Tour: the building beside the question). */
+  wide?: boolean;
 }) {
   const g = G[lang];
   const [sound, setSound] = useState(true);
@@ -31,7 +33,7 @@ export function GameFrame({ lang, title, onClose, guard = false, progress, right
     return () => window.removeEventListener('keydown', onKey);
   });
   return (
-    <div className="gx-frame" role="dialog" aria-modal="true" aria-label={title}>
+    <div className={`gx-frame${wide ? ' is-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
       <header className="gx-top">
         <button type="button" className="lx-icon-btn" onClick={close} aria-label={g.quit} title={g.quit}><CloseOutlined /></button>
         {progress === undefined
@@ -85,6 +87,17 @@ export function GameArt({ id }: { id: GameId }) {
     return (
       <div className="gx-art is-pairs" aria-hidden>
         <span className="is-back" /><span className="is-sound"><SoundOutlined /></span><span className="is-word">le pain</span><span className="is-back" />
+      </div>
+    );
+  }
+  if (id === 'tower') {
+    const floors: [string, string][] = [['C2', 'is-c'], ['C1', 'is-c'], ['B2', 'is-b'], ['B1', 'is-b is-on'], ['A2', 'is-a is-on'], ['A1', 'is-a is-on']];
+    return (
+      <div className="gx-art is-tower" aria-hidden>
+        <div className="gx-tw">
+          <i className="gx-tw-flag" />
+          {floors.map(([lv, cls], i) => <span key={lv} className={cls} style={{ width: `${64 + i * 7}%` }}>{lv}</span>)}
+        </div>
       </div>
     );
   }
