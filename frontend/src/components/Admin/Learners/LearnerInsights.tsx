@@ -3,8 +3,9 @@
 // switch), the AI partner (with its switch), invitations and countries.
 // Counts only: no names, no emails (backend/routes/adminLearnInsights.js).
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, App, Button, Card, Col, Empty, Popconfirm, Progress, Row, Skeleton, Statistic, Switch, Table, Tag, Tooltip } from 'antd';
-import { InfoCircleOutlined, ReloadOutlined } from '@ant-design/icons';
+import { Alert, Button, Card, Col, Empty, Progress, Row, Skeleton, Statistic, Table, Tag, Tooltip } from 'antd';
+import { InfoCircleOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { call } from '../../Org/orgModel';
 
@@ -42,29 +43,14 @@ const pctText = (v: number | null) => (v === null ? '–' : `${v}%`);
 
 export default function LearnerInsights() {
   const { apiCall } = useAuth();
-  const { message } = App.useApp();
   const [data, setData] = useState<Insights | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState<string | null>(null);
 
   const load = useCallback((fresh = false) => {
     setError(null);
     call<Insights>(apiCall, `/admin/learn-insights${fresh ? '?fresh=1' : ''}`).then(setData, (e: unknown) => setError((e as Error)?.message || 'Could not load the insights.'));
   }, [apiCall]);
   useEffect(() => { load(); }, [load]);
-
-  const toggle = async (key: 'reminders' | 'aiChat', on: boolean) => {
-    setSaving(key);
-    try {
-      const res = await call<Insights['settings']>(apiCall, '/admin/learn-insights/settings', 'PUT', { [key]: on ? 'on' : 'off' });
-      setData(d => (d ? { ...d, settings: res } : d));
-      message.success(key === 'reminders' ? `Learning emails ${on ? 'on' : 'off'}` : `AI partner ${on ? 'on' : 'off'}`);
-    } catch (e) {
-      message.error((e as Error)?.message || 'Could not save.');
-    } finally {
-      setSaving(null);
-    }
-  };
 
   if (error) return <Alert type="error" showIcon message={error} action={<Button size="small" onClick={() => load(true)}>Retry</Button>} />;
   if (!data) return <Skeleton active paragraph={{ rows: 10 }} />;
@@ -145,13 +131,11 @@ export default function LearnerInsights() {
             size="small"
             title="Learning emails"
             extra={(
-              <Popconfirm
-                title={data.settings.reminders === 'on' ? 'Stop sending learning emails?' : 'Start sending learning emails?'}
-                description={data.settings.reminders === 'on' ? undefined : 'Streak reminders, comeback emails and the Monday report go to learners who did not opt out. Each email has a one-click unsubscribe.'}
-                onConfirm={() => toggle('reminders', data.settings.reminders !== 'on')}
-              >
-                <Switch checked={data.settings.reminders === 'on'} loading={saving === 'reminders'} checkedChildren="On" unCheckedChildren="Off" />
-              </Popconfirm>
+              <Link to="/app/online-courses/settings?section=emails" title="Change in Configuration">
+                <Tag color={data.settings.reminders === 'on' ? 'green' : 'default'} style={{ margin: 0, cursor: 'pointer' }}>
+                  {data.settings.reminders === 'on' ? 'On' : 'Off'} <SettingOutlined />
+                </Tag>
+              </Link>
             )}
           >
             <div style={{ fontSize: 13, lineHeight: 1.8 }}>
@@ -167,7 +151,13 @@ export default function LearnerInsights() {
           <Card
             size="small"
             title="AI conversation partner"
-            extra={<Switch checked={data.settings.aiChat === 'on'} loading={saving === 'aiChat'} onChange={on => { void toggle('aiChat', on); }} checkedChildren="On" unCheckedChildren="Off" />}
+            extra={(
+              <Link to="/app/online-courses/settings?section=emails" title="Change in Configuration">
+                <Tag color={data.settings.aiChat === 'on' ? 'green' : 'default'} style={{ margin: 0, cursor: 'pointer' }}>
+                  {data.settings.aiChat === 'on' ? 'On' : 'Off'} <SettingOutlined />
+                </Tag>
+              </Link>
+            )}
           >
             <div style={{ fontSize: 13, lineHeight: 1.8 }}>
               <div>Replies in 7 days: <strong>{data.ai.replies7}</strong></div>

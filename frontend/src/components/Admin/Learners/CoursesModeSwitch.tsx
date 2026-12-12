@@ -1,14 +1,15 @@
-// Admin mode deck at the top of Online courses:
-// 1) Website Courses Mode (Free courses vs Paid Courses: Standard & Premium)
-// 2) Exam Simulator Store toggle (separate switch opening direct Exam Simulator Only purchases)
-import { useCallback, useEffect, useState } from 'react';
-import { App, Segmented, Skeleton } from 'antd';
-import { CrownFilled, ExperimentOutlined, GiftOutlined, LockOutlined } from '@ant-design/icons';
+// Configuration → Access & sales:
+// 1) Website courses: free for everyone, or paid plans (Standard & Premium)
+// 2) Exam Simulator store: demo requests only, or online purchase of standalone passes
+// Each change asks for confirmation first, then saves at once.
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { App, Skeleton } from 'antd';
+import { CheckCircleFilled, CrownFilled, ExperimentOutlined, GiftOutlined, LockOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../contexts/AuthContext';
 import { call, fmtDate } from '../../Org/orgModel';
 
 type Mode = 'free' | 'premium';
-interface ModeInfo {
+export interface ModeInfo {
   mode: Mode;
   updated_at: string | null;
   updated_by: string | null;
@@ -17,22 +18,67 @@ interface ModeInfo {
   exam_sales_updated_by?: string | null;
 }
 
-export default function CoursesModeSwitch({ onModeChange }: { onModeChange?: (mode: Mode) => void }) {
+interface Choice<V extends string> {
+  value: V;
+  icon: ReactNode;
+  title: string;
+  points: string[];
+}
+
+function ChoiceGroup<V extends string>({ label, value, busy, choices, onPick }: {
+  label: string;
+  value: V;
+  busy: boolean;
+  choices: Choice<V>[];
+  onPick: (v: V) => void;
+}) {
+  return (
+    <div className="oc-choices" role="radiogroup" aria-label={label}>
+      {choices.map(c => {
+        const on = c.value === value;
+        return (
+          <button
+            key={c.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            disabled={busy}
+            className={`oc-choice${on ? ' is-on' : ''}`}
+            onClick={() => { if (!on) onPick(c.value); }}
+          >
+            <span className="oc-choice-top">
+              <span className="oc-choice-ic" aria-hidden>{c.icon}</span>
+              <strong>{c.title}</strong>
+              {on
+                ? <span className="oc-choice-state"><CheckCircleFilled /> Current</span>
+                : <span className="oc-choice-state is-pick">Switch</span>}
+            </span>
+            <ul>
+              {c.points.map(p => <li key={p}>{p}</li>)}
+            </ul>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function CoursesModeSwitch({ onChange }: { onChange?: (info: ModeInfo) => void }) {
   const { apiCall } = useAuth();
   const { message, modal } = App.useApp();
   const [info, setInfo] = useState<ModeInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [examBusy, setExamBusy] = useState(false);
 
+  const keep = useCallback((next: ModeInfo) => { setInfo(next); onChange?.(next); }, [onChange]);
+
   const load = useCallback(async () => {
     try {
-      const data = await call<ModeInfo>(apiCall, '/admin/learners/mode');
-      setInfo(data);
-      onModeChange?.(data.mode);
+      keep(await call<ModeInfo>(apiCall, '/admin/learners/mode'));
     } catch (e) {
       message.error((e as Error).message);
     }
-  }, [apiCall, message, onModeChange]);
+  }, [apiCall, message, keep]);
   useEffect(() => { void load(); }, [load]);
 
   const changeMode = (mode: Mode) => {
@@ -47,23 +93,21 @@ export default function CoursesModeSwitch({ onModeChange }: { onModeChange?: (mo
           <li><strong>Free:</strong> Visitors get A1 Module 1; signed-in free accounts get Module 1 of every path.</li>
           <li><strong>Standard:</strong> Unlocks all 844+ guided courses, practice library, dictations and certificates.</li>
           <li><strong>Premium:</strong> Unlocks all courses plus Exam Simulator Portal and monthly renewing AI EE/EO credits every 30 days.</li>
-          <li>Standalone Exam Simulator Only purchases stay controlled separately by the <strong>Exam Simulator Store</strong> toggle beside this panel.</li>
+          <li>Standalone Exam Simulator Only purchases stay controlled separately by the <strong>Exam Simulator store</strong> setting below.</li>
         </ul>
       ) : (
         <ul style={{ paddingLeft: 18, margin: '10px 0 0', display: 'grid', gap: 6 }}>
           <li>Every website lesson, exercise, game and certificate opens to everyone for free.</li>
           <li>Online checkout for Standard and Premium course plans closes while courses are free.</li>
           <li>Exam Simulator Portal access still stays locked for unpaid learners (free courses never unlock the Exam Simulator).</li>
-          <li>You can still open or close standalone <strong>Exam Simulator Only</strong> purchases independently using the Exam Simulator Store toggle.</li>
+          <li>You can still open or close standalone <strong>Exam Simulator Only</strong> purchases independently with the Exam Simulator store setting.</li>
         </ul>
       ),
       okText: mode === 'premium' ? 'Enable Paid Courses' : 'Make courses free',
       onOk: async () => {
         setBusy(true);
         try {
-          const next = await call<ModeInfo>(apiCall, '/admin/learners/mode', 'PUT', { mode });
-          setInfo(next);
-          onModeChange?.(next.mode);
+          keep(await call<ModeInfo>(apiCall, '/admin/learners/mode', 'PUT', { mode }));
           message.success(mode === 'premium' ? 'Paid course plans enabled (Standard & Premium)' : 'Website courses are now free for everyone');
         } catch (e) { message.error((e as Error).message); } finally { setBusy(false); }
       },
@@ -94,92 +138,107 @@ export default function CoursesModeSwitch({ onModeChange }: { onModeChange?: (mo
       onOk: async () => {
         setExamBusy(true);
         try {
-          const next = await call<ModeInfo>(apiCall, '/admin/learners/exam-sales', 'PUT', { enabled });
-          setInfo(next);
+          keep(await call<ModeInfo>(apiCall, '/admin/learners/exam-sales', 'PUT', { enabled }));
           message.success(enabled ? 'Online Exam Simulator purchases are now live' : 'Online Exam Simulator purchases paused (demo request only)');
         } catch (e) { message.error((e as Error).message); } finally { setExamBusy(false); }
       },
     });
   };
 
-  if (!info) return <Skeleton.Input active style={{ width: '100%', height: 84, borderRadius: 16 }} />;
-  const free = info.mode === 'free';
+  if (!info) {
+    return (
+      <div className="oc-stack">
+        <div className="oc-card"><Skeleton active paragraph={{ rows: 4 }} /></div>
+        <div className="oc-card"><Skeleton active paragraph={{ rows: 4 }} /></div>
+      </div>
+    );
+  }
   const examLive = Boolean(info.exam_sales_enabled);
+  const changed = (at?: string | null, by?: string | null) =>
+    at ? `Last changed ${fmtDate(at, 'en-CA')}${by ? ` by ${by}` : ''}` : 'Never changed';
 
   return (
-    <div className="ol-mode-deck">
-      <section className={`ol-mode-banner ${free ? 'is-free' : 'is-premium'}`} aria-label="Website courses access mode">
-        <div className="ol-mode-left">
-          <span className="ol-mode-ic" aria-hidden>{free ? <GiftOutlined /> : <CrownFilled />}</span>
-          <div className="ol-mode-copy">
-            <div className="ol-mode-head">
-              <strong>Website courses mode</strong>
-              <span className="ol-mode-pill">
-                <i aria-hidden />
-                {free ? 'Courses free' : 'Paid Courses Live'}
-              </span>
-            </div>
-            <p className="ol-mode-desc">
-              {free
-                ? 'All 844+ courses are open for free. Course checkout is off (Exam Simulator stays gated).'
-                : 'Free: Module 1 · Standard: all courses · Premium: all courses + Exam Simulator & monthly AI credits.'}
-              {info.updated_at && (
-                <span className="ol-mode-changed">
-                  {' '}· Changed {fmtDate(info.updated_at, 'en-CA')}{info.updated_by ? ` by ${info.updated_by}` : ''}
-                </span>
-              )}
-            </p>
+    <div className="oc-stack">
+      <section className="oc-card" aria-label="Website courses">
+        <div className="oc-card-head">
+          <div>
+            <h3>Website courses</h3>
+            <p>Who can open the guided courses, lessons and certificates on the website.</p>
           </div>
+          <span className={`oc-status ${info.mode === 'free' ? 'is-green' : 'is-gold'}`}>
+            <i aria-hidden />{info.mode === 'free' ? 'Free for everyone' : 'Paid plans live'}
+          </span>
         </div>
-
-        <div className="ol-mode-switch-wrap">
-          <Segmented
-            value={info.mode}
-            disabled={busy}
-            onChange={v => changeMode(v as Mode)}
-            options={[
-              { label: 'Free courses', value: 'free', icon: <GiftOutlined /> },
-              { label: 'Paid Courses', value: 'premium', icon: <CrownFilled /> },
-            ]}
-          />
-        </div>
+        <ChoiceGroup<Mode>
+          label="Website courses mode"
+          value={info.mode}
+          busy={busy}
+          onPick={changeMode}
+          choices={[
+            {
+              value: 'free',
+              icon: <GiftOutlined />,
+              title: 'Free courses',
+              points: [
+                'Every course, lesson, game and certificate is open to everyone.',
+                'Checkout for Standard and Premium is closed.',
+                'The Exam Simulator stays locked without a pass.',
+              ],
+            },
+            {
+              value: 'premium',
+              icon: <CrownFilled />,
+              title: 'Paid courses',
+              points: [
+                'Free accounts get Module 1 of every path.',
+                'Standard unlocks all courses and certificates.',
+                'Premium adds the Exam Simulator and monthly AI credits.',
+              ],
+            },
+          ]}
+        />
+        <div className="oc-card-foot"><span className="oc-changed">{changed(info.updated_at, info.updated_by)}</span></div>
       </section>
 
-      <section className={`ol-mode-banner ${examLive ? 'is-exam-on' : 'is-exam-off'}`} aria-label="Exam Simulator store toggle">
-        <div className="ol-mode-left">
-          <span className="ol-mode-ic" aria-hidden>{examLive ? <ExperimentOutlined /> : <LockOutlined />}</span>
-          <div className="ol-mode-copy">
-            <div className="ol-mode-head">
-              <strong>Exam Simulator store</strong>
-              <span className="ol-mode-pill">
-                <i aria-hidden />
-                {examLive ? 'Purchase Live' : 'Demo Only'}
-              </span>
-            </div>
-            <p className="ol-mode-desc">
-              {examLive
-                ? 'Users can buy standalone Exam Simulator passes (1-12 mo) on the main & dedicated /exam-simulator/ pages.'
-                : 'Standalone Exam Simulator checkout is off. Visitors see "Request demo access" instead of direct checkout.'}
-              {info.exam_sales_updated_at && (
-                <span className="ol-mode-changed">
-                  {' '}· Changed {fmtDate(info.exam_sales_updated_at, 'en-CA')}{info.exam_sales_updated_by ? ` by ${info.exam_sales_updated_by}` : ''}
-                </span>
-              )}
-            </p>
+      <section className="oc-card" aria-label="Exam Simulator store">
+        <div className="oc-card-head">
+          <div>
+            <h3>Exam Simulator store</h3>
+            <p>Standalone TCF and TEF Exam Simulator passes, sold separately from the courses.</p>
           </div>
+          <span className={`oc-status ${examLive ? 'is-teal' : 'is-slate'}`}>
+            <i aria-hidden />{examLive ? 'Purchases live' : 'Demo requests only'}
+          </span>
         </div>
-
-        <div className="ol-mode-switch-wrap">
-          <Segmented<'off' | 'on'>
-            value={examLive ? 'on' : 'off'}
-            disabled={examBusy}
-            onChange={v => changeExamSales(v === 'on')}
-            options={[
-              { label: 'Demo Only', value: 'off', icon: <LockOutlined /> },
-              { label: 'Exam Purchase On', value: 'on', icon: <ExperimentOutlined /> },
-            ]}
-          />
-        </div>
+        <ChoiceGroup<'off' | 'on'>
+          label="Exam Simulator store"
+          value={examLive ? 'on' : 'off'}
+          busy={examBusy}
+          onPick={v => changeExamSales(v === 'on')}
+          choices={[
+            {
+              value: 'off',
+              icon: <LockOutlined />,
+              title: 'Demo requests only',
+              points: [
+                'Visitors ask for a demo instead of buying.',
+                'No online checkout for Exam Simulator passes.',
+                'Current pass holders keep their access.',
+              ],
+            },
+            {
+              value: 'on',
+              icon: <ExperimentOutlined />,
+              title: 'Online purchase',
+              points: [
+                '1, 3, 6 or 12 month passes on /exam-simulator/ and the home page.',
+                'Paystack checkout with instant access and AI credits.',
+                'Works even while the courses are free.',
+              ],
+            },
+          ]}
+        />
+        <div className="oc-card-foot"><span className="oc-changed">{changed(info.exam_sales_updated_at, info.exam_sales_updated_by)}</span></div>
       </section>
     </div>
   );

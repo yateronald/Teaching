@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Alert, App, Button, Card, Col, Input, InputNumber, Row,
-  Select, Space, Statistic, Switch, Table, Tag, Typography,
+  Alert, App, Button, Card, Input, InputNumber,
+  Select, Space, Switch, Table, Tag, Typography,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
   CheckCircleOutlined, DownloadOutlined, ExportOutlined,
-  PauseCircleOutlined, ReloadOutlined, SafetyCertificateOutlined,
+  PauseCircleOutlined, ReadOutlined, ReloadOutlined, SafetyCertificateOutlined, TrophyOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../../contexts/AuthContext';
 import { call } from '../../Org/orgModel';
@@ -79,7 +79,11 @@ const SHORT_SEC: Record<string, string> = {
   applied: 'Appl',
 };
 
-export default function CertificatesAdmin() {
+/** `settings`: the program switch and pass marks (Configuration page).
+ *  `records`: figures, issued certificates and recent final exams (Learners page). */
+export default function CertificatesAdmin({ part = 'all' }: { part?: 'all' | 'settings' | 'records' }) {
+  const showSettings = part !== 'records';
+  const showRecords = part !== 'settings';
   const { apiCall } = useAuth();
   const { message } = App.useApp();
 
@@ -328,119 +332,131 @@ export default function CertificatesAdmin() {
       {error && <Alert type="error" showIcon message={error} />}
 
       {/* Program Controls */}
-      <Card
-        size="small"
-        title={<Space><SafetyCertificateOutlined /> Certificate program controls</Space>}
-        extra={
-          data && (
+      {showSettings && (
+      <section className="oc-card" aria-label="Certificate program settings">
+        <div className="oc-card-head">
+          <div>
+            <h3><SafetyCertificateOutlined /> Certificate program</h3>
+            <p>Learners who pass every module of a path can sit its final exam and earn a certificate that anyone can verify.</p>
+          </div>
+          {data && (
             <Tag
               icon={data.certificatesEnabled ? <CheckCircleOutlined /> : <PauseCircleOutlined />}
               color={data.certificatesEnabled ? 'green' : 'warning'}
+              style={{ margin: 0 }}
             >
-              {data.certificatesEnabled ? 'Issuance Enabled' : 'Issuance Paused'}
+              {data.certificatesEnabled ? 'Issuing certificates' : 'Paused'}
             </Tag>
-          )
-        }
-      >
-        <Space direction="vertical" size={14} style={{ width: '100%' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <div>
-              <strong>Certificate & final exam availability</strong>
-              <Typography.Paragraph type="secondary" style={{ margin: '2px 0 0' }}>
+          )}
+        </div>
+
+        <div className="oc-rows">
+          <div className="oc-row">
+            <div className="oc-row-text">
+              <strong>Final exams and certificates</strong>
+              <span>
                 {enabledDraft
-                  ? 'Enabled: learners who pass all modules may sit the final path exam and earn certificates.'
-                  : 'Paused: new final path exams and certificate issuance are temporarily disabled across the site (e.g. during maintenance).'}
-              </Typography.Paragraph>
+                  ? 'On: learners who pass all modules may sit the final path exam and earn a certificate.'
+                  : 'Paused: no new final exams or certificates (for example during maintenance). Issued certificates stay valid.'}
+              </span>
             </div>
             <Switch
               checked={Boolean(enabledDraft)}
               disabled={!data || saving}
-              checkedChildren="ON"
-              unCheckedChildren="PAUSED"
+              checkedChildren="On"
+              unCheckedChildren="Paused"
               onChange={setEnabledDraft}
+              aria-label="Final exams and certificates"
             />
           </div>
-
-          <Space size={24} wrap align="end">
-            <div>
-              <label htmlFor="module-pass-percent" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>
-                Module quiz pass mark (%)
-              </label>
-              <InputNumber
-                id="module-pass-percent"
-                value={modPassDraft}
-                min={1}
-                max={100}
-                precision={0}
-                addonAfter="%"
-                disabled={!data || saving}
-                onChange={setModPassDraft}
-              />
+          <div className="oc-row">
+            <div className="oc-row-text">
+              <label htmlFor="module-pass-percent"><strong>Module quiz pass mark</strong></label>
+              <span>Score needed on each module quiz to count the module as passed.</span>
             </div>
-
-            <div>
-              <label htmlFor="certificate-pass-percent" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>
-                Final exam pass mark (%)
-              </label>
-              <InputNumber
-                id="certificate-pass-percent"
-                value={finalPassDraft}
-                min={1}
-                max={100}
-                precision={0}
-                addonAfter="%"
-                disabled={!data || saving}
-                onChange={setFinalPassDraft}
-              />
+            <InputNumber
+              id="module-pass-percent"
+              value={modPassDraft}
+              min={1}
+              max={100}
+              precision={0}
+              addonAfter="%"
+              style={{ width: 120 }}
+              disabled={!data || saving}
+              onChange={setModPassDraft}
+            />
+          </div>
+          <div className="oc-row">
+            <div className="oc-row-text">
+              <label htmlFor="certificate-pass-percent"><strong>Final exam pass mark</strong></label>
+              <span>Score needed on the final path exam to receive the certificate.</span>
             </div>
+            <InputNumber
+              id="certificate-pass-percent"
+              value={finalPassDraft}
+              min={1}
+              max={100}
+              precision={0}
+              addonAfter="%"
+              style={{ width: 120 }}
+              disabled={!data || saving}
+              onChange={setFinalPassDraft}
+            />
+          </div>
+        </div>
 
+        <div className="oc-card-foot">
+          <span className="oc-changed">
+            {data?.updatedAt
+              ? `Last changed ${certificateDate(data.updatedAt, 'en-GB')}${data.updatedBy ? ` by ${data.updatedBy}` : ''}`
+              : 'Default settings'}
+          </span>
+          <Space>
+            {isDirty && (
+              <Button
+                disabled={saving}
+                onClick={() => {
+                  if (!data) return;
+                  setEnabledDraft(data.certificatesEnabled);
+                  setModPassDraft(data.modulePassPercent);
+                  setFinalPassDraft(data.passPercent);
+                }}
+              >
+                Discard
+              </Button>
+            )}
             <Button
               type="primary"
               disabled={!data || !isDirty || !validModPass || !validFinalPass}
               loading={saving}
               onClick={() => void saveSettings()}
             >
-              Save settings
+              Save changes
             </Button>
           </Space>
+        </div>
+      </section>
+      )}
 
-          {data?.updatedAt && (
-            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-              Last updated {certificateDate(data.updatedAt, 'en-GB')}
-              {data.updatedBy ? ` by ${data.updatedBy}` : ''}
-            </Typography.Text>
-          )}
-        </Space>
-      </Card>
-
+      {showRecords && (<>
       {/* KPI Summary Row */}
-      <Row gutter={[12, 12]}>
-        <Col xs={12} md={6}>
-          <Card size="small">
-            <Statistic title="Certificates issued" value={stats?.total_issued ?? 0} loading={!data && !loaded} />
-          </Card>
-        </Col>
-        <Col xs={12} md={6}>
-          <Card size="small">
-            <Statistic title="Certified learners" value={stats?.certified_learners ?? 0} loading={!data && !loaded} />
-          </Card>
-        </Col>
-        <Col xs={12} md={6}>
-          <Card size="small">
-            <Statistic
-              title="Final exam pass rate"
-              value={`${passRate}%`}
-              suffix={stats ? `(${stats.attempts_passed}/${stats.attempts_total})` : undefined}
-              loading={!data && !loaded}
-            />
-          </Card>
-        </Col>
-        <Col xs={12} md={6}>
-          <Card size="small">
-            <Statistic title="Modules mastered" value={stats?.modules_mastered_total ?? 0} loading={!data && !loaded} />
-          </Card>
-        </Col>
-      </Row>
+      <section className="ol-kpis" aria-label="Certificate figures">
+        {([
+          ['Certificates issued', stats?.total_issued ?? 0, 'All learning paths', 'indigo', <SafetyCertificateOutlined key="i" />],
+          ['Certified learners', stats?.certified_learners ?? 0, 'At least one certificate', 'green', <CheckCircleOutlined key="i" />],
+          ['Final exam pass rate', `${passRate}%`, stats ? `${stats.attempts_passed} of ${stats.attempts_total} attempts passed` : 'No attempts yet', 'blue', <TrophyOutlined key="i" />],
+          ['Modules mastered', stats?.modules_mastered_total ?? 0, 'Module quizzes passed', 'amber', <ReadOutlined key="i" />],
+        ] as const).map(([label, value, sub, tone, icon]) => (
+          <div key={label} className={`ol-tile ol-k-${tone} is-static`}>
+            <div className="ol-tile-top"><span className="ol-tile-ic" aria-hidden>{icon}</span></div>
+            <div className="ol-tile-body">
+              <span className="ol-tile-label">{label}</span>
+              <strong className="ol-tile-val">{!data && !loaded ? '…' : typeof value === 'number' ? value.toLocaleString('en-US') : value}</strong>
+              <span className="ol-tile-sub">{sub}</span>
+            </div>
+          </div>
+        ))}
+      </section>
 
       {/* Issued Certificates Directory */}
       <Card size="small" title="Issued learning path certificates">
@@ -510,6 +526,7 @@ export default function CertificatesAdmin() {
           locale={{ emptyText: 'No final path exam attempts have been submitted yet.' }}
         />
       </Card>
+      </>)}
     </Space>
   );
 }

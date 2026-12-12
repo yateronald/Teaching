@@ -60,7 +60,7 @@ function endDate(v) {
 
 const SORT_SQL = {
     recent: 'r.created_at DESC NULLS LAST, u.created_at DESC',
-    seen_desc: 'last_seen_at DESC NULLS LAST, u.created_at DESC',
+    seen_desc: 'ls.seen DESC NULLS LAST, u.created_at DESC',
     joined_desc: 'u.created_at DESC, u.id DESC',
     joined_asc: 'u.created_at ASC, u.id ASC',
     name_asc: 'lower(u.first_name) ASC, lower(u.last_name) ASC, u.id ASC',
@@ -73,6 +73,8 @@ router.get('/', async (req, res) => {
         const level = ['beginner', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'none'].includes(req.query.level) ? req.query.level : '';
         const tier = ['premium', 'standard', 'exam', 'free', 'off'].includes(req.query.tier) ? req.query.tier : '';
         const source = ['google', 'email', 'portal'].includes(req.query.source) ? req.query.source : '';
+        const activity = ['today', 'week', 'month', 'inactive', 'never'].includes(req.query.activity) ? req.query.activity : '';
+        const joined = ['week', 'month', 'quarter'].includes(req.query.joined) ? req.query.joined : '';
         const sort = Object.prototype.hasOwnProperty.call(SORT_SQL, req.query.sort) ? req.query.sort : 'recent';
         const page = Math.max(1, intParam(req.query.page) || 1);
         const limit = Math.min(100, intParam(req.query.limit) || 25);
@@ -93,6 +95,15 @@ router.get('/', async (req, res) => {
         if (source === 'google') where.push("(u.signup_source = 'google' OR u.google_sub IS NOT NULL)");
         if (source === 'email') where.push("(u.role = 'learner' AND u.signup_source = 'email' AND u.google_sub IS NULL)");
         if (source === 'portal') where.push("u.role <> 'learner'");
+        // Last time the person used the website (any signed-in device).
+        if (activity === 'today') where.push("ls.seen > now() - INTERVAL '1 day'");
+        if (activity === 'week') where.push("ls.seen > now() - INTERVAL '7 days'");
+        if (activity === 'month') where.push("ls.seen > now() - INTERVAL '30 days'");
+        if (activity === 'inactive') where.push("ls.seen <= now() - INTERVAL '30 days'");
+        if (activity === 'never') where.push('ls.seen IS NULL');
+        if (joined === 'week') where.push("u.created_at > now() - INTERVAL '7 days'");
+        if (joined === 'month') where.push("u.created_at > now() - INTERVAL '30 days'");
+        if (joined === 'quarter') where.push("u.created_at > now() - INTERVAL '90 days'");
         if (q) {
             params.push(`%${q.toLowerCase().replace(/[%_\\]/g, '\\$&')}%`);
             const i = params.length;
@@ -106,6 +117,8 @@ router.get('/', async (req, res) => {
                  WHERE ${ACTIVE} AND (user_id = u.id OR (u.organization_id IS NOT NULL AND organization_id = u.organization_id))
                  ORDER BY (tier = 'premium') DESC, (tier = 'standard') DESC, (user_id IS NOT NULL) DESC, ends_at DESC NULLS FIRST LIMIT 1) l ON true
             LEFT JOIN learn_premium_requests r ON r.user_id = u.id AND r.status = 'open'
+            LEFT JOIN LATERAL (
+                SELECT max(s.last_seen_at) AS seen FROM user_sessions s WHERE s.user_id = u.id AND s.door = 'website') ls ON true
             WHERE ${where.join(' AND ')}`;
         const total = await req.db.get(`SELECT COUNT(*)::int AS n ${from}`, params);
         params.push(limit, (page - 1) * limit);
@@ -117,7 +130,7 @@ router.get('/', async (req, res) => {
                     l.id IS NOT NULL AS premium, l.tier AS premium_tier, l.ends_at AS premium_until, l.source AS premium_source,
                     (l.user_id IS NULL AND l.id IS NOT NULL) AS premium_via_company,
                     r.id AS request_id, r.created_at AS requested_at, r.message AS request_message,
-                    (SELECT max(s.last_seen_at) FROM user_sessions s WHERE s.user_id = u.id AND s.door = 'website') AS last_seen_at
+                    ls.seen AS last_seen_at
              ${from}
              ORDER BY ${SORT_SQL[sort]}
              LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
@@ -126,11 +139,14 @@ router.get('/', async (req, res) => {
                     (SELECT COUNT(*) FROM users WHERE role = ANY($1::text[]))::int AS total_people,
                     (SELECT COUNT(*) FROM users WHERE role = ANY($1::text[]) AND role <> 'learner')::int AS portal_people,
                     (SELECT COUNT(*) FROM users WHERE role = 'learner' AND created_at > now() - INTERVAL '7 days')::int AS new_week,
+                    (SELECT COUNT(*) FROM users WHERE role = 'learner' AND created_at > now() - INTERVAL '30 days')::int AS new_month,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND ${ACTIVE})::int AS premium_people,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND tier = 'standard' AND ${ACTIVE})::int AS standard_people,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND tier = 'exam' AND ${ACTIVE})::int AS exam_people,
                     (SELECT COUNT(DISTINCT user_id) FROM learn_licenses WHERE user_id IS NOT NULL AND COALESCE(tier, 'premium') = 'premium' AND ${ACTIVE})::int AS premium_tier_people,
+                    (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '1 day')::int AS active_today,
                     (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '7 days')::int AS active_7d,
+                    (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '30 days')::int AS active_30d,
                     (SELECT COUNT(*) FROM learn_premium_requests WHERE status = 'open')::int AS open_requests`,
             [WEBSITE_ROLES]);
         res.json({ rows, total: total.n, page, limit, stats });

@@ -13,6 +13,7 @@ import {
   RollbackOutlined, SafetyOutlined, SaveOutlined, SearchOutlined, SettingOutlined, TeamOutlined, TrophyOutlined, UndoOutlined,
   UserAddOutlined, WalletOutlined,
 } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../../../contexts/AuthContext';
 import useResponsive from '../../../../hooks/useResponsive';
 import { ago, call, fmtDate } from '../../../Org/orgModel';
@@ -27,11 +28,12 @@ const L = 'en-CA';
 const enTr = (en: string) => en;
 type View = 'overview' | 'review' | 'people' | 'rules';
 
-export default function PointsAdmin() {
+/** `activity`: overview, review and wallets (Learners page). `rules`: the amounts only (Configuration page). */
+export default function PointsAdmin({ scope = 'all' }: { scope?: 'all' | 'activity' | 'rules' }) {
   const { apiCall } = useAuth();
   const { message } = App.useApp();
   const r = useResponsive();
-  const [view, setView] = useState<View>('overview');
+  const [view, setView] = useState<View>(scope === 'rules' ? 'rules' : 'overview');
   const [ov, setOv] = useState<Overview | null>(null);
   const [ovError, setOvError] = useState<string | null>(null);
   const [person, setPerson] = useState<number | null>(null);
@@ -60,8 +62,14 @@ export default function PointsAdmin() {
         <div className="pa-top-title">
           <span className="pa-top-ic"><TrophyOutlined /></span>
           <div>
-            <h2>Points program</h2>
-            <p>Invitations and learning earn points; points become Premium days. Every amount is set in Rules.</p>
+            <h2>{scope === 'rules' ? 'Points rules' : 'Points program'}</h2>
+            <p>
+              {scope === 'rules'
+                ? 'Every amount of the program. Each save creates a new version that you can restore.'
+                : scope === 'activity'
+                  ? <>Invitations and learning earn points; points become Premium days. Amounts are set in <Link to="/app/online-courses/settings?section=points">Configuration</Link>.</>
+                  : 'Invitations and learning earn points; points become Premium days. Every amount is set in Rules.'}
+            </p>
           </div>
         </div>
         <div className="pa-top-status">
@@ -78,23 +86,27 @@ export default function PointsAdmin() {
               <Tag icon={<SettingOutlined />}>Rules v{ov.policy.id}</Tag>
             </>
           )}
-          <Tooltip title="Process holds, invitations, learning points and expiry now (also runs every 10 minutes)">
-            <Button icon={<PlayCircleOutlined />} loading={running} onClick={() => void runNow()}>Run now</Button>
-          </Tooltip>
+          {scope !== 'rules' && (
+            <Tooltip title="Process holds, invitations, learning points and expiry now (also runs every 10 minutes)">
+              <Button icon={<PlayCircleOutlined />} loading={running} onClick={() => void runNow()}>Run now</Button>
+            </Tooltip>
+          )}
         </div>
       </div>
 
-      <Segmented
-        className="pa-tabs"
-        value={view}
-        onChange={v => setView(v as View)}
-        options={[
-          { label: <span className="pa-tab"><WalletOutlined /> Overview</span>, value: 'overview' },
-          { label: <span className="pa-tab"><SafetyOutlined /> Review{toReview > 0 && <b>{toReview}</b>}</span>, value: 'review' },
-          { label: <span className="pa-tab"><TeamOutlined /> People</span>, value: 'people' },
-          { label: <span className="pa-tab"><SettingOutlined /> Rules</span>, value: 'rules' },
-        ]}
-      />
+      {scope !== 'rules' && (
+        <Segmented
+          className="pa-tabs"
+          value={view}
+          onChange={v => setView(v as View)}
+          options={[
+            { label: <span className="pa-tab"><WalletOutlined /> Overview</span>, value: 'overview' },
+            { label: <span className="pa-tab"><SafetyOutlined /> Review{toReview > 0 && <b>{toReview}</b>}</span>, value: 'review' },
+            { label: <span className="pa-tab"><TeamOutlined /> People</span>, value: 'people' },
+            ...(scope === 'all' ? [{ label: <span className="pa-tab"><SettingOutlined /> Rules</span>, value: 'rules' }] : []),
+          ]}
+        />
+      )}
 
       {view === 'overview' && <OverviewView ov={ov} error={ovError} reload={loadOverview} onPerson={setPerson} onReview={() => setView('review')} />}
       {view === 'review' && <ReviewView onPerson={setPerson} onChanged={loadOverview} />}

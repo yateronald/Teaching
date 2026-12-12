@@ -1,9 +1,8 @@
-// Executive Admin workspace for Website Online Courses:
-// - Live Free vs Paid Plans mode switcher
-// - Clickable KPI overview tiles
-// - People directory with multi-facet server filters, sorting, CSV export & mobile cards
-// - Companies directory with website access & organization-wide plans
-// - Plans & Payments studio (delegated to BillingAdmin)
+// Admin → Online courses → Learners.
+// Tabs (kept in ?tab=): People, Companies, Payments, Certificates, Points, Insights.
+// People: clickable figures, plan mix and activity, then a filterable, sortable
+// directory (server-side filters, removable filter chips, CSV export, mobile cards).
+// Everything that is a setting lives on the Configuration page (OnlineCoursesSettings).
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   App, Button, Checkbox, ConfigProvider, DatePicker, Drawer, Input, InputNumber,
@@ -13,10 +12,11 @@ import type { ColumnsType } from 'antd/es/table';
 import {
   ArrowRightOutlined, BankOutlined, BarChartOutlined, CloseOutlined, CopyOutlined,
   CreditCardOutlined, CrownFilled, DownloadOutlined, ExperimentOutlined, ExportOutlined,
-  FieldTimeOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
-  NotificationOutlined, ReloadOutlined, RightOutlined, SafetyCertificateOutlined, SearchOutlined,
-  StopOutlined, TeamOutlined, TrophyOutlined, UserOutlined, WhatsAppOutlined,
+  FieldTimeOutlined, FilterOutlined, GlobalOutlined, GoogleOutlined, MailOutlined,
+  NotificationOutlined, ReloadOutlined, RightOutlined, RiseOutlined, SafetyCertificateOutlined, SearchOutlined,
+  SettingOutlined, SortAscendingOutlined, StopOutlined, TeamOutlined, TrophyOutlined, UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
+import { Link, useSearchParams } from 'react-router-dom';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useAuth } from '../../../contexts/AuthContext';
 import useResponsive from '../../../hooks/useResponsive';
@@ -24,8 +24,9 @@ import { headerHeight } from '../../Layout/layoutMetrics';
 import { ago, call, fmtDate } from '../../Org/orgModel';
 import BillingAdmin from './BillingAdmin';
 import CertificatesAdmin from './CertificatesAdmin';
-import CoursesModeSwitch from './CoursesModeSwitch';
+import type { ModeInfo } from './CoursesModeSwitch';
 import LearnerInsights from './LearnerInsights';
+import OnlineCoursesNav from './OnlineCoursesNav';
 import PointsAdmin from './points/PointsAdmin';
 import PointsLearnerDrawer from './points/PointsLearnerDrawer';
 import type { PeopleSummary } from './points/pointsModel';
@@ -38,6 +39,9 @@ type SourceFilter = '' | 'google' | 'email' | 'portal';
 type SortKey = 'recent' | 'seen_desc' | 'joined_desc' | 'joined_asc' | 'name_asc';
 type PlanTier = 'standard' | 'exam' | 'premium';
 type OrgAccessFilter = 'all' | 'paid' | 'free' | 'off';
+type ActivityFilter = '' | 'today' | 'week' | 'month' | 'inactive' | 'never';
+type JoinedFilter = '' | 'week' | 'month' | 'quarter';
+type View = 'people' | 'companies' | 'payments' | 'certificates' | 'points' | 'insights';
 
 interface Row {
   id: number; first_name: string; last_name: string; email: string; role: string; is_active: boolean; created_at: string;
@@ -53,11 +57,14 @@ interface Stats {
   total_people?: number;
   portal_people?: number;
   new_week: number;
+  new_month?: number;
   premium_people: number;
   standard_people?: number;
   exam_people?: number;
   premium_tier_people?: number;
+  active_today?: number;
   active_7d?: number;
+  active_30d?: number;
   open_requests: number;
 }
 
@@ -149,21 +156,172 @@ function AccessBadge({ row }: { row: Row }) {
   );
 }
 
+const PLAN_OPTIONS = [
+  { value: '', label: 'Any plan' },
+  { value: 'premium', label: 'Premium' },
+  { value: 'standard', label: 'Standard' },
+  { value: 'exam', label: 'Exam Simulator only' },
+  { value: 'free', label: 'Free access' },
+  { value: 'off', label: 'Website off' },
+];
+const LEVEL_OPTIONS = [
+  { value: '', label: 'Any level' },
+  { value: 'beginner', label: 'Beginner' },
+  ...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(v => ({ value: v, label: v })),
+  { value: 'none', label: 'Not set' },
+];
+const ACTIVITY_OPTIONS = [
+  { value: '', label: 'Any time' },
+  { value: 'today', label: 'Active today' },
+  { value: 'week', label: 'Active in 7 days' },
+  { value: 'month', label: 'Active in 30 days' },
+  { value: 'inactive', label: 'Inactive 30+ days' },
+  { value: 'never', label: 'No visit yet' },
+];
+const JOINED_OPTIONS = [
+  { value: '', label: 'Any date' },
+  { value: 'week', label: 'Last 7 days' },
+  { value: 'month', label: 'Last 30 days' },
+  { value: 'quarter', label: 'Last 90 days' },
+];
+const SOURCE_OPTIONS = [
+  { value: '', label: 'Any source' },
+  { value: 'google', label: 'Google' },
+  { value: 'email', label: 'Email' },
+  { value: 'portal', label: 'School or company' },
+];
+const SORT_OPTIONS = [
+  { value: 'recent', label: 'Requests first, then newest' },
+  { value: 'seen_desc', label: 'Recently active' },
+  { value: 'joined_desc', label: 'Newest accounts' },
+  { value: 'joined_asc', label: 'Oldest accounts' },
+  { value: 'name_asc', label: 'Name A to Z' },
+];
+const SEGMENT_LABEL: Record<Filter, string> = {
+  all: 'Everyone', learners: 'Website learners', portal: 'Schools & companies', premium: 'Paid plans', requests: 'Open requests',
+};
+const optLabel = (opts: { value: string; label: string }[], v: string) => opts.find(o => o.value === v)?.label || v;
+
+/** How recently the person used the website: a coloured dot and a short label. */
+function activityOf(seen: string | null): { tone: string; label: string } {
+  if (!seen) return { tone: 'is-never', label: 'No visit yet' };
+  const hours = (Date.now() - new Date(seen).getTime()) / 36e5;
+  if (hours < 24) return { tone: 'is-live', label: 'Active today' };
+  if (hours < 24 * 7) return { tone: 'is-week', label: 'This week' };
+  if (hours < 24 * 30) return { tone: 'is-month', label: 'This month' };
+  return { tone: 'is-idle', label: 'Inactive' };
+}
+
+const pct = (n: number, total: number) => (total > 0 ? Math.round((n * 100) / total) : 0);
+const fmtN = (n: number) => n.toLocaleString('en-US');
+
+/** Personal plans across all accounts: one thin segmented bar, its legend, and the share without a plan. */
+function PlanMix({ s }: { s: Stats }) {
+  const total = s.total_people ?? s.learners;
+  const parts = [
+    { key: 'premium', name: 'Premium', n: s.premium_tier_people ?? s.premium_people, color: 'var(--ol-mix-1)' },
+    { key: 'standard', name: 'Standard', n: s.standard_people ?? 0, color: 'var(--ol-mix-2)' },
+    { key: 'exam', name: 'Exam Simulator', n: s.exam_people ?? 0, color: 'var(--ol-mix-3)' },
+  ];
+  const paid = parts.reduce((a, p) => a + p.n, 0);
+  const none = Math.max(0, total - paid);
+  const summary = `${parts.map(p => `${p.name} ${fmtN(p.n)} (${pct(p.n, total)}%)`).join(', ')}, no personal plan ${fmtN(none)} (${pct(none, total)}%)`;
+  return (
+    <section className="ol-mix-card" aria-label="Personal plans across all accounts">
+      <div className="ol-mix-head">
+        <h3>Personal plans across all accounts</h3>
+        <span>{fmtN(total)} accounts</span>
+      </div>
+      <div className="ol-segbar" role="img" aria-label={summary}>
+        {parts.filter(p => p.n > 0).map(p => (
+          <Tooltip key={p.key} title={`${p.name}: ${fmtN(p.n)} (${pct(p.n, total)}%)`}>
+            <span style={{ flexGrow: p.n, background: p.color }} />
+          </Tooltip>
+        ))}
+        {none > 0 && (
+          <Tooltip title={`No personal plan: ${fmtN(none)} (${pct(none, total)}%)`}>
+            <span className="is-rest" style={{ flexGrow: none }} />
+          </Tooltip>
+        )}
+      </div>
+      <ul className="ol-legend">
+        {parts.map(p => (
+          <li key={p.key}>
+            <i style={{ background: p.color }} aria-hidden />
+            <span>{p.name}</span>
+            <strong>{fmtN(p.n)}</strong>
+            <em>{pct(p.n, total)}%</em>
+          </li>
+        ))}
+        <li>
+          <i className="is-rest" aria-hidden />
+          <span>No personal plan</span>
+          <strong>{fmtN(none)}</strong>
+          <em>{pct(none, total)}%</em>
+        </li>
+      </ul>
+      <p className="ol-mix-note">Company plans are listed on the Companies tab.</p>
+    </section>
+  );
+}
+
+/** Share of all accounts that used the website today, this week and this month. */
+function ActivityMeters({ s }: { s: Stats }) {
+  const total = s.total_people ?? s.learners;
+  const rows = [
+    { key: 'today', label: 'Today', n: s.active_today ?? 0 },
+    { key: '7d', label: 'Last 7 days', n: s.active_7d ?? 0 },
+    { key: '30d', label: 'Last 30 days', n: s.active_30d ?? 0 },
+  ];
+  return (
+    <section className="ol-mix-card" aria-label="Website activity">
+      <div className="ol-mix-head">
+        <h3>Accounts that used the website</h3>
+        <span>of {fmtN(total)}</span>
+      </div>
+      <div className="ol-meters">
+        {rows.map(r => (
+          <div key={r.key} className="ol-meter">
+            <span className="ol-meter-label">{r.label}</span>
+            <span className="ol-meter-track" role="img" aria-label={`${r.label}: ${fmtN(r.n)} accounts, ${pct(r.n, total)}%`}>
+              <span style={{ width: `${Math.min(100, pct(r.n, total))}%` }} />
+            </span>
+            <strong>{fmtN(r.n)}</strong>
+            <em>{pct(r.n, total)}%</em>
+          </div>
+        ))}
+      </div>
+      <p className="ol-mix-note">
+        New accounts: <strong>{fmtN(s.new_week)}</strong> this week, <strong>{fmtN(s.new_month ?? s.new_week)}</strong> in 30 days.
+      </p>
+    </section>
+  );
+}
+
+const VIEWS: View[] = ['people', 'companies', 'payments', 'certificates', 'points', 'insights'];
+
 export default function OnlineLearners() {
   const { apiCall } = useAuth();
   const { message } = App.useApp();
   const r = useResponsive();
 
-  const [view, setView] = useState<'people' | 'companies' | 'payments' | 'certificates' | 'insights' | 'points'>('people');
+  // The open tab lives in the address (?tab=…) so a link or a reload opens the same place.
+  const [params, setParams] = useSearchParams();
+  const tabParam = params.get('tab') as View | null;
+  const view: View = tabParam && VIEWS.includes(tabParam) ? tabParam : 'people';
+  const setView = (v: View) => setParams(v === 'people' ? {} : { tab: v }, { replace: true });
+
   // Points and friends of the people on the current page (one call per page).
   const [pts, setPts] = useState<PeopleSummary>({});
-  const [learnMode, setLearnMode] = useState<'free' | 'premium' | null>(null);
+  const [mode, setMode] = useState<ModeInfo | null>(null);
 
   // Server-backed People filters & pagination
   const [filter, setFilter] = useState<Filter>('all');
   const [tierFilter, setTierFilter] = useState<TierFilter>('');
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('');
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('');
+  const [activity, setActivity] = useState<ActivityFilter>('');
+  const [joined, setJoined] = useState<JoinedFilter>('');
   const [sort, setSort] = useState<SortKey>('recent');
   const [q, setQ] = useState('');
   const [query, setQuery] = useState('');
@@ -178,7 +336,7 @@ export default function OnlineLearners() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({
+      const qs = new URLSearchParams({
         filter,
         sort,
         page: String(page),
@@ -186,15 +344,17 @@ export default function OnlineLearners() {
         ...(tierFilter ? { tier: tierFilter } : {}),
         ...(levelFilter ? { level: levelFilter } : {}),
         ...(sourceFilter ? { source: sourceFilter } : {}),
+        ...(activity ? { activity } : {}),
+        ...(joined ? { joined } : {}),
         ...(query ? { q: query } : {}),
       });
-      setData(await call<ListAnswer>(apiCall, `/admin/learners?${params}`));
+      setData(await call<ListAnswer>(apiCall, `/admin/learners?${qs}`));
     } catch (e) {
       message.error((e as Error).message || 'Could not load the list.');
     } finally {
       setLoading(false);
     }
-  }, [apiCall, filter, sort, page, limit, tierFilter, levelFilter, sourceFilter, query, message]);
+  }, [apiCall, filter, sort, page, limit, tierFilter, levelFilter, sourceFilter, activity, joined, query, message]);
 
   const loadOrgs = useCallback(async () => {
     try {
@@ -204,17 +364,21 @@ export default function OnlineLearners() {
     }
   }, [apiCall, message]);
 
+  // The list also carries the figures of the page, so it loads whatever the tab.
+  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void loadOrgs(); }, [loadOrgs]);
   useEffect(() => {
-    if (view === 'people') void load();
-    else if (view === 'companies') void loadOrgs();
-  }, [view, load, loadOrgs]);
+    let alive = true;
+    call<ModeInfo>(apiCall, '/admin/learners/mode').then(m => { if (alive) setMode(m); }, () => {});
+    return () => { alive = false; };
+  }, [apiCall]);
 
   useEffect(() => {
     const ids = (data?.rows || []).filter(x => x.role === 'learner').map(x => x.id);
     if (!ids.length) { setPts({}); return; }
     let alive = true;
     call<{ people: PeopleSummary }>(apiCall, `/admin/learn-points/summary?ids=${ids.join(',')}`)
-      .then(r => { if (alive) setPts(r.people || {}); })
+      .then(res => { if (alive) setPts(res.people || {}); })
       .catch(() => { if (alive) setPts({}); });
     return () => { alive = false; };
   }, [data, apiCall]);
@@ -233,13 +397,26 @@ export default function OnlineLearners() {
     }
   }, [message]);
 
-  const hasExtraFilters = filter !== 'all' || !!tierFilter || !!levelFilter || !!sourceFilter || sort !== 'recent' || !!query;
+  /** Every filter change goes back to page 1. */
+  const pick = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPage(1); };
+
+  const chips: { key: string; label: string; clear: () => void }[] = [
+    ...(filter !== 'all' ? [{ key: 'filter', label: SEGMENT_LABEL[filter], clear: () => pick(setFilter)('all') }] : []),
+    ...(tierFilter ? [{ key: 'tier', label: `Plan: ${optLabel(PLAN_OPTIONS, tierFilter)}`, clear: () => pick(setTierFilter)('') }] : []),
+    ...(levelFilter ? [{ key: 'level', label: `Level: ${optLabel(LEVEL_OPTIONS, levelFilter)}`, clear: () => pick(setLevelFilter)('') }] : []),
+    ...(activity ? [{ key: 'activity', label: `Activity: ${optLabel(ACTIVITY_OPTIONS, activity)}`, clear: () => pick(setActivity)('') }] : []),
+    ...(joined ? [{ key: 'joined', label: `Joined: ${optLabel(JOINED_OPTIONS, joined)}`, clear: () => pick(setJoined)('') }] : []),
+    ...(sourceFilter ? [{ key: 'source', label: `Sign-up: ${optLabel(SOURCE_OPTIONS, sourceFilter)}`, clear: () => pick(setSourceFilter)('') }] : []),
+    ...(query ? [{ key: 'q', label: `Search: "${query}"`, clear: () => { setQ(''); setQuery(''); setPage(1); } }] : []),
+  ];
+  const hasFilters = chips.length > 0;
   const resetFilters = () => {
     setFilter('all');
     setTierFilter('');
     setLevelFilter('');
     setSourceFilter('');
-    setSort('recent');
+    setActivity('');
+    setJoined('');
     setQ('');
     setQuery('');
     setPage(1);
@@ -268,7 +445,7 @@ export default function OnlineLearners() {
       ]),
     ];
     const csv = csvRows.map(line => line.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-    const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = `online-learners-${dayjs().format('YYYY-MM-DD')}.csv`;
@@ -278,9 +455,13 @@ export default function OnlineLearners() {
 
   const columns: ColumnsType<Row> = useMemo(() => [
     {
-      title: 'Person',
+      title: 'Learner',
       key: 'name',
-      width: 300,
+      width: 260,
+      sorter: true,
+      sortDirections: ['ascend'],
+      sortOrder: sort === 'name_asc' ? 'ascend' : null,
+      showSorterTooltip: { title: 'Sort by name' },
       render: (_, row) => (
         <div className="ol-person">
           <span className={`ol-avatar is-${row.role}`} aria-hidden>{initials(row.first_name, row.last_name, row.email)}</span>
@@ -293,7 +474,7 @@ export default function OnlineLearners() {
               {!row.is_active && <Tag color="red" style={{ margin: 0 }}>Suspended</Tag>}
             </div>
             <div className="ol-person-sub">
-              <Tooltip title="Click to copy email">
+              <Tooltip title="Copy email">
                 <button
                   type="button"
                   className="ol-email-copy"
@@ -304,7 +485,7 @@ export default function OnlineLearners() {
                 </button>
               </Tooltip>
               {row.google_linked && (
-                <Tooltip title="Signed up / linked with Google">
+                <Tooltip title="Signs in with Google">
                   <GoogleOutlined style={{ color: '#475569' }} />
                 </Tooltip>
               )}
@@ -328,6 +509,7 @@ export default function OnlineLearners() {
     {
       title: 'Account',
       key: 'role',
+      width: 170,
       render: (_, row) => (
         <div>
           <span className={`ol-role-pill is-${row.role}`}>
@@ -344,32 +526,49 @@ export default function OnlineLearners() {
       ),
     },
     {
-      title: 'Plan & access',
+      title: 'Plan',
       key: 'access',
-      render: (_, row) => <AccessBadge row={row} />,
+      width: 180,
+      render: (_, row) => (
+        <div className="ol-plan-cell">
+          <AccessBadge row={row} />
+          {row.request_id && (
+            <Tooltip title={row.request_message ? `"${row.request_message}"` : 'No message attached'}>
+              <span className="ol-req-pill"><NotificationOutlined /> Asked {fmtDate(row.requested_at, L)}</span>
+            </Tooltip>
+          )}
+        </div>
+      ),
     },
     {
-      title: 'Request',
-      key: 'request',
-      render: (_, row) => row.request_id ? (
-        <Tooltip title={row.request_message || 'No message attached'}>
-          <div>
-            <span className="ol-req-pill">Asked {fmtDate(row.requested_at, L)}</span>
-            {row.request_message && <div className="ol-req-msg">“{row.request_message}”</div>}
+      title: 'Activity',
+      key: 'seen',
+      width: 160,
+      sorter: true,
+      sortDirections: ['descend'],
+      sortOrder: sort === 'seen_desc' ? 'descend' : null,
+      showSorterTooltip: { title: 'Most recently active first' },
+      render: (_, row) => {
+        const a = activityOf(row.last_seen_at);
+        return (
+          <div className="ol-activity">
+            <span className={`ol-dot ${a.tone}`} aria-hidden />
+            <div className="ol-when">
+              <span>{a.label}</span>
+              <em>{row.last_seen_at ? ago(row.last_seen_at, enTr) : 'Never opened the website'}</em>
+            </div>
           </div>
-        </Tooltip>
-      ) : (
-        <span style={{ color: 'var(--ol-subtle)' }}>—</span>
-      ),
+        );
+      },
     },
     {
       title: 'Points',
       key: 'points',
       align: 'right',
-      width: 110,
+      width: 96,
       render: (_, row) => {
         const p = pts[row.id];
-        if (!p || (!p.balance && !p.pending && !p.invited && !p.earned)) return <span style={{ color: 'var(--ol-subtle)' }}>—</span>;
+        if (!p || (!p.balance && !p.pending && !p.invited && !p.earned)) return <span className="ol-none">—</span>;
         const n = (v: number) => v.toLocaleString('en-CA');
         return (
           <Tooltip title={[p.pending ? `${n(p.pending)} on hold` : '', p.earned ? `${n(p.earned)} earned in total` : '', `${p.invited} invited · ${p.learning} learning`].filter(Boolean).join(' · ')}>
@@ -386,6 +585,11 @@ export default function OnlineLearners() {
     {
       title: 'Joined',
       key: 'joined',
+      width: 124,
+      sorter: true,
+      sortDirections: ['descend', 'ascend'],
+      sortOrder: sort === 'joined_desc' ? 'descend' : sort === 'joined_asc' ? 'ascend' : null,
+      showSorterTooltip: { title: 'Sort by sign-up date' },
       render: (_, row) => (
         <div className="ol-when">
           <span>{fmtDate(row.created_at, L)}</span>
@@ -396,32 +600,18 @@ export default function OnlineLearners() {
       ),
     },
     {
-      title: 'Last active',
-      key: 'seen',
-      render: (_, row) => row.last_seen_at ? (
-        <div className="ol-when">
-          <span>{fmtDate(row.last_seen_at, L)}</span>
-          <em>{ago(row.last_seen_at, enTr)}</em>
-        </div>
-      ) : (
-        <div className="ol-when">
-          <span style={{ color: 'var(--ol-subtle)' }}>—</span>
-          <em>Not yet</em>
-        </div>
-      ),
-    },
-    {
-      title: '',
+      title: <span className="sr-only">Actions</span>,
       key: 'go',
       align: 'right',
-      width: 110,
+      width: 90,
+      fixed: 'right',
       render: (_, row) => (
         <div className="ol-row-actions" onClick={e => e.stopPropagation()}>
           <Button size="small" onClick={() => setOpen(row.id)}>Manage</Button>
         </div>
       ),
     },
-  ], [copyText, pts]);
+  ], [copyText, pts, sort]);
 
   const s = data?.stats;
   const kpiTiles: {
@@ -438,45 +628,68 @@ export default function OnlineLearners() {
       key: 'learners',
       label: 'Website learners',
       value: s.learners,
-      sub: `+${s.new_week} joined this week`,
+      sub: `${fmtN(s.portal_people ?? 0)} more from schools & companies`,
       tone: 'indigo',
       icon: <UserOutlined />,
-      active: view === 'people' && filter === 'learners',
-      onClick: () => { setView('people'); setFilter(filter === 'learners' ? 'all' : 'learners'); setPage(1); },
+      active: filter === 'learners',
+      onClick: () => pick(setFilter)(filter === 'learners' ? 'all' : 'learners'),
     },
     {
       key: 'active7d',
-      label: 'Active (7 days)',
-      value: s.active_7d ?? s.new_week,
-      sub: `${s.total_people ?? s.learners} total accounts`,
+      label: 'Active this week',
+      value: s.active_7d ?? 0,
+      sub: `${fmtN(s.active_today ?? 0)} today · ${fmtN(s.active_30d ?? 0)} in 30 days`,
       tone: 'blue',
       icon: <FieldTimeOutlined />,
-      active: view === 'people' && sort === 'seen_desc',
-      onClick: () => { setView('people'); setSort(sort === 'seen_desc' ? 'recent' : 'seen_desc'); setPage(1); },
+      active: activity === 'week',
+      onClick: () => pick(setActivity)(activity === 'week' ? '' : 'week'),
+    },
+    {
+      key: 'new',
+      label: 'New learners (30 days)',
+      value: s.new_month ?? s.new_week,
+      sub: `${fmtN(s.new_week)} in the last 7 days`,
+      tone: 'slate',
+      icon: <RiseOutlined />,
+      active: joined === 'month',
+      onClick: () => pick(setJoined)(joined === 'month' ? '' : 'month'),
     },
     {
       key: 'paid',
-      label: 'Paid plans (people)',
+      label: 'Paid plans',
       value: s.premium_people,
       sub: s.standard_people !== undefined
-        ? `${s.standard_people} Standard · ${s.exam_people ?? 0} Exam · ${s.premium_tier_people ?? s.premium_people} Premium`
-        : 'Standard, Exam & Premium licenses',
+        ? `${fmtN(s.premium_tier_people ?? s.premium_people)} Premium · ${fmtN(s.standard_people)} Standard · ${fmtN(s.exam_people ?? 0)} Exam`
+        : 'Standard, Exam & Premium',
       tone: 'green',
       icon: <CrownFilled />,
-      active: view === 'people' && filter === 'premium',
-      onClick: () => { setView('people'); setFilter(filter === 'premium' ? 'all' : 'premium'); setPage(1); },
+      active: filter === 'premium',
+      onClick: () => pick(setFilter)(filter === 'premium' ? 'all' : 'premium'),
     },
     {
       key: 'requests',
       label: 'Open requests',
       value: s.open_requests,
-      sub: s.open_requests > 0 ? 'Waiting for review' : 'All caught up',
+      sub: s.open_requests > 0 ? 'Waiting for an answer' : 'All caught up',
       tone: s.open_requests > 0 ? 'amber' : 'slate',
       icon: <NotificationOutlined />,
-      active: view === 'people' && filter === 'requests',
-      onClick: () => { setView('people'); setFilter(filter === 'requests' ? 'all' : 'requests'); setPage(1); },
+      active: filter === 'requests',
+      onClick: () => pick(setFilter)(filter === 'requests' ? 'all' : 'requests'),
     },
   ] : [];
+
+  const tabs: { key: View; icon: ReactNode; label: string; count?: number | null; warn?: number }[] = [
+    { key: 'people', icon: <TeamOutlined />, label: 'People', count: s ? (s.total_people ?? s.learners) : null, warn: s?.open_requests },
+    { key: 'companies', icon: <BankOutlined />, label: 'Companies', count: orgs?.length ?? null },
+    { key: 'payments', icon: <CreditCardOutlined />, label: 'Payments' },
+    { key: 'certificates', icon: <SafetyCertificateOutlined />, label: 'Certificates' },
+    { key: 'points', icon: <TrophyOutlined />, label: 'Points' },
+    { key: 'insights', icon: <BarChartOutlined />, label: 'Insights' },
+  ];
+
+  const segment = (label: string, n?: number) => (
+    <span className="ol-seg"><span>{label}</span>{n !== undefined && <b>{fmtN(n)}</b>}</span>
+  );
 
   return (
     <ConfigProvider theme={{ token: { colorPrimary: '#4f46e5', fontSize: 13, borderRadius: 8 } }}>
@@ -484,320 +697,275 @@ export default function OnlineLearners() {
         {/* ── Header ── */}
         <header className="ol-header">
           <div>
-            <div className="ol-overline">Admin console · Online Academy</div>
-            <h1 className="ol-title">Online courses</h1>
-            <p className="ol-subtitle">
-              Manage course access mode, learner accounts, company licenses, subscription plans, and Paystack transactions.
-            </p>
+            <div className="ol-overline">Online courses</div>
+            <h1 className="ol-title">Learners</h1>
+            <p className="ol-subtitle">Everyone using the website academy: accounts, plans, payments, certificates and progress.</p>
+            {mode && (
+              <Link to="/app/online-courses/settings" className="ol-config-strip" title="Change in Configuration">
+                <span className={`ol-config-pill ${mode.mode === 'free' ? 'is-green' : 'is-gold'}`}>
+                  <i aria-hidden />{mode.mode === 'free' ? 'Courses free for everyone' : 'Paid courses live'}
+                </span>
+                <span className={`ol-config-pill ${mode.exam_sales_enabled ? 'is-teal' : 'is-slate'}`}>
+                  <i aria-hidden />{mode.exam_sales_enabled ? 'Exam store open' : 'Exam store: demo requests only'}
+                </span>
+                <span className="ol-config-go"><SettingOutlined /> Configure</span>
+              </Link>
+            )}
           </div>
           <div className="ol-header-actions">
-            {view === 'people' && (
-              <Button
-                icon={<DownloadOutlined />}
-                onClick={exportCsv}
-                disabled={!data?.rows?.length}
-              >
-                {r.isMobile ? 'CSV' : 'Export CSV'}
-              </Button>
-            )}
+            <OnlineCoursesNav current="learners" />
             <Button icon={<ExportOutlined />} href="/learn/" target="_blank" rel="noopener noreferrer">
               {r.isMobile ? 'Academy' : 'Open Academy'}
             </Button>
-            {(view === 'people' || view === 'companies') && (
-              <Button icon={<ReloadOutlined />} onClick={() => (view === 'people' ? void load() : void loadOrgs())}>
-                Refresh
-              </Button>
-            )}
           </div>
         </header>
 
-        {/* ── Website Mode Switcher ── */}
-        <CoursesModeSwitch onModeChange={setLearnMode} />
-
-        {/* ── Clickable KPI Strip ── */}
-        {s && (
-          <section className="ol-kpis" aria-label="Academy overview">
-            {kpiTiles.map(tile => (
+        {/* ── Tabs ── */}
+        <div className="ol-nav-bar">
+          <div className="ol-nav-tabs" role="tablist" aria-label="Learners sections">
+            {tabs.map(t => (
               <button
-                key={tile.key}
+                key={t.key}
                 type="button"
-                className={`ol-tile ol-k-${tile.tone}${tile.active ? ' is-active' : ''}`}
-                onClick={tile.onClick}
-                aria-pressed={tile.active}
+                role="tab"
+                aria-selected={view === t.key}
+                className={`ol-nav-tab${view === t.key ? ' is-active' : ''}`}
+                onClick={() => setView(t.key)}
               >
-                <div className="ol-tile-top">
-                  <span className="ol-tile-ic" aria-hidden>{tile.icon}</span>
-                  <ArrowRightOutlined className="ol-tile-go" aria-hidden />
-                </div>
-                <div className="ol-tile-body">
-                  <span className="ol-tile-label">{tile.label}</span>
-                  <strong className="ol-tile-val">{tile.value.toLocaleString('en-US')}</strong>
-                  <span className="ol-tile-sub">{tile.sub}</span>
-                </div>
+                {t.icon}
+                <span>{t.label}</span>
+                {t.count != null && <span className="ol-nav-count">{fmtN(t.count)}</span>}
+                {!!t.warn && <span className="ol-nav-count is-warn" title="Open access requests">{t.warn} req</span>}
               </button>
             ))}
-          </section>
-        )}
-
-        {/* ── Primary Workspace Tabs ── */}
-        <div className="ol-nav-bar">
-          <div className="ol-nav-tabs" role="tablist" aria-label="Online courses sections">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'people'}
-              className={`ol-nav-tab${view === 'people' ? ' is-active' : ''}`}
-              onClick={() => setView('people')}
-            >
-              <TeamOutlined />
-              <span>People</span>
-              {s && <span className="ol-nav-count">{s.total_people ?? s.learners}</span>}
-              {s && s.open_requests > 0 && (
-                <span className="ol-nav-count is-warn" title="Open access requests">{s.open_requests} req</span>
-              )}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'companies'}
-              className={`ol-nav-tab${view === 'companies' ? ' is-active' : ''}`}
-              onClick={() => setView('companies')}
-            >
-              <BankOutlined />
-              <span>Companies</span>
-              {orgs && <span className="ol-nav-count">{orgs.length}</span>}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'payments'}
-              className={`ol-nav-tab${view === 'payments' ? ' is-active' : ''}`}
-              onClick={() => setView('payments')}
-            >
-              <CreditCardOutlined />
-              <span>Plans &amp; payments</span>
-            </button>
-            <button type="button" role="tab" aria-selected={view === 'certificates'}
-              className={`ol-nav-tab${view === 'certificates' ? ' is-active' : ''}`}
-              onClick={() => setView('certificates')}>
-              <SafetyCertificateOutlined /><span>Certificates</span>
-            </button>
-            <button type="button" role="tab" aria-selected={view === 'points'}
-              className={`ol-nav-tab${view === 'points' ? ' is-active' : ''}`}
-              onClick={() => setView('points')}>
-              <TrophyOutlined /><span>Points</span>
-            </button>
-            <button type="button" role="tab" aria-selected={view === 'insights'}
-              className={`ol-nav-tab${view === 'insights' ? ' is-active' : ''}`}
-              onClick={() => setView('insights')}>
-              <BarChartOutlined /><span>Insights</span>
-            </button>
           </div>
+          {(view === 'people' || view === 'companies') && (
+            <Button icon={<ReloadOutlined />} onClick={() => { void load(); void loadOrgs(); }}>Refresh</Button>
+          )}
         </div>
 
-        {/* ── Workspace Content ── */}
-        {view === 'people' ? (
-          <section className="ol-panel" aria-label="People directory">
-            <div className="ol-toolbar">
-              <Segmented
-                value={filter}
-                onChange={v => { setFilter(v as Filter); setPage(1); }}
-                options={[
-                  { label: 'All', value: 'all' },
-                  { label: 'Website learners', value: 'learners' },
-                  { label: 'Students & companies', value: 'portal' },
-                  { label: 'Paid plans', value: 'premium' },
-                  {
-                    label: (
-                      <span className="ol-seg">
-                        <span>Requests</span>
-                        {s && s.open_requests > 0 && <b>{s.open_requests}</b>}
-                      </span>
-                    ),
-                    value: 'requests',
-                  },
-                ]}
-              />
-              <Input
-                allowClear
-                className="ol-search"
-                prefix={<SearchOutlined />}
-                placeholder="Search name, email, WhatsApp or company"
-                value={q}
-                onChange={e => setQ(e.target.value)}
-              />
-            </div>
-
-            <div className="ol-filters">
-              <Select
-                value={tierFilter}
-                className="ol-filter-sel"
-                onChange={v => { setTierFilter(v as TierFilter); setPage(1); }}
-                options={[
-                  { value: '', label: 'Access: All tiers' },
-                  { value: 'premium', label: 'Premium plan' },
-                  { value: 'standard', label: 'Standard plan' },
-                  { value: 'exam', label: 'Exam Simulator only' },
-                  { value: 'free', label: 'Free website access' },
-                  { value: 'off', label: 'Website off' },
-                ]}
-              />
-              <Select
-                value={levelFilter}
-                className="ol-filter-sel"
-                onChange={v => { setLevelFilter(v as LevelFilter); setPage(1); }}
-                options={[
-                  { value: '', label: 'Level: All CEFR' },
-                  { value: 'beginner', label: 'Beginner' },
-                  { value: 'A1', label: 'A1' },
-                  { value: 'A2', label: 'A2' },
-                  { value: 'B1', label: 'B1' },
-                  { value: 'B2', label: 'B2' },
-                  { value: 'C1', label: 'C1' },
-                  { value: 'C2', label: 'C2' },
-                  { value: 'none', label: 'Level not set' },
-                ]}
-              />
-              <Select
-                value={sourceFilter}
-                className="ol-filter-sel"
-                onChange={v => { setSourceFilter(v as SourceFilter); setPage(1); }}
-                options={[
-                  { value: '', label: 'Source: All accounts' },
-                  { value: 'google', label: 'Google sign-up' },
-                  { value: 'email', label: 'Email sign-up' },
-                  { value: 'portal', label: 'Portal / Company' },
-                ]}
-              />
-              <Select
-                value={sort}
-                className="ol-sort-sel"
-                onChange={v => { setSort(v as SortKey); setPage(1); }}
-                options={[
-                  { value: 'recent', label: 'Sort: Requests & newest' },
-                  { value: 'seen_desc', label: 'Sort: Recently active' },
-                  { value: 'joined_desc', label: 'Sort: Newest joined' },
-                  { value: 'joined_asc', label: 'Sort: Oldest joined' },
-                  { value: 'name_asc', label: 'Sort: Name A → Z' },
-                ]}
-              />
-              {hasExtraFilters && (
-                <Button size="small" onClick={resetFilters}>Reset filters</Button>
-              )}
-              <span className="ol-count">
-                {data ? `${data.total.toLocaleString('en-US')} ${data.total === 1 ? 'person' : 'people'}` : 'Loading…'}
-              </span>
-            </div>
-
-            {r.isMobile ? (
-              loading && !data ? (
-                <div style={{ padding: 16 }}><Skeleton active paragraph={{ rows: 6 }} /></div>
-              ) : !data?.rows.length ? (
-                <div className="ol-empty">
-                  <span className="ol-empty-ic"><UserOutlined /></span>
-                  <strong>No matching people</strong>
-                  <span>{hasExtraFilters ? 'Try clearing one of your active filters.' : 'Website learners will appear here when they sign up.'}</span>
-                  {hasExtraFilters && <Button size="small" onClick={resetFilters}>Clear filters</Button>}
-                </div>
-              ) : (
-                <div className="ol-cards">
-                  {data.rows.map(row => (
-                    <div
-                      key={row.id}
-                      className={`ol-card${row.request_id ? ' is-request' : ''}`}
-                      onClick={() => setOpen(row.id)}
+        {view === 'people' && (
+          <>
+            {/* ── Insight band ── */}
+            {s ? (
+              <>
+                <section className="ol-kpis is-five" aria-label="Learner figures">
+                  {kpiTiles.map(tile => (
+                    <button
+                      key={tile.key}
+                      type="button"
+                      className={`ol-tile ol-k-${tile.tone}${tile.active ? ' is-active' : ''}`}
+                      onClick={tile.onClick}
+                      aria-pressed={tile.active}
                     >
-                      <div className="ol-card-top">
-                        <div className="ol-person">
-                          <span className={`ol-avatar is-${row.role}`}>{initials(row.first_name, row.last_name, row.email)}</span>
-                          <div className="ol-person-text">
-                            <div className="ol-person-name">
-                              <span>{row.first_name} {row.last_name}</span>
-                              {row.french_level && <span className={`ol-level-pill ${levelTone(row.french_level)}`}>{levelText(row.french_level)}</span>}
+                      <div className="ol-tile-top">
+                        <span className="ol-tile-ic" aria-hidden>{tile.icon}</span>
+                        <span className="ol-tile-go" aria-hidden>{tile.active ? 'Filtered' : 'Filter'} <ArrowRightOutlined /></span>
+                      </div>
+                      <div className="ol-tile-body">
+                        <span className="ol-tile-label">{tile.label}</span>
+                        <strong className="ol-tile-val">{fmtN(tile.value)}</strong>
+                        <span className="ol-tile-sub">{tile.sub}</span>
+                      </div>
+                    </button>
+                  ))}
+                </section>
+                <div className="ol-mix-row">
+                  <PlanMix s={s} />
+                  <ActivityMeters s={s} />
+                </div>
+              </>
+            ) : (
+              <div className="ol-panel" style={{ padding: 18 }}><Skeleton active paragraph={{ rows: 3 }} /></div>
+            )}
+
+            {/* ── People directory ── */}
+            <section className="ol-panel" aria-label="People directory">
+              <div className="ol-toolbar">
+                <Segmented
+                  value={filter}
+                  onChange={v => pick(setFilter)(v as Filter)}
+                  options={[
+                    { label: segment('Everyone', s ? (s.total_people ?? s.learners) : undefined), value: 'all' },
+                    { label: segment('Website learners', s?.learners), value: 'learners' },
+                    { label: segment('Schools & companies', s?.portal_people), value: 'portal' },
+                    { label: segment('Paid plans', s?.premium_people), value: 'premium' },
+                    { label: segment('Requests', s && s.open_requests > 0 ? s.open_requests : undefined), value: 'requests' },
+                  ]}
+                />
+                <div className="ol-toolbar-end">
+                  <Input
+                    allowClear
+                    className="ol-search"
+                    prefix={<SearchOutlined />}
+                    placeholder="Search name, email, WhatsApp or company"
+                    value={q}
+                    onChange={e => setQ(e.target.value)}
+                    aria-label="Search people"
+                  />
+                  <Tooltip title="Download the people on this page as a spreadsheet">
+                    <Button icon={<DownloadOutlined />} onClick={exportCsv} disabled={!data?.rows?.length}>
+                      {r.isMobile ? 'CSV' : 'Export'}
+                    </Button>
+                  </Tooltip>
+                </div>
+              </div>
+
+              <div className="ol-filterbar">
+                <span className="ol-filterbar-label"><FilterOutlined /> Filter</span>
+                <Select prefix="Plan" value={tierFilter} className={`ol-filter-sel${tierFilter ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setTierFilter)(v as TierFilter)} options={PLAN_OPTIONS} aria-label="Plan" />
+                <Select prefix="Level" value={levelFilter} className={`ol-filter-sel${levelFilter ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setLevelFilter)(v as LevelFilter)} options={LEVEL_OPTIONS} aria-label="French level" />
+                <Select prefix="Activity" value={activity} className={`ol-filter-sel${activity ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setActivity)(v as ActivityFilter)} options={ACTIVITY_OPTIONS} aria-label="Activity" />
+                <Select prefix="Joined" value={joined} className={`ol-filter-sel${joined ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setJoined)(v as JoinedFilter)} options={JOINED_OPTIONS} aria-label="Joined" />
+                <Select prefix="Sign-up" value={sourceFilter} className={`ol-filter-sel${sourceFilter ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setSourceFilter)(v as SourceFilter)} options={SOURCE_OPTIONS} aria-label="Sign-up" />
+                <Select prefix={<SortAscendingOutlined />} value={sort} className={`ol-sort-sel${sort !== 'recent' ? ' is-set' : ''}`} popupMatchSelectWidth={false}
+                  onChange={v => pick(setSort)(v as SortKey)} options={SORT_OPTIONS} aria-label="Sort" />
+              </div>
+
+              <div className="ol-resultbar" aria-live="polite">
+                <span className="ol-count">
+                  {data ? `${fmtN(data.total)} ${data.total === 1 ? 'person' : 'people'}` : 'Loading…'}
+                </span>
+                {chips.map(c => (
+                  <span key={c.key} className="ol-chip">
+                    {c.label}
+                    <button type="button" onClick={c.clear} aria-label={`Remove filter ${c.label}`}><CloseOutlined /></button>
+                  </span>
+                ))}
+                {hasFilters && (
+                  <button type="button" className="ol-chip-clear" onClick={resetFilters}>Clear all</button>
+                )}
+              </div>
+
+              {r.isMobile ? (
+                loading && !data ? (
+                  <div style={{ padding: 16 }}><Skeleton active paragraph={{ rows: 6 }} /></div>
+                ) : !data?.rows.length ? (
+                  <div className="ol-empty">
+                    <span className="ol-empty-ic"><UserOutlined /></span>
+                    <strong>No matching people</strong>
+                    <span>{hasFilters ? 'Try removing one of the filters.' : 'Website learners will appear here when they sign up.'}</span>
+                    {hasFilters && <Button size="small" onClick={resetFilters}>Clear filters</Button>}
+                  </div>
+                ) : (
+                  <div className="ol-cards">
+                    {data.rows.map(row => {
+                      const a = activityOf(row.last_seen_at);
+                      return (
+                        <div
+                          key={row.id}
+                          className={`ol-card${row.request_id ? ' is-request' : ''}`}
+                          onClick={() => setOpen(row.id)}
+                        >
+                          <div className="ol-card-top">
+                            <div className="ol-person">
+                              <span className={`ol-avatar is-${row.role}`}>{initials(row.first_name, row.last_name, row.email)}</span>
+                              <div className="ol-person-text">
+                                <div className="ol-person-name">
+                                  <span>{row.first_name} {row.last_name}</span>
+                                  {row.french_level && <span className={`ol-level-pill ${levelTone(row.french_level)}`}>{levelText(row.french_level)}</span>}
+                                </div>
+                                <span style={{ fontSize: 12, color: 'var(--ol-muted)' }}>{row.email}</span>
+                              </div>
                             </div>
-                            <span style={{ fontSize: 12, color: 'var(--ol-muted)' }}>{row.email}</span>
+                            <RightOutlined style={{ color: 'var(--ol-subtle)', fontSize: 12 }} />
                           </div>
-                        </div>
-                        <RightOutlined style={{ color: 'var(--ol-subtle)', fontSize: 12 }} />
-                      </div>
-                      <div className="ol-card-meta">
-                        <AccessBadge row={row} />
-                        <span className={`ol-role-pill is-${row.role}`}><i aria-hidden />{ROLE_LABEL[row.role] || row.role}</span>
-                      </div>
-                      {(row.request_id || row.whatsapp) && (
-                        <div className="ol-card-meta">
-                          {row.request_id ? <span className="ol-req-pill">Asked {fmtDate(row.requested_at, L)}</span> : <span />}
+                          <div className="ol-card-meta">
+                            <AccessBadge row={row} />
+                            <span className={`ol-role-pill is-${row.role}`}><i aria-hidden />{ROLE_LABEL[row.role] || row.role}</span>
+                          </div>
+                          <div className="ol-card-meta">
+                            <span className="ol-activity">
+                              <span className={`ol-dot ${a.tone}`} aria-hidden />
+                              <span>{a.label}{row.last_seen_at ? ` · ${ago(row.last_seen_at, enTr)}` : ''}</span>
+                            </span>
+                            {row.request_id ? <span className="ol-req-pill">Asked {fmtDate(row.requested_at, L)}</span> : null}
+                          </div>
                           {row.whatsapp && (
-                            <a
-                              href={`https://wa.me/${row.whatsapp.replace(/\D/g, '')}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="ol-wa-link"
-                              onClick={e => e.stopPropagation()}
-                            >
-                              <WhatsAppOutlined /> {row.whatsapp}
-                            </a>
+                            <div className="ol-card-meta">
+                              <a
+                                href={`https://wa.me/${row.whatsapp.replace(/\D/g, '')}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="ol-wa-link"
+                                onClick={e => e.stopPropagation()}
+                              >
+                                <WhatsAppOutlined /> {row.whatsapp}
+                              </a>
+                            </div>
                           )}
                         </div>
-                      )}
-                    </div>
-                  ))}
-                  {(data.total || 0) > limit && (
-                    <div style={{ display: 'flex', justifyContent: 'center', padding: 12 }}>
-                      <Button onClick={() => setLimit(n => n + 25)}>Show more</Button>
-                    </div>
-                  )}
-                </div>
-              )
-            ) : (
-              <Table<Row>
-                className="ol-table"
-                rowKey="id"
-                columns={columns}
-                dataSource={data?.rows || []}
-                loading={loading}
-                sticky={{ offsetHeader: headerHeight(r.isMobile) }}
-                scroll={{ x: 1100 }}
-                onRow={row => ({
-                  onClick: () => setOpen(row.id),
-                  className: `ol-row${row.request_id ? ' is-request' : ''}${!row.is_active ? ' is-suspended' : ''}`,
-                })}
-                pagination={{
-                  current: page,
-                  pageSize: limit,
-                  total: data?.total || 0,
-                  showSizeChanger: true,
-                  pageSizeOptions: ['25', '50', '100'],
-                  showTotal: (total, [a, b]) => `${a}–${b} of ${total}`,
-                  onChange: (nextPage, nextSize) => {
-                    setPage(nextSize !== limit ? 1 : nextPage);
-                    setLimit(nextSize);
-                  },
-                }}
-                locale={{
-                  emptyText: (
-                    <div className="ol-empty">
-                      <span className="ol-empty-ic"><UserOutlined /></span>
-                      <strong>No people match these filters</strong>
-                      <span>{hasExtraFilters ? 'Adjust or clear your filters to see everyone.' : 'Website sign-ups will show up here.'}</span>
-                      {hasExtraFilters && <Button size="small" onClick={resetFilters}>Clear filters</Button>}
-                    </div>
-                  ),
-                }}
-              />
-            )}
-          </section>
-        ) : view === 'companies' ? (
-          <Companies orgs={orgs} reload={loadOrgs} isMobile={r.isMobile} />
-        ) : view === 'certificates' ? (
-          <CertificatesAdmin />
-        ) : view === 'insights' ? (
-          <LearnerInsights />
-        ) : view === 'points' ? (
-          <PointsAdmin />
-        ) : (
-          <BillingAdmin learnMode={learnMode} />
+                      );
+                    })}
+                    {(data.total || 0) > limit && (
+                      <div style={{ display: 'flex', justifyContent: 'center', padding: 12 }}>
+                        <Button onClick={() => setLimit(n => n + 25)}>Show more</Button>
+                      </div>
+                    )}
+                  </div>
+                )
+              ) : (
+                <Table<Row>
+                  className="ol-table"
+                  rowKey="id"
+                  columns={columns}
+                  dataSource={data?.rows || []}
+                  loading={loading}
+                  sticky={{ offsetHeader: headerHeight(r.isMobile) }}
+                  scroll={{ x: 1080 }}
+                  onChange={(_p, _f, sorter, extra) => {
+                    if (extra.action !== 'sort') return;
+                    const one = Array.isArray(sorter) ? sorter[0] : sorter;
+                    let next: SortKey = 'recent';
+                    if (one?.order) {
+                      if (one.columnKey === 'name') next = 'name_asc';
+                      else if (one.columnKey === 'seen') next = 'seen_desc';
+                      else if (one.columnKey === 'joined') next = one.order === 'ascend' ? 'joined_asc' : 'joined_desc';
+                    }
+                    pick(setSort)(next);
+                  }}
+                  onRow={row => ({
+                    onClick: () => setOpen(row.id),
+                    className: `ol-row${row.request_id ? ' is-request' : ''}${!row.is_active ? ' is-suspended' : ''}`,
+                  })}
+                  pagination={{
+                    current: page,
+                    pageSize: limit,
+                    total: data?.total || 0,
+                    showSizeChanger: true,
+                    pageSizeOptions: ['25', '50', '100'],
+                    showTotal: (total, [a, b]) => `${a}–${b} of ${fmtN(total)}`,
+                    onChange: (nextPage, nextSize) => {
+                      setPage(nextSize !== limit ? 1 : nextPage);
+                      setLimit(nextSize);
+                    },
+                  }}
+                  locale={{
+                    emptyText: (
+                      <div className="ol-empty">
+                        <span className="ol-empty-ic"><UserOutlined /></span>
+                        <strong>No people match these filters</strong>
+                        <span>{hasFilters ? 'Remove a filter or clear them all to see everyone.' : 'Website sign-ups will show up here.'}</span>
+                        {hasFilters && <Button size="small" onClick={resetFilters}>Clear filters</Button>}
+                      </div>
+                    ),
+                  }}
+                />
+              )}
+            </section>
+          </>
         )}
+
+        {view === 'companies' && <Companies orgs={orgs} reload={loadOrgs} isMobile={r.isMobile} />}
+        {view === 'payments' && <BillingAdmin part="payments" learnMode={mode?.mode ?? null} />}
+        {view === 'certificates' && <CertificatesAdmin part="records" />}
+        {view === 'points' && <PointsAdmin scope="activity" />}
+        {view === 'insights' && <LearnerInsights />}
 
         <PersonDrawer id={open} onClose={() => setOpen(null)} onChanged={() => void load()} isMobile={r.isMobile} />
       </div>

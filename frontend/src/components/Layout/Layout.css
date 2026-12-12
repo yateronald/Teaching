@@ -164,6 +164,34 @@
 .al-sidebar.is-collapsed .al-item { justify-content: center; width: 44px; height: 40px; margin: 0 auto; padding: 0; }
 .al-sidebar.is-collapsed .al-item.is-active::before { left: -14px; }
 
+/* Folder entry (e.g. Online courses → Learners, Configuration) */
+.al-folder { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+.al-folder.has-active { color: var(--al-ink); font-weight: 600; }
+.al-folder.has-active .al-item-icon { color: var(--al-accent); }
+.al-folder-caret { margin-left: auto; font-size: 10px; color: var(--al-subtle); transition: transform 0.2s ease; }
+.al-folder.is-open .al-folder-caret { transform: rotate(180deg); }
+.al-sub { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 4px 19px; padding: 0 0 0 10px; list-style: none; border-left: 1px solid var(--al-line); }
+.al-subitem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--al-muted);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.al-subitem:hover { background: var(--al-soft); color: var(--al-ink); }
+.al-subitem-icon { display: flex; font-size: 13px; }
+.al-subitem.is-active { background: var(--al-accent-soft); color: var(--al-accent); font-weight: 600; }
+.al-subitem.is-active::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: -11px; width: 2px; border-radius: 2px; background: var(--al-accent); }
+.al-folder:focus-visible, .al-subitem:focus-visible { outline: 2px solid var(--al-accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .al-folder-caret { transition: none; } }
+
 /* ── Live Meeting Active Sidebar Indicator ── */
 .al-item.al-item-live {
   background: #fff1f2;

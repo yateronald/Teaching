@@ -224,7 +224,11 @@ function catalogToDraft(c?: PlanCatalog): PlanDraft {
   };
 }
 
-export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'premium' | null }) {
+/** `setup`: Paystack gateway and the plans studio (Configuration page).
+ *  `payments`: revenue figures and the transactions ledger (Learners page). */
+export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 'free' | 'premium' | null; part?: 'all' | 'setup' | 'payments' }) {
+  const showSetup = part !== 'payments';
+  const showPayments = part !== 'setup';
   const { apiCall } = useAuth();
   const { message } = App.useApp();
   const r = useResponsive();
@@ -270,9 +274,10 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
 
   useEffect(() => { void load(); }, [load]);
   useEffect(() => {
+    if (!showPayments) return undefined;
     const t = window.setTimeout(() => { void loadPayments(); }, 250);
     return () => window.clearTimeout(t);
-  }, [loadPayments]);
+  }, [loadPayments, showPayments]);
 
   const recheck = async (p: PaymentRow) => {
     try {
@@ -545,6 +550,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
   return (
     <div className="ol-bill-stack">
       {/* ── Billing KPIs ── */}
+      {showPayments && (
       <section className="ol-kpis" aria-label="Billing overview">
         <div className="ol-tile ol-k-green is-static">
           <div className="ol-tile-top">
@@ -601,8 +607,10 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           </div>
         </div>
       </section>
+      )}
 
       {/* ── Paystack Gateway Configuration Card ── */}
+      {showSetup && (<>
       <section className="ol-gateway-card" aria-label="Paystack gateway settings">
         <div className="ol-gateway-head">
           <div className="ol-gateway-title">
@@ -1043,8 +1051,10 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           ]}
         />
       </section>
+      </>)}
 
       {/* ── Transactions & Invoices Ledger ── */}
+      {showPayments && (
       <section className="ol-panel" aria-label="Transactions ledger">
         <div className="ol-panel-head">
           <div className="ol-panel-title">
@@ -1269,6 +1279,7 @@ export default function BillingAdmin({ learnMode }: { learnMode?: 'free' | 'prem
           />
         )}
       </section>
+      )}
 
       {edit && (
         <OfferModal

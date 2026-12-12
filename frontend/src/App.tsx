@@ -72,6 +72,7 @@ const CandidateResults = lazy(() => import('./components/Candidate/CandidateResu
 const Companies = lazy(() => import('./components/Admin/Companies/Companies'));
 // The website's courses: website learners, website access and Premium (activated by hand)
 const OnlineLearners = lazy(() => import('./components/Admin/Learners/OnlineLearners'));
+const OnlineCoursesSettings = lazy(() => import('./components/Admin/Learners/OnlineCoursesSettings'));
 const CompanyDetail = lazy(() => import('./components/Admin/Companies/CompanyDetail'));
 // Marketing: campaigns shown on the public site, and who registered.
 const Marketing = lazy(() => import('./components/Admin/Marketing/Marketing'));
@@ -244,6 +245,7 @@ export function SiteRoutes() {
 
                 <Route path="companies" element={<ProtectedRoute requiredRole="admin"><Companies /></ProtectedRoute>} />
                 <Route path="online-courses" element={<ProtectedRoute requiredRole="admin"><OnlineLearners /></ProtectedRoute>} />
+                <Route path="online-courses/settings" element={<ProtectedRoute requiredRole="admin"><OnlineCoursesSettings /></ProtectedRoute>} />
                 <Route path="companies/:id" element={<ProtectedRoute requiredRole="admin"><CompanyDetail /></ProtectedRoute>} />
                 <Route path="marketing" element={<ProtectedRoute requiredRole="admin"><Marketing /></ProtectedRoute>} />
                 <Route path="marketing/:id" element={<ProtectedRoute requiredRole="admin"><CampaignDetail /></ProtectedRoute>} />

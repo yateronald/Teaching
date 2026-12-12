@@ -70,6 +70,8 @@ interface NavItem {
     needs?: 'monitoring';
     /** Draws a live count on the entry (people waiting for an answer). */
     counter?: 'demoRequests' | 'registrations';
+    /** A folder: the entry opens a short list of pages instead of being a page itself. */
+    children?: NavItem[];
 }
 interface NavGroup { label: string; items: NavItem[]; }
 
@@ -101,7 +103,12 @@ const NAV: Record<Role, NavGroup[]> = {
                 { key: '/app/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
                 { key: '/app/users', icon: <UserOutlined />, label: 'Users' },
                 { key: '/app/companies', icon: <BankOutlined />, label: 'Companies' },
-                { key: '/app/online-courses', icon: <CrownOutlined />, label: 'Online courses' },
+                {
+                    key: 'folder:online-courses', icon: <CrownOutlined />, label: 'Online courses', children: [
+                        { key: '/app/online-courses', icon: <TeamOutlined />, label: 'Learners' },
+                        { key: '/app/online-courses/settings', icon: <SettingOutlined />, label: 'Configuration' },
+                    ],
+                },
                 { key: '/app/batches', icon: <TeamOutlined />, label: 'Batches' },
                 { key: '/app/demo-requests', icon: <PhoneOutlined />, label: 'Demo Requests', counter: 'demoRequests' },
                 { key: '/app/meetings', icon: <VideoCameraOutlined />, label: 'Live meetings' },
@@ -319,6 +326,8 @@ const pageInfo = (pathname: string, role: Role, tr: Tr): PageInfo => {
             return { title: t, ...(parent ? { parent } : {}) };
         }
     }
+    if (p === '/online-courses/settings') return { title: 'Configuration', parent: { label: 'Online courses', to: '/app/online-courses' } };
+    if (p === '/online-courses') return { title: 'Learners', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (/^\/companies\/\d+/.test(p)) return { title: 'Company', parent: { label: 'Companies', to: '/app/companies' } };
     if (p === '/companies') return { title: 'Companies' };
     if (/^\/marketing\/\d+/.test(p)) return { title: 'Campaign', parent: { label: 'Marketing', to: '/app/marketing' } };
@@ -396,6 +405,67 @@ const Sidebar: React.FC<SidebarProps> = ({
     logoutLabel,
 }) => {
     const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Account';
+    // Folders the user opened or closed by hand; otherwise a folder is open while one of its pages is shown.
+    const [folders, setFolders] = useState<Record<string, boolean>>({});
+
+    const folder = (item: NavItem, kids: NavItem[]) => {
+        const hasActive = kids.some(c => c.key === activeKey);
+        const open = folders[item.key] ?? hasActive;
+        const tip = `${item.label}: ${kids.map(c => c.label).join(', ')}`;
+        if (collapsed) {
+            return (
+                <li key={item.key}>
+                    <Tooltip title={tip} placement="right">
+                        <Link
+                            to={kids[0].key}
+                            className={`al-item${hasActive ? ' is-active' : ''}`}
+                            aria-current={hasActive ? 'page' : undefined}
+                            aria-label={tip}
+                            onClick={onClose}
+                        >
+                            <span className="al-item-icon">{item.icon}</span>
+                        </Link>
+                    </Tooltip>
+                </li>
+            );
+        }
+        const listId = `al-sub-${item.key.replace(/[^a-z0-9]+/gi, '-')}`;
+        return (
+            <li key={item.key}>
+                <button
+                    type="button"
+                    className={`al-item al-folder${hasActive ? ' has-active' : ''}${open ? ' is-open' : ''}`}
+                    aria-expanded={open}
+                    aria-controls={listId}
+                    onClick={() => setFolders(f => ({ ...f, [item.key]: !open }))}
+                >
+                    <span className="al-item-icon">{item.icon}</span>
+                    <span className="al-item-label">{item.label}</span>
+                    <DownOutlined className="al-folder-caret" aria-hidden />
+                </button>
+                {open && (
+                    <ul className="al-sub" id={listId}>
+                        {kids.map(c => {
+                            const active = c.key === activeKey;
+                            return (
+                                <li key={c.key}>
+                                    <Link
+                                        to={c.key}
+                                        className={`al-subitem${active ? ' is-active' : ''}`}
+                                        aria-current={active ? 'page' : undefined}
+                                        onClick={onClose}
+                                    >
+                                        <span className="al-subitem-icon" aria-hidden>{c.icon}</span>
+                                        <span className="al-item-label">{c.label}</span>
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                )}
+            </li>
+        );
+    };
 
     return (
         <aside className={`al-sidebar${collapsed ? ' is-collapsed' : ''}`} aria-label="Main navigation">
@@ -435,6 +505,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             : <div className="al-group-label">{group.label}</div>}
                         <ul>
                             {group.items.map(item => {
+                                if (item.children?.length) return folder(item, item.children);
                                 const active = item.key === activeKey;
                                 const isLiveMeeting = item.key === '/app/meetings';
                                 const isLive = isLiveMeeting && showLiveIndicator;
@@ -647,7 +718,7 @@ const Layout: React.FC = () => {
     }, [org?.logo_url]);
 
     const nav = navFor(role, { monitoring: canViewMonitoring, onlineLearner: user?.role === 'learner' }, tr);
-    const allItems = nav.flatMap(g => g.items);
+    const allItems = nav.flatMap(g => g.items.flatMap(i => i.children ?? [i]));
     const firstSegment = '/app/' + (location.pathname.replace(/^\/app\/?/, '').split('/')[0] || '');
     const activeKey = allItems
         .filter(i => location.pathname === i.key || location.pathname.startsWith(i.key + '/'))
