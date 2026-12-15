@@ -16,5 +16,11 @@ frontend/learn-private/
 frontend/learn-private.tmp/
 frontend/learn-private.old/
 
+# AES-128 decryption keys for protected HLS course videos (never public)
+backend/private/course-videos/
+
+# Encrypted HLS course videos (served from Cloudflare R2, kept locally for dev/sync)
+frontend/public/learn/video/hls/
+
 # Server scripts and notes: kept on this computer, never pushed to GitHub
 /deploy/

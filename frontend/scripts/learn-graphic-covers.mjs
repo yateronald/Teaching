@@ -76,8 +76,59 @@ const PALETTES = [
   { primary: '#1E3A8A', secondary: '#DC2626', accent: '#0D9488', accent2: '#F59E0B', cream: '#FAF7F0', darkInk: '#132761' },
 ];
 
-/** Complete 159 editorial cover specifications: [key, archetype, headline, sublabel, badge, motif, paletteIndex]. */
+/** [key, archetype, headline, sublabel, badge, motif, paletteIndex]. */
 const SPECS = [
+  // TCF Canada. Keep the exam and level legible even at roadmap thumbnail size.
+  ['course-tcf-lab-bus', 'tcf', 'Le bus du marché', 'Compréhension orale', 'A1', 'train', 0],
+  ['course-tcf-lab-keys', 'tcf', 'Les clés de l’hôtel', 'Compréhension orale', 'A1', 'keys', 1],
+  ['course-tcf-lab-lunch', 'tcf', 'Le menu du midi', 'Compréhension écrite', 'A1', 'book', 2],
+  ['course-tcf-lab-pool', 'tcf', 'À la piscine', 'Compréhension écrite', 'A1', 'clock', 3],
+  ['course-tcf-lab-picnic', 'tcf', 'Au parc samedi', 'Expression écrite', 'A1', 'leaf', 4],
+  ['course-tcf-lab-studio', 'tcf', 'Chez ma voisine', 'Expression écrite', 'A1', 'keys', 5],
+  ['course-tcf-lab-hello', 'tcf', 'Je me présente', 'Expression orale', 'A1', 'mic', 6],
+  ['course-tcf-lab-hobby', 'tcf', 'Mes loisirs', 'Expression orale', 'A1', 'headphones', 7],
+  ['course-tcf-lab-bag', 'tcf', 'À qui est ce sac ?', 'Grammaire et lexique', 'A1', 'shield', 0],
+  ['course-tcf-lab-shops', 'tcf', 'Mon quartier', 'Grammaire et lexique', 'A1', 'compass', 1],
+  ['course-tcf-lab-parcel', 'tcf', 'Le colis en attente', 'Compréhension orale', 'A2', 'phone', 2],
+  ['course-tcf-lab-rink', 'tcf', 'Soirée sur glace', 'Compréhension orale', 'A2', 'headphones', 3],
+  ['course-tcf-lab-bike', 'tcf', 'Location de vélos', 'Compréhension écrite', 'A2', 'clock', 4],
+  ['course-tcf-lab-cats', 'tcf', 'Le chat de Lou', 'Compréhension écrite', 'A2', 'keys', 5],
+  ['course-tcf-lab-shift', 'tcf', 'Changer de service', 'Expression écrite', 'A2', 'pen', 6],
+  ['course-tcf-lab-pottery', 'tcf', 'Cours de poterie', 'Expression orale', 'A2', 'mic', 7],
+  ['course-tcf-lab-storm', 'tcf', 'La panne de courant', 'Grammaire et lexique', 'A2', 'soundwave', 0],
+  ['course-tcf-lab-station', 'tcf', 'En gare', 'Stratégie d’examen', 'A2', 'train', 1],
+  ['course-tcf-lab-radio', 'tcf', 'À la radio locale', 'Compréhension orale', 'B1', 'mic', 2],
+  ['course-tcf-lab-library', 'tcf', 'Objets à emprunter', 'Compréhension écrite', 'B1', 'book', 3],
+  ['course-tcf-lab-garden', 'tcf', 'Jardins partagés', 'Compréhension écrite', 'B1', 'leaf', 4],
+  ['course-tcf-lab-repair', 'tcf', 'Le café réparation', 'Expression écrite', 'B1', 'pen', 5],
+  ['course-tcf-lab-room', 'tcf', 'La chambre à louer', 'Expression orale', 'B1', 'keys', 6],
+  ['course-tcf-lab-volunteer', 'tcf', 'Le jour de la course', 'Stratégie d’examen', 'B1', 'compass', 7],
+  ['course-tcf-lab-debate', 'tcf', 'Débat sur les bus', 'Compréhension orale', 'B2', 'headphones', 0],
+  ['course-tcf-lab-rent', 'tcf', 'Le coût du logement', 'Compréhension écrite', 'B2', 'chart', 1],
+  ['course-tcf-lab-phones', 'tcf', 'Écrans en classe', 'Expression écrite', 'B2', 'phone', 2],
+  ['course-tcf-lab-week', 'tcf', 'Quatre jours de travail', 'Expression orale', 'B2', 'mic', 3],
+  ['course-tcf-lab-grant', 'tcf', 'Aide aux projets', 'Grammaire et lexique', 'B2', 'shield', 4],
+  ['course-tcf-lab-report', 'tcf', 'Paroles rapportées', 'Grammaire et lexique', 'B2', 'newspaper', 5],
+  ['course-tcf-lab-museum', 'tcf', 'Musée pour tous ?', 'Compréhension orale', 'C1', 'headphones', 6],
+  ['course-tcf-lab-water', 'tcf', 'Prévisions de crue', 'Compréhension orale', 'C1', 'soundwave', 7],
+  ['course-tcf-lab-night', 'tcf', 'Trains de nuit', 'Compréhension écrite', 'C1', 'train', 0],
+  ['course-tcf-lab-translation', 'tcf', 'Traduire une voix', 'Compréhension écrite', 'C1', 'book', 1],
+  ['course-tcf-lab-housing', 'tcf', 'Locations de courte durée', 'Expression écrite', 'C1', 'keys', 2],
+  ['course-tcf-lab-news', 'tcf', 'Payer pour s’informer', 'Expression orale', 'C1', 'newspaper', 3],
+  ['course-tcf-lab-archives', 'tcf', 'Archives sonores', 'Expression orale', 'C1', 'mic', 4],
+  ['course-tcf-lab-cause', 'tcf', 'Cause ou coïncidence ?', 'Grammaire et lexique', 'C1', 'chart', 5],
+  ['course-tcf-lab-brief', 'tcf', 'Bouclage de presse', 'Stratégie d’examen', 'C1', 'clock', 6],
+  ['course-tcf-lab-award', 'tcf', 'Le prix du jury', 'Compréhension orale', 'C2', 'crest', 7],
+  ['course-tcf-lab-silence', 'tcf', 'Le poids du silence', 'Compréhension orale', 'C2', 'mic', 0],
+  ['course-tcf-lab-memory', 'tcf', 'Les blancs de l’archive', 'Compréhension écrite', 'C2', 'book', 1],
+  ['course-tcf-lab-commons', 'tcf', 'Une place sans bancs', 'Compréhension écrite', 'C2', 'compass', 2],
+  ['course-tcf-lab-algorithm', 'tcf', 'Choix de lecture', 'Expression écrite', 'C2', 'prism', 3],
+  ['course-tcf-lab-heritage', 'tcf', 'Reconstruire à l’identique ?', 'Expression écrite', 'C2', 'pen', 4],
+  ['course-tcf-lab-merit', 'tcf', 'Le mérite en débat', 'Expression orale', 'C2', 'scales', 5],
+  ['course-tcf-lab-expert', 'tcf', 'Parole d’expert', 'Expression orale', 'C2', 'mic', 6],
+  ['course-tcf-lab-negation', 'tcf', 'Portée de la négation', 'Grammaire et lexique', 'C2', 'shield', 7],
+  ['course-tcf-lab-voices', 'tcf', 'Discours indirect libre', 'Grammaire et lexique', 'C2', 'pen', 0],
+  ['course-tcf-lab-evidence', 'tcf', 'La preuve à l’épreuve', 'Stratégie d’examen', 'C2', 'clock', 1],
   // Category Showcases (4)
   ['cat-tef', 'swiss', 'TEF 2026', 'CANADA · QUÉBEC · FRANCE IRN', 'ACADÉMIE TEF', 'maple', 0],
   ['cat-grammar', 'tiles', 'le · la · les', 'STRUCTURES & SYNTAXE', 'GRAMMAIRE', 'book', 1],
@@ -450,7 +501,21 @@ function renderHtml([key, archetype, headline, sublabel, badge, motif, palIdx], 
   const tileFills = [p.primary, p.secondary, p.accent2, p.accent];
 
   let bodyHtml = '';
-  if (archetype === 'tiles') {
+  if (archetype === 'tcf') {
+    bodyHtml = `
+      <div class="stage" style="background:${p.cream};color:${p.darkInk}">
+        <div style="position:absolute;inset:0 0 auto;height:132px;background:${p.primary};color:white;display:flex;align-items:center;justify-content:space-between;padding:0 65px;font-size:48px;font-weight:800">
+          <span>TCF Canada</span><span>${badge}</span>
+        </div>
+        <div style="position:absolute;top:132px;bottom:0;left:65px;width:675px;display:flex;flex-direction:column;justify-content:center;gap:36px">
+          <h1 style="font-size:${headline.length > 21 ? 74 : 86}px;line-height:1.12;letter-spacing:-.04em;text-wrap:balance">${headline}</h1>
+          <div style="border-left:12px solid ${p.secondary};padding-left:22px;font-size:38px;font-weight:650">${sublabel}</div>
+        </div>
+        <div style="position:absolute;right:58px;top:222px;width:360px;height:360px;display:grid;place-items:center;border-radius:50%;background:white;box-shadow:16px 18px 0 ${p.accent}">
+          <div style="transform:scale(1.85)">${motifSvg(motif, p)}</div>
+        </div>
+      </div>`;
+  } else if (archetype === 'tiles') {
     const tokens = headline.split(/\s*·\s*/).filter(Boolean);
     const tileCount = tokens.length;
     const isLongSingle = tileCount === 1 || tokens.some(t => t.length > 8);

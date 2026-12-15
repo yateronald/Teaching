@@ -305,6 +305,7 @@ app.use('/api/learn/certificates', require('./routes/learnPathCertificates'));
 app.use('/api/learn/progress', require('./routes/learnProgress'));
 app.use('/api/learn/habits', require('./routes/learnHabits'));
 app.use('/api/learn/points', require('./routes/learnPoints'));
+app.use('/api/learn/video', require('./routes/learnVideo'));
 app.use('/api/learn', require('./routes/learnContent'));
 // The language of a visitor's region (Hindi, Punjabi or English).
 app.use('/api/public/language', require('./routes/publicLanguage'));

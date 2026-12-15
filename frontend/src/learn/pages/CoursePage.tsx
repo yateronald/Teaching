@@ -28,6 +28,8 @@ import { AccessGate, TierBadge } from '../account/AccessGate';
 import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { useCourseUnlock } from '../account/useCourseUnlock';
+import { getCourseVideo } from '../video/courseVideos';
+import { CourseVideoStudio } from '../video/CourseVideoStudio';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
@@ -129,6 +131,8 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   const next = lessons.find(l => !doneIds.includes(l.id)) ?? lessons[0];
   const final = mounted ? p.finals[course.id] : undefined;
   const others = coursesOf(course.category).filter(x => x.id !== course.id);
+  const courseVideo = getCourseVideo(course.id);
+  const [videoLaunchSeq, setVideoLaunchSeq] = useState(0);
   const [testing, setTesting] = useState(false);
   useScrollLock(testing);
   // "Take the adaptive test" links from a locked level land on #test.
@@ -181,6 +185,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
 
   // In-page tabs: the section under the tabs is highlighted as you scroll.
   const tabs: [string, string][] = [
+    ...(courseVideo ? [['video-lesson', fr ? 'Cours vidéo' : 'Video lesson'] as [string, string]] : []),
     ['about', fr ? 'À propos' : 'About'],
     ['outcomes', fr ? 'Objectifs' : 'Outcomes'],
     ['syllabus', course.ladder ? (fr ? 'Niveaux' : 'Levels') : (fr ? 'Programme' : 'Syllabus')],
@@ -212,6 +217,11 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
     if (!el) return;
     e.preventDefault();
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const openCourseVideo = () => {
+    const el = document.getElementById('video-lesson');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setVideoLaunchSeq((n) => n + 1);
   };
 
   /** The main call to action, the same in the banner and the side card. */
@@ -268,6 +278,11 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
             </p>
             <div className="cp-ctas">
               {cta('light')}
+              {courseVideo && !startLocked && (
+                <button type="button" className="lp-btn lp-btn-ghost cp-btn-ghost lp-btn-lg" onClick={openCourseVideo}>
+                  <PlayCircleFilled /> {fr ? 'Regarder la vidéo' : 'Watch video'} ({courseVideo.durationLabel})
+                </button>
+              )}
               <span className="cp-cta-note">{tier === 'visitor'
                 ? <><CheckCircleFilled aria-hidden /> {fr ? 'Gratuit · Sans inscription' : 'Free · No sign-up'}</>
                 : <TierBadge lang={lang} tier={tier} level={access.level} />}</span>
@@ -288,6 +303,12 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                 <span className="cp-preview-label">
                   {startTier === 'premium' ? (fr ? 'Compte Premium requis' : 'Premium account required') : (fr ? 'Compte gratuit requis' : 'Free account required')}
                 </span>
+              </button>
+            ) : courseVideo ? (
+              <button type="button" onClick={openCourseVideo} className="cp-preview cp-preview-btn" aria-label={fr ? `Regarder le cours vidéo : ${title}` : `Watch course video: ${title}`}>
+                <img src={imageUrl(course.image)} alt="" width="1200" height="675" fetchPriority="high" />
+                <span className="cp-play" aria-hidden><PlayCircleFilled /></span>
+                <span className="cp-preview-label">{fr ? `Regarder la vidéo du cours · ${courseVideo.durationLabel}` : `Watch full course video · ${courseVideo.durationLabel}`}</span>
               </button>
             ) : startLesson ? (
               <Link to={lessonPath(course, startLesson, lang)} state={AUTOSTART} className="cp-preview" aria-label={fr ? `Commencer : ${title}` : `Start: ${title}`}>
@@ -322,6 +343,18 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
       </nav>
 
       <section className="cp-body">
+        {courseVideo && (
+          <div className="lp-wrap">
+            <CourseVideoStudio
+              lang={lang}
+              course={course}
+              lessons={lessons}
+              video={courseVideo}
+              startRequestSeq={videoLaunchSeq}
+              locked={startLocked ? { tier: startTier, onUnlock: openCourseModal } : undefined}
+            />
+          </div>
+        )}
         <div className="lp-wrap cp-layout">
           <div className="cp-main">
             <section id="about" className="cp-block" aria-labelledby="cp-about-title">

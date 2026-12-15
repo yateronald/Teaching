@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseAst, transformWithEsbuild } from 'vite';
 import { COVERED, CONTENT } from '../vite-locale.mjs';
+import { canadaExamQuestions } from '../canada-exam-questions.mjs';
 import { scan } from './scan.mjs';
 import { unitKey } from './keys.mjs';
 import { walk } from './walk.mjs';
@@ -54,6 +55,15 @@ export async function extract() {
     for (const p of ['catalog', 'categories', 'levels', 'libraryCatalog', 'verbCatalog', 'situationTopics', 'content/placement', 'games/meta', 'studyPath/types', 'studyPath/copy', 'practice/meta', 'practice/dialogues/meta', 'practice/ear/meta']) {
       const mod = await load(p).catch(err => { console.warn(`  ⚠ ${p}: ${err.message.split('\n')[0]}`); return {}; });
       for (const v of Object.values(mod)) if (typeof v !== 'function') walk(v, cat, { same: true });
+    }
+    // The numbered headings are assembled at runtime. Supplemental questions
+    // are private and never appear in the individual course source files.
+    const { canadaExamModules } = await load('studyPath/canadaExamTracks');
+    for (const level of LEVELS) {
+      for (const { id, title, theme } of canadaExamModules('tcf', level)) {
+        walk([title, theme], cat);
+        walk(canadaExamQuestions[id], add('quiz/tcf', 9, id));
+      }
     }
     const { MISSIONS } = await load('practice/missions');
     const { LISTENING } = await load('practice/listening/catalog');

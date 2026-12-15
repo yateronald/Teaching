@@ -20,6 +20,8 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
+  '.m3u8': 'application/vnd.apple.mpegurl',
+  '.ts': 'video/mp2t',
   '.vtt': 'text/vtt; charset=utf-8',
   '.dat': 'application/octet-stream',
   '.png': 'image/png',
@@ -273,7 +275,7 @@ async function runPool(items, concurrency, fn) {
 
 async function verifyLiveSamples(publicUrl, localFiles) {
   const picks = [];
-  for (const ext of ['.webp', '.mp3', '.dat']) {
+  for (const ext of ['.webp', '.mp3', '.dat', '.ts', '.jpg', '.vtt']) {
     const sample = localFiles.find(f => f.key.endsWith(ext));
     if (sample) picks.push(sample);
   }

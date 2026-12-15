@@ -1,6 +1,7 @@
 import { COURSES } from '../catalog';
+import { tcfLabSkills } from '../catalogTcfLabs';
 import { tefPillarOf } from '../catalogTef100';
-import { b, tx, type CourseMeta, type Level, type T } from '../types';
+import { b, tx, txSource, type CourseMeta, type Level, type T } from '../types';
 import type { CanadaExamGoal, ExamModuleSkill } from './types';
 
 // These courses prepare for other TEF variants or country-specific procedures.
@@ -20,6 +21,8 @@ const TCF_EXTENSIONS: Record<string, ExamModuleSkill> = {
 };
 
 function tcfSkill(id: string): ExamModuleSkill {
+  const labSkill = tcfLabSkills.get(id);
+  if (labSkill) return labSkill;
   if (TCF_EXTENSIONS[id]) return TCF_EXTENSIONS[id];
   if (id === 'tcf-listening' || id.startsWith('tcf-co-')) return 'listening';
   if (id === 'tcf-reading' || id.startsWith('tcf-ce-')) return 'reading';
@@ -72,6 +75,9 @@ export function canadaExamModules(goal: CanadaExamGoal, level: Level) {
   }
 
   const exam = goal === 'tcf' ? 'TCF' : 'TEF';
+  // TCF has translations for the complete heading (including the part number).
+  // Keep its source intact until makeModule translates it, just like the quiz API.
+  const labelText = goal === 'tcf' ? txSource : tx;
   return (Object.keys(SKILLS) as ExamModuleSkill[]).flatMap(skill => {
     const group = grouped.get(skill) ?? [];
     const label = SKILLS[skill];
@@ -82,7 +88,7 @@ export function canadaExamModules(goal: CanadaExamGoal, level: Level) {
       modules.push({
         id: `${goal}-${level}-${skill}${part > 1 ? `-${part}` : ''}`,
         examSkill: skill,
-        title: b(`${exam} · ${tx(label, 'en')}${suffix}`, `${exam} · ${tx(label, 'fr')}${suffix}`),
+        title: b(`${exam} · ${labelText(label, 'en')}${suffix}`, `${exam} · ${labelText(label, 'fr')}${suffix}`),
         theme: THEMES[goal][skill],
         courses: group.slice(offset, offset + 4),
       });
