@@ -105,7 +105,8 @@ export function audioKey(text: string, voice: Voice = 'f'): string {
   return h.toString(36);
 }
 
-export const hasRecording = (text: string, voice: Voice = 'f') => AVAILABLE.has(audioKey(text, voice));
+// A step whose text is not public (locked content, pre-render) has no recording.
+export const hasRecording = (text: string | undefined, voice: Voice = 'f') => !!text && AVAILABLE.has(audioKey(text, voice));
 
 // ── What is playing (for the speaker buttons) ──
 let playing: string | null = null;
