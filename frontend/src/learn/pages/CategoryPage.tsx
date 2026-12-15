@@ -29,6 +29,7 @@ import { Reveal } from '../components/Reveal';
 import { UI } from '../ui';
 import { useCourseAbout } from '../useLessons';
 import { minutesText } from '../minutes';
+import { VideoMark } from '../video/VideoMark';
 
 const STAGE_COLLAPSE_LIMIT = 6;
 
@@ -81,6 +82,7 @@ function PathCourseCard({
           <div className="lx-cat-compact-meta">
             <span><ReadOutlined /> {ui.lessons(course.lessonCount)}</span>
             <span><ClockCircleOutlined /> {ui.minutes(course.minutes)}</span>
+            <VideoMark lang={lang} courseId={course.id} />
             {done > 0 && <span className="lx-row-done">{done}/{course.lessonCount} {ui.done.toLowerCase()}</span>}
           </div>
         </div>
@@ -117,6 +119,7 @@ function PathCourseCard({
         <div className="lx-cc-meta">
           <span><ReadOutlined /> {ui.lessons(course.lessonCount)}</span>
           <span><ClockCircleOutlined /> {ui.minutes(course.minutes)}</span>
+          <VideoMark lang={lang} courseId={course.id} />
           {locked ? (
             <button type="button" onClick={openModal} style={{ border: 'none', background: 'transparent', padding: 0, marginLeft: 'auto', position: 'relative', zIndex: 2 }} aria-label={`${lockMsg} : ${title}`}>
               <LockActionPill lang={lang} tier={tier} compact />

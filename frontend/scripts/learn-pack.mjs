@@ -14,6 +14,7 @@
 //   courses/<id>.json            full lessons + tiers + audio + examples
 //   practice/<kind>/<id>.json    full practice items (text, mission, dialogue, ear, doc, dictation, game)
 //   public/...                   stripped public outlines + filtered audio-manifest/text-audio
+//   course-videos.json           which video each course plays (backend/routes/learnVideo.js)
 //   leak-samples.json            sentences of locked courses & practice items checked in dist/
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +49,7 @@ try {
   const { COURSES } = await vite.ssrLoadModule('/src/learn/catalog.ts');
   const { lessonAudioKeys } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
   const { audioKey, normalizeForAudio, NO_AUDIO } = await vite.ssrLoadModule('/src/learn/audio.ts');
+  const { courseVideoStreams } = await vite.ssrLoadModule('/src/learn/video/courseVideos.ts');
   const { PLACEMENT } = await vite.ssrLoadModule('/src/learn/content/placement.ts');
   const { GAMES } = await vite.ssrLoadModule('/src/learn/games/meta.ts');
   const { CAST, EPISODES, playerLines } = await vite.ssrLoadModule('/src/learn/games/story.ts');
@@ -641,6 +643,9 @@ try {
   const accessMap = { generated: true, visitor: lists(visitor), free: lists(free) };
   fs.writeFileSync(path.join(TMP, 'public', 'access.json'), JSON.stringify(accessMap));
   fs.writeFileSync(path.join(TMP, 'access.json'), JSON.stringify({ ...accessMap, generated_at: new Date().toISOString() }, null, 1));
+
+  // ── 6b. Which video each course plays: the server checks it before it sends a video ──
+  fs.writeFileSync(path.join(TMP, 'course-videos.json'), JSON.stringify(courseVideoStreams()));
 
   // ── 7. Leak samples: never a sentence that is also public somewhere ──
   const publicCorpus = [openTexts.join('\n'), publishedTexts.join('\n'), JSON.stringify(publicExamples), publicSourceText(visitor, root)].join('\n');

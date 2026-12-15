@@ -1,7 +1,7 @@
 // A course (/learn/<path>/<course>/), laid out like an online-course platform:
 // a banner with the call to action, key facts, in-page tabs, what you will
 // learn, the syllabus, the certificate and related courses.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRightOutlined, AudioOutlined, CheckCircleFilled, CheckOutlined, ClockCircleOutlined, CommentOutlined, CrownFilled, CustomerServiceOutlined,
@@ -11,7 +11,7 @@ import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { courseAbout, coursePath, coursesOf } from '../catalog';
 import { AUTOSTART, finalPath, hasAutostart, hubPath, lessonPath } from '../paths';
-import { ladderState, useProgress } from '../progress';
+import { ladderState, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
 import { courseJsonLd } from '../schema';
 import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { CourseRow } from '../components/CourseRow';
@@ -28,8 +28,11 @@ import { AccessGate, TierBadge } from '../account/AccessGate';
 import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { useCourseUnlock } from '../account/useCourseUnlock';
-import { getCourseVideo } from '../video/courseVideos';
-import { CourseVideoStudio } from '../video/CourseVideoStudio';
+import { CourseChoice } from '../video/CourseChoice';
+import { formatVideoTime, getCourseVideo } from '../video/courseVideos';
+import { CourseVideoStudio, type StudioHandle } from '../video/CourseVideoStudio';
+import { VIDEO } from '../video/videoCopy';
+import { quizStops, resumeAt } from '../video/videoFlow';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 
@@ -132,26 +135,40 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   const final = mounted ? p.finals[course.id] : undefined;
   const others = coursesOf(course.category).filter(x => x.id !== course.id);
   const courseVideo = getCourseVideo(course.id);
-  const [videoLaunchSeq, setVideoLaunchSeq] = useState(0);
+  const v = VIDEO[lang];
+  const studio = useRef<StudioHandle | null>(null);
+  const videoRecord = useVideoRecord(course.id);
+  const finished = useFinishedLessons();
+  // Arriving from « Start » on a course that has a video: the learner chooses how to learn.
+  const [asked, setAsked] = useState(false);
   const [testing, setTesting] = useState(false);
   useScrollLock(testing);
   // "Take the adaptive test" links from a locked level land on #test.
   const location = useLocation();
   const pathLevel = course.ladder ? new URLSearchParams(location.search).get('pathLevel') : null;
+  const pathLesson = pathLevel ? lessons.find(l => l.level === pathLevel) : undefined;
+  // The video of a levelled course teaches some levels only: the others open as lessons.
+  const canChoose = !!courseVideo && (!pathLesson || courseVideo.parts.some(x => x.lessonId === pathLesson.id));
   useEffect(() => { if (course.ladder && location.hash === '#test' && lessons.length) setTesting(true); }, [course.ladder, location.hash, lessons.length]);
+  useEffect(() => { setAsked(false); }, [course.id]);
   // “Start” on a course card: go straight to the lesson to do now, or open Premium modal if locked.
+  // A course with a video stays on this page, where the learner chooses the video or the lessons.
   const navigate = useNavigate();
   useEffect(() => {
     if ((!hasAutostart(location.state) && !pathLevel) || !mounted || !lessons.length) return;
-    if (pathLevel && account.status === 'unknown') return;
-    const target = pathLevel
-      ? lessons.find(l => l.level === pathLevel)
-      : course.ladder ? ladderNext : next;
+    if ((pathLevel || canChoose) && account.status === 'unknown') return;
+    const target = pathLevel ? pathLesson : course.ladder ? ladderNext : next;
     if (target) {
       const targetTier = lessonTier(course.id, target);
       if (isTierLocked(account, targetTier)) {
         navigate(location.pathname, { replace: true, state: null });
         openPremiumModal({ title, tier: targetTier, kind: 'course', level: pathLevel ?? course.level, to: coursePath(course, lang) + location.search });
+        return;
+      }
+      if (canChoose) {
+        // « Resume » comes back to the video itself.
+        setAsked(location.hash !== '#video-lesson');
+        if (hasAutostart(location.state)) navigate(location.pathname + location.search + location.hash, { replace: true, state: null });
         return;
       }
       navigate(lessonPath(course, target, lang), {
@@ -161,6 +178,10 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state, mounted, lessons.length, pathLevel, account.status]);
+  // Back to the video: from « Resume », or from a lesson opened as text.
+  useEffect(() => {
+    if (courseVideo && lessons.length && location.hash === '#video-lesson') document.getElementById('video-lesson')?.scrollIntoView({ block: 'start' });
+  }, [courseVideo, location.hash, lessons.length]);
   const st = course.ladder && mounted ? ladderState(p, course.id) : null;
   const ladderNext = course.ladder ? lessons.find(l => l.level === LEVELS[st?.current ?? 0]) : undefined;
 
@@ -185,7 +206,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
 
   // In-page tabs: the section under the tabs is highlighted as you scroll.
   const tabs: [string, string][] = [
-    ...(courseVideo ? [['video-lesson', fr ? 'Cours vidéo' : 'Video lesson'] as [string, string]] : []),
+    ...(courseVideo ? [['video-lesson', v.tab] as [string, string]] : []),
     ['about', fr ? 'À propos' : 'About'],
     ['outcomes', fr ? 'Objectifs' : 'Outcomes'],
     ['syllabus', course.ladder ? (fr ? 'Niveaux' : 'Levels') : (fr ? 'Programme' : 'Syllabus')],
@@ -221,9 +242,24 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   const openCourseVideo = () => {
     const el = document.getElementById('video-lesson');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setVideoLaunchSeq((n) => n + 1);
+    studio.current?.start();
   };
+  const resumeSec = courseVideo && mounted ? resumeAt(courseVideo, videoRecord?.sec) : 0;
+  const watchLabel = resumeSec ? v.watchResume(formatVideoTime(resumeSec)) : mounted && videoRecord?.done ? v.watchAgain : v.watchStart;
+  const readLesson = pathLesson ?? startLesson;
+  const readDone = mounted && lessons.length > 0 && lessons.every(l => finished[l.id]);
+  const readNumber = readLesson ? lessons.indexOf(readLesson) + 1 : 1;
+  const readLabel = course.ladder && readLesson?.level ? v.readStartLevel(readLesson.level)
+    : readDone ? v.readAgain : started ? v.readResume(readNumber) : v.readStart;
+  const readState = pathLesson ? { ...AUTOSTART, assignedLevel: pathLesson.level } : AUTOSTART;
+  /** The video or the lessons: shown once the course is open to this account. */
+  const choosing = !!courseVideo && canChoose && !startLocked && !!readLesson;
 
+  const priceNote = (
+    <span className="cp-cta-note">{tier === 'visitor'
+      ? <><CheckCircleFilled aria-hidden /> {fr ? 'Gratuit · Sans inscription' : 'Free · No sign-up'}</>
+      : <TierBadge lang={lang} tier={tier} level={access.level} />}</span>
+  );
   /** The main call to action, the same in the banner and the side card. */
   const cta = (variant: 'light' | 'primary', size = ' lp-btn-lg') => {
     if (startLocked) {
@@ -276,17 +312,27 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               <img src={imageUrl('teacher', 640)} alt="" width="640" height="360" loading="lazy" decoding="async" />
               <span>{fr ? 'Créé par l’équipe pédagogique de Learn French with Natives' : 'Created by the Learn French with Natives teaching team'}</span>
             </p>
-            <div className="cp-ctas">
-              {cta('light')}
-              {courseVideo && !startLocked && (
-                <button type="button" className="lp-btn lp-btn-ghost cp-btn-ghost lp-btn-lg" onClick={openCourseVideo}>
-                  <PlayCircleFilled /> {fr ? 'Regarder la vidéo' : 'Watch video'} ({courseVideo.durationLabel})
-                </button>
-              )}
-              <span className="cp-cta-note">{tier === 'visitor'
-                ? <><CheckCircleFilled aria-hidden /> {fr ? 'Gratuit · Sans inscription' : 'Free · No sign-up'}</>
-                : <TierBadge lang={lang} tier={tier} level={access.level} />}</span>
-            </div>
+            {choosing && readLesson ? (
+              <CourseChoice
+                lang={lang}
+                asked={asked}
+                watch={{ info: v.watchInfo(formatVideoTime(courseVideo.durationSec), quizStops(courseVideo).length), label: watchLabel, onClick: openCourseVideo }}
+                read={{
+                  info: course.ladder && readLesson.level ? v.readInfoLevel(readLesson.level) : v.readInfo(course.lessonCount, course.minutes),
+                  label: readLabel,
+                  to: lessonPath(course, readLesson, lang),
+                  state: readState,
+                }}
+              >
+                {course.ladder && !pathLesson && !st?.tested && <button type="button" onClick={() => setTesting(true)}>{ui.ladder.testStart}</button>}
+                {priceNote}
+              </CourseChoice>
+            ) : (
+              <div className="cp-ctas">
+                {cta('light')}
+                {priceNote}
+              </div>
+            )}
             {mounted && !course.ladder && doneIds.length > 0 && (
               <div className="cp-progress">
                 <span>{c.yourProgress}</span>
@@ -305,10 +351,10 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                 </span>
               </button>
             ) : courseVideo ? (
-              <button type="button" onClick={openCourseVideo} className="cp-preview cp-preview-btn" aria-label={fr ? `Regarder le cours vidéo : ${title}` : `Watch course video: ${title}`}>
+              <button type="button" onClick={openCourseVideo} className="cp-preview cp-preview-btn" aria-label={`${v.watchTitle}: ${watchLabel}`}>
                 <img src={imageUrl(course.image)} alt="" width="1200" height="675" fetchPriority="high" />
                 <span className="cp-play" aria-hidden><PlayCircleFilled /></span>
-                <span className="cp-preview-label">{fr ? `Regarder la vidéo du cours · ${courseVideo.durationLabel}` : `Watch full course video · ${courseVideo.durationLabel}`}</span>
+                <span className="cp-preview-label">{resumeSec ? watchLabel : `${watchLabel} · ${formatVideoTime(courseVideo.durationSec)}`}</span>
               </button>
             ) : startLesson ? (
               <Link to={lessonPath(course, startLesson, lang)} state={AUTOSTART} className="cp-preview" aria-label={fr ? `Commencer : ${title}` : `Start: ${title}`}>
@@ -346,11 +392,13 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
         {courseVideo && (
           <div className="lp-wrap">
             <CourseVideoStudio
+              key={course.id}
+              ref={studio}
               lang={lang}
               course={course}
               lessons={lessons}
               video={courseVideo}
-              startRequestSeq={videoLaunchSeq}
+              pathLessonId={pathLesson?.id}
               locked={startLocked ? { tier: startTier, onUnlock: openCourseModal } : undefined}
             />
           </div>
@@ -474,7 +522,14 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               <p className="cp-aside-price">{tier === 'visitor' ? <><b>{ui.free}</b><span>{c.priceValue}</span></>
                 : tier === 'free' ? <><b>{ui.free}</b><span>{fr ? 'Avec un compte gratuit' : 'With a free account'}</span></>
                 : <><b>Premium</b><span>{fr ? 'Inclus dans Premium' : 'Included in Premium'}</span></>}</p>
-              <div className="cp-aside-cta">{cta('primary', '')}</div>
+              <div className="cp-aside-cta">
+                {choosing && readLesson ? (
+                  <>
+                    <button type="button" className="lp-btn lp-btn-primary" onClick={openCourseVideo}><PlayCircleFilled /> {watchLabel}</button>
+                    <Link to={lessonPath(course, readLesson, lang)} state={readState} className="lp-btn lp-btn-ghost">{readLabel} <ArrowRightOutlined /></Link>
+                  </>
+                ) : cta('primary', '')}
+              </div>
               <dl>
                 <div><dt>{c.level}</dt><dd>{course.level} · {levelLabel}</dd></div>
                 <div><dt>{c.duration}</dt><dd>{ui.lessons(course.lessonCount)} · {ui.minutes(course.minutes)}</dd></div>

@@ -133,6 +133,7 @@ function hasAnyLocalData(
     || Object.keys(p.courseTests ?? {}).length > 0
     || Object.keys(p.games ?? {}).length > 0
     || Object.keys(p.story ?? {}).length > 0
+    || Object.keys(p.videos ?? {}).length > 0
     || Boolean(p.placement)
     || Boolean(p.daily)
     || Boolean(p.onboarding)
@@ -236,6 +237,7 @@ function buildCompactPatchPayload() {
       ...(p.courseTests ? { courseTests: topRecentMap(p.courseTests, 8) } : {}),
       ...(p.games ? { games: p.games } : {}),
       ...(p.story ? { story: p.story } : {}),
+      ...(p.videos ? { videos: topRecentMap(p.videos, 12) } : {}),
       ...(p.placement ? { placement: p.placement } : {}),
       ...(p.daily ? { daily: p.daily } : {}),
       ...(p.last ? { last: p.last } : {}),
@@ -306,6 +308,10 @@ function mergedDiffersFromServer(
   }
   for (const [id, stars] of Object.entries(mergedP.story ?? {})) {
     if (stars > (sp.story?.[id] ?? 0)) return true;
+  }
+  for (const [id, rec] of Object.entries(mergedP.videos ?? {})) {
+    const sRec = sp.videos?.[id];
+    if (!sRec || rec.at > sRec.at || rec.max > sRec.max || (rec.done && !sRec.done)) return true;
   }
 
   for (const [id, rec] of Object.entries(mergedPr.dialogues)) {

@@ -5,6 +5,8 @@
  * encrypted with AES-128-CBC HLS segments, while the 16-byte decryption key lives
  * exclusively under backend/private/course-videos/<id>.key and is delivered
  * only after course-tier authorization and short-lived HMAC playback tokens.
+ * The captions are the whole script in clear: they stay on the server too and
+ * need the same access as the video.
  */
 const express = require('express');
 const fs = require('fs');
@@ -26,12 +28,14 @@ const KEY_ROOT = path.resolve(
     process.env.LEARN_VIDEO_KEY_DIR || path.join(__dirname, '..', 'private', 'course-videos')
 );
 
+const CAPTIONS_ROOT = path.join(__dirname, '..', 'data', 'course-captions');
+
 const COURSE_ID_RX = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const SEG_FILE_RX = /^[a-z0-9_-]+\.ts$/i;
-const VISITOR_COURSES = new Set(['first-steps', 'numbers-time', 'everyday-life']);
 const TIER_RANK = { visitor: 0, free: 1, premium: 2 };
 const PLAYBACK_TTL_SEC = 600;
-const HMAC_SECRET = process.env.JWT_SECRET || 'dev-video-hmac-secret';
+// Without a secret (a test run), tokens last as long as the process: never a known value.
+const HMAC_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 
 function subjectKeyOf(req) {
     return req.siteUser ? `u:${req.siteUser.id}` : `ip:${ipKeyGenerator(req.ip)}`;
@@ -63,6 +67,35 @@ function verifyPlaybackToken(tok, courseId, subjectKey) {
     return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// Lists written by the website build (frontend/scripts/learn-pack.mjs), read again
+// when a build replaced them. Missing or unreadable: an empty list, which opens nothing.
+const packLists = new Map();
+function packList(name) {
+    const file = path.join(PACK, name);
+    try {
+        const { mtimeMs } = fs.statSync(file);
+        const hit = packLists.get(name);
+        if (hit?.mtimeMs === mtimeMs) return hit.list;
+        const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+        packLists.set(name, { mtimeMs, list });
+        return list;
+    } catch {
+        return {};
+    }
+}
+
+// Which video each course plays: { courseId: streamId }.
+const courseVideoList = () => packList('course-videos.json');
+
+/**
+ * The course in the address decides which account is needed, so it must be a course
+ * that really plays this video. Otherwise ?course=<an open course> opens every video.
+ * Without the list, only a course and its own video match.
+ */
+function coursePlaysVideo(courseId, streamId) {
+    return courseId === streamId || courseVideoList()[courseId] === streamId;
+}
+
 function courseRequiredTier(id) {
     try {
         const packFile = path.join(PACK, 'courses', `${id}.json`);
@@ -78,7 +111,9 @@ function courseRequiredTier(id) {
     } catch {
         // Fallback below when private pack is absent
     }
-    return VISITOR_COURSES.has(id) ? 'visitor' : 'premium';
+    // A course open to everyone has no private pack: the access lists say which ones.
+    const open = packList('access.json')?.visitor?.courses;
+    return Array.isArray(open) && open.includes(id) ? 'visitor' : 'premium';
 }
 
 function setNoStoreHeaders(res) {
@@ -124,10 +159,11 @@ async function loadRawPlaylist(id, r2Base) {
     return raw;
 }
 
-router.get('/:id/playlist.m3u8', site.siteAuth(), playlistKeyLimiter, async (req, res) => {
+/** Lets a request through when its account may open the course this video belongs to. */
+async function mayWatch(req, res, next) {
     const id = String(req.params.id || '');
     const courseId = String(req.query.course || id);
-    if (!COURSE_ID_RX.test(id) || !COURSE_ID_RX.test(courseId)) {
+    if (!COURSE_ID_RX.test(id) || !COURSE_ID_RX.test(courseId) || !coursePlaysVideo(courseId, id)) {
         return res.status(404).json({ error: 'Not found', code: 'NOT_FOUND' });
     }
 
@@ -141,6 +177,11 @@ router.get('/:id/playlist.m3u8', site.siteAuth(), playlistKeyLimiter, async (req
         if (!req.siteUser) return res.status(401).json({ error: 'Please sign in to watch this video.', code: 'SIGN_IN', needed });
         return res.status(403).json({ error: 'This course video is part of Premium.', code: 'PREMIUM', needed });
     }
+    return next();
+}
+
+router.get('/:id/playlist.m3u8', site.siteAuth(), playlistKeyLimiter, mayWatch, async (req, res) => {
+    const id = req.params.id;
 
     const mediaBase = String(
         process.env.LEARN_MEDIA_BASE_URL
@@ -215,14 +256,10 @@ router.get('/:id/seg/:file', site.siteAuth(), segLimiter, (req, res) => {
     return fs.createReadStream(segFile).pipe(res);
 });
 
-router.get('/:id/captions.vtt', (req, res) => {
-    const id = String(req.params.id || '');
-    if (!COURSE_ID_RX.test(id)) return res.status(404).end();
-    const vttFile = path.join(HLS_ROOT, id, 'en.vtt');
+router.get('/:id/captions.vtt', site.siteAuth(), playlistKeyLimiter, mayWatch, (req, res) => {
+    const vttFile = path.join(CAPTIONS_ROOT, `${req.params.id}.vtt`);
     if (!fs.existsSync(vttFile)) return res.status(404).end();
 
-    res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Content-Type', 'text/vtt; charset=utf-8');
     return res.send(fs.readFileSync(vttFile, 'utf8'));
 });

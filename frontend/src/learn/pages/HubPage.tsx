@@ -51,6 +51,7 @@ import './home.css';
 import { CourseCard, LearnShell, LevelChip, useDemo, useMounted } from '../shell';
 import { LEVELS, tx, type Lang, type Level } from '../types';
 import { UI } from '../ui';
+import { VideoMark } from '../video/VideoMark';
 
 const HERO_PHRASE = 'Je voudrais un café, s’il vous plaît.';
 const TRY_AUDIO_PHRASE = 'Je voudrais un café, s’il vous plaît.';
@@ -383,6 +384,7 @@ function Catalogue({ lang }: { lang: Lang }) {
                         <div className="hx-list-meta">
                           <span><ReadOutlined /> {ui.lessons(c.lessonCount)}</span>
                           <span><ClockCircleOutlined /> {ui.minutes(c.minutes)}</span>
+                          <VideoMark lang={lang} courseId={c.id} />
                         </div>
                       </div>
                       {locked ? (

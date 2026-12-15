@@ -28,6 +28,7 @@ import { libraryJsonLd } from '../schema';
 import { Crumbs, LearnShell, useMounted } from '../shell';
 import { LEVELS, tx, type CourseMeta, type Lang, type Level } from '../types';
 import { UI } from '../ui';
+import { VideoMark } from '../video/VideoMark';
 import './library.css';
 
 /* ══════════════════════════════════════════
@@ -80,6 +81,7 @@ function CourseSearchCard({ course, lang }: { course: CourseMeta; lang: Lang }) 
           <span className="lib-cc-stats">
             <span>{ui.lessons(course.lessonCount)}</span>
             <span><ClockCircleOutlined aria-hidden /> {ui.minutes(course.minutes)}</span>
+            <VideoMark lang={lang} courseId={course.id} />
           </span>
           {locked ? (
             <button type="button" onClick={openModal} className="lib-cc-action lib-cc-action-btn">

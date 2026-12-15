@@ -20,6 +20,7 @@ import { setStudyGoal } from '../studyPath/activityStore';
 import { LEVELS, tx, type CategoryId, type CourseMeta, type Lang, type Level } from '../types';
 import { UI } from '../ui';
 import { minutesText } from '../minutes';
+import { VideoMark } from '../video/VideoMark';
 import './library.css';
 
 /* ══════════════════════════════════════════
@@ -89,6 +90,7 @@ function CollectionCourseCard({
           {showCategory && cat && <span>{tx(cat.name, lang)}</span>}
           <span><ReadOutlined aria-hidden /> {ui.lessons(course.lessonCount)}</span>
           <span><ClockCircleOutlined aria-hidden /> {ui.minutes(course.minutes)}</span>
+          <VideoMark lang={lang} courseId={course.id} />
         </div>
         {locked ? (
           <button type="button" onClick={openModal} className="lib-cc-action lib-cc-action-btn">
@@ -122,6 +124,7 @@ function CollectionCourseCard({
           <span className="lib-cc-stats">
             <span><ReadOutlined aria-hidden /> {ui.lessons(course.lessonCount)}</span>
             <span><ClockCircleOutlined aria-hidden /> {ui.minutes(course.minutes)}</span>
+            <VideoMark lang={lang} courseId={course.id} />
           </span>
           {locked ? (
             <button type="button" onClick={openModal} className="lib-cc-action lib-cc-action-btn">

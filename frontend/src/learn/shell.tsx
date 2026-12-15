@@ -26,6 +26,7 @@ import { courseTier } from './access';
 import { TierBadge } from './account/AccessGate';
 import { openPremiumModal } from './account/premiumModal';
 import { PremiumModalHost } from './account/PremiumWidget';
+import { VideoMark } from './video/VideoMark';
 import '../components/Landing/LandingPage.css';
 import './learn.css';
 
@@ -171,6 +172,7 @@ export function CourseCard({ course, lang, compact = false }: { course: CourseMe
           <span>{ui.hub.levelNames[course.levels[0]]}</span>
           <span>{ui.lessons(course.lessonCount)}</span>
           <span><ClockCircleOutlined aria-hidden /> {ui.minutes(course.minutes)}</span>
+          <VideoMark lang={lang} courseId={course.id} />
         </p>
         <div className="crs-foot">
           {done > 0 ? (

@@ -17,6 +17,8 @@ let timer: number | null = null;
 let listening = false;
 
 const markInput = () => { lastInput = Date.now(); };
+/** A course video that plays counts as studying, hands off the keyboard. */
+export const markWatching = markInput;
 
 function flush() {
   if (pending <= 0) return;

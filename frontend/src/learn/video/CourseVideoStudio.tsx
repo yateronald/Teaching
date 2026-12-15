@@ -1,720 +1,501 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+// The video course on a course page: the player, the plan of the course beside
+// it, and the quizzes between its parts. A quiz fills the same progress as the
+// interactive lesson, and the course is completed the same way in both.
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Link } from 'react-router-dom';
 import {
-  ArrowRightOutlined,
-  CheckCircleFilled,
-  PlayCircleFilled,
-  RedoOutlined,
-  SafetyOutlined,
-  ThunderboltOutlined,
-  TrophyOutlined,
+  ArrowRightOutlined, CaretRightFilled, CheckCircleFilled, CheckOutlined, CommentOutlined, CrownFilled, EditOutlined, FileTextOutlined, FlagOutlined, FormOutlined,
+  LoadingOutlined, LockFilled, PlayCircleFilled, ReadOutlined, RedoOutlined, TrophyFilled, TrophyOutlined, UndoOutlined,
 } from '@ant-design/icons';
-import { lessonTier, type Tier } from '../access';
+import { trackLearning } from '../../utils/siteAnalytics';
+import { audienceOfCategory } from '../../promo/model';
+import { sourceOf } from '../../locale/core';
+import type { Tier } from '../access';
+import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { openPremiumModal } from '../account/premiumModal';
 import { isTierLocked, useAccount } from '../account/store';
-import { trackLearning } from '../../utils/siteAnalytics';
-import { recordLessonMistakes } from '../habits/store';
-import { finalPath, lessonPath } from '../paths';
-import { ScoreRing, celebrate } from '../player/EndScreen';
-import Player, { playableSteps, type PlayerOutcome } from '../player/Player';
-import { PASS_MARK, recordFinal, recordLesson, useProgress } from '../progress';
-import { finalSteps } from '../pages/FinalPage';
-import { Overlay, useScrollLock } from '../pages/LessonPage';
-import { useMounted } from '../shell';
-import { tx, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
+import { stop as stopAudio } from '../audio';
 import { coursePath } from '../catalog';
+import { markWatching, useStudyClock } from '../habits/useStudyClock';
+import { LessonEndNote } from '../habits/LessonBits';
+import { saveLessonResult, type LessonResult } from '../lessonResult';
+import { Overlay, useScrollLock } from '../pages/LessonPage';
+import { finalPath, hubPath, lessonPath } from '../paths';
+import EndScreen, { celebrate, ScoreRing } from '../player/EndScreen';
+import Player, { playableSteps, type PlayerOutcome } from '../player/Player';
+import { PASS_MARK, recordVideo, updateProgress, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
+import { useMounted } from '../shell';
+import { tx, txSource, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { UI } from '../ui';
-import {
-  CourseVideoPlayer,
-  type CheckpointPrompt,
-  type SeekRequest,
-} from './CourseVideoPlayer';
-import {
-  chapterAtTime,
-  formatVideoTime,
-  pickText,
-  readVideoProgress,
-  saveVideoProgress,
-  type CourseVideoChapter,
-  type CourseVideoMeta,
-} from './courseVideos';
+import { CourseVideoPlayer, type VideoHandle } from './CourseVideoPlayer';
+import { formatVideoTime, partAt, type CourseVideo, type PartKind, type VideoPart } from './courseVideos';
+import { VideoDialog } from './VideoDialog';
+import { VIDEO } from './videoCopy';
+import { STOP_MARGIN, lessonsOutsideVideo, openStops, partOfLesson, quizStops, resumeAt, type QuizStop } from './videoFlow';
 import './courseVideo.css';
 
-interface ActiveQuizState {
-  mode: 'lesson' | 'course';
-  chapter?: CourseVideoChapter;
-  lesson?: Lesson;
-  title: string;
-  steps: Step[];
-}
+/** What the course page can ask: play the video, from where the learner stopped. */
+export interface StudioHandle { start: () => void }
 
 interface Props {
+  ref?: React.Ref<StudioHandle>;
   lang: Lang;
   course: CourseMeta;
   lessons: Lesson[];
-  video: CourseVideoMeta;
-  startRequestSeq: number;
+  video: CourseVideo;
+  /** The account needed first. */
   locked?: { tier: Tier; onUnlock: () => void };
+  /** A levelled course opened from a study path: the lesson of that level. */
+  pathLessonId?: string;
 }
 
-export function CourseVideoStudio({
-  lang,
-  course,
-  lessons,
-  video,
-  startRequestSeq,
-  locked,
-}: Props) {
-  const fr = lang === 'fr';
-  const ui = UI[lang];
-  const mounted = useMounted();
+/** The exercises of a lesson; `places`: where each one stands in the whole lesson (the mistakes notebook uses it). */
+interface Quiz { steps: Step[]; places: number[] }
+/** Without the explanations, which the video already gave, unless the `whole` lesson is wanted. */
+function quizOf(lesson: Lesson, whole: boolean): Quiz {
+  const all = playableSteps(lesson.steps).map((step, place) => ({ step, place }));
+  const practice = all.filter(x => x.step.kind !== 'concept');
+  const kept = whole || !practice.length ? all : practice;
+  return { steps: kept.map(x => x.step), places: kept.map(x => x.place) };
+}
+
+type OpenDialog = { kind: 'gate'; stop: QuizStop } | { kind: 'left' | 'done' };
+/** The quiz on screen; `stop`: the end of a lesson it was opened from. */
+interface Running { lesson: string; whole: boolean; run: number; stop?: QuizStop }
+
+const PART_ICON: Record<PartKind, React.ReactNode> = {
+  intro: <FlagOutlined />, lesson: <ReadOutlined />, dialogue: <CommentOutlined />, practice: <FormOutlined />, summary: <FileTextOutlined />,
+};
+
+export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, pathLessonId }: Props) {
+  const t = VIDEO[lang];
   const account = useAccount();
+  const mounted = useMounted();
+  const finished = useFinishedLessons();
   const progress = useProgress();
+  const record = useVideoRecord(course.id);
+  const levelled = !!course.ladder;
   const courseTitle = tx(course.title, lang);
 
-  const [cinemaMode, setCinemaMode] = useState(false);
+  const player = useRef<VideoHandle | null>(null);
+  const main = useRef<HTMLDivElement | null>(null);
+  /** Where the video is, and the position last kept. */
+  const at = useRef(0);
+  const kept = useRef(0);
+  const wasFull = useRef(false);
+
+  const [wide, setWide] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [activeChapterId, setActiveChapterId] = useState(video.chapters[0]?.id || 'intro');
-  const [watchedChapters, setWatchedChapters] = useState<string[]>([]);
-  const [pauseForQuiz, setPauseForQuiz] = useState(false);
-  const [seekRequest, setSeekRequest] = useState<SeekRequest | null>(null);
-  const [checkpoint, setCheckpoint] = useState<CheckpointPrompt | null>(null);
-  const [toastBanner, setToastBanner] = useState<{ label: string; cta: string; onClick: () => void } | null>(null);
-  const [videoEnded, setVideoEnded] = useState(false);
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  const [partId, setPartId] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<OpenDialog | null>(null);
+  const [quiz, setQuiz] = useState<Running | null>(null);
+  const [result, setResult] = useState<(LessonResult & { outcome: PlayerOutcome }) | null>(null);
+  useScrollLock(!!quiz);
+  useStudyClock(playing);
 
-  const [activeQuiz, setActiveQuiz] = useState<ActiveQuizState | null>(null);
-  const [quizRun, setQuizRun] = useState(0);
-  const [quizResult, setQuizResult] = useState<PlayerOutcome | null>(null);
-  useScrollLock(Boolean(activeQuiz));
+  // ── The lessons of the video, and what is left to do ──
+  const byId = useMemo(() => new Map(lessons.map(l => [l.id, l])), [lessons]);
+  const sizes = useMemo(() => new Map(lessons.map(l => [l.id, l.locked ? 0 : quizOf(l, false).steps.length])), [lessons]);
+  const stops = useMemo(
+    () => quizStops(video).filter(s => { const l = byId.get(s.lessonId); return !l || !!l.locked || (sizes.get(s.lessonId) ?? 0) > 0; }),
+    [video, byId, sizes],
+  );
+  const open = useMemo(() => openStops(stops, id => !!finished[id]), [stops, finished]);
+  // A levelled course is not finished in one go: only the levels of its video count here.
+  const outside = useMemo(() => (levelled ? [] : lessonsOutsideVideo(video, lessons)), [levelled, video, lessons]);
+  const todo = useMemo(() => [...open.map(s => s.lessonId), ...outside.filter(l => !finished[l.id]).map(l => l.id)], [open, outside, finished]);
+  const total = stops.length + outside.length;
+  const complete = mounted && !todo.length && !!record?.done;
 
-  const prevTimeRef = useRef(0);
-  const lastSavedSecRef = useRef(0);
-  const triggeredCheckpointsRef = useRef<Set<string>>(new Set());
-  const toastTimerRef = useRef<number | null>(null);
+  const what = useCallback((id: string | undefined): string => {
+    const lesson = id ? byId.get(id) : undefined;
+    return levelled && lesson?.level ? t.level(lesson.level) : t.lesson(Number(id?.slice(id.lastIndexOf('-') + 1)) || 1);
+  }, [byId, levelled, t]);
+  const titleOf = (id: string | undefined) => { const l = id ? byId.get(id) : undefined; return l ? tx(l.title, lang) : ''; };
+  const partTitle = useCallback((part: VideoPart): string => {
+    if (part.kind !== 'lesson') return t.parts[part.kind][0];
+    const l = part.lessonId ? byId.get(part.lessonId) : undefined;
+    return l ? `${what(part.lessonId)} · ${tx(l.title, lang)}` : what(part.lessonId);
+  }, [byId, lang, t, what]);
 
-  // Restore persisted video progress on mount (SSR-safe)
-  useEffect(() => {
-    const saved = readVideoProgress(course.id);
-    if (Array.isArray(saved.watchedChapters)) setWatchedChapters(saved.watchedChapters);
-    if (typeof saved.pauseForQuiz === 'boolean') setPauseForQuiz(saved.pauseForQuiz);
-    if (saved.completed) setVideoEnded(false);
+  // ── Watched in order ──
+  const reached = mounted ? record?.max ?? 0 : 0;
+  const free = mounted && !!record?.done;
+  /** The quiz of a lesson opens once the learner reached its end in the video. */
+  const quizOpen = (stop: QuizStop) => free || !!finished[stop.lessonId] || reached >= stop.sec - 1;
+
+  // ── Where the video starts ──
+  const startSec = useMemo(() => {
+    const saved = mounted ? resumeAt(video, record?.sec) : 0;
+    const level = pathLessonId ? video.parts.find(p => p.lessonId === pathLessonId) : undefined;
+    return level && partAt(video, saved).lessonId !== pathLessonId ? level.startSec : saved;
+  }, [mounted, video, record?.sec, pathLessonId]);
+  const here = video.parts.find(p => p.id === partId) ?? partAt(video, startSec);
+
+  const keep = useCallback((sec: number, how?: { done?: boolean; sync?: boolean }) => {
+    at.current = sec;
+    kept.current = sec;
+    recordVideo(course.id, sec, how);
   }, [course.id]);
 
-  // Trigger playback when hero Play button or Watch Video CTA is clicked
+  // Leaving the page, or this tab, in the middle of the video.
   useEffect(() => {
-    if (startRequestSeq <= 0) return;
-    setVideoEnded(false);
-    setCheckpoint(null);
-    const saved = readVideoProgress(course.id);
-    const resumeSec =
-      saved.lastSec && saved.lastSec > 6 && saved.lastSec < video.durationSec - 12
-        ? saved.lastSec
-        : 0;
-    setSeekRequest((prev) => ({
-      sec: resumeSec,
-      seq: (prev?.seq ?? 0) + 1,
-      autoplay: true,
-    }));
-  }, [startRequestSeq, course.id, video.durationSec]);
+    const leave = () => { if (at.current > 0 && Math.abs(at.current - kept.current) > 0.5) keep(at.current, { sync: true }); };
+    // Before the listener that sends the progress to the account.
+    window.addEventListener('pagehide', leave, true);
+    return () => { window.removeEventListener('pagehide', leave, true); leave(); };
+  }, [keep]);
 
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
+  const onTime = useCallback((sec: number) => {
+    at.current = sec;
+    markWatching();
+    const part = partAt(video, sec);
+    if (Math.abs(sec - kept.current) >= 5 || partAt(video, kept.current) !== part) keep(sec);
+    setPartId(id => (id === part.id ? id : part.id));
+  }, [video, keep]);
+
+  const onPlaying = useCallback((on: boolean, sec: number) => {
+    setPlaying(on);
+    if (!on && sec > 0) keep(sec, { sync: true });
+  }, [keep]);
+
+  const end = useCallback(() => {
+    keep(video.durationSec, { done: true, sync: true });
+    setDialog({ kind: todo.length ? 'left' : 'done' });
+    // The course is completed: « Resume » now leads to its final assessment.
+    if (!todo.length && !levelled) updateProgress(p => (p.finals[course.id]?.passed ? p : { ...p, last: { path: finalPath(course, lang), title: UI[lang].course.final, course: courseTitle, at: Date.now() } }));
+  }, [keep, video.durationSec, todo.length, levelled, course, lang, courseTitle]);
+  useEffect(() => { if (dialog?.kind === 'done') celebrate(); }, [dialog?.kind]);
+
+  /** Closes what is open, then plays: the player only starts when nothing holds it. */
+  const play = useCallback((sec?: number) => {
+    flushSync(() => { setDialog(null); setQuiz(null); setResult(null); });
+    if (wasFull.current) { wasFull.current = false; player.current?.setFullscreen(true); }
+    player.current?.play(sec);
   }, []);
+  useImperativeHandle(ref, () => ({ start: () => play() }), [play]);
 
-  const watermarkText = useMemo(() => {
-    if (!mounted) return courseTitle;
-    if (account.user) {
-      const name = `${account.user.first_name || ''} ${account.user.last_name || ''}`.trim();
-      return name ? `${name} (${account.user.email})` : account.user.email;
-    }
-    return `learnfrenchwithnatives.com · ${course.id}`;
-  }, [mounted, account.user, courseTitle, course.id]);
+  // ── Quizzes ──
+  const onUnlock = locked?.onUnlock;
+  const running = quiz ? byId.get(quiz.lesson) : undefined;
+  const exercises = useMemo(() => (running && !running.locked ? quizOf(running, !!quiz?.whole) : null), [running, quiz?.whole]);
 
-  const lessonById = useMemo(() => {
-    const map = new Map<string, Lesson>();
-    for (const l of lessons) map.set(l.id, l);
-    return map;
-  }, [lessons]);
-
-  const quizStepsByLesson = useMemo(() => {
-    const map = new Map<string, Step[]>();
-    for (const l of lessons) {
-      const practice = playableSteps(l.steps.filter((s) => s.kind !== 'concept'));
-      map.set(l.id, practice.length ? practice : playableSteps(l.steps));
-    }
-    return map;
-  }, [lessons]);
-
-  const courseQuizSteps = useMemo(() => {
-    const ready = finalSteps(course.id, lessons);
-    return playableSteps(ready);
-  }, [course.id, lessons]);
-
-  const jumpToChapter = useCallback((ch: CourseVideoChapter) => {
-    setVideoEnded(false);
-    setCheckpoint(null);
-    setToastBanner(null);
-    setActiveChapterId(ch.id);
-    setSeekRequest((prev) => ({
-      sec: ch.startSec,
-      seq: (prev?.seq ?? 0) + 1,
-      autoplay: true,
-    }));
-  }, []);
-
-  const openLessonQuiz = useCallback((ch: CourseVideoChapter) => {
-    const lesson = ch.lessonId ? lessonById.get(ch.lessonId) : undefined;
-    if (!lesson) return;
-    const lTier = lessonTier(course.id, lesson);
-    if (isTierLocked(account, lTier)) {
-      openPremiumModal({
-        title: tx(lesson.title, lang),
-        tier: lTier,
-        kind: 'lesson',
-        level: course.level,
-        to: lessonPath(course, lesson, lang),
-      });
-      return;
-    }
-    const steps = quizStepsByLesson.get(lesson.id) || [];
-    if (!steps.length) return;
-    setCheckpoint(null);
-    setToastBanner(null);
-    setQuizResult(null);
-    setQuizRun((r) => r + 1);
-    setActiveQuiz({
-      mode: 'lesson',
-      chapter: ch,
-      lesson,
-      title: `${fr ? `Quiz · Leçon ${ch.lessonNum ?? ''}` : `Lesson ${ch.lessonNum ?? ''} Quiz`} — ${tx(lesson.title, lang)}`,
-      steps,
-    });
+  const startQuiz = useCallback((lessonId: string, { whole = false, stop }: { whole?: boolean; stop?: QuizStop } = {}) => {
+    if (onUnlock) { onUnlock(); return; }
+    const lesson = byId.get(lessonId);
+    // A quiz needs the whole window, keyboard included: full screen comes back with the video.
+    if (player.current?.isFullscreen()) { wasFull.current = true; player.current.setFullscreen(false); }
+    player.current?.pause();
+    setDialog(null);
+    setResult(null);
+    setQuiz(q => ({ lesson: lessonId, whole, stop, run: (q?.run ?? 0) + 1 }));
     trackLearning({
-      kind: 'lesson',
-      action: 'start',
-      course: course.id,
-      item: lesson.id,
-      title: courseTitle,
+      kind: 'lesson', action: 'start', course: course.id, item: lessonId,
+      title: txSource(course.title, lang), ...(lesson ? { itemTitle: sourceOf(tx(lesson.title, lang)) } : {}),
     });
-  }, [account, course, courseTitle, fr, lang, lessonById, quizStepsByLesson]);
+  }, [onUnlock, byId, course, lang]);
 
-  const openCourseQuiz = useCallback(() => {
-    const quizTier = lessonTier(course.id, lessons[lessons.length - 1] || {});
-    if (isTierLocked(account, quizTier) && course.id !== 'first-steps') {
-      openPremiumModal({
-        title: ui.course.final,
-        tier: 'premium',
-        kind: 'course',
-        level: course.level,
-        to: finalPath(course, lang),
-      });
-      return;
+  const finishQuiz = useCallback((o: PlayerOutcome) => {
+    if (!running || !exercises) return;
+    const outcome = { ...o, mistakes: o.mistakes.map(m => ({ ...m, index: exercises.places[m.index] ?? m.index })) };
+    const lastOne = !levelled && !!record?.done && todo.every(id => id === running.id);
+    const saved = saveLessonResult({
+      course, lesson: running, lang, outcome,
+      last: lastOne
+        ? { path: finalPath(course, lang), title: UI[lang].course.final, course: courseTitle }
+        : { path: `${coursePath(course, lang)}#video-lesson`, title: courseTitle, course: courseTitle },
+    });
+    setResult({ outcome, ...saved });
+  }, [running, exercises, levelled, todo, record?.done, course, lang, courseTitle]);
+
+  const closeQuiz = () => {
+    stopAudio();
+    const stop = result ? undefined : quiz?.stop;
+    setQuiz(null);
+    setResult(null);
+    // Left before the end: the video still waits for it.
+    setDialog(stop ? { kind: 'gate', stop } : null);
+  };
+  // The account lost its access in the middle of a quiz.
+  useEffect(() => {
+    if (!locked || !quiz) return;
+    stopAudio();
+    setQuiz(null);
+    setResult(null);
+  }, [locked, quiz]);
+
+  /** After a quiz: back to the video where it stopped, or to what is left to do. */
+  const afterQuiz = () => {
+    const pos = player.current?.position();
+    const atEnd = (sec: number) => sec >= video.durationSec - 1.5;
+    const over = quiz?.stop ? atEnd(quiz.stop.sec) : pos !== undefined ? atEnd(pos) : !!record?.done;
+    if (!over) return { label: pos === undefined && !startSec ? t.startVideo : t.continueVideo, go: () => play() };
+    const id = todo.find(x => x !== quiz?.lesson);
+    if (id) {
+      return {
+        label: t.nextQuiz(what(id)),
+        go: () => {
+          if (quiz?.stop) keep(video.durationSec, { done: true, sync: true });
+          startQuiz(id, { whole: !stops.some(s => s.lessonId === id) });
+        },
+      };
     }
-    if (!courseQuizSteps.length) return;
-    setCheckpoint(null);
-    setVideoEnded(false);
-    setQuizResult(null);
-    setQuizRun((r) => r + 1);
-    setActiveQuiz({
-      mode: 'course',
-      title: `${courseTitle} — ${ui.course.final}`,
-      steps: courseQuizSteps,
-    });
-    trackLearning({ kind: 'final', action: 'start', course: course.id, title: courseTitle });
-  }, [account, course, courseQuizSteps, courseTitle, lang, lessons, ui.course.final]);
-
-  const handleTogglePauseForQuiz = () => {
-    const next = !pauseForQuiz;
-    setPauseForQuiz(next);
-    saveVideoProgress(course.id, { pauseForQuiz: next });
+    return { label: t.finishCourse, go: () => { flushSync(() => { setQuiz(null); setResult(null); }); end(); } };
   };
 
-  const handleTimeUpdate = useCallback((sec: number, dur: number) => {
-    setCurrentTime(sec);
-    const prev = prevTimeRef.current;
-    prevTimeRef.current = sec;
+  const finalHref = finalPath(course, lang);
+  const finalLocked = isTierLocked(account, 'premium');
+  const finalDone = mounted ? progress.finals[course.id] : undefined;
+  const openFinal = (e: React.MouseEvent) => {
+    player.current?.setFullscreen(false);
+    if (!finalLocked) return;
+    e.preventDefault();
+    setDialog(null);
+    openPremiumModal({ title: UI[lang].course.final, tier: 'premium', kind: 'course', level: course.level, to: finalHref });
+  };
 
-    const ch = chapterAtTime(video, sec);
-    setActiveChapterId(ch.id);
+  const pct = (id: string) => Math.round((finished[id]?.best ?? 0) * 100);
+  const scored = [...stops.map(s => s.lessonId), ...outside.map(l => l.id)].filter(id => finished[id]);
+  const average = scored.length ? scored.reduce((sum, id) => sum + (finished[id]?.best ?? 0), 0) / scored.length : 0;
+  const quizLine = (id: string) => { const n = sizes.get(id) ?? 0; return n ? `${t.questions(n)} · ${t.aboutMinutes(Math.max(1, Math.round(n / 2)))}` : ''; };
 
-    // Mark current chapter watched once past 35% of the chapter (or >= 8s into it)
-    const span = Math.max(1, ch.endSec - ch.startSec);
-    if (sec >= ch.startSec + Math.min(8, span * 0.35)) {
-      setWatchedChapters((existing) => {
-        if (existing.includes(ch.id)) return existing;
-        const nextList = [...existing, ch.id];
-        saveVideoProgress(course.id, { watchedChapters: nextList });
-        return nextList;
-      });
-    }
+  /** From the plan: the player goes there, or says that it opens later. */
+  const openAt = (sec: number) => {
+    main.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    player.current?.open(sec);
+  };
+  const quizRow = (id: string, whole = false) => {
+    const done = !!finished[id];
+    const stop = whole ? undefined : stops.find(s => s.lessonId === id);
+    const shut = !!stop && !quizOpen(stop);
+    return (
+      <button type="button" className={`cvs-quiz${done ? ' is-done' : shut ? ' is-shut' : ' is-next'}`} onClick={() => (shut ? openAt(stop.sec) : startQuiz(id, { whole }))}>
+        <span className="cvs-ico" aria-hidden>{done ? <CheckOutlined /> : shut ? <LockFilled /> : <EditOutlined />}</span>
+        <span className="cvs-row-copy">
+          <b>{whole ? `${what(id)} · ${titleOf(id)}` : t.quizOf(what(id))}</b>
+          <small>{quizLine(id)}</small>
+          {shut && <span className="lp-visually-hidden">{t.lockedPart}</span>}
+        </span>
+        <span className="cvs-row-end">{done ? t.quizDone(pct(id)) : shut ? null : t.quizTodo}</span>
+      </button>
+    );
+  };
 
-    // Periodically persist playback position
-    if (Math.abs(sec - lastSavedSecRef.current) >= 5 || sec >= dur - 2) {
-      lastSavedSecRef.current = sec;
-      saveVideoProgress(course.id, {
-        lastSec: sec,
-        maxSec: Math.max(sec, readVideoProgress(course.id).maxSec ?? 0),
-      });
-    }
-
-    // Detect crossing the end of a lesson chapter cleanly (forward natural playback)
-    if (sec > prev && sec - prev < 1.5) {
-      for (const item of video.chapters) {
-        if (item.kind !== 'lesson' || !item.lessonId) continue;
-        if (triggeredCheckpointsRef.current.has(item.id)) continue;
-        if (prev < item.endSec - 0.35 && sec >= item.endSec - 0.35) {
-          triggeredCheckpointsRef.current.add(item.id);
-          const lesson = lessonById.get(item.lessonId);
-          const quizCount = lesson ? (quizStepsByLesson.get(lesson.id)?.length || 0) : 0;
-          if (!quizCount) continue;
-
-          if (pauseForQuiz) {
-            setCheckpoint({
-              chapter: item,
-              quizCount,
-              onStartQuiz: () => openLessonQuiz(item),
-              onContinue: () => {
-                setCheckpoint(null);
-                setSeekRequest((s) => ({
-                  sec: Math.min(dur, item.endSec + 0.15),
-                  seq: (s?.seq ?? 0) + 1,
-                  autoplay: true,
-                }));
-              },
-            });
-          } else {
-            if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-            setToastBanner({
-              label: fr ? `Leçon ${item.lessonNum} terminée` : `Finished Lesson ${item.lessonNum}`,
-              cta: fr ? `Quiz rapide (${quizCount}) →` : `Practice Quiz (${quizCount}) →`,
-              onClick: () => openLessonQuiz(item),
-            });
-            toastTimerRef.current = window.setTimeout(() => setToastBanner(null), 7000);
-          }
-          break;
-        }
-      }
-    }
-  }, [course.id, fr, lessonById, openLessonQuiz, pauseForQuiz, quizStepsByLesson, video]);
-
-  const handleVideoEnded = useCallback(() => {
-    setVideoEnded(true);
-    saveVideoProgress(course.id, {
-      completed: true,
-      lastSec: video.durationSec,
-      watchedChapters: video.chapters.map((c) => c.id),
-    });
-    setWatchedChapters(video.chapters.map((c) => c.id));
-  }, [course.id, video.chapters, video.durationSec]);
-
-  const handleQuizFinish = useCallback((outcome: PlayerOutcome) => {
-    if (!activeQuiz) return;
-    if (activeQuiz.mode === 'lesson' && activeQuiz.lesson) {
-      const lesson = activeQuiz.lesson;
-      const idx = lessons.findIndex((l) => l.id === lesson.id);
-      const nextLesson = lessons[idx + 1];
-      const here = lessonPath(course, lesson, lang);
-      const afterHref = nextLesson ? lessonPath(course, nextLesson, lang) : finalPath(course, lang);
-      recordLesson(
-        lesson.id,
-        outcome.score,
-        outcome.xp,
-        {
-          path: afterHref,
-          title: nextLesson ? tx(nextLesson.title, lang) : ui.course.final,
-          course: courseTitle,
-          at: Date.now(),
-        },
-        {
-          title: tx(lesson.title, lang),
-          course: courseTitle,
-          path: here,
-        }
-      );
-      recordLessonMistakes(course, lesson, here, outcome.mistakes, lang);
-      trackLearning({
-        kind: 'lesson',
-        action: 'finish',
-        course: course.id,
-        item: lesson.id,
-        score: outcome.score,
-        passed: outcome.score >= PASS_MARK,
-      });
-    } else if (activeQuiz.mode === 'course') {
-      const passed = outcome.score >= 0.7;
-      const allLessonsDone = lessons.every((l) => progress.lessons[l.id]);
-      recordFinal(
-        course.id,
-        outcome.score,
-        passed,
-        Math.round(outcome.score * 100),
-        passed && allLessonsDone,
-        { title: courseTitle, path: coursePath(course, lang) }
-      );
-      trackLearning({
-        kind: 'final',
-        action: 'finish',
-        course: course.id,
-        score: outcome.score,
-        passed,
-      });
-      if (passed) celebrate();
-    }
-    setQuizResult(outcome);
-  }, [activeQuiz, course, courseTitle, lang, lessons, progress.lessons, ui.course.final]);
-
-  const lessonQuizStatus = useMemo(() => {
-    const map: Record<string, { best?: number; quizCount: number }> = {};
-    for (const l of lessons) {
-      const quizCount = quizStepsByLesson.get(l.id)?.length || 0;
-      const rec = mounted ? progress.lessons[l.id] : undefined;
-      map[l.id] = { best: rec?.best, quizCount };
-    }
-    return map;
-  }, [lessons, quizStepsByLesson, mounted, progress.lessons]);
-
-  const finalRecord = mounted ? progress.finals[course.id] : undefined;
-  const firstLessonChapter = video.chapters.find((c) => c.kind === 'lesson');
-  const activeChapter = useMemo(
-    () => video.chapters.find((c) => c.id === activeChapterId) || video.chapters[0],
-    [video.chapters, activeChapterId]
-  );
-  const activeLesson = activeChapter?.lessonId ? lessonById.get(activeChapter.lessonId) : undefined;
-  const activeLessonRec = mounted && activeLesson ? progress.lessons[activeLesson.id] : undefined;
-  const activeQuizCount = activeLesson ? (quizStepsByLesson.get(activeLesson.id)?.length || 0) : 0;
-
-  const endedBridge = videoEnded ? (
-    <div className="cvp-card-box">
-      <span className="cvp-card-eyebrow">
-        <TrophyOutlined aria-hidden /> {fr ? 'Vidéo du cours terminée !' : 'Course Video Complete!'}
-      </span>
-      <h3>{fr ? 'Prêt(e) à valider tout le cours ?' : 'Ready to take the 10-question Course Quiz?'}</h3>
-      <p>
-        {fr
-          ? `Testez vos acquis sur les ${lessons.length} leçons dès maintenant, ou révisez leçon par leçon.`
-          : `Put all ${lessons.length} lessons into practice right away, or jump into an individual lesson quiz.`}
-      </p>
-      <div className="cvp-card-actions">
-        <button type="button" className="lp-btn lp-btn-primary" onClick={openCourseQuiz}>
-          <TrophyOutlined /> {fr ? `Passer le quiz du cours (${courseQuizSteps.length})` : `Take Course Quiz (${courseQuizSteps.length} Qs)`}
-        </button>
-        {firstLessonChapter && (
-          <button
-            type="button"
-            className="lp-btn lp-btn-ghost"
-            onClick={() => openLessonQuiz(firstLessonChapter)}
-          >
-            {fr ? 'Pratiquer leçon par leçon' : 'Practise Lesson by Lesson'}
-          </button>
-        )}
-        <button
-          type="button"
-          className="cvs-replay-link"
-          onClick={() => {
-            triggeredCheckpointsRef.current.clear();
-            setVideoEnded(false);
-            setSeekRequest((s) => ({ sec: 0, seq: (s?.seq ?? 0) + 1, autoplay: true }));
-          }}
-        >
-          <RedoOutlined /> {fr ? 'Revoir la vidéo' : 'Replay video'}
-        </button>
-      </div>
-    </div>
-  ) : null;
+  const gate = dialog?.kind === 'gate' ? dialog : null;
+  const hereLesson = here.lessonId ? byId.get(here.lessonId) : undefined;
+  const hereStop = stops.find(s => s.lessonId === here.lessonId);
+  const herePart = partOfLesson(video, here);
+  const after = result ? afterQuiz() : null;
+  const resultStop = quiz && result && result.outcome.score < PASS_MARK ? stops.find(s => s.lessonId === quiz.lesson) : undefined;
 
   return (
-    <section id="video-lesson" className="cvs-sec" aria-labelledby="cvs-heading">
-      <div className="cvs-head">
+    <section id="video-lesson" className={`cvs${wide ? ' is-wide' : ''}`} aria-labelledby="cvs-title">
+      <header className="cvs-head">
         <div>
-          <p className="cvs-eyebrow">
-            {fr ? 'Cours vidéo intégré · Flux protégé' : 'Course Video & Quiz Studio · Protected Stream'}
-          </p>
-          <h2 id="cvs-heading">
-            {fr ? 'Regardez le cours complet, puis testez vos acquis' : 'Watch the full course, then follow the interactive quizzes'}
-          </h2>
+          <p className="lp-eyebrow">{t.eyebrow}</p>
+          <h2 id="cvs-title">{t.heading}</h2>
+          <p className="cvs-intro">{levelled ? t.introLevels : t.intro(stops.length)}</p>
         </div>
-        <div className="cvs-head-stats">
-          <span className="cvs-stat-pill is-protected">
-            <SafetyOutlined aria-hidden /> {fr ? 'Flux chiffré protégé' : 'Protected Stream'}
-          </span>
-          <span className="cvs-stat-pill">
-            {watchedChapters.length}/{video.chapters.length} {fr ? 'chapitres vus' : 'chapters watched'}
-          </span>
-          {finalRecord && (
-            <span className={`cvs-stat-pill${finalRecord.passed ? ' is-pass' : ''}`}>
-              <CheckCircleFilled aria-hidden /> {fr ? 'Quiz final' : 'Course Quiz'}: {Math.round(finalRecord.best * 100)}%
-            </span>
-          )}
+        <div className={`cvs-count${complete ? ' is-done' : ''}`}>
+          <span>{complete ? <><CheckCircleFilled aria-hidden /> {t.courseDone}</> : t.quizzesDone(total - todo.length, total)}</span>
+          <i aria-hidden><b style={{ transform: `scaleX(${total ? (total - todo.length) / total : 0})` }} /></i>
         </div>
-      </div>
+      </header>
 
-      <div className={`cvs-grid${cinemaMode ? ' is-cinema' : ''}`}>
-        <div className="cvs-player-col">
+      <div className="cvs-grid">
+        <div className="cvs-main" ref={main}>
           <CourseVideoPlayer
-            courseId={course.id}
-            courseTitle={courseTitle}
-            video={video}
+            ref={player}
             lang={lang}
-            watermarkText={watermarkText}
-            activeChapterId={activeChapterId}
-            lessonQuizStatus={lessonQuizStatus}
-            seekRequest={seekRequest}
-            locked={locked}
-            onAccessDenied={(needed) => {
-              if (locked) locked.onUnlock();
-              else {
-                openPremiumModal({
-                  title: courseTitle,
-                  tier: needed,
-                  kind: 'course',
-                  level: course.level,
-                  to: coursePath(course, lang),
-                });
-              }
-            }}
-            forcePause={Boolean(activeQuiz) || Boolean(checkpoint)}
-            checkpoint={checkpoint}
-            toastBanner={toastBanner}
-            endedOverlay={endedBridge}
-            cinemaMode={cinemaMode}
-            onToggleCinema={() => setCinemaMode((v) => !v)}
-            onTimeUpdate={handleTimeUpdate}
-            onPlayingChange={setPlaying}
-            onEnded={handleVideoEnded}
-            onChapterChange={(ch) => setActiveChapterId(ch.id)}
+            title={courseTitle}
+            video={video}
+            partTitle={partTitle}
+            open={open}
+            levelled={levelled}
+            startSec={startSec}
+            reached={reached}
+            free={free}
+            held={!!dialog || !!quiz}
+            lockedTier={locked?.tier}
+            onUnlock={tier => (onUnlock ? onUnlock() : openPremiumModal({ title: courseTitle, tier, kind: 'course', level: course.level, to: coursePath(course, lang) }))}
+            onStop={stop => { keep(stop.sec - STOP_MARGIN, { sync: true }); setDialog({ kind: 'gate', stop }); }}
+            onTime={onTime}
+            onPlaying={onPlaying}
+            onEnded={end}
+            wide={wide}
+            onWide={() => setWide(w => !w)}
+            onFullscreen={setHost}
           />
-
-          <div className="cvs-now-bar">
-            <div className="cvs-now-copy">
-              <span className="cvs-now-k">
-                {fr ? 'En lecture' : 'Now playing'} · {formatVideoTime(activeChapter.startSec)}
-              </span>
-              <strong>{pickText(activeChapter.title, lang)}</strong>
-              <p>{pickText(activeChapter.subtitle, lang)}</p>
-              <span className="cvs-now-keys">
-                {fr
-                  ? 'Raccourcis : Espace lecture · ←/→ ±10s · C sous-titres · F plein écran'
-                  : 'Shortcuts: Space play · ←/→ ±10s · C captions · F fullscreen'}
-              </span>
+          <div className="cvs-now">
+            <div>
+              <p className="cvs-now-k">{here.lessonId ? `${what(here.lessonId)}${herePart ? ` · ${t.partOf(herePart.n, herePart.of)}` : ''}` : t.nowPlaying}</p>
+              <h3>{hereLesson ? tx(hereLesson.title, lang) : partTitle(here)}</h3>
+              <p>{hereLesson ? tx(hereLesson.summary, lang) : here.kind !== 'lesson' ? t.parts[here.kind][1] : ''}</p>
             </div>
-            {activeChapter.kind === 'lesson' && activeLesson && activeQuizCount > 0 ? (
-              <button
-                type="button"
-                className={`lp-btn ${activeLessonRec ? 'lp-btn-ghost' : 'lp-btn-primary'} cvs-now-cta`}
-                onClick={() => openLessonQuiz(activeChapter)}
-              >
-                <ThunderboltOutlined />
-                {activeLessonRec
-                  ? (fr ? `Refaire le quiz leçon ${activeChapter.lessonNum} (${Math.round(activeLessonRec.best * 100)}%)` : `Retry Lesson ${activeChapter.lessonNum} Quiz (${Math.round(activeLessonRec.best * 100)}%)`)
-                  : (fr ? `Quiz leçon ${activeChapter.lessonNum} (${activeQuizCount})` : `Lesson ${activeChapter.lessonNum} Quiz (${activeQuizCount} Qs)`)}
-                <ArrowRightOutlined />
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="lp-btn lp-btn-ghost cvs-now-cta"
-                disabled={!courseQuizSteps.length}
-                onClick={openCourseQuiz}
-              >
-                <TrophyOutlined />
-                {fr ? `Quiz du cours (${courseQuizSteps.length})` : `Course Quiz (${courseQuizSteps.length} Qs)`}
-                <ArrowRightOutlined />
-              </button>
+            {hereLesson && !locked && (
+              <div className="cvs-now-act">
+                {hereStop && quizOpen(hereStop) && (
+                  <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => startQuiz(hereLesson.id)}>
+                    <EditOutlined /> {finished[hereLesson.id] ? t.retakeQuiz : t.takeQuiz}
+                  </button>
+                )}
+                <Link to={lessonPath(course, hereLesson, lang)} state={levelled ? { assignedLevel: hereLesson.level } : undefined} className="lx-link">{t.openLesson}</Link>
+              </div>
             )}
           </div>
         </div>
 
-        <aside className="cvs-rail" aria-label={fr ? 'Chapitres et quiz' : 'Chapters and quizzes'}>
-          <div className="cvs-rail-head">
-            <div>
-              <h3>{fr ? 'Chapitres du cours' : 'Course Chapters'}</h3>
-              <span className="cvs-rail-sub">
-                {formatVideoTime(currentTime)} / {video.durationLabel}
-              </span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={pauseForQuiz}
-              className={`cvs-switch${pauseForQuiz ? ' is-on' : ''}`}
-              onClick={handleTogglePauseForQuiz}
-            >
-              <span className="cvs-switch-knob" aria-hidden />
-              <span>{fr ? 'Pause quiz par leçon' : 'Pause for lesson quiz'}</span>
-            </button>
-          </div>
-
-          <ol className="cvs-chapters">
-            {video.chapters.map((ch, idx) => {
-              const isActive = activeChapterId === ch.id;
-              const isWatched = watchedChapters.includes(ch.id);
-              const lesson = ch.lessonId ? lessonById.get(ch.lessonId) : undefined;
-              const rec = mounted && lesson ? progress.lessons[lesson.id] : undefined;
-              const quizCount = lesson ? (quizStepsByLesson.get(lesson.id)?.length || 0) : 0;
-
+        <nav className="cvs-plan" aria-label={t.plan}>
+          <p className="cvs-plan-k">{t.plan} <span>{formatVideoTime(video.durationSec)}</span></p>
+          <ol>
+            {video.parts.map(part => {
+              const now = partId !== null && part.id === here.id;
+              // The levels of a levelled course are open: each learner goes to theirs.
+              const shut = !free && !now && part.startSec > reached + 0.5 && !(levelled && part.lessonId);
+              const seen = (record?.max ?? 0) >= part.endSec - 3;
+              const of = partOfLesson(video, part);
+              const quizHere = stops.find(s => s.lessonId === part.lessonId && s.sec === part.endSec);
               return (
-                <li
-                  key={ch.id}
-                  className={`cvs-ch${isActive ? ' is-active' : ''}${isWatched ? ' is-watched' : ''}`}
-                >
+                <li key={part.id}>
                   <button
                     type="button"
-                    className="cvs-ch-btn"
-                    onClick={() => jumpToChapter(ch)}
+                    className={`cvs-part${now ? ' is-now' : ''}${shut ? ' is-shut' : seen ? ' is-seen' : ''}`}
+                    aria-current={now ? 'true' : undefined}
+                    onClick={() => openAt(part.startSec)}
                   >
-                    <span className="cvs-ch-num" aria-hidden>
-                      {isActive && playing ? (
-                        <span className="cvs-eq"><i /><i /><i /></span>
-                      ) : isWatched ? (
-                        <CheckCircleFilled />
-                      ) : (
-                        idx + 1
-                      )}
+                    <span className="cvs-ico" aria-hidden>{shut ? <LockFilled /> : now && playing ? <span className="cvs-eq"><i /><i /><i /></span> : seen ? <CheckOutlined /> : now ? <CaretRightFilled /> : PART_ICON[part.kind]}</span>
+                    <span className="cvs-row-copy">
+                      {part.lessonId && <small>{what(part.lessonId)}{of ? ` · ${t.partOf(of.n, of.of)}` : ''}</small>}
+                      <b>{titleOf(part.lessonId) || partTitle(part)}</b>
+                      {shut && <span className="lp-visually-hidden">{t.lockedPart}</span>}
                     </span>
-                    <span className="cvs-ch-copy">
-                      <span className="cvs-ch-row">
-                        <strong>{pickText(ch.title, lang)}</strong>
-                        <time>{formatVideoTime(ch.startSec)}</time>
-                      </span>
-                      <small>{pickText(ch.subtitle, lang)}</small>
-                    </span>
+                    <span className="cvs-row-end">{formatVideoTime(part.startSec)}</span>
                   </button>
-
-                  {ch.kind === 'lesson' && lesson && quizCount > 0 && (
-                    <button
-                      type="button"
-                      className={`cvs-quiz-chip${rec ? ' is-done' : ''}`}
-                      onClick={() => openLessonQuiz(ch)}
-                      title={fr ? `Faire les exercices de la leçon ${ch.lessonNum}` : `Practise Lesson ${ch.lessonNum} exercises`}
-                    >
-                      {rec ? (
-                        <>
-                          <CheckCircleFilled aria-hidden /> {Math.round(rec.best * 100)}%
-                        </>
-                      ) : (
-                        <>
-                          <ThunderboltOutlined aria-hidden /> {fr ? 'Quiz' : 'Quiz'} · {quizCount}
-                        </>
-                      )}
-                    </button>
-                  )}
+                  {quizHere && quizRow(quizHere.lessonId)}
                 </li>
               );
             })}
           </ol>
-
-          <div className="cvs-quiz-box">
-            <div className="cvs-quiz-copy">
-              <strong>{fr ? 'Quiz complet du cours' : 'Ready for the full Course Quiz?'}</strong>
-              <span>
-                {fr
-                  ? `${courseQuizSteps.length} questions couvrant les ${lessons.length} leçons`
-                  : `${courseQuizSteps.length} graded questions across all ${lessons.length} lessons`}
-              </span>
-            </div>
-            <button
-              type="button"
-              className="lp-btn lp-btn-primary cvs-quiz-cta"
-              disabled={!courseQuizSteps.length}
-              onClick={openCourseQuiz}
-            >
-              <TrophyOutlined />
-              {finalRecord
-                ? (fr ? `Repasser le quiz (${Math.round(finalRecord.best * 100)}%)` : `Retake Course Quiz (${Math.round(finalRecord.best * 100)}%)`)
-                : (fr ? `Passer le quiz (${courseQuizSteps.length})` : `Take Course Quiz (${courseQuizSteps.length} Qs)`)}
-              <ArrowRightOutlined />
-            </button>
-            <p className="cvs-quiz-foot">
-              {fr
-                ? 'Ou parcourez les leçons écrites complètes juste en dessous.'
-                : 'Or follow every interactive lesson step-by-step in the syllabus below.'}
-            </p>
-          </div>
-        </aside>
+          {outside.length > 0 && (
+            <>
+              <p className="cvs-plan-k">{t.moreLessons}</p>
+              <p className="cvs-plan-sub">{t.moreLessonsText}</p>
+              <ol>{outside.map(l => <li key={l.id}>{quizRow(l.id, true)}</li>)}</ol>
+            </>
+          )}
+          {!levelled && (
+            <Link to={finalHref} onClick={openFinal} className={`cvs-final${finalDone?.passed ? ' is-done' : ''}`}>
+              <span className="cvs-ico" aria-hidden>{finalLocked ? <CrownFilled /> : <TrophyOutlined />}</span>
+              <span className="cvs-row-copy"><b>{UI[lang].course.final}</b><small>{t.finalText}</small></span>
+              <span className="cvs-row-end">{finalDone?.passed ? `${Math.round(finalDone.best * 100)}%` : <ArrowRightOutlined aria-hidden />}</span>
+            </Link>
+          )}
+        </nav>
       </div>
 
-      {/* Interactive Quiz Overlay launched directly from Video Studio */}
-      {activeQuiz && (
+      {/* ── The end of a lesson: its quiz opens the rest ── */}
+      {gate && (
+        <VideoDialog host={host} title={t.gateTitle} closeLabel={t.close} onClose={() => setDialog(null)}>
+          <p className="cvd-k is-ok"><CheckCircleFilled aria-hidden /> {t.gateKicker(what(gate.stop.lessonId))}</p>
+          <h2>{t.gateTitle}</h2>
+          <p className="cvd-text">{t.gateText}</p>
+          <div className="cvd-quiz">
+            <span className="cvs-ico" aria-hidden><EditOutlined /></span>
+            <span className="cvs-row-copy">
+              <small>{t.quizStep(stops.findIndex(s => s.lessonId === gate.stop.lessonId) + 1, stops.length)}</small>
+              <b>{titleOf(gate.stop.lessonId)}</b>
+              <small>{quizLine(gate.stop.lessonId)}</small>
+            </span>
+            <span className="cvd-dots" aria-hidden>{stops.map(s => <i key={s.lessonId} className={finished[s.lessonId] ? 'is-done' : s.lessonId === gate.stop.lessonId ? 'is-now' : ''} />)}</span>
+          </div>
+          <div className="cvd-act">
+            <button type="button" data-first className="lp-btn lp-btn-primary lp-btn-lg" onClick={() => startQuiz(gate.stop.lessonId, { stop: gate.stop })}>{t.startQuiz} <ArrowRightOutlined /></button>
+            <button type="button" className="lp-btn lp-btn-ghost lp-btn-lg" onClick={() => play(gate.stop.fromSec)}><UndoOutlined /> {t.watchPartAgain}</button>
+          </div>
+        </VideoDialog>
+      )}
+
+      {/* ── The end of the video ── */}
+      {dialog?.kind === 'left' && (
+        <VideoDialog host={host} title={t.leftTitle} closeLabel={t.close} onClose={() => setDialog(null)}>
+          <p className="cvd-k is-ok"><CheckCircleFilled aria-hidden /> {t.videoDoneTitle}</p>
+          <h2>{t.leftTitle}</h2>
+          <p className="cvd-text">{levelled ? t.leftTextLevels : t.leftText(todo.length)}</p>
+          <ul className="cvd-list">{todo.map(id => <li key={id}>{quizRow(id, !stops.some(s => s.lessonId === id))}</li>)}</ul>
+          <div className="cvd-act">
+            <button type="button" data-first className="lp-btn lp-btn-primary lp-btn-lg" onClick={() => startQuiz(todo[0], { whole: !stops.some(s => s.lessonId === todo[0]) })}>{t.startQuiz} <ArrowRightOutlined /></button>
+            <button type="button" className="lp-btn lp-btn-ghost lp-btn-lg" onClick={() => play(0)}><RedoOutlined /> {t.watchAll}</button>
+          </div>
+        </VideoDialog>
+      )}
+      {dialog?.kind === 'done' && (
+        <VideoDialog host={host} title={levelled ? t.videoDoneTitle : t.doneTitle} closeLabel={t.close} onClose={() => setDialog(null)}>
+          <div className="cvd-done">
+            <TrophyFilled className="cvd-trophy" aria-hidden />
+            <h2>{levelled ? t.videoDoneTitle : t.doneTitle}</h2>
+            <p className="cvd-text">{levelled ? t.videoDoneText : account.user ? t.doneText : t.doneTextVisitor}</p>
+            <ScoreRing score={average} size={116} />
+            <p className="cvd-avg">{t.average}</p>
+            <ul className="cvd-scores">{scored.map(id => <li key={id}><span>{what(id)} · {titleOf(id)}</span><b className={(finished[id]?.best ?? 0) < PASS_MARK ? 'is-low' : undefined}>{pct(id)}%</b></li>)}</ul>
+          </div>
+          <div className="cvd-act">
+            {levelled
+              ? <a href="#syllabus" data-first className="lp-btn lp-btn-primary lp-btn-lg" onClick={() => { player.current?.setFullscreen(false); setDialog(null); }}>{t.toLevels} <ArrowRightOutlined /></a>
+              : !finalDone?.passed && <Link to={finalHref} data-first onClick={openFinal} className="lp-btn lp-btn-primary lp-btn-lg">{finalLocked ? <CrownFilled /> : <TrophyOutlined />} {t.toFinal}</Link>}
+            <Link to={hubPath(lang)} className="lp-btn lp-btn-ghost lp-btn-lg">{t.toPath}</Link>
+            <button type="button" className="lx-link" onClick={() => play(0)}>{t.watchAll}</button>
+          </div>
+          {!account.user && <LoginTrackReminder lang={lang} context="course" variant="compact" />}
+        </VideoDialog>
+      )}
+
+      {/* ── The quiz, then its result ── */}
+      {quiz && !result && (
         <Overlay>
-          {!quizResult ? (
+          {exercises ? (
             <Player
-              key={`cvs-${activeQuiz.mode}-${quizRun}`}
-              exam={activeQuiz.mode === 'course'}
-              steps={activeQuiz.steps}
+              key={quiz.run}
+              steps={exercises.steps}
               lang={lang}
-              seed={`cvs-${course.id}-${activeQuiz.lesson?.id || 'course'}-${quizRun}`}
-              title={activeQuiz.title}
-              onExit={() => setActiveQuiz(null)}
-              onFinish={handleQuizFinish}
+              seed={`${quiz.lesson}-v${quiz.run}`}
+              title={`${quiz.whole ? what(quiz.lesson) : t.quizOf(what(quiz.lesson))} · ${titleOf(quiz.lesson)}`}
+              onExit={closeQuiz}
+              onFinish={finishQuiz}
             />
           ) : (
-            <div className="lx-end-wrap">
-              <button
-                type="button"
-                className="lx-end-close"
-                onClick={() => setActiveQuiz(null)}
-                aria-label={fr ? 'Fermer' : 'Close'}
-              >
-                ×
-              </button>
-              <div className="cvs-quiz-done">
-                <ScoreRing score={quizResult.score} size={138} />
-                <p className="cvs-quiz-done-k">
-                  {activeQuiz.mode === 'course'
-                    ? (fr ? 'Quiz du cours terminé' : 'Course Quiz Complete')
-                    : (fr ? `Leçon ${activeQuiz.chapter?.lessonNum ?? ''} pratiquée` : `Lesson ${activeQuiz.chapter?.lessonNum ?? ''} Practice Complete`)}
-                </p>
-                <h3>
-                  {quizResult.score >= 0.7
-                    ? (fr ? 'Excellent travail ! Vous maîtrisez ces notions.' : 'Great job! You are ready for the next part.')
-                    : (fr ? 'Bon essai — réessayez ou revoyez ce passage dans la vidéo.' : 'Good effort — rewatch the clip or retry to sharpen your score.')}
-                </h3>
-                {activeQuiz.mode === 'lesson' && (
-                  <p className="cvs-quiz-done-xp">+{quizResult.xp} XP · {quizResult.mistakes.length} {fr ? 'erreur(s) à revoir' : 'item(s) to review'}</p>
-                )}
-                <div className="cvs-quiz-done-actions">
-                  {activeQuiz.mode === 'lesson' && activeQuiz.chapter ? (
-                    <button
-                      type="button"
-                      className="lp-btn lp-btn-primary lp-btn-lg"
-                      onClick={() => {
-                        const resumeAt = Math.min(video.durationSec - 1, activeQuiz.chapter!.endSec + 0.15);
-                        setActiveQuiz(null);
-                        setQuizResult(null);
-                        setSeekRequest((s) => ({
-                          sec: resumeAt,
-                          seq: (s?.seq ?? 0) + 1,
-                          autoplay: true,
-                        }));
-                      }}
-                    >
-                      <PlayCircleFilled /> {fr ? 'Continuer la vidéo' : 'Continue Watching Video'}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="lp-btn lp-btn-primary lp-btn-lg"
-                      onClick={() => setActiveQuiz(null)}
-                    >
-                      {fr ? 'Retour au cours' : 'Back to Course'}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="lp-btn lp-btn-ghost lp-btn-lg"
-                    onClick={() => {
-                      setQuizResult(null);
-                      setQuizRun((r) => r + 1);
-                    }}
-                  >
-                    <RedoOutlined /> {fr ? 'Recommencer le quiz' : 'Retry Quiz'}
-                  </button>
-                </div>
-              </div>
+            <div className="lx-end-wrap cvs-opening" role="status">
+              <button type="button" className="lx-end-close" onClick={closeQuiz} aria-label={t.close}>×</button>
+              <p><LoadingOutlined /> {t.loading}</p>
             </div>
           )}
+        </Overlay>
+      )}
+      {quiz && result && after && (
+        <Overlay>
+          <div className="lx-end-wrap">
+            <button type="button" className="lx-end-close" onClick={closeQuiz} aria-label={t.backToCourse}>×</button>
+            <LessonEndNote lang={lang} words={account.user ? result.words : 0} mistakes={account.user ? result.outcome.mistakes.length : 0} />
+            <EndScreen
+              lang={lang}
+              outcome={result.outcome}
+              badges={result.badges}
+              courseHref={coursePath(course, lang)}
+              onRetry={() => startQuiz(quiz.lesson, quiz)}
+              verdict={result.outcome.score < PASS_MARK ? { tone: 'review', text: t.low } : undefined}
+              offer={course.offer}
+              audience={audienceOfCategory(course.category, course.id)}
+              actions={(
+                <>
+                  <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={after.go} autoFocus><PlayCircleFilled /> {after.label}</button>
+                  {resultStop && <button type="button" className="lp-btn lp-btn-ghost" onClick={() => play(resultStop.fromSec)}><UndoOutlined /> {t.watchPartAgain}</button>}
+                  <button type="button" className="lp-btn lp-btn-ghost" onClick={() => startQuiz(quiz.lesson, quiz)}><RedoOutlined /> {t.retakeQuiz}</button>
+                  <button type="button" className="lx-link" onClick={closeQuiz}>{t.backToCourse}</button>
+                </>
+              )}
+            />
+          </div>
         </Overlay>
       )}
     </section>

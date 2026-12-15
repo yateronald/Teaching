@@ -243,6 +243,8 @@ async function collectLocalFiles(prefix, keys) {
       } else if (entry.isFile()) {
         const key = path.relative(PUBLIC_ROOT, full).split(path.sep).join('/');
         if (prefix && !key.startsWith(prefix)) continue;
+        // Course video captions are the whole script in clear: the server keeps them.
+        if (key.startsWith('learn/video/') && key.endsWith('.vtt')) continue;
         if (keys && !keys.has(key)) continue;
         const st = await fs.stat(full);
         files.push({ localPath: full, key, size: st.size });
@@ -275,7 +277,7 @@ async function runPool(items, concurrency, fn) {
 
 async function verifyLiveSamples(publicUrl, localFiles) {
   const picks = [];
-  for (const ext of ['.webp', '.mp3', '.dat', '.ts', '.jpg', '.vtt']) {
+  for (const ext of ['.webp', '.mp3', '.dat', '.ts', '.jpg']) {
     const sample = localFiles.find(f => f.key.endsWith(ext));
     if (sample) picks.push(sample);
   }

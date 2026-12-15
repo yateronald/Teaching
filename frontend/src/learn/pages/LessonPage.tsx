@@ -10,7 +10,8 @@ import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { coursePath } from '../catalog';
 import { finalPath, hasAutostart, hubPath, lessonPath } from '../paths';
-import { ladderState, PASS_MARK, recordLesson, REVIEW_MARK, useProgress, type BadgeId } from '../progress';
+import { saveLessonResult } from '../lessonResult';
+import { ladderState, PASS_MARK, REVIEW_MARK, useProgress, type BadgeId } from '../progress';
 import { lessonJsonLd } from '../schema';
 import { Crumbs, KEEP_FRENCH, LearnShell, LevelChip, TeacherCta, useDemo, useMounted } from '../shell';
 import { sourceOf } from '../../locale/core';
@@ -30,7 +31,6 @@ import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
-import { collectLessonWords, recordLessonMistakes } from '../habits/store';
 import { LessonEndNote, SaveWordButton } from '../habits/LessonBits';
 
 /** Locks the page behind the player. */
@@ -96,26 +96,15 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   const afterHref = next ? lessonPath(course, next, lang) : ladder ? coursePath(course, lang) : finalPath(course, lang);
 
   const finish = useCallback((o: PlayerOutcome) => {
-    trackLearning({ kind: 'lesson', action: 'finish', course: course.id, item: lesson.id, score: o.score, passed: o.score >= PASS_MARK });
-    const r = recordLesson(lesson.id, o.score, o.xp, {
-      path: afterHref,
-      title: next ? tx(next.title, lang) : ladder ? tx(course.title, lang) : UI[lang].course.final,
-      course: tx(course.title, lang),
-      at: Date.now(),
-    }, {
-      title,
-      course: tx(course.title, lang),
-      path: lessonPath(course, lesson, lang),
+    const r = saveLessonResult({
+      course, lesson, lang, outcome: o,
+      last: { path: afterHref, title: next ? tx(next.title, lang) : ladder ? tx(course.title, lang) : UI[lang].course.final, course: tx(course.title, lang) },
     });
-    // The lesson's words join "My words"; missed questions go to "My mistakes" (signed-in learners).
-    const here = lessonPath(course, lesson, lang);
-    const words = collectLessonWords(lesson, here);
-    recordLessonMistakes(course, lesson, here, o.mistakes, lang);
-    setHabitNote(account.user ? { words, mistakes: o.mistakes.length } : { words: 0, mistakes: 0 });
-    setBadges(r.fresh);
+    setHabitNote(account.user ? { words: r.words, mistakes: o.mistakes.length } : { words: 0, mistakes: 0 });
+    setBadges(r.badges);
     setOutcome(o);
     setPhase('end');
-  }, [lesson, next, course, lang, afterHref, ladder, title, account.user]);
+  }, [lesson, next, course, lang, afterHref, ladder, account.user]);
 
   const start = () => {
     trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: txSource(course.title, lang), itemTitle: sourceOf(title) });

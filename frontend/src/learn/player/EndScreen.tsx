@@ -54,9 +54,11 @@ interface Props {
   audience?: Audience;
   /** Levelled course: what this score means for the learner's level. */
   verdict?: { tone: 'up' | 'almost' | 'review'; text: string };
+  /** What to do next, when it is not another page (a quiz opened from a course video). */
+  actions?: React.ReactNode;
 }
 
-export default function EndScreen({ lang, outcome, badges, nextHref, nextLabel, courseHref, onRetry, offer, ctaVariant = 'general', audience = 'general', verdict }: Props) {
+export default function EndScreen({ lang, outcome, badges, nextHref, nextLabel, courseHref, onRetry, offer, ctaVariant = 'general', audience = 'general', verdict, actions }: Props) {
   const ui = UI[lang];
   const e = ui.end;
   const perfect = outcome.score >= 0.999;
@@ -85,12 +87,14 @@ export default function EndScreen({ lang, outcome, badges, nextHref, nextLabel, 
             ))}
           </div>
         )}
+        {actions ? <div className="lx-end-actions">{actions}</div> : (
         <div className="lx-end-actions">
           {verdict?.tone === 'almost' && <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={onRetry}><RedoOutlined />{e.retry}</button>}
           {nextHref ? <Link to={nextHref} state={AUTOSTART} className={`lp-btn lp-btn-lg ${verdict?.tone === 'almost' ? 'lp-btn-ghost' : 'lp-btn-primary'}`}>{nextLabel ?? e.next}<ArrowRightOutlined /></Link> : null}
           {verdict?.tone !== 'almost' && <button type="button" className="lp-btn lp-btn-ghost" onClick={onRetry}><RedoOutlined />{e.retry}</button>}
           <Link to={courseHref} className="lx-link">{e.toCourse}</Link>
         </div>
+        )}
         <LoginTrackReminder lang={lang} context="lesson" variant="compact" />
       </motion.div>
 

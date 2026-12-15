@@ -2,6 +2,8 @@
 // Packages a rendered course video into an AES-128-CBC encrypted HLS stream in
 // frontend/public/learn/video/hls/<streamId>/ while keeping the 16-byte decryption
 // key exclusively in backend/private/course-videos/<streamId>.key.
+// The captions are the whole script in clear: they go to backend/data/course-captions/,
+// and the server sends them only to accounts that may watch the video.
 //
 // Usage:
 //   node frontend/scripts/pack-course-video.mjs <streamId> [--input=<mp4>] [--html=<html>] [--force]
@@ -17,6 +19,9 @@ import { promisify } from 'node:util';
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+/** The captions of a video: kept by the server, never in the public folder. */
+export const captionsFile = (streamId) => path.join(REPO_ROOT, 'backend', 'data', 'course-captions', `${streamId}.vtt`);
 
 function decodeHtml(str) {
   return str
@@ -57,11 +62,12 @@ export async function probeDuration(filePath) {
   return Number(String(stdout).trim()) || 0;
 }
 
-function isAlreadyPackaged(keyFile, outDir) {
+function isAlreadyPackaged(keyFile, outDir, captions) {
+  if (!fs.existsSync(captions)) return false;
   if (!fs.existsSync(keyFile) || fs.statSync(keyFile).size !== 16) return false;
   if (!fs.existsSync(outDir)) return false;
   const files = fs.readdirSync(outDir);
-  if (!files.includes('index.m3u8') || !files.includes('poster.jpg') || !files.includes('en.vtt')) return false;
+  if (!files.includes('index.m3u8') || !files.includes('poster.jpg')) return false;
   return files.some((f) => /^seg_\d+\.ts$/i.test(f));
 }
 
@@ -96,7 +102,7 @@ export async function packCourseVideo({
 
   const durationSec = await probeDuration(resolvedVideo);
 
-  if (!force && isAlreadyPackaged(keyFile, outDir)) {
+  if (!force && isAlreadyPackaged(keyFile, outDir, captionsFile(streamId))) {
     const segs = fs.readdirSync(outDir).filter((f) => /^seg_\d+\.ts$/i.test(f));
     if (!quiet) console.log(`[pack-course-video] ${streamId}: cached (${segs.length} .ts, ${durationSec.toFixed(2)}s)`);
     return { streamId, skipped: true, segments: segs.length, durationSec, encoder: 'cached' };
@@ -189,7 +195,8 @@ export async function packCourseVideo({
       vttLines.push('');
     }
 
-    fs.writeFileSync(path.join(outDir, 'en.vtt'), vttLines.join('\n'), 'utf8');
+    fs.mkdirSync(path.dirname(captionsFile(streamId)), { recursive: true });
+    fs.writeFileSync(captionsFile(streamId), vttLines.join('\n'), 'utf8');
     const segments = fs.readdirSync(outDir).filter((f) => /^seg_\d+\.ts$/i.test(f));
 
     if (!quiet) {

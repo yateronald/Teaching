@@ -29,6 +29,7 @@ const LIMITS = Object.freeze({
     courseTests: 500,
     games: 100,
     story: 500,
+    videos: 1000,
     days: 365,
     badges: 60,
     recent: 60,
@@ -195,6 +196,24 @@ function mergeProgress(curRaw, incRaw) {
         }
     }
 
+    // Course videos: the latest position, how far it was watched, and when the end was reached.
+    const videos = { ...(isObj(cur.videos) ? cur.videos : {}) };
+    if (isObj(inc.videos)) {
+        for (const [k, v] of Object.entries(inc.videos).slice(0, LIMITS.videos)) {
+            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
+            const prev = isObj(videos[k]) ? videos[k] : undefined;
+            const at = cleanNum(v.at, 0, 1e14, 0);
+            const prevAt = cleanNum(prev?.at, 0, 1e14, 0);
+            const done = Math.max(cleanNum(prev?.done, 0, 1e14, 0), cleanNum(v.done, 0, 1e14, 0));
+            videos[k] = {
+                sec: cleanNum(!prev || at >= prevAt ? v.sec : prev.sec, 0, 36000, 0),
+                max: Math.max(cleanNum(prev?.max, 0, 36000, 0), cleanNum(v.max, 0, 36000, 0)),
+                at: Math.max(prevAt, at),
+                ...(done ? { done } : {}),
+            };
+        }
+    }
+
     const daySet = new Set([
         ...(Array.isArray(cur.days) ? cur.days : []).filter(d => typeof d === 'string' && DAY_RE.test(d)),
         ...(Array.isArray(inc.days) ? inc.days : []).filter(d => typeof d === 'string' && DAY_RE.test(d)),
@@ -282,6 +301,7 @@ function mergeProgress(curRaw, incRaw) {
         ...(Object.keys(courseTests).length ? { courseTests } : {}),
         ...(Object.keys(games).length ? { games } : {}),
         ...(Object.keys(story).length ? { story } : {}),
+        ...(Object.keys(videos).length ? { videos } : {}),
         ...(placement ? { placement } : {}),
         ...(daily ? { daily } : {}),
         ...(last ? { last } : {}),

@@ -28,7 +28,9 @@ import { EAR } from '../practice/ear/meta';
 import { LISTENING } from '../practice/listening/catalog';
 import { DICTATIONS } from '../practice/dictation/catalog';
 import { LevelChip, useDemo } from '../shell';
-import { tx, type Lang, type Level } from '../types';
+import { LEVELS, tx, type Lang, type Level } from '../types';
+import { getCourseVideo, hasCourseVideo } from '../video/courseVideos';
+import { VideoMark } from '../video/VideoMark';
 import { getStepCompletion, useActivitySnapshot } from '../studyPath/activityStore';
 import { STEP_KIND_LABEL, STUDY_COPY, goalById } from '../studyPath/copy';
 import type { StudyPlan, StudyStep, StudyStepKind } from '../studyPath/types';
@@ -48,6 +50,11 @@ const KIND_ICON: Record<StudyStepKind, ReactNode> = {
   game: <PlayCircleFilled />,
   checkpoint: <ThunderboltOutlined />,
 };
+
+/** A course that can also be watched; in a levelled course, only the levels its video teaches. */
+const hasVideo = ({ source }: StudyStep) => (source.type === 'ladder'
+  ? !!getCourseVideo(source.id)?.parts.some(p => p.lessonId === `${source.id}-${LEVELS.indexOf(source.level) + 1}`)
+  : source.type === 'course' && hasCourseVideo(source.id));
 
 interface StudyRoadmapProps {
   lang: Lang;
@@ -512,7 +519,7 @@ export function StudyRoadmap({
                                   ? <small className="sp-step-lock-note">{fr ? `Validez le Module ${prevMod.index} (${modPassPct}%) d’abord` : `Pass Module ${prevMod.index} (${modPassPct}%) first`}</small>
                                   : lockedByTier
                                     ? <small className="sp-step-lock-note">{lockNote(tier)}</small>
-                                    : <small>{step.badge} · ~{minutesText(step.minutes, lang)}</small>}
+                                    : <small>{step.badge} · ~{minutesText(step.minutes, lang)}{hasVideo(step) && <> · <VideoMark lang={lang} /></>}</small>}
                               </span>
 
                               <span className="sp-step-end">

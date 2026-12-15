@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Packages all 50 rendered course videos into AES-128 encrypted HLS streams
-// and generates frontend/src/learn/video/courseVideosData.ts mapping all 55 matching courses.
+// Packages the rendered course videos into AES-128 encrypted HLS streams, and
+// writes frontend/src/learn/video/courseVideosData.ts: which video each course
+// plays and where its parts start (the titles come from the lessons).
 //
 // Usage:
 //   node frontend/scripts/pack-all-course-videos.mjs [--concurrency=2] [--manifest-only] [--force]
@@ -8,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { packCourseVideo, probeDuration } from './pack-course-video.mjs';
+import { captionsFile, packCourseVideo, probeDuration } from './pack-course-video.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -54,6 +55,35 @@ const STUDIO_IDS = [
   'healthcare-french',
   'delf-b1',
   'tef-speaking',
+  'cj-futur-proche',
+  'cj-passe-compose',
+  'cj-imparfait',
+  'cj-passe-recent',
+  'cj-plus-que-parfait',
+  'cj-futur-anterieur',
+  'cj-conditionnel-passe',
+  'cj-subjonctif-passe',
+  'cj-modes-impersonnels',
+  'cj-bilan',
+  'cj-passe-simple',
+  'cj-subjonctif-imparfait',
+  'near-future',
+  'recent-past-progressive',
+  'g-ir-re-verbs',
+  'plus-que-parfait',
+  'gerund',
+  'gr-past-infinitive-apres',
+  'gr-reported-speech-past',
+  'past-conditional',
+  'futur-anterieur',
+  'subjunctive-or-indicative',
+  'participles',
+  'gr-subjunctive-relatives-superlatives',
+  'gr-participle-clauses',
+  'gr-conditional-journalistic',
+  'passe-simple',
+  'g-tense-harmony',
+  'gr-conditional-second-form',
 ];
 
 const EARLIER_SPECS = [
@@ -151,32 +181,16 @@ const STREAMS = [
   ...EARLIER_SPECS,
 ];
 
-function extractCourseLessons(courseId) {
+/** How many lessons a course has: the video names them by number. */
+function countCourseLessons(courseId) {
   const file = path.join(REPO_ROOT, 'frontend', 'src', 'learn', 'content', 'courses', `${courseId}.ts`);
   const txt = fs.readFileSync(file, 'utf8');
-  const out = [];
-  if (txt.includes("from '../dsl'") || txt.includes('lesson(')) {
-    const rx = /lesson\(\s*C\s*,\s*(\d+)\s*,\s*\[[^\]]+\]\s*,\s*b\(\s*'((?:\\'|[^'])*)'\s*,\s*'((?:\\'|[^'])*)'\s*\)\s*,\s*b\(\s*'((?:\\'|[^'])*)'\s*,\s*'((?:\\'|[^'])*)'\s*\)/g;
-    for (const m of txt.matchAll(rx)) {
-      out.push({
-        id: `${courseId}-${m[1]}`,
-        title: { en: m[2].replace(/\\'/g, "'"), fr: m[3].replace(/\\'/g, "'") },
-        subtitle: { en: m[4].replace(/\\'/g, "'"), fr: m[5].replace(/\\'/g, "'") },
-      });
-    }
-  }
-  if (!out.length) {
-    const rx = /\{\s*id:\s*'([a-z0-9-]+)'[\s\S]{0,300}?title:\s*b\(\s*'((?:\\'|[^'])*)'\s*,\s*'((?:\\'|[^'])*)'\s*\)\s*,\s*summary:\s*b\(\s*'((?:\\'|[^'])*)'\s*,\s*'((?:\\'|[^'])*)'\s*\)/g;
-    for (const m of txt.matchAll(rx)) {
-      out.push({
-        id: m[1],
-        title: { en: m[2].replace(/\\'/g, "'"), fr: m[3].replace(/\\'/g, "'") },
-        subtitle: { en: m[4].replace(/\\'/g, "'"), fr: m[5].replace(/\\'/g, "'") },
-      });
-    }
-  }
-  if (!out.length) throw new Error(`Could not extract lessons from ${file}`);
-  return out;
+  const numbers = new Set([
+    ...[...txt.matchAll(/lesson\(\s*(?:C|'[^']+')\s*,\s*(\d+)\s*,/g)].map((m) => Number(m[1])),
+    ...[...txt.matchAll(new RegExp(`id:\\s*'${courseId}-(\\d+)'`, 'g'))].map((m) => Number(m[1])),
+  ]);
+  if (!numbers.size) throw new Error(`Could not find the lessons of ${file}`);
+  return Math.max(...numbers);
 }
 
 function parseSceneStarts(htmlFile) {
@@ -193,236 +207,69 @@ function parseSceneStarts(htmlFile) {
   return map;
 }
 
-function formatDurationLabel(sec) {
-  const whole = Math.max(1, Math.round(sec));
-  const m = Math.floor(whole / 60);
-  const s = whole % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
-
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
-function normalizeChapters(rawChapters, totalSec) {
-  const sorted = rawChapters
-    .map((c) => ({ ...c, startSec: round2(Math.max(0, c.startSec)) }))
-    .sort((a, b) => a.startSec - b.startSec);
-
-  return sorted.map((c, i) => {
-    const nextStart = i + 1 < sorted.length ? sorted[i + 1].startSec : round2(totalSec);
-    const endSec = round2(Math.max(c.startSec + 0.5, nextStart));
-    return { ...c, endSec };
+/** Parts in order: [second it starts, kind, lesson number]. */
+function tidyParts(raw, totalSec) {
+  const parts = raw
+    .map(([start, kind, lesson]) => [round2(Math.max(0, start)), kind, ...(lesson ? [lesson] : [])])
+    .sort((a, b) => a[0] - b[0]);
+  parts.forEach(([start], i) => {
+    const end = i + 1 < parts.length ? parts[i + 1][0] : round2(totalSec);
+    if (!(end > start)) throw new Error(`Part ${i + 1} starts at ${start}s and ends at ${end}s`);
   });
+  return parts;
 }
 
-function lessonSlice(lessons, idx) {
-  return lessons[Math.min(idx, lessons.length - 1)];
-}
+function buildParts({ stream, courseId, durationSec, lessonCount, scenes }) {
+  const at = (id, otherwise) => scenes.get(id)?.start ?? otherwise;
+  // A video with more parts than the course has lessons: the last lesson takes the rest.
+  const lessonNo = (n) => Math.min(n, lessonCount);
 
-function buildChaptersForCourse({ stream, courseId, durationSec, lessons, scenes }) {
   if (stream.kind === 'studio') {
-    // Ladder course `tef-speaking` maps its 3 core exam modules (A -> B -> C1/C2) to levels B1/B2/C1
-    const lessonPick = (n) => {
-      if (courseId === 'tef-speaking') {
-        const targetIdx = Math.min(lessons.length - 1, n + 1); // 1->idx 2 (B1), 2->idx 3 (B2), 3->idx 4 (C1)
-        return lessons[targetIdx];
-      }
-      return lessonSlice(lessons, n - 1);
-    };
-    const l1 = lessonPick(1);
-    const l2 = lessonPick(2);
-    const l3 = lessonPick(3);
-
-    const ch1 = scenes.get('ch1')?.start ?? 45;
-    const ch2 = scenes.get('ch2')?.start ?? 110;
-    const ch3 = scenes.get('ch3')?.start ?? 175;
-    const dlg = scenes.get('dialogue')?.start ?? 215;
-    const pr = scenes.get('practice')?.start ?? 245;
-    const sum = scenes.get('summary')?.start ?? Math.max(pr + 10, durationSec - 28);
-
-    return normalizeChapters([
-      {
-        id: 'intro',
-        startSec: 0,
-        kind: 'intro',
-        title: { en: 'Welcome & Course Roadmap', fr: 'Bienvenue et plan du cours' },
-        subtitle: { en: 'Overview of the lessons and practice goals', fr: 'Aperçu des leçons et des objectifs' },
-      },
-      {
-        id: 'lesson-1',
-        startSec: ch1,
-        kind: 'lesson',
-        lessonId: l1.id,
-        lessonNum: 1,
-        title: { en: `Lesson 1 · ${l1.title.en}`, fr: `Leçon 1 · ${l1.title.fr}` },
-        subtitle: l1.subtitle,
-      },
-      {
-        id: 'lesson-2',
-        startSec: ch2,
-        kind: 'lesson',
-        lessonId: l2.id,
-        lessonNum: 2,
-        title: { en: `Lesson 2 · ${l2.title.en}`, fr: `Leçon 2 · ${l2.title.fr}` },
-        subtitle: l2.subtitle,
-      },
-      {
-        id: 'lesson-3',
-        startSec: ch3,
-        kind: 'lesson',
-        lessonId: l3.id,
-        lessonNum: 3,
-        title: { en: `Lesson 3 · ${l3.title.en}`, fr: `Leçon 3 · ${l3.title.fr}` },
-        subtitle: l3.subtitle,
-      },
-      {
-        id: 'dialogue',
-        startSec: dlg,
-        kind: 'dialogue',
-        title: { en: 'Real-Life Dialogue', fr: 'Dialogue en situation réelle' },
-        subtitle: { en: 'Hear the core patterns in natural speech', fr: 'Écoutez les structures en contexte réel' },
-      },
-      {
-        id: 'practice',
-        startSec: pr,
-        kind: 'practice',
-        title: { en: 'Guided Spoken Drills', fr: 'Exercices oraux guidés' },
-        subtitle: { en: '3-second active recall speaking prompts', fr: 'Répétition active chronométrée en 3 secondes' },
-      },
-      {
-        id: 'summary',
-        startSec: sum,
-        kind: 'summary',
-        title: { en: 'Course Summary & Key Takeaways', fr: 'Résumé du cours et points clés' },
-        subtitle: { en: 'Recap before taking your 10-question quiz', fr: 'Bilan avant le quiz final de 10 questions' },
-      },
+    // The levelled course `tef-speaking`: its 3 parts teach the levels B1, B2 and C1 (lessons 3 to 5).
+    const pick = (n) => (courseId === 'tef-speaking' ? lessonNo(n + 2) : lessonNo(n));
+    const found = [1, 2, 3, 4, 5].filter((n) => scenes.has(`ch${n}`));
+    const usual = { 1: 45, 2: 110, 3: 175, 4: 225, 5: 270 };
+    const practice = at('practice', 245);
+    return tidyParts([
+      [0, 'intro'],
+      ...(found.length ? found : [1, 2, 3]).map((n) => [at(`ch${n}`, usual[n]), 'lesson', pick(n)]),
+      [at('dialogue', 215), 'dialogue'],
+      [practice, 'practice'],
+      [at('summary', Math.max(practice + 10, durationSec - 28)), 'summary'],
     ], durationSec);
   }
 
   if (stream.kind === 'v2') {
-    const chDivs = [1, 2, 3, 4, 5]
-      .map((n) => ({ n, scene: scenes.get(`ch${n}_div`) }))
-      .filter((x) => Boolean(x.scene));
-
-    const pr = scenes.get('sc_pr_intro')?.start ?? Math.max(durationSec * 0.78, (chDivs.at(-1)?.scene.start || 60) + 30);
-    const sum = scenes.get('sc_outro')?.start ?? Math.max(pr + 15, durationSec - 30);
-
-    const list = [
-      {
-        id: 'intro',
-        startSec: 0,
-        kind: 'intro',
-        title: { en: 'Welcome & Course Roadmap', fr: 'Bienvenue et plan du cours' },
-        subtitle: { en: 'How every part of this lesson fits together', fr: 'Comment chaque étape du cours s’articule' },
-      },
-    ];
-
-    for (const { n, scene } of chDivs) {
-      const targetLesson = lessonSlice(lessons, n - 1);
-      list.push({
-        id: `lesson-${n}`,
-        startSec: scene.start,
-        kind: 'lesson',
-        lessonId: targetLesson.id,
-        lessonNum: n,
-        title: { en: `Part ${n} · ${targetLesson.title.en}`, fr: `Partie ${n} · ${targetLesson.title.fr}` },
-        subtitle: targetLesson.subtitle,
-      });
-    }
-
-    list.push(
-      {
-        id: 'practice',
-        startSec: pr,
-        kind: 'practice',
-        title: { en: 'Guided Spoken Drills', fr: 'Exercices oraux guidés' },
-        subtitle: { en: 'Active recall speaking check before the quiz', fr: 'Entraînement oral rapide avant le quiz' },
-      },
-      {
-        id: 'summary',
-        startSec: sum,
-        kind: 'summary',
-        title: { en: 'Course Summary & Key Takeaways', fr: 'Résumé du cours et points clés' },
-        subtitle: { en: 'Final recap before testing yourself', fr: 'Bilan final avant votre évaluation' },
-      }
-    );
-
-    return normalizeChapters(list, durationSec);
-  }
-
-  if (stream.kind === 'v1') {
-    const b1a = scenes.get('b1a')?.start ?? round2(durationSec * 0.22);
-    const x0 = scenes.get('x0')?.start ?? round2(durationSec * 0.34);
-    const mid = round2((x0 + durationSec) / 2);
-    const l1 = lessonSlice(lessons, 0);
-    const l2 = lessonSlice(lessons, 1);
-    const l3 = lessonSlice(lessons, 2);
-
-    return normalizeChapters([
-      {
-        id: 'intro',
-        startSec: 0,
-        kind: 'intro',
-        title: { en: 'Overview & Core Mechanics', fr: 'Vue d’ensemble et mécanisme' },
-        subtitle: { en: 'Concept introduction and formation rules', fr: 'Présentation du principe et règles de base' },
-      },
-      {
-        id: 'lesson-1',
-        startSec: b1a,
-        kind: 'lesson',
-        lessonId: l1.id,
-        lessonNum: 1,
-        title: { en: `Lesson 1 · ${l1.title.en}`, fr: `Leçon 1 · ${l1.title.fr}` },
-        subtitle: l1.subtitle,
-      },
-      {
-        id: 'lesson-2',
-        startSec: x0,
-        kind: 'lesson',
-        lessonId: l2.id,
-        lessonNum: 2,
-        title: { en: `Lesson 2 · ${l2.title.en}`, fr: `Leçon 2 · ${l2.title.fr}` },
-        subtitle: l2.subtitle,
-      },
-      {
-        id: 'lesson-3',
-        startSec: mid,
-        kind: 'lesson',
-        lessonId: l3.id,
-        lessonNum: 3,
-        title: { en: `Lesson 3 · ${l3.title.en}`, fr: `Leçon 3 · ${l3.title.fr}` },
-        subtitle: l3.subtitle,
-      },
+    const found = [1, 2, 3, 4, 5].filter((n) => scenes.has(`ch${n}_div`));
+    const lastStart = at(`ch${found.at(-1)}_div`, 60);
+    const practice = at('sc_pr_intro', Math.max(durationSec * 0.78, lastStart + 30));
+    return tidyParts([
+      [0, 'intro'],
+      ...found.map((n) => [at(`ch${n}_div`), 'lesson', lessonNo(n)]),
+      [practice, 'practice'],
+      [at('sc_outro', Math.max(practice + 15, durationSec - 30)), 'summary'],
     ], durationSec);
   }
 
-  // short (`mon-ton-son` -> `possessives`)
-  const l1 = lessonSlice(lessons, 0);
-  return normalizeChapters([
-    {
-      id: 'intro',
-      startSec: 0,
-      kind: 'intro',
-      title: { en: 'Core Rule: Noun Agreement', fr: 'Règle clé : l’accord avec le nom' },
-      subtitle: { en: 'Understanding mon, ma, mes in everyday French', fr: 'Comprendre mon, ma, mes au quotidien' },
-    },
-    {
-      id: 'lesson-1',
-      startSec: round2(durationSec * 0.28),
-      kind: 'lesson',
-      lessonId: l1.id,
-      lessonNum: 1,
-      title: { en: `Lesson 1 · ${l1.title.en}`, fr: `Leçon 1 · ${l1.title.fr}` },
-      subtitle: l1.subtitle,
-    },
-    {
-      id: 'practice',
-      startSec: round2(durationSec * 0.72),
-      kind: 'practice',
-      title: { en: 'Quick Spoken Check', fr: 'Mise en pratique rapide' },
-      subtitle: { en: 'Follow straight into the full interactive course', fr: 'Passez ensuite au quiz interactif complet' },
-    },
+  if (stream.kind === 'v1') {
+    const second = at('x0', round2(durationSec * 0.34));
+    return tidyParts([
+      [0, 'intro'],
+      [at('b1a', round2(durationSec * 0.22)), 'lesson', 1],
+      [second, 'lesson', lessonNo(2)],
+      [(second + durationSec) / 2, 'lesson', lessonNo(3)],
+    ], durationSec);
+  }
+
+  // short (`mon-ton-son` → `possessives`)
+  return tidyParts([
+    [0, 'intro'],
+    [durationSec * 0.28, 'lesson', 1],
+    [durationSec * 0.72, 'practice'],
   ], durationSec);
 }
 
@@ -444,7 +291,7 @@ async function main() {
   const concArg = args.find((a) => a.startsWith('--concurrency='));
   const concurrency = concArg ? Math.max(1, Math.min(4, Number(concArg.split('=')[1]) || 2)) : 2;
 
-  console.log(`▸ Processing ${STREAMS.length} video streams covering 55 courses (concurrency=${concurrency})...`);
+  console.log(`▸ Processing ${STREAMS.length} video streams (concurrency=${concurrency})...`);
 
   const durations = new Map();
   let completed = 0;
@@ -469,7 +316,7 @@ async function main() {
     }
   }
 
-  // Audit security + build 55-course manifest
+  // Check every stream, then list the courses
   const manifest = {};
   let totalHlsBytes = 0;
   let totalSegs = 0;
@@ -484,8 +331,11 @@ async function main() {
     if (files.some((f) => /\.(mp4|key)$/i.test(f))) {
       throw new Error(`Security check failed: raw .mp4 or .key found inside ${outDir}`);
     }
-    if (!files.includes('index.m3u8') || !files.includes('poster.jpg') || !files.includes('en.vtt')) {
+    if (!files.includes('index.m3u8') || !files.includes('poster.jpg')) {
       throw new Error(`Incomplete HLS directory for ${stream.streamId}`);
+    }
+    if (files.some((f) => /\.vtt$/i.test(f)) || !fs.existsSync(captionsFile(stream.streamId))) {
+      throw new Error(`Captions of ${stream.streamId}: they belong in ${captionsFile(stream.streamId)}, not in the public folder`);
     }
     const segs = files.filter((f) => /^seg_\d+\.ts$/i.test(f));
     if (!segs.length) throw new Error(`No .ts segments in ${outDir}`);
@@ -496,40 +346,24 @@ async function main() {
     const scenes = parseSceneStarts(stream.html);
 
     for (const courseId of stream.courses) {
-      const lessons = extractCourseLessons(courseId);
-      const validIds = new Set(lessons.map((l) => l.id));
-      const chapters = buildChaptersForCourse({ stream, courseId, durationSec, lessons, scenes });
-
-      // Validate chapter monotonic timing and lessonId integrity
-      for (const ch of chapters) {
-        if (!(ch.endSec > ch.startSec)) {
-          throw new Error(`Invalid chapter bounds in ${courseId}:${ch.id}`);
-        }
-        if (ch.lessonId && !validIds.has(ch.lessonId)) {
-          throw new Error(`Invalid lessonId ${ch.lessonId} referenced in ${courseId}:${ch.id}`);
-        }
-      }
-
       manifest[courseId] = {
-        courseId,
-        ...(courseId !== stream.streamId ? { streamId: stream.streamId } : {}),
-        durationSec,
-        durationLabel: formatDurationLabel(durationSec),
-        posterPath: `/learn/video/hls/${stream.streamId}/poster.jpg`,
-        captionsPath: `/learn/video/hls/${stream.streamId}/en.vtt`,
-        chapters,
+        ...(courseId !== stream.streamId ? { s: stream.streamId } : {}),
+        d: durationSec,
+        p: buildParts({ stream, courseId, durationSec, lessonCount: countCourseLessons(courseId), scenes }),
       };
     }
   }
 
   const outTsPath = path.join(REPO_ROOT, 'frontend', 'src', 'learn', 'video', 'courseVideosData.ts');
-  const fileHeader = [
-    '// Auto-generated by frontend/scripts/pack-all-course-videos.mjs — do not edit manually.',
-    "import type { CourseVideoMeta } from './courseVideos';",
+  fs.writeFileSync(outTsPath, [
+    '// Written by frontend/scripts/pack-all-course-videos.mjs: do not edit by hand.',
+    "import type { VideoEntry } from './courseVideos';",
     '',
-    'export const COURSE_VIDEOS_DATA: Record<string, CourseVideoMeta> = ',
-  ].join('\n');
-  fs.writeFileSync(outTsPath, `${fileHeader}${JSON.stringify(manifest, null, 2)};\n`, 'utf8');
+    'export const COURSE_VIDEOS_DATA: Record<string, VideoEntry> = {',
+    ...Object.entries(manifest).map(([id, entry]) => `  '${id}': ${JSON.stringify(entry)},`),
+    '};',
+    '',
+  ].join('\n'), 'utf8');
 
   const gb = (totalHlsBytes / 1073741824).toFixed(2);
   console.log(`\n✓ Packaged ${STREAMS.length} protected streams (${totalSegs} .ts segments, ${(totalHlsBytes / 1048576).toFixed(1)} MB / ${gb} GiB).`);

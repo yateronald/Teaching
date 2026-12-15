@@ -5,11 +5,13 @@ import { useSyncExternalStore } from 'react';
 import { LEVELS, type Level } from './types';
 import { trackLearning } from '../utils/siteAnalytics';
 import { isSignedIn, signedInUserId } from './account/store';
-import { notifyProgressChanged, notifyProgressReset } from './account/progressSyncBus';
+import { notifyProgressChanged, notifyProgressReset, withoutProgressSync } from './account/progressSyncBus';
 import { applyFreezes, mergeHabits, streakFrom, type HabitFields } from './habits/model';
 
 export interface LessonRecord { best: number; at: number; attempts: number }
 export interface FinalRecord { best: number; passed: boolean; at: number }
+/** A course video: where the learner stopped, how far they watched, and when they reached the end. */
+export interface VideoRecord { sec: number; max: number; at: number; done?: number }
 export interface TextRecord { best: number; total: number; at: number; attempts: number }
 
 export type RecentActivityKind =
@@ -60,6 +62,8 @@ export interface Progress extends HabitFields {
   daily?: { day: string; guesses: string[]; won: boolean; streak: number; lastWin?: string; wins: number };
   /** Reading texts (practice space): best number of right answers out of `total`. */
   texts?: Record<string, TextRecord>;
+  /** Course videos, by course. */
+  videos?: Record<string, VideoRecord>;
   /** Name printed on certificates. */
   name?: string;
   /** Learner's weekly study target (days per week, 1..7). */
@@ -133,12 +137,50 @@ export function useProgress(): Progress {
   return useSyncExternalStore(subscribe, load, () => EMPTY);
 }
 
+/**
+ * What a visitor without an account finished since the page was opened. Kept in
+ * memory only, never stored or sent: it lets a course video go on after a quiz.
+ */
+let visit: Pick<Progress, 'lessons' | 'videos'> = { lessons: {} };
+
+/** The lessons finished: those of the account, or of this visit when nobody is signed in. */
+export function useFinishedLessons(): Record<string, LessonRecord> {
+  return useSyncExternalStore(subscribe, () => (isSignedIn() ? load() : visit).lessons, () => EMPTY.lessons);
+}
+
+export function useVideoRecord(courseId: string): VideoRecord | undefined {
+  return useSyncExternalStore(subscribe, () => getVideoRecord(courseId), () => undefined);
+}
+
+export const getVideoRecord = (courseId: string): VideoRecord | undefined => (isSignedIn() ? load() : visit).videos?.[courseId];
+
+/**
+ * Keeps the position in a course video. `sync`: also send it to the account
+ * (at a pause, a quiz or the end; not every few seconds while it plays).
+ */
+export function recordVideo(courseId: string, sec: number, { done = false, sync = false } = {}) {
+  if (typeof window === 'undefined' || !Number.isFinite(sec)) return;
+  const prev = getVideoRecord(courseId);
+  const now = Date.now();
+  const s = Math.round(Math.max(0, sec) * 10) / 10;
+  const end = prev?.done ?? (done ? now : undefined);
+  const videos = { [courseId]: { sec: s, max: Math.max(prev?.max ?? 0, s), at: now, ...(end ? { done: end } : {}) } };
+  if (!isSignedIn()) {
+    visit = { ...visit, videos: { ...visit.videos, ...videos } };
+    listeners.forEach(l => l());
+    return;
+  }
+  const keep = () => { const p = load(); save({ ...p, videos: { ...p.videos, ...videos } }); };
+  if (sync) keep(); else withoutProgressSync(keep);
+}
+
 export function getProgressSnapshot(): Progress {
   return load();
 }
 
 export function clearProgressCache() {
   state = EMPTY;
+  visit = { lessons: {} };
   loadedForKey = null;
   listeners.forEach(l => l());
 }
@@ -172,6 +214,18 @@ function mergeRecentLists(a: RecentActivityItem[] | undefined, b: RecentActivity
 
 function appendRecent(cur: RecentActivityItem[] | undefined, item: RecentActivityItem): RecentActivityItem[] {
   return mergeRecentLists(cur, [item]);
+}
+
+/** The latest position wins; how far it was watched and the end are kept. */
+export function mergeVideos(cur: Progress['videos'], inc: Progress['videos']): Record<string, VideoRecord> {
+  const videos = { ...(cur ?? {}) };
+  for (const [id, r] of Object.entries(inc ?? {})) {
+    const prev = videos[id];
+    if (!prev) { videos[id] = r; continue; }
+    const done = Math.max(prev.done ?? 0, r.done ?? 0);
+    videos[id] = { sec: r.at >= prev.at ? r.sec : prev.sec, max: Math.max(prev.max, r.max), at: Math.max(prev.at, r.at), ...(done ? { done } : {}) };
+  }
+  return videos;
 }
 
 export function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progress {
@@ -222,6 +276,7 @@ export function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progr
   for (const [id, stars] of Object.entries(inc.story ?? {})) {
     story[id] = Math.max(story[id] ?? 0, Number(stars) || 0);
   }
+  const videos = mergeVideos(cur.videos, inc.videos);
   const days = [...new Set([...(cur.days ?? []), ...(inc.days ?? [])])].sort().slice(-MAX_DAYS);
   const badges = [...new Set([...(cur.badges ?? []), ...(inc.badges ?? [])])];
   const recent = mergeRecentLists(cur.recent, inc.recent);
@@ -282,6 +337,7 @@ export function mergeProgressLocal(cur: Progress, inc: Partial<Progress>): Progr
     ...(Object.keys(courseTests).length ? { courseTests } : {}),
     ...(Object.keys(games).length ? { games } : {}),
     ...(Object.keys(story).length ? { story } : {}),
+    ...(Object.keys(videos).length ? { videos } : {}),
     ...(placement ? { placement } : {}),
     ...(daily ? { daily } : {}),
     ...(last ? { last } : {}),
@@ -355,7 +411,12 @@ export function recordLesson(
   last: Progress['last'],
   meta?: { title?: string; course?: string; path?: string },
 ): { fresh: BadgeId[]; improved: boolean } {
-  if (!isSignedIn()) return { fresh: [], improved: false };
+  if (!isSignedIn()) {
+    const seen = visit.lessons[id];
+    visit = { ...visit, lessons: { ...visit.lessons, [id]: { best: Math.max(seen?.best ?? 0, score), at: Date.now(), attempts: (seen?.attempts ?? 0) + 1 } } };
+    listeners.forEach(l => l());
+    return { fresh: [], improved: false };
+  }
   const p = load();
   const prev = p.lessons[id];
   const now = Date.now();

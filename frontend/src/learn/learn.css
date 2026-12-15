@@ -2070,6 +2070,7 @@ a.lx-pmenu-item:hover { background: var(--paper); border-color: var(--line); }
 .crs-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 10px 0 0 !important; color: var(--subtle); font-size: 12.5px; }
 .crs-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .crs-meta span + span::before { content: '·'; margin: 0 7px; color: var(--line); }
+.crs-video { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-weight: 700; white-space: nowrap; }
 .crs-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; }
 .crs-free { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 12px; font-weight: 750; }
 .crs-progress { display: flex; flex: 1; align-items: center; gap: 8px; max-width: 60%; }
