@@ -3,7 +3,8 @@
 // frontend/public/learn/video/hls/<streamId>/ while keeping the 16-byte decryption
 // key exclusively in backend/private/course-videos/<streamId>.key.
 // The captions are the whole script in clear: they go to backend/data/course-captions/,
-// and the server sends them only to accounts that may watch the video.
+// and the server sends them only to accounts that may watch the video. To write the
+// captions again without new segments and a new key: course-captions.mjs.
 //
 // Usage:
 //   node frontend/scripts/pack-course-video.mjs <streamId> [--input=<mp4>] [--html=<html>] [--force]
@@ -15,43 +16,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { captionsFile, writeCaptions } from './course-captions.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
-
-/** The captions of a video: kept by the server, never in the public folder. */
-export const captionsFile = (streamId) => path.join(REPO_ROOT, 'backend', 'data', 'course-captions', `${streamId}.vtt`);
-
-function decodeHtml(str) {
-  return str
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&apos;|&#0?39;|&rsquo;/gi, '\u2019')
-    .replace(/&lsquo;/gi, '\u2018')
-    .replace(/&ldquo;/gi, '\u201C')
-    .replace(/&rdquo;/gi, '\u201D')
-    .replace(/&mdash;/gi, '\u2014')
-    .replace(/&ndash;/gi, '\u2013')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function toVttTime(sec) {
-  const clamped = Math.max(0, sec);
-  const ms = Math.round(clamped * 1000);
-  const hh = String(Math.floor(ms / 3600000)).padStart(2, '0');
-  const mm = String(Math.floor((ms % 3600000) / 60000)).padStart(2, '0');
-  const ss = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
-  const mmm = String(ms % 1000).padStart(3, '0');
-  return `${hh}:${mm}:${ss}.${mmm}`;
-}
 
 export async function probeDuration(filePath) {
   const { stdout } = await execFileAsync(
@@ -174,29 +143,7 @@ export async function packCourseVideo({
       posterPath,
     ]);
 
-    const html = fs.readFileSync(resolvedHtml, 'utf8');
-    const capRx = /<div\b[^>]*class="[^"]*\bclip\s+cap\b[^"]*"[^>]*data-start="([^"]+)"[^>]*data-duration="([^"]+)"[^>]*>([\s\S]*?)<\/div>/gi;
-    const vttLines = ['WEBVTT', ''];
-    let cueCount = 0;
-    let prevEnd = 0;
-
-    for (const m of html.matchAll(capRx)) {
-      const rawStart = Number(m[1]);
-      const dur = Number(m[2]);
-      const text = decodeHtml(m[3]);
-      if (!Number.isFinite(rawStart) || !Number.isFinite(dur) || dur <= 0 || !text) continue;
-      const start = Math.max(prevEnd, rawStart);
-      const end = Math.max(start + 0.2, rawStart + dur);
-      prevEnd = end;
-      cueCount++;
-      vttLines.push(`${cueCount}`);
-      vttLines.push(`${toVttTime(start)} --> ${toVttTime(end)}`);
-      vttLines.push(text);
-      vttLines.push('');
-    }
-
-    fs.mkdirSync(path.dirname(captionsFile(streamId)), { recursive: true });
-    fs.writeFileSync(captionsFile(streamId), vttLines.join('\n'), 'utf8');
+    const cueCount = (await writeCaptions(streamId, path.dirname(resolvedHtml))).length;
     const segments = fs.readdirSync(outDir).filter((f) => /^seg_\d+\.ts$/i.test(f));
 
     if (!quiet) {

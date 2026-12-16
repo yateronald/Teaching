@@ -11,7 +11,7 @@ import {
 } from '@ant-design/icons';
 import { itemTier, lessonTier } from '../access';
 import { openPremiumModal } from '../account/premiumModal';
-import { LockActionPill } from '../account/PremiumWidget';
+import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
@@ -364,8 +364,9 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
                 lang={lang}
                 plan={plan}
                 mounted={mounted}
-                showClassroomLink={false}
+                mine={mounted && saved.picked && saved.goal === goal && saved.level === level}
               />
+              <PremiumInfoWidget lang={lang} variant="banner" />
             </div>
 
             {/* Tab 2: Browse ALL Resources at this CEFR Level */}

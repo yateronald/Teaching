@@ -14,6 +14,7 @@ import { sourceOf } from '../../locale/core';
 import type { Tier } from '../access';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { openPremiumModal } from '../account/premiumModal';
+import { useProgressLoaded } from '../account/progressSync';
 import { isTierLocked, useAccount } from '../account/store';
 import { stop as stopAudio } from '../audio';
 import { coursePath } from '../catalog';
@@ -21,10 +22,10 @@ import { markWatching, useStudyClock } from '../habits/useStudyClock';
 import { LessonEndNote } from '../habits/LessonBits';
 import { saveLessonResult, type LessonResult } from '../lessonResult';
 import { Overlay, useScrollLock } from '../pages/LessonPage';
-import { finalPath, hubPath, lessonPath } from '../paths';
+import { finalPath, lessonPath } from '../paths';
 import EndScreen, { celebrate, ScoreRing } from '../player/EndScreen';
 import Player, { playableSteps, type PlayerOutcome } from '../player/Player';
-import { PASS_MARK, recordVideo, updateProgress, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
+import { PASS_MARK, getVideoRecord, recordVideo, updateProgress, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
 import { useMounted } from '../shell';
 import { tx, txSource, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { UI } from '../ui';
@@ -36,7 +37,7 @@ import { STOP_MARGIN, lessonsOutsideVideo, openStops, partOfLesson, quizStops, r
 import './courseVideo.css';
 
 /** What the course page can ask: play the video, from where the learner stopped. */
-export interface StudioHandle { start: () => void }
+export interface StudioHandle { start: () => void; pause: () => void }
 
 interface Props {
   ref?: React.Ref<StudioHandle>;
@@ -48,6 +49,8 @@ interface Props {
   locked?: { tier: Tier; onUnlock: () => void };
   /** A levelled course opened from a study path: the lesson of that level. */
   pathLessonId?: string;
+  /** Shows the learning path of this course. */
+  onPath: () => void;
 }
 
 /** The exercises of a lesson; `places`: where each one stands in the whole lesson (the mistakes notebook uses it). */
@@ -68,13 +71,14 @@ const PART_ICON: Record<PartKind, React.ReactNode> = {
   intro: <FlagOutlined />, lesson: <ReadOutlined />, dialogue: <CommentOutlined />, practice: <FormOutlined />, summary: <FileTextOutlined />,
 };
 
-export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, pathLessonId }: Props) {
+export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, pathLessonId, onPath }: Props) {
   const t = VIDEO[lang];
   const account = useAccount();
   const mounted = useMounted();
   const finished = useFinishedLessons();
   const progress = useProgress();
   const record = useVideoRecord(course.id);
+  const loaded = useProgressLoaded();
   const levelled = !!course.ladder;
   const courseTitle = tx(course.title, lang);
 
@@ -136,9 +140,18 @@ export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, p
 
   const keep = useCallback((sec: number, how?: { done?: boolean; sync?: boolean }) => {
     at.current = sec;
+    // Started before the saved place arrived: nothing is written over it.
+    if (!loaded && !how?.done) return;
     kept.current = sec;
     recordVideo(course.id, sec, how);
-  }, [course.id]);
+  }, [course.id, loaded]);
+  // It arrives while the video already plays from the start: on to where the learner stopped.
+  useEffect(() => {
+    const now = player.current?.position();
+    if (!loaded || now === undefined) return;
+    const saved = resumeAt(video, getVideoRecord(course.id)?.sec);
+    if (saved > now + 5) player.current?.open(saved); else if (now > 5) keep(now);
+  }, [loaded, course.id, video, keep]);
 
   // Leaving the page, or this tab, in the middle of the video.
   useEffect(() => {
@@ -175,7 +188,7 @@ export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, p
     if (wasFull.current) { wasFull.current = false; player.current?.setFullscreen(true); }
     player.current?.play(sec);
   }, []);
-  useImperativeHandle(ref, () => ({ start: () => play() }), [play]);
+  useImperativeHandle(ref, () => ({ start: () => play(), pause: () => player.current?.pause() }), [play]);
 
   // ── Quizzes ──
   const onUnlock = locked?.onUnlock;
@@ -315,6 +328,7 @@ export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, p
             open={open}
             levelled={levelled}
             startSec={startSec}
+            waiting={!loaded}
             reached={reached}
             free={free}
             held={!!dialog || !!quiz}
@@ -444,7 +458,7 @@ export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, p
             {levelled
               ? <a href="#syllabus" data-first className="lp-btn lp-btn-primary lp-btn-lg" onClick={() => { player.current?.setFullscreen(false); setDialog(null); }}>{t.toLevels} <ArrowRightOutlined /></a>
               : !finalDone?.passed && <Link to={finalHref} data-first onClick={openFinal} className="lp-btn lp-btn-primary lp-btn-lg">{finalLocked ? <CrownFilled /> : <TrophyOutlined />} {t.toFinal}</Link>}
-            <Link to={hubPath(lang)} className="lp-btn lp-btn-ghost lp-btn-lg">{t.toPath}</Link>
+            <button type="button" className="lp-btn lp-btn-ghost lp-btn-lg" onClick={() => { player.current?.setFullscreen(false); setDialog(null); onPath(); }}>{t.toPath}</button>
             <button type="button" className="lx-link" onClick={() => play(0)}>{t.watchAll}</button>
           </div>
           {!account.user && <LoginTrackReminder lang={lang} context="course" variant="compact" />}

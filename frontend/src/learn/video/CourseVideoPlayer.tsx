@@ -56,6 +56,8 @@ interface Props {
   levelled: boolean;
   /** Where the video starts again. */
   startSec: number;
+  /** The place kept for the learner is still on its way: a click on « play » waits for it. */
+  waiting: boolean;
   /** The furthest second watched so far. */
   reached: number;
   /** The end was reached once: the learner moves freely. */
@@ -78,13 +80,15 @@ interface Props {
 /** Faster than normal only for a video already watched. */
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 const FIRST_SPEEDS = [0.75, 1];
+/** How long a click waits for the saved place, when the connection is slow. */
+const PATIENCE = 6000;
 
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 type WebkitDocument = Document & { webkitFullscreenElement?: Element; webkitExitFullscreen?: () => void };
 const fullscreenElement = () => document.fullscreenElement ?? (document as WebkitDocument).webkitFullscreenElement ?? null;
 
 export function CourseVideoPlayer({
-  ref, lang, title, video, partTitle, open, levelled, startSec, reached, free, held, lockedTier, onUnlock, onStop, onTime, onPlaying, onEnded, wide, onWide, onFullscreen,
+  ref, lang, title, video, partTitle, open, levelled, startSec, waiting, reached, free, held, lockedTier, onUnlock, onStop, onTime, onPlaying, onEnded, wide, onWide, onFullscreen,
 }: Props) {
   const t = VIDEO[lang];
   const { streamId, courseId } = video;
@@ -102,6 +106,8 @@ export function CourseVideoPlayer({
   const begin = useRef({ sec: 0, play: true });
 
   const [started, setStarted] = useState(false);
+  /** Asked to play before the saved place was known; `sec`: a place asked from the plan. */
+  const [queued, setQueued] = useState<{ sec?: number } | null>(null);
   const [epoch, setEpoch] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<'network' | 'browser' | null>(null);
@@ -124,8 +130,8 @@ export function CourseVideoPlayer({
 
   const tier = lockedTier ?? denied ?? undefined;
   // The stream's callbacks outlive a render: they read the latest values here.
-  const live = useRef({ open, levelled, held, speed, tier, startSec, free, onUnlock, onStop, onEnded, onFullscreen });
-  live.current = { open, levelled, held, speed, tier, startSec, free, onUnlock, onStop, onEnded, onFullscreen };
+  const live = useRef({ open, levelled, held, speed, tier, startSec, waiting, free, onUnlock, onStop, onEnded, onFullscreen });
+  live.current = { open, levelled, held, speed, tier, startSec, waiting, free, onUnlock, onStop, onEnded, onFullscreen };
 
   const showDock = useCallback(() => {
     window.clearTimeout(hideTimer.current);
@@ -174,18 +180,25 @@ export function CourseVideoPlayer({
     el.play().catch(() => setPlaying(false));
   }, [checkStop]);
 
-  const start = useCallback((sec: number, play = true) => {
+  const start = useCallback((sec: number) => {
     if (live.current.tier) { live.current.onUnlock(live.current.tier); return; }
+    setQueued(null);
     far.current = Math.max(far.current, sec);
-    begin.current = { sec, play };
+    begin.current = { sec, play: true };
     setTime(sec);
     setStarted(true);
     showDock();
   }, [showDock]);
 
+  /** The first « play »: from where the learner stopped, as soon as that is known. */
+  const startSaved = useCallback(() => {
+    if (live.current.waiting && !live.current.tier) setQueued({}); else start(live.current.startSec);
+  }, [start]);
+
   /** True when the video that is already open moved there. */
   const goTo = useCallback((sec: number): boolean => {
     if (live.current.tier) { live.current.onUnlock(live.current.tier); return false; }
+    if (!started && live.current.waiting) { setQueued({ sec }); return false; }
     const target = Math.max(0, Math.min(sec, video.durationSec - 0.5));
     const el = videoRef.current;
     const now = started && el ? el.currentTime : live.current.startSec;
@@ -217,12 +230,28 @@ export function CourseVideoPlayer({
   }, [started, goTo]);
 
   const toggle = useCallback(() => {
-    if (!started) { start(live.current.startSec); return; }
+    if (!started) { startSaved(); return; }
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) tryPlay(); else el.pause();
     showDock();
-  }, [started, start, tryPlay, showDock]);
+  }, [started, startSaved, tryPlay, showDock]);
+
+  // The saved place is here, or takes too long: the click is answered.
+  const answer = () => {
+    if (!queued) return;
+    live.current.waiting = false;
+    setQueued(null);
+    if (queued.sec === undefined) startSaved(); else goTo(queued.sec);
+  };
+  const answerRef = useRef(answer);
+  answerRef.current = answer;
+  useEffect(() => {
+    if (!queued) return;
+    if (!waiting) { answerRef.current(); return; }
+    const timer = window.setTimeout(() => answerRef.current(), PATIENCE);
+    return () => window.clearTimeout(timer);
+  }, [queued, waiting]);
 
   // ── Full screen ──
   const setFullscreen = useCallback((on: boolean) => {
@@ -261,19 +290,19 @@ export function CourseVideoPlayer({
 
   useImperativeHandle(ref, () => ({
     play: (sec) => {
-      if (!started) { start(sec ?? live.current.startSec); return; }
+      if (!started) { if (sec === undefined) startSaved(); else start(sec); return; }
       const el = videoRef.current;
       if (!el) return;
       if (sec !== undefined) { el.currentTime = sec; setTime(sec); }
       tryPlay();
       showDock();
     },
-    pause: () => videoRef.current?.pause(),
+    pause: () => { setQueued(null); videoRef.current?.pause(); },
     open: (sec) => { if (goTo(sec)) tryPlay(); },
     position: () => (started ? videoRef.current?.currentTime : undefined),
     isFullscreen: () => full !== null,
     setFullscreen,
-  }), [started, start, goTo, tryPlay, showDock, full, setFullscreen]);
+  }), [started, start, startSaved, goTo, tryPlay, showDock, full, setFullscreen]);
 
   // A quiz or a dialog opens: the video waits behind it.
   useEffect(() => { if (held) videoRef.current?.pause(); }, [held]);
@@ -489,7 +518,7 @@ export function CourseVideoPlayer({
       {!started && (
         <button type="button" className="cvp-poster" onClick={toggle}>
           <img src={mediaUrl(`/learn/video/hls/${streamId}/poster.jpg`)} alt="" draggable={false} decoding="async" />
-          <span className="cvp-bigplay" aria-hidden>{tier === 'premium' ? <CrownFilled /> : tier ? <LockOutlined /> : <CaretRightFilled />}</span>
+          {!queued && <span className="cvp-bigplay" aria-hidden>{tier === 'premium' ? <CrownFilled /> : tier ? <LockOutlined /> : <CaretRightFilled />}</span>}
           <span className="cvp-poster-copy">
             <strong>{tier === 'premium' ? t.unlockPremium : tier ? t.unlockFree : startSec > 0 ? t.posterResume(formatVideoTime(startSec)) : t.posterPlay(formatVideoTime(video.durationSec))}</strong>
             <small>{t.posterMeta(video.parts.length)}</small>
@@ -497,7 +526,7 @@ export function CourseVideoPlayer({
         </button>
       )}
       {idle && <button type="button" className="cvp-bigplay is-btn" onClick={toggle} aria-label={t.play}><CaretRightFilled /></button>}
-      {started && loading && !error && <div className="cvp-loader" role="status" aria-label={t.buffering}><span className="cvp-spinner" /></div>}
+      {(started ? loading && !error : !!queued) && <div className="cvp-loader" role="status" aria-label={t.buffering}><span className="cvp-spinner" /></div>}
       {error && (
         <div className="cvp-error" role="alert">
           <p>{error === 'browser' ? t.errorBrowser : t.errorNetwork}</p>

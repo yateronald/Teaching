@@ -709,6 +709,51 @@ function publicSourceText(visitorLists, rootDir) {
   return parts.join('\n');
 }
 
+/**
+ * Which of these texts are in a file? Same answer as `file.includes(text)` for each text,
+ * but the file is read once for all of them (75 million searches took 20 minutes).
+ *
+ * Each text is indexed by a hash of its first N characters, N = the shortest text. The hash of
+ * every N characters of the file is computed on the way (add one character, remove one), and
+ * where it is in the index the full text is compared. Equal characters always give the same
+ * hash, so no text can be missed; the full comparison removes the false matches.
+ * Returns the positions in `texts`, in order.
+ */
+function createTextFinder(texts) {
+  const short = []; // too short for a useful index: searched one by one
+  const indexed = [];
+  texts.forEach((t, i) => (t.length < 8 ? short : indexed).push(i));
+  const N = indexed.reduce((min, i) => Math.min(min, texts[i].length), Infinity);
+
+  const BASE = 16777619;
+  const byHash = new Map();
+  const maybe = new Uint8Array(1 << 20); // quick "not in the index" answer from the top 20 bits
+  for (const i of indexed) {
+    let h = 0;
+    for (let k = 0; k < N; k++) h = (Math.imul(h, BASE) + texts[i].charCodeAt(k)) | 0;
+    if (byHash.has(h)) byHash.get(h).push(i); else byHash.set(h, [i]);
+    maybe[h >>> 12] = 1;
+  }
+  let firstWeight = 1; // weight of the oldest character in the hash: BASE^(N-1)
+  if (indexed.length) for (let k = 1; k < N; k++) firstWeight = Math.imul(firstWeight, BASE);
+
+  return (file) => {
+    const found = new Set(short.filter(i => file.includes(texts[i])));
+    if (indexed.length && file.length >= N) {
+      let h = 0;
+      for (let k = 0; k < N - 1; k++) h = (Math.imul(h, BASE) + file.charCodeAt(k)) | 0;
+      for (let start = 0, end = N - 1; end < file.length; start++, end++) {
+        h = (Math.imul(h, BASE) + file.charCodeAt(end)) | 0;
+        if (maybe[h >>> 12] && byHash.has(h)) {
+          for (const i of byHash.get(h)) if (!found.has(i) && file.startsWith(texts[i], start)) found.add(i);
+        }
+        h = (h - Math.imul(file.charCodeAt(start), firstWeight)) | 0;
+      }
+    }
+    return [...found].sort((a, b) => a - b);
+  };
+}
+
 /** After the build: no sentence of a locked lesson or practice item may be in the published files. */
 function checkLeaks() {
   const dist = path.join(root, 'dist');
@@ -718,6 +763,7 @@ function checkLeaks() {
     process.exit(1);
   }
   const samples = JSON.parse(fs.readFileSync(samplesFile, 'utf8'));
+  const findSamples = createTextFinder(samples.map(s => s.text));
   const leaks = new Map();
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -725,7 +771,7 @@ function checkLeaks() {
       if (e.isDirectory()) { if (!['audio', 'img', 'texts'].includes(e.name)) walk(p); continue; }
       if (!/\.(html|js|mjs|json|txt|xml|css)$/.test(e.name)) continue;
       const text = fs.readFileSync(p, 'utf8');
-      for (const s of samples) if (text.includes(s.text)) leaks.set(`${s.course}/${s.lesson}`, path.relative(dist, p));
+      for (const i of findSamples(text)) leaks.set(`${samples[i].course}/${samples[i].lesson}`, path.relative(dist, p));
     }
   };
   if (fs.existsSync(path.join(dist, 'learn-private'))) {

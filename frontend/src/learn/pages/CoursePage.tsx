@@ -15,6 +15,8 @@ import { ladderState, useFinishedLessons, useProgress, useVideoRecord } from '..
 import { courseJsonLd } from '../schema';
 import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { CourseRow } from '../components/CourseRow';
+import { PathDialog } from '../components/PathDialog';
+import { ROADMAP_COPY } from '../components/pathCopy';
 import './course.css';
 import { LEVELS, tx, type CourseMeta, type Lang, type Lesson, type StepKind } from '../types';
 import { audienceOfCategory } from '../../promo/model';
@@ -114,6 +116,9 @@ function Ladder({ lang, course, lessons, onTest }: { lang: Lang; course: CourseM
   );
 }
 
+/** The learning path was opened since the page loaded: closing it goes back. After a reload, going back would load the page again. */
+let pathPushed = false;
+
 export default function CoursePage({ lang, course }: { lang: Lang; course: CourseMeta }) {
   const ui = UI[lang];
   const c = ui.course;
@@ -145,6 +150,9 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   useScrollLock(testing);
   // "Take the adaptive test" links from a locked level land on #test.
   const location = useLocation();
+  // The learning path opens over this page, as a step of the history: the Back
+  // button of a phone closes it, and coming back from one of its steps shows it again.
+  const pathOpen = mounted && !!(location.state as { path?: boolean } | null)?.path;
   const pathLevel = course.ladder ? new URLSearchParams(location.search).get('pathLevel') : null;
   const pathLesson = pathLevel ? lessons.find(l => l.level === pathLevel) : undefined;
   // The video of a levelled course teaches some levels only: the others open as lessons.
@@ -155,7 +163,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   // A course with a video stays on this page, where the learner chooses the video or the lessons.
   const navigate = useNavigate();
   useEffect(() => {
-    if ((!hasAutostart(location.state) && !pathLevel) || !mounted || !lessons.length) return;
+    if ((!hasAutostart(location.state) && !pathLevel) || pathOpen || !mounted || !lessons.length) return;
     if ((pathLevel || canChoose) && account.status === 'unknown') return;
     const target = pathLevel ? pathLesson : course.ladder ? ladderNext : next;
     if (target) {
@@ -182,6 +190,20 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   useEffect(() => {
     if (courseVideo && lessons.length && location.hash === '#video-lesson') document.getElementById('video-lesson')?.scrollIntoView({ block: 'start' });
   }, [courseVideo, location.hash, lessons.length]);
+  const openPath = () => {
+    studio.current?.pause();
+    pathPushed = true;
+    navigate(location.pathname + location.search + location.hash, { state: { path: true } });
+  };
+  // Going back takes a moment: a second Escape must not leave the course.
+  const closing = useRef(false);
+  useEffect(() => { closing.current = false; }, [pathOpen]);
+  const closePath = () => {
+    if (closing.current) return;
+    closing.current = true;
+    if (pathPushed) navigate(-1);
+    else navigate(location.pathname + location.search + location.hash, { replace: true, state: null });
+  };
   const st = course.ladder && mounted ? ladderState(p, course.id) : null;
   const ladderNext = course.ladder ? lessons.find(l => l.level === LEVELS[st?.current ?? 0]) : undefined;
 
@@ -399,6 +421,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               lessons={lessons}
               video={courseVideo}
               pathLessonId={pathLesson?.id}
+              onPath={openPath}
               locked={startLocked ? { tier: startTier, onUnlock: openCourseModal } : undefined}
             />
           </div>
@@ -509,9 +532,9 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                   <p className="lp-eyebrow">{c.certificate}</p>
                   <h2 id="cp-cert-title">{fr ? 'Certificat de fin de parcours' : 'Learning path certificate'}</h2>
                   <p>{fr ? 'Terminez un parcours guidé et réussissez son évaluation finale pour obtenir un certificat vérifiable.' : 'Complete a guided study path and pass its final assessment to earn a verifiable certificate.'}</p>
-                  <Link to={hubPath(lang)} className="lp-btn lp-btn-ghost">
-                    {fr ? 'Voir les parcours' : 'View study paths'} <ArrowRightOutlined />
-                  </Link>
+                  <button type="button" className="lp-btn lp-btn-ghost" aria-haspopup="dialog" onClick={openPath}>
+                    {ROADMAP_COPY[lang].open} <ArrowRightOutlined />
+                  </button>
                 </div>
               </section>
             )}
@@ -567,6 +590,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
           ) : <AdaptiveTest lang={lang} course={course} lessons={lessons} onClose={() => setTesting(false)} />}
         </Overlay>
       )}
+      {pathOpen && <PathDialog lang={lang} course={course} onClose={closePath} />}
     </LearnShell>
   );
 }

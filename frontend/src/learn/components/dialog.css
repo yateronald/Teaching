@@ -1,0 +1,16 @@
+/* Windows over the page (Dialog.tsx). Under the Premium window (200), over everything else. */
+.lp.dlg { position: fixed; inset: 0; z-index: 190; display: grid; place-items: center; min-height: 0; padding: 24px; overflow: hidden; background: rgba(8, 16, 38, 0.62); animation: dlg-in 0.18s both; }
+.dlg-box { position: relative; max-height: 100%; overflow: hidden; border-radius: 24px; background: #fff; color: var(--text); box-shadow: var(--shadow-lg); animation: dlg-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dlg-box:focus { outline: none; }
+.dlg button { font: inherit; cursor: pointer; }
+.dlg-close { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 16px; transition: background 0.15s, color 0.15s; }
+.dlg-close:hover { background: var(--paper-2); color: var(--ink); }
+@keyframes dlg-in { from { opacity: 0; } }
+@keyframes dlg-up { from { opacity: 0; transform: translateY(18px) scale(0.985); } }
+@media (max-width: 860px) {
+  .lp.dlg { padding: 0; place-items: end stretch; }
+  .dlg-box { width: 100%; border-radius: 22px 22px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp.dlg, .dlg-box { animation: none; }
+}

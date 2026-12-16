@@ -1,17 +1,17 @@
 // /learn/ and /fr/apprendre/: the home of the free French academy, built like
 // an online-course platform. A hero with search and a photo collage, the
-// learner's « continue » card, four learning paths (picture cards) and the
-// starting level, the guided study path itself, rows of courses by category,
-// categories and practice studios as picture tiles, levels and games, a
-// 30-second mini lesson, the native teachers and the FAQ.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+// learner's « continue » card, the guided study path (chosen first by a
+// newcomer), rows of courses by category, categories and practice studios as
+// picture tiles, levels and games, a 30-second mini lesson, the native
+// teachers and the FAQ.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   AppstoreOutlined, ArrowRightOutlined, AudioOutlined, BarChartOutlined, BarsOutlined, BookOutlined,
   CheckCircleFilled, CheckOutlined, ClockCircleOutlined, CloseOutlined,
   CompassOutlined, CustomerServiceOutlined, DownOutlined, DragOutlined, EditOutlined,
-  FileTextOutlined, PlayCircleFilled, PlayCircleOutlined, ReadOutlined, ReloadOutlined, RocketOutlined,
+  FileTextOutlined, PlayCircleFilled, PlayCircleOutlined, ReadOutlined, ReloadOutlined,
   SearchOutlined, SoundOutlined, SwapOutlined, ThunderboltOutlined, TrophyOutlined, UpOutlined,
 } from '@ant-design/icons';
 import { chime, speak, usePlaying } from '../audio';
@@ -30,16 +30,17 @@ import { DIALOGUES } from '../practice/dialogues/meta';
 import { EAR } from '../practice/ear/meta';
 import { LISTENING, listeningPath } from '../practice/listening/catalog';
 import { DICTATIONS, dictationPath } from '../practice/dictation/catalog';
-import { openAcademySearch } from '../studyPath/searchIndex';
+import { levelBand, openAcademySearch } from '../studyPath/searchIndex';
 import { HeroSearch } from '../components/AcademySearch';
+import { PathChoice, PathPickerDialog } from '../components/PathPicker';
+import { ROADMAP_COPY } from '../components/pathCopy';
 import { StudyRoadmap } from '../components/StudyRoadmap';
 import { PlatformTourCard, PlatformTourModal } from '../components/PlatformTour';
 import { CountUp, Reveal } from '../components/Reveal';
 import { CourseRow } from '../components/CourseRow';
 import { countTotalCompleted, setStudyGoal, setStudyLevel, setStudyPath, useActivitySnapshot, useStudyPath } from '../studyPath/activityStore';
 import { TOTAL_ACADEMY_ITEMS, buildStudyPlan, levelActivityStats } from '../studyPath/builder';
-import { GOALS, goalById } from '../studyPath/copy';
-import type { StudyGoalId } from '../studyPath/types';
+import { goalById } from '../studyPath/copy';
 import { courseTier } from '../access';
 import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
@@ -58,17 +59,6 @@ const TRY_AUDIO_PHRASE = 'Je voudrais un café, s’il vous plaît.';
 const TRY_PAST_PHRASE = 'Je suis allé à Paris.';
 const ACTIVITY_ICONS = [<CustomerServiceOutlined />, <AudioOutlined />, <DragOutlined />, <TrophyOutlined />];
 
-const GOAL_ICON: Record<StudyGoalId, ReactNode> = {
-  complete: <RocketOutlined />,
-  exams: <TrophyOutlined />,
-  tcf: <TrophyOutlined />,
-  tef: <TrophyOutlined />,
-  diploma: <BookOutlined />,
-  fluency: <CustomerServiceOutlined />,
-};
-
-
-const levelBand = (lv: Level) => (lv === 'A1' || lv === 'A2' ? 'is-a' : lv === 'B1' || lv === 'B2' ? 'is-b' : 'is-c');
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 function HeroNativePill({ lang }: { lang: Lang }) {
@@ -452,10 +442,9 @@ export default function HubPage({ lang }: { lang: Lang }) {
   const activeLevel = mounted ? saved.level : 'A1';
   const plan = useMemo(() => buildStudyPlan(activeGoal, activeLevel, lang), [activeGoal, activeLevel, lang]);
   const levelStats = useMemo(() => LEVELS.map(lv => levelActivityStats(lv)), []);
-  // Returning learners who already chose a path see it summed up; they can reopen the picker.
-  const [editPath, setEditPath] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
-  const pathFolded = mounted && saved.picked && !editPath;
+  const followed = mounted && saved.picked;
 
   const readingTotal = TEXTS.length + MISSIONS.length;
   const listeningTotal = DIALOGUES.length + EAR.length + LISTENING.length;
@@ -469,8 +458,16 @@ export default function HubPage({ lang }: { lang: Lang }) {
   const popularCourses = useMemo(() => [...COURSES].sort((a, b) => Number(!!b.popular) - Number(!!a.popular)).slice(0, 14), []);
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const showPath = () => { setStudyPath(activeGoal, activeLevel, true); setEditPath(false); scrollTo('roadmap'); };
+  // The choice goes away once it is made: the path takes its place on screen.
+  const justFollowed = useRef(false);
+  const follow = () => { justFollowed.current = true; setStudyPath(activeGoal, activeLevel, true); };
+  useLayoutEffect(() => {
+    if (!followed || !justFollowed.current) return;
+    justFollowed.current = false;
+    document.getElementById('roadmap')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, [followed]);
   const advance = (next: Level) => { setStudyPath(activeGoal, next, true); scrollTo('roadmap'); };
+  const tour = <PlatformTourCard lang={lang} onOpen={() => setTourOpen(true)} />;
   const studioCopy = {
     reading: { name: fr ? 'Atelier de lecture' : 'Reading Studio', desc: fr ? 'Textes lus par des natifs, mots cliquables et missions de lecture.' : 'Native-read texts, tap-to-translate words and reading missions.', count: readingTotal, to: readingPath(lang) },
     listening: { name: fr ? 'Atelier d’écoute' : 'Listening Studio', desc: fr ? 'Dialogues à deux voix, entraînement de l’oreille et documents authentiques.' : 'Two-voice dialogues, ear training and authentic documents.', count: listeningTotal, to: listeningPath(lang) },
@@ -693,105 +690,35 @@ export default function HubPage({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {/* ── Platform walkthrough video card ── */}
-      <PlatformTourCard lang={lang} onOpen={() => setTourOpen(true)} />
+      {/* ── Platform walkthrough video: first for a newcomer, after the path of a learner ── */}
+      {!followed && tour}
 
-      {/* ── Learning paths, then the starting level ── */}
-      {/* Learners who already chose a path see a one-line summary instead (pathFolded). */}
-      <section className={`ah-sec${pathFolded ? ' is-folded' : ''}`} id="paths" aria-labelledby="ah-paths-title">
+      {/* ── The learning path: chosen here on a first visit, then changed from its own header ── */}
+      <section className="ah-sec ah-path-sec" id="paths" aria-label={fr ? 'Votre parcours' : 'Your learning path'}>
         <div className="lp-wrap">
-          {pathFolded ? (
-            <div className="ah-mypath">
-              <img src={imageUrl(goalById(activeGoal).image, 640)} alt="" width="640" height="360" loading="lazy" />
-              <div className="ah-mypath-copy">
-                <p>{fr ? 'Votre parcours' : 'Your learning path'}</p>
-                <h2 id="ah-paths-title">{tx(goalById(activeGoal).title, lang)}</h2>
-                <span className={`ah-mypath-lv ${levelBand(activeLevel)}`}>
-                  <b>{activeLevel}</b> {tx(LEVEL_COPY[activeLevel].name, lang)} · {plan.modules.length} modules
-                </span>
-              </div>
-              <div className="ah-mypath-actions">
-                <button type="button" className="lp-btn lp-btn-primary" onClick={() => scrollTo('roadmap')}>
-                  {fr ? 'Voir mes modules' : 'See my modules'} <ArrowRightOutlined />
-                </button>
-                <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setEditPath(true)}>
-                  <SwapOutlined /> {activeGoal === 'exams'
-                    ? (fr ? 'Choisir le TCF ou le TEF' : 'Choose TCF or TEF')
-                    : (fr ? 'Changer d’objectif ou de niveau' : 'Change goal or level')}
-                </button>
-              </div>
-            </div>
-          ) : (
+          {!followed && (
             <>
               <Reveal className="ah-head">
-                <p className="lp-eyebrow">{fr ? 'Étape 1 · Votre objectif' : 'Step 1 · Your goal'}</p>
-                <h2 id="ah-paths-title">{fr ? 'Choisissez votre parcours' : 'Choose your learning path'}</h2>
+                <h2>{fr ? 'Choisissez votre parcours' : 'Choose your learning path'}</h2>
                 <p>{fr ? 'Choisissez votre objectif et avancez par modules, avec des activités et des évaluations adaptées à votre niveau.' : 'Choose your goal and work through modules with activities and assessments for your level.'}</p>
               </Reveal>
-              <div className="ah-paths" role="radiogroup" aria-label={fr ? 'Votre objectif' : 'Your goal'}>
-                {GOALS.map((g, i) => {
-                  const on = activeGoal === g.id;
-                  return (
-                    <Reveal key={g.id} delay={i * 80}>
-                      <button type="button" role="radio" aria-checked={on} className={`ah-path${on ? ' is-on' : ''}`} onClick={() => setStudyGoal(g.id, saved.picked)}>
-                        <span className="ah-path-img">
-                          <img src={imageUrl(g.image, 640)} alt="" loading="lazy" width="640" height="360" />
-                          <span className="ah-path-badge">{GOAL_ICON[g.id]} {fr ? 'Parcours' : 'Path'}</span>
-                          {on && <span className="ah-path-tick"><CheckCircleFilled /> {fr ? 'Votre parcours' : 'Your path'}</span>}
-                        </span>
-                        <span className="ah-path-body">
-                          <span className="ah-path-k">{tx(g.badge, lang)}</span>
-                          <strong>{tx(g.title, lang)}</strong>
-                          <span className="ah-path-sub">{tx(g.subtitle, lang)}</span>
-                          <span className="ah-path-meta">{fr ? `6 niveaux · ${freeAll ? 'Gratuit' : 'Module 1 gratuit'}` : `6 levels · ${freeAll ? 'Free' : 'Free first module'}`}</span>
-                        </span>
-                      </button>
-                    </Reveal>
-                  );
-                })}
-              </div>
-
-              <Reveal className="ah-levels-card">
-                <div className="ah-levels-head">
-                  <div>
-                    <p className="lp-eyebrow">{fr ? 'Étape 2 · Votre niveau de départ' : 'Step 2 · Your starting level'}</p>
-                    <h3>{fr ? 'Où commencez-vous ?' : 'Where do you start?'}</h3>
-                  </div>
-                  <Link to={placementPath(lang)} className="ah-test-link"><ThunderboltOutlined /> {fr ? 'Pas sûr ? Test de niveau en 10 min' : 'Not sure? 10-minute level test'} <ArrowRightOutlined /></Link>
-                </div>
-                <div className="ah-levels" role="radiogroup" aria-label={fr ? 'Niveau de départ' : 'Starting level'}>
-                  {levelStats.map(st => {
-                    const on = activeLevel === st.level;
-                    return (
-                      <button key={st.level} type="button" role="radio" aria-checked={on} className={`ah-lv ${levelBand(st.level)}${on ? ' is-on' : ''}`} onClick={() => setStudyLevel(st.level, saved.picked)}>
-                        <span className="ah-lv-dot">{st.level}</span>
-                        <strong>{tx(LEVEL_COPY[st.level].name, lang)}</strong>
-                        <small>{fr ? `${st.total} activités` : `${st.total} activities`}</small>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="ah-levels-foot">
-                  <p><CompassOutlined /> {tx(goalById(activeGoal).title, lang)} · {activeLevel} · {tx(LEVEL_COPY[activeLevel].name, lang)}</p>
-                  <button type="button" className="lp-btn lp-btn-primary" onClick={showPath}>{fr ? 'Voir mon parcours' : 'Show my path'} <ArrowRightOutlined /></button>
+              <Reveal className="ah-choice">
+                <PathChoice lang={lang} goal={activeGoal} level={activeLevel} onGoal={g => setStudyGoal(g, false)} onLevel={lv => setStudyLevel(lv, false)} />
+                <div className="ah-choice-foot">
+                  <p><CompassOutlined aria-hidden /> {tx(goalById(activeGoal).title, lang)} · {activeLevel} · {tx(LEVEL_COPY[activeLevel].name, lang)}</p>
+                  <button type="button" className="lp-btn lp-btn-primary" onClick={follow}>{ROADMAP_COPY[lang].follow} <ArrowRightOutlined /></button>
                 </div>
               </Reveal>
             </>
           )}
+          <div id="roadmap">
+            <StudyRoadmap lang={lang} plan={plan} mounted={mounted} mine={followed} onChange={followed ? () => setPicking(true) : undefined} onAdvanceLevel={advance} />
+          </div>
         </div>
       </section>
+      {picking && <PathPickerDialog lang={lang} saved={saved} onClose={() => setPicking(false)} />}
 
-      {/* ── The guided study path ── */}
-      <section className="ah-sec ah-path-sec" id="roadmap" aria-labelledby="ah-roadmap-title">
-        <div className="lp-wrap">
-          <Reveal className="ah-head">
-            <p className="lp-eyebrow">{fr ? 'Étape 3 · Votre programme' : 'Step 3 · Your programme'}</p>
-            <h2 id="ah-roadmap-title">{fr ? 'Votre parcours, module par module' : 'Your path, module by module'}</h2>
-            <p>{fr ? 'Suivez les modules dans l’ordre : chaque étape est cochée dès que vous la terminez.' : 'Follow the modules in order: each step is ticked as soon as you finish it.'}</p>
-          </Reveal>
-          <StudyRoadmap lang={lang} plan={plan} mounted={mounted} onAdvanceLevel={advance} showResumeLink={false} showClassroomLink />
-        </div>
-      </section>
+      {followed && tour}
 
       {/* ── Courses: rows by category, then the full catalogue ── */}
       <section className="ah-sec ah-tint" id="library" aria-labelledby="ah-courses-title">

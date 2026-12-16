@@ -77,6 +77,8 @@ export interface GoalMeta {
   shortTitle: T;
   subtitle: T;
   image: string;
+  /** A picture without words, to go behind a title. */
+  photo: string;
 }
 
 export interface StepCompletion {

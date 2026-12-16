@@ -9,7 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { captionsFile, packCourseVideo, probeDuration } from './pack-course-video.mjs';
+import { captionsFile } from './course-captions.mjs';
+import { packCourseVideo, probeDuration } from './pack-course-video.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -84,6 +85,25 @@ const STUDIO_IDS = [
   'passe-simple',
   'g-tense-harmony',
   'gr-conditional-second-form',
+  'cj2-er-stem-changers',
+  'cj2-boire-voir-croire',
+  'cj2-prendre-mettre-family',
+  'cj2-reflexives-past-present',
+  'cj2-etre-vs-avoir-traps',
+  'cj2-modals-across-tenses',
+  'cj2-story-past-contrast',
+  'cj2-future-choices',
+  'cj2-polite-conditional',
+  'cj2-subjunctive-irregulars',
+  'cj2-regrets-pluperfect',
+  'cj2-indre-soudre-uire',
+  'cj2-passive-pronominal-tenses',
+  'cj2-passe-simple-reading',
+  'cj2-rare-defective-verbs',
+  'gr2-aspect-trio-tenses',
+  'gr2-si-quand-lorsque',
+  'gr2-subjunctive-real-talk',
+  'gr2-subtleties-mood-c2',
 ];
 
 const EARLIER_SPECS = [
@@ -169,7 +189,7 @@ const EARLIER_SPECS = [
   },
 ];
 
-const STREAMS = [
+export const STREAMS = [
   ...STUDIO_IDS.map((id) => ({
     streamId: id,
     videoDir: id,
@@ -370,7 +390,9 @@ async function main() {
   console.log(`✓ Generated ${outTsPath} covering ${Object.keys(manifest).length} courses with 0 errors.`);
 }
 
-main().catch((err) => {
-  console.error('✗ pack-all-course-videos failed:', err.message);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error('✗ pack-all-course-videos failed:', err.message);
+    process.exit(1);
+  });
+}

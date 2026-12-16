@@ -1,0 +1,85 @@
+/* The pieces of a learning path (PathParts.tsx), on the Learn page and in the path window. */
+:where(.pth) :is(p, h2, h3, ol, ul) { margin: 0; padding: 0; list-style: none; }
+:where(.pth) button { font: inherit; cursor: pointer; }
+
+/* ── On navy: how far, and what next ───────────────────────────────── */
+.pth-standing { display: grid; gap: 10px; }
+.pth-standing p { color: #e9eefa; font-size: 14px; line-height: 1.5; }
+.pth-standing b { color: #fff; font-weight: 700; }
+.pth-standing p button, .pth-standing p a { padding: 0; border: 0; background: none; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pth-segs { display: flex; gap: 3px; height: 8px; }
+.pth-segs i { flex: 1; min-width: 2px; border-radius: 3px; background: rgba(255, 255, 255, 0.26); transition: background 0.3s; }
+.pth-segs .is-done { background: #4cc08f; }
+.pth-segs .is-here { background: var(--gold); }
+.pth-segs.is-waiting { animation: pth-wait 1.2s ease-in-out infinite alternate; }
+@keyframes pth-wait { to { opacity: 0.45; } }
+
+.pth-next { display: grid; grid-template-columns: 62px minmax(0, 1fr) 30px; gap: 12px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: 16px; background: #fff; color: var(--text); text-align: left; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s; }
+.pth-next:hover { color: var(--text); transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
+.pth-next .pth-thumb { width: 62px; height: 54px; border-radius: 10px; }
+.pth-next-copy { display: grid; gap: 2px; min-width: 0; }
+.pth-next-copy small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.pth-next-copy b { color: var(--ink); font-size: 15px; font-weight: 750; line-height: 1.28; }
+.pth-next-go { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; }
+/* The place is kept, and nothing is announced, until the server has answered. */
+.pth-next.is-waiting { pointer-events: none; opacity: 0.35; animation: pth-wait 1.2s ease-in-out infinite alternate; }
+.pth-next.is-waiting > * { visibility: hidden; }
+
+/* ── A module: its picture, its state, its activities ──────────────── */
+.pth-thumb { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; background: var(--blue-soft); color: var(--blue); font-size: 18px; }
+.pth-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pth-thumb.is-icon { background: #fff4d6; color: #8a5a00; }
+.pth-tick { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(15, 107, 74, 0.62); color: #fff; font-size: 18px; }
+
+.pth-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.pth-tags em { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 7px; font-size: 12.5px; font-style: normal; font-weight: 700; line-height: 1.55; }
+.pth-tags .is-here { background: #fff1c7; color: #6b4700; }
+.pth-tags .is-done { background: var(--ok-soft); color: var(--ok); }
+.pth-tags .is-next { background: var(--blue-soft); color: var(--blue); }
+.pth-tags .is-paid { background: #fff8e8; color: #7a5200; }
+.pth-ok { color: var(--ok); font-weight: 650; }
+
+.pth-shut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 11px 14px; border-radius: 12px; background: var(--paper-2); color: var(--text); font-size: 14px; line-height: 1.45; }
+.pth-shut p { flex: 1 1 240px; }
+.pth-shut a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pth-shut button { padding: 0; border: 0; background: none; color: #7a5200; font-weight: 700; }
+
+.pth-steps { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
+.pth-steps > li + li { border-top: 1px solid var(--line-soft); }
+.pth-step { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 11px 14px 11px 11px; border: 0; background: #fff; color: inherit; text-align: left; transition: background 0.15s; }
+a.pth-step:hover, button.pth-step:hover { background: #f6f9fd; color: inherit; }
+.pth-step .pth-thumb { width: 76px; height: 50px; border-radius: 10px; }
+.pth-step-copy { display: grid; gap: 1px; min-width: 0; }
+.pth-step-copy b { color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.32; }
+.pth-step-copy small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.pth-step.is-shut b { color: var(--text); }
+.pth-step.is-shut .pth-thumb img { filter: grayscale(1); opacity: 0.6; }
+.pth-step.is-here { background: #fffaeb; }
+.pth-step.is-quiz { background: #fdfbf7; }
+.pth-end { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; font-weight: 650; white-space: nowrap; }
+.pth-end.is-go { color: var(--blue); font-weight: 700; }
+.pth-end.is-go .anticon { transition: transform 0.2s; }
+.pth-step:hover .is-go .anticon { transform: translateX(3px); }
+.pth-end.is-here, .pth-end.is-paid { color: #7a5200; }
+/* The one to do now: the only filled button of the list. */
+.pth-step.is-next { background: #f3f7fd; }
+.pth-step.is-next .pth-end { padding: 8px 14px; border-radius: 10px; background: var(--blue); color: #fff; }
+
+@media (max-width: 860px) {
+  .pth-step { grid-template-columns: 62px minmax(0, 1fr) auto; gap: 11px; padding: 10px; }
+  .pth-step .pth-thumb { width: 62px; height: 46px; }
+  .pth-step.is-quiz { grid-template-columns: 46px minmax(0, 1fr); }
+  .pth-step.is-quiz .pth-thumb { width: 46px; }
+  .pth-step.is-quiz .lp-btn { grid-column: 1 / -1; justify-content: center; }
+}
+@media (max-width: 460px) {
+  .pth-end:is(.is-go, .is-paid) { gap: 0; font-size: 0; }
+  .pth-end:is(.is-go, .is-paid) .anticon { font-size: 15px; }
+  .pth-step.is-next .pth-end { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; }
+  .pth-step.is-here { grid-template-columns: 62px minmax(0, 1fr); }
+  .pth-step.is-here .pth-end { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pth-segs.is-waiting, .pth-next.is-waiting { animation: none; }
+  .pth-next, .pth-end .anticon { transition: none !important; }
+}

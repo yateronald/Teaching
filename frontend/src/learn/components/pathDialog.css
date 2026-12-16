@@ -1,0 +1,96 @@
+/* The learning path window of a course page (PathDialog.tsx). */
+.pth-box { display: grid; grid-template-columns: 352px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: min(1120px, 100%); height: min(780px, 100%); }
+
+/* ── Top: the paths of this course, and the way out ────────────────── */
+.pth-top { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 12px 16px 12px 28px; border-bottom: 1px solid var(--line-soft); }
+.pth-top > strong { color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+.pth-tabs { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pth-tabs button { flex: none; display: grid; gap: 1px; padding: 7px 14px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); text-align: left; transition: background 0.15s, color 0.15s; }
+.pth-tabs button:hover { background: var(--paper-2); color: var(--ink); }
+.pth-tabs b { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.pth-tabs small { font-size: 12px; line-height: 1.3; }
+.pth-tabs [aria-pressed='true'] { border-color: var(--blue-line); background: var(--blue-soft); color: var(--blue); }
+
+/* ── Side: the path itself ─────────────────────────────────────────── */
+.pth-side { position: relative; isolation: isolate; grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; padding: 132px 26px 24px; background: var(--navy-2); color: #d5def0; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+.pth-photo { position: absolute; inset: 0 0 auto; z-index: -1; height: 220px; }
+.pth-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pth-photo::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(180deg, rgba(10, 22, 51, 0.22), rgba(10, 22, 51, 0.72) 48%, var(--navy-2)); }
+.pth-k { color: #e9eefa; font-size: 13.5px; font-weight: 600; }
+.pth-side h2 { margin-top: 4px; color: #fff; font-family: var(--display); font-size: 29px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+.pth-level { display: flex; align-items: center; gap: 9px; margin-top: 12px !important; color: #fff; font-size: 14.5px; font-weight: 600; }
+.pth-facts { margin-top: 8px !important; color: #b9c6e0; font-size: 13.5px; }
+.pth-where { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; margin-top: -6px; padding: 4px 12px 4px 10px; border: 1px solid rgba(227, 164, 23, 0.5); border-radius: 10px; background: rgba(227, 164, 23, 0.13); color: #ffe1a0; text-align: left; transition: background 0.15s; }
+.pth-where span { font-size: 13.5px; font-weight: 650; }
+.pth-where:hover { background: rgba(227, 164, 23, 0.24); }
+
+.pth-foot { display: grid; gap: 16px; margin-top: auto; }
+.pth-box .pth-follow { min-height: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 12px; background: transparent; color: #fff; font-size: 14.5px; font-weight: 700; transition: background 0.15s, border-color 0.15s; }
+.pth-box .pth-follow:hover { border-color: #fff; background: rgba(255, 255, 255, 0.1); }
+.pth-mine { display: flex; align-items: center; gap: 8px; color: #8fe0bb; font-size: 14px; font-weight: 650; }
+.pth-cert { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #b9c6e0; font-size: 13.5px; line-height: 1.5; }
+.pth-cert > .anticon { margin-top: 2px; color: var(--gold); font-size: 18px; }
+.pth-cert b { display: block; color: #fff; font-size: 14px; }
+.pth-cert a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pth-side :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ── The modules ───────────────────────────────────────────────────── */
+.pth-list { position: relative; grid-column: 2; overflow-y: auto; padding: 18px 28px 32px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.pth-box .pth-list h3 { display: none; padding: 4px 0 10px; color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+.pth-tabs ~ .dlg-close { margin-left: auto; }
+.pth-box:has(.pth-tabs) .pth-list h3 { display: block; }
+/* The line that joins the modules. */
+.pth-mod { position: relative; }
+.pth-mod::before { content: ''; position: absolute; top: 0; bottom: 0; left: 30px; width: 2px; background: var(--line-soft); }
+.pth-mod:first-child::before { top: 34px; }
+.pth-mod:last-child::before { bottom: auto; height: 34px; }
+.pth-mod.is-done::before { background: var(--ok-line); }
+
+.pth-head { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto 18px; gap: 16px; align-items: center; width: 100%; padding: 13px 14px 13px 12px; border: 0; border-radius: 16px; background: transparent; color: inherit; text-align: left; transition: background 0.15s; }
+.pth-head:hover { background: rgba(244, 240, 232, 0.6); }
+.pth-node { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-family: var(--display); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pth-mod.is-shut .pth-node { background: var(--paper-2); border-color: var(--paper-2); color: var(--subtle); }
+.pth-mod.is-next .pth-node { border-color: var(--blue); color: var(--blue); }
+.pth-mod.is-done .pth-node { border-color: var(--ok); background: var(--ok); color: #fff; }
+.pth-mod.is-here:not(.is-done) .pth-node { border-color: var(--gold); background: #fff8e6; color: #7a5200; }
+.pth-head-copy { display: grid; gap: 2px; min-width: 0; }
+.pth-head-copy > b { color: var(--ink); font-family: var(--display); font-size: 16.5px; font-weight: 750; letter-spacing: -0.015em; line-height: 1.3; }
+.pth-mod.is-shut .pth-head-copy > b { color: var(--text); }
+.pth-head-copy > small { color: var(--muted); font-size: 13.5px; }
+.pth-pics { display: flex; }
+.pth-pics .pth-thumb { width: 46px; height: 34px; border: 2px solid #fff; border-radius: 9px; font-size: 13px; }
+.pth-pics .pth-thumb + .pth-thumb { margin-left: -14px; }
+.pth-mod.is-shut .pth-pics { filter: grayscale(1); opacity: 0.55; }
+.pth-mod.is-open .pth-pics { visibility: hidden; }
+.pth-chev { color: var(--subtle); font-size: 13px; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.pth-mod.is-open .pth-chev { transform: rotate(180deg); }
+
+.pth-body { display: grid; gap: 12px; padding: 2px 14px 20px 66px; animation: pth-open 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pth-open { from { opacity: 0; transform: translateY(-6px); } }
+.pth-theme { max-width: 62ch; color: var(--text); font-size: 14.5px; line-height: 1.55; }
+.pth-list :focus-visible, .pth-top :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* ── Phones and small tablets: one column that scrolls ─────────────── */
+@media (max-width: 860px) {
+  .pth-box { display: block; height: calc(100dvh - 28px); overflow-y: auto; overscroll-behavior: contain; }
+  .pth-top { position: sticky; top: 0; z-index: 2; min-height: 60px; padding: 8px 8px 8px 18px; background: #fff; }
+  .pth-top > strong { font-size: 18px; }
+  .pth-tabs { padding-right: 4px; }
+  .pth-side { gap: 18px; overflow: visible; padding: 84px 18px 22px; }
+  .pth-photo { height: 170px; }
+  .pth-side h2 { font-size: 26px; }
+  .pth-list { overflow: visible; padding: 18px 10px calc(28px + env(safe-area-inset-bottom)); }
+  .pth-box .pth-list h3 { padding: 2px 8px 8px; }
+  .pth-mod { scroll-margin-top: 68px; }
+  .pth-mod::before { left: 26px; }
+  .pth-head { grid-template-columns: 36px minmax(0, 1fr) 16px; gap: 12px; padding: 12px 8px; }
+  .pth-node { width: 36px; height: 36px; }
+  .pth-pics { display: none; }
+  /* Over the line that joins the modules. */
+  .pth-body { position: relative; padding: 2px 4px 18px; background: #fff; }
+  .pth-theme { padding: 0 4px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pth-body { animation: none; }
+  .pth-chev { transition: none; }
+}

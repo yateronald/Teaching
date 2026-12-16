@@ -5,7 +5,7 @@
 // exponential-backoff retries across redeploys or transient network drops.
 import { useSyncExternalStore } from 'react';
 import { apiUrl, siteApi } from './api';
-import { getAccountSnapshot, isSignedIn, signedInUserId, subscribeAccount } from './store';
+import { getAccountSnapshot, isSignedIn, signedInUserId, subscribeAccount, useAccount } from './store';
 import { onProgressChanged, onProgressReset, withoutProgressSync } from './progressSyncBus';
 import {
   clearProgressCache,
@@ -89,6 +89,16 @@ function setSyncStatus(patch: Partial<SyncStatusSnapshot>) {
 
 export function getSyncStatusSnapshot(): SyncStatusSnapshot {
   return syncStatus;
+}
+
+/**
+ * True once what is saved for this person is here: the account is known, and its
+ * progress came from the server (or the server did not answer, or nobody is signed in).
+ */
+export function useProgressLoaded(): boolean {
+  const account = useAccount();
+  const { status } = useSyncStatus();
+  return account.status !== 'unknown' && (!account.user || status !== 'hydrating');
 }
 
 export function useSyncStatus(): SyncStatusSnapshot & { retrySyncNow: () => void } {
