@@ -237,8 +237,24 @@ const plainText = (html) => html
   .replace(/&nbsp;/gi, ' ').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&(?:apos|rsquo|#0?39);/gi, '\u2019').replace(/&amp;/gi, '&')
   .replace(/\s+/g, ' ').trim();
 
+/**
+ * The videos made with videos/_atelier come with their own subtitles: each voice
+ * line is a recording of its own, so the times are exact and nothing is guessed.
+ */
+function ownCaptions(videoDir) {
+  const file = path.resolve(VIDEOS, videoDir, 'captions.vtt');
+  if (!fs.existsSync(file) || fs.existsSync(path.resolve(VIDEOS, videoDir, 'timing.json'))) return null;
+  const sec = (t) => t.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
+  const cues = [...fs.readFileSync(file, 'utf8').replace(/\r/g, '').matchAll(/^([\d:.]+) --> ([\d:.]+)\n([\s\S]*?)(?:\n\n|\s*$(?![\s\S]))/gm)]
+    .map((m) => ({ a: sec(m[1]), b: sec(m[2]), t: m[3].trim() }));
+  if (!cues.length) throw new Error(`${videoDir}: captions.vtt is empty`);
+  return cues;
+}
+
 /** All the subtitles of a video. */
 export async function buildCaptions(videoDir) {
+  const own = ownCaptions(videoDir);
+  if (own) return own;
   const { lines, byHand } = await scriptOf(videoDir);
   const html = fs.readFileSync(path.resolve(VIDEOS, videoDir, 'index.html'), 'utf8');
   const timing = JSON.parse(fs.readFileSync(path.resolve(VIDEOS, videoDir, 'timing.json'), 'utf8'));

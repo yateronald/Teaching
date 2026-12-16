@@ -104,6 +104,16 @@ const STUDIO_IDS = [
   'gr2-si-quand-lorsque',
   'gr2-subjunctive-real-talk',
   'gr2-subtleties-mood-c2',
+  'time-expressions',
+  'countries-cities',
+  'partitive-articles',
+  'prepositions-place',
+  'gr-savoir-connaitre',
+  'g-stressed-pronouns',
+  'demonstratives',
+  'gr-question-words',
+  'double-pronouns',
+  'gr2-bon-bien-meilleur',
 ];
 
 const EARLIER_SPECS = [
