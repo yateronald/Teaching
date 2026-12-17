@@ -4,7 +4,7 @@ import { siteApi } from '../account/api';
 import { accountPath } from '../account/paths';
 import type { Lang } from '../types';
 
-export interface PointsSummary { enabled: boolean; balance: number; pending: number }
+export interface PointsSummary { enabled: boolean; balance: number; pending: number; earned?: number }
 
 export type PlanPeriod = 'monthly' | 'quarterly' | 'yearly';
 export interface ShopReward { id: string; days: number; points: number; active: boolean }

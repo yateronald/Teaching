@@ -58,7 +58,7 @@ export default function PointsPage({ lang }: { lang: Lang }) {
       const data = await getPointsMe();
       setMe(data);
       setState('ready');
-      setPoints(uid, { enabled: data.enabled, balance: data.wallet.balance, pending: data.wallet.pending });
+      setPoints(uid, { enabled: data.enabled, balance: data.wallet.balance, pending: data.wallet.pending, earned: data.wallet.earned });
       markSeenBalance(uid, data.wallet.balance);
     } catch {
       if (!quiet) setState('error');

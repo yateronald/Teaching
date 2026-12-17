@@ -24,7 +24,8 @@ import { saveLessonResult, type LessonResult } from '../lessonResult';
 import { Overlay, useScrollLock } from '../pages/LessonPage';
 import { finalPath, lessonPath } from '../paths';
 import EndScreen, { celebrate, ScoreRing } from '../player/EndScreen';
-import Player, { playableSteps, type PlayerOutcome } from '../player/Player';
+import Player, { type PlayerOutcome } from '../player/Player';
+import { playableSteps } from '../player/steps';
 import { PASS_MARK, getVideoRecord, recordVideo, updateProgress, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
 import { useMounted } from '../shell';
 import { tx, txSource, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
@@ -470,6 +471,7 @@ export function CourseVideoStudio({ ref, lang, course, lessons, video, locked, p
         <Overlay>
           {exercises ? (
             <Player
+              lesson
               key={quiz.run}
               steps={exercises.steps}
               lang={lang}

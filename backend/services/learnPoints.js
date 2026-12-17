@@ -24,6 +24,7 @@ const { getPolicy, programStart } = require('./learnPointsPolicy');
 const { getMode } = require('./learnMode');
 const { logAccess } = require('./learnAccess');
 const { hasTable } = require('./schemaFeatures');
+const { notifyPoints } = require('./learnEvents');
 
 const DAY = 864e5;
 const STAFF = new Set(['admin', 'teacher']);
@@ -108,6 +109,7 @@ async function settleDue(db) {
          INSERT INTO learn_points_wallets (user_id, balance) SELECT user_id, d FROM s
          ON CONFLICT (user_id) DO UPDATE SET balance = learn_points_wallets.balance + EXCLUDED.balance, updated_at = now()
          RETURNING user_id`, [REF_KINDS]);
+    for (const row of rows) notifyPoints(row.user_id);
     return rows.length;
 }
 
@@ -442,6 +444,7 @@ async function processLearning(db, policy) {
         }
         if (!events.length) continue;
         let room = await learnRoom(db, r.user_id, policy);
+        const initialRoom = room;
         for (const ev of events) {
             if (room <= 0) break;
             const known = await db.get('SELECT 1 FROM learn_points_ledger WHERE event_key = $1', [ev.key]);
@@ -450,6 +453,7 @@ async function processLearning(db, policy) {
             const row = await credit(db, { userId: r.user_id, delta: pts, kind: ev.kind, status: 'available', eventKey: ev.key, note: ev.note, policyId: policy.id });
             if (row) { room -= pts; given += pts; }
         }
+        if (room < initialRoom) notifyPoints(r.user_id);
     }
     return given;
 }

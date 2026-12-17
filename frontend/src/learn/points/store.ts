@@ -5,7 +5,7 @@ import { getPointsSummary, type PointsSummary } from './api';
 
 const FRESH_MS = 60 * 1000;
 let state: { userId: number | null; at: number; summary: PointsSummary | null } = { userId: null, at: 0, summary: null };
-let inflight: Promise<void> | null = null;
+let inflight: { userId: number; request: Promise<void> } | null = null;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());
 
@@ -17,16 +17,21 @@ function subscribe(l: () => void) {
 /** Loads the balance of this account (unless a fresh copy is already here). */
 export function loadPoints(userId: number, { force = false } = {}) {
   if (!force && state.userId === userId && Date.now() - state.at < FRESH_MS) return Promise.resolve();
-  if (inflight && !force) return inflight;
-  inflight = getPointsSummary()
-    .then(summary => { state = { userId, at: Date.now(), summary }; emit(); })
-    .catch(() => { state = { userId, at: Date.now(), summary: state.userId === userId ? state.summary : null }; emit(); })
-    .finally(() => { inflight = null; });
-  return inflight;
+  if (inflight?.userId === userId && !force) return inflight.request;
+  // A forced refresh or an account change can overtake a slow request.
+  const request: Promise<void> = getPointsSummary()
+    .then(summary => {
+      if (inflight?.request === request) setPoints(userId, summary);
+    })
+    .catch(() => { /* Keep the last confirmed totals until the next refresh. */ })
+    .finally(() => { if (inflight?.request === request) inflight = null; });
+  inflight = { userId, request };
+  return request;
 }
 
 /** After an exchange or a page load that already knows the numbers. */
 export function setPoints(userId: number, summary: PointsSummary) {
+  if (inflight?.userId === userId) inflight = null;
   state = { userId, at: Date.now(), summary };
   emit();
 }

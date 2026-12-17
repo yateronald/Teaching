@@ -229,6 +229,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
       {phase === 'play' && (
         <Overlay>
           <Player
+            lesson
             key={run}
             steps={lesson.steps}
             lang={lang}

@@ -12,7 +12,7 @@ import { recordCourseTest } from '../progress';
 import { LEVELS, type CourseMeta, type Lang, type Lesson, type Level, type McqStep } from '../types';
 import { UI } from '../ui';
 import { Mcq } from '../player/stepsBasic';
-import { playableSteps } from '../player/Player';
+import { playableSteps } from '../player/steps';
 import { seededShuffle } from '../player/common';
 import { celebrate } from '../player/EndScreen';
 import type { StepHandle } from '../player/stepTypes';

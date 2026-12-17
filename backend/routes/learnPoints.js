@@ -102,7 +102,7 @@ router.get('/summary', limit(60), async (req, res) => {
         const policy = await getPolicy(req.db);
         if (!policy.enabled) return res.json({ enabled: false, balance: 0, pending: 0 });
         const w = await wallet(req.db, req.siteUser.id);
-        return res.json({ enabled: true, balance: w.balance, pending: w.pending });
+        return res.json({ enabled: true, balance: w.balance, pending: w.pending, earned: w.earned });
     } catch (err) {
         console.error('[learn-points] summary failed:', err.message);
         return res.status(500).json({ error: 'Please try again.', code: 'FAILED' });

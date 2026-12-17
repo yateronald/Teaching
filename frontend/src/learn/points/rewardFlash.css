@@ -1,0 +1,140 @@
+/* A fixed, click-through layer so the next answer stays in place. */
+.reward-live {
+  position: fixed;
+  z-index: 12000;
+  inset: calc(env(safe-area-inset-top, 0px) + 16px) 12px auto;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--display, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+.reward-flash {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 100%;
+  padding: 13px 26px 13px 16px;
+  border-radius: 20px;
+  color: #fff;
+  background: radial-gradient(circle at 34px 48%, #325681, transparent 76px), linear-gradient(115deg, #19375e, #0c1b38);
+  box-shadow: inset 0 0 0 1px #ffffff29, 0 12px 34px -9px #0a21465c, 0 2px 5px #0a214628;
+  animation: reward-arrive 3.1s both;
+}
+.reward-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 31%, #fff2, transparent 66%);
+  animation: reward-shine .85s .18s both;
+}
+.reward-flash strong {
+  display: block;
+  color: #ffe194;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.reward-flash strong + span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.reward-medal {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffda791a;
+  box-shadow: 0 0 0 1px #ffda7955;
+  color: #ffd16a;
+  font-size: 28px;
+  animation: reward-star .58s cubic-bezier(.2,.8,.3,1.35) both;
+}
+.reward-medal i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -2px;
+  right: 0;
+  background: #ffefac;
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+  animation: reward-glint 1s .27s both;
+}
+.reward-medal i:nth-of-type(2) { top: 10px; left: -6px; width: 8px; height: 8px; animation-delay: .42s; }
+.reward-medal i:nth-of-type(3) { top: 36px; right: -3px; width: 7px; height: 7px; animation-delay: .54s; }
+@keyframes reward-arrive {
+  0% { opacity: 0; transform: translateY(-15px) scale(.93); }
+  9% { opacity: 1; transform: translateY(3px) scale(1.02); }
+  15%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-9px); }
+}
+@keyframes reward-star { from { transform: scale(.4) rotate(-52deg); } to { transform: none; } }
+@keyframes reward-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes reward-glint {
+  0% { transform: scale(0); }
+  48% { transform: scale(1.4) rotate(90deg); }
+  100% { transform: scale(.85) rotate(180deg); }
+}
+
+/* Keep frequent answer feedback beside the player's own XP counter. */
+.lx-player .lx-ptop-bar { z-index: 2; }
+.lx-player .lx-xp { position: relative; }
+.lx-xp-live {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lx-xp-pop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #142e52;
+  color: #ffe09a;
+  font: 800 13px/1.2 var(--display, system-ui, sans-serif);
+  box-shadow: 0 5px 15px #11294b33;
+  animation: reward-arrive 1.45s both;
+}
+.lx-xp-pop .anticon { animation: reward-star .44s both; }
+@media (max-width: 640px) {
+  /* The second row is reserved for the lesson title and progress bar. */
+  .lx-player .lx-xp { min-width: 62px; justify-content: center; }
+  .lx-xp-live { inset: -1px; transform: none; }
+  .lx-xp-pop {
+    height: 100%;
+    padding: 0;
+    gap: 3px;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 9px;
+    animation-name: reward-counter;
+  }
+  @keyframes reward-counter {
+    0%, 100% { opacity: 0; }
+    14% { opacity: 1; transform: scale(1.08); }
+    28%, 88% { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-flash, .reward-flash::before, .reward-medal, .reward-medal i, .lx-xp-pop .anticon { animation: none; }
+  .reward-flash::before { display: none; }
+  .lx-xp-pop { animation: reward-still 1.45s step-end both; }
+  .pts-pill.has-gain .pts-coin, .pts-pill .pts-pill-gain { animation: none; }
+}
+@keyframes reward-still { to { opacity: 0; } }

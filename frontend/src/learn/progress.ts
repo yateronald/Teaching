@@ -109,14 +109,24 @@ function load(): Progress {
   return state;
 }
 
-function save(next: Progress) {
+const xpListeners = new Set<(amount: number, bonus: boolean) => void>();
+export function onXpEarned(listener: (amount: number, bonus: boolean) => void) {
+  xpListeners.add(listener);
+  return () => { xpListeners.delete(listener); };
+}
+
+function save(next: Progress, lessonBonus?: number) {
   const k = scopedKey();
   if (!k || typeof window === 'undefined') return;
+  // Only local actions earn XP. Restoring progress and switching tabs bypass save.
+  // The player has already celebrated each exercise when a lesson finishes.
+  const gain = lessonBonus ?? (next.xp - state.xp);
   state = next;
   loadedForKey = k;
   try { localStorage.setItem(k, JSON.stringify(next)); } catch { /* private mode */ }
   listeners.forEach(l => l());
   notifyProgressChanged();
+  if (gain > 0) xpListeners.forEach(fn => fn(gain, lessonBonus !== undefined));
 }
 
 function subscribe(l: () => void) {
@@ -409,7 +419,7 @@ export function recordLesson(
   score: number,
   xp: number,
   last: Progress['last'],
-  meta?: { title?: string; course?: string; path?: string },
+  meta?: { title?: string; course?: string; path?: string; bonusXp?: number },
 ): { fresh: BadgeId[]; improved: boolean } {
   if (!isSignedIn()) {
     const seen = visit.lessons[id];
@@ -438,7 +448,7 @@ export function recordLesson(
     last,
     recent: appendRecent(p.recent, entry),
   }));
-  save(next);
+  save(next, meta?.bonusXp);
   return { fresh, improved: !prev || score > prev.best };
 }
 

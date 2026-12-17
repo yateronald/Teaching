@@ -65,6 +65,15 @@ function notifyUser(userId, reason = 'access') {
     }
 }
 
+// A hint only. The authenticated summary endpoint supplies the actual amounts.
+function notifyPoints(userId) {
+    const uid = Number(userId);
+    if (!uid) return;
+    for (const c of clients) {
+        if (c.userId === uid) send(c, 'points', {});
+    }
+}
+
 /** Notifies open tabs belonging to members of one organization. */
 function notifyOrg(orgId, reason = 'org_access') {
     const oid = Number(orgId);
@@ -75,4 +84,4 @@ function notifyOrg(orgId, reason = 'org_access') {
     }
 }
 
-module.exports = { subscribe, broadcastMode, broadcastCertificates, notifyUser, notifyOrg };
+module.exports = { subscribe, broadcastMode, broadcastCertificates, notifyUser, notifyPoints, notifyOrg };

@@ -114,6 +114,18 @@ const STUDIO_IDS = [
   'gr-question-words',
   'double-pronouns',
   'gr2-bon-bien-meilleur',
+  'quantities',
+  'adverbs',
+  'tout-tous',
+  'passive-voice',
+  'reported-speech',
+  'demonstrative-pronouns',
+  'possessive-pronouns',
+  'concession',
+  'cause-consequence',
+  'complex-relatives',
+  'emphasis',
+  'fine-points-style',
 ];
 
 const EARLIER_SPECS = [

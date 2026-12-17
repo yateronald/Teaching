@@ -49,6 +49,7 @@ import MistakesPage from './habits/MistakesPage';
 import WelcomePage from './habits/WelcomePage';
 import EmailPrefsPage from './habits/EmailPrefsPage';
 import PointsPage from './points/PointsPage';
+import { RewardFlash } from './points/RewardFlash';
 import { HabitsBoot } from './habits/HabitsBoot';
 import { useStudyClock } from './habits/useStudyClock';
 
@@ -68,6 +69,7 @@ export default function LearnApp({ lang }: { lang: Lang }) {
   return (
     <>
       <HabitsBoot lang={route.lang} />
+      <RewardFlash lang={route.lang} />
       <LearnPage lang={lang} route={route} />
     </>
   );

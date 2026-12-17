@@ -12,7 +12,8 @@ import type { Audience } from '../../promo/model';
 import { UI } from '../ui';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { Rich } from './common';
-import { stepTitle, type PlayerOutcome } from './Player';
+import type { PlayerOutcome } from './Player';
+import { stepTitle } from './steps';
 
 export function ScoreRing({ score, size = 148 }: { score: number; size?: number }) {
   const r = (size - 14) / 2;

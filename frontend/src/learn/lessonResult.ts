@@ -21,6 +21,7 @@ export function saveLessonResult({ course, lesson, lang, outcome, last }: {
   trackLearning({ kind: 'lesson', action: 'finish', course: course.id, item: lesson.id, score: outcome.score, passed: outcome.score >= PASS_MARK });
   const { fresh } = recordLesson(lesson.id, outcome.score, outcome.xp, { ...last, at: Date.now() }, {
     title: tx(lesson.title, lang),
+    bonusXp: outcome.bonusXp,
     course: tx(course.title, lang),
     path: here,
   });

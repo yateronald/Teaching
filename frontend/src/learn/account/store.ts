@@ -408,6 +408,9 @@ export function startAccessWatcher() {
         } catch { /* ignore */ }
       });
       es.addEventListener('access', () => { void loadAccount(true); });
+      es.addEventListener('points', () => {
+        if (es === activeEs && state.user) window.dispatchEvent(new Event('lfwn:points-changed'));
+      });
     } catch { /* SSE unavailable */ }
   };
 

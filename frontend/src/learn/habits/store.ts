@@ -7,7 +7,7 @@ import { loc } from '../../locale/core';
 import { tx, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { getProgressSnapshot, streak, updateProgress, useProgress, type Progress } from '../progress';
 import { isSignedIn } from '../account/store';
-import { playableSteps, stepTitle } from '../player/Player';
+import { playableSteps, stepTitle } from '../player/steps';
 import {
   addSeconds, DAILY_GOALS, DEFAULT_DAILY_GOAL, dueCount, freezesAvailable, hashKey, isLearned, isMastered,
   liveWords, minutesInLast, minutesOn, newCard, review, todayKey, wordKey,

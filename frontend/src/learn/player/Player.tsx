@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRightOutlined, CheckCircleFilled, CloseCircleFilled, CloseOutlined, FireFilled, LockOutlined, PlayCircleFilled, SoundOutlined, StarFilled, TranslationOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { AUTOSTART } from '../paths';
-import { chime, hasRecording, setMuted, stop as stopAudio } from '../audio';
+import { chime, setMuted, stop as stopAudio } from '../audio';
 import { locale } from '../../locale/core';
-import { isGraded, tx, type Lang, type Step } from '../types';
+import { isGraded, type Lang, type Step } from '../types';
+import { playableSteps } from './steps';
 import { UI } from '../ui';
 import { setShowTranslations, useShowTranslations } from './translations';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
@@ -22,6 +23,7 @@ export interface PlayerOutcome {
   /** 0–1, first attempts only. */
   score: number;
   xp: number;
+  bonusXp?: number;
   seconds: number;
   /** `index`: the step's place among the playable steps (the mistakes notebook finds it again). */
   mistakes: { step: Step; answer?: string; index: number }[];
@@ -39,6 +41,8 @@ interface Props {
   onDemo?: () => void;
   /** Final assessment: no second chance, no explanations until the end. */
   exam?: boolean;
+  /** Lesson and video results keep the XP shown by this player. */
+  lesson?: boolean;
   /** The other lessons of the course, reachable without leaving the player. */
   menu?: { title: string; items: PlayerMenuItem[] };
 }
@@ -71,18 +75,7 @@ function StepView({ step, ...rest }: { step: Step } & Omit<React.ComponentProps<
 
 interface QueueItem { step: Step; index: number; retry: boolean }
 
-/**
- * Steps that need a recording are adapted while a recording is missing: a
- * listening question shows its text, a dictation is left out. Nothing changes
- * once the audio exists (scripts/learn-media.mjs).
- */
-export function playableSteps(steps: Step[]): Step[] {
-  return steps
-    .filter(s => s.kind !== 'dictation' || hasRecording(s.text, s.voice))
-    .map(s => (s.kind === 'mcq' && s.audio && s.listen && !hasRecording(s.audio, s.voice) ? { ...s, listen: false } : s));
-}
-
-export default function Player({ steps: rawSteps, lang, seed, title, onExit, onFinish, onDemo, exam = false, menu }: Props) {
+export default function Player({ steps: rawSteps, lang, seed, title, onExit, onFinish, onDemo, exam = false, lesson = false, menu }: Props) {
   const steps = useMemo(() => playableSteps(rawSteps), [rawSteps]);
   const ui = UI[lang].player;
   const showTr = useShowTranslations();
@@ -90,7 +83,10 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
   const [pos, setPos] = useState(0);
   const [ready, setReady] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const [xp, setXp] = useState(0);
+  const [{ xp, gain }, setXp] = useState({ xp: 0, gain: 0 });
+  const earn = useCallback((amount: number) => {
+    if (amount > 0) setXp(prev => ({ xp: prev.xp + amount, gain: amount }));
+  }, []);
   const [combo, setCombo] = useState(0);
   const [sound, setSound] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,23 +112,27 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
   const onReady = useCallback((r: boolean) => setReady(r), []);
   const onScore = useCallback((f: number) => { inlineScore.current = f; }, []);
 
-  const finish = useCallback(() => {
+  const finish = useCallback((inlineXp: number) => {
     const graded = steps.map((s, i) => (modeOf(s) === 'self' ? null : (first.current.get(i) ?? 0) >= 0.999)).filter((x): x is boolean => x !== null);
     const sum = steps.reduce((acc, s, i) => acc + (modeOf(s) === 'self' ? 0 : first.current.get(i) ?? 0), 0);
     const score = gradedCount ? sum / gradedCount : 1;
     const bonus = exam ? 0 : 20 + (score >= 0.999 ? 15 : 0);
     chime('done');
-    onFinish({ score, xp: xp + bonus, seconds: Math.round((Date.now() - started.current) / 1000), mistakes: mistakes.current, graded });
-  }, [steps, gradedCount, xp, exam, onFinish]);
+    onFinish({ score, xp: xp + inlineXp + bonus, bonusXp: lesson ? bonus : undefined, seconds: Math.round((Date.now() - started.current) / 1000), mistakes: mistakes.current, graded });
+  }, [steps, gradedCount, xp, exam, lesson, onFinish]);
 
-  const advance = useCallback(() => {
+  const advance = useCallback((inlineXp = 0) => {
     stopAudio();
     setResult(null);
     setReady(false);
     inlineScore.current = null;
-    if (pos + 1 >= queue.length) finish();
-    else setPos(p => p + 1);
-  }, [pos, queue.length, finish]);
+    // Inline activities advance immediately, before React has rendered a new XP total.
+    if (pos + 1 >= queue.length) finish(inlineXp);
+    else {
+      earn(inlineXp);
+      setPos(p => p + 1);
+    }
+  }, [pos, queue.length, finish, earn]);
 
   const check = useCallback(() => {
     if (!item) return;
@@ -140,8 +140,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
     if (mode === 'inline') {
       const f = inlineScore.current ?? 1;
       if (!item.retry && !first.current.has(item.index)) first.current.set(item.index, f);
-      setXp(x => x + Math.round(f * 10));
-      advance();
+      advance(Math.round(f * 10));
       return;
     }
     const r = handle.current?.check();
@@ -150,7 +149,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
     if (!item.retry && !first.current.has(item.index)) first.current.set(item.index, r.correct ? 1 : 0);
     if (r.correct) {
       chime('right');
-      setXp(x => x + (item.retry ? 5 : 10));
+      earn(item.retry ? 5 : 10);
       setCombo(c => c + 1);
     } else {
       chime('wrong');
@@ -160,7 +159,7 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
       if (!exam && !item.retry) setQueue(q => [...q, { ...item, retry: true }]);
     }
     window.setTimeout(() => footRef.current?.focus(), 30);
-  }, [item, mode, advance, exam]);
+  }, [item, mode, advance, exam, earn]);
 
   // Enter: check, then continue.
   useEffect(() => {
@@ -204,7 +203,12 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
                 </motion.span>
               )}
             </AnimatePresence>
-            <span className="lx-xp" aria-label={`${xp} ${ui.xp}`}><StarFilled /> <motion.b key={xp} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{xp}</motion.b> <small>{ui.xp}</small></span>
+            <span className="lx-xp">
+              <StarFilled /> <b aria-label={`${xp} ${ui.xp}`}>{xp}</b> <small aria-hidden>{ui.xp}</small>
+              <span className="lx-xp-live" role="status" aria-atomic="true">
+                {lesson && gain > 0 && <span className="lx-xp-pop" key={xp}><StarFilled /> +{gain} XP</span>}
+              </span>
+            </span>
             {menu && (
               <button type="button" className={`lx-icon-btn${menuOpen ? ' is-on' : ''}`} onClick={() => setMenuOpen(o => !o)} aria-expanded={menuOpen} aria-controls="lx-pmenu" aria-label={ui.lessonsMenu} title={ui.lessonsMenu}><UnorderedListOutlined /></button>
             )}
@@ -323,13 +327,3 @@ export default function Player({ steps: rawSteps, lang, seed, title, onExit, onF
     </div>
   );
 }
-
-export { modeOf };
-export const stepTitle = (s: Step, lang: Lang): string => {
-  switch (s.kind) {
-    case 'concept': return tx(s.title, lang);
-    case 'dialogue': return tx(s.title, lang);
-    case 'flashcards': return tx(s.title, lang);
-    default: return tx(s.prompt, lang);
-  }
-};
