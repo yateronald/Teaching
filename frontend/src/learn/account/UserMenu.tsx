@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExperimentOutlined, ExportOutlined, LoadingOutlined, LogoutOutlined, UserOutlined,
+  BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExperimentOutlined, ExportOutlined, LoadingOutlined, LogoutOutlined, SwapOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { habitPath, progressPath } from '../paths';
 import { PointsCoin, PointsPill } from '../points/PointsPill';
@@ -12,6 +12,7 @@ import type { Lang } from '../types';
 import { launchExamPortalWithConfirm } from './billingApi';
 import { resolveUserBadge } from './identity';
 import { accountPath } from './paths';
+import { platformName, switchLabel, switchToPortalFromMenu } from './platforms';
 import { signOut, useAccount } from './store';
 
 const LABEL = {
@@ -23,7 +24,7 @@ const LABEL = {
     profile: 'Profile',
     subscription: 'Subscription',
     examPortal: 'Exam Simulator Portal',
-    examPortalTag: 'TCF / TEF',
+    examPortalTag: 'TCF',
     opening: 'Opening Exam Portal...',
     portal: (badge: string) => `${badge} portal`,
     signOut: 'Log out',
@@ -39,7 +40,7 @@ const LABEL = {
     profile: 'Profil',
     subscription: 'Abonnement',
     examPortal: 'Portail Simulateur d’examen',
-    examPortalTag: 'TCF / TEF',
+    examPortalTag: 'TCF',
     opening: 'Ouverture du portail...',
     portal: (badge: string) => `Portail ${badge}`,
     signOut: 'Déconnexion',
@@ -56,6 +57,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [launchingPortal, setLaunchingPortal] = useState(false);
+  const [switching, setSwitching] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   // The points program: website learner accounts only (not team or portal accounts).
   const pointsUser = account.user && identity && !['staff', 'portal'].includes(identity.variant) ? account.user.id : null;
@@ -106,7 +108,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
         className={triggerClass}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`${identity.fullName} — ${t.menu}`}
+        aria-label={`${identity.fullName} (${identity.badge}) — ${t.menu}`}
         title={identity.fullName}
         onClick={() => setOpen(v => !v)}
       >
@@ -131,6 +133,26 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
           </div>
 
           <div className="lp-um-list">
+            {/* An account with a platform of its own (a student's, a teacher's, an administrator's): the way to it. */}
+            {account.user && identity.external && (
+              <button
+                type="button"
+                role="menuitem"
+                className="lp-um-item is-switch"
+                disabled={switching}
+                onClick={async () => {
+                  if (!account.user) return;
+                  setSwitching(true);
+                  if (!(await switchToPortalFromMenu(lang, account.user))) {
+                    setSwitching(false);
+                    setOpen(false);
+                  }
+                }}
+              >
+                {switching ? <LoadingOutlined aria-hidden /> : <SwapOutlined aria-hidden />}
+                <span>{switchLabel(platformName(account.user.role, lang), lang)}</span>
+              </button>
+            )}
             {account.user && !identity.external && account.access.exam && (
               <button
                 type="button"
@@ -226,7 +248,8 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
               )}
             </Link>
 
-            {identity.external && (
+            {/* Signed in to the portal only (no courses for this account): back to it. */}
+            {identity.external && !account.user && (
               <a
                 href={identity.href}
                 role="menuitem"

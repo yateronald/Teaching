@@ -1,7 +1,7 @@
 // Frame shared by every page of the learning space: the site header and
 // footer, the demo form, the head tags, and small building blocks (course
 // cards, breadcrumbs, the teacher call to action).
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRightOutlined, CheckCircleFilled, ClockCircleOutlined, LockOutlined, PlayCircleFilled, RightOutlined } from '@ant-design/icons';
 import SEO from '../components/SEO/SEO';
@@ -23,22 +23,28 @@ import { AcademyBar } from './components/AcademyBar';
 import { loadAccount, isTierLocked, startAccessWatcher, useAccount } from './account/store';
 import { startProgressSync } from './account/progressSync';
 import { courseTier } from './access';
-import { TierBadge } from './account/AccessGate';
+import { PremiumFlag, TierBadge } from './account/AccessGate';
 import { openPremiumModal } from './account/premiumModal';
 import { PremiumModalHost } from './account/PremiumWidget';
 import { VideoMark } from './video/VideoMark';
 import '../components/Landing/LandingPage.css';
 import './learn.css';
+import { LearnerFrame } from './workspace/LearnerFrame';
 
 interface DemoApi { openDemo: () => void; openOffer: (offer: string) => void }
 const DemoCtx = createContext<DemoApi>({ openDemo: () => {}, openOffer: () => {} });
 export const useDemo = () => useContext(DemoCtx);
 
-/** True after the first render in the browser (progress, video: never in the pre-rendered HTML). */
+const noSubscription = () => () => {};
+/**
+ * True in the browser (progress, video, the signed-in frame), false in the
+ * pre-rendered HTML and while React takes that HTML over (hydration), after
+ * which React draws again with true. A page opened later by a link is true
+ * from its first drawing: it must not show the public layout for a moment
+ * (old site header, empty progress bars) before the right one.
+ */
 export function useMounted() {
-  const [m, setM] = useState(false);
-  useEffect(() => setM(true), []);
-  return m;
+  return useSyncExternalStore(noSubscription, () => true, () => false);
 }
 
 interface ShellProps {
@@ -94,6 +100,15 @@ export function LearnShell({ lang, alternates, seo, children, bare = false }: Sh
     startAccessWatcher();
   }, []);
   const meta = useLearnMeta(lang);
+  const account = useAccount();
+  const member = !bare && mounted && !!account.user;
+  // index.html hides a learning page on a device where someone signed in, until the
+  // account is known (account/store.ts, MEMBER_HINT): shown again once the right
+  // layout is on the page, before the browser paints it.
+  useLayoutEffect(() => {
+    if (mounted && account.status !== 'unknown') document.documentElement.classList.remove('member-wait');
+  }, [mounted, account.status]);
+  const content = <main id="main" {...(EXERCISES.has(meta.kind) ? KEEP_FRENCH : null)}>{children}</main>;
   usePublicPage(lang, meta);
   return (
     <PromoProvider lang={lang} area="learn">
@@ -101,11 +116,13 @@ export function LearnShell({ lang, alternates, seo, children, bare = false }: Sh
       <div className="lp lx" lang={htmlLang(lang)}>
         <SEO lang={lang} title={seo.title} description={seo.description} path={seo.path} alternates={alternates} jsonLd={seo.jsonLd} noindex={seo.noindex} image={seo.image} />
         <a href="#main" className="lp-skip">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
-        {!bare && <PromoBar />}
-        {!bare && <SiteHeader lang={lang} alternates={alternates} sectionBase={PATHS[lang]} onDemo={openDemo} />}
-        {!bare && <AcademyBar lang={lang} mounted={mounted} />}
-        <main id="main" {...(EXERCISES.has(meta.kind) ? KEEP_FRENCH : null)}>{children}</main>
-        {!bare && <SiteFooter lang={lang} sectionBase={PATHS[lang]} onDemo={openDemo} />}
+        {member ? <LearnerFrame lang={lang} alternates={alternates}>{content}</LearnerFrame> : <>
+          {!bare && <PromoBar />}
+          {!bare && <SiteHeader lang={lang} alternates={alternates} sectionBase={PATHS[lang]} onDemo={openDemo} />}
+          {!bare && <AcademyBar lang={lang} mounted={mounted} />}
+          {content}
+          {!bare && <SiteFooter lang={lang} sectionBase={PATHS[lang]} onDemo={openDemo} />}
+        </>}
         <PremiumModalHost lang={lang} />
         {modal}
       </div>
@@ -142,6 +159,9 @@ export function CourseCard({ course, lang, compact = false }: { course: CourseMe
   const { access } = account;
   const tier = courseTier(course.id);
   const locked = isTierLocked(account, tier);
+  // A signed-in learner: nothing is said about access on a course their plan opens,
+  // and « Premium » is said once, on the picture, on a course it does not.
+  const member = mounted && !!account.user;
   const done = mounted ? courseDone(p, course.id, course.lessonCount) : 0;
   const passed = mounted && p.finals[course.id]?.passed;
   const cat = CATEGORIES.find(c => c.id === course.category)!;
@@ -162,6 +182,7 @@ export function CourseCard({ course, lang, compact = false }: { course: CourseMe
         <img src={imageUrl(course.image, 640)} alt="" loading="lazy" decoding="async" width="640" height="360" />
         <LevelChip level={course.level} size="sm" />
         {course.popular && !done && !locked && <span className="crs-flag">{ui.popular}</span>}
+        {member && locked && <PremiumFlag lang={lang} />}
         {passed && <span className="crs-flag is-done"><CheckCircleFilled /> {ui.completed}</span>}
       </div>
       <div className={`crs-body${locked ? ' ax-locked-copy' : ''}`}>
@@ -180,7 +201,7 @@ export function CourseCard({ course, lang, compact = false }: { course: CourseMe
               <i><b style={{ transform: `scaleX(${done / course.lessonCount})` }} /></i>
               <small>{done}/{course.lessonCount}</small>
             </span>
-          ) : tier === 'visitor' ? (
+          ) : member ? null : tier === 'visitor' ? (
             <span className="crs-free">{ui.free}</span>
           ) : (
             <TierBadge lang={lang} tier={tier} level={access.level} />

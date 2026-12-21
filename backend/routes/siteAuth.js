@@ -16,11 +16,15 @@
 const express = require('express');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
+const rateLimit = require('express-rate-limit');
+const { ipKeyGenerator } = require('express-rate-limit');
 const {
     authenticateToken, generateToken, tokenExpiry, TOKEN_DAYS = 7,
     verifyPassword, recordFailedLogin, resetFailedLogins, isAccountLocked,
 } = require('../middleware/auth');
 const { createNotification } = require('../services/notificationService');
+const { hasColumn } = require('../services/schemaFeatures');
+const portalSignIn = require('../services/portalSignIn');
 const hints = require('../services/signInHints');
 const sessions = require('../services/sessionService');
 const { checkEmail, cleanEmail, emailKey, maskEmail } = require('../services/emailIdentity');
@@ -45,7 +49,7 @@ router.use((req, res, next) => {
     next();
 });
 
-const TERMS_VERSION = process.env.LEARN_TERMS_VERSION || '2026-12';
+const TERMS_VERSION = process.env.LEARN_TERMS_VERSION || '2026-12-20';
 const CODE_MINUTES = 15;
 const SIGNUP_HOURS = 24;
 const MAX_TRIES = 5;
@@ -116,6 +120,15 @@ async function requireReady(req, res) {
 
 const findByEmail = (db, email) => db.get('SELECT * FROM users WHERE email_key = lfwn_email_key($1) ORDER BY id LIMIT 1', [email]);
 
+// A password chosen here starts a new 90 days, for every account: students, teachers, administrators,
+// candidates (as in their own platform: routes/auth.js, routes/passwordReset.js) and, since migration
+// 051, learners who sign in with a password. An account that only uses Google has no password to renew.
+const NEW_PASSWORD_EXPIRY = "NOW() + INTERVAL '90 days'";
+/** A password that has to be changed before anything else: set by an administrator, or 90 days old. */
+const passwordDue = (u) => !!u.must_change_password || (!!u.password_expires_at && new Date(u.password_expires_at) <= new Date());
+/** How long the "choose a new password" step of a sign-in stays open. */
+const RENEW_MINUTES = 15;
+
 /** A free username derived from the email ("awa.diop", "awa.diop2", …). */
 async function freeUsername(db, email) {
     const base = email.split('@')[0].toLowerCase().replace(/[^a-z0-9._-]+/g, '').slice(0, 40) || 'learner';
@@ -129,6 +142,14 @@ async function freeUsername(db, email) {
 
 const cleanName = (v) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 50);
 const cleanCountry = (v) => (/^[A-Z]{2}$/.test(String(v || '').toUpperCase()) ? String(v).toUpperCase() : null);
+/** A learner's goal in their own words (migration 050): one paragraph of plain text, 300 characters at most. */
+const cleanGoal = (v) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+/** The sign-up form asks for the full name in one field: "Awa Diop" is first name "Awa", last name "Diop". */
+function splitFullName(v) {
+    const full = String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 101);
+    const cut = full.indexOf(' ');
+    return cut < 0 ? { first: cleanName(full), last: '' } : { first: cleanName(full.slice(0, cut)), last: cleanName(full.slice(cut + 1)) };
+}
 
 function checkProfileFields(body, country) {
     const wp = validateWhatsApp(body?.whatsapp, country);
@@ -146,16 +167,20 @@ function checkProfileFields(body, country) {
 /** Creates a learner account (email already confirmed). Null when the email key was taken meanwhile. */
 async function createLearner(db, p) {
     const username = await freeUsername(db, p.email);
+    // The goal has its column since migration 050: before it, the account is made without it.
+    const goal = p.goal && await hasColumn(db, 'users', 'learning_goal') ? p.goal : null;
     try {
         return await db.get(
             `INSERT INTO users (username, email, password_hash, role, first_name, last_name, is_active, must_change_password,
                                 email_verified_at, signup_source, country, whatsapp, french_level, preferred_lang,
-                                terms_version, terms_accepted_at, marketing_opt_in, has_password, password_changed_at, google_sub)
-             VALUES ($1, $2, $3, 'learner', $4, $5, true, 0, now(), $6, $7, $8, $9, $10, $11, now(), $12, $13, now(), $14)
+                                terms_version, terms_accepted_at, marketing_opt_in, has_password, password_changed_at, google_sub,
+                                password_expires_at${goal ? ', learning_goal' : ''})
+             VALUES ($1, $2, $3, 'learner', $4, $5, true, 0, now(), $6, $7, $8, $9, $10, $11, now(), $12, $13, now(), $14,
+                     CASE WHEN $13 THEN now() + INTERVAL '90 days' END${goal ? ', $15' : ''})
              RETURNING *`,
             [username, p.email, p.passwordHash, p.firstName, p.lastName || '', p.source, p.country,
                 p.whatsapp || null, p.frenchLevel || null, p.lang, TERMS_VERSION,
-                !!p.marketing, p.hasPassword !== false, p.googleSub || null]);
+                !!p.marketing, p.hasPassword !== false, p.googleSub || null, ...(goal ? [goal] : [])]);
     } catch (err) {
         if (err.code === '23505') return null;
         throw err;
@@ -175,6 +200,69 @@ async function certConfigOf(db) {
     }
 }
 
+/**
+ * When the new design went online: the first time the production server answers a
+ * signed-in person with this code (kept in learn_settings, so it never moves afterwards;
+ * a copy run on a computer only reads it). NEW_DESIGN_LAUNCH_AT, an ISO date, sets it by
+ * hand instead. Null when it is not known yet.
+ */
+let designLaunch = null;
+async function newDesignLaunch(db) {
+    if (designLaunch) return designLaunch;
+    const fixed = Date.parse(String(process.env.NEW_DESIGN_LAUNCH_AT || ''));
+    if (Number.isFinite(fixed)) return (designLaunch = new Date(fixed));
+    try {
+        if (process.env.NODE_ENV === 'production') {
+            await db.run(
+                "INSERT INTO learn_settings (key, value) VALUES ('new_design_launched_at', $1) ON CONFLICT (key) DO NOTHING",
+                [new Date().toISOString()]);
+        }
+        const row = await db.get("SELECT value FROM learn_settings WHERE key = 'new_design_launched_at'");
+        const at = Date.parse(String(row?.value || ''));
+        return Number.isFinite(at) ? (designLaunch = new Date(at)) : null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * The one-time welcome to the new learning space (users.learn_welcome, migration 046):
+ * { pending, kind }. Only an account that existed before the new design went online is
+ * told about the new design ('new_ui'); an account made since gets the first welcome
+ * ('first'), never "new design". Decided by the account's creation date, so an account
+ * made between the migration and the deploy still counts as an existing one.
+ * Null until the migration has run: nothing is shown then.
+ */
+async function welcomeOf(db, userId) {
+    try {
+        if (!userId || !(await hasColumn(db, 'users', 'learn_welcome'))) return null;
+        const row = await db.get('SELECT learn_welcome, created_at FROM users WHERE id = $1', [userId]);
+        if (!row) return null;
+        const launch = await newDesignLaunch(db);
+        const made = row.created_at ? new Date(row.created_at) : null;
+        const existing = launch ? !made || made < launch : row.learn_welcome === 'new_ui';
+        return { pending: row.learn_welcome !== 'done', kind: existing ? 'new_ui' : 'first' };
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * The account as the website sees it, with the learner's goal (users.learning_goal, migration 050).
+ * Before the migration there is no `goal` at all in the answer: the pages then leave the field out.
+ */
+async function accountOf(db, user) {
+    const out = site.publicUser(user);
+    if (!out) return out;
+    try {
+        if (await hasColumn(db, 'users', 'learning_goal')) {
+            const row = await db.get('SELECT learning_goal FROM users WHERE id = $1', [user.id]);
+            out.goal = row?.learning_goal || null;
+        }
+    } catch { /* the goal is left out */ }
+    return out;
+}
+
 /** Signs a person in on the website and answers with who they are and what they may use. */
 async function signedIn(req, res, user, extra = {}) {
     await site.openSiteSession(req.db, req, res, user);
@@ -188,8 +276,9 @@ async function signedIn(req, res, user, extra = {}) {
     const a = await access.accessFor(req.db, fresh);
     res.setHeader('X-Learn-Mode', mode);
     return res.json({
-        user: site.publicUser(fresh),
+        user: await accountOf(req.db, fresh),
         access: access.publicAccess(a),
+        welcome: await welcomeOf(req.db, fresh.id),
         mode,
         exam_sales_enabled: examSalesEnabled,
         google: google.config().enabled,
@@ -254,8 +343,9 @@ router.get('/me', site.siteAuth(), async (req, res) => {
     ]);
     res.setHeader('X-Learn-Mode', mode);
     res.json({
-        user: site.publicUser(user),
+        user: await accountOf(req.db, user),
         access: access.publicAccess(req.siteAccess),
+        welcome: user ? await welcomeOf(req.db, user.id) : null,
         premium_request: request || null,
         mode,
         exam_sales_enabled: examSalesEnabled,
@@ -287,9 +377,10 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
                     "SELECT status, created_at FROM learn_premium_requests WHERE user_id = $1 AND status = 'open'", [fresh.id]);
             }
             return res.json({
-                user: site.publicUser(fresh),
+                user: await accountOf(req.db, fresh),
                 portal_user: null,
                 access: access.publicAccess(a),
+                welcome: await welcomeOf(req.db, fresh.id),
                 portal_only: false,
                 premium_request: request || null,
                 mode,
@@ -323,7 +414,33 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
 });
 
 // ═══ One-click website -> Exam Simulator Portal session bridge ═══
-router.post('/exam-portal-token', site.siteAuth({ required: true }), async (req, res) => {
+// A website session lasts for weeks and never ends for idleness, so it must not
+// be worth more than the courses and the exam space it was made for. It opens
+// the portal for a learner, a student or a candidate. Accounts that run other
+// people's (administrator, teacher, company manager) get no token here: only
+// the address of their space, where the portal's own session, or its sign-in
+// page with its password, lockout and limiter, decides.
+const PORTAL_SIGN_IN_ONLY = new Set([...access.STAFF, 'org_admin']);
+const PORTAL_HOME = {
+    admin: '/app/dashboard',
+    teacher: '/app/teacher-dashboard',
+    student: '/app/student-dashboard',
+    org_admin: '/app/org',
+    candidate: '/app/exam-home',
+    learner: '/app/exam-home',
+};
+// Every token opens a portal session and may sign other devices out: a person
+// needs a few, a script gets no more. Counted per account.
+const portalTokenLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 12,
+    keyGenerator: (req) => (req.siteUser ? `u:${req.siteUser.id}` : `ip:${ipKeyGenerator(req.ip)}`),
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { error: 'Too many attempts. Please wait a few minutes and try again.', code: 'TOO_MANY' },
+});
+
+router.post('/exam-portal-token', site.siteAuth({ required: true }), portalTokenLimit, async (req, res) => {
     try {
         const fresh = await req.db.get(
             `SELECT id, username, email, role, first_name, last_name, timezone, is_active,
@@ -333,6 +450,9 @@ router.post('/exam-portal-token', site.siteAuth({ required: true }), async (req,
             [req.siteUser.id],
         );
         if (!fresh) return fail(res, 401, 'SESSION_ENDED', 'Account unavailable.');
+        if (PORTAL_SIGN_IN_ONLY.has(fresh.role)) {
+            return res.json({ token: null, portal_sign_in: true, redirect: PORTAL_HOME[fresh.role] });
+        }
 
         let examAccess = null;
         if (fresh.role === 'learner') {
@@ -413,17 +533,9 @@ router.post('/exam-portal-token', site.siteAuth({ required: true }), async (req,
             }).catch(() => {});
         }
 
-        const redirectMap = {
-            admin: '/app/dashboard',
-            teacher: '/app/teacher-dashboard',
-            student: '/app/student-dashboard',
-            org_admin: '/app/org',
-            candidate: '/app/exam-home',
-            learner: '/app/exam-home',
-        };
         return res.json({
             token,
-            redirect: redirectMap[fresh.role] || '/app/exam-home',
+            redirect: PORTAL_HOME[fresh.role] || '/app/exam-home',
             signed_out_others: signedOutOthers || undefined,
             user: {
                 id: fresh.id,
@@ -515,8 +627,11 @@ router.post('/signup', async (req, res) => {
         if (String(b.website || '').trim() || (Number(b.elapsed_ms) > 0 && Number(b.elapsed_ms) < 1500)) {
             return res.json({ handle: newHandle(), resend_in: RESEND_SECONDS });
         }
-        const firstName = cleanName(b.first_name);
-        if (!firstName) return fail(res, 400, 'BAD_NAME', 'Enter your first name.');
+        // The form sends the full name in one field (an older page still sends the first name alone).
+        const named = b.full_name !== undefined ? splitFullName(b.full_name) : { first: cleanName(b.first_name), last: '' };
+        const firstName = named.first;
+        if (!firstName) return fail(res, 400, 'BAD_NAME', 'Enter your name.');
+        const goal = cleanGoal(b.goal);
         const country = cleanCountry(b.country);
         if (!country) return fail(res, 400, 'BAD_COUNTRY', 'Choose your country.');
         const profile = checkProfileFields(b, country);
@@ -554,10 +669,15 @@ router.post('/signup', async (req, res) => {
         const link = newHandle();
         const nextUrl = b.next ? safeNext(b.next, lang) : '';
         const nextQuery = nextUrl && nextUrl !== PAGES[lang].account ? `&next=${encodeURIComponent(nextUrl)}` : '';
+        // Migration 050 gives the waiting sign-up its last name and its goal. Before it, the
+        // whole name waits in the first-name column (cut at its 50 characters) and the goal is not kept.
+        const wide = await hasColumn(req.db, 'learn_pending_signups', 'learning_goal');
         await req.db.run(
-            `INSERT INTO learn_pending_signups (handle_hash, link_hash, code_hash, email, email_key, first_name, password_hash, country, whatsapp, french_level, lang, marketing_opt_in, terms_version, expires_at, ip)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
-            [sha256(handle), sha256(link), hmac(`${handle}:${code}`), check.email, check.key, firstName, passwordHash, country, profile.whatsapp, profile.frenchLevel, lang, !!b.marketing, TERMS_VERSION, expires, ipOf(req)]);
+            `INSERT INTO learn_pending_signups (handle_hash, link_hash, code_hash, email, email_key, first_name, password_hash, country, whatsapp, french_level, lang, marketing_opt_in, terms_version, expires_at, ip${wide ? ', last_name, learning_goal' : ''})
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15${wide ? ', $16, $17' : ''})`,
+            [sha256(handle), sha256(link), hmac(`${handle}:${code}`), check.email, check.key,
+                wide ? firstName : cleanName(`${firstName} ${named.last}`), passwordHash, country, profile.whatsapp, profile.frenchLevel, lang, !!b.marketing, TERMS_VERSION, expires, ipOf(req),
+                ...(wide ? [named.last, goal || null] : [])]);
         mail(check.email, templates.signupCode({ lang, name: firstName, code, confirmUrl: pageUrl(lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }));
         return res.json({ handle, email: check.email, resend_in: RESEND_SECONDS });
     } catch (err) {
@@ -574,9 +694,12 @@ async function completeSignup(req, res, row) {
     if (!claimed) return fail(res, 400, 'CODE_USED', 'This sign-up is already finished. Please sign in.');
     let user;
     try {
+        // A row written before migration 050 has no last name of its own: it holds the whole name in its first-name column.
+        const named = row.last_name == null ? splitFullName(row.first_name) : { first: row.first_name, last: row.last_name };
         user = await createLearner(req.db, {
-            email: row.email, passwordHash: row.password_hash, firstName: row.first_name, source: 'email',
+            email: row.email, passwordHash: row.password_hash, firstName: named.first, lastName: named.last, source: 'email',
             country: row.country, whatsapp: row.whatsapp, frenchLevel: row.french_level, lang: row.lang, marketing: row.marketing_opt_in,
+            goal: row.learning_goal || '',
         });
     } catch (err) {
         await req.db.run('UPDATE learn_pending_signups SET used_at = NULL WHERE id = $1', [row.id]).catch(() => {});
@@ -653,7 +776,22 @@ router.post('/signup/resend', async (req, res) => {
     }
 });
 
-// ═══ Sign-in with email and password ═══
+// ═══ Sign-in with email and password: the one sign-in page of the website ═══
+// Every account signs in here, except company accounts: those sign in on their
+// company's own page (/o/<slug>). What an account may open is decided here,
+// never by the page:
+//   learner                      the courses (website session)
+//   student, teacher, admin,     their own platform (a portal session, with its device
+//   exam candidate               rules) and, when they have them, the courses: the page
+//                                then asks where they want to go
+//   company learner / manager    refused, and told to use their company's link
+// Nothing is said about an account before its password has been verified.
+const PLATFORM_ROLES = new Set(['student', 'teacher', 'admin', 'candidate']);
+const COMPANY_LINK = {
+    learner: 'Your account belongs to a company space. Please sign in from your company’s own sign-in link: ask your administrator or your manager to send it to you.',
+    manager: 'Company accounts sign in from their company’s own sign-in link. Use the link you received with your company space.',
+};
+
 router.post('/login', async (req, res) => {
     try {
         if (!(await requireReady(req, res))) return;
@@ -680,13 +818,70 @@ router.post('/login', async (req, res) => {
         if (!ok) return wrongReply(await recordFailedLogin(req.db, user.id));
         await resetFailedLogins(req.db, user.id);
 
-        // Said only to someone who knows the password.
-        const refusal = await websiteRefusal(req.db, user);
-        if (refusal) return fail(res, refusal.status, refusal.code, refusal.error);
-        return signedIn(req, res, user);
+        // From here on, everything is said only to someone who knows the password.
+        if (!user.is_active) return fail(res, 403, 'ACCOUNT_DISABLED', 'Your account has been disabled. Please contact us.');
+
+        // A company account signs in on its company's own page, never here.
+        if (user.organization_id || user.role === 'org_admin') {
+            const manager = user.role === 'org_admin';
+            return fail(res, 403, 'COMPANY_LINK_REQUIRED', manager ? COMPANY_LINK.manager : COMPANY_LINK.learner, { manager });
+        }
+
+        // The portal session this browser still holds, if it sent one: closed when it is this account's own.
+        const previousToken = typeof req.body?.previous_token === 'string' ? req.body.previous_token : null;
+
+        if (user.role === 'learner') {
+            const refusal = await websiteRefusal(req.db, user);
+            if (refusal) return fail(res, refusal.status, refusal.code, refusal.error);
+            // A password set by an administrator, or older than 90 days: a new one first, before any session.
+            if (passwordDue(user)) return renewalStep(req, res, user);
+            await portalSignIn.retire(req.db, user, previousToken);
+            return signedIn(req, res, user, { platforms: ['learning'] });
+        }
+        if (!PLATFORM_ROLES.has(user.role)) return fail(res, 403, 'NO_PLATFORM', 'This account cannot sign in here. Please contact us.');
+
+        // A student, a teacher, an administrator or an exam candidate: their own platform
+        // first (a portal session, counted like any other), then the courses when they have them.
+        const opened = await portalSignIn.open(req, user, { signOutOthers: req.body?.sign_out_others === true, previousToken });
+        if (opened.refusal) return res.status(opened.refusal.status).json(opened.refusal.body);
+        const mustChange = !!user.must_change_password
+            || (!!user.password_expires_at && new Date(user.password_expires_at) <= new Date());
+        const portal = {
+            token: opened.token,
+            role: user.role,
+            home: PORTAL_HOME[user.role],
+            force_password_change: mustChange,
+            signed_out_others: opened.signedOutOthers || undefined,
+        };
+        const a = await access.accessFor(req.db, user);
+        // A password that has to be changed is changed first, in the account's own platform.
+        if (a.website && !mustChange) return signedIn(req, res, user, { platforms: ['portal', 'learning'], portal });
+        // No courses for this account: nobody else's website session stays open on this browser.
+        await site.closeSiteSession(req.db, req, res, 'replaced').catch(() => {});
+        return res.json({
+            user: null,
+            portal_user: { id: user.id, first_name: user.first_name, last_name: user.last_name || '', email: user.email, role: user.role },
+            access: access.publicAccess(site.VISITOR),
+            platforms: ['portal'],
+            portal,
+        });
     } catch (err) {
         console.error('[site-auth] sign-in failed:', err.message);
         return fail(res, 500, 'FAILED', 'Sign-in failed. Please try again.');
+    }
+});
+
+// ═══ The one-time welcome: seen (tour finished, or closed) ═══
+router.post('/welcome', site.siteAuth({ required: true }), async (req, res) => {
+    try {
+        if (!(await hasColumn(req.db, 'users', 'learn_welcome'))) return res.json({ ok: true, stored: false });
+        await req.db.run(
+            `UPDATE users SET learn_welcome = 'done', learn_welcome_done_at = COALESCE(learn_welcome_done_at, now())
+              WHERE id = $1 AND learn_welcome <> 'done'`, [req.siteUser.id]);
+        return res.json({ ok: true, stored: true });
+    } catch (err) {
+        console.error('[site-auth] welcome not marked:', err.message);
+        return fail(res, 500, 'FAILED', 'Could not save this. Please try again.');
     }
 });
 
@@ -739,12 +934,13 @@ router.put('/me', site.siteAuth({ required: true }), async (req, res) => {
         }
         if (b.lang !== undefined) set('preferred_lang', langOf(b.lang));
         if (b.marketing_opt_in !== undefined) set('marketing_opt_in', b.marketing_opt_in === true);
+        if (b.goal !== undefined && await hasColumn(req.db, 'users', 'learning_goal')) set('learning_goal', cleanGoal(b.goal) || null);
         if (sets.length) {
             vals.push(u.id);
             await req.db.run(`UPDATE users SET ${sets.join(', ')}, updated_at = CURRENT_TIMESTAMP WHERE id = $${vals.length}`, vals);
         }
         const fresh = await req.db.get(`SELECT ${site.USER_FIELDS} FROM users WHERE id = $1`, [u.id]);
-        res.json({ user: site.publicUser(fresh), access: access.publicAccess(req.siteAccess) });
+        res.json({ user: await accountOf(req.db, fresh), access: access.publicAccess(req.siteAccess) });
     } catch (err) {
         console.error('[site-auth] account update failed:', err.message);
         fail(res, 500, 'FAILED', 'Could not save. Please try again.');
@@ -793,7 +989,8 @@ router.put('/password', site.siteAuth({ required: true }), async (req, res) => {
         const problem = await passwordProblem(next, { email: u.email });
         if (problem) return fail(res, 400, `PASSWORD_${problem.toUpperCase()}`, PASSWORD_MESSAGES[problem]);
         await req.db.run(
-            "UPDATE users SET password_hash = $2, has_password = true, must_change_password = 0, password_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = $1",
+            `UPDATE users SET password_hash = $2, has_password = true, must_change_password = 0, password_changed_at = CURRENT_TIMESTAMP,
+                    password_expires_at = ${NEW_PASSWORD_EXPIRY}, updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
             [u.id, await bcrypt.hash(next, 12)]);
         // Every other device, on both doors, is signed out.
         const ended = await sessions.endAllForUser(req.db, u.id, 'password', req.siteSession.id).catch(() => 0);
@@ -815,7 +1012,9 @@ router.post('/password/forgot', async (req, res) => {
         const handle = newHandle();
         const user = await findByEmail(req.db, email);
         let target = null;
-        if (user && user.is_active && !(await websiteRefusal(req.db, user))) {
+        // Every account of the school may choose a new password here, with or without the
+        // courses. A company account does it on its company's own sign-in page.
+        if (user && user.is_active && !user.organization_id && user.role !== 'org_admin') {
             const recent = await req.db.get(
                 "SELECT COUNT(*)::int AS n FROM learn_codes WHERE user_id = $1 AND purpose = 'reset' AND created_at > now() - INTERVAL '1 hour'", [user.id]);
             if (recent.n < 3) target = user;
@@ -853,17 +1052,71 @@ router.post('/password/reset', async (req, res) => {
         if (!claimed) return fail(res, 400, 'CODE_USED', 'This code was already used.');
         await req.db.run(
             `UPDATE users SET password_hash = $2, has_password = true, must_change_password = 0, password_changed_at = CURRENT_TIMESTAMP,
+                    password_expires_at = ${NEW_PASSWORD_EXPIRY},
                     failed_login_attempts = 0, account_locked_until = NULL, email_verified_at = COALESCE(email_verified_at, now()),
                     updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
             [user.id, await bcrypt.hash(String(req.body.password), 12)]);
         // Whoever knew the old password is signed out everywhere.
         await sessions.endAllForUser(req.db, user.id, 'password').catch(() => 0);
         await access.logAccess(req.db, { userId: user.id, actorId: user.id, action: 'password_reset' });
-        const refusal = await websiteRefusal(req.db, user);
+        // A learner is signed in at once. Every other account signs in with its new password,
+        // on the sign-in page, which opens its own platform too.
+        const refusal = user.role === 'learner' ? await websiteRefusal(req.db, user) : { code: 'SIGN_IN' };
         if (refusal) return res.json({ ok: true, signed_in: false });
-        return signedIn(req, res, user, { ok: true, signed_in: true });
+        return signedIn(req, res, user, { ok: true, signed_in: true, platforms: ['learning'] });
     } catch (err) {
         console.error('[site-auth] reset failed:', err.message);
+        fail(res, 500, 'FAILED', 'Something went wrong. Please try again.');
+    }
+});
+
+// ═══ A learner's password to renew (90 days old, or set by an administrator) ═══
+// The sign-in proved the password: instead of a session, a one-time step to choose a new one.
+// The answer is not an error (a refused sign-in would count against the attempts limit).
+async function renewalStep(req, res, user) {
+    const handle = newHandle();
+    await req.db.run(
+        `INSERT INTO learn_codes (handle_hash, user_id, purpose, expires_at) VALUES ($1, $2, 'renew', now() + make_interval(mins => $3))`,
+        [sha256(handle), user.id, RENEW_MINUTES]);
+    return res.json({
+        user: null,
+        password_renewal: { handle, reason: user.must_change_password ? 'reset' : 'expired', minutes: RENEW_MINUTES },
+    });
+}
+
+router.post('/password/renew', async (req, res) => {
+    try {
+        if (!(await requireReady(req, res))) return;
+        const handle = String(req.body?.handle || '');
+        const row = handle && await req.db.get(
+            "SELECT * FROM learn_codes WHERE handle_hash = $1 AND purpose = 'renew' AND used_at IS NULL AND expires_at > now()", [sha256(handle)]);
+        const expired = () => fail(res, 400, 'RENEWAL_EXPIRED', 'This step has expired. Please sign in again.');
+        if (!row) return expired();
+        if (row.attempts >= MAX_TRIES) return expired();
+        await req.db.run('UPDATE learn_codes SET attempts = attempts + 1 WHERE id = $1', [row.id]);
+        const user = await req.db.get('SELECT * FROM users WHERE id = $1', [row.user_id]);
+        if (!user || user.role !== 'learner' || !user.is_active) return expired();
+        const next = String(req.body?.password || '');
+        const problem = await passwordProblem(next, { email: user.email });
+        if (problem) return fail(res, 400, `PASSWORD_${problem.toUpperCase()}`, PASSWORD_MESSAGES[problem]);
+        if (user.password_hash && await verifyPassword(next, user.password_hash)) {
+            return fail(res, 400, 'PASSWORD_SAME', 'Choose a password different from the one you have now.');
+        }
+        const claimed = await req.db.get('UPDATE learn_codes SET used_at = now() WHERE id = $1 AND used_at IS NULL RETURNING id', [row.id]);
+        if (!claimed) return expired();
+        await req.db.run(
+            `UPDATE users SET password_hash = $2, has_password = true, must_change_password = 0, password_changed_at = CURRENT_TIMESTAMP,
+                    password_expires_at = ${NEW_PASSWORD_EXPIRY}, failed_login_attempts = 0, account_locked_until = NULL,
+                    updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
+            [user.id, await bcrypt.hash(next, 12)]);
+        // Any other device that still had the old password is signed out.
+        await sessions.endAllForUser(req.db, user.id, 'password').catch(() => 0);
+        await access.logAccess(req.db, { userId: user.id, actorId: user.id, action: 'password_renewed' });
+        const refusal = await websiteRefusal(req.db, user);
+        if (refusal) return fail(res, refusal.status, refusal.code, refusal.error);
+        return signedIn(req, res, user, { platforms: ['learning'] });
+    } catch (err) {
+        console.error('[site-auth] password renewal failed:', err.message);
         fail(res, 500, 'FAILED', 'Something went wrong. Please try again.');
     }
 });
@@ -871,7 +1124,8 @@ router.post('/password/reset', async (req, res) => {
 // ═══ "I would like Premium" (until online payment exists) ═══
 router.post('/premium-request', site.siteAuth({ required: true }), async (req, res) => {
     try {
-        if (req.siteAccess.level === 'premium') return fail(res, 409, 'ALREADY_PREMIUM', 'You already have Premium.');
+        // Premium itself, not any paid course plan: a Standard plan holder may ask to move up.
+        if (req.siteAccess.plan === 'premium') return fail(res, 409, 'ALREADY_PREMIUM', 'You already have Premium.');
         const message = String(req.body?.message || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, 500) || null;
         const row = await req.db.get(
             `INSERT INTO learn_premium_requests (user_id, message) VALUES ($1, $2)
@@ -931,7 +1185,8 @@ router.get('/google/callback', async (req, res) => {
         // Linking Google to the signed-in account, from "My account".
         if (flow.mode === 'link') {
             const user = await req.db.get('SELECT * FROM users WHERE id = $1', [flow.uid]);
-            if (!user || STAFF.has(user.role)) return back('account', 'google_staff');
+            // Google belongs to learner accounts only: every other account signs in with its password.
+            if (!user || user.role !== 'learner') return back('account', 'google_staff');
             const owner = await req.db.get('SELECT id FROM users WHERE google_sub = $1', [person.sub]);
             if (owner && owner.id !== user.id) return back('account', 'google_in_use');
             if (user.email_key !== emailKey(person.email)) return back('account', 'google_other_email');
@@ -942,7 +1197,8 @@ router.get('/google/callback', async (req, res) => {
         }
 
         const signIn = async (user) => {
-            if (STAFF.has(user.role)) return back('signIn', 'google_staff', nextQ);
+            // Learners only, even for an account that linked Google before this rule.
+            if (user.role !== 'learner') return back('signIn', 'google_staff', nextQ);
             const refusal = await websiteRefusal(req.db, user);
             if (refusal) return back('signIn', refusal.code === 'WEBSITE_ACCESS_OFF' ? 'website_off' : 'account_disabled', nextQ);
             await resetFailedLogins(req.db, user.id);
@@ -974,7 +1230,7 @@ router.get('/google/callback', async (req, res) => {
         } else {
             if (byGoogle) return signIn(byGoogle);
             if (byEmail) {
-                if (STAFF.has(byEmail.role)) return back('signIn', 'google_staff', nextQ);
+                if (byEmail.role !== 'learner') return back('signIn', 'google_staff', nextQ);
                 if (byEmail.google_sub) return back('signIn', 'google_in_use', nextQ);
                 if (byEmail.has_password === false) return back('signIn', 'google_failed', nextQ);
                 // Security: never auto-link by email alone; require one-time password confirmation first.
@@ -1008,8 +1264,11 @@ router.post('/google/complete', async (req, res) => {
         const g = site.readFlowCookie(req, 'lfwn_gn');
         if (!g) return fail(res, 400, 'EXPIRED', 'This step has expired. Please continue with Google again.');
         const b = req.body || {};
-        const firstName = cleanName(b.first_name) || cleanName(g.given);
-        if (!firstName) return fail(res, 400, 'BAD_NAME', 'Enter your first name.');
+        // The full name in one field; left empty, or sent by an older page, the name Google gave is used.
+        const typed = b.full_name !== undefined ? splitFullName(b.full_name) : { first: cleanName(b.first_name), last: cleanName(b.last_name ?? g.family) };
+        const named = typed.first ? typed : { first: cleanName(g.given), last: cleanName(g.family) };
+        const firstName = named.first;
+        if (!firstName) return fail(res, 400, 'BAD_NAME', 'Enter your name.');
         const country = cleanCountry(b.country);
         if (!country) return fail(res, 400, 'BAD_COUNTRY', 'Choose your country.');
         const profile = checkProfileFields(b, country);
@@ -1035,9 +1294,9 @@ router.post('/google/complete', async (req, res) => {
         // A random password nobody knows: this account signs in with Google until a password is chosen.
         const user = await createLearner(req.db, {
             email: g.email, passwordHash: await bcrypt.hash(crypto.randomBytes(32).toString('base64'), 12), hasPassword: false,
-            firstName, lastName: cleanName(b.last_name ?? g.family), source: 'google', country,
+            firstName, lastName: named.last, source: 'google', country,
             whatsapp: profile.whatsapp, frenchLevel: profile.frenchLevel, lang: langOf(b.lang || g.lang),
-            marketing: b.marketing === true, googleSub: g.sub,
+            marketing: b.marketing === true, googleSub: g.sub, goal: cleanGoal(b.goal),
         });
         site.clearFlowCookie(res, 'lfwn_gn');
         if (!user) return fail(res, 409, 'EMAIL_TAKEN', 'An account already exists with this email. Please sign in instead.');
@@ -1056,7 +1315,7 @@ router.post('/google/link', async (req, res) => {
         const g = site.readFlowCookie(req, 'lfwn_gl');
         if (!g) return fail(res, 400, 'EXPIRED', 'This step has expired. Please continue with Google again.');
         const user = await req.db.get('SELECT * FROM users WHERE id = $1', [g.uid]);
-        if (!user || STAFF.has(user.role)) return fail(res, 400, 'EXPIRED', 'This step has expired.');
+        if (!user || user.role !== 'learner') return fail(res, 400, 'EXPIRED', 'This step has expired.');
         const lock = await isAccountLocked(req.db, user.id);
         if (lock.locked && lock.reason === 'Temporarily locked') return fail(res, 423, 'ACCOUNT_LOCKED', 'Too many failed attempts. Please try again later.');
         if (user.has_password === false || !(await verifyPassword(String(req.body?.password || ''), user.password_hash))) {

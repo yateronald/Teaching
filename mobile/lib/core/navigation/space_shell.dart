@@ -14,6 +14,19 @@ import '../widgets/tricolore_bar.dart';
 /// A label in both languages of the app.
 typedef Localized = String Function(String lang);
 
+/// What the frame of a space tells the screens inside it: the name it already
+/// shows in its bar, so a screen does not print the same title under it.
+class SpaceScope extends InheritedWidget {
+  final String title;
+  const SpaceScope({super.key, required this.title, required super.child});
+
+  static String? titleOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SpaceScope>()?.title;
+
+  @override
+  bool updateShouldNotify(SpaceScope oldWidget) => oldWidget.title != title;
+}
+
 /// A group of the navigation ("Management", "Content"…).
 class SpaceSection {
   final String id;
@@ -33,12 +46,16 @@ class SpaceNavItem {
   /// Hides the entry for accounts that may not open it.
   final bool Function(WidgetRef ref)? visible;
 
+  /// A shorter name for the bar at the bottom of a phone ("Home", "Demos").
+  final Localized? shortLabel;
+
   const SpaceNavItem({
     required this.section,
     required this.icon,
     required this.label,
     this.badge,
     this.visible,
+    this.shortLabel,
   });
 }
 
@@ -62,6 +79,11 @@ class SpaceShell extends ConsumerStatefulWidget {
   /// Default name under the avatar when the account has none.
   final Localized fallbackName;
 
+  /// Screens (positions in [items]) kept one tap away in a bar at the bottom
+  /// of a phone, followed by "Menu". Empty: no bar, the menu button sits in
+  /// the top bar.
+  final List<int> quickTabs;
+
   const SpaceShell({
     super.key,
     required this.spaceLabel,
@@ -73,6 +95,7 @@ class SpaceShell extends ConsumerStatefulWidget {
     required this.profileIndex,
     required this.fallbackName,
     this.initialTab = 0,
+    this.quickTabs = const [],
   });
 
   @override
@@ -145,7 +168,9 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
                         const TricoloreBar(height: 3),
                         _buildTabletTopBar(user, lang, title, navigationExpanded),
                         const Divider(height: 1, color: AppColors.borderSoft),
-                        Expanded(child: IndexedStack(index: _currentIndex, children: _stack)),
+                        Expanded(
+                          child: SpaceScope(title: title, child: IndexedStack(index: _currentIndex, children: _stack)),
+                        ),
                       ],
                     ),
                   ),
@@ -157,33 +182,41 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
       );
     }
 
+    final hasQuickBar = widget.quickTabs.isNotEmpty;
     return Scaffold(
       key: _scaffoldKey,
       backgroundColor: AppColors.frenchPaper,
       appBar: AppBar(
         backgroundColor: AppColors.pureWhite,
         elevation: 0.5,
-        leading: IconButton(
-          icon: Badge(
-            isLabelVisible: _totalBadges() > 0,
-            backgroundColor: AppColors.frenchRed,
-            smallSize: 8,
-            child: const Icon(Icons.menu, color: AppColors.frenchNavy),
-          ),
-          onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-        ),
-        titleSpacing: 4,
+        automaticallyImplyLeading: false,
+        // With the bar at the bottom, "Menu" lives there: the top bar keeps
+        // the room for the screen's name.
+        leading: hasQuickBar
+            ? const Center(child: BrandMark(size: 28, borderRadius: 7))
+            : IconButton(
+                icon: Badge(
+                  isLabelVisible: _totalBadges() > 0,
+                  backgroundColor: AppColors.frenchRed,
+                  smallSize: 8,
+                  child: const Icon(Icons.menu, color: AppColors.frenchNavy),
+                ),
+                onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+              ),
+        titleSpacing: hasQuickBar ? 2 : 4,
         title: Row(
           children: [
-            const BrandMark(size: 26, borderRadius: 6),
-            const SizedBox(width: 8),
+            if (!hasQuickBar) ...[
+              const BrandMark(size: 26, borderRadius: 6),
+              const SizedBox(width: 8),
+            ],
             Expanded(
               child: Text(
                 title,
                 style: AppTypography.titleMedium.copyWith(
                   color: AppColors.frenchNavy,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                  fontSize: hasQuickBar ? 17 : 16,
+                  fontWeight: hasQuickBar ? FontWeight.w700 : FontWeight.w600,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -192,8 +225,10 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
           ],
         ),
         actions: [
-          const LanguageSwitcherButton(),
-          const SizedBox(width: 6),
+          if (!hasQuickBar) ...[
+            const LanguageSwitcherButton(),
+            const SizedBox(width: 6),
+          ],
           Padding(
             padding: const EdgeInsets.only(right: 14),
             child: GestureDetector(
@@ -216,8 +251,114 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
         ),
       ),
       drawer: _buildDrawer(user, lang),
+      bottomNavigationBar: hasQuickBar ? _buildQuickBar(lang) : null,
       // The app bar keeps clear of the status bar; the pages keep clear of the gesture bar.
-      body: SafeArea(top: false, child: IndexedStack(index: _currentIndex, children: _stack)),
+      body: SafeArea(
+        top: false,
+        child: SpaceScope(title: title, child: IndexedStack(index: _currentIndex, children: _stack)),
+      ),
+    );
+  }
+
+  /// The daily screens, one tap away, then "Menu" for everything else.
+  Widget _buildQuickBar(String lang) {
+    final tabs = [
+      for (final i in widget.quickTabs)
+        if (widget.items[i].visible?.call(ref) ?? true) i,
+    ];
+    var elsewhere = 0;
+    for (var i = 0; i < widget.items.length; i++) {
+      if (!tabs.contains(i)) elsewhere += widget.items[i].badge?.call(ref) ?? 0;
+    }
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.pureWhite,
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 58,
+          child: Row(
+            children: [
+              for (final i in tabs)
+                Expanded(
+                  child: _quickItem(
+                    icon: widget.items[i].icon,
+                    label: (widget.items[i].shortLabel ?? widget.items[i].label)(lang),
+                    selected: _currentIndex == i,
+                    count: widget.items[i].badge?.call(ref) ?? 0,
+                    onTap: () => _onTabSelected(i),
+                  ),
+                ),
+              Expanded(
+                child: _quickItem(
+                  icon: Icons.menu_rounded,
+                  label: 'Menu',
+                  selected: !tabs.contains(_currentIndex),
+                  count: elsewhere,
+                  dot: true,
+                  onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _quickItem({
+    required IconData icon,
+    required String label,
+    required bool selected,
+    required int count,
+    required VoidCallback onTap,
+    bool dot = false,
+  }) {
+    final color = selected ? widget.accent : AppColors.textMuted;
+    final glyph = Icon(icon, size: 22, color: color);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: count > 0 ? '$label, $count' : label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: selected ? widget.accent : Colors.transparent, width: 2)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (count > 0)
+                Badge(
+                  backgroundColor: AppColors.frenchRed,
+                  smallSize: 8,
+                  label: dot ? null : Text(count > 99 ? '99+' : '$count'),
+                  child: glyph,
+                )
+              else
+                glyph,
+              const SizedBox(height: 3),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 10.5,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -453,66 +594,27 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
           children: [
             const TricoloreBar(height: 4),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 12),
               child: Row(
                 children: [
-                  const BrandMark(size: 38, borderRadius: 10),
+                  const BrandMark(size: 36, borderRadius: 9),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Learn French',
+                          'Learn French with Natives',
                           style: AppTypography.bodyMedium.copyWith(
                             fontWeight: FontWeight.w800,
                             color: AppColors.frenchNavy,
-                            height: 1.1,
+                            height: 1.15,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        Text(
-                          'with Natives',
-                          style: AppTypography.caption.copyWith(
-                            color: AppColors.textMuted,
-                            fontWeight: FontWeight.w600,
-                            height: 1.1,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(height: 1, color: AppColors.borderSoft),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 24,
-                    backgroundColor: AppColors.frenchNavy,
-                    foregroundColor: AppColors.pureWhite,
-                    child: Text(
-                      _initial(user),
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                        const SizedBox(height: 3),
                         _spaceTag(lang, expanded: true),
-                        const SizedBox(height: 2),
-                        Text(
-                          user?.fullName ?? widget.fallbackName(lang),
-                          style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        Text(
-                          user?.email ?? '',
-                          style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-                        ),
                       ],
                     ),
                   ),
@@ -523,41 +625,69 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                children: _navList(lang, expanded: true, gap: 12),
+                children: _navList(lang, expanded: true, gap: 10),
               ),
             ),
             const Divider(height: 1, color: AppColors.borderSoft),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTranslations.tr('language', lang: lang),
-                    style: AppTypography.bodySmall.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textMuted,
+            // The account, as at the foot of the website's menu.
+            InkWell(
+              onTap: () => _onTabSelected(widget.profileIndex),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 10, 12, 6),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 18,
+                      backgroundColor: AppColors.frenchNavy,
+                      foregroundColor: AppColors.pureWhite,
+                      child: Text(_initial(user), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                     ),
-                  ),
-                  const LanguageSwitcherButton(),
-                ],
-              ),
-            ),
-            const Divider(height: 1, color: AppColors.borderSoft),
-            ListTile(
-              leading: const Icon(Icons.logout, color: AppColors.bad),
-              title: Text(
-                AppTranslations.tr('logout', lang: lang),
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.bad,
-                  fontWeight: FontWeight.w600,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            user?.fullName ?? widget.fallbackName(lang),
+                            style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, fontSize: 13),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            user?.email ?? '',
+                            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, size: 20, color: AppColors.textSubtle),
+                  ],
                 ),
               ),
-              onTap: () async {
-                Navigator.pop(context);
-                await ref.read(authNotifierProvider.notifier).logout();
-                // The app returns to the sign-in screen on its own (main.dart).
-              },
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 8, 6),
+              child: Row(
+                children: [
+                  const LanguageSwitcherButton(),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      await ref.read(authNotifierProvider.notifier).logout();
+                      // The app returns to the sign-in screen on its own (main.dart).
+                    },
+                    style: TextButton.styleFrom(foregroundColor: AppColors.bad, minimumSize: const Size(0, 44)),
+                    icon: const Icon(Icons.logout, size: 18),
+                    label: Text(
+                      AppTranslations.tr('logout', lang: lang),
+                      style: AppTypography.bodySmall.copyWith(color: AppColors.bad, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -593,12 +723,12 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
     );
 
     final itemWidget = Padding(
-      padding: EdgeInsets.symmetric(horizontal: expanded ? 12 : 10, vertical: 3),
+      padding: EdgeInsets.symmetric(horizontal: expanded ? 12 : 10, vertical: 2),
       child: InkWell(
         onTap: () => _onTabSelected(idx),
         borderRadius: BorderRadius.circular(8),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: expanded ? 12 : 0, vertical: 11),
+          padding: EdgeInsets.symmetric(horizontal: expanded ? 12 : 0, vertical: 10),
           decoration: BoxDecoration(
             color: isSelected ? widget.accentBg : Colors.transparent,
             borderRadius: BorderRadius.circular(8),

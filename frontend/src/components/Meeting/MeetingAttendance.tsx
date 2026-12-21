@@ -6,6 +6,7 @@ import {
   ArrowLeftOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
+import { csvCell } from '../Admin/Marketing/marketingModel';
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 
@@ -88,13 +89,13 @@ const MeetingAttendance: React.FC = () => {
     for (const s of detail.summary) {
       rows.push([
         `${s.first_name} ${s.last_name}`, s.email, s.status,
-        s.first_join ? dayjs(s.first_join).format('HH:mm:ss') : '-',
-        s.last_leave ? dayjs(s.last_leave).format('HH:mm:ss') : '-',
+        s.first_join ? dayjs(s.first_join).format('HH:mm:ss') : '',
+        s.last_leave ? dayjs(s.last_leave).format('HH:mm:ss') : '',
         String(Math.round(s.total_duration_minutes * 10) / 10),
         String(s.session_count),
       ]);
     }
-    const csv = rows.map(r => r.join(',')).join('\n');
+    const csv = rows.map(r => r.map(csvCell).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

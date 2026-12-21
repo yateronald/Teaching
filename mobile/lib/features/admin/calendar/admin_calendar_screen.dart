@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../../../core/api/api_client.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../../teacher/meetings/screens/pre_join_screen.dart';
+import '../../teacher/meetings/widgets/meeting_share_sheet.dart';
 import '../common/admin_kit.dart';
+import '../meetings/meeting_create_panel.dart';
+import 'calendar_event_detail.dart';
 
 /// Separate Admin Calendar screen for demo meetings, external/public meetings,
 /// and scheduled live classes (distinct from Teacher Timetable).
@@ -21,6 +26,7 @@ class AdminCalendarScreen extends ConsumerStatefulWidget {
 class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
   DateTime _month = DateTime(DateTime.now().year, DateTime.now().month, 1);
   DateTime _selectedDay = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+  String _view = 'month'; // month | agenda
   String _kind = 'all';
   String _hostRole = 'all'; // all | teacher | admin
   int? _hostId;
@@ -28,15 +34,60 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
   List<Map<String, dynamic>> _hosts = [];
   bool _loading = true;
   String? _error;
+  io.Socket? _socket;
+  int _request = 0;
 
   @override
   void initState() {
     super.initState();
     _load();
+    _initSocket();
   }
 
-  Future<void> _load() async {
-    setState(() { _loading = _events.isEmpty && _hosts.isEmpty; _error = null; });
+  @override
+  void dispose() {
+    try {
+      _socket?.clearListeners();
+      _socket?.disconnect();
+      _socket?.dispose();
+    } catch (_) {}
+    super.dispose();
+  }
+
+  /// A meeting created, started or ended anywhere shows here at once.
+  Future<void> _initSocket() async {
+    try {
+      final client = ref.read(apiClientProvider);
+      final uri = Uri.parse(client.dio.options.baseUrl);
+      final token = await client.tokenStorage.getToken() ?? '';
+      // No session, nothing to listen to.
+      if (!mounted || token.isEmpty) return;
+      final s = io.io(
+        uri.origin,
+        io.OptionBuilder()
+            .setTransports(['websocket', 'polling'])
+            .setAuth({'token': token})
+            .enableAutoConnect()
+            .enableReconnection()
+            .build(),
+      );
+      for (final event in const ['meeting:created', 'meeting:started', 'meeting:waiting', 'meeting:ended']) {
+        s.on(event, (_) {
+          if (mounted) _load(silent: true);
+        });
+      }
+      _socket = s;
+    } catch (_) {}
+  }
+
+  Future<void> _load({bool silent = false}) async {
+    final id = ++_request;
+    if (!silent) {
+      setState(() {
+        _loading = _events.isEmpty && _hosts.isEmpty;
+        _error = null;
+      });
+    }
     try {
       final from = DateTime(_month.year, _month.month - 1, 20).toUtc().toIso8601String();
       final to = DateTime(_month.year, _month.month + 1, 10).toUtc().toIso8601String();
@@ -49,16 +100,20 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
         else if (_hostRole != 'all')
           'host_role': _hostRole,
       });
-      if (!mounted) return;
+      if (!mounted || id != _request) return;
       final fetchedHosts = J.list(res.data, ['hosts']);
       setState(() {
         _events = J.list(res.data, ['events']);
         if (fetchedHosts.isNotEmpty) _hosts = fetchedHosts;
         _loading = false;
+        _error = null;
       });
     } catch (e) {
-      if (!mounted) return;
-      setState(() { _error = apiErrorText(context, e); _loading = false; });
+      if (!mounted || id != _request || silent) return;
+      setState(() {
+        _error = apiErrorText(context, e);
+        _loading = false;
+      });
     }
   }
 
@@ -127,32 +182,92 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
     _load();
   }
 
+  static DateTime? _startOf(Map<String, dynamic> ev) => J.date(ev['scheduled_start'] ?? ev['started_at']);
+
   Map<String, List<Map<String, dynamic>>> get _byDay {
     final map = <String, List<Map<String, dynamic>>>{};
     for (final ev in _events) {
-      final dt = J.date(ev['scheduled_start'] ?? ev['started_at']);
+      final dt = _startOf(ev);
       if (dt == null) continue;
       final key = '${dt.year}-${dt.month}-${dt.day}';
       map.putIfAbsent(key, () => []).add(ev);
     }
+    for (final list in map.values) {
+      list.sort((a, b) => _startOf(a)!.compareTo(_startOf(b)!));
+    }
     return map;
   }
 
-  Color _kindColor(String k) {
-    if (k == 'demo') return const Color(0xFF7C3AED);
-    if (k == 'admin' || k == 'public') return AppColors.good;
-    return AppColors.adminAccent;
+  /// The events of the month on screen, in time order.
+  List<Map<String, dynamic>> get _monthEvents => _events.where((ev) {
+        final dt = _startOf(ev);
+        return dt != null && dt.year == _month.year && dt.month == _month.month;
+      }).toList()
+        ..sort((a, b) => _startOf(a)!.compareTo(_startOf(b)!));
+
+  void _shiftMonth(int by) {
+    setState(() => _month = DateTime(_month.year, _month.month + by, 1));
+    _load();
+  }
+
+  void _today() {
+    final now = DateTime.now();
+    final sameMonth = _month.year == now.year && _month.month == now.month;
+    setState(() {
+      _selectedDay = DateTime(now.year, now.month, now.day);
+      _month = DateTime(now.year, now.month, 1);
+    });
+    if (!sameMonth) _load();
+  }
+
+  Future<void> _schedule() async {
+    final fr = context.isFrench;
+    final created = await showAdminPanel<Map<String, dynamic>>(
+      context,
+      builder: (_) => AdminCreateMeetingPanel(
+        hosts: _hosts.isEmpty ? null : _hosts,
+        initialDay: _selectedDay,
+        initialHostId: _hostId,
+      ),
+    );
+    if (created == null || !mounted) return;
+    adminToast(context, fr ? 'Réunion planifiée' : 'Meeting scheduled');
+    final start = J.date(created['scheduled_start']);
+    if (start != null) {
+      setState(() {
+        _selectedDay = DateTime(start.year, start.month, start.day);
+        _month = DateTime(start.year, start.month, 1);
+      });
+    }
+    await _load(silent: true);
+    if (!mounted) return;
+    final id = J.i(created['id']);
+    _openEvent(_events.firstWhere((e) => J.i(e['id']) == id, orElse: () => created));
+  }
+
+  void _share(Map<String, dynamic> ev) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => MeetingShareSheet(
+        meeting: ev,
+        manageAccess: true,
+        onPasscodeChanged: (_) => _load(silent: true),
+        onSettingsChanged: (_) => _load(silent: true),
+      ),
+    );
   }
 
   Future<void> _openEvent(Map<String, dynamic> ev) async {
     await showAdminPanel<void>(
       context,
-      builder: (_) => _CalendarEventDetail(
+      builder: (panelContext) => CalendarEventDetail(
         event: ev,
         onFilterHost: J.i(ev['teacher_id']) > 0 && _hostId != J.i(ev['teacher_id'])
             ? () {
                 final role = J.s(ev['teacher_role']);
-                Navigator.of(context).pop();
+                Navigator.of(panelContext).pop();
                 setState(() {
                   _hostRole = (role == 'admin' || role == 'teacher') ? role : 'all';
                   _hostId = J.i(ev['teacher_id']);
@@ -160,14 +275,20 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
                 _load();
               }
             : null,
+        onShare: () {
+          Navigator.of(panelContext).pop();
+          _share(ev);
+        },
         onJoin: () async {
           if (J.s(ev['status']) == 'scheduled') {
-            try { await ref.read(apiClientProvider).post('/meetings/${ev['id']}/prepare'); } catch (_) {}
+            try {
+              await ref.read(apiClientProvider).post('/meetings/${ev['id']}/prepare');
+            } catch (_) {}
           }
-          if (!mounted) return;
-          Navigator.of(context).pop();
+          if (!mounted || !panelContext.mounted) return;
+          Navigator.of(panelContext).pop();
           await Navigator.push(context, MaterialPageRoute(builder: (_) => PreJoinScreen(meeting: ev)));
-          _load();
+          if (mounted) _load(silent: true);
         },
       ),
     );
@@ -182,32 +303,26 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
     final byDay = _byDay;
     final dayKey = '${_selectedDay.year}-${_selectedDay.month}-${_selectedDay.day}';
     final dayEvents = byDay[dayKey] ?? [];
+    final monthEvents = _monthEvents;
     final selectedHost = _selectedHost;
-
-    final firstWeekday = _month.weekday; // 1 = Mon
-    final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
-    final cells = <DateTime?>[
-      ...List.filled(firstWeekday - 1, null),
-      for (var d = 1; d <= daysInMonth; d++) DateTime(_month.year, _month.month, d),
-    ];
+    final now = DateTime.now();
+    final locale = fr ? 'fr_FR' : 'en_US';
 
     final hostPickerLabel = selectedHost != null
         ? '${_hostLabel(selectedHost)} (${J.s(selectedHost['role']) == 'admin' ? 'Admin' : (fr ? 'Prof' : 'Teacher')})'
         : _hostRole == 'teacher'
-            ? (fr ? 'Tous les professeurs (choisir un prof)' : 'All teachers (pick a teacher)')
+            ? (fr ? 'Tous les professeurs (en choisir un)' : 'All teachers (pick a teacher)')
             : _hostRole == 'admin'
-                ? (fr ? 'Tous les admins (choisir un admin)' : 'All admins (pick an admin)')
+                ? (fr ? 'Tous les admins (en choisir un)' : 'All admins (pick an admin)')
                 : (fr ? 'Filtrer par professeur ou admin' : 'Filter by teacher or admin');
 
     final headerSubtitle = selectedHost != null
-        ? (fr
-            ? 'Calendrier de ${_hostLabel(selectedHost)} · ${_events.length} session(s)'
-            : 'Calendar for ${_hostLabel(selectedHost)} · ${_events.length} session(s)')
+        ? (fr ? 'Calendrier de ${_hostLabel(selectedHost)}.' : 'Calendar of ${_hostLabel(selectedHost)}.')
         : _hostRole == 'teacher'
-            ? (fr ? 'Sessions de tous les professeurs · ${_events.length}' : 'All teachers\' sessions · ${_events.length}')
+            ? (fr ? 'Les réunions de tous les professeurs.' : 'The meetings of all teachers.')
             : _hostRole == 'admin'
-                ? (fr ? 'Sessions de tous les admins · ${_events.length}' : 'All admins\' sessions · ${_events.length}')
-                : (fr ? 'Démos, réunions publiques et sessions planifiées.' : 'Demos, public meetings, and scheduled sessions.');
+                ? (fr ? 'Les réunions de tous les admins.' : 'The meetings of all admins.')
+                : (fr ? 'Démos, réunions publiques et cours planifiés.' : 'Demos, public meetings and scheduled classes.');
 
     return AdminPage(
       onRefresh: _load,
@@ -219,10 +334,13 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
               FilterOption('all', fr ? 'Tout' : 'All'),
               FilterOption('demo', fr ? 'Démos' : 'Demos'),
               FilterOption('admin', fr ? 'Publiques' : 'Public'),
-              FilterOption('class', fr ? 'Classes' : 'Classes'),
+              FilterOption('class', fr ? 'Cours' : 'Classes'),
             ],
             selected: _kind,
-            onSelected: (v) { setState(() => _kind = v); _load(); },
+            onSelected: (v) {
+              setState(() => _kind = v);
+              _load();
+            },
           ),
           const SizedBox(height: 6),
           AdminFilterChips<String>(
@@ -244,7 +362,8 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
                   onTap: _hosts.isEmpty ? null : () => _pickHost(fr),
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
                       color: selectedHost != null ? AppColors.adminAccentBg : AppColors.pureWhite,
                       borderRadius: BorderRadius.circular(10),
@@ -293,24 +412,41 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
           overline: fr ? 'Planification' : 'Scheduling',
           title: fr ? 'Calendrier Admin' : 'Admin calendar',
           subtitle: headerSubtitle,
+          actions: [
+            AdminButton(fr ? 'Planifier une réunion' : 'Schedule a meeting', icon: Icons.add, onPressed: _schedule),
+          ],
         ),
+        Row(
+          children: [
+            Expanded(
+              child: AdminFilterChips<String>(
+                options: [
+                  FilterOption('month', fr ? 'Mois' : 'Month'),
+                  FilterOption('agenda', 'Agenda', count: monthEvents.length),
+                ],
+                selected: _view,
+                onSelected: (v) => setState(() => _view = v),
+              ),
+            ),
+            const SizedBox(width: 8),
+            AdminButton(fr ? 'Aujourd’hui' : 'Today', icon: Icons.today_outlined, primary: false, onPressed: _today),
+          ],
+        ),
+        const SizedBox(height: 10),
         AdminCard(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.fromLTRB(8, 4, 8, _view == 'month' ? 12 : 4),
           child: Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
                     icon: const Icon(Icons.chevron_left),
-                    onPressed: () {
-                      setState(() => _month = DateTime(_month.year, _month.month - 1, 1));
-                      _load();
-                    },
+                    tooltip: fr ? 'Mois précédent' : 'Previous month',
+                    onPressed: () => _shiftMonth(-1),
                   ),
                   Expanded(
                     child: Text(
-                      DateFormat('MMMM yyyy', fr ? 'fr_FR' : 'en_US').format(_month),
+                      DateFormat('MMMM yyyy', locale).format(_month),
                       textAlign: TextAlign.center,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -319,121 +455,251 @@ class _AdminCalendarScreenState extends ConsumerState<AdminCalendarScreen> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.chevron_right),
-                    onPressed: () {
-                      setState(() => _month = DateTime(_month.year, _month.month + 1, 1));
-                      _load();
-                    },
+                    tooltip: fr ? 'Mois suivant' : 'Next month',
+                    onPressed: () => _shiftMonth(1),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, mainAxisSpacing: 4, crossAxisSpacing: 4),
-                itemCount: cells.length,
-                itemBuilder: (_, i) {
-                  final d = cells[i];
-                  if (d == null) return const SizedBox.shrink();
-                  final k = '${d.year}-${d.month}-${d.day}';
-                  final evs = byDay[k] ?? [];
-                  final selected = d.year == _selectedDay.year && d.month == _selectedDay.month && d.day == _selectedDay.day;
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(10),
-                    onTap: () => setState(() => _selectedDay = d),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: selected ? AppColors.adminAccent : (evs.isNotEmpty ? AppColors.surfaceSoft : Colors.transparent),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            '${d.day}',
-                            style: AppTypography.caption.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: selected ? AppColors.pureWhite : AppColors.ink,
-                            ),
-                          ),
-                          if (evs.isNotEmpty)
-                            Container(
-                              margin: const EdgeInsets.only(top: 2),
-                              width: 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: selected ? AppColors.pureWhite : _kindColor(J.s(evs.first['meeting_kind'])),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
+              if (_view == 'month') ...[
+                const SizedBox(height: 6),
+                _monthGrid(context, byDay, now),
+              ],
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        Text(
-          AdminFmt.weekdayDay(context, _selectedDay),
-          style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-        ),
-        const SizedBox(height: 8),
-        if (dayEvents.isEmpty)
+        const SizedBox(height: 12),
+        if (_view == 'month') ...[
+          Text(
+            '${AdminFmt.weekdayDay(context, _selectedDay)}${dayEvents.isEmpty ? '' : ' · ${dayEvents.length}'}',
+            style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+          ),
+          const SizedBox(height: 8),
+          if (dayEvents.isEmpty)
+            AdminCard(
+              child: AdminEmpty(
+                icon: Icons.event_note_outlined,
+                title: fr ? 'Aucune réunion ce jour-là' : 'No meetings on this day',
+                message: _hasActiveFilter
+                    ? (fr ? 'Aucune réunion ne correspond aux filtres choisis.' : 'No meeting matches the chosen filters.')
+                    : (fr ? 'Choisissez un autre jour, ou planifiez une réunion.' : 'Pick another day, or schedule a meeting.'),
+              ),
+            )
+          else
+            // A day holds few meetings: one block, so the day shows whole.
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final ev in dayEvents) ...[
+                  _EventCard(ev: ev, onTap: () => _openEvent(ev)),
+                  const SizedBox(height: 8),
+                ],
+              ],
+            ),
+        ] else if (monthEvents.isEmpty)
           AdminCard(
             child: AdminEmpty(
               icon: Icons.event_note_outlined,
-              title: fr ? 'Aucune réunion ce jour' : 'No meetings on this day',
+              title: fr ? 'Aucune réunion ce mois-ci' : 'No meetings this month',
               message: _hasActiveFilter
-                  ? (fr ? 'Aucune session ne correspond aux filtres sélectionnés.' : 'No sessions match the selected filters.')
-                  : (fr ? 'Sélectionnez une autre date sur le calendrier.' : 'Pick another day on the calendar.'),
+                  ? (fr ? 'Aucune réunion ne correspond aux filtres choisis.' : 'No meeting matches the chosen filters.')
+                  : (fr ? 'Changez de mois, ou planifiez une réunion.' : 'Change the month, or schedule a meeting.'),
             ),
           )
         else
-          for (final ev in dayEvents) ...[
-            AdminCard(
-              padding: const EdgeInsets.all(14),
-              child: InkWell(
-                onTap: () => _openEvent(ev),
-                child: Row(
+          ..._agenda(context, monthEvents, now),
+      ],
+    );
+  }
+
+  Widget _monthGrid(BuildContext context, Map<String, List<Map<String, dynamic>>> byDay, DateTime now) {
+    final fr = context.isFrench;
+    final firstWeekday = _month.weekday; // 1 = Mon
+    final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
+    final cells = <DateTime?>[
+      ...List.filled(firstWeekday - 1, null),
+      for (var d = 1; d <= daysInMonth; d++) DateTime(_month.year, _month.month, d),
+    ];
+    final initials = fr ? const ['L', 'M', 'M', 'J', 'V', 'S', 'D'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    return Column(
+      children: [
+        Row(
+          children: [
+            for (final i in initials)
+              Expanded(
+                child: Text(
+                  i,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontWeight: FontWeight.w700, fontSize: 11),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        GridView.builder(
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          // Square days: the month stays short enough for the day's meetings to show under it.
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, mainAxisSpacing: 4, crossAxisSpacing: 4),
+          itemCount: cells.length,
+          itemBuilder: (_, i) {
+            final d = cells[i];
+            if (d == null) return const SizedBox.shrink();
+            final evs = byDay['${d.year}-${d.month}-${d.day}'] ?? [];
+            final selected = d.year == _selectedDay.year && d.month == _selectedDay.month && d.day == _selectedDay.day;
+            final today = d.year == now.year && d.month == now.month && d.day == now.day;
+            return InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => setState(() => _selectedDay = d),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: selected ? AppColors.adminAccent : (evs.isNotEmpty ? AppColors.surfaceSoft : Colors.transparent),
+                  borderRadius: BorderRadius.circular(10),
+                  border: today && !selected ? Border.all(color: AppColors.adminAccent, width: 1.4) : null,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(width: 4, height: 42, decoration: BoxDecoration(color: _kindColor(J.s(ev['meeting_kind'])), borderRadius: BorderRadius.circular(4))),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(J.s(ev['title']), style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 2),
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                '${AdminFmt.time(context, J.date(ev['scheduled_start']))} · ${J.name(ev, first: 'teacher_first_name', last: 'teacher_last_name')}',
-                                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-                              ),
-                              if (J.s(ev['teacher_role']).isNotEmpty)
-                                Pill(
-                                  J.s(ev['teacher_role']) == 'admin' ? 'Admin' : (fr ? 'Prof' : 'Teacher'),
-                                  color: J.s(ev['teacher_role']) == 'admin' ? AppColors.adminAccent : const Color(0xFF0284C7),
-                                ),
-                            ],
-                          ),
-                        ],
+                    Text(
+                      '${d.day}',
+                      style: AppTypography.caption.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: selected ? AppColors.pureWhite : (today ? AppColors.adminAccent : AppColors.ink),
                       ),
                     ),
-                    const Icon(Icons.chevron_right, color: AppColors.textMuted),
+                    SizedBox(
+                      height: 8,
+                      child: evs.isEmpty
+                          ? null
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final ev in evs.take(3))
+                                  Container(
+                                    margin: const EdgeInsets.only(top: 2, left: 1, right: 1),
+                                    width: 5,
+                                    height: 5,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: selected ? AppColors.pureWhite : calendarEventKind(ev, fr).color,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                    ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 8),
-          ],
+            );
+          },
+        ),
       ],
+    );
+  }
+
+  /// The month as a list: one heading a day, then its meetings.
+  List<Widget> _agenda(BuildContext context, List<Map<String, dynamic>> events, DateTime now) {
+    final fr = context.isFrench;
+    final out = <Widget>[];
+    DateTime? current;
+    for (final ev in events) {
+      final at = _startOf(ev)!;
+      final day = DateTime(at.year, at.month, at.day);
+      if (current == null || day != current) {
+        current = day;
+        final today = day.year == now.year && day.month == now.month && day.day == now.day;
+        out.add(Padding(
+          padding: EdgeInsets.only(top: out.isEmpty ? 0 : 10, bottom: 8),
+          child: Text(
+            '${AdminFmt.weekdayDay(context, day)}${today ? (fr ? ' · aujourd’hui' : ' · today') : ''}',
+            style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700, color: today ? AppColors.adminAccent : AppColors.ink),
+          ),
+        ));
+      }
+      out
+        ..add(_EventCard(ev: ev, onTap: () => _openEvent(ev)))
+        ..add(const SizedBox(height: 8));
+    }
+    return out;
+  }
+}
+
+/// One meeting of a day: its hours, its host, what it is and where it stands.
+class _EventCard extends StatelessWidget {
+  final Map<String, dynamic> ev;
+  final VoidCallback onTap;
+  const _EventCard({required this.ev, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final kind = calendarEventKind(ev, fr);
+    final status = calendarEventStatus(ev, fr);
+    final st = J.s(ev['status']).toLowerCase();
+    final host = J.name(ev, first: 'teacher_first_name', last: 'teacher_last_name');
+    final role = J.s(ev['teacher_role']);
+    final prospect = J.s(ev['demo_full_name']);
+    final batch = J.s(ev['batch_name']);
+    return Material(
+      color: AppColors.pureWhite,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            children: [
+              Container(width: 4, height: 48, decoration: BoxDecoration(color: kind.color, borderRadius: BorderRadius.circular(4))),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      J.s(ev['title']),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      [
+                        calendarEventHours(context, ev),
+                        if (host.isNotEmpty) host,
+                        if (prospect.isNotEmpty) prospect else if (batch.isNotEmpty) batch,
+                      ].where((s) => s.isNotEmpty).join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        Pill(kind.label, color: kind.color, icon: kind.icon),
+                        if (st != 'scheduled') Pill(status.label, color: status.color, icon: status.icon),
+                        if (role.isNotEmpty)
+                          Pill(
+                            role == 'admin' ? 'Admin' : (fr ? 'Prof' : 'Teacher'),
+                            color: role == 'admin' ? AppColors.adminAccent : const Color(0xFF0284C7),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: AppColors.textMuted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -550,110 +816,6 @@ class _HostPickerSheetState extends State<_HostPickerSheet> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _CalendarEventDetail extends StatelessWidget {
-  final Map<String, dynamic> event;
-  final VoidCallback onJoin;
-  final VoidCallback? onFilterHost;
-
-  const _CalendarEventDetail({required this.event, required this.onJoin, this.onFilterHost});
-
-  @override
-  Widget build(BuildContext context) {
-    final fr = context.isFrench;
-    final code = J.s(event['code']).isNotEmpty ? J.s(event['code']) : J.s(event['room_name']);
-    final pass = J.s(event['passcode']);
-    final link = J.s(event['public_link']);
-    final hostName = J.name(event, first: 'teacher_first_name', last: 'teacher_last_name');
-    final hostRole = J.s(event['teacher_role']);
-    final invitees = event['invitees'] is List ? (event['invitees'] as List).whereType<Map>().toList() : <Map>[];
-    final ended = J.s(event['status']) == 'ended';
-
-    return AdminPanel(
-      title: J.s(event['title']),
-      subtitle: AdminFmt.dateTime(context, J.date(event['scheduled_start'])),
-      actions: [
-        if (!ended) AdminButton(fr ? 'Ouvrir' : 'Open room', icon: Icons.videocam, onPressed: onJoin),
-      ],
-      children: [
-        if (hostName.isNotEmpty) ...[
-          PanelSection(fr ? 'Hôte' : 'Host'),
-          AdminCard(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(hostName, style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
-                          if (hostRole.isNotEmpty)
-                            Pill(
-                              hostRole == 'admin' ? 'Admin' : (fr ? 'Prof' : 'Teacher'),
-                              color: hostRole == 'admin' ? AppColors.adminAccent : const Color(0xFF0284C7),
-                            ),
-                        ],
-                      ),
-                      if (J.s(event['teacher_email']).isNotEmpty)
-                        Text(J.s(event['teacher_email']), style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
-                    ],
-                  ),
-                ),
-                if (onFilterHost != null)
-                  TextButton(
-                    onPressed: onFilterHost,
-                    child: Text(fr ? 'Voir calendrier' : 'Filter'),
-                  ),
-              ],
-            ),
-          ),
-        ],
-        if (J.s(event['demo_full_name']).isNotEmpty) ...[
-          PanelSection(fr ? 'Prospect démo' : 'Demo prospect'),
-          AdminCard(
-            padding: const EdgeInsets.all(12),
-            child: Text('${J.s(event['demo_full_name'])} · ${J.s(event['demo_email'])}'),
-          ),
-        ],
-        PanelSection(fr ? 'Accès' : 'Access'),
-        AdminCard(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Column(
-            children: [
-              InfoRow(icon: Icons.tag, label: 'ID', value: code),
-              if (pass.isNotEmpty) InfoRow(icon: Icons.lock_outline, label: 'Passcode', value: pass),
-              if (link.isNotEmpty)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(link, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.adminAccent)),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.copy, size: 18),
-                    onPressed: () {
-                      Clipboard.setData(ClipboardData(text: link));
-                      adminToast(context, fr ? 'Lien copié' : 'Link copied');
-                    },
-                  ),
-                ),
-            ],
-          ),
-        ),
-        if (invitees.isNotEmpty) ...[
-          PanelSection('${fr ? 'Invités' : 'Invitees'} (${invitees.length})'),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [for (final inv in invitees) Pill(J.s(inv['email']), color: AppColors.adminAccent)],
-          ),
-        ],
-      ],
     );
   }
 }

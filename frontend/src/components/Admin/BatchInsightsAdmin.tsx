@@ -14,6 +14,7 @@ import { DEFAULT_FILTERS, computeView, fmtPct } from '../Insights/insightsModel'
 import type { InsightsData } from '../Insights/insightsModel';
 import { LEVEL_HINT, STATUS_LABEL, levelTone, progressOf, statusOf } from './batchUtils';
 import type { Batch } from './batchUtils';
+import { csvCell } from './Marketing/marketingModel';
 import '../Insights/BatchInsights.css';
 
 /* ══════════════════════════════════════════
@@ -89,7 +90,7 @@ const BatchInsightsAdmin: React.FC = () => {
       ...view.quizStats.map(q => { const c = view.cellMap.get(`${s.id}:${q.quiz_id}`); return c ? (c.pct === null ? 'submitted' : Math.round(c.pct)) : ''; }),
       s.avg === null ? '' : Math.round(s.avg), `${s.submitted}/${s.expected}`,
     ]);
-    const csv = [head, ...body].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = [head, ...body].map(r => r.map(csvCell).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

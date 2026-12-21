@@ -731,6 +731,44 @@ class _CompanyEditorPanelState extends ConsumerState<CompanyEditorPanel> {
                     selected: {_branding.loginLayout},
                     onSelectionChanged: (s) => setState(() => _branding = _branding.copyWith(loginLayout: s.first)),
                   ),
+                  const SizedBox(height: 10),
+                  Text(fr ? 'Arrière-plan du bandeau' : 'Hero backdrop', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                  const SizedBox(height: 6),
+                  SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                    segments: [
+                      ButtonSegment(value: 'geometric', label: Text(fr ? 'Grille' : 'Grid', style: const TextStyle(fontSize: 12))),
+                      ButtonSegment(value: 'gradient', label: Text(fr ? 'Dégradé' : 'Gradient', style: const TextStyle(fontSize: 12))),
+                      ButtonSegment(value: 'solid', label: Text(fr ? 'Uni' : 'Solid', style: const TextStyle(fontSize: 12))),
+                      // The image can only be the backdrop once one was chosen.
+                      ButtonSegment(value: 'cover', label: const Text('Image', style: TextStyle(fontSize: 12)), enabled: hasAnyCover),
+                    ],
+                    selected: {_branding.heroStyle},
+                    onSelectionChanged: (s) {
+                      final next = s.first;
+                      setState(() {
+                        _branding = _branding.copyWith(
+                          heroStyle: next,
+                          coverPlacement: next == 'cover' ? 'hero' : null,
+                        );
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  Text(fr ? 'Fond de la page' : 'Page surface', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                  const SizedBox(height: 6),
+                  SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                    segments: [
+                      ButtonSegment(value: 'clean', label: Text(fr ? 'Blanc' : 'Clean', style: const TextStyle(fontSize: 12))),
+                      ButtonSegment(value: 'warm', label: Text(fr ? 'Chaud' : 'Warm', style: const TextStyle(fontSize: 12))),
+                      ButtonSegment(value: 'slate', label: Text(fr ? 'Ardoise' : 'Slate', style: const TextStyle(fontSize: 12))),
+                    ],
+                    selected: {_branding.surfaceTone},
+                    onSelectionChanged: (s) => setState(() => _branding = _branding.copyWith(surfaceTone: s.first)),
+                  ),
                   const SizedBox(height: 12),
                   const Divider(height: 1),
                   const SizedBox(height: 10),

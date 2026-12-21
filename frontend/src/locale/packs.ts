@@ -37,8 +37,8 @@ export const loadInterface = () => load('interface', 'interface');
 export const loadCatalog = () => Promise.all([load('catalog', 'lessons'), load('practice', 'lessons')]).then(() => {});
 /** The public part of a course. Locked lessons bring their own (content/registry.ts). */
 export const loadCourseTexts = (courseId: string) => load(`c/${courseId}`, 'lessons');
-/** The letters of the script. */
-export const loadLetters = (): Promise<unknown> => (locale() === 'hi' ? import('./hi.css') : locale() === 'pa' ? import('./pa.css') : Promise.resolve());
+/** The letters of the script, and for Punjabi the names of the months and days. */
+export const loadLetters = (): Promise<unknown> => (locale() === 'hi' ? import('./hi.css') : locale() === 'pa' ? Promise.all([import('./pa.css'), import('./paDates').then(m => m.addPunjabiDates()).catch(() => {})]) : Promise.resolve());
 
 /** Asks the server for texts that come from many lessons at once, by their keys. */
 async function askTexts(keys: Set<string>): Promise<void> {

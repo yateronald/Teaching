@@ -1,6 +1,7 @@
 // Paying for Premium on the website (Paystack): the prices, the payment
 // history and the subscription. The page only names the offer; the price,
 // the checkout and the confirmation of the payment are the server's business.
+import { dateTag } from '../../locale/core';
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircleFilled, CrownFilled, LoadingOutlined, LockOutlined } from '@ant-design/icons';
 import type { Lang } from '../types';
@@ -74,7 +75,7 @@ const T = {
   },
 };
 
-const fmtDate = (iso: string, lang: Lang) => new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+const fmtDate = (iso: string, lang: Lang) => new Date(iso).toLocaleDateString(dateTag(lang, 'en-CA', 'fr-CA'), { year: 'numeric', month: 'long', day: 'numeric' });
 
 /** The prices, each with its payment button. */
 export function Offers({ lang, offers, premium }: { lang: Lang; offers: Offer[]; premium: boolean }) {

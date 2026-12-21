@@ -1881,14 +1881,6 @@
   flex-shrink: 0;
 }
 
-.dm-exam-fx {
-  margin: 10px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: #0e7490;
-  font-variant-numeric: tabular-nums;
-}
-
 .dm-exam-err {
   margin: 10px 0 0;
   padding: 9px 12px;

@@ -20,7 +20,7 @@
  */
 const crypto = require('crypto');
 const { hasColumn, hasTable } = require('./schemaFeatures');
-const { linksOf, siteUrl, apiUrl } = require('./emailRender');
+const { linksOf, siteUrl, apiUrl, plainName } = require('./emailRender');
 const emailDesign = require('./emailDesign');
 
 const STATUSES = ['draft', 'scheduled', 'sending', 'paused', 'sent', 'cancelled'];
@@ -75,7 +75,8 @@ const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : typeof
 const arr = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? (() => { try { const a = JSON.parse(v); return Array.isArray(a) ? a : []; } catch { return []; } })() : []);
 const token = () => crypto.randomBytes(18).toString('base64url');
 const firstNameOf = (name) => {
-    const first = String(name || '').trim().split(/\s+/)[0] || '';
+    // The words of the name only: a link or formatting typed into a form never reaches an email.
+    const first = plainName(name).split(' ')[0] || '';
     return first.length > 1 && first.length <= 40 ? first.charAt(0).toUpperCase() + first.slice(1) : '';
 };
 

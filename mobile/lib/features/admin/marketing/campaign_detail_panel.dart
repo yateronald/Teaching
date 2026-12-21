@@ -4,6 +4,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
+import '../common/admin_export.dart';
 import '../common/admin_kit.dart';
 import '../common/admin_state.dart';
 import 'campaign_editor_panel.dart';
@@ -32,6 +33,8 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
   bool _notInstalled = false;
   String? _error;
   String _regFilter = 'all';
+  String _regQuery = '';
+  int? _regSaving;
   bool? _previewFr;
   bool _allRegs = false;
 
@@ -165,6 +168,70 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
     refreshMarketingBadge(ref);
   }
 
+  /// The follow-up of one person, changed from the list.
+  Future<void> _setRegistrationStatus(Map<String, dynamic> r, String status) async {
+    if (status == J.s(r['status']) || _regSaving != null) return;
+    final fr = context.isFrench;
+    final id = J.i(r['id']);
+    final name = J.s(r['full_name']).isEmpty ? J.s(r['email']) : J.s(r['full_name']);
+    setState(() => _regSaving = id);
+    try {
+      await ref.read(apiClientProvider).patch('$_base/registrations/$id', data: {'status': status});
+      if (!mounted) return;
+      final label = registrationLabel(status, fr).toLowerCase();
+      adminToast(context, fr ? '$name : $label' : '$name: $label');
+      await _load();
+      refreshMarketingBadge(ref);
+    } catch (e) {
+      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _regSaving = null);
+    }
+  }
+
+  /// The registrations the list shows: one status, and the words searched.
+  List<Map<String, dynamic>> _shownRegistrations() {
+    final q = _regQuery.trim().toLowerCase();
+    return _regs.where((r) {
+      if (_regFilter != 'all' && J.s(r['status']) != _regFilter) return false;
+      if (q.isEmpty) return true;
+      return [r['full_name'], r['email'], r['phone'], r['country']].any((v) => J.s(v).toLowerCase().contains(q));
+    }).toList();
+  }
+
+  /// The list as shown, as a file for Excel or Google Sheets (the same columns as on the website).
+  Future<void> _exportRegistrations(Campaign c, List<Map<String, dynamic>> rows) async {
+    String two(int n) => n.toString().padLeft(2, '0');
+    String moment(dynamic v) {
+      final d = J.date(v)?.toUtc();
+      return d == null ? '' : '${d.year}-${two(d.month)}-${two(d.day)} ${two(d.hour)}:${two(d.minute)}';
+    }
+
+    await saveAdminCsv(
+      context,
+      fileName: '${adminFileSlug(c.slug, fallback: 'campaign')}-registrations.csv',
+      rows: [
+        const ['Name', 'Email', 'Phone', 'Country', 'Level', 'Message', 'Status', 'Notes', 'Language', 'Came from', 'Page', 'Time zone', 'Registered at'],
+        for (final r in rows)
+          [
+            J.s(r['full_name']),
+            J.s(r['email']),
+            J.s(r['phone']),
+            J.s(r['country']),
+            J.s(r['level']),
+            J.s(r['message']),
+            registrationLabel(J.s(r['status']), false),
+            J.s(r['notes']),
+            J.s(r['language']).toUpperCase(),
+            J.s(r['placement']).isEmpty ? '' : placeLabel(J.s(r['placement']), false),
+            J.s(r['source_path']),
+            J.s(r['timezone']),
+            moment(r['created_at']),
+          ],
+      ],
+    );
+  }
+
   // ── Build ───────────────────────────────────────────────────────────────
 
   @override
@@ -227,7 +294,7 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
         ),
         CampaignPreview(campaign: c, fr: previewFr),
         PanelSection(fr ? 'Résultats par emplacement' : 'Results by place'),
-        _places(context),
+        _places(context, c),
         PanelSection(fr ? '30 derniers jours' : 'Last 30 days'),
         _days(context, t),
         PanelSection(fr ? 'Réglages' : 'Settings'),
@@ -500,28 +567,60 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
       for (final s in registrationStatuses)
         if (count(s) > 0) FilterOption(s, registrationLabel(s, fr), count: count(s)),
     ];
-    final shown = _regs.where((r) => _regFilter == 'all' || J.s(r['status']) == _regFilter).toList();
+    final shown = _shownRegistrations();
     final visible = _allRegs ? shown : shown.take(12).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Row(
+          children: [
+            Expanded(
+              child: AdminSearchField(
+                key: const Key('campaign-registrations-search'),
+                hint: fr ? 'Nom, e-mail, téléphone ou pays' : 'Name, email, phone or country',
+                onChanged: (v) => setState(() => _regQuery = v),
+              ),
+            ),
+            const SizedBox(width: 4),
+            IconButton(
+              key: const Key('campaign-registrations-export'),
+              tooltip: fr ? 'Exporter la liste affichée (CSV)' : 'Export the list as shown (CSV)',
+              onPressed: shown.isEmpty ? null : () => _exportRegistrations(c, shown),
+              icon: Icon(Icons.download_outlined, color: shown.isEmpty ? AppColors.textSubtle : AppColors.adminAccent),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
         AdminFilterChips<String>(
           options: options,
           selected: options.any((o) => o.value == _regFilter) ? _regFilter : 'all',
           onSelected: (v) => setState(() => _regFilter = v),
         ),
         const SizedBox(height: 8),
-        MarketingBox(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Column(
-            children: [
-              for (var i = 0; i < visible.length; i++) ...[
-                if (i > 0) const Divider(height: 1, color: AppColors.borderSoft),
-                _RegistrationRow(registration: visible[i], onTap: () => _openRegistration(visible[i])),
+        if (shown.isEmpty)
+          MarketingBox(
+            child: Text(
+              fr ? 'Personne ne correspond. Essayez une autre recherche ou un autre filtre.' : 'Nobody matches. Try another search or filter.',
+              style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
+            ),
+          )
+        else
+          MarketingBox(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              children: [
+                for (var i = 0; i < visible.length; i++) ...[
+                  if (i > 0) const Divider(height: 1, color: AppColors.borderSoft),
+                  _RegistrationRow(
+                    registration: visible[i],
+                    saving: _regSaving == J.i(visible[i]['id']),
+                    onTap: () => _openRegistration(visible[i]),
+                    onStatus: _regSaving != null ? null : (st) => _setRegistrationStatus(visible[i], st),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
         if (!_allRegs && shown.length > visible.length)
           Align(
             alignment: Alignment.centerLeft,
@@ -534,7 +633,7 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
     );
   }
 
-  Widget _places(BuildContext context) {
+  Widget _places(BuildContext context, Campaign c) {
     final fr = context.isFrench;
     final places = J.list(_stats['places']);
     if (places.isEmpty) {
@@ -546,8 +645,11 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
       );
     }
     final top = places.map((p) => J.i(p['views'])).fold<int>(1, (a, b) => b > a ? b : a);
+    // Registered through a shared link, or in a place where no view was counted.
+    final elsewhere = c.registrations - places.fold<int>(0, (sum, p) => sum + J.i(p['registrations']));
     return MarketingBox(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final p in places)
             Padding(
@@ -593,12 +695,25 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
                 ],
               ),
             ),
+          if (elsewhere > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                fr
+                    ? (elsewhere == 1
+                          ? '1 inscription est venue d’un lien partagé ou d’un emplacement où aucune vue n’a été comptée.'
+                          : '$elsewhere inscriptions sont venues d’un lien partagé ou d’un emplacement où aucune vue n’a été comptée.')
+                    : '$elsewhere registration(s) came through a shared link or a place with no view counted.',
+                key: const Key('campaign-places-elsewhere'),
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  /// One bar per day: the views, with a dot on the days people registered.
+  /// One bar per day: the views, with the registrations of the day written above the bar.
   Widget _days(BuildContext context, CampaignTheme t) {
     final fr = context.isFrench;
     final days = {for (final d in J.list(_stats['days'])) J.s(d['day']): J.i(d['views'])};
@@ -639,11 +754,17 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           if ((regs[k] ?? 0) > 0)
-                            Container(
-                              width: 6,
-                              height: 6,
-                              margin: const EdgeInsets.only(bottom: 3),
-                              decoration: const BoxDecoration(color: AppColors.good, shape: BoxShape.circle),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 2),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '${regs[k]}',
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: AppTypography.caption.copyWith(color: AppColors.good, fontWeight: FontWeight.w800, fontSize: 9, height: 1.1),
+                                ),
+                              ),
                             ),
                           Container(
                             height: 4 + 50 * ((days[k] ?? 0) / top),
@@ -671,15 +792,9 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: const BoxDecoration(color: AppColors.good, shape: BoxShape.circle),
-                    ),
-                    const SizedBox(width: 4),
                     Flexible(
                       child: Text(
-                        fr ? 'jour avec inscription' : 'day with a registration',
+                        fr ? 'en vert : inscriptions du jour' : 'in green: registrations that day',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontSize: 10),
@@ -750,7 +865,11 @@ class _CampaignDetailPanelState extends ConsumerState<CampaignDetailPanel> {
 class _RegistrationRow extends StatelessWidget {
   final Map<String, dynamic> registration;
   final VoidCallback onTap;
-  const _RegistrationRow({required this.registration, required this.onTap});
+
+  /// Changes the follow-up without opening the person; null while a change is being saved.
+  final ValueChanged<String>? onStatus;
+  final bool saving;
+  const _RegistrationRow({required this.registration, required this.onTap, this.onStatus, this.saving = false});
 
   @override
   Widget build(BuildContext context) {
@@ -762,7 +881,7 @@ class _RegistrationRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
         child: Row(
           children: [
             InitialsAvatar(name, size: 36),
@@ -787,8 +906,30 @@ class _RegistrationRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 6),
-            Pill(registrationLabel(status, fr), color: registrationColor(status), solid: status == 'new'),
+            PopupMenuButton<String>(
+              key: Key('campaign-registration-status-${J.i(r['id'])}'),
+              tooltip: fr ? 'Changer le statut' : 'Change the status',
+              enabled: onStatus != null,
+              initialValue: status,
+              onSelected: onStatus,
+              itemBuilder: (_) => [for (final st in registrationStatuses) PopupMenuItem(value: st, child: Text(registrationLabel(st, fr)))],
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (saving)
+                        const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.adminAccent))
+                      else
+                        Pill(registrationLabel(status, fr), color: registrationColor(status), solid: status == 'new'),
+                      const Icon(Icons.arrow_drop_down, size: 20, color: AppColors.textMuted),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),

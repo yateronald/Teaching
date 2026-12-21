@@ -6,6 +6,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../../../core/widgets/timezone_picker_field.dart';
 import '../common/admin_kit.dart';
+import '../online_courses/online_parts.dart';
 import 'batch_detail_panel.dart';
 import 'batch_utils.dart';
 
@@ -130,6 +131,21 @@ class _BatchEditorPanelState extends ConsumerState<BatchEditorPanel> {
     }
   }
 
+  /// Sets the end date a given length after the start (today when none is chosen yet).
+  void _setLength({int weeks = 0, int months = 0}) {
+    final now = DateTime.now();
+    final start = _start ?? DateTime(now.year, now.month, now.day);
+    setState(() {
+      _start = start;
+      _end = months > 0 ? DateTime(start.year, start.month + months, start.day) : start.add(Duration(days: weeks * 7));
+    });
+  }
+
+  static bool _isUrl(String v) {
+    final u = Uri.tryParse(v.trim());
+    return u != null && (u.scheme == 'http' || u.scheme == 'https') && u.host.contains('.');
+  }
+
   Future<TimeOfDay?> _pickTime(TimeOfDay t) => showTimePicker(context: context, initialTime: t);
 
   bool _validateStep(int step) {
@@ -150,6 +166,20 @@ class _BatchEditorPanelState extends ConsumerState<BatchEditorPanel> {
           ? "Vérifiez l'heure de ${_badDays.map((d) => BatchX.dayLong(d, true)).join(', ')} : la fin doit suivre le début."
           : 'Check the times for ${_badDays.map((d) => BatchX.dayLong(d, false)).join(', ')}: the end must be after the start.');
       return false;
+    }
+    if (step == 1) {
+      final links = [
+        if (_mode == 'online') _link.text.trim(),
+        if (!_sameTime)
+          for (final d in _days)
+            if (_slots[d]!.custom && _slots[d]!.mode == 'online') _slots[d]!.link.trim(),
+      ].where((l) => l.isNotEmpty);
+      if (links.any((l) => !_isUrl(l))) {
+        setState(() => _error = fr
+            ? 'Le lien de réunion doit être une adresse complète, par exemple https://meet.google.com/abc-defg-hij.'
+            : 'The meeting link must be a full address, for example https://meet.google.com/abc-defg-hij.');
+        return false;
+      }
     }
     return true;
   }
@@ -273,9 +303,27 @@ class _BatchEditorPanelState extends ConsumerState<BatchEditorPanel> {
         ),
       ],
       children: [
-        _Stepper(labels: labels, current: _step, onTap: (i) {
-          if (i < _step || (_editing && _validateStep(_step))) setState(() => _step = i);
-        }),
+        // The parts of the form as plain tabs. Going back is free; going
+        // forward checks every part on the way and stops at the first one
+        // that still needs something.
+        TabStrip(
+          items: [for (var i = 0; i < labels.length; i++) TabStripItem('$i', labels[i])],
+          selected: '$_step',
+          onSelected: (value) {
+            final target = int.parse(value);
+            if (target <= _step) {
+              setState(() => _step = target);
+              return;
+            }
+            for (var s = _step; s < target; s++) {
+              if (!_validateStep(s)) {
+                setState(() => _step = s);
+                return;
+              }
+            }
+            setState(() => _step = target);
+          },
+        ),
         const SizedBox(height: 16),
         if (_step == 0) ..._details(fr),
         if (_step == 1) ..._schedule(fr),
@@ -336,6 +384,25 @@ class _BatchEditorPanelState extends ConsumerState<BatchEditorPanel> {
             ),
           ),
         ),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 2,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(fr ? 'Durée :' : 'Length:', style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700)),
+            TextButton(onPressed: () => _setLength(weeks: 4), child: Text(fr ? '4 semaines' : '4 weeks')),
+            TextButton(onPressed: () => _setLength(weeks: 8), child: Text(fr ? '8 semaines' : '8 weeks')),
+            TextButton(onPressed: () => _setLength(months: 3), child: Text(fr ? '3 mois' : '3 months')),
+            TextButton(onPressed: () => _setLength(months: 6), child: Text(fr ? '6 mois' : '6 months')),
+          ],
+        ),
+        if (_start != null && _end != null && _end!.isAfter(_start!))
+          Text(
+            fr
+                ? 'Du ${AdminFmt.day(context, _start)} au ${AdminFmt.day(context, _end)}, soit ${BatchX.duration({'start_date': _start!.toIso8601String(), 'end_date': _end!.toIso8601String()}, true)}.'
+                : '${AdminFmt.day(context, _start)} to ${AdminFmt.day(context, _end)}: ${BatchX.duration({'start_date': _start!.toIso8601String(), 'end_date': _end!.toIso8601String()}, false)}.',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
       ];
 
   List<Widget> _schedule(bool fr) {
@@ -514,45 +581,6 @@ class _BatchEditorPanelState extends ConsumerState<BatchEditorPanel> {
           style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: _picked.isEmpty ? AppColors.bad : AppColors.good),
         ),
       ];
-}
-
-class _Stepper extends StatelessWidget {
-  final List<String> labels;
-  final int current;
-  final ValueChanged<int> onTap;
-  const _Stepper({required this.labels, required this.current, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (var i = 0; i < labels.length; i++) ...[
-          if (i > 0) Expanded(child: Container(height: 2, color: i <= current ? AppColors.adminAccent : AppColors.border)),
-          InkWell(
-            onTap: () => onTap(i),
-            borderRadius: BorderRadius.circular(20),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CircleAvatar(
-                    radius: 12,
-                    backgroundColor: i <= current ? AppColors.adminAccent : AppColors.borderSoft,
-                    child: i < current
-                        ? const Icon(Icons.check, size: 14, color: AppColors.pureWhite)
-                        : Text('${i + 1}', style: AppTypography.caption.copyWith(color: i == current ? AppColors.pureWhite : AppColors.textMuted, fontWeight: FontWeight.w800)),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(labels[i], style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: i == current ? AppColors.ink : AppColors.textMuted)),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
 
 class _TimeRow extends StatelessWidget {

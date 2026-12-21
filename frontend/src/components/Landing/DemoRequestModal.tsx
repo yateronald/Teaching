@@ -1373,12 +1373,12 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
                 <span className="intent-desc">
                   {directExamCheckoutOpen
                     ? (lang === 'fr'
-                        ? 'Sans cours. Choisissez votre pass Simulateur TCF/TEF et activez votre portail immédiatement.'
-                        : 'No classes needed. Pick a TCF/TEF Exam Simulator pass and activate portal access online.')
+                        ? 'Sans cours. Choisissez votre pass Simulateur TCF et activez votre portail immédiatement.'
+                        : 'No classes needed. Pick a TCF Exam Simulator pass and activate portal access online.')
                     : 'No classes. Full mock exams of the four papers, scored like the real thing, with corrections.'}
                 </span>
                 <span className="intent-points">
-                  <span className="intent-point"><CheckCircleOutlined /> TCF, TEF, TEFAQ, DELF, DALF</span>
+                  <span className="intent-point"><CheckCircleOutlined /> TCF Canada</span>
                   <span className="intent-point"><CheckCircleOutlined /> {lang === 'fr' ? 'Compréhension, écrit & oral corrigé' : 'Listening, reading, writing and speaking'}</span>
                   <span className="intent-point">
                     <CheckCircleOutlined /> {directExamCheckoutOpen
@@ -1462,12 +1462,12 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
           <span className="sheet-grabber" aria-hidden="true" />
           <div className="modal-header">
             <div className="modal-heading">
-              <span className="modal-eyebrow">{lang === 'fr' ? 'Simulateur d’examen TCF & TEF' : 'Exam Simulator Portal'}</span>
+              <span className="modal-eyebrow">{lang === 'fr' ? 'Simulateur d’examen TCF' : 'Exam Simulator Portal'}</span>
               <h2 id="demo-modal-title">{lang === 'fr' ? 'Choisissez votre pass d’examen' : 'Choose your Exam Simulator pass'}</h2>
               <p className="modal-subtitle">
                 {lang === 'fr'
                   ? 'Activation instantanée après paiement. Les cours payants du site restent optionnels.'
-                  : 'Instant portal access right after Paystack confirmation. No form waiting.'}
+                  : 'Instant portal access right after your payment is confirmed. No form waiting.'}
               </p>
             </div>
             <button type="button" className="close-button" onClick={handleCloseModal} aria-label="Close">
@@ -1525,14 +1525,6 @@ const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
                   : 'Grants access to the Exam Simulator Portal only. Paid website courses stay on Starter unless you upgrade to Premium.'}
               </span>
             </div>
-
-            {selectedOffer.charge && (
-              <p className="dm-exam-fx">
-                {lang === 'fr'
-                  ? `Facturation Paystack estimée : ~${formatPrice(selectedOffer.charge.amount, selectedOffer.charge.currency, lang)} (facture officielle en ${selectedOffer.currency}).`
-                  : `Estimated Paystack charge: ~${formatPrice(selectedOffer.charge.amount, selectedOffer.charge.currency, lang)} (official ${selectedOffer.currency} invoice).`}
-              </p>
-            )}
 
             {portalErr && <p className="dm-exam-err" role="alert">{portalErr}</p>}
 

@@ -172,6 +172,17 @@ Color responseStatusColor(String s) => switch (s) {
   _ => AppColors.warn,
 };
 
+/// Where a trial class request stands (a filter of the audience).
+const emailDemoStatuses = ['new', 'contacted', 'demo_scheduled', 'completed', 'cancelled'];
+
+String demoStatusLabel(String s, bool fr) => switch (s) {
+  'contacted' => fr ? 'Contactée' : 'Contacted',
+  'demo_scheduled' => fr ? 'Cours d’essai planifié' : 'Trial class scheduled',
+  'completed' => fr ? 'Cours d’essai fait' : 'Trial class done',
+  'cancelled' => fr ? 'Annulée' : 'Cancelled',
+  _ => fr ? 'Nouvelle' : 'New',
+};
+
 const _examNames = {'tcf_canada': 'TCF Canada', 'tcf_quebec': 'TCF Québec', 'tcf_tp': 'TCF Tout public'};
 String examLabel(String e) => _examNames[e] ?? e;
 
@@ -301,21 +312,27 @@ Map<String, dynamic> newFormField(String type, List<Map<String, dynamic>> existi
   return formFieldCopy({'id': id, 'type': type, 'required': type == 'name' || type == 'email', 'options_fr': <String>[], 'options_en': <String>[]});
 }
 
-/// Ready-made questions the school often asks.
+/// Ready-made questions the school often asks (the same five as on the website).
 List<(String, Map<String, dynamic>)> formTemplates(bool fr) => [
   (fr ? 'Niveau de français' : 'French level', {
     'id': 'level', 'type': 'select', 'required': true, 'label_fr': 'Votre niveau de français', 'label_en': 'Your French level',
-    'options_fr': ['Débutant', 'A1', 'A2', 'B1', 'B2', 'Je ne sais pas'], 'options_en': ['Beginner', 'A1', 'A2', 'B1', 'B2', 'I don’t know'],
+    'options_fr': ['Débutant', 'A1', 'A2', 'B1', 'B2', 'C1 ou plus', 'Je ne sais pas'],
+    'options_en': ['Beginner', 'A1', 'A2', 'B1', 'B2', 'C1 or above', 'I don’t know'],
   }),
   (fr ? 'Disponibilités' : 'Availability', {
     'id': 'availability', 'type': 'checkbox', 'required': false, 'label_fr': 'Quand êtes-vous disponible ?', 'label_en': 'When are you available?',
-    'options_fr': ['En semaine, le jour', 'En semaine, le soir', 'Le week-end'], 'options_en': ['Weekdays, daytime', 'Weekday evenings', 'Weekends'],
+    'options_fr': ['Matin', 'Midi', 'Soir', 'Week-end'], 'options_en': ['Morning', 'Lunchtime', 'Evening', 'Weekend'],
   }),
   (fr ? 'Objectif' : 'Goal', {
-    'id': 'goal', 'type': 'radio', 'required': false, 'label_fr': 'Votre objectif', 'label_en': 'Your goal',
-    'options_fr': ['Immigration (TEF / TCF)', 'Travail', 'Études', 'Plaisir'], 'options_en': ['Immigration (TEF / TCF)', 'Work', 'Studies', 'For fun'],
+    'id': 'goal', 'type': 'radio', 'required': false, 'label_fr': 'Votre objectif principal', 'label_en': 'Your main goal',
+    'options_fr': ['Réussir un examen (TCF, TEF, DELF)', 'Immigration au Canada', 'Travail', 'Voyages et vie quotidienne'],
+    'options_en': ['Pass an exam (TCF, TEF, DELF)', 'Immigration to Canada', 'Work', 'Travel and everyday life'],
   }),
-  (fr ? 'Date d’examen' : 'Exam date', {'id': 'exam_date', 'type': 'date', 'required': false, 'label_fr': 'Date de votre examen (si connue)', 'label_en': 'Your exam date (if known)'}),
+  (fr ? 'Date d’examen' : 'Exam date', {
+    'id': 'exam_date', 'type': 'date', 'required': false,
+    'label_fr': 'Date de votre examen (si vous la connaissez)', 'label_en': 'Your exam date (if you know it)',
+  }),
+  (fr ? 'Pays' : 'Country', {'id': 'country', 'type': 'text', 'required': false, 'label_fr': 'Pays de résidence', 'label_en': 'Country of residence'}),
 ];
 
 bool usesFormButtons(Map<String, dynamic> buttons) => [buttons['primary'], buttons['secondary']].any((b) => J.map(b)['action'] == 'form');

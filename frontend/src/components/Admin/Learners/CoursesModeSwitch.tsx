@@ -25,7 +25,7 @@ interface Choice<V extends string> {
   points: string[];
 }
 
-function ChoiceGroup<V extends string>({ label, value, busy, choices, onPick }: {
+export function ChoiceGroup<V extends string>({ label, value, busy, choices, onPick }: {
   label: string;
   value: V;
   busy: boolean;
@@ -123,7 +123,7 @@ export default function CoursesModeSwitch({ onChange }: { onChange?: (info: Mode
       className: 'ol-modal',
       content: enabled ? (
         <ul style={{ paddingLeft: 18, margin: '10px 0 0', display: 'grid', gap: 6 }}>
-          <li><strong>Main Page &amp; Exam Simulator Page:</strong> Displays live TCF &amp; TEF Exam Simulator pass pricing and direct checkout buttons on <code>/exam-simulator/</code> and the landing page spotlight.</li>
+          <li><strong>Main Page &amp; Exam Simulator Page:</strong> Displays live TCF Exam Simulator pass pricing and direct checkout buttons on <code>/exam-simulator/</code> and the landing page spotlight.</li>
           <li><strong>Instant Activation:</strong> Learners can sign up or sign in, complete Paystack checkout for 1, 3, 6 or 12 month passes, receive their upfront EE &amp; EO AI credits, and launch the Exam Simulator Portal automatically.</li>
           <li><strong>Works in Free Courses Mode too:</strong> Buying an Exam Simulator Only pass stays active even when website courses are free.</li>
         </ul>
@@ -204,7 +204,7 @@ export default function CoursesModeSwitch({ onChange }: { onChange?: (info: Mode
         <div className="oc-card-head">
           <div>
             <h3>Exam Simulator store</h3>
-            <p>Standalone TCF and TEF Exam Simulator passes, sold separately from the courses.</p>
+            <p>Standalone TCF Exam Simulator passes, sold separately from the courses.</p>
           </div>
           <span className={`oc-status ${examLive ? 'is-teal' : 'is-slate'}`}>
             <i aria-hidden />{examLive ? 'Purchases live' : 'Demo requests only'}

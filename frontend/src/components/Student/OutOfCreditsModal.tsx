@@ -24,6 +24,8 @@ const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClo
   const accentBg = isEE ? 'rgba(244,63,94,0.10)' : 'rgba(16,185,129,0.10)';
   const skillName = isEE ? 'Expression Écrite' : 'Expression Orale';
   const skillIcon = isEE ? <FormOutlined /> : <AudioOutlined />;
+  // One sentence for the translators; the skill is set in bold where it falls.
+  const [usedBefore, usedAfter] = tr(`You’ve used all your ${skillName} AI credits.`, `Vous avez utilisé tous vos crédits IA ${skillName}.`).split(skillName);
 
   return (
     <Modal
@@ -113,7 +115,7 @@ const OutOfCreditsModal: React.FC<OutOfCreditsModalProps> = ({ open, type, onClo
             color: '#64748b', fontWeight: 500,
             maxWidth: 360, marginLeft: 'auto', marginRight: 'auto',
           }}>
-            {tr('You’ve used all your ', 'Vous avez utilisé tous vos crédits IA ')}<strong style={{ color: '#0f172a' }}>{skillName}</strong>{tr(' AI credits.', '.')}{' '}
+            {usedBefore}<strong style={{ color: '#0f172a' }}>{skillName}</strong>{usedAfter}{' '}
             {company
               ? tr(`Each attempt uses one credit. Ask ${company} to give you more.`, `Chaque essai utilise un crédit. Demandez-en à ${company}.`)
               : isOnlineLearner

@@ -54,6 +54,48 @@
       /* A visitor who reads in Hindi or Punjabi (src/locale): the English page is not shown first. Never more than 6 seconds. */
       .lang-wait #root { visibility: hidden; animation: lang-show 0s 6s forwards; }
       @keyframes lang-show { to { visibility: visible; } }
+      /* Someone signed in on this device (src/learn/account/store.ts, MEMBER_HINT): a learning page waits for the account, so the public page is not shown first. Never more than 8 seconds (a slow connection). */
+      .member-wait #root { visibility: hidden; animation: lang-show 0s 8s forwards; }
+      /* Meanwhile a skeleton of the learning space (menu, top bar, cards) takes its place, so the screen is never blank. */
+      #boot-sk { display: none; }
+      .member-wait #boot-sk {
+        --l: clamp(54px, 8.2dvh, 72px); --r: clamp(31px, 4.8dvh, 46px); --p: clamp(20px, 3vw, 52px); --b: #e7ecf4;
+        position: fixed; inset: 0; z-index: 1; display: grid; grid-template: 70px 1fr / clamp(200px, 14vw + 20px, 236px) minmax(0, 1fr);
+        background: #f5f8fc; animation: boot-hide 0s 8s forwards;
+      }
+      @keyframes boot-hide { to { visibility: hidden; } }
+      @keyframes boot-pulse { 50% { opacity: .72; } }
+      #boot-sk aside { grid-row: 1 / 3; border-right: 1px solid #e1e7f0; background:
+        linear-gradient(var(--b) 0 0) 18px calc(var(--l) / 2 - 16px) / 32px 32px no-repeat,
+        linear-gradient(var(--b) 0 0) 60px calc(var(--l) / 2 - 8px) / 46% 16px no-repeat,
+        linear-gradient(#e1e7f0 0 0) 0 var(--l) / 100% 1px no-repeat,
+        repeating-linear-gradient(#0000 0 calc(var(--r) / 2 - 8px), var(--b) 0 calc(var(--r) / 2 + 8px), #0000 0 var(--r)) 24px calc(var(--l) + 10px) / 16px calc(var(--r) * 10) no-repeat,
+        repeating-linear-gradient(#0000 0 calc(var(--r) / 2 - 6px), var(--b) 0 calc(var(--r) / 2 + 6px), #0000 0 var(--r)) 54px calc(var(--l) + 10px) / 44% calc(var(--r) * 10) no-repeat, #fff; }
+      #boot-sk header { border-bottom: 1px solid #e1e7f0; background:
+        linear-gradient(#eef2f8 0 0) var(--p) 14px / min(44%, 450px) 42px no-repeat,
+        radial-gradient(circle, var(--b) 17px, #0000 18px) right var(--p) center / 36px 36px no-repeat,
+        linear-gradient(var(--b) 0 0) right calc(var(--p) + 48px) center / 56px 14px no-repeat,
+        linear-gradient(var(--b) 0 0) right calc(var(--p) + 124px) center / 70px 14px no-repeat, #fff; }
+      #boot-sk main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); align-content: start; gap: clamp(16px, 1.6vw, 24px);
+        width: 100%; max-width: 1330px; margin: 0 auto; padding: 28px var(--p); box-sizing: border-box; overflow: hidden; }
+      #boot-sk main i { display: block; height: 300px; border: 1px solid #e1e7f0; border-radius: 20px; animation: boot-pulse 1.6s ease-in-out infinite; background:
+        linear-gradient(var(--b) 0 0) 24px 26px / 40% 20px no-repeat, linear-gradient(var(--b) 0 0) 24px 76px / 70% 13px no-repeat,
+        linear-gradient(var(--b) 0 0) 24px 104px / 52% 13px no-repeat, #fff; }
+      #boot-sk main i:first-child { grid-column: 1 / -1; width: min(360px, 60%); height: 40px; margin-bottom: -1px; border: 0; border-radius: 10px; background: var(--b); }
+      #boot-sk main i:nth-child(2) { border: 0; background:
+        linear-gradient(#ffffff24 0 0) 7% 30% / 150px 14px no-repeat, linear-gradient(#ffffff24 0 0) 7% 44% / 52% 32px no-repeat,
+        linear-gradient(#ffffff24 0 0) 7% 72% / 170px 48px no-repeat, radial-gradient(120% 140% at 100% 0%, #1b4a8a, #0d2f5f 42%, #08244b); }
+      #boot-sk main i:nth-child(4) { animation-delay: .15s; }
+      #boot-sk main i:nth-child(5) { animation-delay: .3s; }
+      @media (max-width: 1100px) { .member-wait #boot-sk { grid-template-columns: minmax(0, 1fr); } #boot-sk aside { display: none; } }
+      @media (max-width: 840px) { #boot-sk main { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 720px) {
+        .member-wait #boot-sk { grid-template-rows: 58px 1fr; }
+        #boot-sk header { background-position: 12px 10px, right 12px center, right 60px center, right 136px center; background-size: 38px 38px, 32px 32px, 56px 14px, 70px 14px; }
+        #boot-sk::after { content: ''; position: fixed; inset: auto 0 0; height: 64px; border-top: 1px solid #e1e7f0;
+          background: radial-gradient(circle, var(--b) 11px, #0000 12px) 0 10px / 20% 24px repeat-x, linear-gradient(var(--b) 0 0) 0 0 / 0 0, #fff; }
+      }
+      @media (prefers-reduced-motion: reduce) { #boot-sk main i { animation: none; } }
     </style>
     <!--app-head-->
     <script>
@@ -64,6 +106,9 @@
         if ((page && page !== '*' && path.replace(/\/?$/, '/') !== page) || (page === '*' && isKnownSpa)) {
           document.documentElement.classList.add('app-route');
           document.title = 'Learn French with Natives';
+        }
+        if (/^\/(learn|fr\/apprendre)(\/|$)/.test(path) && !/^\/(learn\/(sign-in|sign-up|forgot-password)|fr\/apprendre\/(connexion|inscription|mot-de-passe-oublie))(\/|$)/.test(path)) {
+          try { if (localStorage.getItem('lfwn-member') === '1') document.documentElement.classList.add('member-wait'); } catch (e) { /* shown at once */ }
         }
         // The same rules as src/locale/choice.ts, which decides.
         if (!isKnownSpa && !/^\/fr(\/|$)/.test(path)) {
@@ -80,10 +125,11 @@
   <body>
     <noscript>
       <p style="padding:16px;font-family:system-ui,sans-serif">
-        Learn French with Natives needs JavaScript for the student space. Contact:
+        Learn French with Natives needs JavaScript to sign in. Contact:
         <a href="mailto:support@learnfrenchwithnatives.com">support@learnfrenchwithnatives.com</a>
       </p>
     </noscript>
+    <div id="boot-sk" aria-hidden="true"><aside></aside><header></header><main><i></i><i></i><i></i><i></i><i></i></main></div>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -4,6 +4,7 @@ const sessions = require('../services/sessionService');
 const { hasColumn } = require('../services/schemaFeatures');
 const orgs = require('../services/organizationService');
 const learnAccess = require('../services/learnAccess');
+const fileLinks = require('../services/fileLinks');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret_key';
 const TOKEN_DAYS = 7;
@@ -53,6 +54,12 @@ const orgAdminMayUse = (req) => {
     return ORG_ADMIN_API.some(rule => rule.test(pathname));
 };
 
+// While a password has to be changed, these roles reach only what the
+// "choose a new password" page needs.
+const PASSWORD_FIRST_ROLES = new Set(['student', 'candidate', 'org_admin']);
+const PASSWORD_STEP_API = /^\/api\/auth\/(change-password|verify|profile|profile-photo|logout|timezones)(\/|$)/;
+const passwordStepMayUse = (req) => PASSWORD_STEP_API.test((req.originalUrl || '').split('?')[0]);
+
 /** Refusal sent to every account of a company the administrator disabled. */
 const ORG_SUSPENDED = {
     error: 'Company account disabled',
@@ -87,18 +94,35 @@ async function verifyPassword(password, hash) {
 // Authenticate JWT token middleware
 async function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1] || req.query.token;
+    // The session token is accepted from the Authorization header only, never
+    // from the address, where it ends up in browser history and server logs.
+    // A picture, a recording or a download that the browser (or the mobile app)
+    // fetches by itself carries a file link instead (services/fileLinks.js): one
+    // address, reading only, a few minutes, and the same account checks.
+    const token = authHeader && authHeader.split(' ')[1];
+    const fileLink = token ? null : fileLinks.fromRequest(req);
 
-    if (!token) {
+    if (!token && !fileLink) {
         return res.status(401).json({ error: 'No token provided' });
     }
 
     try {
-        const decoded = jwt.verify(token, JWT_SECRET);
-        // Tokens made for something else (the public website's sessions, email
-        // links) carry an audience; the portal's never do. None of them opens the portal.
-        if (decoded.aud !== undefined || !decoded.id) {
-            return res.status(401).json({ error: 'Invalid token' });
+        let decoded;
+        if (token) {
+            decoded = jwt.verify(token, JWT_SECRET);
+            // Tokens made for something else (the public website's sessions, email
+            // links, file links) carry an audience; the portal's never do. None of them opens the portal.
+            if (decoded.aud !== undefined || !decoded.id) {
+                return res.status(401).json({ error: 'Invalid token' });
+            }
+        } else {
+            decoded = fileLinks.verify(fileLink, req);
+            if (!decoded) {
+                return res.status(401).json({
+                    error: 'This file link has expired. Please open the file again.',
+                    code: 'FILE_LINK_INVALID',
+                });
+            }
         }
         // Fetch user from DB and attach to request (include security fields).
         // The monitoring flag is only selected once its migration has run, so
@@ -142,16 +166,9 @@ async function authenticateToken(req, res, next) {
             });
         }
 
-        // Check if account is temporarily locked
-        if (user.account_locked_until && new Date(user.account_locked_until) > new Date()) {
-            const lockUntil = new Date(user.account_locked_until);
-            return res.status(423).json({ 
-                error: 'Account temporarily locked', 
-                message: `Your account is temporarily locked due to multiple failed login attempts. Please try again after ${lockUntil.toLocaleString()}.`,
-                code: 'ACCOUNT_LOCKED',
-                locked_until: lockUntil.toISOString()
-            });
-        }
+        // A lock after wrong passwords (account_locked_until) stops new sign-ins only. It is not
+        // checked here: anyone who knows an email could otherwise throw its owner out of every
+        // device, again and again, by typing five wrong passwords every half hour.
 
         // A company account lives and dies with its company: once the administrator
         // disables the company, every manager and learner of it is refused here, on
@@ -191,6 +208,18 @@ async function authenticateToken(req, res, next) {
                 error: 'Session ended',
                 message: 'Please sign in again to continue.',
                 code: 'SESSION_ENDED',
+            });
+        }
+
+        // A password set by an administrator, or 90 days old: the website shows the
+        // "choose a new password" page first (ProtectedRoute), and the server holds the
+        // same line, so calling the API directly does not skip it. Teachers and
+        // administrators are not held here: their mobile app has no such page yet.
+        if (user.force_password_change && PASSWORD_FIRST_ROLES.has(user.role) && !passwordStepMayUse(req)) {
+            return res.status(403).json({
+                error: 'Choose a new password first.',
+                message: 'Your password has to be changed before you continue.',
+                code: 'PASSWORD_CHANGE_REQUIRED',
             });
         }
 
@@ -301,6 +330,7 @@ module.exports = {
     tokenDaysFor,
     isMobileApp,
     MOBILE_TOKEN_DAYS,
+    MOBILE_ROLES,
     hashPassword,
     verifyPassword,
     authenticateToken,

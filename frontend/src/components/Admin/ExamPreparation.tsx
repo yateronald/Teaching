@@ -34,6 +34,7 @@ import { FAMILY_CODE, familyOfCategory } from './examAdminData';
 import type { ExamAssignmentGroup } from './examAdminData';
 import './ExamAdmin.css';
 import { AudioPlayButton, fmtClock, useSharedAudio } from './SharedAudio';
+import { useFileLinks } from '../../utils/fileLinks';
 
 const { Text } = Typography;
 const { TextArea } = Input;
@@ -156,6 +157,15 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api
 // ============================================================
 // Helper Components
 // ============================================================
+/** An audio player on a short-lived file link. It keeps the link it was given, so a
+    renewed link never cuts a clip that is playing; after a failure (the link ran
+    out) it takes the newest one. */
+const LinkedAudio: React.FC<{ src: string | null }> = ({ src }) => {
+  const [used, setUsed] = useState(src);
+  useEffect(() => { if (!used && src) setUsed(src); }, [src, used]);
+  return <audio controls preload="none" src={used || undefined} onError={() => { if (src && src !== used) setUsed(src); }} />;
+};
+
 const CefrTag: React.FC<{ level: string }> = ({ level }) => (
   <Tag
     style={{
@@ -466,18 +476,22 @@ const QuestionFormModal: React.FC<{
   categoryType: CategoryType;
   apiCall: (endpoint: string, options?: RequestInit) => Promise<Response>;
 }> = ({ open, onClose, onSuccess, editingQuestion, seriesId, categoryType, apiCall }) => {
-  const { token } = useAuth();
   const [form] = Form.useForm();
   const [saving, setSaving] = useState(false);
   const [audioFileList, setAudioFileList] = useState<UploadFile[]>([]);
   const [imageFileList, setImageFileList] = useState<UploadFile[]>([]);
 
-  // Helper: append token to image URL for authenticated access
-  const authedImageUrl = (url: string | null | undefined) => {
-    if (!url || !token) return url || '';
-    const sep = url.includes('?') ? '&' : '?';
-    return `${url}${sep}token=${token}`;
-  };
+  // The current picture of a reading question opens through a short-lived file link
+  // (never with the session token in its address). It arrives just after the form opens.
+  const imageLinks = useFileLinks(apiCall, [open && categoryType === 'ce' ? editingQuestion?.image_url : null]);
+  const authedImageUrl = (url: string | null | undefined) => (url ? imageLinks[url] || '' : '');
+  const currentImageLink = authedImageUrl(editingQuestion?.image_url);
+  useEffect(() => {
+    if (!currentImageLink) return;
+    setImageFileList(list => (list.length === 1 && list[0].uid === '-1' && !list[0].originFileObj
+      ? [{ ...list[0], url: currentImageLink, thumbUrl: currentImageLink }]
+      : list));
+  }, [currentImageLink]);
 
   useEffect(() => {
     if (open) {
@@ -505,7 +519,7 @@ const QuestionFormModal: React.FC<{
         }
         // Preload existing image for CE
         if (categoryType === 'ce' && editingQuestion.image_url) {
-          const imgUrl = authedImageUrl(editingQuestion.image_url);
+          const imgUrl = authedImageUrl(editingQuestion.image_url) || undefined;
           setImageFileList([{ uid: '-1', name: 'Current image', status: 'done', url: imgUrl, thumbUrl: imgUrl }]);
         }
       } else {
@@ -720,7 +734,7 @@ const QuestionFormModal: React.FC<{
               {/* Show existing image preview when editing */}
               {editingQuestion?.image_url && imageFileList.length > 0 && !imageFileList[0].originFileObj && (
                 <div style={{ marginBottom: 12 }}>
-                  <img src={authedImageUrl(editingQuestion.image_url)} alt="Current" style={{ maxWidth: '100%', maxHeight: 120, borderRadius: 8, border: '1px solid #e2e8f0' }} />
+                  <img src={authedImageUrl(editingQuestion.image_url) || undefined} alt="Current" style={{ maxWidth: '100%', maxHeight: 120, borderRadius: 8, border: '1px solid #e2e8f0' }} />
                   <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>Current image (upload a new one to replace)</div>
                 </div>
               )}
@@ -2980,6 +2994,22 @@ const ExamPreparation: React.FC = () => {
   const [sdLevel, setSdLevel] = useState<string>('all');
   const [sdOpenId, setSdOpenId] = useState<number | null>(null);
   const player = useSharedAudio();
+  // The audio and pictures of the series on screen open through short-lived file
+  // links, never with the session token in their address.
+  const seriesFilePaths = useMemo(() => {
+    const d = seriesDetail;
+    if (view !== 'series-detail' || !d) return [];
+    const qs = d.questions || [];
+    if (categoryType === 'co') {
+      return [
+        d.intro_audio_kdrive_file_id ? `/tcf/co/series/${d.id}/intro-audio` : null,
+        ...qs.map(x => (x.audio_kdrive_file_id ? `/tcf/co/questions/${x.id}/audio` : null)),
+        ...qs.map(x => (x.image_kdrive_file_id ? `/tcf/co/questions/${x.id}/image` : null)),
+      ];
+    }
+    return qs.map(x => x.image_url || null);
+  }, [view, seriesDetail, categoryType]);
+  const seriesFileLinks = useFileLinks(apiCall, seriesFilePaths);
   const openExamAssign = (tab: 'new' | 'list', preset: { content_type: string; content_id: number }[] = []) => {
     setExamAssignPreset(preset);
     setExamAssignTab(tab);
@@ -3741,10 +3771,18 @@ const ExamPreparation: React.FC = () => {
     const pos = filteredSeries.findIndex(s => s.id === d.id);
     const prev = pos > 0 ? filteredSeries[pos - 1] : null;
     const next = pos >= 0 && pos < filteredSeries.length - 1 ? filteredSeries[pos + 1] : null;
-    const withToken = (url: string) => `${url}${url.includes('?') ? '&' : '?'}token=${token}`;
+    const linkOf = (path: string) => seriesFileLinks[path] || null;
     const imageOf = (x: Question) => (isCo
-      ? (x.image_kdrive_file_id ? withToken(`${API_BASE}/tcf/co/questions/${x.id}/image`) : null)
-      : (x.image_url ? withToken(x.image_url) : null));
+      ? (x.image_kdrive_file_id ? linkOf(`/tcf/co/questions/${x.id}/image`) : null)
+      : (x.image_url ? linkOf(x.image_url) : null));
+    const playQuestion = (key: string, id: number) => {
+      if (player.current === key && player.status !== 'error') { player.toggle(key, ''); return; } // pause / resume
+      // A new clip, or one that failed (its link may have run out): start with the newest link.
+      if (player.current === key) player.stop();
+      const src = linkOf(`/tcf/co/questions/${id}/audio`);
+      if (src) player.toggle(key, src);
+      else message.error('The audio is not ready yet. Please try again in a moment.');
+    };
     const toRoot = () => { setSelectedSeriesId(null); setSeriesDetail(null); setSelectedCategoryId(null); setSelectedCategoryName(''); setCategoryType('ce'); setView('categories'); };
     const secsPerQuestion = questions.length ? Math.round((d.duration_minutes * 60) / questions.length) : 0;
     const seriesType = isCo ? 'co_series' : 'ce_series';
@@ -3819,7 +3857,7 @@ const ExamPreparation: React.FC = () => {
           <div className="sd-intro">
             <CustomerServiceOutlined />
             <div><strong>Introduction audio</strong><em title={d.intro_audio_file_name || ''}>{d.intro_audio_file_name || 'Played before question 1'}</em></div>
-            <audio controls preload="none" src={withToken(`${API_BASE}/tcf/co/series/${d.id}/intro-audio`)} />
+            <LinkedAudio src={linkOf(`/tcf/co/series/${d.id}/intro-audio`)} />
           </div>
         )}
 
@@ -3873,7 +3911,7 @@ const ExamPreparation: React.FC = () => {
                             {x.audio_kdrive_file_id ? (
                               <>
                                 <AudioPlayButton status={active ? player.status : 'idle'} progress={active ? player.progress : 0} label={`question ${x.question_order}`}
-                                  onClick={() => player.toggle(key, withToken(`${API_BASE}/tcf/co/questions/${x.id}/audio`))} />
+                                  onClick={() => playQuestion(key, x.id)} />
                                 {active && player.time.total > 0 && <span className="sd-clock">{fmtClock(player.time.total - player.time.at)}</span>}
                               </>
                             ) : (

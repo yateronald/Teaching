@@ -18,6 +18,7 @@ import { formatPlain } from '../../utils/timezone';
 import { useNavigate } from 'react-router-dom';
 import ExamAssignmentModal from './ExamAssignmentModal';
 import UserDevices from './UserDevices';
+import { csvCell } from './Marketing/marketingModel';
 import { sinceText } from '../../utils/devices';
 import { EXAM_LABEL, NCLC_NOTE, NCLC_OPTIONS, daysUntil, type ExamTarget } from '../Candidate/candidateModel';
 import './UserManagement.css';
@@ -437,7 +438,7 @@ const UserManagement: React.FC = () => {
             ...filtered.map(u => [u.id, u.first_name, u.last_name, u.username, u.email, u.role, u.is_active ? 'Active' : 'Disabled',
                 u.failed_login_attempts || 0, dayjs(u.created_at).format('YYYY-MM-DD')]),
         ];
-        const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
         const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
         const a = document.createElement('a');
         a.href = url;

@@ -33,6 +33,11 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
   String? _error;
   bool _busy = false;
   bool _allLearners = false;
+  String _learnerQuery = '';
+
+  /// How many credit movements are on screen (the list can hold 300).
+  int _movesShown = _movesStep;
+  static const _movesStep = 15;
 
   String get _base => '/admin/organizations/${widget.companyId}';
 
@@ -49,7 +54,7 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
       final results = await Future.wait([
         api.get(_base),
         api.get('$_base/learners'),
-        api.get('$_base/credits', queryParameters: {'limit': 30}),
+        api.get('$_base/credits', queryParameters: {'limit': 300}),
       ]);
       if (!mounted) return;
       setState(() {
@@ -317,6 +322,11 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
         children: [_loading ? const AdminLoading() : AdminError(message: _error ?? '', onRetry: _load)],
       );
     }
+    final learnerQuery = _learnerQuery.trim().toLowerCase();
+    final learnerMatches = learnerQuery.isEmpty
+        ? _learners
+        : _learners.where((l) => '${J.name(l)} ${J.s(l['email'])}'.toLowerCase().contains(learnerQuery)).toList();
+    final showAllLearners = _allLearners || learnerQuery.isNotEmpty;
     return AdminPanel(
       title: c.name,
       subtitle: c.displayName != null && c.displayName != c.name ? (fr ? 'Affichée « ${c.displayName} »' : 'Shown as “${c.displayName}”') : c.slug,
@@ -345,6 +355,8 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
             onPressed: _busy ? null : _toggleStatus,
           ),
         ]),
+        PanelSection(fr ? 'Crédits' : 'Credits'),
+        _pots(context, c),
         PanelSection(fr ? 'Accès' : 'Access'),
         _box(Column(children: [
           InfoRow(icon: Icons.event_available, label: fr ? 'Du' : 'From', value: AdminFmt.day(context, c.startsAt)),
@@ -381,14 +393,23 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
           for (final m in c.managerList) _person(context, m, manager: true),
         ])),
         PanelSection(fr ? 'Apprenants (${c.seatsUsed} / ${c.seatLimit})' : 'Learners (${c.seatsUsed} / ${c.seatLimit})'),
+        if (_learners.length > 8) ...[
+          AdminSearchField(
+            hint: fr ? 'Chercher un apprenant (nom ou e-mail)' : 'Search a learner (name or email)',
+            onChanged: (v) => setState(() => _learnerQuery = v),
+          ),
+          const SizedBox(height: 8),
+        ],
         _box(Column(children: [
           if (_learners.isEmpty)
-            Text(fr ? 'L’entreprise n’a pas encore ajouté d’apprenant.' : 'The company has not added any learner yet.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted)),
-          for (final l in (_allLearners ? _learners : _learners.take(8))) _person(context, l, manager: false),
-          if (!_allLearners && _learners.length > 8)
+            Text(fr ? 'L’entreprise n’a pas encore ajouté d’apprenant.' : 'The company has not added any learner yet.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted))
+          else if (learnerMatches.isEmpty)
+            Text(fr ? 'Aucun apprenant ne correspond.' : 'No learner matches.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted)),
+          for (final l in (showAllLearners ? learnerMatches : learnerMatches.take(8))) _person(context, l, manager: false),
+          if (!showAllLearners && learnerMatches.length > 8)
             Align(
               alignment: Alignment.centerLeft,
-              child: AdminLink(fr ? 'Voir les ${_learners.length}' : 'See all ${_learners.length}', onTap: () => setState(() => _allLearners = true)),
+              child: AdminLink(fr ? 'Voir les ${learnerMatches.length}' : 'See all ${learnerMatches.length}', onTap: () => setState(() => _allLearners = true)),
             ),
         ])),
         PanelSection(
@@ -441,7 +462,15 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
         PanelSection(fr ? 'Mouvements de crédits' : 'Credit history'),
         _box(Column(children: [
           if (_moves.isEmpty) Text(fr ? 'Aucun mouvement.' : 'No movement yet.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted)),
-          for (final m in _moves) _move(context, m),
+          for (final m in _moves.take(_movesShown)) _move(context, m),
+          if (_moves.length > _movesShown)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AdminLink(
+                fr ? 'Afficher la suite (${_moves.length - _movesShown})' : 'Show more (${_moves.length - _movesShown})',
+                onTap: () => setState(() => _movesShown += _movesStep * 2),
+              ),
+            ),
         ])),
         PanelSection(fr ? 'Historique et audit' : 'History & audit'),
         CompanyHistorySection(company: c),
@@ -530,11 +559,93 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
         child: child,
       );
 
+  /// A learner's level: "NCLC 7", "< NCLC 4" when measured under the scale,
+  /// "—" when nothing was measured yet.
+  String _levelOf(Map<String, dynamic> p) {
+    final skills = J.map(p['skills']);
+    Map<String, dynamic>? measured;
+    for (final k in const ['ce', 'co', 'ee', 'eo']) {
+      if (skills[k] is Map) {
+        measured = J.map(skills[k]);
+        break;
+      }
+    }
+    final n = p['nclc'] ?? measured?['nclc'];
+    if (n != null) return 'NCLC ${J.i(n)}';
+    return measured == null ? '—' : '< NCLC 4';
+  }
+
+  /// Each kind of credit: what was granted, and where it is now.
+  Widget _pots(BuildContext context, Company c) {
+    final fr = context.isFrench;
+    Widget legend(Color color, String text) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
+          const SizedBox(width: 5),
+          Text(text, style: AppTypography.caption.copyWith(color: AppColors.text, fontSize: 11.5)),
+        ]);
+    Widget pot(String title, CreditPot p, Color color) {
+      final soft = color.withValues(alpha: 0.4);
+      final total = p.reserve + p.withLearners + p.used;
+      return _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text(title, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink))),
+          Text(
+            fr ? '${p.granted} accordé${p.granted > 1 ? 's' : ''}' : '${p.granted} granted',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 8,
+            child: total == 0
+                ? const ColoredBox(color: AppColors.borderSoft, child: SizedBox.expand())
+                : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    if (p.reserve > 0) Expanded(flex: p.reserve, child: ColoredBox(color: color)),
+                    if (p.withLearners > 0) Expanded(flex: p.withLearners, child: ColoredBox(color: soft)),
+                    if (p.used > 0) Expanded(flex: p.used, child: const ColoredBox(color: AppColors.border)),
+                  ]),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(spacing: 12, runSpacing: 4, children: [
+          legend(color, fr ? '${p.reserve} en réserve' : '${p.reserve} in reserve'),
+          legend(soft, fr ? '${p.withLearners} chez les apprenants' : '${p.withLearners} with learners'),
+          legend(AppColors.border, fr ? '${p.used} utilisé${p.used > 1 ? 's' : ''}' : '${p.used} used'),
+        ]),
+      ]));
+    }
+
+    return AdminGrid(minTileWidth: 240, maxColumns: 2, spacing: 10, children: [
+      pot(fr ? 'Expression écrite (EE)' : 'Writing (EE)', c.ee, const Color(0xFFB45309)),
+      pot(fr ? 'Expression orale (EO)' : 'Speaking (EO)', c.eo, const Color(0xFFBE123C)),
+    ]);
+  }
+
   Widget _person(BuildContext context, Map<String, dynamic> p, {required bool manager}) {
     final fr = context.isFrench;
     final active = p['is_active'] == true;
     final pending = p['invitation_pending'] == true || p['must_change_password'] == true || J.i(p['must_change_password']) == 1;
     final name = J.name(p);
+    final seen = J.date(p['last_seen_at']);
+    final String more;
+    if (manager) {
+      final since = J.date(p['created_at']);
+      more = [
+        if (since != null) fr ? 'Responsable depuis le ${AdminFmt.day(context, since)}' : 'Manager since ${AdminFmt.day(context, since)}',
+        seen == null ? (fr ? 'pas encore connecté' : 'not signed in yet') : (fr ? 'vu ${AdminFmt.relative(context, seen)}' : 'seen ${AdminFmt.relative(context, seen)}'),
+      ].join(' · ');
+    } else {
+      final practised = J.date(p['last_practice_at']);
+      more = [
+        _levelOf(p),
+        'EE ${J.i(p['ee_credits'])} · EO ${J.i(p['eo_credits'])}',
+        practised == null
+            ? (fr ? 'aucun entraînement' : 'never practised')
+            : (fr ? 'dernier entraînement ${AdminFmt.relative(context, practised)}' : 'practised ${AdminFmt.relative(context, practised)}'),
+      ].join(' · ');
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(children: [
@@ -544,12 +655,15 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(name, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: active ? AppColors.ink : AppColors.textMuted), maxLines: 1, overflow: TextOverflow.ellipsis),
             Text(
-              [
-                J.s(p['email']),
-                if (!manager) 'EE ${J.i(p['ee_credits'])} · EO ${J.i(p['eo_credits'])}',
-              ].join(' · '),
+              J.s(p['email']),
               style: AppTypography.caption.copyWith(color: AppColors.textMuted),
               maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              more,
+              style: AppTypography.caption.copyWith(color: AppColors.text, fontSize: 11.5),
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ]),
@@ -587,6 +701,11 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
     final delta = J.i(m['delta']);
     final type = J.s(m['credit_type']).toUpperCase();
     final notes = J.s(m['notes']);
+    final actor = J.name(m, first: 'actor_first_name', last: 'actor_last_name');
+    final role = J.s(m['actor_role']);
+    final by = actor.isEmpty
+        ? (fr ? 'Automatique' : 'Automatic')
+        : '$actor${role.isEmpty ? '' : ' (${role == 'org_admin' ? (fr ? 'responsable' : 'manager') : role})'}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -602,7 +721,7 @@ class _CompanyDetailPanelState extends ConsumerState<CompanyDetailPanel> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(creditMoveText(m, fr), style: AppTypography.bodySmall.copyWith(color: AppColors.ink)),
             Text(
-              [AdminFmt.dateTime(context, J.date(m['created_at'])), if (notes.isNotEmpty) notes].join(' · '),
+              [AdminFmt.dateTime(context, J.date(m['created_at'])), by, if (notes.isNotEmpty) notes].join(' · '),
               style: AppTypography.caption.copyWith(color: AppColors.textMuted),
             ),
           ]),
@@ -693,14 +812,7 @@ class _ExtendDialogState extends State<_ExtendDialog> {
         const SizedBox(height: 10),
         Wrap(spacing: 6, runSpacing: 6, children: [
           for (final (m, label) in [(1, fr ? '+1 mois' : '+1 month'), (3, fr ? '+3 mois' : '+3 months'), (6, fr ? '+6 mois' : '+6 months'), (12, fr ? '+1 an' : '+1 year')])
-            ActionChip(
-              label: Text(label),
-              onPressed: () => setState(() => _until = endOfDay(addMonths(widget.from, m))),
-              visualDensity: VisualDensity.compact,
-              labelStyle: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.adminAccent),
-              backgroundColor: AppColors.pureWhite,
-              side: const BorderSide(color: AppColors.border),
-            ),
+            AdminButton(label, primary: false, onPressed: () => setState(() => _until = endOfDay(addMonths(widget.from, m)))),
         ]),
         if (shorter) ...[
           const SizedBox(height: 10),
@@ -807,7 +919,9 @@ class _CreditsDialogState extends State<_CreditsDialog> {
                     key: Key('company-kind-$t'),
                     code: t.toUpperCase(),
                     title: name(t),
-                    note: fr ? '${_pot(t).reserve} en réserve' : '${_pot(t).reserve} in reserve',
+                    note: fr
+                        ? '${_pot(t).reserve} en réserve · ${_pot(t).withLearners} chez les apprenants'
+                        : '${_pot(t).reserve} in reserve · ${_pot(t).withLearners} with learners',
                     icon: t == 'ee' ? Icons.edit_note : Icons.mic_none,
                     selected: _kinds.contains(t),
                     onTap: () => _toggle(t),
@@ -923,7 +1037,7 @@ class _KindTile extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('$title · $code', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(note, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(note, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11), maxLines: 2, overflow: TextOverflow.ellipsis),
               ]),
             ),
             Icon(selected ? Icons.check_circle : Icons.radio_button_unchecked, size: 18, color: selected ? AppColors.adminAccent : AppColors.textSubtle),

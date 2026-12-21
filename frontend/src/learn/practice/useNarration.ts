@@ -9,6 +9,7 @@
 // copy protection, but there is no audio file to save and nothing for a
 // download manager to catch.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { trackMedia } from '../habits/useStudyClock';
 import { beforeSpeak, stop as stopPhrase } from '../audio';
 import { registerAccessRevokeListener } from '../account/store';
 import { mediaUrl } from '../mediaUrl';
@@ -125,6 +126,7 @@ export function useNarration(textId: string, offered: NarrationId[]): NarrationA
     if (audio.current && audio.current.dataset.version === n) return audio.current;
     audio.current?.pause();
     const a = new Audio();
+    trackMedia(a); // listening to the narration counts as study time
     a.dataset.version = n;
     a.preload = 'auto';
     a.playbackRate = rate;

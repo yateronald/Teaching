@@ -16,6 +16,8 @@ import LearnEntry from './learn/entry';
 import OffersPage from './promo/OffersPage';
 import EmailFormPage from './promo/EmailFormPage';
 import VerifyCertificatePage from './learn/certificates/VerifyCertificatePage';
+// The old address of the portal's sign-in: it sends to the one sign-in page.
+import SignInRedirect from './components/Auth/SignInRedirect';
 
 // Everything behind /login and /app (antd, authentication, the app's
 // translations) lives in AppShell and is downloaded only when needed: the
@@ -27,7 +29,7 @@ const RoleHome = lazy(() => loadShell().then(m => ({ default: m.RoleHome })));
 const AppNotFound = lazy(() => loadShell().then(m => ({ default: m.AppNotFound })));
 
 // The signed-in app is loaded on demand, so the public pages stay light.
-// Sign-in too: its form components are not needed to show the landing page.
+// A company's own sign-in page too (/o/<slug>): its form components are not needed to show the landing page.
 const Login = lazy(() => import('./components/Auth/Login'));
 const Layout = lazy(() => import('./components/Layout/Layout'));
 const AdminDashboard = lazy(() => import('./components/Admin/AdminDashboard'));
@@ -73,6 +75,11 @@ const Companies = lazy(() => import('./components/Admin/Companies/Companies'));
 // The website's courses: website learners, website access and Premium (activated by hand)
 const OnlineLearners = lazy(() => import('./components/Admin/Learners/OnlineLearners'));
 const OnlineCoursesSettings = lazy(() => import('./components/Admin/Learners/OnlineCoursesSettings'));
+// The learners' tickets and their feedback on the platform
+const SupportDesk = lazy(() => import('./components/Admin/Learners/help/SupportDesk'));
+const FeedbackInbox = lazy(() => import('./components/Admin/Learners/help/FeedbackInbox'));
+// Special offers: vouchers and days offered
+const SpecialOffers = lazy(() => import('./components/Admin/Learners/offers/SpecialOffers'));
 const CompanyDetail = lazy(() => import('./components/Admin/Companies/CompanyDetail'));
 // Marketing: campaigns shown on the public site, and who registered.
 const Marketing = lazy(() => import('./components/Admin/Marketing/Marketing'));
@@ -143,9 +150,11 @@ export function SiteRoutes() {
               </Route>
 
               {/* The signed-in app. */}
+              {/* One sign-in page for every account (/learn/sign-in/): the old address leads there. */}
+              <Route path="/login" element={<SignInRedirect />} />
+
               <Route element={<Suspense fallback={loading}><AppShell /></Suspense>}>
-              <Route path="/login" element={<Login />} />
-              {/* A company's own sign-in page: its name and logo. */}
+              {/* A company's own sign-in page: its name and logo. Company accounts sign in there only. */}
               <Route path="/o/:slug" element={<Login />} />
               <Route path="/force-change-password" element={<ProtectedRoute><ForcePasswordChange /></ProtectedRoute>} />
 
@@ -246,6 +255,9 @@ export function SiteRoutes() {
                 <Route path="companies" element={<ProtectedRoute requiredRole="admin"><Companies /></ProtectedRoute>} />
                 <Route path="online-courses" element={<ProtectedRoute requiredRole="admin"><OnlineLearners /></ProtectedRoute>} />
                 <Route path="online-courses/settings" element={<ProtectedRoute requiredRole="admin"><OnlineCoursesSettings /></ProtectedRoute>} />
+                <Route path="online-courses/support" element={<ProtectedRoute requiredRole="admin"><SupportDesk /></ProtectedRoute>} />
+                <Route path="online-courses/feedback" element={<ProtectedRoute requiredRole="admin"><FeedbackInbox /></ProtectedRoute>} />
+                <Route path="online-courses/offers" element={<ProtectedRoute requiredRole="admin"><SpecialOffers /></ProtectedRoute>} />
                 <Route path="companies/:id" element={<ProtectedRoute requiredRole="admin"><CompanyDetail /></ProtectedRoute>} />
                 <Route path="marketing" element={<ProtectedRoute requiredRole="admin"><Marketing /></ProtectedRoute>} />
                 <Route path="marketing/:id" element={<ProtectedRoute requiredRole="admin"><CampaignDetail /></ProtectedRoute>} />

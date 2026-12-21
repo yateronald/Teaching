@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { apiUrl } from './api';
 import type { Lang } from '../types';
 
@@ -25,7 +26,8 @@ export function GoogleButton({
   label: string;
   mode?: 'signin' | 'signup';
   className?: string;
-  onClick?: () => void;
+  /** Called with the click: the page may stop it (`preventDefault`) when something is missing. */
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const href = apiUrl(`/site-auth/google/start?lang=${lang}&mode=${mode}&next=${encodeURIComponent(next)}`);
   return (

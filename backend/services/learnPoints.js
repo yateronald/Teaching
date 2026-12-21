@@ -403,7 +403,9 @@ async function processLearning(db, policy) {
     const today = dayKey(Date.now());
     const yesterday = dayKey(Date.now() - DAY);
     const rows = await db.all(
-        `SELECT p.user_id, p.progress->'days' AS days, p.progress->'time' AS time, p.progress->'dailyGoal' AS goal
+        // Study time as the server measured it (routes/learnProgress.js serverStudyTime), not the
+        // minutes and days the browser reports: points can become Premium days.
+        `SELECT p.user_id, p.progress->'studied' AS time, p.progress->'dailyGoal' AS goal
            FROM learn_user_progress p JOIN users u ON u.id = p.user_id
           WHERE p.updated_at > now() - INTERVAL '2 days' AND u.is_active AND u.role NOT IN ('admin', 'teacher')
             AND NOT EXISTS (SELECT 1 FROM learn_points_wallets w WHERE w.user_id = p.user_id AND w.frozen)
@@ -426,8 +428,9 @@ async function processLearning(db, policy) {
                 if (d >= startDay && Number(time[d]) >= goal * 60) events.push({ kind: 'learn_goal', key: `goal:${r.user_id}:${d}`, pts: L.dailyGoal, note: d });
             }
         }
-        if (L.streak7 > 0 && Array.isArray(r.days)) {
-            const s = streakEndingAt(r.days);
+        if (L.streak7 > 0) {
+            // A day of the streak: at least 5 minutes measured by the server that day.
+            const s = streakEndingAt(Object.keys(time).filter(d => Number(time[d]) >= 300));
             if (s.last && s.last >= yesterday && s.last >= startDay && s.length >= 7 && s.length % 7 === 0) {
                 events.push({ kind: 'learn_streak', key: `streak:${r.user_id}:${s.last}`, pts: L.streak7, note: `${s.length} days` });
             }

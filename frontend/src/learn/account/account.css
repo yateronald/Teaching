@@ -102,6 +102,7 @@
 .ax-field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ax-inline-link { font-size: 13px; font-weight: 600; color: var(--blue, #183961); }
 .ax-inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 
 .ax-field input, .ax-field select, .ax-field textarea {
   width: 100%; min-height: 48px; padding: 11px 14px;
@@ -197,6 +198,9 @@
 .ax-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--text); }
 .ax-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
 .ax-check a { color: var(--blue); font-weight: 600; }
+/* The two choices of the sign-up page, set apart: they hold for Google and for the form. */
+.ax-consent { display: grid; gap: 10px; padding: 13px 14px; border: 1px solid var(--line, #e6e0d4); border-radius: 12px; background: var(--paper, #fbf9f5); }
+.ax-form > .ax-or { margin: 0; }
 .ax-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; opacity: 0; }
 .ax-submit { width: 100%; justify-content: center; min-height: 48px; }
 .ax-error { margin: 0; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 11px; background: #fff5f5; color: #a8071a; font-size: 14px; font-weight: 500; line-height: 1.45; }
@@ -241,6 +245,7 @@
 .ax-access-until { color: var(--muted); font-size: 15px; }
 .ax-request { display: grid; justify-items: start; gap: 10px; margin-top: 6px; }
 .ax-request .ax-field { justify-self: stretch; }
+.ax-request .ax-note { margin: 0; }
 .ax-google-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
 .ax-google-row p { margin: 0; }
 .ax-devices { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
@@ -578,6 +583,11 @@
   padding: 28px 26px 18px;
 }
 .ax-modal-head { display: grid; gap: 6px; padding-right: 40px; min-width: 0; }
+/* "Your plan becomes Premium": for a learner who holds one half (the courses or the exam) and adds the other. */
+.ax-plan-add { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid #f1dfb4; border-radius: 14px; background: linear-gradient(180deg, #fffaf0, #fff6e2); }
+.ax-plan-add-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fdecc0; color: #9a6a00; font-size: 16px; }
+.ax-plan-add strong { display: block; color: #0b1733; font-size: 14.5px; line-height: 1.35; }
+.ax-plan-add p { margin: 3px 0 0; color: #5b4a1e; font-size: 13.5px; line-height: 1.5; }
 .ax-modal-head h2 {
   margin: 0; font-family: var(--display); font-size: clamp(20px, 2.3vw, 24px);
   font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink, #0b1733);
@@ -668,16 +678,27 @@
   font-size: 11px; font-weight: 800; line-height: 1.2;
 }
 .ax-plan-pop .anticon { color: #b7791f; font-size: 10.5px; }
+/* A plan on special offer, in the payment window: red label and its end date. */
+.ax-plan-offer {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  background: #c2273a; color: #fff;
+  font-size: 11px; font-weight: 800; line-height: 1.2;
+}
+.ax-plan-offer .anticon { font-size: 10px; }
+.ax-plan-offer-note { margin: 3px 0 0; font-size: 12px; font-weight: 700; line-height: 1.35; color: #b3192d; }
+.ax-plan-opt.has-offer { border-color: #efb4bd; }
+.ax-plan-opt.has-offer.is-selected,
+.ax-plan-opt.is-premium.has-offer.is-selected,
+.ax-plan-opt.is-exam.has-offer.is-selected {
+  border-color: #c2273a;
+  box-shadow: 0 0 0 3px rgba(194, 39, 58, 0.08), 0 12px 26px -20px rgba(194, 39, 58, 0.45);
+}
 .ax-plan-opt-sub { margin: 0; font-size: 13px; line-height: 1.4; color: #334155; }
 .ax-plan-opt-meta {
   margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted, #5d687d);
   font-variant-numeric: tabular-nums;
 }
-.ax-plan-opt-fx {
-  margin: 1px 0 0; font-size: 11.5px; font-weight: 650; color: #0e7490;
-  font-variant-numeric: tabular-nums;
-}
-
 .ax-plan-opt-price {
   display: grid; gap: 3px; justify-items: end; text-align: right; flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -764,6 +785,14 @@
   background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
 }
 .ax-co-plan-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+/* The plan's special offer, in the payment review: one red line with its end date. */
+.ax-co-offer {
+  display: flex; align-items: center; gap: 7px; margin: 0;
+  padding: 7px 10px; border-radius: 10px;
+  border: 1px solid #fecdd3; background: #fff1f2;
+  color: #9f1239; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+}
+.ax-co-offer .anticon { color: #c2273a; flex-shrink: 0; }
 .ax-co-ico {
   display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
   border-radius: 12px; font-size: 17px;
@@ -793,13 +822,47 @@
 .ax-co-lines dt { color: var(--muted, #5d687d); font-weight: 600; flex-shrink: 0; }
 .ax-co-lines dd { margin: 0; color: var(--ink, #0b1733); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
 .ax-co-lines > div.is-savings dd { color: #15803d; }
+.ax-co-lines > div.is-code dt { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.03em; }
+.ax-co-was { margin-right: 6px; color: var(--muted, #5d687d); font-weight: 600; font-size: 13px; text-decoration-thickness: 1px; }
+
+/* Offer code: a quiet link, then one field and one button; the price stays the server's. */
+.ax-co-code-link {
+  justify-self: start; padding: 2px 0; border: 0; background: none;
+  font-family: inherit; font-size: 13px; font-weight: 650; color: #174fc8; cursor: pointer;
+}
+.ax-co-code-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.ax-co-code-link:focus-visible { outline: 2px solid #174fc8; outline-offset: 3px; border-radius: 4px; }
+.ax-co-code { display: grid; gap: 6px; }
+.ax-co-code > label { font-size: 12.5px; font-weight: 700; color: var(--ink, #0b1733); }
+.ax-co-code-row { display: flex; gap: 8px; }
+.ax-co-code-row input {
+  flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px;
+  border: 1px solid var(--line, #e6e0d4); border-radius: 10px; background: #fff;
+  font: 600 14px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.06em;
+  color: var(--ink, #0b1733);
+}
+.ax-co-code-row input::placeholder { font-family: var(--sans, inherit); letter-spacing: 0; font-weight: 500; color: #8a94a7; }
+.ax-co-code-row input:focus { outline: none; border-color: #174fc8; box-shadow: 0 0 0 3px #174fc81f; }
+.ax-co-code-row input[aria-invalid='true'] { border-color: #e5484d; }
+.ax-co-code-row button {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px;
+  border: 1px solid #0b1733; border-radius: 10px; background: #0b1733; color: #fff;
+  font: 700 13.5px/1 var(--sans, inherit); cursor: pointer;
+}
+.ax-co-code-row button:hover:not(:disabled) { background: #16386a; border-color: #16386a; }
+.ax-co-code-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+.ax-co-code-error { margin: 0; font-size: 12.5px; font-weight: 600; color: #a8071a; line-height: 1.45; }
+.ax-co-code-ok { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink, #0b1733); text-align: left; }
+.ax-co-code-ok > .anticon { flex: none; color: #15803d; font-size: 12px; }
+.ax-co-code-ok > .ax-co-code-name { flex: 1 1 auto; min-width: 0; font-weight: 650; }
+.ax-co-code-ok small { font-weight: 500; color: var(--muted, #5d687d); }
+.ax-co-code-ok .ax-co-code-link { flex: none; color: var(--muted, #5d687d); }
 .ax-co-lines > div.is-total {
   padding-top: 9px; margin-top: 2px; border-top: 1px solid var(--line, #e6e0d4);
   font-size: 15px;
 }
 .ax-co-lines > div.is-total dt,
 .ax-co-lines > div.is-total dd { font-family: var(--display); font-weight: 800; color: var(--ink, #0b1733); }
-.ax-co-lines > div.is-fx dd { color: #0e7490; font-size: 12px; font-weight: 650; }
 
 .ax-co-trust {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px;
@@ -2039,6 +2102,9 @@
 }
 .ax-freeall-card h2 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; font-weight: 800; color: var(--ink, #0b1733); }
 .ax-freeall-card p { margin: 0; font-size: 14.5px; color: #475569; max-width: 620px; }
+/* What an account adds while the courses are free: saved progress and a learning path. */
+.ax-freeall-card .ax-freeall-join { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; color: #0b5d3f; font-weight: 700; }
+.ax-freeall-join .anticon { flex: none; color: #0f7a52; font-size: 15px; transform: translateY(2px); }
 .ax-freeall-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* 1. Centered Billing Period Switcher */
@@ -2245,6 +2311,50 @@
 }
 .ax-popular-pill .anticon { color: #fde68a; font-size: 12px; }
 
+/* Special offer (set by the administrator, with its end date): a red frame, a red label on the
+   top-left corner, and one line under the price. */
+.ax-tier-card.has-offer,
+.ax-tier-card.has-offer.is-focused:not(.is-premium):not(.is-exam),
+.ax-tier-card.is-exam.has-offer.is-focused,
+.ax-tier-card.is-premium.has-offer.is-focused,
+.ax-tier-card.has-offer.is-user-current:not(.is-premium) {
+  border: 2px solid #c2273a;
+  box-shadow: 0 0 0 4px rgba(194, 39, 58, 0.08), 0 24px 48px -26px rgba(194, 39, 58, 0.42);
+}
+.ax-offer-pill {
+  position: absolute;
+  top: -13px;
+  left: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #dc2f45 0%, #b3192d 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(179, 25, 45, 0.65);
+}
+.ax-offer-pill .anticon { font-size: 12px; }
+.ax-offer-note {
+  margin: 9px 0 0;
+  padding: 6px 10px;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+@media (max-width: 420px) {
+  .ax-offer-pill { left: 12px; padding: 3px 9px; font-size: 11px; }
+}
+
 .ax-tier-prem-cap {
   position: relative;
   overflow: hidden;
@@ -2372,6 +2482,10 @@
 .ax-chk { flex-shrink: 0; color: #15803d; font-weight: 800; line-height: 1.35; }
 
 .ax-tier-foot { display: grid; gap: 8px; margin-top: auto; }
+/* Why a plan is not offered as such (the learner holds one half of Premium), and what adding the other gives. */
+.ax-tier-covered { margin: 0; color: var(--muted, #5d687d); font-size: 13px; font-weight: 500; line-height: 1.45; text-align: center; text-wrap: pretty; }
+.ax-tier-covered.is-gold { color: #8a5a00; font-weight: 650; }
+.ax-tier-covered.is-gold .anticon { margin-right: 4px; color: #b07a00; }
 .ax-tier-extend-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   justify-self: center; padding: 2px 6px; border: 0; background: none;

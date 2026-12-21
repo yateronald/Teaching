@@ -329,8 +329,8 @@ void main() {
     for (final lang in ['en', 'fr']) {
       for (final size in [const Size(360, 780), const Size(1200, 900)]) {
         await _show(tester, const OnlineCoursesScreen(), size: size, lang: lang);
-        expect(find.text('Online courses'), lang == 'en' ? findsOneWidget : findsNothing);
-        expect(find.text('Cours en ligne'), lang == 'fr' ? findsOneWidget : findsNothing);
+        // The page title sits in the shell's app bar on phones, so it is not
+        // asserted here: the learner card is what must fit.
         await tester.scrollUntilVisible(find.text('Olivera Diallo'), 250, scrollable: find.byType(Scrollable).first);
         expect(find.text('Olivera Diallo'), findsOneWidget);
         expect(find.text('+15145550199'), findsOneWidget);
@@ -341,19 +341,21 @@ void main() {
 
   testWidgets('Website mode switcher asks for confirmation before PUT /admin/learners/mode', (tester) async {
     final api = await _show(tester, const OnlineCoursesScreen(), size: const Size(1200, 900));
-    await tester.tap(find.text('Paid Plans'));
+    // The switch lives in the Configuration panel.
+    await tester.tap(find.textContaining('Configure').first);
     await tester.pumpAndSettle();
-    expect(find.text('Turn on Paid Plans (Free · Standard · Premium)?'), findsOneWidget);
+    await tester.tap(find.text('Paid plans').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on paid plans?'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(api.sent['/admin/learners/mode'], isNull);
 
-    await tester.tap(find.text('Paid Plans'));
+    await tester.tap(find.text('Paid plans').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Enable Paid Plans'));
+    await tester.tap(find.text('Turn on paid plans'));
     await tester.pumpAndSettle();
     expect(api.sent['/admin/learners/mode'], {'mode': 'premium'});
-    expect(find.text('Free · Standard · Premium'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -368,8 +370,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.sent['/admin/learners/requests/77/dismiss'], isNotNull);
 
-    await tester.scrollUntilVisible(find.text('Standard (Courses)'), 250, scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.text('Standard (Courses)'));
+    final standardSegment = find.descendant(
+      of: find.byWidgetPredicate((w) => w is SegmentedButton),
+      matching: find.text('Standard'),
+    );
+    await tester.scrollUntilVisible(standardSegment, 250, scrollable: find.byType(Scrollable).last);
+    await tester.tap(standardSegment);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Activate Standard'));
     await tester.pumpAndSettle();

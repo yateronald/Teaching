@@ -2,32 +2,46 @@
 // forgotten password, the last step of a Google sign-up, and "My account".
 // Pre-rendered as empty forms (never indexed); what depends on the person
 // appears once the page runs in the browser.
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { dateTag } from '../../locale/core';
+import { deviceText } from '../../utils/devices';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ArrowRightOutlined, BarChartOutlined, CalendarOutlined, CheckCircleFilled,
-  CreditCardOutlined, CrownFilled, DesktopOutlined, DownOutlined, ExperimentOutlined, EyeInvisibleOutlined,
+  ArrowRightOutlined, BankOutlined, CalendarOutlined, CheckCircleFilled, CompassOutlined,
+  CrownFilled, DesktopOutlined, DownOutlined, ExperimentOutlined, EyeInvisibleOutlined,
   EyeOutlined, InfoCircleOutlined, LaptopOutlined, LoadingOutlined, LockOutlined,
-  LogoutOutlined, MailOutlined, MobileOutlined, ReadOutlined,
-  SafetyCertificateOutlined, UpOutlined, UserOutlined, WhatsAppOutlined,
+  LogoutOutlined, MailOutlined, MobileOutlined,
+  SafetyCertificateOutlined, SwapOutlined, UpOutlined, UserOutlined, WhatsAppOutlined,
 } from '@ant-design/icons';
 import { LearnShell, useMounted } from '../shell';
-import { hubPath, progressPath } from '../paths';
-import type { Lang } from '../types';
+import { habitPath, hubPath, placementPath } from '../paths';
+import { tx, type Lang } from '../types';
 import { apiUrl, siteApi, type ApiError } from './api';
+import { AUTH_COPY } from './authCopy';
+import { AuthStage, CompanyHint, PlatformChoice } from './AuthStage';
 import { launchExamPortalWithConfirm } from './billingApi';
 import { ACCOUNT_COPY, errorText } from './copy';
 import { countries, guessCountry } from './countries';
 import { GoogleButton, GoogleMark } from './GoogleButton';
-import { resolveUserBadge } from './identity';
+import { portalDashboardForRole, resolveUserBadge } from './identity';
 import { accountPath, safeNext, type AccountPage } from './paths';
+import { combinedEnd, missingHalf } from './planRules';
+import {
+  hasPortalToken, heldPortalToken, platformName, portalSessionFor, safePortalNext, storePortalToken, switchToPortal,
+  type Platform, type PortalGrant,
+} from './platforms';
 import {
   countryFlag, FRENCH_LEVEL_OPTIONS, phoneRule, splitWhatsAppNumber, validateWhatsAppInput,
-  type FrenchLevelOption, type FrenchLevelValue,
+  type FrenchLevelValue,
 } from './phone';
 import SubscriptionPage from './SubscriptionPage';
-import { loadAccount, setAccount, signedIn, signOut, useAccount, type SiteAccess, type SiteUser } from './store';
+import { loadAccount, setAccount, signedIn, signOut, useAccount, type SiteAccess, type SiteUser, type WelcomeState } from './store';
 import './account.css';
+import { PathPickerDialog } from '../components/PathPicker';
+import { useStudyPath } from '../studyPath/activityStore';
+import { goalById } from '../studyPath/copy';
+import { PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
 
 import { LEGAL_PATHS } from '../../legal/paths';
 
@@ -46,36 +60,20 @@ function useQuery() {
 
 // ── Building blocks ──
 
-function Frame({ lang, page, title, sub, children, aside = true }: { lang: Lang; page: AccountPage; title: string; sub?: string; children: ReactNode; aside?: boolean }) {
-  const c = ACCOUNT_COPY[lang];
-  const alternates = { en: accountPath(page, 'en'), fr: accountPath(page, 'fr') };
+/**
+ * The frame of the account pages a signed-out person sees: the focused sign-in
+ * layout (AuthStage). `aside` is kept for the pages that name it; the layout
+ * decides its own picture side.
+ */
+function Frame({ lang, page, title, sub, children, below, overlay, icon, tone }: {
+  lang: Lang; page: AccountPage; title: string; sub?: string; children: ReactNode; aside?: boolean;
+  below?: ReactNode; overlay?: ReactNode; icon?: ReactNode; tone?: 'notice' | 'warn';
+}) {
   return (
-    <LearnShell lang={lang} alternates={alternates} seo={{ title: `${title} | Learn French with Natives`, description: sub || title, path: alternates[lang], noindex: true }}>
-      <section className="ax-wrap">
-        <div className={`lp-wrap ax-grid${aside ? '' : ' is-single'}`}>
-          <div className="ax-card">
-            <span className="lp-eyebrow ax-card-eyebrow">Learn French with Natives</span>
-            <h1 className="ax-title">{title}</h1>
-            {sub && <p className="ax-sub">{sub}</p>}
-            {children}
-          </div>
-          {aside && (
-            <aside className="ax-aside" aria-label={c.signUpTitle}>
-              <span className="lp-eyebrow is-light">{c.asideEyebrow}</span>
-              <ul className="ax-aside-list">
-                {c.perks.map((p, i) => (
-                  <li key={p}>
-                    <span className="ax-aside-num" aria-hidden>0{i + 1}</span>
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="ax-aside-foot">{c.asideTrust}</p>
-            </aside>
-          )}
-        </div>
-      </section>
-    </LearnShell>
+    <AuthStage lang={lang} page={page} title={title} sub={sub} below={below} overlay={overlay} icon={icon} tone={tone}
+      mood={page === 'signUp' || page === 'complete' ? 'signUp' : 'signIn'}>
+      {children}
+    </AuthStage>
   );
 }
 
@@ -318,6 +316,42 @@ function clearPostAuthNext() {
   } catch { /* ignore */ }
 }
 
+/**
+ * What a person ticked on the sign-up page before leaving for Google: it is only written
+ * once the terms are accepted, and the last step of the Google sign-up finds it ticked.
+ * The server still asks for the terms when the account is made.
+ */
+const SIGNUP_CONSENT_KEY = 'lfwn_signup_consent';
+
+function saveSignupConsent(marketing: boolean) {
+  try {
+    window.sessionStorage.setItem(SIGNUP_CONSENT_KEY, JSON.stringify({ marketing, ts: Date.now() }));
+  } catch { /* ignore */ }
+}
+
+function readSignupConsent(): { marketing: boolean } | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(SIGNUP_CONSENT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { marketing?: boolean; ts?: number };
+    if (typeof parsed?.ts !== 'number' || Date.now() - parsed.ts > POST_AUTH_NEXT_TTL_MS) {
+      window.sessionStorage.removeItem(SIGNUP_CONSENT_KEY);
+      return null;
+    }
+    return { marketing: parsed.marketing === true };
+  } catch {
+    return null;
+  }
+}
+
+function clearSignupConsent() {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(SIGNUP_CONSENT_KEY);
+  } catch { /* ignore */ }
+}
+
 /** Where to go after signing in: the page the person came from, else stored checkout intent, else My account. */
 function useNext(lang: Lang) {
   const q = useQuery();
@@ -366,9 +400,28 @@ function CheckoutIntentBanner({ lang, next }: { lang: Lang; next: string }) {
 }
 
 // ── Sign in ──
+// The one sign-in of the website, for every account. The server says what the
+// account opens (`platforms`): the courses, its own platform, or both. With
+// both, the person chooses. A company account is sent to its company's own page.
+
+interface SignInAnswer {
+  user: SiteUser | null;
+  access: SiteAccess;
+  welcome?: WelcomeState | null;
+  next?: string;
+  platforms?: Platform[];
+  portal?: PortalGrant;
+  /** The password is 90 days old (or was set by our team): a new one first, no session yet. */
+  password_renewal?: PasswordRenewal;
+}
+
+interface PasswordRenewal { handle: string; reason: 'expired' | 'reset'; minutes: number }
+
+const isAccountHome = (path: string) => path === accountPath('account', 'en') || path === accountPath('account', 'fr');
 
 export function SignInPage({ lang }: { lang: Lang }) {
   const c = ACCOUNT_COPY[lang];
+  const a = AUTH_COPY[lang];
   const q = useQuery();
   const navigate = useNavigate();
   const account = useAccount();
@@ -377,65 +430,251 @@ export function SignInPage({ lang }: { lang: Lang }) {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  /** A company account signed in here: it is told where its own sign-in page is. */
+  const [company, setCompany] = useState<{ manager: boolean } | null>(null);
+  /** The account is open on as many devices as it may be. */
+  const [devices, setDevices] = useState<{ limit: number; canTakeOver: boolean } | null>(null);
+  /** Two platforms: which one to open. */
+  const [choice, setChoice] = useState<{ id: number; role: string; name: string } | null>(null);
+  const [choiceError, setChoiceError] = useState('');
+  /** A password to renew before the courses open. */
+  const [renewal, setRenewal] = useState<PasswordRenewal | null>(null);
+  const [newPassword, setNewPassword] = useState('');
   const linking = q.get('link') === 'google';
+  // A page of the account's own platform to return to (its sign-in there has ended), or the wish to open it.
+  const portalNext = safePortalNext(q.get('next'));
+  const wantsPortal = !!portalNext || q.get('switch') === 'portal';
+  // A page of the courses named by the link that led here.
+  const namedNext = !!q.get('next') && !portalNext;
+  // This page has already sent the person somewhere, or is asking where: the rule for someone already signed in stays out.
+  const settled = useRef(false);
+
+  /** In the courses: the page that was asked for, else the learner's home (the exam pages on an exam-only plan). */
+  const learningTarget = useCallback(
+    (plan?: string) => (!isAccountHome(next) ? next : plan === 'exam' ? habitPath('examPractice', lang) : hubPath(lang)),
+    [next, lang],
+  );
 
   useEffect(() => {
     const e = q.get('error');
     if (e) setError(errorText(lang, { code: e }));
     if (linking && q.get('email')) setEmail(q.get('email') || '');
   }, [q, lang, linking]);
-  // Already signed in: exam-only learners entering the login screen go straight to the Exam Simulator Portal.
+
+  // Already signed in on this device.
   useEffect(() => {
-    if (!account.user || linking) return;
-    const isDefaultTarget =
-      next === accountPath('account', lang) || next === accountPath('account', 'en') || next === accountPath('account', 'fr');
-    if (account.user.role === 'learner' && account.access.plan === 'exam' && isDefaultTarget && !q.get('next')) {
-      navigate(`${accountPath('account', lang)}?launch_portal=1`, { replace: true });
+    if (settled.current || linking || account.status !== 'ready') return;
+    const user = account.user;
+    if (!user) {
+      // An account without the courses, signed in to its own platform: back there.
+      if (account.portalUser && hasPortalToken()) {
+        settled.current = true;
+        window.location.replace(portalNext || portalDashboardForRole(account.portalUser.role));
+      }
       return;
     }
-    navigate(next, { replace: true });
-  }, [account.user, account.access.plan, linking, next, q, lang, navigate]);
+    if (user.role === 'learner') {
+      settled.current = true;
+      navigate(learningTarget(account.access.plan), { replace: true });
+      return;
+    }
+    // An account with two platforms.
+    let alive = true;
+    void portalSessionFor(user.id).then(live => {
+      if (!alive || settled.current) return;
+      if (wantsPortal) {
+        // Without a sign-in for its own platform on this device, the form stays: the password opens it again.
+        if (live) {
+          settled.current = true;
+          window.location.replace(portalNext || portalDashboardForRole(user.role));
+        } else {
+          setEmail(user.email);
+        }
+        return;
+      }
+      settled.current = true;
+      if (namedNext) navigate(next, { replace: true });
+      else setChoice({ id: user.id, role: user.role, name: user.first_name });
+    });
+    return () => { alive = false; };
+  }, [account.status, account.user, account.portalUser, account.access.plan, linking, wantsPortal, portalNext, namedNext, next, navigate, learningTarget]);
 
-  const submit = async (ev: FormEvent) => {
-    ev.preventDefault();
+  const submit = async (ev: FormEvent | null, signOutOthers = false) => {
+    ev?.preventDefault();
     setBusy(true);
     setError('');
     try {
-      const data = await siteApi<{ user: SiteUser; access: SiteAccess; next?: string }>(linking ? '/site-auth/google/link' : '/site-auth/login', { body: linking ? { password } : { email, password } });
-      signedIn(data);
-      const target = data.next ? safeNext(data.next, lang) : next;
-      clearPostAuthNext();
-      const isDefaultAccount =
-        target === accountPath('account', lang) || target === accountPath('account', 'en') || target === accountPath('account', 'fr');
-      if (data.user?.role === 'learner' && data.access?.plan === 'exam' && isDefaultAccount) {
-        const res = await launchExamPortalWithConfirm(lang);
-        if (res.ok) return;
-        if (res.error) {
-          navigate(`${accountPath('account', lang)}?portal_error=${encodeURIComponent(res.error)}`, { replace: true });
-          return;
-        }
+      if (linking) {
+        const data = await siteApi<{ user: SiteUser; access: SiteAccess; next?: string }>('/site-auth/google/link', { body: { password } });
+        settled.current = true;
+        signedIn(data);
+        clearPostAuthNext();
+        navigate(data.next ? safeNext(data.next, lang) : next, { replace: true });
+        return;
       }
-      navigate(target, { replace: true });
+      const held = heldPortalToken();
+      const data = await siteApi<SignInAnswer>('/site-auth/login', {
+        body: { email, password, ...(signOutOthers ? { sign_out_others: true } : {}), ...(held ? { previous_token: held } : {}) },
+      });
+      if (data.password_renewal?.handle) {
+        setDevices(null);
+        setPassword('');
+        setNewPassword('');
+        setRenewal(data.password_renewal);
+        setBusy(false);
+        return;
+      }
+      settled.current = true;
+      clearPostAuthNext();
+      setDevices(null);
+      const grant = data.portal?.token ? data.portal : null;
+      storePortalToken(grant ? grant.token : null);
+      if (data.user) signedIn({ ...data, user: data.user });
+      const platforms = data.platforms ?? ['learning'];
+      // A learner: straight to the courses.
+      if (!grant || !platforms.includes('portal')) {
+        navigate(learningTarget(data.access?.plan), { replace: true });
+        return;
+      }
+      const home = safePortalNext(grant.home) || '/app';
+      // An account without the courses, or with a password to change first: its own platform.
+      if (!data.user || !platforms.includes('learning')) {
+        window.location.assign(grant.force_password_change ? home : portalNext || home);
+        return;
+      }
+      if (wantsPortal) {
+        window.location.assign(portalNext || home);
+        return;
+      }
+      if (namedNext) {
+        navigate(next, { replace: true });
+        return;
+      }
+      setBusy(false);
+      setPassword('');
+      setChoice({ id: data.user.id, role: grant.role, name: data.user.first_name });
     } catch (e) {
-      setError(errorText(lang, asError(e)));
+      const err = asError(e);
+      if (err.code === 'COMPANY_LINK_REQUIRED') {
+        setCompany({ manager: err.manager === true });
+        setPassword('');
+      } else if (err.code === 'SESSION_LIMIT' || err.code === 'SESSION_TAKEOVER_BLOCKED') {
+        setDevices({ limit: Number(err.limit) || 2, canTakeOver: err.code === 'SESSION_LIMIT' && err.can_sign_out_others === true });
+      } else {
+        setDevices(null);
+        setError(errorText(lang, err));
+      }
       setBusy(false);
     }
   };
 
+  const renew = async (ev: FormEvent) => {
+    ev.preventDefault();
+    if (!renewal) return;
+    setBusy(true);
+    setError('');
+    try {
+      const data = await siteApi<SignInAnswer>('/site-auth/password/renew', { body: { handle: renewal.handle, password: newPassword } });
+      settled.current = true;
+      clearPostAuthNext();
+      storePortalToken(null);
+      if (data.user) signedIn({ ...data, user: data.user });
+      navigate(learningTarget(data.access?.plan), { replace: true });
+    } catch (e) {
+      const err = asError(e);
+      // The step has ended (too late, too many tries): back to the sign-in form.
+      if (err.code === 'RENEWAL_EXPIRED') {
+        setRenewal(null);
+        setNewPassword('');
+      }
+      setError(errorText(lang, err));
+      setBusy(false);
+    }
+  };
+
+  if (renewal) {
+    return (
+      <Frame lang={lang} page="signIn" icon={<LockOutlined />} title={a.renewTitle} sub={renewal.reason === 'reset' ? a.renewReset : a.renewExpired}>
+        <form className="ax-form" onSubmit={renew}>
+          {/* For password managers: the account whose password changes. */}
+          <input type="email" value={email} autoComplete="username" readOnly hidden />
+          <Field label={c.newPassword} hint={c.passwordHint}>
+            <PasswordInput c={c} value={newPassword} onChange={setNewPassword} autoComplete="new-password" />
+            <PasswordStrengthMeter password={newPassword} c={c} />
+          </Field>
+          <ErrorLine text={error} />
+          <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy || !newPassword}>
+            {busy ? <LoadingOutlined /> : <LockOutlined />}{a.renewSubmit}
+          </button>
+          <p className="ax-hint">{a.renewNote(renewal.minutes)}</p>
+        </form>
+        <div className="ax-links">
+          <button type="button" className="ax-inline-link" onClick={() => { setRenewal(null); setNewPassword(''); setError(''); }}>{a.renewBack}</button>
+        </div>
+      </Frame>
+    );
+  }
+  if (company) {
+    return (
+      <Frame lang={lang} page="signIn" tone="notice" icon={<BankOutlined />} title={a.companyTitle} sub={company.manager ? a.companyManager : a.companyText}>
+        <div className="au-notice-actions">
+          <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setCompany(null)}>{a.companyBack}</button>
+        </div>
+      </Frame>
+    );
+  }
+  if (devices) {
+    return (
+      <Frame lang={lang} page="signIn" tone="warn" icon={<DesktopOutlined />} title={a.devicesTitle} sub={devices.canTakeOver ? a.devicesText(devices.limit) : a.devicesBlocked}>
+        <div className="au-notice-actions">
+          {devices.canTakeOver && (
+            <button type="button" className="lp-btn lp-btn-primary" disabled={busy} onClick={() => void submit(null, true)}>
+              {busy && <LoadingOutlined />}{a.devicesTakeOver}
+            </button>
+          )}
+          <button type="button" className="lp-btn lp-btn-ghost" disabled={busy} onClick={() => { setDevices(null); setPassword(''); }}>{a.devicesCancel}</button>
+        </div>
+      </Frame>
+    );
+  }
+
+  // Signed in already, and asked to open the account's own platform: the password, nothing else.
+  const again = wantsPortal && !linking && !!account.user && account.user.role !== 'learner';
+  const plain = !linking && !again;
+  const title = linking ? c.linkGoogleTitle : again && account.user ? a.againTitle(platformName(account.user.role, lang)) : a.title;
+  const sub = linking ? c.linkGoogleText(email) : again ? a.againSub : a.sub;
   return (
-    <Frame lang={lang} page="signIn" title={linking ? c.linkGoogleTitle : c.signInTitle} sub={linking ? c.linkGoogleText(email) : c.signInSub}>
-      {!linking && <AuthTabs lang={lang} active="signIn" next={next} />}
-      {!linking && <CheckoutIntentBanner lang={lang} next={next} />}
-      {!linking && account.google && (
+    <Frame lang={lang} page="signIn" title={title} sub={sub} below={plain ? <CompanyHint lang={lang} /> : undefined}
+      overlay={choice && (
+        <PlatformChoice
+          lang={lang}
+          firstName={choice.name}
+          role={choice.role}
+          error={choiceError}
+          onPortal={async () => {
+            setChoiceError('');
+            const res = await switchToPortal(lang, choice);
+            // The page is leaving: the door stays "opening" until it has.
+            if (res.ok) await new Promise(() => {});
+            else if (res.error) setChoiceError(res.error);
+          }}
+          onLearning={() => navigate(learningTarget(account.access.plan), { replace: true })}
+          onSignOut={() => void signOut()}
+        />
+      )}>
+      {plain && <AuthTabs lang={lang} active="signIn" next={next} />}
+      {plain && <CheckoutIntentBanner lang={lang} next={next} />}
+      {plain && account.google && (
         <>
-          <GoogleButton lang={lang} next={next} label={c.google} />
-          <p className="ax-or"><span>{c.orDivider}</span></p>
+          <GoogleButton lang={lang} next={learningTarget()} label={c.google} onClick={clearSignupConsent} />
+          <p className="au-google-hint">{a.googleHint}</p>
+          <p className="ax-or"><span>{a.orEmail}</span></p>
         </>
       )}
       <form className="ax-form" onSubmit={submit} noValidate={false}>
         {!linking && (
           <Field label={c.email}>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required maxLength={254} />
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required maxLength={254} />
           </Field>
         )}
         <Field
@@ -446,10 +685,10 @@ export function SignInPage({ lang }: { lang: Lang }) {
         </Field>
         <ErrorLine text={error} />
         <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy}>
-          {busy ? <LoadingOutlined /> : <LockOutlined />}{linking ? c.linkGoogleButton : c.signIn}
+          {busy ? <LoadingOutlined /> : <LockOutlined />}{linking ? c.linkGoogleButton : a.submit}
         </button>
       </form>
-      {!linking && (
+      {plain && (
         <div className="ax-links">
           <span>{c.noAccount} <Link to={accountPath('signUp', lang, next)}>{c.signUp}</Link></span>
         </div>
@@ -469,12 +708,13 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   const shownAt = useRef(0);
   const [step, setStep] = useState<'form' | 'code' | 'confirm' | 'done'>('form');
   const [f, setF] = useState({
-    first_name: '',
+    full_name: '',
     email: '',
     password: '',
     country: '',
     whatsapp: '',
     french_level: '' as '' | FrenchLevelValue,
+    goal: '',
     terms: false,
     marketing: false,
     website: '',
@@ -487,12 +727,27 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   const [error, setError] = useState('');
   const [existingEmail, setExistingEmail] = useState(false);
   const [name, setName] = useState('');
+  /** Google was asked for before the terms were accepted: said under the two boxes. */
+  const [termsMissing, setTermsMissing] = useState(false);
+  const termsBox = useRef<HTMLInputElement>(null);
   const set = <K extends keyof typeof f>(k: K) => (v: (typeof f)[K]) => setF(x => ({ ...x, [k]: v }));
 
   useEffect(() => {
     shownAt.current = Date.now();
+    clearSignupConsent();
     setF(x => (x.country ? x : { ...x, country: guessCountry() }));
   }, []);
+
+  // Signing up with Google needs the terms too: without them the click goes nowhere.
+  const toGoogle = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!f.terms) {
+      e.preventDefault();
+      setTermsMissing(true);
+      termsBox.current?.focus();
+      return;
+    }
+    saveSignupConsent(f.marketing);
+  };
   useEffect(() => {
     const e = q.get('error');
     if (!e) return;
@@ -533,12 +788,18 @@ export function SignUpPage({ lang }: { lang: Lang }) {
       setError(c.errors.BAD_FRENCH_LEVEL);
       return;
     }
+    if (!f.goal.trim()) {
+      setError(c.goalMissing);
+      return;
+    }
 
     setBusy(true);
     try {
       const data = await siteApi<{ handle: string; resend_in: number }>('/site-auth/signup', {
         body: {
           ...f,
+          // A server from before the full-name field reads the name here.
+          first_name: f.full_name.trim().slice(0, 50),
           email,
           whatsapp: wp.e164,
           french_level: f.french_level,
@@ -562,6 +823,8 @@ export function SignUpPage({ lang }: { lang: Lang }) {
   };
 
   const finished = (data: { user: SiteUser; access: SiteAccess }) => {
+    // A new learner account: no earlier sign-in to another platform stays on this browser.
+    storePortalToken(null);
     signedIn(data);
     clearPostAuthNext();
     if (next.includes('checkout=1')) {
@@ -663,16 +926,28 @@ export function SignUpPage({ lang }: { lang: Lang }) {
       <AuthTabs lang={lang} active="signUp" next={next} />
       <CheckoutIntentBanner lang={lang} next={next} />
       {existingEmail && <ExistingAccountAlert lang={lang} next={next} />}
-      {account.google && (
-        <>
-          <GoogleButton lang={lang} next={next} label={c.googleSignUp} mode="signup" />
-          <p className="ax-or"><span>{c.orDivider}</span></p>
-        </>
-      )}
       <form className="ax-form" onSubmit={e => { e.preventDefault(); send(); }}>
+        {/* The two choices come first: they hold for both ways of signing up, Google and the form. */}
+        <div className="ax-consent">
+          <label className="ax-check">
+            <input ref={termsBox} type="checkbox" checked={f.terms} onChange={e => set('terms')(e.target.checked)} required />
+            <span><TermsLine c={c} lang={lang} /></span>
+          </label>
+          <label className="ax-check">
+            <input type="checkbox" checked={f.marketing} onChange={e => set('marketing')(e.target.checked)} />
+            <span>{c.marketing}</span>
+          </label>
+          <ErrorLine text={termsMissing && !f.terms ? c.termsFirst : ''} />
+        </div>
+        {account.google && (
+          <>
+            <GoogleButton lang={lang} next={next} label={c.googleSignUp} mode="signup" onClick={toGoogle} />
+            <p className="ax-or"><span>{c.orDivider}</span></p>
+          </>
+        )}
         <div className="ax-form-split">
-          <Field label={c.firstName}>
-            <input value={f.first_name} onChange={e => set('first_name')(e.target.value)} autoComplete="given-name" required maxLength={50} />
+          <Field label={c.fullName}>
+            <input value={f.full_name} onChange={e => set('full_name')(e.target.value)} autoComplete="name" required maxLength={100} />
           </Field>
           <Field label={c.country}>
             <CountrySelect lang={lang} c={c} value={f.country} onChange={v => set('country')(v)} />
@@ -699,20 +974,15 @@ export function SignUpPage({ lang }: { lang: Lang }) {
         )}
         <WhatsAppInput lang={lang} c={c} country={f.country} value={f.whatsapp} onChange={v => set('whatsapp')(v)} />
         <FrenchLevelPicker lang={lang} c={c} value={f.french_level} onChange={v => set('french_level')(v)} />
+        <Field label={c.goal} hint={c.goalHint}>
+          <textarea value={f.goal} onChange={e => set('goal')(e.target.value)} rows={2} maxLength={300} required placeholder={c.goalPlaceholder} />
+        </Field>
         <Field label={c.password} hint={c.passwordHint}>
           <PasswordInput c={c} value={f.password} onChange={v => set('password')(v)} autoComplete="new-password" />
           <PasswordStrengthMeter password={f.password} c={c} />
         </Field>
         {/* Left empty by people, filled by robots. */}
         <input className="ax-hp" tabIndex={-1} autoComplete="off" aria-hidden value={f.website} onChange={e => set('website')(e.target.value)} name="website" />
-        <label className="ax-check">
-          <input type="checkbox" checked={f.terms} onChange={e => set('terms')(e.target.checked)} required />
-          <span><TermsLine c={c} lang={lang} /></span>
-        </label>
-        <label className="ax-check">
-          <input type="checkbox" checked={f.marketing} onChange={e => set('marketing')(e.target.checked)} />
-          <span>{c.marketing}</span>
-        </label>
         <ErrorLine text={error} />
         <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy}>
           {busy ? <LoadingOutlined /> : <UserOutlined />}{c.signUp}
@@ -756,6 +1026,7 @@ export function ForgotPage({ lang }: { lang: Lang }) {
     try {
       const data = await siteApi<{ signed_in: boolean; user?: SiteUser; access?: SiteAccess }>('/site-auth/password/reset', { body: { handle, code, password } });
       if (data.signed_in && data.user && data.access) {
+        storePortalToken(null);
         signedIn({ user: data.user, access: data.access });
         navigate(accountPath('account', lang), { replace: true });
       } else setDone(true);
@@ -809,11 +1080,11 @@ export function CompletePage({ lang }: { lang: Lang }) {
   const navigate = useNavigate();
   const [pending, setPending] = useState<{ email: string; first_name: string; last_name: string; next?: string | null } | null>(null);
   const [f, setF] = useState({
-    first_name: '',
-    last_name: '',
+    full_name: '',
     country: '',
     whatsapp: '',
     french_level: '' as '' | FrenchLevelValue,
+    goal: '',
     terms: false,
     marketing: false,
   });
@@ -823,7 +1094,14 @@ export function CompletePage({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     siteApi<{ email: string; first_name: string; last_name: string; next?: string | null }>('/site-auth/google/pending')
-      .then(p => { setPending(p); setF(x => ({ ...x, first_name: p.first_name, last_name: p.last_name, country: guessCountry() })); })
+      .then(p => {
+        const kept = readSignupConsent();
+        setPending(p);
+        setF(x => ({
+          ...x, full_name: `${p.first_name} ${p.last_name}`.trim(), country: guessCountry(),
+          ...(kept ? { terms: true, marketing: kept.marketing } : {}),
+        }));
+      })
       .catch(e => setError(errorText(lang, asError(e))));
   }, [lang]);
 
@@ -851,13 +1129,21 @@ export function CompletePage({ lang }: { lang: Lang }) {
       setError(c.errors.BAD_FRENCH_LEVEL);
       return;
     }
+    if (!f.goal.trim()) {
+      setError(c.goalMissing);
+      return;
+    }
 
     setBusy(true);
     try {
+      // A server from before the full-name field reads the two halves of the name.
+      const [first = '', ...rest] = f.full_name.trim().split(/\s+/);
       const data = await siteApi<{ user: SiteUser; access: SiteAccess; next?: string }>('/site-auth/google/complete', {
-        body: { ...f, whatsapp: wp.e164, french_level: f.french_level, lang },
+        body: { ...f, first_name: first.slice(0, 50), last_name: rest.join(' ').slice(0, 50), whatsapp: wp.e164, french_level: f.french_level, lang },
       });
+      storePortalToken(null);
       signedIn(data);
+      clearSignupConsent();
       const fallback = readPostAuthNext(lang);
       const resolvedNext = data.next ? safeNext(data.next, lang) : (fallback || accountPath('account', lang));
       clearPostAuthNext();
@@ -877,8 +1163,8 @@ export function CompletePage({ lang }: { lang: Lang }) {
       {pending ? (
         <form className="ax-form" onSubmit={submit}>
           <div className="ax-form-split">
-            <Field label={c.firstName}>
-              <input value={f.first_name} onChange={e => setF(x => ({ ...x, first_name: e.target.value }))} autoComplete="given-name" required maxLength={50} />
+            <Field label={c.fullName}>
+              <input value={f.full_name} onChange={e => setF(x => ({ ...x, full_name: e.target.value }))} autoComplete="name" required maxLength={100} />
             </Field>
             <Field label={c.country}>
               <CountrySelect lang={lang} c={c} value={f.country} onChange={v => setF(x => ({ ...x, country: v }))} />
@@ -886,6 +1172,9 @@ export function CompletePage({ lang }: { lang: Lang }) {
           </div>
           <WhatsAppInput lang={lang} c={c} country={f.country} value={f.whatsapp} onChange={v => setF(x => ({ ...x, whatsapp: v }))} />
           <FrenchLevelPicker lang={lang} c={c} value={f.french_level} onChange={v => setF(x => ({ ...x, french_level: v }))} />
+          <Field label={c.goal} hint={c.goalHint}>
+            <textarea value={f.goal} onChange={e => setF(x => ({ ...x, goal: e.target.value }))} rows={2} maxLength={300} required placeholder={c.goalPlaceholder} />
+          </Field>
           <label className="ax-check">
             <input type="checkbox" checked={f.terms} onChange={e => setF(x => ({ ...x, terms: e.target.checked }))} required />
             <span><TermsLine c={c} lang={lang} /></span>
@@ -929,19 +1218,12 @@ function classifyDevice(label: string): { kind: 'mobile' | 'desktop'; browser: s
   return { kind, browser: label, os: '' };
 }
 
-function formatLevelSummary(opt: FrenchLevelOption | null, lang: Lang): string {
-  if (!opt) return '';
-  if (opt.value === 'beginner') return `${opt.badge} · ${opt.label[lang]}`;
-  const descriptor = opt.desc[lang].split('—')[0]?.trim();
-  return descriptor ? `${opt.badge} · ${descriptor}` : opt.badge;
-}
-
 function formatShortDate(iso: string | null | undefined, lang: Lang, withDay = false): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString(
-    lang === 'fr' ? 'fr-CA' : 'en-CA',
+    dateTag(lang, 'en-CA', 'fr-CA'),
     withDay ? { year: 'numeric', month: 'short', day: 'numeric' } : { year: 'numeric', month: 'short' },
   );
 }
@@ -949,12 +1231,14 @@ function formatShortDate(iso: string | null | undefined, lang: Lang, withDay = f
 function ago(lang: Lang, seconds: number, justNowLabel?: string) {
   if (seconds < 60 && justNowLabel) return justNowLabel;
   if (typeof Intl === 'undefined' || typeof Intl.RelativeTimeFormat === 'undefined') return '';
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
-  if (seconds < 60) return rtf.format(0, 'minute');
+  const rtf = new Intl.RelativeTimeFormat(dateTag(lang, 'en', 'fr'), { numeric: 'auto' });
+  if (seconds < 60) return rtf.format(0, 'second');
   if (seconds < 3600) return rtf.format(-Math.max(1, Math.round(seconds / 60)), 'minute');
   if (seconds < 86400) return rtf.format(-Math.max(1, Math.round(seconds / 3600)), 'hour');
   return rtf.format(-Math.max(1, Math.round(seconds / 86400)), 'day');
 }
+
+const noop = () => {};
 
 export function AccountPage({ lang }: { lang: Lang }) {
   const c = ACCOUNT_COPY[lang];
@@ -963,8 +1247,10 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const q = useQuery();
   const { user, access, mode } = account;
   const identity = resolveUserBadge(account, lang);
-  const [sessionCount, setSessionCount] = useState<number | null>(null);
   const [launchingPortal, setLaunchingPortal] = useState(false);
+  const saved = useStudyPath();
+  const [picking, setPicking] = useState(false);
+  const w = workspaceCopy(lang);
   const [portalError, setPortalError] = useState('');
   const autoLaunchRef = useRef(false);
 
@@ -1008,12 +1294,14 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const notice = q.get('google') === 'linked' ? c.googleLinked : q.get('error') ? errorText(lang, { code: q.get('error') || '' }) : '';
   const fullName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.email;
   const countryLabel = user.country ? countries(lang).find(x => x.code === user.country)?.name || user.country : '';
-  const levelBadge = user.french_level ? FRENCH_LEVEL_OPTIONS.find(o => o.value === user.french_level) || null : null;
-  const levelSummaryText = formatLevelSummary(levelBadge, lang);
   const memberSince = formatShortDate(user.created_at, lang);
   const untilDate = formatShortDate(access.premium?.until || access.exam?.until, lang, true);
   const hasPaidPlan = access.level === 'premium';
-  const isStandard = hasPaidPlan && (access.plan === 'standard' || access.premium?.tier === 'standard');
+  // Standard and Exam Simulator held together are Premium, until the first of the two ends (planRules.ts).
+  const combinedPlan = combinedEnd(access);
+  const combinedUntil = formatShortDate(combinedPlan?.until, lang, true);
+  const isStandard = hasPaidPlan && !combinedPlan && access.plan !== 'premium'
+    && (access.plan === 'standard' || access.premium?.tier === 'standard');
   const isExamOnly = !hasPaidPlan && Boolean(access.exam);
   const hasExamPortal = Boolean(access.exam);
   const isPremium = hasPaidPlan && !isStandard;
@@ -1030,10 +1318,10 @@ export function AccountPage({ lang }: { lang: Lang }) {
           : c.levelFree;
   const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan && !isExamOnly)
     ? c.allAccessUnlocked
-    : isStandard && hasExamPortal
-      ? (untilDate
-          ? (lang === 'fr' ? `Cours jusqu’au ${untilDate} · Simulateur d’examen actif` : `Courses until ${untilDate} · Exam Portal active`)
-          : (lang === 'fr' ? 'Cours Standard et Simulateur d’examen actifs' : 'Standard courses and Exam Portal active'))
+    : combinedPlan
+      ? (combinedUntil
+          ? (lang === 'fr' ? `Standard + Simulateur d’examen · Premium jusqu’au ${combinedUntil}` : `Standard + Exam Simulator · Premium until ${combinedUntil}`)
+          : (lang === 'fr' ? 'Standard + Simulateur d’examen' : 'Standard + Exam Simulator'))
       : untilDate
         ? (isExamOnly
             ? (lang === 'fr' ? `Portail d’examen jusqu’au ${untilDate} · Cours gratuits uniquement` : `Exam Portal until ${untilDate} · Courses not included`)
@@ -1041,12 +1329,8 @@ export function AccountPage({ lang }: { lang: Lang }) {
         : access.premium?.via === 'company'
           ? c.viaCompany
           : c.levelFreeText;
-  const emailLangName = (user.lang || lang) === 'fr' ? 'Français' : 'English';
-  const sessionHeadline = sessionCount === null
-    ? c.checkingSessions
-    : `${sessionCount} ${sessionCount === 1
-      ? (lang === 'fr' ? 'session active' : 'active session')
-      : (lang === 'fr' ? 'sessions actives' : 'active sessions')}`;
+  // Paid plans are offered only while courses are sold and the learner has none.
+  const sells = mode === 'premium' && showUpgradeCta;
 
   return (
     <LearnShell
@@ -1054,130 +1338,65 @@ export function AccountPage({ lang }: { lang: Lang }) {
       alternates={alternates}
       seo={{ title: `${c.profileTitle} | Learn French with Natives`, description: c.profileSub, path: alternates[lang], noindex: true }}
     >
-      <header className="ax-prof-hero">
-        <div className="lp-wrap ax-prof-hero-in">
-          <div className="ax-prof-who">
-            <span className={`ax-prof-ava is-${variant}`} aria-hidden>
-              {(user.first_name || user.email).slice(0, 1).toUpperCase()}
-            </span>
-            <div className="ax-prof-id">
-              <span className="ax-prof-eyebrow">
-                {lang === 'fr' ? 'LEARN FRENCH WITH NATIVES · COMPTE' : 'LEARN FRENCH WITH NATIVES · ACCOUNT'}
-              </span>
-              <div className="ax-prof-title-row">
-                <h1>{fullName}</h1>
-                <span className={`ax-prof-tier is-${variant}`}>
-                  {isPremium && <CrownFilled aria-hidden />}
-                  {tierLabel}
-                </span>
-              </div>
-              <p className="ax-prof-email">
-                <span>{user.email}</span>
-                {user.email_verified && (
-                  <span className="ax-prof-ver">
-                    <CheckCircleFilled aria-hidden /> {c.accountVerified}
-                  </span>
-                )}
-              </p>
-              {(countryLabel || levelSummaryText || memberSince) && (
-                <div className="ax-prof-chips">
-                  {countryLabel && (
-                    <span className="ax-prof-chip">
-                      <span aria-hidden>{countryFlag(user.country || '')}</span> {countryLabel}
-                    </span>
-                  )}
-                  {levelSummaryText && (
-                    <span className="ax-prof-chip is-lvl">{levelSummaryText}</span>
-                  )}
-                  {memberSince && (
-                    <span className="ax-prof-chip">
-                      <CalendarOutlined aria-hidden /> {c.memberSince(memberSince)}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="ax-prof-actions">
-            {hasExamPortal && (
-              <button
-                type="button"
-                className="ax-prof-btn-primary"
-                disabled={launchingPortal}
-                onClick={() => void openExamPortal()}
-              >
-                {launchingPortal ? <LoadingOutlined aria-hidden /> : <ExperimentOutlined aria-hidden />}
-                <span>{lang === 'fr' ? 'Ouvrir le simulateur d’examen' : 'Open Exam Simulator'}</span>
-                <ArrowRightOutlined aria-hidden />
-              </button>
-            )}
-            <Link to={progressPath(lang)} className={hasExamPortal ? 'ax-prof-btn-glass' : 'ax-prof-btn-primary'}>
-              <BarChartOutlined aria-hidden />
-              <span>{c.dashboardBtn}</span>
-              <ArrowRightOutlined aria-hidden />
-            </Link>
-            <Link
-              to={accountPath('subscription', lang)}
-              className={`ax-prof-btn-glass${showUpgradeCta ? ' is-accent' : ''}`}
-            >
-              {showUpgradeCta ? <CrownFilled aria-hidden /> : <CreditCardOutlined aria-hidden />}
-              <span>{showUpgradeCta ? c.upgradeToPremium : c.manageSubscription}</span>
-            </Link>
-            {user.portal && (
-              <a className="ax-prof-btn-glass" href="/app">
-                <span>{c.portalLink}</span>
-                <ArrowRightOutlined aria-hidden />
-              </a>
-            )}
-          </div>
-        </div>
-      </header>
-
+      {/* One page title for the whole learner space, then the learner's identity in one card.
+          What used to be said three times (a dark banner, three summary cards, the forms)
+          is now said once. */}
       <section className="ax-prof-wrap">
-        <div className="lp-wrap ax-prof-shell">
+        <div className="lp-wrap ws-section ws-settings">
+          <PageHead title={w.settings} sub={w.settingsSub} />
           {notice && <p className={`ax-note${q.get('error') ? ' is-warn' : ' is-ok'}`} role="status">{notice}</p>}
           <ErrorLine text={portalError} />
 
-          <div className="ax-prof-summary">
-            <article className="ax-sum-card">
-              <div className="ax-sum-top">
-                <span className="ax-sum-ico is-navy" aria-hidden><CreditCardOutlined /></span>
-                <span className="ax-sum-lbl">{c.summaryPlan}</span>
-              </div>
-              <strong className="ax-sum-val">{tierLabel}</strong>
-              <p className="ax-sum-sub">{planSummarySub}</p>
-              <Link to={accountPath('subscription', lang)} className="ax-sum-link">
-                {showUpgradeCta ? c.upgradeToPremium : c.manageSubscription} <ArrowRightOutlined aria-hidden />
-              </Link>
-            </article>
-
-            <article className="ax-sum-card">
-              <div className="ax-sum-top">
-                <span className="ax-sum-ico is-crimson" aria-hidden><ReadOutlined /></span>
-                <span className="ax-sum-lbl">{c.summaryLearning}</span>
-              </div>
-              <strong className="ax-sum-val">
-                {levelSummaryText || c.levelNotSet}
-              </strong>
-              <p className="ax-sum-sub">
-                {countryLabel ? `${countryFlag(user.country || '')} ${countryLabel} · ` : ''}{emailLangName}
+          <section className="ws-panel ws-profile" aria-label={w.profile}>
+            <span className={`ax-prof-ava is-${variant}`} aria-hidden>
+              {(user.first_name || user.email).slice(0, 1).toUpperCase()}
+            </span>
+            <div className="ws-profile-id">
+              <h2>
+                {fullName}
+                <span className={`ws-pill${isPremium ? ' is-gold' : variant === 'free' ? ' is-ok' : ''}`}>
+                  {isPremium && <CrownFilled aria-hidden />}{tierLabel}
+                </span>
+              </h2>
+              <p className="ws-profile-mail">
+                <span>{user.email}</span>
+                {user.email_verified && <span className="ws-profile-ok"><CheckCircleFilled aria-hidden /> {c.accountVerified}</span>}
               </p>
-            </article>
-
-            <article className="ax-sum-card">
-              <div className="ax-sum-top">
-                <span className="ax-sum-ico is-emerald" aria-hidden><SafetyCertificateOutlined /></span>
-                <span className="ax-sum-lbl">{c.summarySecurity}</span>
-              </div>
-              <strong className="ax-sum-val">{sessionHeadline}</strong>
-              <p className="ax-sum-sub">
-                {user.has_password ? c.passwordSetShort : c.passwordMissingShort}
-                {' · '}
-                {user.google_linked ? c.googleOnShort : c.googleOffShort}
+              <p className="ws-profile-facts">
+                <span>{planSummarySub}</span>
+                {countryLabel && <span><span aria-hidden>{countryFlag(user.country || '')}</span> {countryLabel}</span>}
+                {memberSince && <span><CalendarOutlined aria-hidden /> {c.memberSince(memberSince)}</span>}
               </p>
-            </article>
-          </div>
+            </div>
+            {(hasExamPortal || sells || user.portal) && <div className="ws-profile-actions">
+              {hasExamPortal && (
+                <button type="button" className="ws-btn is-primary" disabled={launchingPortal} onClick={() => void openExamPortal()}>
+                  {launchingPortal ? <LoadingOutlined aria-hidden /> : <ExperimentOutlined aria-hidden />}
+                  {lang === 'fr' ? 'Ouvrir le simulateur d’examen' : 'Open Exam Simulator'}
+                </button>
+              )}
+              {/* Offered only while courses are sold: with everything open there is nothing to upgrade to. */}
+              {sells && (
+                <Link to={accountPath('subscription', lang)} className="ws-btn is-ghost">
+                  <CrownFilled aria-hidden /> {missingHalf(access) === 'exam' ? c.addExamSimulator : missingHalf(access) === 'standard' ? c.addStandard : c.upgradeToPremium}
+                </Link>
+              )}
+              {user.portal && <a className="ws-btn is-ghost" href="/app">{c.portalLink} <ArrowRightOutlined aria-hidden /></a>}
+            </div>}
+          </section>
+
+          {/* The path and the level: where « Find my level » lives now that it is out of the menu. */}
+          <section className="ws-panel ws-learning" aria-labelledby="ws-learning-h">
+            <div>
+              <h2 id="ws-learning-h">{w.learning}</h2>
+              <p><strong>{tx(goalById(saved.goal).title, lang)} · {saved.level}</strong></p>
+            </div>
+            <div className="ws-learning-actions">
+              <button type="button" className="ws-btn is-ghost" onClick={() => setPicking(true)}><SwapOutlined aria-hidden /> {w.change}</button>
+              <Link to={placementPath(lang)} className="ws-btn is-ghost"><CompassOutlined aria-hidden /> {w.placement}</Link>
+              <Link to={habitPath('emails', lang)} className="ws-btn is-quiet"><MailOutlined aria-hidden /> {w.reminders}</Link>
+            </div>
+          </section>
 
           <div className="ax-prof-grid">
             <DetailsCard lang={lang} c={c} user={user} />
@@ -1186,11 +1405,12 @@ export function AccountPage({ lang }: { lang: Lang }) {
               c={c}
               user={user}
               google={account.google}
-              onSessionCountChange={setSessionCount}
+              onSessionCountChange={noop}
             />
           </div>
         </div>
       </section>
+      {picking && <PathPickerDialog lang={lang} saved={saved} onClose={() => setPicking(false)} />}
     </LearnShell>
   );
 }
@@ -1207,6 +1427,7 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
     country: initialCountry,
     whatsapp: initialWhatsapp,
     french_level: initialLevel,
+    goal: user.goal || '',
     lang: initialLang,
     marketing_opt_in: user.marketing_opt_in,
   });
@@ -1219,6 +1440,7 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
     || f.country !== initialCountry
     || f.whatsapp !== initialWhatsapp
     || f.french_level !== initialLevel
+    || f.goal.trim() !== (user.goal || '')
     || f.lang !== initialLang
     || f.marketing_opt_in !== user.marketing_opt_in;
 
@@ -1251,6 +1473,7 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
         marketing_opt_in: f.marketing_opt_in,
         ...(nextWhatsapp ? { whatsapp: nextWhatsapp } : {}),
         ...(f.french_level ? { french_level: f.french_level } : {}),
+        ...(user.goal !== undefined && f.goal.trim() !== (user.goal || '') ? { goal: f.goal.trim() } : {}),
       };
       const body = learner ? { ...base, first_name: f.first_name, last_name: f.last_name } : base;
       const data = await siteApi<{ user: SiteUser }>('/site-auth/me', { method: 'PUT', body });
@@ -1309,6 +1532,14 @@ function DetailsCard({ lang, c, user }: { lang: Lang; c: Copy; user: SiteUser })
         <div className="ax-span">
           <FrenchLevelPicker lang={lang} c={c} value={f.french_level} onChange={v => setF(x => ({ ...x, french_level: v }))} />
         </div>
+
+        {user.goal !== undefined && (
+          <div className="ax-span">
+            <Field label={c.goal} hint={c.goalHint}>
+              <textarea value={f.goal} onChange={e => setF(x => ({ ...x, goal: e.target.value }))} rows={2} maxLength={300} placeholder={c.goalPlaceholder} />
+            </Field>
+          </div>
+        )}
 
         <label className="ax-check ax-span ax-prof-optin">
           <input type="checkbox" checked={f.marketing_opt_in} onChange={e => setF(x => ({ ...x, marketing_opt_in: e.target.checked }))} />
@@ -1579,7 +1810,7 @@ function SecurityCard({
                   </span>
                   <div className="ax-sess-meta">
                     <div className="ax-sess-name-row">
-                      <strong>{currentDevice.device}</strong>
+                      <strong>{deviceText(currentDevice.device, lang)}</strong>
                       <span className="ax-sess-live"><i aria-hidden /> {c.thisDevice}</span>
                     </div>
                     <small>
@@ -1639,7 +1870,7 @@ function SecurityCard({
                           {info.kind === 'mobile' ? <MobileOutlined /> : <DesktopOutlined />}
                         </span>
                         <div className="ax-sess-meta">
-                          <strong>{d.device}</strong>
+                          <strong>{deviceText(d.device, lang)}</strong>
                           <small>{c.lastSeen(ago(lang, d.idle_seconds, c.justNow))}</small>
                         </div>
                         <button

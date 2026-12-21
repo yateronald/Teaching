@@ -108,21 +108,12 @@ async function presentationFor(db, email, options = {}) {
         params
     );
     if (!row) return { audience: 'platform' };
-    // Only what the company's public page (/o/<slug>) already shows.
-    const company = () => publicBrand({
-        name: row.name,
-        display_name: row.display_name,
-        slug: row.slug,
-        default_language: row.default_language,
-        logo_file_id: row.logo_file_id,
-        logo_updated_at: row.logo_updated_at,
-        cover_file_id: row.cover_file_id,
-        cover_updated_at: row.cover_updated_at,
-        portal_branding: row.portal_branding,
-    });
+    // Without a company's own page (no slug), a company account reads like any other
+    // email: company accounts do not sign in on the public page, so the public page has
+    // no reason to say which company an email belongs to.
     switch (row.role) {
-        case 'org_admin': return row.org_id ? { audience: 'company_manager', company: company() } : { audience: 'platform' };
-        case 'candidate': return row.org_id ? { audience: 'company_learner', company: company() } : { audience: 'exam' };
+        case 'org_admin': return { audience: 'platform' };
+        case 'candidate': return row.org_id ? { audience: 'platform' } : { audience: 'exam' };
         case 'learner': return { audience: 'platform' };
         case 'student': return { audience: 'student' };
         case 'teacher': return { audience: 'teacher' };

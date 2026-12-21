@@ -125,6 +125,14 @@
 .dlg-player-card.is-pinned .dlg-timeline, .dlg-player-card.is-pinned .dlg-timeline-hint { display: none; }
 .dlg-player-card.is-pinned .dlg-play { width: 42px; height: 42px; font-size: 17px; }
 .dlg-player-card.is-pinned .dlg-player { gap: 10px; }
+/* In the learner's space the bar floats just below the top bar, as a light glass card. */
+.ws-frame .dlg-player-card.is-pinned {
+  padding: 8px 12px; border: 1px solid #dbe4f1; border-radius: 16px;
+  background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow: 0 18px 38px -22px rgba(14, 31, 77, .55), 0 2px 8px rgba(14, 31, 77, .06);
+}
+/* The 10 px above it are filled with the page colour, so the text scrolling by never shows between the two bars. */
+.ws-frame .dlg-player-card.is-pinned::before { content: ''; position: absolute; left: -1px; right: -1px; bottom: calc(100% + 1px); height: 11px; background: #f5f8fc; pointer-events: none; }
 @keyframes dlg-pin { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Questions. */

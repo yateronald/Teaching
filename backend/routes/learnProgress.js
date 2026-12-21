@@ -153,6 +153,44 @@ function withUserLock(userId, fn) {
     return run;
 }
 
+/**
+ * Study time as the server measured it, by UTC day: `studied` (seconds) and `studiedAt` (ms).
+ * The browser cannot write them: what a save adds to the learner's time counts only up to the
+ * time that really passed since the previous save (30 minutes at most). Points for a daily
+ * goal or a 7-day streak, which can become Premium days, are counted from these
+ * (learnPoints.processLearning), not from the minutes and days the browser reports.
+ */
+const STUDY_CREDIT_MAX_S = 30 * 60;
+const STUDY_SLACK_S = 120;
+const STUDY_DAYS_KEPT = 21;
+function serverStudyTime(before, next) {
+    const prev = before && typeof before === 'object' ? before : {};
+    const oldTime = prev.time && typeof prev.time === 'object' ? prev.time : {};
+    const newTime = next?.time && typeof next.time === 'object' ? next.time : {};
+    const studied = {};
+    if (prev.studied && typeof prev.studied === 'object') {
+        for (const [d, s] of Object.entries(prev.studied)) {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Number(s)) && Number(s) > 0) studied[d] = Math.min(86400, Math.round(Number(s)));
+        }
+    }
+    const now = Date.now();
+    const lastAt = Number(prev.studiedAt) || 0;
+    let grew = 0;
+    for (const d of Object.keys(newTime)) grew += Math.max(0, (Number(newTime[d]) || 0) - (Number(oldTime[d]) || 0));
+    let studiedAt = lastAt || null;
+    if (grew > 0) {
+        const passed = lastAt ? Math.max(0, (now - lastAt) / 1000) + STUDY_SLACK_S : STUDY_SLACK_S;
+        const credit = Math.round(Math.min(grew, passed, STUDY_CREDIT_MAX_S));
+        const today = new Date(now).toISOString().slice(0, 10);
+        if (credit > 0) studied[today] = Math.min(86400, (studied[today] || 0) + credit);
+        studiedAt = now;
+    }
+    const keep = Object.keys(studied).sort().slice(-STUDY_DAYS_KEPT);
+    const kept = {};
+    for (const d of keep) kept[d] = studied[d];
+    if (keep.length) { next.studied = kept; next.studiedAt = studiedAt; } else { delete next.studied; delete next.studiedAt; }
+}
+
 async function handleMergeSave(req, res) {
     const userId = req.siteUser.id;
     try {
@@ -163,6 +201,7 @@ async function handleMergeSave(req, res) {
                 [userId],
             );
             const nextProgress = mergeProgress(existing?.progress, req.body?.progress);
+            serverStudyTime(existing?.progress, nextProgress);
             const nextPractice = mergePractice(existing?.practice, req.body?.practice);
             const nextStudyPath = mergeStudyPath(existing?.study_path, req.body?.studyPath);
 

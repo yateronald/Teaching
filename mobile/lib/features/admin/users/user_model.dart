@@ -47,8 +47,9 @@ class AdminUser {
   static const roles = ['student', 'candidate', 'teacher', 'admin'];
 
   /// Roles shown in the list filters: company managers are created from the
-  /// company's page, never from the user form.
-  static const listedRoles = [...roles, 'org_admin'];
+  /// company's page, and website learners sign up on the site, never from
+  /// the user form.
+  static const listedRoles = [...roles, 'org_admin', 'learner'];
 
   factory AdminUser.fromJson(Map<String, dynamic> j) => AdminUser(
         id: J.i(j['id']),
@@ -88,6 +89,8 @@ class AdminUser {
         return const Color(0xFFD97706);
       case 'org_admin':
         return const Color(0xFF0F766E);
+      case 'learner':
+        return AppColors.frenchGold;
       default:
         return AppColors.good;
     }
@@ -103,6 +106,8 @@ class AdminUser {
         return fr ? 'Candidat' : 'Candidate';
       case 'org_admin':
         return fr ? 'Responsable entreprise' : 'Company manager';
+      case 'learner':
+        return fr ? 'Apprenant du site' : 'Website learner';
       default:
         return fr ? 'Étudiant' : 'Student';
     }
@@ -118,6 +123,8 @@ class AdminUser {
         return fr ? 'Candidats' : 'Candidates';
       case 'org_admin':
         return fr ? 'Responsables entreprise' : 'Company managers';
+      case 'learner':
+        return fr ? 'Apprenants du site' : 'Website learners';
       default:
         return fr ? 'Étudiants' : 'Students';
     }
@@ -133,6 +140,8 @@ class AdminUser {
         return fr ? "Entraînement à l'examen seulement." : 'Exam practice only, no classes.';
       case 'org_admin':
         return fr ? 'Gère les apprenants de son entreprise.' : 'Manages the learners of their company.';
+      case 'learner':
+        return fr ? 'Inscrit sur le site, cours en ligne.' : 'Signed up on the website, online courses.';
       default:
         return fr ? 'Cours, quiz et entraînement.' : 'Classes, quizzes and exam practice.';
     }
@@ -148,6 +157,8 @@ class AdminUser {
         return Icons.track_changes_outlined;
       case 'org_admin':
         return Icons.apartment_outlined;
+      case 'learner':
+        return Icons.public_outlined;
       default:
         return Icons.menu_book_outlined;
     }

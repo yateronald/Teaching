@@ -6,6 +6,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
+import 'user_actions.dart';
 import 'user_model.dart';
 
 /// Adds an account (a welcome e-mail with a temporary password is sent) or
@@ -83,6 +84,9 @@ class _UserEditorPanelState extends ConsumerState<UserEditorPanel> {
       payload.remove('role');
     }
     if (_companyAccount) payload.remove('role');
+    // A website learner keeps their role unless one of the four is chosen:
+    // the server only accepts those four from this form.
+    if (_editing && !AdminUser.roles.contains(_role)) payload.remove('role');
     if (_role == 'admin') payload['can_view_monitoring'] = _monitoring;
     if (_role == 'candidate') {
       payload['target_exam'] = _exam;
@@ -114,12 +118,42 @@ class _UserEditorPanelState extends ConsumerState<UserEditorPanel> {
       var msg = apiErrorText(context, e);
       if (e is ApiException && RegExp('already exists', caseSensitive: false).hasMatch(e.message)) {
         msg = fr ? 'Cet e-mail ou cet identifiant est déjà utilisé.' : 'This email or username is already used by another account.';
+      } else if (e is ApiException && RegExp('validation failed', caseSensitive: false).hasMatch(e.message)) {
+        final fields = _invalidFields(e.details, fr);
+        msg = fields.isEmpty
+            ? (fr ? 'Certaines informations ne sont pas valides. Vérifiez le formulaire.' : 'Some details are not valid. Please check the form.')
+            : (fr ? 'À vérifier : ${fields.join(', ')}.' : 'Please check: ${fields.join(', ')}.');
       }
       setState(() {
         _error = msg;
         _saving = false;
       });
     }
+  }
+
+  /// The fields the server refused, by their name on the form.
+  List<String> _invalidFields(dynamic details, bool fr) {
+    final raw = details is Map ? details['details'] : details;
+    if (raw is! List) return const [];
+    final names = {
+      'first_name': fr ? 'prénom' : 'first name',
+      'last_name': fr ? 'nom' : 'last name',
+      'email': fr ? 'adresse e-mail' : 'email address',
+      'username': fr ? 'nom d’utilisateur' : 'username',
+      'role': fr ? 'rôle' : 'role',
+      'target_exam': fr ? 'examen' : 'exam',
+      'target_nclc': fr ? 'niveau visé' : 'target level',
+      'exam_date': fr ? 'date d’examen' : 'exam date',
+      'admin_notes': fr ? 'note privée' : 'private note',
+    };
+    final out = <String>[];
+    for (final d in raw) {
+      if (d is! Map) continue;
+      final key = J.s(d['path'] ?? d['param'] ?? d['field']);
+      final label = names[key] ?? key;
+      if (label.isNotEmpty && !out.contains(label)) out.add(label);
+    }
+    return out;
   }
 
   Future<void> _pickExamDate() async {
@@ -210,7 +244,15 @@ class _UserEditorPanelState extends ConsumerState<UserEditorPanel> {
               label: fr ? "Nom d'utilisateur" : 'Username',
               controller: _username,
               enabled: !_editing,
-              validator: (v) => (v ?? '').trim().length < 3 ? (fr ? '3 caractères minimum' : 'At least 3 characters') : null,
+              validator: (v) {
+                if (_editing) return null;
+                final name = (v ?? '').trim();
+                if (name.length < 3) return fr ? '3 caractères minimum' : 'At least 3 characters';
+                if (!RegExp(r'^[a-zA-Z0-9._-]+$').hasMatch(name)) {
+                  return fr ? 'Lettres, chiffres, points, tirets et tirets bas seulement' : 'Use letters, numbers, dots, dashes or underscores';
+                }
+                return null;
+              },
             ),
           ),
           if (_role == 'candidate') ...[
@@ -230,6 +272,14 @@ class _UserEditorPanelState extends ConsumerState<UserEditorPanel> {
               ],
               onChanged: (v) => setState(() => _nclc = v),
             ),
+            if (_nclc != null && nclcNote(_nclc!, fr).isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Text(
+                  'NCLC $_nclc${fr ? ' : ' : ': '}${nclcNote(_nclc!, fr)}',
+                  style: AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.4),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: InkWell(
@@ -278,6 +328,36 @@ class _UserEditorPanelState extends ConsumerState<UserEditorPanel> {
               ],
             ),
           ),
+          if (_editing) ...[
+            const SizedBox(height: 10),
+            AdminCard(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(fr ? 'Mot de passe' : 'Password', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                        const SizedBox(height: 2),
+                        Text(
+                          fr ? 'Envoie un nouveau mot de passe temporaire par e-mail.' : 'Emails a new temporary password.',
+                          style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  AdminButton(
+                    fr ? 'Réinitialiser' : 'Reset',
+                    icon: Icons.key_outlined,
+                    primary: false,
+                    onPressed: _saving ? null : () => resetUserPassword(context, ref, widget.user!),
+                  ),
+                ],
+              ),
+            ),
+          ],
           if (_error != null) ...[
             const SizedBox(height: 14),
             Container(

@@ -91,10 +91,10 @@ void main() {
       ),
     );
 
-    expect(find.text('REJOINDRE UNE CLASSE'), findsOneWidget);
-    expect(find.text('Identifiant de réunion (Meeting ID)'), findsOneWidget);
-    expect(find.text('Code secret (Passcode)'), findsOneWidget);
-    expect(find.text('Vérifier & Rejoindre la classe'), findsOneWidget);
+    expect(find.text('JOIN A MEETING'), findsOneWidget);
+    expect(find.text('Meeting ID'), findsOneWidget);
+    expect(find.text('Passcode'), findsOneWidget);
+    expect(find.text('Check and join'), findsOneWidget);
   });
 
   testWidgets('MeetingParticipantsSheet displays waiting room admissions', (
@@ -161,10 +161,10 @@ void main() {
       ),
     );
 
-    expect(find.text('Détails d\'invitation'), findsOneWidget);
+    expect(find.text('Invite to the meeting'), findsOneWidget);
     expect(find.text('Atelier Conversation B2'), findsOneWidget);
     expect(find.text('abc-defg-hij'), findsOneWidget);
-    expect(find.text('Copier l\'invitation complète'), findsOneWidget);
+    expect(find.text('Copy the invitation'), findsOneWidget);
   });
 
   testWidgets('Phone control bar fits small screens, Leave included', (

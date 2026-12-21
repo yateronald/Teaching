@@ -20,6 +20,9 @@ const learnEvents = require('../services/learnEvents');
 const certificates = require('../services/learnPathCertificates');
 const storage = require('../services/certificateStorage');
 const aiCredits = require('../services/aiCreditService');
+const sessions = require('../services/sessionService');
+const learnMeetingsMail = require('../services/learnMeetingsMail');
+const { hasColumn } = require('../services/schemaFeatures');
 
 const router = express.Router();
 
@@ -45,6 +48,12 @@ router.use(async (req, res, next) => {
 const WEBSITE_ROLES = ['learner', 'student', 'candidate', 'org_admin'];
 const PORTAL_ROLES = ['student', 'candidate', 'org_admin'];
 const ACTIVE = 'revoked_at IS NULL AND starts_at <= now() AND (ends_at IS NULL OR ends_at > now())';
+// Standard and a personal Exam Simulator pass, both active: Premium in effect (learnAccess.planState).
+// `l` is the person's course license in the list query, `u` the person.
+const COMBINED = `(l.tier = 'standard' AND EXISTS (
+    SELECT 1 FROM learn_licenses x
+     WHERE x.user_id = u.id AND x.organization_id IS NULL AND x.tier = 'exam'
+       AND x.revoked_at IS NULL AND x.starts_at <= now() AND (x.ends_at IS NULL OR x.ends_at > now())))`;
 
 const intParam = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null);
 const cleanReason = (v) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, 300) || null;
@@ -87,11 +96,11 @@ router.get('/', async (req, res) => {
         if (filter === 'requests') where.push('r.id IS NOT NULL');
         if (level === 'none') where.push('u.french_level IS NULL');
         else if (level) { params.push(level); where.push(`u.french_level = $${params.length}`); }
-        if (tier === 'premium') where.push("l.id IS NOT NULL AND COALESCE(l.tier, 'premium') = 'premium'");
-        if (tier === 'standard') where.push("l.id IS NOT NULL AND l.tier = 'standard'");
+        if (tier === 'premium') where.push(`l.id IS NOT NULL AND (COALESCE(l.tier, 'premium') = 'premium' OR ${COMBINED})`);
+        if (tier === 'standard') where.push(`l.id IS NOT NULL AND l.tier = 'standard' AND NOT ${COMBINED}`);
         if (tier === 'exam') where.push("l.id IS NOT NULL AND l.tier = 'exam'");
-        if (tier === 'free') where.push("l.id IS NULL AND (u.role = 'learner' OR u.learn_access = 'free' OR o.learn_access = 'free')");
-        if (tier === 'off') where.push("l.id IS NULL AND u.role <> 'learner' AND u.learn_access <> 'free' AND COALESCE(o.learn_access, 'off') <> 'free'");
+        if (tier === 'free') where.push("l.id IS NULL AND (u.role = 'learner' OR u.learn_access = 'free' OR o.learn_access = 'free' OR (u.role = 'student' AND u.organization_id IS NULL))");
+        if (tier === 'off') where.push("l.id IS NULL AND u.role <> 'learner' AND u.learn_access <> 'free' AND COALESCE(o.learn_access, 'off') <> 'free' AND NOT (u.role = 'student' AND u.organization_id IS NULL)");
         if (source === 'google') where.push("(u.signup_source = 'google' OR u.google_sub IS NOT NULL)");
         if (source === 'email') where.push("(u.role = 'learner' AND u.signup_source = 'email' AND u.google_sub IS NULL)");
         if (source === 'portal') where.push("u.role <> 'learner'");
@@ -129,8 +138,9 @@ router.get('/', async (req, res) => {
                     o.id AS organization_id, o.name AS organization, o.learn_access AS organization_access,
                     l.id IS NOT NULL AS premium, l.tier AS premium_tier, l.ends_at AS premium_until, l.source AS premium_source,
                     (l.user_id IS NULL AND l.id IS NOT NULL) AS premium_via_company,
+                    (l.id IS NOT NULL AND ${COMBINED}) AS premium_combined,
                     r.id AS request_id, r.created_at AS requested_at, r.message AS request_message,
-                    ls.seen AS last_seen_at
+                    ls.seen AS last_seen_at${await hasColumn(req.db, 'users', 'became_student_at') ? ',\n                    u.became_student_at' : ''}
              ${from}
              ORDER BY ${SORT_SQL[sort]}
              LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
@@ -339,9 +349,10 @@ router.put('/exam-sales', async (req, res) => {
     res.json(await learnMode.modeInfo(req.db));
 });
 
-// ── Online payment (Paystack): prices and payments ──
+// ── Online payment (Paystack or Polar): prices and payments ──
 const billing = require('../services/billing');
 const paystack = require('../services/paystack');
+const polar = require('../services/polar');
 const fxRate = require('../services/fxRate');
 
 async function billingReady(req, res) {
@@ -356,7 +367,10 @@ router.get('/billing', async (req, res) => {
         if (!(await billingReady(req, res))) return;
         await billing.ensurePlanSchema(req.db);
         const api = String(process.env.API_PUBLIC_URL || '').replace(/\/+$/, '').replace(/\/api$/, '');
-        const [offers, catalog, currentMode, examSalesEnabled, stats, merchantCurrencies, fx] = await Promise.all([
+        // One payment company serves the checkout, chosen on this page: the page shows that one.
+        const company = await billing.providerInfo(req.db);
+        const provider = company.provider;
+        const [offers, catalog, currentMode, examSalesEnabled, stats, merchantCurrencies, fx, providers] = await Promise.all([
             req.db.all('SELECT * FROM learn_offers ORDER BY sort, amount'),
             billing.getPlanCatalog(req.db, { includeInactive: true, withCharge: true }),
             learnMode.getMode(req.db, { fresh: true }),
@@ -365,15 +379,30 @@ router.get('/billing', async (req, res) => {
                                (SELECT COUNT(*) FROM learn_payments WHERE status = 'review')::int AS review,
                                (SELECT COUNT(*) FROM learn_subscriptions WHERE status IN ('active', 'attention'))::int AS subscriptions,
                                (SELECT COUNT(*) FROM learn_payment_events WHERE outcome IN ('error', 'unmatched') AND received_at > now() - INTERVAL '30 days')::int AS problems`),
-            paystack.supportedCurrencies().catch(() => []),
+            provider === 'polar' ? ['USD'] : paystack.supportedCurrencies().catch(() => []),
             fxRate.getUsdToXofRate().catch(() => null),
+            billing.providerStatus(req.db),
         ]);
         res.json({
-            mode: paystack.config().mode,
+            provider,
+            // 'admin': chosen on this page; 'env' / 'default': nobody chose yet.
+            provider_source: company.source,
+            provider_updated_at: company.updated_at,
+            provider_updated_by: company.updated_by,
+            // What each company still needs before it can be activated.
+            providers,
+            mode: providers[provider].mode,
+            // Polar needs its webhook secret and migration 048 before the checkout opens.
+            polar: provider === 'polar'
+                ? { webhook_ready: providers.polar.webhook_ready, schema_ready: providers.polar.schema_ready }
+                : null,
+            // Polar's products are a copy of our plans: when they were last compared, and the result.
+            polar_sync: billing.polarSyncState(),
             learn_mode: currentMode,
             exam_sales_enabled: examSalesEnabled,
             callback_url: api ? `${api}/api/learn/billing/callback` : null,
-            webhook_url: api ? `${api}/api/learn/billing/webhook/paystack` : null,
+            webhook_url: api ? `${api}/api/learn/billing/webhook/${provider}` : null,
+            webhook_urls: api ? { paystack: `${api}/api/learn/billing/webhook/paystack`, polar: `${api}/api/learn/billing/webhook/polar` } : null,
             currencies: billing.CURRENCIES,
             merchant_currencies: merchantCurrencies,
             fx_usd_xof: fx ? { rate: Number(fx.rate.toFixed(2)), source: fx.source } : null,
@@ -384,6 +413,49 @@ router.get('/billing', async (req, res) => {
     } catch (err) {
         console.error('[admin-learners] billing failed:', err.message);
         res.status(500).json({ error: 'Could not load payments.' });
+    }
+});
+
+// The payment company that serves the checkout: Paystack or Polar. Refused
+// while the chosen one is not ready; payments already started still complete.
+router.put('/billing/provider', async (req, res) => {
+    try {
+        if (!(await billingReady(req, res))) return;
+        const which = typeof req.body?.provider === 'string' ? req.body.provider.trim().toLowerCase() : '';
+        await billing.setProvider(req.db, which, req.user.id);
+        const company = await billing.providerInfo(req.db);
+        res.json({
+            ok: true,
+            provider: company.provider,
+            provider_source: company.source,
+            provider_updated_at: company.updated_at,
+            provider_updated_by: company.updated_by,
+            providers: await billing.providerStatus(req.db),
+        });
+    } catch (err) {
+        if (err instanceof billing.BillingError) return res.status(err.status).json({ error: err.message, code: err.code });
+        console.error('[admin-learners] payment company change failed:', err.message);
+        res.status(500).json({ error: 'Could not change the payment company.' });
+    }
+});
+
+// The last comparison of our plans with Polar's products (the page asks again while one runs).
+router.get('/billing/polar/sync', (req, res) => {
+    res.json({ sync: billing.polarSyncState() });
+});
+
+// Compare our plans with Polar's products now, and correct Polar (also done by
+// itself after every change of plan or price).
+router.post('/billing/polar/sync', async (req, res) => {
+    try {
+        if (!(await billingReady(req, res))) return;
+        if (!polar.config().enabled) return res.status(409).json({ error: 'The Polar access key is not set on the server.', code: 'POLAR_NOT_CONFIGURED' });
+        const sync = await billing.syncPolarProducts(req.db, { reason: 'manual' });
+        await access.logAccess(req.db, { actorId: req.user.id, action: 'polar_products_synced', detail: { ok: sync.ok, created: sync.created, updated: sync.updated, archived: sync.archived, failed: sync.failed } });
+        res.json({ ok: sync.ok === true, sync });
+    } catch (err) {
+        console.error('[admin-learners] Polar sync failed:', err.message);
+        res.status(502).json({ error: 'Polar could not be reached. Please try again in a moment.' });
     }
 });
 
@@ -410,6 +482,7 @@ router.post('/billing/offers', async (req, res) => {
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING id`,
             [o.code, o.name_en, o.name_fr, o.description_en, o.description_fr, o.days, o.amount, o.currency, o.recurring, o.paystack_plan_code, o.active, o.sort, o.plan_tier, o.billing_period, o.discount_pct]);
         await access.logAccess(req.db, { actorId: req.user.id, action: 'offer_created', detail: { offer: row.id, ...o } });
+        billing.queuePolarSync(req.db, 'offer');
         res.json({ ok: true, id: row.id });
     } catch (err) {
         if (err instanceof billing.BillingError) return res.status(err.status).json({ error: err.message, code: err.code });
@@ -432,6 +505,7 @@ router.put('/billing/offers/:id', async (req, res) => {
                     currency = $9, recurring = $10, paystack_plan_code = $11, active = $12, sort = $13, plan_tier = $14, billing_period = $15, discount_pct = $16, updated_at = now() WHERE id = $1`,
             [id, o.code, o.name_en, o.name_fr, o.description_en, o.description_fr, o.days, o.amount, o.currency, o.recurring, o.paystack_plan_code, o.active, o.sort, o.plan_tier, o.billing_period, o.discount_pct]);
         await access.logAccess(req.db, { actorId: req.user.id, action: 'offer_updated', detail: { offer: id, ...o } });
+        billing.queuePolarSync(req.db, 'offer');
         res.json({ ok: true });
     } catch (err) {
         if (err instanceof billing.BillingError) return res.status(err.status).json({ error: err.message, code: err.code });
@@ -467,7 +541,7 @@ router.get('/billing/payments', async (req, res) => {
         const listParams = [...params, limit, (page - 1) * limit];
         const [rows, countsRow, revenueRows] = await Promise.all([
             req.db.all(
-                `SELECT p.id, p.reference, p.amount, p.currency, p.display_amount, p.display_currency, p.fx_rate, p.invoice_number,
+                `SELECT p.id, p.reference, p.provider, p.amount, p.currency, p.display_amount, p.display_currency, p.fx_rate, p.invoice_number,
                         p.days, p.status, p.status_detail, p.created_at, p.paid_at, p.channel, p.renewal,
                         u.id AS user_id, u.first_name, u.last_name, u.email, o.name_en AS offer, l.ends_at AS premium_until
                  ${fromSql}
@@ -495,6 +569,7 @@ router.get('/billing/payments', async (req, res) => {
                 display_currency: r.display_currency || r.currency,
                 fx_rate: r.fx_rate ? Number(r.fx_rate) : null,
                 invoice_number: r.invoice_number || null,
+                provider: r.provider === 'polar' ? 'polar' : 'paystack',
             })),
             total: countRow?.n || 0,
             page,
@@ -520,7 +595,8 @@ router.get('/billing/payments/:id/invoice.pdf', async (req, res) => {
     try {
         if (!(await billingReady(req, res))) return;
         const id = intParam(req.params.id);
-        const p = id && await req.db.get("SELECT id FROM learn_payments WHERE id = $1 AND status = 'success'", [id]);
+        // Our own invoice exists for Paystack payments only: with Polar, the seller of record, Polar issues the receipt.
+        const p = id && await req.db.get("SELECT id FROM learn_payments WHERE id = $1 AND status = 'success' AND provider <> 'polar'", [id]);
         if (!p) return notFound(res);
         const doc = await billing.buildInvoicePdfForPayment(req.db, id);
         if (!doc) return notFound(res);
@@ -534,7 +610,7 @@ router.get('/billing/payments/:id/invoice.pdf', async (req, res) => {
     }
 });
 
-// Ask Paystack again about a payment (still pending, or waiting for review)
+// Ask the payment company (Paystack or Polar) again about a payment (still pending, or waiting for review)
 router.post('/billing/payments/:id/recheck', async (req, res) => {
     try {
         if (!(await billingReady(req, res))) return;
@@ -545,7 +621,7 @@ router.post('/billing/payments/:id/recheck', async (req, res) => {
         res.json({ ok: true, outcome: r.outcome });
     } catch (err) {
         console.error('[admin-learners] recheck failed:', err.message);
-        res.status(502).json({ error: 'Paystack could not confirm this payment right now.' });
+        res.status(502).json({ error: 'The payment company could not confirm this payment right now.' });
     }
 });
 
@@ -594,11 +670,14 @@ router.get('/:id', async (req, res) => {
         ]);
         const a = await access.accessFor(req.db, u);
         res.json({
+            student: await studentState(req.db, u),
             user: {
                 id: u.id, first_name: u.first_name, last_name: u.last_name, email: u.email, role: u.role, is_active: u.is_active,
                 created_at: u.created_at, signup_source: u.signup_source, email_verified: !!u.email_verified_at || u.signup_source == null,
                 google_linked: !!u.google_sub, country: u.country, whatsapp: u.whatsapp || null, french_level: u.french_level || null,
                 lang: u.preferred_lang, marketing_opt_in: u.marketing_opt_in,
+                // In the learner's own words (migration 050); absent before it.
+                goal: u.learning_goal || null,
                 learn_access: u.learn_access, organization: org,
             },
             access: access.publicAccess(a),
@@ -799,6 +878,80 @@ router.put('/:id/website', async (req, res) => {
     if (!a.website) ended = await endWebsiteSessions(req.db, u.id, 'admin');
     learnEvents.notifyUser(u.id, 'website_access');
     res.json({ ok: true, ended });
+});
+
+// ── Learner ⇄ student (migration 051) ──
+// A website learner can be made a student of the school: the same account, with the student
+// platform as well (classes, meetings, homework) and the courses it already had. Only a former
+// learner can be switched back; a student the school created is changed from the Users page.
+// A company account belongs to its company: never here.
+
+/** What the learner page shows about the switch. */
+async function studentState(db, u) {
+    const ready = await hasColumn(db, 'users', 'became_student_at');
+    const former = ready && !!u.became_student_at;
+    const [by, batches] = await Promise.all([
+        former && u.became_student_by ? db.get('SELECT first_name, last_name FROM users WHERE id = $1', [u.became_student_by]) : null,
+        u.role === 'student' ? db.get('SELECT COUNT(*)::int AS n FROM batch_students WHERE student_id = $1', [u.id]).catch(() => ({ n: 0 })) : { n: 0 },
+    ]);
+    return {
+        ready,
+        is_student: u.role === 'student',
+        became_student_at: former ? u.became_student_at : null,
+        became_student_by: by ? `${by.first_name || ''} ${by.last_name || ''}`.trim() : null,
+        can_switch: ready && !u.organization_id && (u.role === 'learner' || (u.role === 'student' && former)),
+        has_password: u.has_password !== false,
+        batches: batches?.n || 0,
+    };
+}
+
+router.put('/:id/student', async (req, res) => {
+    try {
+        const id = intParam(req.params.id);
+        const u = id && await websiteAccount(req.db, id);
+        if (!u) return notFound(res);
+        if (!(await hasColumn(req.db, 'users', 'became_student_at'))) {
+            return res.status(503).json({ error: 'Run migration 051 first (backend/database/migrations/051_learner_meetings_students.sql).', code: 'NOT_READY' });
+        }
+        if (typeof req.body?.student !== 'boolean') return res.status(400).json({ error: 'Turn student access on or off.' });
+        if (u.organization_id || u.role === 'org_admin') {
+            return res.status(400).json({ error: 'A company account is managed by its company.', code: 'COMPANY_ACCOUNT' });
+        }
+        const on = req.body.student;
+        if (on) {
+            if (u.role === 'student') return res.json({ ok: true, student: await studentState(req.db, u), unchanged: true });
+            if (u.role !== 'learner') return res.status(400).json({ error: 'Only a website learner can be made a student here.', code: 'NOT_A_LEARNER' });
+            if (!u.is_active) return res.status(409).json({ error: 'This account is suspended: restore it first.', code: 'SUSPENDED' });
+            // A password they already have starts its 90 days now, as every student's does.
+            const done = await req.db.get(
+                `UPDATE users SET role = 'student', became_student_at = now(), became_student_by = $2,
+                        password_expires_at = CASE WHEN has_password IS NOT FALSE THEN COALESCE(password_expires_at, now() + INTERVAL '90 days')
+                                                   ELSE password_expires_at END,
+                        updated_at = CURRENT_TIMESTAMP
+                  WHERE id = $1 AND role = 'learner' RETURNING *`, [u.id, req.user.id]);
+            if (!done) return res.status(409).json({ error: 'This account changed meanwhile. Reload and try again.', code: 'CHANGED' });
+            await access.logAccess(req.db, { userId: u.id, actorId: req.user.id, action: 'student_access', detail: { value: 'on' } });
+            void learnMeetingsMail.announceStudentAccess(done).catch((e) => console.error('[admin-learners] student email failed:', e.message));
+            learnEvents.notifyUser(u.id, 'role');
+            return res.json({ ok: true, student: await studentState(req.db, done) });
+        }
+        if (u.role === 'learner') return res.json({ ok: true, student: await studentState(req.db, u), unchanged: true });
+        if (u.role !== 'student' || !u.became_student_at) {
+            return res.status(400).json({ error: 'This student was created by the school: change the account from the Users page.', code: 'SCHOOL_STUDENT' });
+        }
+        const done = await req.db.get(
+            `UPDATE users SET role = 'learner', became_student_at = NULL, became_student_by = NULL, updated_at = CURRENT_TIMESTAMP
+              WHERE id = $1 AND role = 'student' RETURNING *`, [u.id]);
+        if (!done) return res.status(409).json({ error: 'This account changed meanwhile. Reload and try again.', code: 'CHANGED' });
+        // The student platform closes at once on every device; the courses stay open.
+        const ended = await sessions.endAllForUser(req.db, u.id, 'admin', null, { portal: true }).catch(() => 0);
+        await access.logAccess(req.db, { userId: u.id, actorId: req.user.id, action: 'student_access', detail: { value: 'off' } });
+        learnEvents.notifyUser(u.id, 'role');
+        return res.json({ ok: true, student: await studentState(req.db, done), ended });
+    } catch (err) {
+        console.error('[admin-learners] student switch failed:', err.message);
+        res.status(500).json({ error: 'Could not change this account.' });
+    }
 });
 
 // Suspend or restore a website learner (portal accounts keep their usual screens)

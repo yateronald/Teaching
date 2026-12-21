@@ -3,6 +3,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const multer = require('multer');
+const rateLimit = require('express-rate-limit');
+const { ipKeyGenerator } = require('express-rate-limit');
 const router = express.Router();
 const { authenticateToken } = require('../middleware/auth');
 const { checkExamAccess, hasAnyActiveAssignmentForCategory } = require('../services/examAccessService');
@@ -27,6 +29,13 @@ const { examinerFor } = examinerService;
 const AUDIO_DIR = path.join(os.tmpdir(), 'ltf-eo-audio');
 const MAX_TOKENS_PER_TASK = 10;      // connections (up to one per model each) + reconnections
 const MAX_EVALUATION_ATTEMPTS = 5;
+// The whole test lasts about twelve minutes. The examiner can be reached for this long after
+// the start (reconnections included); after that a simulation left open no longer opens a
+// session, so one credit pays for one test and not for an examiner kept for days.
+const EXAMINER_WINDOW_SECONDS = 45 * 60;
+// Recordings of a task are taken a little longer: a session opened in the last minute
+// still runs its task (at most 5½ minutes with the preparation) and uploads, with retries.
+const RECORDING_WINDOW_SECONDS = EXAMINER_WINDOW_SECONDS + 10 * 60;
 const RECORDING_TTL_MS = 48 * 3600e3; // orphaned recordings (abandoned sessions)
 
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
@@ -77,6 +86,21 @@ function cleanSujet(text) {
     .trim();
 }
 
+/**
+ * The sujet of task 2 or 3, from the server only: the one drawn from the bank, or else
+ * one of the last-resort sujets above (not stored on the row, so the browser names the
+ * one it was given at start; it is taken only if it is one of them, word for word).
+ * Anything else the browser sends never reaches the examiner's or the corrector's
+ * instructions. Empty when unknown.
+ */
+function serverSujet(sim, n, claimed) {
+  if (n !== 2 && n !== 3) return '';
+  const stored = cleanSujet(n === 2 ? sim.tache2_prompt : sim.tache3_prompt);
+  if (stored) return stored;
+  const fallbacks = n === 2 ? FALLBACK_T2 : FALLBACK_T3;
+  return fallbacks.includes(claimed) ? claimed : '';
+}
+
 const filesFor = (simId, n) => ({
   wav: path.join(AUDIO_DIR, `eo-${Number(simId)}-t${Number(n)}.wav`),
   json: path.join(AUDIO_DIR, `eo-${Number(simId)}-t${Number(n)}.json`),
@@ -108,9 +132,23 @@ setInterval(() => tokenCounts.clear(), 3600e3).unref();
 
 router.use(authenticateToken);
 
+// Rate limits, counted per account (in this process's memory, like the guards above).
+// Starting, connecting to the examiner and the correction all cost AI time.
+const limit = (max, windowMs = 60 * 1000) => rateLimit({
+  windowMs,
+  limit: max,
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${ipKeyGenerator(req.ip)}`),
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Trop de requêtes. Patientez un instant.', code: 'TOO_MANY' },
+});
+const HOUR = 60 * 60 * 1000;
+router.use(limit(300));
+
 async function loadOwnSimulation(req, res) {
   const sim = await req.db.get(
-    `SELECT s.*, s2.prompt_text AS tache2_prompt, s3.prompt_text AS tache3_prompt, t1.prompt_text AS tache1_prompt
+    `SELECT s.*, s2.prompt_text AS tache2_prompt, s3.prompt_text AS tache3_prompt, t1.prompt_text AS tache1_prompt,
+            EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - s.started_at))::int AS elapsed_seconds
        FROM eo_simulations s
        LEFT JOIN tcf_eo_sujets s2 ON s.tache2_sujet_id = s2.id
        LEFT JOIN tcf_eo_sujets s3 ON s.tache3_sujet_id = s3.id
@@ -139,7 +177,7 @@ router.get('/config', (req, res) => {
 // ============================================================
 // POST /eo-simulation/start — consume a credit, draw the sujets, open the record.
 // ============================================================
-router.post('/start', async (req, res) => {
+router.post('/start', limit(12, HOUR), async (req, res) => {
   try {
     const partieId = req.body?.partieId ? Number(req.body.partieId) : null;
     const studentId = req.user.id;
@@ -170,8 +208,14 @@ router.post('/start', async (req, res) => {
     const aiCredits = require('../services/aiCreditService');
     const creditRenewals = require('../services/creditRenewalService');
     await creditRenewals.syncUserCredits(req.db, studentId).catch(() => []);
+    // The credit is spent and the simulation opened together: if the simulation cannot
+    // be opened, no credit is lost.
+    let opened;
     try {
-      await aiCredits.consumeCredit(req.db, studentId, 'eo', { reason: 'eo_attempt', related_entity_type: 'eo_simulation', related_entity_id: null });
+      opened = await aiCredits.consumeCreditForAttempt(req.db, studentId, 'eo', {
+        user_id: studentId, partie_id: partieId, tache1_tache_id: tache1?.id || null,
+        tache2_sujet_id: s2?.id || null, tache3_sujet_id: s3?.id || null, status: 'in_progress',
+      }, { reason: 'eo_attempt' });
     } catch (creditErr) {
       if (creditErr.code === 'INSUFFICIENT_CREDITS') {
         const schedule = await creditRenewals.getUserCreditScheduleSummary(req.db, studentId).catch(() => null);
@@ -186,12 +230,7 @@ router.post('/start', async (req, res) => {
       throw creditErr;
     }
 
-    const row = await req.db.run(
-      `INSERT INTO eo_simulations (user_id, partie_id, tache1_tache_id, tache2_sujet_id, tache3_sujet_id, status)
-       VALUES ($1, $2, $3, $4, $5, 'in_progress') RETURNING id`,
-      [studentId, partieId, tache1?.id || null, s2?.id || null, s3?.id || null]
-    );
-    const simulationId = row.rows?.[0]?.id ?? row.id;
+    const simulationId = opened.id;
     const examiner = examinerFor(simulationId);
 
     res.json({
@@ -213,13 +252,25 @@ router.post('/start', async (req, res) => {
 // ============================================================
 // POST /eo-simulation/:id/live-token — one ephemeral token per task connection.
 // ============================================================
-router.post('/:id/live-token', async (req, res) => {
+router.post('/:id/live-token', limit(120, HOUR), async (req, res) => {
   try {
     const n = Number(req.body?.tache);
     if (![1, 2, 3].includes(n)) return res.status(400).json({ error: 'Tâche invalide.' });
     const sim = await loadOwnSimulation(req, res);
     if (!sim) return;
     if (sim.status !== 'in_progress') return res.status(409).json({ error: 'Cette simulation est terminée.' });
+    // Timed on the database clock, from the start that spent the credit.
+    if (sim.elapsed_seconds == null || Number(sim.elapsed_seconds) > EXAMINER_WINDOW_SECONDS) {
+      return res.status(409).json({
+        error: 'Le temps de cette simulation est écoulé. Lancez la correction de ce que vous avez enregistré, ou commencez une nouvelle simulation.',
+        code: 'SIMULATION_OVER',
+      });
+    }
+
+    // Tasks 2 and 3 need their sujet, and only a sujet the server knows goes into the
+    // examiner's instructions (the browser's text could carry orders of its own).
+    const safeSujet = serverSujet(sim, n, req.body?.sujet).slice(0, 1200);
+    if (n !== 1 && !safeSujet) return res.status(409).json({ error: 'Le sujet de cette tâche est introuvable. Commencez une nouvelle simulation.' });
 
     const key = `${sim.id}:${n}`;
     const used = tokenCounts.get(key) || 0;
@@ -227,9 +278,6 @@ router.post('/:id/live-token', async (req, res) => {
     tokenCounts.set(key, used + 1);
 
     const examiner = examinerFor(sim.id);
-    const sujet = n === 2 ? (cleanSujet(sim.tache2_prompt) || req.body?.sujet) : n === 3 ? (cleanSujet(sim.tache3_prompt) || req.body?.sujet) : null;
-    // Fallback sujets are not stored on the row; the client sends back the one it was given at start.
-    const safeSujet = String(sujet || '').slice(0, 1200);
     const points = n === 1 ? await loadT1Points(req.db, sim.tache1_tache_id) : [];
     const instructions = examinerService.examinerInstructions(n, { firstName: req.user.first_name, examiner, sujet: safeSujet, points });
     // `attempt` picks the model, newest first: the browser moves to the next one when a model
@@ -258,13 +306,17 @@ router.post('/:id/live-token', async (req, res) => {
 // ============================================================
 // POST /eo-simulation/:id/task/:n — dialogue + candidate recording for one task.
 // ============================================================
-router.post('/:id/task/:n', upload.single('audio'), async (req, res) => {
+router.post('/:id/task/:n', limit(60, HOUR), upload.single('audio'), async (req, res) => {
   try {
     const n = Number(req.params.n);
     if (![1, 2, 3].includes(n)) return res.status(400).json({ error: 'Tâche invalide.' });
     const sim = await loadOwnSimulation(req, res);
     if (!sim) return;
     if (sim.status !== 'in_progress') return res.status(409).json({ error: 'Cette simulation est terminée.' });
+    // A task is recorded during the test, not added afterwards (database clock, as for the examiner).
+    if (sim.elapsed_seconds == null || Number(sim.elapsed_seconds) > RECORDING_WINDOW_SECONDS) {
+      return res.status(409).json({ error: 'Le temps de cette simulation est écoulé : cette tâche ne peut plus être enregistrée.', code: 'SIMULATION_OVER' });
+    }
 
     let dialogue = [];
     try { dialogue = JSON.parse(req.body?.dialogue || '[]'); } catch { /* keep empty */ }
@@ -273,7 +325,8 @@ router.post('/:id/task/:n', upload.single('audio'), async (req, res) => {
       .slice(0, 200)
       .map(t => ({ role: t.role, text: t.text.trim().slice(0, 4000) }));
     const candidateText = dialogue.filter(t => t.role === 'candidate').map(t => t.text).join(' ').trim();
-    const sujet = String(req.body?.sujet || '').slice(0, 1200);
+    // Kept for the correction when the row has no sujet: the server's text only (see serverSujet).
+    const sujet = serverSujet(sim, n, req.body?.sujet).slice(0, 1200);
 
     const files = filesFor(sim.id, n);
     if (req.file && req.file.buffer?.length) {
@@ -298,14 +351,19 @@ router.post('/:id/task/:n', upload.single('audio'), async (req, res) => {
 });
 
 // Legacy endpoint (older clients): plain transcript only.
-router.post('/:id/transcript', async (req, res) => {
+router.post('/:id/transcript', limit(60, HOUR), async (req, res) => {
   try {
     const { tache, transcript } = req.body || {};
     if (![1, 2, 3].includes(tache)) return res.status(400).json({ error: 'Invalid tâche number' });
     const sim = await loadOwnSimulation(req, res);
     if (!sim) return;
+    // A corrected simulation keeps the answers it was corrected on.
+    if (sim.status !== 'in_progress') return res.status(409).json({ error: 'Cette simulation est terminée.' });
+    if (sim.elapsed_seconds == null || Number(sim.elapsed_seconds) > RECORDING_WINDOW_SECONDS) {
+      return res.status(409).json({ error: 'Le temps de cette simulation est écoulé : cette tâche ne peut plus être enregistrée.', code: 'SIMULATION_OVER' });
+    }
     const column = { 1: 'tache1_transcript', 2: 'tache2_transcript', 3: 'tache3_transcript' }[tache];
-    await req.db.run(`UPDATE eo_simulations SET ${column} = $1 WHERE id = $2`, [transcript || '', sim.id]);
+    await req.db.run(`UPDATE eo_simulations SET ${column} = $1 WHERE id = $2`, [String(transcript || '').slice(0, 20000), sim.id]);
     res.json({ message: 'Transcript saved' });
   } catch (error) {
     console.error('POST /eo-simulation/:id/transcript error:', error);
@@ -317,8 +375,9 @@ router.post('/:id/transcript', async (req, res) => {
 // POST /eo-simulation/:id/evaluate — correct the three tasks and store the report.
 // Idempotent: a completed simulation returns its stored report.
 // ============================================================
-router.post('/:id/evaluate', async (req, res) => {
+router.post('/:id/evaluate', limit(12, HOUR), async (req, res) => {
   const simId = Number(req.params.id);
+  let locked = false;
   try {
     const sim = await loadOwnSimulation(req, res);
     if (!sim) return;
@@ -336,6 +395,7 @@ router.post('/:id/evaluate', async (req, res) => {
     // The simulation stays 'in_progress' until it is 'completed' (the table only allows
     // in_progress / completed / abandoned); `evaluating` guards against a double correction.
     evaluating.add(simId);
+    locked = true;
     if (hasReportColumns) await req.db.run('UPDATE eo_simulations SET evaluation_attempts = COALESCE(evaluation_attempts, 0) + 1 WHERE id = $1', [simId]);
 
     const prompts = { 1: null, 2: cleanSujet(sim.tache2_prompt), 3: cleanSujet(sim.tache3_prompt) };
@@ -387,7 +447,8 @@ router.post('/:id/evaluate', async (req, res) => {
     console.error('POST /eo-simulation/:id/evaluate error:', error);
     res.status(503).json({ error: 'L’évaluation n’a pas pu être réalisée pour le moment. Vos réponses sont conservées : réessayez dans quelques instants.', retryable: true });
   } finally {
-    evaluating.delete(simId);
+    // Only the request that took the lock releases it: one refused above must not free another's.
+    if (locked) evaluating.delete(simId);
   }
 });
 
@@ -479,8 +540,14 @@ router.get('/:id', async (req, res) => {
          LEFT JOIN tcf_eo_taches t1 ON s.tache1_tache_id = t1.id
         WHERE s.id = $1`, [req.params.id]);
     if (!sim) return res.status(404).json({ error: 'Not found' });
-    if (sim.user_id !== req.user.id && req.user.role !== 'admin' && req.user.role !== 'teacher') {
-      return res.status(403).json({ error: 'Not authorized' });
+    if (sim.user_id !== req.user.id && req.user.role !== 'admin') {
+      // A teacher reads the simulations of the students in their own batches only.
+      const teachesThem = req.user.role === 'teacher' && await req.db.get(
+        `SELECT 1 AS ok FROM batch_students bs JOIN batches b ON b.id = bs.batch_id
+          WHERE bs.student_id = $1 AND b.teacher_id = $2 LIMIT 1`,
+        [sim.user_id, req.user.id]
+      );
+      if (!teachesThem) return res.status(403).json({ error: 'Not authorized' });
     }
     sim.tache1_points = await loadT1Points(req.db, sim.tache1_tache_id);
     sim.tache2_prompt = cleanSujet(sim.tache2_prompt);

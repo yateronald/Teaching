@@ -29,6 +29,25 @@ double? _pct(Skill s, dynamic v) {
 
 Color _tone(double? pct) => pct == null ? AppColors.textSubtle : pct >= 70 ? AppColors.good : pct >= 50 ? AppColors.warn : AppColors.bad;
 
+/// "12 min 5 s", and "1 h 5 min" from an hour up. Empty when unknown.
+String _duration(dynamic seconds) {
+  final s = J.i(seconds);
+  if (s <= 0) return '';
+  final h = s ~/ 3600, m = (s % 3600) ~/ 60, sec = s % 60;
+  if (h > 0) return m > 0 ? '$h h $m min' : '$h h';
+  if (m > 0) return sec > 0 ? '$m min $sec s' : '$m min';
+  return '$sec s';
+}
+
+/// "12 Jan 2026 – 30 Jun 2026" of a batch, or nothing when it has no dates.
+String _period(BuildContext context, Map<String, dynamic> batch) {
+  final start = J.date(batch['start_date']);
+  final end = J.date(batch['end_date']);
+  if (start == null && end == null) return '';
+  if (start == null || end == null) return AdminFmt.day(context, start ?? end);
+  return '${AdminFmt.day(context, start)} – ${AdminFmt.day(context, end)}';
+}
+
 /// TCF results of every learner: by batch or one by one.
 class ExamResultsScreen extends ConsumerStatefulWidget {
   final int? initialStudentId;
@@ -80,7 +99,7 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
     final shown = (list ?? const <Map<String, dynamic>>[]).where((x) {
       if (q.isEmpty) return true;
       final hay = _tab == 'batches'
-          ? '${J.s(x['name'])} ${J.s(x['teacher_first_name'])} ${J.s(x['teacher_last_name'])}'
+          ? '${J.s(x['name'])} ${J.s(x['french_level'])} ${J.s(x['teacher_first_name'])} ${J.s(x['teacher_last_name'])}'
           : '${J.name(x)} ${J.s(x['email'])} ${J.list(x['batches']).map((b) => J.s(b['name'])).join(' ')}';
       return hay.toLowerCase().contains(q);
     }).toList();
@@ -108,7 +127,10 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
             },
           ),
           const SizedBox(height: 8),
-          AdminSearchField(hint: fr ? 'Rechercher' : 'Search', onChanged: (v) => setState(() => _query = v)),
+          AdminSearchField(
+            hint: _tab == 'batches' ? (fr ? 'Promotion, niveau ou professeur' : 'Batch, level or teacher') : (fr ? 'Nom, e-mail ou promotion' : 'Name, email or batch'),
+            onChanged: (v) => setState(() => _query = v),
+          ),
         ]),
         children: [
           if (shown.isEmpty)
@@ -123,6 +145,7 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
                         subtitle: [
                           fr ? '${J.i(x['student_count'])} étudiant(s)' : '${J.i(x['student_count'])} student(s)',
                           if (J.s(x['teacher_first_name']).isNotEmpty) '${J.s(x['teacher_first_name'])} ${J.s(x['teacher_last_name'])}'.trim(),
+                          if (_period(context, x).isNotEmpty) _period(context, x),
                         ].join(' · '),
                         onTap: () => openLevel(context, BatchResultsScreen(batchId: J.i(x['id']))),
                       )
@@ -134,7 +157,13 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
                           if (J.s(x['role']) == 'candidate') (fr ? 'candidat' : 'candidate'),
                           ...J.list(x['batches']).map((b) => J.s(b['name'])),
                         ].where((s) => s.isNotEmpty).join(' · '),
-                        onTap: () => openLevel(context, StudentResultsScreen(studentId: J.i(x['id']))),
+                        onTap: () => openLevel(
+                          context,
+                          StudentResultsScreen(
+                            studentId: J.i(x['id']),
+                            batchNames: [for (final b in J.list(x['batches'])) if (J.s(b['name']).isNotEmpty) J.s(b['name'])],
+                          ),
+                        ),
                       ),
             ]),
         ],
@@ -154,7 +183,9 @@ class BatchResultsScreen extends ConsumerStatefulWidget {
 class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
   Map<String, dynamic>? _d;
   String? _error;
-  Skill _sort = Skill.ce;
+
+  /// 'name', a skill ('ce', 'co', 'ee', 'eo') or 'idle' (least active first).
+  String _sort = 'name';
 
   @override
   void initState() {
@@ -176,18 +207,45 @@ class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
     }
   }
 
+  static int _attempts(Map<String, dynamic> st) => _skills.fold<int>(0, (n, s) => n + J.i(J.map(st[s.name])['attemptsCount']));
+
+  /// The most recent attempt of a student, whatever the skill.
+  static DateTime? _lastActivity(Map<String, dynamic> st) {
+    DateTime? last;
+    for (final s in _skills) {
+      final d = J.date(J.map(st[s.name])['latestAttempt']);
+      if (d != null && (last == null || d.isAfter(last))) last = d;
+    }
+    return last;
+  }
+
+  int _compare(Map<String, dynamic> a, Map<String, dynamic> b) {
+    final byName = J.name(a).toLowerCase().compareTo(J.name(b).toLowerCase());
+    if (_sort == 'name') return byName;
+    if (_sort == 'idle') {
+      final la = _lastActivity(a), lb = _lastActivity(b);
+      if (la == null || lb == null) return la == lb ? byName : (la == null ? -1 : 1);
+      final c = la.compareTo(lb);
+      return c != 0 ? c : byName;
+    }
+    final skill = _skills.firstWhere((s) => s.name == _sort, orElse: () => Skill.ce);
+    final pa = _pct(skill, J.map(a[skill.name])['avgScore']) ?? -1;
+    final pb = _pct(skill, J.map(b[skill.name])['avgScore']) ?? -1;
+    final c = pb.compareTo(pa);
+    return c != 0 ? c : byName;
+  }
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final d = _d;
     final batch = J.map(d?['batch']);
     final analytics = J.map(d?['analytics']);
-    final students = J.list(d?['students'])
-      ..sort((a, b) {
-        final pa = _pct(_sort, J.map(a[_sort.name])['avgScore']) ?? -1;
-        final pb = _pct(_sort, J.map(b[_sort.name])['avgScore']) ?? -1;
-        return pb.compareTo(pa);
-      });
+    final students = J.list(d?['students'])..sort(_compare);
+    final active = students.where((st) => _attempts(st) > 0).length;
+    final idle = students.length - active;
+    final teacher = J.name(batch, first: 'teacher_first_name', last: 'teacher_last_name');
+    final period = _period(context, batch);
     return ExamScaffold(
       title: d == null ? (fr ? 'Promotion' : 'Batch') : J.s(batch['name']),
       subtitle: d == null ? null : '${J.s(batch['french_level'])} · ${students.length} ${fr ? 'étudiant(s)' : 'student(s)'}',
@@ -199,6 +257,14 @@ class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
         empty: false,
         emptyState: const SizedBox.shrink(),
         children: [
+          if (period.isNotEmpty || teacher.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Wrap(spacing: 16, runSpacing: 6, children: [
+                if (period.isNotEmpty) _Fact(Icons.event_outlined, period),
+                if (teacher.isNotEmpty) _Fact(Icons.co_present_outlined, fr ? 'Professeur : $teacher' : 'Teacher: $teacher'),
+              ]),
+            ),
           AdminGrid(minTileWidth: 150, maxColumns: 4, spacing: 10, children: [
             for (final s in _skills)
               StatTile(
@@ -209,12 +275,82 @@ class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
                 color: s.color,
               ),
           ]),
+          if (students.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            AdminCard(
+              title: fr ? 'Participation' : 'Participation',
+              icon: Icons.how_to_reg_outlined,
+              accent: idle == 0 ? AppColors.good : AppColors.warn,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(
+                  fr
+                      ? '$active étudiant${active > 1 ? 's' : ''} sur ${students.length} ${active > 1 ? 'ont' : 'a'} fait au moins une simulation'
+                      : '$active of ${students.length} student${students.length == 1 ? '' : 's'} ${active == 1 ? 'has' : 'have'} taken at least one simulation',
+                  style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: active / students.length,
+                    minHeight: 6,
+                    color: idle == 0 ? AppColors.good : AppColors.adminAccent,
+                    backgroundColor: AppColors.borderSoft,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  idle == 0
+                      ? (fr ? 'Tout le monde s’est entraîné.' : 'Everyone has practised.')
+                      : fr
+                          ? (idle > 1 ? '$idle étudiants n’ont encore essayé aucune simulation.' : '1 étudiant n’a encore essayé aucune simulation.')
+                          : (idle > 1 ? '$idle students haven’t tried any simulation.' : '1 student hasn’t tried any simulation.'),
+                  style: AppTypography.caption.copyWith(color: idle == 0 ? AppColors.good : AppColors.warn, fontWeight: FontWeight.w600),
+                ),
+                if (idle > 0)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: AdminLink(fr ? 'Voir les moins actifs' : 'See the least active', onTap: () => setState(() => _sort = 'idle')),
+                  ),
+              ]),
+            ),
+          ],
+          const SizedBox(height: 14),
+          AdminCard(
+            title: fr ? 'Niveaux CECRL atteints' : 'CEFR levels reached',
+            icon: Icons.stacked_bar_chart,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final s in _skills) _LevelsRow(skill: s, stats: J.map(analytics[s.name])),
+              const SizedBox(height: 6),
+              Wrap(spacing: 12, runSpacing: 4, children: [
+                for (final l in cefrLevels)
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(width: 9, height: 9, decoration: BoxDecoration(color: Pill.levelColor(l), borderRadius: BorderRadius.circular(2))),
+                    const SizedBox(width: 4),
+                    Text(l, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700, fontSize: 11)),
+                  ]),
+              ]),
+              const SizedBox(height: 8),
+              Text(
+                fr ? 'En EO, le niveau est estimé à partir de la note sur 20.' : 'EO levels are estimated from the score out of 20.',
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+              ),
+            ]),
+          ),
           const SizedBox(height: 14),
           Row(children: [
             Text(fr ? 'Trier par' : 'Sort by', style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
             const SizedBox(width: 8),
             Expanded(
-              child: AdminFilterChips<Skill>(options: [for (final s in _skills) FilterOption(s, s.code)], selected: _sort, onSelected: (v) => setState(() => _sort = v)),
+              child: AdminFilterChips<String>(
+                options: [
+                  FilterOption('name', fr ? 'Nom' : 'Name'),
+                  for (final s in _skills) FilterOption(s.name, s.code),
+                  FilterOption('idle', fr ? 'Moins actifs' : 'Least active'),
+                ],
+                selected: _sort,
+                onSelected: (v) => setState(() => _sort = v),
+              ),
             ),
           ]),
           const SizedBox(height: 10),
@@ -227,14 +363,32 @@ class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
                 for (final (i, st) in students.indexed) ...[
                   if (i > 0) const Divider(height: 1, color: AppColors.borderSoft),
                   InkWell(
-                    onTap: () => openLevel(context, StudentResultsScreen(studentId: J.i(st['id']))),
+                    onTap: () => openLevel(
+                      context,
+                      StudentResultsScreen(studentId: J.i(st['id']), batchNames: [if (J.s(batch['name']).isNotEmpty) J.s(batch['name'])]),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         Row(children: [
                           InitialsAvatar(J.name(st), size: 32),
                           const SizedBox(width: 10),
-                          Expanded(child: Text(J.name(st), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(J.name(st), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
+                              () {
+                                final last = _lastActivity(st);
+                                return Text(
+                                  last == null
+                                      ? (fr ? 'Aucune simulation pour l’instant' : 'No simulation yet')
+                                      : (fr ? 'Dernière activité : ${AdminFmt.day(context, last)}' : 'Last activity: ${AdminFmt.day(context, last)}'),
+                                  style: AppTypography.caption.copyWith(color: last == null ? AppColors.warn : AppColors.textMuted, fontSize: 11.5),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                );
+                              }(),
+                            ]),
+                          ),
                           const Icon(Icons.chevron_right, color: AppColors.textSubtle),
                         ]),
                         const SizedBox(height: 8),
@@ -250,12 +404,73 @@ class _BatchResultsScreenState extends ConsumerState<BatchResultsScreen> {
                 ],
               ]),
             ),
+          if (students.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                fr ? 'Pour chaque épreuve : la moyenne, le meilleur score et le nombre de tentatives.' : 'For each skill: the average, the best score and the number of attempts.',
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
+/// An icon and a short fact (dates, teacher) under a screen's title.
+class _Fact extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _Fact(this.icon, this.text);
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 15, color: AppColors.textMuted),
+        const SizedBox(width: 6),
+        Flexible(child: Text(text, style: AppTypography.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600))),
+      ]);
+}
+
+/// The levels reached in one skill: a stacked bar and the same in figures.
+class _LevelsRow extends StatelessWidget {
+  final Skill skill;
+  final Map<String, dynamic> stats;
+  const _LevelsRow({required this.skill, required this.stats});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final raw = J.map(stats['levelDistribution']);
+    final dist = <String, num>{for (final l in cefrLevels) if (J.n(raw[l]) > 0) l: J.n(raw[l])};
+    final total = J.i(stats['totalAttempts']);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Text(skill.code, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800, color: skill.color, fontSize: 12.5)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(skill.label(fr), style: AppTypography.caption.copyWith(color: AppColors.textMuted), maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Text(
+            fr ? '$total tentative${total > 1 ? 's' : ''}' : '$total attempt${total == 1 ? '' : 's'}',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600),
+          ),
+        ]),
+        const SizedBox(height: 5),
+        CefrBar(dist, height: 10),
+        if (dist.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            [for (final e in dist.entries) '${e.key} : ${e.value.round()}'].join('  ·  '),
+            style: AppTypography.caption.copyWith(color: AppColors.text, fontSize: 11.5, fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+        ],
+      ]),
+    );
+  }
+}
+
+/// One skill of one student in the batch list: average, best, attempts.
 class _ScoreChip extends StatelessWidget {
   final Skill skill;
   final Map<String, dynamic> stats;
@@ -263,16 +478,21 @@ class _ScoreChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fr = context.isFrench;
     final n = J.i(stats['attemptsCount']);
     final pct = n == 0 ? null : _pct(skill, stats['avgScore']);
+    final best = n == 0 || stats['bestScore'] == null ? null : _score(skill, stats['bestScore']);
     return Container(
       margin: const EdgeInsets.only(right: 6),
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
       decoration: BoxDecoration(color: _tone(pct).withValues(alpha: 0.08), borderRadius: BorderRadius.circular(8)),
       child: Column(children: [
-        Text(skill.code, style: AppTypography.caption.copyWith(fontSize: 10, fontWeight: FontWeight.w800, color: skill.color)),
+        Text('${skill.code} ×$n', style: AppTypography.caption.copyWith(fontSize: 10, fontWeight: FontWeight.w800, color: skill.color)),
         FittedBox(child: Text(n == 0 ? '—' : _score(skill, stats['avgScore']), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w800, color: _tone(pct)))),
-        Text('×$n', style: AppTypography.caption.copyWith(fontSize: 10, color: AppColors.textMuted)),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(best == null ? ' ' : (fr ? 'max $best' : 'best $best'), style: AppTypography.caption.copyWith(fontSize: 10, color: AppColors.textMuted)),
+        ),
       ]),
     );
   }
@@ -280,7 +500,10 @@ class _ScoreChip extends StatelessWidget {
 
 class StudentResultsScreen extends ConsumerStatefulWidget {
   final int studentId;
-  const StudentResultsScreen({super.key, required this.studentId});
+
+  /// The student's batches, when the screen that opens this one knows them.
+  final List<String> batchNames;
+  const StudentResultsScreen({super.key, required this.studentId, this.batchNames = const []});
 
   @override
   ConsumerState<StudentResultsScreen> createState() => _StudentResultsScreenState();
@@ -316,11 +539,28 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
   static String _dateKey(Skill s) => s == Skill.ee ? 'submitted_at' : 'completed_at';
   static String _valueKey(Skill s) => switch (s) { Skill.ee => 'average_score', Skill.eo => 'overall_score', _ => 'score_percentage' };
 
+  /// Who the student is: an exam candidate, and the batches when known.
+  Widget? _identity(BuildContext context, Map<String, dynamic> student) {
+    final fr = context.isFrench;
+    final candidate = J.s(student['role']) == 'candidate';
+    final fromServer = [for (final b in J.list(student['batches'])) if (J.s(b['name']).isNotEmpty) J.s(b['name'])];
+    final batches = fromServer.isNotEmpty ? fromServer : widget.batchNames;
+    if (!candidate && batches.isEmpty) return null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(spacing: 6, runSpacing: 6, children: [
+        if (candidate) Pill(fr ? 'Candidat à l’examen' : 'Exam candidate', color: const Color(0xFF7C3AED), icon: Icons.workspace_premium_outlined),
+        for (final b in batches) Pill(b, color: AppColors.textMuted, icon: Icons.groups_outlined),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final d = _d;
     final student = J.map(d?['student']);
+    final identity = d == null ? null : _identity(context, student);
     return ExamScaffold(
       title: d == null ? (fr ? 'Étudiant' : 'Student') : J.name(student),
       subtitle: d == null ? null : J.s(student['email']),
@@ -330,8 +570,11 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
         error: d == null ? _error : null,
         onRefresh: _load,
         empty: d != null && _skills.every((s) => J.list(d[s.name]).isEmpty),
-        emptyState: AdminEmpty(icon: Icons.assignment_outlined, title: fr ? 'Aucun examen passé' : 'No exam taken yet'),
-        children: d == null ? const [] : _content(context, d),
+        emptyState: Column(children: [
+          ?identity,
+          AdminEmpty(icon: Icons.assignment_outlined, title: fr ? 'Aucun examen passé' : 'No exam taken yet'),
+        ]),
+        children: d == null ? const [] : [?identity, ..._content(context, d)],
       ),
     );
   }
@@ -357,22 +600,16 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
     return [
       AdminGrid(minTileWidth: 150, maxColumns: 4, spacing: 10, children: [
         for (final s in _skills)
-          () {
-            final list = J.list(d[s.name]);
-            final values = [for (final a in list) if (a[_valueKey(s)] != null) J.n(a[_valueKey(s)])];
-            final avg = values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
-            final best = values.isEmpty ? null : values.reduce((a, b) => a > b ? a : b);
-            return StatTile(
-              label: s.label(fr),
-              value: avg == null ? '—' : _score(s, avg),
-              sub: list.isEmpty ? (fr ? 'aucune tentative' : 'no attempt') : (fr ? '${list.length} tentative(s) · meilleur ${_score(s, best)}' : '${list.length} attempt(s) · best ${_score(s, best)}'),
-              icon: s.icon,
-              color: s.color,
-              onTap: list.isEmpty ? null : () => setState(() => _tab = s),
-            );
-          }(),
+          _SkillTile(
+            skill: s,
+            attempts: J.list(d[s.name]),
+            dateKey: _dateKey(s),
+            valueKey: _valueKey(s),
+            selected: _tab == s,
+            onTap: J.list(d[s.name]).isEmpty ? null : () => setState(() => _tab = s),
+          ),
       ]),
-      if (times.length > 1) ...[
+      if (times.isNotEmpty) ...[
         const SizedBox(height: 14),
         AdminCard(
           title: fr ? 'Progression (en %)' : 'Progress (as %)',
@@ -395,7 +632,8 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
               child: LineChart(LineChartData(
                 minY: 0,
                 maxY: 100,
-                minX: times.reduce((a, b) => a < b ? a : b),
+                // A single attempt sits in the middle of a two-day window.
+                minX: times.reduce((a, b) => a < b ? a : b) - (times.toSet().length == 1 ? 86400000 : 0),
                 maxX: times.reduce((a, b) => a > b ? a : b) + (times.toSet().length == 1 ? 86400000 : 0),
                 borderData: FlBorderData(show: false),
                 gridData: FlGridData(
@@ -426,6 +664,14 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
                 ],
               )),
             ),
+            if (times.length == 1)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  fr ? 'Une seule tentative pour l’instant : la courbe se dessinera avec les suivantes.' : 'Only one attempt so far: the curve will appear with the next ones.',
+                  style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                ),
+              ),
           ]),
         ),
       ],
@@ -452,44 +698,173 @@ class _StudentResultsScreenState extends ConsumerState<StudentResultsScreen> {
   }
 }
 
+/// One skill of a student: the best score, the level of the latest attempt,
+/// how the latest attempt moved against the one before, and the figures.
+class _SkillTile extends StatelessWidget {
+  final Skill skill;
+
+  /// Newest first, as the server sends them.
+  final List<Map<String, dynamic>> attempts;
+  final String dateKey;
+  final String valueKey;
+  final bool selected;
+  final VoidCallback? onTap;
+  const _SkillTile({required this.skill, required this.attempts, required this.dateKey, required this.valueKey, required this.selected, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final scored = [for (final a in attempts) if (a[valueKey] != null && J.s(a[valueKey]).isNotEmpty) a];
+    final values = [for (final a in scored) J.n(a[valueKey])];
+    final best = values.isEmpty ? null : values.reduce((a, b) => a > b ? a : b);
+    final avg = values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
+    final latest = attempts.isEmpty ? null : attempts.first;
+    final level = latest == null ? '' : switch (skill) { Skill.ee => J.s(latest['overall_level']), Skill.eo => '', _ => J.s(latest['cefr_level']) };
+    final last = latest == null ? null : J.date(latest[dateKey]);
+
+    // The latest attempt against the one before it.
+    num? move;
+    if (values.length >= 2) {
+      final diff = values[0] - values[1];
+      if (diff.abs() >= (_isComprehension(skill) ? 1 : 0.1)) move = _isComprehension(skill) ? diff.round() : (diff * 10).round() / 10;
+    }
+    final moveColor = move == null ? AppColors.textMuted : (move > 0 ? AppColors.good : AppColors.bad);
+    final moveText = move == null ? '' : '${move > 0 ? '+' : '−'}${move.abs()} ${move.abs() > 1 ? 'pts' : 'pt'}';
+
+    final n = attempts.length;
+    final String sub;
+    if (n == 0) {
+      sub = fr ? 'Aucune tentative' : 'No attempt yet';
+    } else if (n == 1) {
+      sub = fr ? '1 tentative, le ${AdminFmt.dayShort(context, last)}' : '1 attempt, ${AdminFmt.dayShort(context, last)}';
+    } else {
+      sub = fr
+          ? 'Meilleur score sur $n tentatives · moyenne ${_score(skill, avg)} · dernière le ${AdminFmt.dayShort(context, last)}'
+          : 'Best of $n · average ${_score(skill, avg)} · last ${AdminFmt.dayShort(context, last)}';
+    }
+
+    return Semantics(
+      button: onTap != null,
+      selected: selected,
+      child: Material(
+        color: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: selected && n > 0 ? skill.color : AppColors.border, width: selected && n > 0 ? 1.4 : 1),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Text(
+                    skill.label(fr),
+                    style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600, height: 1.25),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(skill.icon, size: 18, color: skill.color),
+              ]),
+              const SizedBox(height: 8),
+              Row(children: [
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      best == null ? '—' : _score(skill, best),
+                      style: AppTypography.headlineMedium.copyWith(color: AppColors.ink, fontWeight: FontWeight.w800, height: 1.1, fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
+                  ),
+                ),
+                if (level.isNotEmpty) ...[const SizedBox(width: 8), Pill.level(level)],
+              ]),
+              if (move != null) ...[
+                const SizedBox(height: 4),
+                Row(children: [
+                  Icon(move > 0 ? Icons.arrow_upward : Icons.arrow_downward, size: 13, color: moveColor),
+                  const SizedBox(width: 3),
+                  Flexible(
+                    child: Text(
+                      fr ? '$moveText à la dernière tentative' : '$moveText on the last attempt',
+                      style: AppTypography.caption.copyWith(color: moveColor, fontWeight: FontWeight.w700, fontSize: 11.5, height: 1.25),
+                    ),
+                  ),
+                ]),
+              ],
+              const SizedBox(height: 4),
+              Text(sub, style: AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.3), maxLines: 4, overflow: TextOverflow.ellipsis),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _AttemptRow extends StatelessWidget {
   final Skill skill;
   final Map<String, dynamic> a;
   const _AttemptRow({required this.skill, required this.a});
 
+  /// "T1 12/20 (B1)": a task's score, with its level when the server has one.
+  String _task(int n, String scoreKey, [String? levelKey]) {
+    final level = levelKey == null ? '' : J.s(a[levelKey]);
+    return 'T$n ${_score(skill, a[scoreKey])}${level.isEmpty ? '' : ' ($level)'}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
-    final (title, at, value, detail) = switch (skill) {
+    final session = J.s(a['month_name']).isEmpty ? '' : '${J.s(a['month_name'])}${J.i(a['year']) > 0 ? ' ${J.i(a['year'])}' : ''}';
+    final (title, at, value, seconds, detail) = switch (skill) {
       Skill.ee => (
-          J.s(a['combinaison_name']),
+          J.s(a['combinaison_name']).isEmpty ? 'Combinaison' : J.s(a['combinaison_name']),
           J.date(a['submitted_at']),
           a['average_score'],
-          'T1 ${_score(skill, a['task1_score'])} · T2 ${_score(skill, a['task2_score'])} · T3 ${_score(skill, a['task3_score'])}${J.s(a['month_name']).isEmpty ? '' : ' · ${J.s(a['month_name'])} ${J.i(a['year'])}'}',
+          a['time_used_seconds'],
+          [for (var n = 1; n <= 3; n++) _task(n, 'task${n}_score', 'task${n}_level')].join(' · '),
         ),
       Skill.eo => (
-          J.s(a['partie_name']).isEmpty ? 'Partie' : J.s(a['partie_name']),
+          J.s(a['partie_name']).isEmpty ? (fr ? 'Entraînement libre' : 'Free practice') : J.s(a['partie_name']),
           J.date(a['completed_at']),
           a['overall_score'],
-          'T1 ${_score(skill, a['tache1_score'])} · T2 ${_score(skill, a['tache2_score'])} · T3 ${_score(skill, a['tache3_score'])}',
+          a['duration_seconds'],
+          [for (var n = 1; n <= 3; n++) _task(n, 'tache${n}_score')].join(' · '),
         ),
       _ => (
           J.s(a['series_name']),
           J.date(a['completed_at']),
           a['score_percentage'],
+          a['time_spent_seconds'],
           fr
               ? '${J.i(a['correct_count'])}/${J.i(a['total_questions'])} bonnes · ${J.n(a['earned_points'])}/${J.n(a['total_points'])} pts'
               : '${J.i(a['correct_count'])}/${J.i(a['total_questions'])} correct · ${J.n(a['earned_points'])}/${J.n(a['total_points'])} pts',
         ),
     };
     final level = J.s(a['cefr_level']).isNotEmpty ? J.s(a['cefr_level']) : J.s(a['overall_level']);
+    final time = _duration(seconds);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
-            Text(AdminFmt.dateTime(context, at), style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+            Text(
+              !_isComprehension(skill) && session.isNotEmpty ? '$title · $session' : title,
+              style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              [AdminFmt.dateTime(context, at), if (time.isNotEmpty) (fr ? 'durée $time' : 'took $time')].join(' · '),
+              style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+            ),
             Text(detail, style: AppTypography.caption.copyWith(color: AppColors.text, fontSize: 11.5)),
           ]),
         ),

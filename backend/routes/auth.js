@@ -1,6 +1,7 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
-const { generateToken, tokenExpiry, tokenDaysFor, MOBILE_TOKEN_DAYS, hashPassword, verifyPassword, authenticateToken, recordFailedLogin, resetFailedLogins, isAccountLocked, ORG_SUSPENDED } = require('../middleware/auth');
+const { passwordProblem, PASSWORD_MESSAGES } = require('../services/passwordPolicy');
+const { generateToken, tokenExpiry, tokenDaysFor, MOBILE_TOKEN_DAYS, MOBILE_ROLES, hashPassword, verifyPassword, authenticateToken, recordFailedLogin, resetFailedLogins, isAccountLocked, ORG_SUSPENDED } = require('../middleware/auth');
 const orgs = require('../services/organizationService');
 const hints = require('../services/signInHints');
 const sessions = require('../services/sessionService');
@@ -191,6 +192,20 @@ router.post('/login', [
             });
         }
 
+        // A company account signs in on its company's own page (/o/<slug>) and nowhere
+        // else: without that page's slug it is told to use its company's link. Said
+        // after the password only.
+        if (!targetOrg && (user.organization_id || user.role === 'org_admin')) {
+            return res.status(403).json({
+                error: 'Company sign-in link required',
+                code: 'COMPANY_LINK_REQUIRED',
+                manager: user.role === 'org_admin',
+                message: user.role === 'org_admin'
+                    ? 'Company accounts sign in from their company’s own sign-in link. Use the link you received with your company space.'
+                    : 'Your account belongs to a company space. Please sign in from your company’s own sign-in link: ask your administrator or your manager to send it to you.',
+            });
+        }
+
         // A company account signs in only while its company is enabled. Checked
         // after the password, so the answer tells a stranger nothing.
         if (user.organization_id || user.role === 'org_admin') {
@@ -297,8 +312,8 @@ router.get('/profile', authenticateToken, async (req, res) => {
 // Change password
 router.put('/change-password', [
     authenticateToken,
-    body('currentPassword').isLength({ min: 6 }),
-    body('newPassword').isLength({ min: 6 })
+    body('currentPassword').isString().isLength({ min: 1, max: 200 }),
+    body('newPassword').isString()
 ], async (req, res) => {
     try {
         const errors = validationResult(req);
@@ -314,14 +329,34 @@ router.put('/change-password', [
 
         // Get current user with password
         const user = await req.db.get(
-            'SELECT password_hash FROM users WHERE id = ?',
+            'SELECT password_hash, email FROM users WHERE id = ?',
             [userId]
         );
 
+        // Wrong current passwords count like wrong sign-ins: a stolen session cannot be used
+        // to try password after password here.
+        const lock = await isAccountLocked(req.db, userId);
+        if (lock.locked && lock.reason === 'Temporarily locked') {
+            return res.status(423).json({
+                error: `Too many wrong passwords. Please try again after ${new Date(lock.until).toLocaleString('en-GB', { timeZone: 'UTC' })} (UTC).`,
+                code: 'ACCOUNT_LOCKED',
+                locked_until: new Date(lock.until).toISOString(),
+            });
+        }
+
         // Verify current password
-        const isValidPassword = await verifyPassword(currentPassword, user.password_hash);
+        const isValidPassword = user?.password_hash ? await verifyPassword(currentPassword, user.password_hash) : false;
         if (!isValidPassword) {
+            await recordFailedLogin(req.db, userId);
             return res.status(400).json({ error: 'Current password is incorrect' });
+        }
+        await resetFailedLogins(req.db, userId);
+
+        // The same rules as on the website: long enough, not trivial, not in a known breach.
+        const problem = await passwordProblem(newPassword, { email: user.email });
+        if (problem) return res.status(400).json({ error: PASSWORD_MESSAGES[problem], code: `PASSWORD_${problem.toUpperCase()}` });
+        if (newPassword === currentPassword) {
+            return res.status(400).json({ error: 'Choose a password different from the current one.', code: 'PASSWORD_SAME' });
         }
 
         // Hash new password
@@ -447,11 +482,10 @@ router.get('/timezones', (_req, res) => {
 // (and so every sign-out, password change or admin action) stays the same.
 router.post('/refresh', authenticateToken, async (req, res) => {
     try {
-        // Also upgrades a week-long token the app received before six-month
-        // sessions existed, so current users are not asked to sign in again.
-        const mobile = req.tokenClaims?.app === 'mobile'
-            || tokenDaysFor(req, req.user.role) === MOBILE_TOKEN_DAYS;
-        if (!mobile) {
+        // Only a token the app received at sign-in (marked `app: 'mobile'`). The header the app
+        // sends is not proof (anyone can send it): it used to turn any week-long token into a
+        // six-month one. The week-long tokens of the first app versions expired long ago.
+        if (req.tokenClaims?.app !== 'mobile' || !MOBILE_ROLES.includes(req.user.role)) {
             return res.status(400).json({ error: 'Only the mobile app renews its session' });
         }
         const jti = req.tokenClaims.jti || null;

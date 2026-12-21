@@ -11,6 +11,10 @@ import type { Level } from '../types';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const DAILY_GOALS = [5, 10, 15, 20, 30, 45, 60] as const;
+/** A learner's own goal: whole minutes, 5 to 240 (the server checks the same). */
+export const MIN_DAILY_GOAL = 5;
+export const MAX_DAILY_GOAL = 240;
+export const isDailyGoal = (g: unknown): g is number => Number.isInteger(Number(g)) && Number(g) >= MIN_DAILY_GOAL && Number(g) <= MAX_DAILY_GOAL;
 export const DEFAULT_DAILY_GOAL = 10;
 /** Freezes a learner can hold at once; one is earned per 7 days of streak. */
 export const MAX_FREEZES = 2;
@@ -330,7 +334,7 @@ export function mergeFreeze(a?: FreezeState, b?: FreezeState): FreezeState | und
 
 export function mergeHabits(cur: HabitFields, inc: HabitFields): HabitFields {
   const out: HabitFields = {};
-  const goalValid = (g: unknown): g is number => (DAILY_GOALS as readonly number[]).includes(Number(g));
+  const goalValid = isDailyGoal;
   const curAt = cur.dailyGoalAt ?? 0;
   const incAt = inc.dailyGoalAt ?? 0;
   if (goalValid(inc.dailyGoal) && (!goalValid(cur.dailyGoal) || incAt >= curAt)) {

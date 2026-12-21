@@ -11,8 +11,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { applyEdits, scan } from './locale/scan.mjs';
 
-/** The public site: its pages, the learning space, the campaigns. Not the portal, not the lessons (content goes through tx()). */
-export const COVERED = /\/src\/(?:learn|promo|components\/Landing)\/.+\.tsx?$/;
+/**
+ * The public site: its pages, the learning space, the campaigns, and the exam pages a learner opens
+ * inside the learning space (learn/exam/room). Not the portal, not the lessons (content goes through tx()).
+ */
+export const COVERED = /\/src\/(?:(?:learn|promo|components\/Landing)\/.+|components\/(?:Student\/(?:COQuizTaking|OutOfCreditsModal)|ExamSim\/CoAudioPlayer|Candidate\/(?:AttemptReview|candidateModel)))\.tsx?$/;
 export const CONTENT = /\/src\/learn\/(?:content\/(?!registry)|practice\/(?:texts|ear\/courses|dialogues\/content|listening\/(?:catalog|c1|c2)|dictation\/data)|catalog\w*\.ts$|types\.ts$|paths\.ts$|games\/(?:words|story|tower)\.ts$)/;
 
 export default function locale() {
@@ -39,7 +42,7 @@ export default function locale() {
       const [file, query] = id.replace(/\\/g, '/').split('?');
       if (query && !/^[vt]=/.test(query)) return null;
       if (!file.startsWith(root) || !COVERED.test(file) || CONTENT.test(file)) return null;
-      if (!/\bfr\b|lang/.test(code)) return null;
+      if (!/\bfr\b|lang|\btr\(/.test(code)) return null;
       const { edits } = scan(this.parse(code), code);
       if (!edits.length) return null;
       // The import goes last: the line numbers of the module do not move.

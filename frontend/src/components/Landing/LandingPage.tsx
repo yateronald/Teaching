@@ -23,10 +23,11 @@ import { useMounted } from '../../learn/shell';
 import { CheckoutReviewModal } from '../../learn/account/CheckoutReviewModal';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog, formatPeriodMeta,
-  formatPrice, getLowestExamMonthlyPrice, getLowestMonthlyPrice, launchExamPortal, type BillingPeriod,
+  formatPrice, getLowestExamMonthlyPrice, getLowestMonthlyPrice, launchExamPortal, specialOfferOf, type BillingPeriod,
   type PaidPlanTier, type PublicCatalogResponse,
 } from '../../learn/account/billingApi';
 import { accountPath } from '../../learn/account/paths';
+import { canBuyPlan } from '../../learn/account/planRules';
 import { currentPlan, useAccount } from '../../learn/account/store';
 import type { ApiError } from '../../learn/account/api';
 import { errorText } from '../../learn/account/copy';
@@ -197,6 +198,12 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
       navigate(accountPath('subscription', lang));
       return;
     }
+    // The holder of the courses adds the Exam Simulator (and the reverse), never Premium:
+    // the Subscription page shows what is offered to them, and why.
+    if (!canBuyPlan(account.access, tier)) {
+      navigate(accountPath('subscription', lang));
+      return;
+    }
     const tierData = catalog.tiers[tier];
     const offer = tierData?.periods?.[targetPeriod];
     if (!paymentsEnabled || !tierData?.active || !offer?.active) {
@@ -207,7 +214,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
       || (tier === 'standard' && userPlan === 'standard')
       || (tier === 'premium' && userPlan === 'premium');
     setReviewState({ tier, period: targetPeriod, isExtension });
-  }, [account.user, account.access.staff, viaCompany, userPlan, catalog, paymentsEnabled, lang, navigate]);
+  }, [account.user, account.access, viaCompany, userPlan, catalog, paymentsEnabled, lang, navigate]);
 
   const openExamPortalFromLanding = useCallback(async () => {
     setPortalBusy(true);
@@ -429,12 +436,12 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
             <span className="lp-announce-text">
               {examSalesLive && examLowestPrice
                 ? (lang === 'fr'
-                    ? `Vivez les vraies épreuves TCF & TEF dès ${examLowestPrice}/mois. Séries CO & CE illimitées + correction IA.`
-                    : `Practice real TCF & TEF simulations from ${examLowestPrice}/month. Instant CEFR & CLB scoring.`)
+                    ? `Vivez les vraies épreuves TCF dès ${examLowestPrice}/mois. Séries CO & CE illimitées + correction IA.`
+                    : `Practice real TCF simulations from ${examLowestPrice}/month. Instant CEFR & CLB scoring.`)
                 : isPremiumMode && lowestPrice
                   ? (lang === 'fr'
-                      ? `Académie complète & Simulateur TCF/TEF dès ${lowestPrice}/mois. Activation instantanée.`
-                      : `Full Academy & TCF/TEF Exam Simulator from ${lowestPrice}/month. Instant activation.`)
+                      ? `Académie complète & Simulateur TCF dès ${lowestPrice}/mois. Activation instantanée.`
+                      : `Full Academy & TCF Exam Simulator from ${lowestPrice}/month. Instant activation.`)
                   : c.announce.text}
             </span>
             {examSalesLive || !isPremiumMode ? (
@@ -565,8 +572,8 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
               <div className="lp-spotlight-copy">
                 <h2 id="lp-spotlight-title">
                   {lang === 'fr'
-                    ? 'Passez le vrai TCF et TEF en conditions réelles avant le jour J.'
-                    : 'Experience the real TCF and TEF exam before test day.'}
+                    ? 'Passez le vrai TCF en conditions réelles avant le jour J.'
+                    : 'Experience the real TCF exam before test day.'}
                 </h2>
                 <p>
                   {lang === 'fr'
@@ -1095,7 +1102,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
             <p>{c.finale.sub}</p>
             <div className="lp-finale-ctas">
               <button type="button" className="lp-btn lp-btn-light lp-btn-lg" onClick={openDemo}>{c.finale.cta}<ArrowRightOutlined /></button>
-              <a href="/login" className="lp-finale-login">{c.finale.login}</a>
+              <Link to={accountPath('signIn', lang)} className="lp-finale-login">{c.finale.login}</Link>
             </div>
             <p className="lp-finale-trust"><SafetyCertificateOutlined /> {c.finale.trust}</p>
           </div>
@@ -1119,6 +1126,7 @@ const LandingPage: React.FC<Props> = ({ lang = 'en' }) => {
           userEmail={account.user.email}
           isExtension={reviewState.isExtension}
           availablePeriods={reviewTierObj.periods}
+          special={specialOfferOf(catalog, reviewState.tier)}
           onSwitchPeriod={(nextP) => {
             setReviewState(prev => (prev ? { ...prev, period: nextP } : prev));
           }}

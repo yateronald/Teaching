@@ -1,0 +1,405 @@
+/* The shared parts of the learner space (Page.tsx): the page title, the tabs,
+   the buttons, the empty state, the small filters. Colours, corners and
+   shadows come from the names set on .ws-frame in workspace.css. */
+
+/* ── Page title ── */
+.ws-head { margin-bottom: 22px; }
+.ws-head-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
+.ws-head-copy { min-width: 0; flex: 1 1 320px; }
+.ws-frame .ws-head h1 {
+  margin: 0; color: var(--ws-ink); font: 800 clamp(25px, 2.1vw, 32px)/1.2 var(--display); letter-spacing: -.035em; text-wrap: balance;
+}
+.ws-frame .ws-head p { margin: 6px 0 0; max-width: 70ch; color: var(--ws-muted); font-size: 15px; line-height: 1.5; }
+.ws-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ws-frame .ws-back {
+  display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; padding: 4px 0;
+  color: var(--ws-muted); font-size: 13.5px; font-weight: 650; text-decoration: none;
+}
+.ws-frame .ws-back:hover { color: var(--ws-accent); }
+.ws-head + .ws-tabs { margin-top: -6px; }
+
+/* ── Tabs: the sections of a page ── */
+.ws-tabs {
+  display: flex; gap: 4px; margin: 0 0 22px; overflow-x: auto; border-bottom: 1px solid var(--ws-line);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.ws-tabs::-webkit-scrollbar { display: none; }
+.ws-frame .ws-tabs a {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0 14px;
+  color: var(--ws-muted); font: 650 14.5px/1.2 var(--sans); text-decoration: none; white-space: nowrap; border-radius: 10px 10px 0 0;
+  transition: color .15s, background-color .15s;
+}
+.ws-frame .ws-tabs a::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--ws-accent); transform: scaleX(0); transition: transform .18s ease;
+}
+.ws-frame .ws-tabs a:hover { color: var(--ws-ink); background: #eef3fa; }
+.ws-frame .ws-tabs a[aria-current] { color: var(--ws-accent); font-weight: 750; }
+.ws-frame .ws-tabs a[aria-current]::after { transform: scaleX(1); }
+.ws-frame .ws-tabs a:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: -2px; }
+.ws-tabs a > span {
+  min-width: 22px; padding: 2px 7px; border-radius: 999px; background: #e6ecf5; color: var(--ws-ink-2);
+  font-size: 12px; font-weight: 750; text-align: center; font-variant-numeric: tabular-nums;
+}
+.ws-tabs a[aria-current] > span { background: var(--ws-accent-soft); color: var(--ws-accent); }
+
+/* ── Buttons ── */
+.ws-frame .ws-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: 11px; background: none; color: inherit; cursor: pointer;
+  font: 700 14px/1.2 var(--sans); text-decoration: none; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s;
+}
+.ws-frame .ws-btn.is-primary { background: var(--ws-accent); color: #fff; box-shadow: 0 8px 16px -10px #174fc8cc; }
+.ws-frame .ws-btn.is-primary:hover { background: var(--ws-accent-2); }
+.ws-frame .ws-btn.is-ghost { background: var(--ws-surface); border-color: var(--ws-line-2); color: var(--ws-ink-2); }
+.ws-frame .ws-btn.is-ghost:hover { border-color: #9db4dd; background: #f7faff; color: var(--ws-accent); }
+.ws-frame .ws-btn.is-quiet { padding-inline: 10px; color: var(--ws-accent); }
+.ws-frame .ws-btn.is-quiet:hover { background: var(--ws-accent-soft); }
+.ws-frame .ws-btn:active { transform: scale(.985); }
+.ws-frame .ws-btn:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-frame .ws-btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+/* The buttons of the pages shared with visitors, inside the learner space. */
+.ws-frame main .lp-btn { border-radius: 11px; font-weight: 700; }
+.ws-frame main .lp-btn-primary { box-shadow: 0 8px 16px -10px #174fc8cc; }
+.ws-frame main .lp-btn-primary:hover { box-shadow: 0 10px 18px -10px #174fc8cc; }
+.ws-frame main .lp-btn-ghost { border-color: var(--ws-line-2); color: var(--ws-ink-2); }
+
+/* ── Small labels ── */
+.ws-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: var(--ws-accent-soft); color: var(--ws-accent); font: 700 12.5px/1.35 var(--sans); white-space: nowrap;
+}
+.ws-pill.is-ok { background: var(--ws-ok-soft); color: var(--ws-ok); }
+.ws-pill.is-warn { background: var(--ws-warn-soft); color: var(--ws-warn); }
+.ws-pill.is-gold { background: var(--ws-gold-soft); color: var(--ws-gold); }
+.ws-pill.is-plain { background: #eef2f8; color: var(--ws-ink-2); }
+
+/* ── Nothing here yet ── */
+.ws-empty {
+  display: grid; justify-items: center; gap: 6px; padding: clamp(24px, 4vw, 44px) 20px; text-align: center;
+  border: 1px dashed var(--ws-line-2); border-radius: var(--ws-r-l); background: var(--ws-soft); color: var(--ws-muted);
+}
+.ws-empty > i {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 16px;
+  background: var(--ws-accent-soft); color: var(--ws-accent); font-size: 24px; font-style: normal;
+}
+.ws-empty strong { color: var(--ws-ink); font: 750 17px/1.35 var(--display); letter-spacing: -.02em; }
+.ws-frame .ws-empty p { max-width: 52ch; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ws-muted); }
+.ws-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+/* The dashboard takes the padding of its buttons away: this one keeps it. */
+.ws-frame .ws-dash .ws-empty-actions .ws-btn { padding: 0 16px; }
+
+/* ── A section title inside a page ── */
+.ws-sub { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin: 30px 0 14px; }
+.ws-frame .ws-sub h2 { margin: 0; color: var(--ws-ink); font: 800 19px/1.3 var(--display); letter-spacing: -.027em; }
+.ws-frame .ws-sub p { margin: 0; color: var(--ws-muted); font-size: 14px; }
+.ws-frame .ws-sub a, .ws-frame .ws-sub button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--ws-accent); font: 700 14px/1.3 var(--sans); text-decoration: none;
+}
+.ws-frame .ws-sub a:hover, .ws-frame .ws-sub button:hover { text-decoration: underline; }
+
+/* ── A row of key numbers ── */
+.ws-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px; margin-bottom: var(--ws-gap); }
+.ws-kpi {
+  display: flex; align-items: center; gap: 13px; min-width: 0; padding: 15px 16px;
+  border: 1px solid var(--ws-line); border-radius: 16px; background: var(--ws-surface); box-shadow: var(--ws-shadow);
+}
+.ws-kpi > i {
+  display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 13px;
+  background: var(--ws-accent-soft); color: var(--ws-accent); font-size: 20px; font-style: normal;
+}
+.ws-kpi.is-ok > i { background: var(--ws-ok-soft); color: var(--ws-ok); }
+.ws-kpi.is-warn > i { background: var(--ws-warn-soft); color: var(--ws-warn); }
+.ws-kpi.is-gold > i { background: var(--ws-gold-soft); color: var(--ws-gold); }
+.ws-kpi span { display: block; color: var(--ws-muted); font-size: 13.5px; line-height: 1.3; }
+.ws-kpi b { display: block; color: var(--ws-ink); font: 800 23px/1.25 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .ws-head { margin-bottom: 16px; }
+  .ws-frame .ws-head p { font-size: 14px; }
+  .ws-head-actions { width: 100%; }
+  .ws-tabs { margin-bottom: 16px; margin-inline: -14px; padding-inline: 14px; }
+  .ws-frame .ws-tabs a { padding: 0 11px; font-size: 14px; }
+  .ws-sub { margin: 24px 0 12px; }
+  .ws-frame .ws-sub h2 { font-size: 17px; }
+  .ws-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ws-kpi { padding: 12px; gap: 10px; }
+  .ws-kpi > i { width: 34px; height: 34px; font-size: 16px; border-radius: 11px; }
+  .ws-kpi b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-frame .ws-tabs a::after, .ws-frame .ws-btn { transition: none; }
+}
+
+/* ── Filters: a row of small controls above a list ── */
+.ws-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ws-seg {
+  display: inline-flex; flex: none; gap: 2px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid var(--ws-line); border-radius: 12px; background: #eaeff6;
+}
+.ws-seg::-webkit-scrollbar { display: none; }
+.ws-frame .ws-seg button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 44px; height: 36px; padding: 0 12px;
+  border: 0; border-radius: 9px; background: none; color: var(--ws-ink-2); cursor: pointer;
+  font: 700 14px/1 var(--sans); white-space: nowrap; transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.ws-frame .ws-seg button:hover { color: var(--ws-ink); background: #ffffff8c; }
+.ws-frame .ws-seg button[aria-pressed=true] { background: var(--ws-surface); color: var(--ws-accent); box-shadow: 0 1px 2px #152b5424, 0 0 0 1px #152b540a; }
+.ws-frame .ws-seg button:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 1px; }
+/* The learner's own level: a small dot under its name. */
+.ws-seg button.is-mine::after { content: ''; position: absolute; bottom: 4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ws-accent); }
+.ws-seg.is-icons button { min-width: 40px; padding: 0 10px; font-size: 16px; }
+.ws-select { position: relative; display: inline-flex; flex: 0 1 230px; min-width: 150px; }
+.ws-frame .ws-select select {
+  width: 100%; height: 44px; padding: 0 38px 0 14px; border: 1px solid var(--ws-line-2); border-radius: 12px; background: var(--ws-surface);
+  color: var(--ws-ink); font: 650 14.5px/1.2 var(--sans); cursor: pointer; appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ws-frame .ws-select select:hover { border-color: #9db4dd; }
+.ws-frame .ws-select select:focus-visible { outline: 0; border-color: var(--ws-accent); box-shadow: 0 0 0 3px #174fc82e; }
+.ws-select .anticon { position: absolute; right: 14px; top: 50%; margin-top: -6px; color: var(--ws-muted); font-size: 12px; pointer-events: none; }
+.ws-find {
+  display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px;
+  border: 1px solid var(--ws-line-2); border-radius: 12px; background: var(--ws-surface); color: var(--ws-muted);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ws-find:focus-within { border-color: var(--ws-accent); box-shadow: 0 0 0 3px #174fc82e; }
+.ws-find .anticon { font-size: 17px; }
+.ws-frame .ws-find input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ws-ink); font: 500 15px/1.2 var(--sans); }
+.ws-frame .ws-find input::placeholder { color: #6f7f99; }
+.ws-count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 16px; color: var(--ws-muted); font-size: 14px; }
+.ws-count b { color: var(--ws-ink); font-weight: 750; }
+.ws-count span { padding: 2px 9px; border-radius: 999px; background: var(--ws-accent-soft); color: var(--ws-accent); font-size: 12.5px; font-weight: 700; }
+.ws-frame .ws-count button { margin-left: auto; padding: 4px 0; border: 0; background: none; color: var(--ws-accent); cursor: pointer; font: 700 14px/1.2 var(--sans); }
+.ws-frame .ws-count button:hover { text-decoration: underline; }
+
+/* ── Course cards inside the learner space ── */
+/* A card says nothing about access on a course the learner's plan opens (no « Free », no
+   « Free account », no « Premium »). On a course it does not open: « Premium » on the
+   picture, and « Unlock » where « Start » would be. */
+.ws-frame .crs-foot .crs-start, .ws-frame .crs-foot .ax-unlock-btn { margin-left: auto; }
+.ws-frame .crs-flag.is-premium { gap: 6px; padding: 5px 11px 5px 9px; background: rgba(12, 33, 67, 0.9); color: #fff; font-size: 12px; font-weight: 750; letter-spacing: 0.01em; box-shadow: 0 8px 18px -10px rgba(12, 33, 67, 0.8); backdrop-filter: blur(6px); }
+.ws-frame .crs-flag.is-premium .anticon { color: #f4c95d; font-size: 12.5px; }
+.ws-frame .crs-foot .ax-unlock-btn { min-height: 34px; padding: 6px 14px; border-color: #ecd693; background: #fff8e3; color: #7a5200; font-size: 13px; font-weight: 750; }
+.ws-frame .crs-foot .ax-unlock-btn .anticon { color: #b9860a; opacity: 1; font-size: 12.5px; }
+.ws-frame .crs-card:hover .ax-unlock-btn, .ws-frame .crs-foot .ax-unlock-btn:hover { border-color: var(--ws-ink); background: var(--ws-ink); color: #fff; }
+.ws-frame .crs-card:hover .ax-unlock-btn .anticon, .ws-frame .crs-foot .ax-unlock-btn:hover .anticon { color: #f4c95d; }
+.ws-frame .crs-card { border-color: var(--ws-line); border-radius: 16px; box-shadow: var(--ws-shadow); }
+.ws-frame .crs-card:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); transform: translateY(-3px); }
+.ws-frame .crs-start { min-height: 34px; padding: 6px 14px; font-size: 13px; }
+.ws-frame .ws-courses .ah-grid { gap: 18px; }
+.ws-shelf-row { margin-bottom: 28px; }
+.ws-shelf-row .ws-sub { margin-top: 0; }
+.ws-frame .rxl-pager { margin-top: 26px; }
+.ws-frame .hx-list-row { border-color: var(--ws-line); border-radius: 14px; box-shadow: var(--ws-shadow); }
+.ws-frame .rxl-empty { border: 1px dashed var(--ws-line-2); border-radius: var(--ws-r-l); background: var(--ws-soft); }
+
+@media (max-width: 720px) {
+  .ws-filter { gap: 8px; }
+  .ws-filter > .ws-seg:first-child { flex: 1 1 100%; }
+  .ws-frame .ws-seg button { height: 38px; }
+  .ws-filter > .ws-seg:first-child button { flex: 1 0 auto; }
+  .ws-select { flex: 1 1 100%; }
+  .ws-find { flex: 1 1 0; }
+  .ws-frame .ws-find input { font-size: 16px; }
+  .ws-frame .ws-courses .ah-grid { gap: 12px; }
+}
+
+/* ── My path: the learning path card inside the learner space ── */
+.ws-frame { --navy: #0e2c5e; --navy-2: var(--ws-navy); }
+.ws-frame .sp-card { border-color: var(--ws-line); border-radius: 20px; box-shadow: var(--ws-shadow); }
+.ws-frame .sp-top { padding: clamp(22px, 2.4vw, 32px); background: radial-gradient(120% 140% at 100% 0%, #1b4a8a 0%, #0d2f5f 42%, var(--ws-navy) 100%); }
+.ws-frame .sp-top h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.ws-frame .sp-rail { background: var(--ws-soft); }
+.ws-frame .sp-rail h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ws-frame .sp-item { min-height: 56px; }
+.ws-frame .sp-item.is-shut small { display: inline-flex; align-items: center; gap: 5px; }
+.ws-frame .sp-item[aria-current] { box-shadow: 0 0 0 1.5px var(--ws-accent), var(--ws-shadow-up); }
+.ws-frame .sp-extras > li { border-color: var(--ws-line); border-radius: var(--ws-r-l); box-shadow: var(--ws-shadow); padding: 16px; }
+.ws-frame .pth-shut { border: 1px solid #f0d99a; background: var(--ws-gold-soft); color: #5c4200; }
+.ws-frame .pth-steps { border-color: var(--ws-line); }
+.ws-frame .ws-section > .ws-actions { margin: 18px 0 28px; justify-content: flex-start; }
+/* A wide screen: the list of modules stays beside the module being read and is as tall as
+   the window (not a small box inside the card), so a long path is read in a few scrolls.
+   `overflow: clip` keeps the card's round corners without stopping the list from sticking. */
+@supports (overflow: clip) {
+  @media (min-width: 861px) {
+    .ws-frame .sp-card { overflow: clip; }
+    .ws-frame .sp-body { align-items: start; background: linear-gradient(90deg, var(--ws-soft) 348px, var(--line-soft) 348px, var(--line-soft) 349px, #fff 349px); }
+    .ws-frame .sp-rail { position: sticky; top: 70px; max-height: calc(100dvh - 70px); border-right: 0; background: none; }
+    .ws-frame .sp-rail ol { height: auto; min-height: 0; }
+    .ws-frame .sp-panel { min-height: min(620px, calc(100dvh - 70px)); }
+  }
+  @media (min-width: 861px) and (max-width: 1080px) {
+    .ws-frame .sp-body { background: linear-gradient(90deg, var(--ws-soft) 296px, var(--line-soft) 296px, var(--line-soft) 297px, #fff 297px); }
+  }
+}
+/* A link to a part of a page never hides the page title under the top bar. */
+.ws-frame .ws-section[id] { scroll-margin-top: 90px; }
+.ws-frame #roadmap { scroll-margin-top: 190px; }
+
+/* ── Chips: a choice among a few sections ── */
+.ws-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ws-frame .ws-chips :is(button, a) {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid var(--ws-line-2); border-radius: 999px;
+  background: var(--ws-surface); color: var(--ws-ink-2); cursor: pointer; font: 650 13.5px/1.2 var(--sans); text-decoration: none; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.ws-frame .ws-chips :is(button, a):hover { border-color: #9db4dd; color: var(--ws-accent); }
+.ws-frame .ws-chips :is(button[aria-pressed=true], a[aria-current]) { border-color: var(--ws-accent); background: var(--ws-accent-soft); color: var(--ws-accent); font-weight: 750; }
+.ws-frame .ws-chips :is(button, a):focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+
+/* ── Courses › By theme: the library inside the learner space ── */
+.ws-frame .ws-themes { padding-bottom: 6px; }
+.ws-frame .lib-page .lib-sec > .lp-wrap { max-width: 1330px; padding-inline: var(--ws-pad); }
+.ws-frame .lib-sec { padding: 22px 0 8px; }
+.ws-frame .lib-sec.is-alt { border: 0; background: none; }
+.ws-frame .lib-page > .lib-sec:last-child { padding-bottom: 64px; }
+.ws-frame .lib-sec-head { margin-bottom: 14px; }
+.ws-frame .lib-sec-head h2 { font: 800 19px/1.3 var(--display); letter-spacing: -.027em; }
+.ws-frame .lib-sec-head p { font-size: 14px; }
+.ws-frame :is(.lib-theme-card, .lib-panel, .lib-path-card, .lib-course-card) { border-color: var(--ws-line); border-radius: 16px; box-shadow: var(--ws-shadow); }
+.ws-frame :is(.lib-theme-card, .lib-path-card):hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); }
+.ws-frame .lib-theme-grid, .ws-frame .lib-panels { gap: 18px; }
+.ws-frame .lib-panel-head { background: var(--ws-soft); }
+.ws-frame .lib-empty { border: 1px dashed var(--ws-line-2); border-radius: var(--ws-r-l); background: var(--ws-soft); }
+@media (max-width: 720px) {
+  .ws-frame .lib-page .lib-sec > .lp-wrap { padding-inline: 14px; }
+  .ws-frame .lib-sec { padding-top: 16px; }
+  .ws-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; scrollbar-width: none; }
+  .ws-chips::-webkit-scrollbar { display: none; }
+}
+
+/* ── Practice: the three studios, then a quick start ── */
+.ws-studios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ws-gap); margin: 0; padding: 0; list-style: none; }
+.ws-studios > li { min-width: 0; }
+.ws-studio {
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border: 1px solid var(--ws-line); border-radius: var(--ws-r-l); background: var(--ws-surface); box-shadow: var(--ws-shadow);
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.ws-studio:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); transform: translateY(-2px); }
+.ws-studio:has(.lx-stretch:focus-visible) { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-studio-img { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: #dde6f3; }
+.ws-studio-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ws-studio-ico {
+  position: absolute; left: 16px; bottom: -22px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
+  background: var(--ws-surface); color: var(--ws-accent); font-size: 21px; box-shadow: 0 0 0 1px var(--ws-line), var(--ws-shadow-up);
+}
+.ws-studio-img { overflow: visible; }
+.ws-studio-img img { border-radius: calc(var(--ws-r-l) - 1px) calc(var(--ws-r-l) - 1px) 0 0; }
+.ws-studio-body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 34px 18px 18px; }
+.ws-frame .ws-studio h2 { margin: 0; font: 800 19px/1.3 var(--display); letter-spacing: -.027em; }
+.ws-frame .ws-studio h2 a { color: var(--ws-ink); text-decoration: none; }
+.ws-frame .ws-studio p { margin: 0; color: var(--ws-muted); font-size: 14.5px; line-height: 1.5; }
+.ws-frame .ws-studio .ws-studio-meta { color: var(--ws-accent); font-size: 13px; font-weight: 700; }
+.ws-studio-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ws-frame .ws-studio-parts a {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px;
+  border: 1px solid var(--ws-line-2); border-radius: 10px; background: var(--ws-surface); color: var(--ws-ink-2);
+  font: 650 13px/1.2 var(--sans); text-decoration: none; transition: border-color .15s, color .15s, background-color .15s;
+}
+.ws-frame .ws-studio-parts a:hover { border-color: var(--ws-accent); background: var(--ws-accent-soft); color: var(--ws-accent); }
+.ws-studio-parts b { color: var(--ws-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ws-studio-go { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 14px; color: var(--ws-accent); font: 750 14px/1.2 var(--sans); }
+.ws-studio-go .anticon { transition: transform .18s; }
+.ws-studio:hover .ws-studio-go .anticon { transform: translateX(3px); }
+.ws-frame .ws-practicepage .ws-sub .ws-seg { margin-left: auto; }
+.ws-frame .px-picks { gap: 16px; }
+.ws-frame .px-pick { border-color: var(--ws-line); border-radius: 16px; box-shadow: var(--ws-shadow); }
+.ws-frame .px-pick:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); }
+@media (max-width: 980px) {
+  .ws-studios { grid-template-columns: minmax(0, 1fr); }
+  .ws-studio { flex-direction: row; }
+  .ws-studio-img { flex: none; width: 34%; max-width: 240px; aspect-ratio: auto; }
+  .ws-studio-img img { height: 100%; border-radius: calc(var(--ws-r-l) - 1px) 0 0 calc(var(--ws-r-l) - 1px); }
+  .ws-studio-ico { left: auto; right: -20px; bottom: auto; top: 16px; width: 40px; height: 40px; font-size: 18px; }
+  .ws-studio-body { padding: 16px 16px 16px 32px; }
+}
+@media (max-width: 560px) {
+  .ws-studio-img { width: 92px; }
+  .ws-studio-body { padding: 14px 14px 14px 30px; }
+  .ws-frame .ws-studio h2 { font-size: 17px; }
+  .ws-frame .ws-studio p:not(.ws-studio-meta) { display: none; }
+  .ws-studio-go { padding-top: 10px; }
+  .ws-frame .ws-practicepage .ws-sub .ws-seg { margin-left: 0; width: 100%; }
+  .ws-frame .ws-practicepage .ws-sub .ws-seg button { flex: 1 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .ws-studio, .ws-studio-go .anticon { transition: none; transform: none !important; } }
+
+/* ── Games ── */
+.ws-frame .ws-kpis { padding: 0; list-style: none; }
+.ws-frame .gx-gcards { gap: 18px; }
+.ws-frame .gx-gcard { border-color: var(--ws-line); border-radius: var(--ws-r-l); box-shadow: var(--ws-shadow); }
+.ws-frame .gx-gcard:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); }
+.ws-frame .gx-gcard-body h3 { font-size: 19px; }
+.ws-frame .gx-gcard.is-wide .gx-gcard-body h3 { font-size: clamp(20px, 1.8vw, 24px); }
+.ws-frame .gx-gcard.is-wide .gx-gcard-body p { font-size: 15px; }
+.ws-frame .gx-gcard-best { padding: 2px 9px; border-radius: 999px; background: var(--ws-gold-soft); color: var(--ws-gold) !important; }
+.ws-frame .gx-gcard-play { min-height: 40px; }
+.ws-frame .gx-gcard-play:hover { background: var(--ws-accent-2); }
+
+/* ── A grid of cards (courses, results) ── */
+.ws-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.ws-cards > li { min-width: 0; }
+@media (max-width: 1250px) { .ws-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .ws-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 480px) { .ws-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Small pieces of text ── */
+.ws-frame .ws-kicker { margin: 0; color: var(--ws-accent); font: 750 12.5px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.ws-ticks { display: grid; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ws-ticks li { display: flex; gap: 10px; align-items: flex-start; color: var(--ws-ink-2); font-size: 15px; line-height: 1.45; }
+.ws-ticks .anticon { flex: none; margin-top: 3px; color: var(--ws-ok); font-size: 14px; }
+
+/* ── Find my level ── */
+.ws-frame .ws-level { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(20px, 3vw, 40px); align-items: center; padding: clamp(20px, 2.4vw, 34px); }
+.ws-level-copy { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.ws-frame .ws-level h2 { margin: 0; font: 800 clamp(22px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.ws-frame .ws-level p { margin: 0; max-width: 62ch; color: var(--ws-ink-2); font-size: 15.5px; line-height: 1.55; }
+.ws-level .lx-scale { width: 100%; max-width: 460px; margin: 6px 0 4px; }
+.ws-frame .ws-level .ws-level-clb { padding: 11px 14px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-m); background: var(--ws-soft); font-size: 14.5px; }
+.ws-level-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ws-frame .ws-level .ws-level-note { color: var(--ws-muted); font-size: 13.5px; }
+.ws-frame .ws-level-note button { padding: 0; border: 0; background: none; color: var(--ws-accent); cursor: pointer; font: 700 13.5px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.ws-level-art { margin: 0; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; background: #dde6f3; }
+.ws-level-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 840px) {
+  .ws-frame .ws-level { grid-template-columns: minmax(0, 1fr); }
+  .ws-level-art { order: -1; aspect-ratio: 16 / 7; }
+  .ws-level-actions .ws-btn { flex: 1 1 auto; }
+}
+
+/* ── Settings: profile and subscription ── */
+.ws-frame .ax-prof-wrap { padding: 0; background: none; }
+.ws-frame .ws-settings { display: block; }
+.ws-frame .ws-settings > .ax-note { margin-bottom: 16px; }
+.ws-frame .ws-profile { display: flex; flex-flow: row wrap; align-items: center; gap: 16px 20px; padding: clamp(18px, 2vw, 24px); margin-bottom: var(--ws-gap); }
+.ws-frame .ws-profile .ax-prof-ava {
+  width: 60px; height: 60px; border: 0; background: linear-gradient(135deg, #2a63d8, var(--ws-accent-2)); font-size: 23px;
+  box-shadow: 0 10px 20px -10px #174fc899;
+}
+.ws-frame .ws-profile .ax-prof-ava.is-premium { background: linear-gradient(135deg, #d49a2a, #a67113); box-shadow: 0 10px 20px -10px #a6711399; }
+.ws-profile-id { flex: 1 1 280px; min-width: 0; }
+.ws-frame .ws-profile h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; font: 800 21px/1.25 var(--display); letter-spacing: -.028em; overflow-wrap: anywhere; }
+.ws-frame .ws-profile p { margin: 4px 0 0; color: var(--ws-muted); font-size: 14.5px; line-height: 1.45; }
+.ws-profile-mail, .ws-profile-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.ws-profile-mail > span:first-child { overflow-wrap: anywhere; }
+.ws-profile-ok { display: inline-flex; align-items: center; gap: 5px; color: var(--ws-ok); font-weight: 650; }
+.ws-frame .ws-profile .ws-profile-facts { font-size: 13.5px; }
+.ws-profile-facts > span { display: inline-flex; align-items: center; gap: 6px; }
+.ws-profile-actions, .ws-learning-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ws-frame .ws-learning { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 24px); margin-bottom: var(--ws-gap); }
+.ws-frame .ws-learning h2 { margin: 0; font: 800 17px/1.3 var(--display); letter-spacing: -.02em; }
+.ws-frame .ws-learning p { margin: 3px 0 0; color: var(--ws-muted); font-size: 14.5px; }
+.ws-learning p strong { color: var(--ws-ink); font-weight: 700; }
+.ws-frame .ax-prof-grid { gap: var(--ws-gap); }
+.ws-frame .ax-prof-card { padding: clamp(18px, 2vw, 24px); border-color: var(--ws-line); border-radius: 20px; box-shadow: var(--ws-shadow); animation: none; }
+.ws-frame .ax-prof-card-head { border-bottom-color: var(--ws-line); }
+.ws-frame .ax-prof-card-ico { border: 0; background: var(--ws-accent-soft); color: var(--ws-accent); }
+@media (max-width: 720px) {
+  .ws-profile-actions, .ws-learning-actions { width: 100%; }
+  .ws-profile-actions .ws-btn, .ws-learning-actions .ws-btn.is-ghost { flex: 1 1 auto; }
+}

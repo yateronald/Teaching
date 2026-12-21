@@ -2,35 +2,38 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Keeps the player in reach while the learner answers: once its card scrolls
- * under the site header, the card is pinned just below it, in a compact form,
- * at the same place in the column. The slot keeps the card's height, so the
- * questions do not jump.
+ * Keeps the player in reach while the learner answers: once its player row
+ * reaches the top bar, the card stays there in a compact form, at the same
+ * place in the column. The slot keeps the card's height, so the questions do
+ * not jump. In the learner's space the top bar is `.ws-top` and the bar floats
+ * a little below it; on the public pages it hangs from the site header.
  */
 export function usePinnedPlayer(rowSelector: string) {
   const slot = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
   const [pin, setPin] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   useEffect(() => {
-    let frame = 0, height = 0, rowEnd = 0;
+    let frame = 0, height = 0, rowTop = 0;
     const update = () => {
       frame = 0;
       const s = slot.current, c = card.current;
       if (!s || !c) return;
-      // Where the site header ends (it is sticky at the top).
-      const header = Math.max(0, document.querySelector<HTMLElement>('.lp-header')?.getBoundingClientRect().bottom ?? 0);
+      // Where the top bar ends (it is sticky): the learner's space, else the site header.
+      const bar = document.querySelector<HTMLElement>('.ws-frame .ws-top') ?? document.querySelector<HTMLElement>('.lp-header');
+      const floating = !!bar?.classList.contains('ws-top');
+      const top = Math.max(0, bar?.getBoundingClientRect().bottom ?? 0) + (floating ? 10 : 0);
       const r = s.getBoundingClientRect();
-      // Measured in the card's normal form: its height, and where its player row ends.
+      // Measured in the card's normal form: its height, and where its player row starts.
       if (!c.classList.contains('is-pinned')) {
         height = c.offsetHeight;
         const row = c.querySelector(rowSelector);
-        rowEnd = row ? row.getBoundingClientRect().bottom - c.getBoundingClientRect().top : height;
+        rowTop = row ? row.getBoundingClientRect().top - c.getBoundingClientRect().top : 0;
       }
-      // Pinned as soon as the player row slides under the header.
-      const pinned = height > 0 && r.top + rowEnd < header;
+      // Pinned when the player row reaches the bar, as if it stopped there.
+      const pinned = height > 0 && r.top + rowTop < top;
       setPin(old => {
         if (!pinned) return old ? null : old;
-        const next = { top: Math.round(header), left: Math.round(r.left), width: Math.round(r.width), height };
+        const next = { top: Math.round(top), left: Math.round(r.left), width: Math.round(r.width), height };
         return old && old.top === next.top && old.left === next.left && old.width === next.width && old.height === next.height ? old : next;
       });
     };

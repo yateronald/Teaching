@@ -11,6 +11,34 @@ class AppTheme {
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.frenchPaper,
       primaryColor: AppColors.frenchBlue,
+      // Lists that open over the page (a select's choices, a "more" menu) are
+      // plain white with a hairline, like every other surface of the app,
+      // instead of the tinted default.
+      canvasColor: AppColors.pureWhite,
+      popupMenuTheme: PopupMenuThemeData(
+        color: AppColors.pureWhite,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shadowColor: const Color(0x33101828),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: const BorderSide(color: AppColors.border),
+        ),
+        textStyle: GoogleFonts.inter(color: AppColors.text, fontSize: 13.5, fontWeight: FontWeight.w500),
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          backgroundColor: const WidgetStatePropertyAll(AppColors.pureWhite),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          elevation: const WidgetStatePropertyAll(6),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+              side: const BorderSide(color: AppColors.border),
+            ),
+          ),
+        ),
+      ),
       colorScheme: ColorScheme.light(
         primary: AppColors.frenchBlue,
         onPrimary: Colors.white,
@@ -100,6 +128,23 @@ class AppTheme {
           ),
         ),
       ),
+      // Filled and text buttons share the corners of every other button of
+      // the app (the default is a full pill).
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.frenchBlue,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          textStyle: GoogleFonts.inter(fontSize: 13.5, fontWeight: FontWeight.w600),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          textStyle: GoogleFonts.inter(fontSize: 13.5, fontWeight: FontWeight.w600),
+        ),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.text,
@@ -146,6 +191,36 @@ class AppTheme {
           fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
+      ),
+      // A choice between two or three views: square corners and the app's
+      // hairline instead of a black pill.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? AppColors.frenchNavy : AppColors.pureWhite,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? Colors.white : AppColors.text,
+          ),
+          side: const WidgetStatePropertyAll(BorderSide(color: AppColors.border)),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+          textStyle: WidgetStatePropertyAll(GoogleFonts.inter(fontSize: 12.5, fontWeight: FontWeight.w600)),
+        ),
+      ),
+      // A switch that is off is a quiet grey track, not a black outline.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? Colors.white : AppColors.textSubtle,
+        ),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          final on = states.contains(WidgetState.selected);
+          if (states.contains(WidgetState.disabled)) return on ? AppColors.frenchBlueLight : AppColors.borderSoft;
+          return on ? AppColors.frenchBlue : AppColors.surfaceSoft;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? Colors.transparent : AppColors.border,
+        ),
+        trackOutlineWidth: const WidgetStatePropertyAll(1.5),
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.borderSoft,

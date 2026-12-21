@@ -10,9 +10,14 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import '../marketing/marketing_widgets.dart' show MarketingBanner;
+import 'email_answers_section.dart';
 import 'email_design_section.dart' show EmailSketch;
 import 'email_editor_panel.dart';
 import 'email_model.dart';
+import 'email_recipients_section.dart';
+import 'email_results_section.dart';
+import 'email_send_dialogs.dart';
+import 'email_sender_panel.dart';
 
 /// One email: where it stands, test it, send it now or later, follow it as it
 /// goes, the answers to its form, and what it brought. Pops the id of a copy
@@ -30,18 +35,21 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
   EmailCampaign? _c;
   List<Map<String, dynamic>> _links = [];
   List<Map<String, dynamic>> _bySource = [];
-  List<Map<String, dynamic>> _people = [];
+  List<Map<String, dynamic>> _days = [];
   List<FormAnswer> _answers = [];
   List<Map<String, dynamic>> _fields = [];
-  int _peopleTotal = 0;
-  String _peopleFilter = 'all';
+  // The school's settings as last read: the sender details can change from here.
+  late Map<String, dynamic> _meta = widget.meta;
+  // Goes up each time the figures are read: the recipients list follows.
+  int _reads = 0;
   bool _loading = true;
   bool _busy = false;
   String? _error;
   Timer? _poll;
 
   String get _base => '/admin/email-campaigns/${widget.emailId}';
-  Map<String, dynamic> get _pace => J.map(widget.meta['pace']);
+  Map<String, dynamic> get _pace => J.map(_meta['pace']);
+  String get _postalAddress => J.s(J.map(_meta['settings'])['postal_address']);
 
   @override
   void initState() {
@@ -61,13 +69,6 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
       final res = await api.get(_base);
       final data = J.map(res.data);
       final c = EmailCampaign(J.map(data['campaign']));
-      List<Map<String, dynamic>> people = [];
-      int total = 0;
-      if (!c.isDraft) {
-        final r = await api.get('$_base/recipients', queryParameters: {'filter': _peopleFilter});
-        people = J.list(r.data, ['recipients']);
-        total = J.i(J.map(r.data)['total']);
-      }
       List<FormAnswer> answers = [];
       List<Map<String, dynamic>> fields = c.formFields;
       if (c.usesForm || c.stat('responses') > 0) {
@@ -81,8 +82,8 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
         _c = c;
         _links = J.list(data, ['links']);
         _bySource = J.list(data, ['by_source']);
-        _people = people;
-        _peopleTotal = total;
+        _days = J.list(data, ['days']);
+        _reads++;
         _answers = answers;
         _fields = fields;
         _loading = false;
@@ -118,58 +119,100 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
       _run(() => ref.read(apiClientProvider).post('$_base/$path', data: body), done: done);
 
   Future<void> _edit() async {
-    final saved = await showAdminPanel<int>(context, tabletWidth: 680, builder: (_) => EmailEditorPanel(campaign: _c, meta: widget.meta));
+    final saved = await showAdminPanel<int>(context, tabletWidth: 680, builder: (_) => EmailEditorPanel(campaign: _c, meta: _meta));
     if (saved != null && mounted) await _load();
+  }
+
+  /// The sender details (the postal address every email must carry), then the settings are read again.
+  Future<void> _sender() async {
+    final fr = context.isFrench;
+    final saved = await showAdminPanel<bool>(context, tabletWidth: 560, builder: (_) => EmailSenderPanel(meta: _meta));
+    if (saved != true || !mounted) return;
+    adminToast(context, fr ? 'Expéditeur enregistré' : 'Sender details saved');
+    try {
+      final res = await ref.read(apiClientProvider).get('/admin/email-campaigns/meta');
+      final meta = J.map(res.data);
+      if (mounted && meta.isNotEmpty) setState(() => _meta = meta);
+    } catch (e) {
+      if (mounted) adminToast(context, emailErrorText(context, e), error: true);
+    }
   }
 
   Future<void> _test() async {
     final fr = context.isFrench;
-    final to = TextEditingController(text: ref.read(authNotifierProvider).user?.email ?? '');
-    final ok = await confirmAdmin(
-      context,
-      title: fr ? 'Envoyer un test' : 'Send a test',
-      message: fr
-          ? 'Un email « [TEST] » par version, à l’adresse ci-dessous. Les liens ne sont pas comptés ; le formulaire s’ouvre en aperçu (rien n’est enregistré).'
-          : 'One « [TEST] » email per version, to the address below. Links are not counted; the form opens in preview (nothing is kept).',
-      confirmLabel: fr ? 'Envoyer le test' : 'Send the test',
-      danger: false,
-      content: AdminField(key: const Key('email-test-to'), label: fr ? 'Adresse' : 'Address', controller: to, keyboardType: TextInputType.emailAddress),
-    );
-    if (!ok || !mounted) return;
-    await _post('test', fr ? 'Test envoyé : regardez la boîte de réception (et les indésirables)' : 'Test sent: check the inbox (and the spam folder)', {'to': to.text});
+    final body = await askEmailTest(context, campaign: _c!, address: ref.read(authNotifierProvider).user?.email ?? '');
+    if (body == null || !mounted) return;
+    if (J.s(body['to']).isEmpty) {
+      adminToast(context, fr ? 'Indiquez l’adresse où envoyer le test.' : 'Give the address the test goes to.', error: true);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final res = await ref.read(apiClientProvider).post('$_base/test', data: body);
+      if (!mounted) return;
+      final n = J.list(res.data, ['sent']).length;
+      adminToast(
+        context,
+        fr
+            ? '${n <= 1 ? 'Test envoyé' : '$n tests envoyés'} : regardez la boîte de réception (et les indésirables)'
+            : '${n <= 1 ? 'Test sent' : '$n tests sent'}: check the inbox (and the spam folder)',
+      );
+    } catch (e) {
+      if (mounted) adminToast(context, emailErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
-  Future<void> _send({DateTime? at}) async {
+  /// Counts the people first, then asks: now or later, and shows what is missing.
+  Future<void> _send({bool later = false}) async {
     final fr = context.isFrench;
     final c = _c!;
-    final res = await ref.read(apiClientProvider).post('/admin/email-campaigns/audience', data: {'audience': c.audience, 'excluded': c.excluded});
+    Map<String, dynamic> counts;
+    setState(() => _busy = true);
+    try {
+      final res = await ref.read(apiClientProvider).post('/admin/email-campaigns/audience', data: {'audience': c.audience, 'excluded': c.excluded});
+      counts = J.map(J.map(res.data)['counts']);
+    } catch (e) {
+      if (mounted) adminToast(context, emailErrorText(context, e), error: true);
+      return;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
     if (!mounted) return;
-    final n = J.i(J.map(J.map(res.data)['counts'])['total']);
-    final perMinute = J.i(_pace['per_minute']);
-    final ok = await confirmAdmin(
+    final choice = await askEmailSend(
       context,
-      title: at == null ? (fr ? 'Envoyer à ${emailPeople(n, fr)} ?' : 'Send to ${emailPeople(n, fr)}?') : (fr ? 'Programmer pour ${emailPeople(n, fr)} ?' : 'Schedule for ${emailPeople(n, fr)}?'),
-      message: at == null
-          ? (fr ? 'Environ $perMinute emails par minute. Vous pouvez mettre en pause à tout moment.' : 'About $perMinute emails a minute. You can pause at any time.')
-          : (fr ? 'Il partira seul le ${AdminFmt.dateTime(context, at)}.' : 'It goes out by itself on ${AdminFmt.dateTime(context, at)}.'),
-      confirmLabel: at == null ? (fr ? 'Envoyer' : 'Send') : (fr ? 'Programmer' : 'Schedule'),
-      danger: false,
+      counts: counts,
+      perMinute: J.i(_pace['per_minute']),
+      missing: emailMissing(c.raw, fr, postalAddress: _postalAddress, recipients: J.i(counts['total'])),
+      later: later,
     );
-    if (!ok || !mounted) return;
+    if (choice == null || !mounted) return;
+    final at = choice.at;
     await _post(
       'send',
-      at == null ? (fr ? 'Envoi en cours' : 'Sending') : (fr ? 'Programmé' : 'Scheduled'),
-      at == null ? {} : {'scheduled_at': at.toUtc().toIso8601String()},
+      at == null
+          ? (fr ? 'Envoi en cours : il part dans les prochaines minutes' : 'Sending: it goes out in the next minutes')
+          : (fr ? 'Programmé pour le ${AdminFmt.dateTime(context, at)}' : 'Scheduled for ${AdminFmt.dateTime(context, at)}'),
+      at == null ? <String, dynamic>{} : {'scheduled_at': at.toUtc().toIso8601String()},
     );
   }
 
-  Future<void> _schedule() async {
-    final now = DateTime.now();
-    final day = await showDatePicker(context: context, initialDate: now.add(const Duration(days: 1)), firstDate: now, lastDate: now.add(const Duration(days: 90)));
-    if (day == null || !mounted) return;
-    final time = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 9, minute: 0));
-    if (time == null || !mounted) return;
-    await _send(at: DateTime(day.year, day.month, day.day, time.hour, time.minute));
+  /// Sends again to those the email did not reach, and says how many.
+  Future<void> _retry() async {
+    final fr = context.isFrench;
+    setState(() => _busy = true);
+    try {
+      final res = await ref.read(apiClientProvider).post('$_base/retry');
+      if (!mounted) return;
+      final n = J.i(J.map(res.data)['retried']);
+      adminToast(context, fr ? (n <= 1 ? '$n envoi relancé' : '$n envois relancés') : '$n sent again');
+      await _load();
+    } catch (e) {
+      if (mounted) adminToast(context, emailErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _cancel() async {
@@ -201,18 +244,24 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
     }
   }
 
+  /// A draft, or a cancelled email nobody received, can be deleted for good.
   Future<void> _delete() async {
     final fr = context.isFrench;
+    final c = _c!;
     final ok = await confirmAdmin(
       context,
-      title: fr ? 'Supprimer ce brouillon ?' : 'Delete this draft?',
-      message: fr ? 'Il sera supprimé définitivement.' : 'It will be deleted for good.',
+      title: fr ? 'Supprimer « ${c.name} » ?' : 'Delete « ${c.name} »?',
+      message: c.isDraft
+          ? (fr ? 'Le brouillon est supprimé définitivement.' : 'The draft is deleted for good.')
+          : (fr ? 'Cet email annulé, que personne n’a reçu, est supprimé définitivement.' : 'This cancelled email, which nobody received, is deleted for good.'),
       confirmLabel: fr ? 'Supprimer' : 'Delete',
     );
     if (!ok || !mounted) return;
     try {
       await ref.read(apiClientProvider).delete(_base);
-      if (mounted) Navigator.of(context).pop(0);
+      if (!mounted) return;
+      adminToast(context, fr ? 'Email supprimé' : 'Email deleted');
+      Navigator.of(context).pop(0);
     } catch (e) {
       if (mounted) adminToast(context, emailErrorText(context, e), error: true);
     }
@@ -231,13 +280,25 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
     }
   }
 
-  Future<void> _openAnswer(FormAnswer a) async {
-    final changed = await showAdminPanel<bool>(
-      context,
-      tabletWidth: 560,
-      builder: (_) => _AnswerPanel(base: _base, answer: a, fields: _fields),
+  /// « See the email »: straight to its only version, or a choice between the
+  /// French and the English one when each person gets their own language.
+  Widget _previewButton(EmailCampaign c, bool fr) {
+    const key = Key('email-open-preview');
+    final label = fr ? 'Voir l’email' : 'See the email';
+    if (c.languageMode != 'auto') {
+      return AdminButton(label, key: key, icon: Icons.visibility_outlined, primary: false, onPressed: _busy ? null : () => _openPreview(c.languageMode));
+    }
+    return MenuAnchor(
+      menuChildren: [
+        for (final l in c.defaultLang == 'en' ? ['en', 'fr'] : ['fr', 'en'])
+          MenuItemButton(
+            key: Key('email-open-preview-$l'),
+            onPressed: () => _openPreview(l),
+            child: Text(l == 'fr' ? (fr ? 'Version française' : 'French version') : (fr ? 'Version anglaise' : 'English version')),
+          ),
+      ],
+      builder: (_, menu, _) => AdminButton(label, key: key, icon: Icons.visibility_outlined, primary: false, onPressed: _busy ? null : () => menu.isOpen ? menu.close() : menu.open()),
     );
-    if (changed == true && mounted) await _load();
   }
 
   @override
@@ -254,9 +315,14 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
     final s = c.stats;
     final perMinute = J.i(_pace['per_minute']);
     final queued = c.stat('queued');
-    final missing = c.isDraft ? emailMissing(c.raw, fr, postalAddress: J.s(J.map(widget.meta['settings'])['postal_address'])) : <String>[];
+    final missing = c.isDraft ? emailMissing(c.raw, fr, postalAddress: _postalAddress) : <String>[];
     final buttons = c.buttons;
-    final fresh = _answers.where((a) => a.status == 'new').length;
+    final failed = c.stat('failed');
+    final bounced = c.stat('bounced');
+    final skipped = c.stat('skipped');
+    // Above 1 % of unsubscribes, the school is writing too often or to the wrong people.
+    final leaving = J.n(s['unsubscribe_rate']) > 0.01;
+    final deletable = c.isDraft || (c.status == 'cancelled' && c.stat('sent') == 0);
 
     return AdminPanel(
       title: c.name,
@@ -282,6 +348,15 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
             title: fr ? 'Avant l’envoi' : 'Before sending',
             text: fr ? 'Ajoutez ${missing.join(', ')}.' : 'Add ${missing.join(', ')}.',
           ),
+        // The postal address is not in the email itself: the shortcut leads to where it is typed.
+        if (c.isDraft && _postalAddress.trim().isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: AdminButton(fr ? 'Ajouter l’adresse postale' : 'Add the postal address', key: const Key('email-sender-details'), icon: Icons.home_work_outlined, primary: false, onPressed: idle(_sender)),
+            ),
+          ),
         if (c.status == 'scheduled')
           MarketingBanner(
             icon: Icons.schedule,
@@ -290,6 +365,15 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
             text: fr
                 ? 'Il partira seul le ${AdminFmt.dateTime(context, c.scheduledAt)} vers ${emailPeople(c.stat('recipients'), fr)}.'
                 : 'It goes out by itself on ${AdminFmt.dateTime(context, c.scheduledAt)} to ${emailPeople(c.stat('recipients'), fr)}.',
+          ),
+        if (c.status == 'paused')
+          MarketingBanner(
+            icon: Icons.pause_circle_outline,
+            color: AppColors.warn,
+            title: fr ? 'En pause' : 'Paused',
+            text: fr
+                ? (queued <= 1 ? '$queued personne ne l’a pas encore reçu.' : '$queued personnes ne l’ont pas encore reçu.')
+                : (queued == 1 ? '1 person has not received it yet.' : '$queued people have not received it yet.'),
           ),
         if (c.note == 'daily_limit')
           MarketingBanner(
@@ -306,27 +390,21 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
               AdminButton(fr ? 'Modifier' : 'Edit', key: const Key('email-edit'), icon: Icons.edit_outlined, primary: false, onPressed: idle(_edit)),
               AdminButton(fr ? 'Envoyer un test' : 'Send a test', key: const Key('email-test'), icon: Icons.science_outlined, primary: false, onPressed: idle(_test)),
               AdminButton(fr ? 'Envoyer' : 'Send', key: const Key('email-send'), icon: Icons.send, onPressed: missing.isEmpty ? idle(() => _send()) : null),
-              AdminButton(fr ? 'Programmer' : 'Schedule', key: const Key('email-schedule'), icon: Icons.schedule, primary: false, onPressed: missing.isEmpty ? idle(_schedule) : null),
+              AdminButton(fr ? 'Programmer' : 'Schedule', key: const Key('email-schedule'), icon: Icons.schedule, primary: false, onPressed: missing.isEmpty ? idle(() => _send(later: true)) : null),
             ],
             if (c.status == 'scheduled')
-              AdminButton(fr ? 'Repasser en brouillon' : 'Back to draft', icon: Icons.edit_note, primary: false, onPressed: idle(() => _post('unschedule', fr ? 'Revenu en brouillon' : 'Back to draft'))),
+              AdminButton(fr ? 'Repasser en brouillon' : 'Back to draft', icon: Icons.edit_note, primary: false, onPressed: idle(() => _post('unschedule', fr ? 'Revenu en brouillon : il ne partira pas' : 'Back to draft: it will not go out'))),
             if (c.status == 'sending')
               AdminButton(fr ? 'Pause' : 'Pause', key: const Key('email-pause'), icon: Icons.pause_circle_outline, primary: false, onPressed: idle(() => _post('pause', fr ? 'En pause' : 'Paused'))),
             if (c.status == 'paused')
               AdminButton(fr ? 'Reprendre' : 'Resume', key: const Key('email-resume'), icon: Icons.play_circle_outline, onPressed: idle(() => _post('resume', fr ? 'Envoi repris' : 'Sending again'))),
             if (['sending', 'paused', 'scheduled'].contains(c.status))
               AdminButton(fr ? 'Annuler l’envoi' : 'Cancel', icon: Icons.stop_circle_outlined, primary: false, danger: true, onPressed: idle(_cancel)),
-            if (c.stat('failed') > 0 && ['sending', 'paused', 'sent'].contains(c.status))
-              AdminButton(fr ? 'Renvoyer les échecs' : 'Retry failed', icon: Icons.replay, primary: false, onPressed: idle(() => _post('retry', fr ? 'Renvoyés' : 'Sent again'))),
+            if (failed > 0 && ['sending', 'paused', 'sent'].contains(c.status))
+              AdminButton(fr ? 'Renvoyer les échecs ($failed)' : 'Retry failed ($failed)', key: const Key('email-retry'), icon: Icons.replay, primary: false, onPressed: idle(_retry)),
             AdminButton(fr ? 'Dupliquer' : 'Duplicate', icon: Icons.copy_all_outlined, primary: false, onPressed: idle(_duplicate)),
-            AdminButton(
-              fr ? 'Voir l’email' : 'See the email',
-              key: const Key('email-open-preview'),
-              icon: Icons.visibility_outlined,
-              primary: false,
-              onPressed: idle(() => _openPreview(c.languageMode == 'both' ? 'both' : (c.languageMode == 'en' || (c.languageMode == 'auto' && c.defaultLang == 'en') ? 'en' : 'fr'))),
-            ),
-            if (c.isDraft) AdminButton(fr ? 'Supprimer' : 'Delete', icon: Icons.delete_outline, primary: false, danger: true, onPressed: idle(_delete)),
+            _previewButton(c, fr),
+            if (deletable) AdminButton(fr ? 'Supprimer' : 'Delete', key: const Key('email-delete'), icon: Icons.delete_outline, primary: false, danger: true, onPressed: idle(_delete)),
           ],
         ),
         if (c.status == 'sending' || c.status == 'paused') ...[
@@ -359,11 +437,12 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
               StatTile(
                 label: fr ? 'Envoyés' : 'Sent',
                 value: '${c.stat('sent')} / ${c.stat('recipients')}',
-                sub: c.stat('failed') + c.stat('bounced') > 0
-                    ? (fr ? '${c.stat('failed')} échec(s) · ${c.stat('bounced')} rejeté(s)' : '${c.stat('failed')} failed · ${c.stat('bounced')} bounced')
-                    : (fr ? 'Aucun échec' : 'No failure'),
+                sub: [
+                  failed + bounced > 0 ? (fr ? '$failed échec(s) · $bounced rejeté(s)' : '$failed failed · $bounced bounced') : (fr ? 'Aucun échec' : 'No failure'),
+                  if (skipped > 0) fr ? '$skipped non envoyé(s)' : '$skipped not sent',
+                ].join(' · '),
                 icon: Icons.send_outlined,
-                color: c.stat('failed') + c.stat('bounced') > 0 ? AppColors.warn : AppColors.good,
+                color: failed + bounced > 0 ? AppColors.warn : AppColors.good,
               ),
               StatTile(
                 label: fr ? 'Ouverts' : 'Opened',
@@ -384,250 +463,24 @@ class _EmailDetailPanelState extends ConsumerState<EmailDetailPanel> {
               StatTile(
                 label: fr ? 'Désinscrits' : 'Unsubscribed',
                 value: '${c.stat('unsubscribed')}',
-                sub: emailRate(s['unsubscribe_rate'], fr: fr),
+                sub: leaving
+                    ? (fr ? '${emailRate(s['unsubscribe_rate'], fr: fr)} · plus de 1 %, c’est beaucoup' : '${emailRate(s['unsubscribe_rate'])} · above 1% is a lot')
+                    : emailRate(s['unsubscribe_rate'], fr: fr),
                 icon: Icons.person_off_outlined,
-                color: AppColors.textMuted,
+                color: leaving ? AppColors.warn : AppColors.textMuted,
               ),
             ],
           ),
         ],
 
         // The answers to the form.
-        if (c.usesForm || _answers.isNotEmpty) ...[
-          PanelSection(fr ? 'Réponses (${_answers.length})${fresh > 0 ? ' · $fresh nouvelle(s)' : ''}' : 'Answers (${_answers.length})${fresh > 0 ? ' · $fresh new' : ''}'),
-          if (_answers.isEmpty)
-            AdminEmpty(
-              icon: Icons.assignment_outlined,
-              title: fr ? 'Pas encore de réponse' : 'No answer yet',
-              message: fr
-                  ? 'Quand quelqu’un remplit le formulaire, ses réponses arrivent ici et vous recevez une notification.'
-                  : 'When someone fills the form, their answers arrive here and you get a notification.',
-            )
-          else
-            for (final a in _answers) _answerTile(fr, a),
-        ],
+        if (c.usesForm || _answers.isNotEmpty) EmailAnswersSection(base: _base, emailName: c.name, answers: _answers, fields: _fields, onChanged: _load),
 
         if (!c.isDraft) ...[
-          if (_links.isNotEmpty) ...[
-            PanelSection(fr ? 'Liens' : 'Links'),
-            for (final l in _links)
-              InfoRow(
-                icon: l['url'] == 'form' ? Icons.assignment_outlined : Icons.link,
-                label: l['url'] == 'form'
-                    ? (fr ? 'Le formulaire' : 'The form')
-                    : J.s(l['label']).isEmpty
-                    ? (fr ? 'Lien ${J.i(l['idx'])}' : 'Link ${J.i(l['idx'])}')
-                    : J.s(l['label']),
-                value: fr ? '${emailPeople(J.i(l['people']), fr)} · ${J.i(l['clicks'])} clic(s)' : '${emailPeople(J.i(l['people']), fr)} · ${J.i(l['clicks'])} click(s)',
-              ),
-          ],
-          if (_bySource.isNotEmpty) ...[
-            PanelSection(fr ? 'Par liste' : 'By list'),
-            for (final b in _bySource)
-              InfoRow(
-                icon: sourceIcon(J.s(b['source'])),
-                label: sourceLabel(J.s(b['source']), fr),
-                value: fr
-                    ? '${J.i(b['recipients'])} reçu(s) · ${J.i(b['opened'])} ouvert(s) · ${J.i(b['clicked'])} clic(s)'
-                    : '${J.i(b['recipients'])} received · ${J.i(b['opened'])} opened · ${J.i(b['clicked'])} clicked',
-              ),
-          ],
-          PanelSection(fr ? 'Destinataires ($_peopleTotal)' : 'Recipients ($_peopleTotal)'),
-          AdminFilterChips<String>(
-            options: [
-              FilterOption('all', fr ? 'Tous' : 'Everyone'),
-              FilterOption('opened', fr ? 'Ouvert' : 'Opened'),
-              FilterOption('clicked', fr ? 'Cliqué' : 'Clicked'),
-              FilterOption('not_opened', fr ? 'Pas ouvert' : 'Not opened'),
-              FilterOption('failed', fr ? 'Échec' : 'Failed'),
-            ],
-            selected: _peopleFilter,
-            onSelected: (v) {
-              setState(() => _peopleFilter = v);
-              _load();
-            },
-          ),
-          const SizedBox(height: 6),
-          if (_people.isEmpty)
-            AdminEmpty(icon: Icons.inbox_outlined, title: fr ? 'Personne ici' : 'Nobody here')
-          else
-            for (final p in _people)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                leading: Icon(sourceIcon(J.s(p['source'])), color: AppColors.textMuted),
-                title: Text(J.s(p['name']).isEmpty ? J.s(p['email']) : J.s(p['name']), maxLines: 1, overflow: TextOverflow.ellipsis),
-                subtitle: Text(
-                  [
-                    J.s(p['email']),
-                    recipientStatusLabel(J.s(p['status']), fr),
-                    if (p['opened_at'] != null) fr ? 'ouvert' : 'opened',
-                    if (p['clicked_at'] != null) fr ? 'a cliqué' : 'clicked',
-                    if (p['unsubscribed_at'] != null) fr ? 'désinscrit' : 'unsubscribed',
-                    if (J.s(p['error']).isNotEmpty) J.s(p['error']),
-                  ].join(' · '),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+          EmailResultsSection(links: _links, bySource: _bySource, days: _days),
+          EmailRecipientsSection(base: _base, refresh: _reads),
         ],
       ],
-    );
-  }
-
-  Widget _answerTile(bool fr, FormAnswer a) {
-    final summary = _fields
-        .where((f) => !['name', 'email', 'phone'].contains(f['type']) && a.answer(J.s(f['id'])).isNotEmpty)
-        .map((f) => '${fieldLabel(f, fr)} : ${a.answer(J.s(f['id']))}')
-        .join(' · ');
-    return Card(
-      key: Key('email-answer-${a.id}'),
-      margin: const EdgeInsets.only(bottom: 8),
-      elevation: 0,
-      color: a.status == 'new' ? AppColors.adminAccent.withValues(alpha: 0.05) : AppColors.pureWhite,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.border)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => _openAnswer(a),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(a.name.isEmpty ? a.email : a.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
-                  ),
-                  Pill(responseStatusLabel(a.status, fr), color: responseStatusColor(a.status)),
-                ],
-              ),
-              Text(
-                [a.email, ?a.phone, AdminFmt.dateTime(context, a.createdAt)].join(' · '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-              ),
-              if (summary.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(summary, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.text)),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One answer to the form: every answer, the ways to reach the person, the
-/// follow-up (new, contacted, done) and the team's notes. Pops true when it changed.
-class _AnswerPanel extends ConsumerStatefulWidget {
-  final String base;
-  final FormAnswer answer;
-  final List<Map<String, dynamic>> fields;
-  const _AnswerPanel({required this.base, required this.answer, required this.fields});
-
-  @override
-  ConsumerState<_AnswerPanel> createState() => _AnswerPanelState();
-}
-
-class _AnswerPanelState extends ConsumerState<_AnswerPanel> {
-  late String _status = widget.answer.status;
-  late final _notes = TextEditingController(text: widget.answer.notes);
-  bool _changed = false;
-  bool _saving = false;
-
-  FormAnswer get _a => widget.answer;
-
-  @override
-  void dispose() {
-    _notes.dispose();
-    super.dispose();
-  }
-
-  Future<void> _patch(Map<String, dynamic> body, String done) async {
-    setState(() => _saving = true);
-    try {
-      await ref.read(apiClientProvider).patch('${widget.base}/responses/${_a.id}', data: body);
-      _changed = true;
-      if (mounted) adminToast(context, done);
-    } catch (e) {
-      if (mounted) adminToast(context, emailErrorText(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-
-  Future<void> _open(Uri uri) async {
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) {
-      adminToast(context, context.isFrench ? 'Impossible d’ouvrir.' : 'This could not be opened.', error: true);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final fr = context.isFrench;
-    final phone = _a.phone;
-    final digits = phone?.replaceAll(RegExp(r'[^\d]'), '') ?? '';
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) Navigator.of(context).pop(_changed);
-      },
-      child: AdminPanel(
-        title: _a.name.isEmpty ? _a.email : _a.name,
-        subtitle: '${AdminFmt.dateTime(context, _a.createdAt)} · ${_a.lang.toUpperCase()}${_a.source == null ? '' : ' · ${sourceLabel(_a.source!, fr)}'}',
-        actions: [AdminButton(fr ? 'Terminé' : 'Done', key: const Key('email-answer-done'), onPressed: () => Navigator.of(context).pop(_changed))],
-        children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              AdminButton('Email', icon: Icons.mail_outline, primary: false, onPressed: () => _open(Uri(scheme: 'mailto', path: _a.email))),
-              if (phone != null) AdminButton(fr ? 'Appeler' : 'Call', icon: Icons.call_outlined, primary: false, onPressed: () => _open(Uri(scheme: 'tel', path: phone))),
-              if (digits.length >= 6) AdminButton('WhatsApp', icon: Icons.forum_outlined, primary: false, onPressed: () => _open(Uri.parse('https://wa.me/$digits'))),
-            ],
-          ),
-          PanelSection(fr ? 'Ses réponses' : 'Their answers'),
-          InfoRow(icon: Icons.alternate_email, label: 'Email', value: _a.email),
-          if (phone != null) InfoRow(icon: Icons.phone_outlined, label: fr ? 'Téléphone' : 'Phone', value: phone),
-          for (final f in widget.fields.where((f) => !['name', 'email', 'phone'].contains(f['type'])))
-            InfoRow(icon: Icons.chat_bubble_outline, label: fieldLabel(f, fr), value: _a.answer(J.s(f['id'])).isEmpty ? '—' : _a.answer(J.s(f['id']))),
-          PanelSection(fr ? 'Suivi' : 'Follow-up'),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final st in emailResponseStatuses)
-                ChoiceChip(
-                  key: Key('email-answer-status-$st'),
-                  label: Text(responseStatusLabel(st, fr)),
-                  selected: _status == st,
-                  onSelected: _saving
-                      ? null
-                      : (_) {
-                          setState(() => _status = st);
-                          _patch({'status': st}, fr ? 'Suivi enregistré' : 'Follow-up saved');
-                        },
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          AdminField(key: const Key('email-answer-notes'), label: fr ? 'Notes (visibles par l’équipe seulement)' : 'Notes (only the team sees them)', controller: _notes, maxLines: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: AdminButton(
-              fr ? 'Enregistrer les notes' : 'Save the notes',
-              key: const Key('email-answer-save-notes'),
-              icon: Icons.check,
-              primary: false,
-              busy: _saving,
-              onPressed: _saving ? null : () => _patch({'notes': _notes.text.trim()}, fr ? 'Notes enregistrées' : 'Notes saved'),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

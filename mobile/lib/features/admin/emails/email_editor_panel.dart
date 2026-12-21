@@ -5,12 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_client.dart';
+import '../../../core/api/api_endpoints.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import '../marketing/campaign_ai.dart' show AiMark, aiTimeZone;
-import '../marketing/marketing_model.dart' show themeOf;
+import '../marketing/marketing_model.dart' show registrationLabel, registrationStatuses, themeOf;
 import '../marketing/marketing_widgets.dart' show CampaignPicture, MarketingBanner;
 import 'email_ai_widgets.dart';
 import 'email_design_section.dart';
@@ -82,6 +83,14 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
   Timer? _countTimer;
   int _countTicket = 0;
 
+  // The inbox line as the server composes it (the first name filled in, both
+  // languages joined, the preview text it falls back on), read after a change.
+  String _inboxKey = '';
+  String _inboxOf = '';
+  String _inboxSubject = '';
+  String _inboxPreheader = '';
+  Timer? _inboxTimer;
+
   // The AI.
   final _brief = TextEditingController();
   late bool _withDesign = _c == null;
@@ -140,6 +149,7 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
   @override
   void dispose() {
     _countTimer?.cancel();
+    _inboxTimer?.cancel();
     for (final c in [..._own, _brief, _picturePrompt]) {
       c.dispose();
     }
@@ -252,6 +262,38 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
   }
 
   List<Map<String, dynamic>> get _kept => _people.where((p) => !_excluded.contains(J.s(p['email']))).toList();
+
+  // ── The inbox line ──
+
+  /// Asks the server for the subject and the preview text as a reader gets
+  /// them, a moment after the last change of the words. Nothing is saved.
+  void _followInbox(String lang) {
+    final shown = _mode == 'both' ? 'both' : lang;
+    final key = [
+      shown,
+      for (final l in ['fr', 'en'])
+        for (final k in ['subject', 'preheader', 'body']) _t['${k}_$l']!.text,
+    ].join('\u0001');
+    if (key == _inboxKey) return;
+    _inboxKey = key;
+    _inboxTimer?.cancel();
+    final blank = shown == 'both' ? _text(_t['subject_fr']!) == null && _text(_t['subject_en']!) == null : _text(_t['subject_$lang']!) == null;
+    if (blank) return;
+    _inboxTimer = Timer(const Duration(milliseconds: 900), () async {
+      try {
+        final res = await ref.read(apiClientProvider).post('/admin/email-campaigns/preview', data: {'fields': _body(), 'lang': shown, if (_id != null) 'id': _id});
+        final data = J.map(res.data);
+        if (!mounted || key != _inboxKey || J.s(data['subject']).trim().isEmpty) return;
+        setState(() {
+          _inboxOf = key;
+          _inboxSubject = J.s(data['subject']);
+          _inboxPreheader = J.s(data['preheader']);
+        });
+      } catch (_) {
+        // The line keeps the words as typed.
+      }
+    });
+  }
 
   Future<void> _showPeople() async {
     await showAdminPanel(
@@ -562,6 +604,9 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
     TextEditingController t(String k, [String? l]) => _t['${k}_${l ?? lang}']!;
     String hintOf(String k) => t(k, other).text;
     final subjectLength = t('subject').text.trim().length;
+    // Until the server has answered for these words, the line shows them as typed.
+    _followInbox(lang);
+    final composed = _inboxOf == _inboxKey;
 
     final langSwitch = SegmentedButton<String>(
       segments: [
@@ -597,7 +642,14 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
         _audienceSection(fr),
 
         PanelSection(fr ? '2 · Ce qu’il dit' : '2 · What it says', trailing: langSwitch),
-        _Inbox(sender: sender, subject: t('subject').text, preheader: t('preheader').text, fr: fr, color: designColor(_design, 'primary')),
+        _Inbox(
+          key: const Key('email-inbox'),
+          sender: sender,
+          subject: composed ? _inboxSubject : t('subject').text,
+          preheader: composed ? _inboxPreheader : t('preheader').text,
+          fr: fr,
+          color: designColor(_design, 'primary'),
+        ),
         const SizedBox(height: 12),
         AdminField(
           key: Key('email-subject-$lang'),
@@ -725,7 +777,14 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
       ('offers', fr ? 'Offres' : 'Offers'),
       ('free_courses', fr ? 'Cours gratuits' : 'Free courses'),
       ('level_test', fr ? 'Test de niveau' : 'Level test'),
+      ('tcf_canada', 'TCF Canada'),
     ];
+    // The page of the campaign this email is about, when it has one.
+    final campaign = J.list(widget.meta['promotions']).where((p) => _promotion != null && J.i(p['id']) == _promotion && J.s(p['slug']).isNotEmpty).firstOrNull;
+    final site = (J.s(J.map(pages['home'])['en']).isEmpty ? ApiEndpoints.siteUrl : J.s(J.map(pages['home'])['en'])).replaceAll(RegExp(r'/$'), '');
+    final campaignUrl = campaign == null
+        ? null
+        : (lang == 'en' ? '$site/offers/?p=${Uri.encodeComponent(J.s(campaign['slug']))}' : '$site/fr/offres/?p=${Uri.encodeComponent(J.s(campaign['slug']))}');
     final hint = switch (action) {
       'form' => lang == 'fr' ? 'Je réponds' : 'Reply now',
       'whatsapp' => lang == 'fr' ? 'Rejoindre le groupe WhatsApp' : 'Join the WhatsApp group',
@@ -770,6 +829,8 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
+                    if (campaignUrl != null)
+                      ActionChip(key: Key('email-$which-quick-campaign'), label: Text(fr ? 'La campagne' : 'The campaign'), visualDensity: VisualDensity.compact, onPressed: () => url.text = campaignUrl),
                     for (final (k, label) in quick)
                       if (J.s(J.map(pages[k])[lang]).isNotEmpty)
                         ActionChip(label: Text(label), visualDensity: VisualDensity.compact, onPressed: () => url.text = J.s(J.map(pages[k])[lang])),
@@ -1296,11 +1357,45 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
     );
   }
 
+  /// Several choices of one filter of a list, as plain tick boxes; none ticked leaves the filter off.
+  Widget _ticks<T>({
+    required String name,
+    required String title,
+    required String none,
+    required List<(T, String)> options,
+    required List<T> selected,
+    required void Function(Map<String, dynamic> a, List<T> next) store,
+  }) => Padding(
+    padding: const EdgeInsets.only(top: 2, bottom: 10),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.text)),
+        for (final (value, label) in options)
+          CheckboxListTile(
+            key: Key('email-$name-$value'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            activeColor: AppColors.adminAccent,
+            value: selected.contains(value),
+            title: Text(label, style: AppTypography.bodySmall.copyWith(color: AppColors.ink)),
+            onChanged: (on) => _setAudience((a) => store(a, on == true ? [...selected, value] : selected.where((v) => v != value).toList())),
+          ),
+        _Hint(none),
+      ],
+    ),
+  );
+
   Widget _audienceSection(bool fr) {
     final sources = (_audience['sources'] as List).cast<String>();
     final students = _audience['students'] as Map<String, dynamic>;
     final demos = _audience['demos'] as Map<String, dynamic>;
     final candidates = _audience['candidates'] as Map<String, dynamic>;
+    final regs = _audience['registrations'] as Map<String, dynamic>;
+    final batches = J.list(widget.meta['batches']);
+    final promotions = J.list(widget.meta['promotions']);
+    final demosByStatus = J.map(J.map(_sources['demos'])['by_status']);
     String countOf(String s) => switch (s) {
       'students' => fr
           ? '${J.i(J.map(_sources['students'])['active'])} actifs · ${J.i(J.map(_sources['students'])['inactive'])} anciens'
@@ -1343,21 +1438,25 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
             ],
             onChanged: (v) => _setAudience((a) => (a['students'] as Map)['state'] = v ?? 'active'),
           ),
-        if (sources.contains('candidates'))
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final e in emailExams)
-                FilterChip(
-                  label: Text(examLabel(e)),
-                  selected: (candidates['exams'] as List).contains(e),
-                  onSelected: (on) => _setAudience((a) {
-                    final list = ((a['candidates'] as Map)['exams'] as List).cast<String>().toList();
-                    on ? list.add(e) : list.remove(e);
-                    (a['candidates'] as Map)['exams'] = list;
-                  }),
-                ),
+        if (sources.contains('students') && batches.isNotEmpty)
+          _ticks<int>(
+            name: 'batch',
+            title: fr ? 'Groupes' : 'Groups',
+            none: fr ? 'Aucun coché : tous les groupes.' : 'None ticked: every group.',
+            options: [
+              for (final b in batches) (J.i(b['id']), '${J.s(b['name'])}${J.s(b['french_level']).isEmpty ? '' : ' · ${J.s(b['french_level'])}'} (${J.i(b['students'])})'),
             ],
+            selected: (students['batches'] as List).cast<int>(),
+            store: (a, next) => (a['students'] as Map)['batches'] = next,
+          ),
+        if (sources.contains('candidates'))
+          _ticks<String>(
+            name: 'exam',
+            title: fr ? 'Candidats' : 'Candidates',
+            none: fr ? 'Aucun coché : tous les candidats.' : 'None ticked: every candidate.',
+            options: [for (final e in emailExams) (e, examLabel(e))],
+            selected: (candidates['exams'] as List).cast<String>(),
+            store: (a, next) => (a['candidates'] as Map)['exams'] = next,
           ),
         if (sources.contains('demos')) ...[
           AdminSelect<int>(
@@ -1372,6 +1471,27 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
             ],
             onChanged: (v) => _setAudience((a) => (a['demos'] as Map)['since_days'] = (v == null || v == 0) ? null : v),
           ),
+          _ticks<String>(
+            name: 'demo-status',
+            title: fr ? 'Où en est la demande' : 'Where the request stands',
+            none: fr ? 'Aucun coché : tous les statuts.' : 'None ticked: any status.',
+            options: [
+              for (final st in emailDemoStatuses) (st, '${demoStatusLabel(st, fr)}${J.i(demosByStatus[st]) > 0 ? ' (${J.i(demosByStatus[st])})' : ''}'),
+            ],
+            selected: (demos['statuses'] as List).cast<String>(),
+            store: (a, next) => (a['demos'] as Map)['statuses'] = next,
+          ),
+          AdminSelect<String>(
+            key: const Key('email-demo-interest'),
+            label: fr ? 'Demande pour' : 'Request for',
+            value: demos['interest'] == 'general' || demos['interest'] == 'exam' ? J.s(demos['interest']) : 'any',
+            options: [
+              FilterOption('any', fr ? 'Toutes les demandes' : 'All requests'),
+              FilterOption('general', fr ? 'Des cours' : 'Classes'),
+              FilterOption('exam', fr ? 'Un examen uniquement' : 'An exam only'),
+            ],
+            onChanged: (v) => _setAudience((a) => (a['demos'] as Map)['interest'] = (v == null || v == 'any') ? null : v),
+          ),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
             dense: true,
@@ -1384,6 +1504,31 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
             _Hint(fr
                 ? 'Loi canadienne anti-pourriel : une demande d’information permet d’écrire pendant 6 mois. Au-delà, écrivez seulement aux personnes qui ont accepté vos nouvelles.'
                 : 'Canada’s anti-spam law: a request for information allows emails for 6 months. Beyond that, write only to people who agreed to receive your news.'),
+        ],
+        if (sources.contains('registrations')) ...[
+          if (promotions.isNotEmpty)
+            _ticks<int>(
+              name: 'promotion',
+              title: fr ? 'Inscrits aux campagnes' : 'Registered for the campaigns',
+              none: fr ? 'Aucune cochée : toutes les campagnes.' : 'None ticked: every campaign.',
+              options: [
+                for (final p in promotions)
+                  (
+                    J.i(p['id']),
+                    [if (fr) J.s(p['title_fr']), J.s(p['title_en']), J.s(p['title_fr']), J.s(p['slug'])].firstWhere((t) => t.trim().isNotEmpty, orElse: () => '#${J.i(p['id'])}'),
+                  ),
+              ],
+              selected: (regs['promotion_ids'] as List).cast<int>(),
+              store: (a, next) => (a['registrations'] as Map)['promotion_ids'] = next,
+            ),
+          _ticks<String>(
+            name: 'registration-status',
+            title: fr ? 'Où en est l’inscription' : 'Where the registration stands',
+            none: fr ? 'Aucun coché : tous les statuts.' : 'None ticked: any status.',
+            options: [for (final st in registrationStatuses) (st, registrationLabel(st, fr))],
+            selected: (regs['statuses'] as List).cast<String>(),
+            store: (a, next) => (a['registrations'] as Map)['statuses'] = next,
+          ),
         ],
         const SizedBox(height: 8),
         Container(
@@ -1416,6 +1561,7 @@ class _EmailEditorPanelState extends ConsumerState<EmailEditorPanel> {
                         if (J.i(_counts!['duplicates']) > 0) fr ? '${J.i(_counts!['duplicates'])} dans deux listes, compté(s) une fois' : '${J.i(_counts!['duplicates'])} in two lists, counted once',
                         if (J.i(_counts!['suppressed']) > 0) fr ? '${J.i(_counts!['suppressed'])} désinscrit(s), écarté(s)' : '${J.i(_counts!['suppressed'])} unsubscribed, left out',
                         if (_people.length != kept.length) fr ? '${_people.length - kept.length} retiré(s) par vous' : '${_people.length - kept.length} removed by you',
+                        if (J.i(_counts!['invalid']) > 0) fr ? '${J.i(_counts!['invalid'])} adresse(s) invalide(s)' : '${J.i(_counts!['invalid'])} invalid address(es)',
                       ].join(' · '),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
@@ -1439,7 +1585,7 @@ class _Inbox extends StatelessWidget {
   final String preheader;
   final bool fr;
   final Color color;
-  const _Inbox({required this.sender, required this.subject, required this.preheader, required this.fr, required this.color});
+  const _Inbox({super.key, required this.sender, required this.subject, required this.preheader, required this.fr, required this.color});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -1509,12 +1655,13 @@ class _PeoplePanelState extends State<_PeoplePanel> {
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final q = _q.trim().toLowerCase();
-    final shown = widget.people.where((p) => q.isEmpty || '${p['email']} ${p['name']}'.toLowerCase().contains(q)).take(300).toList();
+    final found = widget.people.where((p) => q.isEmpty || '${p['email']} ${p['name']}'.toLowerCase().contains(q)).toList();
+    final shown = found.take(500).toList();
     return AdminPanel(
       title: fr ? '${widget.people.length - _out.length} sur ${widget.people.length} le recevront' : '${widget.people.length - _out.length} of ${widget.people.length} will receive it',
       actions: [AdminButton(fr ? 'Terminé' : 'Done', onPressed: () => Navigator.of(context).pop())],
       children: [
-        AdminSearchField(hint: fr ? 'Rechercher' : 'Search', onChanged: (v) => setState(() => _q = v)),
+        AdminSearchField(hint: fr ? 'Rechercher un nom ou une adresse' : 'Search a name or an address', onChanged: (v) => setState(() => _q = v)),
         const SizedBox(height: 8),
         for (final p in shown)
           ListTile(
@@ -1532,6 +1679,14 @@ class _PeoplePanelState extends State<_PeoplePanel> {
                 widget.onChanged([..._out]);
               },
               child: Text(_out.contains(J.s(p['email'])) ? (fr ? 'Remettre' : 'Put back') : (fr ? 'Retirer' : 'Remove')),
+            ),
+          ),
+        if (found.length > shown.length)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Text(
+              fr ? '${found.length - shown.length} de plus : recherchez pour trouver quelqu’un.' : '${found.length - shown.length} more: search to find someone.',
+              style: AppTypography.caption.copyWith(color: AppColors.textMuted),
             ),
           ),
       ],

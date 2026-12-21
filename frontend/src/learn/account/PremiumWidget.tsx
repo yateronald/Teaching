@@ -1,11 +1,15 @@
 // Editorial Premium upgrade dialog (desktop split / mobile bottom sheet),
 // inline banners, course lock cards, and lock pills.
 // Synced live with the Admin 3-Tier x 3-Period billing catalog.
+// A learner who already has the Exam Simulator is offered Standard only: the two
+// together are Premium, so Premium itself is not proposed (planRules.ts; the
+// server refuses it as well).
+import { dateTag } from '../../locale/core';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRightOutlined, CheckOutlined, CloseOutlined, CrownFilled,
-  LockOutlined, SafetyCertificateOutlined, UnlockOutlined,
+  LockOutlined, SafetyCertificateOutlined, TagFilled, UnlockOutlined,
 } from '@ant-design/icons';
 import type { Tier } from '../access';
 import { COURSES } from '../catalog';
@@ -14,13 +18,15 @@ import type { Lang } from '../types';
 import { PremiumRequest } from './AccessGate';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog,
-  formatPeriodMeta, formatPrice, getLowestMonthlyPrice,
+  formatPeriodMeta, formatPrice, getLowestMonthlyPrice, specialOfferCopy, specialOfferOf,
   type BillingPeriod, type Offer, type PlanCatalog, type PlanPeriodOffer,
 } from './billingApi';
 import { CheckoutReviewModal } from './CheckoutReviewModal';
 import { ACCOUNT_COPY } from './copy';
 import { GoogleButton } from './GoogleButton';
 import { accountPath } from './paths';
+import { usePayProvider } from './payProvider';
+import { buyStates, canBuyPlan, missingHalf } from './planRules';
 import {
   closePremiumModal, getPremiumModalCtx, openPremiumModal, subscribePremiumModal,
 } from './premiumModal';
@@ -82,7 +88,7 @@ const HIGHLIGHTS: Record<Lang, HighlightMetric[]> = {
     {
       value: 'Examens',
       label: 'TCF, TEF & DELF/DALF',
-      detail: 'Simulateur TCF/TEF, parcours TEF 2026 et certificats',
+      detail: 'Simulateur TCF, parcours TEF 2026 et certificats',
     },
   ],
 };
@@ -127,18 +133,17 @@ const COPY = {
     ],
     premiumPerks: (credits: number) => [
       `Everything in Standard (${COURSE_COUNT}+ courses, labs & certificates)`,
-      'Full TCF / TEF Exam Simulator with past CO & CE subjects',
+      'Full TCF Exam Simulator with past CO & CE subjects',
       credits > 0 ? `${credits} AI credits/mo for Writing (EE) & Speaking (EO) correction` : 'AI credits for Writing (EE) & Speaking (EO) feedback',
     ],
     tierNames: { standard: 'Standard', premium: 'Premium' },
     tierSummary: {
       standard: `All ${COURSE_COUNT}+ courses, ${DICTATION_COUNT} dictations & certificates`,
-      premium: (credits: number) => `All courses + TCF/TEF Simulator & ${credits > 0 ? `${credits} AI credits/mo` : 'AI feedback'}`,
+      premium: (credits: number) => `All courses + TCF Simulator & ${credits > 0 ? `${credits} AI credits/mo` : 'AI feedback'}`,
     },
     popularTag: 'Most popular',
     oneTime: 'One-time pass',
     autoRenews: 'Auto-renews',
-    xofShort: (amt: string) => `Settled ~${amt} at checkout`,
     signUpFree: 'Create a free account',
     signUpTier: (tier: string) => `Sign up for ${tier}`,
     signIn: 'I already have an account',
@@ -158,8 +163,17 @@ const COPY = {
     cardSub: 'Unlimited access to interactive lessons, native dual-voice audio, mock assessments and verifiable certificates.',
     close: 'Close modal',
     reassurance: 'Secure Paystack checkout · Instant activation & PDF invoice',
+    reassurancePolar: 'Secure checkout · Instant activation & receipt by email',
     reassuranceFree: 'No card required · Takes less than a minute',
     noPaidPlansNote: 'Online plans are temporarily hidden. Send a request or view your subscription options.',
+    // The learner already has the Exam Simulator: Standard completes it into Premium.
+    addTitle: 'Add the courses to your plan',
+    addDesc: 'Your exam simulator is already open. Choose how long you need the courses.',
+    addNoteTitle: 'Your plan becomes Premium',
+    addNoteText: (examUntil: string | null) => `${examUntil ? `Your exam simulator is open until ${examUntil}. ` : ''}With Standard you have Premium for as long as both are active. When one of them ends, you keep the other.`,
+    addTag: 'Completes Premium',
+    addSummary: `All ${COURSE_COUNT}+ courses, added to your exam simulator`,
+    addKeeps: 'Your exam simulator stays open with your current plan',
   },
   fr: {
     pillFree: 'Compte gratuit',
@@ -180,18 +194,17 @@ const COPY = {
     ],
     premiumPerks: (credits: number) => [
       `Tout le plan Standard (${COURSE_COUNT}+ cours, ateliers et certificats)`,
-      'Accès complet au Simulateur d’examen TCF / TEF et annales CO / CE',
+      'Accès complet au Simulateur d’examen TCF et annales CO / CE',
       credits > 0 ? `${credits} crédits IA/mois pour correction EE et EO` : 'Crédits IA pour correction EE et EO',
     ],
     tierNames: { standard: 'Standard', premium: 'Premium' },
     tierSummary: {
       standard: `Tous les ${COURSE_COUNT}+ cours, ${DICTATION_COUNT} dictées et certificats`,
-      premium: (credits: number) => `Tous les cours + Simulateur TCF/TEF et ${credits > 0 ? `${credits} crédits IA/mois` : 'correction IA'}`,
+      premium: (credits: number) => `Tous les cours + Simulateur TCF et ${credits > 0 ? `${credits} crédits IA/mois` : 'correction IA'}`,
     },
     popularTag: 'Le plus choisi',
     oneTime: 'Paiement unique',
     autoRenews: 'Renouvellement auto',
-    xofShort: (amt: string) => `Débité ~${amt} au paiement`,
     signUpFree: 'Créer un compte gratuit',
     signUpTier: (tier: string) => `S’inscrire avec ${tier}`,
     signIn: 'J’ai déjà un compte',
@@ -211,8 +224,16 @@ const COPY = {
     cardSub: 'Accès complet aux leçons interactives, voix natives, entraînements et certificats vérifiables.',
     close: 'Fermer la fenêtre',
     reassurance: 'Paiement sécurisé Paystack · Activation immédiate & facture PDF',
+    reassurancePolar: 'Paiement sécurisé · Activation immédiate et reçu par e-mail',
     reassuranceFree: 'Aucune carte requise · Inscription en moins d’une minute',
     noPaidPlansNote: 'Les formules en ligne sont momentanément masquées. Envoyez une demande ou consultez la page abonnement.',
+    addTitle: 'Ajoutez les cours à votre formule',
+    addDesc: 'Votre simulateur d’examen est déjà ouvert. Choisissez la durée des cours.',
+    addNoteTitle: 'Votre formule devient Premium',
+    addNoteText: (examUntil: string | null) => `${examUntil ? `Votre simulateur d’examen est ouvert jusqu’au ${examUntil}. ` : ''}Avec Standard, vous avez Premium tant que les deux sont actifs. Quand l’un se termine, vous gardez l’autre.`,
+    addTag: 'Complète Premium',
+    addSummary: `Les ${COURSE_COUNT}+ cours, ajoutés à votre simulateur d’examen`,
+    addKeeps: 'Votre simulateur d’examen reste ouvert avec votre formule actuelle',
   },
 } as const;
 
@@ -246,6 +267,8 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
   const ac = ACCOUNT_COPY[lang];
   const signedIn = !!account.user;
   const needPremium = tier === 'premium' || signedIn;
+  // The Exam Simulator is already theirs: what is missing is Standard, and the two together are Premium.
+  const addStandard = signedIn && missingHalf(account.access) === 'standard';
   const metrics = HIGHLIGHTS[lang];
   const startPrice = getLowestMonthlyPrice(catalog, lang);
 
@@ -260,7 +283,7 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
             {startPrice && <span className="ax-pw-price-note">{c.fromPrice(startPrice)}</span>}
           </div>
           <strong>{c.bannerTitle}</strong>
-          <p>{signedIn ? c.bannerAccountSub : c.bannerFreeSub}</p>
+          <p>{addStandard ? ac.lockAddStandard : signedIn ? c.bannerAccountSub : c.bannerFreeSub}</p>
         </div>
         <div className="ax-pw-banner-actions">
           <button
@@ -272,7 +295,7 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
               to: pathname,
             })}
           >
-            {c.bannerCta} <ArrowRightOutlined aria-hidden />
+            {addStandard ? ac.addStandard : c.bannerCta} <ArrowRightOutlined aria-hidden />
           </button>
           {!signedIn && (
             <Link to={accountPath('signUp', lang, pathname)} className="lp-btn ax-pw-ghost-dark">
@@ -291,7 +314,7 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
           <span className="ax-pw-card-price">{c.fromPrice(startPrice)}</span>
         )}
         <h3>{needPremium ? c.cardTitle : c.cardFreeTitle}</h3>
-        <p>{c.cardSub}</p>
+        <p>{addStandard ? ac.lockAddStandard : c.cardSub}</p>
       </div>
       <div className="ax-pw-metrics">
         {metrics.map(m => (
@@ -307,7 +330,7 @@ export function PremiumInfoWidget({ lang, variant = 'banner', tier = 'premium', 
           account.payments
             ? (
               <Link to={accountPath('subscription', lang)} className="lp-btn lp-btn-primary">
-                {c.compareAll} <ArrowRightOutlined aria-hidden />
+                {addStandard ? ac.addStandard : c.compareAll} <ArrowRightOutlined aria-hidden />
               </Link>
             )
             : <PremiumRequest lang={lang} />
@@ -337,6 +360,7 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
   const catalog = loadedCatalog ?? DEFAULT_PLAN_CATALOG;
 
   const [closing, setClosing] = useState(false);
+  const polarPay = usePayProvider() === 'polar';
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
   const [selectedTier, setSelectedTier] = useState<CoursePaidTier>('premium');
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -392,7 +416,13 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
   const premEe = catalog.premium_ee_credits ?? aiCredits;
   const premEo = catalog.premium_eo_credits ?? aiCredits;
 
-  const availableTiers = (['standard', 'premium'] as CoursePaidTier[]).filter(t => catalog.tiers[t].active);
+  // The exam is already open: Standard completes it into Premium, and is the only plan offered.
+  const adding = signedIn && buyStates(account.access).standard === 'add';
+  const examUntil = adding && account.access.exam?.until
+    ? new Date(account.access.exam.until).toLocaleDateString(dateTag(lang), { day: 'numeric', month: 'long', year: 'numeric' })
+    : null;
+  const availableTiers = (['standard', 'premium'] as CoursePaidTier[])
+    .filter(t => catalog.tiers[t].active && canBuyPlan(account.access, t));
   const activeTier: CoursePaidTier | null = availableTiers.includes(selectedTier)
     ? selectedTier
     : (availableTiers.includes('premium') ? 'premium' : availableTiers[0] ?? null);
@@ -426,10 +456,10 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
     && offers.some(o => o.code === selectedView.offer.code),
   );
 
-  const asideBullets = !needPremium
+  const asideBullets: readonly string[] = !needPremium
     ? c.freePerks
     : activeTier === 'standard'
-      ? c.standardPerks
+      ? (adding ? [...c.standardPerks, c.addKeeps] : c.standardPerks)
       : c.premiumPerks(aiCredits);
 
   const postAuthSubscriptionUrl = activeTier
@@ -469,16 +499,26 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
 
             <p className="ax-modal-foot">
               <SafetyCertificateOutlined aria-hidden />
-              <span>{needPremium ? c.reassurance : c.reassuranceFree}</span>
+              <span>{needPremium ? (polarPay ? c.reassurancePolar : c.reassurance) : c.reassuranceFree}</span>
             </p>
           </aside>
 
           <div className="ax-modal-main">
             <div className="ax-modal-scroll">
               <div className="ax-modal-head">
-                <h2 id="ax-premium-modal-title">{needPremium ? c.modalPremiumTitle : c.modalFreeTitle}</h2>
-                <p>{needPremium ? c.modalPremiumDesc : c.modalFreeDesc}</p>
+                <h2 id="ax-premium-modal-title">{needPremium ? (adding ? c.addTitle : c.modalPremiumTitle) : c.modalFreeTitle}</h2>
+                <p>{needPremium ? (adding ? c.addDesc : c.modalPremiumDesc) : c.modalFreeDesc}</p>
               </div>
+
+              {adding && availableTiers.length > 0 && (
+                <div className="ax-plan-add" role="note">
+                  <span className="ax-plan-add-ico" aria-hidden><CrownFilled /></span>
+                  <div>
+                    <strong>{c.addNoteTitle}</strong>
+                    <p>{c.addNoteText(examUntil)}</p>
+                  </div>
+                </div>
+              )}
 
               {!needPremium ? (
                 <ul className="ax-modal-free-mobile">
@@ -518,14 +558,16 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
                       const isOn = activeTier === tierKey;
                       const pMeta = formatPeriodMeta(period, lang);
                       const isPrem = tierKey === 'premium';
-                      const subSummary = isPrem ? c.tierSummary.premium(aiCredits) : c.tierSummary.standard;
+                      const subSummary = isPrem ? c.tierSummary.premium(aiCredits) : adding ? c.addSummary : c.tierSummary.standard;
+                      const offerSpecial = specialOfferOf(catalog, tierKey);
+                      const offer = offerSpecial ? specialOfferCopy(lang, offerSpecial) : null;
                       return (
                         <button
                           key={tierKey}
                           type="button"
                           role="radio"
                           aria-checked={isOn}
-                          className={`ax-plan-opt${isPrem ? ' is-premium' : ''}${isOn ? ' is-selected' : ''}`}
+                          className={`ax-plan-opt${isPrem ? ' is-premium' : ''}${offer ? ' has-offer' : ''}${isOn ? ' is-selected' : ''}`}
                           onClick={() => setSelectedTier(tierKey)}
                         >
                           <div className="ax-plan-opt-left">
@@ -538,18 +580,16 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
                                     <CrownFilled aria-hidden /> {c.popularTag}
                                   </span>
                                 )}
+                                {!isPrem && adding && <span className="ax-plan-pop">{c.addTag}</span>}
+                                {offer && <span className="ax-plan-offer"><TagFilled aria-hidden /> {offer.tag}</span>}
                               </div>
                               <p className="ax-plan-opt-sub">{subSummary}</p>
+                              {offer && <p className="ax-plan-offer-note">{offer.until}</p>}
                               <p className="ax-plan-opt-meta">
                                 {period === 'monthly'
                                   ? `${v.offer.days} ${lang === 'fr' ? 'jours' : 'days'} · ${v.offer.recurring ? c.autoRenews : c.oneTime}`
                                   : `${pMeta.billed(v.totalFormatted)} · ${v.offer.days} ${lang === 'fr' ? 'jours' : 'days'}`}
                               </p>
-                              {v.offer.charge && (
-                                <p className="ax-plan-opt-fx">
-                                  {c.xofShort(formatPrice(v.offer.charge.amount, v.offer.charge.currency, lang))}
-                                </p>
-                              )}
                             </div>
                           </div>
 
@@ -629,7 +669,7 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
                 ) : (
                   <>
                     {!account.payments ? (
-                      <PremiumRequest lang={lang} />
+                      <PremiumRequest lang={lang} plan={activeTier ?? undefined} period={period} onGo={closePremiumModal} />
                     ) : (
                       <Link
                         to={postAuthSubscriptionUrl.replace('&checkout=1&auto=1', '')}
@@ -702,6 +742,7 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
           eoCredits={premEo}
           userEmail={account.user.email}
           availablePeriods={selectedView.tierData.periods}
+          special={specialOfferOf(catalog, activeTier)}
           onSwitchPeriod={setPeriod}
           onClose={() => setCheckoutOpen(false)}
         />

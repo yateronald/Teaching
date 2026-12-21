@@ -7,24 +7,27 @@ class AdminTab {
   static const users = 1;
   static const companies = 2;
   static const onlineCourses = 3;
-  static const batches = 4;
-  static const demoRequests = 5;
-  static const meetings = 6;
-  static const calendar = 7;
-  static const marketing = 8;
-  static const emails = 9;
-  static const timetable = 10;
-  static const attendance = 11;
-  static const resources = 12;
-  static const examPrep = 13;
-  static const monitoring = 14;
-  static const aiEngine = 15;
-  static const settings = 16;
-  static const profile = 17;
+  static const support = 4;
+  static const feedback = 5;
+  static const specialOffers = 6;
+  static const batches = 7;
+  static const demoRequests = 8;
+  static const meetings = 9;
+  static const calendar = 10;
+  static const marketing = 11;
+  static const emails = 12;
+  static const timetable = 13;
+  static const attendance = 14;
+  static const resources = 15;
+  static const examPrep = 16;
+  static const monitoring = 17;
+  static const aiEngine = 18;
+  static const settings = 19;
+  static const profile = 20;
 }
 
 /// Something another screen asked to open once its tab is shown, e.g. the
 /// dashboard's "New batch" opens the batch editor on the Batches screen.
-enum AdminIntent { newUser, newBatch }
+enum AdminIntent { newUser, newBatch, meetingRequests }
 
 final adminIntentProvider = StateProvider<AdminIntent?>((ref) => null);

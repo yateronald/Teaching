@@ -14,7 +14,10 @@ import { openPremiumModal } from '../../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../../account/PremiumWidget';
 import { freeForAllCopy, isTierLocked, useAccount } from '../../account/store';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
-import { imageUrl } from '../../categories';
+import { CATEGORIES, categoryPath, imageUrl } from '../../categories';
+import { useStudyPath } from '../../studyPath/activityStore';
+import { workspaceCopy } from '../../workspace/copy';
+import { PageHead } from '../../workspace/Page';
 import { absoluteMediaUrl } from '../../mediaUrl';
 import { hubPath, placementPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, TeacherCta } from '../../shell';
@@ -57,7 +60,9 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
   const skills = skillOverview(lang);
   const openSkills = skills.filter(s => s.ready);
   const upcomingSkills = skills.filter(s => !s.ready);
-  const [pickLevel, setPickLevel] = useState<Level>('A1');
+  const saved = useStudyPath();
+  const [chosenLevel, setPickLevel] = useState<Level>();
+  const pickLevel = chosenLevel ?? (account.user && saved.picked ? saved.level : 'A1');
 
   const readingTotal = TEXTS.length + MISSIONS.length;
   const listeningTotal = DIALOGUES.length + EAR.length + LISTENING.length;
@@ -169,6 +174,121 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
     hasPart: openSkills.filter(s => s.path).map(s => ({ '@type': 'CollectionPage', name: s.name, url: `${SITE}${s.path}` })),
   };
 
+  const quickPickCards = (
+    <ul className="px-picks">
+      {quickPicks.map(item => {
+        const tier: Tier = itemTier(item.tierKey);
+        const locked = isTierLocked(account, tier);
+        return (
+          <li key={item.id}>
+            <Link
+              to={item.to}
+              onClick={e => {
+                if (!locked) return;
+                e.preventDefault();
+                openPremiumModal({ title: item.title, subtitle: item.summary, tier, kind: 'practice', level: item.level, to: item.to });
+              }}
+              className={`px-pick is-${item.kind}${locked ? ' ax-locked-card ax-locked-copy' : ''}`}
+            >
+              <div className="px-pick-top">
+                <LevelChip level={item.level} size="sm" />
+                <span className="px-pick-badge">{item.badge}</span>
+              </div>
+              {item.sample && <p className="px-pick-sample" lang="fr">{item.sample}</p>}
+              <h3 lang="fr">{item.title}</h3>
+              <p className="px-pick-sum">{item.summary}</p>
+              <div className="px-pick-foot">
+                <span>{item.meta}</span>
+                {locked
+                  ? <LockActionPill lang={lang} tier={tier} compact />
+                  : <span className="px-pick-go" aria-hidden>{lang === 'fr' ? 'Essayer' : 'Try'} <ArrowRightOutlined /></span>}
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  // ── The signed-in learner's page: the three studios, a quick start at the learner's
+  // level, then the courses that train one skill. No presentation of the product:
+  // the learner already uses it.
+  if (account.user) {
+    const w = workspaceCopy(lang);
+    const fr = lang === 'fr';
+    const studios = openSkills.map(s => {
+      const isReading = s.id === 'reading';
+      const isListening = s.id === 'listening';
+      return {
+        s,
+        total: isReading ? readingTotal : isListening ? listeningTotal : dictationTotal,
+        span: isReading ? 'A1–C1' : 'A1–C2',
+        parts: isReading
+          ? [
+              { label: fr ? 'Textes avec audio' : 'Texts with audio', count: TEXTS.length, to: `${readingPath(lang)}#texts` },
+              { label: fr ? 'Missions de lecture' : 'Reading missions', count: MISSIONS.length, to: `${readingPath(lang)}#missions` },
+            ]
+          : isListening
+            ? [
+                { label: fr ? 'Dialogues' : 'Dialogues', count: DIALOGUES.length, to: `${listeningPath(lang)}#dialogues` },
+                { label: fr ? 'Entraîner son oreille' : 'Ear training', count: EAR.length, to: `${listeningPath(lang)}#ear` },
+                { label: fr ? 'Documents réels' : 'Real documents', count: LISTENING.length, to: `${listeningPath(lang)}#documents` },
+              ]
+            : [{ label: fr ? 'Dictées guidées' : 'Guided dictations', count: DICTATIONS.length, to: dictationPath(lang) }],
+      };
+    });
+    return (
+      <LearnShell
+        lang={lang}
+        alternates={{ en: practicePath('en'), fr: practicePath('fr') }}
+        seo={{ title: p.metaTitle, description: p.metaDescription, path: practicePath(lang), jsonLd, image: absoluteMediaUrl(imageUrl('cat-reading')) }}
+      >
+        <div className="lp-wrap ws-section ws-practicepage">
+          <PageHead title={w.practice} sub={w.practiceSub} />
+          <ul className="ws-studios">
+            {studios.map(({ s, total, span, parts }) => (
+              <li key={s.id}>
+                <article className="ws-studio">
+                  <div className="ws-studio-img">
+                    <img src={imageUrl(s.image, 640)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+                    <span className="ws-studio-ico" aria-hidden>{s.icon}</span>
+                  </div>
+                  <div className="ws-studio-body">
+                    <h2><Link to={s.path!} className="lx-stretch">{s.name}</Link></h2>
+                    <p className="ws-studio-meta">{w.activitiesCount(total)} · {span}</p>
+                    <p>{s.desc}</p>
+                    <div className="ws-studio-parts">
+                      {parts.map(part => <Link key={part.label} to={part.to}>{part.label} <b>{part.count}</b></Link>)}
+                    </div>
+                    <span className="ws-studio-go" aria-hidden>{w.open} <ArrowRightOutlined /></span>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+
+          <div className="ws-sub">
+            <h2 id="px-picks-title">{w.quickStart}</h2>
+            <div className="ws-seg" role="group" aria-label={ui.level}>
+              {LEVELS.map(lv => (
+                <button key={lv} type="button" aria-pressed={pickLevel === lv} onClick={() => setPickLevel(lv)}
+                  className={saved.picked && lv === saved.level ? 'is-mine' : undefined}>{lv}</button>
+              ))}
+            </div>
+          </div>
+          {quickPickCards}
+          <PremiumInfoWidget lang={lang} variant="banner" />
+
+          <div className="ws-sub"><h2>{w.skillCourses}</h2><p>{w.skillCoursesSub}</p></div>
+          <nav className="ws-chips" aria-label={w.skillCourses}>
+            {CATEGORIES.filter(cat => ['grammar', 'verbs', 'conjugation', 'conversation', 'pronunciation', 'spelling', 'expressions'].includes(cat.id))
+              .map(cat => <Link key={cat.id} to={categoryPath(cat, lang)}>{tx(cat.name, lang)} <ArrowRightOutlined /></Link>)}
+          </nav>
+        </div>
+      </LearnShell>
+    );
+  }
+
   return (
     <LearnShell
       lang={lang}
@@ -233,7 +353,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
                     <span className="px-hc-ico"><CustomerServiceOutlined /></span>
                     <span>
                       <strong>{lang === 'fr' ? 'Atelier d’écoute' : 'Listening studio'}</strong>
-                      <small>{DIALOGUES.length} dialogues · {EAR.length} {lang === 'fr' ? 'oreille' : 'ear'} · {LISTENING.length} docs · A1–C2</small>
+                      <small>{lang === 'fr' ? `${DIALOGUES.length} dialogues` : `${DIALOGUES.length} dialogues`} · {EAR.length} {lang === 'fr' ? 'oreille' : 'ear'} · {lang === 'fr' ? `${LISTENING.length} docs` : `${LISTENING.length} docs`} · A1–C2</small>
                     </span>
                     <ArrowRightOutlined className="px-hc-go" aria-hidden />
                   </Link>
@@ -390,39 +510,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
             </div>
           </header>
 
-          <ul className="px-picks">
-            {quickPicks.map(item => {
-              const tier: Tier = itemTier(item.tierKey);
-              const locked = isTierLocked(account, tier);
-              return (
-                <li key={item.id}>
-                  <Link
-                    to={item.to}
-                    onClick={e => {
-                      if (!locked) return;
-                      e.preventDefault();
-                      openPremiumModal({ title: item.title, subtitle: item.summary, tier, kind: 'practice', level: item.level, to: item.to });
-                    }}
-                    className={`px-pick is-${item.kind}${locked ? ' ax-locked-card ax-locked-copy' : ''}`}
-                  >
-                    <div className="px-pick-top">
-                      <LevelChip level={item.level} size="sm" />
-                      <span className="px-pick-badge">{item.badge}</span>
-                    </div>
-                    {item.sample && <p className="px-pick-sample" lang="fr">{item.sample}</p>}
-                    <h3 lang="fr">{item.title}</h3>
-                    <p className="px-pick-sum">{item.summary}</p>
-                    <div className="px-pick-foot">
-                      <span>{item.meta}</span>
-                      {locked
-                        ? <LockActionPill lang={lang} tier={tier} compact />
-                        : <span className="px-pick-go" aria-hidden>{lang === 'fr' ? 'Essayer' : 'Try'} <ArrowRightOutlined /></span>}
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          {quickPickCards}
 
           <PremiumInfoWidget lang={lang} variant="banner" />
         </div>

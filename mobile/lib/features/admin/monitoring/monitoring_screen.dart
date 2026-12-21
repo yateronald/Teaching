@@ -1,16 +1,23 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:dio/dio.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_client.dart';
+import '../../../core/api/api_endpoints.dart';
 import '../../../core/auth/auth_notifier.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
+import '../common/admin_export.dart';
 import '../common/admin_kit.dart';
 import 'world_map.dart';
+
+part 'monitoring_live.dart';
+part 'monitoring_performance.dart';
 
 /// Who visits the public website, from where, and how fast it is for them,
 /// next to the health of the platform. Aggregates only: no visitor is stored.
@@ -21,15 +28,25 @@ class MonitoringScreen extends ConsumerStatefulWidget {
   ConsumerState<MonitoringScreen> createState() => _MonitoringScreenState();
 }
 
-class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
+class _MonitoringScreenState extends ConsumerState<MonitoringScreen> with WidgetsBindingObserver {
+  /// How often the live section asks again, as on the website.
+  static const _liveEvery = Duration(seconds: 5);
+
   String _tab = 'overview';
   String _range = '7d';
   final Map<String, Map<String, dynamic>> _data = {};
+  final Map<String, DateTime> _refreshed = {};
   bool _loading = true;
   bool _denied = false;
   String? _error;
+  bool _exporting = false;
+
+  // The live section refreshes on its own while the app is in front, unless it is paused.
+  bool _auto = true;
+  bool _late = false;
+  bool _inFront = true;
+  bool _busy = false;
   Timer? _timer;
-  DateTime? _refreshed;
   // Only the latest request may fill the screen: an older answer arriving
   // late (another period, another tab) is dropped.
   int _latest = 0;
@@ -37,13 +54,32 @@ class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
+  }
+
+  /// Nothing is asked while the app is in the background; it catches up when it comes back.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final front = state == AppLifecycleState.resumed;
+    if (front == _inFront) return;
+    _inFront = front;
+    _schedule();
+    if (front && _tab == 'live' && _auto && !_denied) _load(silent: true);
+  }
+
+  void _schedule() {
+    _timer?.cancel();
+    _timer = null;
+    if (!mounted || _tab != 'live' || !_auto || !_inFront || _denied) return;
+    _timer = Timer.periodic(_liveEvery, (_) => _load(silent: true));
   }
 
   /// The zone the server cuts days and hours in: the one of the admin's
@@ -70,58 +106,114 @@ class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
   }
 
   Future<void> _load({bool silent = false}) async {
+    // A refresh made on its own never starts while another request is on its way.
+    if (silent && _busy) return;
+    final tab = _tab;
+    final live = tab == 'live';
     if (!silent) {
       setState(() {
         _loading = true;
         _error = null;
       });
     }
-    final tab = _tab;
+    _busy = true;
     final mine = ++_latest;
     try {
-      final res = await ref.read(apiClientProvider).get(_path);
+      final res = await ref.read(apiClientProvider).get(_path, options: live ? Options(receiveTimeout: const Duration(seconds: 12)) : null);
       if (!mounted || mine != _latest) return;
       setState(() {
         _data[tab] = J.map(res.data);
+        _refreshed[tab] = DateTime.now();
         _loading = false;
         _error = null;
-        _refreshed = DateTime.now();
+        _denied = false;
+        if (live) _late = false;
       });
     } catch (e) {
       if (!mounted || mine != _latest) return;
+      final shown = _data[tab];
       setState(() {
         _loading = false;
         if (e is ApiException && e.statusCode == 403) {
           _denied = true;
-        } else if (!silent) {
+        } else if (live && shown != null && shown['ready'] != false) {
+          // The last figures stay on screen, and the bar says they are late.
+          _late = true;
+        } else if (!silent || shown == null) {
           _error = apiErrorText(context, e);
         }
       });
+    } finally {
+      if (mine == _latest) _busy = false;
     }
-    _timer?.cancel();
-    if (_tab == 'live' && mounted) {
-      _timer = Timer(const Duration(seconds: 20), () {
-        if (mounted && _tab == 'live') _load(silent: true);
-      });
-    }
+    if (mounted && mine == _latest) _schedule();
   }
 
   void _switch(String tab) {
-    setState(() => _tab = tab);
+    if (tab == _tab) return;
+    setState(() {
+      _tab = tab;
+      _late = false;
+    });
     _load();
+  }
+
+  /// The daily summary of the period, as the website downloads it.
+  Future<void> _export() async {
+    final fr = context.isFrench;
+    setState(() => _exporting = true);
+    try {
+      final res = await ref.read(apiClientProvider).get(
+            '/monitoring/export',
+            queryParameters: {'range': _range, 'tz': _zone},
+            options: Options(responseType: ResponseType.plain),
+          );
+      if (!mounted) return;
+      final rows = <List<Object?>>[
+        for (final line in '${res.data ?? ''}'.split('\n'))
+          if (line.trim().isNotEmpty) [for (final cell in line.trim().split(',')) num.tryParse(cell) ?? cell],
+      ];
+      await saveAdminCsv(
+        context,
+        fileName: 'website-monitoring-$_range-${adminFileDay()}.csv',
+        rows: rows,
+        emptyMessage: fr ? 'Aucune journée à exporter sur cette période.' : 'There is no day to export for this period.',
+      );
+    } catch (_) {
+      if (mounted) adminToast(context, fr ? 'L’export n’a pas pu être préparé.' : 'The export could not be prepared.', error: true);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     if (_denied) {
-      return AdminEmpty(
-        icon: Icons.lock_outline,
-        title: fr ? 'Accès réservé' : 'Restricted access',
-        message: fr ? 'Seuls les administrateurs ayant la clé de suivi peuvent ouvrir cet espace.' : 'Only administrators holding the monitoring key can open this space.',
+      return Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AdminEmpty(
+                icon: Icons.lock_outline,
+                title: fr ? 'Le suivi du site ne vous est pas ouvert' : 'Website monitoring is not open to you',
+                message: fr
+                    ? 'Le suivi du site web ne fait pas partie de vos accès. Un autre administrateur peut l’activer pour votre compte : Utilisateurs, modifier le compte, puis activer « Suivi du site web ».'
+                    : 'Website monitoring is not part of your access. Another administrator can turn it on for your account: Users, edit the account, then switch on “Website monitoring”.',
+              ),
+              const SizedBox(height: 12),
+              AdminButton(fr ? 'Réessayer' : 'Try again', icon: Icons.refresh, primary: false, onPressed: _load),
+            ],
+          ),
+        ),
       );
     }
     final d = _data[_tab];
+    final live = _tab == 'live';
+    final stamp = live ? (d == null || d['ready'] == false ? null : J.date(d['as_of'])) : _refreshed[_tab];
+    final retention = J.i(_data['performance']?['retention_days']);
     return AdminPage(
       onRefresh: _load,
       toolbar: Column(
@@ -139,22 +231,49 @@ class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
               ('live', Icons.sensors, fr ? 'Direct' : 'Live'),
             ],
           ),
-          if (_tab != 'live') ...[
-            const SizedBox(height: 8),
-            AdminFilterChips<String>(
-              options: [
-                FilterOption('24h', fr ? '24 h' : '24h'),
-                FilterOption('7d', fr ? '7 jours' : '7 days'),
-                FilterOption('30d', fr ? '30 jours' : '30 days'),
-                FilterOption('90d', fr ? '90 jours' : '90 days'),
-              ],
-              selected: _range,
-              onSelected: (v) {
-                setState(() => _range = v);
-                _load();
+          const SizedBox(height: 8),
+          if (live)
+            _LiveBar(
+              state: _late ? 'late' : (_auto ? 'on' : 'paused'),
+              seconds: _liveEvery.inSeconds,
+              stamp: stamp,
+              auto: _auto,
+              onAuto: (v) {
+                setState(() => _auto = v);
+                _schedule();
+                if (v) _load(silent: true);
               },
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: AdminFilterChips<String>(
+                    options: [
+                      FilterOption('24h', fr ? '24 h' : '24h'),
+                      FilterOption('7d', fr ? '7 jours' : '7 days'),
+                      FilterOption('30d', fr ? '30 jours' : '30 days'),
+                      FilterOption('90d', fr ? '90 jours' : '90 days'),
+                    ],
+                    selected: _range,
+                    onSelected: (v) {
+                      setState(() => _range = v);
+                      _load();
+                    },
+                  ),
+                ),
+                const SizedBox(width: 4),
+                IconButton(
+                  key: const Key('monitoring-export'),
+                  tooltip: fr ? 'Télécharger le résumé par jour (CSV)' : 'Download the daily summary (CSV)',
+                  constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  onPressed: _exporting ? null : _export,
+                  icon: _exporting
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.file_download_outlined, color: AppColors.adminAccent),
+                ),
+              ],
             ),
-          ],
         ],
       ),
       children: [
@@ -163,7 +282,7 @@ class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
         else if (_error != null && d == null)
           AdminError(message: _error!, onRetry: _load)
         else if (d != null && d['ready'] == false)
-          AdminCard(child: AdminEmpty(icon: Icons.hourglass_empty, title: fr ? 'Pas encore de données' : 'No data yet', message: fr ? 'Les premières visites apparaîtront ici.' : 'The first visits will appear here.'))
+          const _NotSetUp()
         else if (d != null) ...[
           // A failed refresh keeps the last figures, and says so.
           if (_error != null)
@@ -185,10 +304,121 @@ class _MonitoringScreenState extends ConsumerState<MonitoringScreen> {
           if (_tab == 'overview') _Overview(d: d),
           if (_tab == 'geo') _Geo(d: d),
           if (_tab == 'performance') _Performance(d: d),
-          if (_tab == 'live') _Live(d: d, refreshed: _refreshed),
+          if (live) _Live(d: d, current: _auto && !_late),
           if (_tab == 'learning') _Learning(d: d),
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Text(
+              [
+                if (!live && stamp != null) fr ? 'Mis à jour à ${DateFormat('HH:mm:ss').format(stamp)}' : 'Updated ${DateFormat('HH:mm:ss').format(stamp)}',
+                fr
+                    ? 'Les visites sont conservées ${retention > 0 ? retention : 180} jours, puis supprimées. Les visiteurs sont estimés avec un identifiant qui change chaque jour.'
+                    : 'Visits are kept for ${retention > 0 ? retention : 180} days, then deleted. Visitors are estimated with an identifier that changes every day.',
+              ].join(' · '),
+              style: AppTypography.caption.copyWith(color: AppColors.textSubtle, height: 1.4),
+            ),
+          ),
         ],
       ],
+    );
+  }
+}
+
+/// The tables of the monitoring are missing on the server: what to run.
+class _NotSetUp extends StatelessWidget {
+  const _NotSetUp();
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    return AdminCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AdminEmpty(
+            icon: Icons.build_circle_outlined,
+            title: fr ? 'Pas encore installé' : 'Not set up yet',
+            message: fr
+                ? 'Les tables du suivi n’existent pas encore. Lancez la migration du suivi du site sur le serveur : les visites apparaîtront ici en moins d’une minute.'
+                : 'The monitoring tables are missing. Run the website-monitoring migration on the server, and visits will start appearing here within a minute.',
+          ),
+          const SizedBox(height: 10),
+          const _Command('node backend/database/run-site-monitoring-migration.js'),
+        ],
+      ),
+    );
+  }
+}
+
+/// A command to run on the server, as text that can be selected and copied.
+class _Command extends StatelessWidget {
+  final String text;
+  const _Command(this.text);
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(8), border: Border.all(color: AppColors.border)),
+        child: SelectableText(text, style: AppTypography.caption.copyWith(fontFamily: 'monospace', color: AppColors.ink, height: 1.4)),
+      );
+}
+
+/// Under the sections when « Live » is open: whether the figures refresh on
+/// their own, when they were last read, and the switch that pauses them.
+class _LiveBar extends StatelessWidget {
+  /// `on` (refreshing), `paused`, or `late` (the last refresh failed).
+  final String state;
+  final int seconds;
+  final DateTime? stamp;
+  final bool auto;
+  final ValueChanged<bool> onAuto;
+  const _LiveBar({required this.state, required this.seconds, required this.stamp, required this.auto, required this.onAuto});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final color = state == 'late' ? AppColors.warn : (state == 'on' ? AppColors.good : AppColors.textSubtle);
+    final label = switch (state) {
+      'late' => fr ? 'Actualisation en retard' : 'Refresh delayed',
+      'on' => fr ? 'En direct · toutes les $seconds s' : 'Live · every ${seconds}s',
+      _ => fr ? 'En pause' : 'Paused',
+    };
+    final what = fr ? 'Actualisation auto' : 'Auto-refresh';
+    // On a narrow phone the state on the left says it all: the name of the switch is only read aloud.
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        children: [
+          Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, key: const Key('monitoring-live-state'), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                if (stamp != null)
+                  Text(
+                    fr ? 'Mis à jour à ${DateFormat('HH:mm:ss').format(stamp!)}' : 'Updated ${DateFormat('HH:mm:ss').format(stamp!)}',
+                    style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          if (box.maxWidth >= 340) ...[
+            Text(what, style: AppTypography.caption.copyWith(color: AppColors.text)),
+            const SizedBox(width: 4),
+          ],
+          Semantics(
+            label: what,
+            child: Switch.adaptive(
+              key: const Key('monitoring-live-auto'),
+              value: auto,
+              activeTrackColor: AppColors.adminAccent,
+              onChanged: onAuto,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -238,6 +468,7 @@ String _flag(String? code) {
   return String.fromCharCodes([0x1F1E6 + a - 65, 0x1F1E6 + b - 65]);
 }
 
+/// The countries by code, in both languages (the map file only carries shortened English names).
 const _countries = {
   'CA': ('Canada', 'Canada'), 'FR': ('France', 'France'), 'US': ('États-Unis', 'United States'), 'GB': ('Royaume-Uni', 'United Kingdom'),
   'BE': ('Belgique', 'Belgium'), 'CH': ('Suisse', 'Switzerland'), 'IN': ('Inde', 'India'), 'PK': ('Pakistan', 'Pakistan'),
@@ -255,12 +486,61 @@ const _countries = {
   'BR': ('Brésil', 'Brazil'), 'MX': ('Mexique', 'Mexico'), 'CO': ('Colombie', 'Colombia'), 'AR': ('Argentine', 'Argentina'),
   'HT': ('Haïti', 'Haiti'), 'AU': ('Australie', 'Australia'), 'NZ': ('Nouvelle-Zélande', 'New Zealand'), 'SG': ('Singapour', 'Singapore'),
   'MY': ('Malaisie', 'Malaysia'), 'ID': ('Indonésie', 'Indonesia'), 'TH': ('Thaïlande', 'Thailand'), 'LU': ('Luxembourg', 'Luxembourg'),
+  // The rest of the world, so that no section falls back to a bare code.
+  'AT': ('Autriche', 'Austria'), 'AL': ('Albanie', 'Albania'), 'AD': ('Andorre', 'Andorra'), 'BY': ('Biélorussie', 'Belarus'),
+  'BA': ('Bosnie-Herzégovine', 'Bosnia and Herzegovina'), 'BG': ('Bulgarie', 'Bulgaria'), 'HR': ('Croatie', 'Croatia'), 'CY': ('Chypre', 'Cyprus'),
+  'CZ': ('Tchéquie', 'Czechia'), 'DK': ('Danemark', 'Denmark'), 'EE': ('Estonie', 'Estonia'), 'FI': ('Finlande', 'Finland'), 'GR': ('Grèce', 'Greece'),
+  'HU': ('Hongrie', 'Hungary'), 'IS': ('Islande', 'Iceland'), 'LV': ('Lettonie', 'Latvia'), 'LI': ('Liechtenstein', 'Liechtenstein'),
+  'LT': ('Lituanie', 'Lithuania'), 'MT': ('Malte', 'Malta'), 'MD': ('Moldavie', 'Moldova'), 'MC': ('Monaco', 'Monaco'),
+  'ME': ('Monténégro', 'Montenegro'), 'MK': ('Macédoine du Nord', 'North Macedonia'), 'NO': ('Norvège', 'Norway'), 'RS': ('Serbie', 'Serbia'),
+  'SK': ('Slovaquie', 'Slovakia'), 'SI': ('Slovénie', 'Slovenia'), 'SE': ('Suède', 'Sweden'), 'SM': ('Saint-Marin', 'San Marino'),
+  'VA': ('Vatican', 'Vatican City'), 'XK': ('Kosovo', 'Kosovo'), 'GI': ('Gibraltar', 'Gibraltar'), 'FO': ('Îles Féroé', 'Faroe Islands'),
+  'GL': ('Groenland', 'Greenland'), 'JE': ('Jersey', 'Jersey'), 'GG': ('Guernesey', 'Guernsey'), 'IM': ('Île de Man', 'Isle of Man'),
+  'AF': ('Afghanistan', 'Afghanistan'), 'AM': ('Arménie', 'Armenia'), 'AZ': ('Azerbaïdjan', 'Azerbaijan'), 'BH': ('Bahreïn', 'Bahrain'),
+  'BT': ('Bhoutan', 'Bhutan'), 'BN': ('Brunei', 'Brunei'), 'KH': ('Cambodge', 'Cambodia'), 'GE': ('Géorgie', 'Georgia'),
+  'HK': ('Hong Kong', 'Hong Kong'), 'MO': ('Macao', 'Macao'), 'IQ': ('Irak', 'Iraq'), 'IL': ('Israël', 'Israel'), 'JO': ('Jordanie', 'Jordan'),
+  'KZ': ('Kazakhstan', 'Kazakhstan'), 'KW': ('Koweït', 'Kuwait'), 'KG': ('Kirghizistan', 'Kyrgyzstan'), 'LA': ('Laos', 'Laos'),
+  'MV': ('Maldives', 'Maldives'), 'MN': ('Mongolie', 'Mongolia'), 'MM': ('Myanmar', 'Myanmar'), 'KP': ('Corée du Nord', 'North Korea'),
+  'OM': ('Oman', 'Oman'), 'PS': ('Palestine', 'Palestine'), 'SY': ('Syrie', 'Syria'), 'TW': ('Taïwan', 'Taiwan'), 'TJ': ('Tadjikistan', 'Tajikistan'),
+  'TL': ('Timor oriental', 'Timor-Leste'), 'TM': ('Turkménistan', 'Turkmenistan'), 'UZ': ('Ouzbékistan', 'Uzbekistan'), 'YE': ('Yémen', 'Yemen'),
+  'AO': ('Angola', 'Angola'), 'BW': ('Botswana', 'Botswana'), 'BI': ('Burundi', 'Burundi'), 'CV': ('Cap-Vert', 'Cabo Verde'),
+  'CF': ('Centrafrique', 'Central African Republic'), 'TD': ('Tchad', 'Chad'), 'KM': ('Comores', 'Comoros'), 'DJ': ('Djibouti', 'Djibouti'),
+  'GQ': ('Guinée équatoriale', 'Equatorial Guinea'), 'ER': ('Érythrée', 'Eritrea'), 'SZ': ('Eswatini', 'Eswatini'), 'ET': ('Éthiopie', 'Ethiopia'),
+  'GA': ('Gabon', 'Gabon'), 'GM': ('Gambie', 'Gambia'), 'GW': ('Guinée-Bissau', 'Guinea-Bissau'), 'LS': ('Lesotho', 'Lesotho'),
+  'LR': ('Libéria', 'Liberia'), 'LY': ('Libye', 'Libya'), 'MW': ('Malawi', 'Malawi'), 'MR': ('Mauritanie', 'Mauritania'),
+  'MZ': ('Mozambique', 'Mozambique'), 'NA': ('Namibie', 'Namibia'), 'NE': ('Niger', 'Niger'), 'RW': ('Rwanda', 'Rwanda'),
+  'ST': ('Sao Tomé-et-Principe', 'São Tomé and Príncipe'), 'SC': ('Seychelles', 'Seychelles'), 'SL': ('Sierra Leone', 'Sierra Leone'),
+  'SO': ('Somalie', 'Somalia'), 'SS': ('Soudan du Sud', 'South Sudan'), 'SD': ('Soudan', 'Sudan'), 'TZ': ('Tanzanie', 'Tanzania'),
+  'UG': ('Ouganda', 'Uganda'), 'EH': ('Sahara occidental', 'Western Sahara'), 'ZM': ('Zambie', 'Zambia'), 'ZW': ('Zimbabwe', 'Zimbabwe'),
+  'RE': ('La Réunion', 'Réunion'), 'YT': ('Mayotte', 'Mayotte'), 'AG': ('Antigua-et-Barbuda', 'Antigua and Barbuda'), 'BS': ('Bahamas', 'Bahamas'),
+  'BB': ('Barbade', 'Barbados'), 'BZ': ('Belize', 'Belize'), 'BO': ('Bolivie', 'Bolivia'), 'CL': ('Chili', 'Chile'),
+  'CR': ('Costa Rica', 'Costa Rica'), 'CU': ('Cuba', 'Cuba'), 'DM': ('Dominique', 'Dominica'), 'DO': ('République dominicaine', 'Dominican Republic'),
+  'EC': ('Équateur', 'Ecuador'), 'SV': ('Salvador', 'El Salvador'), 'GD': ('Grenade', 'Grenada'), 'GT': ('Guatemala', 'Guatemala'),
+  'GY': ('Guyana', 'Guyana'), 'HN': ('Honduras', 'Honduras'), 'JM': ('Jamaïque', 'Jamaica'), 'NI': ('Nicaragua', 'Nicaragua'),
+  'PA': ('Panama', 'Panama'), 'PY': ('Paraguay', 'Paraguay'), 'PE': ('Pérou', 'Peru'), 'KN': ('Saint-Christophe-et-Niévès', 'Saint Kitts and Nevis'),
+  'LC': ('Sainte-Lucie', 'Saint Lucia'), 'VC': ('Saint-Vincent-et-les-Grenadines', 'Saint Vincent and the Grenadines'), 'SR': ('Suriname', 'Suriname'),
+  'TT': ('Trinité-et-Tobago', 'Trinidad and Tobago'), 'UY': ('Uruguay', 'Uruguay'), 'VE': ('Venezuela', 'Venezuela'),
+  'PR': ('Porto Rico', 'Puerto Rico'), 'GP': ('Guadeloupe', 'Guadeloupe'), 'MQ': ('Martinique', 'Martinique'), 'GF': ('Guyane', 'French Guiana'),
+  'BL': ('Saint-Barthélemy', 'Saint Barthélemy'), 'MF': ('Saint-Martin', 'Saint Martin'),
+  'PM': ('Saint-Pierre-et-Miquelon', 'Saint Pierre and Miquelon'), 'BM': ('Bermudes', 'Bermuda'), 'KY': ('Îles Caïmans', 'Cayman Islands'),
+  'AW': ('Aruba', 'Aruba'), 'CW': ('Curaçao', 'Curaçao'), 'FK': ('Îles Malouines', 'Falkland Islands'), 'FJ': ('Fidji', 'Fiji'),
+  'KI': ('Kiribati', 'Kiribati'), 'MH': ('Îles Marshall', 'Marshall Islands'), 'FM': ('Micronésie', 'Micronesia'), 'NR': ('Nauru', 'Nauru'),
+  'PW': ('Palaos', 'Palau'), 'PG': ('Papouasie-Nouvelle-Guinée', 'Papua New Guinea'), 'WS': ('Samoa', 'Samoa'),
+  'SB': ('Îles Salomon', 'Solomon Islands'), 'TO': ('Tonga', 'Tonga'), 'TV': ('Tuvalu', 'Tuvalu'), 'VU': ('Vanuatu', 'Vanuatu'),
+  'NC': ('Nouvelle-Calédonie', 'New Caledonia'), 'PF': ('Polynésie française', 'French Polynesia'), 'WF': ('Wallis-et-Futuna', 'Wallis and Futuna'),
+  'GU': ('Guam', 'Guam'), 'TF': ('Terres australes françaises', 'French Southern Territories'),
 };
 
 String _country(String? code, bool fr) {
   if (code == null || code.isEmpty || code == '??') return fr ? 'Inconnu' : 'Unknown';
-  final n = _countries[code.toUpperCase()];
-  return n == null ? code.toUpperCase() : (fr ? n.$1 : n.$2);
+  final up = code.toUpperCase();
+  final n = _countries[up];
+  if (n != null) return fr ? n.$1 : n.$2;
+  // Not in the list above: the name the map carries once a map has been shown, then the code.
+  for (final shape in WorldShapes.loaded?.countries ?? const <CountryShape>[]) {
+    if (shape.code == up) return shape.name;
+  }
+  return up;
 }
 
 String _duration(num seconds) {
@@ -287,6 +567,23 @@ String _channelName(String c, bool fr) =>
     }[c] ??
     c;
 
+String _deviceName(String d, bool fr) =>
+    {
+      'phone': fr ? 'Téléphone' : 'Phone',
+      'tablet': fr ? 'Tablette' : 'Tablet',
+      'desktop': fr ? 'Ordinateur' : 'Computer',
+    }[d.toLowerCase()] ??
+    (d.isEmpty ? (fr ? 'Inconnu' : 'Unknown') : d[0].toUpperCase() + d.substring(1));
+
+/// A quiet sentence where a card has nothing to show.
+class _Note extends StatelessWidget {
+  final String text;
+  const _Note(this.text);
+
+  @override
+  Widget build(BuildContext context) => Text(text, style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted, height: 1.4));
+}
+
 String _ms(num? v) => v == null ? '—' : v >= 1000 ? '${(v / 1000).toStringAsFixed(1)} s' : '${v.round()} ms';
 
 /// The change against the previous period of the same length: a percentage,
@@ -299,7 +596,10 @@ class _Delta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (change == null) return const SizedBox.shrink();
+    // Nothing to compare with: the period before has no figure.
+    if (change == null) {
+      return Text(context.isFrench ? 'pas de données antérieures' : 'no earlier data', style: AppTypography.caption.copyWith(color: AppColors.textSubtle));
+    }
     if (change == 0) {
       return Text(context.isFrench ? '= stable' : '= no change', style: AppTypography.caption.copyWith(color: AppColors.textSubtle));
     }
@@ -311,19 +611,30 @@ class _Delta extends StatelessWidget {
   }
 }
 
+/// A list of names with a share bar: the shape every breakdown here uses.
 class _Bars extends StatelessWidget {
   final List<(String, num)> rows;
   final String Function(num)? value;
   final Color color;
-  const _Bars(this.rows, {this.value, this.color = AppColors.adminAccent});
+
+  /// What to say under each name, in the order of [rows].
+  final List<String?>? subs;
+
+  /// The whole the rows are a part of: each line then also says its share.
+  final num? total;
+
+  /// What to say when there is no row.
+  final String? empty;
+  const _Bars(this.rows, {this.value, this.color = AppColors.adminAccent, this.subs, this.total, this.empty});
 
   @override
   Widget build(BuildContext context) {
-    if (rows.isEmpty) return Text('—', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted));
+    final fr = context.isFrench;
+    if (rows.isEmpty) return _Note(empty ?? (fr ? 'Rien pour l’instant.' : 'Nothing yet.'));
     final max = rows.map((r) => r.$2).fold<num>(1, math.max);
     return Column(
       children: [
-        for (final r in rows)
+        for (var i = 0; i < rows.length; i++)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Column(
@@ -331,14 +642,22 @@ class _Bars extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Expanded(child: Text(r.$1, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600, color: AppColors.text), maxLines: 1, overflow: TextOverflow.ellipsis)),
-                    Text(value?.call(r.$2) ?? AdminFmt.number(context, r.$2), style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800)),
+                    Expanded(child: Text(rows[i].$1, style: AppTypography.caption.copyWith(fontWeight: FontWeight.w600, color: AppColors.text), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    const SizedBox(width: 8),
+                    Text(value?.call(rows[i].$2) ?? AdminFmt.number(context, rows[i].$2), style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800)),
+                    if (total != null)
+                      SizedBox(
+                        width: 42,
+                        child: Text(_share(rows[i].$2, total!, fr), textAlign: TextAlign.right, style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted)),
+                      ),
                   ],
                 ),
+                if (subs != null && i < subs!.length && subs![i] != null)
+                  Text(subs![i]!, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted)),
                 const SizedBox(height: 3),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(value: (r.$2 / max).toDouble(), minHeight: 5, color: color, backgroundColor: AppColors.borderSoft),
+                  child: LinearProgressIndicator(value: (rows[i].$2 / max).clamp(0, 1).toDouble(), minHeight: 5, color: color, backgroundColor: AppColors.borderSoft),
                 ),
               ],
             ),
@@ -348,20 +667,81 @@ class _Bars extends StatelessWidget {
   }
 }
 
+/// « Show all 24 » under a list cut short, and « Show fewer » once it is open.
+class _More extends StatelessWidget {
+  final bool all;
+  final int total;
+  final VoidCallback onTap;
+  const _More({super.key, required this.all, required this.total, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton(
+        style: TextButton.styleFrom(minimumSize: const Size(0, 44), foregroundColor: AppColors.adminAccent),
+        onPressed: onTap,
+        child: Text(all ? (fr ? 'En afficher moins' : 'Show fewer') : (fr ? 'Afficher les $total' : 'Show all $total')),
+      ),
+    );
+  }
+}
+
+const _languages = {
+  'fr': ('Français', 'French'), 'en': ('Anglais', 'English'), 'es': ('Espagnol', 'Spanish'), 'pt': ('Portugais', 'Portuguese'),
+  'de': ('Allemand', 'German'), 'it': ('Italien', 'Italian'), 'nl': ('Néerlandais', 'Dutch'), 'ar': ('Arabe', 'Arabic'),
+  'hi': ('Hindi', 'Hindi'), 'pa': ('Pendjabi', 'Punjabi'), 'ur': ('Ourdou', 'Urdu'), 'bn': ('Bengali', 'Bengali'),
+  'gu': ('Gujarati', 'Gujarati'), 'ta': ('Tamoul', 'Tamil'), 'te': ('Télougou', 'Telugu'), 'ml': ('Malayalam', 'Malayalam'),
+  'mr': ('Marathi', 'Marathi'), 'kn': ('Kannada', 'Kannada'), 'ne': ('Népalais', 'Nepali'), 'si': ('Cingalais', 'Sinhala'),
+  'fa': ('Persan', 'Persian'), 'tr': ('Turc', 'Turkish'), 'ru': ('Russe', 'Russian'), 'uk': ('Ukrainien', 'Ukrainian'),
+  'pl': ('Polonais', 'Polish'), 'ro': ('Roumain', 'Romanian'), 'zh': ('Chinois', 'Chinese'), 'ja': ('Japonais', 'Japanese'),
+  'ko': ('Coréen', 'Korean'), 'vi': ('Vietnamien', 'Vietnamese'), 'th': ('Thaï', 'Thai'), 'id': ('Indonésien', 'Indonesian'),
+  'ms': ('Malais', 'Malay'), 'tl': ('Tagalog', 'Tagalog'), 'sw': ('Swahili', 'Swahili'), 'am': ('Amharique', 'Amharic'),
+  'ha': ('Haoussa', 'Hausa'), 'yo': ('Yoruba', 'Yoruba'), 'ig': ('Igbo', 'Igbo'), 'wo': ('Wolof', 'Wolof'),
+  'ht': ('Créole haïtien', 'Haitian Creole'), 'he': ('Hébreu', 'Hebrew'), 'el': ('Grec', 'Greek'), 'sv': ('Suédois', 'Swedish'),
+  'da': ('Danois', 'Danish'), 'no': ('Norvégien', 'Norwegian'), 'nb': ('Norvégien', 'Norwegian'), 'fi': ('Finnois', 'Finnish'),
+  'cs': ('Tchèque', 'Czech'), 'hu': ('Hongrois', 'Hungarian'), 'bg': ('Bulgare', 'Bulgarian'), 'sr': ('Serbe', 'Serbian'),
+  'hr': ('Croate', 'Croatian'), 'ca': ('Catalan', 'Catalan'),
+};
+
+/// "pa" → "Punjabi": the language of a visitor's browser, by name.
+String _languageName(String code, bool fr) {
+  if (code.isEmpty || code == '??') return fr ? 'Inconnue' : 'Unknown';
+  final n = _languages[code.toLowerCase()];
+  return n == null ? code.toUpperCase() : (fr ? n.$1 : n.$2);
+}
+
 // ── Audience ───────────────────────────────────────────────────────────────
 
 class _Overview extends StatelessWidget {
   final Map<String, dynamic> d;
   const _Overview({required this.d});
 
+  /// How many lines a breakdown shows, as on the website.
+  static const _top = 12;
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
+    String n(num v) => AdminFmt.number(context, v);
     final k = J.map(d['kpis']);
     final change = J.map(k['change']);
     final series = J.list(d['series']);
     final hourly = J.s(J.map(d['range'])['bucket']) == 'hour';
-    List<(String, num)> named(dynamic list, [String key = 'name']) => [for (final r in J.list(list).take(8)) (J.s(r[key]).isEmpty ? '—' : J.s(r[key]), J.n(r['visits']))];
+    final countries = J.list(d['countries']);
+    final pages = J.list(d['pages']).take(_top).toList();
+    final entries = J.list(d['entry_pages']);
+    final channels = J.list(d['channels']);
+    final referrers = J.list(d['referrers']);
+    final campaigns = J.list(d['campaigns']);
+    final devices = J.list(d['devices']);
+    final browsers = J.list(d['browsers']);
+    final systems = J.list(d['systems']);
+    final languages = J.list(d['languages']);
+    num sum(List<Map<String, dynamic>> rows) => rows.fold<num>(0, (t, r) => t + J.n(r['visits']));
+    List<(String, num)> named(List<Map<String, dynamic>> rows, String Function(String) label) => [for (final r in rows) (label(J.s(r['name'])), J.n(r['visits']))];
+    String other(String name) => name.isEmpty ? (fr ? 'Autre' : 'Other') : name;
     String channel(String c) => {
           'direct': fr ? 'Direct' : 'Direct',
           'search': fr ? 'Moteurs de recherche' : 'Search engines',
@@ -375,48 +755,44 @@ class _Overview extends StatelessWidget {
     final bouncePoints = change.containsKey('bounce_points');
     final perVisit = J.n(k['pages_per_session']);
     final untracked = J.i(k['anonymous_visits']);
+    final visits = J.n(k['visits']);
+    // Where people come from is counted on visits (their first page), so those shares are of visits.
+    final arrivals = sum(channels);
+    final muted = AppTypography.caption.copyWith(color: AppColors.textMuted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AdminGrid(
           minTileWidth: 150,
-          maxColumns: 5,
+          maxColumns: 3,
           spacing: 10,
           children: [
             _Kpi(
               fr ? 'Visiteurs' : 'Visitors',
-              AdminFmt.number(context, J.n(k['visitors'])),
+              n(J.n(k['visitors'])),
               _Delta(change['visitors'] as num?),
-              sub: untracked > 0 ? (fr ? 'dont $untracked pages sans suivi' : '$untracked pages untracked') : null,
+              sub: untracked > 0 ? (fr ? '${n(untracked)} pages vues sans suivi' : '${n(untracked)} pages untracked') : null,
             ),
-            _Kpi(fr ? 'Pages vues' : 'Page views', AdminFmt.number(context, J.n(k['visits'])), _Delta(change['visits'] as num?)),
+            _Kpi(fr ? 'Pages vues' : 'Page views', n(visits), _Delta(change['visits'] as num?)),
             _Kpi(
               fr ? 'Visites' : 'Visits',
-              AdminFmt.number(context, J.n(k['sessions'])),
+              n(J.n(k['sessions'])),
               _Delta(change['sessions'] as num?),
               sub: perVisit > 0 ? (fr ? '$perVisit pages par visite' : '$perVisit pages per visit') : null,
             ),
             _Kpi(
               fr ? 'Taux de rebond' : 'Bounce rate',
-              '${J.n(k['bounce_rate']).round()}%',
+              fr ? '${J.n(k['bounce_rate']).round()} %' : '${J.n(k['bounce_rate']).round()}%',
               bouncePoints ? _Delta(change['bounce_points'] as num?, lowerIsBetter: true, points: true) : _Delta(change['bounce_rate'] as num?, lowerIsBetter: true),
             ),
             _Kpi(fr ? 'Temps par page' : 'Time on page', _duration(J.n(k['avg_seconds'])), _Delta(change['avg_seconds'] as num?)),
+            _Kpi(
+              fr ? 'Visiteurs estimés' : 'Estimated visitors',
+              n(J.n(k['live_visitors'])),
+              Text(fr ? '5 dernières minutes' : 'Last 5 minutes', style: AppTypography.caption.copyWith(color: AppColors.textSubtle)),
+            ),
           ],
         ),
-        if (J.i(k['live_visitors']) > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Row(
-              children: [
-                const Icon(Icons.fiber_manual_record, size: 12, color: AppColors.good),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(fr ? '${J.i(k['live_visitors'])} visiteur(s) en ce moment' : '${J.i(k['live_visitors'])} visitor(s) right now', style: AppTypography.bodySmall.copyWith(color: AppColors.good, fontWeight: FontWeight.w700)),
-                ),
-              ],
-            ),
-          ),
         const SizedBox(height: 14),
         AdminCard(
           title: fr ? 'Trafic' : 'Traffic',
@@ -428,12 +804,12 @@ class _Overview extends StatelessWidget {
               _Key(AppColors.good, fr ? 'Visiteurs' : 'Visitors'),
             ]),
           ),
-          child: Container(
-            height: 180,
-            padding: const EdgeInsets.only(right: 14),
-            child: series.isEmpty
-                ? const Center(child: Text('—'))
-                : LineChart(
+          child: series.isEmpty
+              ? _Note(fr ? 'Aucune visite sur cette période.' : 'No visits in this period yet.')
+              : Container(
+                  height: 180,
+                  padding: const EdgeInsets.only(right: 14),
+                  child: LineChart(
                     LineChartData(
                       minY: 0,
                       gridData: FlGridData(show: true, drawVerticalLine: false, getDrawingHorizontalLine: (_) => const FlLine(color: AppColors.borderSoft, strokeWidth: 1)),
@@ -482,7 +858,7 @@ class _Overview extends StatelessWidget {
                       ],
                     ),
                   ),
-          ),
+                ),
         ),
         const SizedBox(height: 14),
         AdminGrid(
@@ -490,40 +866,83 @@ class _Overview extends StatelessWidget {
           maxColumns: 2,
           children: [
             AdminCard(
+              title: fr ? 'Pays' : 'Countries',
+              icon: Icons.public,
+              action: countries.isEmpty ? null : Text(fr ? '${countries.length} sur la période' : '${countries.length} in this period', style: muted),
+              child: _Bars(
+                [for (final c in countries.take(_top)) ('${_flag(J.s(c['country']))}  ${_country(J.s(c['country']), fr)}', J.n(c['visits']))],
+                subs: [
+                  for (final c in countries.take(_top))
+                    fr ? '${n(J.n(c['visitors']))} ${J.i(c['visitors']) <= 1 ? 'visiteur' : 'visiteurs'}' : '${n(J.n(c['visitors']))} visitor${J.i(c['visitors']) == 1 ? '' : 's'}',
+                ],
+                total: visits,
+                color: AppColors.good,
+                empty: fr ? 'Aucun pays n’a encore pu être déterminé.' : 'No country could be worked out yet.',
+              ),
+            ),
+            AdminCard(
               title: fr ? 'Pages les plus vues' : 'Top pages',
               icon: Icons.article_outlined,
-              child: _Bars([for (final p in J.list(d['pages']).take(8)) (J.s(p['path']), J.n(p['visits']))]),
+              child: _Bars(
+                [for (final p in pages) (J.s(p['path']), J.n(p['visits']))],
+                // Under each page, the average time it stayed on screen.
+                subs: [for (final p in pages) J.n(p['avg_seconds']) > 0 ? (fr ? '${_duration(J.n(p['avg_seconds']))} par page' : '${_duration(J.n(p['avg_seconds']))} on the page') : null],
+                total: visits,
+              ),
             ),
-            if (J.list(d['entry_pages']).isNotEmpty)
+            if (entries.isNotEmpty)
               AdminCard(
                 title: fr ? 'Pages d’entrée' : 'Entry pages',
                 icon: Icons.login,
-                child: _Bars([for (final p in J.list(d['entry_pages']).take(8)) (J.s(p['path']), J.n(p['visits']))], color: const Color(0xFF0D9488)),
+                action: Text(fr ? 'début des visites' : 'where visits begin', style: muted),
+                child: _Bars([for (final p in entries.take(_top)) (J.s(p['path']), J.n(p['visits']))], total: sum(entries), color: const Color(0xFF0D9488)),
               ),
             AdminCard(
-              title: fr ? "D'où ils viennent (visites)" : 'Where they come from (visits)',
+              title: fr ? 'Comment ils arrivent' : 'How people arrive',
               icon: Icons.alt_route,
-              child: _Bars([for (final c in J.list(d['channels'])) (channel(J.s(c['channel'])), J.n(c['visits']))], color: const Color(0xFF0891B2)),
+              action: Text(fr ? 'visites' : 'visits', style: muted),
+              child: _Bars([for (final c in channels) (channel(J.s(c['channel'])), J.n(c['visits']))], total: arrivals, color: const Color(0xFF0891B2)),
             ),
             AdminCard(
-              title: fr ? 'Pays' : 'Countries',
-              icon: Icons.public,
-              child: _Bars([for (final c in J.list(d['countries']).take(8)) ('${_flag(J.s(c['country']))}  ${_country(J.s(c['country']), fr)}', J.n(c['visits']))], color: AppColors.good),
+              title: fr ? 'Sites référents' : 'Referring sites',
+              icon: Icons.link,
+              action: Text(fr ? 'visites' : 'visits', style: muted),
+              child: _Bars(
+                [for (final r in referrers) (J.s(r['host']).isEmpty ? '—' : J.s(r['host']), J.n(r['visits']))],
+                total: arrivals,
+                color: const Color(0xFF7C3AED),
+                empty: fr ? 'Aucun site n’a encore envoyé de visiteur ici.' : 'No site has linked a visitor here yet.',
+              ),
             ),
-            AdminCard(title: fr ? 'Sites référents' : 'Referrers', icon: Icons.link, child: _Bars(named(d['referrers'], 'host'), color: const Color(0xFF7C3AED))),
-            AdminCard(title: fr ? 'Appareils' : 'Devices', icon: Icons.devices_other, child: _Bars(named(d['devices']), color: AppColors.warn)),
-            AdminCard(title: fr ? 'Navigateurs' : 'Browsers', icon: Icons.web, child: _Bars(named(d['browsers']), color: const Color(0xFF2563EB))),
-            AdminCard(title: fr ? 'Systèmes' : 'Systems', icon: Icons.computer, child: _Bars(named(d['systems']), color: const Color(0xFF0D9488))),
-            AdminCard(title: fr ? 'Langues' : 'Languages', icon: Icons.translate, child: _Bars(named(d['languages']), color: const Color(0xFFDB2777))),
-            if (J.list(d['campaigns']).isNotEmpty)
+            if (campaigns.isNotEmpty)
               AdminCard(
                 title: fr ? 'Campagnes' : 'Campaigns',
                 icon: Icons.campaign_outlined,
-                child: _Bars([
-                  for (final c in J.list(d['campaigns']).take(8))
-                    ([J.s(c['name']), J.s(c['source']), J.s(c['medium'])].where((s) => s.isNotEmpty).join(' · '), J.n(c['visits'])),
-                ]),
+                child: _Bars(
+                  [
+                    for (final c in campaigns)
+                      (J.s(c['name']).isNotEmpty ? J.s(c['name']) : (J.s(c['source']).isNotEmpty ? J.s(c['source']) : (fr ? 'Campagne' : 'Campaign')), J.n(c['visits'])),
+                  ],
+                  subs: [
+                    for (final c in campaigns)
+                      [J.s(c['source']), J.s(c['medium'])].where((s) => s.isNotEmpty).isEmpty ? null : [J.s(c['source']), J.s(c['medium'])].where((s) => s.isNotEmpty).join(' · '),
+                  ],
+                  total: arrivals,
+                  color: AppColors.bad,
+                ),
               ),
+            AdminCard(
+              title: fr ? 'Appareils' : 'Devices',
+              icon: Icons.devices_other,
+              child: _Bars(named(devices, (name) => _deviceName(name, fr)), total: sum(devices), color: AppColors.warn),
+            ),
+            AdminCard(title: fr ? 'Navigateurs' : 'Browsers', icon: Icons.web, child: _Bars(named(browsers, other), total: sum(browsers), color: const Color(0xFF2563EB))),
+            AdminCard(title: fr ? 'Systèmes' : 'Systems', icon: Icons.computer, child: _Bars(named(systems, other), total: sum(systems), color: const Color(0xFF0D9488))),
+            AdminCard(
+              title: fr ? 'Langues' : 'Languages',
+              icon: Icons.translate,
+              child: _Bars(named(languages, (code) => _languageName(code, fr)), total: sum(languages), color: const Color(0xFFDB2777)),
+            ),
           ],
         ),
       ],
@@ -549,7 +968,7 @@ class _Kpi extends StatelessWidget {
   final String value;
   final Widget delta;
   final String? sub;
-  const _Kpi(this.label, this.value, this.delta, {this.sub});
+  const _Kpi(this.label, this.value, this.delta, {super.key, this.sub});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -853,7 +1272,10 @@ class _RankRow extends StatelessWidget {
 class _Fact extends StatelessWidget {
   final String label;
   final String value;
-  const _Fact(this.label, this.value);
+
+  /// Red for a figure that needs attention; the usual ink otherwise.
+  final Color? color;
+  const _Fact(this.label, this.value, {this.color});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -861,237 +1283,29 @@ class _Fact extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11)),
-          Text(value, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700)),
+          Text(value, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: color)),
         ],
       );
-}
-
-// ── Performance ────────────────────────────────────────────────────────────
-
-class _Performance extends StatelessWidget {
-  final Map<String, dynamic> d;
-  const _Performance({required this.d});
-
-  @override
-  Widget build(BuildContext context) {
-    final fr = context.isFrench;
-    final api = J.map(d['api']);
-    final health = J.map(d['health']);
-    Color rating(String r) => r == 'good' ? AppColors.good : r == 'fair' ? AppColors.warn : r == 'poor' ? AppColors.bad : AppColors.textSubtle;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AdminCard(
-          title: fr ? 'Signaux web essentiels (p75)' : 'Core web vitals (p75)',
-          icon: Icons.speed,
-          child: AdminGrid(
-            minTileWidth: 150,
-            maxColumns: 4,
-            spacing: 10,
-            children: [
-              for (final v in J.list(d['vitals']))
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: rating(J.s(v['rating'])).withValues(alpha: 0.06), borderRadius: BorderRadius.circular(12), border: Border.all(color: rating(J.s(v['rating'])).withValues(alpha: 0.3))),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(J.s(v['label']).isEmpty ? J.s(v['key']).toUpperCase() : J.s(v['label']), style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 4),
-                      Text(
-                        v['p75'] == null ? '—' : J.s(v['unit']) == 'score' ? (J.n(v['p75']) / 1000).toStringAsFixed(3) : _ms(J.n(v['p75'])),
-                        style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.w800, color: rating(J.s(v['rating']))),
-                      ),
-                      Text(fr ? '${J.i(v['samples'])} mesures' : '${J.i(v['samples'])} samples', style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted)),
-                      const SizedBox(height: 6),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(3),
-                        child: SizedBox(
-                          height: 6,
-                          child: Row(children: [
-                            if (J.i(v['good_count']) > 0) Expanded(flex: J.i(v['good_count']), child: Container(color: AppColors.good)),
-                            if (J.i(v['fair_count']) > 0) Expanded(flex: J.i(v['fair_count']), child: Container(color: AppColors.warn)),
-                            if (J.i(v['poor_count']) > 0) Expanded(flex: J.i(v['poor_count']), child: Container(color: AppColors.bad)),
-                            if (J.i(v['good_count']) + J.i(v['fair_count']) + J.i(v['poor_count']) == 0) Expanded(child: Container(color: AppColors.borderSoft)),
-                          ]),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        AdminGrid(
-          minTileWidth: 320,
-          maxColumns: 2,
-          children: [
-            AdminCard(
-              title: fr ? 'Pages les plus lentes' : 'Slowest pages',
-              icon: Icons.hourglass_bottom,
-              child: _Bars([for (final p in J.list(d['slowest']).take(8)) (J.s(p['path']), J.n(p['lcp_p75']))], value: _ms, color: AppColors.warn),
-            ),
-            AdminCard(
-              title: fr ? 'API de la plateforme' : 'Platform API',
-              icon: Icons.dns_outlined,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 8,
-                    children: [
-                      _Fact(fr ? 'Requêtes' : 'Requests', AdminFmt.number(context, J.n(api['requests']))),
-                      _Fact(fr ? 'Temps moyen' : 'Average', _ms(J.n(api['avg_ms']))),
-                      _Fact(fr ? '5 % les plus lentes' : 'Slowest 5%', _ms(J.n(api['p95_ms']))),
-                      if (J.n(api['worst_p95_ms']) > J.n(api['p95_ms'])) _Fact(fr ? 'Pire minute' : 'Worst minute', _ms(J.n(api['worst_p95_ms']))),
-                      _Fact(fr ? 'Erreurs serveur' : 'Server errors', '${J.i(api['server_errors'])} (${J.n(api['error_rate']).toStringAsFixed(2)}%)'),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  _Bars([for (final r in J.list(api['routes']).take(6)) ('${J.s(r['method'])} ${J.s(r['route'])}', J.n(r['p95_ms']))], value: _ms, color: const Color(0xFF7C3AED)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        AdminCard(
-          title: fr ? 'Santé du serveur' : 'Server health',
-          icon: Icons.monitor_heart_outlined,
-          child: Wrap(
-            spacing: 22,
-            runSpacing: 10,
-            children: [
-              _Fact(fr ? 'En ligne depuis' : 'Up for', _uptime(J.i(health['uptime_seconds']))),
-              _Fact(fr ? 'Mémoire' : 'Memory', '${J.n(health['memory_mb']).round()} MB'),
-              _Fact('Heap', '${J.n(health['heap_used_mb']).round()} / ${J.n(health['heap_total_mb']).round()} MB'),
-              _Fact(fr ? 'Latence boucle' : 'Event loop lag', _ms(J.n(health['event_loop_lag_ms']))),
-              _Fact('Node', J.s(health['node'])),
-              _Fact(fr ? 'Conservation' : 'Retention', fr ? '${J.i(d['retention_days'])} jours' : '${J.i(d['retention_days'])} days'),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ── Live ───────────────────────────────────────────────────────────────────
-
-class _Live extends StatelessWidget {
-  final Map<String, dynamic> d;
-  final DateTime? refreshed;
-  const _Live({required this.d, required this.refreshed});
-
-  @override
-  Widget build(BuildContext context) {
-    final fr = context.isFrench;
-    final minutes = J.list(d['minutes']);
-    final maxV = minutes.map((m) => J.n(m['visits'])).fold<num>(1, math.max);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AdminGrid(
-          minTileWidth: 150,
-          maxColumns: 2,
-          spacing: 10,
-          children: [
-            StatTile(label: fr ? 'Visiteurs en ce moment' : 'Visitors right now', value: '${J.i(d['visitors'])}', icon: Icons.sensors, color: AppColors.good),
-            StatTile(label: fr ? 'Pages vues (5 min)' : 'Page views (5 min)', value: '${J.i(d['views'])}', icon: Icons.visibility_outlined),
-          ],
-        ),
-        if (refreshed != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(fr ? 'Actualisé à ${AdminFmt.time(context, refreshed)} · toutes les 20 s' : 'Updated ${AdminFmt.time(context, refreshed)} · every 20 s', style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
-          ),
-        const SizedBox(height: 14),
-        AdminCard(
-          title: fr ? 'Dernières 30 minutes' : 'Last 30 minutes',
-          icon: Icons.timeline,
-          child: SizedBox(
-            height: 90,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final m in minutes)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 1),
-                      child: Container(
-                        height: math.max(2, 80 * J.n(m['visits']) / maxV).toDouble(),
-                        decoration: BoxDecoration(color: AppColors.good.withValues(alpha: 0.75), borderRadius: BorderRadius.circular(2)),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 14),
-        AdminGrid(
-          minTileWidth: 320,
-          maxColumns: 2,
-          children: [
-            AdminCard(title: fr ? 'Pages ouvertes' : 'Pages open', icon: Icons.article_outlined, child: _Bars([for (final p in J.list(d['pages'])) (J.s(p['path']), J.n(p['visits']))])),
-            AdminCard(
-              title: fr ? 'Pays' : 'Countries',
-              icon: Icons.public,
-              child: _Bars([for (final c in J.list(d['countries'])) ('${_flag(J.s(c['country']))}  ${_country(J.s(c['country']), fr)}', J.n(c['visits']))], color: AppColors.good),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        AdminCard(
-          title: fr ? 'Dernières pages vues' : 'Latest page views',
-          icon: Icons.history,
-          child: Column(
-            children: [
-              for (final r in J.list(d['recent']).take(20))
-                ListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  leading: Text(_flag(J.s(r['country'])), style: const TextStyle(fontSize: 22)),
-                  title: Text(J.s(r['path']), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text(
-                    [
-                      J.s(r['device']),
-                      J.s(r['browser']),
-                      J.s(r['referrer_host']).isNotEmpty ? J.s(r['referrer_host']) : _channelName(J.s(r['channel']), fr),
-                    ].where((s) => s.isNotEmpty).join(' · '),
-                    style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Text(
-                    AdminFmt.relative(context, DateTime.now().subtract(Duration(seconds: J.i(r['seconds_ago'])))),
-                    style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontSize: 11),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 // ── Free courses ───────────────────────────────────────────────────────────
 
 const _categoryNames = {
   'beginner': ('Français débutant', 'Beginner French'),
-  'grammar': ('Grammaire', 'Grammar'),
+  'grammar': ('Grammaire', 'French Grammar'),
+  'conjugation': ('Conjugaison', 'Conjugation'),
+  'verbs': ('Verbes français', 'French Verbs'),
   'spelling': ('Orthographe', 'Spelling'),
   'listening': ('Compréhension orale', 'Listening'),
   'reading': ('Compréhension écrite', 'Reading'),
   'pronunciation': ('Prononciation', 'Pronunciation'),
   'conversation': ('Conversation', 'Conversation'),
+  'expressions': ('Expressions idiomatiques', 'Expressions & Idioms'),
   'tcf': ('TCF Canada', 'TCF Canada'),
   'tef-quebec': ('TEF Canada et Québec', 'TEF Canada & Québec'),
   'delf-dalf': ('DELF et DALF', 'DELF & DALF'),
   'business': ('Français professionnel', 'Business French'),
+  'other': ('Autres', 'Other'),
 };
 
 String _categoryName(String c, bool fr) {
@@ -1135,36 +1349,71 @@ String _minutes(dynamic m) {
   return v <= 0 ? '—' : _duration(v * 60);
 }
 
-class _Learning extends StatelessWidget {
+class _Learning extends StatefulWidget {
   final Map<String, dynamic> d;
   const _Learning({required this.d});
 
   @override
+  State<_Learning> createState() => _LearningState();
+}
+
+class _LearningState extends State<_Learning> {
+  /// How many lines show before « Show all », as the pages of the website's tables.
+  static const _coursePreview = 10;
+  static const _lessonPreview = 8;
+
+  String _sort = 'learners';
+  bool _allCourses = false;
+  bool _allLessons = false;
+
+  /// The figure the courses are ranked by (a course with no rate yet goes last).
+  num _rank(Map<String, dynamic> c) => c[_sort] == null ? -1 : J.n(c[_sort]);
+
+  @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
+    final d = widget.d;
+    String n(num v) => AdminFmt.number(context, v);
     final k = J.map(d['kpis']);
     final change = J.map(k['change']);
     final series = J.list(d['series']);
     final hourly = J.s(J.map(d['range'])['bucket']) == 'hour';
     final funnel = J.list(d['funnel']);
-    final courses = J.list(d['courses']);
+    final courses = J.list(d['courses'])..sort((a, b) => _rank(b).compareTo(_rank(a)));
     final lessons = J.list(d['lessons']);
     final games = J.list(d['games']);
     final levels = J.list(d['levels']);
+    final kinds = J.list(d['page_kinds']);
+    final categories = J.list(d['categories']);
+    final arrivals = J.list(d['arrivals']);
+    final entries = J.list(d['entry_pages']);
+    final countries = J.list(d['countries']);
+    final devices = J.list(d['devices']);
     final promotions = d['promotions'] == null ? null : J.map(d['promotions']);
-    final hardest = [
+    num sum(List<Map<String, dynamic>> rows, String key) => rows.fold<num>(0, (t, r) => t + J.n(r[key]));
+    final arrived = sum(arrivals, 'visits');
+    // Lessons people give up on: tried often, finished rarely or with a low score.
+    final hardest = ([
       for (final l in lessons)
         if (J.i(l['starts']) >= 3 && l['completion_rate'] != null) l,
-    ]..sort((a, b) => J.n(a['completion_rate']).compareTo(J.n(b['completion_rate'])));
+    ]..sort((a, b) {
+            final done = J.n(a['completion_rate']).compareTo(J.n(b['completion_rate']));
+            if (done != 0) return done;
+            return (a['avg_score'] == null ? 100 : J.n(a['avg_score'])).compareTo(b['avg_score'] == null ? 100 : J.n(b['avg_score']));
+          }))
+        .take(8)
+        .toList();
+    final first = funnel.isEmpty ? 0 : J.n(funnel.first['value']);
     String funnelName(String step) =>
         {
           'learners': fr ? 'Ont visité les cours' : 'Visited the free courses',
           'course': fr ? 'Ont ouvert un cours' : 'Opened a course',
           'started': fr ? 'Ont commencé une leçon' : 'Started a lesson',
           'finished': fr ? 'Ont terminé une leçon' : 'Finished a lesson',
-          'final': fr ? 'Ont réussi une évaluation' : 'Passed an assessment',
+          'final': fr ? 'Ont réussi une évaluation finale' : 'Passed a final assessment',
         }[step] ??
         step;
+    final muted = AppTypography.caption.copyWith(color: AppColors.textMuted);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1180,11 +1429,23 @@ class _Learning extends StatelessWidget {
                 const Icon(Icons.info_outline, size: 18, color: AppColors.warn),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    fr
-                        ? 'Les leçons, évaluations et jeux ne sont pas encore enregistrés : les chiffres viennent des pages des cours. Lancez sur le serveur backend/database/run-learning-analytics-migration.js.'
-                        : 'Lessons, assessments and games are not recorded yet: the figures come from the course pages. Run backend/database/run-learning-analytics-migration.js on the server.',
-                    style: AppTypography.caption.copyWith(color: AppColors.text, height: 1.4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        fr ? 'Les leçons, évaluations et jeux ne sont pas encore enregistrés' : 'Lessons, assessments and games are not recorded yet',
+                        style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        fr
+                            ? 'Les chiffres ci-dessous viennent des pages des cours gratuits. Lancez la migration sur le serveur pour ajouter chaque cours, les leçons commencées et terminées, les scores, le temps par leçon et les jeux :'
+                            : 'The figures below come from the pages of the free courses. Run the migration on the server to add each course, the lessons started and finished, scores, time per lesson and games:',
+                        style: AppTypography.caption.copyWith(color: AppColors.text, height: 1.4),
+                      ),
+                      const SizedBox(height: 8),
+                      const _Command('node backend/database/run-learning-analytics-migration.js'),
+                    ],
                   ),
                 ),
               ],
@@ -1197,7 +1458,7 @@ class _Learning extends StatelessWidget {
           children: [
             _Kpi(
               fr ? 'Apprenants' : 'Learners',
-              AdminFmt.number(context, J.n(k['learners'])),
+              n(J.n(k['learners'])),
               _Delta(change['learners'] as num?),
               sub: fr ? '${_pct(k['share_of_visitors'])} des visiteurs du site' : "${_pct(k['share_of_visitors'])} of the site's visitors",
             ),
@@ -1209,9 +1470,9 @@ class _Learning extends StatelessWidget {
             ),
             _Kpi(
               fr ? 'Leçons terminées' : 'Lessons finished',
-              AdminFmt.number(context, J.n(k['lessons_finished'])),
+              n(J.n(k['lessons_finished'])),
               _Delta(change['lessons_finished'] as num?),
-              sub: fr ? '${J.i(k['lessons_started'])} commencées' : '${J.i(k['lessons_started'])} started',
+              sub: fr ? '${n(J.n(k['lessons_started']))} commencées' : '${n(J.n(k['lessons_started']))} started',
             ),
             _Kpi(
               fr ? 'Achèvement' : 'Completion',
@@ -1223,13 +1484,13 @@ class _Learning extends StatelessWidget {
               fr ? 'Score moyen' : 'Average score',
               _pct(k['avg_score']),
               const SizedBox.shrink(),
-              sub: fr ? '${J.i(k['games_played'])} parties de jeux' : '${J.i(k['games_played'])} games played',
+              sub: fr ? '${n(J.n(k['games_played']))} parties de jeux' : '${n(J.n(k['games_played']))} games played',
             ),
             _Kpi(
               fr ? 'Évaluations finales' : 'Final assessments',
               '${J.i(k['finals_passed'])} / ${J.i(k['finals_taken'])}',
               const SizedBox.shrink(),
-              sub: fr ? '${J.i(k['placement_tests'])} tests de niveau' : '${J.i(k['placement_tests'])} level tests',
+              sub: fr ? '${n(J.n(k['placement_tests']))} tests de niveau' : '${n(J.n(k['placement_tests']))} level tests',
             ),
           ],
         ),
@@ -1247,7 +1508,7 @@ class _Learning extends StatelessWidget {
             height: 170,
             padding: const EdgeInsets.only(right: 14),
             child: series.every((p) => J.n(p['learners']) == 0 && J.n(p['lessons']) == 0)
-                ? Center(child: Text(fr ? 'Personne dans les cours sur la période.' : 'Nobody in the free courses in this period.', style: AppTypography.caption.copyWith(color: AppColors.textMuted)))
+                ? Center(child: Text(fr ? 'Personne dans les cours sur la période.' : 'Nobody in the free courses in this period.', style: muted))
                 : LineChart(
                     LineChartData(
                       minY: 0,
@@ -1310,17 +1571,29 @@ class _Learning extends StatelessWidget {
                 icon: Icons.filter_alt_outlined,
                 child: _Bars(
                   [for (final f in funnel) (funnelName(J.s(f['step'])), J.n(f['value']))],
-                  value: (v) {
-                    final first = J.n(funnel.first['value']);
-                    return first == 0 ? '${v.round()}' : '${v.round()} · ${(v / first * 100).round()} %';
-                  },
+                  // Beside each step, its share of the first one; under it, of the step before.
+                  value: (v) => first == 0 ? n(v) : '${n(v)} · ${_share(v, first, fr)}',
+                  subs: [
+                    for (var i = 0; i < funnel.length; i++)
+                      i == 0 || J.n(funnel[i - 1]['value']) <= 0
+                          ? null
+                          : (fr
+                              ? '${_share(J.n(funnel[i]['value']), J.n(funnel[i - 1]['value']), true)} de l’étape précédente'
+                              : '${_share(J.n(funnel[i]['value']), J.n(funnel[i - 1]['value']), false)} of the step before'),
+                  ],
                   color: AppColors.good,
                 ),
               ),
             AdminCard(
               title: fr ? 'Où vont les apprenants' : 'Where learners go',
               icon: Icons.travel_explore,
-              child: _Bars([for (final p in J.list(d['page_kinds'])) (_pageKindName(J.s(p['kind']), fr), J.n(p['views']))]),
+              child: _Bars(
+                [for (final p in kinds) (_pageKindName(J.s(p['kind']), fr), J.n(p['views']))],
+                // Under each kind of page, the average time it stayed on screen.
+                subs: [for (final p in kinds) J.n(p['avg_seconds']) > 0 ? (fr ? '${_duration(J.n(p['avg_seconds']))} à l’écran' : '${_duration(J.n(p['avg_seconds']))} on screen') : null],
+                total: sum(kinds, 'views'),
+                empty: d['detailed'] == true ? null : (fr ? 'Disponible une fois la migration lancée.' : 'Available once the migration has run.'),
+              ),
             ),
           ],
         ),
@@ -1328,19 +1601,41 @@ class _Learning extends StatelessWidget {
         PanelSection(fr ? 'Cours les plus suivis' : 'Most followed courses'),
         if (courses.isEmpty)
           AdminCard(
-            child: Text(
+            child: _Note(
               d['detailed'] == true
                   ? (fr ? 'Aucun cours ouvert sur la période.' : 'No course opened in this period.')
                   : (fr ? 'La liste des cours apparaît une fois la migration lancée.' : 'The list of courses appears once the migration has run.'),
-              style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
             ),
           )
-        else
-          for (final c in courses.take(15))
+        else ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: AdminSelect<String>(
+                key: const Key('monitoring-course-sort'),
+                label: fr ? 'Trier par' : 'Sort by',
+                value: _sort,
+                options: [
+                  FilterOption('learners', fr ? 'Apprenants' : 'Learners'),
+                  FilterOption('views', fr ? 'Pages vues' : 'Page views'),
+                  FilterOption('minutes_per_learner', fr ? 'Temps par apprenant' : 'Time per learner'),
+                  FilterOption('lessons_started', fr ? 'Leçons commencées' : 'Lessons started'),
+                  FilterOption('lessons_finished', fr ? 'Leçons terminées' : 'Lessons finished'),
+                  FilterOption('completion_rate', fr ? 'Achèvement' : 'Completion'),
+                ],
+                onChanged: (v) => setState(() => _sort = v ?? 'learners'),
+              ),
+            ),
+          ),
+          for (final c in (_allCourses ? courses : courses.take(_coursePreview)))
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: _CourseCard(c: c),
             ),
+          if (courses.length > _coursePreview)
+            _More(key: const Key('monitoring-courses-more'), all: _allCourses, total: courses.length, onTap: () => setState(() => _allCourses = !_allCourses)),
+        ],
         const SizedBox(height: 6),
         AdminGrid(
           minTileWidth: 320,
@@ -1350,25 +1645,59 @@ class _Learning extends StatelessWidget {
               title: fr ? 'Leçons les plus jouées' : 'Most played lessons',
               icon: Icons.play_lesson_outlined,
               child: lessons.isEmpty
-                  ? Text(fr ? 'Aucune leçon jouée sur la période.' : 'No lesson played in this period.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted))
-                  : Column(children: [for (final l in lessons.take(8)) _LessonRow(l: l)]),
+                  ? _Note(fr ? 'Aucune leçon jouée sur la période.' : 'No lesson played in this period.')
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final l in (_allLessons ? lessons : lessons.take(_lessonPreview))) _LessonRow(l: l),
+                        if (lessons.length > _lessonPreview)
+                          _More(key: const Key('monitoring-lessons-more'), all: _allLessons, total: lessons.length, onTap: () => setState(() => _allLessons = !_allLessons)),
+                      ],
+                    ),
             ),
             AdminCard(
               title: fr ? 'Leçons à revoir' : 'Lessons to look at',
               icon: Icons.report_outlined,
               accent: AppColors.warn,
               child: hardest.isEmpty
-                  ? Text(fr ? 'Pas encore assez d’essais pour le dire.' : 'Not enough attempts yet to tell.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted))
-                  : _Bars(
-                      [for (final l in hardest.take(6)) (_titleOf(l, J.s(l['item']), fr), J.n(l['completion_rate']))],
-                      value: (v) => fr ? '${v.round()} % terminées' : '${v.round()}% finished',
-                      color: AppColors.warn,
+                  ? _Note(fr ? 'Pas encore assez d’essais pour le dire.' : 'Not enough attempts yet to tell.')
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          fr ? 'Commencées au moins 3 fois, de la moins souvent terminée à la plus souvent.' : 'Started at least 3 times, least often finished first.',
+                          style: muted,
+                        ),
+                        const SizedBox(height: 4),
+                        _Bars(
+                          [for (final l in hardest) (_titleOf(l, J.s(l['item']), fr), J.n(l['completion_rate']))],
+                          value: (v) => fr ? '${v.round()} % terminées' : '${v.round()}% finished',
+                          subs: [
+                            for (final l in hardest)
+                              fr
+                                  ? '${n(J.n(l['starts']))} essais · score ${_pct(l['avg_score'])}'
+                                  : '${n(J.n(l['starts']))} tries · score ${_pct(l['avg_score'])}',
+                          ],
+                          color: AppColors.warn,
+                        ),
+                      ],
                     ),
             ),
             AdminCard(
               title: fr ? 'Catégories' : 'Categories',
               icon: Icons.category_outlined,
-              child: _Bars([for (final c in J.list(d['categories'])) (_categoryName(J.s(c['category']), fr), J.n(c['views']))], color: const Color(0xFF0D9488)),
+              action: Text(fr ? 'pages vues' : 'page views', style: muted),
+              child: _Bars(
+                [for (final c in categories) (_categoryName(J.s(c['category']), fr), J.n(c['views']))],
+                subs: [
+                  for (final c in categories)
+                    fr
+                        ? '${J.i(c['courses'])} cours · ${n(J.n(c['lessons_finished']))} ${J.i(c['lessons_finished']) <= 1 ? 'leçon terminée' : 'leçons terminées'}'
+                        : '${J.i(c['courses'])} course${J.i(c['courses']) == 1 ? '' : 's'} · ${n(J.n(c['lessons_finished']))} lesson${J.i(c['lessons_finished']) == 1 ? '' : 's'} finished',
+                ],
+                total: sum(categories, 'views'),
+                color: const Color(0xFF0D9488),
+              ),
             ),
             AdminCard(
               title: fr ? 'Jeux et test de niveau' : 'Games and level test',
@@ -1378,14 +1707,24 @@ class _Learning extends StatelessWidget {
                 children: [
                   _Bars(
                     [for (final g in games) (_titleOf(g, J.s(g['game']), fr), J.n(g['plays']))],
-                    value: (v) => fr ? '${v.round()} parties' : '${v.round()} plays',
+                    value: (v) => fr ? '${n(v)} ${v <= 1 ? 'partie' : 'parties'}' : '${n(v)} play${v == 1 ? '' : 's'}',
+                    subs: [
+                      for (final g in games) fr ? '${n(J.n(g['views']))} ${J.i(g['views']) <= 1 ? 'visite' : 'visites'}' : '${n(J.n(g['views']))} visit${J.i(g['views']) == 1 ? '' : 's'}',
+                    ],
+                    total: sum(games, 'plays'),
                     color: const Color(0xFFDB2777),
+                    empty: fr ? 'Aucun jeu terminé pour l’instant.' : 'No game played yet.',
                   ),
-                  if (levels.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Text(fr ? 'Niveaux au test de niveau' : 'Level test results', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
-                    _Bars([for (final l in levels) (J.s(l['level']), J.n(l['tests']))], color: const Color(0xFF7C3AED)),
-                  ],
+                  const SizedBox(height: 10),
+                  Text(fr ? 'Résultats du test de niveau' : 'Level test results', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                  const SizedBox(height: 2),
+                  _Bars(
+                    [for (final l in levels) (J.s(l['level']), J.n(l['tests']))],
+                    subs: [for (final l in levels) l['avg_score'] == null ? null : 'score ${_pct(l['avg_score'])}'],
+                    total: sum(levels, 'tests'),
+                    color: const Color(0xFF7C3AED),
+                    empty: fr ? 'Aucun test de niveau passé pour l’instant.' : 'No level test taken yet.',
+                  ),
                 ],
               ),
             ),
@@ -1395,24 +1734,37 @@ class _Learning extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Bars([for (final a in J.list(d['arrivals'])) (_channelName(J.s(a['channel']), fr), J.n(a['visits']))], color: const Color(0xFF0891B2)),
-                  if (J.list(d['entry_pages']).isNotEmpty) ...[
+                  _Bars(
+                    [for (final a in arrivals) (_channelName(J.s(a['channel']), fr), J.n(a['visits']))],
+                    total: arrived,
+                    color: const Color(0xFF0891B2),
+                    empty: fr ? 'Sur cette période, les apprenants venaient d’autres pages du site.' : 'Learners in this period came from other pages of the site.',
+                  ),
+                  if (entries.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Text(fr ? 'Pages d’arrivée' : 'Landing pages', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
-                    _Bars([for (final e in J.list(d['entry_pages']).take(6)) (J.s(e['path']), J.n(e['visits']))]),
+                    const SizedBox(height: 2),
+                    _Bars([for (final e in entries) (J.s(e['path']), J.n(e['visits']))], total: arrived),
                   ],
                 ],
               ),
             ),
             AdminCard(
-              title: fr ? 'Pays et appareils' : 'Countries and devices',
+              title: fr ? 'Pays des apprenants' : 'Learners’ countries',
               icon: Icons.public,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Bars([for (final c in J.list(d['countries']).take(8)) ('${_flag(J.s(c['country']))}  ${_country(J.s(c['country']), fr)}', J.n(c['learners']))], color: AppColors.good),
+                  _Bars(
+                    [for (final c in countries) ('${_flag(J.s(c['country']))}  ${_country(J.s(c['country']), fr)}', J.n(c['learners']))],
+                    subs: [for (final c in countries) fr ? '${n(J.n(c['views']))} pages vues' : '${n(J.n(c['views']))} pages'],
+                    total: sum(countries, 'learners'),
+                    color: AppColors.good,
+                  ),
                   const SizedBox(height: 10),
-                  _Bars([for (final v in J.list(d['devices'])) (J.s(v['name']).isEmpty ? '—' : J.s(v['name']), J.n(v['views']))], color: AppColors.warn),
+                  Text(fr ? 'Appareils' : 'Devices', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                  const SizedBox(height: 2),
+                  _Bars([for (final v in devices) (_deviceName(J.s(v['name']), fr), J.n(v['views']))], total: sum(devices, 'views'), color: AppColors.warn),
                 ],
               ),
             ),
@@ -1423,18 +1775,30 @@ class _Learning extends StatelessWidget {
           AdminCard(
             title: fr ? 'Des cours gratuits aux cours payants' : 'From free courses to classes',
             icon: Icons.campaign_outlined,
-            child: Wrap(
-              spacing: 22,
-              runSpacing: 10,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Fact(fr ? 'Carte vue' : 'Card seen', AdminFmt.number(context, J.n(promotions['views']))),
-                _Fact(fr ? 'Clics' : 'Clicks', AdminFmt.number(context, J.n(promotions['clicks']))),
-                _Fact(fr ? 'Inscriptions' : 'Registrations', AdminFmt.number(context, J.n(promotions['registrations']))),
-                if (J.n(k['learners']) > 0)
-                  _Fact(
-                    fr ? 'Inscrits / apprenants' : 'Registered / learners',
-                    _pct((J.n(promotions['registrations']) / J.n(k['learners']) * 1000).round() / 10),
-                  ),
+                Text(fr ? 'La carte de campagne affichée dans les cours (Marketing).' : 'The campaign card shown in the courses (Marketing).', style: muted),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 22,
+                  runSpacing: 10,
+                  children: [
+                    _Fact(fr ? 'Carte vue' : 'Card seen', n(J.n(promotions['views']))),
+                    _Fact(
+                      fr ? 'Clics' : 'Clicks',
+                      J.n(promotions['views']) > 0
+                          ? '${n(J.n(promotions['clicks']))} · ${_pct((J.n(promotions['clicks']) / J.n(promotions['views']) * 1000).round() / 10)} ${fr ? 'des vues' : 'of views'}'
+                          : n(J.n(promotions['clicks'])),
+                    ),
+                    _Fact(
+                      fr ? 'Inscriptions' : 'Registrations',
+                      J.n(k['learners']) > 0
+                          ? '${n(J.n(promotions['registrations']))} · ${_pct((J.n(promotions['registrations']) / J.n(k['learners']) * 1000).round() / 10)} ${fr ? 'des apprenants' : 'of learners'}'
+                          : n(J.n(promotions['registrations'])),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -1466,7 +1830,15 @@ class _CourseCard extends StatelessWidget {
               ),
               if (J.s(c['category']).isNotEmpty) ...[
                 const SizedBox(width: 8),
-                Flexible(child: Pill(_categoryName(J.s(c['category']), fr), color: AppColors.adminAccent)),
+                // The title keeps the room: a long category name is drawn smaller, never cut or pushed out.
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 116),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.topRight,
+                    child: Pill(_categoryName(J.s(c['category']), fr), color: AppColors.adminAccent),
+                  ),
+                ),
               ],
             ],
           ),
@@ -1521,21 +1893,30 @@ class _LessonRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                fr ? '${J.i(l['finishes'])} / ${J.i(l['starts'])} terminées' : '${J.i(l['finishes'])} / ${J.i(l['starts'])} finished',
-                style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
+          // The figures never push the lesson's name out of a narrow phone: they are drawn smaller instead.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 140),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    fr ? '${J.i(l['finishes'])} / ${J.i(l['starts'])} terminées' : '${J.i(l['finishes'])} / ${J.i(l['starts'])} finished',
+                    style: AppTypography.caption.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
+                  ),
+                  Text(
+                    [
+                      if (l['avg_score'] != null) fr ? 'score ${_pct(l['avg_score'])}' : 'score ${_pct(l['avg_score'])}',
+                      if (secs != null) _duration(J.n(secs)),
+                    ].join(' · '),
+                    style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted),
+                  ),
+                ],
               ),
-              Text(
-                [
-                  if (l['avg_score'] != null) fr ? 'score ${_pct(l['avg_score'])}' : 'score ${_pct(l['avg_score'])}',
-                  if (secs != null) _duration(J.n(secs)),
-                ].join(' · '),
-                style: AppTypography.caption.copyWith(fontSize: 11, color: AppColors.textMuted),
-              ),
-            ],
+            ),
           ),
         ],
       ),

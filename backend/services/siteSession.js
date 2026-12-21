@@ -141,13 +141,14 @@ function siteAuth({ required = false } = {}) {
             const user = session && Number(session.user_id) === Number(decoded.id)
                 ? await req.db.get(`SELECT ${USER_FIELDS} FROM users WHERE id = $1`, [decoded.id])
                 : null;
-            const locked = user?.account_locked_until && new Date(user.account_locked_until) > new Date();
+            // A lock after wrong passwords stops new sign-ins only: it does not end the sessions
+            // already open (or anyone knowing an email could sign its owner out, again and again).
             let orgOk = true;
             if (user?.organization_id) {
                 const org = await req.db.get('SELECT status FROM organizations WHERE id = $1', [user.organization_id]);
                 orgOk = !!org && org.status !== 'suspended';
             }
-            if (!user || !user.is_active || locked || !orgOk) {
+            if (!user || !user.is_active || !orgOk) {
                 if (session) await sessions.endSessions(req.db, [session.id], 'admin').catch(() => 0);
                 clearCookie(res, COOKIE);
                 return refuse('SESSION_ENDED');
@@ -171,9 +172,10 @@ function siteAuth({ required = false } = {}) {
     };
 }
 
-// The website's own addresses (and any sub-domain), extra ones from
-// ALLOWED_ORIGINS, and local development addresses outside production.
-const PROD_ORIGIN = /^https:\/\/([a-z0-9-]+\.)*learnfrenchwithnatives\.com$/i;
+// The website's own addresses (with or without www — not every sub-domain: a page on
+// n8n, livekit or any other one must not act with the visitor's session), extra ones
+// from ALLOWED_ORIGINS, and local development addresses outside production.
+const PROD_ORIGIN = /^https:\/\/(www\.)?learnfrenchwithnatives\.com$/i;
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 function isSiteOrigin(origin) {
     if (!origin) return false;

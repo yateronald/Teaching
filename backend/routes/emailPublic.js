@@ -8,7 +8,7 @@
  *   GET  /v/:token            the email in the browser
  *   GET  /preview/:signed     the email for the administrator's phone (signed link, 30 minutes)
  *   GET  /form/:token         the campaign's form for this person (the site's /form/ page shows it);
- *                             preview-<id>: the form of a test or a preview (nothing is kept)
+ *                             preview-<id>.<signature>: the form of a test or a preview (nothing is kept)
  *   POST /form/:token         the person's answers (checked, kept, the team notified)
  *   GET  /img/:key.jpg        a campaign picture as a JPEG (every mail program shows JPEG)
  *   POST /brevo               Brevo's events (delivered, bounces, complaints): ?key=BREVO_WEBHOOK_KEY
@@ -20,7 +20,7 @@ const jwt = require('jsonwebtoken');
 const svc = require('../services/emailCampaignService');
 const sender = require('../services/emailCampaignSender');
 const promoAi = require('../services/promotionAi');
-const { renderEmail, esc, siteUrl, formUrl } = require('../services/emailRender');
+const { renderEmail, esc, siteUrl, formUrl, previewFormId } = require('../services/emailRender');
 const { createBulkNotifications } = require('../services/notificationService');
 
 const router = express.Router();
@@ -186,7 +186,6 @@ router.get('/preview/:signed', async (req, res) => {
 
 // ── The campaign's form (the site's /form/ page) ──
 
-const PREVIEW_RE = /^preview-(\d{1,9})$/;
 const FORM_WORDS = {
     fr: { title: 'Vos réponses', submit: 'Envoyer', thanks_title: 'Merci !', thanks_text: 'Nous avons bien reçu vos réponses. Nous vous répondons rapidement.' },
     en: { title: 'Your answers', submit: 'Send', thanks_title: 'Thank you!', thanks_text: 'We have received your answers. We will get back to you soon.' },
@@ -195,9 +194,10 @@ const FORM_WORDS = {
 /** The campaign and the person behind a form link (a preview has no person, and keeps nothing). */
 async function formOf(db, tokenValue) {
     if (!(await svc.ready(db))) return null;
-    const preview = PREVIEW_RE.exec(String(tokenValue || ''));
-    if (preview) {
-        const c = await db.get('SELECT * FROM email_campaigns WHERE id = $1', [Number(preview[1])]);
+    if (String(tokenValue || '').startsWith('preview-')) {
+        // A preview may show a draft: only the signed link the app made opens it (formUrl), never a bare number.
+        const id = previewFormId(tokenValue);
+        const c = id ? await db.get('SELECT * FROM email_campaigns WHERE id = $1', [id]) : null;
         return c ? { campaign: svc.contentOf(c), recipient: null, preview: true } : null;
     }
     const r = await recipientOf(db, tokenValue);

@@ -1,10 +1,21 @@
 // The learning space, downloaded on demand: picks the page for the address.
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import NotFound from '../components/Landing/NotFound';
 import { hasCourseContent, loadLessons, loadPlacement } from './content/registry';
 import { resolveLearnPath } from './paths';
 import { pathCourses } from './catalog';
 import type { Lang } from './types';
+
+/**
+ * The "page not found" screen has no learning frame (shell.tsx), which is what
+ * shows a learning page again on a device where someone signed in (index.html
+ * hides it until the account is known): it is shown at once.
+ */
+function Missing({ lang }: { lang: Lang }) {
+  useLayoutEffect(() => { document.documentElement.classList.remove('member-wait'); }, []);
+  return <NotFound lang={lang} />;
+}
 import HubPage from './pages/HubPage';
 import LibraryPage from './pages/LibraryPage';
 import LibraryCollectionPage from './pages/LibraryCollectionPage';
@@ -51,6 +62,10 @@ import EmailPrefsPage from './habits/EmailPrefsPage';
 import PointsPage from './points/PointsPage';
 import { RewardFlash } from './points/RewardFlash';
 import { HabitsBoot } from './habits/HabitsBoot';
+import { ExamRoute } from './exam/PortalHandoff';
+import SupportPage from './support/SupportPage';
+import MeetingsPage from './meetings/MeetingsPage';
+import FeedbackPage from './feedback/FeedbackPage';
 import { useStudyClock } from './habits/useStudyClock';
 
 /** Pages where time counts as study time (lessons count inside their player). */
@@ -95,8 +110,14 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
         // 'conversation' (AI partner): disabled, see AI_PARTNER_ENABLED in paths.ts.
         case 'emails': return <EmailPrefsPage lang={route.lang} />;
         case 'points': return <PointsPage lang={route.lang} />;
+        // A student whose exams the school set up is sent to the portal's Exam Preparation.
+        case 'examPractice': return <ExamRoute lang={route.lang} page="examPractice" />;
+        case 'examDashboard': return <ExamRoute lang={route.lang} page="examDashboard" />;
+        case 'support': return <SupportPage lang={route.lang} />;
+        case 'meetings': return <MeetingsPage lang={route.lang} />;
+        case 'feedback': return <FeedbackPage lang={route.lang} />;
       }
-      return <NotFound lang={lang} />;
+      return <Missing lang={lang} />;
     case 'games': return <GamesHubPage lang={route.lang} />;
     case 'game': return gate(`game:${route.game.id}`, tx(route.game.title, route.lang), both(route.game, gamePath), <GamePage key={route.game.id} lang={route.lang} game={route.game} />, route.game.id === 'story' ? 'story-airport' : 'games-hero');
     case 'category': return <CategoryPage lang={route.lang} category={route.category} />;
@@ -116,7 +137,7 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
     case 'dialogue': return gate(`dialogue:${route.dialogue.id}`, route.dialogue.title, both(route.dialogue, dialoguePath), <DialoguePage key={route.dialogue.id} lang={route.lang} meta={route.dialogue} />, dialogueCoverKey(route.dialogue));
     case 'dictation': return <DictationLibraryPage lang={route.lang} />;
     case 'dictation-course': return gate(`dictation:${route.dictation.id}`, route.dictation.title, both(route.dictation, dictationCoursePath), <DictationCoursePage key={route.dictation.id} lang={route.lang} course={route.dictation} />, route.dictation.image);
-    default: return <NotFound lang={lang} />;
+    default: return <Missing lang={lang} />;
   }
 }
 

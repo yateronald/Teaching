@@ -8,6 +8,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import useExamGuard from '../../hooks/useExamGuard';
 import ExamFrame, { useExamRoot } from './ExamFrame';
+import { useExamFiles } from './examFiles';
 import { clock } from './examModel';
 import CeDocument from '../Common/CeDocument';
 import { ceDocumentHasImageSlot } from '../Common/ceDocumentModel';
@@ -61,8 +62,7 @@ const errorOf = async (res: Response, fallback: string) => (await res.json().cat
 
 /* ── Documents: fetched once as blobs (served as images only to learners the series is open to) ── */
 function useDocuments(questions: Question[], active: boolean) {
-  const { token } = useAuth();
-  const api = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  const fetchFile = useExamFiles();
   const [urls, setUrls] = useState<Record<number, string>>({});
   const [failed, setFailed] = useState<Record<number, boolean>>({});
   const jobs = useRef(new Map<number, Promise<void>>());
@@ -73,7 +73,7 @@ function useDocuments(questions: Question[], active: boolean) {
     if (running) return running;
     const job = (async () => {
       try {
-        const res = await fetch(`${api}/tcf/student/ce/questions/${id}/image`, { headers: { Authorization: `Bearer ${token}` } });
+        const res = await fetchFile(`/tcf/student/ce/questions/${id}/image`);
         if (!res.ok) throw new Error();
         const url = URL.createObjectURL(await res.blob());
         made.current.push(url);
@@ -86,7 +86,7 @@ function useDocuments(questions: Question[], active: boolean) {
     })();
     jobs.current.set(id, job);
     return job;
-  }, [api, token]);
+  }, [fetchFile]);
 
   useEffect(() => () => { made.current.forEach(u => URL.revokeObjectURL(u)); }, []);
 

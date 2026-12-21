@@ -4,25 +4,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowRightOutlined, BookOutlined, CheckCircleFilled, CheckOutlined,
-  CloudSyncOutlined, CompassOutlined, CrownFilled, CustomerServiceOutlined,
-  DatabaseOutlined, DownloadOutlined, EditOutlined, FireFilled, LockOutlined,
+  ArrowRightOutlined, BarChartOutlined, BookOutlined, CheckOutlined,
+  CloudSyncOutlined, CompassOutlined, CustomerServiceOutlined,
+  DatabaseOutlined, DownloadOutlined, EditOutlined, LockOutlined,
   PlayCircleFilled, ReadOutlined, SafetyCertificateOutlined, SearchOutlined,
-  StarFilled, SyncOutlined, ThunderboltOutlined, TrophyOutlined, WarningFilled,
+  SyncOutlined, TrophyOutlined, WarningFilled,
 } from '@ant-design/icons';
 import { apiUrl, siteApi } from '../account/api';
 import { resolveUserBadge } from '../account/identity';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { accountPath } from '../account/paths';
-import { useSyncStatus } from '../account/progressSync';
-import { currentPlan, useAccount } from '../account/store';
+import { useProgressLoaded, useSyncStatus } from '../account/progressSync';
+import { useAccount } from '../account/store';
+import { dateTag } from '../../locale/core';
 import { certificateDate, certificateVerificationPath } from '../certificates/model';
 import {
   AUTOSTART,
   hubPath,
   libraryPath,
   moduleAssessmentPath,
-  placementPath,
   progressPath,
 } from '../paths';
 import { dictationPath } from '../practice/dictation/catalog';
@@ -38,7 +38,7 @@ import {
 } from '../progress';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { mergePracticeLocal, useActivitySnapshot, useStudyPath } from '../studyPath/activityStore';
-import { tx, type Lang } from '../types';
+import { type Lang } from '../types';
 import { UI } from '../ui';
 import {
   buildDashboardViewModel,
@@ -49,10 +49,13 @@ import {
   type TimelineGroup,
 } from './progressModel';
 import './progressDashboard.css';
-import { TodayPanel } from '../habits/TodayPanel';
 import { CanDoCard } from '../habits/CanDoCard';
 import { InviteCard } from '../habits/InviteCard';
-import { ShareCertificate } from '../habits/ShareCertificate';
+import { ProgressOverview } from '../workspace/ProgressOverview';
+import { EmptyState } from '../workspace/Page';
+import { CertificateGallery } from '../workspace/CertificateGallery';
+import { PageSkeleton } from '../workspace/Skeleton';
+import { workspaceCopy } from '../workspace/copy';
 
 const SKILL_ICON: Record<SkillPerformanceRow['id'], React.ReactNode> = {
   courses: <BookOutlined aria-hidden />,
@@ -72,13 +75,14 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   const snap = useActivitySnapshot();
   const account = useAccount();
   const sync = useSyncStatus();
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
   const userId = account.user?.id ?? null;
   const ready = mounted && account.status !== 'unknown';
   const signedIn = ready && !!userId;
   const identity = resolveUserBadge(account, lang);
-  const plan = currentPlan(account);
+
+  const [failedFor, setFailedFor] = useState<number | null>(null);
 
   const [serverState, setServerState] = useState<{ userId: number; data: DashboardApiResponse } | null>(null);
   const [dashRev, setDashRev] = useState(0);
@@ -105,10 +109,10 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
     let active = true;
     siteApi<DashboardApiResponse>('/learn/progress/dashboard')
       .then(data => {
-        if (active) setServerState({ userId, data });
+        if (active) { setFailedFor(null); setServerState({ userId, data }); }
       })
       .catch(() => {
-        // Keep local user-scoped snapshot intact if API temporarily unavailable.
+        if (active) setFailedFor(userId);
       });
     return () => { active = false; };
   }, [userId, dashRev, sync.lastSyncedAt]);
@@ -125,6 +129,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   }, [userId]);
 
   const activeServerData = serverState && serverState.userId === userId ? serverState.data : null;
+  const progressLoaded = useProgressLoaded();
 
   const effectiveProgress = useMemo<Progress>(
     () => (activeServerData?.progress ? mergeProgressLocal(p, activeServerData.progress) : p),
@@ -198,13 +203,6 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   }, [vm.timeline, timelineGroup]);
   const visibleTimeline = showAllTimeline ? filteredTimeline : filteredTimeline.slice(0, 8);
 
-  const planLabel = account.mode === 'free'
-    ? (fr ? 'Accès complet' : 'Full access')
-    : plan === 'premium'
-      ? 'Premium'
-      : plan === 'standard'
-        ? 'Standard'
-        : (fr ? 'Compte gratuit' : 'Free account');
 
   const lastSavedClock = formatTimeStamp(vm.dbOverview.lastSavedAt ?? sync.lastSyncedAt, lang);
 
@@ -258,6 +256,17 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   };
 
   const weeklyGoalPct = Math.min(100, Math.round((vm.activeDaysThisWeek * 100) / Math.max(1, vm.weeklyGoal)));
+  const tab = hash === '#ld-cal-h' || hash === '#ld-badges-h' ? 'activity'
+    : ['#paths', '#courses', '#practice', '#activity'].includes(hash) ? hash.slice(1) : 'overview';
+  useEffect(() => {
+    if (!signedIn) return;
+    const frame = requestAnimationFrame(() => {
+      const target = hash.startsWith('#ld-') && document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView({ block: 'start' });
+      else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, signedIn]);
 
   return (
     <LearnShell
@@ -265,126 +274,19 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
       alternates={{ en: progressPath('en'), fr: progressPath('fr') }}
       seo={{ title: pr.metaTitle, description: pr.sub, path: progressPath(lang), noindex: true }}
     >
-      {/* ── Branded French-Navy Executive Masthead ── */}
+      {!signedIn && (
       <section className="ld-hero" aria-labelledby="ld-title">
         <div className="lp-wrap">
           <div className="ld-hero-top">
             <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [pr.title]]} />
-            {signedIn && (
-              <button
-                type="button"
-                className={`ld-sync-pill ${syncPill.cls}`}
-                aria-expanded={syncDrawerOpen}
-                onClick={() => setSyncDrawerOpen(v => !v)}
-              >
-                {syncPill.icon}
-                <span>{syncPill.label}</span>
-              </button>
-            )}
           </div>
-
-          {signedIn && syncDrawerOpen && (
-            <div className="ld-db-drawer" role="region" aria-label={fr ? 'Progression enregistrée' : 'Saved progress'}>
-              <div className="ld-db-drawer-head">
-                <div>
-                  <strong>
-                    <DatabaseOutlined aria-hidden />{' '}
-                    {vm.dbOverview.verified
-                      ? (fr ? 'Votre progression est enregistrée sur votre compte' : 'Your progress is saved to your account')
-                      : (fr ? 'Des changements attendent d’être enregistrés' : 'Some changes are waiting to be saved')}
-                  </strong>
-                  <span>
-                    {lastSavedClock
-                      ? (fr ? `Dernière sauvegarde confirmée à ${lastSavedClock}` : `Last confirmed save at ${lastSavedClock}`)
-                      : (fr ? 'Chaque nouvelle activité est enregistrée automatiquement.' : 'Every completed activity saves automatically to your account.')}
-                  </span>
-                </div>
-                <div className="ld-db-actions">
-                  <button
-                    type="button"
-                    className="ld-db-btn"
-                    onClick={() => { sync.retrySyncNow(); setDashRev(n => n + 1); }}
-                  >
-                    <SyncOutlined aria-hidden /> {fr ? 'Enregistrer maintenant' : 'Save now'}
-                  </button>
-                  <button type="button" className="ld-db-btn is-light" onClick={handleExportJson}>
-                    <DownloadOutlined aria-hidden /> {fr ? 'Télécharger mes données' : 'Download my data'}
-                  </button>
-                </div>
-              </div>
-              <dl className="ld-db-stats">
-                <div><dt>{fr ? 'Leçons et examens' : 'Lessons & finals'}</dt><dd>{vm.dbOverview.lessonsSaved}</dd></div>
-                <div><dt>{fr ? 'Ateliers de pratique' : 'Practice labs'}</dt><dd>{vm.dbOverview.practiceSaved}</dd></div>
-                <div><dt>{fr ? 'Quiz de modules' : 'Module quizzes'}</dt><dd>{vm.dbOverview.quizzesSaved}</dd></div>
-                <div><dt>{fr ? 'Certificats' : 'Certificates'}</dt><dd>{vm.dbOverview.certificatesSaved}</dd></div>
-                <div><dt>{fr ? 'Activités enregistrées' : 'Activities recorded'}</dt><dd>{vm.dbOverview.totalEvents}</dd></div>
-              </dl>
-            </div>
-          )}
-
           <div className="ld-hero-grid">
             <div>
-              {signedIn && (
-                <div className="ld-identity-row">
-                  <LevelChip level={vm.kpis.cefrLevel} size="sm" />
-                  <span className={`ld-plan-chip${plan === 'premium' ? ' is-premium' : ''}`}>
-                    {plan === 'premium' && <CrownFilled aria-hidden />}
-                    {planLabel}
-                  </span>
-                </div>
-              )}
-              <h1 id="ld-title">
-                {signedIn
-                  ? (greetingName
-                      ? (fr ? `Tableau de bord de ${greetingName}` : `${greetingName}'s Learning Dashboard`)
-                      : (fr ? 'Votre tableau de bord' : 'Your Learning Dashboard'))
-                  : (fr ? 'Tableau de bord de progression' : 'Learner Progress Dashboard')}
-              </h1>
-              <p className="ld-hero-sub">
-                {signedIn
-                  ? (fr
-                      ? 'Vos cours, parcours, quiz de modules, ateliers et certificats sont enregistrés sur votre compte, sur tous vos appareils.'
-                      : 'Your courses, study paths, module quizzes, practice and certificates are saved to your account, on all your devices.')
-                  : (fr
-                      ? 'Connectez-vous pour enregistrer vos cours, dictées, exercices d’écoute, modules et certificats sans jamais les perdre.'
-                      : 'Sign in to save every course, dictation, listening lab, module quiz and certificate without losing your progress.')}
-              </p>
-
-              {signedIn && (
-                <nav className="ld-cefr-ladder" aria-label={fr ? 'Progression CECRL' : 'CEFR progression ladder'}>
-                  {vm.cefrLadder.map(step => (
-                    <Link
-                      key={step.level}
-                      to={step.href}
-                      className={`ld-ladder-step is-${step.status}`}
-                      title={`${step.level} · ${step.name}`}
-                    >
-                      {step.hasCert && <SafetyCertificateOutlined aria-hidden />}
-                      <span>{step.level}</span>
-                    </Link>
-                  ))}
-                </nav>
-              )}
+              <h1 id="ld-title">{fr ? 'Tableau de bord de progression' : 'Learner Progress Dashboard'}</h1>
+              <p className="ld-hero-sub">{fr
+                ? 'Connectez-vous pour enregistrer vos cours, dictées, exercices d’écoute, modules et certificats sans jamais les perdre.'
+                : 'Sign in to save every course, dictation, listening lab, module quiz and certificate without losing your progress.'}</p>
             </div>
-
-            {signedIn ? (
-              <div className="ld-resume-box">
-                <div>
-                  <p className="ld-resume-k">{fr ? 'Reprendre votre étude' : 'Continue learning'}</p>
-                  <p className="ld-resume-title">{vm.resumeTarget.label}</p>
-                  <p className="ld-resume-sub">{vm.resumeTarget.subtitle}</p>
-                </div>
-                <Link
-                  to={vm.resumeTarget.to}
-                  state={vm.resumeTarget.autostart ? AUTOSTART : undefined}
-                  className="ld-cta-crimson"
-                >
-                  <PlayCircleFilled aria-hidden />
-                  <span>{fr ? 'Reprendre maintenant' : 'Continue now'}</span>
-                  <ArrowRightOutlined aria-hidden />
-                </Link>
-              </div>
-            ) : (
               <div className="ld-resume-box">
                 <div>
                   <p className="ld-resume-k">{fr ? 'Compte apprenant gratuit' : 'Free learner account'}</p>
@@ -406,61 +308,10 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   </Link>
                 </div>
               </div>
-            )}
           </div>
-
-          {signedIn && (
-            <dl className="ld-kpis">
-              <div className="ld-kpi">
-                <dt><ThunderboltOutlined className="is-c-navy" aria-hidden /> {pr.level}</dt>
-                <dd>{vm.kpis.cefrLevel}</dd>
-                <p className="ld-kpi-foot">
-                  {vm.kpis.cefrSource === 'placement' && vm.kpis.placementScorePct !== null
-                    ? <Link to={placementPath(lang)}>{fr ? 'Refaire le test de niveau' : 'Retake the level test'} →</Link>
-                    : <Link to={placementPath(lang)}>{pr.takeTest} →</Link>}
-                </p>
-              </div>
-
-              <div className="ld-kpi">
-                <dt><StarFilled className="is-c-gold" aria-hidden /> {pr.xp}</dt>
-                <dd>{vm.kpis.xp.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')}</dd>
-                <p className="ld-kpi-foot">
-                  {fr ? `${vm.badgesEarned}/${vm.badgesTotal} badges` : `${vm.badgesEarned}/${vm.badgesTotal} badges`}
-                </p>
-              </div>
-
-              <div className="ld-kpi">
-                <dt><FireFilled className="is-c-red" aria-hidden /> {pr.streak}</dt>
-                <dd>{vm.kpis.currentStreak} {fr ? 'j' : 'd'}</dd>
-                <p className="ld-kpi-foot">
-                  {fr ? `Record : ${vm.kpis.bestStreak} j` : `Best: ${vm.kpis.bestStreak}d`}
-                </p>
-              </div>
-
-              <div className="ld-kpi">
-                <dt><CheckCircleFilled className="is-c-green" aria-hidden /> {fr ? 'Activités' : 'Activities'}</dt>
-                <dd>{vm.kpis.totalActivities}</dd>
-                <p className="ld-kpi-foot">
-                  {fr
-                    ? `${vm.kpis.coursesStarted} cours · ${vm.kpis.modulesPassed} modules`
-                    : `${vm.kpis.coursesStarted} courses · ${vm.kpis.modulesPassed} modules`}
-                </p>
-              </div>
-
-              <div className="ld-kpi">
-                <dt><SafetyCertificateOutlined className="is-c-gold" aria-hidden /> {pr.certificates}</dt>
-                <dd>{vm.kpis.certificatesCount}</dd>
-                <p className="ld-kpi-foot">
-                  {vm.kpis.certificatesCount > 0
-                    ? (fr ? 'Certificats vérifiables' : 'Verifiable certificates')
-                    : (fr ? 'Examen de parcours' : 'Path final exam')}
-                </p>
-              </div>
-            </dl>
-          )}
         </div>
       </section>
-
+      )}
       {/* ── Guest View (Signed Out) ── */}
       {ready && !userId && (
         <section className="ld-body">
@@ -522,109 +373,72 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
           </div>
         </section>
       )}
-
-      {/* ── Authenticated Executive Dashboard ── */}
-      {signedIn && (
-        <section className="ld-body">
-          <div className="lp-wrap ld-workspace">
-            <div className="ld-main">
-              {/* Today: daily goal, streak, words to review, mistakes to fix, AI partner */}
-              <TodayPanel lang={lang} streak={vm.kpis.currentStreak} />
-
-              {/* 0. Certificates of completion (shown once earned) */}
-              {vm.vaultCertificates.length > 0 && (
-                <section className="ld-card ld-vault" aria-labelledby="ld-vault-h">
-                  <div className="ld-card-head">
-                    <div>
-                      <span className="ld-kicker-red">
-                        {fr ? 'Certificats vérifiables' : 'Verifiable certificates'}
-                      </span>
-                      <h2 id="ld-vault-h">{fr ? 'Vos certificats de réussite' : 'Your certificates of completion'}</h2>
-                    </div>
-                    <span className="ld-vault-count">
-                      <SafetyCertificateOutlined aria-hidden /> {vm.vaultCertificates.length}
-                    </span>
-                  </div>
-
-                  <div className="ld-vault-list">
-                    {vm.vaultCertificates.map(v => {
-                      const pct = Math.round((v.cert.correct * 100) / Math.max(1, v.cert.total));
-                      return (
-                        <article key={v.cert.id} className="ld-vault-card">
-                          <div className="ld-vault-top">
-                            <div className="ld-vault-seal" aria-hidden>
-                              <SafetyCertificateOutlined />
-                            </div>
-                            <div className="ld-vault-meta">
-                              <div className="ld-vault-title-row">
-                                <LevelChip level={v.cert.level} size="sm" />
-                                <h3>{v.pathTitle}</h3>
-                                <span className="ld-vault-score">{pct}%</span>
-                              </div>
-                              <p>
-                                {v.cert.recipient} · ID {v.cert.id} · {certificateDate(v.cert.issuedAt, lang === 'fr' ? 'fr-FR' : 'en-US')}
-                              </p>
-                            </div>
-                          </div>
-
-                          {v.sectionBreakdown.length > 0 && (
-                            <ul className="ld-vault-breakdown" aria-label={fr ? 'Détail par section' : 'Section scores'}>
-                              {v.sectionBreakdown.map(sec => (
-                                <li key={sec.id}>
-                                  <div className="ld-vault-sec-head">
-                                    <span>{tx(sec.label, lang)}</span>
-                                    <strong>{sec.correct}/{sec.total} ({sec.percent}%)</strong>
-                                  </div>
-                                  <div className="ld-bar is-ok">
-                                    <i style={{ transform: `scaleX(${Math.max(0.04, sec.percent / 100)})` }} />
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-
-                          <div className="ld-cert-actions">
-                            {v.cert.ready && (
-                              <a
-                                href={apiUrl(v.pdfEndpoint)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="ld-cta-crimson is-sm"
-                              >
-                                <DownloadOutlined /> {fr ? 'Télécharger PDF' : 'Download PDF'}
-                              </a>
-                            )}
-                            <Link to={v.verifyHref} className="lp-btn lp-btn-ghost lp-btn-sm">
-                              {fr ? 'Vérifier le certificat' : 'Verify certificate'}
-                            </Link>
-                            <Link to={v.finalHref} className="lp-btn lp-btn-ghost lp-btn-sm">
-                              {fr ? 'Détail de l’examen' : 'View exam'}
-                            </Link>
-                          </div>
-                          <ShareCertificate lang={lang} id={v.cert.id} pathTitle={v.pathTitle} level={v.cert.level} issuedAt={v.cert.issuedAt} />
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
-              {/* What the learner can now do in French, module by module */}
-              {(() => {
-                const card = vm.pathCards.find(c => c.isActive) ?? vm.pathCards[0];
-                return card ? <CanDoCard lang={lang} goal={card.goal} level={card.level} modules={card.modules} /> : null;
-              })()}
-
+      {signedIn && (hash === '#certificates' ? (
+        <CertificateGallery lang={lang} vm={vm} loading={!activeServerData && failedFor !== userId}
+          failed={failedFor === userId} refresh={() => { setFailedFor(null); setDashRev(n => n + 1); }} />
+      ) : !progressLoaded || (!activeServerData && failedFor !== userId) ? (
+        <div className="lp-wrap ws-section ws-report"><PageSkeleton lang={lang} kind="report" title={workspaceCopy(lang).insights} /></div>
+      ) : (
+        <div className="lp-wrap ws-section ws-report">
+          <ProgressOverview key={userId} userId={userId} vm={vm} lang={lang} progress={effectiveProgress} tab={tab}>
+              <button
+                type="button"
+                className={`ld-sync-pill ${syncPill.cls}`}
+                aria-expanded={syncDrawerOpen}
+                onClick={() => setSyncDrawerOpen(v => !v)}
+              >
+                {syncPill.icon}
+                <span>{syncPill.label}</span>
+              </button>
+          </ProgressOverview>
+          {signedIn && syncDrawerOpen && (
+            <div className="ld-db-drawer" role="region" aria-label={fr ? 'Progression enregistrée' : 'Saved progress'}>
+              <div className="ld-db-drawer-head">
+                <div>
+                  <strong>
+                    <DatabaseOutlined aria-hidden />{' '}
+                    {vm.dbOverview.verified
+                      ? (fr ? 'Votre progression est enregistrée sur votre compte' : 'Your progress is saved to your account')
+                      : (fr ? 'Des changements attendent d’être enregistrés' : 'Some changes are waiting to be saved')}
+                  </strong>
+                  <span>
+                    {lastSavedClock
+                      ? (fr ? `Dernière sauvegarde confirmée à ${lastSavedClock}` : `Last confirmed save at ${lastSavedClock}`)
+                      : (fr ? 'Chaque nouvelle activité est enregistrée automatiquement.' : 'Every completed activity saves automatically to your account.')}
+                  </span>
+                </div>
+                <div className="ld-db-actions">
+                  <button
+                    type="button"
+                    className="ld-db-btn"
+                    onClick={() => { sync.retrySyncNow(); setDashRev(n => n + 1); }}
+                  >
+                    <SyncOutlined aria-hidden /> {fr ? 'Enregistrer maintenant' : 'Save now'}
+                  </button>
+                  <button type="button" className="ld-db-btn is-light" onClick={handleExportJson}>
+                    <DownloadOutlined aria-hidden /> {fr ? 'Télécharger mes données' : 'Download my data'}
+                  </button>
+                </div>
+              </div>
+              <dl className="ld-db-stats">
+                <div><dt>{fr ? 'Leçons et examens' : 'Lessons & finals'}</dt><dd>{vm.dbOverview.lessonsSaved}</dd></div>
+                <div><dt>{fr ? 'Ateliers de pratique' : 'Practice labs'}</dt><dd>{vm.dbOverview.practiceSaved}</dd></div>
+                <div><dt>{fr ? 'Quiz de modules' : 'Module quizzes'}</dt><dd>{vm.dbOverview.quizzesSaved}</dd></div>
+                <div><dt>{fr ? 'Certificats' : 'Certificates'}</dt><dd>{vm.dbOverview.certificatesSaved}</dd></div>
+                <div><dt>{fr ? 'Activités enregistrées' : 'Activities recorded'}</dt><dd>{vm.dbOverview.totalEvents}</dd></div>
+              </dl>
+            </div>
+          )}
+          {tab === 'overview' && <>
+            <div className="ws-grid ws-detail">
+              <div className="ld-main">
               {/* 1. Performance by Skill Matrix + 3 Smart Coaching Insights */}
               <section className="ld-card" aria-labelledby="ld-skills-h">
                 <div className="ld-card-head">
                   <div>
-                    <span className="ld-kicker-red">
-                      {fr ? 'Maîtrise globale' : 'Academic Mastery'}
-                    </span>
                     <h2 id="ld-skills-h">{fr ? 'Performance par compétence' : 'Performance by area'}</h2>
                     <p className="ld-card-sub">
-                      {fr ? 'Synthèse de vos résultats dans tous les domaines de l’académie.' : 'Your score averages and completed volume across all 5 learning areas.'}
+                      {fr ? 'Votre score moyen et ce que vous avez terminé, domaine par domaine.' : 'Your average score and what you have finished, area by area.'}
                     </p>
                   </div>
                   <Link to={libraryPath(lang)} className="lx-link">
@@ -632,6 +446,14 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   </Link>
                 </div>
 
+                {/* A learner who has finished nothing yet sees why, and where to start, not five empty bars. */}
+                {vm.skills.every(sk => sk.count === 0) ? (
+                  <EmptyState icon={<BarChartOutlined />} title={workspaceCopy(lang).noResults} text={workspaceCopy(lang).noResultsText}>
+                    <Link to={vm.resumeTarget.to} state={vm.resumeTarget.autostart ? AUTOSTART : undefined} className="ws-btn is-primary">
+                      <PlayCircleFilled aria-hidden /> {vm.resumeTarget.label}
+                    </Link>
+                  </EmptyState>
+                ) : <>
                 <div className="ld-skills">
                   {vm.skills.map(sk => {
                     const isBest = vm.strongestSkill?.id === sk.id && (sk.scorePct ?? 0) >= 75;
@@ -692,9 +514,33 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                     )}
                   </div>
                 )}
+                </>}
               </section>
-
-              {/* 2. Guided Paths, Module Mastery & Certificates */}
+              {/* What the learner can now do in French, module by module */}
+              {(() => {
+                const card = vm.pathCards.find(c => c.isActive) ?? vm.pathCards[0];
+                return card ? <CanDoCard lang={lang} goal={card.goal} level={card.level} modules={card.modules} /> : null;
+              })()}
+              </div>
+              <aside className="ld-rail">
+                <div className="ws-panel ws-jump">
+                  <h2>{fr ? 'Reprendre' : 'Continue learning'}</h2>
+                  <p>{vm.resumeTarget.label}</p>
+                  <Link to={vm.resumeTarget.to} state={vm.resumeTarget.autostart ? AUTOSTART : undefined} className="ws-btn is-primary">
+                    <PlayCircleFilled aria-hidden /> {ui.continue}
+                  </Link>
+                </div>
+                <nav className="ws-panel ws-levels" aria-label="CEFR">
+                  <b>CEFR · {vm.kpis.cefrLevel}</b>
+                  <div>{vm.cefrLadder.map(step => <Link key={step.level} to={step.href} title={step.name}
+                    aria-current={step.level === vm.kpis.cefrLevel ? 'step' : undefined}>
+                    {step.hasCert && <SafetyCertificateOutlined />} {step.level}
+                  </Link>)}</div>
+                </nav>
+              </aside>
+            </div>
+          </>}
+              {tab === "paths" && (
               <section className="ld-card" aria-labelledby="ld-paths-h">
                 <div className="ld-card-head">
                   <div>
@@ -812,7 +658,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                                   {fr ? 'Certificat obtenu' : 'Certificate earned'} · {Math.round((card.certificate.correct * 100) / Math.max(1, card.certificate.total))}%
                                 </strong>
                                 <span>
-                                  ID {card.certificate.id} · {certificateDate(card.certificate.issuedAt, lang === 'fr' ? 'fr-FR' : 'en-US')}
+                                  ID {card.certificate.id} · {certificateDate(card.certificate.issuedAt, dateTag(lang, 'en-US'))}
                                 </span>
                               </div>
                             </div>
@@ -898,8 +744,8 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   })}
                 </div>
               </section>
-
-              {/* 3. Structured Courses Performance (Free & Premium) + Search & Level Filters */}
+              )}
+              {tab === "courses" && (
               <section className="ld-card" aria-labelledby="ld-courses-h">
                 <div className="ld-card-head">
                   <div>
@@ -1032,8 +878,8 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   </>
                 )}
               </section>
-
-              {/* 4. Practice Studios & Daily Games Breakdown */}
+              )}
+              {tab === "practice" && (
               <section className="ld-card" aria-labelledby="ld-prac-h">
                 <div className="ld-card-head">
                   <div>
@@ -1190,79 +1036,9 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   </ul>
                 )}
               </section>
-            </div>
-
-            {/* ── Right Rail: Weekly Goal + 12-Week Heatmap, Filtered Timeline, Badges, Tutor CTA ── */}
-            <aside className="ld-rail">
-              <section className="ld-card" aria-labelledby="ld-cal-h">
-                <div className="ld-card-head" style={{ marginBottom: 12 }}>
-                  <div>
-                    <h2 id="ld-cal-h">{fr ? 'Régularité d’étude' : 'Study consistency'}</h2>
-                    <p className="ld-card-sub">
-                      {fr ? '12 dernières semaines' : 'Last 12 weeks'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Weekly Study Goal Selector & Meter */}
-                <div className="ld-goal-box">
-                  <div className="ld-goal-head">
-                    <span>
-                      {fr ? 'Objectif hebdo :' : 'Weekly goal:'}{' '}
-                      <strong>{vm.activeDaysThisWeek}/{vm.weeklyGoal} {fr ? 'j' : 'days'}</strong>
-                    </span>
-                    <div className="ld-goal-pills" role="group" aria-label={fr ? 'Objectif de jours par semaine' : 'Days per week goal'}>
-                      {[3, 5, 7].map(n => (
-                        <button
-                          key={n}
-                          type="button"
-                          className={`ld-goal-pill${vm.weeklyGoal === n ? ' is-on' : ''}`}
-                          onClick={() => setWeeklyGoal(n)}
-                        >
-                          {n}{fr ? 'j' : 'd'}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="ld-bar is-ok" role="progressbar" aria-valuenow={weeklyGoalPct} aria-valuemin={0} aria-valuemax={100}>
-                    <i style={{ transform: `scaleX(${Math.max(vm.activeDaysThisWeek > 0 ? 0.05 : 0, weeklyGoalPct / 100)})` }} />
-                  </div>
-                </div>
-
-                {/* 12-Week Multi-Intensity Heatmap */}
-                <div className="ld-cal-12w" aria-label={fr ? 'Régularité d’étude' : 'Study consistency'}>
-                  {vm.calendarDays.map(c => (
-                    <i
-                      key={c.dateKey}
-                      data-level={c.intensity}
-                      className={`ld-cal-cell${c.active ? ' is-on' : ''}${c.isToday ? ' is-today' : ''}${c.isFuture ? ' is-future' : ''}`}
-                      title={c.isFuture
-                        ? c.dateKey
-                        : fr
-                          ? `${c.dateKey} · ${c.count} activité${c.count > 1 ? 's' : ''}`
-                          : `${c.dateKey} · ${c.count} ${c.count === 1 ? 'activity' : 'activities'}`}
-                    />
-                  ))}
-                </div>
-
-                <div className="ld-cal-legend" aria-hidden>
-                  <span>{fr ? 'Moins' : 'Less'}</span>
-                  <div className="ld-cal-swatches">
-                    <i data-level="0" />
-                    <i data-level="1" />
-                    <i data-level="2" />
-                    <i data-level="3" />
-                    <i data-level="4" />
-                  </div>
-                  <span>{fr ? 'Plus' : 'More'}</span>
-                </div>
-
-                <div className="ld-cal-stats">
-                  <span>{fr ? 'Jours actifs (12 sem.) :' : 'Active (12 wks):'} <strong>{vm.kpis.activeDays84}/84</strong></span>
-                  <span>{fr ? 'Record :' : 'Best streak:'} <strong>{vm.kpis.bestStreak}{fr ? ' j' : 'd'}</strong></span>
-                </div>
-              </section>
-
+              )}
+          {tab === 'activity' && <div className="ws-grid ws-detail">
+            <div className="ld-main">
               <section className="ld-card" aria-labelledby="ld-tl-h">
                 <div className="ld-card-head" style={{ marginBottom: 10 }}>
                   <div>
@@ -1357,10 +1133,77 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                   })}
                 </ul>
               </section>
+            </div><aside className="ld-rail">
+              <section className="ld-card" aria-labelledby="ld-cal-h">
+                <div className="ld-card-head" style={{ marginBottom: 12 }}>
+                  <div>
+                    <h2 id="ld-cal-h">{fr ? 'Régularité d’étude' : 'Study consistency'}</h2>
+                    <p className="ld-card-sub">
+                      {fr ? '12 dernières semaines' : 'Last 12 weeks'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Weekly Study Goal Selector & Meter */}
+                <div className="ld-goal-box">
+                  <div className="ld-goal-head">
+                    <span>
+                      {fr ? 'Objectif hebdo :' : 'Weekly goal:'}{' '}
+                      <strong>{vm.activeDaysThisWeek}/{vm.weeklyGoal} {fr ? 'j' : 'days'}</strong>
+                    </span>
+                    <div className="ld-goal-pills" role="group" aria-label={fr ? 'Objectif de jours par semaine' : 'Days per week goal'}>
+                      {[1, 2, 3, 4, 5, 6, 7].map(n => (
+                        <button
+                          key={n}
+                          type="button"
+                          className={`ld-goal-pill${vm.weeklyGoal === n ? ' is-on' : ''}`}
+                          onClick={() => setWeeklyGoal(n)}
+                        >
+                          {n}{fr ? 'j' : 'd'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="ld-bar is-ok" role="progressbar" aria-valuenow={weeklyGoalPct} aria-valuemin={0} aria-valuemax={100}>
+                    <i style={{ transform: `scaleX(${Math.max(vm.activeDaysThisWeek > 0 ? 0.05 : 0, weeklyGoalPct / 100)})` }} />
+                  </div>
+                </div>
+
+                {/* 12-Week Multi-Intensity Heatmap */}
+                <div className="ld-cal-12w" aria-label={fr ? 'Régularité d’étude' : 'Study consistency'}>
+                  {vm.calendarDays.map(c => (
+                    <i
+                      key={c.dateKey}
+                      data-level={c.intensity}
+                      className={`ld-cal-cell${c.active ? ' is-on' : ''}${c.isToday ? ' is-today' : ''}${c.isFuture ? ' is-future' : ''}`}
+                      title={c.isFuture
+                        ? c.dateKey
+                        : fr
+                          ? `${c.dateKey} · ${c.count} activité${c.count > 1 ? 's' : ''}`
+                          : `${c.dateKey} · ${c.count} ${c.count === 1 ? 'activity' : 'activities'}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="ld-cal-legend" aria-hidden>
+                  <span>{fr ? 'Moins' : 'Less'}</span>
+                  <div className="ld-cal-swatches">
+                    <i data-level="0" />
+                    <i data-level="1" />
+                    <i data-level="2" />
+                    <i data-level="3" />
+                    <i data-level="4" />
+                  </div>
+                  <span>{fr ? 'Plus' : 'More'}</span>
+                </div>
+
+                <div className="ld-cal-stats">
+                  <span>{fr ? 'Jours actifs (12 sem.) :' : 'Active (12 wks):'} <strong>{vm.kpis.activeDays84}/84</strong></span>
+                  <span>{fr ? 'Record :' : 'Best streak:'} <strong>{vm.kpis.bestStreak}{fr ? ' j' : 'd'}</strong></span>
+                </div>
+              </section>
 
               <InviteCard lang={lang} />
-
-              <TeacherCta lang={lang} compact />
 
               {vm.hasAnyActivity && (
                 <div className="ld-reset-row">
@@ -1382,9 +1225,9 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                 </div>
               )}
             </aside>
-          </div>
-        </section>
-      )}
+          </div>}
+        </div>
+      ))}
     </LearnShell>
   );
 }

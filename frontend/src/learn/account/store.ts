@@ -15,6 +15,8 @@ export interface SiteUser {
   country: string | null;
   whatsapp: string | null;
   french_level: string | null;
+  /** The learner's goal in their own words. Absent while the server cannot keep it yet. */
+  goal?: string | null;
   lang: 'en' | 'fr' | null;
   marketing_opt_in: boolean;
   email_verified: boolean;
@@ -33,19 +35,43 @@ export interface PortalUser {
 }
 
 export type PlanTier = 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
+export type PaidPlan = 'standard' | 'exam' | 'premium';
+/**
+ * What the server lets this person do with a plan (see planRules.ts):
+ * `new`, `add` and `extend` open a payment; `included`, `covered` and `current` do not.
+ */
+export type BuyState = 'new' | 'add' | 'extend' | 'included' | 'covered' | 'current';
 export interface SiteAccess {
   level: AccessLevel;
+  /** The plan held in effect: Standard and Exam Simulator together are Premium. */
   plan?: PlanTier;
   website: boolean;
   staff: boolean;
+  /** The courses half: a Standard or a Premium license. */
   premium: { until: string | null; via: string; tier?: 'standard' | 'premium' } | null;
+  /** The exam half: an Exam Simulator or a Premium license. */
   exam?: { until: string | null; via: string; tier?: 'exam' | 'premium' } | null;
+  /** Premium made of Standard + Exam Simulator bought separately: until `plan_until`, then `after`. */
+  combined?: boolean;
+  plan_until?: string | null;
+  after?: PlanTier | null;
+  buy?: Record<PaidPlan, BuyState>;
+  /** A student with exams set up by an administrator: the portal page where they are done. */
+  exam_portal?: string;
 }
+/**
+ * The one-time welcome to the new learning space, kept on the account (server):
+ * `new_ui` for someone who knew the previous design, `first` for a new account.
+ * Null when there is nothing to show.
+ */
+export interface WelcomeState { pending: boolean; kind: 'new_ui' | 'first' }
+
 export interface AccountState {
   status: 'unknown' | 'ready' | 'offline';
   user: SiteUser | null;
   portalUser: PortalUser | null;
   access: SiteAccess;
+  welcome: WelcomeState | null;
   premiumRequest: { status: string; created_at: string } | null;
   google: boolean;
   /** Online payment (Paystack) is available. */
@@ -70,6 +96,7 @@ const INITIAL: AccountState = {
   user: null,
   portalUser: null,
   access: VISITOR,
+  welcome: null,
   premiumRequest: null,
   google: false,
   payments: false,
@@ -97,7 +124,11 @@ export const subscribeAccount = subscribe;
 export const effectiveLevel = (s: AccountState): AccessLevel => (s.mode === 'free' ? 'premium' : s.access.level);
 export const currentPlan = (s: AccountState): PlanTier => {
   if (s.access.staff) return 'premium';
+  // The server's word first: Standard and Exam Simulator held together are Premium.
+  if (s.access.plan === 'premium') return 'premium';
   if (s.access.level === 'premium') {
+    // The same rule from the two plans, for an answer that does not carry it yet.
+    if (s.access.premium?.tier === 'standard' && s.access.exam && s.access.exam.tier !== 'premium') return 'premium';
     if (s.access.plan === 'standard' || s.access.premium?.tier === 'standard') return 'standard';
     return 'premium';
   }
@@ -113,10 +144,27 @@ export function registerAccessRevokeListener(fn: (nextLevel: AccessLevel, mode: 
   return () => { revokeListeners.delete(fn); };
 }
 
+/**
+ * Someone is signed in on this device. index.html reads it (only that: no
+ * name, no access level) to keep a learning page hidden until the account is
+ * known, so a signed-in learner does not see the public page first.
+ */
+export const MEMBER_HINT = 'lfwn-member';
+function rememberMember(on: boolean) {
+  try {
+    if (on) localStorage.setItem(MEMBER_HINT, '1');
+    else localStorage.removeItem(MEMBER_HINT);
+  } catch { /* storage unavailable */ }
+}
+
 function applyState(patch: Partial<AccountState>) {
   const prev = state;
   const prevLevel = effectiveLevel(prev);
-  const next: AccountState = { ...prev, ...patch, status: patch.status ?? 'ready' };
+  // Only the account read (loadAccount), a sign-in and the offline fallback say the account is known.
+  // A partial change (the mode or the certificate settings sent by the live stream as soon as it
+  // opens, a saved profile) keeps the status it finds: before, it made the account "known" with no
+  // one signed in, so a refreshed page showed the public page for a moment (and forgot MEMBER_HINT).
+  const next: AccountState = { ...prev, ...patch, status: patch.status ?? prev.status };
   const nextLevel = effectiveLevel(next);
   const downgraded = (prev.status === 'ready' && RANK[nextLevel] < RANK[prevLevel])
     || (prev.mode === 'free' && next.mode === 'premium' && RANK[nextLevel] < RANK.premium);
@@ -127,6 +175,7 @@ function applyState(patch: Partial<AccountState>) {
     invalidateBillingCatalogCache();
   }
   state = next;
+  if (next.status === 'ready' && (prev.status !== 'ready' || !prev.user !== !next.user)) rememberMember(!!next.user);
   if (downgraded) {
     revokeListeners.forEach(fn => {
       try { fn(nextLevel, next.mode); } catch { /* ignore */ }
@@ -162,6 +211,9 @@ setModeHeaderObserver((hdrMode) => {
 });
 
 let loading: Promise<void> | null = null;
+/** Goes up at each sign-in: an account read that began before it is out of date and is dropped. */
+let signInCount = 0;
+let welcomeClosed = false;
 let activeEs: EventSource | null = null;
 let sseOpen = false;
 let reconnectAccessStream: (() => void) | null = null;
@@ -174,6 +226,7 @@ interface MePayload {
   user: SiteUser | null;
   portal_user?: PortalUser | null;
   access: SiteAccess;
+  welcome?: WelcomeState | null;
   premium_request: AccountState['premiumRequest'];
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
@@ -189,6 +242,7 @@ export function loadAccount(force = false): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve();
   if (loading && !force) return loading;
   const run = (async () => {
+    const asked = signInCount;
     try {
       let me = await siteApi<MePayload>('/site-auth/me');
       // Fallback for older API responses that omit mode/google/payments/certificates on /me.
@@ -235,11 +289,15 @@ export function loadAccount(force = false): Promise<void> {
       const certEnabled = me.certificates_enabled ?? config?.certificates_enabled;
       const modPass = me.module_pass_percent ?? config?.module_pass_percent;
       const finPass = me.final_pass_percent ?? config?.final_pass_percent;
+      // Someone signed in while this was on its way: what the sign-in said stands.
+      if (asked !== signInCount) return;
       applyState({
         status: 'ready',
         user: me.user,
         portalUser: me.user ? null : (me.portal_user ?? null),
         access: me.user ? (me.access || VISITOR) : VISITOR,
+        // Closed on this page already: an answer read just before the server saved it must not open it again.
+        welcome: me.user && me.welcome ? { ...me.welcome, pending: me.welcome.pending && !welcomeClosed } : null,
         premiumRequest: me.premium_request ?? null,
         google: me.google ?? !!config?.google,
         payments: me.payments ?? !!config?.payments,
@@ -260,12 +318,14 @@ export function loadAccount(force = false): Promise<void> {
         module_pass_percent?: number;
         final_pass_percent?: number;
       }>('/site-auth/config').catch(() => null);
+      if (asked !== signInCount) return;
       // Server unreachable: fail closed on paid content while preserving public Google/config flags when reachable.
       applyState({
         status: 'offline',
         user: null,
         portalUser: null,
         access: VISITOR,
+        welcome: null,
         mode: cfg?.mode === 'free' ? 'free' : 'premium',
         examSalesEnabled: Boolean(cfg?.exam_sales_enabled),
         ...(cfg ? { google: !!cfg.google, payments: !!cfg.payments } : {}),
@@ -283,6 +343,7 @@ export function loadAccount(force = false): Promise<void> {
 export function signedIn(data: {
   user: SiteUser;
   access: SiteAccess;
+  welcome?: WelcomeState | null;
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
   google?: boolean;
@@ -292,11 +353,13 @@ export function signedIn(data: {
   final_pass_percent?: number;
 }) {
   invalidateBillingCatalogCache();
+  signInCount += 1;
   applyState({
     status: 'ready',
     user: data.user,
     portalUser: null,
     access: data.access,
+    welcome: data.welcome ?? null,
     premiumRequest: null,
     revokedNotice: null,
     ...(data.mode ? { mode: data.mode } : {}),
@@ -310,6 +373,19 @@ export function signedIn(data: {
   loading = Promise.resolve();
   reconnectAccessStream?.();
   broadcastRefresh();
+}
+
+/**
+ * The welcome was seen (tour finished, or closed): kept on the account, so it is
+ * not shown again on any device. Closed here at once, whatever the network does.
+ */
+export async function markWelcomeSeen(): Promise<void> {
+  welcomeClosed = true;
+  if (state.welcome?.pending) {
+    state = { ...state, welcome: { ...state.welcome, pending: false } };
+    emit();
+  }
+  try { await siteApi('/site-auth/welcome', { body: {} }); } catch { /* shown again next time */ }
 }
 
 /** Signs out of both website and bridged portal token (so reload stays signed out). */
@@ -326,6 +402,7 @@ export async function signOut(everywhere = false) {
     } catch { /* signed out anyway */ }
   }
   try { await siteApi(everywhere ? '/site-auth/logout-all' : '/site-auth/logout', { body: {} }); } catch { /* signed out anyway */ }
+  rememberMember(false);
   broadcastRefresh();
   window.location.reload();
 }
@@ -410,6 +487,14 @@ export function startAccessWatcher() {
       es.addEventListener('access', () => { void loadAccount(true); });
       es.addEventListener('points', () => {
         if (es === activeEs && state.user) window.dispatchEvent(new Event('lfwn:points-changed'));
+      });
+      // Support: an answer arrived, or a ticket was read on another tab (a hint: the numbers are read again).
+      es.addEventListener('support', () => {
+        if (es === activeEs && state.user) window.dispatchEvent(new Event('lfwn:support-changed'));
+      });
+      // Meetings: one was planned, moved, started, ended or cancelled, or a request was answered.
+      es.addEventListener('meetings', () => {
+        if (es === activeEs && state.user) window.dispatchEvent(new Event('lfwn:meetings-changed'));
       });
     } catch { /* SSE unavailable */ }
   };

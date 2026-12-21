@@ -9,6 +9,7 @@ import '../common/admin_kit.dart';
 import '../exam_prep/assignments.dart';
 import '../exam_prep/exam_common.dart';
 import '../exam_prep/exam_results_screen.dart';
+import 'user_actions.dart';
 import 'user_editor_panel.dart';
 import 'user_model.dart';
 
@@ -47,62 +48,10 @@ class _UserDetailPanelState extends ConsumerState<UserDetailPanel> {
   }
 
   Future<void> _reset() async {
-    final fr = context.isFrench;
-    var mustChange = true;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setD) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(fr ? 'Réinitialiser le mot de passe ?' : 'Reset the password?', style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800)),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                fr
-                    ? 'Un nouveau mot de passe temporaire est envoyé à ${_user.email}. L’ancien cesse de fonctionner immédiatement.'
-                    : 'A new temporary password is emailed to ${_user.email}. The current one stops working right away.',
-                style: AppTypography.bodyMedium.copyWith(height: 1.45),
-              ),
-              const SizedBox(height: 10),
-              CheckboxListTile(
-                value: mustChange,
-                onChanged: (v) => setD(() => mustChange = v ?? true),
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                activeColor: AppColors.adminAccent,
-                title: Text(
-                  fr ? 'Demander un nouveau mot de passe à la prochaine connexion' : 'Ask for a new password at next sign-in',
-                  style: AppTypography.bodySmall,
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(fr ? 'Annuler' : 'Cancel')),
-            FilledButton.icon(
-              onPressed: () => Navigator.pop(ctx, true),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.adminAccent),
-              icon: const Icon(Icons.mail_outline, size: 18),
-              label: Text(fr ? 'Réinitialiser et envoyer' : 'Reset and email'),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (ok != true || !mounted) return;
     setState(() => _busy = true);
-    try {
-      await ref.read(apiClientProvider).put('/users/${_user.id}/reset-password', data: {'mustChange': mustChange});
-      if (!mounted) return;
-      adminToast(context, fr ? 'Mot de passe temporaire envoyé à ${_user.email}' : 'Temporary password sent to ${_user.email}');
-      await _refreshUser();
-    } catch (e) {
-      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    final sent = await resetUserPassword(context, ref, _user);
+    if (sent && mounted) await _refreshUser();
+    if (mounted) setState(() => _busy = false);
   }
 
   Future<void> _toggleActive() async {
@@ -181,6 +130,7 @@ class _UserDetailPanelState extends ConsumerState<UserDetailPanel> {
           runSpacing: 6,
           children: [
             Pill(AdminUser.roleLabel(u.role, fr), color: u.roleColor, icon: AdminUser.roleIcon(u.role)),
+            if (_isSelf) Pill(fr ? 'Vous' : 'You', color: AppColors.adminAccent),
             if (u.organizationName != null) Pill(u.organizationName!, color: const Color(0xFF0F766E), icon: Icons.apartment_outlined),
             Pill(u.isActive ? (fr ? 'Actif' : 'Active') : (fr ? 'Désactivé' : 'Disabled'), color: u.isActive ? AppColors.good : AppColors.textMuted, icon: Icons.circle),
             if (u.role == 'admin' && u.canViewMonitoring) Pill(fr ? 'Suivi du site' : 'Monitoring', color: AppColors.adminAccent, icon: Icons.insights),
@@ -222,6 +172,15 @@ class _UserDetailPanelState extends ConsumerState<UserDetailPanel> {
             ],
           ),
         ],
+        if (u.role == 'student') ...[
+          const SizedBox(height: 12),
+          AdminButton(
+            fr ? 'Résultats d’examen' : 'Exam results',
+            icon: Icons.bar_chart,
+            primary: false,
+            onPressed: () => openLevel(context, ExamResultsScreen(initialStudentId: u.id)),
+          ),
+        ],
         PanelSection(fr ? 'Informations' : 'Details'),
         AdminCard(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
@@ -230,6 +189,11 @@ class _UserDetailPanelState extends ConsumerState<UserDetailPanel> {
               InfoRow(icon: Icons.alternate_email, label: fr ? 'Identifiant' : 'Username', value: u.username),
               InfoRow(icon: Icons.mail_outline, label: 'E-mail', value: u.email),
               InfoRow(icon: Icons.event_outlined, label: fr ? 'Inscrit le' : 'Joined', value: '${AdminFmt.day(context, u.createdAt)} · ${AdminFmt.relative(context, u.createdAt)}'),
+              InfoRow(
+                icon: Icons.lock_clock_outlined,
+                label: fr ? 'Connexions échouées' : 'Failed sign-ins',
+                value: u.failedLogins == 0 ? (fr ? 'Aucune' : 'None') : '${u.failedLogins}',
+              ),
               InfoRow(icon: Icons.tag, label: 'ID', value: '${u.id}'),
             ],
           ),
@@ -240,6 +204,7 @@ class _UserDetailPanelState extends ConsumerState<UserDetailPanel> {
         AdminCard(
           padding: const EdgeInsets.all(14),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _ZoneRow(
                 title: u.isActive ? (fr ? 'Désactiver le compte' : 'Disable account') : (fr ? 'Réactiver le compte' : 'Enable account'),
@@ -348,6 +313,12 @@ class _CandidateBlock extends StatelessWidget {
     final lastPractice = J.date(ex['last_practice_at']);
     final nclc = ex['target_nclc'];
     final active = J.i(ex['active_items']);
+    final devices = J.i(ex['devices']);
+    final String deviceNote = devices == 0
+        ? (fr ? 'non connecté' : 'not signed in')
+        : ex['device_idle_seconds'] == null
+            ? ''
+            : '${fr ? 'actif' : 'active'} ${AdminFmt.relative(context, DateTime.now().subtract(Duration(seconds: J.i(ex['device_idle_seconds']))))}';
     Widget fact(String label, String value, [String? sub]) => Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(10), border: Border.all(color: AppColors.borderSoft)),
@@ -377,7 +348,7 @@ class _CandidateBlock extends StatelessWidget {
                 ex['access_until'] != null ? (fr ? "jusqu'au ${AdminFmt.dayShort(context, J.date(ex['access_until']))}" : 'until ${AdminFmt.dayShort(context, J.date(ex['access_until']))}') : null),
             fact(fr ? 'Résultats' : 'Results', '${J.i(ex['attempts'])}',
                 lastPractice == null ? (fr ? 'pas encore' : 'no practice yet') : AdminFmt.relative(context, lastPractice)),
-            fact(fr ? 'Appareils' : 'Devices', '${J.i(ex['devices'])}${ex['device_limit'] != null ? ' / ${J.i(ex['device_limit'])}' : ''}'),
+            fact(fr ? 'Appareils' : 'Devices', '$devices${ex['device_limit'] != null ? ' / ${J.i(ex['device_limit'])}' : ''}', deviceNote.isEmpty ? null : deviceNote),
           ],
         ),
         if (J.s(ex['admin_notes']).isNotEmpty) ...[
@@ -504,6 +475,8 @@ class _DevicesBlockState extends ConsumerState<_DevicesBlock> {
     final sessions = J.list(_data?['sessions']);
     final limit = _data?['limit'];
     final takeovers = J.i(_data?['takeovers_today']);
+    final allowed = _data?['takeovers_allowed'] == null ? null : J.i(_data?['takeovers_allowed']);
+    final atLimit = allowed != null && takeovers >= allowed;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -566,12 +539,12 @@ class _DevicesBlockState extends ConsumerState<_DevicesBlock> {
                             padding: const EdgeInsets.only(top: 4, bottom: 6),
                             child: Text(
                               fr
-                                  ? 'A déconnecté ses autres appareils $takeovers fois en 24 h.'
-                                  : 'Signed its other devices out $takeovers time${takeovers == 1 ? '' : 's'} in the last 24 h.',
-                              style: AppTypography.caption.copyWith(color: AppColors.warn),
+                                  ? 'A déconnecté ses autres appareils $takeovers fois en 24 h${atLimit ? ' : c’est la limite du jour, il ne peut plus le refaire aujourd’hui.' : '.'}'
+                                  : 'Signed its other devices out $takeovers time${takeovers == 1 ? '' : 's'} in the last 24 h${atLimit ? ' — the limit for today, so they cannot do it again.' : '.'}',
+                              style: AppTypography.caption.copyWith(color: atLimit ? AppColors.bad : AppColors.warn),
                             ),
                           ),
-                        if (sessions.length > 1)
+                        if (sessions.isNotEmpty)
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton.icon(

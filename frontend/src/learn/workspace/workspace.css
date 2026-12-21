@@ -1,0 +1,682 @@
+/* Account-only learning space. Keep site and lesson overlays independent. */
+/* The menu width follows the screen width: 200 px on a small laptop, up to 236 px on a large screen. */
+:root { --ws-rail: clamp(200px, 14vw + 20px, 236px); }
+/* ── The style values of the learner space ─────────────────────────────────
+   One set of colours, corners, shadows and spacing for every page a signed-in
+   learner sees. New rules use these names, not their own colour values. */
+.ws-frame {
+  --rail: var(--ws-rail);
+  /* Surfaces and text */
+  --ws-bg: #f4f7fb; --ws-surface: #fff; --ws-soft: #f6f9fd;
+  --ws-ink: #0c2143; --ws-ink-2: #2b4168; --ws-muted: #586984;
+  --ws-line: #e1e7f0; --ws-line-2: #cfd9e8;
+  /* The one accent (links, the main button, what is selected) and the dark surface of the main card */
+  --ws-accent: #174fc8; --ws-accent-2: #123fa3; --ws-accent-soft: #eaf1ff; --ws-accent-line: #c3d3f2;
+  --ws-navy: #0a2750;
+  /* States */
+  --ws-ok: #0b7a55; --ws-ok-soft: #e5f6ee;
+  --ws-warn: #96560a; --ws-warn-soft: #fff3dc;
+  --ws-bad: #b42318; --ws-bad-soft: #fdecea;
+  --ws-gold: #8a5a00; --ws-gold-soft: #fff6dd;
+  /* Corners, shadows, spacing */
+  --ws-r-s: 8px; --ws-r-m: 12px; --ws-r-l: 18px;
+  --ws-shadow: 0 1px 2px #152b540a, 0 3px 10px #152b5408;
+  --ws-shadow-up: 0 2px 4px #152b540d, 0 14px 30px -12px #152b5429;
+  --ws-gap: clamp(16px, 1.6vw, 24px);
+  --ws-pad: clamp(20px, 3vw, 52px);
+  /* The height of the top bar and of the logo block of the menu: the same, so their lines meet. */
+  --ws-top-h: clamp(60px, 8.2dvh, 70px);
+  /* The pages written for visitors take their colours from these names (LandingPage.css):
+     inside the learner space they point to the values above, so a page shared with
+     visitors (a category, a reading list, a game) wears the same colours as the rest. */
+  --paper: var(--ws-bg); --paper-2: #edf2f9; --card: var(--ws-surface);
+  --line: var(--ws-line); --line-soft: #ebf0f6;
+  --ink: var(--ws-ink); --text: #33456a; --muted: var(--ws-muted); --subtle: #5f6f89;
+  --blue: var(--ws-accent); --blue-deep: var(--ws-accent-2); --blue-soft: var(--ws-accent-soft); --blue-line: var(--ws-accent-line);
+  --shadow-sm: var(--ws-shadow); --shadow-md: var(--ws-shadow-up);
+  padding-left: var(--rail); min-height: 100dvh; background: var(--ws-bg); color: var(--ws-ink);
+  font-size: 15px; line-height: 1.5;
+}
+.ws-frame > main { min-width: 0; }
+.ws-frame .ws-top > button, .ws-frame .ws-tools > .ws-streak,
+.ws-frame :is(.ws-nav,.ws-bottom,.ws-dash,.ws-course,.ws-heading,.ws-preview,.ws-actions) :is(a,button),
+.ws-logo, .ws-close {
+  font: inherit; color: inherit; text-decoration: none; background: none;
+  border: 0; cursor: pointer; padding: 0; text-align: left;
+}
+.ws-side {
+  /* The menu always fits the height of the screen, with no scrollbar. Its lines share the
+     room that is left: each one is --ws-item high when there is room, and they shrink
+     together down to --ws-item-min. On a shorter screen the two cards get smaller, then
+     the names of the groups become thin lines (the height steps further down). Only under
+     about 500 px of height does the list of lines itself scroll: the logo and the bottom stay. */
+  --ws-item: 42px; --ws-item-min: clamp(26px, 4dvh - 7px, 30px); --ws-item-gap: clamp(1px, .35dvh, 3px);
+  --ws-item-font: clamp(13.5px, 1.75dvh, 14.5px); --ws-item-icon: clamp(16px, 2.1dvh, 18px);
+  --ws-rule: clamp(8px, 1.6dvh, 16px); --ws-logo-h: var(--ws-top-h); --ws-logo-img: clamp(30px, 4.4dvh, 38px);
+  --ws-side-pad: 12px; --ws-div-gap: clamp(3px, .8dvh, 6px);
+  position: fixed; z-index: 105; inset: 0 auto 0 0; width: var(--rail); background: #fff;
+  border-right: 1px solid var(--ws-line); display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0 var(--ws-side-pad) clamp(8px, 1.3dvh, 12px);
+  transition: width .2s cubic-bezier(.22, 1, .36, 1);
+}
+.ws-logo {
+  display: flex; gap: 10px; align-items: center; height: var(--ws-logo-h); margin: 0 calc(var(--ws-side-pad) * -1); padding: 0 calc(var(--ws-side-pad) + 6px);
+  overflow: hidden; border-bottom: 1px solid var(--ws-line); font: 800 16px/1.1 var(--display); letter-spacing: -.04em; color: #0c2143; white-space: nowrap;
+}
+.ws-logo img { flex: none; width: var(--ws-logo-img); height: var(--ws-logo-img); object-fit: contain; }
+.ws-logo small { color: #be2339; display: block; font-weight: 700; font-size: 13px; letter-spacing: -.015em; }
+.ws-nav { display: grid; gap: var(--ws-item-gap); }
+/* The list of lines: as wide as the menu (the mark of the open page sits on its left edge). */
+.ws-side > .ws-nav {
+  display: flex; flex-direction: column; min-height: 0; margin: 0 calc(var(--ws-side-pad) * -1);
+  padding: clamp(6px, 1.2dvh, 12px) var(--ws-side-pad) 2px;
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.ws-side > .ws-nav::-webkit-scrollbar { display: none; }
+/* The fixed menu measures the room its list really has (the logo, the cards and the bottom taken off). */
+.ws-frame > .ws-side > .ws-nav { container: ws-nav / size; }
+.ws-frame .ws-side .ws-nav :is(a,button) {
+  display: flex; align-items: center; gap: 12px; border-radius: 10px; position: relative;
+  color: #44546d; font-size: var(--ws-item-font); font-weight: 600; line-height: 1.2; padding: 0 12px;
+  transition: background-color .15s, color .15s;
+}
+.ws-frame .ws-side > .ws-nav > :is(a,button) { flex: 0 1 var(--ws-item); min-height: var(--ws-item-min); }
+.ws-frame .ws-side .ws-nav :is(a,button) > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-nav .anticon { flex: none; font-size: var(--ws-item-icon); color: #6c7c96; transition: color .15s; }
+/* The learner's plan beside « Subscription »: in the drawer only (the fixed menu is narrow, and the top bar says it there). */
+.ws-frame .ws-nav .ws-plan { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: #eef2f8; color: var(--ws-muted); font-size: 11px; font-style: normal; font-weight: 800; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.ws-frame .ws-nav .ws-plan.is-standard { background: #e0ecff; color: #16448e; }
+.ws-frame .ws-nav .ws-plan.is-premium { background: #fff4d6; color: #8a5a00; }
+.ws-frame .ws-nav .ws-plan.is-exam { background: #e6f7f4; color: #0f766e; }
+.ws-frame > .ws-side .ws-plan { display: none; }
+.ws-frame .ws-nav small { flex: none; margin-left: auto; min-width: 22px; padding: 2px 6px; color: #1654bd; background: #ebf2ff; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.35; text-align: center; }
+/* Someone is waiting for the learner to read (an answer of the support team): red, and it stays red on the open page. */
+.ws-frame .ws-nav small.is-alert { color: #fff; background: #d92d20; font-weight: 800; box-shadow: 0 0 0 3px #d92d2024; }
+.ws-frame .ws-side .ws-nav :is(a,button):hover { background: #f3f6fb; color: #0c2143; }
+.ws-frame .ws-side .ws-nav :is(a,button):hover .anticon { color: #0c2143; }
+.ws-frame .ws-side .ws-nav a[aria-current] { color: var(--ws-accent); background: #eaf1ff; font-weight: 700; }
+.ws-frame .ws-side .ws-nav a[aria-current] .anticon { color: var(--ws-accent); }
+.ws-frame .ws-side .ws-nav a[aria-current]::before {
+  content: ''; position: absolute; left: calc(var(--ws-side-pad) * -1); top: 20%; bottom: 20%; width: 3px; border-radius: 0 3px 3px 0; background: var(--ws-accent);
+}
+.ws-frame .ws-side .ws-nav :is(a,button):focus-visible { outline: 2px solid var(--ws-accent); outline-offset: -2px; }
+/* The name of a group of menu lines. */
+.ws-nav-label {
+  flex: none; margin: var(--ws-rule) 0 clamp(1px, .45dvh, 5px); padding: 0 12px; overflow: hidden; color: #6a7a94;
+  font: 700 11px/1.4 var(--sans); letter-spacing: .09em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap;
+}
+.ws-nav-label:first-child { margin-top: 0; }
+/* The bottom of the menu: the way to the account's other platform, the paid plans, then the settings. */
+.ws-side-end { display: grid; gap: clamp(6px, 1dvh, 10px); min-width: 0; padding-top: clamp(6px, 1dvh, 10px); }
+.ws-side-cards { display: grid; gap: 6px; min-width: 0; }
+/* Where the paid plans are: shown only while courses are sold and the learner has no paid plan. */
+.ws-frame .ws-upgrade {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: 12px;
+  background: linear-gradient(135deg, #fff8e3, #fff1cc); border: 1px solid #f0d99a; color: #6b4500;
+  font: 750 13.5px/1.25 var(--sans); text-decoration: none; transition: border-color .15s, box-shadow .15s;
+}
+.ws-frame .ws-upgrade:hover { border-color: #d9b655; box-shadow: 0 6px 14px -8px #b9860099; }
+.ws-frame .ws-upgrade:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-upgrade .anticon { flex: none; font-size: 17px; color: #c28a00; }
+/* The way to the account's own platform (a student's, a teacher's, an administrator's). */
+.ws-frame .ws-switch {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 9px 10px;
+  border: 1px solid var(--ws-accent-line); border-radius: 12px; background: var(--ws-accent-soft); color: var(--ws-ink);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.ws-frame .ws-switch:hover:not(:disabled) { border-color: var(--ws-accent); box-shadow: 0 8px 16px -10px #174fc899; }
+.ws-frame .ws-switch:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-frame .ws-switch:disabled { cursor: default; opacity: .75; }
+.ws-switch-ico {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--ws-accent); color: #fff; font-size: 15px; transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.ws-switch:hover:not(:disabled) .ws-switch-ico { transform: rotate(180deg); }
+.ws-switch-text { display: grid; min-width: 0; line-height: 1.25; }
+.ws-switch-text strong { font: 700 13px/1.25 var(--sans); }
+.ws-switch-text small { overflow: hidden; font: 500 11.5px/1.35 var(--sans); color: var(--ws-muted); text-overflow: ellipsis; white-space: nowrap; }
+/* Settings, then the platform tour and the public website as two small icons (name on hover). */
+.ws-frame .ws-side .ws-foot { display: flex; gap: 2px; align-items: center; padding-top: clamp(5px, .9dvh, 8px); border-top: 1px solid var(--ws-line); }
+.ws-frame .ws-side .ws-foot > :is(a,button) { height: clamp(32px, 5dvh, 42px); }
+.ws-frame .ws-side .ws-foot > a:first-child { flex: 1; min-width: 0; gap: 8px; padding-inline: 8px; }
+.ws-frame .ws-side .ws-foot .ws-icon { flex: none; justify-content: center; width: 30px; padding: 0; gap: 0; }
+.ws-frame .ws-side .ws-foot .ws-icon .anticon { font-size: calc(var(--ws-item-icon) + 1px); }
+
+/* ── The fixed menu on a shorter screen: three steps, so that everything stays on screen ── */
+/* 1. The two cards on one or two short lines. */
+@media (max-height: 840px) {
+  .ws-frame > .ws-side .ws-switch { gap: 8px; padding: 6px 8px; border-radius: 10px; }
+  .ws-frame > .ws-side .ws-switch-ico { width: 26px; height: 26px; border-radius: 7px; font-size: 13px; }
+  .ws-frame > .ws-side .ws-switch-text small { display: none; }
+  .ws-frame > .ws-side .ws-switch-text strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12.5px; }
+  .ws-frame > .ws-side .ws-upgrade { padding: 7px 10px; border-radius: 10px; font-size: 13px; }
+}
+/* 2. The names of the groups become thin lines between the groups, as soon as the list has
+      too little room to keep them with comfortable lines (it knows its own height). */
+@container ws-nav (max-height: 565px) {
+  .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
+  .ws-nav-label:first-child { display: none; }
+}
+/* 15 lines since « Certificates » has its own (2026-12-21): they may get a little thinner, so the list still fits down to about 520 px. */
+@media (max-height: 720px) { .ws-frame > .ws-side { --ws-item-min: clamp(21px, 6dvh - 12px, 28px); --ws-item-gap: 1px; } }
+/* 3. With both cards, the way to the other platform becomes a square button beside the paid plans. */
+@media (max-height: 680px) {
+  :is(.ws-frame:not(.is-mini) > .ws-side, .ws-drawer .ws-side) .ws-side-cards:has(.ws-upgrade):has(.ws-switch) { grid-template-columns: auto minmax(0, 1fr); }
+  :is(.ws-frame:not(.is-mini) > .ws-side, .ws-drawer .ws-side) .ws-side-cards:has(.ws-upgrade) .ws-switch { width: auto; padding: 5px; }
+  :is(.ws-frame:not(.is-mini) > .ws-side, .ws-drawer .ws-side) .ws-side-cards:has(.ws-upgrade) .ws-switch-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-height: 620px) { .ws-frame > .ws-side { --ws-item-gap: 0px; --ws-div-gap: 3px; } }
+
+/* ── The menu folded to its icons: the learner's choice (the round button on its edge), kept on the device ── */
+.ws-frame { transition: padding-left .2s cubic-bezier(.22, 1, .36, 1); }
+.ws-rail-toggle {
+  position: fixed; z-index: 112; top: calc(var(--ws-top-h) / 2 - 13px); left: calc(var(--rail) - 13px);
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--ws-line-2); border-radius: 50%;
+  background: #fff; color: var(--ws-muted); font-size: 11px; box-shadow: var(--ws-shadow); cursor: pointer;
+  transition: left .2s cubic-bezier(.22, 1, .36, 1), color .15s, border-color .15s, box-shadow .15s;
+}
+/* A touch target of 44 px around the small round button. */
+.ws-rail-toggle::after { content: ''; position: absolute; inset: -9px; }
+.ws-rail-toggle:hover { border-color: var(--ws-accent); color: var(--ws-accent); box-shadow: var(--ws-shadow-up); }
+.ws-rail-toggle:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-rail-toggle .anticon { transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+.ws-frame.is-mini > .ws-rail-toggle .anticon { transform: rotate(180deg); }
+/* Folded, the name of a line appears beside it (pointer or keyboard). */
+.ws-tip {
+  position: fixed; z-index: 113; left: calc(var(--rail) + 8px); transform: translateY(-50%); padding: 6px 10px; border-radius: 8px;
+  background: var(--ws-navy); color: #fff; font: 600 12.5px/1.2 var(--sans); white-space: nowrap; pointer-events: none;
+  box-shadow: var(--ws-shadow-up); animation: ws-tip-in .12s ease-out;
+}
+@keyframes ws-tip-in { from { opacity: 0; transform: translate(-4px, -50%); } }
+@media (min-width: 1101px) {
+  .ws-frame.is-mini { --rail: 72px; }
+  .ws-frame.is-mini > .ws-side { --ws-side-pad: 10px; --ws-item-icon: 19px; }
+  .ws-frame.is-mini > .ws-side .ws-logo { justify-content: center; padding-inline: 0; }
+  .ws-frame.is-mini > .ws-side .ws-logo span,
+  .ws-frame.is-mini > .ws-side .ws-nav :is(a,button) > span:not(.anticon),
+  .ws-frame.is-mini > .ws-side .ws-switch-text,
+  .ws-frame.is-mini > .ws-side .ws-upgrade > span:not(.anticon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ws-frame.is-mini > .ws-side .ws-nav :is(a,button) { justify-content: center; gap: 0; padding: 0; }
+  .ws-frame.is-mini > .ws-side .ws-nav small { position: absolute; top: 1px; right: 3px; min-width: 16px; height: 16px; margin: 0; padding: 0 4px; font-size: 10px; line-height: 16px; box-shadow: 0 0 0 2px #fff; }
+  .ws-frame.is-mini > .ws-side .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 10px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
+  .ws-frame.is-mini > .ws-side .ws-nav-label:first-child { display: none; }
+  .ws-frame.is-mini > .ws-side .ws-switch { justify-content: center; padding: 5px; border-color: transparent; background: none; box-shadow: none; }
+  .ws-frame.is-mini > .ws-side .ws-switch:hover:not(:disabled) { background: var(--ws-accent-soft); }
+  .ws-frame.is-mini > .ws-side .ws-upgrade { justify-content: center; padding: 9px 0; }
+  .ws-frame.is-mini > .ws-side .ws-foot { flex-direction: column; align-items: stretch; }
+  .ws-frame.is-mini > .ws-side .ws-foot > a:first-child { flex: none; }
+  .ws-frame.is-mini > .ws-side .ws-foot .ws-icon { width: auto; height: 30px; }
+}
+/* Folded on a short screen: the settings stay, the two small icons are in the open menu. */
+@media (min-width: 1101px) and (max-height: 720px) {
+  .ws-frame.is-mini > .ws-side .ws-foot .ws-icon { display: none; }
+}
+/* Folded, there is no room for two buttons side by side: the way to the other platform stays
+   (the paid plans are one line up, under « Subscription », and in the open menu). */
+@media (min-width: 1101px) and (max-height: 680px) {
+  .ws-frame.is-mini > .ws-side .ws-side-cards:has(.ws-switch) .ws-upgrade { display: none; }
+}
+@media (max-width: 1100px) { .ws-rail-toggle, .ws-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ws-frame, .ws-side, .ws-rail-toggle, .ws-rail-toggle .anticon, .ws-frame .ws-switch, .ws-switch-ico { transition: none; }
+  .ws-switch:hover:not(:disabled) .ws-switch-ico { transform: none; }
+  .ws-tip { animation: none; }
+}
+.ws-top {
+  position: sticky; top: 0; z-index: 110; min-height: var(--ws-top-h); display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; padding: clamp(6px, 1.2dvh, 10px) clamp(20px, 3vw, 52px);
+  border-bottom: 1px solid var(--ws-line); background: #fff;
+}
+.ws-frame .ws-top .ws-search {
+  display: flex; align-items: center; gap: 11px; color: var(--ws-muted); background: #f6f8fc;
+  font-size: 14px; padding: 0 14px; height: 42px; width: min(44%, 450px); border: 1px solid var(--ws-line); border-radius: 12px;
+}
+.ws-search .anticon { font-size: 18px; }
+.ws-search span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-search kbd { margin-left: auto; white-space: nowrap; font: 500 13px var(--sans); border-radius: 5px; background: white; border: 1px solid var(--ws-line); padding: 2px 5px; }
+.ws-tools, .ws-tools .lp-um, .ws-tools .ws-streak { display: flex; align-items: center; gap: 18px; }
+.ws-frame .ws-top .ws-streak { gap: 5px; font-size: 15px; font-weight: 750; color: #92430c; }
+.ws-tools .ws-streak .anticon { font-size: 20px; color: #ed7211; }
+.ws-tools .pts-pill-unit { display: none; }
+.ws-tools .lp-user-pill, .ws-tools .lp-langs-btn { height: 40px; border: 0; }
+.ws-tools .lp-user-ava { width: 36px; height: 36px; }
+/* The account button: the learner's name and, under it, their plan (Free, Standard, Premium, Exam). */
+.ws-tools .lp-user-pill { display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto; align-content: center; column-gap: 9px; row-gap: 2px; padding: 0 6px 0 2px; text-align: left; }
+.ws-tools .lp-user-ava { grid-area: 1 / 1 / 3 / 2; }
+.ws-tools .lp-user-name { grid-area: 1 / 2; align-self: end; max-width: 130px; color: var(--ws-ink); font-size: 14px; font-weight: 700; line-height: 1.15; }
+.ws-frame .ws-tools .lp-user-pill .lp-user-role { grid-area: 2 / 2; align-self: start; justify-self: start; gap: 4px; padding: 0; border-radius: 0; background: none; color: var(--ws-muted); font-size: 11px; font-weight: 800; line-height: 1.15; letter-spacing: 0.07em; text-transform: uppercase; }
+.ws-frame .ws-tools .lp-user-pill.is-standard .lp-user-role { color: #1d4ed8; }
+.ws-frame .ws-tools .lp-user-pill.is-premium .lp-user-role { color: #8a5a00; }
+.ws-frame .ws-tools .lp-user-pill.is-premium .lp-user-role .anticon { color: #c28a00; font-size: 11px; }
+.ws-frame .ws-tools .lp-user-pill.is-exam .lp-user-role { color: #0f766e; }
+.ws-frame .ws-tools .lp-user-pill.is-portal .lp-user-role { color: #047857; }
+.ws-tools .lp-user-pill .lp-um-caret { grid-area: 1 / 3 / 3 / 4; }
+.ws-frame .ws-tools .lp-um-item, .ws-frame .ws-tools .lp-langs-item { padding: 11px 14px; font-size: 14px; }
+.ws-frame .ws-tools .pts-pill { padding: 6px 10px; background: #fff7df; color: #875700; font-size: 14px; font-weight: 750; }
+.ws-drawer, .ws-hamburger, .ws-bottom { display: none; }
+.ws-drawer[open] {
+  display: block; position: fixed; inset: 0 auto 0 0; width: min(300px, 86vw); height: 100dvh; margin: 0; max-height: none; border: 0; padding: 0;
+  box-shadow: 18px 0 40px -18px #08173466; animation: ws-drawer-in .22s cubic-bezier(.22, 1, .36, 1);
+}
+.ws-drawer::backdrop { background: #08173480; animation: ws-fade-in .2s ease-out; }
+/* In the drawer every line is a comfortable touch target, whatever the height of the screen. */
+/* The drawer (tablet, phone): the same menu with lines made for a finger. They share the height too,
+   down to 32 px on the smallest phones; the group names become thin lines first. */
+.ws-drawer .ws-side { position: relative; width: 100%; height: 100%; --ws-item: 46px; --ws-item-min: 32px; --ws-item-gap: clamp(0px, 1dvh - 6px, 2px); --ws-item-font: 15px; --ws-item-icon: 19px; --ws-rule: 14px; --ws-logo-h: 64px; transition: none; }
+.ws-drawer .ws-side > .ws-nav { container: ws-drawer-nav / size; }
+@container ws-drawer-nav (max-height: 700px) {
+  .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
+  .ws-nav-label:first-child { display: none; }
+}
+.ws-frame .ws-drawer .ws-side .ws-foot > :is(a,button) { height: 46px; }
+/* 15 lines since « Certificates » has its own (2026-12-21): on the shorter phones they may go a little under 32 px, so the drawer still fits. */
+@media (max-height: 800px) {
+  .ws-drawer .ws-side { --ws-item-min: clamp(22px, 5dvh - 9px, 32px); }
+  /* With both cards, the way to the other platform becomes a square button beside the paid plans (as in the menu under 680 px). */
+  .ws-drawer .ws-side .ws-side-cards:has(.ws-upgrade):has(.ws-switch) { grid-template-columns: auto minmax(0, 1fr); }
+  .ws-drawer .ws-side .ws-side-cards:has(.ws-upgrade) .ws-switch { width: auto; padding: 5px; }
+  .ws-drawer .ws-side .ws-side-cards:has(.ws-upgrade) .ws-switch-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* A phone held sideways: the whole drawer scrolls, as one page. */
+@media (max-height: 480px) {
+  .ws-drawer .ws-side { display: block; overflow-y: auto; }
+  .ws-drawer .ws-side > .ws-nav { overflow: visible; container-type: normal; }
+}
+@keyframes ws-drawer-in { from { transform: translateX(-24px); opacity: 0; } }
+@keyframes ws-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ws-drawer[open], .ws-drawer::backdrop { animation: none; } }
+.ws-close { position: absolute; top: calc(var(--ws-logo-h) / 2 - 22px); right: 8px; z-index: 1; width: 44px; height: 44px; text-align: center; border-radius: 11px; }
+.ws-frame .ws-close:hover { background: #f3f6fb; }
+body:has(.ws-drawer[open]) { overflow: hidden; }
+.ws-frame :is(.ws-dash,.ws-section,.ws-course,.cp-layout) {
+  max-width: 1330px; margin: auto; padding-inline: clamp(20px, 3vw, 52px);
+}
+.ws-frame :is(.ws-dash,.ws-section) { padding-block: 28px 64px; }
+.ws-frame :is(.ws-dash,.ws-section,.ws-course) h1 { font-size: clamp(26px, 2.35vw, 36px); font-weight: 800; letter-spacing: -.04em; line-height: 1.22; margin: 0; }
+.ws-frame :is(.ws-panel,.ws-heading,.ws-preview) h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.027em; font-weight: 800; margin: 0; }
+.ws-frame .ws-section > h1, .ws-frame .ws-section > .ws-heading { margin-bottom: 24px; }
+.ws-frame .ws-section > .ws-actions { margin: 18px 0 28px; }
+.ws-frame .ws-section > .ws-actions .lp-btn { padding: 12px 20px; background: #16386a; color: white; font-weight: 700; }
+.ws-welcome,.ws-heading,.ws-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ws-welcome { margin-bottom: 23px; flex-wrap: wrap; }
+.ws-frame .ws-welcome button,.ws-frame .ws-course .ws-bookmark {
+  background: white; border: 1px solid #d8e1ef; border-radius: 10px; padding: 10px 14px; display: inline-flex;
+  align-items: center; gap: 10px; font-size: 14px; color: #143966; font-weight: 700;
+}
+.ws-flag { width: 20px; height: 14px; background: linear-gradient(90deg,#2449ac 33%,white 33% 66%,#d63643 66%); border-radius: 3px; box-shadow: 0 0 0 1px #0001; }
+.ws-welcome .anticon { font-size: 12px; }
+.ws-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: var(--ws-gap); }
+.ws-panel, .ws-frame .ws-shelf .ws-tile, .ws-feature, .ws-cover {
+  min-width: 0; border: 1px solid var(--ws-line); border-radius: 20px; background: white;
+  box-shadow: 0 3px 8px #152b5405, 0 1px 2px #152b5404;
+}
+.ws-panel { padding: clamp(18px, 1.65vw, 26px); display: flex; flex-direction: column; }
+.ws-frame .ws-heading :is(a,button), .ws-frame .ws-course .ws-actions button {
+  color: var(--ws-accent); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+}
+.ws-frame .ws-heading :is(a,button):hover { text-decoration: underline; }
+.ws-frame .ws-feature,.ws-frame .ws-cover {
+  position: relative; isolation: isolate; overflow: hidden; background: #08244b;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(24px, 2.4vw, 38px); min-height: 265px; color: white; border: 0;
+}
+.ws-feature::before, .ws-hero-art { content: ''; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, #08244b 0%, #08244bfd 28%, #08244bec 42%, transparent 69%),
+    var(--art, url('../../assets/learn/montreal.webp')) right center / auto 132% no-repeat;
+}
+/* The picture follows what the learner studies (heroTheme.ts); a new one fades in. */
+.ws-feature.has-art::before { content: none; }
+/* The big card on the home keeps one height whatever its title and whatever the card
+   beside it does, so every picture is framed the same (as the travel one). */
+.ws-frame .ws-dash { --ws-hero-h: 265px; }
+.ws-frame .ws-dash .ws-feature { height: var(--ws-hero-h); min-height: 0; align-self: start; }
+.ws-frame .ws-dash .ws-feature:has(.pth-next) { height: auto; min-height: var(--ws-hero-h); }
+.ws-frame .ws-dash .ws-feature h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ws-frame .ws-dash .ws-feature h2.is-long { font-size: clamp(21px, 1.55vw, 27px); margin: 8px 0 6px; }
+.ws-frame .ws-dash .ws-feature h2.is-long ~ .ws-white { margin-top: 18px; }
+.ws-hero-art { display: block; animation: ws-art-in .7s ease both; }
+@keyframes ws-art-in { from { opacity: 0; } }
+/* Why each course is recommended (recommend.ts), under its picture. */
+.ws-why {
+  align-self: flex-start; max-width: calc(100% - 36px); margin: 14px 18px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; font: 700 12px/1.35 var(--display, inherit); font-style: normal;
+  color: #2a4f8f; background: #eef3fc;
+}
+.ws-why.is-continue { color: #fff; background: #174fc8; }
+.ws-why.is-strengthen { color: #8a4b00; background: #fff1d9; }
+.ws-why.is-goal { color: #05624f; background: #e3f6f0; }
+.ws-frame .ws-recs .ws-tile small { margin-top: 10px; }
+.ws-frame .ws-feature h2 { color: white; margin: 12px 0 8px; max-width: 62%; font-size: clamp(24px,2vw,33px); letter-spacing: -.035em; font-weight: 800; line-height: 1.17; text-shadow: 0 1px 10px #03183377; }
+.ws-frame :is(.ws-feature,.ws-cover) small { color: #dceaff; display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-weight: 650; font-size: 14px; }
+.ws-frame :is(.ws-cover,.ws-feature) p { margin: 0; font-size: 15px; color: #e6efff; line-height: 1.5; }
+.ws-frame .ws-feature p { max-width: 56%; }
+.ws-feature .ws-actions, .ws-frame .ws-feature > .ws-white { margin-top: 24px; }
+.ws-actions { flex-wrap: wrap; justify-content: flex-start; }
+.ws-frame .ws-dash .ws-white {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: white; color: #103061;
+  padding: 12px 20px; font-size: 15px; font-weight: 750; border-radius: 12px; box-shadow: 0 4px 16px #00133024;
+}
+.ws-white .anticon { font-size: 19px; }
+.ws-frame .ws-feature .ws-actions a { color: white; background: #08244bd9; font-size: 14px; font-weight: 650; padding: 10px; border-radius: 10px; }
+.ws-frame .ws-feature .pth-next { max-width: 65%; padding: 12px; border-radius: 12px; background: white; color: #143562; }
+.ws-feature .pth-next small { color: #39537c; }
+
+.ws-goal-content { display: flex; align-items: center; gap: 18px; margin: auto 0; padding: 16px 0; }
+.ws-goal-content b { font: 800 21px var(--display); letter-spacing: -.03em; }
+.ws-goal-content small { display: block; margin-top: 4px; color: var(--ws-muted); font-size: 13px; }
+.ws-ring { flex: none; width: 94px; height: 94px; border-radius: 50%; padding: 9px; }
+.ws-ring strong { display: grid; place-items: center; background: white; border-radius: 50%; height: 100%; font: 800 20px var(--display); }
+/* Daily goal: round edit button, then an editor that changes nothing until Save. */
+.ws-frame .ws-goal .ws-heading .ws-goal-edit, .ws-frame .ws-goal .ws-heading .ws-goal-x {
+  width: 36px; height: 36px; justify-content: center; padding: 0; border-radius: 50%; font-size: 16px;
+  color: #42577a; background: #f1f5fb; border: 1px solid #e3e9f2; transition: background .15s, color .15s, border-color .15s;
+}
+.ws-frame .ws-goal .ws-heading :is(.ws-goal-edit, .ws-goal-x):hover { text-decoration: none; color: var(--ws-accent); background: #e8effd; border-color: #c9d8f6; }
+.ws-frame .ws-goal .ws-heading :is(.ws-goal-edit, .ws-goal-x):focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-goal-editor { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; margin-top: 10px; animation: ws-goal-in .22s ease both; }
+@keyframes ws-goal-in { from { opacity: 0; transform: translateY(4px); } }
+.ws-goal-editor > p { margin: 0; color: var(--ws-muted); font-size: 14px; line-height: 1.45; }
+.ws-goal-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+.ws-frame .ws-goal-choices button {
+  position: relative; display: grid; justify-items: center; gap: 1px; padding: 10px 4px 8px; border-radius: 14px;
+  border: 1.5px solid var(--ws-line); background: white; color: #17305a; cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s, transform .15s;
+}
+.ws-goal-choices b { font: 800 19px/1.1 var(--display); letter-spacing: -.02em; }
+.ws-goal-choices small { font-size: 11.5px; font-weight: 600; color: var(--ws-muted); }
+.ws-frame .ws-goal-choices button:hover { border-color: #b9cbef; background: #f7faff; }
+.ws-frame .ws-goal-choices button:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-frame .ws-goal-choices button[aria-checked=true] {
+  border-color: var(--ws-accent); background: #eef3fe; color: var(--ws-accent); box-shadow: 0 0 0 3px #174fc81f;
+}
+.ws-goal-choices button[aria-checked=true] small { color: var(--ws-accent); }
+/* The goal saved now: a small dot, so the change is visible before saving. */
+.ws-goal-choices .is-current::after { content: ''; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: #9fb3d6; }
+.ws-goal-choices .is-current[aria-checked=true]::after { background: var(--ws-accent); }
+.ws-frame .ws-goal-choices .ws-goal-own { gap: 3px; color: #42577a; border-style: dashed; }
+.ws-goal-own .anticon { font-size: 17px; height: 21px; display: grid; place-items: center; }
+.ws-frame .ws-goal-choices .ws-goal-own[aria-checked=true] { border-style: solid; color: var(--ws-accent); }
+.ws-goal-own-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; animation: ws-goal-in .2s ease both; }
+.ws-goal-own-row label { font-size: 13.5px; font-weight: 700; color: #17305a; }
+.ws-goal-own-row small { grid-column: 1 / -1; font-size: 12px; color: var(--ws-muted); }
+.ws-goal-own-row small.is-bad { color: #b42318; font-weight: 600; }
+.ws-stepper { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1.5px solid var(--ws-accent); border-radius: 12px; background: white; box-shadow: 0 0 0 3px #174fc81a; }
+.ws-stepper.is-bad { border-color: #d92d20; box-shadow: 0 0 0 3px #d92d201a; }
+.ws-frame .ws-stepper button { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 9px; background: #f1f5fb; color: #23406f; cursor: pointer; font-size: 12px; }
+.ws-frame .ws-stepper button:hover:not(:disabled) { background: #e3ebfb; color: var(--ws-accent); }
+.ws-frame .ws-stepper button:disabled { opacity: .4; cursor: default; }
+.ws-stepper input { width: 3.2ch; border: 0; outline: 0; background: none; text-align: right; font: 800 18px var(--display); color: #102a55; -moz-appearance: textfield; appearance: textfield; }
+.ws-stepper input::-webkit-inner-spin-button, .ws-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ws-stepper span { margin: 0 6px 0 3px; font-size: 13px; font-weight: 600; color: var(--ws-muted); }
+.ws-frame .ws-goal-actions .ws-btn-solid:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.ws-goal-summary { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: #f5f8fd; font-size: 13.5px; }
+.ws-goal-summary strong { color: #102a55; font-weight: 750; }
+.ws-goal-summary span { color: var(--ws-muted); }
+.ws-goal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ws-frame .ws-goal-actions button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 750; cursor: pointer; transition: background .15s, box-shadow .15s; }
+.ws-frame .ws-goal-actions .ws-btn-ghost { color: #33496d; background: white; border: 1px solid var(--ws-line); }
+.ws-frame .ws-goal-actions .ws-btn-ghost:hover { background: #f4f7fb; }
+.ws-frame .ws-goal-actions .ws-btn-solid { color: white; background: var(--ws-accent); border: 1px solid transparent; box-shadow: 0 6px 14px -6px #174fc8a6; }
+.ws-frame .ws-goal-actions .ws-btn-solid:hover { background: #123fa3; }
+.ws-frame .ws-goal-actions button:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-goal-ok { display: inline-flex; align-items: center; gap: 5px; color: #0d7a52; font-weight: 700; animation: ws-goal-in .25s ease both; }
+.ws-goal { position: relative; }
+.ws-goal-pop {
+  position: absolute; z-index: 30; top: -1px; left: -1px; right: -1px; padding: inherit;
+  background: white; border: 1px solid #d9e2ef; border-radius: 20px;
+  box-shadow: 0 28px 60px -22px #0b29525c, 0 6px 18px #0b295214; animation: ws-goal-in .18s ease both;
+}
+.ws-goal-pop .ws-goal-editor { margin-top: 10px; animation: none; }
+@media (prefers-reduced-motion: reduce) { .ws-goal-editor, .ws-goal-ok, .ws-goal-own-row, .ws-goal-pop { animation: none; } }
+.ws-week { display: flex; justify-content: space-between; }
+.ws-week > span { display: grid; justify-items: center; gap: 5px; font-size: 13px; color: var(--ws-muted); }
+.ws-week i { width: 24px; height: 24px; border-radius: 50%; background: #f1f5fb; border: 1px solid #dfe6ef; display: grid; place-items: center; }
+.ws-week .is-done { background: #0d895d; color: white; border-color: transparent; }
+.ws-week > span:last-child i { outline: 2px solid #336ce0; outline-offset: 2px; }
+/* One line of something to do: its picture, its name, a short fact, an arrow. */
+.ws-frame .ws-dash .ws-task {
+  display: flex; align-items: center; gap: 13px; padding: 10px 8px; margin-inline: -8px; min-height: 60px; border-radius: 12px;
+  font-size: 15px; width: calc(100% + 16px); position: relative; transition: background-color .15s;
+}
+.ws-frame .ws-dash .ws-task + .ws-task::before { content: ''; position: absolute; top: 0; left: 8px; right: 8px; border-top: 1px solid #ecf0f6; }
+.ws-frame .ws-dash .ws-task:hover { background: #f4f7fc; }
+.ws-frame .ws-dash .ws-task:hover::before, .ws-frame .ws-dash .ws-task:hover + .ws-task::before { border-color: transparent; }
+.ws-frame .ws-dash .ws-task:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: -2px; }
+.ws-task strong { min-width: 0; font-weight: 650; line-height: 1.35; }
+.ws-task i { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--ws-accent-soft); color: var(--ws-accent); font-size: 19px; }
+.ws-task.is-mistakes i { background: var(--ws-bad-soft); color: var(--ws-bad); }
+.ws-task.is-words i { background: var(--ws-ok-soft); color: var(--ws-ok); }
+.ws-task.is-game i { background: var(--ws-warn-soft); color: #ac6403; }
+.ws-task small { font-size: 13px; margin-left: auto; padding-left: 8px; color: var(--ws-muted); white-space: nowrap; }
+.ws-task > .anticon { font-size: 13px; color: #8696b0; transition: transform .18s, color .18s; }
+.ws-task > .anticon:last-child:not(small + *) { margin-left: auto; }
+.ws-task small .anticon { color: var(--ws-ok); font-size: 15px; }
+.ws-frame .ws-dash .ws-task:hover > .anticon { color: var(--ws-accent); transform: translateX(2px); }
+/* The path card: how far, then what follows in the module. */
+.ws-route-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 28px; margin: 14px 0 4px; }
+.ws-route-top > div:first-child { flex: 1 1 260px; min-width: 0; }
+.ws-frame .ws-route h3 { margin: 0; font: 750 17px/1.3 var(--display); letter-spacing: -.02em; }
+.ws-frame .ws-route-top p { margin: 3px 0 0; color: var(--ws-muted); font-size: 14px; line-height: 1.45; }
+.ws-route-meter { flex: 0 1 240px; min-width: 180px; }
+.ws-route-meter span { display: flex; justify-content: space-between; gap: 10px; color: var(--ws-muted); font-size: 13.5px; }
+.ws-route-meter b { color: var(--ws-ink); font-weight: 750; font-variant-numeric: tabular-nums; }
+.ws-frame .ws-route-k {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0 2px; padding-top: 14px; border-top: 1px solid #ecf0f6;
+  color: var(--ws-ink-2); font: 700 12.5px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+}
+.ws-route-k span { color: var(--ws-muted); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 13px; }
+.ws-frame .ws-route .ws-empty { margin-top: 14px; }
+.ws-today .ws-heading { margin-bottom: 6px; }
+.ws-frame .ws-dash .ws-today-foot {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: auto; padding-top: 14px;
+  color: var(--ws-accent); font-size: 14px; font-weight: 700;
+}
+.ws-frame .ws-dash .ws-today-foot:hover { text-decoration: underline; }
+.ws-today-foot .anticon:last-child { font-size: 12px; }
+.ws-route-meter progress,.ws-lesson-progress progress { appearance: none; background: #eaf0f8; height: 8px; border: none; border-radius: 8px; width: 100%; margin: 7px 0 0; overflow: hidden; }
+.ws-frame progress::-webkit-progress-bar { background: #eaf0f8; }
+.ws-frame progress::-webkit-progress-value { background: #255bdd; border-radius: 8px; }
+.ws-frame progress::-moz-progress-bar { background: #255bdd; }
+.ws-shelf { margin-top: 30px; }
+.ws-shelf > div:last-child { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--ws-gap); margin-top: 16px; }
+.ws-frame .ws-shelf .ws-tile { overflow: hidden; display: flex; flex-direction: column; position: relative; padding-bottom: 18px; }
+.ws-tile img,.ws-tile i { width: 100%; aspect-ratio: 2.5; object-fit: cover; background: #e9f0fc; }
+.ws-tile i { display: grid; place-items: center; font-size: 36px; color: var(--ws-accent); }
+.ws-tile small,.ws-preview small { color: var(--ws-accent); font-weight: 700; font-size: 13px; }
+.ws-tile small { margin: 14px 18px 6px; }
+.ws-tile strong { padding: 0 18px; font: 750 17px/1.4 var(--display); }
+.ws-tile > .anticon { position: absolute; top: 12px; right: 12px; background: white; padding: 8px; border-radius: 50%; }
+.ws-frame .ws-shelf .ws-tile:hover { border-color: #b8c9eb; box-shadow: 0 4px 16px #0b295212; }
+
+.ws-course { padding-block: 20px 0; }
+.ws-course > .ws-heading { margin-bottom: 18px; }
+.ws-course .ws-actions { font-size: 14px; color: #617390; }
+.ws-course .ws-actions > .anticon { font-size: 11px; }
+.ws-frame .ws-course .ws-bookmark[aria-pressed=true] { color: #184ebd; background: #eaf1ff; }
+.ws-frame .ws-cover { min-height: 225px; }
+.ws-cover img,.ws-cover::after { position: absolute; z-index: -1; inset: 0 0 0 auto; height: 100%; width: 50%; object-fit: cover; }
+.ws-cover::after { content: ''; width: 100%; background: linear-gradient(90deg,#08244b 48%,#08244bf2 52%,#08244b00 76%); }
+.ws-cover div { width: 61%; }
+.ws-frame .ws-cover h1 { margin: 12px 0; color: white; text-wrap: pretty; }
+.ws-cover small .anticon { margin-left: 8px; }
+.ws-frame .cp-body { padding-top: 22px; background: transparent; }
+.ws-frame .cp-layout { gap: var(--ws-gap); grid-template-columns: minmax(0,1fr) minmax(300px,31%); }
+.ws-frame .cp-aside { top: 88px; }
+.ws-frame .cp-aside-card,.ws-frame .cp-main .cp-block { border: 1px solid var(--ws-line); padding: 22px; border-radius: 18px; margin: 0; box-shadow: 0 3px 8px #152b5405; background: white; }
+.ws-frame .cp-main { display: flex; flex-direction: column; gap: var(--ws-gap); }
+.ws-frame #syllabus { order: -1; }
+.ws-frame .cp-main .cp-block h2 { font-size: 20px; }
+.ws-frame .cp-aside-card > :is(dl,ul,.cp-aside-k),.ws-frame .cp-lesson-kinds { display: none; }
+.ws-frame .cp-syllabus { margin-top: 12px; }
+.ws-frame .cp-lesson { padding: 16px; gap: 13px; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; }
+.ws-frame .cp-lesson-n { width: 34px; height: 34px; font-size: 14px; }
+.ws-frame .cp-lesson .cp-lesson-k { font-size: 13px; }
+.ws-frame .cp-lesson h3 { font-size: 16px; }
+.ws-frame .cp-syllabus .is-next .cp-lesson-n { background: #2058d9; color: #fff; border: none; }
+.ws-frame .cp-lesson-sum { font-size: 14px; }
+.ws-frame .cp-syllabus li:not(.is-next,.is-final) .cp-lesson-sum { display: none; }
+.ws-frame .ws-preview h2 { margin: 8px 0; }
+.ws-preview p { font-size: 14px; color: var(--ws-muted); margin: 0 0 14px; }
+.ws-frame .ws-preview .ws-sample { color: var(--ws-accent); display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 14px; padding: 9px 14px; background: #edf3ff; border-radius: 10px; }
+.ws-frame .cp-aside-cta { margin-bottom: 0; }
+.ws-frame .cp-aside-cta .lp-btn { height: auto; min-height: 46px; white-space: normal; padding: 10px; }
+.ws-frame .cp-aside-cta .cp-btn-ghost { border-color: var(--ws-line); color: var(--ws-accent); }
+.ws-frame .cp-body > .lp-wrap:first-child:not(.cp-layout) { margin-bottom: 18px; }
+.ws-frame [id^="ld-"] { scroll-margin-top: 90px; }
+.ws-frame .ld-workspace { gap: 18px; }
+.ws-frame .ld-hero, .ws-frame .px-hero { padding-block: 26px; }
+.ws-frame .px-skills-sec { padding-top: 28px; }
+@media (max-width: 1250px) {
+  .ws-side { --ws-side-pad: 10px; }
+  .ws-logo { font-size: 15px; }
+  .ws-frame .ws-side .ws-foot > a:first-child { gap: 9px; padding-inline: 8px; }
+  .ws-frame .ws-side .ws-foot .ws-icon { width: 28px; }
+  .ws-grid { grid-template-columns: minmax(0,1fr) 300px; }
+  .ws-frame .ws-feature h2 { max-width: 70%; }
+  .ws-feature::before, .ws-hero-art { background-size: 100% 100%,auto 114%; background-position: center, 62% center; }
+  .ws-frame .cp-lesson { grid-template-columns: 34px minmax(0,1fr); }
+  .ws-frame .cp-lesson-go { grid-column: 2; justify-self: start; margin: 0; }
+}
+@media (max-width: 1100px) {
+  .ws-frame { padding-left: 0; }
+  .ws-frame > .ws-side { display: none; }
+  .ws-frame .ws-top .ws-hamburger { display: grid; place-items: center; font-size: 21px; width: 44px; height: 44px; border-radius: 11px; }
+  .ws-frame .ws-top .ws-hamburger:hover { background: #f1f5fb; }
+  .ws-tools { margin-left: auto; }
+}
+@media (max-width: 840px) {
+  .ws-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-frame .ws-feature { min-height: 230px; }
+  .ws-frame .ws-dash { --ws-hero-h: 230px; }
+  .ws-feature::before, .ws-hero-art { background-position: center, right center; background-size: 100% 100%, auto 137%; }
+  .ws-frame .ws-feature h2 { max-width: 58%; }
+  .ws-goal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; align-items: center; }
+  .ws-goal .ws-heading { grid-column: 1/-1; }
+  .ws-goal-content { padding: 0; gap: 12px; }
+  .ws-ring { width: 70px; height: 70px; padding: 6px; }
+  .ws-ring strong { font-size: 16px; }
+  .ws-frame .ws-goal-content b { font-size: 18px; }
+  .ws-frame .cp-layout { grid-template-columns: minmax(0,1fr); }
+  .ws-frame .cp-layout .cp-aside { position: static; order: -1; }
+  .ws-frame .ws-top .ws-search { width: auto; }
+  .ws-search kbd,.ws-tools .lp-user-name,.ws-tools .lp-user-pill .lp-user-role { display: none; }
+  .ws-tools .lp-user-pill { display: flex; gap: 6px; }
+  .ws-tools,.ws-tools .lp-um { gap: 9px; }
+  .ws-frame .ws-cover div { width: 68%; }
+}
+@media (max-width: 720px) {
+  .ws-frame { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .ws-top { min-height: 58px; padding: 7px 12px; gap: 4px; }
+  .ws-frame .ws-top .ws-search { width: 38px; height: 38px; justify-content: center; padding: 0; border: none; background: white; }
+  .ws-search > span:nth-child(2),.ws-tools .lp-user-pill .lp-um-caret { display: none; }
+  .ws-tools .lp-langs-btn { padding: 0 4px; gap: 5px; font-size: 14px; }
+  .ws-tools .lp-langs-btn > .anticon:first-child { display: none; }
+  .ws-tools .lp-user-ava { height: 32px; width: 32px; }
+  .ws-tools .lp-um-panel { max-width: calc(100vw - 24px); }
+  .ws-frame .ws-tools .pts-pill { padding: 5px 7px; }
+  .ws-frame .ws-tools .lp-user-pill { display: flex; padding: 0; }
+  .ws-frame .ws-bottom {
+    position: fixed; z-index: 102; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
+    background: white; border-top: 1px solid var(--ws-line); box-shadow: 0 -4px 18px #10234508; padding: 4px 0 env(safe-area-inset-bottom);
+  }
+  .ws-frame .ws-bottom :is(a, button) {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center;
+    min-height: 56px; gap: 3px; font-size: 12px; line-height: 1.15; font-weight: 650; color: var(--ws-muted);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .ws-bottom .anticon { display: grid; place-items: center; width: 52px; height: 28px; border-radius: 999px; font-size: 20px; transition: background-color .18s, color .18s; }
+  .ws-frame .ws-bottom :is([aria-current], .is-on) { color: var(--ws-accent); font-weight: 750; }
+  .ws-frame .ws-bottom :is([aria-current], .is-on) .anticon { background: var(--ws-accent-soft); }
+  .ws-frame .ws-bottom :is(a, button):active .anticon { background: #e3ebf7; }
+  .ws-frame .ws-bottom :is(a, button):focus-visible { outline: 2px solid var(--ws-accent); outline-offset: -3px; border-radius: 12px; }
+  .ws-frame .ws-bottom small { display: none; }
+  /* Something waits in the menu (words due, questions to try again). */
+  .ws-bottom button > i { position: absolute; top: 7px; left: calc(50% + 9px); width: 9px; height: 9px; border-radius: 50%; background: #d63643; box-shadow: 0 0 0 2px #fff; }
+  .ws-frame :is(.ws-dash,.ws-course,.ws-section,.cp-layout) { padding-inline: 14px; }
+  .ws-frame :is(.ws-dash,.ws-section) { padding-block: 18px; }
+  .ws-welcome { margin-bottom: 16px; gap: 10px; }
+  .ws-frame .ws-welcome button { padding: 6px 9px; font-size: 13px; }
+  .ws-frame .ws-feature,.ws-frame .ws-cover { padding: 22px; border-radius: 16px; }
+  .ws-feature::before, .ws-hero-art { background-position: center, 60% center; background-size: 100% 100%,auto 102%; }
+  .ws-frame .ws-dash { --ws-hero-h: 250px; }
+  .ws-frame .ws-dash .ws-feature h2 { -webkit-line-clamp: 3; }
+  .ws-hero-art { background-image: linear-gradient(90deg, #08244b 0%, #08244bfd 28%, #08244bec 42%, transparent 69%), var(--art-sm, var(--art)); }
+  .ws-frame .ws-feature h2,.ws-frame .ws-feature p { max-width: 75%; }
+  .ws-feature::after { position: absolute; content: ''; inset: 0; z-index: -1; background: linear-gradient(90deg,#08244b 0%,#08244ba8 58%,transparent 96%); }
+  .ws-frame .ws-feature .pth-next { max-width: 100%; }
+  .ws-frame .ws-feature p { font-size: 14px; }
+  .ws-frame .ws-feature .ws-white { font-size: 14px; padding: 12px 14px; }
+  .ws-shelf > div:last-child { grid-template-columns: minmax(0,1fr); }
+  .ws-panel { padding: 16px; border-radius: 16px; }
+  .ws-frame .ws-heading h2 { font-size: 17px; }
+  .ws-frame .ws-task { gap: 8px; }
+  .ws-frame .ws-task strong { font-size: 14px; }
+  .ws-frame .ws-cover div { width: 95%; }
+  .ws-cover::after { background: linear-gradient(90deg,#08244b 42%,#08244bc9 76%,#08244b66); }
+  .ws-frame .ws-course .ws-bookmark { padding: 8px; gap: 5px; }
+  .ws-frame .cp-main .cp-block,.ws-frame .cp-aside-card { padding: 16px; }
+  .ws-frame .cp-lesson { padding: 12px; gap: 10px; }
+  .ws-frame .ws-goal .ws-heading { grid-column: 1/-1; }
+}
+@media (max-width: 560px) {
+  .ws-goal { grid-template-columns: 1fr; }
+  .ws-goal-content { justify-content: flex-start; gap: 18px; }
+  .ws-frame .ws-week { margin-top: 4px; }
+  .ws-frame .ws-course .ws-heading { flex-wrap: wrap; }
+  .ws-frame .ws-course .ws-actions { gap: 6px; }
+  .ws-frame .ws-heading a { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ws-frame .ws-white, .ws-frame .ws-shelf .ws-tile { transition: transform .18s,box-shadow .18s; }
+  .ws-frame .ws-white:hover,.ws-frame .ws-shelf .ws-tile:hover { transform: translateY(-2px); }
+}
+
+.ws-frame .cp-body > [hidden] { display: none; }
+.ws-frame .ws-modes { max-width: 1330px; padding-inline: clamp(20px,3vw,52px); margin-top: 18px; display: flex; gap: 8px; }
+.ws-modes button, .ws-practice nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: white;
+  font: 650 14px/1.4 var(--sans); color: #22446e; padding: 11px 16px; border: 1px solid var(--ws-line); border-radius: 11px; cursor: pointer;
+}
+.ws-modes button[aria-pressed=true], .ws-practice nav a:hover { background: #123563; color: white; }
+.ws-frame .ws-practice { padding-bottom: 0; max-width: 1200px; }
+.ws-practice nav { display: flex; gap: 9px; flex-wrap: wrap; }
+.ws-frame .px-skills-sec { padding-bottom: 28px; }
+.ws-frame .cp-aside-cta .lp-btn-primary { order: -1; }
+.ws-frame .ws-top .lp-um-panel a,.ws-frame .ws-top .lp-um-panel button { width: 100%; }
+.ws-frame .ws-top .ws-search:hover,.ws-frame .ws-course .ws-bookmark:hover,.ws-frame .ws-welcome button:hover { border-color: #87a3cb; }
+@media(max-width:720px) {
+  .ws-frame .ws-modes { padding-inline: 14px; }
+  .ws-frame .ws-modes button { font-size: 13px; flex: 1; padding: 10px 6px; }
+  .ws-frame .rx-panel-foot { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .ws-practice nav a { font-size: 13px; padding: 9px; }
+}
+
+.ws-shortcuts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: var(--ws-gap); }
+.ws-frame .ws-dash .ws-shortcuts a {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px; border: 1px solid var(--ws-line); background: white; border-radius: 14px; font-size: 15px; font-weight: 650;
+}
+.ws-shortcuts .anticon { color: var(--ws-accent); font-size: 19px; }
+.ws-frame .ws-dash .ws-shortcuts a:hover { border-color: #95b2ec; background: #edf4ff; }
+.ws-frame .ws-feature .ws-white:hover { background: #edf4ff; }
+.ws-top .ws-tools .lp-langs-btn { display: inline-flex; padding: 0 6px; }
+.ws-nav a, .ws-welcome h1 { overflow-wrap: anywhere; }
+.ws-frame .ws-task strong { overflow-wrap: anywhere; }
+@media(max-width:720px) {
+  .ws-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .ws-frame .ws-dash .ws-shortcuts a { font-size: 14px; padding: 12px; }
+  .ws-frame .ws-bottom :is(a, button) { padding: 4px 2px; overflow-wrap: anywhere; }
+  .ws-frame .ws-goal-content { padding-left: 2px; }
+  .ws-frame .ws-week > span { text-transform: capitalize; }
+}
+
+/* Lessons, video quizzes, games and tests open in a full-screen layer (.lx-overlay, portalled to
+   <body>). For a signed-in learner on a wide screen it starts after the menu, so the menu stays in
+   view. `contain: layout` makes the layer the box of the player's fixed parts (bottom bar, side menu),
+   so they stay inside it instead of covering the menu. Phones and tablets keep the full screen. */
+@media screen and (min-width: 1101px) {
+  body:has(.ws-frame):not(:has(.cvp-stage.is-full)) .lx-overlay { left: var(--ws-rail); contain: layout; }
+}
+
+@media (prefers-reduced-motion: reduce) { .ws-hero-art { animation: none; } }

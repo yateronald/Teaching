@@ -1,13 +1,18 @@
-// Executive Paystack Gateway, 3-Tier x 3-Period Subscription Plans Studio,
-// and Transactions & Invoices Ledger for Admin -> Online courses.
+// Payment company (Paystack or Polar) and its gateway, 3-Tier x 3-Period
+// Subscription Plans Studio, and Transactions & Invoices Ledger for
+// Admin -> Online courses.
+//
+// The administrator chooses which company takes the payments. With Polar, the
+// plans saved here stay the only place where prices are decided: the server
+// copies every change to Polar's products by itself.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Alert, App, Button, Collapse, Form, Input, InputNumber, Modal,
+  Alert, App, Button, Checkbox, Collapse, DatePicker, Form, Input, InputNumber, Modal,
   Segmented, Select, Skeleton, Switch, Table, Tag, Tooltip, Typography,
 } from 'antd';
 import {
   ApiOutlined, CalculatorOutlined, CheckCircleOutlined, CheckOutlined,
-  CreditCardOutlined, CrownFilled, DollarOutlined, DownloadOutlined,
+  CreditCardOutlined, CrownFilled, DollarOutlined, DownloadOutlined, FireFilled,
   EditOutlined, ExclamationCircleOutlined, PlusOutlined, ReloadOutlined,
   RollbackOutlined, SaveOutlined, SearchOutlined, SyncOutlined,
 } from '@ant-design/icons';
@@ -16,6 +21,8 @@ import { useAuth } from '../../../contexts/AuthContext';
 import useResponsive from '../../../hooks/useResponsive';
 import { headerHeight } from '../../Layout/layoutMetrics';
 import { call, fmtDate } from '../../Org/orgModel';
+import { csvCell } from '../Marketing/marketingModel';
+import { ChoiceGroup } from './CoursesModeSwitch';
 
 type PaidTier = 'standard' | 'exam' | 'premium';
 type BillingPeriod = 'monthly' | 'quarterly' | 'semiannual' | 'yearly';
@@ -31,6 +38,8 @@ interface CatalogPeriod {
   ee_credits?: number; eo_credits?: number;
   recurring: boolean; active: boolean; configured?: boolean; paystack_plan_code?: string | null;
 }
+/** A plan shown as a special offer until the close of `ends_on` (UTC); `active` false once that day is past. */
+interface CatalogSpecial { ends_on: string; ends_at: string; active?: boolean }
 interface PlanCatalog {
   configured: boolean;
   currency: string;
@@ -40,12 +49,38 @@ interface PlanCatalog {
   premium_eo_credits?: number;
   tiers: {
     free: { active: boolean };
-    standard: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
-    exam?: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
-    premium: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod> };
+    standard: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod>; special?: CatalogSpecial | null };
+    exam?: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod>; special?: CatalogSpecial | null };
+    premium: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod>; special?: CatalogSpecial | null };
   };
 }
+type PayCompany = 'paystack' | 'polar';
+const COMPANY_NAME: Record<PayCompany, string> = { paystack: 'Paystack', polar: 'Polar' };
+/** What a company still needs on the server before it can be activated. */
+const MISSING_TEXT: Record<string, string> = {
+  'paystack.api_key': 'Add PAYSTACK_SECRET_KEY to backend/.env on the server, then restart the API.',
+  'polar.api_key': 'Add POLAR_API_KEY to backend/.env on the server, then restart the API.',
+  'polar.webhook_secret': 'Add POLAR_WEBHOOK_SECRET to backend/.env on the server, then restart the API.',
+  'polar.migration_048': 'Run database migration 048 (Polar payments).',
+  'polar.sandbox_on_live_server': 'Remove POLAR_ENV=sandbox from the live server: test payments are refused there.',
+};
+interface CompanyStatus { ready: boolean; mode: 'live' | 'test' | 'off'; missing: string[] }
+/** The last comparison of our plans with Polar's products. */
+interface PolarSync {
+  configured: boolean; running: boolean; at: string | null; ok: boolean | null; error: string | null;
+  created: number; updated: number; unchanged: number; archived: number; failed: number;
+  results: { code: string; amount: number; change: 'created' | 'updated' | 'unchanged' | 'archived' | 'error'; error?: string }[];
+}
 interface BillingInfo {
+  /** The payment company that serves the checkout, chosen on this page. */
+  provider?: PayCompany;
+  /** 'admin': chosen here; 'env' / 'default': nobody chose yet. */
+  provider_source?: 'admin' | 'env' | 'default';
+  provider_updated_at?: string | null;
+  provider_updated_by?: string | null;
+  providers?: Record<PayCompany, CompanyStatus>;
+  polar?: { webhook_ready: boolean; schema_ready: boolean } | null;
+  polar_sync?: PolarSync | null;
   mode: 'live' | 'test' | 'off';
   learn_mode?: 'free' | 'premium';
   callback_url: string | null; webhook_url: string | null; currencies: string[];
@@ -59,6 +94,8 @@ interface PaymentRow {
   fx_rate?: number | null; invoice_number?: string | null; days: number; status: string; status_detail: string | null;
   created_at: string; paid_at: string | null; channel: string | null; renewal: boolean; first_name: string; last_name: string; email: string;
   offer: string | null; premium_until: string | null;
+  /** The payment company of this payment: Polar issues its own receipt, we issue no invoice for it. */
+  provider?: 'paystack' | 'polar';
 }
 interface PaymentsSummary {
   all: number;
@@ -92,8 +129,11 @@ interface PlanDraft {
   discounts: { quarterly: number; semiannual: number; yearly: number };
   premium_ee_credits: number;
   premium_eo_credits: number;
-  tiers: Record<PaidTier, { active: boolean; periods: Record<BillingPeriod, PeriodDraft> }>;
+  tiers: Record<PaidTier, { active: boolean; periods: Record<BillingPeriod, PeriodDraft>; special: SpecialDraft }>;
 }
+/** The special offer of a plan in the form: ticked needs a last day. `ended`: the last one, already over. */
+interface SpecialDraft { on: boolean; ends_on: string | null; ended: string | null }
+const offerDay = (day: string) => dayjs(day).format('D MMMM YYYY');
 
 const L = 'en-CA';
 const PERIODS: { key: BillingPeriod; label: string; months: number; defaultDays: number }[] = [
@@ -196,8 +236,12 @@ function catalogToDraft(c?: PlanCatalog): PlanDraft {
     };
   };
   const mapTier = (tier: PaidTier) => {
-    const tObj = tier === 'exam' ? (src.tiers.exam || defaultExam) : src.tiers[tier];
+    const tObj: { active: boolean; periods: Record<BillingPeriod, CatalogPeriod>; special?: CatalogSpecial | null } =
+      tier === 'exam' ? (src.tiers.exam || defaultExam) : src.tiers[tier];
+    const sp = tObj.special;
+    const live = !!sp && sp.active !== false;
     return {
+      special: { on: live, ends_on: live ? sp!.ends_on : null, ended: sp && !live ? sp.ends_on : null },
       active: tObj.active,
       periods: {
         monthly: mapPeriod(tier, 'monthly', tObj.periods.monthly),
@@ -230,10 +274,12 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
   const showSetup = part !== 'payments';
   const showPayments = part !== 'setup';
   const { apiCall } = useAuth();
-  const { message } = App.useApp();
+  const { message, modal } = App.useApp();
   const r = useResponsive();
 
   const [info, setInfo] = useState<BillingInfo | null>(null);
+  const [companyBusy, setCompanyBusy] = useState(false);
+  const [syncBusy, setSyncBusy] = useState(false);
   const [draft, setDraft] = useState<PlanDraft>(() => catalogToDraft());
   const [savingPlans, setSavingPlans] = useState(false);
   const [error, setError] = useState('');
@@ -254,6 +300,84 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
       setError('');
     } catch (e) { setError((e as Error).message); }
   }, [apiCall]);
+
+  // Polar's products are corrected by the server after each change: this reads
+  // the result a few times, until that run has finished.
+  const followPolarSync = useCallback(() => {
+    let tries = 0;
+    const ask = async () => {
+      tries += 1;
+      try {
+        const res = await call<{ sync: PolarSync }>(apiCall, '/admin/learners/billing/polar/sync');
+        setInfo(prev => (prev ? { ...prev, polar_sync: res.sync } : prev));
+        if (!res.sync.configured || (!res.sync.running && tries > 1)) return;
+      } catch { return; }
+      if (tries < 12) window.setTimeout(() => { void ask(); }, 2500);
+    };
+    window.setTimeout(() => { void ask(); }, 1200);
+  }, [apiCall]);
+
+  const syncPolarNow = async () => {
+    setSyncBusy(true);
+    try {
+      const res = await call<{ ok: boolean; sync: PolarSync }>(apiCall, '/admin/learners/billing/polar/sync', 'POST', {});
+      setInfo(prev => (prev ? { ...prev, polar_sync: res.sync } : prev));
+      const changed = res.sync.created + res.sync.updated + res.sync.archived;
+      if (!res.ok) message.error(res.sync.error || 'Polar could not be updated.');
+      else message.success(changed ? `Polar updated: ${changed} product${changed === 1 ? '' : 's'} corrected` : 'Polar already matches your plans');
+    } catch (e) { message.error((e as Error).message); } finally { setSyncBusy(false); }
+  };
+
+  const changeCompany = (which: PayCompany) => {
+    if (!info || which === (info.provider ?? 'paystack')) return;
+    const name = COMPANY_NAME[which];
+    const other = COMPANY_NAME[which === 'polar' ? 'paystack' : 'polar'];
+    const status = info.providers?.[which];
+    if (status && !status.ready) {
+      modal.warning({
+        title: `${name} is not ready yet`,
+        width: 560,
+        className: 'ol-modal',
+        content: (
+          <ul style={{ paddingLeft: 18, margin: '10px 0 0', display: 'grid', gap: 6 }}>
+            {status.missing.map(m => <li key={m}>{MISSING_TEXT[`${which}.${m}`] || m}</li>)}
+            <li>{other} keeps taking the payments until then.</li>
+          </ul>
+        ),
+      });
+      return;
+    }
+    modal.confirm({
+      title: `Take payments with ${name}?`,
+      icon: <CreditCardOutlined style={{ color: '#4f46e5' }} />,
+      width: 560,
+      className: 'ol-modal',
+      content: (
+        <ul style={{ paddingLeft: 18, margin: '10px 0 0', display: 'grid', gap: 6 }}>
+          <li>Every new checkout opens on {name} from now on.</li>
+          <li>Payments already started with {other} still complete, and their refunds are still followed.</li>
+          {which === 'polar' ? (
+            <>
+              <li>Polar charges your US dollar prices, adds sales tax where it applies, and sends the receipt itself.</li>
+              <li>Polar&apos;s products are updated from your plans right away, and after every price change.</li>
+            </>
+          ) : (
+            <li>Paystack charges in its own currency (US dollar prices convert to XOF), and learners get our PDF invoice.</li>
+          )}
+        </ul>
+      ),
+      okText: `Use ${name}`,
+      onOk: async () => {
+        setCompanyBusy(true);
+        try {
+          await call(apiCall, '/admin/learners/billing/provider', 'PUT', { provider: which });
+          message.success(`${name} now takes the payments`);
+          await load();
+          if (which === 'polar') followPolarSync();
+        } catch (e) { message.error((e as Error).message); } finally { setCompanyBusy(false); }
+      },
+    });
+  };
 
   const loadPayments = useCallback(async () => {
     setPayLoading(true);
@@ -282,7 +406,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
   const recheck = async (p: PaymentRow) => {
     try {
       const res = await call<{ outcome: string }>(apiCall, `/admin/learners/billing/payments/${p.id}/recheck`, 'POST', {});
-      message.info(`Paystack says: ${res.outcome}`);
+      message.info(`${p.provider === 'polar' ? 'Polar' : 'Paystack'} says: ${res.outcome}`);
       void loadPayments();
     } catch (e) { message.error((e as Error).message); }
   };
@@ -318,6 +442,24 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
 
   const effectiveLearnMode = learnMode ?? info.learn_mode ?? 'free';
   const merchantCurrencies = info.merchant_currencies || [];
+  const company: PayCompany = info.provider === 'polar' ? 'polar' : 'paystack';
+  const isPolar = company === 'polar';
+  const gateway = COMPANY_NAME[company];
+  // One line per company on its card: ready to be used, or what it still needs.
+  const companyLine = (which: PayCompany) => {
+    const st = info.providers?.[which];
+    if (!st) return which === company ? 'In use now.' : 'Status unknown.';
+    if (!st.ready) return `Not ready: ${st.missing.length} thing${st.missing.length === 1 ? '' : 's'} to set on the server first.`;
+    return st.mode === 'test' ? 'Ready, in test mode: no real money moves.' : 'Ready: live key set on the server.';
+  };
+  const polarSync = info.polar_sync ?? null;
+  const polarChanges = polarSync
+    ? [
+      polarSync.created ? `${polarSync.created} created` : '',
+      polarSync.updated ? `${polarSync.updated} updated` : '',
+      polarSync.archived ? `${polarSync.archived} archived` : '',
+    ].filter(Boolean).join(', ')
+    : '';
   const canAutoConvertUsd = merchantCurrencies.includes('XOF') && !merchantCurrencies.includes('USD');
   const isAutoConverted = (currency: string, recurring: boolean) => !recurring && currency === 'USD' && canAutoConvertUsd;
   const unsupportedOffers = merchantCurrencies.length > 0
@@ -444,6 +586,10 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
     setDraft(prev => ({ ...prev, tiers: { ...prev.tiers, [tier]: { ...prev.tiers[tier], active } } }));
   };
 
+  const updateSpecial = (tier: PaidTier, patch: Partial<SpecialDraft>) => {
+    setDraft(prev => ({ ...prev, tiers: { ...prev.tiers, [tier]: { ...prev.tiers[tier], special: { ...prev.tiers[tier].special, ...patch } } } }));
+  };
+
   const updatePeriodField = (tier: PaidTier, period: BillingPeriod, patch: Partial<PeriodDraft>) => {
     setDraft(prev => ({
       ...prev,
@@ -458,6 +604,12 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
   };
 
   const savePlans = async () => {
+    // A special offer always has its last day.
+    const undated = PAID_TIERS.find(tier => draft.tiers[tier].special.on && !draft.tiers[tier].special.ends_on);
+    if (undated) {
+      message.error(`${undated === 'premium' ? 'Premium' : undated === 'exam' ? 'Exam Simulator' : 'Standard'}: choose the date the special offer ends.`);
+      return;
+    }
     setSavingPlans(true);
     try {
       const serializePeriod = (tier: PaidTier, period: BillingPeriod, fallbackDays: number) => {
@@ -477,6 +629,9 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
       };
       const serializeTier = (tier: PaidTier) => ({
         active: draft.tiers[tier].active,
+        special: draft.tiers[tier].special.on
+          ? { on: true, ends_on: draft.tiers[tier].special.ends_on }
+          : { on: false },
         periods: {
           monthly: serializePeriod(tier, 'monthly', 30),
           quarterly: serializePeriod(tier, 'quarterly', 90),
@@ -499,6 +654,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
       setInfo(prev => (prev ? { ...prev, catalog: res.catalog, offers: res.offers } : prev));
       setDraft(catalogToDraft(res.catalog));
       message.success('Subscription plans & credits saved');
+      followPolarSync();
     } catch (e) {
       message.error((e as Error).message);
     } finally {
@@ -531,7 +687,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
         p.reference,
       ]),
     ];
-    const csv = csvRows.map(line => line.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = csvRows.map(line => line.map(csvCell).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
@@ -571,7 +727,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
             <span className="ol-tile-label">Active subscriptions</span>
             <strong className="ol-tile-val">{info.stats.subscriptions}</strong>
             <span className="ol-tile-sub">
-              Paystack: {info.mode === 'live' ? 'Live mode' : info.mode === 'test' ? 'Test mode' : 'Not configured'}
+              {gateway}: {info.mode === 'live' ? 'Live mode' : info.mode === 'test' ? 'Test mode' : 'Not configured'}
             </span>
           </div>
         </div>
@@ -601,7 +757,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
             <span className="ol-tile-label">Webhook events (30d)</span>
             <strong className="ol-tile-val">{info.stats.problems} issue{info.stats.problems === 1 ? '' : 's'}</strong>
             <span className="ol-tile-sub">
-              {merchantCurrencies.length ? `Settlement: ${merchantCurrencies.join(', ')}` : 'Paystack currencies pending'}
+              {merchantCurrencies.length ? `Settlement: ${merchantCurrencies.join(', ')}` : `${gateway} currencies pending`}
               {canAutoConvertUsd && info.fx_usd_xof ? ` · 1 USD ≈ ${info.fx_usd_xof.rate} XOF` : ''}
             </span>
           </div>
@@ -609,20 +765,68 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
       </section>
       )}
 
-      {/* ── Paystack Gateway Configuration Card ── */}
+      {/* ── Payment company: Paystack or Polar, one at a time ── */}
       {showSetup && (<>
-      <section className="ol-gateway-card" aria-label="Paystack gateway settings">
+      <section className="oc-card" aria-label="Payment company">
+        <div className="oc-card-head">
+          <div>
+            <h3>Payment company</h3>
+            <p>The company that takes learners&apos; payments on the checkout. One at a time; you can change it whenever you need.</p>
+          </div>
+          <span className={`oc-status ${info.mode === 'live' ? 'is-green' : info.mode === 'test' ? 'is-gold' : 'is-slate'}`}>
+            <i aria-hidden />{gateway} · {info.mode === 'live' ? 'live' : info.mode === 'test' ? 'test mode' : 'not configured'}
+          </span>
+        </div>
+        <ChoiceGroup<PayCompany>
+          label="Payment company"
+          value={company}
+          busy={companyBusy}
+          onPick={changeCompany}
+          choices={[
+            {
+              value: 'paystack',
+              icon: <CreditCardOutlined />,
+              title: 'Paystack',
+              points: [
+                'Card and mobile money, charged in your Paystack currency (US dollar prices convert to XOF).',
+                'Learners get our PDF invoice.',
+                companyLine('paystack'),
+              ],
+            },
+            {
+              value: 'polar',
+              icon: <ApiOutlined />,
+              title: 'Polar',
+              points: [
+                'Card, Apple Pay and Google Pay, charged in US dollars. Polar adds sales tax where it applies.',
+                'Polar is the seller: it sends the receipt, and its products follow your plans by themselves.',
+                companyLine('polar'),
+              ],
+            },
+          ]}
+        />
+        <div className="oc-card-foot">
+          <span className="oc-changed">
+            {info.provider_source === 'admin' && info.provider_updated_at
+              ? `Last changed ${fmtDate(info.provider_updated_at, 'en-CA')}${info.provider_updated_by ? ` by ${info.provider_updated_by}` : ''}`
+              : 'Never changed here: this is the server default'}
+          </span>
+        </div>
+      </section>
+
+      {/* ── Payment gateway configuration card (Paystack or Polar) ── */}
+      <section className="ol-gateway-card" aria-label={`${gateway} gateway settings`}>
         <div className="ol-gateway-head">
           <div className="ol-gateway-title">
             <span className="ol-panel-ic" aria-hidden><ApiOutlined /></span>
-            <h3>Paystack Checkout Gateway</h3>
+            <h3>{gateway} Checkout Gateway</h3>
             {info.mode === 'live'
               ? <Tag color="green">Live</Tag>
               : info.mode === 'test'
                 ? <Tag color="orange">Test mode</Tag>
                 : <Tag color="red">Not configured</Tag>}
             {merchantCurrencies.map(cur => <Tag key={cur} color="blue">{cur} settlement</Tag>)}
-            {canAutoConvertUsd && info.fx_usd_xof && (
+            {!isPolar && canAutoConvertUsd && info.fx_usd_xof && (
               <Tag color="cyan">USD auto-converts to XOF (1 USD ≈ {info.fx_usd_xof.rate} XOF)</Tag>
             )}
           </div>
@@ -632,32 +836,65 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
           <Alert
             type="warning"
             showIcon
-            message={<>Add <code>PAYSTACK_SECRET_KEY</code> to <code>backend/.env</code> and restart the API to enable online checkout.</>}
+            message={isPolar
+              ? <>Add <code>POLAR_API_KEY</code> to <code>backend/.env</code> and restart the API to enable online checkout.</>
+              : <>Add <code>PAYSTACK_SECRET_KEY</code> to <code>backend/.env</code> and restart the API to enable online checkout.</>}
+          />
+        )}
+        {isPolar && info.polar && !info.polar.schema_ready && (
+          <Alert type="warning" showIcon message="The Polar checkout stays closed until database migration 048 (Polar payments) has been run." />
+        )}
+        {isPolar && info.polar && !info.polar.webhook_ready && (
+          <Alert
+            type="warning"
+            showIcon
+            message={<>Add <code>POLAR_WEBHOOK_SECRET</code> to <code>backend/.env</code>: without it, Polar's payment and refund notifications are refused.</>}
           />
         )}
 
         <div className="ol-url-grid">
           <div className="ol-url-box">
-            <span className="ol-url-label">Callback URL (Paystack → API Keys &amp; Webhooks)</span>
+            <span className="ol-url-label">{isPolar ? 'Return address (set by the server on each checkout, nothing to configure)' : 'Callback URL (Paystack → API Keys & Webhooks)'}</span>
             {info.callback_url
               ? <Typography.Text copyable code>{info.callback_url}</Typography.Text>
               : <em style={{ color: 'var(--ol-muted)' }}>Set API_PUBLIC_URL on the server</em>}
           </div>
           <div className="ol-url-box">
-            <span className="ol-url-label">Webhook URL (Paystack → API Keys &amp; Webhooks)</span>
+            <span className="ol-url-label">{isPolar ? 'Webhook URL (Polar → Settings → Webhooks)' : 'Webhook URL (Paystack → API Keys & Webhooks)'}</span>
             {info.webhook_url
               ? <Typography.Text copyable code>{info.webhook_url}</Typography.Text>
               : <em style={{ color: 'var(--ol-muted)' }}>Set API_PUBLIC_URL on the server</em>}
           </div>
         </div>
+
+        {/* Polar's products are a copy of the plans below: the server corrects them after every change. */}
+        {polarSync?.configured && (
+          <div className="ol-url-box ol-sync-box">
+            <div>
+              <span className="ol-url-label">Polar products (copied from your plans, kept in step automatically)</span>
+              <span className="ol-sync-line">
+                {polarSync.running
+                  ? <><SyncOutlined spin /> Updating Polar&apos;s products…</>
+                  : polarSync.ok === false
+                    ? <><ExclamationCircleOutlined style={{ color: '#be123c' }} /> {polarSync.error || 'Polar could not be updated.'} They are corrected again before each checkout opens.</>
+                    : polarSync.at
+                      ? <><CheckCircleOutlined style={{ color: '#047857' }} /> In step with your plans · checked {dayjs(polarSync.at).format('MMM D, HH:mm')}{polarChanges ? ` · ${polarChanges}` : ''}</>
+                      : <>Corrected after every price change and before each checkout. Not compared yet since the server started.</>}
+              </span>
+            </div>
+            <Button icon={<SyncOutlined />} size="small" loading={syncBusy} disabled={polarSync.running} onClick={() => void syncPolarNow()}>Sync now</Button>
+          </div>
+        )}
       </section>
 
       {unsupportedOffers.length > 0 && (
         <Alert
           type="error"
           showIcon
-          message={`Paystack rejected ${unsupportedOffers.map(o => `"${o.name_en}" (${o.currency})`).join(', ')}: currency not enabled on Paystack`}
-          description={`Your Paystack account accepts ${merchantCurrencies.join(', ')} (or one-time USD offers converted automatically to XOF).`}
+          message={`${gateway} rejected ${unsupportedOffers.map(o => `"${o.name_en}" (${o.currency})`).join(', ')}: currency not enabled on ${gateway}`}
+          description={isPolar
+            ? 'The Polar checkout charges US dollar prices only.'
+            : `Your Paystack account accepts ${merchantCurrencies.join(', ')} (or one-time USD offers converted automatically to XOF).`}
         />
       )}
 
@@ -830,11 +1067,12 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
             const cardTone = isPremiumTier ? 'is-premium' : isExamTier ? 'is-exam' : 'is-standard';
             const tierTitle = isPremiumTier ? 'Premium' : isExamTier ? 'Exam Simulator' : 'Standard';
             return (
-              <div key={tierKey} className={`ol-tier-card ${cardTone}`}>
+              <div key={tierKey} className={`ol-tier-card ${cardTone}${tierDraft.special.on ? ' has-offer' : ''}`}>
                 <div className="ol-tier-head">
                   <div>
                     <div className="ol-tier-title">
                       <strong>{tierTitle}</strong>
+                      {tierDraft.special.on && <span className="ol-offer-tag">Special offer</span>}
                       {isPremiumTier ? (
                         <Tag color="gold" icon={<CrownFilled />} style={{ margin: 0 }}>Most Popular</Tag>
                       ) : isExamTier ? (
@@ -854,6 +1092,39 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                   <div className="ol-tier-switch">
                     <span>{tierDraft.active ? 'Visible' : 'Hidden'}</span>
                     <Switch checked={tierDraft.active} onChange={v => updateTierField(tierKey, v)} />
+                  </div>
+                </div>
+
+                <div className={`ol-special${tierDraft.special.on ? ' is-on' : ''}`}>
+                  <div className="ol-special-row">
+                    <Checkbox
+                      checked={tierDraft.special.on}
+                      onChange={e => updateSpecial(tierKey, { on: e.target.checked, ...(e.target.checked ? {} : { ends_on: null }) })}
+                    >
+                      <span className="ol-special-label"><FireFilled aria-hidden /> Special offer</span>
+                    </Checkbox>
+                    {tierDraft.special.on && (
+                      <DatePicker
+                        size="small"
+                        allowClear={false}
+                        format="D MMM YYYY"
+                        placeholder="Ends on (required)"
+                        status={tierDraft.special.ends_on ? undefined : 'error'}
+                        value={tierDraft.special.ends_on ? dayjs(tierDraft.special.ends_on) : null}
+                        disabledDate={d => d.isBefore(dayjs().startOf('day')) || d.isAfter(dayjs().add(1, 'year'))}
+                        onChange={d => updateSpecial(tierKey, { ends_on: d ? d.format('YYYY-MM-DD') : null })}
+                        aria-label={`${tierTitle}: last day of the special offer`}
+                      />
+                    )}
+                  </div>
+                  <div className="ol-special-hint">
+                    {tierDraft.special.on
+                      ? (tierDraft.special.ends_on
+                        ? `Learners see this plan as a special offer, in red, until ${offerDay(tierDraft.special.ends_on)} (included). The label then goes by itself; the price stays as you set it.`
+                        : 'Choose the last day of the offer: it is required.')
+                      : tierDraft.special.ended
+                        ? `The last special offer ended on ${offerDay(tierDraft.special.ended)}.`
+                        : 'Tick to show this plan as a special offer, in red, with its end date.'}
                   </div>
                 </div>
 
@@ -1061,7 +1332,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
             <span className="ol-panel-ic" aria-hidden><CreditCardOutlined /></span>
             <div>
               <h3>Payments &amp; Invoices</h3>
-              <span className="ol-panel-sub">All Paystack checkouts, renewals, verification outcomes, and downloadable PDF invoices.</span>
+              <span className="ol-panel-sub">All online checkouts, renewals, verification outcomes, and downloadable PDF invoices (Polar payments get Polar's own receipt).</span>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -1140,9 +1411,11 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                         {p.reference.slice(0, 16)}…
                       </Typography.Text>
                       {p.status === 'success' ? (
-                        <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
+                        p.provider === 'polar'
+                          ? <Tag>Receipt by Polar</Tag>
+                          : <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
                       ) : ['initialized', 'review'].includes(p.status) ? (
-                        <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>Ask Paystack</Button>
+                        <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>{p.provider === 'polar' ? 'Ask Polar' : 'Ask Paystack'}</Button>
                       ) : null}
                     </div>
                   </div>
@@ -1175,7 +1448,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                 <div className="ol-empty">
                   <span className="ol-empty-ic"><CreditCardOutlined /></span>
                   <strong>No transactions match these filters</strong>
-                  <span>{status !== 'all' || q.trim() ? 'Reset filters to inspect all transactions.' : 'Paystack checkouts will appear here.'}</span>
+                  <span>{status !== 'all' || q.trim() ? 'Reset filters to inspect all transactions.' : 'Online checkouts will appear here.'}</span>
                 </div>
               ),
             }}
@@ -1269,9 +1542,11 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                 align: 'right',
                 render: (_, p) => (
                   p.status === 'success' ? (
-                    <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
+                    p.provider === 'polar'
+                      ? <Tag>Receipt by Polar</Tag>
+                      : <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
                   ) : ['initialized', 'review'].includes(p.status) ? (
-                    <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>Ask Paystack</Button>
+                    <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>{p.provider === 'polar' ? 'Ask Polar' : 'Ask Paystack'}</Button>
                   ) : null
                 ),
               },
@@ -1287,7 +1562,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
           currencies={info.currencies}
           merchantCurrencies={merchantCurrencies}
           onClose={() => setEdit(null)}
-          onSaved={() => { setEdit(null); void load(); }}
+          onSaved={() => { setEdit(null); void load(); followPolarSync(); }}
         />
       )}
     </div>

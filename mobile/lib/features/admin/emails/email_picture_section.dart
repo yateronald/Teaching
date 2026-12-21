@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
@@ -65,6 +66,8 @@ class _EmailPictureSectionState extends ConsumerState<EmailPictureSection> {
       final res = await ref.read(apiClientProvider).post(
         '/admin/email-campaigns/ai/image',
         data: {'prompt': _prompt.text.trim(), 'theme': J.s(widget.design['theme']), 'title': widget.title},
+        // A picture can take longer than the usual 25 seconds.
+        options: Options(receiveTimeout: const Duration(seconds: 150), sendTimeout: const Duration(seconds: 30)),
       );
       final p = J.map(res.data);
       widget.onPicture(J.s(p['image_key']), _prompt.text.trim());

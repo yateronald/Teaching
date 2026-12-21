@@ -14,6 +14,23 @@
       "url": "http://localhost:5000"
     },
     {
+      "name": "backend-local-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/flora/AppData/Local/Temp/claude/s/013202792709/scratchpad/backend-safe.cjs",
+        "backend"
+      ],
+      "port": 5000
+    },
+    {
+      "name": "testdb-frontend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/flora/AppData/Local/Temp/claude/s/859375436050/scratchpad/vite-testdb.cjs"
+      ],
+      "port": 5176
+    },
+    {
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

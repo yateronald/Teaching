@@ -5,16 +5,27 @@
  *   free     an account: the first module of every path
  *   premium  everything
  *
- * Learners (public sign-up) always have the website, at least free.
- * Students, company learners and company managers only when an administrator
- * enabled it: on their account (users.learn_access) or for their whole
- * company (organizations.learn_access). Teachers and administrators have
- * everything (staff).
+ * Learners (public sign-up) always have the website, at least free, and so do
+ * the school's own students (they choose between their two platforms when
+ * they sign in). Exam candidates, company learners and company managers only
+ * when an administrator enabled it: on their account (users.learn_access) or
+ * for their whole company (organizations.learn_access). Teachers and
+ * administrators have everything (staff).
  *
  * Premium is never a setting: it is an active license on the person or on
  * their company (learn_licenses), granted by an administrator today and by the
  * payment provider later. Every check reads the database, so a change takes
  * effect on the next request.
+ *
+ * The plan has two halves, and is worked out from them on every request:
+ *
+ *   the courses  a Standard license, or Premium
+ *   the exam     an Exam Simulator license, or Premium
+ *
+ * Premium bought as such is one license: both halves, one end date. Standard
+ * and Exam Simulator bought separately are two licenses: together they ARE
+ * Premium for as long as both run, and when one of them ends the plan is the
+ * one that is left. Nothing is stored for that, so it cannot get out of step.
  */
 const { hasTable } = require('./schemaFeatures');
 
@@ -96,11 +107,95 @@ async function hadExpiredExamLicense(db, userId) {
 }
 
 /**
+ * What may still be bought, per plan (`buy`):
+ *
+ *   new       nothing held: any plan
+ *   add       the half that is missing: buying it makes Premium
+ *   extend    a plan already held: buying it adds time to it
+ *   included  already inside the license held
+ *   covered   Premium, for the holder of one half: they would pay again for
+ *             what they have, so they are offered the other half instead
+ *   current   Premium, for the holder of both halves: nothing to buy
+ *
+ * Only the first three open a payment or a request (canBuy).
+ */
+const BUYABLE = new Set(['new', 'add', 'extend']);
+const NOTHING_HELD = Object.freeze({ standard: 'new', exam: 'new', premium: 'new' });
+const ALL_INCLUDED = Object.freeze({ standard: 'included', exam: 'included', premium: 'included' });
+const endOf = (until) => (until ? new Date(until).getTime() : Infinity);
+
+/**
+ * The plan that the course license (`premium`: Standard or Premium, or null) and
+ * the exam license (`exam`: Exam Simulator or Premium, or null) make together.
+ *  - plan       'premium' | 'standard' | 'exam' | null
+ *  - combined   Premium made of Standard + Exam Simulator bought separately
+ *  - planUntil  when this plan ends (the first of the two dates when combined; null: no end)
+ *  - after      the plan that is left when a combined Premium ends ('standard' | 'exam' | 'free')
+ *  - buy        see above
+ */
+function planState(premium, exam) {
+    // One personal Premium license opens the exam and the courses at once.
+    if (exam?.tier === 'premium') {
+        return { plan: 'premium', combined: false, planUntil: exam.until ?? null, after: null,
+            buy: { standard: 'included', exam: 'included', premium: 'extend' } };
+    }
+    const courses = premium ? (premium.tier === 'standard' ? 'extend' : 'included') : null;
+    if (premium && exam && premium.tier !== 'standard') {
+        // Premium courses given by a company, and a personal Exam Simulator license beside them:
+        // the plan was Premium already, and stays Premium when the exam license ends.
+        return { plan: 'premium', combined: false, planUntil: premium.until ?? null, after: null,
+            buy: { standard: 'included', exam: 'extend', premium: 'current' } };
+    }
+    if (premium && exam) {
+        const c = endOf(premium.until);
+        const e = endOf(exam.until);
+        const never = c === Infinity && e === Infinity;
+        return {
+            plan: 'premium',
+            combined: true,
+            planUntil: never ? null : (c <= e ? premium.until : exam.until),
+            after: never ? null : c === e ? 'free' : c < e ? 'exam' : 'standard',
+            buy: { standard: courses, exam: 'extend', premium: 'current' },
+        };
+    }
+    if (premium) {
+        return { plan: premium.tier, combined: false, planUntil: premium.until ?? null, after: null,
+            buy: { standard: courses, exam: 'add', premium: 'covered' } };
+    }
+    if (exam) {
+        return { plan: 'exam', combined: false, planUntil: exam.until ?? null, after: null,
+            buy: { standard: 'add', exam: 'extend', premium: 'covered' } };
+    }
+    return { plan: null, combined: false, planUntil: null, after: null, buy: NOTHING_HELD };
+}
+
+/** True when this access may pay for, or ask for, that plan ('standard' | 'exam' | 'premium'). */
+const canBuy = (a, tier) => BUYABLE.has((a?.buy || NOTHING_HELD)[tier]);
+
+/**
+ * How many exam assignments an administrator gave this student (to them or to one of
+ * their classes) are still open. 0 when it cannot be read: the website then keeps its
+ * own Exam pages, which is never more than the person has.
+ */
+async function assignedExamCount(db, userId) {
+    try {
+        const row = await db.get(
+            `SELECT count(*)::int AS n FROM tcf_exam_assignments a
+              WHERE (a.student_id = $1 OR a.batch_id IN (SELECT batch_id FROM batch_students WHERE student_id = $1))
+                AND (a.expires_at IS NULL OR a.expires_at > now())`, [userId]);
+        return Number(row?.n) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+/**
  * What this account may do on the website & exam portal.
  * Course `level` ONLY becomes 'premium' for 'standard' or 'premium' licenses (never 'exam' alone).
+ * `plan` is the plan the person holds in effect: Standard and Exam Simulator together are Premium.
  */
 async function accessFor(db, user) {
-    if (!user) return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, reason: 'visitor' };
+    if (!user) return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, buy: NOTHING_HELD, reason: 'visitor' };
     if (STAFF.has(user.role)) {
         return {
             website: true,
@@ -109,10 +204,11 @@ async function accessFor(db, user) {
             staff: true,
             premium: { until: null, via: 'staff', tier: 'premium' },
             exam: { until: null, via: 'staff', tier: 'premium' },
+            buy: ALL_INCLUDED,
             reason: 'staff',
         };
     }
-    if (!(await ready(db))) return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, reason: 'not_ready' };
+    if (!(await ready(db))) return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, buy: NOTHING_HELD, reason: 'not_ready' };
 
     const [license, examLicense] = await Promise.all([
         activePremium(db, user),
@@ -132,7 +228,9 @@ async function accessFor(db, user) {
     }
     const premium = license ? { until, via: license.user_id ? 'account' : 'company', source: license.source, tier } : null;
     const exam = examLicense ? { until: examLicense.until || null, via: examLicense.via, source: examLicense.source, tier: examLicense.tier } : null;
-    const effectivePlan = premium ? premium.tier : (exam ? 'exam' : null);
+    const state = planState(premium, exam);
+    const effectivePlan = state.plan;
+    const held = { combined: state.combined, planUntil: state.planUntil, after: state.after, buy: state.buy };
 
     if (user.role === 'learner') {
         return {
@@ -142,6 +240,7 @@ async function accessFor(db, user) {
             staff: false,
             premium,
             exam,
+            ...held,
             reason: effectivePlan || 'learner',
         };
     }
@@ -151,12 +250,17 @@ async function accessFor(db, user) {
             const org = await db.get('SELECT learn_access FROM organizations WHERE id = $1', [user.organization_id]);
             orgAccess = org?.learn_access || 'off';
         }
-        const enabled = user.learn_access === 'free' || orgAccess === 'free';
-        if (premium) return { website: true, level: 'premium', plan: premium.tier, staff: false, premium, exam, reason: premium.tier };
-        if (enabled) return { website: true, level: 'free', plan: exam ? 'exam' : 'free', staff: false, premium: null, exam, reason: user.learn_access === 'free' ? 'enabled' : 'company' };
-        return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam, reason: 'website_off' };
+        // A student of the school has the courses as well, at the free level, without anyone enabling it.
+        const schoolStudent = user.role === 'student' && !user.organization_id;
+        const enabled = user.learn_access === 'free' || orgAccess === 'free' || schoolStudent;
+        // Exams an administrator set up for this student: they are done in the student
+        // portal's Exam Preparation, so the website's Exam pages send the student there.
+        const assigned = user.role === 'student' ? { assigned_exams: await assignedExamCount(db, user.id) } : {};
+        if (premium) return { website: true, level: 'premium', plan: effectivePlan, staff: false, premium, exam, ...held, ...assigned, reason: effectivePlan };
+        if (enabled) return { website: true, level: 'free', plan: exam ? 'exam' : 'free', staff: false, premium: null, exam, ...held, ...assigned, reason: user.learn_access === 'free' ? 'enabled' : orgAccess === 'free' ? 'company' : 'student' };
+        return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam, ...held, reason: 'website_off' };
     }
-    return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, reason: 'role' };
+    return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, buy: NOTHING_HELD, reason: 'role' };
 }
 
 /** Records a change of access in the history (never fails the change itself). */
@@ -249,9 +353,18 @@ const publicAccess = (a) => ({
     staff: !!a.staff,
     premium: a.premium ? { until: a.premium.until || null, via: a.premium.via, tier: a.premium.tier || 'premium' } : null,
     exam: a.exam ? { until: a.exam.until || null, via: a.exam.via, tier: a.exam.tier } : null,
+    // Premium made of Standard + Exam Simulator bought separately: until the first of the two ends, then `after`.
+    combined: !!a.combined,
+    plan_until: a.planUntil || null,
+    after: a.after || null,
+    // What this person may still buy: see planState.
+    buy: a.buy || NOTHING_HELD,
+    // A student with exams set up by an administrator: their Exam pages are the portal's Exam Preparation.
+    ...(a.assigned_exams ? { exam_portal: '/app/my-exams' } : {}),
 });
 
 module.exports = {
     LEVELS, PLAN_TIERS, COURSE_TIERS, EXAM_TIERS, reaches, ready, accessFor, activePremium,
     activeExamLicense, hadExpiredExamLicense, grantPremium, revokePremium, logAccess, publicAccess, STAFF, PORTAL,
+    planState, canBuy,
 };

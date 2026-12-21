@@ -22,6 +22,8 @@ import { LEVELS, tx, type CourseMeta, type Lang, type Lesson, type StepKind } fr
 import { audienceOfCategory } from '../../promo/model';
 import { UI } from '../ui';
 import { useLessons } from '../useLessons';
+import { CourseCover, LessonPreview } from '../workspace/CourseView';
+import { workspaceCopy } from '../workspace/copy';
 import AdaptiveTest from './AdaptiveTest';
 import { Overlay, useScrollLock } from './LessonPage';
 import { courseTier, lessonTier } from '../access';
@@ -34,6 +36,7 @@ import { CourseChoice } from '../video/CourseChoice';
 import { formatVideoTime, getCourseVideo } from '../video/courseVideos';
 import { CourseVideoStudio, type StudioHandle } from '../video/CourseVideoStudio';
 import { VIDEO } from '../video/videoCopy';
+import { stop as stopPreview } from '../audio';
 import { quizStops, resumeAt } from '../video/videoFlow';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
@@ -135,6 +138,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   const p = useProgress();
   const mounted = useMounted();
   const title = tx(course.title, lang);
+  const member = mounted && account.user;
   const doneIds = mounted ? lessons.filter(l => p.lessons[l.id]).map(l => l.id) : [];
   const next = lessons.find(l => !doneIds.includes(l.id)) ?? lessons[0];
   const final = mounted ? p.finals[course.id] : undefined;
@@ -150,6 +154,10 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   useScrollLock(testing);
   // "Take the adaptive test" links from a locked level land on #test.
   const location = useLocation();
+  const [videoSelected, selectVideo] = useState(location.hash === '#video-lesson');
+  useEffect(() => {
+    if (location.hash === '#video-lesson') selectVideo(true);
+  }, [location.hash]);
   // The learning path opens over this page, as a step of the history: the Back
   // button of a phone closes it, and coming back from one of its steps shows it again.
   const pathOpen = mounted && !!(location.state as { path?: boolean } | null)?.path;
@@ -261,9 +269,13 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
     e.preventDefault();
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  const showVideo = () => {
+    stopPreview();
+    selectVideo(true);
+  };
   const openCourseVideo = () => {
-    const el = document.getElementById('video-lesson');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (member) showVideo();
+    requestAnimationFrame(() => document.getElementById('video-lesson')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     studio.current?.start();
   };
   const resumeSec = courseVideo && mounted ? resumeAt(courseVideo, videoRecord?.sec) : 0;
@@ -277,7 +289,8 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   /** The video or the lessons: shown once the course is open to this account. */
   const choosing = !!courseVideo && canChoose && !startLocked && !!readLesson;
 
-  const priceNote = (
+  // A signed-in learner is told about access only when their plan does not open the course.
+  const priceNote = member && !isTierLocked(account, tier) ? null : (
     <span className="cp-cta-note">{tier === 'visitor'
       ? <><CheckCircleFilled aria-hidden /> {fr ? 'Gratuit · Sans inscription' : 'Free · No sign-up'}</>
       : <TierBadge lang={lang} tier={tier} level={access.level} />}</span>
@@ -317,6 +330,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
       alternates={{ en: coursePath(course, 'en'), fr: coursePath(course, 'fr') }}
       seo={{ title: c.metaTitle(title, course.level), description: `${tx(course.subtitle, lang)} ${tx(about.description, lang)}`.slice(0, 290), path: coursePath(course, lang), jsonLd: courseJsonLd(course, lessons, lang), image: absoluteMediaUrl(imageUrl(course.image)) }}
     >
+      {member ? <CourseCover key={member.id + course.id} course={course} lang={lang} userId={member.id} onPath={openPath} /> : <>
       {/* ── Banner ── */}
       <section className="cp-hero" aria-labelledby="lx-course-title">
         <div className="cp-hero-bg" aria-hidden><img src={imageUrl(course.image, 640)} alt="" width="640" height="360" /></div>
@@ -410,9 +424,18 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
         </div>
       </nav>
 
+      </>}
+      {member && courseVideo && <div className="lp-wrap ws-modes">
+        <button aria-pressed={!videoSelected} onClick={() => { studio.current?.pause(); selectVideo(false); }}>
+          <ReadOutlined /> {workspaceCopy(lang).lessons}
+        </button>
+        <button aria-pressed={videoSelected} onClick={showVideo}>
+          <PlayCircleFilled /> {v.watchTitle} · {formatVideoTime(courseVideo.durationSec)}
+        </button>
+      </div>}
       <section className="cp-body">
         {courseVideo && (
-          <div className="lp-wrap">
+          <div className="lp-wrap" hidden={!!member && !videoSelected}>
             <CourseVideoStudio
               key={course.id}
               ref={studio}
@@ -426,7 +449,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
             />
           </div>
         )}
-        <div className="lp-wrap cp-layout">
+        <div className="lp-wrap cp-layout" hidden={!!member && !!courseVideo && videoSelected}>
           <div className="cp-main">
             <section id="about" className="cp-block" aria-labelledby="cp-about-title">
               <h2 id="cp-about-title">{fr ? 'À propos de ce cours' : 'About this course'}</h2>
@@ -448,9 +471,13 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
             </section>
 
             <section id="syllabus" className="cp-block" aria-labelledby="lx-syllabus">
+              {member && !course.ladder && <div className="ws-lesson-progress">
+                <div className="ws-heading"><h2 id="lx-syllabus">{workspaceCopy(lang).lessons}</h2><b>{doneIds.length} / {course.lessonCount}</b></div>
+                <progress value={doneIds.length} max={course.lessonCount} aria-label={c.yourProgress} />
+              </div>}
               {course.ladder ? <Ladder lang={lang} course={course} lessons={lessons} onTest={() => setTesting(true)} /> : (
                 <>
-                  <h2 id="lx-syllabus">{fr ? `Programme · ${lessons.length} leçons` : `Syllabus · ${lessons.length} lessons`}</h2>
+                  {!member && <h2 id="lx-syllabus">{fr ? `Programme · ${lessons.length} leçons` : `Syllabus · ${lessons.length} lessons`}</h2>}
                   <p className="cp-block-sub">{course.guidedLessons
                     ? fr
                       ? `Pour le parcours ${course.level}, commencez par ${course.guidedLessons.count === 1 ? 'la leçon 1' : `les leçons 1 à ${course.guidedLessons.count}`}. Les leçons suivantes restent accessibles pour approfondir.`
@@ -462,7 +489,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                     {lessons.map((l, i) => {
                       const rec = mounted ? p.lessons[l.id] : undefined;
                       const kinds = [...new Set(l.steps.map(s => s.kind))].filter(k => k !== 'concept');
-                      const isNext = mounted && !rec && next?.id === l.id && doneIds.length > 0;
+                      const isNext = mounted && !rec && next?.id === l.id && (member || doneIds.length > 0);
                       const lTier = lessonTier(course.id, l);
                       const lLocked = isTierLocked(account, lTier);
                       const lHref = lessonPath(course, l, lang);
@@ -484,7 +511,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                                 <b>{fr ? `Leçon ${i + 1}` : `Lesson ${i + 1}`}</b>
                                 <span><ClockCircleOutlined aria-hidden /> {ui.minutes(l.minutes)}</span>
                                 <span>{ui.steps(l.steps.length)}</span>
-                                {lLocked && <TierBadge lang={lang} tier={lTier} level={access.level} />}
+                                {lLocked && !member && <TierBadge lang={lang} tier={lTier} level={access.level} />}
                                 {rec && <span className="lx-best">{ui.lesson.best(Math.round(rec.best * 100))}</span>}
                               </p>
                               <h3>{tx(l.title, lang)}</h3>
@@ -512,7 +539,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
                       >
                         <span className="cp-lesson-n" aria-hidden>{finalLocked ? <LockOutlined /> : <TrophyOutlined />}</span>
                         <div className="cp-lesson-body">
-                          <p className="cp-lesson-k"><b>{fr ? 'Évaluation' : 'Assessment'}</b><span>10 questions</span></p>
+                          <p className="cp-lesson-k"><b>{fr ? 'Évaluation' : 'Assessment'}</b><span>{fr ? '10\u00a0questions' : '10 questions'}</span></p>
                           <h3>{c.final}</h3>
                           <p className="cp-lesson-sum">{c.finalDesc}</p>
                         </div>
@@ -542,14 +569,17 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
 
           <aside className="cp-aside">
             <div className="cp-aside-card">
-              <p className="cp-aside-price">{tier === 'visitor' ? <><b>{ui.free}</b><span>{c.priceValue}</span></>
+              {member && readLesson && !startLocked && !isTierLocked(account, lessonTier(course.id, readLesson))
+                ? <LessonPreview lesson={readLesson} lang={lang} complete={readDone} />
+                : <p className="cp-aside-price">{tier === 'visitor' ? <><b>{ui.free}</b><span>{c.priceValue}</span></>
                 : tier === 'free' ? <><b>{ui.free}</b><span>{fr ? 'Avec un compte gratuit' : 'With a free account'}</span></>
-                : <><b>Premium</b><span>{fr ? 'Inclus dans Premium' : 'Included in Premium'}</span></>}</p>
+                : <><b>Premium</b><span>{fr ? 'Inclus dans Premium' : 'Included in Premium'}</span></>}</p>}
               <div className="cp-aside-cta">
                 {choosing && readLesson ? (
                   <>
-                    <button type="button" className="lp-btn lp-btn-primary" onClick={openCourseVideo}><PlayCircleFilled /> {watchLabel}</button>
-                    <Link to={lessonPath(course, readLesson, lang)} state={readState} className="lp-btn lp-btn-ghost">{readLabel} <ArrowRightOutlined /></Link>
+                    <button type="button" className={member ? 'lp-btn lp-btn-ghost' : 'lp-btn lp-btn-primary'} onClick={openCourseVideo}><PlayCircleFilled /> {watchLabel}</button>
+                    <Link to={lessonPath(course, readLesson, lang)} state={readState} className={member ? 'lp-btn lp-btn-primary' : 'lp-btn lp-btn-ghost'}>{readLabel} <ArrowRightOutlined /></Link>
+                    {member && course.ladder && !pathLesson && !st?.tested && <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setTesting(true)}>{ui.ladder.testStart}</button>}
                   </>
                 ) : cta('primary', '')}
               </div>
@@ -561,7 +591,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               <p className="cp-aside-k">{c.includes}</p>
               <ul>{(course.ladder ? c.includeItemsLadder : c.includeItems).map(x => (openToAll ? x.replace(/ \(Premium\)$/, '') : x)).map(x => <li key={x}><CheckOutlined aria-hidden />{x}</li>)}</ul>
             </div>
-            <TeacherCta lang={lang} offer={course.offer} audience={audienceOfCategory(course.category, course.id)} compact />
+            {!member && <TeacherCta lang={lang} offer={course.offer} audience={audienceOfCategory(course.category, course.id)} compact />}
           </aside>
         </div>
       </section>

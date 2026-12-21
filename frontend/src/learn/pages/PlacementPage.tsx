@@ -17,6 +17,7 @@ import { recordPlacement, useProgress } from '../progress';
 import './placement.css';
 import { placementJsonLd } from '../schema';
 import { CourseCard, Crumbs, LearnShell, useDemo, useMounted } from '../shell';
+import { PageSkeleton } from '../workspace/Skeleton';
 import type { Lang, Level } from '../types';
 import { UI } from '../ui';
 import { Mcq } from '../player/stepsBasic';
@@ -25,6 +26,9 @@ import { chime, stop as stopAudio } from '../audio';
 import { celebrate } from '../player/EndScreen';
 import { Overlay, useScrollLock } from './LessonPage';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
+import { useAccount } from '../account/store';
+import { PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
 
 const PER_LEVEL = 4;
 
@@ -101,7 +105,7 @@ function Test({ lang, onDone, onExit }: { lang: Lang; onDone: (lvl: Level, score
     return () => window.removeEventListener('keydown', onKey);
   }, [ready]);
 
-  if (!questions || !q) return <div className="lx-loading" role="status" />;
+  if (!questions || !q) return <PageSkeleton lang={lang} kind="quiz" title={false} />;
 
   const exit = () => { if (answers.length === 0 || window.confirm(fr ? 'Quitter le test ? Vos réponses seront perdues.' : 'Leave the test? Your answers will be lost.')) onExit(); };
   const n = answers.length + 1;
@@ -143,11 +147,12 @@ function Test({ lang, onDone, onExit }: { lang: Lang; onDone: (lvl: Level, score
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
           >
-            <div className="lx-stage-card pt-card">
+            {/* pt-qcard, not pt-card: that name is the platform tour's card (two columns), and its layout leaked here. */}
+            <div className="lx-stage-card pt-qcard">
               <div className="lx-stage-flag" aria-hidden><i /><i /><i /></div>
-              <div className="pt-card-head">
+              <div className="pt-qhead">
                 <span className={`pt-skill is-${q.skill}`}>{SKILL_ICON[q.skill]}{SKILL_LABEL[q.skill][fr ? 1 : 0]}</span>
-                <span className="pt-level">{fr ? 'Niveau' : 'Level'} <b>{q.level}</b></span>
+                <span className="pt-level"><b>{q.level}</b>{ui.hub.levelNames[q.level]}</span>
               </div>
               <Mcq ref={handle} step={{ ...q, level: undefined }} lang={lang} locked={false} seed={`place-${answers.length}`} onReady={setReady} />
             </div>
@@ -185,6 +190,57 @@ export default function PlacementPage({ lang }: { lang: Lang }) {
   const [fresh, setFresh] = useState<Level | null>(null);
   useScrollLock(phase === 'test');
   const level = fresh ?? (mounted ? p.placement?.level : undefined);
+  const { user } = useAccount();
+  const test = phase === 'test' && (
+    <Overlay>
+      <Test lang={lang} onExit={() => setPhase('intro')} onDone={(lvl, score) => { recordPlacement(lvl, score, { title: `${pl.eyebrow}: ${lvl}`, path: placementPath(lang) }); setStudyLevel(lvl, true); setFresh(lvl); setPhase('intro'); celebrate(); window.scrollTo({ top: 0 }); }} />
+    </Overlay>
+  );
+
+  // The signed-in learner's page: the result (or the start of the test) in one card,
+  // then the way back to the path, whose level the test has just set.
+  if (mounted && user) {
+    const w = workspaceCopy(lang);
+    const path = hubPath(lang) + '#paths';
+    return (
+      <LearnShell lang={lang} alternates={{ en: placementPath('en'), fr: placementPath('fr') }}
+        seo={{ title: pl.metaTitle, description: pl.metaDescription, path: placementPath(lang), jsonLd: placementJsonLd(lang), image: absoluteMediaUrl(imageUrl('placement')) }}>
+        <div className="lp-wrap ws-section ws-levelpage">
+          <PageHead title={w.placement} sub={w.placementSub} back={{ to: path, label: w.path }} />
+          <section className="ws-panel ws-level" aria-labelledby="ws-level-title">
+            <div className="ws-level-copy">
+              {level ? <>
+                <h2 id="ws-level-title">{pl.resultTitle(level)}</h2>
+                <div className="lx-scale" aria-hidden>
+                  {PLACEMENT_LEVELS.map(l => <span key={l} className={l === level ? 'is-on' : PLACEMENT_LEVELS.indexOf(l) < PLACEMENT_LEVELS.indexOf(level) ? 'is-below' : ''}>{l}</span>)}
+                </div>
+                <p>{pl.descriptions[level]}</p>
+                <p className="ws-level-clb"><strong>{pl.clb}</strong> {pl.clbText(level)}</p>
+                <div className="ws-level-actions">
+                  <Link to={path} className="ws-btn is-primary">{w.openPath(level)} <ArrowRightOutlined /></Link>
+                  <button type="button" className="ws-btn is-ghost" onClick={() => { setFresh(null); setPhase('test'); }}><RedoOutlined /> {pl.retake}</button>
+                </div>
+                <p className="ws-level-note">{pl.resultNote} <button type="button" onClick={() => openOffer(`${lang === 'fr' ? 'Évaluation de niveau' : 'Level assessment'} (${level})`)}>{pl.ctaTitle}</button></p>
+              </> : <>
+                <h2 id="ws-level-title">{pl.title}</h2>
+                <p>{pl.sub}</p>
+                <ul className="ws-ticks">{pl.points.map(x => <li key={x}><CheckOutlined aria-hidden />{x}</li>)}</ul>
+                <div className="ws-level-actions">
+                  <button type="button" className="ws-btn is-primary" onClick={() => setPhase('test')}>{pl.start} <ArrowRightOutlined /></button>
+                </div>
+              </>}
+            </div>
+            <figure className="ws-level-art"><img src={imageUrl('placement', 640)} alt="" width="640" height="360" /></figure>
+          </section>
+          {level && <>
+            <div className="ws-sub"><h2 id="lx-place-reco">{pl.recommended}</h2><Link to={hubPath(lang) + '#courses'}>{w.all} <ArrowRightOutlined /></Link></div>
+            <ul className="ws-cards">{recommend(level).slice(0, 4).map(c => <li key={c.id}><CourseCard course={c} lang={lang} compact /></li>)}</ul>
+          </>}
+        </div>
+        {test}
+      </LearnShell>
+    );
+  }
 
   return (
     <LearnShell lang={lang} alternates={{ en: placementPath('en'), fr: placementPath('fr') }}
@@ -234,11 +290,7 @@ export default function PlacementPage({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {phase === 'test' && (
-        <Overlay>
-          <Test lang={lang} onExit={() => setPhase('intro')} onDone={(lvl, score) => { recordPlacement(lvl, score, { title: `${pl.eyebrow}: ${lvl}`, path: placementPath(lang) }); setStudyLevel(lvl, true); setFresh(lvl); setPhase('intro'); celebrate(); window.scrollTo({ top: 0 }); }} />
-        </Overlay>
-      )}
+      {test}
     </LearnShell>
   );
 }

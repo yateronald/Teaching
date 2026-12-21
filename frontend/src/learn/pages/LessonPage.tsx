@@ -30,6 +30,7 @@ import { AccessGate } from '../account/AccessGate';
 import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { lastLesson } from '../workspace/lastLesson';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { LessonEndNote, SaveWordButton } from '../habits/LessonBits';
 
@@ -96,6 +97,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   const afterHref = next ? lessonPath(course, next, lang) : ladder ? coursePath(course, lang) : finalPath(course, lang);
 
   const finish = useCallback((o: PlayerOutcome) => {
+    if (account.user) lastLesson(account.user.id).finish(lesson.id);
     const r = saveLessonResult({
       course, lesson, lang, outcome: o,
       last: { path: afterHref, title: next ? tx(next.title, lang) : ladder ? tx(course.title, lang) : UI[lang].course.final, course: tx(course.title, lang) },
@@ -107,6 +109,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   }, [lesson, next, course, lang, afterHref, ladder, account.user]);
 
   const start = () => {
+    if (account.user) lastLesson(account.user.id).start(course.id, lesson.id);
     trackLearning({ kind: 'lesson', action: 'start', course: course.id, item: lesson.id, title: txSource(course.title, lang), itemTitle: sourceOf(title) });
     setRun(n => n + 1);
     setPhase('play');

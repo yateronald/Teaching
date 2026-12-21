@@ -129,7 +129,7 @@ const en = {
     views: 'Text or questions',
     loading: 'Loading the text…',
     from: 'From',
-    to: 'To',
+    sentTo: 'To',
     subject: 'Subject',
   },
 
@@ -319,7 +319,7 @@ const fr: Copy = {
     views: 'Texte ou questions',
     loading: 'Chargement du texte…',
     from: 'De',
-    to: 'À',
+    sentTo: 'À',
     subject: 'Objet',
   },
 

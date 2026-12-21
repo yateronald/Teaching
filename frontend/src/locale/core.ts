@@ -62,6 +62,9 @@ export function setLocale(next: Locale) {
 /** The `lang` attribute of a page written in `lang`. */
 export const htmlLang = (lang: 'en' | 'fr'): string => (lang === 'en' ? active : lang);
 
+/** The language of dates and of "2 days ago": Hindi or Punjabi when the English pages are read in it, else the page's own format. */
+export const dateTag = (lang: 'en' | 'fr', en = 'en-GB', fr = 'fr-FR'): string => (lang === 'fr' ? fr : active === 'en' ? en : `${active}-IN`);
+
 export function addTranslations(entries: Record<string, string> | null | undefined, kind: 'interface' | 'lessons') {
   if (!entries) return;
   const into = kind === 'interface' ? interfaceTexts : lessonTexts;

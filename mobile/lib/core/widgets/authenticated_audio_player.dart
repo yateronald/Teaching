@@ -64,6 +64,7 @@ class _AuthenticatedAudioPlayerState
       final targetFile = File('${tempDir.path}/quiz_audio_$safeKey.wav');
 
       if (!await targetFile.exists() || (await targetFile.length()) == 0) {
+        // The session token goes in the header only, never in the address.
         final res = await client.dio.get<List<int>>(
           endpoint,
           options: Options(
@@ -72,8 +73,6 @@ class _AuthenticatedAudioPlayerState
                 ? {'Authorization': 'Bearer $token'}
                 : null,
           ),
-          queryParameters:
-              token != null && token.isNotEmpty ? {'token': token} : null,
         );
 
         if (res.data != null && res.data!.isNotEmpty) {

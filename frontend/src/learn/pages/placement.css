@@ -21,21 +21,23 @@
 .pt-ladder li.is-now b { color: var(--blue); }
 .pt-ladder li.is-done b { color: var(--ok); }
 
-/* Question card */
-.pt-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 14px; }
-.pt-skill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 750; }
+/* Question card: what is tested and at which level, side by side above the question.
+   (pt-qcard and pt-qhead: « pt-card » belongs to the platform tour.) */
+.pt-qhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: clamp(14px, 2vw, 20px); }
+.pt-skill, .pt-level { display: inline-flex; align-items: center; height: 30px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.pt-skill { gap: 7px; padding: 0 13px 0 11px; }
 .pt-skill .anticon { font-size: 13px; }
 .pt-skill.is-grammar { background: #e8eef7; color: #183961; }
 .pt-skill.is-listening { background: #e5f5ee; color: #0f7a52; }
 .pt-skill.is-reading { background: #f2ecfa; color: #5b3391; }
 .pt-skill.is-vocabulary { background: #fdf1e6; color: #b2560c; }
-.pt-level { display: inline-flex; align-items: center; gap: 6px; color: var(--subtle); font-size: 12.5px; font-weight: 650; }
-.pt-level b { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 7px; border-radius: 7px; background: var(--navy); color: #fff; font-family: var(--display); font-size: 11.5px; font-weight: 800; }
-.pt-card .lx-prompt { margin-bottom: 16px !important; }
-.pt-card .lx-q-fr.is-gap { padding: 16px 20px; border-color: var(--line-soft); background: linear-gradient(180deg, #fbfaf7, #f6f3ec); text-align: center; }
-.pt-card .lx-options.is-many { gap: 10px; }
-.pt-card .lx-option { min-height: 54px; }
-.pt-card .lx-option:hover:not(:disabled) { transform: translateY(-1px); }
+.pt-level { gap: 8px; padding: 0 12px 0 4px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+.pt-level b { display: inline-grid; place-items: center; min-width: 32px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--navy); color: #fff; font-family: var(--display); font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; }
+.pt-qcard .lx-prompt { margin-bottom: 16px !important; }
+.pt-qcard .lx-q-fr.is-gap { padding: clamp(18px, 3vw, 26px) 20px; border-color: var(--line-soft); background: linear-gradient(180deg, #fbfaf7, #f6f3ec); text-align: center; }
+.pt-qcard .lx-options.is-many { gap: 10px; }
+.pt-qcard .lx-option { min-height: 56px; }
+.pt-qcard .lx-option:hover:not(:disabled) { transform: translateY(-1px); }
 
 .pt-hint { display: flex; align-items: flex-start; justify-content: center; gap: 8px; max-width: 560px; margin: 16px auto 0 !important; color: var(--subtle); font-size: 13px; line-height: 1.5; text-align: center; }
 .pt-hint .anticon { margin-top: 3px; color: var(--blue); }
@@ -44,6 +46,7 @@
   .lx-player.is-placement .lx-pfoot-key { display: none; }
   .lx-player.is-placement .lx-ptop-meta { flex-wrap: wrap; gap: 3px 8px; }
   .pt-ladder { gap: 4px; }
-  .pt-card .lx-q-fr.is-gap { padding: 12px 14px; }
+  .pt-qcard .lx-q-fr.is-gap { padding: 14px; }
+  .pt-skill, .pt-level { height: 28px; font-size: 12.5px; }
   .pt-hint { font-size: 12.5px; }
 }

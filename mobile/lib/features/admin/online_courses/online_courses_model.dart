@@ -46,6 +46,10 @@ class OnlineStats {
   final int premiumTierPeople;
   final int active7d;
   final int openRequests;
+  /// New website learners in the last 30 days.
+  final int newMonth;
+  final int activeToday;
+  final int active30d;
 
   const OnlineStats({
     required this.learners,
@@ -58,6 +62,9 @@ class OnlineStats {
     required this.premiumTierPeople,
     required this.active7d,
     required this.openRequests,
+    this.newMonth = 0,
+    this.activeToday = 0,
+    this.active30d = 0,
   });
 
   factory OnlineStats.fromJson(Map<String, dynamic> m) => OnlineStats(
@@ -71,6 +78,9 @@ class OnlineStats {
         premiumTierPeople: J.i(m['premium_tier_people'] ?? m['premium_people']),
         active7d: J.i(m['active_7d'] ?? m['new_week']),
         openRequests: J.i(m['open_requests']),
+        newMonth: J.i(m['new_month']),
+        activeToday: J.i(m['active_today']),
+        active30d: J.i(m['active_30d']),
       );
 }
 
@@ -101,6 +111,10 @@ class LearnerRow {
   final DateTime? requestedAt;
   final String requestMessage;
   final DateTime? lastSeenAt;
+  /// Premium made of Standard and a separate Exam Simulator plan.
+  final bool premiumCombined;
+  /// When this website learner was made a student of the school (null otherwise).
+  final DateTime? becameStudentAt;
 
   const LearnerRow({
     required this.id,
@@ -129,6 +143,8 @@ class LearnerRow {
     required this.requestedAt,
     required this.requestMessage,
     required this.lastSeenAt,
+    this.premiumCombined = false,
+    this.becameStudentAt,
   });
 
   String get fullName {
@@ -166,6 +182,49 @@ class LearnerRow {
         requestedAt: J.date(m['requested_at']),
         requestMessage: J.s(m['request_message']),
         lastSeenAt: J.date(m['last_seen_at']),
+        premiumCombined: _flag(m['premium_combined']),
+        becameStudentAt: J.date(m['became_student_at']),
+      );
+}
+
+/// A website learner made a student of the school, or not (migration 051):
+/// the same account, with the student platform as well.
+class StudentAccess {
+  /// False until the database update that allows it has been applied.
+  final bool ready;
+  final bool isStudent;
+
+  /// Set when a website learner was made a student (not for a student the school created).
+  final DateTime? becameStudentAt;
+  final String becameStudentBy;
+  final bool canSwitch;
+
+  /// False for an account that only signs in with Google.
+  final bool hasPassword;
+
+  /// The batches the student is in (lost when switched back).
+  final int batches;
+
+  const StudentAccess({
+    required this.ready,
+    required this.isStudent,
+    required this.becameStudentAt,
+    required this.becameStudentBy,
+    required this.canSwitch,
+    required this.hasPassword,
+    required this.batches,
+  });
+
+  bool get formerLearner => becameStudentAt != null;
+
+  factory StudentAccess.fromJson(Map<String, dynamic> m) => StudentAccess(
+        ready: _flag(m['ready']),
+        isStudent: _flag(m['is_student']),
+        becameStudentAt: J.date(m['became_student_at']),
+        becameStudentBy: J.s(m['became_student_by']).trim(),
+        canSwitch: _flag(m['can_switch']),
+        hasPassword: m['has_password'] == null ? true : _flag(m['has_password']),
+        batches: J.i(m['batches']),
       );
 }
 
@@ -336,6 +395,21 @@ class LearnerDetail {
   final int devices;
   final int lessonsOpened30d;
 
+  /// What the learner wrote as their goal when signing up ('' when none).
+  final String goal;
+  /// Premium made of Standard and a separate Exam Simulator plan.
+  final bool accessCombined;
+  /// When the plan in effect ends (the first of the two dates when combined).
+  final DateTime? planUntil;
+  /// The plan left when a combined Premium ends: 'free' | 'standard' | 'exam' | 'premium' | ''.
+  final String planAfter;
+  /// The course plan (Standard or Premium), apart from the exam plan.
+  final DateTime? coursesUntil;
+  final String coursesVia;
+  final bool hasCoursePlan;
+  /// Learner ⇄ student switch; null from a server that does not send it.
+  final StudentAccess? student;
+
   const LearnerDetail({
     required this.id,
     required this.firstName,
@@ -374,6 +448,14 @@ class LearnerDetail {
     required this.requests,
     required this.devices,
     required this.lessonsOpened30d,
+    this.goal = '',
+    this.accessCombined = false,
+    this.planUntil,
+    this.planAfter = '',
+    this.coursesUntil,
+    this.coursesVia = '',
+    this.hasCoursePlan = false,
+    this.student,
   });
 
   String get fullName {
@@ -431,6 +513,14 @@ class LearnerDetail {
       requests: J.list(m['requests']).map(LearnerRequest.fromJson).toList(),
       devices: J.i(m['devices']),
       lessonsOpened30d: J.i(m['lessons_opened_30d']),
+      goal: J.s(u['goal']).trim(),
+      accessCombined: _flag(access['combined']),
+      planUntil: J.date(access['plan_until']),
+      planAfter: J.s(access['after']),
+      coursesUntil: J.date(prem['until']),
+      coursesVia: J.s(prem['via']),
+      hasCoursePlan: access['premium'] is Map,
+      student: m['student'] is Map ? StudentAccess.fromJson(J.map(m['student'])) : null,
     );
   }
 }
@@ -516,12 +606,29 @@ class PeriodCatalog {
       );
 }
 
+/// A plan shown to learners as a special offer until the close of [endsOn] (YYYY-MM-DD, UTC).
+/// [active] is false once that day is over (the server keeps the date to show it to the team).
+class SpecialOffer {
+  final String endsOn;
+  final bool active;
+  const SpecialOffer({required this.endsOn, required this.active});
+
+  static SpecialOffer? fromJson(dynamic v) {
+    if (v is! Map) return null;
+    final m = J.map(v);
+    final day = J.s(m['ends_on']);
+    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)) return null;
+    return SpecialOffer(endsOn: day, active: m['active'] == null ? true : _flag(m['active']));
+  }
+}
+
 class TierCatalog {
   final bool active;
   final PeriodCatalog monthly;
   final PeriodCatalog quarterly;
   final PeriodCatalog semiannual;
   final PeriodCatalog yearly;
+  final SpecialOffer? special;
 
   const TierCatalog({
     required this.active,
@@ -529,6 +636,7 @@ class TierCatalog {
     required this.quarterly,
     required this.semiannual,
     required this.yearly,
+    this.special,
   });
 
   PeriodCatalog period(String key) => switch (key) {
@@ -544,6 +652,7 @@ class TierCatalog {
     final exm = tierKey == 'exam';
     return TierCatalog(
       active: m['active'] == null ? true : _flag(m['active']),
+      special: SpecialOffer.fromJson(m['special']),
       monthly: PeriodCatalog.fromJson(
         J.map(p['monthly']),
         fallbackCode: '$tierKey-monthly',
@@ -723,6 +832,23 @@ class BillingInfo {
   final int statsSubscriptions;
   final int statsProblems;
 
+  /// The payment company that serves the checkout: 'paystack' | 'polar'.
+  final String provider;
+  /// 'admin' (chosen in the console), 'env' or 'default' (nobody chose yet).
+  final String providerSource;
+  final DateTime? providerUpdatedAt;
+  final String providerUpdatedBy;
+  /// What each company still needs before it can be used (null: not told).
+  final PayCompanyStatus? paystackStatus;
+  final PayCompanyStatus? polarStatus;
+  /// Only told while Polar is the company in use.
+  final bool? polarWebhookReady;
+  final bool? polarSchemaReady;
+  final PolarSyncInfo? polarSync;
+  final String webhookUrlPaystack;
+  final String webhookUrlPolar;
+  final bool examSalesEnabled;
+
   const BillingInfo({
     required this.mode,
     required this.learnMode,
@@ -738,7 +864,56 @@ class BillingInfo {
     required this.statsReview,
     required this.statsSubscriptions,
     required this.statsProblems,
+    this.provider = 'paystack',
+    this.providerSource = 'default',
+    this.providerUpdatedAt,
+    this.providerUpdatedBy = '',
+    this.paystackStatus,
+    this.polarStatus,
+    this.polarWebhookReady,
+    this.polarSchemaReady,
+    this.polarSync,
+    this.webhookUrlPaystack = '',
+    this.webhookUrlPolar = '',
+    this.examSalesEnabled = false,
   });
+
+  bool get isPolar => provider == 'polar';
+
+  /// 'Paystack' or 'Polar': the name to write wherever the company is named.
+  String get companyName => OnlineFmt.companyName(provider);
+
+  PayCompanyStatus? statusOf(String company) => company == 'polar' ? polarStatus : paystackStatus;
+
+  /// The same answer with the plans, the offers or the Polar comparison replaced.
+  BillingInfo copyWith({PlanCatalog? catalog, List<OfferRow>? offers, PolarSyncInfo? polarSync}) => BillingInfo(
+        mode: mode,
+        learnMode: learnMode,
+        callbackUrl: callbackUrl,
+        webhookUrl: webhookUrl,
+        currencies: currencies,
+        merchantCurrencies: merchantCurrencies,
+        fxUsdXofRate: fxUsdXofRate,
+        fxSource: fxSource,
+        catalog: catalog ?? this.catalog,
+        offers: offers ?? this.offers,
+        statsPaid: statsPaid,
+        statsReview: statsReview,
+        statsSubscriptions: statsSubscriptions,
+        statsProblems: statsProblems,
+        provider: provider,
+        providerSource: providerSource,
+        providerUpdatedAt: providerUpdatedAt,
+        providerUpdatedBy: providerUpdatedBy,
+        paystackStatus: paystackStatus,
+        polarStatus: polarStatus,
+        polarWebhookReady: polarWebhookReady,
+        polarSchemaReady: polarSchemaReady,
+        polarSync: polarSync ?? this.polarSync,
+        webhookUrlPaystack: webhookUrlPaystack,
+        webhookUrlPolar: webhookUrlPolar,
+        examSalesEnabled: examSalesEnabled,
+      );
 
   bool get canAutoConvertUsd => merchantCurrencies.contains('XOF') && !merchantCurrencies.contains('USD');
 
@@ -748,6 +923,9 @@ class BillingInfo {
     final cat = m['catalog'] is Map ? PlanCatalog.fromJson(J.map(m['catalog'])) : PlanCatalog.defaults();
     final curList = (m['currencies'] as List?)?.map((e) => '$e').where((e) => e.isNotEmpty).toList() ?? ['USD', 'EUR', 'CAD', 'XOF'];
     final mCurList = (m['merchant_currencies'] as List?)?.map((e) => '$e').where((e) => e.isNotEmpty).toList() ?? [];
+    final companies = J.map(m['providers']);
+    final polar = m['polar'] is Map ? J.map(m['polar']) : null;
+    final hooks = J.map(m['webhook_urls']);
     return BillingInfo(
       mode: J.s(m['mode']).isEmpty ? 'off' : J.s(m['mode']),
       learnMode: J.s(m['learn_mode']) == 'premium' ? 'premium' : 'free',
@@ -763,8 +941,101 @@ class BillingInfo {
       statsReview: J.i(stats['review']),
       statsSubscriptions: J.i(stats['subscriptions']),
       statsProblems: J.i(stats['problems']),
+      provider: J.s(m['provider']) == 'polar' ? 'polar' : 'paystack',
+      providerSource: J.s(m['provider_source']).isEmpty ? 'default' : J.s(m['provider_source']),
+      providerUpdatedAt: J.date(m['provider_updated_at']),
+      providerUpdatedBy: J.s(m['provider_updated_by']).trim(),
+      paystackStatus: companies['paystack'] is Map ? PayCompanyStatus.fromJson(J.map(companies['paystack'])) : null,
+      polarStatus: companies['polar'] is Map ? PayCompanyStatus.fromJson(J.map(companies['polar'])) : null,
+      polarWebhookReady: polar == null ? null : _flag(polar['webhook_ready']),
+      polarSchemaReady: polar == null ? null : _flag(polar['schema_ready']),
+      polarSync: m['polar_sync'] is Map ? PolarSyncInfo.fromJson(J.map(m['polar_sync'])) : null,
+      webhookUrlPaystack: J.s(hooks['paystack']),
+      webhookUrlPolar: J.s(hooks['polar']),
+      examSalesEnabled: _flag(m['exam_sales_enabled']),
     );
   }
+}
+
+/// One payment company (Paystack or Polar): can it serve the checkout, and if
+/// not, what is still missing on the server.
+class PayCompanyStatus {
+  final bool ready;
+  final String mode; // 'live' | 'test' | 'off'
+  /// 'api_key', 'webhook_secret', 'migration_048', 'sandbox_on_live_server'.
+  final List<String> missing;
+
+  const PayCompanyStatus({required this.ready, required this.mode, this.missing = const []});
+
+  factory PayCompanyStatus.fromJson(Map<String, dynamic> m) => PayCompanyStatus(
+        ready: _flag(m['ready']),
+        mode: J.s(m['mode']).isEmpty ? 'off' : J.s(m['mode']),
+        missing: (m['missing'] as List?)?.map((e) => '$e').where((e) => e.isNotEmpty).toList() ?? const [],
+      );
+}
+
+/// One plan of the last comparison with Polar's products.
+class PolarSyncResult {
+  final String code;
+  final int amount;
+  final String change; // 'created' | 'updated' | 'unchanged' | 'archived' | 'error'
+  final String error;
+
+  const PolarSyncResult({required this.code, required this.amount, required this.change, this.error = ''});
+
+  factory PolarSyncResult.fromJson(Map<String, dynamic> m) => PolarSyncResult(
+        code: J.s(m['code']),
+        amount: J.i(m['amount']),
+        change: J.s(m['change']),
+        error: J.s(m['error']),
+      );
+}
+
+/// The last comparison of the plans with Polar's products (Polar's products
+/// are a copy of the plans; the server corrects them after every change).
+class PolarSyncInfo {
+  final bool configured;
+  final bool running;
+  final DateTime? at;
+  /// null: not compared yet since the server started.
+  final bool? ok;
+  final String error;
+  final int created;
+  final int updated;
+  final int unchanged;
+  final int archived;
+  final int failed;
+  final List<PolarSyncResult> results;
+
+  const PolarSyncInfo({
+    required this.configured,
+    required this.running,
+    this.at,
+    this.ok,
+    this.error = '',
+    this.created = 0,
+    this.updated = 0,
+    this.unchanged = 0,
+    this.archived = 0,
+    this.failed = 0,
+    this.results = const [],
+  });
+
+  int get changed => created + updated + archived;
+
+  factory PolarSyncInfo.fromJson(Map<String, dynamic> m) => PolarSyncInfo(
+        configured: _flag(m['configured']),
+        running: _flag(m['running']),
+        at: J.date(m['at']),
+        ok: m['ok'] == null ? null : _flag(m['ok']),
+        error: J.s(m['error']),
+        created: J.i(m['created']),
+        updated: J.i(m['updated']),
+        unchanged: J.i(m['unchanged']),
+        archived: J.i(m['archived']),
+        failed: J.i(m['failed']),
+        results: J.list(m['results']).map(PolarSyncResult.fromJson).toList(),
+      );
 }
 
 class PaymentRow {
@@ -786,6 +1057,11 @@ class PaymentRow {
   final String email;
   final String offer;
   final DateTime? premiumUntil;
+  /// The company that took this payment: 'paystack' | 'polar'.
+  final String provider;
+  /// How it was paid, as the company says it (card, mobile_money…).
+  final String channel;
+  final int? userId;
 
   const PaymentRow({
     required this.id,
@@ -806,7 +1082,12 @@ class PaymentRow {
     required this.email,
     required this.offer,
     required this.premiumUntil,
+    this.provider = 'paystack',
+    this.channel = '',
+    this.userId,
   });
+
+  bool get isPolar => provider == 'polar';
 
   String get learnerName {
     final full = '$firstName $lastName'.trim();
@@ -832,6 +1113,9 @@ class PaymentRow {
         email: J.s(m['email']),
         offer: J.s(m['offer']),
         premiumUntil: J.date(m['premium_until']),
+        provider: J.s(m['provider']) == 'polar' ? 'polar' : 'paystack',
+        channel: J.s(m['channel']),
+        userId: m['user_id'] == null ? null : J.i(m['user_id']),
       );
 }
 
@@ -925,12 +1209,22 @@ class TierDraft {
   final PeriodDraft semiannual;
   final PeriodDraft yearly;
 
+  /// Special offer: ticked needs its last day ([specialEndsOn], YYYY-MM-DD).
+  bool specialOn;
+  String? specialEndsOn;
+
+  /// The last special offer, already over (shown as a hint only).
+  final String? specialEnded;
+
   TierDraft({
     required this.active,
     required this.monthly,
     required this.quarterly,
     required this.semiannual,
     required this.yearly,
+    this.specialOn = false,
+    this.specialEndsOn,
+    this.specialEnded,
   });
 
   PeriodDraft period(String key) => switch (key) {
@@ -946,10 +1240,14 @@ class TierDraft {
         quarterly: quarterly.copy(),
         semiannual: semiannual.copy(),
         yearly: yearly.copy(),
+        specialOn: specialOn,
+        specialEndsOn: specialEndsOn,
+        specialEnded: specialEnded,
       );
 
   Map<String, dynamic> toPayload() => {
         'active': active,
+        'special': specialOn ? {'on': true, 'ends_on': specialEndsOn} : {'on': false},
         'periods': {
           'monthly': {...monthly.toPayload(), 'days': monthly.days > 0 ? monthly.days : 30, 'discount_pct': 0},
           'quarterly': {...quarterly.toPayload(), 'days': quarterly.days > 0 ? quarterly.days : 90},
@@ -1007,6 +1305,9 @@ class PlanDraft {
     final src = c ?? PlanCatalog.defaults();
     TierDraft mapTier(TierCatalog t, int qDisc, int sDisc, int yDisc) => TierDraft(
           active: t.active,
+          specialOn: t.special?.active == true,
+          specialEndsOn: t.special?.active == true ? t.special!.endsOn : null,
+          specialEnded: t.special != null && !t.special!.active ? t.special!.endsOn : null,
           monthly: PeriodDraft(
             price: t.monthly.amount / 100.0,
             discountPct: 0,
@@ -1085,6 +1386,21 @@ class OnlineFmt {
 
   static const zeroDecimalCurrencies = {'XOF', 'RWF'};
 
+  /// 'Paystack' or 'Polar' from the company's key.
+  static String companyName(String provider) => provider == 'polar' ? 'Polar' : 'Paystack';
+
+  /// The plan codes the plans studio writes itself; any other offer row is a custom one.
+  static bool isCanonicalOfferCode(String code) =>
+      RegExp(r'^(standard|exam|premium)-(monthly|quarterly|semiannual|yearly)$').hasMatch(code);
+
+  static String periodLabel(String? period, bool fr) => switch (period) {
+        'monthly' => fr ? 'Mensuel' : 'Monthly',
+        'quarterly' => fr ? 'Trimestriel' : 'Quarterly',
+        'semiannual' => fr ? 'Semestriel' : 'Semiannual',
+        'yearly' => fr ? 'Annuel' : 'Yearly',
+        _ => fr ? 'Sur mesure' : 'Custom',
+      };
+
   static String tierLabel(String tier, bool fr) => switch (tier) {
         'standard' => 'Standard',
         'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
@@ -1135,6 +1451,16 @@ class OnlineFmt {
         'password_reset' => fr ? 'Mot de passe réinitialisé' : 'Password reset',
         'suspended' => fr ? 'Compte suspendu' : 'Suspended',
         'restored' => fr ? 'Compte réactivé' : 'Restored',
+        'points_adjusted' => fr ? 'Points corrigés' : 'Points adjusted',
+        'points_frozen' => fr ? 'Points gelés' : 'Points frozen',
+        'points_unfrozen' => fr ? 'Points dégelés' : 'Points unfrozen',
+        'points_entry_approve' => fr ? 'Ligne de points validée' : 'Points line approved',
+        'points_entry_release' => fr ? 'Attente des points levée' : 'Points hold ended',
+        'points_entry_cancel' => fr ? 'Ligne de points annulée' : 'Points line cancelled',
+        'points_entry_reverse' => fr ? 'Points repris' : 'Points taken back',
+        'referral_approved' => fr ? 'Invitation validée' : 'Invitation approved',
+        'referral_rejected' => fr ? 'Invitation refusée' : 'Invitation rejected',
+        'student_access' => fr ? 'Accès étudiant modifié' : 'Student access changed',
         _ => action,
       };
 
@@ -1196,4 +1522,25 @@ class OnlineFmt {
   }
 
   static String whatsappDigits(String raw) => raw.replaceAll(RegExp(r'\D'), '');
+}
+
+/// A kit [Pill] that shrinks instead of spilling out of its row when the text
+/// is wider than the room it has (long French labels, a large system font).
+/// At the usual sizes it looks exactly like a [Pill].
+class FitPill extends StatelessWidget {
+  final String label;
+  final Color color;
+  final IconData? icon;
+  final bool solid;
+
+  const FitPill(this.label, {super.key, required this.color, this.icon, this.solid = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Pill(label, color: color, icon: icon, solid: solid),
+    );
+  }
 }

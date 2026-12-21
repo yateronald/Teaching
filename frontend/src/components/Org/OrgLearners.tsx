@@ -7,6 +7,7 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTr } from '../../utils/useTr';
+import { csvCell } from '../Admin/Marketing/marketingModel';
 import { ago, call, chosenAmounts, creditName, errorText, kindsText, parseLearnersCsv, personName } from './orgModel';
 import type { CreditType, Group, Learner } from './orgModel';
 import { ChangeButton, Credits, Empty, Level, PageHeader } from './OrgUi';
@@ -115,7 +116,7 @@ const OrgLearners: React.FC = () => {
     const head = ['first_name', 'last_name', 'email', 'status', 'groups', 'nclc', 'ee_credits', 'eo_credits', 'attempts', 'last_practice'];
     const rows = (learners || []).map(l => [l.first_name, l.last_name, l.email, l.is_active ? 'active' : 'inactive',
       l.groups.map(g => g.name).join(' | '), l.nclc ?? '', l.ee_credits, l.eo_credits, l.attempts, l.last_practice_at ? l.last_practice_at.slice(0, 10) : '']);
-    const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = [head, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a'); a.href = url; a.download = 'learners.csv'; a.click(); URL.revokeObjectURL(url);
   };

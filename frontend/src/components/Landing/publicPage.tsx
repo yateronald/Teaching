@@ -1,7 +1,7 @@
 // What every public page (home and topic pages) does besides rendering:
 // the booking form, the visit count, the language of the rest of the app and
 // the scroll position after a link from another page.
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { leavePage, trackPageView, type PageMeta } from '../../utils/siteAnalytics';
 import type { BillingPeriod, PaidPlanTier, PlanCatalog } from '../../learn/account/billingApi';
@@ -92,9 +92,11 @@ export function usePublicPage(lang: Lang, meta?: PageMeta) {
 
   // A link from another page opens this one at the top, not where the last one
   // was. The first page of the visit keeps what the browser restores on reload.
-  useEffect(() => {
+  // At once and before the page is painted: the page scrolls smoothly (CSS
+  // scroll-behavior), which would show the new page sliding up from the old place.
+  useLayoutEffect(() => {
     if (firstPage) { firstPage = false; return; }
-    if (!hash) window.scrollTo(0, 0);
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
 }
 

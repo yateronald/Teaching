@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -38,12 +39,24 @@ class WorldShapes {
   WorldShapes(this.width, this.height, this.countries);
 
   static Future<WorldShapes>? _loading;
+  static Zone? _loadingZone;
 
   /// The shapes once read: later maps draw at once, without a loading frame.
   static WorldShapes? loaded;
 
-  /// Loaded once, the first time a map is shown.
-  static Future<WorldShapes> load([AssetBundle? bundle]) => _loading ??= _read(bundle ?? rootBundle);
+  /// Read once, the first time a map is shown.
+  ///
+  /// A reading still under way is shared only inside the zone that started
+  /// it. One begun under the fake clock of a widget test never ends once that
+  /// test is over: the next reader must not wait for it, so it reads again.
+  static Future<WorldShapes> load([AssetBundle? bundle]) {
+    final done = loaded;
+    if (done != null) return Future.value(done);
+    final running = _loading;
+    if (running != null && identical(_loadingZone, Zone.current)) return running;
+    _loadingZone = Zone.current;
+    return _loading = _read(bundle ?? rootBundle);
+  }
 
   static Future<WorldShapes> _read(AssetBundle bundle) async {
     final data = jsonDecode(await bundle.loadString('assets/maps/world_110m.json')) as Map<String, dynamic>;

@@ -9,7 +9,7 @@ import { getProgressSnapshot, streak, updateProgress, useProgress, type Progress
 import { isSignedIn } from '../account/store';
 import { playableSteps, stepTitle } from '../player/steps';
 import {
-  addSeconds, DAILY_GOALS, DEFAULT_DAILY_GOAL, dueCount, freezesAvailable, hashKey, isLearned, isMastered,
+  addSeconds, DEFAULT_DAILY_GOAL, isDailyGoal, dueCount, freezesAvailable, hashKey, isLearned, isMastered,
   liveWords, minutesInLast, minutesOn, newCard, review, todayKey, wordKey,
   type Grade, type MistakeEntry, type Onboarding, type WordCard,
 } from './model';
@@ -19,7 +19,7 @@ const ACTIVE_AFTER_SECONDS = 3 * 60;
 // ── Daily goal and time ──
 
 export function setDailyGoal(minutes: number) {
-  const m = (DAILY_GOALS as readonly number[]).includes(minutes) ? minutes : DEFAULT_DAILY_GOAL;
+  const m = isDailyGoal(minutes) ? Number(minutes) : DEFAULT_DAILY_GOAL;
   updateProgress(p => ({ ...p, dailyGoal: m, dailyGoalAt: Date.now() }));
 }
 

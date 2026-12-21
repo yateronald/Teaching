@@ -7,6 +7,7 @@ import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import 'assignments.dart';
 import 'exam_common.dart';
+import 'year_import.dart';
 
 /// Loads one list of the EE / EO tree and keeps loading / error state.
 mixin _TreeList<W extends ConsumerStatefulWidget> on ConsumerState<W> {
@@ -88,6 +89,9 @@ class _YearsScreenState extends ConsumerState<YearsScreen> with _TreeList {
     }
   }
 
+  /// A whole year from the JSON file the school prepares.
+  void _import() => openLevel(context, YearImportScreen(category: widget.category, skill: _skill)).then((_) => load());
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
@@ -103,8 +107,23 @@ class _YearsScreenState extends ConsumerState<YearsScreen> with _TreeList {
         error: error,
         onRefresh: load,
         empty: items.isEmpty,
-        emptyState: AdminEmpty(icon: Icons.calendar_month_outlined, title: fr ? 'Aucune année' : 'No years yet', message: fr ? 'Ajoutez une année, puis ses mois.' : 'Add a year, then its months.'),
+        emptyState: Column(children: [
+          AdminEmpty(
+            icon: Icons.calendar_month_outlined,
+            title: fr ? 'Aucune année' : 'No years yet',
+            message: fr ? 'Ajoutez une année, puis ses mois, ou importez une année entière depuis son fichier JSON.' : 'Add a year, then its months, or import a whole year from its JSON file.',
+          ),
+          AdminButton(fr ? 'Importer une année' : 'Import a year', icon: Icons.upload_file_outlined, primary: false, onPressed: _import),
+          const SizedBox(height: 12),
+        ]),
         children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: AdminButton(fr ? 'Importer une année (JSON)' : 'Import a year (JSON)', icon: Icons.upload_file_outlined, primary: false, onPressed: _import),
+            ),
+          ),
           TreeGrid(
             children: [
               for (final y in sorted)
@@ -980,7 +999,12 @@ class PartieScreen extends ConsumerStatefulWidget {
 }
 
 class _PartieScreenState extends ConsumerState<PartieScreen> {
+  /// The partie on screen: previous / next change it without leaving the page.
+  late int _id = widget.partieId;
   Map<String, dynamic>? _p;
+
+  /// The parties of the month in their order, for previous / next.
+  List<Map<String, dynamic>> _siblings = [];
   bool _loading = true;
   String? _error;
   final _shown = <int>{};
@@ -994,10 +1018,13 @@ class _PartieScreenState extends ConsumerState<PartieScreen> {
   Future<void> _load() async {
     try {
       final res = await ref.read(apiClientProvider).get(widget.monthPath);
-      final p = J.list(res.data).where((x) => J.i(x['id']) == widget.partieId).firstOrNull;
+      final all = J.list(res.data)
+        ..sort((a, b) => J.i(a['display_order']) != J.i(b['display_order']) ? J.i(a['display_order']).compareTo(J.i(b['display_order'])) : J.i(a['id']).compareTo(J.i(b['id'])));
+      final p = all.where((x) => J.i(x['id']) == _id).firstOrNull;
       if (!mounted) return;
       setState(() {
         _p = p;
+        _siblings = all;
         _loading = false;
         _error = p == null ? (context.isFrench ? 'Cette partie n’existe plus.' : 'This partie no longer exists.') : null;
       });
@@ -1014,6 +1041,26 @@ class _PartieScreenState extends ConsumerState<PartieScreen> {
   Future<void> _panel(Widget editor) async {
     final saved = await showAdminPanel<bool>(context, builder: (_) => editor);
     if (saved == true) _load();
+  }
+
+  /// Shows another partie of the month, then reads it again from the server.
+  void _goTo(int id) {
+    setState(() {
+      _id = id;
+      _p = _siblings.where((x) => J.i(x['id']) == id).firstOrNull;
+      _shown.clear();
+    });
+    _load();
+  }
+
+  void _rename(Map<String, dynamic> p) {
+    final fr = context.isFrench;
+    _panel(_NameEditor(
+      title: fr ? 'Renommer la partie' : 'Rename the partie',
+      initial: J.s(p['name']),
+      position: J.i(p['display_order']) < 1 ? _siblings.indexOf(p) + 1 : J.i(p['display_order']),
+      save: (ref, name, pos) => ref.read(apiClientProvider).put('/tcf/eo/parties/${p['id']}', data: {'name': name, 'display_order': pos}),
+    ));
   }
 
   Future<void> _delete(String url, String title, String message) async {
@@ -1036,16 +1083,33 @@ class _PartieScreenState extends ConsumerState<PartieScreen> {
     final taches = p == null ? <Map<String, dynamic>>[] : (J.list(p['taches'])..sort((a, b) => J.i(a['task_number']).compareTo(J.i(b['task_number']))));
     final missing = [1, 2, 3].where((n) => !taches.any((t) => J.i(t['task_number']) == n)).toList();
     final total = taches.fold<num>(0, (t, x) => t + J.n(x['duration_minutes']) + J.n(x['prep_minutes']));
+    final pos = _siblings.indexWhere((x) => J.i(x['id']) == _id);
+    final prev = pos > 0 ? _siblings[pos - 1] : null;
+    final next = pos >= 0 && pos < _siblings.length - 1 ? _siblings[pos + 1] : null;
     return ExamScaffold(
       title: p == null ? 'Partie' : J.s(p['name']),
       subtitle: '${widget.where} · ${taches.length}/3 tâches${total > 0 ? ' · ${minutesText(total)}' : ''}',
       skill: Skill.eo,
       actions: [
-        if (p != null)
+        if (_siblings.length > 1) ...[
           IconButton(
-            tooltip: fr ? 'Attribuer' : 'Assign',
-            icon: const Icon(Icons.send_outlined),
-            onPressed: () => openLevel(context, AssignContentScreen(preselect: ['eo_partie:${widget.partieId}'])),
+            tooltip: prev == null ? (fr ? 'Partie précédente' : 'Previous partie') : J.s(prev['name']),
+            onPressed: prev == null ? null : () => _goTo(J.i(prev['id'])),
+            icon: const Icon(Icons.chevron_left),
+          ),
+          IconButton(
+            tooltip: next == null ? (fr ? 'Partie suivante' : 'Next partie') : J.s(next['name']),
+            onPressed: next == null ? null : () => _goTo(J.i(next['id'])),
+            icon: const Icon(Icons.chevron_right),
+          ),
+        ],
+        if (p != null)
+          PopupMenuButton<VoidCallback>(
+            onSelected: (a) => a(),
+            itemBuilder: (_) => [
+              menuItem(Icons.edit_outlined, fr ? 'Renommer' : 'Rename', () => _rename(p)),
+              menuItem(Icons.send_outlined, fr ? 'Attribuer…' : 'Assign…', () => openLevel(context, AssignContentScreen(preselect: ['eo_partie:$_id']))),
+            ],
           ),
       ],
       body: _loading
@@ -1072,7 +1136,7 @@ class _PartieScreenState extends ConsumerState<PartieScreen> {
                           fr ? 'Tâche $n · ${eoTasks[n]!.label}' : 'Tâche $n · ${eoTasks[n]!.label}',
                           icon: Icons.add,
                           primary: false,
-                          onPressed: () => _panel(_EoTacheEditor(partieId: widget.partieId, number: n)),
+                          onPressed: () => _panel(_EoTacheEditor(partieId: _id, number: n)),
                         ),
                     ],
                   ),
@@ -1097,7 +1161,7 @@ class _PartieScreenState extends ConsumerState<PartieScreen> {
         minutesText(J.n(t['duration_minutes'])),
         n == 1 ? '${points.length}/4 points' : '${sujets.length} sujet(s)',
       ].join(' · '),
-      onEdit: () => _panel(_EoTacheEditor(partieId: widget.partieId, number: n, tache: t)),
+      onEdit: () => _panel(_EoTacheEditor(partieId: _id, number: n, tache: t)),
       onDelete: () => _delete(
         '/tcf/eo/taches/${t['id']}',
         fr ? 'Supprimer la tâche $n ?' : 'Delete tâche $n?',

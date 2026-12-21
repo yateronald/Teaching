@@ -378,7 +378,7 @@ void main() {
     expect(find.text('2 to contact'), findsOneWidget);
     expect(find.text('Draft'), findsWidgets);
     expect(container.read(newPromoRegistrationsProvider), 2, reason: 'the menu badge follows the list');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Drafts  1'));
+    await tester.tap(find.widgetWithText(InkWell, 'Drafts').first);
     await tester.pumpAndSettle();
     expect(find.text('TCF Canada group – January evenings'), findsNothing);
     expect(find.text('Free conversation workshop'), findsOneWidget);
@@ -398,7 +398,7 @@ void main() {
     expect(find.text('Waiting list'), findsWidgets);
     expect(find.text('Free courses'), findsWidgets);
     expect(find.text('Top bar'), findsWidgets);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Confirmed  1'));
+    await tester.tap(find.widgetWithText(InkWell, 'Confirmed').first);
     await tester.pumpAndSettle();
     expect(find.text('Aminata Koné-Ouattara'), findsNothing);
     expect(find.text('John Smith'), findsOneWidget);

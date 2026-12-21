@@ -1,4 +1,4 @@
-const { Client } = require('pg');
+const { Client, Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
@@ -536,9 +536,52 @@ class PostgreSQLDatabase {
     }
 
     async close() {
+        if (this.transactionPool) {
+            const pool = this.transactionPool;
+            this.transactionPool = null;
+            await pool.end();
+        }
         if (this.client) {
             await this.client.end();
             console.log('🔌 PostgreSQL connection closed');
+        }
+    }
+
+    /**
+     * Runs `fn(tx)` inside one transaction, on a connection of its own.
+     *
+     * `this.client` is one connection shared by every request: a BEGIN sent through it would
+     * take the queries of the other requests into the transaction, and a ROLLBACK would undo
+     * their work. `tx` has the same get / all / run as this object. Inside `fn`, use `tx` only:
+     * a query sent through the shared connection may wait for a row this transaction holds.
+     *
+     * Commits when `fn` ends and gives back what it returned; rolls back and throws when it fails.
+     */
+    async withTransaction(fn) {
+        if (!this.transactionPool) {
+            this.transactionPool = new Pool({ ...this.config, max: 4, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000 });
+            // A connection lost while it waits in the pool: the pool drops it and opens another.
+            this.transactionPool.on('error', (err) => console.warn('⚠️  Idle transaction connection lost:', err.message));
+        }
+        const client = await this.transactionPool.connect();
+        let lost = null;
+        const onError = (err) => { lost = err; };
+        client.on('error', onError);
+        const tx = Object.create(this, { client: { value: client } });
+        try {
+            // UTC like the shared connection (see initialize). The time-out frees the rows if the server hangs mid-way.
+            await client.query("BEGIN; SET LOCAL TIME ZONE 'UTC'; SET LOCAL idle_in_transaction_session_timeout = '30s'");
+            const result = await fn(tx);
+            // PostgreSQL answers ROLLBACK to a COMMIT when a statement failed and `fn` hid it.
+            const ended = await client.query('COMMIT');
+            if (ended.command !== 'COMMIT') throw new Error('The transaction was rolled back: one of its queries had failed');
+            return result;
+        } catch (error) {
+            try { await client.query('ROLLBACK'); } catch (rollbackError) { lost = lost || rollbackError; }
+            throw error;
+        } finally {
+            client.removeListener('error', onError);
+            client.release(lost || undefined); // a broken connection is closed, not reused
         }
     }
 

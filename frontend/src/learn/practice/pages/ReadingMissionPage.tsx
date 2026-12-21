@@ -19,13 +19,13 @@ const labels = {
   fr: {
     back: 'Retour à la bibliothèque', library: 'Lecture', mission: 'Lecture guidée', select: 'Sélectionnez le passage qui répond à la question.',
     stages: 'Étapes de lecture', found: 'Indice trouvé', hint: 'Un indice ?', next: 'Indice suivant', reveal: 'Voir mon message',
-    done: 'Votre message est prêt', to: 'À', remember: 'À retenir', retry: 'Recommencer', listen: 'Écouter', stop: 'Arrêter',
+    done: 'Votre message est prêt', sentTo: 'À', remember: 'À retenir', retry: 'Recommencer', listen: 'Écouter', stop: 'Arrêter',
     review: 'Relire les indices', step: (n: number, total: number) => `Étape ${n} sur ${total}`,
   },
   en: {
     back: 'Back to the library', library: 'Reading', mission: 'Guided reading', select: 'Select the passage that answers the question.',
     stages: 'Reading steps', found: 'Clue found', hint: 'Need a hint?', next: 'Next clue', reveal: 'See my message',
-    done: 'Your message is ready', to: 'To', remember: 'Remember', retry: 'Start again', listen: 'Listen', stop: 'Stop',
+    done: 'Your message is ready', sentTo: 'To', remember: 'Remember', retry: 'Start again', listen: 'Listen', stop: 'Stop',
     review: 'Review the clues', step: (n: number, total: number) => `Step ${n} of ${total}`,
   },
 };
@@ -172,7 +172,7 @@ function ReadingMissionBody({ lang, mission }: { lang: Lang; mission: ReadingMis
               <section className="rxm-panel rxm-result" aria-labelledby="rxm-result">
                 <h2 id="rxm-result" ref={heading} tabIndex={-1}>{mission.outcome ? tx(mission.outcome.title, lang) : c.done}</h2>
                 <div className="rxm-message">
-                  <p><MessageOutlined aria-hidden /> {c.to} : <strong>{mission.recipient}</strong></p>
+                  <p><MessageOutlined aria-hidden /> {c.sentTo} : <strong>{mission.recipient}</strong></p>
                   <blockquote lang="fr">Salut {mission.recipient} ! {mission.documents.map(item => item.clue.messagePart).join(' ')}</blockquote>
                 </div>
                 <p className="rxm-objective"><strong>{c.remember}</strong> {tx(mission.tip, lang)}</p>

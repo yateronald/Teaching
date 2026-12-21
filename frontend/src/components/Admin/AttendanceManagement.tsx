@@ -13,6 +13,7 @@ import useResponsive from '../../hooks/useResponsive';
 import { headerHeight } from '../Layout/layoutMetrics';
 import { formatPlain, formatTimeLocal, resolveTimezone, timezoneLabel } from '../../utils/timezone';
 import { initials } from './batchUtils';
+import { csvCell } from './Marketing/marketingModel';
 import './AttendanceManagement.css';
 
 /* ══════════════════════════════════════════
@@ -119,7 +120,6 @@ const dayKey = (iso: string, tz: string) => {
     return Number.isNaN(d.getTime()) ? String(iso).slice(0, 10) : f.format(d);
 };
 
-const csvCell = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\r\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const downloadCsv = (name: string, rows: unknown[][]) => {
     const blob = new Blob(['﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);

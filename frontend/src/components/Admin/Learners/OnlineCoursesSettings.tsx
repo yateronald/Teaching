@@ -1,7 +1,7 @@
 // Admin → Online courses → Configuration.
 // Every setting of the website academy in one place, in five sections:
 //   access        free or paid courses, Exam Simulator store
-//   plans         plans, prices, AI credits and the Paystack gateway
+//   plans         plans, prices, AI credits and the payment company (Paystack or Polar)
 //   certificates  final exams and pass marks
 //   points        the amounts of the points program (versioned)
 //   emails        learning emails (and the AI partner when the server offers it)
@@ -27,7 +27,7 @@ type Section = 'access' | 'plans' | 'certificates' | 'points' | 'emails';
 
 const SECTIONS: { key: Section; icon: ReactNode; title: string; desc: string }[] = [
   { key: 'access', icon: <ShopOutlined />, title: 'Access & sales', desc: 'Free or paid courses, Exam Simulator store' },
-  { key: 'plans', icon: <CreditCardOutlined />, title: 'Plans & pricing', desc: 'Prices, periods, AI credits, Paystack' },
+  { key: 'plans', icon: <CreditCardOutlined />, title: 'Plans & pricing', desc: 'Prices, periods, AI credits, payment company' },
   { key: 'certificates', icon: <SafetyCertificateOutlined />, title: 'Certificates', desc: 'Final exams and pass marks' },
   { key: 'points', icon: <TrophyOutlined />, title: 'Points program', desc: 'Rewards for invitations and learning' },
   { key: 'emails', icon: <MailOutlined />, title: 'Learning emails', desc: 'Reminders and the weekly report' },
@@ -115,7 +115,7 @@ export default function OnlineCoursesSettings() {
 
 const SECTION_INTRO: Record<Section, string> = {
   access: 'Choose whether the courses are free or sold as plans, and whether Exam Simulator passes can be bought online. Changes apply to the website at once.',
-  plans: 'Prices for each plan and period, the AI credits they include, and the Paystack connection used for checkout.',
+  plans: 'Prices for each plan and period, the AI credits they include, and the payment company (Paystack or Polar) used for checkout.',
   certificates: 'Turn final exams on or off and set the scores learners need for modules and certificates.',
   points: 'Points for invitations and learning, ambassador levels, holds and the rewards shop.',
   emails: 'Automatic emails that bring learners back: streak reminders, comeback emails and the Monday report.',

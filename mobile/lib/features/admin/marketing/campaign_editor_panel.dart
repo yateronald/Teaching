@@ -36,6 +36,9 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
   late final _level = TextEditingController(text: _c?.level ?? '');
   late final _teacher = TextEditingController(text: _c?.teacher ?? '');
   late final _seats = TextEditingController(text: _editing ? (_c!.seatLimit?.toString() ?? '') : '8');
+  // A new class or event starts with 8 seats, a new offer or announcement with
+  // no limit. The number follows the kind until someone types another one.
+  late String? _autoSeats = _editing ? null : '8';
   // People registered outside the site (phone, WhatsApp, in person).
   late final _offline = TextEditingController(text: '${_c?.seatsOffline ?? 0}');
   late final _regular = TextEditingController(text: _num(_c?.priceRegular));
@@ -89,6 +92,14 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  void _setKind(String kind) {
+    if (_autoSeats != null && _seats.text.trim() == _autoSeats) {
+      _autoSeats = (kind == 'group_class' || kind == 'event') ? '8' : '';
+      _seats.text = _autoSeats!;
+    }
+    setState(() => _kind = kind);
   }
 
   String? _text(TextEditingController c) => c.text.trim().isEmpty ? null : c.text.trim();
@@ -378,7 +389,7 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
                 backgroundColor: AppColors.pureWhite,
                 side: BorderSide(color: k == _kind ? AppColors.adminAccent : AppColors.border),
                 labelStyle: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: k == _kind ? AppColors.pureWhite : AppColors.text),
-                onSelected: (_) => setState(() => _kind = k),
+                onSelected: (_) => _setKind(k),
               ),
           ],
         ),
@@ -441,8 +452,7 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
             hint: fr ? 'Mardi et jeudi, 18 h – 19 h 30 (heure de Montréal)' : 'Tuesday and Thursday, 6–7:30 pm (Montreal time)',
             controller: w('schedule'),
           ),
-        if (_kind != 'announcement')
-          AdminField(label: fr ? 'Note sous le prix' : 'Note under the price', hint: fr ? 'pour 8 semaines' : 'for 8 weeks', controller: w('price_note')),
+        AdminField(label: fr ? 'Note sous le prix' : 'Note under the price', hint: fr ? 'pour 8 semaines' : 'for 8 weeks', controller: w('price_note')),
 
         // Who it is for, and the class.
         PanelSection(classLike ? (fr ? 'Public et cours' : 'Audience and class') : (fr ? 'Public' : 'Audience')),
@@ -490,12 +500,18 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
           ),
           const SizedBox(height: 14),
           AdminField(label: fr ? 'Professeur (facultatif)' : 'Teacher (optional)', controller: _teacher),
-          AdminField(
-            key: const Key('campaign-seats'),
-            label: fr ? 'Nombre de places (vide : sans limite)' : 'Number of seats (empty: no limit)',
-            controller: _seats,
-            keyboardType: TextInputType.number,
-          ),
+        ],
+
+        // The seats, for every kind of campaign (an offer can be limited too).
+        // A class keeps them with its dates and teacher; the other kinds get a title.
+        if (!classLike) PanelSection(fr ? 'Places' : 'Seats'),
+        AdminField(
+          key: const Key('campaign-seats'),
+          label: fr ? 'Nombre de places (vide : sans limite)' : 'Number of seats (empty: no limit)',
+          controller: _seats,
+          keyboardType: TextInputType.number,
+        ),
+        if (limit != null || classLike) ...[
           AdminField(
             key: const Key('campaign-seats-offline'),
             label: fr ? 'Déjà prises hors du site (téléphone, WhatsApp, en personne)' : 'Already taken outside the site (phone, WhatsApp, in person)',
@@ -522,41 +538,39 @@ class _CampaignEditorPanelState extends ConsumerState<CampaignEditorPanel> {
           ),
         ],
 
-        // The price.
-        if (_kind != 'announcement') ...[
-          PanelSection(fr ? 'Prix' : 'Price'),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: AdminField(
-                  label: fr ? 'Prix normal' : 'Regular price',
-                  controller: _regular,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                ),
+        // The price, for every kind (left empty, nothing is shown).
+        PanelSection(fr ? 'Prix' : 'Price'),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: AdminField(
+                label: fr ? 'Prix normal' : 'Regular price',
+                controller: _regular,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: AdminField(
-                  label: fr ? 'Prix de la campagne' : 'Campaign price',
-                  controller: _promo,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: AdminField(
+                label: fr ? 'Prix de la campagne' : 'Campaign price',
+                controller: _promo,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
               ),
-            ],
-          ),
-          AdminSelect<String>(
-            label: fr ? 'Devise' : 'Currency',
-            value: _currency,
-            options: [for (final c in campaignCurrencies) FilterOption(c, c)],
-            onChanged: (v) => setState(() => _currency = v ?? 'CAD'),
-          ),
-          _Hint(
-            fr
-                ? 'Laissez vide pour ne pas afficher de prix. 0 affiche « Gratuit ». Le prix normal s’affiche barré à côté du prix de la campagne.'
-                : 'Leave empty to show no price. 0 shows “Free”. The regular price shows struck through beside the campaign price.',
-          ),
-        ],
+            ),
+          ],
+        ),
+        AdminSelect<String>(
+          label: fr ? 'Devise' : 'Currency',
+          value: _currency,
+          options: [for (final c in campaignCurrencies) FilterOption(c, c)],
+          onChanged: (v) => setState(() => _currency = v ?? 'CAD'),
+        ),
+        _Hint(
+          fr
+              ? 'Laissez vide pour ne pas afficher de prix. 0 affiche « Gratuit ». Le prix normal s’affiche barré à côté du prix de la campagne.'
+              : 'Leave empty to show no price. 0 shows “Free”. The regular price shows struck through beside the campaign price.',
+        ),
 
         // When and where.
         PanelSection(fr ? 'Sur le site' : 'On the site'),

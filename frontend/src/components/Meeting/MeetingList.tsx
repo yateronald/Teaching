@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ConfigProvider, DatePicker, Form, Input, Modal, Radio, Segmented, Select, Skeleton, Tag, Tooltip, message } from 'antd';
+import dayjs from 'dayjs';
 import {
   CalendarOutlined, CheckCircleOutlined, ClockCircleOutlined, DeleteOutlined, FieldTimeOutlined, GlobalOutlined, HistoryOutlined,
   LinkOutlined, LockOutlined, MailOutlined, PlusOutlined, TeamOutlined, UserOutlined, VideoCameraOutlined,
@@ -11,6 +12,10 @@ import JoinWithId from './JoinWithId';
 import MeetingShare from './MeetingShare';
 import type { ShareableInvitee, ShareableMeeting } from './MeetingShare';
 import { Ic, copyText } from './meetingUi';
+import MeetingRequests from './MeetingRequests';
+import { MeetingPeopleModal, PeoplePicker } from './MeetingPeople';
+import { TOPIC_LABEL, roleWord, type MeetingRequest, type PickedPerson } from './meetingPeopleModel';
+import useMeetingRequestAlerts from '../../hooks/useMeetingRequestAlerts';
 import { acquireSocket, releaseSocket } from '../../utils/realtime';
 import { detectBrowserTimezone, formatPlain, timezoneLabel } from '../../utils/timezone';
 import './MeetingList.css';
@@ -39,6 +44,8 @@ interface Meeting {
   meeting_kind?: 'class' | 'demo' | 'admin' | 'public';
   demo_requester_name?: string | null;
   invitees?: ShareableInvitee[];
+  /** Learners and students added by name (administrators and the host see them). */
+  participants?: { id: number; first_name: string; last_name: string; role: string }[];
   participant_count: number | string;
   is_currently_in_meeting?: boolean;
   teacher_first_name: string;
@@ -49,7 +56,7 @@ interface Meeting {
 
 interface Batch { id: number; name: string; }
 interface HostOption { id: number; first_name: string; last_name: string; email: string; role: string; }
-type Tab = 'upcoming' | 'active' | 'past' | 'recordings';
+type Tab = 'upcoming' | 'active' | 'past' | 'recordings' | 'requests';
 
 const ms = (iso?: string | null) => (iso ? new Date(iso).getTime() : NaN);
 const minutesBetween = (a?: string | null, b?: string | null) => {
@@ -91,6 +98,12 @@ const MeetingList: React.FC = () => {
   const [share, setShare] = useState<{ meeting: ShareableMeeting; created?: boolean } | null>(null);
   const [creating, setCreating] = useState(false);
   const [form] = Form.useForm();
+  const watchedTime = Form.useWatch('scheduled_time', form) as [dayjs.Dayjs, dayjs.Dayjs] | undefined;
+  /** The learner's request being scheduled from the create window. */
+  const [fromRequest, setFromRequest] = useState<MeetingRequest | null>(null);
+  const [requestsKey, setRequestsKey] = useState(0);
+  const [peopleFor, setPeopleFor] = useState<Meeting | null>(null);
+  const asks = useMeetingRequestAlerts(isAdmin);
 
   const isHostOf = useCallback((m: Meeting) =>
     m.teacher_id === user?.id || (isAdmin && (!!m.is_public || (!!m.meeting_kind && m.meeting_kind !== 'class'))),
@@ -214,6 +227,11 @@ const MeetingList: React.FC = () => {
   // Deep-link: ?focus=<meetingId> opens the right tab, scrolls to the card and pulses it.
   const [searchParams] = useSearchParams();
   const focusId = Number(searchParams.get('focus'));
+  // Deep-link: ?tab=requests (the "new meeting request" notification and email).
+  const tabParam = searchParams.get('tab');
+  useEffect(() => {
+    if (tabParam === 'requests' && isAdmin) { userSwitchedTab.current = true; setTab('requests'); }
+  }, [tabParam, isAdmin]);
   useEffect(() => {
     if (!focusId || loading) return;
     if (view.active.some(m => m.id === focusId)) {
@@ -283,12 +301,34 @@ const MeetingList: React.FC = () => {
 
   const openCreateModal = () => {
     form.resetFields();
+    setFromRequest(null);
     setCreateMode(isAdmin ? 'public' : 'class');
-    form.setFieldsValue({ require_approval: true, host_id: user?.id });
+    form.setFieldsValue({ require_approval: true, host_id: user?.id, participants: [] });
     setCreateOpen(true);
   };
 
-  const closeCreate = () => { setCreateOpen(false); form.resetFields(); };
+  // A learner's request: the window opens with its subject, its message, the chosen time and the person in it.
+  const scheduleRequest = (r: MeetingRequest, at?: string) => {
+    form.resetFields();
+    setFromRequest(r);
+    setCreateMode('public');
+    const start = dayjs(at || r.confirmed_start || r.preferred_start);
+    form.setFieldsValue({
+      title: `${r.subject} · ${r.person.name.split(' ')[0] || r.person.name}`.slice(0, 120),
+      description: (r.message || '').slice(0, 500) || undefined,
+      require_approval: true,
+      host_id: user?.id,
+      scheduled_time: [start, start.add(r.duration_minutes, 'minute')],
+      participants: [{
+        value: r.person.id,
+        title: r.person.name,
+        label: <span className="ml-person-opt"><span>{r.person.name}</span><span className={`ml-role is-${r.person.role}`}>{roleWord(r.person.role)}</span></span>,
+      }],
+    });
+    setCreateOpen(true);
+  };
+
+  const closeCreate = () => { setCreateOpen(false); setFromRequest(null); form.resetFields(); };
   const handleCreate = async () => {
     let values: {
       title: string;
@@ -297,6 +337,7 @@ const MeetingList: React.FC = () => {
       require_approval?: boolean;
       host_id?: number;
       batch_id?: number;
+      participants?: PickedPerson[];
       scheduled_time: [{ toISOString(): string }, { toISOString(): string }];
     };
     try { values = await form.validateFields(); } catch { return; }
@@ -323,6 +364,9 @@ const MeetingList: React.FC = () => {
         payload.require_approval = values.require_approval !== false;
         payload.invitee_emails = rawEmails;
         if (values.host_id) payload.host_id = values.host_id;
+        const ids = (values.participants || []).map(p => Number(p.value)).filter(Boolean);
+        if (ids.length) payload.participant_ids = ids;
+        if (fromRequest) payload.request_id = fromRequest.id;
       } else {
         payload.batch_id = values.batch_id;
       }
@@ -330,11 +374,20 @@ const MeetingList: React.FC = () => {
       const resp = await apiCall('/meetings', { method: 'POST', body: JSON.stringify(payload) });
       if (resp.ok) {
         const created: Meeting = await resp.json();
+        const scheduled = !!fromRequest;
+        const named = created.participants?.length || 0;
         closeCreate();
         fetchMeetings();
+        if (scheduled) {
+          setRequestsKey(k => k + 1);
+          void asks.refresh();
+        }
+        if (named) msg.success(`${named} ${named === 1 ? 'person was' : 'people were'} emailed${scheduled ? ' and the request is marked scheduled' : ''}.`);
         openShare(created, true);
       } else {
-        msg.error((await resp.json().catch(() => ({}))).error || 'Could not create the meeting');
+        const data = await resp.json().catch(() => ({}));
+        if (data.code === 'NOT_PENDING') { setRequestsKey(k => k + 1); void asks.refresh(); }
+        msg.error(data.error || 'Could not create the meeting');
       }
     } finally {
       setCreating(false);
@@ -418,10 +471,25 @@ const MeetingList: React.FC = () => {
 
   const hostTools = (m: Meeting) => isHostOf(m) && (
     <>
+      {isAdmin && !m.batch_id && m.meeting_kind !== 'demo' && (
+        <Tooltip title="People: learners and students in this meeting"><Button type="text" className="ml-icon-btn" icon={<TeamOutlined />} onClick={() => setPeopleFor(m)} aria-label="People in this meeting" /></Tooltip>
+      )}
       <Tooltip title="Share: link, meeting ID and passcode"><Button type="text" className="ml-icon-btn" icon={<LinkOutlined />} onClick={() => openShare(m)} aria-label="Share meeting" /></Tooltip>
       <Tooltip title="Delete"><Button type="text" danger className="ml-icon-btn" icon={<DeleteOutlined />} onClick={() => handleDelete(m)} aria-label="Delete meeting" /></Tooltip>
     </>
   );
+
+  // Learners and students added by name: how many, and who (on hover).
+  const namedPeople = (m: Meeting) => {
+    const list = m.participants || [];
+    if (!list.length) return null;
+    const names = list.map(p => `${`${p.first_name || ''} ${p.last_name || ''}`.trim()} (${roleWord(p.role).toLowerCase()})`).join(', ');
+    return (
+      <Tooltip title={names}>
+        <span className="ml-named"><UserOutlined /> {list.length === 1 ? `${list[0].first_name} ${list[0].last_name}`.trim() : `${list.length} people`}</span>
+      </Tooltip>
+    );
+  };
 
   const kindBadges = (m: Meeting) => (
     <>
@@ -560,8 +628,12 @@ const MeetingList: React.FC = () => {
                 },
                 { value: 'past', label: <span className="ml-seg">Past <b>{view.past.length}</b></span> },
                 { value: 'recordings', label: <span className="ml-seg">Recordings</span> },
+                ...(isAdmin ? [{
+                  value: 'requests',
+                  label: <span className="ml-seg">Requests <b className={asks.pending ? 'is-alert' : undefined}>{asks.pending}</b></span>,
+                }] : []),
               ]} />
-            {isAdmin && tab !== 'recordings' && (
+            {isAdmin && tab !== 'recordings' && tab !== 'requests' && (
               <Segmented
                 size="small"
                 value={kindFilter}
@@ -578,6 +650,19 @@ const MeetingList: React.FC = () => {
 
           {tab === 'recordings' ? (
             <MeetingRecordings />
+          ) : tab === 'requests' && isAdmin ? (
+            <MeetingRequests
+              apiCall={apiCall}
+              adminZone={user?.timezone}
+              openId={Number(searchParams.get('request')) || undefined}
+              refreshKey={requestsKey}
+              onSchedule={scheduleRequest}
+              onOpenMeeting={id => {
+                userSwitchedTab.current = true;
+                navigate(`/app/meetings?focus=${id}`);
+                setTab(view.active.some(m => m.id === id) ? 'active' : 'upcoming');
+              }}
+            />
           ) : tab === 'active' ? (
             view.active.length === 0 ? (
               <div className="ml-empty">
@@ -607,6 +692,7 @@ const MeetingList: React.FC = () => {
                         <span><UserOutlined /> {teacherOf(m)}</span>
                         {m.batch_name && <span><TeamOutlined /> {m.batch_name}</span>}
                         {(m.invitees?.length || 0) > 0 && <span><MailOutlined /> {m.invitees!.length} invited</span>}
+                        {namedPeople(m)}
                         {isHostOf(m) && (
                           <Tooltip title="Copy meeting ID">
                             <button type="button" className="ml-code" onClick={() => copyCode(m)} aria-label={`Copy meeting ID ${codeOf(m)}`}>
@@ -653,6 +739,7 @@ const MeetingList: React.FC = () => {
                         <span><UserOutlined /> {teacherOf(m)}</span>
                         {m.batch_name && <span><TeamOutlined /> {m.batch_name}</span>}
                         {(m.invitees?.length || 0) > 0 && <span><MailOutlined /> {m.invitees!.length} invited</span>}
+                        {namedPeople(m)}
                         {isHostOf(m) && (
                           <Tooltip title="Copy meeting ID">
                             <button type="button" className="ml-code" onClick={() => copyCode(m)} aria-label={`Copy meeting ID ${codeOf(m)}`}>
@@ -712,12 +799,13 @@ const MeetingList: React.FC = () => {
           <header className="ml-md-head">
             <span className="ml-md-icon"><VideoCameraOutlined /></span>
             <div>
-              <h3>New live meeting</h3>
-              <p>{isAdmin && createMode === 'public' ? 'Schedule a public meeting and invite external participants by email.' : 'Schedule a live class for your students.'}</p>
+              <h3>{fromRequest ? 'Schedule the requested meeting' : 'New live meeting'}</h3>
+              <p>{fromRequest ? `${fromRequest.person.name} · ${TOPIC_LABEL[fromRequest.topic] ?? fromRequest.topic}. ${fromRequest.person.name.split(' ')[0] || 'The learner'} is already added and receives the invitation by email.`
+                : isAdmin && createMode === 'public' ? 'Schedule a meeting with learners, students or external guests.' : 'Schedule a live class for your students.'}</p>
             </div>
           </header>
           <Form form={form} layout="vertical" requiredMark={false} className="ml-md-body">
-            {isAdmin && (
+            {isAdmin && !fromRequest && (
               <div style={{ marginBottom: 14 }}>
                 <Segmented
                   block
@@ -747,16 +835,23 @@ const MeetingList: React.FC = () => {
               </Form.Item>
             ) : (
               <>
-                <Form.Item name="host_id" label="Host">
+                <Form.Item name="host_id" label="Who runs it" extra="Choose yourself, or a teacher: the teacher receives an email and finds it in their meetings, and starts it.">
                   <Select
                     showSearch
                     optionFilterProp="label"
-                    options={hosts.map(h => ({ value: h.id, label: `${h.first_name} ${h.last_name} (${h.role}) · ${h.email}` }))}
+                    options={hosts.map(h => ({ value: h.id, label: `${h.id === user?.id ? 'Me · ' : ''}${h.first_name} ${h.last_name} (${h.role}) · ${h.email}` }))}
                   />
                 </Form.Item>
                 <Form.Item
+                  name="participants"
+                  label={<>Learners and students <span className="ml-optional">one or many</span></>}
+                  extra="Each person receives an email. Learners see it on the website's Meetings page, students in their class platform, and they join when the host starts."
+                >
+                  <PeoplePicker apiCall={apiCall} />
+                </Form.Item>
+                <Form.Item
                   name="invitee_emails"
-                  label={<>Invite by email <span className="ml-optional">one or many</span></>}
+                  label={<>Invite other people by email <span className="ml-optional">external guests</span></>}
                   extra="Every added email automatically receives an invitation with the public join link, ID & passcode."
                 >
                   <Select
@@ -778,6 +873,9 @@ const MeetingList: React.FC = () => {
               name="scheduled_time"
               label="Schedule"
               rules={[{ required: true, message: 'Please select the start and end time' }]}
+              extra={fromRequest && watchedTime?.[0] && fromRequest.timezone !== browserTz
+                ? `${fromRequest.person.name.split(' ')[0] || 'The learner'} sees ${new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: fromRequest.timezone }).format(watchedTime[0].toDate())} (${fromRequest.timezone.replace(/_/g, ' ')}).`
+                : undefined}
             >
               <DatePicker.RangePicker showTime={{ format: 'HH:mm', minuteStep: 5 }} format="MMM D, YYYY HH:mm"
                 style={{ width: '100%' }} placeholder={['Starts', 'Ends']} />
@@ -789,12 +887,20 @@ const MeetingList: React.FC = () => {
           </Form>
           <footer className="ml-md-foot">
             <Button onClick={closeCreate}>Cancel</Button>
-            <Button type="primary" icon={<VideoCameraOutlined />} loading={creating} onClick={handleCreate}>Create meeting</Button>
+            <Button type="primary" icon={<VideoCameraOutlined />} loading={creating} onClick={handleCreate}>{fromRequest ? 'Schedule and email' : 'Create meeting'}</Button>
           </footer>
         </div>
       </Modal>
 
       <JoinWithId open={joinOpen} onClose={() => setJoinOpen(false)} apiCall={apiCall} />
+      <MeetingPeopleModal
+        open={!!peopleFor}
+        meeting={peopleFor}
+        apiCall={apiCall}
+        canEdit={isAdmin}
+        onClose={() => setPeopleFor(null)}
+        onChanged={fetchMeetings}
+      />
       <MeetingShare
         open={!!share}
         meeting={share?.meeting || null}

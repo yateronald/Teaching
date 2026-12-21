@@ -2,7 +2,7 @@
 // (admin, teacher, student, candidate, org_admin) and public website learners.
 import type { Lang } from '../types';
 import { accountPath } from './paths';
-import type { AccountState } from './store';
+import { currentPlan, type AccountState } from './store';
 
 export interface UserBadgeInfo {
   name: string;
@@ -67,7 +67,8 @@ export function resolveUserBadge(account: AccountState, lang: Lang): UserBadgeIn
     };
   }
   const hasPaid = account.access.level === 'premium';
-  const isStandard = hasPaid && (account.access.plan === 'standard' || account.access.premium?.tier === 'standard');
+  // Standard and Exam Simulator held together are Premium.
+  const isStandard = hasPaid && currentPlan(account) === 'standard';
   const isExamOnly = !hasPaid && Boolean(account.access.exam);
   const variant = isStandard ? 'standard' : hasPaid ? 'premium' : isExamOnly ? 'exam' : 'free';
   return {

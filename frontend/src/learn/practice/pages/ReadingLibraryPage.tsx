@@ -327,7 +327,7 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
                         <h3>{title}</h3>
                         <p>{tx(m.summary, lang)}</p>
                         <div className="rxm-feature-foot">
-                          <span>{`${docCount} documents`}</span>
+                          <span>{lang === 'fr' ? `${docCount} documents` : `${docCount} documents`}</span>
                           {locked
                             ? <LockActionPill lang={lang} tier={tier} compact />
                             : <span className="rxm-feature-cta">{lang === 'fr' ? 'Essayer' : 'Try mission'} <ArrowRightOutlined aria-hidden /></span>}

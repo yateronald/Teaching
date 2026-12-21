@@ -29,6 +29,8 @@ import { Crumbs, LearnShell, useMounted } from '../shell';
 import { LEVELS, tx, type CourseMeta, type Lang, type Level } from '../types';
 import { UI } from '../ui';
 import { VideoMark } from '../video/VideoMark';
+import { CoursesTabs, PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
 import './library.css';
 
 /* ══════════════════════════════════════════
@@ -169,6 +171,11 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
   const fr = lang === 'fr';
   const ui = UI[lang];
   const mounted = useMounted();
+  // A signed-in learner reads this page as the « By theme » view of Courses: the same
+  // title and tabs as the list of courses, and no public masthead.
+  const { user } = useAccount();
+  const member = mounted && !!user;
+  const w = workspaceCopy(lang);
 
   const [scope, setScope] = useState<Scope>('all');
   const [level, setLevel] = useState<Level | 'all'>('all');
@@ -247,7 +254,34 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
       }}
     >
       <div className="lib-page">
-        {/* ── Masthead & Discovery Bar ── */}
+        {member ? (
+          <section className="lp-wrap ws-section ws-courses ws-themes">
+            <PageHead title={w.courses} sub={w.themesSub} />
+            <CoursesTabs lang={lang} active="themes" />
+            <div className="ws-filter">
+              <div className="ws-seg" role="group" aria-label={ui.level}>
+                <button type="button" aria-pressed={level === 'all'} onClick={() => setLevel('all')}>{w.allItems}</button>
+                {LEVELS.map(lv => <button key={lv} type="button" aria-pressed={level === lv} onClick={() => setLevel(lv)}>{lv}</button>)}
+              </div>
+              <label className="ws-find">
+                <SearchOutlined aria-hidden />
+                <input type="search" value={query} onChange={e => { setQuery(e.target.value); setCourseLimit(12); }}
+                  placeholder={fr ? 'Rechercher un thème (sport, cuisine, voyage...) ou un cours' : 'Search a topic (sport, food, travel...) or any course'}
+                  aria-label={fr ? 'Rechercher dans la bibliothèque' : 'Search the course library'} />
+              </label>
+            </div>
+            <div className="ws-chips" role="group" aria-label={fr ? 'Filtrer par section' : 'Filter library section'}>
+              {([
+                ['all', w.allItems],
+                ['theme', fr ? 'Thèmes réels' : 'Real-life topics'],
+                ['skill', fr ? 'Compétences & Examens' : 'Skills & Exams'],
+                ['path', fr ? 'Parcours' : 'Paths'],
+              ] as [Scope, string][]).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={scope === id} onClick={() => setScope(id)}>{label}</button>
+              ))}
+            </div>
+          </section>
+        ) : (
         <section className="lib-masthead" aria-labelledby="lib-page-title">
           <div className="lp-wrap">
             <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [fr ? 'Bibliothèque' : 'Library']]} />
@@ -321,6 +355,7 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
             </div>
           </div>
         </section>
+        )}
 
         {/* ── Live Course Matches When Searching ── */}
         {hasSearch && (
@@ -477,7 +512,7 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
                 </>
               )}
 
-              <ul className="lib-studios-strip" aria-label={fr ? 'Ateliers de pratique libre' : 'Practice studios and games'}>
+              {!member && <ul className="lib-studios-strip" aria-label={fr ? 'Ateliers de pratique libre' : 'Practice studios and games'}>
                 <li>
                   <Link to={readingPath(lang)} className="lib-studio-link">
                     <span className="lib-studio-ico" aria-hidden><ReadOutlined /></span>
@@ -514,7 +549,7 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
                     </span>
                   </Link>
                 </li>
-              </ul>
+              </ul>}
             </div>
           </section>
         )}

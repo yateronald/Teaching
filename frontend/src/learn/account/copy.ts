@@ -1,5 +1,7 @@
 // Words of the account pages and of the locks, in English and French.
+import { locale } from '../../locale/core';
 import type { Lang } from '../types';
+import { SERVER_ERRORS } from './serverErrors';
 
 /** A sentence with links: plain text, or [label, href]. */
 type Part = string | [string, string];
@@ -18,6 +20,11 @@ const en = {
   password: 'Password',
   firstName: 'First name',
   lastName: 'Last name',
+  fullName: 'Full name',
+  goal: 'Your goal',
+  goalPlaceholder: 'For example: reach CLB 7 at the TCF Canada before June',
+  goalHint: 'In your own words: why you are learning French and what you want to reach.',
+  goalMissing: 'Tell us your goal in a few words.',
   country: 'Country',
   chooseCountry: 'Choose your country',
   whatsappLabel: 'WhatsApp number',
@@ -40,7 +47,8 @@ const en = {
   asideEyebrow: 'Free study space',
   asideTrust: 'Used by learners in 90+ countries preparing daily conversation & TCF/TEF exams.',
   terms: (termsHref: string, privacyHref: string): Part[] => ['I am 16 or older and I accept the ', ['Terms of Service', termsHref], ' and the ', ['Privacy Policy', privacyHref], '.'],
-  marketing: 'Send me new courses and offers by email (you can stop at any time).',
+  marketing: 'Send me a French lesson by email every day (you can stop at any time).',
+  termsFirst: 'Please accept the Terms of Service and the Privacy Policy before you continue with Google.',
   required: 'Required',
   working: 'Please wait…',
   // Sign-in
@@ -93,6 +101,12 @@ const en = {
   profileSub: 'Manage your personal details, French level and sign-in security.',
   manageSubscription: 'Manage subscription',
   upgradeToPremium: 'Upgrade to Premium',
+  // The holder of one half (the courses or the exam) adds the other: together they are Premium.
+  addExamSimulator: 'Add Exam Simulator',
+  addStandard: 'Add Standard',
+  requestStandard: 'Request Standard',
+  requestExamSimulator: 'Request Exam Simulator',
+  lockAddStandard: 'You already have the Exam Simulator. Add Standard to open every lesson of every path: your plan becomes Premium.',
   subscriptionTitle: 'Subscription & Billing',
   accountVerified: 'Email verified',
   memberSince: (d: string) => `Member since ${d}`,
@@ -120,7 +134,6 @@ const en = {
   freeForAllText: 'Every lesson, practice activity and game is open to everyone. Sign in to take a path’s final assessment and earn a certificate. Your account keeps your access to the free modules when Premium starts.',
   premiumAskText: 'Online payment is coming soon. Until then, ask for Premium and our team activates it for you.',
   premiumAsked: 'Request sent. We will contact you by email.',
-  premiumMessage: 'A message for our team (optional)',
   detailsTitle: 'Your details',
   detailsSub: 'Keep your personal information, contact details, and French level up to date.',
   detailsSectionIdentity: 'Identity & contact',
@@ -200,7 +213,7 @@ const en = {
     google_cancelled: 'Google sign-in was cancelled.',
     google_failed: 'Google sign-in did not work. Please try again, or use your email.',
     google_unverified: 'Your Google account’s email is not verified. Use your email instead.',
-    google_staff: 'Team accounts sign in with their password.',
+    google_staff: 'This account signs in with its email and password.',
     google_in_use: 'This Google account is already linked to another account.',
     google_other_email: 'This Google account uses another email than your account.',
     email_exists: 'An account is already registered with this email address. Please sign in instead.',
@@ -231,6 +244,11 @@ const fr: typeof en = {
   password: 'Mot de passe',
   firstName: 'Prénom',
   lastName: 'Nom',
+  fullName: 'Nom complet',
+  goal: 'Votre objectif',
+  goalPlaceholder: 'Par exemple : atteindre le NCLC 7 au TCF Canada avant juin',
+  goalHint: 'Avec vos mots : pourquoi vous apprenez le français et ce que vous voulez atteindre.',
+  goalMissing: 'Indiquez votre objectif en quelques mots.',
   country: 'Pays',
   chooseCountry: 'Choisissez votre pays',
   whatsappLabel: 'Numéro WhatsApp',
@@ -253,7 +271,8 @@ const fr: typeof en = {
   asideEyebrow: 'Espace d’étude gratuit',
   asideTrust: 'Adopté dans plus de 90 pays pour progresser à l’oral et préparer le TCF / TEF.',
   terms: (termsHref: string, privacyHref: string): Part[] => ['J’ai 16 ans ou plus et j’accepte les ', ['Conditions d’utilisation', termsHref], ' et la ', ['Politique de confidentialité', privacyHref], '.'],
-  marketing: 'Envoyez-moi les nouveaux cours et les offres par email (vous pouvez arrêter à tout moment).',
+  marketing: 'Envoyez-moi une leçon de français par email chaque jour (vous pouvez arrêter à tout moment).',
+  termsFirst: 'Acceptez les Conditions d’utilisation et la Politique de confidentialité avant de continuer avec Google.',
   required: 'Obligatoire',
   working: 'Un instant…',
   signInTitle: 'Connectez-vous à vos cours',
@@ -301,6 +320,11 @@ const fr: typeof en = {
   profileSub: 'Gérez vos informations personnelles, votre niveau et la sécurité de votre compte.',
   manageSubscription: 'Gérer mon abonnement',
   upgradeToPremium: 'Passer à Premium',
+  addExamSimulator: 'Ajouter le Simulateur d’examen',
+  addStandard: 'Ajouter Standard',
+  requestStandard: 'Demander Standard',
+  requestExamSimulator: 'Demander le Simulateur d’examen',
+  lockAddStandard: 'Vous avez déjà le Simulateur d’examen. Ajoutez Standard pour ouvrir toutes les leçons de tous les parcours : votre formule devient Premium.',
   subscriptionTitle: 'Abonnement et facturation',
   accountVerified: 'Email vérifié',
   memberSince: (d: string) => `Membre depuis ${d}`,
@@ -328,7 +352,6 @@ const fr: typeof en = {
   freeForAllText: 'Toutes les leçons, activités et tous les jeux sont ouverts à tous. Connectez-vous pour passer l’évaluation finale d’un parcours et obtenir un certificat. Votre compte conserve l’accès aux modules gratuits après l’activation de Premium.',
   premiumAskText: 'Le paiement en ligne arrive bientôt. En attendant, demandez Premium et notre équipe l’active pour vous.',
   premiumAsked: 'Demande envoyée. Nous vous contactons par email.',
-  premiumMessage: 'Un message pour notre équipe (facultatif)',
   detailsTitle: 'Vos informations',
   detailsSub: 'Gardez vos informations personnelles, vos coordonnées et votre niveau de français à jour.',
   detailsSectionIdentity: 'Identité et coordonnées',
@@ -406,7 +429,7 @@ const fr: typeof en = {
     google_cancelled: 'La connexion avec Google a été annulée.',
     google_failed: 'La connexion avec Google n’a pas fonctionné. Réessayez, ou utilisez votre email.',
     google_unverified: 'L’email de votre compte Google n’est pas vérifié. Utilisez votre email.',
-    google_staff: 'Les comptes de l’équipe se connectent avec leur mot de passe.',
+    google_staff: 'Ce compte se connecte avec son email et son mot de passe.',
     google_in_use: 'Ce compte Google est déjà lié à un autre compte.',
     google_other_email: 'Ce compte Google utilise une autre adresse que votre compte.',
     email_exists: 'Un compte existe déjà avec cette adresse email. Connectez-vous à la place.',
@@ -425,53 +448,21 @@ const fr: typeof en = {
 
 export const ACCOUNT_COPY: Record<Lang, typeof en> = { en, fr };
 
-/** The server's message in English, or ours in French (the API answers in English). */
-export function errorText(lang: Lang, e: { code?: string; error?: string } | null | undefined): string {
-  if (!e) return '';
+/** Codes that say little: the words of the page, when it has some, say more. */
+const VAGUE = new Set(['FAILED', 'UNAVAILABLE', 'NOT_READY', 'NOT_FOUND', 'INVALID']);
+/** The reader is English: the server's own sentences are for them. */
+const readsEnglish = (lang: Lang) => lang === 'en' && locale() === 'en';
+
+/**
+ * What went wrong, in the reader's language (the API answers in English).
+ * `fallback`: the words of the page, when the server says nothing more precise.
+ */
+export function errorText(lang: Lang, e: { code?: string; error?: string } | null | undefined, fallback = ''): string {
+  if (!e) return fallback;
   const c = ACCOUNT_COPY[lang].errors;
   if (e.code && c[e.code]) return c[e.code];
-  if (lang === 'fr' && e.code && FR_SERVER[e.code]) return FR_SERVER[e.code];
-  return e.error || (lang === 'fr' ? 'Une erreur est survenue. Réessayez.' : 'Something went wrong. Please try again.');
+  if (e.error && readsEnglish(lang)) return e.error;
+  const ours = e.code && !(fallback && VAGUE.has(e.code)) ? SERVER_ERRORS[e.code] : undefined;
+  if (ours) return ours[lang];
+  return fallback || (lang === 'fr' ? 'Une erreur est survenue. Réessayez.' : 'Something went wrong. Please try again.');
 }
-
-// French for the API's answers (it writes them in English).
-const FR_SERVER: Record<string, string> = {
-  BAD_EMAIL: 'Saisissez une adresse email valide.',
-  EMAIL_DISPOSABLE: 'Utilisez une adresse email permanente : vous en aurez besoin pour vos reçus et pour retrouver votre compte.',
-  EMAIL_RELAY: 'Utilisez votre vraie adresse, pas une adresse de transfert.',
-  EMAIL_NO_MAIL: 'Cette adresse ne peut pas recevoir d’emails. Vérifiez qu’elle est bien écrite.',
-  BAD_NAME: 'Saisissez votre prénom.',
-  BAD_COUNTRY: 'Choisissez votre pays.',
-  BAD_WHATSAPP: 'Saisissez un numéro WhatsApp valide pour le pays choisi.',
-  WHATSAPP_COUNTRY_MISMATCH: 'L’indicatif WhatsApp ne correspond pas au pays sélectionné.',
-  BAD_FRENCH_LEVEL: 'Sélectionnez votre niveau de français actuel.',
-  TERMS_REQUIRED: 'Acceptez les conditions d’utilisation et la politique de confidentialité.',
-  PASSWORD_TOO_SHORT: 'Utilisez au moins 10 caractères.',
-  PASSWORD_TOO_LONG: 'Utilisez au plus 128 caractères.',
-  PASSWORD_TOO_SIMPLE: 'Ce mot de passe est trop facile à deviner. Mélangez mots, chiffres ou symboles.',
-  PASSWORD_BREACHED: 'Ce mot de passe est apparu dans une fuite de données ailleurs. Choisissez-en un autre.',
-  CODE_WRONG: 'Ce code n’est pas le bon. Vérifiez l’email et réessayez.',
-  CODE_OLD: 'Ce code a expiré. Demandez-en un nouveau.',
-  CODE_EXPIRED: 'Cette étape a expiré. Recommencez.',
-  CODE_LOCKED: 'Trop de codes erronés. Demandez-en un nouveau.',
-  CODE_USED: 'C’est déjà fait. Connectez-vous.',
-  LINK_EXPIRED: 'Ce lien a expiré ou a déjà servi. Connectez-vous, ou inscrivez-vous à nouveau.',
-  EMAIL_TAKEN: 'Un compte utilise déjà cette adresse. Connectez-vous.',
-  INVALID: 'Email ou mot de passe incorrect.',
-  ACCOUNT_LOCKED: 'Trop de tentatives échouées. Réessayez plus tard.',
-  ACCOUNT_DISABLED: 'Ce compte est désactivé. Contactez-nous.',
-  ORG_SUSPENDED: 'Le compte de votre entreprise est désactivé. Contactez son responsable.',
-  WEBSITE_ACCESS_OFF: 'Votre compte est géré par votre école ou votre entreprise. Les cours en ligne ne sont pas encore activés pour lui.',
-  WRONG_PASSWORD: 'Votre mot de passe actuel n’est pas le bon.',
-  SET_PASSWORD_FIRST: 'Choisissez d’abord un mot de passe, pour pouvoir vous connecter sans Google.',
-  EXPIRED: 'Cette étape a expiré. Continuez avec Google à nouveau.',
-  BAD_INPUT: 'Saisissez votre email et votre mot de passe.',
-  FAILED: 'Une erreur est survenue. Réessayez.',
-  NOT_READY: 'Les comptes ne sont pas encore disponibles.',
-  ALREADY_PREMIUM: 'Vous avez déjà Premium.',
-  COURSES_FREE: 'Tous les cours sont actuellement gratuits. Seul le Simulateur d’examen nécessite un paiement lorsqu’il est ouvert à l’achat.',
-  EXAM_SALES_OFF: 'L’achat en ligne du Simulateur d’examen est actuellement en pause. Demandez un accès démo ou contactez notre équipe.',
-  EXAM_PLAN_REQUIRED: 'Un abonnement Simulateur d’examen ou Premium actif est requis pour ouvrir le portail d’examen.',
-  EXAM_ACCESS_EXPIRED: 'Votre accès au Simulateur d’examen est arrivé à échéance. Renouvelez votre formule sur le site.',
-  CURRENCY_UNSUPPORTED: 'Le paiement en ligne dans cette devise n’est pas encore activé. Contactez notre équipe ou réessayez bientôt.',
-};

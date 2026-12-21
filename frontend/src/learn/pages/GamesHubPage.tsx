@@ -1,6 +1,6 @@
 // /learn/games/ and /fr/apprendre/jeux/: the six games.
 import { Link } from 'react-router-dom';
-import { ArrowRightOutlined, CheckOutlined, ClockCircleOutlined, CrownFilled, CustomerServiceOutlined, EditOutlined, LockOutlined, PlayCircleFilled, SafetyCertificateOutlined, TrophyOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, CheckOutlined, ClockCircleOutlined, CrownFilled, CustomerServiceOutlined, EditOutlined, FireOutlined, LockOutlined, PlayCircleFilled, PlayCircleOutlined, SafetyCertificateOutlined, StarOutlined, TrophyOutlined } from '@ant-design/icons';
 import { imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { itemTier } from '../access';
@@ -18,6 +18,8 @@ import { tx, type Lang } from '../types';
 import { UI } from '../ui';
 import { freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
+import { PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
 
 const WHY_ICONS = [<CustomerServiceOutlined />, <EditOutlined />, <SafetyCertificateOutlined />];
 
@@ -65,10 +67,29 @@ export function GameCard({ game, lang, wide = false }: { game: GameMeta; lang: L
   );
 }
 
+/** The learner's own numbers, above the games: what was played, and the best results. */
+function GameScores({ lang }: { lang: Lang }) {
+  const w = workspaceCopy(lang);
+  const p = useProgress();
+  const played = Object.values(p.games ?? {});
+  const plays = played.reduce((n, x) => n + x.plays, 0);
+  const stars = EPISODES.reduce((n, e) => n + (p.story?.[e.id] ?? 0), 0);
+  const tried = new Set([...Object.keys(p.games ?? {}), ...(stars ? ['story'] : []), ...(p.daily?.wins ? ['daily'] : [])]).size;
+  return (
+    <ul className="ws-kpis" aria-label={w.games}>
+      <li className="ws-kpi"><i aria-hidden><PlayCircleOutlined /></i><div><span>{w.gamesPlayed}</span><b>{plays}</b></div></li>
+      <li className="ws-kpi is-ok"><i aria-hidden><TrophyOutlined /></i><div><span>{w.gamesTried}</span><b>{Math.min(tried, GAMES.length)} / {GAMES.length}</b></div></li>
+      <li className="ws-kpi is-gold"><i aria-hidden><StarOutlined /></i><div><span>{w.storyStars}</span><b>{stars} / {EPISODES.length * 3}</b></div></li>
+      <li className="ws-kpi is-warn"><i aria-hidden><FireOutlined /></i><div><span>{w.wordStreak}</span><b>{p.daily?.streak ?? 0}</b></div></li>
+    </ul>
+  );
+}
+
 export default function GamesHubPage({ lang }: { lang: Lang }) {
   const ui = UI[lang];
   const g = G[lang];
   const account = useAccount();
+  const mounted = useMounted();
   const free = freeForAllCopy(account);
   const { openDemo } = useDemo();
   const path = gamesPath(lang);
@@ -79,18 +100,37 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
   const storyLocked = isTierLocked(account, storyTier);
   const dailyTier = itemTier(`game:${daily.id}`);
   const dailyLocked = isTierLocked(account, dailyTier);
+  const seo = {
+    title: g.hubMetaTitle,
+    description: g.hubMetaDescription,
+    path,
+    jsonLd: gameJsonLd({ lang, path, name: g.hubTitle.join(' '), description: g.hubMetaDescription, trail, items: GAMES.map(x => ({ name: tx(x.title, lang), path: gamePath(x, lang) })) }),
+    image: absoluteMediaUrl(imageUrl('games-hero')),
+  };
+
+  // The signed-in learner's page: the learner's scores, then the games. The page that
+  // presents the games to a visitor (what they are, why, « no account ») is not for them.
+  if (mounted && account.user) {
+    const w = workspaceCopy(lang);
+    return (
+      <LearnShell lang={lang} alternates={{ en: gamesPath('en'), fr: gamesPath('fr') }} seo={seo}>
+        <div className="lp-wrap ws-section ws-gamespage">
+          <PageHead title={w.games} sub={w.gamesSub} />
+          <GameScores lang={lang} />
+          <PremiumInfoWidget lang={lang} variant="banner" />
+          <ul className="gx-gcards">
+            {GAMES.map((x, i) => <li key={x.id} className={i < 2 ? 'is-feature' : ''}><GameCard game={x} lang={lang} wide={i < 2} /></li>)}
+          </ul>
+        </div>
+      </LearnShell>
+    );
+  }
 
   return (
     <LearnShell
       lang={lang}
       alternates={{ en: gamesPath('en'), fr: gamesPath('fr') }}
-      seo={{
-        title: g.hubMetaTitle,
-        description: g.hubMetaDescription,
-        path,
-        jsonLd: gameJsonLd({ lang, path, name: g.hubTitle.join(' '), description: g.hubMetaDescription, trail, items: GAMES.map(x => ({ name: tx(x.title, lang), path: gamePath(x, lang) })) }),
-        image: absoluteMediaUrl(imageUrl('games-hero')),
-      }}
+      seo={seo}
     >
       <section className="gx-hero" aria-labelledby="gx-hub-title">
         <div className="lp-wrap gx-hero-grid">

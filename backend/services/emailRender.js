@@ -18,6 +18,7 @@
  * paragraphs, "- " for a list, **bold**, [text](https://link), and
  * {first_name}, replaced by the person's first name (or removed).
  */
+const crypto = require('crypto');
 const { getLogoUrl, getSupportEmail } = require('../emails/templates/base');
 const D = require('./emailDesign');
 
@@ -29,11 +30,25 @@ const esc = (s) => String(s ?? '')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const NBSP = ' ';
 
+/**
+ * A person's name as it goes into an email: plain words only. The name is typed by whoever
+ * filled a form (a trial-class request can carry someone else's address) and it is put in
+ * before the [text](link) and **bold** formatting is read, so brackets, parentheses, angle
+ * brackets, backticks and stars are dropped: "[Click](https://…)" never becomes a link in
+ * our email. A "name" that is an address (https://…, www.…, …@…) counts as no name.
+ * Real names (accents, hyphens, apostrophes, spaces) stay exactly as they are.
+ */
+function plainName(value) {
+    const name = String(value || '').replace(/[[\]()<>`*]/g, ' ').replace(/\s+/g, ' ').trim();
+    return /:\/\/|\bwww\.|@/i.test(name) ? '' : name;
+}
+
 /** {first_name} → the name; without a name the token goes, with the space before it ("Bonjour {first_name}," → "Bonjour,"). */
 function personalize(text, firstName) {
     if (!text) return '';
-    const name = String(firstName || '').trim();
-    return name ? text.replace(/\{first_name\}/g, name) : text.replace(/[   ]*\{first_name\}/g, '');
+    const name = plainName(firstName);
+    // A function, not a string: a "$&" or "$'" in a name is put in as written, never read as a pattern.
+    return name ? text.replace(/\{first_name\}/g, () => name) :text.replace(/[   ]*\{first_name\}/g, '');
 }
 
 /** A picture of the campaign, as a JPEG mail programs can all show. */
@@ -485,7 +500,34 @@ function linksOf(c) {
     return out;
 }
 
-/** The address of the form page of a campaign (the site's /form/ page). */
-const formUrl = (token, lang) => `${siteUrl()}${lang === 'en' ? '/form/' : '/fr/formulaire/'}?t=${encodeURIComponent(token)}`;
+/**
+ * The form of a preview ("preview-<id>": in the editor and in test emails) shows a campaign
+ * that may still be a draft, so its link carries a signature only the server can make:
+ * the number alone, guessed or counted up, opens nothing.
+ */
+const PREVIEW_FORM_RE = /^preview-(\d{1,9})$/;
+function previewSignature(id) {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) return null;
+    return crypto.createHmac('sha256', secret).update(`email-form-preview:${id}`).digest('base64url').slice(0, 32);
+}
 
-module.exports = { renderEmail, linksOf, personalize, imageUrl, money, wordsOf, formUrl, siteUrl, apiUrl, esc };
+/** The campaign number of a signed preview form token ("preview-<id>.<signature>"), or null. */
+function previewFormId(token) {
+    const m = /^preview-(\d{1,9})\.([A-Za-z0-9_-]{32})$/.exec(String(token || ''));
+    const want = m && previewSignature(m[1]);
+    if (!want) return null;
+    const given = Buffer.from(m[2]);
+    const expected = Buffer.from(want);
+    return given.length === expected.length && crypto.timingSafeEqual(given, expected) ? Number(m[1]) : null;
+}
+
+/** The address of the form page of a campaign (the site's /form/ page). A preview's token is signed here. */
+const formUrl = (token, lang) => {
+    const preview = PREVIEW_FORM_RE.exec(String(token || ''));
+    const signature = preview && previewSignature(preview[1]);
+    const t = signature ? `${token}.${signature}` : token;
+    return `${siteUrl()}${lang === 'en' ? '/form/' : '/fr/formulaire/'}?t=${encodeURIComponent(t)}`;
+};
+
+module.exports = { renderEmail, linksOf, personalize, plainName, imageUrl, money, wordsOf, formUrl, previewFormId, siteUrl, apiUrl, esc };

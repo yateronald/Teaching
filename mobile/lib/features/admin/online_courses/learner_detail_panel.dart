@@ -7,7 +7,9 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
+import 'help_words.dart';
 import 'online_courses_model.dart';
+import 'points_learner_panel.dart';
 
 /// Shared form for activating or changing a Standard / Exam Simulator / Premium license
 /// (used inside [LearnerDetailPanel] and the Company plan modal).
@@ -289,10 +291,29 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
   String? _error;
   bool _busy = false;
 
+  /// Points and invitations of this learner (null until read).
+  Map<String, dynamic>? _points;
+
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  /// The four figures of the "Points & invitations" card. Never blocks the panel.
+  Future<void> _loadPoints() async {
+    try {
+      final res = await ref.read(apiClientProvider).get(
+        '/admin/learn-points/summary',
+        queryParameters: {'ids': '${widget.userId}'},
+      );
+      if (!mounted) return;
+      final people = J.map(J.map(res.data)['people']);
+      setState(() => _points = J.map(people['${widget.userId}']));
+    } catch (_) {
+      // The card says the figures could not be read; the rest of the panel stays.
+      if (mounted) setState(() => _points = const {'failed': true});
+    }
   }
 
   Future<void> _load() async {
@@ -303,10 +324,12 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
     try {
       final res = await ref.read(apiClientProvider).get('/admin/learners/${widget.userId}');
       if (!mounted) return;
+      final detail = LearnerDetail.fromJson(J.map(res.data));
       setState(() {
-        _d = LearnerDetail.fromJson(J.map(res.data));
+        _d = detail;
         _loading = false;
       });
+      if (detail.role == 'learner') _loadPoints();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -331,10 +354,175 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
     }
   }
 
+  /// Makes a website learner a student of the school, or a former learner a
+  /// learner again, after the administrator confirmed.
+  Future<void> _switchStudent(LearnerDetail d, bool on) async {
+    final fr = context.isFrench;
+    final s = d.student;
+    if (s == null || _busy) return;
+    final first = d.firstName.trim().isNotEmpty ? d.firstName.trim() : d.fullName;
+    final noPassword = !s.hasPassword;
+    final String title, message, confirm;
+    if (on) {
+      title = fr ? 'Donner l’accès étudiant à $first ?' : 'Give $first student access?';
+      message = (fr
+              ? '$first garde son compte, ses cours et son forfait, et reçoit en plus la plateforme étudiant : cours en groupe, réunions et devoirs. Un e-mail le lui annonce.'
+              : '$first keeps the account, courses and plan, and also gets the student platform: classes, meetings and homework. An email tells them.') +
+          (noPassword
+              ? (fr
+                  ? '\n\nCe compte n’a pas de mot de passe (connexion Google) : l’e-mail explique comment en créer un avec « Mot de passe oublié ? ».'
+                  : '\n\nThis account has no password (Google sign-in): the email explains how to create one with “Forgot password?”.')
+              : '');
+      confirm = fr ? 'Donner l’accès' : 'Give access';
+    } else {
+      title = fr ? 'Retirer l’accès étudiant ?' : 'Turn off student access?';
+      message = (fr
+              ? '$first repasse au statut d’apprenant du site : ses sessions sur la plateforme étudiant se ferment tout de suite. Ses cours et son forfait restent.'
+              : '$first becomes a website learner again: their student platform sessions end at once. Courses and plan stay.') +
+          (s.batches > 0
+              ? (fr
+                  ? '\n\nCe compte est inscrit dans ${s.batches} promotion${s.batches > 1 ? 's' : ''} et n’y aura plus accès.'
+                  : '\n\nThis account is in ${s.batches} batch${s.batches > 1 ? 'es' : ''} and will lose access to ${s.batches > 1 ? 'them' : 'it'}.')
+              : '');
+      confirm = fr ? 'Retirer l’accès' : 'Turn off';
+    }
+    final ok = await confirmAdmin(context, title: title, message: message, confirmLabel: confirm, danger: !on);
+    if (!ok || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final res = await ref.read(apiClientProvider).put('/admin/learners/${d.id}/student', data: {'student': on});
+      if (!mounted) return;
+      final body = J.map(res.data);
+      final ended = J.i(body['ended']);
+      final String done;
+      if (body['unchanged'] == true) {
+        done = on ? (fr ? 'Ce compte était déjà étudiant.' : 'This account was already a student.') : (fr ? 'Ce compte était déjà apprenant.' : 'This account was already a learner.');
+      } else if (on) {
+        done = noPassword
+            ? (fr ? 'Accès étudiant donné. L’e-mail explique comment créer un mot de passe.' : 'Student access on. The email explains how to create a password.')
+            : (fr ? 'Accès étudiant donné : un e-mail a été envoyé.' : 'Student access on: an email was sent.');
+      } else {
+        done = ended > 0
+            ? (fr ? 'Accès étudiant retiré. Sessions fermées : $ended.' : 'Student access turned off. Sessions ended: $ended.')
+            : (fr ? 'Accès étudiant retiré.' : 'Student access turned off.');
+      }
+      adminToast(context, done);
+      await _load();
+      widget.onChanged();
+    } catch (e) {
+      if (!mounted) return;
+      adminToast(context, _studentRefusal(e, fr), error: true);
+      // The server knows better: show what it says now.
+      if (HelpWords.code(e).isNotEmpty) await _load();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  String _studentRefusal(Object e, bool fr) {
+    switch (HelpWords.code(e)) {
+      case 'COMPANY_ACCOUNT':
+        return fr ? 'Compte d’entreprise : son accès est géré par l’entreprise.' : 'Company account: its access is managed by the company.';
+      case 'NOT_A_LEARNER':
+        return fr ? 'Seul un apprenant du site peut devenir étudiant ici.' : 'Only a website learner can be made a student here.';
+      case 'SCHOOL_STUDENT':
+        return fr ? 'Cet étudiant a été créé par l’école : modifiez son compte depuis Utilisateurs.' : 'This student was created by the school: change the account from Users.';
+      case 'SUSPENDED':
+        return fr ? 'Ce compte est suspendu : réactivez-le d’abord.' : 'This account is suspended: restore it first.';
+      case 'NOT_READY':
+        return fr
+            ? 'La mise à jour de la base de données qui permet ce passage n’a pas encore été appliquée sur ce serveur.'
+            : 'The database update that allows this has not been applied on this server yet.';
+      case 'CHANGED':
+        return fr ? 'Ce compte vient de changer. Rechargez et réessayez.' : 'This account changed meanwhile. Reload and try again.';
+    }
+    return apiErrorText(context, e);
+  }
+
   Future<void> _launch(Uri uri) async {
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) {
       adminToast(context, context.isFrench ? "Impossible d'ouvrir ce lien." : 'Could not open this link.', error: true);
     }
+  }
+
+  /// Why the plan is Premium, and what is left when the first of the two plans ends.
+  String _combinedNote(BuildContext context, LearnerDetail d, bool fr) {
+    final after = switch (d.planAfter) {
+      'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
+      'standard' => 'Standard',
+      'premium' => fr ? 'Premium (cours)' : 'Premium (courses)',
+      _ => fr ? 'Gratuit' : 'Free',
+    };
+    final why = fr
+        ? 'Premium, car l’apprenant détient les cours et un forfait Simulateur d’examen séparé.'
+        : 'Premium because the learner holds the courses and a separate Exam Simulator plan.';
+    if (d.planUntil == null || d.planAfter.isEmpty) return why;
+    return fr
+        ? '$why À partir du ${AdminFmt.day(context, d.planUntil)}, le forfait sera : $after.'
+        : '$why From ${AdminFmt.day(context, d.planUntil)} the plan is $after.';
+  }
+
+  /// One person's points, on top of this panel.
+  void _openPoints(LearnerDetail d) {
+    showAdminPanel<void>(
+      context,
+      builder: (_) => PointsLearnerPanel(
+        userId: d.id,
+        onChanged: () {
+          if (mounted) _loadPoints();
+          widget.onChanged();
+        },
+      ),
+    );
+  }
+
+  Widget _buildPointsCard(LearnerDetail d, bool fr) {
+    final pts = _points;
+    final failed = pts != null && pts['failed'] == true;
+    final balance = J.i(pts?['balance']);
+    final frozen = pts?['frozen'] == true;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (pts == null)
+          Text(fr ? 'Chargement…' : 'Loading…', style: AppTypography.bodySmall.copyWith(color: AppColors.textSubtle))
+        else if (failed)
+          Text(
+            fr ? 'Les points n’ont pas pu être lus.' : 'The points could not be read.',
+            style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
+          )
+        else
+          AdminGrid(
+            minTileWidth: 130,
+            maxColumns: 2,
+            spacing: 10,
+            children: [
+              _MetaMiniBox(
+                label: fr ? 'Solde' : 'Balance',
+                value: '${AdminFmt.number(context, balance)} pts${frozen ? (fr ? ' · gelés' : ' · frozen') : ''}',
+                valueColor: balance < 0 ? AppColors.bad : null,
+              ),
+              _MetaMiniBox(
+                label: fr ? 'En attente' : 'On hold',
+                value: '${AdminFmt.number(context, J.i(pts['pending']))} pts',
+              ),
+              _MetaMiniBox(label: fr ? 'Amis invités' : 'Friends invited', value: '${J.i(pts['invited'])}'),
+              _MetaMiniBox(label: fr ? 'Amis qui apprennent' : 'Friends learning', value: '${J.i(pts['learning'])}'),
+            ],
+          ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AdminButton(
+            fr ? 'Ouvrir les points' : 'Open points',
+            key: const Key('learner-open-points'),
+            icon: Icons.stars_outlined,
+            primary: false,
+            onPressed: () => _openPoints(d),
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -368,10 +556,10 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
           spacing: 6,
           runSpacing: 6,
           children: [
-            Pill(OnlineFmt.roleLabel(d.role, fr), color: OnlineFmt.roleColor(d.role)),
-            Pill(d.emailVerified ? (fr ? 'Vérifié' : 'Verified') : (fr ? 'Non vérifié' : 'Unverified'), color: d.emailVerified ? AppColors.good : AppColors.textMuted),
-            if (d.googleLinked) const Pill('Google', color: Color(0xFF2563EB)),
-            if (!d.isActive) Pill(fr ? 'Suspendu' : 'Suspended', color: AppColors.bad, solid: true),
+            FitPill(OnlineFmt.roleLabel(d.role, fr), color: OnlineFmt.roleColor(d.role)),
+            FitPill(d.emailVerified ? (fr ? 'Vérifié' : 'Verified') : (fr ? 'Non vérifié' : 'Unverified'), color: d.emailVerified ? AppColors.good : AppColors.textMuted),
+            if (d.googleLinked) const FitPill('Google', color: Color(0xFF2563EB)),
+            if (!d.isActive) FitPill(fr ? 'Suspendu' : 'Suspended', color: AppColors.bad, solid: true),
           ],
         ),
         const SizedBox(height: 12),
@@ -435,6 +623,16 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
             ),
           ],
         ),
+        if (d.goal.isNotEmpty) ...[
+          PanelSection(fr ? 'Son objectif, avec ses propres mots' : 'Goal, in the learner’s words'),
+          AdminCard(
+            padding: const EdgeInsets.all(14),
+            child: SelectableText(
+              d.goal,
+              style: AppTypography.bodyMedium.copyWith(color: AppColors.text, height: 1.5),
+            ),
+          ),
+        ],
         if (d.orgName.isNotEmpty || d.country.isNotEmpty || d.lang.isNotEmpty) ...[
           PanelSection(fr ? 'Profil' : 'Profile context'),
           AdminCard(
@@ -445,9 +643,9 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                 if (d.country.isNotEmpty) InfoRow(icon: Icons.public, label: fr ? 'Pays' : 'Country', value: d.country),
                 if (d.lang.isNotEmpty) InfoRow(icon: Icons.translate, label: fr ? 'Langue' : 'Interface', value: d.lang.toUpperCase()),
                 InfoRow(
-                  icon: Icons.campaign_outlined,
-                  label: fr ? 'E-mails marketing' : 'Marketing emails',
-                  value: d.marketingOptIn ? (fr ? 'Inscrit' : 'Opted in') : (fr ? 'Non' : 'No'),
+                  icon: Icons.mark_email_read_outlined,
+                  label: fr ? 'Leçon de français quotidienne par e-mail' : 'Daily French lesson email',
+                  value: d.marketingOptIn ? (fr ? 'Abonné' : 'Opted in') : (fr ? 'Non' : 'No'),
                 ),
               ],
             ),
@@ -465,7 +663,7 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Pill(
+                    FitPill(
                       OnlineFmt.tierLabel(d.accessPlan == 'free' || d.accessPlan == 'visitor' ? d.accessTier : d.accessPlan, fr),
                       color: OnlineFmt.tierColor(d.accessPlan == 'free' || d.accessPlan == 'visitor' ? d.accessTier : d.accessPlan),
                       icon: d.accessPlan == 'standard'
@@ -476,24 +674,37 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                       solid: true,
                     ),
                     Text(
-                      ((d.accessUntil ?? d.examUntil) != null
-                              ? (fr
-                                  ? 'Actif jusqu’au ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}'
-                                  : 'Active until ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}')
-                              : (fr ? 'Sans date de fin' : 'No end date')) +
-                          (d.accessVia == 'company' ? (fr ? ' (via entreprise)' : ' (via company)') : ''),
+                      (d.accessCombined
+                              ? (d.coursesUntil != null
+                                  ? (fr
+                                      ? 'Cours : actifs jusqu’au ${AdminFmt.day(context, d.coursesUntil)}'
+                                      : 'Courses: active until ${AdminFmt.day(context, d.coursesUntil)}')
+                                  : (fr ? 'Cours : sans date de fin' : 'Courses: no end date'))
+                              : (d.accessUntil ?? d.examUntil) != null
+                                  ? (fr
+                                      ? 'Actif jusqu’au ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}'
+                                      : 'Active until ${AdminFmt.day(context, d.accessUntil ?? d.examUntil)}')
+                                  : (fr ? 'Sans date de fin' : 'No end date')) +
+                          ((d.accessCombined ? d.coursesVia : d.accessVia) == 'company' ? (fr ? ' (via entreprise)' : ' (via company)') : ''),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
                   ],
                 ),
-                if (d.accessPlan == 'standard' && d.hasExamAccess) ...[
+                if (d.accessCombined) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    _combinedNote(context, d, fr),
+                    style: AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.45),
+                  ),
+                ],
+                if ((d.accessPlan == 'standard' || d.accessCombined) && d.hasExamAccess) ...[
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Pill(
+                      FitPill(
                         fr ? 'Portail Simulateur d’examen' : 'Exam Simulator Portal',
                         color: const Color(0xFF0F766E),
                         icon: Icons.assignment_turned_in_outlined,
@@ -522,7 +733,7 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Pill(fr ? 'Compte gratuit' : 'Free account', color: AppColors.good),
+                    FitPill(fr ? 'Compte gratuit' : 'Free account', color: AppColors.good),
                     Text(
                       fr ? 'Accès Module 1 (A1–C2)' : 'Starter Module 1 access across A1–C2 paths',
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
@@ -535,7 +746,7 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Pill(fr ? 'Site désactivé' : 'Website off', color: AppColors.textMuted),
+                    FitPill(fr ? 'Site désactivé' : 'Website off', color: AppColors.textMuted),
                     Text(
                       fr ? 'Portail étudiant / entreprise uniquement' : 'Student / company portal only',
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
@@ -580,6 +791,13 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
             ],
           ),
         ),
+        if (d.student != null && (d.role == 'learner' || d.role == 'student')) ...[
+          PanelSection(fr ? 'Plateforme étudiant' : 'Student platform'),
+          AdminCard(
+            padding: const EdgeInsets.all(14),
+            child: _StudentAccessCard(detail: d, busy: _busy, onSwitch: (on) => _switchStudent(d, on)),
+          ),
+        ],
         if (d.aiCreditsEe != null || d.creditSchedule != null) ...[
           PanelSection(fr ? 'Crédits IA & renouvellement' : 'AI Credits & Drip Schedule'),
           AdminCard(
@@ -592,8 +810,8 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      Pill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
-                      Pill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
+                      FitPill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
+                      FitPill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
                     ],
                   ),
                 if (d.creditSchedule != null) ...[
@@ -744,6 +962,13 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
           ),
         ],
         if (d.role == 'learner') ...[
+          PanelSection(fr ? 'Points et invitations' : 'Points & invitations'),
+          AdminCard(
+            padding: const EdgeInsets.all(14),
+            child: _buildPointsCard(d, fr),
+          ),
+        ],
+        if (d.role == 'learner') ...[
           PanelSection(fr ? 'Statut du compte' : 'Account status'),
           AdminCard(
             padding: const EdgeInsets.all(14),
@@ -809,10 +1034,117 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
   }
 }
 
+/// "Student access": a website learner made a student of the school (same
+/// account, plus the student platform), or back. A student the school
+/// created, or a company account, is not changed here: the card says why.
+class _StudentAccessCard extends StatelessWidget {
+  final LearnerDetail detail;
+  final bool busy;
+  final ValueChanged<bool> onSwitch;
+
+  const _StudentAccessCard({required this.detail, required this.busy, required this.onSwitch});
+
+  @override
+  Widget build(BuildContext context) {
+    final fr = context.isFrench;
+    final s = detail.student!;
+    final caption = AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.4);
+    if (!s.ready) {
+      return Text(
+        fr
+            ? 'La mise à jour de la base de données qui permet de faire d’un apprenant un étudiant n’a pas encore été appliquée sur ce serveur.'
+            : 'The database update that lets a learner become a student has not been applied on this server yet.',
+        style: caption,
+      );
+    }
+    final String? why = s.canSwitch
+        ? null
+        : detail.orgId != null
+            ? (fr ? 'Compte d’entreprise : son accès est géré par l’entreprise.' : 'Company account: its access is managed by the company.')
+            : s.isStudent && !s.formerLearner
+                ? (fr ? 'Étudiant créé par l’école : son compte se modifie depuis Utilisateurs.' : 'Student created by the school: change this account from Users.')
+                : null;
+    final suspended = !detail.isActive && !s.isStudent;
+    final by = s.becameStudentBy;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(fr ? 'Accès étudiant' : 'Student access', style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  const SizedBox(height: 2),
+                  Text(
+                    fr
+                        ? 'Même compte, avec en plus la plateforme étudiant : cours en groupe, réunions, devoirs.'
+                        : 'Same account, plus the student platform: classes, meetings, homework.',
+                    style: caption,
+                  ),
+                ],
+              ),
+            ),
+            if (s.canSwitch) ...[
+              const SizedBox(width: 8),
+              Switch.adaptive(
+                key: const Key('learner-student-switch'),
+                value: s.isStudent,
+                activeTrackColor: AppColors.adminAccent,
+                onChanged: busy || suspended ? null : onSwitch,
+              ),
+            ],
+          ],
+        ),
+        if (s.isStudent && s.formerLearner) ...[
+          const SizedBox(height: 8),
+          Text(
+            fr
+                ? 'Activé le ${AdminFmt.day(context, s.becameStudentAt)}${by.isNotEmpty ? ' par $by' : ''}'
+                : 'Turned on ${AdminFmt.day(context, s.becameStudentAt)}${by.isNotEmpty ? ' by $by' : ''}',
+            style: AppTypography.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
+          ),
+        ],
+        if (why != null) ...[
+          const SizedBox(height: 8),
+          Text(why, style: AppTypography.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600, height: 1.4)),
+        ],
+        if (suspended && s.canSwitch) ...[
+          const SizedBox(height: 8),
+          Text(
+            fr ? 'Compte suspendu : réactivez-le avant de donner l’accès étudiant.' : 'Account suspended: restore it before giving student access.',
+            style: AppTypography.caption.copyWith(color: AppColors.bad, fontWeight: FontWeight.w600),
+          ),
+        ],
+        if (!s.hasPassword && (s.canSwitch || s.isStudent)) ...[
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.warnBg,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.warnBorder),
+            ),
+            child: Text(
+              fr
+                  ? 'Ce compte se connecte avec Google et n’a pas de mot de passe. Pour ouvrir la plateforme étudiant, il faudra en créer un avec « Mot de passe oublié ? » : l’e-mail envoyé l’explique.'
+                  : 'This account signs in with Google and has no password. To open the student platform, a password must be created with “Forgot password?”: the email sent explains how.',
+              style: AppTypography.caption.copyWith(color: const Color(0xFF78350F), height: 1.4),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _MetaMiniBox extends StatelessWidget {
   final String label;
   final String value;
-  const _MetaMiniBox({required this.label, required this.value});
+  final Color? valueColor;
+  const _MetaMiniBox({required this.label, required this.value, this.valueColor});
 
   @override
   Widget build(BuildContext context) {
@@ -828,7 +1160,7 @@ class _MetaMiniBox extends StatelessWidget {
         children: [
           Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600)),
           const SizedBox(height: 3),
-          Text(value, style: AppTypography.bodyMedium.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(value, style: AppTypography.bodyMedium.copyWith(color: valueColor ?? AppColors.ink, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
         ],
       ),
     );
@@ -859,7 +1191,14 @@ class _HistoryRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(OnlineFmt.actionLabel(item.action, fr), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+              Text(
+                item.action == 'student_access' && J.s(item.detail['value']).isNotEmpty
+                    ? (J.s(item.detail['value']) == 'on'
+                        ? (fr ? 'Accès étudiant donné' : 'Student access given')
+                        : (fr ? 'Accès étudiant retiré' : 'Student access turned off'))
+                    : OnlineFmt.actionLabel(item.action, fr),
+                style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+              ),
               Text(
                 '${AdminFmt.dateTime(context, item.createdAt)}${item.actorName.isNotEmpty ? ' · ${item.actorName}' : ''}',
                 style: AppTypography.caption.copyWith(color: AppColors.textMuted),
@@ -993,21 +1332,21 @@ class _ManualExamAccessCardState extends State<_ManualExamAccessCard> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (viaPremium)
-              Pill(
+              FitPill(
                 fr ? 'Inclus via Premium' : 'Included via Premium',
                 color: AppColors.frenchGold,
                 icon: Icons.workspace_premium,
                 solid: true,
               )
             else if (d.hasExamAccess)
-              Pill(
+              FitPill(
                 fr ? 'Portail actif' : 'Portal active',
                 color: const Color(0xFF0F766E),
                 icon: Icons.assignment_turned_in_outlined,
                 solid: true,
               )
             else
-              Pill(fr ? 'Non activé' : 'Not enabled', color: AppColors.textMuted),
+              FitPill(fr ? 'Non activé' : 'Not enabled', color: AppColors.textMuted),
             Text(
               d.hasExamAccess
                   ? (d.examUntil != null
@@ -1041,9 +1380,9 @@ class _ManualExamAccessCardState extends State<_ManualExamAccessCard> {
                   style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600),
                 ),
               ),
-              Pill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
+              FitPill('EE: ${d.aiCreditsEe ?? 0}', color: const Color(0xFF4F46E5)),
               const SizedBox(width: 6),
-              Pill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
+              FitPill('EO: ${d.aiCreditsEo ?? 0}', color: const Color(0xFF0F766E)),
             ],
           ),
         ),

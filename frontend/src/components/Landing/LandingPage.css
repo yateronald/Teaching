@@ -516,12 +516,6 @@ body:has(.lp) { min-width: 0; }
 .lp-exam-demo h3 { font-size: 17.5px; font-weight: 750; letter-spacing: -0.02em; }
 .lp-exam-demo p { max-width: 700px; margin-top: 5px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .lp-exam-demo .lp-btn { flex-shrink: 0; font-size: 13.5px; }
-.lp-pricing-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
-.lp-pricing-toolbar > p { font-size: 13.5px; font-weight: 650; color: var(--muted); }
-.lp-currency { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); }
-.lp-currency button { min-height: 38px; padding: 6px 14px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 700; color: var(--muted); transition: background 0.16s, color 0.16s; }
-.lp-currency button:hover { background: var(--paper-2); color: var(--ink); }
-.lp-currency button[aria-pressed='true'] { background: var(--ink); color: #fff; }
 .lp-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
 .lp-price-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(22px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
 .lp-price-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
@@ -843,8 +837,6 @@ body:has(.lp) { min-width: 0; }
   .lp-price-card header > p { min-height: 0; }
   .lp-price-card .lp-btn { font-size: 15px; }
   .lp-price-amount { font-size: clamp(30px, 9vw, 38px); }
-  .lp-currency { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .lp-currency button { min-height: 44px; }
   .lp-lesson-photo figcaption { padding: 16px; gap: 12px; }
   .lp { font-size: 15px; }
   .lp-announce-text { display: none; }
@@ -1053,6 +1045,12 @@ body:has(.lp) { min-width: 0; }
   background: #ccfbf1; color: #115e59; border-color: #5eead4;
 }
 .lp-um-item.is-exam:hover .anticon { color: #115e59; }
+/* The way to the account's other platform. */
+.lp-um-item.is-switch { margin-bottom: 4px; border: 1px solid var(--blue-line, #ccd6e1); background: var(--blue-soft, #edf1f5); color: var(--blue, #183961); }
+.lp-um-item.is-switch .anticon { color: var(--blue, #183961); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.lp-um-item.is-switch:hover, .lp-um-item.is-switch:focus-visible { border-color: var(--blue, #183961); background: #e3eaf3; }
+.lp-um-item.is-switch:hover .anticon-swap { transform: rotate(180deg); }
+.lp-um-item.is-switch:disabled { opacity: 0.7; cursor: default; }
 .lp-um-item.is-danger { color: #a8071a; }
 .lp-um-item.is-danger .anticon { color: #cf1322; }
 .lp-um-item.is-danger:hover, .lp-um-item.is-danger:focus-visible { background: #fff5f5; color: #a8071a; }
@@ -1229,6 +1227,27 @@ body:has(.lp) { min-width: 0; }
   border-color: rgba(168, 51, 66, 0.36);
   background: linear-gradient(180deg, #fff6f7 0%, #ffffff 34%);
   box-shadow: inset 0 3px 0 var(--red), 0 18px 40px -24px rgba(168, 51, 66, 0.28);
+}
+/* A plan on special offer (set by the administrator): red frame, red corner label, end date. */
+.lp-live-card.has-offer,
+.lp-live-card.is-exam.has-offer,
+.lp-live-card.is-featured.has-offer {
+  border: 2px solid #c2273a;
+  box-shadow: 0 0 0 4px rgba(194, 39, 58, 0.08), 0 22px 44px -26px rgba(194, 39, 58, 0.42);
+}
+.lp-offer-pill {
+  position: absolute; top: -13px; left: 20px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #dc2f45 0%, #b3192d 100%);
+  color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(179, 25, 45, 0.65);
+}
+.lp-offer-pill .anticon { font-size: 12px; }
+.lp-offer-note {
+  margin: 9px 0 0; padding: 6px 10px;
+  border: 1px solid #fecdd3; border-radius: 10px; background: #fff1f2;
+  color: #9f1239; font-size: 12px; font-weight: 700; line-height: 1.4;
 }
 .lp-live-card-top {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;

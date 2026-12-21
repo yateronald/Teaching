@@ -1,6 +1,8 @@
 // Payment helpers shared by the account pages (see Billing.tsx & SubscriptionPage.tsx).
 import type { Lang } from '../types';
+import { locale } from '../../locale/core';
 import { apiUrl, siteApi } from './api';
+import { errorText } from './copy';
 
 export type PaidPlanTier = 'standard' | 'exam' | 'premium';
 export type BillingPeriod = 'monthly' | 'quarterly' | 'semiannual' | 'yearly';
@@ -18,7 +20,6 @@ export interface Offer {
   amount: number;
   currency: string;
   recurring: boolean;
-  charge?: { amount: number; currency: string; fx_rate: number } | null;
 }
 
 export interface PlanPeriodOffer {
@@ -32,7 +33,12 @@ export interface PlanPeriodOffer {
   recurring: boolean;
   active: boolean;
   configured?: boolean;
-  charge?: { amount: number; currency: string; fx_rate: number } | null;
+}
+
+/** A plan's price shown as a special offer, set by the administrator: it ends at `ends_at` (the close of `ends_on`, UTC). */
+export interface PlanSpecialOffer {
+  ends_on: string;
+  ends_at: string;
 }
 
 export interface PlanCatalog {
@@ -44,9 +50,40 @@ export interface PlanCatalog {
   premium_eo_credits?: number;
   tiers: {
     free: { active: boolean };
-    standard: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer> };
-    exam?: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer> };
-    premium: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer> };
+    standard: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer>; special?: PlanSpecialOffer | null };
+    exam?: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer>; special?: PlanSpecialOffer | null };
+    premium: { active: boolean; periods: Record<BillingPeriod, PlanPeriodOffer>; special?: PlanSpecialOffer | null };
+  };
+}
+
+/** The special offer of a plan, while it lasts (a page left open past its end stops showing it). */
+export function specialOfferOf(catalog: PlanCatalog | null | undefined, tier: PaidPlanTier): PlanSpecialOffer | null {
+  const s = catalog?.tiers?.[tier]?.special;
+  if (!s || !s.ends_at) return null;
+  return Date.parse(s.ends_at) > Date.now() ? s : null;
+}
+
+const readingIndex = (lang: Lang) => (lang === 'fr' ? 1 : locale() === 'hi' ? 2 : locale() === 'pa' ? 3 : 0);
+
+/**
+ * The words of a special offer, in the four reading languages of the learner's space:
+ * the red label, and the line under a price ("Special offer price, valid until 31 December 2026.").
+ */
+export function specialOfferCopy(lang: Lang, s: PlanSpecialOffer) {
+  const i = readingIndex(lang);
+  let day = s.ends_on;
+  try {
+    day = new Intl.DateTimeFormat(['en-GB', 'fr-FR', 'hi-IN', 'pa-IN'][i], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(`${s.ends_on}T12:00:00Z`));
+  } catch { /* the plain date */ }
+  return {
+    tag: ['Special offer', 'Offre spéciale', 'विशेष ऑफ़र', 'ਵਿਸ਼ੇਸ਼ ਪੇਸ਼ਕਸ਼'][i],
+    until: [
+      `Special offer price, valid until ${day}.`,
+      `Tarif spécial, valable jusqu’au ${day}.`,
+      `यह विशेष ऑफ़र कीमत ${day} तक है।`,
+      `ਇਹ ਵਿਸ਼ੇਸ਼ ਪੇਸ਼ਕਸ਼ ਵਾਲੀ ਕੀਮਤ ${day} ਤੱਕ ਹੈ।`,
+    ][i],
   };
 }
 
@@ -114,14 +151,22 @@ export const formatPrice = (amount: number, currency: string, lang: Lang) => {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).format(amount / 100);
-    return cur === 'USD' && lang === 'fr' ? out.replace(/\s*US\b/, '') : out;
+    return cur === 'USD' ? (lang === 'fr' ? out.replace(/\s*US\b/, '') : out.replace(/^\$\s/, '$')) : out;
   } catch {
     return `${(amount / 100).toFixed(digits)} ${cur}`;
   }
 };
 
+/** The payment company that serves the checkout. */
+export type PayProvider = 'paystack' | 'polar';
+
+/** The payment page must be the payment company's own checkout, nothing else. */
+export const isCheckoutUrl = (url: string): boolean =>
+  /^https:\/\/checkout\.paystack\.com\//.test(url) || /^https:\/\/(sandbox\.|buy\.)?polar\.sh\//.test(url);
+
 export interface PublicCatalogResponse {
   enabled: boolean;
+  provider: PayProvider;
   mode: 'free' | 'premium';
   exam_sales_enabled: boolean;
   offers: Offer[];
@@ -218,6 +263,7 @@ export async function fetchPublicBillingCatalog(force = false): Promise<PublicCa
       .then((res) => {
         const normalized: PublicCatalogResponse = {
           enabled: !!res.enabled,
+          provider: res.provider === 'polar' ? 'polar' : 'paystack',
           mode: res.mode === 'free' ? 'free' : 'premium',
           exam_sales_enabled: Boolean(res.exam_sales_enabled),
           offers: Array.isArray(res.offers) ? res.offers : [],
@@ -234,11 +280,53 @@ export async function fetchPublicBillingCatalog(force = false): Promise<PublicCa
   return catalogInflight;
 }
 
-/** Starts the payment of an offer: the server opens Paystack's checkout, we go there. */
-export async function startCheckout(code: string, lang: Lang): Promise<void> {
-  const { url } = await siteApi<{ url: string }>('/learn/billing/checkout', { body: { offer: code, lang } });
-  if (!/^https:\/\/checkout\.paystack\.com\//.test(url)) throw { code: 'PROVIDER', error: '' };
+/**
+ * Starts the payment of an offer: the server opens the checkout (Paystack's or Polar's), we go there.
+ * With a voucher, the server checks it again and opens the payment at the lowered price itself.
+ */
+export async function startCheckout(code: string, lang: Lang, voucher?: string | null): Promise<void> {
+  const { url } = await siteApi<{ url: string }>('/learn/billing/checkout', { body: { offer: code, lang, ...(voucher ? { voucher } : {}) } });
+  if (!isCheckoutUrl(url)) throw { code: 'PROVIDER', error: '' };
   window.location.assign(url);
+}
+
+// ── Vouchers (special offers) ──
+/** What a code does to one plan, as the server works it out (amounts in cents). */
+export interface VoucherQuote {
+  code: string;
+  name: string;
+  discount_type: 'percent' | 'fixed';
+  percent_off: number | null;
+  amount_off: number | null;
+  offer: string;
+  amount_before: number;
+  discount: number;
+  amount_after: number;
+  currency: string;
+  ends_at: string | null;
+}
+
+/** A code chosen for this account by the team, still usable. */
+export interface MyVoucher {
+  code: string;
+  name: string;
+  discount_type: 'percent' | 'fixed';
+  percent_off: number | null;
+  amount_off: number | null;
+  plan_codes: string[] | null;
+  ends_at: string | null;
+}
+
+/** Codes are letters, digits and dashes: anything else is dropped before asking. */
+export const cleanVoucherCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+
+export function quoteVoucher(code: string, offer: string): Promise<VoucherQuote> {
+  return siteApi<VoucherQuote>('/learn/billing/voucher', { body: { code: cleanVoucherCode(code), offer } });
+}
+
+export async function fetchMyVouchers(): Promise<MyVoucher[]> {
+  const res = await siteApi<{ vouchers?: MyVoucher[] }>('/learn/billing/vouchers');
+  return Array.isArray(res.vouchers) ? res.vouchers : [];
 }
 
 /** Downloads an official PDF invoice for a confirmed payment. */
@@ -261,15 +349,86 @@ export async function downloadInvoicePdf(reference: string, filename?: string): 
   window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-/** Mints a revocable portal JWT for a signed-in subscriber and opens the Exam Simulator Portal. */
-export async function launchExamPortal(signOutOthers = false): Promise<void> {
-  const res = await siteApi<{ token: string; redirect: string }>('/site-auth/exam-portal-token', {
+/** Only the Exam Simulator's own pages (and a student's Exam Preparation) may be named as the place to open. */
+const portalTarget = (target?: string) => (target && /^\/app\/(exam-(home|practice|results)|my-exams)(\?[\w=&-]*)?$/.test(target) ? target : null);
+
+/** Asks the server for an Exam Simulator sign-in for this website account, and keeps it on this device. */
+async function mintExamPortalToken(signOutOthers: boolean): Promise<{ token: string | null; redirect: string }> {
+  const res = await siteApi<{ token: string | null; redirect: string }>('/site-auth/exam-portal-token', {
     body: signOutOthers ? { sign_out_others: true } : {},
   });
   if (res.token) {
     try { localStorage.setItem('token', res.token); } catch { /* ignore */ }
   }
-  window.location.assign(res.redirect || '/app/exam-home');
+  return res;
+}
+
+/** Mints a revocable portal JWT for a signed-in subscriber and opens the Exam Simulator Portal (on `target`, one of its pages). */
+export async function launchExamPortal(signOutOthers = false, target?: string): Promise<void> {
+  const res = await mintExamPortalToken(signOutOthers);
+  window.location.assign(portalTarget(target) || res.redirect || '/app/exam-home');
+}
+
+export type ExamRoomSession =
+  | { ok: true }
+  /** A team account: its exam pages open in the portal itself, behind the portal's own sign-in. */
+  | { ok: false; portalOnly: true; redirect: string }
+  | { ok: false; portalOnly?: false; cancelled?: boolean; error?: string };
+
+/** Why the Exam Simulator did not open: its refusals carry the sentence for the reader in `message`. */
+function refusalText(lang: Lang, raw: unknown, failed: string): string {
+  const e = (raw || {}) as { code?: string; message?: string; error?: string };
+  return errorText(lang, { code: e.code, error: e.message || e.error }, failed);
+}
+
+/**
+ * An Exam Simulator sign-in on this device for the website account `userId`,
+ * without leaving the page: the exam pages shown inside the learner's space use it.
+ * The sign-in already on this device is kept when the server still accepts it AND
+ * it belongs to the same account (no new session is opened, so the device limit is
+ * not used up); otherwise a new one is asked for, with the same 2-device rule.
+ */
+export async function ensureExamRoomSession(lang: Lang, userId: number): Promise<ExamRoomSession> {
+  const fr = lang === 'fr';
+  const failed = fr ? 'Impossible d’ouvrir le Simulateur d’examen. Réessayez.' : 'Could not open the Exam Simulator. Please try again.';
+  let stored: string | null = null;
+  try { stored = localStorage.getItem('token'); } catch { /* private mode */ }
+  if (stored) {
+    try {
+      const res = await fetch(apiUrl('/auth/verify'), { headers: { Authorization: `Bearer ${stored}` }, cache: 'no-store' });
+      if (res.ok) {
+        const body = await res.json().catch(() => null) as { user?: { id?: number } } | null;
+        if (Number(body?.user?.id) === Number(userId)) return { ok: true };
+      }
+    } catch {
+      return { ok: false, error: failed };
+    }
+  }
+  const mint = async (signOutOthers: boolean): Promise<ExamRoomSession> => {
+    const res = await mintExamPortalToken(signOutOthers);
+    if (res.token) return { ok: true };
+    return { ok: false, portalOnly: true, redirect: /^\/app\/[\w/-]*$/.test(String(res.redirect || '')) ? res.redirect : '/app/' };
+  };
+  try {
+    return await mint(false);
+  } catch (raw) {
+    const err = (raw || {}) as { code?: string; message?: string; error?: string; can_sign_out_others?: boolean };
+    if (err.code === 'SESSION_LIMIT' && err.can_sign_out_others && typeof window !== 'undefined') {
+      const msg = fr
+        ? 'Votre compte Simulateur d’examen est déjà ouvert sur 2 appareils. Déconnecter les autres appareils pour continuer ici ?'
+        : 'Your Exam Simulator account is already active on 2 devices. Sign out the other devices and continue here?';
+      if (!window.confirm(msg)) return { ok: false, cancelled: true };
+      try {
+        return await mint(true);
+      } catch (again) {
+        return { ok: false, error: refusalText(lang, again, failed) };
+      }
+    }
+    if (err.code === 'SESSION_LIMIT' || err.code === 'SESSION_TAKEOVER_BLOCKED') {
+      return { ok: false, error: refusalText(lang, err, fr ? 'Limite de 2 appareils atteinte sur le Simulateur d’examen.' : 'The 2-device limit of the Exam Simulator has been reached.') };
+    }
+    return { ok: false, error: refusalText(lang, err, failed) };
+  }
 }
 
 /**
@@ -278,9 +437,10 @@ export async function launchExamPortal(signOutOthers = false): Promise<void> {
  */
 export async function launchExamPortalWithConfirm(
   lang: Lang,
+  target?: string,
 ): Promise<{ ok: true } | { ok: false; cancelled?: boolean; error?: string }> {
   try {
-    await launchExamPortal(false);
+    await launchExamPortal(false, target);
     return { ok: true };
   } catch (raw) {
     const err = (raw || {}) as {
@@ -295,13 +455,12 @@ export async function launchExamPortalWithConfirm(
         : 'Your Exam Simulator account is already active on 2 devices. Sign out the other devices and open here now?';
       if (window.confirm(msg)) {
         try {
-          await launchExamPortal(true);
+          await launchExamPortal(true, target);
           return { ok: true };
         } catch (retryRaw) {
-          const retryErr = (retryRaw || {}) as { message?: string; error?: string };
           return {
             ok: false,
-            error: retryErr.message || retryErr.error || (lang === 'fr'
+            error: refusalText(lang, retryRaw, lang === 'fr'
               ? 'Impossible d’ouvrir le portail Simulateur d’examen.'
               : 'Could not open the Exam Simulator Portal.'),
           };
@@ -312,14 +471,14 @@ export async function launchExamPortalWithConfirm(
     if (err.code === 'SESSION_LIMIT' || err.code === 'SESSION_TAKEOVER_BLOCKED') {
       return {
         ok: false,
-        error: err.message || (lang === 'fr'
+        error: refusalText(lang, err, lang === 'fr'
           ? 'Limite de 2 appareils atteinte sur le portail Simulateur d’examen.'
           : 'The 2-device limit on the Exam Simulator Portal has been reached.'),
       };
     }
     return {
       ok: false,
-      error: err.message || err.error || (lang === 'fr'
+      error: refusalText(lang, err, lang === 'fr'
         ? 'Impossible d’ouvrir le portail Simulateur d’examen.'
         : 'Could not open the Exam Simulator Portal.'),
     };

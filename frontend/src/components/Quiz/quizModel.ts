@@ -5,6 +5,7 @@
 ══════════════════════════════════════════ */
 import { GRADE_BANDS, PASS_MARK, bandFor, gradeFromPercent } from '../../utils/grading';
 import { isoToWall, wallToIso } from '../../utils/zonedTime';
+import { csvCell } from '../Admin/Marketing/marketingModel';
 
 export { PASS_MARK, gradeFromPercent };
 
@@ -487,10 +488,6 @@ export const summarize = (rows: ResultRow[]) => {
 
 export const csvOf = (rows: ResultRow[], tz: string) => {
     const when = makeWhen(tz);
-    const cell = (v: unknown) => {
-        const s = v === null || v === undefined ? '' : String(v);
-        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
     const statusLabel: Record<SubmissionStatus, string> = { not_started: 'Not started', in_progress: 'In progress', submitted: 'Submitted', auto_submitted: 'Auto-submitted', graded: 'Submitted' };
     const head = ['Student', 'Email', 'Batches', 'Status', 'Score', 'Out of', 'Percent', 'Grade', 'Minutes', 'Submitted'];
     const body = rows.map(r => [
@@ -499,5 +496,5 @@ export const csvOf = (rows: ResultRow[], tz: string) => {
         r.percentage === null ? '' : Math.round(r.percentage), r.percentage === null ? '' : gradeFromPercent(r.percentage),
         r.minutes ?? '', r.submittedAt ? when.at(r.submittedAt) : '',
     ]);
-    return [head, ...body].map(line => line.map(cell).join(',')).join('\r\n');
+    return [head, ...body].map(line => line.map(csvCell).join(',')).join('\r\n');
 };

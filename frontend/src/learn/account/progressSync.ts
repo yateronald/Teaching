@@ -34,6 +34,8 @@ export interface SyncStatusSnapshot {
   status: SyncStateKind;
   lastSyncedAt: number | null;
   pendingChanges: boolean;
+  /** The user whose first load from the server has finished (with or without success). */
+  settledFor?: number | null;
 }
 
 interface ServerProgressResponse {
@@ -97,8 +99,10 @@ export function getSyncStatusSnapshot(): SyncStatusSnapshot {
  */
 export function useProgressLoaded(): boolean {
   const account = useAccount();
-  const { status } = useSyncStatus();
-  return account.status !== 'unknown' && (!account.user || status !== 'hydrating');
+  const { status, settledFor } = useSyncStatus();
+  // Only the first load waits: a retry after a failed load (offline, server down) must
+  // not swap the page for its skeleton every few seconds and lose what the learner does.
+  return account.status !== 'unknown' && (!account.user || status !== 'hydrating' || settledFor === account.user.id);
 }
 
 export function useSyncStatus(): SyncStatusSnapshot & { retrySyncNow: () => void } {
@@ -544,6 +548,7 @@ async function syncUserFromServer(uid: number): Promise<void> {
       });
     } finally {
       if (hydratingUid === uid) hydratingPromise = null;
+      if (signedInUserId() === uid && syncStatus.settledFor !== uid) setSyncStatus({ settledFor: uid });
     }
   })();
 

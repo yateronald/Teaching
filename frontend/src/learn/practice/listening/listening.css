@@ -167,6 +167,14 @@
 .rxl-player-card.is-pinned .rxl-voices button, .rxl-player-card.is-pinned .rxl-rate select { min-height: 34px; padding: 4px 8px; }
 /* The speed keeps its select; its visible label is dropped (still read by screen readers). */
 .rxl-player-card.is-pinned .rxl-rate { gap: 0; font-size: 0; }
+/* In the learner's space the bar floats just below the top bar, as a light glass card. */
+.ws-frame .rxl-player-card.is-pinned {
+  padding: 8px 12px; border: 1px solid #dbe4f1; border-radius: 16px;
+  background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow: 0 18px 38px -22px rgba(14, 31, 77, .55), 0 2px 8px rgba(14, 31, 77, .06);
+}
+/* The 10 px above it are filled with the page colour, so the text scrolling by never shows between the two bars. */
+.ws-frame .rxl-player-card.is-pinned::before { content: ''; position: absolute; left: -1px; right: -1px; bottom: calc(100% + 1px); height: 11px; background: #f5f8fc; pointer-events: none; }
 @keyframes rxl-pin { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .rxl-player-card.is-pinned { animation: none; } }
 .rxl-first { margin-top: 12px; }

@@ -12,6 +12,7 @@ import '../../../core/widgets/timezone_picker_field.dart';
 import '../../teacher/meetings/screens/pre_join_screen.dart';
 import '../common/admin_kit.dart';
 import 'demo_model.dart';
+import 'demo_status_panel.dart';
 
 const _brandNavy = Color(0xFF183961);
 const _brandSoft = Color(0xFFEDF2F8);
@@ -101,6 +102,31 @@ bool _isLongText(String raw, [int limit = 32]) {
   return s.length > limit || s.contains('\n');
 }
 
+/// Opens the form that schedules (or reschedules) the demo of [request].
+/// True when a demo was saved.
+Future<bool> showDemoScheduleForm(BuildContext context, Map<String, dynamic> request, {Map<String, dynamic>? prefillSlot}) async {
+  final done = await showAdminPanel<bool>(context, builder: (_) => _ScheduleForm(request: request, prefillSlot: prefillSlot));
+  return done == true;
+}
+
+/// Opens the form that asks the visitor of [request] for their availability.
+/// True when the request was sent.
+Future<bool> showDemoAvailabilityForm(BuildContext context, Map<String, dynamic> request) async {
+  final done = await showAdminPanel<bool>(context, builder: (_) => _AskAvailabilityForm(request: request));
+  return done == true;
+}
+
+/// "09:12" (or "9:12 AM") right now in the time zone [iana]; empty when the
+/// zone is unknown.
+String _nowIn(String iana, bool fr) {
+  if (!ScheduleTz.isValid(iana)) return '';
+  final t = ScheduleTz.utcToWallClock(DateTime.now().toUtc(), iana);
+  final mm = t.minute.toString().padLeft(2, '0');
+  if (fr) return '${t.hour.toString().padLeft(2, '0')}:$mm';
+  final h12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
+  return '$h12:$mm ${t.hour >= 12 ? 'PM' : 'AM'}';
+}
+
 /// One demo request: where it stands, what the visitor answered, and the
 /// actions that move it forward (contact, schedule, complete, cancel).
 class DemoDetailPanel extends ConsumerStatefulWidget {
@@ -163,6 +189,7 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
 
   Future<void> _setStatus(String status, {String? notes}) async {
     final fr = context.isFrench;
+    final sameStatus = status == _status;
     setState(() => _busy = true);
     try {
       await ref.read(apiClientProvider).patch('/demo-requests/$_id/status', data: {
@@ -173,9 +200,10 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
       setState(() {
         _d['status'] = status;
         _d['notes'] = notes ?? _notes.text;
+        if (notes != null && _notes.text != notes) _notes.text = notes;
         _notesDirty = false;
       });
-      adminToast(context, status == _status && notes != null ? (fr ? 'Note enregistrée' : 'Note saved') : (fr ? 'Statut : ${Demo.statusLabel(status, fr)}' : 'Status: ${Demo.statusLabel(status, fr)}'));
+      adminToast(context, sameStatus ? (fr ? 'Note enregistrée' : 'Note saved') : (fr ? 'Statut : ${Demo.statusLabel(status, fr)}' : 'Status: ${Demo.statusLabel(status, fr)}'));
       await _reload();
     } catch (e) {
       if (mounted) adminToast(context, apiErrorText(context, e), error: true);
@@ -242,54 +270,18 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
     }
   }
 
+  /// Changes the status and the note together, as on the web.
   Future<void> _openStatusSheet() async {
-    final fr = context.isFrench;
-    final picked = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.pureWhite,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                fr ? 'Mettre à jour le statut' : 'Update request status',
-                style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: _brandInk),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final s in Demo.statuses)
-                    ChoiceChip(
-                      label: Text(Demo.statusLabel(s, fr)),
-                      selected: _status == s,
-                      selectedColor: Demo.statusColor(s).withValues(alpha: 0.14),
-                      side: BorderSide(color: _status == s ? Demo.statusColor(s) : AppColors.border),
-                      labelStyle: AppTypography.caption.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: _status == s ? Demo.statusColor(s) : AppColors.text,
-                      ),
-                      showCheckmark: false,
-                      onSelected: (_) => Navigator.of(ctx).pop(s),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (!mounted || picked == null || picked == _status) return;
-    if (picked == 'demo_scheduled') {
+    final picked = await showDemoStatusPanel(context, _d);
+    if (!mounted || picked == null) return;
+    if (picked.status == 'demo_scheduled' && _status != 'demo_scheduled') {
+      // The date comes first; the note typed is kept in the notes box.
+      if (picked.notes != _notes.text) _notes.text = picked.notes;
       await _schedule();
-    } else {
-      await _setStatus(picked);
+      return;
     }
+    if (picked.status == _status && picked.notes == J.s(_d['notes'])) return;
+    await _setStatus(picked.status, notes: picked.notes);
   }
 
   /// The one action that moves the request forward, as on the web.
@@ -300,7 +292,7 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
     }
     switch (_status) {
       case 'new':
-        return (fr ? 'Demander dispos' : 'Ask availability', Icons.send_outlined, _askAvailability);
+        return (fr ? 'Demander ses disponibilités' : 'Ask for availability', Icons.send_outlined, _askAvailability);
       case 'contacted':
         return (fr ? 'Planifier' : 'Schedule demo', Icons.event, () => _schedule());
       case 'demo_scheduled':
@@ -353,12 +345,7 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                 // ── Centered hero header ──
                 Container(
                   decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xFFF3F7FC), AppColors.pureWhite],
-                      stops: [0.0, 0.9],
-                    ),
+                    color: _brandCardHead,
                     border: Border(bottom: BorderSide(color: Color(0xFFF1F4F9))),
                   ),
                   padding: const EdgeInsets.fromLTRB(18, 14, 14, 18),
@@ -427,38 +414,50 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 8,
-                        runSpacing: 8,
+                      // The ways to reach the prospect, side by side on one line.
+                      Row(
                         children: [
-                          _QuickActionChip(
-                            icon: Icons.mail_outline,
-                            label: fr ? 'E-mail' : 'Email',
-                            onTap: email.isEmpty ? null : () => _launch(Uri(scheme: 'mailto', path: email)),
+                          Expanded(
+                            child: _QuickAction(
+                              icon: Icons.mail_outline,
+                              label: fr ? 'E-mail' : 'Email',
+                              onTap: email.isEmpty ? null : () => _launch(Uri(scheme: 'mailto', path: email)),
+                            ),
                           ),
-                          if (rawPhone.isNotEmpty)
-                            _QuickActionChip(
-                              icon: Icons.phone_outlined,
-                              label: fr ? 'Appeler' : 'Call',
-                              onTap: () => _launch(Uri(scheme: 'tel', path: rawPhone.replaceAll(' ', ''))),
+                          if (rawPhone.isNotEmpty) ...[
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: _QuickAction(
+                                icon: Icons.phone_outlined,
+                                label: fr ? 'Appeler' : 'Call',
+                                onTap: () => _launch(Uri(scheme: 'tel', path: rawPhone.replaceAll(' ', ''))),
+                              ),
                             ),
-                          if (waDigits.length >= 7)
-                            _QuickActionChip(
-                              icon: Icons.chat_outlined,
-                              iconColor: _waGreen,
-                              label: 'WhatsApp',
-                              onTap: () => _launch(Uri.parse('https://wa.me/$waDigits')),
+                          ],
+                          if (waDigits.length >= 7) ...[
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: _QuickAction(
+                                icon: Icons.chat_outlined,
+                                iconColor: _waGreen,
+                                label: 'WhatsApp',
+                                onTap: () => _launch(Uri.parse('https://wa.me/$waDigits')),
+                              ),
                             ),
-                          _QuickActionChip(
-                            icon: Icons.copy_outlined,
-                            label: fr ? 'Copier' : 'Copy email',
-                            onTap: email.isEmpty
-                                ? null
-                                : () {
-                                    Clipboard.setData(ClipboardData(text: email));
-                                    adminToast(context, fr ? 'E-mail copié' : 'Email copied');
-                                  },
+                          ],
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _QuickAction(
+                              icon: Icons.copy_outlined,
+                              label: fr ? 'Copier' : 'Copy',
+                              tooltip: fr ? 'Copier l’e-mail' : 'Copy the email',
+                              onTap: email.isEmpty
+                                  ? null
+                                  : () {
+                                      Clipboard.setData(ClipboardData(text: email));
+                                      adminToast(context, fr ? 'E-mail copié' : 'Email copied');
+                                    },
+                            ),
                           ),
                         ],
                       ),
@@ -479,11 +478,7 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                     child: Container(
                       padding: const EdgeInsets.all(13),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFF3F7FC), AppColors.pureWhite],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: _brandCardHead,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: _brandBorder),
                       ),
@@ -526,8 +521,13 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                                         style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: _brandInk)),
                                     if (teacher.isNotEmpty)
                                       Text(fr ? 'avec $teacher' : 'with $teacher', style: AppTypography.caption.copyWith(color: _brandMuted)),
-                                    if (tzName.isNotEmpty)
-                                      Text(fr ? 'Fuseau : $tzName' : 'Their timezone: $tzName', style: AppTypography.caption.copyWith(color: _brandMuted)),
+                                    if (ScheduleTz.isValid(tzName))
+                                      Text(
+                                        '${fr ? 'Pour le prospect' : 'For the prospect'} : ${ScheduleTz.formatInstantInZone(scheduled.toUtc(), tzName, fr: fr)}',
+                                        style: AppTypography.caption.copyWith(color: _brandMuted),
+                                      )
+                                    else if (tzName.isNotEmpty)
+                                      Text(fr ? 'Fuseau du prospect : $tzName' : 'Their timezone: $tzName', style: AppTypography.caption.copyWith(color: _brandMuted)),
                                   ],
                                 ),
                               ),
@@ -606,7 +606,7 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                         ? OutlinedButton.icon(
                             onPressed: _busy ? null : _askAvailability,
                             icon: const Icon(Icons.send_outlined, size: 15),
-                            label: Text(hasAv ? (fr ? 'Nouveau lien' : 'Send new link') : (fr ? 'Demander dispos' : 'Ask for availability')),
+                            label: Text(hasAv ? (fr ? 'Nouveau lien' : 'Send new link') : (fr ? 'Demander ses disponibilités' : 'Ask for availability')),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: _brandNavy,
                               backgroundColor: AppColors.pureWhite,
@@ -843,8 +843,10 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                         _KvRow(
                           icon: Icons.public,
                           label: fr ? 'Fuseau horaire' : 'Timezone',
-                          valueText: tzName.isEmpty ? '-' : tzName.replaceAll('_', ' '),
-                          stacked: _isLongText(tzName, 30),
+                          valueText: tzName.isEmpty
+                              ? '-'
+                              : '${tzName.replaceAll('_', ' ')}${_nowIn(tzName, fr).isEmpty ? '' : (fr ? ' · il est ${_nowIn(tzName, fr)} là-bas' : ' · ${_nowIn(tzName, fr)} there now')}',
+                          stacked: tzName.isNotEmpty,
                           isLast: true,
                         ),
                       ],
@@ -871,13 +873,15 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                               icon: Icons.emoji_events_outlined,
                               label: fr ? 'Examen' : 'Exam',
                               inset: false,
-                              valueWidget: _ProfilePill(text: J.s(d['target_exam']).isEmpty ? '-' : J.s(d['target_exam'])),
+                              valueWidget: _ProfilePill(text: J.s(d['target_exam']).isEmpty ? '-' : Demo.examLabel(J.s(d['target_exam']), fr)),
                             ),
                             _KvRow(
                               icon: Icons.event_outlined,
                               label: fr ? "Date d'examen" : 'Exam date',
                               inset: false,
-                              valueText: J.s(d['exam_date']).isEmpty ? (fr ? 'Pas encore réservée' : 'Not booked yet') : AdminFmt.day(context, J.date(d['exam_date'])),
+                              valueText: J.s(d['exam_date']).isEmpty
+                                  ? (fr ? 'Pas encore réservée' : 'Not booked yet')
+                                  : '${AdminFmt.day(context, J.date(d['exam_date']))}${Demo.daysToExam(d['exam_date'], fr).isEmpty ? '' : ' · ${Demo.daysToExam(d['exam_date'], fr)}'}',
                             ),
                             _KvRow(
                               icon: Icons.flag_outlined,
@@ -889,17 +893,21 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
                               icon: Icons.star_outline,
                               label: fr ? 'Déjà passé' : 'Sat it before',
                               inset: false,
-                              isLast: Demo.skillsLabel(J.s(d['skills']), fr).isEmpty,
+                              isLast: Demo.skillNames(J.s(d['skills']), fr).isEmpty,
                               valueText: Demo.hadExperience(d['has_previous_experience']) ? (fr ? 'Oui' : 'Yes') : (fr ? 'Pas encore' : 'Not yet'),
                             ),
-                            if (Demo.skillsLabel(J.s(d['skills']), fr).isNotEmpty) ...[
+                            if (Demo.skillNames(J.s(d['skills']), fr).isNotEmpty) ...[
                               const SizedBox(height: 10),
+                              Text(
+                                fr ? 'Épreuves à travailler' : 'Papers to work on',
+                                style: AppTypography.caption.copyWith(color: _brandMuted, fontWeight: FontWeight.w600),
+                              ),
+                              const SizedBox(height: 6),
                               Wrap(
                                 spacing: 6,
                                 runSpacing: 6,
                                 children: [
-                                  for (final p in Demo.skillsLabel(J.s(d['skills']), fr).split(' · '))
-                                    _ProfilePill(text: p),
+                                  for (final p in Demo.skillNames(J.s(d['skills']), fr)) _ProfilePill(text: p),
                                 ],
                               ),
                             ],
@@ -1202,42 +1210,49 @@ class _DemoDetailPanelState extends ConsumerState<DemoDetailPanel> {
   }
 }
 
-class _QuickActionChip extends StatelessWidget {
+/// One way to reach the prospect: an icon over its name, a full touch target.
+class _QuickAction extends StatelessWidget {
   final IconData icon;
   final Color? iconColor;
   final String label;
+  final String? tooltip;
   final VoidCallback? onTap;
 
-  const _QuickActionChip({required this.icon, this.iconColor, required this.label, this.onTap});
+  const _QuickAction({required this.icon, this.iconColor, required this.label, this.tooltip, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    final off = onTap == null;
+    final button = Material(
       color: AppColors.pureWhite,
       borderRadius: BorderRadius.circular(10),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: const Color(0xFFDCE3EC)),
-            boxShadow: [
-              BoxShadow(color: _brandInk.withValues(alpha: 0.04), blurRadius: 3, offset: const Offset(0, 1)),
-            ],
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 15, color: iconColor ?? _brandMuted),
-              const SizedBox(width: 6),
-              Text(label, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: _brandInk, fontSize: 12.5)),
+              Icon(icon, size: 18, color: off ? _brandSubtle : (iconColor ?? _brandNavy)),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: off ? _brandSubtle : _brandInk, fontSize: 11.5),
+              ),
             ],
           ),
         ),
       ),
     );
+    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
   }
 }
 
@@ -1370,7 +1385,7 @@ class _ProfilePill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: _brandSoft,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: const Color(0xFFD5E2F1)),
       ),
       child: Row(
@@ -1443,7 +1458,7 @@ class _EditorialQuote extends StatelessWidget {
   }
 }
 
-/// New -> contacted -> scheduled -> completed, with step numbers and dates.
+/// New -> contacted -> scheduled -> completed: where the request stands, with the dates.
 class _Progress extends StatelessWidget {
   final Map<String, dynamic> d;
   const _Progress({required this.d});
@@ -1467,48 +1482,34 @@ class _Progress extends StatelessWidget {
       'demo_scheduled': J.date(d['demo_scheduled_at']),
       'completed': status == 'completed' ? J.date(d['updated_at']) : null,
     };
+    // Four flat stages: the ones reached are filled and carry their date.
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (var i = 0; i < steps.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
           Expanded(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: Container(height: 2, color: i == 0 ? Colors.transparent : (i <= at ? _brandNavy.withValues(alpha: 0.45) : const Color(0xFFE5EBF3)))),
-                    Container(
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: i == at ? _brandNavy : (i < at ? const Color(0xFFE6EEF8) : const Color(0xFFEEF2F6)),
-                        shape: BoxShape.circle,
-                        boxShadow: i == at
-                            ? [const BoxShadow(color: Color(0xFFE6EEF8), spreadRadius: 4, blurRadius: 0)]
-                            : null,
-                      ),
-                      alignment: Alignment.center,
-                      child: i < at
-                          ? const Icon(Icons.check, size: 14, color: _brandNavy)
-                          : Text(
-                              '${i + 1}',
-                              style: AppTypography.caption.copyWith(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 11.5,
-                                color: i == at ? AppColors.pureWhite : _brandMuted,
-                              ),
-                            ),
-                    ),
-                    Expanded(child: Container(height: 2, color: i == steps.length - 1 ? Colors.transparent : (i < at ? _brandNavy.withValues(alpha: 0.45) : const Color(0xFFE5EBF3)))),
-                  ],
+                Container(
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: i <= at ? _brandNavy : const Color(0xFFE5EBF3),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   Demo.statusLabel(steps[i], fr),
-                  textAlign: TextAlign.center,
-                  style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, fontSize: 11.5, color: i <= at ? _brandInk : _brandSubtle),
+                  style: AppTypography.caption.copyWith(
+                    fontWeight: i == at ? FontWeight.w800 : FontWeight.w600,
+                    fontSize: 11.5,
+                    color: i <= at ? _brandInk : _brandSubtle,
+                  ),
                 ),
                 Text(
-                  i <= at && dates[steps[i]] != null ? AdminFmt.dayShort(context, dates[steps[i]]) : '-',
+                  i <= at && dates[steps[i]] != null ? AdminFmt.dayShort(context, dates[steps[i]]) : '—',
                   style: AppTypography.caption.copyWith(fontSize: 10.5, color: _brandSubtle),
                 ),
               ],
@@ -1516,6 +1517,57 @@ class _Progress extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// One of the times the prospect proposed, to pick as the date of the demo.
+class _SlotChoice extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  const _SlotChoice({required this.label, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.adminAccentBg : AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: selected ? AppColors.adminAccent : AppColors.border, width: selected ? 1.4 : 1),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                  size: 18,
+                  color: selected ? AppColors.adminAccent : AppColors.textSubtle,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AppTypography.caption.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: selected ? AppColors.adminAccent : AppColors.text,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1751,30 +1803,21 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
                       style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (var i = 0; i < submitted.length; i++)
-                          ChoiceChip(
-                            label: Text(Demo.formatSlot(submitted[i], fr: fr)),
-                            selected: _selectedSlotIdx == i,
-                            selectedColor: AppColors.adminAccentBg,
-                            side: BorderSide(color: _selectedSlotIdx == i ? AppColors.adminAccent : AppColors.border),
-                            labelStyle: AppTypography.caption.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: _selectedSlotIdx == i ? AppColors.adminAccent : AppColors.text,
-                            ),
-                            onSelected: (_) {
-                              final converted = _parseSubmittedSlotWallClock(submitted[i]);
-                              setState(() {
-                                _selectedSlotIdx = i;
-                                if (converted != null) _at = converted;
-                              });
-                            },
-                          ),
-                      ],
-                    ),
+                    for (var i = 0; i < submitted.length; i++)
+                      Padding(
+                        padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
+                        child: _SlotChoice(
+                          label: Demo.formatSlot(submitted[i], fr: fr),
+                          selected: _selectedSlotIdx == i,
+                          onTap: () {
+                            final converted = _parseSubmittedSlotWallClock(submitted[i]);
+                            setState(() {
+                              _selectedSlotIdx = i;
+                              if (converted != null) _at = converted;
+                            });
+                          },
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -1858,11 +1901,9 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
             AdminSelect<int>(
               label: fr ? 'Durée' : 'Duration',
               value: _durationMin,
-              options: const [
-                FilterOption(15, '15 min'),
-                FilterOption(30, '30 min'),
-                FilterOption(45, '45 min'),
-                FilterOption(60, '60 min'),
+              options: [
+                for (var m = 15; m <= 180; m += 15)
+                  FilterOption(m, m < 60 ? '$m min' : (m % 60 == 0 ? '${m ~/ 60} h' : '${m ~/ 60} h ${m % 60}')),
               ],
               onChanged: (v) => setState(() => _durationMin = v ?? 30),
             ),
@@ -2105,24 +2146,9 @@ class _AskAvailabilityFormState extends ConsumerState<_AskAvailabilityForm> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${fr ? 'Option' : 'Option'} ${i + 1}',
+                          '${fr ? 'Créneau' : 'Option'} ${i + 1}',
                           style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.adminAccent),
                         ),
-                      ),
-                      ChoiceChip(
-                        label: Text(fr ? 'Un jour' : 'Single day'),
-                        selected: !_slots[i].isRange,
-                        visualDensity: VisualDensity.compact,
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        onSelected: (_) => _setRangeMode(i, false),
-                      ),
-                      const SizedBox(width: 6),
-                      ChoiceChip(
-                        label: Text(fr ? 'Plage' : 'Date range'),
-                        selected: _slots[i].isRange,
-                        visualDensity: VisualDensity.compact,
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        onSelected: (_) => _setRangeMode(i, true),
                       ),
                       if (_slots.length < 15)
                         IconButton(
@@ -2140,7 +2166,21 @@ class _AskAvailabilityFormState extends ConsumerState<_AskAvailabilityForm> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                      segments: [
+                        ButtonSegment(value: false, label: Text(fr ? 'Un seul jour' : 'Single day')),
+                        ButtonSegment(value: true, label: Text(fr ? 'Plusieurs jours' : 'Several days')),
+                      ],
+                      selected: {_slots[i].isRange},
+                      onSelectionChanged: (s) => _setRangeMode(i, s.first),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
                   if (!_slots[i].isRange)
                     InkWell(
                       onTap: () async {

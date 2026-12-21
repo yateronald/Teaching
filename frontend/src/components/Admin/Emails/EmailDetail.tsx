@@ -15,6 +15,7 @@ import EmailEditor from './EmailEditor';
 import EmailPreview from './EmailPreview';
 import { EmailStatusChip } from './EmailCampaigns';
 import { SenderDetails } from './EmailSettings';
+import { csvCell as safeCell } from '../Marketing/marketingModel';
 import {
   counted, emailError, fieldsOf, fmtMoment, missingFor, pct, people, recipientStatus, responseStatus, sourceLabel, sourcesLabel, usesForm,
   type AudienceCounts, type CampaignLink, type EmailCampaign, type EmailMeta, type FormField, type FormResponse, type Person, type PersonSource, type Recipient, type Tr,
@@ -286,10 +287,8 @@ const SendModal: React.FC<{ open: boolean; campaign: EmailCampaign; meta: EmailM
 };
 
 // ── Answers to the form ──
-const csvCell = (v: unknown) => {
-  const s = Array.isArray(v) ? v.join(', ') : String(v ?? '');
-  return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+// A checkbox answer is a list: one cell. safeCell writes what people typed as text, never a formula.
+const csvCell = (v: unknown) => safeCell(Array.isArray(v) ? v.join(', ') : v);
 const Answers: React.FC<{ campaign: EmailCampaign; tr: Tr; locale: string; onChanged: () => void }> = ({ campaign, tr, locale, onChanged }) => {
   const { apiCall } = useAuth();
   const { message } = AntApp.useApp();

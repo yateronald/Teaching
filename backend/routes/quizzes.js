@@ -36,6 +36,64 @@ const QUIZ_LOCKED_MESSAGE = 'This quiz has ended, so it can no longer be edited.
 const isQuizLocked = async (db, quizId) => !!(await db.get(
     `SELECT 1 AS locked FROM quizzes q WHERE q.id = $1 AND ${QUIZ_LOCKED_SQL}`, [quizId]));
 
+/**
+ * Quiz audio a teacher generated or uploaded and has not saved in a quiz yet: the
+ * builder previews it by its kDrive id. Remembered here for a day so the preview can
+ * tell it is theirs; after a restart the file's kDrive folder (Teacher_<id>_Audio,
+ * where ttsService puts every quiz audio) answers the same question.
+ */
+const RECENT_AUDIO_TTL_MS = 24 * 60 * 60 * 1000;
+const recentAudioFiles = new Map(); // kDrive file id -> { userId, at }
+const rememberAudioFile = (fileId, userId) => {
+    const now = Date.now();
+    for (const [id, entry] of recentAudioFiles) {
+        if (now - entry.at > RECENT_AUDIO_TTL_MS) recentAudioFiles.delete(id);
+    }
+    if (fileId) recentAudioFiles.set(String(fileId), { userId: Number(userId), at: now });
+};
+const teacherMayPlayAudioFile = async (db, userId, fileId) => {
+    // Audio of one of their own quizzes (the builder previews saved clips this way too).
+    const inOwnQuiz = await db.get(
+        `SELECT 1 AS ok FROM quiz_audio_clips c JOIN quizzes q ON q.id = c.quiz_id
+         WHERE c.kdrive_file_id = $1 AND q.teacher_id = $2 LIMIT 1`,
+        [String(fileId), userId]
+    );
+    if (inOwnQuiz) return true;
+    const recent = recentAudioFiles.get(String(fileId));
+    if (recent && recent.userId === Number(userId) && Date.now() - recent.at <= RECENT_AUDIO_TTL_MS) return true;
+    try {
+        const { getKDriveService } = require('../services/kdriveService');
+        const kdrive = getKDriveService();
+        const file = await kdrive.getFileInfo(fileId);
+        if (!file?.parent_id) return false;
+        const folder = await kdrive.getFileInfo(file.parent_id);
+        return folder?.name === `Teacher_${Number(userId)}_Audio`
+            && String(folder?.parent_id) === String(kdrive.rootFolderId);
+    } catch {
+        return false;
+    }
+};
+/**
+ * The audio files a quiz is saved with come from the browser, and the students of the quiz can
+ * then play them with the server's kDrive token: same rule as the preview (admins any, a teacher
+ * their own). Returns the error to answer (400), or null when every file is fine.
+ */
+const audioClipsError = async (db, user, audioClips) => {
+    if (!Array.isArray(audioClips)) return null;
+    const checked = new Set();
+    for (let i = 0; i < audioClips.length; i++) {
+        const given = audioClips[i]?.kdriveFileId;
+        if (!given) continue; // no audio yet (a draft)
+        const fileId = typeof given === 'string' || typeof given === 'number' ? String(given) : '';
+        if (checked.has(fileId)) continue;
+        if (!/^\d+$/.test(fileId) || (user.role !== 'admin' && !(await teacherMayPlayAudioFile(db, user.id, fileId)))) {
+            return `Listening section ${i + 1}: this audio is not one of your files. Generate or upload it again.`;
+        }
+        checked.add(fileId);
+    }
+    return null;
+};
+
 // Fisher-Yates shuffle — produces an unbiased random permutation
 function shuffleArray(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -157,6 +215,21 @@ const calculateQuizResults = async (db, submissionId) => {
     );
 
     return { totalScore, maxScore, percentage };
+};
+
+// When an attempt must be handed in: its time limit from the start, or the quiz's end
+// date if that comes first (the rule of the auto-submit below). Infinity when neither is set.
+// A student's own submit or save is still taken for a short grace after it, for a browser
+// timer running a little behind and the network; later, the auto-submit hands in what was saved.
+const SUBMIT_GRACE_MS = 30 * 1000;
+const attemptDeadlineMs = (submission) => {
+    let deadline = Infinity;
+    const startMs = new Date(submission.started_at).getTime();
+    const minutes = Number(submission.duration_minutes);
+    if (Number.isFinite(startMs) && minutes > 0) deadline = startMs + minutes * 60 * 1000;
+    const endMs = submission.end_date ? new Date(submission.end_date).getTime() : NaN;
+    if (Number.isFinite(endMs)) deadline = Math.min(deadline, endMs);
+    return deadline;
 };
 
 // Background evaluator to flush and auto-submit expired submissions
@@ -1014,6 +1087,8 @@ router.post('/audio/generate', [
             { returnBase64: true }
         );
 
+        rememberAudioFile(result.kdriveFileId, req.user.id);
+
         res.json({
             message: 'Audio generated successfully',
             audio: {
@@ -1050,6 +1125,8 @@ router.post('/audio/upload', authenticateToken, teacherOrAdmin, audioUpload.sing
         const fs = require('fs');
         try { fs.unlinkSync(req.file.path); } catch {}
 
+        rememberAudioFile(result.kdriveFileId, req.user.id);
+
         res.json({
             message: 'Audio uploaded successfully',
             audio: {
@@ -1074,9 +1151,12 @@ router.get('/audio/:clipId/stream', authenticateToken, async (req, res) => {
     try {
         const { clipId } = req.params;
 
-        // Get the audio clip record
+        // Get the audio clip record (with the teacher of its quiz, for the access check)
         const clip = await req.db.get(
-            'SELECT * FROM quiz_audio_clips WHERE id = ?',
+            `SELECT c.*, q.teacher_id AS quiz_teacher_id
+             FROM quiz_audio_clips c
+             LEFT JOIN quizzes q ON q.id = c.quiz_id
+             WHERE c.id = ?`,
             [clipId]
         );
 
@@ -1099,6 +1179,13 @@ router.get('/audio/:clipId/stream', authenticateToken, async (req, res) => {
             if (!hasAccess) {
                 return res.status(403).json({ error: 'Access denied' });
             }
+        } else if (req.user.role === 'teacher') {
+            // A teacher plays the audio of their own quizzes only (the same rule as opening the quiz).
+            if (Number(clip.quiz_teacher_id) !== Number(req.user.id)) {
+                return res.status(403).json({ error: 'Access denied' });
+            }
+        } else if (req.user.role !== 'admin') {
+            return res.status(403).json({ error: 'Access denied' });
         }
 
         const tts = getTTSService();
@@ -1124,8 +1211,13 @@ router.get('/audio/:clipId/stream', authenticateToken, async (req, res) => {
 router.get('/audio/preview/:kdriveFileId', authenticateToken, teacherOrAdmin, async (req, res) => {
     try {
         const { kdriveFileId } = req.params;
-        if (!kdriveFileId) {
+        if (!kdriveFileId || !/^\d+$/.test(kdriveFileId)) {
             return res.status(400).json({ error: 'kDrive file ID required' });
+        }
+        // The server's kDrive token reads every file of the drive: a teacher may only
+        // preview quiz audio of their own (admins any).
+        if (req.user.role !== 'admin' && !(await teacherMayPlayAudioFile(req.db, req.user.id, kdriveFileId))) {
+            return res.status(403).json({ error: 'Access denied' });
         }
         const tts = getTTSService();
         await tts.streamAudio(kdriveFileId, res, req.headers);
@@ -1268,6 +1360,11 @@ router.post('/', [
         const validBatches = await req.db.all(batchCheckSql, batchParams);
         if (validBatches.length !== batch_ids.length) {
             return res.status(400).json({ error: 'Invalid batch IDs or access denied' });
+        }
+
+        const audioError = await audioClipsError(req.db, req.user, req.body.audio_clips);
+        if (audioError) {
+            return res.status(400).json({ error: audioError, code: 'AUDIO_NOT_ALLOWED' });
         }
 
         // Create quiz
@@ -1459,6 +1556,11 @@ router.put('/:id', [
             }
         }
 
+        const audioError = await audioClipsError(req.db, req.user, req.body.audio_clips);
+        if (audioError) {
+            return res.status(400).json({ error: audioError, code: 'AUDIO_NOT_ALLOWED' });
+        }
+
         // Compute final total marks if not provided
         let finalTotalMarks = null;
         if (total_marks !== undefined && total_marks !== null && !Number.isNaN(Number(total_marks))) {
@@ -1479,44 +1581,42 @@ router.put('/:id', [
         const gradingBefore = previous?.has_finished ? await loadGradingState(req.db, id) : null;
         const nextStatus = status === 'published' ? 'published' : 'draft';
 
-        // Transaction
-        await req.db.run('BEGIN');
+        // All or nothing, on a connection of its own (req.db is shared by every request).
+        await req.db.withTransaction(async (tx) => {
+            await tx.run(`
+                UPDATE quizzes
+                SET
+                    title = ?, description = ?, instructions = ?,
+                    status = ?, start_date = ?, end_date = ?, duration_minutes = ?,
+                    total_marks = ?, randomize_questions = ?, randomize_options = ?, auto_submit = ?,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+            `, [
+                title,
+                description || null,
+                instructions || null,
+                nextStatus,
+                start_date || null,
+                end_date || null,
+                duration_minutes || null,
+                finalTotalMarks,
+                !!randomize_questions,
+                !!randomize_options,
+                auto_submit !== false,
+                id
+            ]);
 
-        await req.db.run(`
-            UPDATE quizzes
-            SET
-                title = ?, description = ?, instructions = ?,
-                status = ?, start_date = ?, end_date = ?, duration_minutes = ?,
-                total_marks = ?, randomize_questions = ?, randomize_options = ?, auto_submit = ?,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE id = ?
-        `, [
-            title,
-            description || null,
-            instructions || null,
-            nextStatus,
-            start_date || null,
-            end_date || null,
-            duration_minutes || null,
-            finalTotalMarks,
-            !!randomize_questions,
-            !!randomize_options,
-            auto_submit !== false,
-            id
-        ]);
+            // Keep the batch rows that stay (and their assigned_at); only add and remove the difference.
+            const batchIdList = batch_ids.map(Number);
+            await tx.run('DELETE FROM quiz_batches WHERE quiz_id = $1 AND batch_id <> ALL($2::int[])', [id, batchIdList]);
+            await tx.run(
+                'INSERT INTO quiz_batches (quiz_id, batch_id) SELECT $1::int, unnest($2::int[]) ON CONFLICT (quiz_id, batch_id) DO NOTHING',
+                [id, batchIdList]
+            );
 
-        // Keep the batch rows that stay (and their assigned_at); only add and remove the difference.
-        const batchIdList = batch_ids.map(Number);
-        await req.db.run('DELETE FROM quiz_batches WHERE quiz_id = $1 AND batch_id <> ALL($2::int[])', [id, batchIdList]);
-        await req.db.run(
-            'INSERT INTO quiz_batches (quiz_id, batch_id) SELECT $1::int, unnest($2::int[]) ON CONFLICT (quiz_id, batch_id) DO NOTHING',
-            [id, batchIdList]
-        );
-
-        // Questions, options and audio clips are updated in place — see syncQuizContent.
-        await syncQuizContent(req.db, id, questions, req.body.audio_clips);
-
-        await req.db.run('COMMIT');
+            // Questions, options and audio clips are updated in place — see syncQuizContent.
+            await syncQuizContent(tx, id, questions, req.body.audio_clips);
+        });
 
         // The quiz is saved; nothing below may turn the response into an error.
         let regraded = 0;
@@ -1551,7 +1651,6 @@ router.put('/:id', [
         return res.json({ message: 'Quiz updated successfully', quiz: updatedQuiz, regraded, notified });
 
     } catch (error) {
-        try { await req.db.run('ROLLBACK'); } catch { }
         console.error('Update quiz error:', error);
         return res.status(500).json({ error: 'Failed to update quiz' });
     }
@@ -1579,7 +1678,9 @@ router.post('/:id/start', authenticateToken, async (req, res) => {
         `, [id, req.user.id]);
 
         if (existingSubmission) {
-            if (existingSubmission.status === 'submitted' || existingSubmission.status === 'auto_submitted') {
+            // Grading turns a submission into 'graded' (then 'published'): those are handed in
+            // too, and starting again would reopen them for a new attempt.
+            if (FINISHED_STATUSES.includes(existingSubmission.status)) {
                 return res.status(400).json({ error: 'Quiz already submitted' });
             }
             if (existingSubmission.status === 'in_progress') {
@@ -1641,14 +1742,21 @@ router.post('/:id/auto-save', [
             return res.status(403).json({ error: 'Only students can save quiz progress' });
         }
 
-        // Get submission
+        // Get submission (with the quiz's timing)
         const submission = await req.db.get(`
-            SELECT * FROM quiz_submissions
-            WHERE quiz_id = ? AND student_id = ? AND status = 'in_progress'
+            SELECT qs.*, q.duration_minutes, q.end_date
+            FROM quiz_submissions qs
+            JOIN quizzes q ON q.id = qs.quiz_id
+            WHERE qs.quiz_id = ? AND qs.student_id = ? AND qs.status = 'in_progress'
         `, [id, req.user.id]);
 
         if (!submission) {
             return res.status(400).json({ error: 'No active quiz session found' });
+        }
+
+        // Saved answers are what the auto-submit hands in: none after the time is up.
+        if (Date.now() > attemptDeadlineMs(submission) + SUBMIT_GRACE_MS) {
+            return res.status(400).json({ error: 'Time is up for this quiz.' });
         }
 
         // Get all valid question IDs for this quiz
@@ -1691,18 +1799,36 @@ router.post('/:id/submit', [
             return res.status(403).json({ error: 'Only students can submit quizzes' });
         }
 
-        // Get submission
+        // Get submission (with the quiz's timing)
         const submission = await req.db.get(`
-            SELECT * FROM quiz_submissions
-            WHERE quiz_id = ? AND student_id = ?
+            SELECT qs.*, q.duration_minutes, q.end_date
+            FROM quiz_submissions qs
+            JOIN quizzes q ON q.id = qs.quiz_id
+            WHERE qs.quiz_id = ? AND qs.student_id = ?
         `, [id, req.user.id]);
 
         if (!submission) {
             return res.status(400).json({ error: 'No quiz session found' });
         }
 
-        if (submission.status === 'submitted' || submission.status === 'auto_submitted') {
-            return res.status(400).json({ error: 'Quiz already submitted' });
+        // Handed in already (grading makes it 'graded' at once): nothing is written again and
+        // no new score is computed. Answered as a success so a time-out submit from the browser
+        // that crosses the server's own auto-submit still closes the quiz on screen.
+        if (FINISHED_STATUSES.includes(submission.status)) {
+            return res.json({
+                message: 'Quiz already submitted',
+                already_submitted: true,
+                time_taken_minutes: submission.time_taken_minutes ?? null
+            });
+        }
+        if (submission.status !== 'in_progress') {
+            return res.status(400).json({ error: 'No active quiz session found' });
+        }
+
+        // Past the time limit or the quiz's end date: the answers saved during the attempt
+        // are handed in by the auto-submit (the quiz page's status check does it).
+        if (Date.now() > attemptDeadlineMs(submission) + SUBMIT_GRACE_MS) {
+            return res.status(400).json({ error: 'Time is up for this quiz. Your saved answers are submitted automatically.' });
         }
 
         // Get all valid question IDs for this quiz
@@ -1740,20 +1866,24 @@ router.post('/:id/submit', [
             ]);
         }
 
-        // Update submission status
+        // Update submission status — only while it is still in progress, so an auto-submit
+        // that ran in the meantime is not handed in (and graded) a second time.
         const status = is_auto_submit ? 'auto_submitted' : 'submitted';
-        await req.db.run(`
-            UPDATE quiz_submissions 
+        const handedIn = await req.db.run(`
+            UPDATE quiz_submissions
             SET status = ?, submitted_at = CURRENT_TIMESTAMP, time_taken_minutes = ?
-            WHERE id = ?
+            WHERE id = ? AND status = 'in_progress'
         `, [status, timeTaken, submission.id]);
+        if (!handedIn.rowCount) {
+            return res.json({ message: 'Quiz already submitted', already_submitted: true, time_taken_minutes: null });
+        }
 
-        // Calculate results automatically
-        const results = await calculateQuizResults(req.db, submission.id);
+        // Calculate results automatically. The score is not sent back: My Results shows it
+        // once the quiz has ended, so it cannot be passed to classmates still taking it.
+        await calculateQuizResults(req.db, submission.id);
 
         res.json({
             message: 'Quiz submitted successfully',
-            results: results,
             time_taken_minutes: timeTaken
         });
 
@@ -1856,7 +1986,8 @@ router.get('/:id/status', authenticateToken, async (req, res) => {
                 [timeTakenMin, submission.id]
             );
 
-            const results = await calculateQuizResults(req.db, submission.id);
+            // The score is not sent: My Results shows it once the quiz has ended.
+            await calculateQuizResults(req.db, submission.id);
 
             return res.json({
                 message: 'Time expired, quiz auto-submitted',
@@ -1864,8 +1995,7 @@ router.get('/:id/status', authenticateToken, async (req, res) => {
                 now_utc: new Date().toISOString(),
                 submitted_at: new Date().toISOString(),
                 time_left_seconds: 0,
-                time_taken_minutes: timeTakenMin,
-                results
+                time_taken_minutes: timeTakenMin
             });
         }
 
@@ -2248,12 +2378,10 @@ router.delete('/:id', authenticateToken, teacherOrAdmin, async (req, res) => {
             return res.status(404).json({ error: 'Quiz not found or access denied' });
         }
 
-        // Begin transaction for atomic deletion
-        await req.db.run('BEGIN TRANSACTION');
-
-        try {
+        // All or nothing, on a connection of its own (req.db is shared by every request).
+        await req.db.withTransaction(async (tx) => {
             // Step 1: Delete student answers (depends on submission_id and question_id)
-            await req.db.run(`
+            await tx.run(`
                 DELETE FROM student_answers 
                 WHERE submission_id IN (
                     SELECT id FROM quiz_submissions WHERE quiz_id = ?
@@ -2261,10 +2389,10 @@ router.delete('/:id', authenticateToken, teacherOrAdmin, async (req, res) => {
             `, [id]);
 
             // Step 2: Delete quiz submissions (depends on quiz_id)
-            await req.db.run('DELETE FROM quiz_submissions WHERE quiz_id = ?', [id]);
+            await tx.run('DELETE FROM quiz_submissions WHERE quiz_id = ?', [id]);
 
             // Step 3: Delete question options (depends on question_id)
-            await req.db.run(`
+            await tx.run(`
                 DELETE FROM question_options 
                 WHERE question_id IN (
                     SELECT id FROM questions WHERE quiz_id = ?
@@ -2272,23 +2400,16 @@ router.delete('/:id', authenticateToken, teacherOrAdmin, async (req, res) => {
             `, [id]);
 
             // Step 4: Delete questions (depends on quiz_id)
-            await req.db.run('DELETE FROM questions WHERE quiz_id = ?', [id]);
+            await tx.run('DELETE FROM questions WHERE quiz_id = ?', [id]);
 
             // Step 5: Delete quiz batch assignments (depends on quiz_id)
-            await req.db.run('DELETE FROM quiz_batches WHERE quiz_id = ?', [id]);
+            await tx.run('DELETE FROM quiz_batches WHERE quiz_id = ?', [id]);
 
             // Step 6: Finally delete the quiz itself
-            await req.db.run('DELETE FROM quizzes WHERE id = ?', [id]);
+            await tx.run('DELETE FROM quizzes WHERE id = ?', [id]);
+        });
 
-            // Commit transaction
-            await req.db.run('COMMIT');
-
-            res.json({ message: 'Quiz and all related data deleted successfully' });
-        } catch (deleteError) {
-            // Rollback transaction on error
-            await req.db.run('ROLLBACK');
-            throw deleteError;
-        }
+        res.json({ message: 'Quiz and all related data deleted successfully' });
     } catch (error) {
         console.error('Delete quiz error:', error);
         res.status(500).json({ error: 'Failed to delete quiz and related data' });
@@ -2547,6 +2668,15 @@ router.post('/:id/submissions/:submissionId/grade', [
             return res.status(404).json({ error: 'Quiz not found or access denied' });
         }
 
+        // The submission must be one of this quiz's: owning a quiz does not open the others.
+        const owned = await req.db.get(
+            'SELECT id FROM quiz_submissions WHERE id = ? AND quiz_id = ?',
+            [submissionId, id]
+        );
+        if (!owned) {
+            return res.status(404).json({ error: 'Submission not found' });
+        }
+
         // Update individual question scores
         let totalScore = 0;
         for (const grade of grades) {
@@ -2564,10 +2694,10 @@ router.post('/:id/submissions/:submissionId/grade', [
         // Update submission with total score and status
         await req.db.run(`
             UPDATE quiz_submissions 
-            SET total_score = ?, teacher_comments = ?, status = 'graded', 
+            SET total_score = ?, teacher_comments = ?, status = 'graded',
                 graded_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
-            WHERE id = ?
-        `, [totalScore, teacher_comments || null, submissionId]);
+            WHERE id = ? AND quiz_id = ?
+        `, [totalScore, teacher_comments || null, submissionId, id]);
 
         res.json({ message: 'Submission graded successfully' });
 
@@ -2597,14 +2727,16 @@ router.post('/:id/submissions/:submissionId/publish', authenticateToken, teacher
             return res.status(404).json({ error: 'Quiz not found or access denied' });
         }
 
-        // Update submission status to published
+        // Update submission status to published (only a submission of this quiz)
         const result = await req.db.run(`
-            UPDATE quiz_submissions 
+            UPDATE quiz_submissions
             SET status = 'published', published_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
-            WHERE id = ? AND status = 'graded'
-        `, [submissionId]);
+            WHERE id = ? AND quiz_id = ? AND status = 'graded'
+        `, [submissionId, id]);
 
-        if (result.changes === 0) {
+        // db.run reports rowCount (there is no `changes`): nothing updated means no
+        // graded submission of this quiz, and no "grade ready" notice may go out.
+        if (!result.rowCount) {
             return res.status(400).json({ error: 'Submission not found or not graded yet' });
         }
 
@@ -2615,8 +2747,8 @@ router.post('/:id/submissions/:submissionId/publish', authenticateToken, teacher
                 `SELECT qs.id, qs.student_id, qs.quiz_id, q.title
                  FROM quiz_submissions qs
                  JOIN quizzes q ON qs.quiz_id = q.id
-                 WHERE qs.id = ?`,
-                [submissionId]
+                 WHERE qs.id = ? AND qs.quiz_id = ?`,
+                [submissionId, id]
             );
             if (sub) {
                 await notifyUsers(req.db, [sub.student_id], {

@@ -2,7 +2,7 @@ import type { Lang } from './landingContent';
 import type { BillingPeriod } from '../../learn/account/billingApi';
 
 export type PaperKey = 'eo' | 'ee' | 'co' | 'ce';
-export type SupportedExamKey = 'tcf-canada' | 'tef-canada' | 'tcf-quebec';
+export type SupportedExamKey = 'tcf-canada' | 'tcf-quebec';
 
 export interface DialogueTurn {
   speaker: 'examiner' | 'candidate';
@@ -114,7 +114,8 @@ export interface ExamSimulatorPageCopy {
   periodNames: Record<BillingPeriod, string>;
   stepsTitle: string;
   stepsSub: string;
-  steps: { title: string; desc: string }[];
+  /** descPolar: the same step when Polar takes the payments (no mobile money; Polar sends the receipt). */
+  steps: { title: string; desc: string; descPolar?: string }[];
   faqTitle: string;
   faqSub: string;
   faqs: { q: string; a: string }[];
@@ -122,14 +123,14 @@ export interface ExamSimulatorPageCopy {
 
 const en: ExamSimulatorPageCopy = {
   meta: {
-    title: 'TCF & TEF Exam Simulator | Timed Mock Exams & Instant Scoring',
+    title: 'TCF Exam Simulator | Timed Mock Exams & Instant Scoring',
     description:
-      'Practice speaking, writing, listening, and reading in real TCF Canada and TEF Canada conditions. Unlimited CO & CE series, scored EE & EO simulations, instant portal activation.',
+      'Practice speaking, writing, listening, and reading in real TCF Canada conditions. Unlimited CO & CE series, scored EE & EO simulations, instant portal activation.',
     ogAlt: 'Learn French with Natives Exam Simulator preview across speaking, writing, listening, and reading',
   },
   breadcrumbHome: 'Home',
   breadcrumbCurrent: 'Exam simulator',
-  heroTitle: 'Rehearse the real TCF and TEF before test day.',
+  heroTitle: 'Rehearse the real TCF before test day.',
   heroSub:
     'Timed Speaking, Writing, Listening, and Reading simulations with instant examiner diagnostic feedback and CEFR to CLB mapping.',
   heroCtaPlans: 'See simulator passes',
@@ -137,9 +138,9 @@ const en: ExamSimulatorPageCopy = {
   heroCtaDemo: 'Request demo access',
   workbenchTitle: 'Explore all four papers inside the Exam Portal',
   workbenchScoreTitle: 'Diagnostic breakdown',
-  studioUrlLabel: 'TCF / TEF Exam Portal · Timed simulation',
+  studioUrlLabel: 'TCF Exam Portal · Timed simulation',
   clbScalePrefix: 'CLB',
-  studioPhotoAlt: 'Candidate preparing for TCF and TEF listening and writing simulations with headphones at a desk',
+  studioPhotoAlt: 'Candidate preparing for TCF listening and writing simulations with headphones at a desk',
   audioSinglePlay: 'Single play · 1x',
   accentBarLabel: 'French accents',
   faqContactPrompt: 'Need help choosing a pass or activating school access?',
@@ -315,7 +316,7 @@ const en: ExamSimulatorPageCopy = {
       takeaway: 'Comfortable CLB 8 score pace. Practice C1 editorial nuances to secure CLB 9 margin.',
     },
   ],
-  examsTitle: 'Built to match official TCF and TEF paper standards',
+  examsTitle: 'Built to match official TCF paper standards',
   examsSub: 'Switch between exam tracks to verify exact timings, item structures, and Canadian immigration CLB benchmarks.',
   supportedExams: [
     {
@@ -331,20 +332,8 @@ const en: ExamSimulatorPageCopy = {
       ],
     },
     {
-      key: 'tef-canada',
-      label: 'TEF Canada',
-      summary: 'CCI Paris format aligned with Canadian immigration Express Entry and provincial nomination targets.',
-      columns: ['Paper', 'Timing', 'Structure', 'Official Scale', 'CLB 7 Target'],
-      rows: [
-        ['Listening (CO)', '40 min', '40 multiple-choice items', '0 to 699', '434 to 461'],
-        ['Reading (CE)', '60 min', '40 multiple-choice items', '0 to 699', '434 to 461'],
-        ['Writing (EE)', '60 min', '2 timed sections (Section A + B)', '0 to 699', '428 to 471'],
-        ['Speaking (EO)', '15 min', 'Section A inquiry + Section B persuasion', '0 to 699', '456 to 493'],
-      ],
-    },
-    {
       key: 'tcf-quebec',
-      label: 'TCF Québec & TEFAQ',
+      label: 'TCF Québec',
       summary: 'Focused preparation matching Quebec immigration French proficiency modules and oral priority thresholds.',
       columns: ['Paper', 'Timing', 'Structure', 'Official Scale', 'Level Target'],
       rows: [
@@ -417,6 +406,7 @@ const en: ExamSimulatorPageCopy = {
     {
       title: 'Complete secure checkout',
       desc: 'Pay via card or Mobile Money on Paystack and receive your official PDF invoice automatically.',
+      descPolar: 'Pay by card, Apple Pay or Google Pay on the secure payment page and receive your receipt by email.',
     },
     {
       title: 'Enter the Exam Portal immediately',
@@ -428,7 +418,7 @@ const en: ExamSimulatorPageCopy = {
   faqs: [
     {
       q: 'Does an Exam Simulator Only pass unlock the paid online French courses?',
-      a: 'No. Exam Simulator Only gives dedicated access to the TCF and TEF Exam Simulator Portal (CO, CE, EE, EO) plus AI grading credits. Guided paid courses (844+ modules and certificates) remain separate unless Website Courses are open for free or you subscribe to Standard or Premium.',
+      a: 'No. Exam Simulator Only gives dedicated access to the TCF Exam Simulator Portal (CO, CE, EE, EO) plus AI grading credits. Guided paid courses (844+ modules and certificates) remain separate unless Website Courses are open for free or you subscribe to Standard or Premium.',
     },
     {
       q: 'How are EE and EO AI credits delivered on 6-month or 12-month Exam Simulator passes?',
@@ -436,11 +426,11 @@ const en: ExamSimulatorPageCopy = {
     },
     {
       q: 'If all courses on the website are free, can I use the Exam Simulator for free?',
-      a: 'No. Free website mode opens course lessons for everyone, but the TCF and TEF Exam Simulator Portal and AI scoring always require an active Exam Simulator Only pass, a Premium subscription, or teacher/admin authorization.',
+      a: 'No. Free website mode opens course lessons for everyone, but the TCF Exam Simulator Portal and AI scoring always require an active Exam Simulator Only pass, a Premium subscription, or teacher/admin authorization.',
     },
     {
       q: 'How do I log in after purchasing an Exam Simulator pass?',
-      a: 'Always sign in through the website Learner Login (/learn/sign-in/) using your email or Google. Subscribers on an Exam Simulator Only pass are automatically redirected into the Exam Simulator Portal.',
+      a: 'Sign in on the website’s sign-in page (/learn/sign-in/) with your email or Google. With an Exam Simulator Only pass, you arrive directly on your exam practice.',
     },
     {
       q: 'How accurate are the estimated /20 and CLB scores?',
@@ -455,14 +445,14 @@ const en: ExamSimulatorPageCopy = {
 
 const fr: ExamSimulatorPageCopy = {
   meta: {
-    title: 'Simulateur TCF & TEF | Examens blancs chronométrés et correction IA',
+    title: 'Simulateur TCF | Examens blancs chronométrés et correction IA',
     description:
-      'Entraînez-vous dans les conditions réelles du TCF Canada et TEF Canada : séries CO et CE illimitées, simulations EE et EO notées avec équivalence CECR et NCLC.',
+      'Entraînez-vous dans les conditions réelles du TCF Canada : séries CO et CE illimitées, simulations EE et EO notées avec équivalence CECR et NCLC.',
     ogAlt: 'Aperçu du Simulateur d’examen Learn French with Natives sur les quatre épreuves',
   },
   breadcrumbHome: 'Accueil',
   breadcrumbCurrent: 'Simulateur d’examen',
-  heroTitle: 'Vivez le vrai TCF et TEF avant le jour J.',
+  heroTitle: 'Vivez le vrai TCF avant le jour J.',
   heroSub:
     'Simulations chronométrées à l’oral, à l’écrit, en écoute et en lecture avec grille d’évaluation et conversion CECR / NCLC.',
   heroCtaPlans: 'Voir les pass Simulateur',
@@ -470,9 +460,9 @@ const fr: ExamSimulatorPageCopy = {
   heroCtaDemo: 'Demander un accès démo',
   workbenchTitle: 'Explorez les quatre épreuves dans le Portail Simulateur',
   workbenchScoreTitle: 'Détail du diagnostic',
-  studioUrlLabel: 'Portail Simulateur TCF / TEF · Session chronométrée',
+  studioUrlLabel: 'Portail Simulateur TCF · Session chronométrée',
   clbScalePrefix: 'NCLC',
-  studioPhotoAlt: 'Candidate préparant les simulations TCF et TEF avec casque à son bureau',
+  studioPhotoAlt: 'Candidate préparant les simulations TCF avec casque à son bureau',
   audioSinglePlay: 'Écoute unique · 1x',
   accentBarLabel: 'Accents français',
   faqContactPrompt: 'Besoin d’aide pour choisir un pass ou activer un accès ?',
@@ -648,7 +638,7 @@ const fr: ExamSimulatorPageCopy = {
       takeaway: 'Excellente gestion du temps. Visez les nuances d’éditorial pour sécuriser NCLC 9.',
     },
   ],
-  examsTitle: 'Calibré sur les formats officiels TCF et TEF',
+  examsTitle: 'Calibré sur les formats officiels TCF',
   examsSub: 'Sélectionnez votre examen pour consulter les durées officielles, le nombre d’épreuves et le seuil NCLC 7.',
   supportedExams: [
     {
@@ -664,20 +654,8 @@ const fr: ExamSimulatorPageCopy = {
       ],
     },
     {
-      key: 'tef-canada',
-      label: 'TEF Canada',
-      summary: 'Format CCI Paris aligné sur les barèmes fédéraux Entrée express et programmes provinciaux.',
-      columns: ['Épreuve', 'Durée', 'Structure', 'Barème officiel', 'Cible NCLC 7'],
-      rows: [
-        ['Compréhension orale (CO)', '40 min', '40 QCM progressifs', '0 à 699', '434 à 461'],
-        ['Compréhension écrite (CE)', '60 min', '40 QCM progressifs', '0 à 699', '434 à 461'],
-        ['Expression écrite (EE)', '60 min', '2 sections (A + B)', '0 à 699', '428 à 471'],
-        ['Expression orale (EO)', '15 min', 'Section A + Section B', '0 à 699', '456 à 493'],
-      ],
-    },
-    {
       key: 'tcf-quebec',
-      label: 'TCF Québec & TEFAQ',
+      label: 'TCF Québec',
       summary: 'Préparation ciblée pour les seuils du Québec avec priorité sur l’oral et la compréhension.',
       columns: ['Épreuve', 'Durée', 'Structure', 'Barème officiel', 'Cible Niveau B2'],
       rows: [
@@ -714,7 +692,7 @@ const fr: ExamSimulatorPageCopy = {
   plansSubLive: 'Accès immédiat au Portail Simulateur uniquement. Les cours guidés du site restent séparés sauf si vous choisissez Premium.',
   plansSubPaused: 'L’achat en ligne des pass Simulateur est temporairement en pause pendant la planification des accès démo.',
   freeCoursesNotice:
-    'Les cours du site sont actuellement gratuits pour tous ; ce pass concerne uniquement le Portail Simulateur d’examen TCF et TEF.',
+    'Les cours du site sont actuellement gratuits pour tous ; ce pass concerne uniquement le Portail Simulateur d’examen TCF.',
   pausedTitle: 'L’achat direct des pass Simulateur est actuellement en pause',
   pausedDesc:
     'Contactez notre équipe pour demander une séance découverte ou l’ouverture manuelle de votre accès selon la date de votre examen.',
@@ -750,6 +728,7 @@ const fr: ExamSimulatorPageCopy = {
     {
       title: 'Réglez en toute sécurité',
       desc: 'Paiement par carte bancaire ou Mobile Money via Paystack avec facture PDF officielle générée immédiatement.',
+      descPolar: 'Paiement par carte, Apple Pay ou Google Pay sur la page de paiement sécurisée, avec reçu envoyé par e-mail.',
     },
     {
       title: 'Entrez aussitôt dans le portail',
@@ -761,7 +740,7 @@ const fr: ExamSimulatorPageCopy = {
   faqs: [
     {
       q: 'Un pass Simulateur seul donne-t-il accès aux cours payants du site ?',
-      a: 'Non. Le pass Simulateur seul débloque uniquement le Portail Simulateur TCF et TEF (CO, CE, EE, EO) avec ses crédits de correction IA. Les parcours payants (844+ cours et certificats) restent séparés sauf gratuité temporaire ou abonnement Standard / Premium.',
+      a: 'Non. Le pass Simulateur seul débloque uniquement le Portail Simulateur TCF (CO, CE, EE, EO) avec ses crédits de correction IA. Les parcours payants (844+ cours et certificats) restent séparés sauf gratuité temporaire ou abonnement Standard / Premium.',
     },
     {
       q: 'Comment sont attribués les crédits IA sur un pass Simulateur de 6 ou 12 mois ?',
@@ -769,11 +748,11 @@ const fr: ExamSimulatorPageCopy = {
     },
     {
       q: 'Si les cours du site sont gratuits, le Simulateur d’examen devient-il gratuit ?',
-      a: 'Non. La gratuité temporaire concerne uniquement les cours du site. L’accès au Portail Simulateur TCF et TEF requiert toujours un pass Simulateur actif, un abonnement Premium ou une activation manuelle par un administrateur.',
+      a: 'Non. La gratuité temporaire concerne uniquement les cours du site. L’accès au Portail Simulateur TCF requiert toujours un pass Simulateur actif, un abonnement Premium ou une activation manuelle par un administrateur.',
     },
     {
       q: 'Comment me connecter au Simulateur après mon paiement ?',
-      a: 'Connectez-vous via l’espace Apprenant du site (/fr/apprendre/connexion/) avec votre email ou Google. Les titulaires d’un pass Simulateur seul sont automatiquement redirigés vers le Portail Simulateur.',
+      a: 'Connectez-vous sur la page de connexion du site (/fr/apprendre/connexion/) avec votre email ou Google. Avec un pass Simulateur seul, vous arrivez directement sur votre entraînement à l’examen.',
     },
     {
       q: 'Quelle est la fiabilité du score /20 et du niveau NCLC affiché ?',

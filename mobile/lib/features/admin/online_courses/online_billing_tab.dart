@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,11 +8,13 @@ import '../../../core/api/api_client.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
+import '../common/admin_export.dart';
 import '../common/admin_kit.dart';
 import 'offer_editor_panel.dart';
 import 'online_courses_model.dart';
 
-/// Plans, Discounts & Paystack Payments studio inside [OnlineCoursesScreen].
+/// Payment company (Paystack or Polar), plans, discounts and the payments
+/// ledger, inside [OnlineCoursesScreen].
 class OnlineBillingTab extends ConsumerStatefulWidget {
   final String? learnMode;
   final int refreshSignal;
@@ -37,6 +40,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
   bool _loading = true;
   bool _savingPlans = false;
   String? _error;
+
+  /// Prices are shown in dollars only: the estimates in the currency of the
+  /// Paystack account (and the exchange rate) stay hidden.
+  static const _showLocalEstimates = false;
+
+  /// The payment whose invoice is being fetched.
+  int? _invoiceBusy;
+
+  // Payment company (Paystack or Polar) and the copy of the plans at Polar
+  bool _companyBusy = false;
+  bool _syncBusy = false;
+  Timer? _syncTimer;
+  int _syncRun = 0;
 
   // Plan form text controllers
   late final _qDiscCtrl = TextEditingController();
@@ -87,6 +103,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _syncTimer?.cancel();
     _qDiscCtrl.dispose();
     _sDiscCtrl.dispose();
     _yDiscCtrl.dispose();
@@ -112,7 +129,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     await Future.wait([_loadBilling(), _loadPayments(reset: true)]);
   }
 
-  Future<void> _loadBilling() async {
+  /// [keepDraft]: prices being typed are not thrown away by this reload.
+  Future<void> _loadBilling({bool keepDraft = false}) async {
     setState(() {
       _loading = _info == null;
       _error = null;
@@ -122,13 +140,14 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
       if (!mounted) return;
       final info = BillingInfo.fromJson(J.map(res.data));
       final draft = PlanDraft.fromCatalog(info.catalog);
+      final typing = keepDraft && _info != null && jsonEncode(_draft.toPayload()) != _savedJson;
       setState(() {
         _info = info;
-        _draft = draft;
+        if (!typing) _draft = draft;
         _savedJson = jsonEncode(draft.toPayload());
         _loading = false;
       });
-      _syncAllControllers();
+      if (!typing) _syncAllControllers();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -264,6 +283,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
 
   Future<void> _savePlans() async {
     final fr = context.isFrench;
+    for (final t in const ['standard', 'exam', 'premium']) {
+      final td = _draft.tier(t);
+      if (td.specialOn && (td.specialEndsOn ?? '').isEmpty) {
+        adminToast(
+          context,
+          fr
+              ? '${OnlineFmt.tierLabel(t, fr)} : choisissez la date de fin de l’offre spéciale.'
+              : '${OnlineFmt.tierLabel(t, fr)}: choose the date the special offer ends.',
+          error: true,
+        );
+        return;
+      }
+    }
     setState(() => _savingPlans = true);
     try {
       final res = await ref.read(apiClientProvider).put('/admin/learners/billing/plans', data: _draft.toPayload());
@@ -273,27 +305,14 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
       final updatedOffers = data['offers'] is List ? J.list(data, ['offers']).map(OfferRow.fromJson).toList() : _info!.offers;
       final nextDraft = PlanDraft.fromCatalog(updatedCat);
       setState(() {
-        _info = BillingInfo(
-          mode: _info!.mode,
-          learnMode: _info!.learnMode,
-          callbackUrl: _info!.callbackUrl,
-          webhookUrl: _info!.webhookUrl,
-          currencies: _info!.currencies,
-          merchantCurrencies: _info!.merchantCurrencies,
-          fxUsdXofRate: _info!.fxUsdXofRate,
-          fxSource: _info!.fxSource,
-          catalog: updatedCat,
-          offers: updatedOffers,
-          statsPaid: _info!.statsPaid,
-          statsReview: _info!.statsReview,
-          statsSubscriptions: _info!.statsSubscriptions,
-          statsProblems: _info!.statsProblems,
-        );
+        _info = _info!.copyWith(catalog: updatedCat, offers: updatedOffers);
         _draft = nextDraft;
         _savedJson = jsonEncode(nextDraft.toPayload());
       });
       _syncAllControllers();
       adminToast(context, fr ? 'Forfaits et tarifs enregistrés' : 'Subscription plans & discounts saved');
+      // The server corrects Polar's products after a change of price.
+      _followPolarSync();
     } catch (e) {
       if (mounted) adminToast(context, apiErrorText(context, e), error: true);
     } finally {
@@ -307,7 +326,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
       final res = await ref.read(apiClientProvider).post('/admin/learners/billing/payments/${p.id}/recheck', data: {});
       if (!mounted) return;
       final outcome = J.s(J.map(res.data)['outcome']);
-      adminToast(context, fr ? 'Réponse Paystack : $outcome' : 'Paystack says: $outcome');
+      final company = OnlineFmt.companyName(p.provider);
+      adminToast(context, fr ? 'Réponse de $company : $outcome' : '$company says: $outcome');
       await _loadPayments(reset: true);
     } catch (e) {
       if (mounted) adminToast(context, apiErrorText(context, e), error: true);
@@ -324,9 +344,388 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         offer: offer,
         currencies: info.currencies,
         merchantCurrencies: info.merchantCurrencies,
+        company: info.provider,
       ),
     );
-    if (saved == true && mounted) await _loadBilling();
+    if (saved == true && mounted) {
+      await _loadBilling(keepDraft: true);
+      _followPolarSync();
+    }
+  }
+
+  /// Our PDF invoice of a payment taken by Paystack (Polar sends its own receipt).
+  Future<void> _downloadInvoice(PaymentRow p) async {
+    final fr = context.isFrench;
+    setState(() => _invoiceBusy = p.id);
+    try {
+      final res = await ref.read(apiClientProvider).get<dynamic>(
+            '/admin/learners/billing/payments/${p.id}/invoice.pdf',
+            options: Options(responseType: ResponseType.bytes),
+          );
+      if (!mounted) return;
+      final data = res.data;
+      final bytes = data is Uint8List ? data : (data is List ? Uint8List.fromList(data.cast<int>()) : Uint8List(0));
+      if (bytes.isEmpty) throw StateError('empty file');
+      final name = adminFileSlug(p.invoiceNumber.isNotEmpty ? p.invoiceNumber : p.reference, fallback: '${p.id}');
+      await saveAdminFile(context, fileName: 'Invoice-$name.pdf', bytes: bytes);
+    } catch (_) {
+      if (mounted) adminToast(context, fr ? 'La facture PDF n’a pas pu être créée.' : 'Could not generate the invoice PDF.', error: true);
+    } finally {
+      if (mounted) setState(() => _invoiceBusy = null);
+    }
+  }
+
+  /// The payments on screen, as a file a spreadsheet opens. Same columns as
+  /// the export of the website's admin console.
+  Future<void> _exportPaymentsCsv() async {
+    String two(int v) => v.toString().padLeft(2, '0');
+    String stamp(DateTime? d) {
+      if (d == null) return '';
+      final l = d.toLocal();
+      return '${adminFileDay(l)} ${two(l.hour)}:${two(l.minute)}';
+    }
+
+    final rows = <List<Object?>>[
+      const ['Date', 'Learner', 'Email', 'Offer', 'Invoice', 'Amount', 'Currency', 'Settled amount', 'Settled currency', 'Status', 'Detail', 'Reference'],
+      for (final p in _payments)
+        [
+          stamp(p.paidAt ?? p.createdAt),
+          '${p.firstName} ${p.lastName}'.trim(),
+          p.email,
+          p.offer,
+          p.invoiceNumber,
+          (p.displayAmount / 100).toStringAsFixed(2),
+          p.displayCurrency,
+          (p.amount / 100).toStringAsFixed(2),
+          p.currency,
+          OnlineFmt.paymentStatusLabel(p.status, false),
+          p.statusDetail,
+          p.reference,
+        ],
+    ];
+    await saveAdminCsv(
+      context,
+      fileName: 'payments-${adminFileDay()}.csv',
+      rows: rows,
+      quoteAll: true,
+      emptyMessage: context.isFrench ? 'Aucun paiement à exporter.' : 'There is no payment to export.',
+    );
+  }
+
+  // ── Payment company: Paystack or Polar, one at a time ──────────────────
+
+  /// What a company still needs on the server, in plain words.
+  static String _missingText(String company, String item, bool fr) => switch ('$company.$item') {
+        'paystack.api_key' => fr
+            ? 'La clé secrète Paystack manque sur le serveur : ajoutez PAYSTACK_SECRET_KEY dans backend/.env, puis redémarrez l’API.'
+            : 'The Paystack secret key is missing on the server: add PAYSTACK_SECRET_KEY to backend/.env, then restart the API.',
+        'polar.api_key' => fr
+            ? 'La clé d’accès Polar manque sur le serveur : ajoutez POLAR_API_KEY dans backend/.env, puis redémarrez l’API.'
+            : 'The Polar access key is missing on the server: add POLAR_API_KEY to backend/.env, then restart the API.',
+        'polar.webhook_secret' => fr
+            ? 'Le secret du webhook Polar manque sur le serveur : ajoutez POLAR_WEBHOOK_SECRET dans backend/.env, puis redémarrez l’API.'
+            : 'The Polar webhook secret is missing on the server: add POLAR_WEBHOOK_SECRET to backend/.env, then restart the API.',
+        'polar.migration_048' => fr
+            ? 'La migration 048 de la base de données (paiements Polar) n’a pas encore été lancée.'
+            : 'Database migration 048 (Polar payments) has not been run yet.',
+        'polar.sandbox_on_live_server' => fr
+            ? 'Le serveur de production est réglé sur l’environnement de test de Polar : retirez POLAR_ENV=sandbox, les paiements de test y sont refusés.'
+            : 'The live server is set to the Polar sandbox: remove POLAR_ENV=sandbox, test payments are refused there.',
+        _ => item,
+      };
+
+  /// One line per company: ready to be used, or how much it still needs.
+  static String _companyLine(BillingInfo info, String which, bool fr) {
+    final st = info.statusOf(which);
+    if (st == null) {
+      return which == info.provider ? (fr ? 'En service.' : 'In use now.') : (fr ? 'État inconnu.' : 'Status unknown.');
+    }
+    if (!st.ready) {
+      final n = st.missing.length;
+      return fr
+          ? 'Pas encore prêt : $n réglage${n > 1 ? 's' : ''} à faire sur le serveur.'
+          : 'Not ready: $n thing${n == 1 ? '' : 's'} to set on the server first.';
+    }
+    if (st.mode == 'test') {
+      return fr ? 'Prêt, en mode test : aucun argent réel ne circule.' : 'Ready, in test mode: no real money moves.';
+    }
+    return fr ? 'Prêt : la clé de production est installée sur le serveur.' : 'Ready: live key set on the server.';
+  }
+
+  Future<void> _changeCompany(String which) async {
+    final info = _info;
+    if (info == null || _companyBusy || which == info.provider) return;
+    final fr = context.isFrench;
+    final name = OnlineFmt.companyName(which);
+    final other = OnlineFmt.companyName(which == 'polar' ? 'paystack' : 'polar');
+    final status = info.statusOf(which);
+
+    // Not ready: say what is missing instead of asking the server to refuse.
+    if (status != null && !status.ready) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text(
+            fr ? '$name n’est pas encore prêt' : '$name is not ready yet',
+            style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800),
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final m in status.missing) _BulletLine(_missingText(which, m, fr)),
+                _BulletLine(fr ? '$other continue d’encaisser les paiements en attendant.' : '$other keeps taking the payments until then.'),
+              ],
+            ),
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.adminAccent),
+              child: Text(fr ? 'Compris' : 'Understood'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    final lines = [
+      fr ? 'Chaque nouveau paiement s’ouvrira désormais chez $name.' : 'Every new checkout opens on $name from now on.',
+      fr
+          ? 'Les paiements déjà commencés avec $other iront à leur terme, et leurs remboursements restent suivis.'
+          : 'Payments already started with $other still complete, and their refunds are still followed.',
+      if (which == 'polar') ...[
+        fr
+            ? 'Polar encaisse vos prix en dollars américains, ajoute la taxe de vente là où elle s’applique et envoie lui-même le reçu.'
+            : 'Polar charges your US dollar prices, adds sales tax where it applies, and sends the receipt itself.',
+        fr
+            ? 'Les produits de Polar sont mis à jour d’après vos forfaits tout de suite, puis après chaque changement de prix.'
+            : 'Polar’s products are updated from your plans right away, and after every price change.',
+      ] else
+        fr
+            ? 'Paystack encaisse dans la devise de votre compte Paystack, et les apprenants reçoivent notre facture PDF.'
+            : 'Paystack charges in the currency of your Paystack account, and learners get our PDF invoice.',
+    ];
+    final ok = await confirmAdmin(
+      context,
+      title: fr ? 'Encaisser les paiements avec $name ?' : 'Take payments with $name?',
+      message: lines.map((l) => '• $l').join('\n\n'),
+      confirmLabel: fr ? 'Utiliser $name' : 'Use $name',
+      danger: false,
+    );
+    if (!ok || !mounted) return;
+
+    setState(() => _companyBusy = true);
+    try {
+      await ref.read(apiClientProvider).put('/admin/learners/billing/provider', data: {'provider': which});
+      if (!mounted) return;
+      adminToast(context, fr ? '$name encaisse désormais les paiements' : '$name now takes the payments');
+      await _loadBilling(keepDraft: true);
+      if (which == 'polar') _followPolarSync();
+    } catch (e) {
+      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _companyBusy = false);
+    }
+  }
+
+  /// Polar's products are corrected by the server after each change: this
+  /// reads the result a few times, until that run has finished.
+  void _followPolarSync() {
+    // Nothing to follow while Polar is neither in use nor set up on the server.
+    if (_info?.isPolar != true && _info?.polarSync?.configured != true) return;
+    _syncTimer?.cancel();
+    final run = ++_syncRun;
+    var tries = 0;
+    Future<void> ask() async {
+      if (!mounted || run != _syncRun) return;
+      tries += 1;
+      try {
+        final res = await ref.read(apiClientProvider).get('/admin/learners/billing/polar/sync');
+        if (!mounted || run != _syncRun) return;
+        final raw = J.map(res.data)['sync'];
+        if (raw is! Map) return;
+        final sync = PolarSyncInfo.fromJson(J.map(raw));
+        setState(() => _info = _info?.copyWith(polarSync: sync));
+        if (!sync.configured || (!sync.running && tries > 1)) return;
+      } catch (_) {
+        return;
+      }
+      if (tries < 12) _syncTimer = Timer(const Duration(milliseconds: 2500), () => ask());
+    }
+
+    _syncTimer = Timer(const Duration(milliseconds: 1200), () => ask());
+  }
+
+  Future<void> _syncPolarNow() async {
+    final fr = context.isFrench;
+    setState(() => _syncBusy = true);
+    try {
+      final res = await ref.read(apiClientProvider).post('/admin/learners/billing/polar/sync', data: {});
+      if (!mounted) return;
+      final data = J.map(res.data);
+      final sync = data['sync'] is Map ? PolarSyncInfo.fromJson(J.map(data['sync'])) : null;
+      if (sync != null) setState(() => _info = _info?.copyWith(polarSync: sync));
+      if (data['ok'] != true) {
+        adminToast(
+          context,
+          sync != null && sync.error.isNotEmpty ? sync.error : (fr ? 'Polar n’a pas pu être mis à jour.' : 'Polar could not be updated.'),
+          error: true,
+        );
+      } else {
+        final n = sync?.changed ?? 0;
+        adminToast(
+          context,
+          n > 0
+              ? (fr ? 'Polar mis à jour : $n produit${n > 1 ? 's' : ''} corrigé${n > 1 ? 's' : ''}' : 'Polar updated: $n product${n == 1 ? '' : 's'} corrected')
+              : (fr ? 'Polar correspond déjà à vos forfaits' : 'Polar already matches your plans'),
+        );
+      }
+    } catch (e) {
+      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
+    } finally {
+      if (mounted) setState(() => _syncBusy = false);
+    }
+  }
+
+  Widget _buildCompanyCard(BillingInfo info, bool fr) {
+    final gateway = info.companyName;
+    final modeText = info.mode == 'live'
+        ? (fr ? 'en production' : 'live')
+        : info.mode == 'test'
+            ? (fr ? 'mode test' : 'test mode')
+            : (fr ? 'non configuré' : 'not configured');
+    final modeColor = info.mode == 'live' ? AppColors.good : info.mode == 'test' ? AppColors.warn : AppColors.textMuted;
+    final points = {
+      'paystack': [
+        fr
+            ? 'Carte et mobile money, encaissés dans la devise de votre compte Paystack.'
+            : 'Card and mobile money, charged in the currency of your Paystack account.',
+        fr ? 'Les apprenants reçoivent notre facture PDF.' : 'Learners get our PDF invoice.',
+      ],
+      'polar': [
+        fr
+            ? 'Carte, Apple Pay et Google Pay, encaissés en dollars américains. Polar ajoute la taxe de vente là où elle s’applique.'
+            : 'Card, Apple Pay and Google Pay, charged in US dollars. Polar adds sales tax where it applies.',
+        fr
+            ? 'Polar est le vendeur : il envoie le reçu, et ses produits suivent vos forfaits tout seuls.'
+            : 'Polar is the seller: it sends the receipt, and its products follow your plans by themselves.',
+      ],
+    };
+    final changed = info.providerSource == 'admin' && info.providerUpdatedAt != null
+        ? (fr
+            ? 'Dernier changement le ${AdminFmt.day(context, info.providerUpdatedAt)}${info.providerUpdatedBy.isNotEmpty ? ' par ${info.providerUpdatedBy}' : ''}'
+            : 'Last changed ${AdminFmt.day(context, info.providerUpdatedAt)}${info.providerUpdatedBy.isNotEmpty ? ' by ${info.providerUpdatedBy}' : ''}')
+        : (fr ? 'Jamais changé ici : c’est le réglage par défaut du serveur.' : 'Never changed here: this is the server default.');
+
+    return AdminCard(
+      title: fr ? 'Prestataire de paiement' : 'Payment company',
+      icon: Icons.account_balance_outlined,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(alignment: Alignment.centerLeft, child: FitPill('$gateway · $modeText', color: modeColor)),
+          const SizedBox(height: 8),
+          Text(
+            fr
+                ? 'Le prestataire qui encaisse les paiements des apprenants. Un seul à la fois ; vous pouvez en changer quand vous voulez.'
+                : 'The company that takes learners’ payments on the checkout. One at a time; you can change it whenever you need.',
+            style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted, height: 1.4),
+          ),
+          const SizedBox(height: 12),
+          for (final c in const ['paystack', 'polar']) ...[
+            _CompanyChoice(
+              key: Key('billing-company-$c'),
+              name: OnlineFmt.companyName(c),
+              current: info.provider == c,
+              busy: _companyBusy,
+              points: points[c]!,
+              statusLine: _companyLine(info, c, fr),
+              ready: info.statusOf(c)?.ready,
+              missing: [for (final m in info.statusOf(c)?.missing ?? const <String>[]) _missingText(c, m, fr)],
+              fr: fr,
+              onUse: () => _changeCompany(c),
+            ),
+            const SizedBox(height: 10),
+          ],
+          Text(changed, style: AppTypography.caption.copyWith(color: AppColors.textSubtle)),
+        ],
+      ),
+    );
+  }
+
+  /// Polar's products are a copy of the plans: when they were last compared.
+  Widget _buildPolarSyncBox(PolarSyncInfo sync, bool fr) {
+    final IconData icon;
+    final Color color;
+    final String line;
+    if (sync.running) {
+      icon = Icons.sync;
+      color = AppColors.adminAccent;
+      line = fr ? 'Mise à jour des produits de Polar…' : 'Updating Polar’s products…';
+    } else if (sync.ok == false) {
+      icon = Icons.error_outline;
+      color = AppColors.bad;
+      line = '${sync.error.isNotEmpty ? sync.error : (fr ? 'Polar n’a pas pu être mis à jour.' : 'Polar could not be updated.')} '
+          '${fr ? 'Les produits sont corrigés de nouveau avant l’ouverture de chaque paiement.' : 'They are corrected again before each checkout opens.'}';
+    } else if (sync.at != null) {
+      icon = Icons.check_circle_outline;
+      color = AppColors.good;
+      final changes = [
+        if (sync.created > 0) fr ? '${sync.created} créé${sync.created > 1 ? 's' : ''}' : '${sync.created} created',
+        if (sync.updated > 0) fr ? '${sync.updated} mis à jour' : '${sync.updated} updated',
+        if (sync.archived > 0) fr ? '${sync.archived} archivé${sync.archived > 1 ? 's' : ''}' : '${sync.archived} archived',
+      ].join(', ');
+      line = '${fr ? 'Conformes à vos forfaits · vérifiés le' : 'In step with your plans · checked'} '
+          '${AdminFmt.dateTime(context, sync.at)}${changes.isNotEmpty ? ' · $changes' : ''}';
+    } else {
+      icon = Icons.schedule;
+      color = AppColors.textMuted;
+      line = fr
+          ? 'Corrigés après chaque changement de prix et avant chaque paiement. Pas encore comparés depuis le démarrage du serveur.'
+          : 'Corrected after every price change and before each checkout. Not compared yet since the server started.';
+    }
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceSoft,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            fr ? 'Produits Polar (copiés de vos forfaits, tenus à jour automatiquement)' : 'Polar products (copied from your plans, kept in step automatically)',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700, height: 1.3),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(padding: const EdgeInsets.only(top: 1), child: Icon(icon, size: 16, color: color)),
+              const SizedBox(width: 6),
+              Expanded(child: Text(line, style: AppTypography.caption.copyWith(color: AppColors.text, height: 1.4))),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AdminButton(
+              fr ? 'Synchroniser maintenant' : 'Sync now',
+              key: const Key('billing-polar-sync'),
+              icon: Icons.sync,
+              primary: false,
+              busy: _syncBusy,
+              onPressed: sync.running ? null : _syncPolarNow,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -336,6 +735,9 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     if (_error != null && _info == null) return AdminError(message: _error!, onRetry: _loadBilling);
 
     final info = _info!;
+    final gateway = info.companyName;
+    final otherCompany = OnlineFmt.companyName(info.isPolar ? 'paystack' : 'polar');
+    final otherWebhook = info.isPolar ? info.webhookUrlPaystack : info.webhookUrlPolar;
     final isDirty = jsonEncode(_draft.toPayload()) != _savedJson;
     final effectiveMode = widget.learnMode ?? info.learnMode;
     final revenueText = (_summary?.revenue.isNotEmpty ?? false)
@@ -366,7 +768,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
             StatTile(
               label: fr ? 'Abonnements actifs' : 'Active subscriptions',
               value: '${info.statsSubscriptions}',
-              sub: 'Paystack: ${info.mode == 'live' ? (fr ? 'En ligne' : 'Live') : info.mode == 'test' ? (fr ? 'Test' : 'Test') : (fr ? 'Non configuré' : 'Off')}',
+              sub: '$gateway${fr ? ' :' : ':'} ${info.mode == 'live' ? (fr ? 'en production' : 'live mode') : info.mode == 'test' ? (fr ? 'mode test' : 'test mode') : (fr ? 'non configuré' : 'not configured')}',
               icon: Icons.verified_outlined,
               color: const Color(0xFF4F46E5),
             ),
@@ -387,8 +789,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
               label: fr ? 'Webhooks (30 j)' : 'Webhooks (30d)',
               value: fr ? '${info.statsProblems} alerte${info.statsProblems > 1 ? 's' : ''}' : '${info.statsProblems} issue${info.statsProblems == 1 ? '' : 's'}',
               sub: info.merchantCurrencies.isNotEmpty
-                  ? '${info.merchantCurrencies.join(', ')}${info.canAutoConvertUsd && info.fxUsdXofRate != null ? ' · 1 USD ≈ ${info.fxUsdXofRate!.round()} XOF' : ''}'
-                  : (fr ? 'Devises en attente' : 'Currencies pending'),
+                  ? '${fr ? 'Règlement :' : 'Settlement:'} ${info.merchantCurrencies.join(', ')}'
+                  : (fr ? 'Devises $gateway en attente' : '$gateway currencies pending'),
               icon: Icons.hub_outlined,
               color: info.statsProblems > 0 ? AppColors.bad : const Color(0xFF2563EB),
             ),
@@ -396,14 +798,14 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         ),
         const SizedBox(height: 16),
 
-        // 2. Paystack Gateway Configuration Card
+        // 2. Payment company: Paystack or Polar, one at a time
+        _buildCompanyCard(info, fr),
+        const SizedBox(height: 16),
+
+        // 3. Gateway of the company in use
         AdminCard(
-          title: 'Paystack Checkout Gateway',
+          title: fr ? 'Passerelle de paiement $gateway' : '$gateway Checkout Gateway',
           icon: Icons.hub_outlined,
-          action: Pill(
-            info.mode == 'live' ? 'Live' : info.mode == 'test' ? 'Test mode' : (fr ? 'Non configuré' : 'Not configured'),
-            color: info.mode == 'live' ? AppColors.good : info.mode == 'test' ? AppColors.warn : AppColors.bad,
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -411,9 +813,11 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  for (final cur in info.merchantCurrencies) Pill('$cur ${fr ? 'règlement' : 'settlement'}', color: const Color(0xFF2563EB)),
-                  if (info.canAutoConvertUsd && info.fxUsdXofRate != null)
-                    Pill('USD → XOF (1 USD ≈ ${info.fxUsdXofRate!.toStringAsFixed(0)} XOF)', color: const Color(0xFF0891B2)),
+                  FitPill(
+                    info.mode == 'live' ? (fr ? 'En production' : 'Live') : info.mode == 'test' ? (fr ? 'Mode test' : 'Test mode') : (fr ? 'Non configuré' : 'Not configured'),
+                    color: info.mode == 'live' ? AppColors.good : info.mode == 'test' ? AppColors.warn : AppColors.bad,
+                  ),
+                  for (final cur in info.merchantCurrencies) FitPill('$cur ${fr ? 'règlement' : 'settlement'}', color: const Color(0xFF2563EB)),
                 ],
               ),
               if (info.mode == 'off') ...[
@@ -422,23 +826,67 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   color: AppColors.warn,
                   bg: AppColors.warnBg,
                   border: AppColors.warnBorder,
+                  text: info.isPolar
+                      ? (fr
+                          ? 'Ajoutez POLAR_API_KEY dans backend/.env et redémarrez l’API pour activer le paiement en ligne.'
+                          : 'Add POLAR_API_KEY to backend/.env and restart the API to enable online checkout.')
+                      : (fr
+                          ? 'Ajoutez PAYSTACK_SECRET_KEY dans backend/.env et redémarrez l’API pour activer le paiement en ligne.'
+                          : 'Add PAYSTACK_SECRET_KEY to backend/.env and restart the API to enable online checkout.'),
+                ),
+              ],
+              if (info.isPolar && info.polarSchemaReady == false) ...[
+                const SizedBox(height: 10),
+                _NoticeBox(
+                  color: AppColors.warn,
+                  bg: AppColors.warnBg,
+                  border: AppColors.warnBorder,
                   text: fr
-                      ? 'Ajoutez PAYSTACK_SECRET_KEY dans backend/.env et redémarrez l’API pour activer le paiement en ligne.'
-                      : 'Add PAYSTACK_SECRET_KEY to backend/.env and restart the API to enable online checkout.',
+                      ? 'Le paiement Polar reste fermé tant que la migration 048 de la base de données (paiements Polar) n’a pas été lancée.'
+                      : 'The Polar checkout stays closed until database migration 048 (Polar payments) has been run.',
+                ),
+              ],
+              if (info.isPolar && info.polarWebhookReady == false) ...[
+                const SizedBox(height: 10),
+                _NoticeBox(
+                  color: AppColors.warn,
+                  bg: AppColors.warnBg,
+                  border: AppColors.warnBorder,
+                  text: fr
+                      ? 'Ajoutez POLAR_WEBHOOK_SECRET dans backend/.env : sans lui, les notifications de paiement et de remboursement de Polar sont refusées.'
+                      : 'Add POLAR_WEBHOOK_SECRET to backend/.env: without it, Polar’s payment and refund notifications are refused.',
                 ),
               ],
               const SizedBox(height: 10),
               _CopyUrlRow(
-                label: fr ? 'URL de retour (Callback URL)' : 'Callback URL (Paystack → API Keys)',
+                label: info.isPolar
+                    ? (fr ? 'Adresse de retour (fixée par le serveur à chaque paiement, rien à régler)' : 'Return address (set by the server on each checkout, nothing to configure)')
+                    : (fr ? 'Adresse de retour (Paystack → API Keys & Webhooks)' : 'Callback URL (Paystack → API Keys & Webhooks)'),
                 url: info.callbackUrl,
-                emptyText: fr ? 'Configurer API_PUBLIC_URL sur le serveur' : 'Set API_PUBLIC_URL on the server',
+                emptyText: fr ? 'Renseignez API_PUBLIC_URL sur le serveur' : 'Set API_PUBLIC_URL on the server',
               ),
               const SizedBox(height: 8),
               _CopyUrlRow(
-                label: fr ? 'URL Webhook (Paystack)' : 'Webhook URL (Paystack → API Keys)',
+                label: info.isPolar
+                    ? (fr ? 'Adresse du webhook (Polar → Settings → Webhooks)' : 'Webhook URL (Polar → Settings → Webhooks)')
+                    : (fr ? 'Adresse du webhook (Paystack → API Keys & Webhooks)' : 'Webhook URL (Paystack → API Keys & Webhooks)'),
                 url: info.webhookUrl,
-                emptyText: fr ? 'Configurer API_PUBLIC_URL sur le serveur' : 'Set API_PUBLIC_URL on the server',
+                emptyText: fr ? 'Renseignez API_PUBLIC_URL sur le serveur' : 'Set API_PUBLIC_URL on the server',
               ),
+              if (otherWebhook.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                _CopyUrlRow(
+                  label: fr
+                      ? 'Adresse du webhook $otherCompany (à donner à $otherCompany avant de changer de prestataire)'
+                      : '$otherCompany webhook URL (to give to $otherCompany before changing company)',
+                  url: otherWebhook,
+                  emptyText: '',
+                ),
+              ],
+              if (info.polarSync?.configured == true) ...[
+                const SizedBox(height: 8),
+                _buildPolarSyncBox(info.polarSync!, fr),
+              ],
               if (unsupportedOffers.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 _NoticeBox(
@@ -446,8 +894,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   bg: AppColors.badBg,
                   border: AppColors.badBorder,
                   text: fr
-                      ? 'Paystack refuse ${unsupportedOffers.map((o) => '${o.nameFr} (${o.currency})').join(', ')} : devise non activée (activées : ${info.merchantCurrencies.join(', ')}).'
-                      : 'Paystack rejected ${unsupportedOffers.map((o) => '${o.nameEn} (${o.currency})').join(', ')}: currency not enabled (enabled: ${info.merchantCurrencies.join(', ')}).',
+                      ? '$gateway refuse ${unsupportedOffers.map((o) => '${o.nameFr} (${o.currency})').join(', ')} : devise non activée chez $gateway. ${info.isPolar ? 'Le paiement Polar n’encaisse que des prix en dollars américains.' : 'Devises acceptées par votre compte Paystack : ${info.merchantCurrencies.join(', ')}.'}'
+                      : '$gateway rejected ${unsupportedOffers.map((o) => '${o.nameEn} (${o.currency})').join(', ')}: currency not enabled on $gateway. ${info.isPolar ? 'The Polar checkout charges US dollar prices only.' : 'Your Paystack account accepts ${info.merchantCurrencies.join(', ')}.'}',
                 ),
               ],
             ],
@@ -455,7 +903,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         ),
         const SizedBox(height: 16),
 
-        // 3. 3-Tier x 3-Period Subscription Plans & Discounts Configurator
+        // 4. 3-Tier x 4-Period Subscription Plans & Discounts Configurator
         AdminCard(
           title: fr ? 'Forfaits et périodes de facturation' : 'Subscription Plans & Billing Periods',
           icon: Icons.workspace_premium_outlined,
@@ -466,15 +914,15 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  Pill(
+                  FitPill(
                     effectiveMode == 'premium'
                         ? (fr ? 'Actif sur l’espace apprenant' : 'Live on learner portal')
                         : (fr ? 'Cours gratuits en ce moment' : 'Courses free right now'),
                     color: effectiveMode == 'premium' ? AppColors.good : const Color(0xFF2563EB),
                   ),
                   if (!info.catalog.configured)
-                    Pill(fr ? 'Valeurs par défaut : enregistrez pour publier' : 'Defaults: save to publish', color: AppColors.warn),
-                  if (isDirty) Pill(fr ? 'Modifications non enregistrées' : 'Unsaved changes', color: const Color(0xFFD97706)),
+                    FitPill(fr ? 'Valeurs par défaut : enregistrez pour publier' : 'Defaults: save to publish', color: AppColors.warn),
+                  if (isDirty) FitPill(fr ? 'Modifications non enregistrées' : 'Unsaved changes', color: const Color(0xFFD97706)),
                 ],
               ),
               const SizedBox(height: 8),
@@ -508,10 +956,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                     value: _draft.currency,
                     options: [
                       for (final c in info.currencies)
-                        FilterOption(
-                          c,
-                          c == 'USD' && info.canAutoConvertUsd ? 'USD (→ XOF)' : c,
-                        ),
+                        FilterOption(c, c),
                     ],
                     onChanged: (v) {
                       if (v == null) return;
@@ -634,16 +1079,27 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: const EdgeInsets.only(bottom: 10),
                 title: Text(
-                  fr ? 'Codes plans récurrents Paystack (auto-renouvellement)' : 'Recurring Paystack Plan Codes (Optional Auto-Renew)',
+                  fr ? 'Codes de plan Paystack (renouvellement automatique, facultatif)' : 'Recurring Paystack plan codes (optional auto-renew)',
                   style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
                 ),
                 children: [
                   Text(
                     fr
-                        ? 'Laissez désactivé pour un paiement unique (recommandé avec conversion USD → XOF). Activez uniquement si vous avez créé un code PLN_ dans Paystack.'
-                        : 'Leave off for one-time checkout (recommended for USD → auto XOF). Enable only with a matching PLN_ plan in Paystack.',
+                        ? 'Laissez désactivé pour un paiement unique (recommandé). Activez uniquement si vous avez créé un code PLN_ dans Paystack.'
+                        : 'Leave off for one-time checkout (recommended). Enable only with a matching PLN_ plan in Paystack.',
                     style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                   ),
+                  if (info.isPolar) ...[
+                    const SizedBox(height: 8),
+                    _NoticeBox(
+                      color: AppColors.warn,
+                      bg: AppColors.warnBg,
+                      border: AppColors.warnBorder,
+                      text: fr
+                          ? 'Polar encaisse chaque paiement une seule fois, sans renouvellement automatique : une période réglée en renouvellement automatique ne peut pas être payée tant que Polar est le prestataire.'
+                          : 'Polar takes each payment once, with no automatic renewal: a period set to renew automatically cannot be paid while Polar is the payment company.',
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   for (final tierKey in _paidTiers) ...[
                     Padding(
@@ -686,6 +1142,17 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
                 ),
                 children: [
+                  if (info.offers.any((o) => o.active && !OnlineFmt.isCanonicalOfferCode(o.code))) ...[
+                    _NoticeBox(
+                      color: AppColors.adminAccent,
+                      bg: AppColors.adminAccentBg,
+                      border: AppColors.adminAccentLine,
+                      text: fr
+                          ? 'Les anciennes offres sur mesure ne sont plus proposées aux apprenants dès que les forfaits du catalogue existent. « Enregistrer les forfaits » publie le catalogue ci-dessus et masque automatiquement les anciennes offres encore actives.'
+                          : 'Legacy custom offer rows are excluded from learner checkout once canonical plans exist. “Save Plans & Pricing” publishes the catalog above and automatically deactivates active legacy rows.',
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Align(
                     alignment: Alignment.centerRight,
                     child: AdminButton(
@@ -720,12 +1187,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                                     spacing: 6,
                                     runSpacing: 4,
                                     children: [
-                                      Pill(o.code, color: AppColors.textMuted),
-                                      Pill(OnlineFmt.tierLabel(o.planTier, fr), color: OnlineFmt.tierColor(o.planTier)),
+                                      FitPill(o.code, color: AppColors.textMuted),
+                                      if (!OnlineFmt.isCanonicalOfferCode(o.code))
+                                        FitPill(fr ? 'Ancienne offre / sur mesure' : 'Legacy / custom', color: const Color(0xFFEA580C)),
+                                      FitPill(OnlineFmt.tierLabel(o.planTier, fr), color: OnlineFmt.tierColor(o.planTier)),
+                                      if ((o.billingPeriod ?? '').isNotEmpty) FitPill(OnlineFmt.periodLabel(o.billingPeriod, fr), color: AppColors.textMuted),
                                       if (o.eeCredits > 0 || o.eoCredits > 0)
-                                        Pill('${o.eeCredits} EE · ${o.eoCredits} EO', color: const Color(0xFF0F766E)),
-                                      Pill('${OnlineFmt.money(o.amount, o.currency, fr)} / ${o.days}d', color: AppColors.good),
-                                      Pill(o.active ? (fr ? 'Actif' : 'Active') : (fr ? 'Masqué' : 'Hidden'), color: o.active ? AppColors.good : AppColors.textMuted),
+                                        FitPill('${o.eeCredits} EE · ${o.eoCredits} EO', color: const Color(0xFF0F766E)),
+                                      FitPill('${OnlineFmt.money(o.amount, o.currency, fr)} / ${o.days}${fr ? ' j' : 'd'}', color: AppColors.good),
+                                      FitPill(
+                                        o.recurring ? (fr ? 'Renouvellement automatique' : 'Recurring') : (fr ? 'Paiement unique' : 'One payment'),
+                                        color: o.recurring ? const Color(0xFFB45309) : AppColors.textMuted,
+                                      ),
+                                      FitPill(o.active ? (fr ? 'Actif' : 'Active') : (fr ? 'Masqué' : 'Hidden'), color: o.active ? AppColors.good : AppColors.textMuted),
                                     ],
                                   ),
                                 ],
@@ -733,6 +1207,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                             ),
                             IconButton(
                               tooltip: fr ? 'Modifier' : 'Edit',
+                              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                               icon: const Icon(Icons.edit_outlined, size: 19),
                               onPressed: () => _openOfferEditor(o),
                             ),
@@ -747,7 +1222,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         ),
         const SizedBox(height: 16),
 
-        // 4. Payments & Invoices Ledger
+        // 5. Payments & Invoices Ledger
         AdminCard(
           title: fr ? 'Paiements & factures' : 'Payments & Invoices',
           icon: Icons.receipt_long_outlined,
@@ -786,6 +1261,17 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   _loadPayments(reset: true);
                 },
               ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: AdminButton(
+                  fr ? 'Exporter en CSV' : 'Export CSV',
+                  key: const Key('billing-payments-csv'),
+                  icon: Icons.download_outlined,
+                  primary: false,
+                  onPressed: _payments.isEmpty ? null : _exportPaymentsCsv,
+                ),
+              ),
               const SizedBox(height: 12),
               if (_payLoading && _payments.isEmpty)
                 const AdminLoading()
@@ -795,10 +1281,19 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                   title: fr ? 'Aucune transaction trouvée' : 'No transactions found',
                   message: (_payStatus != 'all' || _payQuery.isNotEmpty)
                       ? (fr ? 'Effacez le filtre ou la recherche.' : 'Try clearing the status filter or search query.')
-                      : (fr ? 'Les paiements Paystack apparaîtront ici.' : 'Paystack checkouts will appear here once learners start checking out.'),
+                      : (fr
+                          ? 'Les paiements $gateway apparaîtront ici dès qu’un apprenant aura payé.'
+                          : '$gateway checkouts will appear here once learners start checking out.'),
                 )
               else ...[
-                for (final p in _payments) _PaymentCard(payment: p, fr: fr, onRecheck: () => _recheckPayment(p)),
+                for (final p in _payments)
+                  _PaymentCard(
+                    payment: p,
+                    fr: fr,
+                    onRecheck: () => _recheckPayment(p),
+                    onInvoice: _invoiceBusy != null ? null : () => _downloadInvoice(p),
+                    invoiceBusy: _invoiceBusy == p.id,
+                  ),
                 if (_payments.length < _payTotal)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
@@ -822,15 +1317,117 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     );
   }
 
+  static const Color _offerRed = Color(0xFFC2273A);
+
+  String _offerDay(String day, bool fr) {
+    final d = DateTime.tryParse(day);
+    if (d == null) return day;
+    const en = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const frm = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    return fr ? '${d.day} ${frm[d.month - 1]} ${d.year}' : '${d.day} ${en[d.month - 1]} ${d.year}';
+  }
+
+  Future<void> _pickOfferEnd(TierDraft td) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final last = today.add(const Duration(days: 365));
+    final current = DateTime.tryParse(td.specialEndsOn ?? '');
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: current != null && !current.isBefore(today) && !current.isAfter(last) ? current : today.add(const Duration(days: 7)),
+      firstDate: today,
+      lastDate: last,
+    );
+    if (picked == null || !mounted) return;
+    final mm = picked.month.toString().padLeft(2, '0');
+    final dd = picked.day.toString().padLeft(2, '0');
+    setState(() => td.specialEndsOn = '${picked.year}-$mm-$dd');
+  }
+
+  /// Special offer: a tick box, then its last day (required while ticked).
+  Widget _specialOfferBox(String tierKey, TierDraft td, bool fr) {
+    final on = td.specialOn;
+    final day = td.specialEndsOn ?? '';
+    final hint = on
+        ? (day.isNotEmpty
+            ? (fr
+                ? 'Les apprenants voient ce forfait en offre spéciale, en rouge, jusqu’au ${_offerDay(day, fr)} inclus. L’étiquette disparaît ensuite ; le prix reste celui que vous avez fixé.'
+                : 'Learners see this plan as a special offer, in red, until ${_offerDay(day, fr)} (included). The label then goes by itself; the price stays as you set it.')
+            : (fr ? 'Choisissez le dernier jour de l’offre : il est obligatoire.' : 'Choose the last day of the offer: it is required.'))
+        : (td.specialEnded != null
+            ? (fr ? 'La dernière offre spéciale s’est terminée le ${_offerDay(td.specialEnded!, fr)}.' : 'The last special offer ended on ${_offerDay(td.specialEnded!, fr)}.')
+            : (fr ? 'Cochez pour présenter ce forfait en offre spéciale, en rouge, avec sa date de fin.' : 'Tick to show this plan as a special offer, in red, with its end date.'));
+    return Container(
+      padding: const EdgeInsets.fromLTRB(4, 2, 10, 10),
+      decoration: BoxDecoration(
+        color: on ? const Color(0xFFFFF5F6) : AppColors.surfaceSoft,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: on ? const Color(0xFFF6D3D8) : AppColors.borderSoft),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Checkbox(
+                value: on,
+                activeColor: _offerRed,
+                onChanged: (v) => setState(() {
+                  td.specialOn = v == true;
+                  if (!td.specialOn) td.specialEndsOn = null;
+                }),
+              ),
+              const Icon(Icons.local_offer, size: 16, color: _offerRed),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  fr ? 'Offre spéciale' : 'Special offer',
+                  style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
+                ),
+              ),
+            ],
+          ),
+          if (on)
+            Padding(
+              padding: const EdgeInsets.only(left: 10, bottom: 6),
+              child: OutlinedButton.icon(
+                onPressed: () => _pickOfferEnd(td),
+                icon: Icon(Icons.event, size: 18, color: day.isEmpty ? AppColors.bad : _offerRed),
+                label: Text(
+                  day.isEmpty ? (fr ? 'Date de fin (obligatoire)' : 'End date (required)') : (fr ? 'Se termine le ${_offerDay(day, fr)}' : 'Ends on ${_offerDay(day, fr)}'),
+                  style: TextStyle(color: day.isEmpty ? AppColors.bad : AppColors.ink, fontWeight: FontWeight.w700),
+                ),
+                style: OutlinedButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  minimumSize: const Size.fromHeight(44),
+                  side: BorderSide(color: day.isEmpty ? AppColors.bad : const Color(0xFFEFB4BD), width: day.isEmpty ? 1.5 : 1),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: Text(
+              hint,
+              style: AppTypography.caption.copyWith(color: on ? const Color(0xFF9F1F30) : AppColors.textMuted, height: 1.4),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPaidTierCard(BillingInfo info, String tierKey, bool fr) {
     final isPremium = tierKey == 'premium';
     final isExam = tierKey == 'exam';
     final td = _draft.tier(tierKey);
     final mPrice = td.monthly.price;
-    final showAutoXof = _draft.currency == 'USD' && info.canAutoConvertUsd && info.fxUsdXofRate != null;
-    final borderColor = isExam
-        ? const Color(0xFF99F6E4)
-        : (isPremium ? const Color(0xFFC7D2FE) : const Color(0xFFBFDBFE));
+    final showAutoXof = _showLocalEstimates && _draft.currency == 'USD' && info.canAutoConvertUsd && info.fxUsdXofRate != null;
+    final borderColor = td.specialOn
+        ? _offerRed
+        : isExam
+            ? const Color(0xFF99F6E4)
+            : (isPremium ? const Color(0xFFC7D2FE) : const Color(0xFFBFDBFE));
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -839,7 +1436,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: borderColor,
-          width: (isPremium || isExam) ? 1.5 : 1,
+          width: td.specialOn ? 2 : ((isPremium || isExam) ? 1.5 : 1),
         ),
       ),
       child: Column(
@@ -860,29 +1457,30 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                           OnlineFmt.tierLabel(tierKey, fr),
                           style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
                         ),
-                        Pill(
+                        FitPill(
                           isPremium
                               ? (fr ? 'Populaire' : 'Most Popular')
                               : isExam
-                                  ? (fr ? 'Portail seul' : 'Portal Only')
+                                  ? (fr ? 'Simulateur seul' : 'Simulator only')
                                   : (fr ? 'Cours seuls' : 'Courses only'),
                           color: OnlineFmt.tierColor(tierKey),
                           icon: isPremium
                               ? Icons.workspace_premium
                               : (isExam ? Icons.assignment_turned_in_outlined : null),
                         ),
+                        if (td.specialOn) FitPill(fr ? 'Offre spéciale' : 'Special offer', color: _offerRed, icon: Icons.local_offer),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
                       isPremium
                           ? (fr
-                              ? 'Tous les cours + simulateur TCF/TEF & +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO tous les 30 jours'
-                              : 'All courses + TCF/TEF Simulator & +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO every 30 days')
+                              ? 'Tous les cours + Simulateur d’examen TCF et +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO tous les 30 jours'
+                              : 'All courses + TCF Exam Simulator & +${_draft.premiumEeCredits} EE / +${_draft.premiumEoCredits} EO every 30 days')
                           : isExam
                               ? (fr
-                                  ? 'Simulateur d’examen TCF/TEF uniquement (cours payants exclus)'
-                                  : 'TCF/TEF Exam Simulator Portal only (excludes paid website courses)')
+                                  ? 'Simulateur d’examen TCF uniquement (cours payants exclus)'
+                                  : 'TCF Exam Simulator only (excludes paid website courses)')
                               : (fr ? 'Accès complet aux 844+ cours, 400+ ateliers, dictées & certificats' : 'Full access to 844+ courses, 400+ labs & verifiable certificates'),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
@@ -895,11 +1493,13 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                     value: td.active,
                     onChanged: (v) => setState(() => td.active = v),
                   ),
-                  Text(td.active ? (fr ? 'Visible' : 'Visible') : (fr ? 'Masqué' : 'Hidden'), style: AppTypography.caption.copyWith(fontSize: 10.5)),
+                  Text(td.active ? 'Visible' : (fr ? 'Masqué' : 'Hidden'), style: AppTypography.caption.copyWith(fontSize: 10.5)),
                 ],
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          _specialOfferBox(tierKey, td, fr),
           const SizedBox(height: 12),
           for (final p in _periods) ...[
             Builder(builder: (context) {
@@ -937,21 +1537,34 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
                         ),
                         if (livePct > 0) ...[
                           const SizedBox(width: 6),
-                          Pill('-$livePct%', color: AppColors.good),
-                        ],
-                        if (isExam) ...[
-                          const SizedBox(width: 6),
-                          SizedBox(
-                            height: 28,
-                            child: Switch.adaptive(
-                              value: pd.active,
-                              onChanged: (v) => setState(() => pd.active = v),
-                            ),
-                          ),
+                          FitPill('-$livePct%', color: AppColors.good),
                         ],
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    // One period can be hidden while the plan stays on sale.
+                    SizedBox(
+                      height: 44,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              !td.active
+                                  ? (fr ? 'Forfait masqué' : 'Plan hidden')
+                                  : pd.active
+                                      ? (fr ? 'Visible pour les apprenants' : 'Visible to learners')
+                                      : (fr ? 'Période masquée' : 'Period hidden'),
+                              style: AppTypography.caption.copyWith(color: td.active && pd.active ? AppColors.text : AppColors.textMuted),
+                            ),
+                          ),
+                          Switch.adaptive(
+                            key: Key('visible-$tierKey-$periodKey'),
+                            value: td.active && pd.active,
+                            onChanged: td.active ? (v) => setState(() => pd.active = v) : null,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
                     TextFormField(
                       key: Key('price-$tierKey-$periodKey'),
                       controller: _priceCtrls['${tierKey}_$periodKey'],
@@ -1038,7 +1651,7 @@ class _FreePlanAdminCard extends StatelessWidget {
             runSpacing: 4,
             children: [
               Text(fr ? 'Gratuit' : 'Free', style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
-              Pill(fr ? 'Toujours gratuit' : 'Always Free', color: AppColors.good),
+              FitPill(fr ? 'Toujours gratuit' : 'Always Free', color: AppColors.good),
             ],
           ),
           const SizedBox(height: 4),
@@ -1078,7 +1691,11 @@ class _PaymentCard extends StatelessWidget {
   final bool fr;
   final VoidCallback onRecheck;
 
-  const _PaymentCard({required this.payment, required this.fr, required this.onRecheck});
+  /// Fetches our PDF invoice (null while another one is being fetched).
+  final VoidCallback? onInvoice;
+  final bool invoiceBusy;
+
+  const _PaymentCard({required this.payment, required this.fr, required this.onRecheck, required this.onInvoice, this.invoiceBusy = false});
 
   @override
   Widget build(BuildContext context) {
@@ -1111,7 +1728,7 @@ class _PaymentCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Pill(OnlineFmt.paymentStatusLabel(p.status, fr), color: statusColor),
+              FitPill(OnlineFmt.paymentStatusLabel(p.status, fr), color: statusColor),
             ],
           ),
           const SizedBox(height: 10),
@@ -1132,7 +1749,7 @@ class _PaymentCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      '${p.offer.isNotEmpty ? p.offer : '—'}${p.renewal ? ' · renewal' : ''}',
+                      '${p.offer.isNotEmpty ? p.offer : '—'}${p.renewal ? (fr ? ' · renouvellement' : ' · renewal') : ''}',
                       style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1150,41 +1767,167 @@ class _PaymentCard extends StatelessWidget {
               style: AppTypography.caption.copyWith(color: AppColors.textMuted),
             ),
           ],
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: InkWell(
-                  onTap: () {
-                    Clipboard.setData(ClipboardData(text: p.reference));
-                    adminToast(context, fr ? 'Référence copiée' : 'Reference copied');
-                  },
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.copy_outlined, size: 14, color: AppColors.textMuted),
-                      const SizedBox(width: 5),
-                      Flexible(
-                        child: Text(
-                          p.reference,
-                          style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontFamily: 'monospace'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+          if (p.status == 'success' && p.premiumUntil != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              fr ? 'Accès actif jusqu’au ${AdminFmt.day(context, p.premiumUntil)}' : 'Active until ${AdminFmt.day(context, p.premiumUntil)}',
+              style: AppTypography.caption.copyWith(color: AppColors.textSubtle),
+            ),
+          ],
+          InkWell(
+            onTap: () {
+              Clipboard.setData(ClipboardData(text: p.reference));
+              adminToast(context, fr ? 'Référence copiée' : 'Reference copied');
+            },
+            borderRadius: BorderRadius.circular(8),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Row(
+                children: [
+                  const Icon(Icons.copy_outlined, size: 14, color: AppColors.textMuted),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      p.reference,
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontFamily: 'monospace'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
+                ],
               ),
-              if (p.status == 'initialized' || p.status == 'review')
-                AdminButton(
-                  fr ? 'Vérifier Paystack' : 'Ask Paystack',
-                  icon: Icons.sync,
-                  primary: false,
-                  onPressed: onRecheck,
+            ),
+          ),
+          if (p.status == 'success' && p.isPolar)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FitPill(fr ? 'Reçu envoyé par Polar' : 'Receipt by Polar', color: AppColors.textMuted, icon: Icons.receipt_long_outlined),
+            )
+          else if (p.status == 'success')
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AdminButton(
+                fr ? 'Facture PDF' : 'Invoice PDF',
+                key: Key('payment-invoice-${p.id}'),
+                icon: Icons.download_outlined,
+                primary: false,
+                busy: invoiceBusy,
+                onPressed: onInvoice,
+              ),
+            )
+          else if (p.status == 'initialized' || p.status == 'review')
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AdminButton(
+                fr ? 'Demander à ${OnlineFmt.companyName(p.provider)}' : 'Ask ${OnlineFmt.companyName(p.provider)}',
+                icon: Icons.sync,
+                primary: false,
+                onPressed: onRecheck,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One payment company on the "Payment company" card.
+class _CompanyChoice extends StatelessWidget {
+  final String name;
+  final bool current;
+  final bool busy;
+  final List<String> points;
+  final String statusLine;
+  /// null: the server did not say.
+  final bool? ready;
+  final List<String> missing;
+  final bool fr;
+  final VoidCallback onUse;
+
+  const _CompanyChoice({
+    super.key,
+    required this.name,
+    required this.current,
+    required this.busy,
+    required this.points,
+    required this.statusLine,
+    required this.ready,
+    required this.missing,
+    required this.fr,
+    required this.onUse,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final statusColor = ready == null ? AppColors.textMuted : (ready! ? AppColors.good : AppColors.warn);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      decoration: BoxDecoration(
+        color: current ? AppColors.adminAccentBg : AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: current ? AppColors.adminAccent : AppColors.border, width: current ? 1.4 : 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(name, style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
                 ),
+                if (current)
+                  FitPill(fr ? 'En service' : 'In use', color: AppColors.adminAccent, icon: Icons.check, solid: true)
+                else
+                  AdminButton(fr ? 'Utiliser $name' : 'Use $name', primary: false, busy: busy, onPressed: onUse),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (final p in points)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(p, style: AppTypography.caption.copyWith(color: AppColors.text, height: 1.4)),
+            ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 1),
+                child: Icon(ready == false ? Icons.error_outline : Icons.check_circle_outline, size: 15, color: statusColor),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(statusLine, style: AppTypography.caption.copyWith(color: statusColor, fontWeight: FontWeight.w700, height: 1.35)),
+              ),
             ],
           ),
+          for (final m in missing) Padding(padding: const EdgeInsets.only(left: 21, top: 4), child: _BulletLine(m, dense: true)),
+        ],
+      ),
+    );
+  }
+}
+
+/// One line of a short list in a dialog or a card.
+class _BulletLine extends StatelessWidget {
+  final String text;
+  final bool dense;
+  const _BulletLine(this.text, {this.dense = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = (dense ? AppTypography.caption : AppTypography.bodyMedium)
+        .copyWith(color: dense ? AppColors.textMuted : AppColors.text, height: 1.4);
+    return Padding(
+      padding: EdgeInsets.only(bottom: dense ? 0 : 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('•  ', style: style),
+          Expanded(child: Text(text, style: style)),
         ],
       ),
     );
@@ -1214,7 +1957,7 @@ class _CopyUrlRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700)),
+                Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700, height: 1.3)),
                 const SizedBox(height: 2),
                 Text(
                   url.isNotEmpty ? url : emptyText,
@@ -1231,7 +1974,7 @@ class _CopyUrlRow extends StatelessWidget {
               icon: const Icon(Icons.copy_outlined, size: 18),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: url));
-                adminToast(context, fr ? 'URL copiée' : 'URL copied');
+                adminToast(context, fr ? 'Adresse copiée' : 'Address copied');
               },
             ),
         ],

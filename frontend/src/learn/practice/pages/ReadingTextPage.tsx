@@ -583,7 +583,7 @@ function TextView({ text, meta, lang }: { text: ReadingText; meta: TextMeta; lan
                   {text.email && (
                     <dl className="rx-mail">
                       <div><dt>{c.text.from}</dt><dd>{text.email.from}</dd></div>
-                      <div><dt>{c.text.to}</dt><dd>{text.email.to}</dd></div>
+                      <div><dt>{c.text.sentTo}</dt><dd>{text.email.to}</dd></div>
                       <div className="is-subject"><dt>{c.text.subject}</dt><dd>{text.email.subject}</dd></div>
                     </dl>
                   )}

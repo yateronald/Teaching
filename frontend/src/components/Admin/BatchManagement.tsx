@@ -19,6 +19,7 @@ import {
     LEVELS, STATUS_LABEL, countOf, daysBetween, initials, levelTone, personName, progressOf, statusOf, teacherOf,
 } from './batchUtils';
 import type { Batch, BatchStatus, Person } from './batchUtils';
+import { csvCell } from './Marketing/marketingModel';
 import './BatchManagement.css';
 
 type StatusTab = 'all' | BatchStatus | 'empty';
@@ -193,7 +194,7 @@ const BatchManagement: React.FC = () => {
             ...filtered.map(b => [b.id, b.name, b.french_level, teacherOf(b, teachers), STATUS_LABEL[statusById.get(b.id) || 'running'],
                 dayjs(b.start_date).format('YYYY-MM-DD'), dayjs(b.end_date).format('YYYY-MM-DD'), countOf(b), b.timezone || 'UTC']),
         ];
-        const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
         const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
         const a = document.createElement('a');
         a.href = url;

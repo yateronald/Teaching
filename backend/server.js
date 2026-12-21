@@ -83,9 +83,11 @@ const ALLOWED_ORIGINS = [...new Set([...DEFAULT_ALLOWED_ORIGINS, ...EXTRA_ORIGIN
 // Origin check that:
 //   - allows requests with no Origin header (curl, server-to-server, mobile webview)
 //   - matches the explicit allowlist
-//   - matches any *.learnfrenchwithnatives.com subdomain (future-proof)
+//   - matches the site (with or without www) and the API's own address — not every
+//     sub-domain: a page on any of them (n8n, livekit, media…) would otherwise be able
+//     to call the API with the visitor's session. Others go in ALLOWED_ORIGINS.
 //   - matches localhost / 127.0.0.1 on any port for local dev (Vite, etc.) — never in production
-const PROD_HOST_REGEX = /^https:\/\/([a-z0-9-]+\.)*learnfrenchwithnatives\.com$/i;
+const PROD_HOST_REGEX = /^https:\/\/(www\.|api\.)?learnfrenchwithnatives\.com$/i;
 const LOCAL_HOST_REGEX = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 function isOriginAllowed(origin) {
     if (!origin) return true;
@@ -156,8 +158,49 @@ app.use('/api/learn/habits', express.urlencoded({ extended: false, limit: '2kb' 
 app.use('/api/admin/learn-insights', express.json({ limit: '8kb' }));
 // Points program: tiny learner requests; the administrator's rules fit in 32 kB.
 app.use('/api/learn/points', express.json({ limit: '4kb' }));
+// Exam section of the learner's space: the answers of one test at most.
+app.use('/api/learn/exam', express.json({ limit: '64kb' }));
 app.use('/api/admin/learn-points', express.json({ limit: '32kb' }));
+// Support and feedback: a subject, a message, a comment. Plain text of a few thousand characters at most.
+app.use('/api/learn/support', express.json({ limit: '24kb' }));
+app.use('/api/learn/feedback', express.json({ limit: '16kb' }));
+// Meeting requests of the learner's space: a subject, a time, a short message.
+app.use('/api/learn/meetings', express.json({ limit: '8kb' }));
+app.use('/api/admin/learn-support', express.json({ limit: '24kb' }));
+app.use('/api/admin/learn-feedback', express.json({ limit: '16kb' }));
+// Short-lived file links: a list of file addresses, nothing more.
+app.use('/api/file-links', express.json({ limit: '64kb' }));
+// Payments and special offers: a plan and a code; an administrator's voucher with its list of people.
+app.use('/api/learn/billing', express.json({ limit: '8kb' }));
+app.use('/api/admin/offers', express.json({ limit: '64kb' }));
+// Sign-in, sign-up and password routes, open to anyone: small bodies only.
+app.use('/api/site-auth', express.json({ limit: '16kb' }));
+app.use('/api/password-reset', express.json({ limit: '4kb' }));
+app.use('/api/email-change', express.json({ limit: '4kb' }));
+app.use('/api/auth/login', express.json({ limit: '8kb' }));
+app.use('/api/auth/identify', express.json({ limit: '4kb' }));
 
+// The large limit below is for the portal's own tools (imports, long documents). A body
+// over 1 MB is only read for a request carrying a valid portal token: anyone else
+// could otherwise make the server hold hundreds of megabytes before any sign-in check.
+// (File uploads are multipart and go through their own limits.)
+const BIG_BODY_BYTES = 1024 * 1024;
+app.use((req, res, next) => {
+    if (req._body) return next(); // already read by one of the parsers above
+    const type = String(req.headers['content-type'] || '');
+    if (!/json|urlencoded/i.test(type)) return next();
+    // No body at all (a GET sent with a JSON type, as some calls do): nothing to read.
+    const chunked = req.headers['transfer-encoding'] !== undefined;
+    if (!chunked && req.headers['content-length'] === undefined) return next();
+    const length = Number(req.headers['content-length']);
+    if (!chunked && Number.isFinite(length) && length <= BIG_BODY_BYTES) return next();
+    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    try {
+        const claims = token ? require('jsonwebtoken').verify(token, process.env.JWT_SECRET || 'dev_secret_key') : null;
+        if (claims && claims.id && claims.aud === undefined) return next();
+    } catch { /* not a portal token */ }
+    return res.status(413).json({ error: 'Request too large' });
+});
 app.use(express.json({ limit: '200mb' }));
 app.use(express.urlencoded({ extended: true, limit: '200mb' }));
 
@@ -193,9 +236,12 @@ app.use('/api/auth/identify', limiter(15, 20, 'Too many attempts. Please wait a 
 }));
 app.use('/api/password-reset/request', limiter(15, 8, 'Too many reset requests. Please wait 15 minutes and try again.'));
 app.use('/api/password-reset', limiter(15, 40, 'Too many attempts. Please wait 15 minutes and try again.'));
+// Changing an account's email sends a code: a person needs a few tries, not hundreds.
+app.use('/api/email-change', limiter(15, 20, 'Too many attempts. Please wait 15 minutes and try again.'));
 app.post('/api/demo-requests', limiter(60, 10, 'Too many requests. Please try again later.'));
 // Marketing campaigns: registrations are rare and typed by hand; views and clicks are beacons.
-app.post(/^\/api\/public\/promotions\/[^/]+\/register$/, limiter(60, 12, 'Too many registrations from this connection. Please try again later.'));
+// Case-insensitive, trailing slash allowed: the route itself answers /REGISTER and /register/ too.
+app.post(/^\/api\/public\/promotions\/[^/]+\/register\/?$/i, limiter(60, 12, 'Too many registrations from this connection. Please try again later.'));
 app.use('/api/public/language', limiter(5, 120, 'Too many requests'));
 app.use('/api/public/promotions/track', limiter(5, 300, 'Too many requests', { handler: (_req, res) => res.status(204).end() }));
 // The website beacon: generous enough for a real visitor reading several
@@ -230,6 +276,8 @@ app.get('/api/site-auth/events', limiter(5, 120, 'Too many live stream connectio
 app.use('/api/site-auth', limiter(5, 300, 'Too many requests. Please wait a moment.', { skip: (req) => req.path === '/events' }));
 // Payments: a person starts few checkouts; Paystack's notifications are never throttled hard.
 app.post('/api/learn/billing/checkout', limiter(60, 20, 'Too many payment attempts. Please try again later.'));
+// Voucher codes: a person types a few; anyone trying many codes is stopped early (per address here, per account in the route).
+app.post('/api/learn/billing/voucher', limiter(15, 20, 'Too many codes tried. Please wait 15 minutes and try again.'));
 app.use('/api/learn/billing/callback', limiter(15, 60, 'Too many requests. Please wait a moment.'));
 app.use('/api/learn/billing/webhook', limiter(5, 1000, 'Too many requests'));
 
@@ -243,6 +291,8 @@ app.use('/api/monitoring', require('./routes/monitoring'));
 app.use('/api/auth', authRoutes);
 // Profile photo upload/stream/delete — mounted under /api/auth so URLs are /api/auth/profile-photo
 app.use('/api/auth', profilePhotoRoutes);
+// Short-lived links for files opened by address (pictures, audio, video, downloads).
+app.use('/api/file-links', require('./routes/fileLinks'));
 app.use('/api/users', userRoutes);
 app.use('/api/email-change', require('./routes/emailChange'));
 app.use('/api/password-reset', require('./routes/passwordReset'));
@@ -306,12 +356,21 @@ app.use('/api/learn/progress', require('./routes/learnProgress'));
 app.use('/api/learn/habits', require('./routes/learnHabits'));
 app.use('/api/learn/points', require('./routes/learnPoints'));
 app.use('/api/learn/video', require('./routes/learnVideo'));
+app.use('/api/learn/exam', require('./routes/learnExam'));
+// Support (tickets) and feedback of the learner's space.
+app.use('/api/learn/support', require('./routes/learnSupport'));
+app.use('/api/learn/feedback', require('./routes/learnFeedback'));
+// Live meetings of the learner's space: the ones they were added to, and their requests.
+app.use('/api/learn/meetings', require('./routes/learnMeetings'));
 app.use('/api/learn', require('./routes/learnContent'));
 // The language of a visitor's region (Hindi, Punjabi or English).
 app.use('/api/public/language', require('./routes/publicLanguage'));
 app.use('/api/admin/learners', require('./routes/adminLearners'));
+app.use('/api/admin/offers', require('./routes/adminOffers'));
 app.use('/api/admin/learn-insights', require('./routes/adminLearnInsights'));
 app.use('/api/admin/learn-points', require('./routes/adminLearnPoints'));
+app.use('/api/admin/learn-support', require('./routes/adminLearnSupport'));
+app.use('/api/admin/learn-feedback', require('./routes/adminLearnFeedback'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -326,6 +385,10 @@ app.get('/api/health', (req, res) => {
 // the browser will reject the error response otherwise — masking the real
 // problem behind a misleading "blocked by CORS" message.
 app.use((err, req, res, next) => {
+    // A page on an address we do not trust: refused, already noted in one line above (corsOriginFn).
+    if (err && /^CORS blocked:/.test(err.message || '')) {
+        return res.status(403).json({ error: 'Request refused.', code: 'BAD_ORIGIN' });
+    }
     console.error(err.stack || err.message || err);
 
     // Re-apply CORS headers on error responses so the browser surfaces
@@ -606,6 +669,9 @@ async function startServer() {
 
         // Monthly-drip AI credit refills (every 30 days on active multi-month Premium licenses)
         require('./services/creditRenewalService').start(database);
+
+        // Special offers: a gift of days left half done by a restart carries on
+        require('./services/learnOffers').resumeGifts(database);
 
         server.listen(PORT, () => {
             console.log(`🚀 Server running on port ${PORT}`);

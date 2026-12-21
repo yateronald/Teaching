@@ -2,18 +2,17 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightOutlined, CheckOutlined, CrownFilled, DownOutlined,
-  ExperimentOutlined, SafetyCertificateOutlined,
+  ExperimentOutlined, SafetyCertificateOutlined, TagFilled,
 } from '@ant-design/icons';
 import type { Lang } from './landingContent';
 import { EXAM_SIMULATOR_PATHS } from './sitePages';
 import {
-  CURRENCY_LABELS, EXAM_PLANS, formatPlanPrice, PRICING_COPY,
-  PRICING_CURRENCIES, type PricingCurrency,
+  EXAM_PLANS, formatPlanPrice, PRICING_COPY,
 } from './examPlanContent';
 import { COURSES } from '../../learn/catalog';
 import { DICTATIONS } from '../../learn/practice/dictation/catalog';
 import {
-  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, formatPeriodMeta, formatPrice,
+  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, formatPeriodMeta, formatPrice, specialOfferCopy, specialOfferOf,
   type BillingPeriod, type PaidPlanTier, type PlanCatalog, type PlanPeriodOffer,
 } from '../../learn/account/billingApi';
 import { accountPath } from '../../learn/account/paths';
@@ -40,7 +39,7 @@ const DICTATION_COUNT = DICTATIONS.length;
 const LIVE_COPY = {
   en: {
     title: 'Choose your study & exam preparation plan',
-    sub: 'Pick the plan that matches your goal: full interactive courses, dedicated TCF/TEF Exam Simulator access, or everything combined with recurring monthly AI credits.',
+    sub: 'Pick the plan that matches your goal: full interactive courses, dedicated TCF Exam Simulator access, or everything combined with recurring monthly AI credits.',
     periodLabel: 'Billing pass',
     perMonth: '/month',
     freeBarTitle: 'Not ready to subscribe? Start free',
@@ -63,7 +62,7 @@ const LIVE_COPY = {
       },
       exam: {
         name: 'Exam Simulator',
-        tagline: 'Standalone TCF & TEF Exam Portal access',
+        tagline: 'Standalone TCF Exam Portal access',
         cta: 'Buy Exam Pass',
         bullets: (ee: number, eo: number) => [
           'Dedicated Exam Simulator Portal across CE, CO, EE and EO',
@@ -79,7 +78,7 @@ const LIVE_COPY = {
         cta: 'Go Premium',
         bullets: (ee: number, eo: number, months: number) => [
           `All ${COURSE_COUNT}+ courses, labs, dictations and certificates`,
-          'Full TCF & TEF Exam Simulator Portal access',
+          'Full TCF Exam Simulator Portal access',
           months > 1
             ? `+${ee} EE & +${eo} EO AI credits unlocked every 30 days`
             : `+${ee} EE & +${eo} EO AI credits for Writing & Speaking scoring`,
@@ -92,7 +91,7 @@ const LIVE_COPY = {
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number) => [
       ['Guided courses (A1 to C2)', 'A1 Module 1', `${COURSE_COUNT}+ courses`, 'Free starter', `${COURSE_COUNT}+ courses`],
       ['Practice labs & studio dictations', 'Sample only', `${DICTATION_COUNT} dictations`, '-', `${DICTATION_COUNT} dictations`],
-      ['Exam Simulator Portal (TCF / TEF)', '-', '-', 'Included', 'Included'],
+      ['Exam Simulator Portal (TCF)', '-', '-', 'Included', 'Included'],
       ['AI EE & EO correction credits', '-', '-', `${examEe} EE + ${examEo} EO`, `${premEe} EE + ${premEo} EO / mo`],
       ['Verifiable path certificates', '-', 'Included', '-', 'Included'],
     ],
@@ -101,7 +100,7 @@ const LIVE_COPY = {
   },
   fr: {
     title: 'Choisissez votre formule d’apprentissage et d’examen',
-    sub: 'Sélectionnez l’accès adapté à votre objectif : cours interactifs complets, Simulateur d’examen TCF/TEF seul, ou l’ensemble avec crédits IA renouvelés chaque mois.',
+    sub: 'Sélectionnez l’accès adapté à votre objectif : cours interactifs complets, Simulateur d’examen TCF seul, ou l’ensemble avec crédits IA renouvelés chaque mois.',
     periodLabel: 'Durée du pass',
     perMonth: '/mois',
     freeBarTitle: 'Vous voulez d’abord découvrir ? Commencez gratuitement',
@@ -124,7 +123,7 @@ const LIVE_COPY = {
       },
       exam: {
         name: 'Simulateur d’examen',
-        tagline: 'Accès dédié au portail TCF & TEF',
+        tagline: 'Accès dédié au portail TCF',
         cta: 'Acheter ce pass',
         bullets: (ee: number, eo: number) => [
           'Portail d’entraînement sur les 4 épreuves (CE, CO, EE, EO)',
@@ -140,7 +139,7 @@ const LIVE_COPY = {
         cta: 'Passer à Premium',
         bullets: (ee: number, eo: number, months: number) => [
           `Tous les ${COURSE_COUNT}+ cours, ateliers, dictées et certificats`,
-          'Accès complet au Simulateur d’examen TCF & TEF',
+          'Accès complet au Simulateur d’examen TCF',
           months > 1
             ? `+${ee} EE et +${eo} EO crédits IA débloqués tous les 30 jours`
             : `+${ee} EE et +${eo} EO crédits IA pour vos corrections`,
@@ -153,7 +152,7 @@ const LIVE_COPY = {
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number) => [
       ['Cours guidés (A1 à C2)', 'A1 Module 1', `${COURSE_COUNT}+ cours`, 'Découverte', `${COURSE_COUNT}+ cours`],
       ['Ateliers & dictées corrigées', 'Extrait', `${DICTATION_COUNT} dictées`, '-', `${DICTATION_COUNT} dictées`],
-      ['Simulateur TCF / TEF', '-', '-', 'Inclus', 'Inclus'],
+      ['Simulateur TCF', '-', '-', 'Inclus', 'Inclus'],
       ['Crédits IA (EE & EO)', '-', '-', `${examEe} EE + ${examEo} EO`, `${premEe} EE + ${premEo} EO / mois`],
       ['Certificats vérifiables', '-', 'Inclus', '-', 'Inclus'],
     ],
@@ -176,7 +175,6 @@ export default function ExamPricing({
   const c = PRICING_COPY[lang];
   const live = LIVE_COPY[lang];
   const account = useAccount();
-  const [currency, setCurrency] = useState<PricingCurrency>('EUR');
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
 
   const resolvedCatalog = catalog || DEFAULT_PLAN_CATALOG;
@@ -209,8 +207,17 @@ export default function ExamPricing({
     const savedPct = targetPeriod === 'monthly'
       ? 0
       : (offer.discount_pct || (baselineTotal > offer.amount && baselineTotal > 0 ? Math.round((1 - offer.amount / baselineTotal) * 100) : 0));
-    return { tData, offer, months, headlinePrice, totalPrice, savedPct };
+    // The administrator's special offer on this plan, while it lasts: red frame, corner label, end date.
+    const special = specialOfferOf(resolvedCatalog, tier);
+    const specialText = special ? specialOfferCopy(lang, special) : null;
+    return { tData, offer, months, headlinePrice, totalPrice, savedPct, specialText };
   };
+  const offerCorner = (v: { specialText: ReturnType<typeof specialOfferCopy> | null }) => (
+    v.specialText ? <span className="lp-offer-pill"><TagFilled aria-hidden /> {v.specialText.tag}</span> : null
+  );
+  const offerLine = (v: { specialText: ReturnType<typeof specialOfferCopy> | null }) => (
+    v.specialText ? <p className="lp-offer-note">{v.specialText.until}</p> : null
+  );
 
   if (isPremiumMode && catalog) {
     const stdView = computeCardView('standard', activePeriod);
@@ -279,7 +286,8 @@ export default function ExamPricing({
           <div className="lp-live-grid" data-reveal data-stagger>
             {/* Standard */}
             {stdView.tData.active && (
-              <article className="lp-live-card is-standard" aria-labelledby="lp-live-standard">
+              <article className={`lp-live-card is-standard${stdView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-standard">
+                {offerCorner(stdView)}
                 <header>
                   <h3 id="lp-live-standard">{live.cards.standard.name}</h3>
                   <p>{live.cards.standard.tagline}</p>
@@ -291,6 +299,7 @@ export default function ExamPricing({
                     {stdView.savedPct > 0 && <em className="lp-live-save">-{stdView.savedPct}%</em>}
                   </div>
                   <small>{periodMetaStd.billed(stdView.totalPrice)} ({stdView.offer.days}d)</small>
+                  {offerLine(stdView)}
                 </div>
                 <ul className="lp-live-list">
                   {live.cards.standard.bullets.map((line) => (
@@ -317,7 +326,8 @@ export default function ExamPricing({
 
             {/* Exam Simulator Only */}
             {examView.tData.active && examSalesEnabled && (
-              <article className="lp-live-card is-exam" aria-labelledby="lp-live-exam">
+              <article className={`lp-live-card is-exam${examView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-exam">
+                {offerCorner(examView)}
                 <header>
                   <div className="lp-live-card-title">
                     <ExperimentOutlined className="lp-live-ico is-exam" aria-hidden />
@@ -336,6 +346,7 @@ export default function ExamPricing({
                       ? `${examView.headlinePrice}${live.perMonth} · ${examView.offer.days}d pass`
                       : periodMetaExam.billed(examView.totalPrice)}
                   </small>
+                  {offerLine(examView)}
                 </div>
                 <ul className="lp-live-list">
                   {live.cards.exam.bullets(examEe, examEo).map((line) => (
@@ -367,7 +378,8 @@ export default function ExamPricing({
 
             {/* Premium */}
             {premView.tData.active && (
-              <article className="lp-live-card is-featured" aria-labelledby="lp-live-premium">
+              <article className={`lp-live-card is-featured${premView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-premium">
+                {offerCorner(premView)}
                 <header>
                   <div className="lp-live-card-top">
                     <div className="lp-live-card-title">
@@ -385,6 +397,7 @@ export default function ExamPricing({
                     {premView.savedPct > 0 && <em className="lp-live-save">-{premView.savedPct}%</em>}
                   </div>
                   <small>{periodMetaStd.billed(premView.totalPrice)} ({premView.offer.days}d)</small>
+                  {offerLine(premView)}
                 </div>
                 <ul className="lp-live-list">
                   {live.cards.premium.bullets(premEe, premEo, premView.months).map((line) => (
@@ -473,12 +486,12 @@ export default function ExamPricing({
             <div className="lp-pricing-intro">
               <header className="lp-head is-left" data-reveal>
                 <h2 id="lp-pricing-title">
-                  {lang === 'fr' ? 'Pass Simulateur d’examen TCF & TEF' : 'TCF & TEF Exam Simulator Passes'}
+                  {lang === 'fr' ? 'Pass Simulateur d’examen TCF' : 'TCF Exam Simulator Passes'}
                 </h2>
                 <p>
                   {lang === 'fr'
                     ? 'Tous les cours du site sont ouverts gratuitement. Choisissez la durée de votre pass Simulateur pour débloquer le portail et vos crédits IA.'
-                    : 'All website courses are open for free. Choose your standalone Exam Simulator pass to unlock the TCF & TEF portal and AI grading credits.'}
+                    : 'All website courses are open for free. Choose your standalone Exam Simulator pass to unlock the TCF portal and AI grading credits.'}
                 </p>
               </header>
               <figure className="lp-pricing-photo" data-reveal>
@@ -511,7 +524,8 @@ export default function ExamPricing({
             </div>
 
             <div className="lp-exam-standalone-wrap">
-              <article className="lp-live-card is-exam" aria-labelledby="lp-live-exam-only">
+              <article className={`lp-live-card is-exam${examView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-exam-only">
+                {offerCorner(examView)}
                 <header>
                   <div className="lp-live-card-title">
                     <ExperimentOutlined className="lp-live-ico is-exam" aria-hidden />
@@ -530,6 +544,7 @@ export default function ExamPricing({
                       ? `${examView.headlinePrice}${live.perMonth} · ${examView.offer.days}d pass`
                       : periodMetaExam.billed(examView.totalPrice)}
                   </small>
+                  {offerLine(examView)}
                 </div>
                 <ul className="lp-live-list">
                   {live.cards.exam.bullets(examEe, examEo).map((line) => (
@@ -560,7 +575,7 @@ export default function ExamPricing({
 
               <aside className="lp-free-strip" style={{ marginTop: 0, alignItems: 'flex-start', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <strong>{lang === 'fr' ? 'Tous les détails du Simulateur TCF & TEF' : 'Explore every detail before purchasing'}</strong>
+                  <strong>{lang === 'fr' ? 'Tous les détails du Simulateur TCF' : 'Explore every detail before purchasing'}</strong>
                   <p style={{ marginTop: 6 }}>
                     {lang === 'fr'
                       ? 'Découvrez les 4 épreuves interactives (CO, CE, EE, EO), les barèmes NCLC et comparez les durées 1 à 12 mois sur la page dédiée.'
@@ -608,8 +623,8 @@ export default function ExamPricing({
             <p>
               {examSalesEnabled
                 ? (lang === 'fr'
-                    ? 'Tous les cours du site sont gratuits. Activez un pass Simulateur seul (1, 3, 6 ou 12 mois) pour accéder aussitôt au portail TCF et TEF.'
-                    : 'All website courses are free right now. Pick a standalone Exam Simulator pass (1, 3, 6, or 12 months) to unlock the TCF & TEF portal immediately.')
+                    ? 'Tous les cours du site sont gratuits. Activez un pass Simulateur seul (1, 3, 6 ou 12 mois) pour accéder aussitôt au portail TCF.'
+                    : 'All website courses are free right now. Pick a standalone Exam Simulator pass (1, 3, 6, or 12 months) to unlock the TCF portal immediately.')
                 : c.demoText}
             </p>
           </div>
@@ -623,18 +638,9 @@ export default function ExamPricing({
           )}
         </aside>
 
-        <div className="lp-pricing-toolbar" data-reveal>
-          <p>{c.currency}</p>
-          <div className="lp-currency" role="group" aria-label={c.currency}>
-            {PRICING_CURRENCIES.map(code => (
-              <button key={code} type="button" aria-pressed={currency === code} onClick={() => setCurrency(code)}>{CURRENCY_LABELS[code]}</button>
-            ))}
-          </div>
-        </div>
-
         <div className="lp-pricing-grid" data-reveal data-stagger>
           {EXAM_PLANS.map((plan, i) => {
-            const price = formatPlanPrice(plan.prices[currency], currency, lang);
+            const price = formatPlanPrice(plan.price, lang);
             const offer = `${plan.name} — ${plan.days} ${c.duration} · ${price} · ${plan.written} ${c.written} + ${plan.oral} ${c.oral}`;
             const featured = plan.id === 'intensive';
             return (
@@ -647,7 +653,7 @@ export default function ExamPricing({
                   <span className="lp-price-duration">{plan.days} {c.duration}</span>
                   <p>{c.descriptions[i]}</p>
                 </header>
-                <p key={currency} className="lp-price-amount is-swap" aria-live="polite" aria-atomic="true">{price}</p>
+                <p className="lp-price-amount">{price}</p>
                 <dl className="lp-price-summary">
                   <div><dt>{c.reading}<span>{c.sequences}</span></dt><dd>{c.includedShort}</dd></div>
                   <div><dt>{c.listening}<span>{c.sequences}</span></dt><dd>{c.includedShort}</dd></div>
@@ -682,22 +688,6 @@ export default function ExamPricing({
         </div>
         <p className="lp-pricing-credit-note">{c.creditNote}</p>
 
-        <details className="lp-price-comparison">
-          <summary>{c.compare}</summary>
-          <div className="lp-price-table-scroll" role="region" aria-label={c.compare} tabIndex={0}>
-            <table>
-              <caption className="lp-visually-hidden">{c.compare}</caption>
-              <thead><tr><th scope="col">{c.offer}</th>{PRICING_CURRENCIES.map(code => <th scope="col" key={code}>{CURRENCY_LABELS[code]}</th>)}<th scope="col">{c.credits}</th></tr></thead>
-              <tbody>{EXAM_PLANS.map(plan => (
-                <tr key={plan.id}>
-                  <th scope="row">{plan.name}<span>{plan.days} {c.duration}</span></th>
-                  {PRICING_CURRENCIES.map(code => <td key={code}>{formatPlanPrice(plan.prices[code], code, lang)}</td>)}
-                  <td><span>{plan.written} {c.written}</span><span>{plan.oral} {c.oral}</span></td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-        </details>
         <div className="lp-pricing-note">
           <p>{c.note}</p>
           <button type="button" onClick={onDemo}>{c.teacherCta}<ArrowRightOutlined /></button>

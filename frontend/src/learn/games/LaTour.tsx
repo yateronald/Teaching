@@ -18,6 +18,7 @@ import { celebrate } from '../player/EndScreen';
 import { AudioButton, DocBody, seededShuffle } from '../player/common';
 import { recordGame } from '../progress';
 import { CourseCard } from '../shell';
+import { minutesText } from '../minutes';
 import { LEVELS, tx, type Lang, type Level, type T } from '../types';
 import { GameFrame } from './frame';
 import { gameById, gamePath } from './meta';
@@ -722,7 +723,7 @@ function EndView({ run, lang, isBest, onAgain, onClose }: { run: Run; lang: Lang
   const skills = SKILLS.map(s => { const l = answered.filter(r => r.q.skill === s); return { s, ok: l.filter(r => r.ok).length, n: l.length }; }).filter(x => x.n > 0);
   const mistakes = run.results.filter(r => !r.ok && !r.pass);
   const seconds = Math.max(1, Math.round((run.endedAt - run.startedAt) / 1000));
-  const time = `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, '0')}`;
+  const time = `${minutesText(Math.floor(seconds / 60), lang)} ${String(seconds % 60).padStart(2, '0')}`;
   const recoLevel: Level = level ?? (run.start > 0 ? FLOORS[run.start - 1].level : 'A1');
   const courses = recommend(recoLevel);
   const failedAt = run.end === 'out' ? (run.results[run.results.length - 1]?.floor ?? run.start) : -1;

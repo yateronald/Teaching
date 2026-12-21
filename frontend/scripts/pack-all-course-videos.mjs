@@ -126,6 +126,8 @@ const STUDIO_IDS = [
   'complex-relatives',
   'emphasis',
   'fine-points-style',
+  'gr-contracted-articles',
+  'gr-adjective-position',
 ];
 
 const EARLIER_SPECS = [

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/api/api_client.dart';
-import '../../../../core/auth/token_storage.dart';
+import '../../../../core/api/file_links.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/responsive/responsive_layout.dart';
@@ -104,12 +104,25 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
     }
   }
 
+  /// A short-lived link the server makes for this one file ('preview' or
+  /// 'download'). The session token never goes in an address.
+  Future<String> _fileUrl(Map<String, dynamic> r, String action) =>
+      ref.read(apiClientProvider).fileLink('/resources/${r['id']}/$action');
+
   Future<void> _openResource(Map<String, dynamic> r) async {
-    final client = ref.read(apiClientProvider);
-    final baseUrl = client.dio.options.baseUrl;
-    final token = await TokenStorage().getToken();
-    final previewUrl = '$baseUrl/resources/${r['id']}/preview?token=$token';
-    final downloadUrl = '$baseUrl/resources/${r['id']}/download?token=$token';
+    final String previewUrl;
+    final String downloadUrl;
+    try {
+      previewUrl = await _fileUrl(r, 'preview');
+      downloadUrl = await _fileUrl(r, 'download');
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Impossible d’ouvrir le fichier.')),
+        );
+      }
+      return;
+    }
 
     if (!mounted) return;
     ResourcePreviewDialog.show(
@@ -117,6 +130,7 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
       resource: r,
       previewUrl: previewUrl,
       downloadUrl: downloadUrl,
+      linkFor: (action) => _fileUrl(r, action),
     );
   }
 

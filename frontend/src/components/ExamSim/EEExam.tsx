@@ -190,6 +190,8 @@ export default function EEExam({ combinaisonId, open, onClose, onCreditConsumed,
       }
       if (!res.ok) throw new Error(await errorText(res, 'Impossible de démarrer.'));
       const body = await res.json();
+      // The subject comes with the opened attempt: until then the page only holds the frame of each task.
+      if (Array.isArray(body.taches) && body.taches.length) setData(d => (d ? { ...d, taches: body.taches } : d));
       setSimId(body.simulation_id);
       if (body.needs_correction) { setAnswers(body.answers); submit(body.simulation_id, false); return; }
       setAnswers(body.answers || ['', '', '']);

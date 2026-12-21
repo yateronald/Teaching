@@ -6,6 +6,12 @@ const { sendBatchAssignmentToTeacher, sendBatchEnrollmentToStudent } = require('
 
 const router = express.Router();
 
+// A student (or any other non-staff role) may only see the batches they are enrolled in.
+const isBatchMember = async (db, batchId, userId) => !!(await db.get(
+    'SELECT 1 AS member FROM batch_students WHERE batch_id = ? AND student_id = ?',
+    [batchId, userId]
+));
+
 // Get all batches
 router.get('/', authenticateToken, async (req, res) => {
     try {
@@ -25,8 +31,12 @@ router.get('/', authenticateToken, async (req, res) => {
         if (req.user.role === 'teacher') {
             sql += ' WHERE b.teacher_id = ?';
             params.push(req.user.id);
+        } else if (req.user.role !== 'admin') {
+            // Students only see the batches they are enrolled in (links and names of other batches are not theirs).
+            sql += ' WHERE b.id IN (SELECT batch_id FROM batch_students WHERE student_id = ?)';
+            params.push(req.user.id);
         }
-        
+
         sql += ' GROUP BY b.id, b.name, b.french_level, b.start_date, b.end_date, b.created_at, b.timezone, b.default_location_mode, b.default_location, b.default_link, u.id, u.first_name, u.last_name ORDER BY b.created_at DESC';
         
         const batches = await req.db.all(sql, params);
@@ -49,6 +59,10 @@ router.get('/:id/insights', authenticateToken, async (req, res) => {
         );
         if (!batch) return res.status(404).json({ error: 'Batch not found' });
         if (req.user.role === 'teacher' && batch.teacher_id !== req.user.id) {
+            return res.status(403).json({ error: 'Access denied' });
+        }
+        // Insights list every student's scores and email: a staff view, not one for students.
+        if (req.user.role !== 'admin' && req.user.role !== 'teacher') {
             return res.status(403).json({ error: 'Access denied' });
         }
 
@@ -284,10 +298,14 @@ router.get('/:id', authenticateToken, async (req, res) => {
         if (req.user.role === 'teacher' && batch.teacher_id !== req.user.id) {
             return res.status(403).json({ error: 'Access denied' });
         }
-        
+        const isStaff = req.user.role === 'admin' || req.user.role === 'teacher';
+        if (!isStaff && !(await isBatchMember(req.db, id, req.user.id))) {
+            return res.status(403).json({ error: 'Access denied' });
+        }
+
         // Get students in this batch
         const students = await req.db.all(`
-            SELECT 
+            SELECT
                 u.id, u.username, u.first_name, u.last_name, u.email,
                 bs.enrolled_at
             FROM batch_students bs
@@ -295,10 +313,13 @@ router.get('/:id', authenticateToken, async (req, res) => {
             WHERE bs.batch_id = ?
             ORDER BY u.first_name, u.last_name
         `, [id]);
-        
+
         res.json({
             ...batch,
-            students
+            // A student sees classmates' names, not their email or username.
+            students: isStaff ? students : students.map(s => (Number(s.id) === Number(req.user.id) ? s : {
+                id: s.id, first_name: s.first_name, last_name: s.last_name, enrolled_at: s.enrolled_at
+            }))
         });
     } catch (error) {
         console.error('Get batch error:', error);
@@ -920,7 +941,11 @@ router.get('/:id/timetable', authenticateToken, async (req, res) => {
         if (req.user.role === 'teacher' && batch.teacher_id !== req.user.id) {
             return res.status(403).json({ error: 'Access denied' });
         }
-        
+        if (req.user.role !== 'admin' && req.user.role !== 'teacher'
+            && !(await isBatchMember(req.db, id, req.user.id))) {
+            return res.status(403).json({ error: 'Access denied' });
+        }
+
         const timetable = await req.db.all(
             'SELECT * FROM batch_timetables WHERE batch_id = ? AND is_active = true ORDER BY day_of_week, start_time',
             [id]

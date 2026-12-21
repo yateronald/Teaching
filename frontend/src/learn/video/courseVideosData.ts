@@ -112,6 +112,8 @@ export const COURSE_VIDEOS_DATA: Record<string, VideoEntry> = {
   'complex-relatives': {"d":637.07,"p":[[0,"intro"],[63.81,"lesson",1],[185.02,"lesson",2],[333.81,"lesson",3],[456,"dialogue"],[527.2,"practice"],[589.76,"summary"]]},
   'emphasis': {"d":574.57,"p":[[0,"intro"],[63.04,"lesson",1],[173.49,"lesson",2],[287.13,"lesson",3],[401.88,"dialogue"],[471.36,"practice"],[532.38,"summary"]]},
   'fine-points-style': {"d":621.53,"p":[[0,"intro"],[68.06,"lesson",1],[185.4,"lesson",2],[319.62,"lesson",3],[438.91,"dialogue"],[515.36,"practice"],[577.11,"summary"]]},
+  'gr-contracted-articles': {"d":295.3,"p":[[0,"intro"],[19.5,"lesson",1],[85.83,"lesson",2],[139.38,"lesson",3],[178.75,"dialogue"],[202.67,"practice"],[262.13,"summary"]]},
+  'gr-adjective-position': {"d":292,"p":[[0,"intro"],[23.21,"lesson",1],[95.5,"lesson",2],[146.75,"lesson",3],[185.67,"dialogue"],[215.42,"practice"],[271.04,"summary"]]},
   'asking-questions': {"d":443.63,"p":[[0,"intro"],[54.98,"lesson",1],[141.28,"lesson",2],[230.23,"lesson",3],[301.46,"practice"],[412.6,"summary"]]},
   'false-friends': {"d":464.57,"p":[[0,"intro"],[59.97,"lesson",1],[130.59,"lesson",2],[235.5,"lesson",3],[315.2,"practice"],[426.97,"summary"]]},
   'spoken-french': {"d":489.8,"p":[[0,"intro"],[61.79,"lesson",1],[133.82,"lesson",2],[241.31,"lesson",3],[372.36,"practice"],[463.42,"summary"]]},

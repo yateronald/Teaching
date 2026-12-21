@@ -5,7 +5,13 @@
 // picture tiles, levels and games, a 30-second mini lesson, the native
 // teachers and the FAQ.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Dashboard } from '../workspace/Dashboard';
+import { CoursesTabs, EmptyState, PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
+import { PageSkeleton } from '../workspace/Skeleton';
+import { useBookmarks } from '../workspace/bookmarks';
+import { useProgressLoaded } from '../account/progressSync';
 import { motion } from 'motion/react';
 import {
   AppstoreOutlined, ArrowRightOutlined, AudioOutlined, BarChartOutlined, BarsOutlined, BookOutlined,
@@ -50,6 +56,7 @@ import '../practice/practice.css';
 import './hub.css';
 import './home.css';
 import { CourseCard, LearnShell, LevelChip, useDemo, useMounted } from '../shell';
+import { courseDone, useProgress } from '../progress';
 import { LEVELS, tx, type Lang, type Level } from '../types';
 import { UI } from '../ui';
 import { VideoMark } from '../video/VideoMark';
@@ -289,38 +296,86 @@ function TryItStudio({ lang }: { lang: Lang }) {
   );
 }
 
-/** The full catalogue: level, category and text filters, grid or list. */
-function Catalogue({ lang }: { lang: Lang }) {
+/**
+ * The full catalogue: level, category and text filters, grid or list.
+ * `member`: the signed-in learner's version. It opens on the learner's own level,
+ * shows more courses at a time, and its filters fit on one line (the topics are a
+ * list to choose from, not twenty-four buttons). Visitors keep the first version.
+ */
+function Catalogue({ lang, savedIds, member }: { lang: Lang; savedIds?: string[]; member?: { level: Level } }) {
   const fr = lang === 'fr';
   const ui = UI[lang];
   const h = ui.hub;
+  const w = workspaceCopy(lang);
   const account = useAccount();
-  const [level, setLevel] = useState<Level | 'all'>('all');
+  const [level, setLevel] = useState<Level | 'all'>(member && !savedIds ? member.level : 'all');
   const [cat, setCat] = useState<string>('all');
   const [q, setQ] = useState('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
-  const PAGE = 8;
+  const PAGE = member ? 12 : 8;
+  const available = useMemo(() => savedIds ? COURSES.filter(c => savedIds.includes(c.id)) : COURSES, [savedIds]);
   const [shown, setShown] = useState(PAGE);
   const filtered = useMemo(() => {
     const words = norm(q).split(/\s+/).filter(Boolean);
-    return COURSES.filter(c => (level === 'all' || c.levels.includes(level)) && (cat === 'all' || c.category === cat) && words.every(w => {
+    return available.filter(c => (level === 'all' || c.levels.includes(level)) && (cat === 'all' || c.category === cat) && words.every(w => {
       const catName = tx(CATEGORIES.find(x => x.id === c.category)!.name, lang);
       return norm(`${tx(c.title, lang)} ${tx(c.subtitle, lang)} ${catName} ${c.level}`).includes(w);
     }));
-  }, [level, q, lang, cat]);
+  }, [level, q, lang, cat, available]);
   useEffect(() => { setShown(PAGE); }, [level, q, cat]);
   const visible = Math.min(filtered.length, shown);
   const remaining = filtered.length - visible;
+  const atLevel = (c: (typeof COURSES)[number]) => level === 'all' || c.levels.includes(level);
+  const filtering = !!q || cat !== 'all' || level !== (member && !savedIds ? member.level : 'all');
   return (
     <div className="ah-catalogue">
+      {member ? <>
+        <div className="ws-filter">
+          <div className="ws-seg" role="group" aria-label={ui.level}>
+            <button type="button" aria-pressed={level === 'all'} onClick={() => setLevel('all')}>{w.allItems}</button>
+            {LEVELS.map(lv => (
+              <button key={lv} type="button" aria-pressed={level === lv} onClick={() => setLevel(lv)}
+                className={lv === member.level ? 'is-mine' : undefined} title={lv === member.level ? w.myLevel(lv) : undefined}>
+                {lv}{lv === member.level && <span className="lp-visually-hidden"> ({w.myLevel(lv)})</span>}
+              </button>
+            ))}
+          </div>
+          <label className="ws-select">
+            <span className="lp-visually-hidden">{w.topic}</span>
+            <select value={cat} onChange={e => setCat(e.target.value)}>
+              <option value="all">{w.allTopics}</option>
+              {CATEGORIES.map(c => {
+                const n = available.filter(x => x.category === c.id && atLevel(x)).length;
+                return n ? <option key={c.id} value={c.id}>{tx(c.name, lang)} ({n})</option> : null;
+              })}
+            </select>
+            <DownOutlined aria-hidden />
+          </label>
+          <label className="ws-find">
+            <SearchOutlined aria-hidden />
+            <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={h.search} aria-label={h.search} />
+          </label>
+          <div className="ws-seg is-icons" role="group" aria-label={fr ? 'Mode d’affichage' : 'Display mode'}>
+            <button type="button" aria-pressed={view === 'grid'} aria-label={fr ? 'Grille' : 'Grid'} title={fr ? 'Grille' : 'Grid'} onClick={() => setView('grid')}><AppstoreOutlined /></button>
+            <button type="button" aria-pressed={view === 'list'} aria-label={fr ? 'Liste' : 'List'} title={fr ? 'Liste' : 'List'} onClick={() => setView('list')}><BarsOutlined /></button>
+          </div>
+        </div>
+        <p className="ws-count" aria-live="polite">
+          <b>{h.results(filtered.length)}</b>
+          {level !== 'all' && <span>{level === member.level && !savedIds ? w.myLevel(level) : level}</span>}
+          {filtering && <button type="button" onClick={() => { setLevel(savedIds ? 'all' : member.level); setCat('all'); setQ(''); }}>
+            {fr ? 'Réinitialiser les filtres' : 'Reset filters'}
+          </button>}
+        </p>
+      </> : <>
       <div className="hx-cat-toolbar">
         <div className="rxl-level-pills" role="group" aria-label={ui.level}>
           <button type="button" className={level === 'all' ? 'is-on' : ''} onClick={() => setLevel('all')} aria-pressed={level === 'all'}>
-            {fr ? 'Tous' : 'All'}<span>{COURSES.length}</span>
+            {fr ? 'Tous' : 'All'}<span>{available.length}</span>
           </button>
           {LEVELS.map(lv => (
             <button key={lv} type="button" className={level === lv ? 'is-on' : ''} onClick={() => setLevel(lv)} aria-pressed={level === lv}>
-              <b>{lv}</b><span>{COURSES.filter(c => c.levels.includes(lv)).length}</span>
+              <b>{lv}</b><span>{available.filter(c => c.levels.includes(lv)).length}</span>
             </button>
           ))}
         </div>
@@ -343,6 +398,7 @@ function Catalogue({ lang }: { lang: Lang }) {
         ))}
       </div>
       <p className="ah-catalogue-count" aria-live="polite">{h.results(filtered.length)}</p>
+      </>}
       {filtered.length ? (
         <>
           {view === 'grid' ? (
@@ -422,6 +478,20 @@ function Catalogue({ lang }: { lang: Lang }) {
   );
 }
 
+/** The courses the learner has started and not finished, first on the Courses page. */
+function InProgress({ lang }: { lang: Lang }) {
+  const p = useProgress();
+  const started = useMemo(() => COURSES
+    .map(c => ({ c, done: courseDone(p, c.id, c.lessonCount), at: Math.max(0, ...Array.from({ length: c.lessonCount }, (_, i) => p.lessons[`${c.id}-${i + 1}`]?.at ?? 0)) }))
+    .filter(x => x.done > 0 && x.done < x.c.lessonCount && !p.finals[x.c.id]?.passed)
+    .sort((a, b) => b.at - a.at).slice(0, 4), [p]);
+  if (!started.length) return null;
+  return <section className="ws-shelf-row" aria-labelledby="ws-inprogress">
+    <div className="ws-sub"><h2 id="ws-inprogress">{workspaceCopy(lang).inProgress}</h2></div>
+    <ul className="ah-grid">{started.map(x => <li key={x.c.id}><CourseCard course={x.c} lang={lang} compact /></li>)}</ul>
+  </section>;
+}
+
 const STUDIOS = [
   { id: 'reading', image: 'cat-reading', icon: <ReadOutlined /> },
   { id: 'listening', image: 'cat-listening', icon: <CustomerServiceOutlined /> },
@@ -429,6 +499,63 @@ const STUDIOS = [
 ] as const;
 
 export default function HubPage({ lang }: { lang: Lang }) {
+  const { user } = useAccount();
+  const mounted = useMounted();
+  if (!mounted || !user) return <PublicHub lang={lang} />;
+  return <MemberHub key={user.id} user={user} lang={lang} />;
+}
+
+function MemberHub({ lang, user }: { lang: Lang; user: NonNullable<ReturnType<typeof useAccount>['user']> }) {
+  const { hash } = useLocation();
+  const saved = useStudyPath();
+  const [picking, setPicking] = useState(false);
+  const plan = useMemo(() => buildStudyPlan(saved.goal, saved.level, lang), [saved.goal, saved.level, lang]);
+  const c = workspaceCopy(lang);
+  const h = UI[lang].hub;
+  const bookmarks = useBookmarks(user.id);
+  const loaded = useProgressLoaded();
+  const onlySaved = hash === '#saved';
+  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [hash]);
+  return (
+    <LearnShell lang={lang} alternates={{ en: hubPath('en'), fr: hubPath('fr') }}
+      seo={{ title: h.metaTitle, description: h.metaDescription, path: hubPath(lang), jsonLd: hubJsonLd(lang) }}>
+      {!loaded ? (hash === '#paths' || hash === '#roadmap' || onlySaved || hash === '#library' || hash === '#courses'
+        ? <div className="lp-wrap ws-section"><PageSkeleton lang={lang} kind={hash === '#paths' || hash === '#roadmap' ? 'path' : 'grid'} /></div>
+        : <div className="ws-dash"><PageSkeleton lang={lang} kind="home" /></div>) : hash === '#paths' || hash === '#roadmap' ? (
+        <section id="paths" className="lp-wrap ws-section ws-pathpage">
+          <PageHead title={saved.picked ? c.path : c.pick} sub={c.pathSub}>
+            <Link className="ws-btn is-ghost" to={placementPath(lang)}><CompassOutlined aria-hidden /> {c.placement}</Link>
+          </PageHead>
+          {!saved.picked && <>
+            <PathChoice lang={lang} goal={saved.goal} level={saved.level} onGoal={g => setStudyGoal(g, false)} onLevel={lv => setStudyLevel(lv, false)} />
+            <div className="ws-actions">
+              <button className="ws-btn is-primary" onClick={() => setStudyPath(saved.goal, saved.level, true)}>{ROADMAP_COPY[lang].follow} <ArrowRightOutlined /></button>
+            </div>
+          </>}
+          <div id="roadmap">
+            <StudyRoadmap lang={lang} plan={plan} mounted mine={saved.picked}
+              onChange={saved.picked ? () => setPicking(true) : undefined}
+              onAdvanceLevel={level => { setStudyPath(saved.goal, level, true); window.scrollTo(0, 0); }} />
+          </div>
+        </section>
+      ) : onlySaved || hash === '#library' || hash === '#courses' ? (
+        <section className="lp-wrap ws-section ws-courses">
+          <PageHead title={c.courses} sub={onlySaved ? c.savedSub : c.coursesSub(COURSES.length)} />
+          <CoursesTabs lang={lang} active={onlySaved ? 'saved' : 'all'} />
+          {onlySaved && !bookmarks.ids.length ? <EmptyState icon={<BookOutlined />} title={c.savedEmpty} text={c.savedEmptyText}>
+            <Link className="ws-btn is-primary" to={hubPath(lang) + '#courses'}>{c.all} <ArrowRightOutlined /></Link>
+          </EmptyState> : <>
+            {!onlySaved && <InProgress lang={lang} />}
+            <Catalogue key={hash} lang={lang} savedIds={onlySaved ? bookmarks.ids : undefined} member={{ level: saved.level }} />
+          </>}
+        </section>
+      ) : <Dashboard key={saved.goal + saved.level} lang={lang} user={user} plan={plan} picked={saved.picked} change={() => setPicking(true)} />}
+      {picking && <PathPickerDialog lang={lang} saved={saved} onClose={() => setPicking(false)} />}
+    </LearnShell>
+  );
+}
+
+function PublicHub({ lang }: { lang: Lang }) {
   const freeAll = freeForAllCopy(useAccount());
   const fr = lang === 'fr';
   const ui = UI[lang];

@@ -18,6 +18,7 @@ import useResponsive from '../../hooks/useResponsive';
 import { acquireSocket, releaseSocket } from '../../utils/realtime';
 import { headerHeight } from '../Layout/layoutMetrics';
 import { COMMON_TIMEZONES, detectBrowserTimezone, formatPlain, timezoneLabel } from '../../utils/timezone';
+import { csvCell } from './Marketing/marketingModel';
 import './DemoRequests.css';
 
 /* ══════════════════════════════════════════
@@ -667,7 +668,8 @@ const DemoRequests: React.FC = () => {
         hasExperience(x.has_previous_experience) ? 'Yes' : 'No', x.learning_goals || '', x.expected_start_time || '', x.preferred_schedule || '',
         STATUS[x.status]?.label || x.status, x.demo_scheduled_at ? dayjs(x.demo_scheduled_at).format('YYYY-MM-DD HH:mm') : '',
         `${x.teacher_first_name || ''} ${x.teacher_last_name || ''}`.trim(), x.notes || '', dayjs(x.created_at).format('YYYY-MM-DD HH:mm')]);
-      const csv = [head, ...rows].map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      // csvCell: what visitors typed is never run as a formula by the spreadsheet.
+      const csv = [head, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
       const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
       const a = document.createElement('a');
       a.href = url;

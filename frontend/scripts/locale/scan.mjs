@@ -1,12 +1,13 @@
 // Finds the English interface texts of a module (plain JavaScript: after JSX and
 // TypeScript are compiled) and where to look them up.
 //
-// The site's code chooses between English and French in three ways, and this is
+// The site's code chooses between English and French in four ways, and this is
 // all the scan recognises:
 //   fr ? 'Bonjour' : 'Hello'        → the English side
 //   TEXTS[lang]                     → the whole pick
 //   { en: …, fr: … }                → the functions on the English side
 //                                     (its plain texts are read through TEXTS[lang])
+//   tr('Hello', 'Bonjour')          → the first text (utils/useTr.ts, in the exam pages)
 // Used by the Vite plugin (scripts/vite-locale.mjs), which adds the look-ups, and
 // by scripts/locale/extract.mjs, which lists the texts to translate. Nothing is
 // written back to the sources.
@@ -119,6 +120,7 @@ export function scan(ast, code) {
         return;
       case 'CallExpression': {
         const name = nameOf(n.callee);
+        if (n.callee.type === 'Identifier' && name === 'tr' && n.arguments.length === 2) { any(n); return; }
         if (/^_?jsx(s|DEV)?$/.test(name)) {
           if (n.arguments[1]) english(n.arguments[1]);
           return;
@@ -249,6 +251,12 @@ export function scan(ast, code) {
         if (n.callee.type === 'Identifier' && n.callee.name === 'b' && n.arguments.length === 2) {
           const [en, fr] = n.arguments;
           if (isString(en) && isString(fr)) say(en.value, [], en.start, 'half');
+        }
+        // tr('English', 'Français'): the exam pages, shared with the portal (which is read in English or French).
+        if (n.callee.type === 'Identifier' && n.callee.name === 'tr' && n.arguments.length === 2) {
+          english(n.arguments[0]);
+          any(n.arguments[1], n);
+          return;
         }
         break;
       case 'ImportDeclaration': case 'ExportAllDeclaration': case 'TemplateElement': case 'Literal': case 'Identifier': return;

@@ -27,7 +27,7 @@ export const TOPIC_PATHS: Record<TopicId, Record<Lang, string>> = {
 /** The page that lists the live campaigns (src/promo/OffersPage.tsx). */
 export const OFFERS_PATHS: Record<Lang, string> = { en: '/offers/', fr: '/fr/offres/' };
 
-/** The dedicated TCF & TEF Exam Simulator landing & pass page. */
+/** The dedicated TCF Exam Simulator landing & pass page. */
 export const EXAM_SIMULATOR_PATHS: Record<Lang, string> = { en: '/exam-simulator/', fr: '/fr/simulateur-examen/' };
 
 /** The form of an email campaign (src/promo/EmailFormPage.tsx), opened from an email with ?t=… */

@@ -11,11 +11,31 @@ class ResourcePreviewDialog extends StatefulWidget {
   final String previewUrl;
   final String downloadUrl;
 
+  /// Who shared the file. Shown under the title when given (the admin
+  /// library lists the files of every teacher).
+  final String? sharedBy;
+
+  /// Where the file is kept ("Cloud", "Server"). Shown when given.
+  final String? storageLabel;
+
+  /// Adds a Delete button. The dialog closes first, then this is called:
+  /// the caller asks for confirmation and deletes.
+  final VoidCallback? onDelete;
+
+  /// Makes a new short-lived link for the file ('preview' or 'download') just
+  /// before it is handed to the phone's browser. Given when the links above
+  /// expire after a few minutes.
+  final Future<String> Function(String action)? linkFor;
+
   const ResourcePreviewDialog({
     super.key,
     required this.resource,
     required this.previewUrl,
     required this.downloadUrl,
+    this.sharedBy,
+    this.storageLabel,
+    this.onDelete,
+    this.linkFor,
   });
 
   static void show(
@@ -23,6 +43,10 @@ class ResourcePreviewDialog extends StatefulWidget {
     required Map<String, dynamic> resource,
     required String previewUrl,
     required String downloadUrl,
+    String? sharedBy,
+    String? storageLabel,
+    VoidCallback? onDelete,
+    Future<String> Function(String action)? linkFor,
   }) {
     showDialog(
       context: context,
@@ -31,6 +55,10 @@ class ResourcePreviewDialog extends StatefulWidget {
         resource: resource,
         previewUrl: previewUrl,
         downloadUrl: downloadUrl,
+        sharedBy: sharedBy,
+        storageLabel: storageLabel,
+        onDelete: onDelete,
+        linkFor: linkFor,
       ),
     );
   }
@@ -43,11 +71,31 @@ class _ResourcePreviewDialogState extends State<ResourcePreviewDialog> {
   bool _isOpening = false;
 
   String _formatSize(dynamic bytes) {
-    final b = (bytes as num?)?.toDouble() ?? 0.0;
+    // The size can come as a number or as text, depending on the server.
+    final b = bytes is num ? bytes.toDouble() : (double.tryParse('${bytes ?? ''}') ?? 0.0);
     if (b < 1024) return '$b B';
     if (b < 1024 * 1024) return '${(b / 1024).toStringAsFixed(1)} Ko';
     return '${(b / (1024 * 1024)).toStringAsFixed(1)} Mo';
   }
+
+  /// One small line of the header: an icon and a text.
+  Widget _metaLine(IconData icon, String text) => Padding(
+        padding: const EdgeInsets.only(top: 3),
+        child: Row(
+          children: [
+            Icon(icon, size: 14, color: AppColors.textMuted),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                text,
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      );
 
   String _formatDate(dynamic dateStr, bool isFr) {
     if (dateStr == null) return '';
@@ -59,7 +107,11 @@ class _ResourcePreviewDialogState extends State<ResourcePreviewDialog> {
   Future<void> _launchFile(String url, {bool download = false}) async {
     setState(() => _isOpening = true);
     try {
-      final uri = Uri.parse(url);
+      // The browser gets a link made just now: the ones the dialog was opened with
+      // last only a few minutes.
+      final linkFor = widget.linkFor;
+      final target = linkFor == null ? url : await linkFor(url == widget.downloadUrl ? 'download' : 'preview');
+      final uri = Uri.parse(target);
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
@@ -103,6 +155,8 @@ class _ResourcePreviewDialogState extends State<ResourcePreviewDialog> {
     final batches = (r['batch_names'] ?? '').toString();
     final dateStr = _formatDate(r['created_at'], isFr);
     final sizeStr = _formatSize(r['file_size']);
+    final sharedBy = (widget.sharedBy ?? '').trim();
+    final storageLabel = (widget.storageLabel ?? '').trim();
 
     final screenWidth = MediaQuery.of(context).size.width;
     final isTablet = screenWidth >= 700;
@@ -241,6 +295,8 @@ class _ResourcePreviewDialogState extends State<ResourcePreviewDialog> {
                             ],
                           ),
                         ],
+                        if (sharedBy.isNotEmpty) _metaLine(Icons.person_outline, sharedBy),
+                        if (storageLabel.isNotEmpty) _metaLine(Icons.storage_outlined, storageLabel),
                       ],
                     ),
                   ),
@@ -344,6 +400,26 @@ class _ResourcePreviewDialogState extends State<ResourcePreviewDialog> {
                       ),
                     ),
                   ),
+                  if (widget.onDelete != null) ...[
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: isFr ? 'Supprimer' : 'Delete',
+                      onPressed: () {
+                        final delete = widget.onDelete!;
+                        Navigator.pop(context);
+                        delete();
+                      },
+                      icon: const Icon(Icons.delete_outline, size: 20),
+                      style: IconButton.styleFrom(
+                        foregroundColor: AppColors.bad,
+                        minimumSize: const Size(44, 44),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          side: const BorderSide(color: AppColors.badBorder),
+                        ),
+                      ),
+                    ),
+                  ],
                   const Spacer(),
                   ElevatedButton(
                     onPressed: () => Navigator.pop(context),

@@ -1,20 +1,22 @@
 // Pre-checkout Order Review dialog (desktop) / bottom sheet (mobile) shared by
 // SubscriptionPage and PremiumModalHost before redirecting to Paystack checkout.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   CheckOutlined, CloseOutlined, CrownFilled, ExperimentOutlined, LoadingOutlined,
-  LockOutlined, SafetyCertificateOutlined,
+  LockOutlined, SafetyCertificateOutlined, TagFilled,
 } from '@ant-design/icons';
 import { COURSES } from '../catalog';
 import { DICTATIONS } from '../practice/dictation/catalog';
 import type { Lang } from '../types';
 import type { ApiError } from './api';
 import {
-  PERIOD_MONTHS, formatPeriodMeta, formatPrice, startCheckout,
-  type BillingPeriod, type PaidPlanTier, type PlanPeriodOffer,
+  PERIOD_MONTHS, cleanVoucherCode, formatPeriodMeta, formatPrice, quoteVoucher, specialOfferCopy, startCheckout,
+  type BillingPeriod, type PaidPlanTier, type PlanPeriodOffer, type PlanSpecialOffer, type VoucherQuote,
 } from './billingApi';
 import { errorText } from './copy';
+import { usePayProvider } from './payProvider';
+import { isVoucherError, quotedFor, voucherCopy } from './voucherCopy';
 import './account.css';
 
 export interface CheckoutReviewModalProps {
@@ -31,6 +33,10 @@ export interface CheckoutReviewModalProps {
   autoStart?: boolean;
   availablePeriods?: Record<BillingPeriod, PlanPeriodOffer>;
   onSwitchPeriod?: (p: BillingPeriod) => void;
+  /** An offer code to fill in and check as the window opens (from the learner's email or their codes). */
+  voucher?: string | null;
+  /** The plan's special offer, while it lasts (specialOfferOf): a short line with its end date. */
+  special?: PlanSpecialOffer | null;
   onClose: () => void;
 }
 
@@ -61,14 +67,14 @@ const COPY = {
       'Verifiable path certificates · No Exam Simulator Portal',
     ],
     examBullets: (ee: number, eo: number) => [
-      'Exam Simulator Portal login across all 4 TCF/TEF skills (CE, CO, EE, EO)',
+      'Exam Simulator Portal login across all 4 TCF skills (CE, CO, EE, EO)',
       'Unlimited Comprehension series (CE & CO)',
       `${ee} Writing (EE) & ${eo} Speaking (EO) AI credits added immediately`,
       'Exam Portal access only · Paid website courses not included',
     ],
     premiumBullets: (courses: number, ee: number, eo: number, months: number) => [
       `All ${courses}+ guided courses, labs, dictations & certificates`,
-      'Full TCF / TEF Exam Simulator Portal access',
+      'Full TCF Exam Simulator Portal access',
       months > 1
         ? `+${ee} EE & +${eo} EO AI credits unlocked right away, renewing every 30 days`
         : `+${ee} EE & +${eo} EO AI credits for Writing & Speaking correction`,
@@ -84,10 +90,17 @@ const COPY = {
     billingOnce: 'One-time pass · No automatic renewal',
     savingsLabel: 'Multi-month savings',
     totalLabel: 'Order total',
-    xofLabel: 'Paystack settlement',
-    xofValue: (xof: string, invCur: string) => `~${xof} (official ${invCur} invoice sent by email)`,
     trustEncrypted: '256-bit TLS via Paystack',
     trustMethods: 'Visa, Mastercard & Mobile Money',
+    // With Polar (the seller of record): other ways to pay, and tax follows the buyer's country.
+    polar: {
+      subtitle: 'Instant activation once the payment is confirmed',
+      trustEncrypted: 'Encrypted payment page',
+      trustMethods: 'Card, Apple Pay & Google Pay',
+      ctaBusy: 'Opening the secure checkout…',
+      taxLabel: 'Sales tax',
+      taxNote: 'May be added on the payment page, depending on your country',
+    },
     ctaPay: (amt: string) => `Pay ${amt} securely`,
     ctaExtend: (amt: string) => `Pay ${amt} to extend`,
     ctaBusy: 'Opening Paystack checkout…',
@@ -107,14 +120,14 @@ const COPY = {
       'Certificats de fin de parcours · Simulateur d’examen non inclus',
     ],
     examBullets: (ee: number, eo: number) => [
-      'Connexion au portail Simulateur d’examen TCF / TEF (CE, CO, EE, EO)',
+      'Connexion au portail Simulateur d’examen TCF (CE, CO, EE, EO)',
       'Séries de compréhension (CE & CO) en accès illimité',
       `${ee} crédits écrit (EE) et ${eo} crédits oral (EO) ajoutés aussitôt`,
       'Portail d’examen uniquement · Cours payants du site non inclus',
     ],
     premiumBullets: (courses: number, ee: number, eo: number, months: number) => [
       `Tous les ${courses}+ cours, ateliers, dictées et certificats`,
-      'Accès complet au portail Simulateur d’examen TCF / TEF',
+      'Accès complet au portail Simulateur d’examen TCF',
       months > 1
         ? `+${ee} EE et +${eo} EO dès aujourd’hui, renouvelés tous les 30 jours`
         : `+${ee} EE et +${eo} EO pour la correction IA EE & EO`,
@@ -130,9 +143,15 @@ const COPY = {
     billingOnce: 'Paiement unique · Sans renouvellement',
     savingsLabel: 'Remise multi-mois',
     totalLabel: 'Total de la commande',
-    xofLabel: 'Débit Paystack',
-    xofValue: (xof: string, invCur: string) => `~${xof} (facture officielle en ${invCur} par email)`,
     trustEncrypted: 'Paiement chiffré via Paystack',
+    polar: {
+      subtitle: 'Activation immédiate après confirmation du paiement',
+      trustEncrypted: 'Page de paiement chiffrée',
+      trustMethods: 'Carte, Apple Pay et Google Pay',
+      ctaBusy: 'Ouverture du paiement sécurisé…',
+      taxLabel: 'Taxes',
+      taxNote: 'Peuvent s’ajouter sur la page de paiement, selon votre pays',
+    },
     trustMethods: 'Visa, Mastercard & Mobile Money',
     ctaPay: (amt: string) => `Payer ${amt} en toute sécurité`,
     ctaExtend: (amt: string) => `Payer ${amt} pour prolonger`,
@@ -155,11 +174,22 @@ export function CheckoutReviewModal({
   autoStart = false,
   availablePeriods,
   onSwitchPeriod,
+  voucher = null,
+  special = null,
   onClose,
 }: CheckoutReviewModalProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const autoFiredRef = useRef(false);
+  // The offer code: typed (or given), checked by the server for the plan shown; its price is the server's.
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [codeInput, setCodeInput] = useState('');
+  const [appliedCode, setAppliedCode] = useState<string | null>(null);
+  const [quote, setQuote] = useState<VoucherQuote | null>(null);
+  const [quoting, setQuoting] = useState(false);
+  const [codeError, setCodeError] = useState('');
+  const [codeSettled, setCodeSettled] = useState(true);
+  const quoteSeq = useRef(0);
 
   useEffect(() => {
     if (!open) {
@@ -188,28 +218,94 @@ export function CheckoutReviewModal({
   }, [offer.code, period, tier]);
 
   const currentOffer = availablePeriods?.[period] ?? offer;
+  const vc = useMemo(() => voucherCopy(lang), [lang]);
 
+  const checkCode = useCallback(async (raw: string, offerCode: string) => {
+    const code = cleanVoucherCode(raw);
+    const mine = ++quoteSeq.current;
+    if (!code || !offerCode) { setCodeSettled(true); return; }
+    setQuoting(true);
+    setCodeError('');
+    try {
+      const q = await quoteVoucher(code, offerCode);
+      if (mine !== quoteSeq.current) return;
+      setQuote(q);
+      setAppliedCode(q.code);
+      setCodeInput(q.code);
+    } catch (e) {
+      if (mine !== quoteSeq.current) return;
+      setQuote(null);
+      setAppliedCode(null);
+      setCodeError(vc.error(e as ApiError));
+    } finally {
+      if (mine === quoteSeq.current) { setQuoting(false); setCodeSettled(true); }
+    }
+  }, [vc]);
+
+  // As the window opens with a code (from an email or the learner's codes): filled in and checked.
+  useEffect(() => {
+    if (!open) {
+      quoteSeq.current += 1;
+      setCodeOpen(false); setCodeInput(''); setAppliedCode(null); setQuote(null); setQuoting(false); setCodeError(''); setCodeSettled(true);
+      return;
+    }
+    const given = cleanVoucherCode(voucher || '');
+    if (!given) return;
+    setCodeOpen(true);
+    setCodeInput(given);
+    setCodeSettled(false);
+    void checkCode(given, currentOffer.code);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opening (and per code given)
+  }, [open, voucher]);
+
+  // Another duration chosen: the code is checked again for that plan (its price differs, or it may not apply).
+  useEffect(() => {
+    if (!open || !appliedCode || quoting || quote?.offer === currentOffer.code) return;
+    void checkCode(appliedCode, currentOffer.code);
+  }, [open, appliedCode, quoting, quote?.offer, currentOffer.code, checkCode]);
+
+  const priced = quotedFor(quote, currentOffer.code);
+  const removeCode = () => {
+    quoteSeq.current += 1;
+    setQuote(null); setAppliedCode(null); setCodeError(''); setQuoting(false); setCodeInput('');
+  };
+
+  const payCode = priced?.code ?? null;
   const handlePay = useCallback(async () => {
-    if (!currentOffer.code || !currentOffer.active) return;
+    if (!currentOffer.code || !currentOffer.active || quoting) return;
     setBusy(true);
     setError('');
     try {
-      await startCheckout(currentOffer.code, lang);
+      await startCheckout(currentOffer.code, lang, payCode);
     } catch (e) {
-      setError(errorText(lang, e as ApiError));
+      const err = e as ApiError;
+      // The code was refused at the last moment (ended, used up): it is taken off, and the learner decides.
+      if (payCode && isVoucherError(err)) {
+        setQuote(null);
+        setAppliedCode(null);
+        setCodeOpen(true);
+        setCodeError(vc.error(err));
+      } else {
+        setError(errorText(lang, err));
+      }
       setBusy(false);
     }
-  }, [currentOffer.code, currentOffer.active, lang]);
+  }, [currentOffer.code, currentOffer.active, lang, payCode, quoting, vc]);
 
+  // Back from signing in with "pay now": once a code given is checked. A code refused stops it (the learner sees why).
   useEffect(() => {
-    if (!open || !autoStart || autoFiredRef.current || !currentOffer.code || !currentOffer.active) return;
+    if (!open || !autoStart || autoFiredRef.current || !currentOffer.code || !currentOffer.active || !codeSettled) return;
     autoFiredRef.current = true;
+    if (voucher && !payCode) return;
     void handlePay();
-  }, [open, autoStart, currentOffer.code, currentOffer.active, handlePay]);
+  }, [open, autoStart, currentOffer.code, currentOffer.active, codeSettled, voucher, payCode, handlePay]);
 
+  const payProvider = usePayProvider();
   if (!open || typeof document === 'undefined') return null;
 
   const t = COPY[lang];
+  // Polar's checkout: its own ways to pay, and tax that follows the buyer's country.
+  const polar = payProvider === 'polar' ? t.polar : null;
   const meta = formatPeriodMeta(period, lang);
   const months = PERIOD_MONTHS[period];
   const monthlyBase = baselineMonthlyAmount ?? availablePeriods?.monthly?.amount ?? 0;
@@ -222,6 +318,7 @@ export function CheckoutReviewModal({
   const offerEe = currentOffer.ee_credits ?? eeCredits;
   const offerEo = currentOffer.eo_credits ?? eoCredits;
   const formattedTotal = formatPrice(currentOffer.amount, currentOffer.currency, lang);
+  const formattedPay = priced ? formatPrice(priced.amount_after, priced.currency, lang) : formattedTotal;
   const formattedPerMo = formatPrice(Math.round(currentOffer.amount / months), currentOffer.currency, lang);
   const bullets = tier === 'premium'
     ? t.premiumBullets(COURSES.length, offerEe, offerEo, months)
@@ -248,7 +345,7 @@ export function CheckoutReviewModal({
         <header className="ax-co-head">
           <div>
             <h2 id="ax-co-title">{isExtension ? t.titleExtend : t.title}</h2>
-            <p>{t.subtitle}</p>
+            <p>{polar ? polar.subtitle : t.subtitle}</p>
           </div>
           <button
             type="button"
@@ -276,6 +373,9 @@ export function CheckoutReviewModal({
                 {period !== 'monthly' && <small>{formattedPerMo}{meta.unit}</small>}
               </div>
             </div>
+            {special && (
+              <p className="ax-co-offer"><TagFilled aria-hidden /> {specialOfferCopy(lang, special).until}</p>
+            )}
 
             {availablePeriods && onSwitchPeriod && activePeriodCount > 1 && (
               <div
@@ -346,21 +446,66 @@ export function CheckoutReviewModal({
                 <dd>-{savedPct}% ({formatPrice(savedAmount, currentOffer.currency, lang)})</dd>
               </div>
             )}
+            {priced && (
+              <div className="is-savings is-code">
+                <dt>{vc.line(priced.code)}</dt>
+                <dd>-{formatPrice(priced.discount, priced.currency, lang)}</dd>
+              </div>
+            )}
             <div className="is-total">
               <dt>{t.totalLabel}</dt>
-              <dd>{formattedTotal}</dd>
+              <dd>{priced ? <><s className="ax-co-was">{formattedTotal}</s> {formattedPay}</> : formattedTotal}</dd>
             </div>
-            {currentOffer.charge && (
+            {polar && (
               <div className="is-fx">
-                <dt>{t.xofLabel}</dt>
-                <dd>{t.xofValue(formatPrice(currentOffer.charge.amount, currentOffer.charge.currency, lang), currentOffer.currency)}</dd>
+                <dt>{polar.taxLabel}</dt>
+                <dd>{polar.taxNote}</dd>
               </div>
             )}
           </dl>
 
+          {priced ? (
+            <div className="ax-co-code-ok" role="status">
+              <CheckOutlined aria-hidden />
+              <span className="ax-co-code-name">{vc.applied(priced.name)}{priced.ends_at ? <small> · {vc.until(priced.ends_at)}</small> : null}</span>
+              <button type="button" className="ax-co-code-link" disabled={busy} onClick={removeCode}>{vc.remove}</button>
+            </div>
+          ) : codeOpen ? (
+            <form
+              className="ax-co-code"
+              onSubmit={(e) => { e.preventDefault(); if (!quoting && codeInput) void checkCode(codeInput, currentOffer.code); }}
+            >
+              <label htmlFor="ax-co-code-input">{vc.codeLabel}</label>
+              <div className="ax-co-code-row">
+                <input
+                  id="ax-co-code-input"
+                  value={codeInput}
+                  onChange={(e) => { setCodeInput(cleanVoucherCode(e.target.value)); setCodeError(''); }}
+                  placeholder={vc.codePlaceholder}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  maxLength={24}
+                  disabled={busy}
+                  aria-invalid={codeError ? true : undefined}
+                  aria-describedby={codeError ? 'ax-co-code-error' : undefined}
+                />
+                <button type="submit" disabled={busy || quoting || codeInput.length < 4}>
+                  {quoting ? <LoadingOutlined aria-hidden /> : null}
+                  <span>{quoting ? vc.applying : vc.apply}</span>
+                </button>
+              </div>
+              {codeError && <p id="ax-co-code-error" className="ax-co-code-error" role="alert">{codeError}</p>}
+            </form>
+          ) : (
+            <button type="button" className="ax-co-code-link is-open" disabled={busy} onClick={() => setCodeOpen(true)}>
+              {vc.haveCode}
+            </button>
+          )}
+
           <div className="ax-co-trust">
-            <span><SafetyCertificateOutlined aria-hidden /> {t.trustEncrypted}</span>
-            <span><LockOutlined aria-hidden /> {t.trustMethods}</span>
+            <span><SafetyCertificateOutlined aria-hidden /> {polar ? polar.trustEncrypted : t.trustEncrypted}</span>
+            <span><LockOutlined aria-hidden /> {polar ? polar.trustMethods : t.trustMethods}</span>
           </div>
         </div>
 
@@ -369,11 +514,11 @@ export function CheckoutReviewModal({
           <button
             type="button"
             className={`ax-tier-btn ${tier === 'premium' ? 'is-crimson' : tier === 'exam' ? 'is-teal' : 'is-navy'} ax-co-paybtn`}
-            disabled={busy}
+            disabled={busy || quoting}
             onClick={() => void handlePay()}
           >
             {busy ? <LoadingOutlined /> : <LockOutlined aria-hidden />}
-            <span>{busy ? t.ctaBusy : isExtension ? t.ctaExtend(formattedTotal) : t.ctaPay(formattedTotal)}</span>
+            <span>{busy ? (polar ? polar.ctaBusy : t.ctaBusy) : isExtension ? t.ctaExtend(formattedPay) : t.ctaPay(formattedPay)}</span>
           </button>
           <button type="button" className="ax-co-back" disabled={busy} onClick={onClose}>
             {t.back}

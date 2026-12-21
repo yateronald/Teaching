@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { locale as reading } from '../locale/core';
 
 export type Lang = 'en' | 'fr';
 
@@ -20,8 +21,8 @@ export function useTr() {
         i18n.changeLanguage(next);
         try { localStorage.setItem('i18n_lang', next); } catch { /* private mode */ }
     }, [i18n]);
-    /** Dates and numbers in the current language. */
-    const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
+    /** Dates and numbers in the current language (Hindi or Punjabi: a learner of the website, in the exam room). */
+    const locale = lang === 'fr' ? 'fr-FR' : { en: 'en-GB', hi: 'hi-IN', pa: 'pa-IN' }[reading()];
     return { tr, lang, setLang, locale };
 }
 

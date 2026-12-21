@@ -79,7 +79,8 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
 
   const mobileAccount = () => {
     if (!identity) {
-      return <a href="/login" className="lp-btn lp-btn-ghost">{c.nav.signIn}</a>;
+      // One sign-in page for every account (learn/account/AccountPages.tsx).
+      return <Link to={accountPath('signIn', lang)} className="lp-btn lp-btn-ghost" onClick={() => setMenuOpen(false)}>{c.nav.signIn}</Link>;
     }
     const person = account.user ?? account.portalUser;
     const profLabel = lang === 'fr' ? 'Profil' : 'Profile';
@@ -155,7 +156,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
             <img src={BRAND_LOGO} alt="" width="40" height="40" />
             <span><strong>Learn French</strong><em>with Natives</em></span>
           </Link>
-          <nav className="lp-nav" aria-label="Main">
+          <nav className="lp-nav" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main menu'}>
             {navItems.map(n => (
               n.id === 'simulator'
                 ? (
@@ -173,7 +174,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
           </nav>
           <div className="lp-header-end">
             <LanguageMenu lang={lang} alternates={alternates} label={c.nav.language} />
-            {identity ? <UserMenu lang={lang} variant="header" /> : <a href="/login" className="lp-signin">{c.nav.signIn}</a>}
+            {identity ? <UserMenu lang={lang} variant="header" /> : <Link to={accountPath('signIn', lang)} className="lp-signin">{c.nav.signIn}</Link>}
             <button type="button" className="lp-btn lp-btn-demo lp-btn-sm" onClick={demo} aria-label={c.nav.demo}>
               <CalendarOutlined aria-hidden />
               <span className="lp-demo-full">{c.nav.demo}</span>
@@ -187,7 +188,7 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
       </header>
 
       <div id="lp-mobile-menu" className="lp-mobile" hidden={!menuOpen} style={{ '--lp-menu-top': `${menuTop}px` } as React.CSSProperties}>
-        <nav aria-label="Mobile">
+        <nav aria-label={lang === 'fr' ? 'Menu mobile' : 'Mobile menu'}>
           {navItems.map(n => (
             n.id === 'simulator'
               ? (

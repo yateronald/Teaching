@@ -15,13 +15,26 @@
  *     database refuses a second one, so a payment reported ten times grants
  *     Premium once.
  *  5. A refund or a dispute ends the Premium that payment gave.
+ *
+ * Two payment companies can serve the checkout, one at a time: the one an
+ * administrator chose (Online courses → Configuration → Plans & pricing), else LEARN_PAYMENT_PROVIDER,
+ * else Paystack. The rules above are the same for both; with Polar, step 3
+ * asks Polar's API about the checkout and its order, and Polar (the seller of
+ * record) sends the receipt. A payment keeps the company it was started with,
+ * so changing the company never strands a payment on its way.
+ *
+ * With Polar, our catalog stays the only place where plans and prices are
+ * decided: Polar's products are a copy, corrected after each change an
+ * administrator makes and again before every checkout opens.
  */
 const crypto = require('crypto');
 const paystack = require('./paystack');
+const polar = require('./polar');
 const fxRate = require('./fxRate');
 const invoicePdf = require('./invoicePdf');
 const access = require('./learnAccess');
 const creditRenewals = require('./creditRenewalService');
+const offers = require('./learnOffers');
 const { getExamSalesEnabled, isFreeForAll } = require('./learnMode');
 const { maskEmail } = require('./emailIdentity');
 const { paymentInvoice } = require('../emails/templates/learnInvoice');
@@ -40,7 +53,29 @@ const CANONICAL_PLAN_CODES = [
 const PLAN_SETTINGS_KEYS = [
     'plan_currency', 'plan_quarterly_discount', 'plan_semiannual_discount', 'plan_yearly_discount',
     'plan_premium_ai_credits', 'plan_premium_ee_credits', 'plan_premium_eo_credits',
+    'plan_special_standard', 'plan_special_exam', 'plan_special_premium',
 ];
+
+/**
+ * A plan's price shown as a special offer (the administrator ticks it on the plan prices):
+ * the last day of the offer, YYYY-MM-DD, kept in learn_settings (plan_special_<tier>; empty =
+ * no offer). It ends at the close of that day, UTC; past that day nothing shows it any more.
+ * Only the label: the price itself is the one set for the plan.
+ */
+const SPECIAL_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const specialEndOf = (day) => {
+    if (!SPECIAL_DAY_RE.test(String(day || ''))) return null;
+    const end = new Date(`${day}T23:59:59.999Z`);
+    return Number.isNaN(end.getTime()) || end.toISOString().slice(0, 10) !== day ? null : end;
+};
+function specialOf(value, { forAdmin = false } = {}) {
+    const day = String(value || '').trim();
+    const end = specialEndOf(day);
+    if (!end) return null;
+    const active = end.getTime() > Date.now();
+    if (!active && !forAdmin) return null;
+    return { ends_on: day, ends_at: end.toISOString(), ...(forAdmin ? { active } : {}) };
+}
 const DEFAULT_PLAN_CONFIG = {
     currency: 'USD',
     discounts: { quarterly: 10, semiannual: 15, yearly: 20 },
@@ -96,7 +131,7 @@ const CANONICAL_COPY = {
                 semiannual: 'Simulateur d’examen · 6 mois',
                 yearly: 'Simulateur d’examen · 12 mois',
             },
-            desc: 'Accès au portail Simulateur TCF / TEF (séries CE & CO + crédits IA EE & EO). Cours non inclus.',
+            desc: 'Accès au portail Simulateur TCF (séries CE & CO + crédits IA EE & EO). Cours non inclus.',
         },
         sortBase: 60,
     },
@@ -108,7 +143,7 @@ const CANONICAL_COPY = {
                 semiannual: 'Premium · 6 Months',
                 yearly: 'Premium · Yearly',
             },
-            desc: 'All Standard courses plus TCF / TEF Exam Simulator Portal access and monthly renewing EE & EO AI credits.',
+            desc: 'All Standard courses plus TCF Exam Simulator Portal access and monthly renewing EE & EO AI credits.',
         },
         fr: {
             name: {
@@ -117,7 +152,7 @@ const CANONICAL_COPY = {
                 semiannual: 'Premium · 6 mois',
                 yearly: 'Premium · Annuel',
             },
-            desc: 'Tous les cours Standard plus Simulateur d’examen TCF / TEF et crédits IA EE & EO renouvelés chaque mois.',
+            desc: 'Tous les cours Standard plus Simulateur d’examen TCF et crédits IA EE & EO renouvelés chaque mois.',
         },
         sortBase: 110,
     },
@@ -203,12 +238,131 @@ async function ensurePlanSchema(db) {
     }
 }
 
-/** Payments are possible: Paystack configured and migration 031 applied. (Available in free-courses mode for Exam Simulator & Premium.) */
-async function enabled(db) {
-    if (!paystack.config().enabled) return false;
-    const t = await db.get("SELECT 1 AS ok FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'learn_offers'").catch(() => null);
-    return !!t;
+// ── The payment company in use ──
+// Chosen by an administrator and kept in learn_settings ('payment_provider').
+// Until one chooses: LEARN_PAYMENT_PROVIDER, else Paystack. Read on every
+// request (kept one second in memory, and set at once when it is changed in
+// this process), like the courses' mode.
+const PROVIDERS = ['paystack', 'polar'];
+const PROVIDER_TTL = 1000;
+const envProvider = () => {
+    const v = String(process.env.LEARN_PAYMENT_PROVIDER || '').trim().toLowerCase();
+    return PROVIDERS.includes(v) ? v : null;
+};
+let providerCache = { value: null, source: null, at: 0 };
+
+/** 'paystack' or 'polar'. Pass { fresh: true } to read the database again now. */
+async function activeProvider(db, { fresh = false } = {}) {
+    if (!fresh && providerCache.value && Date.now() - providerCache.at < PROVIDER_TTL) return providerCache.value;
+    let value = envProvider();
+    let source = value ? 'env' : 'default';
+    value = value || 'paystack';
+    try {
+        const row = db ? await db.get("SELECT value FROM learn_settings WHERE key = 'payment_provider'") : null;
+        if (row && PROVIDERS.includes(row.value)) { value = row.value; source = 'admin'; }
+    } catch {
+        // The setting could not be read (no table yet, or the database is busy):
+        // what was known a moment ago is kept rather than changing company by accident.
+        if (providerCache.value) {
+            providerCache = { ...providerCache, at: Date.now() };
+            return providerCache.value;
+        }
+    }
+    providerCache = { value, source, at: Date.now() };
+    return value;
 }
+
+/** What each payment company still needs before it can serve the checkout. */
+async function providerStatus(db) {
+    const ps = paystack.config();
+    const pc = polar.config();
+    const schemaReady = await polarSchemaReady(db);
+    const polarMissing = [];
+    if (pc.sandboxRefused) polarMissing.push('sandbox_on_live_server');
+    else if (!pc.enabled) polarMissing.push('api_key');
+    if (!pc.webhookReady) polarMissing.push('webhook_secret');
+    if (!schemaReady) polarMissing.push('migration_048');
+    return {
+        paystack: { ready: !!ps.enabled, mode: ps.mode, missing: ps.enabled ? [] : ['api_key'] },
+        polar: { ready: polarMissing.length === 0, mode: pc.mode, missing: polarMissing, webhook_ready: pc.webhookReady, schema_ready: schemaReady },
+    };
+}
+
+/** The company in use, who chose it and when ('admin'), or where the default comes from ('env' | 'default'). */
+async function providerInfo(db) {
+    const provider = await activeProvider(db, { fresh: true });
+    let row = null;
+    try {
+        row = await db.get(
+            `SELECT s.updated_at, u.first_name || ' ' || u.last_name AS by
+               FROM learn_settings s LEFT JOIN users u ON u.id = s.updated_by
+              WHERE s.key = 'payment_provider'`);
+    } catch { /* no table yet */ }
+    return {
+        provider,
+        source: providerCache.source || 'default',
+        updated_at: providerCache.source === 'admin' ? row?.updated_at || null : null,
+        updated_by: providerCache.source === 'admin' ? row?.by || null : null,
+    };
+}
+
+const MISSING_TEXT = {
+    paystack: { api_key: 'the Paystack secret key (PAYSTACK_SECRET_KEY) is not set on the server' },
+    polar: {
+        api_key: 'the Polar access key (POLAR_API_KEY) is not set on the server',
+        webhook_secret: 'the Polar webhook secret (POLAR_WEBHOOK_SECRET) is not set on the server',
+        migration_048: 'database migration 048 has not been run',
+        sandbox_on_live_server: 'the Polar sandbox (POLAR_ENV=sandbox) is refused on the live server',
+    },
+};
+
+/**
+ * An administrator chooses the payment company. Refused while that company is
+ * not ready (key, webhook secret, migration): the checkout would only break.
+ * Payments already started with the other company still complete.
+ */
+async function setProvider(db, which, actorId) {
+    if (!PROVIDERS.includes(which)) throw new BillingError(400, 'BAD_PROVIDER', 'Choose Paystack or Polar.');
+    const status = await providerStatus(db);
+    if (!status[which].ready) {
+        const why = status[which].missing.map(m => MISSING_TEXT[which][m] || m).join('; ');
+        throw new BillingError(409, 'PROVIDER_NOT_READY', `${which === 'polar' ? 'Polar' : 'Paystack'} cannot be activated yet: ${why}.`);
+    }
+    if (!(await ensurePlanSchema(db))) throw new BillingError(503, 'NOT_READY', 'The payment settings cannot be saved yet.');
+    const before = await activeProvider(db, { fresh: true });
+    await db.run(
+        `INSERT INTO learn_settings (key, value, updated_by) VALUES ('payment_provider', $1, $2)
+         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), updated_by = EXCLUDED.updated_by`,
+        [which, actorId]);
+    providerCache = { value: which, source: 'admin', at: Date.now() };
+    if (before !== which) await access.logAccess(db, { actorId, action: 'payment_provider', detail: { from: before, to: which } });
+    // Open pages read the prices again, and with them the company that takes the payment.
+    const learnMode = require('./learnMode');
+    require('./learnEvents').broadcastMode(await learnMode.getMode(db, { fresh: true }), new Date().toISOString(), await learnMode.getExamSalesEnabled(db, { fresh: true }));
+    if (which === 'polar') queuePolarSync(db, 'provider');
+    return which;
+}
+
+let polarSchemaOk = false;
+/** Migration 048 (where a Polar checkout and its order are kept) has been run. */
+async function polarSchemaReady(db) {
+    if (polarSchemaOk) return true;
+    const c = await db.get("SELECT 1 AS ok FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'learn_payments' AND column_name = 'provider_order_id'").catch(() => null);
+    polarSchemaOk = !!c;
+    return polarSchemaOk;
+}
+
+/** Payments are possible: the payment company configured and its migrations applied. (Available in free-courses mode for Exam Simulator & Premium.) */
+async function enabled(db) {
+    const which = await activeProvider(db);
+    if (!(which === 'polar' ? polar.config().enabled : paystack.config().enabled)) return false;
+    const t = await db.get("SELECT 1 AS ok FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'learn_offers'").catch(() => null);
+    if (!t) return false;
+    return which === 'polar' ? polarSchemaReady(db) : true;
+}
+
+/** The currencies the checkout can charge: Polar charges our US dollar prices as they are. */
+const chargeCurrencies = async (db) => ((await activeProvider(db)) === 'polar' ? ['USD'] : paystack.supportedCurrencies().catch(() => []));
 
 // One payment at a time per person: two payments arriving together still
 // queue their Premium periods one after the other. (The API runs as one process.)
@@ -273,15 +427,6 @@ const activeOffers = async (db, { coursesFree = false, examSalesEnabled = true }
     return db.all(`SELECT * FROM learn_offers WHERE active${extraWhere} ORDER BY sort, amount`);
 };
 
-async function enrichOffersWithCharge(offers) {
-    if (!offers.length) return [];
-    const merchantCurrencies = await paystack.supportedCurrencies().catch(() => []);
-    return Promise.all(offers.map(async (o) => {
-        const conv = await fxRate.convertOfferForCharge(o, merchantCurrencies).catch(() => null);
-        return publicOffer(o, conv);
-    }));
-}
-
 /** Reads the structured 4-tier x 4-period plan catalog from learn_settings + learn_offers (with sensible defaults). */
 async function getPlanCatalog(db, { includeInactive = false, withCharge = false } = {}) {
     const schemaOk = await ensurePlanSchema(db);
@@ -314,7 +459,7 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
     }
     const byCode = new Map(rows.map(r => [r.code, r]));
     const configured = rows.length > 0;
-    const merchantCurrencies = withCharge ? await paystack.supportedCurrencies().catch(() => []) : [];
+    const merchantCurrencies = withCharge ? await chargeCurrencies(db) : [];
 
     const buildTier = async (tier) => {
         const tierRows = BILLING_PERIODS.map(p => byCode.get(`${tier}-${p}`)).filter(Boolean);
@@ -362,7 +507,7 @@ async function getPlanCatalog(db, { includeInactive = false, withCharge = false 
                 ...(includeInactive ? { paystack_plan_code: row?.paystack_plan_code || null } : {}),
             };
         }
-        return { active: tierActive, periods };
+        return { active: tierActive, periods, special: specialOf(settingsMap[`plan_special_${tier}`], { forAdmin: includeInactive }) };
     };
 
     const [standard, exam, premium] = await Promise.all([
@@ -421,6 +566,27 @@ async function savePlanCatalog(db, body, actorId) {
     const aiCredits = Math.max(premEeCredits, premEoCredits);
 
     const discounts = { quarterly: qDisc, semiannual: sDisc, yearly: yDisc };
+
+    // Special offers: only changed when the form sends them (an older app that does not know
+    // them leaves them as they are). Ticked = a last day is required, from today to a year ahead.
+    const specials = [];
+    const today = new Date().toISOString().slice(0, 10);
+    const yearAhead = new Date(Date.now() + 366 * 864e5).toISOString().slice(0, 10);
+    const TIER_NAMES = { standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium' };
+    for (const tier of PLAN_TIERS) {
+        const s = (body?.tiers?.[tier] || body?.[tier] || {}).special;
+        if (s === undefined) continue;
+        // { on: true, ends_on: 'YYYY-MM-DD' } (on may be left out when a date is given); null or false = none.
+        const on = !!s && typeof s === 'object' && (s.on === true || (s.on === undefined && !!s.ends_on));
+        if (!on) { specials.push([tier, '']); continue; }
+        const day = String((s && s.ends_on) || '').trim();
+        if (!day) throw new BillingError(400, 'SPECIAL_DATE_REQUIRED', `${TIER_NAMES[tier]}: choose the date the special offer ends.`);
+        if (!specialEndOf(day)) throw new BillingError(400, 'SPECIAL_DATE_BAD', `${TIER_NAMES[tier]}: the end date of the special offer is not a valid date.`);
+        if (day < today) throw new BillingError(400, 'SPECIAL_DATE_PAST', `${TIER_NAMES[tier]}: the special offer must end today or later.`);
+        if (day > yearAhead) throw new BillingError(400, 'SPECIAL_DATE_FAR', `${TIER_NAMES[tier]}: a special offer lasts one year at most.`);
+        specials.push([tier, day]);
+    }
+
     const validatedOffers = [];
     for (const tier of PLAN_TIERS) {
         const tierIn = body?.tiers?.[tier] || body?.[tier] || {};
@@ -496,6 +662,7 @@ async function savePlanCatalog(db, body, actorId) {
         ['plan_premium_ai_credits', String(aiCredits)],
         ['plan_premium_ee_credits', String(premEeCredits)],
         ['plan_premium_eo_credits', String(premEoCredits)],
+        ...specials.map(([tier, day]) => [`plan_special_${tier}`, day]),
     ];
     for (const [k, v] of settingsPairs) {
         await db.run(
@@ -546,9 +713,13 @@ async function savePlanCatalog(db, body, actorId) {
             standard_active: validatedOffers.some(x => x.plan_tier === 'standard' && x.active),
             exam_active: validatedOffers.some(x => x.plan_tier === 'exam' && x.active),
             premium_active: validatedOffers.some(x => x.plan_tier === 'premium' && x.active),
+            ...(specials.length ? { special_offers: Object.fromEntries(specials.map(([tier, day]) => [tier, day || null])) } : {}),
         },
     });
     require('./learnEvents').broadcastMode(await require('./learnMode').getMode(db, { fresh: true }));
+    // Polar's products follow our catalog; a failure there never blocks the save
+    // (each checkout corrects its own product again before it opens).
+    queuePolarSync(db, 'plans');
     return getPlanCatalog(db, { includeInactive: true, withCharge: true });
 }
 
@@ -621,7 +792,7 @@ function cleanOffer(b, { partial = false } = {}) {
 }
 
 // ── Checkout ──
-async function startCheckout(db, { user, offerCode, ip, lang }) {
+async function startCheckout(db, { user, offerCode, ip, lang, voucher = null }) {
     if (!(await enabled(db))) throw new BillingError(503, 'PAYMENTS_OFF', 'Online payment is not available yet.');
     if (access.STAFF.has(user.role)) throw new BillingError(400, 'STAFF', 'Team accounts already have everything.');
     if (COMPANY_ROLES.has(user.role)) throw new BillingError(403, 'COMPANY_ACCOUNT', 'Your Premium is managed by your company.');
@@ -638,15 +809,57 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
     if ((offer.plan_tier === 'standard' || offer.plan_tier === 'premium') && coursesFree) {
         throw new BillingError(400, 'COURSES_FREE', 'All website courses are currently free. Choose an Exam Simulator pass if you want exam portal access.');
     }
-    if (offer.recurring) {
+    // The plan rule (learnAccess.planState): nobody pays again for what they hold. The holder
+    // of the courses adds the Exam Simulator, the holder of the exam adds Standard (the two
+    // together are Premium), and a Premium holder buys neither half. The pages only show what
+    // this allows; the refusal here is what makes it a rule.
+    const holding = await access.accessFor(db, user);
+    const wanted = PLAN_TIERS.includes(offer.plan_tier) ? offer.plan_tier : 'premium';
+    if (!access.canBuy(holding, wanted)) {
+        const why = holding.buy?.[wanted];
+        if (why === 'covered') {
+            throw new BillingError(409, 'PLAN_COVERED', holding.exam
+                ? 'You already have the Exam Simulator: add Standard to open the courses, and your plan becomes Premium.'
+                : 'You already have the courses: add the Exam Simulator, and your plan becomes Premium.');
+        }
+        if (why === 'current') {
+            throw new BillingError(409, 'PLAN_CURRENT', 'Your Standard and Exam Simulator plans already make Premium: extend one of them instead.');
+        }
+        throw new BillingError(409, 'PLAN_INCLUDED', 'Your plan already includes this.');
+    }
+    const company = await activeProvider(db, { fresh: true });
+    if (offer.recurring && company === 'paystack') {
         const sub = await db.get("SELECT 1 AS x FROM learn_subscriptions WHERE user_id = $1 AND plan_code = $2 AND status IN ('active', 'attention')", [user.id, offer.paystack_plan_code]);
         if (sub) throw new BillingError(409, 'ALREADY_SUBSCRIBED', 'You already have this subscription.');
     }
     const recent = await db.get("SELECT COUNT(*)::int AS n FROM learn_payments WHERE user_id = $1 AND created_at > now() - INTERVAL '1 hour'", [user.id]);
     if (recent.n >= 10) throw new BillingError(429, 'TOO_MANY', 'Too many payment attempts. Please try again later.');
 
+    const reference = `lfwn-${Date.now().toString(36)}-${crypto.randomBytes(12).toString('hex')}`;
+    // A voucher (special offer): checked again here and one use held for this payment. The
+    // price is worked out on the server, never taken from the page (services/learnOffers.js).
+    let deal = null;
+    if (voucher) {
+        try {
+            deal = await offers.reserve(db, { user, code: voucher, offer, provider: company, reference, ip });
+        } catch (err) {
+            if (err instanceof offers.OfferError) throw new BillingError(err.status, err.code, err.message);
+            throw err;
+        }
+    }
+    try {
+        if (company === 'polar') return await startPolarCheckout(db, { user, offer, ip, lang, reference, deal });
+        return await startPaystackCheckout(db, { user, offer, ip, lang, reference, deal });
+    } catch (err) {
+        if (deal) await offers.release(db, reference);
+        throw err;
+    }
+}
+
+async function startPaystackCheckout(db, { user, offer, ip, lang, reference, deal }) {
     const merchantCurrencies = await paystack.supportedCurrencies().catch(() => []);
-    const charge = await fxRate.convertOfferForCharge(offer, merchantCurrencies);
+    // With a voucher, Paystack is asked for the lowered price: it confirms that amount, or nothing is granted (fulfil).
+    const charge = await fxRate.convertOfferForCharge(deal ? { ...offer, amount: deal.price.after } : offer, merchantCurrencies);
     if (!charge.supported) {
         const msg = offer.recurring && merchantCurrencies.length
             ? `Recurring plans must use a currency enabled on Paystack (${merchantCurrencies.join(', ')}).`
@@ -654,7 +867,6 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
         throw new BillingError(400, 'CURRENCY_UNSUPPORTED', msg);
     }
 
-    const reference = `lfwn-${Date.now().toString(36)}-${crypto.randomBytes(12).toString('hex')}`;
     let session;
     try {
         session = await paystack.initialize({
@@ -670,6 +882,7 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
                 display_amount: charge.displayAmount,
                 display_currency: charge.displayCurrency,
                 fx_rate: charge.fxRate,
+                ...(deal ? { voucher: deal.voucher.code } : {}),
                 cancel_action: subscriptionUrl(lang, 'payment=cancelled'),
                 custom_fields: [
                     { display_name: 'Offer', variable_name: 'offer', value: lang === 'fr' ? offer.name_fr : offer.name_en },
@@ -688,9 +901,11 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
         console.error('[billing] checkout init failed: unexpected checkout URL');
         throw new BillingError(502, 'PROVIDER', 'The payment page could not be opened. Please try again in a moment.');
     }
+    const voucherCols = deal ? ', voucher_id, list_amount, discount_amount' : '';
+    const voucherVals = deal ? ', $11, $12, $13' : '';
     await db.run(
-        `INSERT INTO learn_payments (user_id, offer_id, reference, amount, currency, display_amount, display_currency, fx_rate, days, ip)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        `INSERT INTO learn_payments (user_id, offer_id, reference, amount, currency, display_amount, display_currency, fx_rate, days, ip${voucherCols})
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10${voucherVals})`,
         [
             user.id,
             offer.id,
@@ -702,8 +917,195 @@ async function startCheckout(db, { user, offerCode, ip, lang }) {
             charge.fxRate,
             offer.days,
             String(ip || '').replace('::ffff:', '').slice(0, 45) || null,
+            ...(deal ? [deal.voucher.id, deal.price.before, deal.price.discount] : []),
         ]);
     return { url: session.authorization_url, reference };
+}
+
+// ── Checkout with Polar ──
+const POLAR_PERIOD = { 30: '1 month', 90: '3 months', 180: '6 months', 365: '12 months' };
+const POLAR_TITLE = { standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium' };
+
+/** How one offer of our catalog reads as a Polar product (name, wording, price). */
+async function polarProductSpec(db, offer) {
+    const tier = PLAN_TIERS.includes(offer.plan_tier) ? offer.plan_tier : 'premium';
+    const days = Number(offer.days);
+    let ee = Number(offer.ee_credits) || 0;
+    let eo = Number(offer.eo_credits) || 0;
+    if (tier === 'premium' && ee === 0 && eo === 0) {
+        const cat = await getPlanCatalog(db).catch(() => null);
+        ee = Number(cat?.premium_ee_credits) || 0;
+        eo = Number(cat?.premium_eo_credits) || 0;
+    }
+    const tail = `Access for ${days} days. One-time payment, no automatic renewal.`;
+    const credits = ee || eo ? `Includes ${ee} writing and ${eo} speaking AI corrections` : '';
+    const canonical = CANONICAL_PLAN_CODES.includes(offer.code);
+    let description;
+    if (!canonical) description = `${offer.description_en || offer.name_en}\n\n${tail}`;
+    else if (tier === 'standard') description = `Full access to every self-paced French course on Learn French with Natives, from A1 to C2: lessons, practice and listening labs, dictations with native audio, progress tracking and learning-path certificates.\n\n${tail}`;
+    else if (tier === 'exam') description = `Access to the Exam Simulator for TCF Canada preparation: timed reading (CE) and listening (CO) practice series, and writing (EE) and speaking (EO) practice corrected by AI, with score analysis.\n\n${credits ? `${credits}. ` : ''}${tail}`;
+    else description = `Everything in one plan: every self-paced French course from A1 to C2, plus the Exam Simulator for TCF Canada preparation (reading, listening, writing and speaking practice with AI correction).\n\n${credits ? `${credits}${days > 30 ? ' every 30 days' : ''}. ` : ''}${tail}`;
+    return {
+        planCode: offer.code,
+        name: canonical ? `${POLAR_TITLE[tier]} – ${POLAR_PERIOD[days] || `${days} days`}` : String(offer.name_en || offer.code),
+        description,
+        amount: Number(offer.amount),
+        currency: String(offer.currency || 'USD').toUpperCase(),
+        metadata: { plan_tier: tier, billing_period: offer.billing_period || 'custom', days, ee_credits: ee, eo_credits: eo },
+    };
+}
+
+// ── Polar's products follow our catalog ──
+// After every change an administrator makes (the plans and their percentages,
+// one offer, the payment company), each plan on sale is compared with its
+// Polar product and corrected: name, wording, price. A plan taken off sale has
+// its product archived (never deleted), and comes back when the plan does.
+// Done whenever the Polar key is set, whichever company is in use, so Polar is
+// already right on the day it is activated.
+let polarSync = { running: false, at: null, ok: null, reason: null, results: [], error: null };
+let polarSyncTail = Promise.resolve();
+let polarSyncWaiting = false;
+
+/** The last comparison with Polar, for the admin page. */
+function polarSyncState() {
+    const count = (c) => polarSync.results.filter(r => r.change === c).length;
+    return {
+        configured: polar.config().enabled,
+        running: polarSync.running || polarSyncWaiting,
+        at: polarSync.at,
+        ok: polarSync.ok,
+        reason: polarSync.reason,
+        error: polarSync.error,
+        created: count('created'),
+        updated: count('updated'),
+        unchanged: count('unchanged'),
+        archived: count('archived'),
+        failed: count('error'),
+        results: polarSync.results,
+    };
+}
+
+async function runPolarSync(db, reason) {
+    polarSync = { ...polarSync, running: true };
+    const results = [];
+    let error = null;
+    try {
+        // Polar charges our US dollar prices once: other offers have no product there.
+        const offers = await db.all("SELECT * FROM learn_offers WHERE NOT recurring AND upper(currency) = 'USD' ORDER BY sort, id");
+        // Polar's products are read once for the whole catalog; only a product that differs costs another call.
+        const products = await polar.listPlanProducts({ patient: true });
+        for (const offer of offers) {
+            const line = { code: offer.code, amount: Number(offer.amount) };
+            const known = products.get(offer.code) || null;
+            try {
+                if (offer.active) {
+                    const { product, change } = await polar.syncProduct(await polarProductSpec(db, offer), { known, patient: true });
+                    results.push({ ...line, change, product: product.id });
+                } else {
+                    const change = await polar.archiveProduct(offer.code, { known, patient: true });
+                    if (change !== 'none') results.push({ ...line, change });
+                }
+            } catch (err) {
+                results.push({ ...line, change: 'error', error: String(err.message || err).slice(0, 160) });
+            }
+        }
+    } catch (err) {
+        error = String(err.message || err).slice(0, 200);
+    }
+    const failed = results.filter(r => r.change === 'error').length;
+    polarSync = {
+        running: false,
+        at: new Date().toISOString(),
+        ok: !error && failed === 0,
+        reason,
+        results,
+        error: error || (failed ? `${failed} product${failed > 1 ? 's' : ''} could not be updated on Polar` : null),
+    };
+    if (!polarSync.ok) console.error('[billing] Polar product sync:', polarSync.error);
+    return polarSyncState();
+}
+
+/** Brings Polar's products in line with our offers now (one run at a time), and answers what changed. */
+function syncPolarProducts(db, { reason = 'manual' } = {}) {
+    if (!polar.config().enabled) return Promise.resolve(polarSyncState());
+    const run = polarSyncTail.then(() => runPolarSync(db, reason));
+    polarSyncTail = run.catch(() => {});
+    return run;
+}
+
+/** The same in the background, after a change: several changes in a row make one more run, not several. */
+function queuePolarSync(db, reason) {
+    if (!polar.config().enabled || polarSyncWaiting) return;
+    polarSyncWaiting = true;
+    polarSyncTail = polarSyncTail
+        .then(() => { polarSyncWaiting = false; return runPolarSync(db, reason); })
+        .catch((err) => { polarSyncWaiting = false; console.error('[billing] Polar product sync failed:', err.message); });
+}
+
+async function startPolarCheckout(db, { user, offer, ip, lang, reference, deal }) {
+    // Polar charges our US dollar price as it is, once: no conversion, no renewal.
+    if (offer.recurring) throw new BillingError(400, 'RECURRING_UNSUPPORTED', 'This plan cannot be paid online right now. Please choose another plan.');
+    if (String(offer.currency || '').toUpperCase() !== 'USD') {
+        throw new BillingError(400, 'CURRENCY_UNSUPPORTED', `Online checkout in ${offer.currency} is not enabled on the payment account yet. Please contact support or choose another plan.`);
+    }
+    let session;
+    let discountId = null;
+    try {
+        const product = await polar.ensureProduct(await polarProductSpec(db, offer));
+        // The voucher's own discount on Polar, which has no code: only this call can apply it.
+        if (deal) discountId = await offers.polarDiscountFor(db, deal.voucher.id);
+        session = await polar.createCheckout({
+            productId: product.id,
+            reference,
+            userId: user.id,
+            offerCode: offer.code,
+            email: user.email,
+            name: `${user.first_name || ''} ${user.last_name || ''}`.trim(),
+            ip,
+            lang,
+            // {CHECKOUT_ID} is filled in by Polar. The address is only a hint: see fulfil().
+            successUrl: `${apiBase()}/api/learn/billing/callback?reference=${encodeURIComponent(reference)}&checkout_id={CHECKOUT_ID}`,
+            returnUrl: subscriptionUrl(lang, 'payment=cancelled'),
+            discountId,
+        });
+    } catch (err) {
+        console.error('[billing] checkout init failed:', err.message);
+        throw new BillingError(502, 'PROVIDER', 'The payment page could not be opened. Please try again in a moment.');
+    }
+    // The page must be Polar's own, for this payment, and ask our exact price (before the tax Polar adds as the seller).
+    let sound = polar.isCheckoutUrl(session?.url) && polar.isId(session?.id)
+        && Number(session.amount) === Number(offer.amount)
+        && String(session.currency || '').toUpperCase() === 'USD'
+        && session.metadata?.reference === reference;
+    // With a voucher: our discount and no other, within a cent of the one we worked out (Polar rounds percentages itself).
+    const discount = Number(session?.discount_amount) || 0;
+    if (deal) {
+        sound = sound && session.discount_id === discountId
+            && Math.abs(discount - deal.price.discount) <= 1
+            && Number(session.net_amount) === Number(offer.amount) - discount;
+    } else {
+        sound = sound && discount === 0;
+    }
+    if (!sound) {
+        console.error('[billing] checkout init failed: unexpected checkout from Polar');
+        throw new BillingError(502, 'PROVIDER', 'The payment page could not be opened. Please try again in a moment.');
+    }
+    const ipText = String(ip || '').replace('::ffff:', '').slice(0, 45) || null;
+    if (deal) {
+        const after = Number(offer.amount) - discount;
+        await offers.adjustHeld(db, reference, { discount, after });
+        await db.run(
+            `INSERT INTO learn_payments (user_id, offer_id, provider, reference, amount, currency, display_amount, display_currency, days, ip, provider_checkout_id,
+                                         voucher_id, list_amount, discount_amount, provider_discount_id)
+             VALUES ($1, $2, 'polar', $3, $4, 'USD', $4, 'USD', $5, $6, $7, $8, $9, $10, $11)`,
+            [user.id, offer.id, reference, after, offer.days, ipText, session.id, deal.voucher.id, Number(offer.amount), discount, discountId]);
+    } else {
+        await db.run(
+            `INSERT INTO learn_payments (user_id, offer_id, provider, reference, amount, currency, display_amount, display_currency, days, ip, provider_checkout_id)
+             VALUES ($1, $2, 'polar', $3, $4, 'USD', $4, 'USD', $5, $6, $7)`,
+            [user.id, offer.id, reference, Number(offer.amount), offer.days, ipText, session.id]);
+    }
+    return { url: session.url, reference };
 }
 
 const metaOf = (tx) => {
@@ -721,6 +1123,7 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
     if (!payment) return { outcome: 'unknown' };
     if (payment.status === 'success') return { outcome: 'already', payment };
     if (['refunded', 'disputed'].includes(payment.status)) return { outcome: payment.status, payment };
+    if (payment.provider === 'polar') return fulfilPolar(db, payment, { via });
 
     const tx = await paystack.verify(reference); // throws when Paystack cannot answer: try again later
     const status = String(tx?.status || '');
@@ -728,6 +1131,7 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
         if (['failed', 'abandoned', 'reversed'].includes(status) && payment.status === 'initialized') {
             await db.run("UPDATE learn_payments SET status = $2, status_detail = $3, updated_at = now() WHERE id = $1 AND status = 'initialized'",
                 [payment.id, status === 'reversed' ? 'failed' : status, String(tx?.gateway_response || status).slice(0, 200)]);
+            if (payment.voucher_id) await offers.release(db, reference);
         }
         return { outcome: ['failed', 'abandoned', 'reversed'].includes(status) ? (status === 'reversed' ? 'failed' : status) : 'pending', payment };
     }
@@ -747,8 +1151,46 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
         return { outcome: 'review', payment };
     }
 
+    const paidAt = tx.paid_at || tx.paidAt || new Date().toISOString();
+    return grantPaid(db, payment, {
+        source: 'paystack',
+        via,
+        paidAt,
+        invoice: true,
+        hold: (detail) => db.run("UPDATE learn_payments SET status = 'review', status_detail = $2, provider_transaction_id = COALESCE(provider_transaction_id, $3), updated_at = now() WHERE id = $1 AND status <> 'success'",
+            [payment.id, detail.slice(0, 200), Number(tx.id) || null]),
+        save: (licenseId, invoiceNumber) => db.run(
+            `UPDATE learn_payments SET status = 'success', status_detail = NULL, paid_at = $2, provider_transaction_id = $3,
+                    customer_code = COALESCE($4, customer_code), channel = $5, license_id = $6,
+                    invoice_number = COALESCE(invoice_number, $7), updated_at = now()
+              WHERE id = $1`,
+            [payment.id, paidAt, Number(tx.id) || null,
+                tx.customer?.customer_code || null, String(tx.channel || '').slice(0, 30) || null, licenseId, invoiceNumber]),
+    });
+}
+
+/**
+ * The plan a confirmed payment gives. One license per payment reference: the
+ * database refuses a second, so a payment confirmed ten times grants once.
+ *   source   the payment company, kept on the license ('paystack' | 'polar')
+ *   save     records the confirmation on the payment row (licenseId, invoiceNumber)
+ *   invoice  we issue our own invoice (not with Polar: the seller of record sends its receipt)
+ */
+async function grantPaid(db, payment, { source, via, paidAt, invoice, save, hold }) {
+    const reference = payment.reference;
     return withUserLock(payment.user_id, async () => {
         await ensurePlanSchema(db);
+        // Paid with a code: its use is counted before anything is granted. A payment the
+        // code had no use left for (a one-time code paid on two pages, the last places taken
+        // while a page was left open) waits for the team instead of being granted.
+        if (payment.voucher_id) {
+            const now = await db.get('SELECT status FROM learn_payments WHERE id = $1', [payment.id]);
+            if (now?.status !== 'success' && !(await offers.claimUse(db, payment))) {
+                await hold('Paid with a voucher that had no use left for it');
+                console.error(`[billing] payment ${payment.id} needs review: voucher ${payment.voucher_id} had no use left`);
+                return { outcome: 'review', payment };
+            }
+        }
         const offer = payment.offer_id
             ? await db.get('SELECT name_en, plan_tier, ee_credits, eo_credits FROM learn_offers WHERE id = $1', [payment.offer_id])
             : null;
@@ -766,12 +1208,16 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
         const tierLabel = grantTier === 'standard' ? 'Standard' : grantTier === 'exam' ? 'Exam Simulator' : 'Premium';
         let license = await db.get(
             `INSERT INTO learn_licenses (user_id, tier, source, starts_at, ends_at, reason, external_ref)
-             VALUES ($1, $2, 'paystack', $3, $4, $5, $6)
+             VALUES ($1, $2, $7, $3, $4, $5, $6)
              ON CONFLICT (source, external_ref) WHERE external_ref IS NOT NULL DO NOTHING
              RETURNING id, tier, starts_at, ends_at`,
-            [payment.user_id, grantTier, start.toISOString(), end.toISOString(), `Paid online: ${offer?.name_en || tierLabel}`.slice(0, 200), reference]);
-        const fresh = !!license;
-        if (!license) license = await db.get("SELECT id, tier, starts_at, ends_at FROM learn_licenses WHERE source = 'paystack' AND external_ref = $1", [reference]);
+            [payment.user_id, grantTier, start.toISOString(), end.toISOString(), `Paid online: ${offer?.name_en || tierLabel}`.slice(0, 200), reference, source]);
+        if (!license) license = await db.get('SELECT id, tier, starts_at, ends_at FROM learn_licenses WHERE source = $2 AND external_ref = $1', [reference, source]);
+        // First confirmation of this payment: read under the lock, so that a callback and a
+        // notification arriving together count once, and a grant interrupted half way
+        // (license written, the rest not) is finished on the next try instead of left half done.
+        const recorded = await db.get('SELECT status FROM learn_payments WHERE id = $1', [payment.id]);
+        const fresh = recorded?.status !== 'success';
         if (fresh && (grantTier === 'exam' || grantTier === 'premium')) {
             let eeCredits = Number(offer?.ee_credits) || 0;
             let eoCredits = Number(offer?.eo_credits) || 0;
@@ -791,34 +1237,99 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
                 eoCredits,
             });
         }
-        const paidAt = tx.paid_at || tx.paidAt || new Date().toISOString();
-        const invoiceNumber = payment.invoice_number || invoicePdf.formatInvoiceNumber(payment.id, paidAt);
-        await db.run(
-            `UPDATE learn_payments SET status = 'success', status_detail = NULL, paid_at = $2, provider_transaction_id = $3,
-                    customer_code = COALESCE($4, customer_code), channel = $5, license_id = $6,
-                    invoice_number = COALESCE(invoice_number, $7), updated_at = now()
-              WHERE id = $1`,
-            [payment.id, paidAt, Number(tx.id) || null,
-                tx.customer?.customer_code || null, String(tx.channel || '').slice(0, 30) || null, license.id, invoiceNumber]);
+        const invoiceNumber = invoice ? (payment.invoice_number || invoicePdf.formatInvoiceNumber(payment.id, paidAt)) : null;
+        await save(license.id, invoiceNumber);
         if (fresh) {
-            await access.logAccess(db, { userId: payment.user_id, action: 'premium_paid', detail: { payment: payment.id, reference, tier: grantTier, amount: Number(payment.amount), currency: payment.currency, display_amount: Number(payment.display_amount ?? payment.amount), display_currency: payment.display_currency || payment.currency, invoice_number: invoiceNumber, ends_at: license.ends_at, via } });
+            await access.logAccess(db, { userId: payment.user_id, action: 'premium_paid', detail: { payment: payment.id, reference, provider: source, tier: grantTier, amount: Number(payment.amount), currency: payment.currency, display_amount: Number(payment.display_amount ?? payment.amount), display_currency: payment.display_currency || payment.currency, invoice_number: invoiceNumber, ends_at: license.ends_at, via, ...(payment.voucher_id ? { voucher: payment.voucher_id, discount: Number(payment.discount_amount) || 0 } : {}) } });
             await db.run("UPDATE learn_premium_requests SET status = 'done', handled_at = now() WHERE user_id = $1 AND status = 'open'", [payment.user_id]);
             require('./learnEvents').notifyUser(payment.user_id, 'premium_paid');
         }
-        if (fresh || !payment.invoice_emailed_at) {
+        if (invoice && (fresh || !payment.invoice_emailed_at)) {
             sendInvoiceEmail(db, payment.id).catch(err => console.error('[billing] invoice email failed:', err.message));
         }
         return { outcome: fresh ? 'success' : 'already', payment: { ...payment, invoice_number: invoiceNumber }, license };
     });
 }
 
+/**
+ * The same proof with Polar: its API is asked about the checkout this payment
+ * opened, then about the order that checkout produced. The order must be
+ * paid, for this checkout, this plan, this account, at our price.
+ */
+async function fulfilPolar(db, payment, { via }) {
+    const reference = payment.reference;
+    if (!polar.isId(payment.provider_checkout_id)) return { outcome: 'unknown', payment };
+    const checkout = await polar.getCheckout(payment.provider_checkout_id); // throws when Polar cannot answer: try again later
+    const state = String(checkout?.status || '');
+    if (state === 'expired' || state === 'failed') {
+        const to = state === 'expired' ? 'abandoned' : 'failed';
+        if (payment.status === 'initialized') {
+            await db.run("UPDATE learn_payments SET status = $2, status_detail = $3, updated_at = now() WHERE id = $1 AND status = 'initialized'",
+                [payment.id, to, `Polar: checkout ${state}`]);
+            if (payment.voucher_id) await offers.release(db, reference);
+        }
+        return { outcome: to, payment };
+    }
+    if (state !== 'confirmed' && state !== 'succeeded') return { outcome: 'pending', payment }; // still open on Polar's page
+
+    const orders = await polar.ordersOfCheckout(checkout.id);
+    const order = orders.find(o => ['paid', 'partially_refunded', 'refunded'].includes(String(o.status)));
+    if (!order) return { outcome: 'pending', payment, settling: true }; // paid a moment ago: Polar is still writing the order
+    if (order.status === 'refunded') {
+        if (payment.status !== 'success') {
+            await db.run("UPDATE learn_payments SET status = 'refunded', status_detail = 'Refunded on Polar', provider_order_id = COALESCE(provider_order_id, $2), updated_at = now() WHERE id = $1 AND status <> 'success'",
+                [payment.id, order.id]);
+            return { outcome: 'refunded', payment };
+        }
+    }
+
+    const offer = payment.offer_id ? await db.get('SELECT code FROM learn_offers WHERE id = $1', [payment.offer_id]) : null;
+    const meta = checkout.metadata && typeof checkout.metadata === 'object' ? checkout.metadata : {};
+    const problems = [];
+    if (meta.reference !== reference) problems.push('reference');
+    if (Number(meta.user_id) !== Number(payment.user_id)) problems.push('account');
+    if (order.checkout_id !== checkout.id) problems.push('order');
+    if (!order.product_id || order.product_id !== checkout.product_id) problems.push('product');
+    if (offer && order.product?.metadata?.plan_code !== offer.code) problems.push(`plan ${order.product?.metadata?.plan_code || 'unknown'}`);
+    // Our price before the tax Polar adds or takes out. No discount but the voucher's own, at the
+    // figure recorded when the page was opened (nothing can be typed on Polar's page).
+    const listAmount = payment.list_amount != null ? Number(payment.list_amount) : Number(payment.amount);
+    const expectedDiscount = Number(payment.discount_amount) || 0;
+    if (Number(order.subtotal_amount) !== listAmount) problems.push(`amount ${order.subtotal_amount} instead of ${listAmount}`);
+    if (Number(order.discount_amount) !== expectedDiscount) problems.push(`discount ${order.discount_amount} instead of ${expectedDiscount}`);
+    if (expectedDiscount && order.discount_id !== payment.provider_discount_id) problems.push('discount id');
+    if (String(order.currency || '').toUpperCase() !== payment.currency) problems.push(`currency ${order.currency}`);
+    if (problems.length) {
+        await db.run("UPDATE learn_payments SET status = 'review', status_detail = $2, provider_order_id = COALESCE(provider_order_id, $3), updated_at = now() WHERE id = $1 AND status <> 'success'",
+            [payment.id, `Paid but not matching: ${problems.join(', ')}`.slice(0, 200), order.id]);
+        console.error(`[billing] payment ${payment.id} needs review: ${problems.join(', ')}`);
+        return { outcome: 'review', payment };
+    }
+
+    const paidAt = order.created_at || new Date().toISOString();
+    return grantPaid(db, payment, {
+        source: 'polar',
+        via,
+        paidAt,
+        invoice: false,
+        hold: (detail) => db.run("UPDATE learn_payments SET status = 'review', status_detail = $2, provider_order_id = COALESCE(provider_order_id, $3), updated_at = now() WHERE id = $1 AND status <> 'success'",
+            [payment.id, detail.slice(0, 200), order.id]),
+        save: (licenseId) => db.run(
+            `UPDATE learn_payments SET status = 'success', status_detail = NULL, paid_at = $2, provider_order_id = $3,
+                    customer_code = COALESCE($4, customer_code), channel = $5, license_id = $6, updated_at = now()
+              WHERE id = $1`,
+            [payment.id, paidAt, order.id, order.customer_id ? String(order.customer_id).slice(0, 60) : null,
+                String(checkout.payment_method_type || 'card').slice(0, 30), licenseId]),
+    });
+}
+
 /** Ends the license, credit schedule, and portal access that a payment gave (refund, dispute). */
 async function reversePayment(db, reference, status, reason) {
-    const p = await db.get("UPDATE learn_payments SET status = $2, status_detail = $3, updated_at = now() WHERE reference = $1 AND status IN ('success', 'review', 'initialized') RETURNING id, user_id", [reference, status, reason.slice(0, 200)]);
+    const p = await db.get("UPDATE learn_payments SET status = $2, status_detail = $3, updated_at = now() WHERE reference = $1 AND status IN ('success', 'review', 'initialized') RETURNING id, user_id, provider", [reference, status, reason.slice(0, 200)]);
     if (!p) return false;
     const revoked = await db.all(
-        "UPDATE learn_licenses SET revoked_at = now(), revoke_reason = $2 WHERE source = 'paystack' AND external_ref = $1 AND revoked_at IS NULL RETURNING id",
-        [reference, status]);
+        'UPDATE learn_licenses SET revoked_at = now(), revoke_reason = $2 WHERE source = $3 AND external_ref = $1 AND revoked_at IS NULL RETURNING id',
+        [reference, status, p.provider === 'polar' ? 'polar' : 'paystack']);
     if (revoked.length) {
         await creditRenewals.revokeSchedulesForLicenses(db, revoked.map(r => r.id), { reason: status }).catch(() => []);
         const u = await db.get('SELECT id, role FROM users WHERE id = $1', [p.user_id]).catch(() => null);
@@ -935,6 +1446,80 @@ async function handleWebhook(db, raw, body) {
             case 'charge.dispute.create': {
                 if (!reference) break;
                 outcome = (await reversePayment(db, reference, 'disputed', `Dispute opened on Paystack (${String(data.category || '').slice(0, 40)})`)) ? 'disputed' : 'already';
+                break;
+            }
+            default:
+                break;
+        }
+        await db.run('UPDATE learn_payment_events SET processed_at = now(), outcome = $2, error = NULL WHERE id = $1', [row.id, outcome]);
+        return outcome;
+    } catch (err) {
+        await db.run('UPDATE learn_payment_events SET outcome = $2, error = $3 WHERE id = $1', [row.id, 'error', String(err.message).slice(0, 300)]).catch(() => {});
+        throw err;
+    }
+}
+
+/** The payment a Polar notification is about: by its order, its checkout, then our reference. */
+async function polarPaymentOf(db, { orderId, checkoutId, reference }) {
+    if (polar.isId(orderId)) {
+        const p = await db.get("SELECT id, reference FROM learn_payments WHERE provider = 'polar' AND provider_order_id = $1", [orderId]);
+        if (p) return p;
+    }
+    if (polar.isId(checkoutId)) {
+        const p = await db.get("SELECT id, reference FROM learn_payments WHERE provider = 'polar' AND provider_checkout_id = $1 ORDER BY id DESC LIMIT 1", [checkoutId]);
+        if (p) return p;
+    }
+    if (reference) return db.get("SELECT id, reference FROM learn_payments WHERE provider = 'polar' AND reference = $1", [reference]);
+    return null;
+}
+
+/**
+ * A signed notification from Polar (signature already checked). The event's
+ * own id makes it count once, however often Polar sends it again. Returns the
+ * outcome; throws on a temporary problem so Polar sends it again.
+ */
+async function handlePolarWebhook(db, body, webhookId) {
+    const event = String(body?.type || '').slice(0, 60);
+    const data = body?.data && typeof body.data === 'object' ? body.data : {};
+    const hinted = typeof data.metadata?.reference === 'string' ? data.metadata.reference.slice(0, 100) : null;
+    const row = await db.get(
+        `INSERT INTO learn_payment_events (provider, body_hash, event, reference) VALUES ('polar', $1, $2, $3)
+         ON CONFLICT (body_hash) DO UPDATE SET received_at = learn_payment_events.received_at
+         RETURNING id, processed_at`, [sha256(`polar:${webhookId}`), event || 'unknown', hinted]);
+    if (row.processed_at) return 'duplicate';
+
+    let outcome = 'ignored';
+    try {
+        switch (event) {
+            case 'order.paid': {
+                const payment = await polarPaymentOf(db, { orderId: data.id, checkoutId: data.checkout_id, reference: hinted });
+                if (!payment) { outcome = 'unknown'; break; }
+                outcome = (await fulfil(db, payment.reference, { via: 'webhook' })).outcome;
+                // Polar's API has not caught up with its own notification yet: have it sent again.
+                if (outcome === 'pending') throw new Error('order not confirmed by the API yet');
+                break;
+            }
+            case 'order.refunded': {
+                const payment = await polarPaymentOf(db, { orderId: data.id, checkoutId: data.checkout_id, reference: hinted });
+                if (!payment) { outcome = 'unknown'; break; }
+                const order = await polar.getOrder(String(data.id)); // what Polar says now, not what the notification said
+                // A partial refund keeps the plan (the team decides); a full one ends it.
+                if (order?.status === 'refunded') outcome = (await reversePayment(db, payment.reference, 'refunded', 'Refunded on Polar')) ? 'refunded' : 'already';
+                else outcome = 'partial_refund';
+                break;
+            }
+            case 'dispute.created':
+            case 'dispute.updated': {
+                const payment = await polarPaymentOf(db, { orderId: data.order_id });
+                if (!payment) { outcome = 'unknown'; break; }
+                // A real chargeback ends the plan. A dispute Polar prevented (it refunds the buyer
+                // itself: the refund notification ends the plan) or one that was won changes nothing here.
+                const state = String(data.status || '');
+                if (['needs_response', 'under_review', 'lost'].includes(state)) {
+                    outcome = (await reversePayment(db, payment.reference, 'disputed', `Dispute opened on Polar (${String(data.reason || state).slice(0, 40)})`)) ? 'disputed' : 'already';
+                } else {
+                    outcome = `dispute_${state.replace(/[^a-z_]/g, '').slice(0, 20) || 'unknown'}`;
+                }
                 break;
             }
             default:
@@ -1086,7 +1671,9 @@ async function sendInvoiceEmail(db, paymentId) {
 
 module.exports = {
     CURRENCIES, PLAN_TIERS, BILLING_PERIODS, PERIOD_DAYS, CANONICAL_PLAN_CODES, DEFAULT_PLAN_CONFIG,
-    BillingError, ensurePlanSchema, enabled, publicOffer, activeOffers, enrichOffersWithCharge,
+    BillingError, ensurePlanSchema, enabled, publicOffer, activeOffers,
     getPlanCatalog, savePlanCatalog, cleanOffer, startCheckout, fulfil, reversePayment, handleWebhook,
-    accountUrl, subscriptionUrl, buildInvoicePdfForPayment, sendInvoiceEmail,
+    accountUrl, subscriptionUrl, buildInvoicePdfForPayment, sendInvoiceEmail, withUserLock,
+    PROVIDERS, activeProvider, providerStatus, providerInfo, setProvider,
+    polarSchemaReady, polarProductSpec, syncPolarProducts, queuePolarSync, polarSyncState, handlePolarWebhook,
 };

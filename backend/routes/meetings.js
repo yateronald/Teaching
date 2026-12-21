@@ -5,6 +5,10 @@ const access = require('../services/meetingAccess');
 const { createClassMeeting } = require('../services/classMeetings');
 const { endMeeting } = require('../services/meetingLifecycle');
 const { sendPublicMeetingInvite } = require('../emails/emailService');
+// Learners and students added by name, and the meeting requests of the learning space (migration 051).
+const learnMeetings = require('../services/learnMeetings');
+const learnMeetingsMail = require('../services/learnMeetingsMail');
+const learnEvents = require('../services/learnEvents');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -222,6 +226,29 @@ const personName = u => `${u.first_name || ''} ${u.last_name || ''}`.trim() || '
 const hasJoinedBefore = async (db, meetingId, userId) =>
   !!(await db.get('SELECT 1 FROM meeting_attendance WHERE meeting_id = $1 AND user_id = $2 LIMIT 1', [meetingId, userId]));
 
+/** A meeting with people added by name has started (or ended): their pages are told, students notified. */
+async function notifyNamedLive(req, meeting, { ended = false } = {}) {
+  try {
+    if (!(await learnMeetings.ready(req.db))) return;
+    const named = await learnMeetings.participantsForMail(req.db, meeting.id);
+    named.forEach(p => learnEvents.notifyMeetings(p.id));
+    const students = named.filter(p => p.role === 'student').map(p => p.id);
+    if (ended || students.length === 0) return;
+    const { createBulkNotifications } = require('../services/notificationService');
+    await createBulkNotifications(req.db, students, {
+      type: 'meeting_started',
+      title: `Meeting is live: ${meeting.title}`,
+      message: `${personName(req.user)} has started the meeting. Click to join now!`,
+      link: `/app/meetings?focus=${meeting.id}`,
+      entity_type: 'meeting',
+      entity_id: meeting.id,
+      sender_id: req.user.id,
+    });
+  } catch (err) {
+    console.error('Notification failed (named participants):', err.message);
+  }
+}
+
 /** Status changes carry the id and host teacherId so clients only refresh relevant meetings. */
 const announce = (io, event, meeting) => io && io.emit(event, { meetingId: meeting.id, teacherId: meeting.teacher_id || null });
 
@@ -247,6 +274,8 @@ router.post('/', authorizeRoles('teacher', 'admin'), async (req, res) => {
       teacher_id,
       host_timezone,
       demo_request_id,
+      participant_ids,
+      request_id,
     } = req.body || {};
 
     const cleanTitle = typeof title === 'string' ? title.trim().slice(0, 300) : '';
@@ -280,19 +309,41 @@ router.post('/', authorizeRoles('teacher', 'admin'), async (req, res) => {
     const targetHostId = Number(host_id || teacher_id || 0);
     if (isAdminUser && targetHostId > 0 && targetHostId !== Number(req.user.id)) {
       const candidate = await req.db.get(
-        "SELECT id, first_name, last_name, email, role, timezone FROM users WHERE id = $1 AND role IN ('admin', 'teacher') AND is_active = TRUE",
+        "SELECT id, first_name, last_name, email, role, timezone, preferred_lang FROM users WHERE id = $1 AND role IN ('admin', 'teacher') AND is_active = TRUE",
         [targetHostId]
       );
       if (!candidate) return res.status(400).json({ error: 'Invalid host selected' });
       hostUser = candidate;
     }
 
+    // Learners and students added by name, and the learner's request this meeting answers:
+    // administrators only, on a meeting without a batch. Checked before anything is created.
+    let request = null;
+    let people = [];
+    const namedIds = isAdminUser && Array.isArray(participant_ids) ? participant_ids : [];
+    if (isAdminUser && (namedIds.length > 0 || request_id)) {
+      if (batch_id) return res.status(400).json({ error: 'People can be added by name to meetings without a batch only.', code: 'BATCH_MEETING' });
+      if (!(await learnMeetings.ready(req.db))) return res.status(503).json({ error: 'Meetings with learners need migration 051 first.', code: 'NOT_READY' });
+      if (request_id) {
+        request = await learnMeetings.pendingRequest(req.db, request_id);
+        if (!request) return res.status(409).json({ error: 'This request was already answered or cancelled.', code: 'NOT_PENDING' });
+      }
+      people = await learnMeetings.eligiblePeople(req.db, [...namedIds, ...(request ? [request.user_id] : [])]);
+      if (request && !people.some(p => Number(p.id) === Number(request.user_id))) {
+        return res.status(409).json({ error: 'The person who asked for this meeting can no longer be added (account disabled).', code: 'PERSON_UNAVAILABLE' });
+      }
+    }
+
     let meetingId;
     let passcode;
 
     if (batch_id) {
-      const batch = await req.db.get('SELECT id, name FROM batches WHERE id = $1', [batch_id]);
+      const batch = await req.db.get('SELECT id, name, teacher_id FROM batches WHERE id = $1', [batch_id]);
       if (!batch) return res.status(400).json({ error: 'Batch not found' });
+      // A teacher schedules meetings for the batches they teach only (as in the Schedule tab).
+      if (!isAdminUser && Number(batch.teacher_id) !== Number(req.user.id)) {
+        return res.status(403).json({ error: 'You can only create meetings for your own batches' });
+      }
 
       const out = await createClassMeeting(req, {
         title: cleanTitle,
@@ -360,10 +411,30 @@ router.post('/', authorizeRoles('teacher', 'admin'), async (req, res) => {
       dispatchPublicInvites(req.db, created, passcode, hostUser, invitees).catch(() => {});
     }
 
+    // The people added by name see it in their space and get an email; the request is answered.
+    let added = [];
+    if (created && people.length > 0) {
+      added = await learnMeetings.addParticipants(req.db, created, people, req.user.id);
+      if (request) {
+        await learnMeetings.markScheduled(req.db, req.user, request.id, created.id);
+        void learnMeetingsMail.pushCount(req.db, req.io);
+      }
+      const fresh = (await access.findMeeting(req.db, created.id)) || created;
+      void learnMeetingsMail.announceParticipants(req.db, fresh, added, { host: hostUser, request })
+        .catch(e => console.error('[meetings] participant emails failed:', e.message));
+    }
+    // A teacher (or another administrator) asked to lead it is told, by email and in the platform.
+    if (created && isAdminUser && Number(hostUser.id) !== Number(req.user.id)) {
+      void learnMeetingsMail.announceHost(req.db, created, hostUser, req.user)
+        .catch(e => console.error('[meetings] host email failed:', e.message));
+    }
+
     const view = access.meetingView(created, { role: 'host', direct: true }, {
       passcode,
       ...(created.is_public ? { public_link: access.publicMeetingUrl(created.room_name, passcode) } : {}),
       invitees,
+      participants: added.map(p => ({ id: p.id, first_name: p.first_name, last_name: p.last_name, role: p.role })),
+      ...(request ? { request_id: request.id } : {}),
     });
     res.status(201).json(view);
   } catch (error) {
@@ -392,6 +463,12 @@ router.get('/', async (req, res) => {
       where += ` AND m.meeting_kind = $${params.length}`;
     }
 
+    // The people added by name (migration 051), for the host and the administrators.
+    const peopleSql = (await learnMeetings.ready(req.db))
+      ? `, (SELECT COALESCE(json_agg(json_build_object('id', pu.id, 'first_name', pu.first_name, 'last_name', pu.last_name, 'role', pu.role)
+                 ORDER BY lower(pu.first_name), pu.id), '[]'::json)
+           FROM meeting_participants mp JOIN users pu ON pu.id = mp.user_id WHERE mp.meeting_id = m.id) AS participants_json`
+      : '';
     const rows = await req.db.all(
       `SELECT m.*, u.first_name AS teacher_first_name, u.last_name AS teacher_last_name, u.role AS teacher_role, b.name AS batch_name,
               dr.full_name AS demo_requester_name, dr.email AS demo_requester_email,
@@ -403,7 +480,7 @@ router.get('/', async (req, res) => {
               (SELECT COALESCE(json_agg(json_build_object('email', mi.email, 'name', mi.name, 'notified_at', mi.notified_at) ORDER BY mi.id), '[]'::json)
                FROM meeting_invitees mi WHERE mi.meeting_id = m.id) AS invitees_json,
               EXTRACT(EPOCH FROM (m.scheduled_start - NOW()))::bigint AS seconds_until_start,
-              EXTRACT(EPOCH FROM (m.scheduled_end   - NOW()))::bigint AS seconds_until_end
+              EXTRACT(EPOCH FROM (m.scheduled_end   - NOW()))::bigint AS seconds_until_end${peopleSql}
        FROM meetings m
        LEFT JOIN users u ON m.teacher_id = u.id
        LEFT JOIN batches b ON m.batch_id = b.id
@@ -436,6 +513,7 @@ router.get('/', async (req, res) => {
         portal_participant_count,
         guest_participant_count,
         invitees_json,
+        participants_json,
         ...safe
       } = m;
       const canSeeInvitees = role === 'host' || req.user.role === 'admin';
@@ -451,12 +529,88 @@ router.get('/', async (req, res) => {
         ...(passcode ? { passcode } : {}),
         ...(passcode && m.is_public ? { public_link: access.publicMeetingUrl(m.room_name, passcode) } : {}),
         ...(canSeeInvitees ? { invitees: Array.isArray(invitees_json) ? invitees_json : [] } : {}),
+        ...(canSeeInvitees ? { participants: Array.isArray(participants_json) ? participants_json : [] } : {}),
       });
     }
     res.json(out);
   } catch (error) {
     console.error('GET /meetings error:', error);
     res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// ═══ Meeting requests of the learning space, and people added by name (services/learnMeetings.js) ═══
+// Administrators only. Declared before /:id so these words are never read as a meeting id.
+function learnFail(res, err, what) {
+  if (err instanceof learnMeetings.MeetingRequestError) {
+    return res.status(err.status).json({ error: err.message, code: err.code, ...(err.extra || {}) });
+  }
+  console.error(`[meetings] ${what} failed:`, err.message);
+  return res.status(500).json({ error: 'Internal server error' });
+}
+async function learnReady(req, res) {
+  if (await learnMeetings.ready(req.db)) return true;
+  res.status(503).json({ error: 'Meeting requests need migration 051 first.', code: 'NOT_READY' });
+  return false;
+}
+
+// GET /meetings/requests/summary — how many requests wait for an answer (the menu number)
+router.get('/requests/summary', authorizeRoles('admin'), async (req, res) => {
+  try {
+    res.json({ pending: await learnMeetings.pendingCount(req.db) });
+  } catch (err) {
+    learnFail(res, err, 'request summary');
+  }
+});
+
+// GET /meetings/requests?status=todo|proposed|scheduled|declined|cancelled|all (todo: new + confirmed)
+router.get('/requests', authorizeRoles('admin'), async (req, res) => {
+  try {
+    if (!(await learnReady(req, res))) return;
+    res.json({
+      ...(await learnMeetings.listRequests(req.db, { status: String(req.query.status || 'todo'), limit: req.query.limit })),
+      topics: learnMeetings.TOPICS,
+      limits: { proposeMax: learnMeetings.LIMITS.proposeMax, noteMax: learnMeetings.LIMITS.noteMax, proposeLeadMinutes: learnMeetings.LIMITS.proposeLeadMinutes },
+    });
+  } catch (err) {
+    learnFail(res, err, 'request list');
+  }
+});
+
+// POST /meetings/requests/:id/decline — { note } a word for the learner (optional)
+router.post('/requests/:id/decline', authorizeRoles('admin'), async (req, res) => {
+  try {
+    if (!(await learnReady(req, res))) return;
+    const row = await learnMeetings.declineRequest(req.db, req.user, req.params.id, req.body?.note);
+    void learnMeetingsMail.announceDeclined(req.db, row).catch(e => console.error('[meetings] decline email failed:', e.message));
+    void learnMeetingsMail.pushCount(req.db, req.io);
+    res.json({ ok: true, id: row.id, status: row.status });
+  } catch (err) {
+    learnFail(res, err, 'request decline');
+  }
+});
+
+// POST /meetings/requests/:id/propose — { slots: ISO[] (1–4), note } other times for the learner to confirm
+router.post('/requests/:id/propose', authorizeRoles('admin'), async (req, res) => {
+  try {
+    if (!(await learnReady(req, res))) return;
+    const row = await learnMeetings.proposeTimes(req.db, req.user, req.params.id, req.body || {});
+    void learnMeetingsMail.announceProposed(req.db, row, req.user).catch(e => console.error('[meetings] proposal email failed:', e.message));
+    void learnMeetingsMail.pushCount(req.db, req.io);
+    res.json({ ok: true, id: row.id, status: row.status });
+  } catch (err) {
+    learnFail(res, err, 'request proposal');
+  }
+});
+
+// GET /meetings/people?q= — learners and students of the school, to add to a meeting by name
+router.get('/people', authorizeRoles('admin'), async (req, res) => {
+  try {
+    if (!(await learnReady(req, res))) return;
+    const rows = await learnMeetings.searchPeople(req.db, req.query.q, { limit: req.query.limit });
+    res.json(rows.map(u => ({ id: u.id, first_name: u.first_name, last_name: u.last_name, email: u.email, role: u.role })));
+  } catch (err) {
+    learnFail(res, err, 'people search');
   }
 });
 
@@ -853,6 +1007,20 @@ router.put('/:id', async (req, res) => {
       }
     }
 
+    // A new time or title: the people added by name are told (email, and their page refreshed).
+    const moved = (v, was) => v !== undefined && v !== null && Date.parse(v) !== new Date(was).getTime();
+    const retitled = title !== undefined && title !== null && String(title).trim() && String(title).trim() !== meeting.title;
+    if ((moved(scheduled_start, meeting.scheduled_start) || moved(scheduled_end, meeting.scheduled_end) || retitled)
+        && meeting.status !== 'ended' && await learnMeetings.ready(req.db)) {
+      const named = await learnMeetings.participantsForMail(req.db, meeting.id).catch(() => []);
+      if (named.length > 0) {
+        const fresh = (await access.findMeeting(req.db, meeting.id)) || meeting;
+        void learnMeetingsMail.announceParticipants(req.db, fresh, named, {
+          host: { first_name: fresh.teacher_first_name, last_name: fresh.teacher_last_name }, changed: true,
+        }).catch(e => console.error('[meetings] change emails failed:', e.message));
+      }
+    }
+
     res.json({ message: 'Meeting updated' });
   } catch (error) {
     console.error('PUT /meetings/:id error:', error);
@@ -884,8 +1052,26 @@ router.delete('/:id', async (req, res) => {
       }
     }
 
+    // The people added by name are read before the meeting (and their place in it) goes; the
+    // request it answered shows as cancelled on the learner's page.
+    let named = [];
+    if (await learnMeetings.ready(req.db)) {
+      named = await learnMeetings.participantsForMail(req.db, meeting.id).catch(() => []);
+      await req.db.run(
+        "UPDATE meeting_requests SET status = 'cancelled', updated_at = now() WHERE meeting_id = $1 AND status = 'scheduled'",
+        [meeting.id]
+      ).catch(() => {});
+    }
+
     await req.db.run('DELETE FROM schedules WHERE meeting_id = $1', [meeting.id]).catch(() => {});
     await req.db.run('DELETE FROM meetings WHERE id = $1', [meeting.id]);
+    if (named.length > 0) {
+      if (meeting.status === 'scheduled' || meeting.status === 'waiting') {
+        void learnMeetingsMail.announceCancelled(meeting, named).catch(e => console.error('[meetings] cancellation emails failed:', e.message));
+      } else {
+        named.forEach(p => learnEvents.notifyMeetings(p.id));
+      }
+    }
     access.lobbyClear(meeting.id);
     if (meeting.status === 'active') access.closeLiveKitRoom(meeting);
     announce(req.io, 'meeting:ended', meeting);
@@ -920,6 +1106,67 @@ router.delete('/:id', async (req, res) => {
   } catch (error) {
     console.error('DELETE /meetings/:id error:', error);
     res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// ═══ The people added by name to a meeting (learners and students) ═══
+
+// GET /meetings/:id/participants — the host and the administrators
+router.get('/:id/participants', async (req, res) => {
+  try {
+    const ctx = await loadAsHost(req, res, { allowAdmin: true });
+    if (!ctx) return;
+    if (!(await learnMeetings.ready(req.db))) return res.json([]);
+    const rows = await learnMeetings.participantsOf(req.db, ctx.meeting.id);
+    res.json(rows.map(r => ({
+      id: r.id, first_name: r.first_name, last_name: r.last_name, email: r.email, role: r.role,
+      added_at: r.added_at, notified_at: r.notified_at, joined_at: r.joined_at || null, removed: r.guest_status === 'kicked',
+    })));
+  } catch (err) {
+    learnFail(res, err, 'participant list');
+  }
+});
+
+// POST /meetings/:id/participants — { user_ids: [...] } administrators add people (each gets an email)
+router.post('/:id/participants', authorizeRoles('admin'), async (req, res) => {
+  try {
+    const ctx = await loadAsHost(req, res, { allowAdmin: true });
+    if (!ctx) return;
+    if (!(await learnReady(req, res))) return;
+    const people = await learnMeetings.eligiblePeople(req.db, req.body?.user_ids);
+    if (!people.length) return fail(res, 400, 'NOBODY', 'Choose at least one learner or student.');
+    const added = await learnMeetings.addParticipants(req.db, ctx.meeting, people, req.user.id);
+    const fresh = (await access.findMeeting(req.db, ctx.meeting.id)) || ctx.meeting;
+    const host = { first_name: fresh.teacher_first_name, last_name: fresh.teacher_last_name };
+    void learnMeetingsMail.announceParticipants(req.db, fresh, added, { host })
+      .catch(e => console.error('[meetings] participant emails failed:', e.message));
+    res.status(201).json({ added: added.map(p => ({ id: p.id, first_name: p.first_name, last_name: p.last_name, role: p.role })) });
+  } catch (err) {
+    learnFail(res, err, 'participant add');
+  }
+});
+
+// DELETE /meetings/:id/participants/:userId — their pass stops working at once
+router.delete('/:id/participants/:userId', authorizeRoles('admin'), async (req, res) => {
+  try {
+    const ctx = await loadAsHost(req, res, { allowAdmin: true });
+    if (!ctx) return;
+    if (!(await learnReady(req, res))) return;
+    const out = await learnMeetings.removeParticipant(req.db, ctx.meeting, req.params.userId);
+    // Still in the room (or its waiting room) as a guest: out now, as when the host removes someone.
+    if (out.guest_id) {
+      const lkIdentity = `guest:${out.guest_id}`;
+      if (access.lobbyRemove(ctx.meeting.id, lkIdentity)) access.publishLobby(req.io, ctx.meeting);
+      if (ctx.meeting.status === 'active') await access.removeFromLiveKit(ctx.meeting, lkIdentity).catch(() => {});
+      if (req.io) {
+        req.io.to(access.rooms.guest(out.guest_id)).emit('meeting:kicked', { meetingId: ctx.meeting.id });
+        req.io.in(access.rooms.guest(out.guest_id)).socketsLeave([access.rooms.participants(ctx.meeting.id), access.rooms.lobby(ctx.meeting.id)]);
+      }
+    }
+    learnEvents.notifyMeetings(out.user_id);
+    res.json({ ok: true });
+  } catch (err) {
+    learnFail(res, err, 'participant remove');
   }
 });
 
@@ -986,6 +1233,9 @@ router.post('/:id/start', async (req, res) => {
       }
     }
 
+    // The people added by name: a learner's page shows Join at once, a student is notified as well.
+    if (!wasActive) void notifyNamedLive(req, meeting);
+
     await recordJoin(req.db, meeting.id, req.user.id);
     res.json({ token, livekitUrl: access.liveKitUrl(), roomName: meeting.room_name, role: 'host' });
   } catch (error) {
@@ -1019,6 +1269,7 @@ router.post('/:id/end', async (req, res) => {
     const { meeting } = ctx;
 
     await endMeeting(req.db, req.io, meeting);
+    void notifyNamedLive(req, meeting, { ended: true });
 
     // Get summary
     const attendees = await req.db.all(

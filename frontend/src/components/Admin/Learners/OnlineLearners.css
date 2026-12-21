@@ -1115,6 +1115,21 @@
   text-transform: uppercase;
   color: var(--ol-muted);
 }
+/* Polar products line: the state of the copy on Polar, and "Sync now" */
+.ol-sync-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.ol-sync-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ol-ink);
+}
 
 .ol-plans-card {
   display: flex;
@@ -1208,6 +1223,43 @@
   padding: 16px 16px 12px;
   border-bottom: 1px solid var(--ol-line-soft);
 }
+/* Special offer: the plan's frame turns red, as learners will see it. */
+.ol-tier-card.has-offer {
+  border: 2px solid #c2273a;
+  box-shadow: 0 18px 34px -26px rgba(194, 39, 58, 0.55);
+}
+.ol-offer-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #c2273a;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.ol-special {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ol-line-soft);
+  background: #fbfaf8;
+}
+.ol-special.is-on { background: #fff5f6; border-bottom-color: #f6d3d8; }
+.ol-special-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+.ol-special-label { font-weight: 700; color: var(--ol-ink); }
+.ol-special-label .anticon { color: #c2273a; margin-right: 2px; }
+.ol-special-hint { font-size: 11.5px; line-height: 1.45; color: var(--ol-muted); }
+.ol-special.is-on .ol-special-hint { color: #9f1f30; }
 .ol-tier-card.is-premium .ol-tier-head {
   background: linear-gradient(135deg, #173b7a 0%, #1e40af 58%, #4338ca 100%);
   border-bottom-color: transparent;
@@ -1217,6 +1269,11 @@
 .ol-tier-card.is-premium .ol-tier-head span,
 .ol-tier-card.is-premium .ol-tier-desc {
   color: #fff;
+}
+/* Tags keep their own colours on the dark Premium head (white text was unreadable on gold). */
+.ol-tier-card.is-premium .ol-tier-head .ant-tag-gold,
+.ol-tier-card.is-premium .ol-tier-head .ant-tag-gold span {
+  color: #ad6800;
 }
 .ol-tier-title {
   display: flex;
@@ -1494,9 +1551,18 @@
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
+.oc-switch { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.oc-switch a { flex: none; white-space: nowrap; }
 .oc-switch a:hover { color: var(--ol-ink); background: var(--ol-soft); }
 .oc-switch a.is-on { background: var(--ol-accent-soft); color: var(--ol-accent); }
 .oc-switch a:focus-visible { outline: 2px solid var(--ol-accent); outline-offset: 1px; }
+.ol-header-actions { max-width: 100%; min-width: 0; }
+/* A phone: the four pages on two rows, all in view, rather than a strip that hides the last one. */
+@container ol (max-width: 520px) {
+  .ol-header-actions { width: 100%; }
+  .oc-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .oc-switch a { justify-content: center; height: 36px; }
+}
 
 /* Current course settings, under the page title */
 .ol-config-strip {

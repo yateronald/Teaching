@@ -265,6 +265,8 @@ class _CampaignAiCardState extends ConsumerState<CampaignAiCard> {
     final model = _status == null || _status!['available'] != true
         ? null
         : '${J.s(_status!['writing_model'])} · ${J.s(_status!['engine']) == 'vertex' ? 'Vertex AI' : 'Gemini API'}';
+    // The model that makes the pictures, when the server names it.
+    final imageModel = model == null || J.s(_status!['image_model']).isEmpty ? null : J.s(_status!['image_model']);
     final notes = _draft == null ? const <String>[] : [for (final n in (_draft!['notes'] is List ? _draft!['notes'] as List : const [])) '$n'];
 
     return Container(
@@ -290,6 +292,14 @@ class _CampaignAiCardState extends ConsumerState<CampaignAiCard> {
                         style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
                       ),
                       if (model != null) Text(model, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      if (imageModel != null)
+                        Text(
+                          fr ? 'Images : $imageModel' : 'Pictures: $imageModel',
+                          key: const Key('campaign-ai-image-model'),
+                          style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                     ],
                   ),
                 ),

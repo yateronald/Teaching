@@ -74,6 +74,34 @@ function notifyPoints(userId) {
     }
 }
 
+// A hint only: the Support page and the menu read the unread count again.
+function notifySupport(userId) {
+    const uid = Number(userId);
+    if (!uid) return;
+    for (const c of [...clients]) {
+        if (c.userId === uid) send(c, 'support', {});
+    }
+}
+
+// A hint only: the Meetings page and the menu read the meetings again (one scheduled, started, cancelled).
+function notifyMeetings(userId) {
+    const uid = Number(userId);
+    if (!uid) return;
+    for (const c of [...clients]) {
+        if (c.userId === uid) send(c, 'meetings', {});
+    }
+}
+
+/** Whether this account has the website open right now (at least one live tab). */
+function isConnected(userId) {
+    const uid = Number(userId);
+    if (!uid) return false;
+    for (const c of clients) {
+        if (c.userId === uid) return true;
+    }
+    return false;
+}
+
 /** Notifies open tabs belonging to members of one organization. */
 function notifyOrg(orgId, reason = 'org_access') {
     const oid = Number(orgId);
@@ -84,4 +112,4 @@ function notifyOrg(orgId, reason = 'org_access') {
     }
 }
 
-module.exports = { subscribe, broadcastMode, broadcastCertificates, notifyUser, notifyPoints, notifyOrg };
+module.exports = { subscribe, broadcastMode, broadcastCertificates, notifyUser, notifyPoints, notifySupport, notifyMeetings, isConnected, notifyOrg };

@@ -42,6 +42,16 @@ export const HABIT_SLUG = {
   conversation: { en: 'ai-conversation', fr: 'conversation-ia' },
   emails: { en: 'email-preferences', fr: 'preferences-email' },
   points: { en: 'my-points', fr: 'mes-points' },
+  // The Exam section: practice (the four TCF skills) and the learner's exam dashboard.
+  examPractice: { en: 'exam-practice', fr: 'entrainement-examen' },
+  examDashboard: { en: 'exam-dashboard', fr: 'tableau-de-bord-examen' },
+  // Help: the learner's tickets (a conversation with the team), and their feedback on the platform.
+  // The same addresses are written in the support emails (backend/services/learnSupportMail.js).
+  support: { en: 'support', fr: 'assistance' },
+  feedback: { en: 'feedback', fr: 'avis' },
+  // Online meetings with the team, and the learner's requests for one. Also written in the
+  // meeting emails (backend/services/learnMeetingsMail.js).
+  meetings: { en: 'meetings', fr: 'reunions' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type HabitPage = keyof typeof HABIT_SLUG;
 /**

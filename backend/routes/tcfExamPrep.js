@@ -3,6 +3,8 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const rateLimit = require('express-rate-limit');
+const { ipKeyGenerator } = require('express-rate-limit');
 const { authenticateToken } = require('../middleware/auth');
 const { getKDriveService } = require('../services/kdriveService');
 const { checkExamAccess, hasAnyActiveAssignmentForCategory, learnerAssignments } = require('../services/examAccessService');
@@ -33,8 +35,9 @@ const coUpload = multer({
   dest: os.tmpdir(),
   limits: { fileSize: 200 * 1024 * 1024 }, // 200MB per file
   fileFilter: (_req, file, cb) => {
-    const audioExts = /mp3|wav|ogg|m4a|webm/;
-    const imageExts = /jpg|jpeg|png|gif|webp|avif/;
+    // Whole extension only: unanchored, "mp3x" or "pngphp" would pass.
+    const audioExts = /^(mp3|wav|ogg|m4a|webm)$/;
+    const imageExts = /^(jpg|jpeg|png|gif|webp|avif)$/;
     const ext = path.extname(file.originalname).toLowerCase().replace('.', '');
     if (file.fieldname === 'audio' && audioExts.test(ext)) return cb(null, true);
     if (file.fieldname === 'intro_audio' && audioExts.test(ext)) return cb(null, true);
@@ -53,6 +56,31 @@ function cleanTemp(filePath) {
 
 // All TCF endpoints require authentication
 router.use(authenticateToken);
+
+// ============================================================
+// Rate limits of the learner's exam room, counted per account (not per
+// connection: a class behind one address is not slowed by one busy learner).
+// The counters live in this process's memory, like the correction locks below:
+// right for the single process the API runs as. The administrator's content
+// pages are not limited here.
+// ============================================================
+const limit = (max, windowMs = 60 * 1000) => rateLimit({
+  windowMs,
+  limit: max,
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${ipKeyGenerator(req.ip)}`),
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests. Please wait a moment.', code: 'TOO_MANY' },
+});
+const HOUR = 60 * 60 * 1000;
+const TEN_MINUTES = 10 * 60 * 1000;
+// Everything the learner's exam pages call. Opening one listening series
+// fetches about 80 recordings and pictures at once, hence the room.
+const learnerRoomLimit = limit(600);
+router.use('/student', learnerRoomLimit);
+router.use('/ee/simulation', learnerRoomLimit);
+// Recordings and pictures of the questions (all skills share one allowance).
+const mediaLimit = limit(1200, TEN_MINUTES);
 
 // ============================================================
 // Helper: Admin-only guard
@@ -3757,7 +3785,10 @@ router.get('/student/content-tree/children', async (req, res) => {
       }));
     }
 
-    res.json(await attachLeafProgress(req.db, req.user.id, children));
+    // The theme of a writing combination is part of what an assignment opens (learnExam.js
+    // hides it the same way for learners): one the student cannot open shows its name only.
+    const withProgress = await attachLeafProgress(req.db, req.user.id, children);
+    res.json(withProgress.map(c => (c.type === 'ee_combinaison' && !isActiveAccess(c) ? { ...c, theme: null } : c)));
   } catch (error) {
     console.error('GET /student/content-tree/children error:', error);
     res.status(500).json({ error: 'Internal server error' });
@@ -3769,6 +3800,26 @@ router.get('/student/content-tree/children', async (req, res) => {
 // ============================================================
 
 const MAX_ATTEMPTS = 10;
+/** A listening series without a duration of its own gets the TCF Canada one. */
+const CO_DEFAULT_MINUTES = 35;
+const CO_GRACE_SECONDS = 90;
+const CO_LIMIT_SQL = `(CASE WHEN s.duration_minutes > 0 THEN s.duration_minutes ELSE ${CO_DEFAULT_MINUTES} END) * 60`;
+
+/**
+ * One of the learner's unfinished listening attempts, timed on the database
+ * clock. Same rule as the reading room further down: the time allowed is the
+ * series', and the countdown shown in the browser decides nothing.
+ */
+async function openCoAttempt(db, attemptId, userId) {
+  return db.get(`
+    SELECT a.id, a.series_id, a.answers,
+           ${CO_LIMIT_SQL} AS limit_seconds,
+           EXTRACT(EPOCH FROM (LOCALTIMESTAMP - a.started_at))::int AS elapsed_seconds
+      FROM tcf_co_quiz_attempts a
+      JOIN tcf_co_series s ON s.id = a.series_id
+     WHERE a.id = $1 AND a.student_id = $2 AND a.completed_at IS NULL`, [attemptId, userId]);
+}
+const coIsLate = (a) => Number(a.elapsed_seconds) > Number(a.limit_seconds) + CO_GRACE_SECONDS;
 
 /**
  * Grades a multiple-choice series. Every question is graded exactly once, in
@@ -3884,7 +3935,7 @@ router.get('/student/co/series/:id', async (req, res) => {
 });
 
 // POST /student/co/series/:id/start — create new attempt
-router.post('/student/co/series/:id/start', async (req, res) => {
+router.post('/student/co/series/:id/start', limit(30, HOUR), async (req, res) => {
   try {
     const { id } = req.params;
     const userId = req.user.id;
@@ -3894,7 +3945,7 @@ router.post('/student/co/series/:id/start', async (req, res) => {
       return res.status(403).json({ error: 'Access denied: Exam content is not assigned or has expired.' });
     }
 
-    const series = await req.db.get('SELECT id, total_questions, total_points FROM tcf_co_series WHERE id = $1', [id]);
+    const series = await req.db.get('SELECT id, duration_minutes, total_questions, total_points FROM tcf_co_series WHERE id = $1', [id]);
     if (!series) return res.status(404).json({ error: 'Series not found' });
 
     // No attempt limit — keep all history
@@ -3911,30 +3962,49 @@ router.post('/student/co/series/:id/start', async (req, res) => {
       [id, userId, series.total_questions, series.total_points]
     );
 
-    res.json({ attempt_id: result.id, started_at: result.started_at });
+    const minutes = Number(series.duration_minutes) > 0 ? Number(series.duration_minutes) : CO_DEFAULT_MINUTES;
+    res.json({ attempt_id: result.id, started_at: result.started_at, remaining_seconds: minutes * 60 });
   } catch (error) {
     console.error('POST /student/co/series/:id/start error:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 });
 
-// POST /student/co/series/:id/submit — submit answers and auto-grade
-router.post('/student/co/series/:id/submit', async (req, res) => {
+// PUT /student/co/attempts/:attemptId/progress — saves the answers given so far, so that a copy
+// handed in after the time can still be graded as it stood in time
+router.put('/student/co/attempts/:attemptId/progress', limit(900, HOUR), async (req, res) => {
   try {
-    const { id } = req.params;
-    const userId = req.user.id;
-    const { attempt_id, answers, is_auto_submitted } = req.body;
+    const attemptId = intParam(req.params.attemptId);
+    if (!attemptId || !Array.isArray(req.body?.answers) || req.body.answers.length > CE_MAX_DRAFT) {
+      return res.status(400).json({ error: 'answers array required' });
+    }
+    const attempt = await openCoAttempt(req.db, attemptId, req.user.id);
+    if (!attempt) return res.status(404).json({ error: 'Attempt not found or already submitted' });
+    if (coIsLate(attempt)) return res.status(409).json({ error: 'Time is up for this attempt.', code: 'TIME_UP' });
+    await req.db.run('UPDATE tcf_co_quiz_attempts SET answers = $1 WHERE id = $2 AND completed_at IS NULL',
+      [JSON.stringify(readDraft(req.body.answers)), attemptId]);
+    res.json({ saved: true, remaining_seconds: secondsLeft(attempt) });
+  } catch (error) {
+    console.error('PUT /student/co/attempts/:attemptId/progress error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
 
-    if (!attempt_id || !Array.isArray(answers)) {
+// POST /student/co/series/:id/submit — submit answers and auto-grade
+router.post('/student/co/series/:id/submit', limit(30, HOUR), async (req, res) => {
+  try {
+    const id = intParam(req.params.id);
+    const userId = req.user.id;
+    const attemptId = intParam(req.body?.attempt_id);
+    const answers = req.body?.answers;
+
+    if (!id || !attemptId || !Array.isArray(answers)) {
       return res.status(400).json({ error: 'attempt_id and answers array required' });
     }
 
-    // Verify attempt belongs to this user and is not completed
-    const attempt = await req.db.get(
-      'SELECT * FROM tcf_co_quiz_attempts WHERE id = $1 AND student_id = $2 AND series_id = $3 AND completed_at IS NULL',
-      [attempt_id, userId, id]
-    );
-    if (!attempt) return res.status(404).json({ error: 'Attempt not found or already submitted' });
+    // The attempt must be this learner's, on this series, and still open
+    const attempt = await openCoAttempt(req.db, attemptId, userId);
+    if (!attempt || Number(attempt.series_id) !== id) return res.status(404).json({ error: 'Attempt not found or already submitted' });
 
     // Get correct answers
     const questions = await req.db.all(
@@ -3942,9 +4012,12 @@ router.post('/student/co/series/:id/submit', async (req, res) => {
       [id]
     );
 
+    // Past the time (and its grace), the copy counts as it was last saved — not as sent now.
+    const late = coIsLate(attempt);
+    const isAuto = late || req.body.is_auto_submitted === true;
 
     // Grade: each question once, whatever the submitted list contains
-    const { correctCount, earnedPoints, gradedAnswers } = gradeMcq(questions, answers);
+    const { correctCount, earnedPoints, gradedAnswers } = gradeMcq(questions, late ? readDraft(attempt.answers) : answers);
 
     const totalPoints = questions.reduce((s, q) => s + parseFloat(q.points), 0);
     const scorePercentage = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
@@ -3953,23 +4026,23 @@ router.post('/student/co/series/:id/submit', async (req, res) => {
     const next = examScale.nextPointSteps('co', earnedPoints);
     const levels = ceLevels(gradedAnswers);
 
-    // Calculate time spent
-    const startedAt = new Date(attempt.started_at);
-    const timeSpent = Math.floor((Date.now() - startedAt.getTime()) / 1000);
+    // Time spent, read on the database clock and never more than the time allowed
+    const timeSpent = Math.min(Number(attempt.elapsed_seconds), Number(attempt.limit_seconds));
 
-    await req.db.run(
-      `UPDATE tcf_co_quiz_attempts SET 
+    const done = await req.db.get(
+      `UPDATE tcf_co_quiz_attempts SET
         completed_at = CURRENT_TIMESTAMP, time_spent_seconds = $1,
         correct_count = $2, earned_points = $3, total_points = $4,
         score_percentage = $5, cefr_level = $6, is_auto_submitted = $7,
         answers = $8
-       WHERE id = $9`,
+       WHERE id = $9 AND completed_at IS NULL RETURNING id`,
       [timeSpent, correctCount, earnedPoints, totalPoints, scorePercentage, cefrLevel,
-       is_auto_submitted || false, JSON.stringify(gradedAnswers), attempt_id]
+       isAuto, JSON.stringify(gradedAnswers), attemptId]
     );
+    if (!done) return res.status(409).json({ error: 'This attempt was already submitted.' });
 
     res.json({
-      attempt_id,
+      attempt_id: attemptId,
       correct_count: correctCount,
       total_questions: questions.length,
       earned_points: earnedPoints,
@@ -3980,7 +4053,8 @@ router.post('/student/co/series/:id/submit', async (req, res) => {
       next,
       levels,
       time_spent_seconds: timeSpent,
-      is_auto_submitted: is_auto_submitted || false,
+      is_auto_submitted: isAuto,
+      late,
       answers: gradedAnswers,
     });
   } catch (error) {
@@ -4120,7 +4194,7 @@ router.get('/student/co/global-analytics', async (req, res) => {
 });
 
 // GET /student/co/attempts/:attemptId/correction — full correction for one attempt
-router.get('/student/co/attempts/:attemptId/correction', async (req, res) => {
+router.get('/student/co/attempts/:attemptId/correction', limit(120, TEN_MINUTES), async (req, res) => {
   try {
     const { attemptId } = req.params;
     const userId = req.user.id;
@@ -4383,7 +4457,7 @@ function sendExamMedia(req, res, buf, contentType, fileId = null) {
 }
 
 // GET /student/co/questions/:id/audio — SECURE audio
-router.get('/student/co/questions/:id/audio', async (req, res) => {
+router.get('/student/co/questions/:id/audio', mediaLimit, async (req, res) => {
   try {
     let question = getCachedCoQuestionMeta(req.params.id);
     if (!question) {
@@ -4407,7 +4481,7 @@ router.get('/student/co/questions/:id/audio', async (req, res) => {
 });
 
 // GET /student/co/questions/:id/image — question image
-router.get('/student/co/questions/:id/image', async (req, res) => {
+router.get('/student/co/questions/:id/image', mediaLimit, async (req, res) => {
   try {
     let question = getCachedCoQuestionMeta(req.params.id);
     if (!question) {
@@ -4432,7 +4506,7 @@ router.get('/student/co/questions/:id/image', async (req, res) => {
 });
 
 // GET /student/co/series/:id/intro-audio — secure intro audio
-router.get('/student/co/series/:id/intro-audio', async (req, res) => {
+router.get('/student/co/series/:id/intro-audio', mediaLimit, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -4635,7 +4709,7 @@ router.get('/student/ce/series/:id', async (req, res) => {
 });
 
 // POST /student/ce/series/:id/start — resumes the running attempt, or opens a new one ({ restart: true } discards it)
-router.post('/student/ce/series/:id/start', async (req, res) => {
+router.post('/student/ce/series/:id/start', limit(30, HOUR), async (req, res) => {
   try {
     const id = intParam(req.params.id);
     if (!id) return res.status(400).json({ error: 'Invalid series' });
@@ -4664,7 +4738,7 @@ router.post('/student/ce/series/:id/start', async (req, res) => {
 });
 
 // PUT /student/ce/attempts/:attemptId/progress — saves the answers given so far (and the questions flagged for review)
-router.put('/student/ce/attempts/:attemptId/progress', async (req, res) => {
+router.put('/student/ce/attempts/:attemptId/progress', limit(900, HOUR), async (req, res) => {
   try {
     const attemptId = intParam(req.params.attemptId);
     if (!attemptId || !Array.isArray(req.body?.answers) || req.body.answers.length > CE_MAX_DRAFT) {
@@ -4690,7 +4764,7 @@ router.put('/student/ce/attempts/:attemptId/progress', async (req, res) => {
 });
 
 // POST /student/ce/series/:id/submit — hands the copy in and grades it
-router.post('/student/ce/series/:id/submit', async (req, res) => {
+router.post('/student/ce/series/:id/submit', limit(30, HOUR), async (req, res) => {
   try {
     const id = intParam(req.params.id);
     const attemptId = intParam(req.body?.attempt_id);
@@ -4751,7 +4825,7 @@ router.get('/student/ce/series/:id/attempts', async (req, res) => {
 });
 
 // GET /student/ce/attempts/:attemptId/correction — full correction of one of the learner's attempts
-router.get('/student/ce/attempts/:attemptId/correction', async (req, res) => {
+router.get('/student/ce/attempts/:attemptId/correction', limit(120, TEN_MINUTES), async (req, res) => {
   try {
     const attemptId = intParam(req.params.attemptId);
     if (!attemptId) return res.status(400).json({ error: 'Invalid attempt' });
@@ -4778,7 +4852,7 @@ router.get('/student/ce/attempts/:attemptId/correction', async (req, res) => {
 });
 
 // GET /student/ce/questions/:id/image — the question's document, for learners the series is open to
-router.get('/student/ce/questions/:id/image', async (req, res) => {
+router.get('/student/ce/questions/:id/image', mediaLimit, async (req, res) => {
   try {
     const id = intParam(req.params.id);
     if (!id) return res.status(400).json({ error: 'Invalid question' });
@@ -5031,6 +5105,27 @@ function eeTaskView(t) {
   };
 }
 
+/**
+ * A task before an attempt is opened: its frame only (type, length, time).
+ * The subject itself (instructions, documents) is sent by the start, once a
+ * credit has been spent on this combination: a learner without a credit can
+ * neither read it nor practise it elsewhere.
+ */
+function eeTaskOutline(t) {
+  return {
+    id: t.id,
+    task_number: t.task_number,
+    task_type: t.task_type,
+    task_type_label: EE_TYPE_LABEL[t.task_type] || 'Tâche',
+    title: null,
+    consigne: '',
+    documents: [],
+    min_words: t.min_words,
+    max_words: t.max_words,
+    duration_minutes: t.duration_minutes,
+  };
+}
+
 async function eeLoadTasks(db, combinaisonId, withCorrection = false) {
   return db.all(
     `SELECT id, task_number, task_type, prompt_text, question_text, argument_text_1, argument_text_2,
@@ -5056,7 +5151,7 @@ const eeAnswersOf = (row) => [row.task1_answer || '', row.task2_answer || '', ro
 const eeClean = (answers) => [0, 1, 2].map(i => String((Array.isArray(answers) ? answers[i] : '') || '').replace(/\r\n/g, '\n').slice(0, EE_MAX_ANSWER_CHARS));
 const eeWords = (answers) => answers.reduce((n, a) => n + eeEvaluator.wordCount(a), 0);
 
-// GET /ee/simulation/combinaison/:id — tasks, attempts and any attempt still running
+// GET /ee/simulation/combinaison/:id — the frame of the tasks (never the subject), attempts and any attempt still running
 router.get('/ee/simulation/combinaison/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -5077,7 +5172,7 @@ router.get('/ee/simulation/combinaison/:id', async (req, res) => {
     ]);
     res.json({
       combinaison: comb,
-      taches: taches.map(eeTaskView),
+      taches: taches.map(eeTaskOutline),
       total_duration_minutes: taches.reduce((sum, t) => sum + (t.duration_minutes || 0), 0) || 60,
       attempt_count: countRow?.n || 0,
       in_progress: running ? {
@@ -5094,7 +5189,7 @@ router.get('/ee/simulation/combinaison/:id', async (req, res) => {
 });
 
 // POST /ee/simulation/start — resume the running attempt or open a new one (1 credit)
-router.post('/ee/simulation/start', async (req, res) => {
+router.post('/ee/simulation/start', limit(20, HOUR), async (req, res) => {
   try {
     const studentId = req.user.id;
     const combinaisonId = Number(req.body?.combinaison_id);
@@ -5111,19 +5206,26 @@ router.post('/ee/simulation/start', async (req, res) => {
       return res.json({ simulation_id: running.id, resumed: true, needs_correction: true, answers: eeAnswersOf(running), remaining_seconds: 0 });
     }
     if (running && running.remaining_seconds > 0) {
-      return res.json({ simulation_id: running.id, resumed: true, answers: eeAnswersOf(running), remaining_seconds: running.remaining_seconds });
+      // The subject travels with the attempt that was paid for (see eeTaskOutline).
+      return res.json({ simulation_id: running.id, resumed: true, answers: eeAnswersOf(running), remaining_seconds: running.remaining_seconds, taches: taches.map(eeTaskView) });
     }
     if (running && !req.body?.force_new) {
       const words = eeWords(eeAnswersOf(running));
       if (words > 0) return res.status(409).json({ error: 'EXPIRED_ATTEMPT', simulation_id: running.id, words });
     }
-    if (running) await req.db.run(`UPDATE tcf_ee_simulations SET status = 'abandoned' WHERE id = $1`, [running.id]);
 
     const aiCredits = require('../services/aiCreditService');
     const creditRenewals = require('../services/creditRenewalService');
     await creditRenewals.syncUserCredits(req.db, studentId).catch(() => []);
+    // The duration comes from the tasks, never from the client.
+    const totalSeconds = (taches.reduce((sum, t) => sum + (t.duration_minutes || 0), 0) || 60) * 60;
+    // The credit is spent and the attempt opened together: if the attempt cannot be
+    // opened, no credit is lost.
+    let opened;
     try {
-      await aiCredits.consumeCredit(req.db, studentId, 'ee', { reason: 'ee_attempt', related_entity_type: 'tcf_ee_simulation', related_entity_id: null });
+      opened = await aiCredits.consumeCreditForAttempt(req.db, studentId, 'ee',
+        { student_id: studentId, combinaison_id: combinaisonId, total_duration_seconds: totalSeconds, status: 'in_progress' },
+        { reason: 'ee_attempt' });
     } catch (creditErr) {
       if (creditErr.code === 'INSUFFICIENT_CREDITS') {
         const schedule = await creditRenewals.getUserCreditScheduleSummary(req.db, studentId).catch(() => null);
@@ -5137,12 +5239,13 @@ router.post('/ee/simulation/start', async (req, res) => {
       }
       throw creditErr;
     }
-    // The duration comes from the tasks, never from the client.
-    const totalSeconds = (taches.reduce((sum, t) => sum + (t.duration_minutes || 0), 0) || 60) * 60;
-    const result = await req.db.run(
-      `INSERT INTO tcf_ee_simulations (student_id, combinaison_id, total_duration_seconds, status)
-       VALUES ($1, $2, $3, 'in_progress') RETURNING id`, [studentId, combinaisonId, totalSeconds]);
-    res.status(201).json({ simulation_id: result.rows[0].id, resumed: false, answers: ['', '', ''], remaining_seconds: totalSeconds });
+    // The expired attempt gives way only once its replacement exists: without a credit
+    // for a new one, it stays as it was (and can still be handed in).
+    if (running) {
+      await req.db.run(`UPDATE tcf_ee_simulations SET status = 'abandoned' WHERE id = $1 AND status = 'in_progress'`, [running.id])
+        .catch(err => console.error('EE start: previous attempt not closed:', err.message));
+    }
+    res.status(201).json({ simulation_id: opened.id, resumed: false, answers: ['', '', ''], remaining_seconds: totalSeconds, taches: taches.map(eeTaskView) });
   } catch (error) {
     console.error('POST /ee/simulation/start error:', error);
     res.status(500).json({ error: 'Impossible de démarrer la simulation.' });
@@ -5150,7 +5253,7 @@ router.post('/ee/simulation/start', async (req, res) => {
 });
 
 // PUT /ee/simulation/:id/draft — autosave (refused once the time is over)
-router.put('/ee/simulation/:id/draft', async (req, res) => {
+router.put('/ee/simulation/:id/draft', limit(1500, HOUR), async (req, res) => {
   try {
     const sim = await eeLoadOwn(req.db, req.params.id, req.user.id);
     if (!sim) return res.status(404).json({ error: 'Simulation introuvable.' });
@@ -5166,7 +5269,7 @@ router.put('/ee/simulation/:id/draft', async (req, res) => {
 });
 
 // POST /ee/simulation/:id/submit — hand in the copy and correct it (also retries a failed correction)
-router.post('/ee/simulation/:id/submit', async (req, res) => {
+router.post('/ee/simulation/:id/submit', limit(12, HOUR), async (req, res) => {
   const simId = Number(req.params.id);
   let locked = false;
   try {
@@ -5174,8 +5277,12 @@ router.post('/ee/simulation/:id/submit', async (req, res) => {
     if (!sim) return res.status(404).json({ error: 'Simulation introuvable.' });
     if (sim.status === 'completed') return res.json({ simulation_id: simId, status: 'completed' });
     if (!['in_progress', 'error', 'correcting'].includes(sim.status)) return res.status(409).json({ error: 'Cette simulation ne peut plus être soumise.' });
-    if (eeEvaluating.has(simId)) return res.status(409).json({ error: 'La correction est déjà en cours.' });
     const hasReport = await eeHasColumn(req.db, 'tcf_ee_simulations', 'evaluation');
+    // Checked and taken in one go (nothing is awaited in between): two requests sent
+    // together cannot both start a correction. The lock lives in this process's memory.
+    if (eeEvaluating.has(simId)) return res.status(409).json({ error: 'La correction est déjà en cours.' });
+    eeEvaluating.add(simId);
+    locked = true;
     if (hasReport && Number(sim.evaluation_attempts || 0) >= EE_MAX_EVALUATION_ATTEMPTS) {
       return res.status(429).json({ error: 'Nombre maximal de tentatives de correction atteint. Contactez votre enseignant.' });
     }
@@ -5187,8 +5294,6 @@ router.post('/ee/simulation/:id/submit', async (req, res) => {
     const totalSeconds = Number(sim.total_duration_seconds) || 3600;
     const timeUsed = Math.min(totalSeconds, Math.max(0, totalSeconds - Math.max(0, sim.remaining_seconds)));
 
-    eeEvaluating.add(simId);
-    locked = true;
     await req.db.run(
       `UPDATE tcf_ee_simulations SET task1_answer = $1, task2_answer = $2, task3_answer = $3,
               time_used_seconds = COALESCE(NULLIF(time_used_seconds, 0), $4), submitted_at = COALESCE(submitted_at, CURRENT_TIMESTAMP), status = 'correcting'
@@ -5252,6 +5357,12 @@ router.get('/ee/simulation/:id/result', async (req, res) => {
          JOIN tcf_ee_years y ON m.year_id = y.id
         WHERE s.id = $1 AND s.student_id = $2`, [req.params.id, req.user.id]);
     if (!sim) return res.status(404).json({ error: 'Simulation introuvable.' });
+    // The model answers (correction_text) come with the corrected copy only: an attempt still
+    // open (or whose correction failed) could otherwise read them and copy them in.
+    // Same rule as examReviewService.getEeSimulationResult.
+    if (sim.status !== 'completed') {
+      return res.status(409).json({ error: 'La correction de cette simulation n’est pas encore disponible.', status: sim.status });
+    }
     const taches = await eeLoadTasks(req.db, sim.combinaison_id, true);
     const parse = (v) => { if (!v) return null; if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch { return null; } };
     res.json({
@@ -5308,5 +5419,8 @@ router.get('/ee/simulation/history/:combinaisonId', async (req, res) => {
 });
 
 module.exports = router;
+// The website learner's free tests (routes/learnExam.js) are graded with the same
+// rules and read their pictures and recordings through the same cache.
+module.exports.examRoom = { gradeMcq, computeCefrLevel, ceLevels, ceTextReady, ceImageRef, getExamMedia, warmExamMedia, attachLeafProgress };
 
 

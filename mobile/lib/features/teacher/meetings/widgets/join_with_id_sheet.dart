@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/api/api_client.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/localization/translations.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_text_field.dart';
 import '../screens/pre_join_screen.dart';
 
+/// Joins a meeting from its ID (or its invitation link) and its passcode.
 class JoinWithIdSheet extends ConsumerStatefulWidget {
   const JoinWithIdSheet({super.key});
 
@@ -56,12 +58,41 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
     }
   }
 
+  /// What the server answered, in the reader's language.
+  String _problem(ApiException e, bool fr) {
+    final said = e.message.toLowerCase();
+    switch (e.statusCode) {
+      case 404:
+        return fr
+            ? 'Aucune réunion ne correspond à cet ID. Vérifiez-le sur l’invitation.'
+            : 'No meeting matches this ID. Check it on the invitation.';
+      case 403:
+        if (said.contains('removed') || said.contains('kicked')) {
+          return fr ? 'L’hôte vous a retiré de cette réunion.' : 'The host removed you from this meeting.';
+        }
+        return fr
+            ? 'Le code d’accès n’est pas le bon. Vérifiez-le sur l’invitation.'
+            : 'The passcode is not right. Check it on the invitation.';
+      case 410:
+        return fr ? 'Cette réunion est terminée.' : 'This meeting has ended.';
+      case 429:
+        return fr
+            ? 'Trop d’essais. Réessayez dans quelques minutes.'
+            : 'Too many attempts. Try again in a few minutes.';
+      default:
+        return fr
+            ? 'La réunion n’a pas pu être vérifiée. Réessayez.'
+            : 'The meeting could not be checked. Try again.';
+    }
+  }
+
   Future<void> _submit() async {
+    final fr = context.isFrench;
     final meetingId = _idCtrl.text.trim().toLowerCase();
     final passcode = _passcodeCtrl.text.trim().toUpperCase();
 
     if (meetingId.isEmpty) {
-      setState(() => _errorMessage = 'Veuillez renseigner l\'identifiant de réunion.');
+      setState(() => _errorMessage = fr ? 'Saisissez l’ID de la réunion.' : 'Enter the meeting ID.');
       return;
     }
 
@@ -79,19 +110,19 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
         if (passcode.isNotEmpty) 'passcode': passcode,
       });
 
-      final verifiedData = verifyRes.data as Map<String, dynamic>?;
+      final verifiedData = verifyRes.data is Map ? Map<String, dynamic>.from(verifyRes.data as Map) : null;
       final roomCode = verifiedData?['code'] ?? meetingId;
 
       // Fetch meeting details using room code
       Map<String, dynamic> meetingDetails;
       try {
         final detailsRes = await client.get('/meetings/$roomCode');
-        meetingDetails = detailsRes.data as Map<String, dynamic>;
+        meetingDetails = Map<String, dynamic>.from(detailsRes.data as Map);
       } catch (_) {
         meetingDetails = {
           'id': roomCode,
           'room_name': roomCode,
-          'title': verifiedData?['title'] ?? 'Classe Virtuelle',
+          'title': verifiedData?['title'] ?? (fr ? 'Réunion' : 'Meeting'),
           'status': verifiedData?['status'] ?? 'active',
         };
       }
@@ -110,29 +141,17 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
       );
     } on ApiException catch (e) {
       if (mounted) {
-        String msg = e.message;
-        if (e.statusCode == 404) {
-          msg = 'Aucune réunion ne correspond à cet identifiant. Vérifiez le code.';
-        } else if (e.statusCode == 403) {
-          if (msg.toLowerCase().contains('passcode')) {
-            msg = 'Code secret erroné. Veuillez vérifier l\'invitation.';
-          } else if (msg.toLowerCase().contains('removed') || msg.toLowerCase().contains('kicked')) {
-            msg = 'L\'hôte vous a exclu de cette réunion.';
-          }
-        } else if (e.statusCode == 410) {
-          msg = 'Cette réunion est déjà terminée.';
-        } else if (e.statusCode == 429) {
-          msg = 'Trop de tentatives infructueuses. Réessayez dans quelques minutes.';
-        }
         setState(() {
-          _errorMessage = msg;
+          _errorMessage = _problem(e, fr);
           _isLoading = false;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'Impossible de vérifier la réunion. Vérifiez votre connexion.';
+          _errorMessage = fr
+              ? 'La réunion n’a pas pu être vérifiée. Vérifiez votre connexion.'
+              : 'The meeting could not be checked. Check your connection.';
           _isLoading = false;
         });
       }
@@ -141,6 +160,7 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final fr = context.isFrench;
     return Container(
       padding: EdgeInsets.only(
         left: 24,
@@ -187,7 +207,7 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'REJOINDRE UNE CLASSE',
+                        fr ? 'REJOINDRE UNE RÉUNION' : 'JOIN A MEETING',
                         style: AppTypography.caption.copyWith(
                           color: AppColors.frenchNavy,
                           fontWeight: FontWeight.w700,
@@ -195,7 +215,7 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
                         ),
                       ),
                       Text(
-                        'Saisir l\'identifiant de réunion',
+                        fr ? 'Rejoindre avec un ID' : 'Join with an ID',
                         style: AppTypography.titleMedium.copyWith(
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
@@ -206,13 +226,16 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
-              'Entrez l\'ID de réunion ou collez directement le lien d\'invitation reçu.',
+              fr
+                  ? 'Saisissez l’ID de la réunion, ou collez le lien d’invitation que vous avez reçu.'
+                  : 'Enter the meeting ID, or paste the invitation link you received.',
               style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
             ),
             const SizedBox(height: 20),
@@ -247,15 +270,17 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
 
             // Meeting ID Input
             CustomTextField(
-              label: 'Identifiant de réunion (Meeting ID)',
-              hintText: 'ex: abc-defg-hij ou collez le lien...',
+              label: fr ? 'ID de réunion' : 'Meeting ID',
+              hintText: fr ? 'abc-defg-hij, ou le lien' : 'abc-defg-hij, or the link',
               controller: _idCtrl,
               prefixIcon: Icons.videocam_outlined,
               onChanged: _onIdChanged,
             ),
             const SizedBox(height: 4),
             Text(
-              'Format habituel : 3 lettres - 4 lettres - 3 lettres (ex: xyz-abcd-efg)',
+              fr
+                  ? 'Il s’écrit en trois groupes de lettres, par exemple xyz-abcd-efg.'
+                  : 'It is written as three groups of letters, for example xyz-abcd-efg.',
               style: AppTypography.caption.copyWith(
                 fontSize: 11,
                 color: AppColors.textMuted,
@@ -265,14 +290,16 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
 
             // Passcode Input
             CustomTextField(
-              label: 'Code secret (Passcode)',
-              hintText: 'ex: 6 caractères (W8K2P9)',
+              label: fr ? 'Code d’accès' : 'Passcode',
+              hintText: fr ? '6 caractères, par exemple W8K2P9' : '6 characters, for example W8K2P9',
               controller: _passcodeCtrl,
               prefixIcon: Icons.lock_outline,
             ),
             const SizedBox(height: 4),
             Text(
-              'Requis pour les participants externes ou hors-promotion. Insensible à la casse.',
+              fr
+                  ? 'Nécessaire si vous ne faites pas partie du groupe. Majuscules ou minuscules, peu importe.'
+                  : 'Needed if you are not in the batch. Capital or small letters both work.',
               style: AppTypography.caption.copyWith(
                 fontSize: 11,
                 color: AppColors.textMuted,
@@ -282,7 +309,8 @@ class _JoinWithIdSheetState extends ConsumerState<JoinWithIdSheet> {
 
             // Submit Button
             CustomButton(
-              text: 'Vérifier & Rejoindre la classe',
+              width: double.infinity,
+              text: fr ? 'Vérifier et rejoindre' : 'Check and join',
               icon: Icons.login,
               isLoading: _isLoading,
               onPressed: _submit,

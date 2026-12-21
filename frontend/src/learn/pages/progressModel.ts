@@ -1,3 +1,4 @@
+import { dateTag } from '../../locale/core';
 import { courseTier, type Tier } from '../access';
 import { COURSES, courseById, coursePath } from '../catalog';
 import { CATEGORIES } from '../categories';
@@ -379,7 +380,7 @@ function localizedLessonTitle(lessonKey: string, lang: Lang): { title: string; c
 export function formatShortDate(tsOrIso: number | string, lang: Lang): string {
   const d = typeof tsOrIso === 'number' ? new Date(tsOrIso) : new Date(tsOrIso);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+  return d.toLocaleDateString(dateTag(lang, 'en-US'), {
     day: 'numeric',
     month: 'short',
   });
@@ -389,7 +390,7 @@ export function formatTimeStamp(isoOrTs: number | string | null | undefined, lan
   if (!isoOrTs) return '';
   const d = typeof isoOrTs === 'number' ? new Date(isoOrTs) : new Date(isoOrTs);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleTimeString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+  return d.toLocaleTimeString(dateTag(lang, 'en-US'), {
     hour: '2-digit',
     minute: '2-digit',
   });
@@ -946,13 +947,12 @@ export function buildDashboardViewModel(params: {
 
   // Official Diplomas Vault cards (certificate + matching 4-section exam breakdown)
   const vaultCertificates: VaultCertificateCard[] = certificates.map(cert => {
-    const matchingAttempt = finalAttempts.find(a => a.goal === cert.goal && a.level === cert.level && a.passed)
-      ?? finalAttempts.find(a => a.goal === cert.goal && a.level === cert.level)
-      ?? null;
+    const matchingAttempt = finalAttempts.find(a => a.goal === cert.goal && a.level === cert.level && a.passed
+      && a.correct === cert.correct && a.questionCount === cert.total);
     return {
       cert,
       pathTitle: tx(goalById(cert.goal).title, lang) || cert.pathTitle,
-      sectionBreakdown: Array.isArray(matchingAttempt?.sectionBreakdown) ? matchingAttempt.sectionBreakdown : [],
+      sectionBreakdown: cert.sectionBreakdown ?? matchingAttempt?.sectionBreakdown ?? [],
       finalHref: pathAssessmentPath(cert.goal, cert.level, lang),
       verifyHref: certificateVerificationPath(cert.id),
       pdfEndpoint: `/learn/certificates/${cert.id}/pdf`,

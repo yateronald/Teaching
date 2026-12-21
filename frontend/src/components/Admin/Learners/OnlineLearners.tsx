@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   App, Button, Checkbox, ConfigProvider, DatePicker, Drawer, Input, InputNumber,
-  Popconfirm, Segmented, Select, Skeleton, Table, Tag, Timeline, Tooltip,
+  Popconfirm, Segmented, Select, Skeleton, Switch, Table, Tag, Timeline, Tooltip,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
@@ -22,6 +22,7 @@ import { useAuth } from '../../../contexts/AuthContext';
 import useResponsive from '../../../hooks/useResponsive';
 import { headerHeight } from '../../Layout/layoutMetrics';
 import { ago, call, fmtDate } from '../../Org/orgModel';
+import { csvCell } from '../Marketing/marketingModel';
 import BillingAdmin from './BillingAdmin';
 import CertificatesAdmin from './CertificatesAdmin';
 import type { ModeInfo } from './CoursesModeSwitch';
@@ -49,6 +50,8 @@ interface Row {
   whatsapp: string | null; french_level: string | null; google_linked: boolean;
   organization_id: number | null; organization: string | null; organization_access: 'off' | 'free' | null;
   premium: boolean; premium_tier?: PlanTier; premium_until: string | null; premium_source: string | null; premium_via_company: boolean;
+  /** Standard and a separate Exam Simulator plan at the same time: the learner's plan is Premium while both run. */
+  premium_combined?: boolean;
   request_id: number | null; requested_at: string | null; request_message: string | null; last_seen_at: string | null;
 }
 
@@ -75,12 +78,18 @@ interface Detail {
     id: number; first_name: string; last_name: string; email: string; role: string; is_active: boolean;
     created_at: string; signup_source: string | null; email_verified: boolean; google_linked: boolean;
     country: string | null; whatsapp: string | null; french_level: string | null; lang: string | null;
+    /** In the learner's own words, asked on the sign-up form. */
+    goal?: string | null;
     marketing_opt_in: boolean; learn_access: 'off' | 'free';
     organization: { id: number; name: string; learn_access: string } | null;
   };
   access: {
     level: 'visitor' | 'free' | 'premium';
     plan?: 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
+    /** Premium made of two plans bought separately; it ends when the first of them does, and `after` is what is left. */
+    combined?: boolean;
+    plan_until?: string | null;
+    after?: 'free' | 'standard' | 'exam' | 'premium' | null;
     website: boolean;
     premium: { until: string | null; via: string; tier?: PlanTier } | null;
     exam?: { until: string | null; via: string; tier?: 'exam' | 'premium' } | null;
@@ -92,6 +101,11 @@ interface Detail {
   requests: { id: number; message: string | null; status: string; created_at: string }[];
   devices: number;
   lessons_opened_30d: number;
+  /** A website learner who became a student of the school, or may (database update 051). */
+  student?: {
+    ready: boolean; is_student: boolean; became_student_at: string | null; became_student_by: string | null;
+    can_switch: boolean; has_password: boolean; batches: number;
+  };
 }
 
 interface Org {
@@ -112,7 +126,11 @@ const ACTION_LABEL: Record<string, string> = {
   points_adjusted: 'Points adjusted', points_frozen: 'Points frozen', points_unfrozen: 'Points unfrozen',
   points_entry_approve: 'Points line approved', points_entry_release: 'Points hold ended', points_entry_cancel: 'Points line cancelled',
   points_entry_reverse: 'Points taken back', referral_approved: 'Invitation approved', referral_rejected: 'Invitation rejected',
+  student_access: 'Student access changed', password_renewed: 'Password renewed (90-day rule)',
 };
+const historyLabel = (h: { action: string; detail: Record<string, unknown> | null }) =>
+  h.action === 'student_access' ? (h.detail?.value === 'on' ? 'Made a student of the school' : 'Back to website learner')
+    : ACTION_LABEL[h.action] || h.action;
 const L = 'en-CA';
 const enTr = (en: string) => en;
 
@@ -129,7 +147,7 @@ const levelText = (lv: string) => (lv === 'beginner' ? 'Beginner' : lv);
 
 function AccessBadge({ row }: { row: Row }) {
   if (row.premium) {
-    const isStd = row.premium_tier === 'standard';
+    const isStd = row.premium_tier === 'standard' && !row.premium_combined;
     const isExam = row.premium_tier === 'exam';
     const pillClass = isStd ? 'is-standard' : isExam ? 'is-exam' : 'is-premium';
     const label = isStd ? 'Standard' : isExam ? 'Exam Simulator' : 'Premium';
@@ -140,7 +158,8 @@ function AccessBadge({ row }: { row: Row }) {
           {label}
         </span>
         <span className="ol-access-sub">
-          {row.premium_until ? `Until ${fmtDate(row.premium_until, L)}` : 'No end date'}
+          {row.premium_combined ? 'Standard + Exam · courses ' : ''}
+          {row.premium_until ? `${row.premium_combined ? 'until' : 'Until'} ${fmtDate(row.premium_until, L)}` : (row.premium_combined ? 'with no end date' : 'No end date')}
           {row.premium_via_company ? ' · Company' : ''}
         </span>
       </div>
@@ -434,7 +453,7 @@ export default function OnlineLearners() {
         row.email,
         ROLE_LABEL[row.role] || row.role,
         row.organization || '',
-        row.premium ? (row.premium_tier === 'standard' ? 'Standard' : row.premium_tier === 'exam' ? 'Exam Simulator' : 'Premium') : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
+        row.premium ? (row.premium_combined ? 'Premium (Standard + Exam)' : row.premium_tier === 'standard' ? 'Standard' : row.premium_tier === 'exam' ? 'Exam Simulator' : 'Premium') : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
         row.premium_until ? dayjs(row.premium_until).format('YYYY-MM-DD') : '',
         row.french_level ? levelText(row.french_level) : '',
         row.whatsapp || '',
@@ -444,7 +463,8 @@ export default function OnlineLearners() {
         row.last_seen_at ? dayjs(row.last_seen_at).format('YYYY-MM-DD') : '',
       ]),
     ];
-    const csv = csvRows.map(line => line.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    // csvCell: a name or country typed at sign-up is never run as a formula by the spreadsheet.
+    const csv = csvRows.map(line => line.map(csvCell).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
@@ -1336,6 +1356,13 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
               </div>
             </div>
 
+            {u.goal && (
+              <div className="ol-dcard">
+                <h4>Goal, in the learner’s words</h4>
+                <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--ol-text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{u.goal}</p>
+              </div>
+            )}
+
             {(u.country || u.lang || u.organization) && (
               <div className="ol-dcard">
                 <h4>Profile context</h4>
@@ -1343,7 +1370,7 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                   {u.organization && <span><BankOutlined /> Company: <strong>{u.organization.name}</strong></span>}
                   {u.country && <span><GlobalOutlined /> {u.country}</span>}
                   {u.lang && <span>Interface: <strong>{u.lang.toUpperCase()}</strong></span>}
-                  <span>Marketing emails: <strong>{u.marketing_opt_in ? 'Opted in' : 'No'}</strong></span>
+                  <span>Daily French lesson email: <strong>{u.marketing_opt_in ? 'Opted in' : 'No'}</strong></span>
                 </div>
               </div>
             )}
@@ -1351,7 +1378,9 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
             <div className="ol-dcard">
               <h4>Current website &amp; exam access</h4>
               {d.access.level === 'premium' ? (() => {
-                const isStd = (d.access.plan || d.access.premium?.tier) === 'standard';
+                const combined = !!d.access.combined;
+                const isStd = !combined && (d.access.plan || d.access.premium?.tier) === 'standard';
+                const afterName = d.access.after === 'exam' ? 'Exam Simulator' : d.access.after === 'standard' ? 'Standard' : d.access.after === 'premium' ? 'Premium (courses)' : 'Free';
                 return (
                   <div style={{ display: 'grid', gap: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
@@ -1360,11 +1389,18 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                         {isStd ? 'Standard Plan' : 'Premium Plan'}
                       </span>
                       <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
-                        {d.access.premium?.until ? `Active until ${fmtDate(d.access.premium.until, L)}` : 'No end date'}
+                        {combined ? 'Courses: ' : ''}
+                        {d.access.premium?.until ? `${combined ? 'active' : 'Active'} until ${fmtDate(d.access.premium.until, L)}` : (combined ? 'no end date' : 'No end date')}
                         {d.access.premium?.via === 'company' ? ' (via company)' : ''}
                       </span>
                     </div>
-                    {isStd && d.access.exam && (
+                    {combined && (
+                      <p style={{ margin: 0, fontSize: 12.5, color: 'var(--ol-muted)' }}>
+                        Premium because the learner holds the courses and a separate Exam Simulator plan.
+                        {d.access.plan_until && d.access.after ? ` From ${fmtDate(d.access.plan_until, L)} the plan is ${afterName}.` : ''}
+                      </p>
+                    )}
+                    {(isStd || combined) && d.access.exam && (
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                         <span className="ol-access-pill is-exam">Exam Simulator Portal</span>
                         <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>
@@ -1419,6 +1455,56 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                 </div>
               )}
             </div>
+
+            {d.student && (u.role === 'learner' || u.role === 'student') && (() => {
+              const st = d.student;
+              const first = u.first_name || 'This person';
+              const since = st.became_student_at ? `Student since ${fmtDate(st.became_student_at, L)}${st.became_student_by ? ` · turned on by ${st.became_student_by}` : ''}.` : '';
+              const why = !st.ready ? 'Available after the database update 051.'
+                : u.organization ? 'A company account is managed by its company.'
+                : st.is_student && !st.became_student_at ? 'Created as a student by the school: change the role from Users.'
+                : '';
+              return (
+                <div className="ol-dcard">
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+                    <div style={{ minWidth: 0 }}>
+                      <h4 style={{ margin: 0 }}><TeamOutlined style={{ color: '#047857' }} /> Student access</h4>
+                      <p style={{ margin: '4px 0 0', fontSize: 12.5, lineHeight: 1.5, color: 'var(--ol-muted)' }}>
+                        {st.is_student
+                          ? (since || 'Student of the school: classes, meetings and homework in the student platform.')
+                          : 'Website learner. Turn this on when they join the school as a student: same account, plus the student platform (classes, meetings, homework).'}
+                      </p>
+                    </div>
+                    {st.can_switch && (
+                      <Popconfirm
+                        title={st.is_student ? `Make ${first} a website learner again?` : `Give ${first} student access?`}
+                        description={
+                          <div style={{ maxWidth: 340, fontSize: 12.5, lineHeight: 1.5 }}>
+                            {st.is_student
+                              ? <>The student platform closes for them at once (they are signed out of it). Their courses and plan stay.{st.batches > 0 ? ` They are in ${st.batches} class${st.batches === 1 ? '' : 'es'} and lose access to ${st.batches === 1 ? 'it' : 'them'}.` : ''}</>
+                              : <>Same account, now also a student: the student platform opens for them, and their courses and plan stay. They receive an email.{!st.has_password ? ' They signed up with Google only: the email tells them to create a password with “Forgot password?”, needed for the student platform.' : ''}</>}
+                          </div>
+                        }
+                        okText={st.is_student ? 'Make learner' : 'Give student access'}
+                        okButtonProps={{ danger: st.is_student }}
+                        onConfirm={() => void act(
+                          () => call(apiCall, `/admin/learners/${u.id}/student`, 'PUT', { student: !st.is_student }),
+                          st.is_student ? 'Back to website learner' : `${first} is now a student · email sent`,
+                        )}
+                      >
+                        <Switch checked={st.is_student} loading={busy} aria-label="Student access" />
+                      </Popconfirm>
+                    )}
+                  </div>
+                  {why && <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--ol-subtle)' }}>{why}</p>}
+                  {st.is_student && !st.has_password && (
+                    <p style={{ margin: '8px 0 0', padding: '7px 10px', borderRadius: 8, background: '#fffbeb', color: '#92400e', fontSize: 12, lineHeight: 1.5 }}>
+                      Google sign-in only: they need a password to open the student platform (“Forgot password?” on the sign-in page).
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
 
             <div className="ol-dcard">
               <h4>Manual Exam Simulator Portal &amp; AI Credits</h4>
@@ -1543,7 +1629,7 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                     key: `${h.action}-${h.created_at}-${idx}`,
                     children: (
                       <div>
-                        <strong style={{ color: 'var(--ol-ink)' }}>{ACTION_LABEL[h.action] || h.action}</strong>
+                        <strong style={{ color: 'var(--ol-ink)' }}>{historyLabel(h)}</strong>
                         <span style={{ color: 'var(--ol-muted)' }}> · {fmtDate(h.created_at, L)}{h.actor_name ? ` · by ${h.actor_name}` : ''}</span>
                         {h.detail?.reason ? <div style={{ color: 'var(--ol-muted)', fontSize: 12 }}>{String(h.detail.reason)}</div> : null}
                         {h.detail?.ends_at !== undefined && h.action === 'premium_granted' && (

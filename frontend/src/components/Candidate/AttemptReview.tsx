@@ -10,6 +10,7 @@ import CeDocument from '../Common/CeDocument';
 import { ceDocumentHasImageSlot } from '../Common/ceDocumentModel';
 import useExamGuard from '../../hooks/useExamGuard';
 import ExamReport, { type EETaskExtra } from '../ExamSim/ExamReport';
+import { useExamFiles } from '../ExamSim/examFiles';
 import { MILESTONES, NCLC_BANDS, nclcOf, type ExamReport as Report } from '../ExamSim/examModel';
 import { SKILLS, dateText, durationText, scoreText, scoreUnit, skillName, type Attempt, type SkillKey } from './candidateModel';
 import './Candidate.css';
@@ -96,7 +97,7 @@ const legacyEe = (r: EeResult): Report => ({
 
 /** On-demand secure image loader for CE documents or CO visuals. */
 const SecureImage: React.FC<{ path: string; label?: string }> = ({ path, label }) => {
-    const { token } = useAuth();
+    const fetchFile = useExamFiles();
     const { tr } = useTr();
     const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
     const [url, setUrl] = useState<string | null>(null);
@@ -104,8 +105,7 @@ const SecureImage: React.FC<{ path: string; label?: string }> = ({ path, label }
     const load = async () => {
         setState('loading');
         try {
-            const api = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-            const res = await fetch(`${api}${path}`, { headers: { Authorization: `Bearer ${token}` } });
+            const res = await fetchFile(path);
             if (!res.ok) throw new Error();
             setUrl(URL.createObjectURL(await res.blob()));
             setState('idle');
@@ -124,7 +124,7 @@ const SecureImage: React.FC<{ path: string; label?: string }> = ({ path, label }
 
 /** On-demand secure audio loader for CO question clips (available in manager review). */
 const SecureAudio: React.FC<{ path: string }> = ({ path }) => {
-    const { token } = useAuth();
+    const fetchFile = useExamFiles();
     const { tr } = useTr();
     const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
     const [url, setUrl] = useState<string | null>(null);
@@ -132,8 +132,7 @@ const SecureAudio: React.FC<{ path: string }> = ({ path }) => {
     const load = async () => {
         setState('loading');
         try {
-            const api = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-            const res = await fetch(`${api}${path}`, { headers: { Authorization: `Bearer ${token}` } });
+            const res = await fetchFile(path);
             if (!res.ok) throw new Error();
             const blob = await res.blob();
             setUrl(URL.createObjectURL(new Blob([blob], { type: 'audio/mpeg' })));
@@ -222,12 +221,12 @@ const McqReview: React.FC<{
         >
             <div className="cx-review-summary">
                 <div className="cx-review-score">
-                    <b>{Math.round(earned)}</b><span>/ {totalPts} pts</span>
+                    <b>{Math.round(earned)}</b><span>/ {totalPts} {tr('pts', 'pts')}</span>
                 </div>
                 <dl>
                     <div><dt>{tr('Correct', 'Bonnes réponses')}</dt><dd>{data.correct_count}/{data.total_questions}</dd></div>
-                    <div><dt>{tr('Time', 'Durée')}</dt><dd>{durationText(data.time_spent_seconds)}</dd></div>
-                    <div><dt>Date</dt><dd>{dateText(data.completed_at, true, locale)}</dd></div>
+                    <div><dt>{tr('Time', 'Durée')}</dt><dd>{durationText(data.time_spent_seconds, tr)}</dd></div>
+                    <div><dt>{tr('Date', 'Date')}</dt><dd>{dateText(data.completed_at, true, locale)}</dd></div>
                     {data.cefr_level && <div><dt>{tr('Level', 'Niveau')}</dt><dd>{data.cefr_level}{data.nclc ? ` · NCLC ${data.nclc}` : ''}</dd></div>}
                 </dl>
                 {data.is_auto_submitted && (
@@ -311,7 +310,7 @@ const McqReview: React.FC<{
                                             <span className="cx-ans-chip is-ok">{q.correct_answer}</span>
                                         </span>
                                     )}
-                                    <span className="cx-q-pts">{status === 'ok' ? `+${Number(q.points)}` : '0'} pts</span>
+                                    <span className="cx-q-pts">{status === 'ok' ? `+${Number(q.points)}` : '0'} {tr('pts', 'pts')}</span>
                                     <RightOutlined className={`cx-q-chev${isOpen ? ' is-open' : ''}`} />
                                 </span>
                             </button>

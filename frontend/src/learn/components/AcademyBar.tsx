@@ -35,14 +35,13 @@ import {
   type SearchEntry,
   type SearchKind,
 } from '../studyPath/searchIndex';
-import { AccountButton } from '../account/AccountButton';
 import { accountPath } from '../account/paths';
 import { openPremiumModal } from '../account/premiumModal';
 import { isTierLocked, useAccount } from '../account/store';
 import { AcademySearchResults } from './AcademySearch';
 import './academy.css';
 
-function GlobalSearchModal({ lang, open, onClose }: { lang: Lang; open: boolean; onClose: () => void }) {
+export function GlobalSearchModal({ lang, open, onClose }: { lang: Lang; open: boolean; onClose: () => void }) {
   const c = STUDY_COPY[lang].search;
   const account = useAccount();
   const navigate = useNavigate();
@@ -344,7 +343,6 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
               </Link>
             ) : null}
 
-            {!account.user && !account.portalUser && <AccountButton lang={lang} />}
           </div>
         </div>
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../../../core/constants/app_colors.dart';
@@ -40,6 +41,13 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
   bool _loading = true;
   bool _saving = false;
   String? _error;
+
+  /// The number boxes whose text is not a number in their range.
+  final Set<String> _invalid = {};
+
+  /// Changes when the values come from elsewhere (loaded, discarded), so
+  /// the number boxes show them again.
+  int _boxes = 0;
 
   // Website courses mode ('free' | 'premium')
   String _learnMode = 'free';
@@ -122,6 +130,8 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
         _savedFinalPassPct = finPct;
         _certsLoaded = certsLoaded;
         _loading = false;
+        _invalid.clear();
+        _boxes++;
       });
     } catch (e) {
       if (mounted) {
@@ -213,9 +223,26 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
     }
   }
 
-  Widget _number(String key, String label, String unit, String help) {
-    final (min, max) = _limits[key]!;
-    final v = _values[key] as int;
+  void _valid(String key, bool ok) {
+    if (ok == !_invalid.contains(key)) return;
+    setState(() => ok ? _invalid.remove(key) : _invalid.add(key));
+  }
+
+  /// A setting typed as a number: its name and help on the left, the box on
+  /// the right. Out of range, the help line says what is accepted.
+  Widget _numberRow({
+    required String key,
+    required String label,
+    required String help,
+    required String unit,
+    required int value,
+    required int min,
+    required int max,
+    required ValueChanged<int> onChanged,
+    bool enabled = true,
+  }) {
+    final fr = context.isFrench;
+    final bad = _invalid.contains(key);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
@@ -226,69 +253,41 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
               children: [
                 Text(label, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
                 const SizedBox(height: 2),
-                Text(help, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                Text(
+                  bad ? (fr ? 'Saisissez un nombre entre $min et $max.' : 'Enter a number from $min to $max.') : help,
+                  style: AppTypography.caption.copyWith(color: bad ? AppColors.bad : AppColors.textMuted, fontWeight: bad ? FontWeight.w600 : null),
+                ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          IconButton.outlined(
-            onPressed: v <= min ? null : () => setState(() => _values[key] = v - 1),
-            icon: const Icon(Icons.remove, size: 18),
-            visualDensity: VisualDensity.compact,
-          ),
-          SizedBox(
-            width: 64,
-            child: Column(
-              children: [
-                Text('$v', style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800)),
-                Text(unit, style: AppTypography.caption.copyWith(fontSize: 10.5, color: AppColors.textMuted)),
-              ],
-            ),
-          ),
-          IconButton.outlined(
-            onPressed: v >= max ? null : () => setState(() => _values[key] = v + 1),
-            icon: const Icon(Icons.add, size: 18),
-            visualDensity: VisualDensity.compact,
+          const SizedBox(width: 12),
+          _NumberBox(
+            key: ValueKey('$key-$_boxes'),
+            value: value,
+            min: min,
+            max: max,
+            unit: unit,
+            enabled: enabled,
+            semanticLabel: label,
+            onChanged: onChanged,
+            onValidity: (ok) => _valid(key, ok),
           ),
         ],
       ),
     );
   }
 
-  Widget _pctStepper(String label, int value, ValueChanged<int> onChanged, String help) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
-                const SizedBox(height: 2),
-                Text(help, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          IconButton.outlined(
-            onPressed: value <= 50 ? null : () => onChanged(value - 5 < 50 ? 50 : value - 5),
-            icon: const Icon(Icons.remove, size: 18),
-            visualDensity: VisualDensity.compact,
-          ),
-          SizedBox(
-            width: 58,
-            child: Center(
-              child: Text('$value%', style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800)),
-            ),
-          ),
-          IconButton.outlined(
-            onPressed: value >= 100 ? null : () => onChanged(value + 5 > 100 ? 100 : value + 5),
-            icon: const Icon(Icons.add, size: 18),
-            visualDensity: VisualDensity.compact,
-          ),
-        ],
-      ),
+  Widget _number(String key, String label, String unit, String help) {
+    final (min, max) = _limits[key]!;
+    return _numberRow(
+      key: key,
+      label: label,
+      help: help,
+      unit: unit,
+      value: _values[key] as int,
+      min: min,
+      max: max,
+      onChanged: (v) => setState(() => _values[key] = v),
     );
   }
 
@@ -304,19 +303,46 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
     final lateJoin = _values['late_join_minutes'] as int;
     final autoEnd = _values['auto_end_minutes'] as int;
 
-    final warnings = <String>[
+    // (true = something to look at, false = simply good to know)
+    final notes = <(bool, String)>[
       if (!requireCode)
-        fr
-            ? 'Le code de présence est désactivé : les étudiants sont marqués présents sans validation.'
-            : 'Attendance code is disabled: students are marked present automatically on join.',
+        (
+          true,
+          fr
+              ? 'Le code de présence est désactivé : les étudiants sont marqués présents dès qu’ils rejoignent la séance.'
+              : 'Attendance code is disabled: students are marked present automatically on join.',
+        ),
+      if (requireCode && codeLen < 5)
+        (
+          true,
+          fr
+              ? 'Un code à 4 chiffres se devine facilement. Cinq chiffres ou plus, c’est plus sûr.'
+              : 'A 4-digit code is short enough to be guessed. Five digits or more is safer.',
+        ),
       if (requireCode && codeExp < lateJoin)
-        fr
-            ? 'Le code expire ($codeExp min) avant la fin du délai de retard ($lateJoin min).'
-            : 'Check-in code expires (${codeExp}m) before late-join grace ends (${lateJoin}m).',
+        (
+          true,
+          fr
+              ? 'Le code expire ($codeExp min) avant la fin du délai de retard ($lateJoin min).'
+              : 'Check-in code expires (${codeExp}m) before late-join grace ends (${lateJoin}m).',
+        ),
       if (autoEnd == 0)
-        fr
-            ? 'Les séances ferment exactement à l’heure de fin prévue (0 min de marge).'
-            : 'Sessions auto-close with 0 min overtime grace after scheduled end.',
+        (
+          true,
+          fr
+              ? 'Les séances se ferment exactement à l’heure de fin prévue, sans aucune marge.'
+              : 'Sessions auto-close with 0 min overtime grace after scheduled end.',
+        ),
+      if (earlyStart == 0)
+        (
+          false,
+          fr ? 'Les professeurs ne peuvent pas ouvrir une séance avant l’heure prévue.' : 'Teachers cannot open a session before its scheduled time.',
+        ),
+      if (lateJoin == 0)
+        (
+          false,
+          fr ? 'Les étudiants ne peuvent plus pointer une fois la séance commencée.' : 'Students cannot check in once the session has started.',
+        ),
     ];
 
     final page = AdminPage(
@@ -352,20 +378,25 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
             ],
           ),
         ),
-        for (final w in warnings) ...[
+        for (final n in notes) ...[
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.warnBg,
+              color: n.$1 ? AppColors.warnBg : AppColors.pureWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.warnBorder),
+              border: Border.all(color: n.$1 ? AppColors.warnBorder : AppColors.border),
             ),
             child: Row(
               children: [
-                const Icon(Icons.warning_amber_rounded, size: 18, color: Color(0xFFB45309)),
+                Icon(n.$1 ? Icons.warning_amber_rounded : Icons.info_outline, size: 18, color: n.$1 ? const Color(0xFFB45309) : AppColors.textMuted),
                 const SizedBox(width: 9),
-                Expanded(child: Text(w, style: AppTypography.caption.copyWith(color: const Color(0xFF92400E), fontWeight: FontWeight.w600))),
+                Expanded(
+                  child: Text(
+                    n.$2,
+                    style: AppTypography.caption.copyWith(color: n.$1 ? const Color(0xFF92400E) : AppColors.text, fontWeight: FontWeight.w600),
+                  ),
+                ),
               ],
             ),
           ),
@@ -444,6 +475,15 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+          child: Text(
+            fr
+                ? 'Les modifications s’appliquent aux séances démarrées à partir de maintenant. Les séances déjà en cours gardent les règles qu’elles avaient au départ.'
+                : 'Changes apply to sessions started from now on. Sessions already running keep the rules they started with.',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
+        ),
         if (_modeLoaded) ...[
           const SizedBox(height: 14),
           AdminCard(
@@ -503,18 +543,28 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
                   onChanged: _certsSaving ? null : (v) => setState(() => _certsEnabled = v),
                 ),
                 const Divider(color: AppColors.borderSoft),
-                _pctStepper(
-                  fr ? 'Seuil moyen des modules' : 'Module quizzes average',
-                  _modulePassPct,
-                  (v) => setState(() => _modulePassPct = v),
-                  fr ? 'Score minimum sur chaque quiz de module (50–100%).' : 'Minimum score on module checkpoints (50–100%).',
+                _numberRow(
+                  key: 'module_pass',
+                  label: fr ? 'Seuil des quiz de module' : 'Module quizzes pass mark',
+                  help: fr ? 'Score minimum à chaque quiz de module, de 1 à 100 %.' : 'Minimum score on each module quiz, from 1 to 100%.',
+                  unit: '%',
+                  value: _modulePassPct,
+                  min: 1,
+                  max: 100,
+                  enabled: !_certsSaving,
+                  onChanged: (v) => setState(() => _modulePassPct = v),
                 ),
                 const Divider(color: AppColors.borderSoft),
-                _pctStepper(
-                  fr ? 'Seuil de l’examen final' : 'Final exam pass mark',
-                  _finalPassPct,
-                  (v) => setState(() => _finalPassPct = v),
-                  fr ? 'Score minimum requis à l’examen final du parcours.' : 'Minimum score required to pass the path final exam.',
+                _numberRow(
+                  key: 'final_pass',
+                  label: fr ? 'Seuil de l’examen final' : 'Final exam pass mark',
+                  help: fr ? 'Score minimum à l’examen final du parcours, de 1 à 100 %.' : 'Minimum score on the path final exam, from 1 to 100%.',
+                  unit: '%',
+                  value: _finalPassPct,
+                  min: 1,
+                  max: 100,
+                  enabled: !_certsSaving,
+                  onChanged: (v) => setState(() => _finalPassPct = v),
                 ),
                 if (_certsDirty) ...[
                   const SizedBox(height: 10),
@@ -524,7 +574,7 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
                       fr ? 'Enregistrer certificats' : 'Save certificate rules',
                       icon: Icons.save_outlined,
                       busy: _certsSaving,
-                      onPressed: _saveCertSettings,
+                      onPressed: _invalid.contains('module_pass') || _invalid.contains('final_pass') ? null : _saveCertSettings,
                     ),
                   ),
                 ],
@@ -560,14 +610,20 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
                         ),
                       ),
                       TextButton(
-                        onPressed: _saving ? null : () => setState(() => _values = Map.of(_saved)),
+                        onPressed: _saving
+                            ? null
+                            : () => setState(() {
+                                  _values = Map.of(_saved);
+                                  _invalid.removeAll(_limits.keys);
+                                  _boxes++;
+                                }),
                         style: TextButton.styleFrom(foregroundColor: AppColors.pureWhite),
                         child: Text(fr ? 'Annuler' : 'Discard'),
                       ),
                       const SizedBox(width: 6),
                       FilledButton(
-                        onPressed: _saving ? null : _save,
-                        style: FilledButton.styleFrom(backgroundColor: AppColors.adminAccent),
+                        onPressed: _saving || _limits.keys.any(_invalid.contains) ? null : _save,
+                        style: FilledButton.styleFrom(backgroundColor: AppColors.adminAccent, disabledBackgroundColor: AppColors.textSubtle, disabledForegroundColor: AppColors.pureWhite),
                         child: _saving
                             ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.pureWhite))
                             : Text(fr ? 'Enregistrer' : 'Save'),
@@ -579,6 +635,114 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A whole number typed on the keyboard. A number in the range is passed on
+/// as it is typed; anything else is flagged, then brought back into the
+/// range when the box is left.
+class _NumberBox extends StatefulWidget {
+  final int value;
+  final int min;
+  final int max;
+  final String unit;
+  final bool enabled;
+  final String semanticLabel;
+  final ValueChanged<int> onChanged;
+  final ValueChanged<bool> onValidity;
+  const _NumberBox({
+    super.key,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.unit,
+    required this.semanticLabel,
+    required this.onChanged,
+    required this.onValidity,
+    this.enabled = true,
+  });
+
+  @override
+  State<_NumberBox> createState() => _NumberBoxState();
+}
+
+class _NumberBoxState extends State<_NumberBox> {
+  late final TextEditingController _text = TextEditingController(text: '${widget.value}');
+  final FocusNode _focus = FocusNode();
+  bool _bad = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(_left);
+  }
+
+  @override
+  void dispose() {
+    _focus.removeListener(_left);
+    _focus.dispose();
+    _text.dispose();
+    super.dispose();
+  }
+
+  bool _inRange(int? n) => n != null && n >= widget.min && n <= widget.max;
+
+  void _typed(String v) {
+    final n = int.tryParse(v);
+    final ok = _inRange(n);
+    if (ok != !_bad) {
+      setState(() => _bad = !ok);
+      widget.onValidity(ok);
+    }
+    if (ok && n != widget.value) widget.onChanged(n!);
+  }
+
+  /// On leaving the box: an empty box takes its last value back, a number
+  /// out of range takes the nearest limit.
+  void _left() {
+    if (!mounted || _focus.hasFocus) return;
+    final n = (int.tryParse(_text.text) ?? widget.value).clamp(widget.min, widget.max).toInt();
+    if (_text.text != '$n') _text.text = '$n';
+    if (_bad) {
+      setState(() => _bad = false);
+      widget.onValidity(true);
+    }
+    if (n != widget.value) widget.onChanged(n);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: c, width: w));
+    return SizedBox(
+      width: 104,
+      child: Semantics(
+        label: widget.semanticLabel,
+        child: TextField(
+          controller: _text,
+          focusNode: _focus,
+          enabled: widget.enabled,
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+          textAlign: TextAlign.end,
+          style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink),
+          onChanged: _typed,
+          onTapOutside: (_) => _focus.unfocus(),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: AppColors.pureWhite,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
+            suffixText: widget.unit,
+            suffixStyle: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600),
+            border: border(AppColors.border),
+            enabledBorder: border(_bad ? AppColors.bad : AppColors.border),
+            disabledBorder: border(AppColors.borderSoft),
+            focusedBorder: border(_bad ? AppColors.bad : AppColors.adminAccent, 1.5),
+          ),
+        ),
+      ),
     );
   }
 }

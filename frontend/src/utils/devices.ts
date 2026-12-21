@@ -4,6 +4,7 @@
  * Ages arrive as seconds counted by the database, so nothing here depends on
  * the visitor's clock being right.
  */
+import { locale as reading, type Locale } from '../locale/core';
 export interface DeviceSession {
     id: number;
     device: string;
@@ -14,12 +15,24 @@ export interface DeviceSession {
     ip?: string | null;
 }
 
+const READING: Partial<Record<Locale, { unknown: string; on: string; phone: string }>> = {
+    hi: { unknown: 'अज्ञात डिवाइस', on: 'पर', phone: 'iPhone या iPad' },
+    pa: { unknown: 'ਅਣਜਾਣ ਡਿਵਾਈਸ', on: '’ਤੇ', phone: 'iPhone ਜਾਂ iPad' },
+};
+
 /**
  * The device name the server composed ("Chrome on Windows"), with its one
  * English word translated — the browser and system names stay as they are.
  */
 export function deviceText(device: string, lang = 'en'): string {
-    if (!lang.startsWith('fr')) return device;
+    if (!lang.startsWith('fr')) {
+        // The English pages read in Hindi or Punjabi: "Windows पर Chrome".
+        const words = READING[reading()];
+        if (!words) return device;
+        if (device === 'Unknown device') return words.unknown;
+        const [browser, system] = device.replace('iPhone or iPad', words.phone).split(' on ');
+        return system ? `${system} ${words.on} ${browser}` : browser;
+    }
     if (device === 'Unknown device') return 'Appareil inconnu';
     return device.replace(' on ', ' sur ').replace('iPhone or iPad', 'iPhone ou iPad');
 }

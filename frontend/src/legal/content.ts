@@ -20,12 +20,12 @@ const EMAIL = 'support@learnfrenchwithnatives.com';
 const MAIL = `[${EMAIL}](mailto:${EMAIL})`;
 
 /** Version of the Terms (the same value as LEARN_TERMS_VERSION, kept with each sign-up). */
-export const TERMS_VERSION = '2026-12';
+export const TERMS_VERSION = '2026-12-20';
 
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
   metaDescription: 'How Learn French with Natives collects, uses, shares and protects your personal information, and how to exercise your rights.',
-  updated: 'Last updated: December 2, 2026',
+  updated: 'Last updated: December 20, 2026',
   intro: [
     'Learn French with Natives (“we”, “us”) is an online French school based in Québec, Canada. This policy explains what personal information we collect when you use learnfrenchwithnatives.com, our online courses, the student portal and our live classes, why we collect it, who receives it, how long we keep it, and the rights you have over it.',
     'We collect only what we need to teach you and to run the service. We do not sell your personal information, and we do not use advertising trackers.',
@@ -47,9 +47,9 @@ const privacyEn: LegalDoc = {
         'When you fill in a form (free demo class, a group or an offer), we receive what you type: your name, email, phone number if you give it, country, time zone, level, goals, preferred schedule and your message. We use it to answer you and organize the class.',
         'When you create a website account, we collect:',
         [
-          'your first name (and last name if you add it), your email address, your country and the language of your emails;',
+          'your name, your email address, your country, your WhatsApp number, your French level, the goal you describe to us in your own words, and the language of your emails;',
           'your password, which we store only in a protected (hashed) form that nobody can read, including us;',
-          'the date and version of the Terms you accepted, and whether you agreed to receive our news by email;',
+          'the date and version of the Terms you accepted, and whether you agreed to receive our daily French lesson by email;',
           'if you sign up or sign in with Google: your Google account identifier, name and email address. We never receive your Google password.',
         ],
         'When you use the online courses, we record which locked lessons your account opened and when (kept 180 days), to apply the access you paid for and to detect abuse such as mass copying.',
@@ -57,7 +57,7 @@ const privacyEn: LegalDoc = {
         'Learning emails: unless you turn them off, we use your progress (streak, last activity, minutes, lessons and words of the week) and your time zone to send a streak reminder, a comeback email after a few days away, or a Monday progress report. Each email has a one-click link to stop them, and you can change them at any time in your email preferences.',
         'Invitations and points: if you invite friends with your personal link, we record who invited whom, how many times your link was opened (a count only: nothing is kept about the visitor), and the steps each invited friend reached (email confirmed, lessons completed, a module test passed, a first paid plan). Your points are kept in a history: each line shows what earned or used them, its date and its status. To prevent fake invitations, we compare the internet addresses already recorded for the signed-in devices of the person who invites and of the friend; nothing new is collected for this check. The link contains a random code, never your name or email.',
         'To keep your account safe, we record the devices signed in to it (for example “Chrome on Windows”), the IP address and the dates of each sign-in, and failed sign-in attempts.',
-        'When you pay for Premium, the payment is made on Paystack’s secure page. We never receive your card number, its security code or your mobile money PIN. We keep the offer, amount, currency, date, status and reference of the payment, the customer and payment-method type Paystack gives us (for example “card”), and the status of any subscription.',
+        'When you pay for Premium, the payment is made on the secure page of one of our payment providers, Polar or Paystack; the page names the one in use. We never receive your card number, its security code or your mobile money PIN. We keep the offer, amount, currency, date, status and reference of the payment, the references the provider gives us for the payment and for you as its customer, the payment-method type when the provider reports it (for example “card”), and the status of any subscription.',
         'If you are a student of our live classes or part of a company program, your account is created by us or by your company. We then also process your class enrolment, attendance, quiz and exam-practice answers (including written texts and voice recordings of speaking practice), results, notifications, the optional profile photo, and recordings of live classes.',
         'When you send us an email or ask for Premium from your account, we keep your message to answer it.',
       ],
@@ -92,9 +92,10 @@ const privacyEn: LegalDoc = {
       blocks: [
         'Only the people at Learn French with Natives who need it for their work (your teachers, our administrators) can see your information. We use these service providers, who process it on our behalf and only for the service they provide:',
         [
+          'Polar (payments, as the reseller and merchant of record of the purchase): your email and name, the number of your account with us, the offer chosen, your IP address, and what you give on its page (payment details, billing country or address); Polar processes card payments with Stripe;',
           'Paystack (payments): your email, the amount and the payment details you give on its page;',
           'Google: “Continue with Google” sign-in, and the artificial intelligence scoring described above;',
-          'Brevo (email sending): your name and email address, to send account, class and, if you agreed, news emails;',
+          'Brevo (email sending): your name and email address, to send account and class emails and, if you agreed, the daily French lesson;',
           'Infomaniak kDrive (file storage): course resources and profile photos;',
           'the providers of the servers on which our website, database, live-class video and class recordings run.',
         ],
@@ -105,7 +106,7 @@ const privacyEn: LegalDoc = {
       id: 'outside',
       title: '6. Information processed outside Québec',
       blocks: [
-        'Some of these providers store or process information outside Québec: Google in the United States and other countries, Brevo in the European Union, Infomaniak in Switzerland and Paystack in Africa (it is headquartered in Nigeria). We choose providers that commit by contract to protect the information they process for us and to use it only for our service.',
+        'Some of these providers store or process information outside Québec: Google in the United States and other countries, Brevo in the European Union, Infomaniak in Switzerland, Polar and its payment processor Stripe in the United States and other countries, and Paystack in Africa (it is headquartered in Nigeria). We choose providers that commit by contract to protect the information they process for us and to use it only for our service.',
       ],
     },
     {
@@ -142,7 +143,7 @@ const privacyEn: LegalDoc = {
         [
           'ask whether we hold information about you, get a copy of it, and receive the information you gave us in a structured, commonly used format;',
           'have inaccurate or incomplete information corrected (you can change most of your details in My account);',
-          'withdraw your consent, for example to our news emails (link at the bottom of each email, or in My account);',
+          'withdraw your consent, for example to the daily French lesson by email (link at the bottom of each email, or in My account);',
           'ask us to close your account and delete your information, subject to what the law requires us to keep;',
           'ask that information about you stop being disseminated or be de-indexed when the law allows it.',
         ],
@@ -169,7 +170,7 @@ const privacyEn: LegalDoc = {
 const privacyFr: LegalDoc = {
   title: 'Politique de confidentialité',
   metaDescription: 'Comment Learn French with Natives recueille, utilise, communique et protège vos renseignements personnels, et comment exercer vos droits.',
-  updated: 'Dernière mise à jour : 2 décembre 2026',
+  updated: 'Dernière mise à jour : 20 décembre 2026',
   intro: [
     'Learn French with Natives (« nous ») est une école de français en ligne établie au Québec, Canada. Cette politique explique quels renseignements personnels nous recueillons lorsque vous utilisez learnfrenchwithnatives.com, nos cours en ligne, l’espace étudiant et nos cours en direct, pourquoi nous les recueillons, à qui nous les communiquons, combien de temps nous les conservons et quels droits vous avez sur eux.',
     'Nous recueillons seulement ce qui est nécessaire pour vous enseigner et faire fonctionner le service. Nous ne vendons pas vos renseignements personnels et n’utilisons aucun traceur publicitaire.',
@@ -191,9 +192,9 @@ const privacyFr: LegalDoc = {
         'Lorsque vous remplissez un formulaire (cours de démonstration gratuit, un groupe ou une offre), nous recevons ce que vous saisissez : nom, adresse courriel, téléphone si vous le donnez, pays, fuseau horaire, niveau, objectifs, horaire souhaité et votre message. Nous les utilisons pour vous répondre et organiser le cours.',
         'Lorsque vous créez un compte sur le site, nous recueillons :',
         [
-          'votre prénom (et votre nom si vous l’ajoutez), votre adresse courriel, votre pays et la langue de vos courriels ;',
+          'votre nom, votre adresse courriel, votre pays, votre numéro WhatsApp, votre niveau de français, l’objectif que vous nous décrivez avec vos mots, et la langue de vos courriels ;',
           'votre mot de passe, que nous conservons uniquement sous une forme protégée (hachée) que personne ne peut lire, pas même nous ;',
-          'la date et la version des Conditions acceptées, et si vous acceptez de recevoir nos nouvelles par courriel ;',
+          'la date et la version des Conditions acceptées, et si vous acceptez de recevoir notre leçon de français quotidienne par courriel ;',
           'si vous vous inscrivez ou vous connectez avec Google : l’identifiant de votre compte Google, votre nom et votre adresse courriel. Nous ne recevons jamais votre mot de passe Google.',
         ],
         'Lorsque vous utilisez les cours en ligne, nous enregistrons quelles leçons verrouillées votre compte a ouvertes et quand (conservé 180 jours), pour appliquer l’accès que vous avez payé et détecter les abus, comme la copie massive.',
@@ -201,7 +202,7 @@ const privacyFr: LegalDoc = {
         'Emails d’apprentissage : sauf si vous les désactivez, nous utilisons votre progression (série, dernière activité, minutes, leçons et mots de la semaine) et votre fuseau horaire pour envoyer un rappel de série, un email de reprise après quelques jours d’absence ou un bilan le lundi. Chaque email contient un lien pour les arrêter en un clic, et vous pouvez les modifier à tout moment dans vos préférences email.',
         'Invitations et points : si vous invitez des amis avec votre lien personnel, nous enregistrons qui a invité qui, combien de fois votre lien a été ouvert (un simple nombre : rien n’est conservé sur le visiteur) et les étapes atteintes par chaque ami invité (courriel confirmé, leçons terminées, test de module réussi, première formule payante). Vos points sont conservés dans un historique : chaque ligne indique ce qui les a rapportés ou utilisés, sa date et son statut. Pour éviter les fausses invitations, nous comparons les adresses Internet déjà enregistrées pour les appareils connectés de la personne qui invite et de l’ami ; rien de nouveau n’est recueilli pour cette vérification. Le lien contient un code aléatoire, jamais votre nom ni votre courriel.',
         'Pour protéger votre compte, nous enregistrons les appareils qui y sont connectés (par exemple « Chrome sur Windows »), l’adresse IP et les dates de chaque connexion, ainsi que les tentatives de connexion échouées.',
-        'Lorsque vous payez Premium, le paiement se fait sur la page sécurisée de Paystack. Nous ne recevons jamais votre numéro de carte, son code de sécurité ni votre code mobile money. Nous conservons l’offre, le montant, la devise, la date, l’état et la référence du paiement, le type de client et de moyen de paiement que Paystack nous transmet (par exemple « carte ») et l’état d’un éventuel abonnement.',
+        'Lorsque vous payez Premium, le paiement se fait sur la page sécurisée de l’un de nos prestataires de paiement, Polar ou Paystack ; la page indique lequel. Nous ne recevons jamais votre numéro de carte, son code de sécurité ni votre code mobile money. Nous conservons l’offre, le montant, la devise, la date, l’état et la référence du paiement, les références que le prestataire nous transmet pour le paiement et pour vous en tant que client, le type de moyen de paiement lorsqu’il nous l’indique (par exemple « carte ») et l’état d’un éventuel abonnement.',
         'Si vous êtes étudiant de nos cours en direct ou inscrit à un programme d’entreprise, votre compte est créé par nous ou par votre entreprise. Nous traitons alors aussi votre inscription aux cours, vos présences, vos réponses aux quiz et aux entraînements d’examen (y compris les textes écrits et les enregistrements vocaux de l’oral), vos résultats, vos notifications, la photo de profil facultative et les enregistrements des cours en direct.',
         'Lorsque vous nous écrivez ou demandez Premium depuis votre compte, nous conservons votre message pour y répondre.',
       ],
@@ -236,9 +237,10 @@ const privacyFr: LegalDoc = {
       blocks: [
         'Seules les personnes de Learn French with Natives qui en ont besoin pour leur travail (vos professeurs, nos administrateurs) peuvent voir vos renseignements. Nous faisons appel à ces fournisseurs de services, qui les traitent pour notre compte et uniquement pour le service qu’ils rendent :',
         [
+          'Polar (paiements, en tant que revendeur et vendeur officiel de l’achat, « merchant of record ») : votre adresse courriel et votre nom, le numéro de votre compte chez nous, l’offre choisie, votre adresse IP, et ce que vous saisissez sur sa page (informations de paiement, pays ou adresse de facturation) ; Polar traite les paiements par carte avec Stripe ;',
           'Paystack (paiements) : votre adresse courriel, le montant et les informations de paiement que vous saisissez sur sa page ;',
           'Google : la connexion « Continuer avec Google » et l’évaluation par intelligence artificielle décrite plus haut ;',
-          'Brevo (envoi de courriels) : votre nom et votre adresse courriel, pour les courriels de compte, de cours et, si vous l’avez accepté, de nouvelles ;',
+          'Brevo (envoi de courriels) : votre nom et votre adresse courriel, pour les courriels de compte et de cours et, si vous l’avez accepté, la leçon de français quotidienne ;',
           'Infomaniak kDrive (stockage de fichiers) : ressources de cours et photos de profil ;',
           'les fournisseurs des serveurs qui hébergent notre site, notre base de données, la vidéo des cours en direct et leurs enregistrements.',
         ],
@@ -249,7 +251,7 @@ const privacyFr: LegalDoc = {
       id: 'outside',
       title: '6. Renseignements traités hors du Québec',
       blocks: [
-        'Certains de ces fournisseurs conservent ou traitent des renseignements hors du Québec : Google aux États-Unis et dans d’autres pays, Brevo dans l’Union européenne, Infomaniak en Suisse et Paystack en Afrique (son siège est au Nigeria). Nous choisissons des fournisseurs qui s’engagent par contrat à protéger les renseignements qu’ils traitent pour nous et à ne les utiliser que pour notre service.',
+        'Certains de ces fournisseurs conservent ou traitent des renseignements hors du Québec : Google aux États-Unis et dans d’autres pays, Brevo dans l’Union européenne, Infomaniak en Suisse, Polar et son prestataire de paiement Stripe aux États-Unis et dans d’autres pays, et Paystack en Afrique (son siège est au Nigeria). Nous choisissons des fournisseurs qui s’engagent par contrat à protéger les renseignements qu’ils traitent pour nous et à ne les utiliser que pour notre service.',
       ],
     },
     {
@@ -286,7 +288,7 @@ const privacyFr: LegalDoc = {
         [
           'savoir si nous détenons des renseignements sur vous, en obtenir une copie et recevoir les renseignements que vous nous avez fournis dans un format structuré et couramment utilisé ;',
           'faire rectifier des renseignements inexacts ou incomplets (la plupart de vos informations se modifient dans Mon compte) ;',
-          'retirer votre consentement, par exemple à nos courriels de nouvelles (lien au bas de chaque courriel, ou dans Mon compte) ;',
+          'retirer votre consentement, par exemple à la leçon de français quotidienne par courriel (lien au bas de chaque courriel, ou dans Mon compte) ;',
           'nous demander de fermer votre compte et de supprimer vos renseignements, sous réserve de ce que la loi nous oblige à conserver ;',
           'demander la cessation de la diffusion d’un renseignement ou sa désindexation lorsque la loi le permet.',
         ],
@@ -313,7 +315,7 @@ const privacyFr: LegalDoc = {
 const termsEn: LegalDoc = {
   title: 'Terms of Service',
   metaDescription: 'The rules for using Learn French with Natives: accounts, free and Premium access, payments, renewals, refunds and your rights.',
-  updated: `Last updated: December 2, 2026 (version ${TERMS_VERSION})`,
+  updated: `Last updated: December 20, 2026 (version ${TERMS_VERSION})`,
   intro: [
     'These Terms govern your use of learnfrenchwithnatives.com, its online courses, website accounts and Premium access, offered by Learn French with Natives (“we”, “us”), an online French school based in Québec, Canada. By creating an account or using the service, you accept these Terms and our [Privacy Policy](/privacy-policy/).',
     'Live classes, exam preparation programs and company programs are also covered by the quote or agreement you receive for them; where that document differs from these Terms, it prevails for that program.',
@@ -349,7 +351,9 @@ const termsEn: LegalDoc = {
       id: 'payment',
       title: '3. Prices and payment',
       blocks: [
-        'Prices are shown in the currency of the offer before you pay, and the price shown is the total price you pay. Payment is made on the secure page of our payment provider, Paystack; we never receive your card or mobile money details.',
+        'Prices are shown in US dollars before you pay. Payment is made on the secure page of one of our payment providers, Polar or Paystack; the page names the one in use, and we never receive your card or mobile money details. The payment page shows the total you pay before you confirm.',
+        'When the payment is made with Polar, Polar Software, Inc. is the reseller and merchant of record of your purchase: Polar charges you, adds the sales tax (such as VAT or GST) that applies in your country when the law requires it, and sends you the receipt. The tax, if any, is shown on the payment page before you pay. Polar’s terms for buyers, shown on its payment page, also apply to the payment. Your access, your account and these Terms remain with us.',
+        'When the payment is made with Paystack, the price shown is the total price you pay, and we send you our invoice by email.',
         'Premium starts as soon as the payment is confirmed. If you already have Premium, the new period starts when your current paid period ends.',
         [
           'One-time offers give Premium for the period shown and do not renew.',
@@ -364,7 +368,8 @@ const termsEn: LegalDoc = {
       title: '4. Refunds',
       blocks: [
         'We refund your first purchase in full if you ask within 14 days of the payment and have opened fewer than five Premium lessons. Once a renewal period has started, it is not refunded, unless the law requires it.',
-        `To ask for a refund, write to ${MAIL} with the email address of your account and the date of the payment. The refund is made to the payment method you used, through Paystack, and the Premium period it paid for ends.`,
+        `To ask for a refund, write to ${MAIL} with the email address of your account and the date of the payment. The refund is made to the payment method you used, through the provider that took the payment (Polar or Paystack), and the Premium period it paid for ends.`,
+        'Polar, as the merchant of record, may also refund a payment itself to prevent a dispute; the Premium period it paid for then ends in the same way.',
         'If you dispute a payment with your bank or provider, the Premium period it paid for ends; if the dispute is settled in favour of the payment, we restore it.',
         'Nothing in these Terms limits the rights you have under Québec’s Consumer Protection Act. If that Act gives you the right to cancel your contract (for example at any time, for a contract of successive services), we will cancel it and refund you as the Act provides.',
       ],
@@ -458,7 +463,7 @@ const termsEn: LegalDoc = {
 const termsFr: LegalDoc = {
   title: 'Conditions d’utilisation',
   metaDescription: 'Les règles d’utilisation de Learn French with Natives : comptes, accès gratuit et Premium, paiements, renouvellements, remboursements et vos droits.',
-  updated: `Dernière mise à jour : 2 décembre 2026 (version ${TERMS_VERSION})`,
+  updated: `Dernière mise à jour : 20 décembre 2026 (version ${TERMS_VERSION})`,
   intro: [
     'Les présentes Conditions régissent l’utilisation de learnfrenchwithnatives.com, de ses cours en ligne, des comptes du site et de l’accès Premium, offerts par Learn French with Natives (« nous »), une école de français en ligne établie au Québec, Canada. En créant un compte ou en utilisant le service, vous acceptez ces Conditions et notre [Politique de confidentialité](/fr/politique-de-confidentialite/).',
     'Les cours en direct, les programmes de préparation aux examens et les programmes d’entreprise sont aussi régis par la soumission ou l’entente que vous recevez pour eux ; lorsque ce document diffère des présentes Conditions, il prévaut pour ce programme.',
@@ -494,7 +499,9 @@ const termsFr: LegalDoc = {
       id: 'payment',
       title: '3. Prix et paiement',
       blocks: [
-        'Les prix sont affichés dans la devise de l’offre avant le paiement, et le prix affiché est le prix total que vous payez. Le paiement se fait sur la page sécurisée de notre prestataire de paiement, Paystack ; nous ne recevons jamais les données de votre carte ni de votre compte mobile money.',
+        'Les prix sont affichés en dollars américains avant le paiement. Le paiement se fait sur la page sécurisée de l’un de nos prestataires de paiement, Polar ou Paystack ; la page indique lequel, et nous ne recevons jamais les données de votre carte ni de votre compte mobile money. La page de paiement affiche le total à payer avant que vous confirmiez.',
+        'Lorsque le paiement se fait avec Polar, Polar Software, Inc. est le revendeur et le vendeur officiel (« merchant of record ») de votre achat : Polar encaisse le paiement, ajoute la taxe de vente (par exemple la TVA ou la TPS) applicable dans votre pays lorsque la loi l’exige, et vous envoie le reçu. La taxe éventuelle est affichée sur la page de paiement avant que vous payiez. Les conditions de Polar pour les acheteurs, indiquées sur sa page de paiement, s’appliquent aussi au paiement. Votre accès, votre compte et les présentes Conditions restent gérés par nous.',
+        'Lorsque le paiement se fait avec Paystack, le prix affiché est le prix total que vous payez, et nous vous envoyons notre facture par courriel.',
         'Premium commence dès que le paiement est confirmé. Si vous avez déjà Premium, la nouvelle période commence à la fin de votre période payée en cours.',
         [
           'Les offres à paiement unique donnent Premium pour la période indiquée et ne se renouvellent pas.',
@@ -509,7 +516,8 @@ const termsFr: LegalDoc = {
       title: '4. Remboursements',
       blocks: [
         'Nous remboursons intégralement votre premier achat si vous le demandez dans les 14 jours suivant le paiement et avez ouvert moins de cinq leçons Premium. Une fois une période de renouvellement commencée, elle n’est pas remboursée, sauf si la loi l’exige.',
-        `Pour demander un remboursement, écrivez à ${MAIL} en indiquant l’adresse courriel de votre compte et la date du paiement. Le remboursement est fait sur le moyen de paiement utilisé, par l’intermédiaire de Paystack, et la période Premium qu’il avait payée prend fin.`,
+        `Pour demander un remboursement, écrivez à ${MAIL} en indiquant l’adresse courriel de votre compte et la date du paiement. Le remboursement est fait sur le moyen de paiement utilisé, par l’intermédiaire du prestataire qui a encaissé le paiement (Polar ou Paystack), et la période Premium qu’il avait payée prend fin.`,
+        'Polar, en tant que vendeur officiel, peut aussi rembourser lui-même un paiement pour éviter une contestation ; la période Premium qu’il avait payée prend alors fin de la même façon.',
         'Si vous contestez un paiement auprès de votre banque ou de votre opérateur, la période Premium qu’il avait payée prend fin ; si la contestation est réglée en faveur du paiement, nous la rétablissons.',
         'Rien dans les présentes Conditions ne limite les droits que vous accorde la Loi sur la protection du consommateur du Québec. Si cette loi vous donne le droit de résilier votre contrat (par exemple à tout moment, pour un contrat de services à exécution successive), nous le résilierons et vous rembourserons comme elle le prévoit.',
       ],

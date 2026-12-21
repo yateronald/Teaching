@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ExamFileFetch } from './examFiles';
 
 export interface CoMediaQuestionRef {
   id: number;
@@ -105,6 +106,8 @@ export interface UseCoMediaOptions {
   focusIndex: number;
   token: string | null;
   apiBase: string;
+  /** A host that signs its learners in another way fetches the files itself (see examFiles). */
+  fetcher?: ExamFileFetch | null;
 }
 
 export interface CoMediaState {
@@ -127,6 +130,7 @@ export function useCoMedia({
   focusIndex,
   token,
   apiBase,
+  fetcher,
 }: UseCoMediaOptions): CoMediaState {
   const tokenSig = getTokenSig(token);
   syncSessionToken(tokenSig);
@@ -206,7 +210,7 @@ export function useCoMedia({
         try {
           const headers: Record<string, string> = {};
           if (token) headers.Authorization = `Bearer ${token}`;
-          const res = await fetch(`${apiBase}${task.url}`, { headers, signal });
+          const res = fetcher ? await fetcher(task.url, { signal }) : await fetch(`${apiBase}${task.url}`, { headers, signal });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const arr = await res.arrayBuffer();
           if (signal?.aborted) return '';
@@ -240,7 +244,7 @@ export function useCoMedia({
 
     inflightRef.current.set(task.key, job);
     return job;
-  }, [apiBase, token, tokenSig]);
+  }, [apiBase, token, tokenSig, fetcher]);
 
   const loadNow = useCallback((key: string): Promise<string> => {
     const task = taskByKey.get(key);

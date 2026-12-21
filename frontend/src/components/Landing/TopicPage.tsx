@@ -12,6 +12,7 @@ import { TOPICS, TOPIC_UI } from './topicContent';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import { useDemoModal, usePublicPage } from './publicPage';
+import { accountPath } from '../../learn/account/paths';
 import './LandingPage.css';
 import { PromoProvider } from '../../promo/PromoProvider';
 import { PromoBar } from '../../promo/placements';
@@ -222,7 +223,7 @@ const TopicPage: React.FC<Props> = ({ topic, lang = 'en' }) => {
             <p>{ui.finale.sub}</p>
             <div className="lp-finale-ctas">
               <button type="button" className="lp-btn lp-btn-light lp-btn-lg" onClick={openDemo}>{ui.demo}<ArrowRightOutlined /></button>
-              <a href="/login" className="lp-finale-login">{landing.finale.login}</a>
+              <Link to={accountPath('signIn', lang)} className="lp-finale-login">{landing.finale.login}</Link>
             </div>
             <p className="lp-finale-trust"><SafetyCertificateOutlined /> {landing.finale.trust}</p>
           </div>

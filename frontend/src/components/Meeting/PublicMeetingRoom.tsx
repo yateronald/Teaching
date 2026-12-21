@@ -48,7 +48,13 @@ const PublicMeetingRoom: React.FC = () => {
   const location = useLocation();
   const { message } = App.useApp();
 
-  const navState = (location.state || {}) as { displayName?: string; email?: string; passcode?: string; verified?: boolean };
+  const navState = (location.state || {}) as {
+    displayName?: string; email?: string; passcode?: string; verified?: boolean;
+    /** A pass given by the learner's Meetings page (/api/learn/meetings/:id/pass): no passcode, already admitted. */
+    guestToken?: string; returnTo?: string;
+  };
+  // Back to the page that opened the room: the learner's Meetings page only, else the meeting entry page.
+  const returnTo = typeof navState.returnTo === 'string' && /^\/(learn|fr\/apprendre)\/[a-z0-9/-]*$/.test(navState.returnTo) ? navState.returnTo : null;
 
   const [meta, setMeta] = useState<PublicMeta | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
@@ -57,7 +63,7 @@ const PublicMeetingRoom: React.FC = () => {
   const [roomChoices, setRoomChoices] = useState<MediaChoices | null>(null);
   const [live, setLive] = useState<MediaState>({ mic: false, cam: false });
   const [socket, setSocket] = useState<Socket | null>(null);
-  const [guestToken, setGuestToken] = useState<string | null>(null);
+  const [guestToken, setGuestToken] = useState<string | null>(() => (typeof navState.guestToken === 'string' && navState.guestToken) || null);
   const [reload, setReload] = useState(0);
 
   const [displayName, setDisplayName] = useState(() => navState.displayName || '');
@@ -351,8 +357,8 @@ const PublicMeetingRoom: React.FC = () => {
         headers: { Authorization: `Bearer ${guestTokenRef.current}` },
       }).catch(() => {});
     }
-    navigate('/meeting');
-  }, [code, navigate]);
+    navigate(returnTo || '/meeting');
+  }, [code, navigate, returnTo]);
 
   const onDisconnected = useCallback((reason?: DisconnectReason) => {
     if (leavingRef.current || phaseRef.current !== 'room') return;
@@ -382,7 +388,11 @@ const PublicMeetingRoom: React.FC = () => {
     ...(roomChoices?.speakerDeviceId ? { audioOutput: { deviceId: roomChoices.speakerDeviceId } } : {}),
   }), [roomChoices]);
 
-  const back = () => navigate('/meeting');
+  const back = () => navigate(returnTo || '/meeting');
+  const backLabel = returnTo ? 'My meetings' : 'Change meeting';
+  // A learner invited by name comes with a pass from their Meetings page: already admitted.
+  const invited = !!(returnTo && navState.guestToken);
+  const asksFirst = meta?.require_approval && !invited;
   const shell = (node: React.ReactNode) => (
     <ConfigProvider
       theme={{
@@ -407,7 +417,7 @@ const PublicMeetingRoom: React.FC = () => {
             </div>
             <div className="pj-brandbar-end">
               {meta?.code && <span className="pj-code-pill">#{meta.code}</span>}
-              <Button size="small" icon={<ArrowLeftOutlined />} onClick={back}>Change meeting</Button>
+              <Button size="small" icon={<ArrowLeftOutlined />} onClick={back}>{backLabel}</Button>
             </div>
           </div>
         </header>
@@ -599,7 +609,7 @@ const PublicMeetingRoom: React.FC = () => {
     ? `${hostDisplay} has been notified. Keep this page open and you will join automatically as soon as they admit you.`
     : isWaitingForStart
       ? (preStatus === 'waiting'
-          ? `Keep this page open. As soon as ${hostDisplay} starts the meeting, ${meta.require_approval ? 'you will enter the waiting room so they can admit you' : 'you will join the meeting automatically'}.`
+          ? `Keep this page open. As soon as ${hostDisplay} starts the meeting, ${asksFirst ? 'you will enter the waiting room so they can admit you' : 'you will join the meeting automatically'}.`
           : `You can check your camera and microphone now. Click Join below to wait for ${hostDisplay} to start.`)
       : undefined;
 
@@ -623,7 +633,7 @@ const PublicMeetingRoom: React.FC = () => {
         live={meta.status === 'active'}
         status={preStatus}
         meetingCode={meta.code}
-        cancelLabel="Change meeting"
+        cancelLabel={backLabel}
         guest={{
           needsPasscode: meta.needs_passcode && !guestToken,
           passcode,
@@ -636,7 +646,7 @@ const PublicMeetingRoom: React.FC = () => {
           onEmailChange: setEmail,
           customStatusTitle,
           customStatusText,
-          primaryActionLabel: meta.require_approval ? 'Ask to join' : 'Join meeting',
+          primaryActionLabel: asksFirst ? 'Ask to join' : 'Join meeting',
         }}
         onStopWaiting={stopWaiting}
         onChoicesChange={c => { choicesRef.current = c; }}

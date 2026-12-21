@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, Modal, Skeleton, Tooltip, message } from 'antd';
 import {
   CalendarOutlined, DeleteOutlined, DownloadOutlined, LoadingOutlined, PlayCircleFilled, UserOutlined, VideoCameraOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatPlain } from '../../utils/timezone';
+import { fetchFileLink } from '../../utils/fileLinks';
 
 /* Rendered inside MeetingList (.ml) — shares its styles. */
 
@@ -83,17 +84,56 @@ const MeetingRecordings: React.FC = () => {
   const canManage = (rec: Recording) => rec.teacher_id === user?.id || isAdmin;
   const canPlay = (rec: Recording) => rec.status === 'ready' || rec.status === 'finalizing';
 
-  const openPlayer = useCallback((rec: Recording) => {
-    if (!canPlay(rec)) return;
-    // The API accepts ?token=…, so the <video> element streams with HTTP Range requests
-    // instead of downloading the whole MP4 first.
-    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-    const token = localStorage.getItem('token') || '';
-    setActive(rec);
-    setStreamUrl(`${apiBase}/meetings/recordings/${rec.id}/stream?token=${encodeURIComponent(token)}`);
-  }, []);
+  // The <video> element streams with HTTP Range requests instead of downloading the whole
+  // MP4 first. Its address carries a short-lived link for this one recording, never the
+  // session token. A link lasts 15 minutes: when the film needs more of the file after
+  // that, the first failure gets a new link and the film goes on where it stopped.
+  const playingId = useRef<number | null>(null);
+  const linkAt = useRef(0);
+  const resumeAt = useRef(0);
+  const loadStream = useCallback(async (rec: Recording) => {
+    const url = await fetchFileLink(apiCall, `/meetings/recordings/${rec.id}/stream`);
+    if (playingId.current !== rec.id) return;
+    linkAt.current = Date.now();
+    setStreamUrl(url);
+  }, [apiCall]);
 
-  const closePlayer = () => { setActive(null); setStreamUrl(null); };
+  const openPlayer = useCallback(async (rec: Recording) => {
+    if (!canPlay(rec)) return;
+    playingId.current = rec.id;
+    resumeAt.current = 0;
+    setActive(rec);
+    setStreamUrl(null);
+    try {
+      await loadStream(rec);
+    } catch {
+      if (playingId.current !== rec.id) return;
+      msg.error('This recording could not be opened. Please try again.');
+      playingId.current = null;
+      setActive(null);
+    }
+  }, [loadStream, msg]);
+
+  const onStreamError = async (video: HTMLVideoElement) => {
+    const rec = active;
+    if (rec && playingId.current === rec.id && Date.now() - linkAt.current > 60_000) {
+      resumeAt.current = video.currentTime;
+      try {
+        await loadStream(rec);
+        return;
+      } catch { /* told below */ }
+    }
+    msg.error('This recording could not be played. The file may be unavailable.');
+  };
+
+  const onStreamReady = (video: HTMLVideoElement) => {
+    if (resumeAt.current > 0) {
+      video.currentTime = resumeAt.current;
+      resumeAt.current = 0;
+    }
+  };
+
+  const closePlayer = () => { playingId.current = null; setActive(null); setStreamUrl(null); };
 
   const handleDownload = async (rec: Recording) => {
     if (downloadingId === rec.id) return;
@@ -205,7 +245,8 @@ const MeetingRecordings: React.FC = () => {
         <div className="ml-player-stage">
           {streamUrl ? (
             <video src={streamUrl} controls autoPlay playsInline preload="metadata" controlsList="nodownload"
-              onError={() => msg.error('This recording could not be played. The file may be unavailable.')} />
+              onLoadedMetadata={e => onStreamReady(e.currentTarget)}
+              onError={e => { void onStreamError(e.currentTarget); }} />
           ) : (
             <div className="ml-player-loading"><LoadingOutlined /> Loading recording…</div>
           )}

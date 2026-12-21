@@ -59,7 +59,7 @@ export function PathPickerDialog({ lang, saved, onClose }: { lang: Lang; saved: 
   const [goal, setGoal] = useState(saved.goal);
   const [level, setLevel] = useState(saved.level);
   const plan = useMemo(() => buildStudyPlan(goal, level, lang), [goal, level, lang]);
-  const same = goal === saved.goal && level === saved.level;
+  const same = saved.picked && goal === saved.goal && level === saved.level;
   return (
     <Dialog label={t.pickTitle} className="pth pk-box" onClose={onClose}>
       <header className="pk-top">

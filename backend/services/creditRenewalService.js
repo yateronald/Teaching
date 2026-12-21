@@ -199,14 +199,16 @@ async function createScheduleForLicense(db, {
     const totalCycles = isExam ? 1 : Math.max(1, Math.min(120, Math.round(cleanDays / CYCLE_DAYS_DEFAULT)));
 
     // Use database clock for immediate Cycle 1 readiness unless license is stacked in the future.
+    // $4 is written twice: both carry the same type, or PostgreSQL refuses the statement
+    // ("inconsistent types deduced for parameter $4") and no credits are ever scheduled.
     const row = await db.get(
         `INSERT INTO learn_credit_schedules
             (license_id, user_id, tier, grant_mode, ee_per_cycle, eo_per_cycle, cycle_days,
              total_cycles, cycles_granted, starts_at, next_grant_at, expires_at, status)
          VALUES (
-            $1, $2, $3, $4, $5, $6, $7, $8, 0,
+            $1, $2, $3, $4::varchar, $5, $6, $7, $8, 0,
             COALESCE($9::timestamptz, now()),
-            CASE WHEN $4 = 'upfront' THEN now() ELSE COALESCE($9::timestamptz, now()) END,
+            CASE WHEN $4::varchar = 'upfront' THEN now() ELSE COALESCE($9::timestamptz, now()) END,
             $10::timestamptz,
             'active'
          )

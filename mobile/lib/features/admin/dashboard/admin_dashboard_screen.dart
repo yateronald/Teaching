@@ -69,6 +69,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (onlineStats != null) {
       ref.read(openOnlineRequestsProvider.notifier).state = J.i(onlineStats['open_requests']);
     }
+    refreshMeetingRequestsBadge(ref);
     setState(() {
       _users = results[0] as List<Map<String, dynamic>>?;
       _batches = results[1] as List<Map<String, dynamic>>?;
@@ -104,6 +105,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final students = users.where((u) => u['role'] == 'student').toList();
     final teachers = users.where((u) => u['role'] == 'teacher').toList();
     final admins = users.where((u) => u['role'] == 'admin').length;
+    // Website learners, exam candidates and company managers: accounts of the online side.
+    final online = users.length - students.length - teachers.length - admins;
     final disabled = users.where((u) => u['is_active'] == false).length;
     final newStudents = students.where((u) => (J.date(u['created_at']) ?? DateTime(2000)).isAfter(now.subtract(const Duration(days: 30)))).length;
     final activeStudents = students.where((u) => u['is_active'] != false).length;
@@ -139,15 +142,31 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final liveMeetings = (_meetings ?? const []).where((m) => m['status'] == 'active').toList();
 
     final demoNew = J.i(_demoStats?['new_requests']);
+    final supportUnread = ref.watch(supportUnreadProvider);
+    final feedbackNew = ref.watch(feedbackWaitingProvider);
     final onlineReq = J.i(_onlineStats?['open_requests']);
+    final meetingReq = ref.watch(meetingRequestsPendingProvider);
     final rate = _attendance == null ? null : J.n(_attendance!['overall_attendance_rate']);
 
     String plural(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     final attention = <_Alert>[
+      if (supportUnread > 0)
+        _Alert(Icons.confirmation_number_outlined, AppColors.frenchRed,
+            fr ? plural(supportUnread, 'message de support non lu', 'messages de support non lus') : plural(supportUnread, 'unread support message', 'unread support messages'),
+            fr ? 'Un apprenant attend une réponse' : 'A learner is waiting for an answer', fr ? 'Répondre' : 'Answer', AdminTab.support),
+      if (feedbackNew > 0)
+        _Alert(Icons.rate_review_outlined, AppColors.adminAccent,
+            fr ? plural(feedbackNew, 'nouvel avis d’apprenant', 'nouveaux avis d’apprenants') : plural(feedbackNew, 'new learner feedback', 'new learner feedback entries'),
+            fr ? 'Pas encore lu' : 'Not read yet', fr ? 'Lire' : 'Read', AdminTab.feedback),
       if (onlineReq > 0)
         _Alert(Icons.workspace_premium_outlined, const Color(0xFF4F46E5),
             fr ? plural(onlineReq, 'demande cours en ligne', 'demandes cours en ligne') : plural(onlineReq, 'open online course request', 'open online course requests'),
             fr ? 'En attente de validation' : 'Waiting for review', fr ? 'Voir' : 'Review', AdminTab.onlineCourses),
+      if (meetingReq > 0)
+        _Alert(Icons.event_note_outlined, const Color(0xFF0284C7),
+            fr ? plural(meetingReq, 'demande de réunion en attente', 'demandes de réunion en attente') : plural(meetingReq, 'meeting request waiting', 'meeting requests waiting'),
+            fr ? 'À programmer ou à refuser' : 'To schedule or decline', fr ? 'Répondre' : 'Answer', AdminTab.meetings,
+            intent: AdminIntent.meetingRequests),
       if (demoNew > 0)
         _Alert(Icons.support_agent, AppColors.warn, fr ? plural(demoNew, 'nouvelle demande de démo', 'nouvelles demandes de démo') : plural(demoNew, 'new demo request', 'new demo requests'),
             fr ? 'En attente de contact' : 'Waiting to be contacted', fr ? 'Voir' : 'Review', AdminTab.demoRequests),
@@ -171,6 +190,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final hour = now.hour;
     final greeting = hour < 12 ? (fr ? 'Bonjour' : 'Good morning') : hour < 18 ? (fr ? 'Bon après-midi' : 'Good afternoon') : (fr ? 'Bonsoir' : 'Good evening');
     final first = user?.firstName ?? '';
+    // On a phone the two buttons of the header share one line.
+    final phone = MediaQuery.sizeOf(context).width < 560;
+    final checkIns = _attendance == null ? 0 : J.i(_attendance!['total_present']) + J.i(_attendance!['total_late']);
 
     final kpis = [
       StatTile(
@@ -203,12 +225,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       ),
       StatTile(
         label: fr ? 'Taux de présence' : 'Attendance rate',
-        value: rate == null ? '—' : '${rate.round()}%',
+        value: rate == null || (rate == 0 && checkIns == 0) ? '—' : '${rate.round()}%',
         sub: _attendance == null
             ? (fr ? 'Indisponible' : 'Unavailable')
-            : (fr ? '${J.i(_attendance!['total_present']) + J.i(_attendance!['total_late'])} présences enregistrées' : '${J.i(_attendance!['total_present']) + J.i(_attendance!['total_late'])} check-ins recorded'),
+            : checkIns == 0
+                ? (fr ? 'Aucune présence enregistrée' : 'No check-in recorded yet')
+                : (fr ? '$checkIns présences enregistrées' : '$checkIns check-ins recorded'),
         icon: Icons.fact_check_outlined,
-        color: rate != null && rate < 70 ? AppColors.warn : const Color(0xFF0D9488),
+        color: checkIns == 0 ? AppColors.textMuted : rate != null && rate < 70 ? AppColors.warn : const Color(0xFF0D9488),
         onTap: () => widget.onNavigate(AdminTab.attendance),
       ),
       StatTile(
@@ -221,6 +245,16 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         color: demoNew > 0 ? AppColors.warn : AppColors.textMuted,
         onTap: () => widget.onNavigate(AdminTab.demoRequests),
       ),
+      StatTile(
+        label: fr ? 'Support · non lus' : 'Support · unread',
+        value: '$supportUnread',
+        sub: feedbackNew > 0
+            ? (fr ? '$feedbackNew avis à lire' : '$feedbackNew feedback to read')
+            : (supportUnread > 0 ? (fr ? 'Messages des apprenants' : 'Messages from learners') : (fr ? 'Support à jour' : 'Support is up to date')),
+        icon: Icons.confirmation_number_outlined,
+        color: supportUnread > 0 ? AppColors.frenchRed : AppColors.textMuted,
+        onTap: () => widget.onNavigate(AdminTab.support),
+      ),
     ];
 
     return AdminPage(
@@ -231,17 +265,17 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           title: first.isEmpty ? greeting : '$greeting, $first',
           subtitle: '${attention.isEmpty ? (fr ? "Tout est en ordre aujourd'hui." : 'Everything is on track today.') : (fr ? '${attention.length} point${attention.length > 1 ? 's' : ''} à regarder aujourd’hui.' : '${attention.length} thing${attention.length > 1 ? 's need' : ' needs'} your attention today.')} ${fr ? 'Mis à jour à' : 'Updated'} ${AdminFmt.time(context, _updated)}',
           actions: [
-            AdminButton(fr ? 'Ajouter un utilisateur' : 'Add user', icon: Icons.person_add_alt_1, primary: false, onPressed: () {
+            AdminButton(phone ? (fr ? 'Utilisateur' : 'User') : (fr ? 'Ajouter un utilisateur' : 'Add user'), icon: Icons.person_add_alt_1, primary: false, onPressed: () {
               ref.read(adminIntentProvider.notifier).state = AdminIntent.newUser;
               widget.onNavigate(AdminTab.users);
             }),
-            AdminButton(fr ? 'Nouvelle promotion' : 'New batch', icon: Icons.add, onPressed: () {
+            AdminButton(phone ? (fr ? 'Promotion' : 'Batch') : (fr ? 'Nouvelle promotion' : 'New batch'), icon: Icons.add, onPressed: () {
               ref.read(adminIntentProvider.notifier).state = AdminIntent.newBatch;
               widget.onNavigate(AdminTab.batches);
             }),
           ],
         ),
-        AdminGrid(minTileWidth: 170, maxColumns: 5, spacing: 12, children: kpis),
+        AdminGrid(minTileWidth: 150, maxColumns: 3, spacing: 10, children: kpis),
         const SizedBox(height: 16),
         AdminGrid(
           minTileWidth: 340,
@@ -258,7 +292,22 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       title: fr ? 'Rien à signaler' : 'All clear',
                       message: fr ? 'Aucune demande en attente, promotion vide ou quiz en difficulté.' : 'No pending requests, empty batches or struggling quizzes.',
                     )
-                  : Column(children: [for (final a in attention) _AlertTile(alert: a, onTap: a.tab == null ? null : () => widget.onNavigate(a.tab!))]),
+                  : Column(
+                      children: [
+                        for (var i = 0; i < attention.length; i++)
+                          _AlertTile(
+                            alert: attention[i],
+                            last: i == attention.length - 1,
+                            onTap: attention[i].tab == null
+                                ? null
+                                : () {
+                                    final intent = attention[i].intent;
+                                    if (intent != null) ref.read(adminIntentProvider.notifier).state = intent;
+                                    widget.onNavigate(attention[i].tab!);
+                                  },
+                          ),
+                      ],
+                    ),
             ),
             AdminCard(
               title: fr ? 'À venir' : 'Coming up',
@@ -270,7 +319,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   if (liveMeetings.isNotEmpty)
                     Container(
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
                       decoration: BoxDecoration(color: AppColors.goodBg, borderRadius: BorderRadius.circular(10), border: Border.all(color: AppColors.goodBorder)),
                       child: Row(
                         children: [
@@ -284,6 +333,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                               style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.good),
                             ),
                           ),
+                          AdminLink(fr ? 'Ouvrir' : 'Open', onTap: () => widget.onNavigate(AdminTab.meetings)),
                         ],
                       ),
                     ),
@@ -330,6 +380,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         (fr ? 'Étudiants' : 'Students', students.length, AppColors.good),
                         (fr ? 'Professeurs' : 'Teachers', teachers.length, const Color(0xFF3B82F6)),
                         (fr ? 'Admins' : 'Admins', admins, const Color(0xFF8B5CF6)),
+                        if (online > 0) (fr ? 'Comptes en ligne' : 'Online accounts', online, AppColors.frenchGold),
                       ],
                       extra: [
                         (fr ? 'Comptes désactivés' : 'Disabled accounts', '$disabled'),
@@ -481,43 +532,58 @@ class _Alert {
   final String text;
   final String? cta;
   final int? tab;
-  const _Alert(this.icon, this.color, this.title, this.text, this.cta, this.tab);
+
+  /// What the screen opened by [tab] should show first.
+  final AdminIntent? intent;
+  const _Alert(this.icon, this.color, this.title, this.text, this.cta, this.tab, {this.intent});
 }
 
 class _AlertTile extends StatelessWidget {
   final _Alert alert;
+  final bool last;
   final VoidCallback? onTap;
-  const _AlertTile({required this.alert, required this.onTap});
+  const _AlertTile({required this.alert, required this.onTap, this.last = false});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: alert.color.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(10),
-          border: Border(left: BorderSide(color: alert.color, width: 3)),
-        ),
-        child: Row(
-          children: [
-            Icon(alert.icon, color: alert.color, size: 20),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(alert.title, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
-                  if (alert.text.isNotEmpty) Text(alert.text, style: AppTypography.caption.copyWith(color: AppColors.textMuted), maxLines: 2, overflow: TextOverflow.ellipsis),
-                ],
-              ),
+    // One line of a list: what is waiting, why, and where to go. The whole
+    // line opens the screen that deals with it.
+    final row = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+      child: Row(
+        children: [
+          Icon(alert.icon, color: alert.color, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(alert.title, style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                if (alert.text.isNotEmpty)
+                  Text(alert.text, style: AppTypography.caption.copyWith(color: AppColors.textMuted), maxLines: 2, overflow: TextOverflow.ellipsis),
+              ],
             ),
-            if (alert.cta != null && onTap != null)
-              TextButton(onPressed: onTap, style: TextButton.styleFrom(foregroundColor: alert.color, visualDensity: VisualDensity.compact), child: Text(alert.cta!)),
+          ),
+          if (alert.cta != null && onTap != null) ...[
+            const SizedBox(width: 8),
+            Text(alert.cta!, style: AppTypography.caption.copyWith(color: alert.color, fontWeight: FontWeight.w700, fontSize: 12.5)),
+            Icon(Icons.chevron_right, size: 16, color: alert.color),
           ],
-        ),
+        ],
       ),
+    );
+    return Column(
+      children: [
+        if (onTap == null)
+          row
+        else
+          InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8),
+            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 48), child: row),
+          ),
+        if (!last) const Divider(height: 1, color: AppColors.borderSoft),
+      ],
     );
   }
 }
@@ -607,8 +673,10 @@ class _SignupChart extends StatelessWidget {
         return d != null && d.year == k.year && d.month == k.month;
       });
       final s = inMonth.where((u) => u['role'] == 'student').length;
-      return (k, s, inMonth.length - s);
+      final staff = inMonth.where((u) => u['role'] == 'teacher' || u['role'] == 'admin').length;
+      return (k, s, staff, inMonth.length - s - staff);
     }).toList();
+    final hasOnline = data.any((e) => e.$4 > 0);
     final start = keys.first;
     final newIn = users.where((u) => !(J.date(u['created_at']) ?? DateTime(2000)).isBefore(start)).length;
     final prevStart = DateTime(start.year, start.month - months);
@@ -617,7 +685,7 @@ class _SignupChart extends StatelessWidget {
       return d != null && !d.isBefore(prevStart) && d.isBefore(start);
     }).length;
     final delta = prev == 0 ? null : ((newIn - prev) * 100 / prev).round();
-    final maxY = math.max(1, data.map((e) => e.$2 + e.$3).fold<int>(0, math.max)).toDouble();
+    final maxY = math.max(1, data.map((e) => e.$2 + e.$3 + e.$4).fold<int>(0, math.max)).toDouble();
     final monthFmt = DateFormat('MMM', fr ? 'fr_FR' : 'en_US');
 
     return Column(
@@ -660,7 +728,9 @@ class _SignupChart extends StatelessWidget {
                   getTooltipItem: (group, _, rod, _) {
                     final e = data[group.x];
                     return BarTooltipItem(
-                      fr ? '${e.$2} étudiants\n${e.$3} équipe' : '${e.$2} students\n${e.$3} staff',
+                      fr
+                          ? '${e.$2} étudiants\n${e.$4} en ligne\n${e.$3} équipe'
+                          : '${e.$2} students\n${e.$4} online\n${e.$3} staff',
                       AppTypography.caption.copyWith(color: AppColors.pureWhite, fontWeight: FontWeight.w700),
                     );
                   },
@@ -670,12 +740,13 @@ class _SignupChart extends StatelessWidget {
                 for (var i = 0; i < data.length; i++)
                   BarChartGroupData(x: i, barRods: [
                     BarChartRodData(
-                      toY: (data[i].$2 + data[i].$3).toDouble(),
+                      toY: (data[i].$2 + data[i].$3 + data[i].$4).toDouble(),
                       width: months == 6 ? 18 : 10,
                       borderRadius: BorderRadius.circular(4),
                       rodStackItems: [
                         BarChartRodStackItem(0, data[i].$2.toDouble(), AppColors.good),
-                        BarChartRodStackItem(data[i].$2.toDouble(), (data[i].$2 + data[i].$3).toDouble(), const Color(0xFF8B5CF6)),
+                        BarChartRodStackItem(data[i].$2.toDouble(), (data[i].$2 + data[i].$4).toDouble(), AppColors.frenchGold),
+                        BarChartRodStackItem((data[i].$2 + data[i].$4).toDouble(), (data[i].$2 + data[i].$3 + data[i].$4).toDouble(), const Color(0xFF8B5CF6)),
                       ],
                       color: Colors.transparent,
                     ),
@@ -689,6 +760,7 @@ class _SignupChart extends StatelessWidget {
           spacing: 14,
           children: [
             _Dot(fr ? 'Étudiants' : 'Students', AppColors.good),
+            if (hasOnline) _Dot(fr ? 'Comptes en ligne' : 'Online accounts', AppColors.frenchGold),
             _Dot(fr ? 'Professeurs et admins' : 'Teachers & admins', const Color(0xFF8B5CF6)),
           ],
         ),

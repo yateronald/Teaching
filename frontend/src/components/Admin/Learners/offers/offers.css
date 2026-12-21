@@ -1,0 +1,164 @@
+/* ══════════════════════════════════════════════════════════════════════
+   ADMIN — ONLINE COURSES — SPECIAL OFFERS (vouchers, days offered)
+   Only what the Learners page does not have: everything else reuses
+   OnlineLearners.css (.ol-*) and its values (--ol-*). Scoped under .so
+   (page) and .so-drawer (side panels).
+   ══════════════════════════════════════════════════════════════════════ */
+
+.so .so-tile { cursor: default; }
+.so .so-pad { padding: 18px; }
+.so .so-row { cursor: pointer; }
+.so .so-num { font-variant-numeric: tabular-nums; color: var(--ol-ink); }
+.so .so-muted-cell { color: var(--ol-muted); }
+
+/* ── A code: plain monospace text in the accent colour (copied from its panel) ── */
+.so-code {
+  font: 650 13px/1.5 'SFMono-Regular', Menlo, Consolas, monospace;
+  letter-spacing: 0.05em;
+  color: var(--ol-accent);
+  overflow-wrap: anywhere;
+}
+.so-cell-code { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.so-cell-code small { font-size: 12px; color: var(--ol-muted); }
+.so-cell-code strong { color: var(--ol-ink); }
+
+/* ── Status: a dot and a word ── */
+.so-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ol-text); white-space: nowrap; }
+.so-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--ol-subtle); }
+.so-state.is-active i { background: #059669; }
+.so-state.is-scheduled i { background: #2563eb; }
+.so-state.is-paused i { background: #d97706; }
+.so-state.is-ended i { background: var(--ol-subtle); }
+.so-state.is-ended { color: var(--ol-muted); }
+
+/* ── Phone cards ── */
+.so .so-card { display: flex; flex-direction: column; align-items: stretch; gap: 4px; text-align: left; }
+.so .so-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.so .so-card strong { font-size: 13.5px; color: var(--ol-ink); }
+.so .so-card small { font-size: 12px; color: var(--ol-muted); }
+
+/* ── Side panels ── */
+.so-drawer .ant-drawer-body { padding: 0; }
+.so-drawer .ant-drawer-footer { padding: 12px 18px; border-top: 1px solid var(--ol-line); }
+.so-dhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--ol-line);
+}
+.so-dhead-over {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ol-accent);
+}
+.so-dhead h3 { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: var(--ol-ink); overflow-wrap: anywhere; }
+.so-dhead p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ol-muted); }
+.so-drawer .so-close { position: static; flex: none; }
+.so-code-title { display: inline-flex; align-items: center; gap: 8px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+
+.so-body { display: flex; flex-direction: column; gap: 0; padding: 4px 22px 24px; }
+.so-section { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--ol-line-soft); }
+.so-section:last-child { border-bottom: 0; }
+.so-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.so-section h4 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ol-muted);
+}
+.so-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.so-field > label { font-size: 12.5px; font-weight: 600; color: var(--ol-ink); }
+.so-help { margin: 0; font-size: 12px; line-height: 1.55; color: var(--ol-muted); }
+.so-muted { font-size: 12.5px; color: var(--ol-muted); }
+.so-line { margin: 0; }
+.so-pre { white-space: pre-line; }
+.so-inline { display: flex; flex-wrap: wrap; gap: 10px; }
+.so-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.so-radios { display: flex; flex-direction: column; gap: 6px; }
+.so-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.so-code-input input, .so-code-input { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+
+.so-plan-list { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 0 2px; }
+.so-plan-opt { display: inline-flex; gap: 8px; align-items: baseline; }
+.so-plan-opt small { color: var(--ol-muted); font-variant-numeric: tabular-nums; }
+
+/* Prices with the voucher, and the summary before a gift: plain tables. */
+.so-example, .so-sum { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.so-example td, .so-sum td { padding: 7px 0; border-bottom: 1px solid var(--ol-line-soft); vertical-align: top; }
+.so-example tr:last-child td, .so-sum tr:last-child td { border-bottom: 0; }
+.so-example td:nth-child(2), .so-example td:nth-child(3) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.so-example td:nth-child(2) { color: var(--ol-subtle); padding-right: 12px; }
+.so-example tr.is-low strong { color: #b91c1c; font-weight: 600; }
+.so-sum td:first-child { width: 34%; color: var(--ol-text); }
+.so-sum td:nth-child(2) { width: 12%; text-align: right; padding-right: 14px; font-weight: 700; color: var(--ol-ink); font-variant-numeric: tabular-nums; }
+.so-sum td:nth-child(3) { color: var(--ol-muted); }
+.so-sum tr.is-skip td { color: var(--ol-muted); }
+
+.so-kv { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 8px 14px; margin: 0; font-size: 13px; }
+.so-kv dt { color: var(--ol-muted); }
+.so-kv dd { margin: 0; color: var(--ol-ink); min-width: 0; overflow-wrap: anywhere; }
+
+.so-people { list-style: none; margin: 0; padding: 0; }
+.so-people li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ol-line-soft);
+  font-size: 12.5px;
+}
+.so-people li:last-child { border-bottom: 0; }
+.so-person { display: flex; flex-direction: column; min-width: 0; }
+.so-person strong { font-weight: 600; color: var(--ol-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.so-person small { font-size: 11.5px; color: var(--ol-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.so-add { display: flex; gap: 8px; align-items: flex-start; }
+.so-add .ant-select { flex: 1; min-width: 0; }
+
+.so-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ol-muted);
+  cursor: pointer;
+}
+.so-icon-btn:hover { border-color: var(--ol-line); color: var(--ol-ink); background: var(--ol-soft); }
+.so-icon-btn:focus-visible { outline: 2px solid var(--ol-accent); outline-offset: 1px; }
+
+.so-price s { color: var(--ol-subtle); margin-right: 4px; }
+.so-use { white-space: nowrap; }
+.so-use.is-released { color: var(--ol-muted); }
+.so-use em { font-style: normal; color: #b45309; }
+
+.so-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.so-foot-actions { display: flex; gap: 8px; flex: none; }
+.so-foot-error { font-size: 12.5px; color: #b91c1c; }
+.so-confirm p { margin: 0 0 6px; }
+
+/* People in the search list: name and email, and the plan they hold. */
+.so-person-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.so-person-opt-name { display: flex; flex-direction: column; min-width: 0; }
+.so-person-opt-name small { font-size: 11.5px; color: #64748b; overflow: hidden; text-overflow: ellipsis; }
+.so-person-opt-plan { flex: none; font-size: 11.5px; color: #64748b; }
+.so-none { font-size: 12.5px; color: #64748b; }
+
+@media (max-width: 640px) {
+  .so-grid { grid-template-columns: 1fr; }
+  .so-body { padding: 4px 16px 20px; }
+  .so-dhead { padding: 18px 16px 14px; }
+  .so-kv { grid-template-columns: 1fr; gap: 2px; }
+  .so-kv dd { margin-bottom: 8px; }
+  .so-foot { flex-direction: column; align-items: stretch; }
+  .so-foot-actions { justify-content: flex-end; }
+}

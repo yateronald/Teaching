@@ -38,6 +38,10 @@ import {
     MailOutlined,
     CrownOutlined,
     BgColorsOutlined,
+    SwapOutlined,
+    CustomerServiceOutlined,
+    CommentOutlined,
+    GiftOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -45,7 +49,9 @@ import NotificationBell from '../Notifications/NotificationBell';
 import useResponsive from '../../hooks/useResponsive';
 import { useActiveMeeting } from '../../hooks/useActiveMeeting';
 import useDemoAlerts from '../../hooks/useDemoAlerts';
+import useMeetingRequestAlerts from '../../hooks/useMeetingRequestAlerts';
 import usePromoAlerts from '../../hooks/usePromoAlerts';
+import useHelpAlerts from '../../hooks/useHelpAlerts';
 import MeetingLobbyWatcher from '../Meeting/MeetingLobbyWatcher';
 import OrgStateBanner from '../Org/OrgStateBanner';
 import { useTr } from '../../utils/useTr';
@@ -68,8 +74,8 @@ interface NavItem {
     label: string;
     /** Shown only when the account holds this extra key. */
     needs?: 'monitoring';
-    /** Draws a live count on the entry (people waiting for an answer). */
-    counter?: 'demoRequests' | 'registrations';
+    /** Draws a live count on the entry (people waiting for an answer; 'feedback' is quieter: things to read). */
+    counter?: 'demoRequests' | 'registrations' | 'support' | 'feedback' | 'meetingRequests';
     /** A folder: the entry opens a short list of pages instead of being a page itself. */
     children?: NavItem[];
 }
@@ -106,12 +112,15 @@ const NAV: Record<Role, NavGroup[]> = {
                 {
                     key: 'folder:online-courses', icon: <CrownOutlined />, label: 'Online courses', children: [
                         { key: '/app/online-courses', icon: <TeamOutlined />, label: 'Learners' },
+                        { key: '/app/online-courses/support', icon: <CustomerServiceOutlined />, label: 'Support', counter: 'support' },
+                        { key: '/app/online-courses/feedback', icon: <CommentOutlined />, label: 'Feedback', counter: 'feedback' },
+                        { key: '/app/online-courses/offers', icon: <GiftOutlined />, label: 'Special offers' },
                         { key: '/app/online-courses/settings', icon: <SettingOutlined />, label: 'Configuration' },
                     ],
                 },
                 { key: '/app/batches', icon: <TeamOutlined />, label: 'Batches' },
                 { key: '/app/demo-requests', icon: <PhoneOutlined />, label: 'Demo Requests', counter: 'demoRequests' },
-                { key: '/app/meetings', icon: <VideoCameraOutlined />, label: 'Live meetings' },
+                { key: '/app/meetings', icon: <VideoCameraOutlined />, label: 'Live meetings', counter: 'meetingRequests' },
                 { key: '/app/admin-calendar', icon: <ScheduleOutlined />, label: 'Admin calendar' },
                 { key: '/app/marketing', icon: <NotificationOutlined />, label: 'Marketing', counter: 'registrations' },
                 { key: '/app/emails', icon: <MailOutlined />, label: 'Email campaigns' },
@@ -327,6 +336,9 @@ const pageInfo = (pathname: string, role: Role, tr: Tr): PageInfo => {
         }
     }
     if (p === '/online-courses/settings') return { title: 'Configuration', parent: { label: 'Online courses', to: '/app/online-courses' } };
+    if (p === '/online-courses/support') return { title: 'Support', parent: { label: 'Online courses', to: '/app/online-courses' } };
+    if (p === '/online-courses/feedback') return { title: 'Feedback', parent: { label: 'Online courses', to: '/app/online-courses' } };
+    if (p === '/online-courses/offers') return { title: 'Special offers', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (p === '/online-courses') return { title: 'Learners', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (/^\/companies\/\d+/.test(p)) return { title: 'Company', parent: { label: 'Companies', to: '/app/companies' } };
     if (p === '/companies') return { title: 'Companies' };
@@ -340,24 +352,43 @@ const pageInfo = (pathname: string, role: Role, tr: Tr): PageInfo => {
     return { title: TITLES['/' + (p.split('/')[1] || '')] || ROLE_META[role].portal };
 };
 
-/* Profile photo URL — the token goes in the query string because <img> can't send headers.
-   The kDrive file id busts the cache when the photo changes. */
-const buildPhotoUrl = (userId: number, token: string | null, cacheKey?: string | null) => {
-    const apiBase = (import.meta.env.VITE_API_BASE_URL as string) || 'http://localhost:5000/api';
-    const t = token ? `&token=${encodeURIComponent(token)}` : '';
-    const v = cacheKey ? encodeURIComponent(cacheKey) : '1';
-    return `${apiBase}/auth/profile-photo/${userId}?v=${v}${t}`;
+/* Profile photo — fetched with the Authorization header and shown from memory. The sign-in
+   token used to travel in the picture's address (?token=…), where it ends up in server logs.
+   One fetch per photo for the whole page: the header shows the same picture several times.
+   The kDrive file id is part of the key, so a new photo is fetched again. */
+const photoJobs = new Map<string, Promise<string | null>>();
+const loadPhoto = (userId: number, token: string, fileId: string | number): Promise<string | null> => {
+    const key = `${userId}:${fileId}`;
+    let job = photoJobs.get(key);
+    if (!job) {
+        const apiBase = (import.meta.env.VITE_API_BASE_URL as string) || 'http://localhost:5000/api';
+        job = fetch(`${apiBase}/auth/profile-photo/${userId}?v=${encodeURIComponent(String(fileId))}`, { headers: { Authorization: `Bearer ${token}` } })
+            .then(res => (res.ok ? res.blob() : null))
+            .then(blob => (blob ? URL.createObjectURL(blob) : null))
+            .catch(() => null);
+        photoJobs.set(key, job);
+        // A photo that could not be loaded is tried again the next time it is shown.
+        void job.then(url => { if (!url) photoJobs.delete(key); });
+    }
+    return job;
 };
 
 const Avatar: React.FC<{ user: any; token: string | null; size?: number }> = ({ user, token, size = 32 }) => {
-    const [errored, setErrored] = useState(false);
-    useEffect(() => { setErrored(false); }, [user?.id, user?.profile_photo_kdrive_file_id]);
+    const [photo, setPhoto] = useState<string | null>(null);
+    const userId = user?.id;
+    const fileId = user?.profile_photo_kdrive_file_id;
+    useEffect(() => {
+        setPhoto(null);
+        if (!userId || !fileId || !token) return;
+        let alive = true;
+        void loadPhoto(userId, token, fileId).then(url => { if (alive) setPhoto(url); });
+        return () => { alive = false; };
+    }, [userId, fileId, token]);
     const initials = `${user?.first_name?.[0] ?? ''}${user?.last_name?.[0] ?? ''}`.toUpperCase() || '?';
-    const hasPhoto = !!user?.profile_photo_kdrive_file_id && !errored;
     return (
         <span className="al-avatar" style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }} aria-hidden>
-            {hasPhoto
-                ? <img src={buildPhotoUrl(user.id, token, user?.profile_photo_kdrive_file_id)} alt="" onError={() => setErrored(true)} />
+            {photo
+                ? <img src={photo} alt="" onError={() => setPhoto(null)} />
                 : initials}
         </span>
     );
@@ -386,6 +417,8 @@ interface SidebarProps {
     brand?: { name: string; logoUrl: string | null; tagline: string } | null;
     meta: { portal: string; roleName: string; home: string };
     logoutLabel: string;
+    /** The account also has the learning platform (the courses): the way to it. Never for a company account. */
+    learning?: { href: string; label: string; hint: string } | null;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -403,6 +436,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     brand = null,
     meta,
     logoutLabel,
+    learning = null,
 }) => {
     const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Account';
     // Folders the user opened or closed by hand; otherwise a folder is open while one of its pages is shown.
@@ -411,7 +445,9 @@ const Sidebar: React.FC<SidebarProps> = ({
     const folder = (item: NavItem, kids: NavItem[]) => {
         const hasActive = kids.some(c => c.key === activeKey);
         const open = folders[item.key] ?? hasActive;
-        const tip = `${item.label}: ${kids.map(c => c.label).join(', ')}`;
+        // Learners waiting for an answer in one of the folder's pages (support): shown on the folder while it is closed.
+        const urgent = kids.reduce((n, c) => n + (c.counter && c.counter !== 'feedback' ? counters[c.counter] || 0 : 0), 0);
+        const tip = `${item.label}: ${kids.map(c => c.label).join(', ')}${urgent ? ` — ${urgent} unread` : ''}`;
         if (collapsed) {
             return (
                 <li key={item.key}>
@@ -423,7 +459,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                             aria-label={tip}
                             onClick={onClose}
                         >
-                            <span className="al-item-icon">{item.icon}</span>
+                            <span className="al-item-icon">
+                                {item.icon}
+                                {!!urgent && <span className="al-count-dot" aria-hidden="true">{urgent > 9 ? '9+' : urgent}</span>}
+                            </span>
                         </Link>
                     </Tooltip>
                 </li>
@@ -441,12 +480,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                 >
                     <span className="al-item-icon">{item.icon}</span>
                     <span className="al-item-label">{item.label}</span>
+                    {!open && !!urgent && <span className="al-subcount" aria-label={`${urgent} unread`}>{urgent > 99 ? '99+' : urgent}</span>}
                     <DownOutlined className="al-folder-caret" aria-hidden />
                 </button>
                 {open && (
                     <ul className="al-sub" id={listId}>
                         {kids.map(c => {
                             const active = c.key === activeKey;
+                            const waiting = c.counter ? (counters[c.counter] || 0) : 0;
                             return (
                                 <li key={c.key}>
                                     <Link
@@ -457,6 +498,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                                     >
                                         <span className="al-subitem-icon" aria-hidden>{c.icon}</span>
                                         <span className="al-item-label">{c.label}</span>
+                                        {!!waiting && (
+                                            <span className={`al-subcount${c.counter === 'feedback' ? ' is-quiet' : ''}`}
+                                                aria-label={c.counter === 'feedback' ? `${waiting} to read` : `${waiting} unread`}>
+                                                {waiting > 99 ? '99+' : waiting}
+                                            </span>
+                                        )}
                                     </Link>
                                 </li>
                             );
@@ -572,6 +619,20 @@ const Sidebar: React.FC<SidebarProps> = ({
                 ))}
             </nav>
 
+            {learning && (
+                <Tooltip title={collapsed ? learning.label : undefined} placement="right">
+                    <a href={learning.href} className="al-switch" onClick={onClose} aria-label={learning.label}>
+                        <span className="al-switch-ico" aria-hidden><SwapOutlined /></span>
+                        {!collapsed && (
+                            <span className="al-switch-text">
+                                <strong>{learning.label}</strong>
+                                <span>{learning.hint}</span>
+                            </span>
+                        )}
+                    </a>
+                </Tooltip>
+            )}
+
             <div className="al-foot">
                 <Tooltip title={collapsed ? `${fullName} · Profile settings` : undefined} placement="right">
                     <Link to="/app/profile" className="al-account" onClick={onClose} aria-label="Profile settings">
@@ -644,6 +705,42 @@ const Layout: React.FC = () => {
             duration: 8,
             btn: (
                 <Button type="primary" size="small" onClick={() => { notice.destroy(`promo-${registration.promotion_id}-${registration.full_name}`); navigate(`/app/marketing/${registration.promotion_id}`); }}>
+                    Open
+                </Button>
+            ),
+        });
+    });
+
+    // Meeting requests of website learners waiting for an administrator (administrators only).
+    const meetingAsks = useMeetingRequestAlerts(isAdmin, () => {
+        if (location.pathname === '/app/meetings') return;
+        notice.open({
+            key: 'meeting-request',
+            message: 'New meeting request',
+            description: 'A learner asked for a meeting. Schedule it or answer from Live meetings.',
+            icon: <VideoCameraOutlined style={{ color: '#dc2626' }} />,
+            placement: 'bottomRight',
+            duration: 8,
+            btn: (
+                <Button type="primary" size="small" onClick={() => { notice.destroy('meeting-request'); navigate('/app/meetings?tab=requests'); }}>
+                    Open
+                </Button>
+            ),
+        });
+    });
+
+    // Support of the learning space: learners' messages nobody has read yet, and new feedback (administrators only).
+    const help = useHelpAlerts(isAdmin, (arrival) => {
+        if (location.pathname === '/app/online-courses/support') return;
+        notice.open({
+            key: `support-${arrival.id}`,
+            message: arrival.kind === 'ticket' ? 'New support ticket' : 'New message in Support',
+            description: `${arrival.from || 'A learner'}${arrival.ref ? ` · ${arrival.ref}` : ''}${arrival.subject ? `: “${arrival.subject}”` : ''}`,
+            icon: <CustomerServiceOutlined style={{ color: '#dc2626' }} />,
+            placement: 'bottomRight',
+            duration: 8,
+            btn: (
+                <Button type="primary" size="small" onClick={() => { notice.destroy(`support-${arrival.id}`); navigate(`/app/online-courses/support?ticket=${arrival.id}`); }}>
                     Open
                 </Button>
             ),
@@ -742,8 +839,18 @@ const Layout: React.FC = () => {
 
     const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Account';
     const logoutLabel = bilingual ? tr('Log out', 'Se déconnecter') : 'Log out';
+    // One account, two platforms: this one, and the learning platform (the courses, /learn/).
+    // A student, a teacher, an administrator and a learner have both. A company account has
+    // its exam space only, so nothing is offered to it.
+    const hasLearning = !org && (role === 'admin' || role === 'teacher' || role === 'student' || user?.role === 'learner');
+    const learning = hasLearning ? {
+        href: bilingual && lang === 'fr' ? '/fr/apprendre/' : '/learn/',
+        label: bilingual ? tr('Switch to learning platform', 'Passer à la plateforme d’apprentissage') : 'Switch to learning platform',
+        hint: bilingual ? tr('Courses, practice and games', 'Cours, entraînement et jeux') : 'Courses, practice and games',
+    } : null;
     const accountItems: MenuProps['items'] = [
         { key: 'profile', icon: <SettingOutlined />, label: bilingual ? tr('Profile settings', 'Mon profil') : 'Profile settings', onClick: () => navigate('/app/profile') },
+        ...(learning ? [{ key: 'learning', icon: <SwapOutlined />, label: learning.label, onClick: () => { window.location.assign(learning.href); } }] : []),
         { type: 'divider' },
         { key: 'logout', icon: <LogoutOutlined />, label: logoutLabel, danger: true, onClick: handleLogout },
     ];
@@ -769,7 +876,7 @@ const Layout: React.FC = () => {
                 >
                     <Sidebar
                         groups={nav}
-                        counters={{ demoRequests: demo.waiting, registrations: promo.waiting }}
+                        counters={{ demoRequests: demo.waiting, registrations: promo.waiting, support: help.support, feedback: help.feedback, meetingRequests: meetingAsks.pending }}
                         role={role}
                         collapsed={false}
                         activeKey={activeKey}
@@ -783,12 +890,13 @@ const Layout: React.FC = () => {
                         brand={brand}
                         meta={meta}
                         logoutLabel={logoutLabel}
+                        learning={learning}
                     />
                 </Drawer>
             ) : (
                 <Sidebar
                     groups={nav}
-                    counters={{ demoRequests: demo.waiting, registrations: promo.waiting }}
+                    counters={{ demoRequests: demo.waiting, registrations: promo.waiting, support: help.support, feedback: help.feedback, meetingRequests: meetingAsks.pending }}
                     role={role}
                     collapsed={collapsed}
                     activeKey={activeKey}
@@ -800,6 +908,7 @@ const Layout: React.FC = () => {
                     brand={brand}
                     meta={meta}
                     logoutLabel={logoutLabel}
+                    learning={learning}
                 />
             )}
 

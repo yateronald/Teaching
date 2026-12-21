@@ -1,9 +1,10 @@
 // Words of the points program, English and French.
+import { dateTag } from '../../locale/core';
 import type { Lang } from '../types';
 import type { EntryKind, PlanPeriod } from './api';
 
 const fmt = (lang: Lang) => (n: number) => Math.round(n).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA');
-const dateFmt = (lang: Lang) => (iso: string) => new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
+const dateFmt = (lang: Lang) => (iso: string) => new Date(iso).toLocaleDateString(dateTag(lang, 'en-CA', 'fr-CA'), { day: 'numeric', month: 'short', year: 'numeric' });
 
 const EN = {
   num: fmt('en'),
@@ -30,8 +31,8 @@ const EN = {
     spent: 'Exchanged',
     holdHelp: (d: number, p: number) => `Points on hold become yours after a check period of ${d} days (${p} days for a payment).`,
     frozen: 'Your points are paused while our team checks your account. Write to us if you have a question.',
-    nextReward: (left: string, days: number) => `${left} more points for ${days} days of Premium`,
-    rewardReady: (days: number) => `You can get ${days} days of Premium now`,
+    nextReward: (left: string, days: number, tier: string) => `${left} more points for ${days} days of ${tier}`,
+    rewardReady: (days: number, tier: string) => `You can get ${days} days of ${tier} now`,
     rewardReadySoon: (days: number) => `Enough for ${days} days of Premium when the rewards open`,
     seeRewards: 'See the rewards',
     invite: 'Invite a friend',
@@ -81,7 +82,7 @@ const EN = {
   },
   shop: {
     title: 'Rewards',
-    sub: 'Turn your points into Premium. The days start after your current plan, so nothing is lost.',
+    sub: (tier: string) => `Exchange points for ${tier} days. They start after your current plan ends.`,
     item: (days: number, tier: string) => `${days} days of ${tier}`,
     cta: 'Exchange',
     need: (n: string) => `${n} more points`,
@@ -183,8 +184,8 @@ const FR: Copy = {
     spent: 'Échangés',
     holdHelp: (d, p) => `Les points en attente sont à vous après une période de vérification de ${d} jours (${p} jours pour un paiement).`,
     frozen: 'Vos points sont suspendus pendant que notre équipe vérifie votre compte. Écrivez-nous si vous avez une question.',
-    nextReward: (left, days) => `Encore ${left} points pour ${days} jours de Premium`,
-    rewardReady: (days) => `Vous pouvez obtenir ${days} jours de Premium maintenant`,
+    nextReward: (left, days, tier) => `Encore ${left} points pour ${days} jours de ${tier}`,
+    rewardReady: (days, tier) => `Vous pouvez obtenir ${days} jours de ${tier} maintenant`,
     rewardReadySoon: (days) => `De quoi obtenir ${days} jours de Premium à l’ouverture des récompenses`,
     seeRewards: 'Voir les récompenses',
     invite: 'Inviter un ami',
@@ -234,7 +235,7 @@ const FR: Copy = {
   },
   shop: {
     title: 'Récompenses',
-    sub: 'Échangez vos points contre du Premium. Les jours commencent après votre formule actuelle : rien n’est perdu.',
+    sub: tier => `Échangez vos points contre des jours ${tier}. Ils s’ajoutent à la fin de votre abonnement actuel.`,
     item: (days, tier) => `${days} jours de ${tier}`,
     cta: 'Échanger',
     need: (n) => `Encore ${n} points`,

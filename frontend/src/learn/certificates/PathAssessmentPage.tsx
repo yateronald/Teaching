@@ -7,6 +7,7 @@ import {
 } from '@ant-design/icons';
 import { apiUrl, siteApi, type ApiError } from '../account/api';
 import { AccessGate } from '../account/AccessGate';
+import { errorText } from '../account/copy';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { useAccount } from '../account/store';
 import { BRAND_LOGO } from '../../components/Landing/landingContent';
@@ -18,6 +19,7 @@ import { goalById } from '../studyPath/copy';
 import { isCanadaExamGoal, type StudyGoalId } from '../studyPath/types';
 import { UI } from '../ui';
 import { tx, type Lang, type Level } from '../types';
+import { dateTag } from '../../locale/core';
 import { loadQuizTexts } from '../../locale/packs';
 import { AssessmentExamConsole } from './AssessmentExamConsole';
 import {
@@ -151,7 +153,7 @@ function Assessment({ lang, goal, level }: Props) {
           : 'Final exams and new certificates are currently paused by the administrator.');
         setRefresh(n => n + 1);
       } else if (code === 'MODULES_INCOMPLETE') {
-        setError(err.error || (fr
+        setError(errorText(lang, err, fr
           ? 'Validez tous les modules du parcours avant de commencer l’examen final.'
           : 'Pass every module assessment in this study path before starting the final exam.'));
         setRefresh(n => n + 1);
@@ -163,9 +165,9 @@ function Assessment({ lang, goal, level }: Props) {
       } else if (code === 'PREMIUM_REQUIRED') {
         setError(fr ? 'Un accès Premium est requis pour passer l’examen final.' : 'Premium access is required to take a path final exam.');
       } else if (code === 'NAME_REQUIRED') {
-        setError(err.error || (fr ? 'Ajoutez votre prénom et votre nom sur votre compte.' : 'Add your first and last name to your account first.'));
+        setError(errorText(lang, err, fr ? 'Ajoutez votre prénom et votre nom sur votre compte.' : 'Add your first and last name to your account first.'));
       } else {
-        setError(err?.error || (fr ? 'Une erreur est survenue. Veuillez réessayer.' : 'Something went wrong. Please try again.'));
+        setError(errorText(lang, err, fr ? 'Une erreur est survenue. Veuillez réessayer.' : 'Something went wrong. Please try again.'));
       }
     } finally {
       setBusy(false);
@@ -485,7 +487,7 @@ function CertificateCard({ certificate, lang, busy, retry }: {
 }) {
   const fr = lang === 'fr';
   const scorePct = certificate.scorePercent ?? (certificate.total > 0 ? Math.round((certificate.correct * 100) / certificate.total) : 0);
-  const locale = fr ? 'fr-FR' : 'en-GB';
+  const locale = dateTag(fr ? 'fr' : 'en');
 
   return (
     <section className="lfc-panel lfc-earned">

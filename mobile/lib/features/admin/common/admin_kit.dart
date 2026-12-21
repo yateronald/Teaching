@@ -4,6 +4,7 @@ import '../../../core/api/api_error.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
+import '../../../core/navigation/space_shell.dart';
 import '../../../core/responsive/responsive_layout.dart';
 
 // ════════════════════════════════════════════════════════════════════════
@@ -175,6 +176,10 @@ class AdminHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final narrow = MediaQuery.sizeOf(context).width < 560;
+    // The bar above the page already carries the screen's name: saying it
+    // twice costs a line of a small screen.
+    final showTitle = SpaceScope.titleOf(context) != title;
+    if (!showTitle && overline == null && subtitle == null && actions.isEmpty) return const SizedBox.shrink();
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -188,21 +193,25 @@ class AdminHeader extends StatelessWidget {
               fontSize: 11,
             ),
           ),
-        if (overline != null) const SizedBox(height: 4),
-        Text(title, style: AppTypography.headlineSmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w800)),
+        if (overline != null && (showTitle || subtitle != null)) const SizedBox(height: 4),
+        if (showTitle)
+          Text(title, style: AppTypography.headlineSmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w800)),
         if (subtitle != null) ...[
-          const SizedBox(height: 4),
-          Text(subtitle!, style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted, height: 1.4)),
+          if (showTitle) const SizedBox(height: 4),
+          Text(subtitle!, style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted, height: 1.4, fontSize: 12.5)),
         ],
       ],
     );
-    if (actions.isEmpty) return Padding(padding: const EdgeInsets.only(bottom: 18), child: text);
+    if (actions.isEmpty) return Padding(padding: const EdgeInsets.only(bottom: 16), child: text);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 16),
       child: narrow
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [text, const SizedBox(height: 12), Wrap(spacing: 8, runSpacing: 8, children: actions)],
+              children: [
+                if (showTitle || overline != null || subtitle != null) ...[text, const SizedBox(height: 12)],
+                Wrap(spacing: 8, runSpacing: 8, children: actions),
+              ],
             )
           : Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,10 +249,10 @@ class AdminCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.pureWhite,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
         boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.025), blurRadius: 10, offset: const Offset(0, 3)),
+          BoxShadow(color: AppColors.frenchNavy.withValues(alpha: 0.035), blurRadius: 8, offset: const Offset(0, 2)),
         ],
       ),
       child: Column(
@@ -255,15 +264,8 @@ class AdminCard extends StatelessWidget {
               child: Row(
                 children: [
                   if (icon != null) ...[
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: (accent ?? AppColors.adminAccent).withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Icon(icon, size: 16, color: accent ?? AppColors.adminAccent),
-                    ),
-                    const SizedBox(width: 10),
+                    Icon(icon, size: 18, color: accent ?? AppColors.adminAccent),
+                    const SizedBox(width: 8),
                   ],
                   Expanded(
                     child: Text(
@@ -325,6 +327,32 @@ class AdminGrid extends StatelessWidget {
     return LayoutBuilder(builder: (context, c) {
       final cols = ((c.maxWidth + spacing) / (minTileWidth + spacing)).floor().clamp(1, maxColumns);
       final width = (c.maxWidth - spacing * (cols - 1)) / cols;
+      // Figures side by side read as one row only when their boxes end on the
+      // same line: a row of tiles takes the height of its tallest one.
+      if (cols > 1 && children.isNotEmpty && children.every((w) => w is StatTile)) {
+        // Rows are balanced (five tiles on four columns sit 3 + 2, not 4 + 1)
+        // and a shorter last row shares the whole width.
+        final rows = (children.length / cols).ceil();
+        final perRow = (children.length / rows).ceil();
+        return Column(
+          children: [
+            for (var i = 0; i < children.length; i += perRow) ...[
+              if (i > 0) SizedBox(height: spacing),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var j = i; j < i + perRow && j < children.length; j++) ...[
+                      if (j > i) SizedBox(width: spacing),
+                      Expanded(child: children[j]),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ],
+        );
+      }
       return Wrap(
         spacing: spacing,
         runSpacing: spacing,
@@ -392,24 +420,72 @@ class AdminFilterChips<T> extends StatelessWidget {
           for (final o in options)
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: ChoiceChip(
-                label: Text(o.count == null ? o.label : '${o.label}  ${o.count}'),
+              child: _FilterChoice(
+                label: o.label,
+                count: o.count,
                 selected: o.value == selected,
-                onSelected: (_) => onSelected(o.value),
-                showCheckmark: false,
-                labelStyle: AppTypography.caption.copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12.5,
-                  color: o.value == selected ? AppColors.pureWhite : AppColors.text,
-                ),
-                selectedColor: AppColors.adminAccent,
-                backgroundColor: AppColors.pureWhite,
-                side: BorderSide(color: o.value == selected ? AppColors.adminAccent : AppColors.border),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                visualDensity: VisualDensity.compact,
+                onTap: () => onSelected(o.value),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _FilterChoice extends StatelessWidget {
+  final String label;
+  final int? count;
+  final bool selected;
+  final VoidCallback onTap;
+  const _FilterChoice({required this.label, required this.count, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = selected ? AppColors.adminAccent : AppColors.text;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.adminAccentBg : AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(8),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 36),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: selected ? AppColors.adminAccent : AppColors.border, width: selected ? 1.4 : 1),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: AppTypography.caption.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    fontSize: 12.5,
+                    color: ink,
+                  ),
+                ),
+                if (count != null) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    '$count',
+                    style: AppTypography.caption.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                      color: selected ? AppColors.adminAccent : AppColors.textSubtle,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -448,11 +524,10 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: solid ? color : color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(20),
-        border: solid ? null : Border.all(color: color.withValues(alpha: 0.25)),
+        color: solid ? color : color.withValues(alpha: 0.09),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -558,48 +633,68 @@ class StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.pureWhite,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(7),
-                    decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(9)),
-                    child: Icon(icon, size: 18, color: color),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600, height: 1.25),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                  const Spacer(),
-                  if (onTap != null) const Icon(Icons.arrow_forward, size: 15, color: AppColors.textSubtle),
+                  const SizedBox(width: 6),
+                  Icon(icon, size: 18, color: color),
                 ],
               ),
-              const SizedBox(height: 12),
-              Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 2),
+              const SizedBox(height: 8),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
                   value,
-                  style: AppTypography.headlineMedium.copyWith(color: AppColors.ink, fontWeight: FontWeight.w800),
+                  style: AppTypography.headlineMedium.copyWith(
+                    color: AppColors.ink,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
               if (sub != null) ...[
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   sub!,
-                  style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                  style: AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.3),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
+                ),
+              ],
+              if (onTap != null) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text(
+                      context.isFrench ? 'Ouvrir' : 'Open',
+                      style: AppTypography.caption.copyWith(color: color, fontWeight: FontWeight.w700, fontSize: 11.5),
+                    ),
+                    const SizedBox(width: 3),
+                    Icon(Icons.arrow_forward, size: 12, color: color),
+                  ],
                 ),
               ],
             ],
@@ -662,15 +757,11 @@ class AdminEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: const BoxDecoration(color: AppColors.adminAccentBg, shape: BoxShape.circle),
-            child: Icon(icon, size: 28, color: AppColors.adminAccent),
-          ),
-          const SizedBox(height: 12),
+          Icon(icon, size: 32, color: AppColors.textSubtle),
+          const SizedBox(height: 10),
           Text(title, textAlign: TextAlign.center, style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700)),
           if (message != null) ...[
             const SizedBox(height: 4),
@@ -777,13 +868,32 @@ Future<T?> showAdminPanel<T>(BuildContext context, {required WidgetBuilder build
       ),
     );
   }
+  // On a phone the panel is a sheet: a small grab bar on the same white as the
+  // title below it, so the two read as one header.
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: AppColors.frenchPaper,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-    builder: (ctx) => FractionallySizedBox(heightFactor: 0.94, child: builder(ctx)),
+    showDragHandle: false,
+    backgroundColor: AppColors.pureWhite,
+    clipBehavior: Clip.antiAlias,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
+    builder: (ctx) => FractionallySizedBox(
+      heightFactor: 0.94,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2)),
+            ),
+          ),
+          Expanded(child: ColoredBox(color: AppColors.frenchPaper, child: builder(ctx))),
+        ],
+      ),
+    ),
   );
 }
 
@@ -812,7 +922,7 @@ class AdminPanel extends StatelessWidget {
       children: [
         Container(
           color: AppColors.pureWhite,
-          padding: const EdgeInsets.fromLTRB(18, 14, 8, 12),
+          padding: const EdgeInsets.fromLTRB(18, 10, 8, 12),
           child: Row(
             children: [
               if (leading != null) ...[leading!, const SizedBox(width: 12)],
@@ -1012,6 +1122,9 @@ class AdminSelect<T> extends StatelessWidget {
         initialValue: options.any((o) => o.value == value) ? value : null,
         isExpanded: true,
         validator: validator,
+        dropdownColor: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(10),
+        icon: const Icon(Icons.expand_more, color: AppColors.textMuted),
         decoration: adminInputDecoration(label),
         items: [
           for (final o in options)

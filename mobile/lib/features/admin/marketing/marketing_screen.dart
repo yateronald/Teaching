@@ -61,8 +61,9 @@ class _MarketingScreenState extends ConsumerState<MarketingScreen> {
     }
   }
 
-  bool _matches(Campaign c, String filter) => switch (filter) {
-    'all' => true,
+  /// "All" leaves the archived campaigns out, as on the website; a search still finds them.
+  bool _matches(Campaign c, String filter, {bool searching = false}) => switch (filter) {
+    'all' => searching || c.state != 'archived',
     'waiting' => c.newRegistrations > 0,
     _ => c.state == filter,
   };
@@ -70,7 +71,7 @@ class _MarketingScreenState extends ConsumerState<MarketingScreen> {
   List<Campaign> get _filtered {
     final q = _search.trim().toLowerCase();
     return _campaigns.where((c) {
-      if (!_matches(c, _filter)) return false;
+      if (!_matches(c, _filter, searching: q.isNotEmpty)) return false;
       if (q.isEmpty) return true;
       return '${c.title(true)} ${c.title(false)} ${c.slug} ${c.teacher ?? ''}'.toLowerCase().contains(q);
     }).toList();
@@ -109,7 +110,7 @@ class _MarketingScreenState extends ConsumerState<MarketingScreen> {
     final list = _filtered;
     int count(String f) => _campaigns.where((c) => _matches(c, f)).length;
     final filters = [
-      FilterOption('all', fr ? 'Toutes' : 'All', count: _campaigns.length),
+      FilterOption('all', fr ? 'Toutes' : 'All', count: count('all')),
       FilterOption('live', fr ? 'En ligne' : 'Live', count: count('live')),
       FilterOption('scheduled', fr ? 'Programmées' : 'Scheduled', count: count('scheduled')),
       FilterOption('draft', fr ? 'Brouillons' : 'Drafts', count: count('draft')),
@@ -358,6 +359,21 @@ class _CampaignCard extends StatelessWidget {
                           icon: Icons.visibility_outlined,
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      [
+                        c.lastRegistrationAt == null
+                            ? (fr ? 'Personne pour l’instant' : 'Nobody yet')
+                            : (fr
+                                  ? 'Dernière inscription ${AdminFmt.relative(context, c.lastRegistrationAt)}'
+                                  : 'Last registration ${AdminFmt.relative(context, c.lastRegistrationAt)}'),
+                        if (c.views > 0)
+                          fr ? '${campaignRate(c.registrations, c.views)} des visiteurs s’inscrivent' : '${campaignRate(c.registrations, c.views)} of visitors register',
+                      ].join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
                   ],
                 ),

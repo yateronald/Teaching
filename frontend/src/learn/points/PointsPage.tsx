@@ -23,6 +23,10 @@ import { pointsCopy, type PointsCopy } from './copy';
 import { PointsCoin } from './PointsPill';
 import { markSeenBalance, setPoints } from './store';
 import './points.css';
+import { PersonalArt } from '../workspace/Personal';
+import { PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
+import { PageSkeleton } from '../workspace/Skeleton';
 
 type Notice = { ok: boolean; text: string } | null;
 
@@ -41,6 +45,11 @@ function levelOf(qualified: number, thresholds: number[]) {
 }
 
 export default function PointsPage({ lang }: { lang: Lang }) {
+  const account = useAccount();
+  return <PointsAccount key={account.user?.id ?? 'guest'} lang={lang} />;
+}
+
+function PointsAccount({ lang }: { lang: Lang }) {
   const t = pointsCopy(lang);
   const account = useAccount();
   const mounted = useMounted();
@@ -95,15 +104,15 @@ export default function PointsPage({ lang }: { lang: Lang }) {
   const seo = { title: t.page.metaTitle, description: t.page.metaDesc, path: habitPath('points', lang), noindex: true };
   return (
     <LearnShell lang={lang} alternates={{ en: habitPath('points', 'en'), fr: habitPath('points', 'fr') }} seo={seo}>
-      <section className="hb-page pts-page">
-        <div className="lp-wrap">
-          <div className="hb-page-head">
+      <section className={userId ? "ps-page pts-page" : "hb-page pts-page"}>
+        <div className={userId ? "lp-wrap ws-section" : "lp-wrap"}>
+          {userId ? <PageHead title={workspaceCopy(lang).points} sub={workspaceCopy(lang).pointsSub} /> : <div className="hb-page-head">
             <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [t.page.crumb]]} />
             <h1 className="pts-title"><PointsCoin size={30} /> {t.page.title}</h1>
             <p>{t.page.sub}</p>
-          </div>
+          </div>}
 
-          {state === 'loading' && <div className="hb-card pts-state" role="status"><LoadingOutlined /> {t.page.loading}</div>}
+          {state === 'loading' && <PageSkeleton lang={lang} kind="points" title={false} />}
           {state === 'error' && (
             <div className="hb-card pts-state">
               <p className="hb-msg is-err" style={{ marginTop: 0 }}>{t.page.error}</p>
@@ -157,8 +166,30 @@ function Program({ lang, t, me, notice, onDismiss, onExchange }: {
   lang: Lang; t: PointsCopy; me: PointsMe; notice: Notice; onDismiss: () => void; onExchange: (r: ShopReward) => void;
 }) {
   const tier = me.policy.shop.tier === 'premium' ? 'Premium' : 'Standard';
-  const rewards = useMemo(() => [...me.policy.shop.rewards].sort((a, b) => a.points - b.points), [me.policy.shop.rewards]);
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const rewards = useMemo(() => me.policy.shop.rewards.filter(r => r.active !== false && r.points > 0 && r.days > 0).sort((a, b) => a.points - b.points), [me.policy.shop.rewards]);
+  const c = workspaceCopy(lang);
+  // While the rewards cannot be exchanged yet (courses are free, the shop is paused, a team
+  // account), the page opens on what the learner can do now: earn points.
+  const canExchange = me.shop.open && !me.staff && !me.wallet.frozen;
+  const [tab, setTab] = useState(canExchange ? 'rewards' : 'earn');
+  const nav = useRef<HTMLDivElement>(null);
+  const go = (key: string) => {
+    setTab(key);
+    requestAnimationFrame(() => {
+      const bar = nav.current;
+      if (!bar) return;
+      const { top, bottom } = bar.getBoundingClientRect();
+      if (top < 70 || bottom > window.innerHeight * 0.6) bar.scrollIntoView({ block: 'start' });
+      bar.querySelector<HTMLButtonElement>(`[data-view="${key}"]`)?.focus({ preventScroll: true });
+    });
+  };
+  const rewardsTab = ['rewards', c.rewards, <GiftOutlined />] as const;
+  const sections = [
+    ...(canExchange ? [rewardsTab] : []),
+    ['earn', c.earn, <AimOutlined />] as const, ['invite', c.invites, <TeamOutlined />] as const,
+    ...(canExchange ? [] : [rewardsTab]),
+    ['history', c.ledger, <ClockCircleOutlined />] as const,
+  ];
 
   if (!me.enabled) {
     return <div className="hb-card pts-state"><InfoCircleOutlined /> {t.page.paused}</div>;
@@ -172,7 +203,7 @@ function Program({ lang, t, me, notice, onDismiss, onExchange }: {
         </div>
       )}
 
-      <Hero lang={lang} t={t} me={me} rewards={rewards} tier={tier} onRewards={() => scrollTo('pts-rewards')} onInvite={() => scrollTo('pts-invite')} />
+      <Hero lang={lang} t={t} me={me} rewards={rewards} tier={tier} canExchange={canExchange} onRewards={() => go('rewards')} onInvite={() => go('invite')} />
 
       {notice && (
         <div className={`pts-notice ${notice.ok ? 'is-ok' : 'is-err'}`} role="status">
@@ -182,41 +213,49 @@ function Program({ lang, t, me, notice, onDismiss, onExchange }: {
         </div>
       )}
 
-      <div className="pts-grid">
+      <div className="ps-tabs ps-program-tabs" ref={nav}>
+        {sections.map(([key, label, icon]) => <button key={key} type="button" data-view={key}
+          aria-pressed={tab === key} onClick={() => go(key)}>{icon}{label}</button>)}
+      </div>
+      {tab === 'rewards' && <div className="pts-grid">
+        <RewardsSection t={t} me={me} rewards={rewards} tier={tier} onExchange={onExchange} />
+        <HistorySection t={t} history={me.history.slice(0, 4)} more={me.history.length > 4 ? () => go('history') : undefined} />
+      </div>}
+      {tab === 'invite' && <div className="pts-grid">
         <div className="pts-col">
           <InviteSection lang={lang} t={t} me={me} />
-          <RewardsSection t={t} me={me} rewards={rewards} tier={tier} onExchange={onExchange} />
           <FriendsSection t={t} friends={me.friends} />
-          <HistorySection t={t} history={me.history} />
         </div>
-        <aside className="pts-col">
-          <LevelSection t={t} me={me} />
-          <EarnSection t={t} me={me} />
-          <RulesSection lang={lang} t={t} me={me} />
-        </aside>
-      </div>
+        <LevelSection t={t} me={me} />
+      </div>}
+      {tab === 'earn' && <div className="pts-grid">
+        <EarnSection t={t} me={me} />
+        <RulesSection lang={lang} t={t} me={me} />
+      </div>}
+      {tab === 'history' && <HistorySection t={t} history={me.history} />}
     </>
   );
 }
 
-function Hero({ lang, t, me, rewards, tier, onRewards, onInvite }: {
-  lang: Lang; t: PointsCopy; me: PointsMe; rewards: ShopReward[]; tier: string; onRewards: () => void; onInvite: () => void;
+function Hero({ lang, t, me, rewards, tier, canExchange, onRewards, onInvite }: {
+  lang: Lang; t: PointsCopy; me: PointsMe; rewards: ShopReward[]; tier: string; canExchange: boolean; onRewards: () => void; onInvite: () => void;
 }) {
   const { balance, pending, earned, spent, frozen } = me.wallet;
   const level = levelOf(me.level.qualified, me.level.thresholds);
   const affordable = rewards.filter(r => r.points <= balance).pop();
   const next = rewards.find(r => r.points > balance);
   const target = next ?? affordable;
-  const pct = target ? Math.min(100, Math.round((balance / target.points) * 100)) : 0;
+  const pct = target ? Math.max(0, Math.min(100, (balance / target.points) * 100)) : 0;
+  const ready = me.shop.open && !me.staff && !frozen;
   return (
     <section className="pts-hero" aria-label={t.hero.kicker}>
       <div className="pts-hero-main">
+        <PersonalArt kind="points" />
         <div className="pts-hero-top">
           <span className="pts-hero-kicker">{t.hero.kicker}</span>
           <span className={`pts-level-chip is-l${level}`}><TrophyOutlined aria-hidden /> {t.levels[level]}</span>
         </div>
         <div className="pts-balance">
-          <PointsCoin size={46} />
           <strong>{t.num(balance)}</strong>
           <span>{t.hero.available}</span>
         </div>
@@ -238,23 +277,27 @@ function Hero({ lang, t, me, rewards, tier, onRewards, onInvite }: {
               <span className="pts-goal-days"><strong>{target.days}</strong> {lang === 'fr' ? 'jours' : 'days'}</span>
               <span className="pts-goal-tier"><CrownOutlined aria-hidden /> {tier}</span>
             </div>
-            <div className="pts-meter" role="progressbar" aria-valuemin={0} aria-valuemax={target.points} aria-valuenow={Math.min(balance, target.points)} aria-label={t.shop.item(target.days, tier)}>
+            <div className="pts-meter" role="progressbar" aria-valuemin={0} aria-valuemax={target.points} aria-valuenow={Math.max(0, Math.min(balance, target.points))} aria-label={t.shop.item(target.days, tier)}>
               <i style={{ width: `${pct}%` }} />
             </div>
             <p className="pts-goal-txt">
               {next
-                ? t.hero.nextReward(t.num(next.points - balance), next.days)
-                : me.shop.open ? t.hero.rewardReady(target.days) : t.hero.rewardReadySoon(target.days)}
+                ? t.hero.nextReward(t.num(next.points - balance), next.days, tier)
+                : ready && target.days + me.shop.usedDays <= me.policy.shop.maxDaysPerYear
+                  ? t.hero.rewardReady(target.days, tier) : t.shop.item(target.days, tier)}
             </p>
-            <p className="pts-goal-sub">{t.num(Math.min(balance, target.points))} / {t.num(target.points)}</p>
+            <p className="pts-goal-sub">{t.num(Math.max(0, Math.min(balance, target.points)))} / {t.num(target.points)}</p>
             {next && affordable && (
-              <p className="pts-goal-ready"><CheckCircleFilled aria-hidden /> {me.shop.open ? t.hero.rewardReady(affordable.days) : t.hero.rewardReadySoon(affordable.days)}</p>
+              <p className="pts-goal-ready"><CheckCircleFilled aria-hidden /> {ready && affordable.days + me.shop.usedDays <= me.policy.shop.maxDaysPerYear
+                ? t.hero.rewardReady(affordable.days, tier) : t.shop.item(affordable.days, tier)}</p>
             )}
           </>
         )}
         <div className="pts-hero-cta">
-          <button type="button" className="pts-btn-gold" onClick={onRewards}><GiftOutlined aria-hidden /> {t.hero.seeRewards}</button>
-          <button type="button" className="pts-btn-line" onClick={onInvite}><UserAddOutlined aria-hidden /> {t.hero.invite}</button>
+          {/* While rewards cannot be exchanged, earning comes first: inviting is the main button. */}
+          {canExchange && <button type="button" className="pts-btn-gold" onClick={onRewards}><GiftOutlined aria-hidden /> {t.hero.seeRewards}</button>}
+          <button type="button" className={canExchange ? 'pts-btn-line' : 'pts-btn-gold'} onClick={onInvite}><UserAddOutlined aria-hidden /> {t.hero.invite}</button>
+          {!canExchange && <button type="button" className="pts-btn-line" onClick={onRewards}><GiftOutlined aria-hidden /> {t.hero.seeRewards}</button>}
         </div>
       </div>
     </section>
@@ -335,10 +378,11 @@ function RewardsSection({ t, me, rewards, tier, onExchange }: {
         <span className="pts-ico is-gold"><CrownOutlined aria-hidden /></span>
         <div>
           <h2 id="pts-rewards-h" className="hb-h2">{t.shop.title}</h2>
-          <p className="hb-sub">{t.shop.sub}</p>
+          <p className="hb-sub">{t.shop.sub(tier)}</p>
         </div>
       </div>
       {closedText && <p className="pts-soon"><ClockCircleOutlined aria-hidden /> {closedText}</p>}
+      {!rewards.length && !closedText && <p className="pts-empty">{t.shop.closed}</p>}
       <ul className="pts-rewards">
         {rewards.map(r => {
           const enough = balance >= r.points;
@@ -433,7 +477,7 @@ function FriendsSection({ t, friends }: { t: PointsCopy; friends: FriendRow[] })
   );
 }
 
-function HistorySection({ t, history }: { t: PointsCopy; history: PointsEntry[] }) {
+function HistorySection({ t, history, more }: { t: PointsCopy; history: PointsEntry[]; more?: () => void }) {
   const [all, setAll] = useState(false);
   const shown = all ? history : history.slice(0, 8);
   return (
@@ -463,6 +507,7 @@ function HistorySection({ t, history }: { t: PointsCopy; history: PointsEntry[] 
           })}
         </ul>
       )}
+      {more && <button type="button" className="hb-link pts-more" onClick={more}>{t.history.showAll}</button>}
       {history.length > 8 && <button type="button" className="hb-link pts-more" onClick={() => setAll(v => !v)}>{all ? t.history.showLess : t.history.showAll}</button>}
     </section>
   );
@@ -486,7 +531,7 @@ function LevelSection({ t, me }: { t: PointsCopy; me: PointsMe }) {
           <p className="hb-sub">{t.level.friends(q)}</p>
         </div>
       </div>
-      {nextAt !== undefined && <div className="pts-meter is-navy" aria-hidden><i style={{ width: `${Math.max(4, pct)}%` }} /></div>}
+      {nextAt !== undefined && <div className="pts-meter is-navy" aria-hidden><i style={{ width: `${Math.max(0, pct)}%` }} /></div>}
       <p className="pts-small">
         {level === 0 ? t.level.first
           : nextAt === undefined ? t.level.top

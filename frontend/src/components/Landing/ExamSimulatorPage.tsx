@@ -18,7 +18,7 @@ import { useMounted } from '../../learn/shell';
 import { CheckoutReviewModal } from '../../learn/account/CheckoutReviewModal';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog, formatPeriodMeta,
-  formatPrice, launchExamPortalWithConfirm, type BillingPeriod, type PlanCatalog,
+  formatPrice, launchExamPortalWithConfirm, specialOfferOf, type BillingPeriod, type PlanCatalog,
   type PublicCatalogResponse,
 } from '../../learn/account/billingApi';
 import { accountPath } from '../../learn/account/paths';
@@ -153,7 +153,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
             <div className="lp-hero-bg" aria-hidden />
             <div className="lp-wrap es-hero-inner">
               <div className="es-hero-top">
-                <nav className="es-crumbs" aria-label="Breadcrumb">
+                <nav className="es-crumbs" aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}>
                   <Link to={PATHS[lang]}>{copy.breadcrumbHome}</Link>
                   <RightOutlined aria-hidden />
                   <span aria-current="page">{copy.breadcrumbCurrent}</span>
@@ -646,7 +646,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                   <li key={s.title}>
                     <span className="es-steps-num" aria-hidden>{idx + 1}</span>
                     <h3>{s.title}</h3>
-                    <p>{s.desc}</p>
+                    <p>{catalogRes?.provider === 'polar' && s.descPolar ? s.descPolar : s.desc}</p>
                   </li>
                 ))}
               </ol>
@@ -746,6 +746,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
             userEmail={account.user.email}
             isExtension={reviewState.isExtension}
             availablePeriods={examPeriods}
+            special={specialOfferOf(catalog, 'exam')}
             onSwitchPeriod={(nextP) => {
               setReviewState(prev => (prev ? { ...prev, period: nextP } : prev));
             }}

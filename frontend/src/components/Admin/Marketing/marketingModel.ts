@@ -248,14 +248,20 @@ export function ago(iso: string | null | undefined): string {
 }
 export const rate = (part: number, whole: number) => (whole > 0 ? `${Math.round((part / whole) * 1000) / 10} %` : '—');
 
+/**
+ * One cell of a CSV file, for every export of the admin (registrations, demo requests,
+ * email answers, learners): the values are typed by visitors, so a cell that starts like a
+ * formula is written as text (a spreadsheet never runs it), and quotes are doubled.
+ */
+export function csvCell(v: unknown): string {
+  const s = v === null || v === undefined ? '' : String(v);
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return /[",\r\n;]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
 /** The registrations of a campaign as a CSV file (opens in Excel, accents kept). */
 export function registrationsCsv(rows: Registration[]): string {
-  const cell = (v: unknown) => {
-    const s = v === null || v === undefined ? '' : String(v);
-    // A cell that starts like a formula is written as text: a spreadsheet never runs it.
-    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-    return /[",\n;]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-  };
+  const cell = csvCell;
   const head = ['Name', 'Email', 'Phone', 'Country', 'Level', 'Message', 'Status', 'Notes', 'Language', 'Came from', 'Page', 'Time zone', 'Registered at'];
   const lines = rows.map(r => [r.full_name, r.email, r.phone, r.country, r.level, r.message, REG_STATUS[r.status].label, r.notes, r.language.toUpperCase(),
     r.placement ? PLACE_LABEL[r.placement] : '', r.source_path, r.timezone, new Date(r.created_at).toISOString().replace('T', ' ').slice(0, 16)].map(cell).join(','));

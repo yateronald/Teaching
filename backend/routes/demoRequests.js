@@ -230,11 +230,13 @@ router.post('/', [
         });
 
     } catch (error) {
+        // The detail stays in the server log: this form is open to anyone, and a database
+        // message tells a stranger about our tables.
         console.error('Error creating demo request:', error);
-        res.status(500).json({ 
-            success: false, 
+        res.status(500).json({
+            success: false,
             message: 'Failed to submit demo request',
-            error: error.message 
+            error: 'Failed to submit demo request'
         });
     }
 });

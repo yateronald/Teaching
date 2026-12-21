@@ -10,6 +10,7 @@ import TimezoneSelect from './TimezoneSelect';
 import ExamGoalSection from '../Candidate/ExamGoalSection';
 import SignedInDevices from './SignedInDevices';
 import { resolveTimezone, timezoneLabel } from '../../utils/timezone';
+import { MIN_PASSWORD, passwordRefusal } from '../../utils/passwordRules';
 import { normalizePortalBranding, portalAntdTheme, shellAccentVars } from '../../utils/portalTheme';
 import '../Teacher/Teacher.css';
 import './Profile.css';
@@ -73,15 +74,15 @@ const useClock = (tz: string) => {
     }
 };
 
-/** 0–4 with a label; guidance only — the server requires 6+ characters. */
+/** 0–4 with a label; guidance only — the server requires MIN_PASSWORD characters and checks known breaches. */
 const passwordStrength = (pw: string) => {
     if (!pw) return { score: 0, label: '' };
     let score = 0;
-    if (pw.length >= 8) score++;
-    if (pw.length >= 12) score++;
+    if (pw.length >= MIN_PASSWORD) score++;
+    if (pw.length >= 14) score++;
     if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
     if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
-    if (pw.length < 6) score = 0;
+    if (pw.length < MIN_PASSWORD) score = 0;
     return { score, label: ['Too short', 'Weak', 'Fair', 'Good', 'Strong'][score] };
 };
 
@@ -216,6 +217,11 @@ const Profile: React.FC = () => {
         try {
             const result = await changePassword(v.currentPassword, v.newPassword);   // shows its own message
             if (result.success) { setPwOpen(false); pwForm.resetFields(); }
+            else {
+                // A refused new password (too short, too simple, in a known breach) is said here.
+                const why = passwordRefusal(result.code, (en) => en);
+                if (why) pwForm.setFields([{ name: 'newPassword', errors: [why] }]);
+            }
         } finally {
             setPwSaving(false);
         }
@@ -413,14 +419,14 @@ const Profile: React.FC = () => {
                     </Form.Item>
                     <Form.Item name="newPassword" label="New password" rules={[
                         { required: true, message: 'Enter a new password' },
-                        { min: 6, message: 'At least 6 characters' },
+                        { min: MIN_PASSWORD, message: `At least ${MIN_PASSWORD} characters` },
                         ({ getFieldValue }) => ({ validator: (_, v) => (v && v === getFieldValue('currentPassword') ? Promise.reject(new Error('Choose a password different from the current one')) : Promise.resolve()) }),
                     ]} extra={newPassword ? (
                         <span className={`pf-strength is-${strength.score}`}>
                             <span className="pf-strength-bars">{[1, 2, 3, 4].map(i => <i key={i} className={strength.score >= i ? 'is-on' : ''} />)}</span>
                             {strength.label}{strength.score < 3 && ' — longer, with mixed case, numbers and symbols, is stronger'}
                         </span>
-                    ) : 'At least 6 characters. 12 or more with a mix of characters is best.'}>
+                    ) : `At least ${MIN_PASSWORD} characters. 14 or more with a mix of characters is best.`}>
                         <Input.Password autoComplete="new-password" />
                     </Form.Item>
                     <Form.Item name="confirmPassword" label="Confirm new password" dependencies={['newPassword']} rules={[

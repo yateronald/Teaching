@@ -14,7 +14,8 @@ const upload = multer({
     dest: os.tmpdir(),
     limits: { fileSize: 200 * 1024 * 1024 }, // 200MB
     fileFilter: (req, file, cb) => {
-        const allowed = /jpeg|jpg|png|gif|mp4|avi|mov|webm|mp3|wav|ogg|m4a|pdf|doc|docx|ppt|pptx|xls|xlsx|txt|zip/;
+        // Whole extension only: unanchored, "docm" (macros) or "pdfx" would pass too.
+        const allowed = /^(jpeg|jpg|png|gif|mp4|avi|mov|webm|mp3|wav|ogg|m4a|pdf|doc|docx|ppt|pptx|xls|xlsx|txt|zip)$/;
         const ext = path.extname(file.originalname).toLowerCase().replace('.', '');
         if (allowed.test(ext)) return cb(null, true);
         cb(new Error('File type not allowed'));
@@ -365,6 +366,20 @@ router.put('/:id', [
             batchIds = req.body.batch_ids;
             if (!Array.isArray(batchIds)) batchIds = [batchIds];
             batchIds = batchIds.map(Number).filter(bid => bid > 0);
+
+            // Same rule as the upload: a teacher shares only with batches they teach. A batch the
+            // resource is already shared with may stay (an admin may have added it).
+            if (req.user.role === 'teacher' && batchIds.length > 0) {
+                const allowed = await req.db.all(
+                    `SELECT id FROM batches WHERE id = ANY($1::int[]) AND teacher_id = $2
+                     UNION
+                     SELECT batch_id AS id FROM resource_batches WHERE resource_id = $3 AND batch_id = ANY($1::int[])`,
+                    [batchIds, req.user.id, id]
+                );
+                const allowedIds = new Set(allowed.map(b => Number(b.id)));
+                const refused = batchIds.find(bId => !allowedIds.has(bId));
+                if (refused) return res.status(400).json({ error: `Invalid batch with ID: ${refused}` });
+            }
         }
 
         if (updates.length > 1) {

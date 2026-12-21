@@ -6,6 +6,7 @@
 
 import { imageUrl } from '../learn/categories';
 import { OFFERS_PATHS } from '../components/Landing/sitePages';
+import { dateTag } from '../locale/core';
 
 export type Lang = 'en' | 'fr';
 export type Kind = 'group_class' | 'offer' | 'event' | 'announcement';
@@ -163,7 +164,7 @@ const at = (day: string) => new Date(`${day}T12:00:00Z`);
 /** "11 January 2027" / "11 janvier 2027". */
 export function fmtDay(day: string | null, lang: Lang, opts: { year?: boolean; short?: boolean } = {}): string {
   if (!day) return '';
-  return at(day).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-GB', {
+  return at(day).toLocaleDateString(dateTag(lang, 'en-GB', 'fr-CA'), {
     day: 'numeric', month: opts.short ? 'short' : 'long', ...(opts.year === false ? {} : { year: 'numeric' }), timeZone: 'UTC',
   });
 }

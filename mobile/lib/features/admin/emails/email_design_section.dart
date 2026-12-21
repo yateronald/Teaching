@@ -8,6 +8,7 @@ import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import '../marketing/campaign_ai.dart' show AiMark;
 import '../marketing/marketing_model.dart' show campaignThemes;
+import 'email_color_sheet.dart';
 import 'email_model.dart';
 
 /// The art director can take a while.
@@ -38,6 +39,8 @@ class EmailDesignSection extends ConsumerStatefulWidget {
 class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
   String _style = 'professional';
   String _color = 'brand';
+  // The colour of their own the administrator asks the art director to build on.
+  String _custom = '#1d4577';
   String _header = 'auto';
   final _wishes = TextEditingController();
   bool _busy = false;
@@ -61,6 +64,46 @@ class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
     widget.onDesign(designCopy(next));
   }
 
+  /// The colours a tap can reuse: those of this design, the school's palettes, then the plain ones.
+  List<String> _palette() {
+    final out = <String>[];
+    void add(dynamic v) {
+      final hex = emailHex(J.s(v));
+      if (hex != null && !out.contains(hex)) out.add(hex);
+    }
+
+    J.map(_d['colors']).values.forEach(add);
+    for (final theme in J.map(J.map(widget.meta['design'])['brand']).values) {
+      J.map(theme).values.forEach(add);
+    }
+    ['#ffffff', '#f2f4f7', '#5b6578', '#1b2333', '#000000'].forEach(add);
+    return out.take(28).toList();
+  }
+
+  /// One colour of the design, changed alone.
+  Future<void> _pickColor(String key, String label) async {
+    final colors = J.map(_d['colors']);
+    final hex = await pickEmailColor(context, title: label, current: J.s(colors[key]), presets: _palette());
+    if (hex == null || !mounted || hex == emailHex(J.s(colors[key]))) return;
+    _before ??= designCopy(_d);
+    widget.onDesign({...designCopy(_d), 'colors': {...colors, key: hex}});
+  }
+
+  /// The art director's colour: one of the palettes, or the administrator's own.
+  Future<void> _wishColor(String value) async {
+    if (value != 'custom') {
+      setState(() => _color = value);
+      return;
+    }
+    final fr = context.isFrench;
+    final hex = await pickEmailColor(context, title: fr ? 'Ma couleur' : 'My colour', current: _custom, presets: _palette());
+    if (hex == null || !mounted) return;
+    setState(() {
+      _custom = hex;
+      _color = 'custom';
+    });
+  }
+
   Future<void> _propose() async {
     final lang = context.isFrench ? 'fr' : 'en';
     setState(() {
@@ -76,7 +119,12 @@ class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
             '/admin/email-campaigns/ai/designs',
             data: {
               'campaign': widget.email(),
-              'wishes': {'style': _style, 'color': _color == 'brand' ? 'navy' : _color, 'header': _header == 'auto' ? null : _header, 'notes': _wishes.text.trim()},
+              'wishes': {
+                'style': _style,
+                'color': _color == 'custom' ? _custom : (_color == 'brand' ? 'navy' : _color),
+                'header': _header == 'auto' ? null : _header,
+                'notes': _wishes.text.trim(),
+              },
               'model': widget.model,
               'lang': lang,
             },
@@ -170,9 +218,13 @@ class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
                     _chips<String>([for (final s in emailDesignStyles) (s, designStyleLabel(s, fr), null)], _style, _busy ? null : (v) => setState(() => _style = v), keyPrefix: 'email-style'),
                     _label(fr ? 'Couleurs' : 'Colours'),
                     _chips<String>(
-                      [('brand', fr ? 'Couleurs de l’école' : 'The school’s colours', null), for (final t in campaignThemes) (t.id, fr ? t.fr : t.en, t.a)],
+                      [
+                        ('brand', fr ? 'Couleurs de l’école' : 'The school’s colours', null),
+                        for (final t in campaignThemes) (t.id, fr ? t.fr : t.en, t.a),
+                        ('custom', fr ? 'Ma couleur' : 'My colour', emailHexColor(_custom)),
+                      ],
                       _color,
-                      _busy ? null : (v) => setState(() => _color = v),
+                      _busy ? null : _wishColor,
                       keyPrefix: 'email-color',
                     ),
                     _label(fr ? 'En-tête' : 'Header'),
@@ -289,11 +341,32 @@ class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
               ),
               _label(fr ? 'Carte' : 'Card'),
               _chips<String>([('shadow', fr ? 'Ombre' : 'Shadow', null), ('border', fr ? 'Bordure' : 'Border', null), ('flat', fr ? 'Plate' : 'Flat', null)], J.s(_d['card']), (v) => _set('card', v)),
-              const SizedBox(height: 6),
+              _label(fr ? 'Couleurs' : 'Colours'),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (key, label) in <(String, String)>[
+                    ('primary', fr ? 'Boutons et liens' : 'Buttons and links'),
+                    ('accent', 'Accent'),
+                    ('header_bg', fr ? 'En-tête' : 'Header'),
+                    ('header_text', fr ? 'Texte de l’en-tête' : 'Header text'),
+                    ('page_bg', fr ? 'Fond de page' : 'Page background'),
+                    ('card_bg', fr ? 'Carte' : 'Card'),
+                    ('heading', fr ? 'Titres' : 'Headings'),
+                    ('text', fr ? 'Texte' : 'Text'),
+                    ('muted', fr ? 'Petit texte' : 'Small text'),
+                    ('soft', fr ? 'Encadrés' : 'Boxes'),
+                  ])
+                    _swatch(key, label),
+                ],
+              ),
+              const SizedBox(height: 8),
               Text(
-                fr
-                    ? 'Les couleurs restent lisibles automatiquement (contraste ≥ 4,5:1). Chaque couleur se règle aussi une à une sur le site web.'
-                    : 'Colours are kept readable automatically (contrast ≥ 4.5:1). Each colour can also be set one by one on the website.',
+                [
+                  fr ? 'Les couleurs restent lisibles automatiquement (contraste ≥ 4,5:1).' : 'Colours are kept readable automatically (contrast ≥ 4.5:1).',
+                  if (_d['fixed'] is List && (_d['fixed'] as List).isNotEmpty) fr ? 'Certaines ont été ajustées pour rester lisibles.' : 'Some were adjusted to stay readable.',
+                ].join(' '),
                 style: AppTypography.caption.copyWith(color: AppColors.textMuted, height: 1.4),
               ),
             ],
@@ -358,6 +431,34 @@ class _EmailDesignSectionState extends ConsumerState<EmailDesignSection> {
       ),
     );
   }
+
+  /// One colour of the design: what it paints, and a tap to change it.
+  Widget _swatch(String key, String label) => Material(
+    color: AppColors.pureWhite,
+    borderRadius: BorderRadius.circular(8),
+    child: InkWell(
+      key: Key('email-design-color-$key'),
+      onTap: () => _pickColor(key, label),
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: AppColors.border)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(color: designColor(_d, key, AppColors.surfaceSoft), borderRadius: BorderRadius.circular(6), border: Border.all(color: AppColors.border)),
+            ),
+            const SizedBox(width: 8),
+            Text(label, style: AppTypography.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600)),
+          ],
+        ),
+      ),
+    ),
+  );
 
   Widget _label(String text) => Padding(
     padding: const EdgeInsets.only(top: 10, bottom: 6),

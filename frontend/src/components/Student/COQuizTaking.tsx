@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Drawer, Image, Modal, Segmented, Skeleton, message } from 'antd';
 import {
   AppstoreOutlined, CheckCircleFilled, ClockCircleOutlined, CloseCircleFilled, ExpandOutlined,
@@ -14,6 +14,7 @@ import { NCLC_MIN_SCORE } from '../Candidate/candidateModel';
 import ExamFrame, { useExamRoot } from '../ExamSim/ExamFrame';
 import CoAudioPlayer from '../ExamSim/CoAudioPlayer';
 import { useCoMedia } from '../ExamSim/coMediaEngine';
+import { ExamFilesContext } from '../ExamSim/examFiles';
 import { clock } from '../ExamSim/examModel';
 import './COQuizTaking.css';
 
@@ -90,6 +91,8 @@ interface SubmitResult {
   time_spent_seconds: number;
   answers: GradedAnswer[];
   is_auto_submitted: boolean;
+  /** Handed in after the time: the server graded the answers saved in time. */
+  late?: boolean;
 }
 interface Props {
   seriesId: number;
@@ -121,7 +124,7 @@ const CEFR_MIN_CO: { level: string; min: number }[] = [
 const optionText = (q: Question, k: OptionKey) => ({ A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d }[k]);
 const toneOfLevel = (level?: string | null) =>
   !level ? 'is-none' : ['A1', 'A2'].includes(level) ? 'is-low' : level === 'B1' ? 'is-mid' : level === 'B2' ? 'is-good' : 'is-top';
-const fmtMin = (s: number) => `${Math.max(1, Math.round(s / 60))} min`;
+const minutesOf = (s: number) => Math.max(1, Math.round(s / 60));
 
 function nclcForCo(points: number): number | null {
   const cutoffs = NCLC_MIN_SCORE.co;
@@ -174,7 +177,7 @@ function parseSeriesLead(raw: string | null | undefined, tr: (en: string, fr: st
   );
   const text = (raw || '').trim();
   if (!text) return { badge: null as string | null, body: fallback };
-  let cleaned = text.replace(/bien lire chaque document avant de répondre/gi, 'bien écouter chaque enregistrement avant de répondre');
+  const cleaned = text.replace(/bien lire chaque document avant de répondre/gi, 'bien écouter chaque enregistrement avant de répondre');
   const tipMatch = cleaned.match(/^Conseil stratégique\s*:?\s*(.*)$/is);
   if (tipMatch) {
     return {
@@ -309,7 +312,7 @@ const QuestionNavigator: React.FC<{
                   type="button"
                   onClick={() => onGo(idx)}
                   aria-current={idx === cur ? 'step' : undefined}
-                  aria-label={`${tr('Question', 'Question')} ${q.question_order}`}
+                  aria-label={tr(`Question ${q.question_order}`, `Question ${q.question_order}`)}
                   className={`co-cell${answers[q.id] ? ' is-answered' : ''}${flags.has(q.id) ? ' is-flagged' : ''}${idx === cur ? ' is-current' : ''}`}
                 >
                   {q.question_order}
@@ -332,6 +335,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
   const r = useResponsive();
   const isNarrow = r.width < 1024;
   const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  const hostedFiles = useContext(ExamFilesContext);
 
   const [msg, msgHolder] = message.useMessage();
   useExamGuard(true, t => msg.warning({ content: t, key: 'exam-guard' }));
@@ -355,6 +359,9 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
   const timerRef = useRef<number | null>(null);
   const autoRef = useRef(false);
   const submitRef = useRef<(auto: boolean) => void>(() => {});
+  /** When the time ends, on this device's clock but set from the server's count of the seconds left. */
+  const deadlineRef = useRef(0);
+  const saveRef = useRef<() => void>(() => {});
   const railBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const questions = useMemo(() => series?.questions ?? [], [series]);
@@ -367,6 +374,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
     focusIndex,
     token,
     apiBase: API,
+    fetcher: hostedFiles,
   });
 
   const loadSeries = useCallback(async () => {
@@ -404,8 +412,10 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
         throw new Error(body?.error || tr('The exam could not be started.', 'L’épreuve n’a pas pu démarrer.'));
       }
       const d = await res.json();
+      const seconds = typeof d.remaining_seconds === 'number' ? d.remaining_seconds : series.duration_minutes * 60;
+      deadlineRef.current = Date.now() + seconds * 1000;
       setAttemptId(d.attempt_id);
-      setTimeLeft(series.duration_minutes * 60);
+      setTimeLeft(seconds);
       setAnswers({});
       setFlags(new Set());
       setCur(0);
@@ -453,21 +463,43 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
 
   submitRef.current = handleSubmit;
 
+  // The server keeps the time (as in the reading room). The answers given so far are saved
+  // there as the learner goes: a copy handed in after the time counts as it was last saved.
+  // Each save also brings back the seconds left on the server's clock.
+  saveRef.current = () => {
+    if (!attemptId) return;
+    const draft = questions.filter(item => answers[item.id]).map(item => ({ question_id: item.id, selected_answer: answers[item.id] }));
+    apiCall(`/tcf/student/co/attempts/${attemptId}/progress`, { method: 'PUT', body: JSON.stringify({ answers: draft }) })
+      .then(async res => {
+        const body = await res.json().catch(() => null);
+        if (res.status === 409 && body?.code === 'TIME_UP') {
+          deadlineRef.current = Date.now(); // time is up on the server: the clock below hands the copy in
+        } else if (res.ok && typeof body?.remaining_seconds === 'number') {
+          deadlineRef.current = Date.now() + body.remaining_seconds * 1000;
+        }
+      })
+      .catch(() => { /* offline: the next answer saves again, and the whole copy is sent at the end */ });
+  };
+  useEffect(() => {
+    if (phase !== 'exam' || !attemptId) return;
+    const id = window.setTimeout(() => saveRef.current(), 800);
+    return () => window.clearTimeout(id);
+  }, [answers, phase, attemptId]);
+
+  // The countdown is read from the deadline, not counted tick by tick: a tab left in the
+  // background (where timers slow down) shows the true time again as soon as it is back.
   useEffect(() => {
     if (phase !== 'exam' && phase !== 'review') return;
     timerRef.current = window.setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1) {
-          if (timerRef.current) window.clearInterval(timerRef.current);
-          if (!autoRef.current) {
-            autoRef.current = true;
-            msg.warning(tr('Time is up — submitting your answers automatically.', 'Temps écoulé : votre copie est remise automatiquement.'));
-            submitRef.current(true);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
+      const left = Math.max(0, Math.round((deadlineRef.current - Date.now()) / 1000));
+      setTimeLeft(left);
+      if (left > 0) return;
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      if (!autoRef.current) {
+        autoRef.current = true;
+        msg.warning(tr('Time is up — submitting your answers automatically.', 'Temps écoulé : votre copie est remise automatiquement.'));
+        submitRef.current(true);
+      }
     }, 1000);
     return () => { if (timerRef.current) window.clearInterval(timerRef.current); };
   }, [phase, msg, tr]);
@@ -542,7 +574,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
     <ExamFrame
       skill="co"
       title={series?.name || tr('Listening comprehension', 'Compréhension orale')}
-      subtitle={`TCF Canada${series ? ` · ${series.total_questions} questions` : ` · ${tr('Listening comprehension', 'Compréhension orale')}`}`}
+      subtitle={`TCF Canada${series ? ` · ${tr(`${series.total_questions} questions`, `${series.total_questions} questions`)}` : ` · ${tr('Listening comprehension', 'Compréhension orale')}`}`}
       onExit={handleExit}
       exitLabel={inExam ? tr('Leave the exam', 'Quitter l’épreuve') : tr('Close', 'Fermer')}
       timer={inExam ? { seconds: timeLeft, total: totalSeconds, label: tr('Time left', 'Temps restant') } : null}
@@ -599,7 +631,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
 
               <div className="co-facts">
                 <div><b>{series.total_questions}</b><span>{tr('questions', 'questions')}</span></div>
-                <div><b>{series.duration_minutes} min</b><span>{tr('total time', 'au total')}</span></div>
+                <div><b>{tr(`${series.duration_minutes} min`, `${series.duration_minutes} min`)}</b><span>{tr('total time', 'au total')}</span></div>
                 <div><b>{totalPts}</b><span>{tr('points', 'points')}</span></div>
                 <div><b>A1 → C2</b><span>{tr('levels', 'niveaux')}</span></div>
               </div>
@@ -734,9 +766,9 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
 
                 <section className="co-q-pane" aria-labelledby={`co-q-${q.id}`}>
                   <header className="co-q-head">
-                    <span className="co-q-no" id={`co-q-${q.id}`}>Question {q.question_order} <em>/ {questions.length}</em></span>
+                    <span className="co-q-no" id={`co-q-${q.id}`}>{tr(`Question ${q.question_order}`, `Question ${q.question_order}`)} <em>/ {questions.length}</em></span>
                     <span className={`xs-badge ${toneOfLevel(q.cefr_level)}`}>{q.cefr_level}</span>
-                    <span className="co-q-pts">{Number(q.points)} pts</span>
+                    <span className="co-q-pts">{Number(q.points)} {tr('pts', 'pts')}</span>
                     <button
                       type="button"
                       className={`co-flag${flags.has(q.id) ? ' is-on' : ''}`}
@@ -807,7 +839,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
                         {tr('Previous', 'Précédente')}
                       </Button>
                       <span className="co-kbd-hint" aria-hidden="true">
-                        {tr('Shortcuts:', 'Raccourcis :')} <b>Space</b> · <b>A–D</b> · <b><LeftOutlined /> <RightOutlined /></b> · <b>R</b>
+                        {tr('Shortcuts:', 'Raccourcis :')} <b>{tr('Space', 'Espace')}</b> · <b>A–D</b> · <b><LeftOutlined /> <RightOutlined /></b> · <b>R</b>
                       </span>
                       {cur === questions.length - 1
                         ? <Button type="primary" onClick={() => setPhase('review')}>{tr('Review & submit', 'Vérifier ma copie')} <RightOutlined /></Button>
@@ -876,7 +908,7 @@ const COQuizTaking: React.FC<Props> = ({ seriesId, onBack }) => {
                               type="button"
                               onClick={() => goTo(idx)}
                               aria-current={idx === cur ? 'step' : undefined}
-                              aria-label={`${tr('Question', 'Question')} ${item.question_order}`}
+                              aria-label={tr(`Question ${item.question_order}`, `Question ${item.question_order}`)}
                               className={`co-rail-num${answers[item.id] ? ' is-answered' : ''}${flags.has(item.id) ? ' is-flagged' : ''}${idx === cur ? ' is-current' : ''}`}
                             >
                               {item.question_order}
@@ -1020,6 +1052,7 @@ const QuestionMapDrawer: React.FC<{
         <div className="co-map-top">
           <Segmented
             block
+            aria-label={tr('Question navigation', 'Navigation des questions')}
             size="small"
             value={filter}
             onChange={v => setFilter(v as MapFilter)}
@@ -1119,7 +1152,7 @@ const CoResults: React.FC<{
           <div className="xs-badges">
             <span className={`xs-badge ${toneOfLevel(result.cefr_level)}`}>
               {tr('CEFR', 'CECR')} {result.cefr_level}
-              <em>{LEVEL_NAME[result.cefr_level]?.[lang] || ''}</em>
+              <em>{result.cefr_level in LEVEL_NAME ? LEVEL_NAME[result.cefr_level][lang] : ''}</em>
             </span>
             <span className="xs-badge is-nclc">{nclc != null ? `NCLC ${nclc}` : tr('Below NCLC 4', 'Sous NCLC 4')}</span>
           </div>
@@ -1134,11 +1167,16 @@ const CoResults: React.FC<{
           </h2>
           <p>
             {tr(
-              `Time spent: ${fmtMin(result.time_spent_seconds)} of ${series.duration_minutes} min. ${wrong ? `${wrong} error${wrong > 1 ? 's' : ''}` : 'No errors'}${blank ? ` and ${blank} unanswered.` : '.'}`,
-              `Temps utilisé : ${fmtMin(result.time_spent_seconds)} sur ${series.duration_minutes}. ${wrong ? `${wrong} erreur${wrong > 1 ? 's' : ''}` : 'Aucune erreur'}${blank ? ` et ${blank} question${blank > 1 ? 's' : ''} sans réponse.` : '.'}`,
+              `Time spent: ${minutesOf(result.time_spent_seconds)} min of ${series.duration_minutes} min. ${wrong ? `${wrong} error${wrong > 1 ? 's' : ''}` : 'No errors'}${blank ? ` and ${blank} unanswered.` : '.'}`,
+              `Temps utilisé : ${minutesOf(result.time_spent_seconds)} min sur ${series.duration_minutes}. ${wrong ? `${wrong} erreur${wrong > 1 ? 's' : ''}` : 'Aucune erreur'}${blank ? ` et ${blank} question${blank > 1 ? 's' : ''} sans réponse.` : '.'}`,
             )}
           </p>
-          {result.is_auto_submitted && (
+          {result.late && (
+            <p className="xs-note is-warn">
+              <WarningOutlined /> {tr('Handed in after the time was up: the answers saved in time are the ones that were graded.', 'Copie remise après la fin du temps : ce sont les réponses enregistrées à temps qui ont été corrigées.')}
+            </p>
+          )}
+          {!result.late && result.is_auto_submitted && (
             <p className="xs-note is-warn">
               <ClockCircleOutlined /> {tr('Time expired: your exam was submitted automatically.', 'Temps écoulé : copie remise automatiquement.')}
             </p>
@@ -1187,7 +1225,7 @@ const CoResults: React.FC<{
             <div key={l.level} className={`co-level ${toneOfLevel(l.level)}`}>
               <b className="co-level-tag">{l.level}</b>
               <span className="co-level-name">
-                {LEVEL_NAME[l.level]?.[lang] || l.level}
+                {l.level in LEVEL_NAME ? LEVEL_NAME[l.level][lang] : l.level}
                 <em>{l.correct}/{l.questions} {tr('correct', 'bonnes réponses')}</em>
               </span>
               <i className="co-level-bar">
@@ -1205,6 +1243,7 @@ const CoResults: React.FC<{
           <h3>{tr('Question-by-question review', 'Correction détaillée')}</h3>
           <Segmented
             size="small"
+            aria-label={tr('Question-by-question review', 'Correction détaillée')}
             value={filter}
             onChange={v => setFilter(v as typeof filter)}
             options={[
@@ -1253,7 +1292,7 @@ const CoResults: React.FC<{
                       {status === 'ok' ? <CheckCircleFilled /> : status === 'ko' ? <CloseCircleFilled /> : <MinusCircleFilled />}
                     </span>
                     <span className="co-corr-main">
-                      <strong>Question {qq.question_order}</strong>
+                      <strong>{tr(`Question ${qq.question_order}`, `Question ${qq.question_order}`)}</strong>
                       <em>
                         {status === 'blank'
                           ? tr('Unanswered', 'Sans réponse')
@@ -1266,7 +1305,7 @@ const CoResults: React.FC<{
                     </span>
                     <span className={`xs-badge ${toneOfLevel(qq.cefr_level)}`}>{qq.cefr_level}</span>
                     <span className="co-corr-pts">
-                      {a.is_correct ? `+${a.points}` : '0'} pt{a.is_correct && Number(a.points) > 1 ? 's' : ''}
+                      {a.is_correct ? `+${a.points}` : '0'} {a.is_correct && Number(a.points) > 1 ? tr('pts', 'pts') : tr('pt', 'pt')}
                     </span>
                     <RightOutlined className="co-corr-chev" />
                   </button>

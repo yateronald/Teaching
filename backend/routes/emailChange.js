@@ -1,13 +1,26 @@
 const express = require('express');
+const crypto = require('crypto');
 const { emailInUse } = require('../services/emailIdentity');
 const router = express.Router();
 const { authenticateToken } = require('../middleware/auth');
 const { sendEmailChangeVerification, sendEmailChangeNotifications } = require('../emails/emailService');
 
 // Utils
+// Six digits from the secure generator: Math.random can be predicted, a code must not be.
 function generateCode() {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return crypto.randomInt(100000, 1000000).toString();
 }
+
+// The code is kept as written; this comparison takes the same time whichever digit is wrong.
+function sameCode(stored, given) {
+  const a = Buffer.from(String(stored ?? ''));
+  const b = Buffer.from(String(given ?? ''));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// At most this many new-address requests, and this many code tries, per account in a day.
+const DAY_REQUESTS = 5;
+const DAY_TRIES = 15;
 
 function addMinutes(date, minutes) {
   return new Date(date.getTime() + minutes * 60000);
@@ -27,6 +40,17 @@ router.post('/request', authenticateToken, async (req, res) => {
     // One account per inbox (Gmail dots and +tags included).
     if (await emailInUse(db, newEmail, req.user.id)) {
       return res.status(409).json({ error: 'Email already in use' });
+    }
+
+    // Codes and tries per account over a day: a six-digit code cannot be worked out by
+    // asking for new ones again and again.
+    const day = await db.get(
+      `SELECT COUNT(*)::int AS n, COALESCE(SUM(attempts), 0)::int AS tries
+         FROM email_change_requests WHERE user_id = ? AND created_at > now() - INTERVAL '1 day'`,
+      [req.user.id]
+    );
+    if ((day?.n || 0) >= DAY_REQUESTS || (day?.tries || 0) >= DAY_TRIES) {
+      return res.status(429).json({ error: 'Too many codes asked for today. Please try again tomorrow.' });
     }
 
     // Invalidate previous pending requests for this user
@@ -85,10 +109,19 @@ router.post('/verify', authenticateToken, async (req, res) => {
       return res.status(429).json({ error: 'Maximum attempts reached. Please request a new code.' });
     }
 
-    if (String(request.code) !== String(code).replace(/\D/g,'').slice(0,6)) {
-      await db.run("UPDATE email_change_requests SET attempts = attempts + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [request.id]);
-      const updated = await db.get('SELECT attempts, max_attempts FROM email_change_requests WHERE id = ?', [request.id]);
-      const attemptsLeft = Math.max(0, (updated.max_attempts - updated.attempts));
+    // The try is counted before the code is compared, in one statement that also checks the
+    // limit: tries sent at the same moment cannot all slip in under it.
+    const tried = await db.get(
+      `UPDATE email_change_requests SET attempts = attempts + 1, updated_at = CURRENT_TIMESTAMP
+        WHERE id = ? AND status = 'pending' AND attempts < max_attempts RETURNING attempts, max_attempts, code`,
+      [request.id]
+    );
+    if (!tried) {
+      return res.status(429).json({ error: 'Maximum attempts reached. Please request a new code.' });
+    }
+
+    if (!sameCode(tried.code, String(code).replace(/\D/g,'').slice(0,6))) {
+      const attemptsLeft = Math.max(0, (tried.max_attempts - tried.attempts));
       return res.status(400).json({ error: 'Invalid code', attemptsLeft });
     }
 
@@ -131,11 +164,16 @@ router.post('/resend', authenticateToken, async (req, res) => {
       return res.status(400).json({ error: 'Resend not allowed yet. Use remaining attempts first.' });
     }
 
+    if (request.attempts >= DAY_TRIES) {
+      return res.status(429).json({ error: 'Too many codes asked for today. Please try again tomorrow.' });
+    }
+
     const newCode = generateCode();
     const newExpiry = addMinutes(new Date(), 10).toISOString();
 
+    // Three more tries for the new code; the tries already made stay counted.
     await db.run(
-      `UPDATE email_change_requests SET code = ?, attempts = 0, expires_at = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+      `UPDATE email_change_requests SET code = ?, max_attempts = attempts + 3, expires_at = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
       [newCode, newExpiry, request.id]
     );
 

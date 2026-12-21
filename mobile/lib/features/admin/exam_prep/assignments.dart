@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
@@ -46,6 +47,7 @@ class AssignmentGroupTile extends StatelessWidget {
     final items = J.list(g['items']);
     final recipients = J.list(g['recipients']);
     final ends = J.date(g['expires_at']);
+    final by = J.s(g['assigned_by']).trim();
     final who = recipients.take(2).map((r) => J.s(r['name'])).join(', ') + (recipients.length > 2 ? ' +${recipients.length - 2}' : '');
     final header = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +61,7 @@ class AssignmentGroupTile extends StatelessWidget {
               Text(
                 [
                   '${items.length} ${fr ? 'élément(s)' : 'item(s)'}',
-                  '${fr ? 'attribué' : 'assigned'} ${AdminFmt.dayShort(context, J.date(g['assigned_at']))}',
+                  '${fr ? 'attribué' : 'assigned'} ${AdminFmt.dayShort(context, J.date(g['assigned_at']))}${by.isEmpty ? '' : (fr ? ' par $by' : ' by $by')}',
                   if (ends != null) '${expired ? (fr ? 'terminé' : 'ended') : (fr ? 'jusqu’au' : 'until')} ${AdminFmt.dayShort(context, ends)}',
                 ].join(' · '),
                 style: AppTypography.caption.copyWith(color: AppColors.textMuted),
@@ -153,10 +155,14 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
 
   Future<void> _remove(Map<String, dynamic> g) async {
     final fr = context.isFrench;
+    final people = J.list(g['recipients']).length;
+    final items = J.list(g['items']).length;
     final ok = await confirmAdmin(
       context,
-      title: fr ? 'Retirer cette attribution ?' : 'Remove this assignment?',
-      message: fr ? 'Les destinataires perdront l’accès à « ${J.s(g['group_name'])} ».' : 'Recipients lose access to “${J.s(g['group_name'])}”.',
+      title: fr ? 'Retirer « ${J.s(g['group_name'])} » ?' : 'Remove “${J.s(g['group_name'])}”?',
+      message: fr
+          ? '$people destinataire${people > 1 ? 's' : ''} ${people > 1 ? 'perdront' : 'perdra'} l’accès à $items élément${items > 1 ? 's' : ''}.'
+          : '$people recipient${people == 1 ? '' : 's'} ${people == 1 ? 'loses' : 'lose'} access to $items item${items == 1 ? '' : 's'}.',
       confirmLabel: fr ? 'Retirer' : 'Remove',
     );
     if (!ok || !mounted) return;
@@ -279,6 +285,9 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
   late final Set<int> _candidates = {...widget.presetCandidates};
   final Set<int> _batches = {};
   DateTime? _expires;
+
+  /// The shortcut the end date came from ('w1', 'w2', 'm1', 'm3'), if any.
+  String _preset = '';
   final _ee = TextEditingController();
   final _eo = TextEditingController();
   bool _submitting = false;
@@ -321,6 +330,9 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
       for (final n in J.list(tree.data)) {
         _roots.add(walk(n, 0, null, SkillX.ofCategory(J.s(n['name']))));
       }
+      // Content that no longer exists cannot stay ticked.
+      _selected.removeWhere((k) => !_nodes.containsKey(k));
+      _expanded.removeWhere((k) => !_nodes.containsKey(k));
       // Open the path to anything preselected.
       for (final k in _selected) {
         var p = _nodes[k]?.parent;
@@ -428,8 +440,38 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
     if (d == null || !mounted) return;
     final t = await showTimePicker(context: context, initialTime: _expires == null ? const TimeOfDay(hour: 23, minute: 59) : TimeOfDay.fromDateTime(_expires!));
     if (!mounted) return;
-    setState(() => _expires = DateTime(d.year, d.month, d.day, t?.hour ?? 23, t?.minute ?? 59));
+    setState(() {
+      _expires = DateTime(d.year, d.month, d.day, t?.hour ?? 23, t?.minute ?? 59);
+      _preset = '';
+    });
   }
+
+  /// In one or two weeks, in one or three months: always at 23:59 that day.
+  void _usePreset(String id) {
+    final now = DateTime.now();
+    DateTime months(int n) {
+      final lastDay = DateTime(now.year, now.month + n + 1, 0).day;
+      return DateTime(now.year, now.month + n, math.min(now.day, lastDay), 23, 59);
+    }
+
+    setState(() {
+      _preset = id;
+      _expires = switch (id) {
+        'w1' => DateTime(now.year, now.month, now.day + 7, 23, 59),
+        'w2' => DateTime(now.year, now.month, now.day + 14, 23, 59),
+        'm1' => months(1),
+        _ => months(3),
+      };
+    });
+  }
+
+  /// Opens every level that holds something, down to the months: the
+  /// combinaisons and parties of a month stay folded, there are too many.
+  void _expandAll() => setState(() {
+        for (final n in _nodes.values) {
+          if (n.children.isNotEmpty && n.type != 'ee_month' && n.type != 'eo_month') _expanded.add(n.key);
+        }
+      });
 
   Future<void> _pickPeople(String kind) async {
     final people = _people!;
@@ -561,6 +603,15 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
               selected: _family,
               onSelected: (v) => setState(() => _family = v),
             ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(children: [
+                _treeAction(Icons.unfold_more, fr ? 'Tout déplier' : 'Expand all', _expandAll),
+                _treeAction(Icons.unfold_less, fr ? 'Tout replier' : 'Collapse all', _expanded.isEmpty ? null : () => setState(_expanded.clear)),
+                _treeAction(Icons.clear_all, fr ? 'Tout décocher' : 'Clear selection', _selected.isEmpty ? null : () => setState(_selected.clear)),
+                _treeAction(Icons.refresh, fr ? 'Actualiser' : 'Reload', _load),
+              ]),
+            ),
           ]),
         ),
         const Divider(height: 1, color: AppColors.border),
@@ -576,7 +627,7 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
                     final has = n.children.isNotEmpty;
                     final open = _expanded.contains(n.key) || _query.trim().isNotEmpty;
                     final meta = J.i(n.raw['total_questions']) > 0
-                        ? '${J.i(n.raw['total_questions'])} questions'
+                        ? '${J.i(n.raw['total_questions'])} questions${J.n(n.raw['total_points']) > 0 ? ' · ${AdminFmt.number(context, J.n(n.raw['total_points']))} pts' : ''}'
                         : has
                             ? '${n.children.length} ${fr ? 'élément(s)' : 'item(s)'}'
                             : '';
@@ -622,6 +673,19 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
       ],
     );
   }
+
+  /// A small action above the content tree.
+  Widget _treeAction(IconData icon, String label, VoidCallback? onPressed) => TextButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon, size: 18),
+        label: Text(label),
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.adminAccent,
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          textStyle: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, fontSize: 12.5),
+        ),
+      );
 
   List<Widget> _formPane(BuildContext context) {
     final fr = context.isFrench;
@@ -691,6 +755,24 @@ class _AssignContentScreenState extends ConsumerState<AssignContentScreen> {
             decoration: adminInputDecoration(fr ? 'Fin de l’accès *' : 'Access ends *', suffix: const Icon(Icons.event)),
             child: Text(_expires == null ? (fr ? 'Choisir une date' : 'Choose an end date') : AdminFmt.dateTime(context, _expires), style: AppTypography.bodyMedium.copyWith(color: _expires == null ? AppColors.textMuted : AppColors.ink)),
           ),
+        ),
+      ),
+      const SizedBox(height: 8),
+      AdminFilterChips<String>(
+        options: [
+          FilterOption('w1', fr ? 'Dans 1 semaine' : 'In 1 week'),
+          FilterOption('w2', fr ? 'Dans 2 semaines' : 'In 2 weeks'),
+          FilterOption('m1', fr ? 'Dans 1 mois' : 'In 1 month'),
+          FilterOption('m3', fr ? 'Dans 3 mois' : 'In 3 months'),
+        ],
+        selected: _preset,
+        onSelected: _usePreset,
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(
+          fr ? 'Les raccourcis donnent l’accès jusqu’à 23 h 59 ce jour-là.' : 'The shortcuts give access until 23:59 that day.',
+          style: AppTypography.caption.copyWith(color: AppColors.textMuted),
         ),
       ),
       if (_expires != null && !_expiryOk) Padding(padding: const EdgeInsets.only(top: 6), child: Text(fr ? 'La date doit être dans le futur.' : 'The date must be in the future.', style: AppTypography.caption.copyWith(color: AppColors.bad))),

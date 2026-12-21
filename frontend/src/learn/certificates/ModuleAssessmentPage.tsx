@@ -6,6 +6,7 @@ import {
 } from '@ant-design/icons';
 import { siteApi, type ApiError } from '../account/api';
 import { AccessGate } from '../account/AccessGate';
+import { errorText } from '../account/copy';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { useAccount } from '../account/store';
 import { levelPath } from '../levels';
@@ -150,13 +151,13 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
     } catch (reason) {
       const err = reason as ApiError;
       if (err?.code === 'MODULE_LOCKED') {
-        setError(err.error || (fr ? 'Validez d’abord le module précédent.' : 'Pass the previous module assessment first.'));
+        setError(errorText(lang, err, fr ? 'Validez d’abord le module précédent.' : 'Pass the previous module assessment first.'));
       } else if (err?.code === 'PREMIUM_REQUIRED') {
         setError(fr ? 'Un accès Premium est requis après le Module 1.' : 'Premium access is required for modules after Module 1.');
       } else if (err?.code === 'ATTEMPT_LIMIT') {
         setError(fr ? 'Limite horaire atteinte pour ce module (6 tentatives / heure).' : 'Hourly limit reached for this module (6 attempts per hour).');
       } else {
-        setError(err?.error || (fr ? 'Impossible de démarrer l’évaluation.' : 'Could not start the module assessment.'));
+        setError(errorText(lang, err, fr ? 'Impossible de démarrer l’évaluation.' : 'Could not start the module assessment.'));
       }
     } finally {
       setBusy(false);
@@ -189,7 +190,7 @@ function ModuleAssessmentRunner({ lang, goal, level, moduleId }: Props) {
         setAttempt(null);
         setError(fr ? 'Cette tentative a expiré. Veuillez recommencer.' : 'This attempt expired. Please start a new attempt.');
       } else {
-        setError(err?.error || (fr ? 'Erreur lors de la correction.' : 'Could not grade your submission.'));
+        setError(errorText(lang, err, fr ? 'Erreur lors de la correction.' : 'Could not grade your submission.'));
       }
     } finally {
       setBusy(false);

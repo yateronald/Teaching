@@ -46,11 +46,15 @@ class _ChangePasswordDialogState extends ConsumerState<ChangePasswordDialog> {
     super.dispose();
   }
 
+  // The server's rule (backend/services/passwordPolicy.js): at least 10 characters,
+  // not trivial, not in a known data breach.
+  static const _minPassword = 10;
+
   int _calculateStrength(String pw) {
-    if (pw.length < 6) return 0;
+    if (pw.length < _minPassword) return 0;
     int score = 0;
-    if (pw.length >= 8) score++;
-    if (pw.length >= 12) score++;
+    if (pw.length >= _minPassword) score++;
+    if (pw.length >= 14) score++;
     if (RegExp(r'[a-z]').hasMatch(pw) && RegExp(r'[A-Z]').hasMatch(pw)) score++;
     if (RegExp(r'\d').hasMatch(pw) && RegExp(r'[^A-Za-z0-9]').hasMatch(pw)) score++;
     return score.clamp(1, 4);
@@ -66,8 +70,8 @@ class _ChangePasswordDialogState extends ConsumerState<ChangePasswordDialog> {
       setState(() => _error = isFr ? 'Entrez votre mot de passe actuel' : 'Enter your current password');
       return;
     }
-    if (next.length < 6) {
-      setState(() => _error = isFr ? 'Au moins 6 caractères requis' : 'At least 6 characters required');
+    if (next.length < _minPassword) {
+      setState(() => _error = isFr ? 'Au moins $_minPassword caractères requis' : 'At least $_minPassword characters required');
       return;
     }
     if (next == current) {
@@ -304,8 +308,8 @@ class _ChangePasswordDialogState extends ConsumerState<ChangePasswordDialog> {
             const SizedBox(height: 4),
             Text(
               isFr
-                  ? 'Au moins 6 caractères. 12 ou plus avec symboles est idéal.'
-                  : 'At least 6 characters. 12 or more with a mix of characters is best.',
+                  ? 'Au moins $_minPassword caractères. 14 ou plus, avec des symboles, c’est l’idéal.'
+                  : 'At least $_minPassword characters. 14 or more with a mix of characters is best.',
               style: AppTypography.caption.copyWith(
                 color: AppColors.textSubtle,
                 fontSize: 11.5,

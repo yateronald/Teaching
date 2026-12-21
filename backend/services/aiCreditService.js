@@ -95,6 +95,59 @@ async function consumeCredit(db, userId, type, opts = {}) {
   return { ee_credits: Number(row.ee_credits) || 0, eo_credits: Number(row.eo_credits) || 0 };
 }
 
+/** The attempt a credit pays for: its table and the columns a new row may be given. Never from a request. */
+const ATTEMPT_TABLES = {
+  ee: { table: 'tcf_ee_simulations', entity: 'tcf_ee_simulation', columns: ['student_id', 'combinaison_id', 'total_duration_seconds', 'status'] },
+  eo: { table: 'eo_simulations', entity: 'eo_simulation', columns: ['user_id', 'partie_id', 'tache1_tache_id', 'tache2_sujet_id', 'tache3_sujet_id', 'status'] },
+};
+
+/**
+ * Spends 1 credit AND opens the attempt it pays for, in one statement: both
+ * happen or neither does. (The application shares a single database connection,
+ * so a BEGIN … COMMIT spread over several awaits would mix with other requests;
+ * one statement is the transaction.) A failed insert leaves the balance as it was.
+ *
+ * `values` gives the new row, column by column; only the columns listed above
+ * are accepted. The audit line carries the attempt's id.
+ * Returns { id, ee_credits, eo_credits }. Throws INSUFFICIENT_CREDITS like consumeCredit.
+ */
+async function consumeCreditForAttempt(db, userId, type, values, opts = {}) {
+  const target = ATTEMPT_TABLES[type];
+  if (!target) throw new Error(`Invalid credit type: ${type}`);
+  const column = type === 'ee' ? 'ee_credits' : 'eo_credits';
+  const columns = Object.keys(values || {});
+  if (!columns.length || columns.some(c => !target.columns.includes(c))) throw new Error('Invalid attempt columns');
+  const fixed = [userId, type, opts.reason || `${type}_attempt`, opts.actor_id || userId, target.entity];
+  // The row's values follow the five fixed parameters: $6, $7, …
+  const placeholders = columns.map((_, i) => `$${fixed.length + 1 + i}`);
+  const row = await db.get(
+    `WITH spent AS (
+        UPDATE student_ai_credits
+           SET ${column} = ${column} - 1, updated_at = CURRENT_TIMESTAMP
+         WHERE user_id = $1 AND ${column} > 0
+        RETURNING ee_credits, eo_credits
+     ), opened AS (
+        INSERT INTO ${target.table} (${columns.join(', ')})
+        SELECT ${placeholders.join(', ')} FROM spent
+        RETURNING id
+     ), logged AS (
+        INSERT INTO ai_credit_transactions
+          (user_id, credit_type, delta, reason, actor_id, related_entity_type, related_entity_id)
+        SELECT $1, $2, -1, $3, $4, $5, opened.id FROM opened
+        RETURNING id
+     )
+     SELECT opened.id, spent.ee_credits, spent.eo_credits FROM spent CROSS JOIN opened`,
+    [...fixed, ...columns.map(c => values[c])]
+  );
+  if (!row) {
+    const err = new Error('INSUFFICIENT_CREDITS');
+    err.code = 'INSUFFICIENT_CREDITS';
+    err.creditType = type;
+    throw err;
+  }
+  return { id: row.id, ee_credits: Number(row.ee_credits) || 0, eo_credits: Number(row.eo_credits) || 0 };
+}
+
 /** Bulk grant for many students. Used during admin assignment. */
 async function bulkGrant(db, userIds, eeAmount, eoAmount, opts = {}) {
   if (!Array.isArray(userIds) || userIds.length === 0) return 0;
@@ -161,6 +214,7 @@ module.exports = {
   getBalance,
   grantCredits,
   consumeCredit,
+  consumeCreditForAttempt,
   bulkGrant,
   getRecentTransactions,
   revokeCredits,

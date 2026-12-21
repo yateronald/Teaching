@@ -62,14 +62,14 @@ export interface LoginResult {
     signed_out_others?: number;
 }
 
-interface AuthContextType {
+export interface AuthContextType {
     user: User | null;
     token: string | null;
     loading: boolean;
     login: (email: string, password: string, options?: { signOutOthers?: boolean; orgSlug?: string }) => Promise<LoginResult>;
     logout: () => Promise<void>;
     updateProfile: (profileData: Partial<User>) => Promise<{ success: boolean; error?: string }>;
-    changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; error?: string }>;
+    changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; error?: string; code?: string }>;
     apiCall: (endpoint: string, options?: RequestInit) => Promise<Response>;
     verifyToken: () => Promise<boolean>;
     refreshUser: () => Promise<boolean>;
@@ -90,14 +90,18 @@ interface AuthContextType {
     // Password reset additions
     requestPasswordReset: (email: string) => Promise<{ success: boolean; error?: string; expiresAt?: string; attemptsLeft?: number }>;
     verifyPasswordReset: (email: string, code: string) => Promise<{ success: boolean; error?: string; token?: string; resetExpiresAt?: string; attemptsLeft?: number }>;
-    completePasswordReset: (email: string, token: string, newPassword: string) => Promise<{ success: boolean; error?: string; expired?: boolean }>;
+    completePasswordReset: (email: string, token: string, newPassword: string) => Promise<{ success: boolean; error?: string; code?: string; expired?: boolean }>;
 }
 
 interface AuthProviderProps {
     children: ReactNode;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+/**
+ * Exported for hosts that show the portal's exam pages inside another signed-in space
+ * (the website learner's space): they provide `apiCall` their own way. Everywhere else, use AuthProvider.
+ */
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = (): AuthContextType => {
     const context = useContext(AuthContext);
@@ -351,8 +355,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 message.success('Password changed successfully!');
                 return { success: true };
             } else {
-                message.error(data.error || 'Password change failed');
-                return { success: false, error: data.error };
+                // A refused new password is explained on the page itself, in the reader's language.
+                if (!/^PASSWORD_/.test(String(data.code || ''))) message.error(data.error || 'Password change failed');
+                return { success: false, error: data.error, code: data.code };
             }
         } catch (error) {
             console.error('Password change error:', error);
@@ -564,7 +569,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             });
             const data = await resp.json().catch(() => ({}));
             if (resp.ok) return { success: true };
-            return { success: false, error: data.error, expired: resp.status === 410 };
+            return { success: false, error: data.error, code: data.code, expired: resp.status === 410 };
         } catch (e) {
             console.error('completePasswordReset error', e);
             return { success: false, error: 'Network error' };

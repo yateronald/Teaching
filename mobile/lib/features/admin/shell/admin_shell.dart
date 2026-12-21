@@ -1,15 +1,18 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_notifier.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/translations.dart';
 import '../../../core/navigation/space_shell.dart';
+import '../../../core/realtime/socket_service.dart';
 import '../../teacher/profile/screens/profile_settings_screen.dart';
 import '../ai_engine/ai_engine_screen.dart';
 import '../attendance/attendance_screen.dart';
 import '../batches/batches_screen.dart';
 import '../calendar/admin_calendar_screen.dart';
 import '../common/admin_nav.dart';
+import '../common/admin_kit.dart';
 import '../common/admin_state.dart';
 import '../companies/companies_screen.dart';
 import '../dashboard/admin_dashboard_screen.dart';
@@ -19,7 +22,10 @@ import '../exam_prep/exam_prep_screen.dart';
 import '../marketing/marketing_screen.dart';
 import '../meetings/admin_meetings_screen.dart';
 import '../monitoring/monitoring_screen.dart';
+import '../online_courses/feedback_screen.dart';
+import '../online_courses/offers/offers_screen.dart';
 import '../online_courses/online_courses_screen.dart';
+import '../online_courses/support_screen.dart';
 import '../resources/admin_resources_screen.dart';
 import '../settings/admin_settings_screen.dart';
 import '../timetable/timetable_screen.dart';
@@ -46,23 +52,54 @@ class _AdminShellState extends ConsumerState<AdminShell> {
   ];
 
   static final _items = [
-    SpaceNavItem(section: 'management', icon: Icons.grid_view_outlined, label: _t('Tableau de bord', 'Dashboard')),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.grid_view_outlined,
+      label: _t('Tableau de bord', 'Dashboard'),
+      shortLabel: _t('Accueil', 'Home'),
+    ),
     SpaceNavItem(section: 'management', icon: Icons.people_alt_outlined, label: _t('Utilisateurs', 'Users')),
     SpaceNavItem(section: 'management', icon: Icons.apartment_outlined, label: _t('Entreprises', 'Companies')),
     SpaceNavItem(
       section: 'management',
       icon: Icons.workspace_premium_outlined,
       label: _t('Cours en ligne', 'Online courses'),
+      shortLabel: _t('Apprenants', 'Learners'),
       badge: (ref) => ref.watch(openOnlineRequestsProvider),
+    ),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.confirmation_number_outlined,
+      label: _t('Support apprenants', 'Learner support'),
+      shortLabel: _t('Support', 'Support'),
+      badge: (ref) => ref.watch(supportUnreadProvider),
+    ),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.rate_review_outlined,
+      label: _t('Avis des apprenants', 'Learner feedback'),
+      badge: (ref) => ref.watch(feedbackWaitingProvider),
+    ),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.local_offer_outlined,
+      label: _t('Offres spéciales', 'Special offers'),
+      shortLabel: _t('Offres', 'Offers'),
     ),
     SpaceNavItem(section: 'management', icon: Icons.groups_outlined, label: _t('Promotions', 'Batches')),
     SpaceNavItem(
       section: 'management',
       icon: Icons.support_agent_outlined,
       label: _t('Demandes de démo', 'Demo requests'),
+      shortLabel: _t('Démos', 'Demos'),
       badge: (ref) => ref.watch(newDemoRequestsProvider),
     ),
-    SpaceNavItem(section: 'management', icon: Icons.videocam_outlined, label: _t('Réunions en direct', 'Live meetings')),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.videocam_outlined,
+      label: _t('Réunions en direct', 'Live meetings'),
+      badge: (ref) => ref.watch(meetingRequestsPendingProvider),
+    ),
     SpaceNavItem(section: 'management', icon: Icons.event_available_outlined, label: _t('Calendrier Admin', 'Admin calendar')),
     SpaceNavItem(
       section: 'management',
@@ -86,16 +123,83 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     SpaceNavItem(section: 'account', icon: Icons.manage_accounts_outlined, label: (lang) => AppTranslations.tr('nav_profile', lang: lang)),
   ];
 
+  Timer? _badgeTimer;
+  final _socket = SocketService();
+
   @override
   void initState() {
     super.initState();
-    // The menu badge is right from the first screen, whichever it is.
+    // The menu badges are right from the first screen, whichever it is.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      refreshDemoBadge(ref);
-      refreshMarketingBadge(ref);
-      refreshOnlineRequestsBadge(ref);
+      _refreshBadges();
+      _listen();
     });
+    // And they stay right while the app is open, as on the website.
+    _badgeTimer = Timer.periodic(const Duration(seconds: 120), (_) {
+      if (mounted) _refreshBadges();
+    });
+  }
+
+  void _refreshBadges() {
+    refreshDemoBadge(ref);
+    refreshMarketingBadge(ref);
+    refreshOnlineRequestsBadge(ref);
+    refreshHelpBadges(ref);
+    refreshMeetingRequestsBadge(ref);
+  }
+
+  /// The server tells every signed-in administrator when a learner writes to
+  /// Support, sends feedback, asks for a demo or for a meeting: the counts
+  /// move at once.
+  Future<void> _listen() async {
+    try {
+      await _socket.connect();
+      if (!mounted) return;
+      _socket.on('support:update', (data) {
+        if (!mounted) return;
+        final payload = J.map(data);
+        if (payload.containsKey('unread')) {
+          ref.read(supportUnreadProvider.notifier).state = J.i(payload['unread']);
+        }
+        ref.read(supportPulseProvider.notifier).state++;
+      });
+      _socket.on('feedback:update', (data) {
+        if (!mounted) return;
+        final payload = J.map(data);
+        if (payload.containsKey('waiting')) {
+          ref.read(feedbackWaitingProvider.notifier).state = J.i(payload['waiting']);
+        }
+        ref.read(feedbackPulseProvider.notifier).state++;
+      });
+      _socket.on('meeting-requests:update', (data) {
+        if (!mounted) return;
+        final payload = J.map(data);
+        if (payload.containsKey('pending')) {
+          ref.read(meetingRequestsPendingProvider.notifier).state = J.i(payload['pending']);
+        }
+        ref.read(meetingRequestsPulseProvider.notifier).state++;
+      });
+      void demo(dynamic data) {
+        if (!mounted) return;
+        final payload = J.map(data);
+        if (payload.containsKey('waiting')) {
+          ref.read(newDemoRequestsProvider.notifier).state = J.i(payload['waiting']);
+        }
+      }
+
+      _socket.on('demo:new', demo);
+      _socket.on('demo:waiting', demo);
+    } catch (_) {
+      // Live updates are a convenience: the counts still refresh on a timer.
+    }
+  }
+
+  @override
+  void dispose() {
+    _badgeTimer?.cancel();
+    _socket.disconnect();
+    super.dispose();
   }
 
   @override
@@ -109,25 +213,30 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       profileIndex: AdminTab.profile,
       initialTab: widget.initialTab,
       fallbackName: _t('Administrateur', 'Administrator'),
+      // On a phone: the screens an administrator opens every day, one tap away.
+      quickTabs: const [AdminTab.dashboard, AdminTab.onlineCourses, AdminTab.support, AdminTab.demoRequests],
       pages: (navigate) => [
         AdminDashboardScreen(onNavigate: navigate), // 0
         const UsersScreen(), // 1
         const CompaniesScreen(), // 2
-        const OnlineCoursesScreen(), // 3
-        const BatchesScreen(), // 4
-        const DemoRequestsScreen(), // 5
-        const AdminMeetingsScreen(), // 6
-        const AdminCalendarScreen(), // 7
-        const MarketingScreen(), // 8
-        const EmailsScreen(), // 9
-        const TimetableScreen(), // 10
-        const AttendanceScreen(), // 11
-        const AdminResourcesScreen(), // 12
-        const AdminExamPrepScreen(), // 13
-        const MonitoringScreen(), // 14, only reachable with the monitoring key
-        const AiEngineScreen(), // 15
-        const AdminSettingsScreen(), // 16
-        const ProfileSettingsScreen(), // 17
+        OnlineCoursesScreen(onNavigate: navigate), // 3
+        const SupportScreen(), // 4
+        const FeedbackScreen(), // 5
+        const SpecialOffersScreen(), // 6
+        const BatchesScreen(), // 7
+        const DemoRequestsScreen(), // 8
+        const AdminMeetingsScreen(), // 9
+        const AdminCalendarScreen(), // 10
+        const MarketingScreen(), // 11
+        const EmailsScreen(), // 12
+        TimetableScreen(onNavigate: navigate), // 13
+        const AttendanceScreen(), // 14
+        const AdminResourcesScreen(), // 15
+        const AdminExamPrepScreen(), // 16
+        const MonitoringScreen(), // 17, only reachable with the monitoring key
+        const AiEngineScreen(), // 18
+        const AdminSettingsScreen(), // 19
+        const ProfileSettingsScreen(), // 20
       ],
     );
   }

@@ -862,6 +862,18 @@ router.get('/sessions', authenticateToken, async (req, res) => {
             total_students_taught: [...new Set(attendanceDetails.map(a => a.student_id))].length
         };
 
+        // A student only uses this to find the session of their class. They get neither the
+        // check-in code (the teacher gives it in class) nor classmates' emails and notes.
+        if (req.user.role === 'student') {
+            return res.json({
+                sessions: enrichedSessions.map(({ access_code, code_expires_at, teacher_email, attendance_details, ...session }) => ({
+                    ...session,
+                    attendance_details: attendance_details.filter(a => Number(a.student_id) === Number(req.user.id)),
+                })),
+                summary
+            });
+        }
+
         res.json({
             sessions: enrichedSessions,
             summary
@@ -2401,6 +2413,19 @@ router.get('/student-details/:id', authenticateToken, teacherOrAdmin, async (req
             return res.status(404).json({ error: 'Student not found' });
         }
 
+        // A teacher reads the students of the batches they teach only.
+        if (req.user.role === 'teacher') {
+            const teachesThem = await db.get(`
+                SELECT 1 AS ok FROM batch_students bs
+                JOIN batches b ON b.id = bs.batch_id
+                WHERE bs.student_id = $1 AND b.teacher_id = $2
+                LIMIT 1
+            `, [student.id, req.user.id]);
+            if (!teachesThem) {
+                return res.status(404).json({ error: 'Student not found' });
+            }
+        }
+
         // Fetch student's batches
         const studentBatches = await db.all(`
             SELECT b.id, b.name
@@ -2412,15 +2437,18 @@ router.get('/student-details/:id', authenticateToken, teacherOrAdmin, async (req
         // Fetch overall attendance summary for the student
         let summaryConditions = ['a.student_id = $1'];
         let summaryParams = [parseInt(id)];
-        let summaryParamIndex = 2;
+        // The same dates on the count of scheduled classes: same placeholders, each value sent once.
+        let scheduledFilter = '';
 
         if (date_from) {
-            summaryConditions.push(`s.start_time::date >= $${summaryParamIndex++}::date`);
             summaryParams.push(date_from);
+            summaryConditions.push(`s.start_time::date >= $${summaryParams.length}::date`);
+            scheduledFilter += ` AND s2.start_time::date >= $${summaryParams.length}::date`;
         }
         if (date_to) {
-            summaryConditions.push(`s.start_time::date <= $${summaryParamIndex++}::date`);
             summaryParams.push(date_to);
+            summaryConditions.push(`s.start_time::date <= $${summaryParams.length}::date`);
+            scheduledFilter += ` AND s2.start_time::date <= $${summaryParams.length}::date`;
         }
 
         const summaryWhereClause = summaryConditions.length > 0 ? 'WHERE ' + summaryConditions.join(' AND ') : '';
@@ -2428,9 +2456,7 @@ router.get('/student-details/:id', authenticateToken, teacherOrAdmin, async (req
         const overallSummary = await db.get(`
             SELECT
                 (SELECT COUNT(*) FROM schedules s2 
-                 WHERE s2.batch_id IN (SELECT batch_id FROM user_batches WHERE user_id = $1)
-                 ${date_from ? ` AND s2.start_time::date >= $${date_from ? 2 : 1}::date` : ''}
-                 ${date_to ? ` AND s2.start_time::date <= $${date_to ? (date_from ? 3 : 2) : 1}::date` : ''}
+                 WHERE s2.batch_id IN (SELECT batch_id FROM user_batches WHERE user_id = $1)${scheduledFilter}
                 )::int as total_scheduled_classes,
                 COUNT(CASE WHEN a.status IN ('present', 'late') THEN 1 END)::int as total_attended_classes,
                 COUNT(CASE WHEN a.status = 'absent' THEN 1 END)::int as total_absent_classes,
@@ -2444,7 +2470,7 @@ router.get('/student-details/:id', authenticateToken, teacherOrAdmin, async (req
             JOIN class_sessions cs ON a.session_id = cs.id
             JOIN schedules s ON cs.schedule_id = s.id
             ${summaryWhereClause}
-        `, [parseInt(id), ...(date_from ? [date_from] : []), ...(date_to ? [date_to] : []), ...summaryParams.slice(1)]);
+        `, summaryParams);
 
         // Fetch session-level attendance details for the student
         let sessionConditions = ['a.student_id = $1'];
@@ -2458,6 +2484,11 @@ router.get('/student-details/:id', authenticateToken, teacherOrAdmin, async (req
         if (date_to) {
             sessionConditions.push(`cs.start_time::date <= $${sessionParamIndex++}::date`);
             sessionParams.push(date_to);
+        }
+        // ...and only the sessions of those batches (with their notes), not another teacher's.
+        if (req.user.role === 'teacher') {
+            sessionConditions.push(`EXISTS (SELECT 1 FROM batches tb WHERE tb.id = s.batch_id AND tb.teacher_id = $${sessionParamIndex++})`);
+            sessionParams.push(req.user.id);
         }
 
         const sessionWhereClause = sessionConditions.length > 0 ? 'WHERE ' + sessionConditions.join(' AND ') : '';
@@ -2523,26 +2554,27 @@ router.get('/student-details', authenticateToken, teacherOrAdmin, async (req, re
       conditions.push(`s.teacher_id = $${paramIndex++}`);
       params.push(parseInt(teacher_id));
     }
+    // The same dates on the count of scheduled classes: same placeholders, each value sent once.
+    let scheduledFilter = '';
     if (date_from) {
-      conditions.push(`s.start_time::date >= $${paramIndex++}::date`);
+      conditions.push(`s.start_time::date >= $${paramIndex}::date`);
+      scheduledFilter += ` AND s2.start_time::date >= $${paramIndex++}::date`;
       params.push(date_from);
     }
     if (date_to) {
-      conditions.push(`s.start_time::date <= $${paramIndex++}::date`);
+      conditions.push(`s.start_time::date <= $${paramIndex}::date`);
+      scheduledFilter += ` AND s2.start_time::date <= $${paramIndex++}::date`;
       params.push(date_to);
+    }
+    // A teacher sees the students of the batches they teach only (both queries below use this filter).
+    if (req.user.role === 'teacher') {
+      conditions.push(`EXISTS (SELECT 1 FROM batches tb WHERE tb.id = s.batch_id AND tb.teacher_id = $${paramIndex++})`);
+      params.push(req.user.id);
     }
 
     const whereClause = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
 
     // 1) Aggregate per batch and student
-    // Build subquery filters for schedules date range
-    const subFilters = [];
-    const subParams = [];
-    let subParamIndex = 1;
-    if (date_from) { subFilters.push(`s2.start_time::date >= $${subParamIndex++}::date`); subParams.push(date_from); }
-    if (date_to) { subFilters.push(`s2.start_time::date <= $${subParamIndex++}::date`); subParams.push(date_to); }
-    const subClause = subFilters.length ? ' AND ' + subFilters.join(' AND ') : '';
-
     const summaryRows = await db.all(`
       SELECT
         b.id AS batch_id,
@@ -2550,7 +2582,7 @@ router.get('/student-details', authenticateToken, teacherOrAdmin, async (req, re
         a.student_id,
         u.first_name || ' ' || u.last_name AS student_name,
         u.email AS student_email,
-        (SELECT COUNT(*) FROM schedules s2 WHERE s2.batch_id = b.id${subClause})::int AS total_scheduled_classes,
+        (SELECT COUNT(*) FROM schedules s2 WHERE s2.batch_id = b.id${scheduledFilter})::int AS total_scheduled_classes,
         COUNT(CASE WHEN a.status IN ('present', 'late') THEN 1 END)::int AS total_attended_classes,
         COUNT(CASE WHEN a.status = 'absent' THEN 1 END)::int AS total_absent_classes,
         COUNT(CASE WHEN a.status = 'late' THEN 1 END)::int AS total_late_classes,
@@ -2566,7 +2598,7 @@ router.get('/student-details', authenticateToken, teacherOrAdmin, async (req, re
       ${whereClause}
       GROUP BY b.id, b.name, a.student_id, u.first_name, u.last_name, u.email
       ORDER BY b.name ASC, student_name ASC
-    `, [...subParams, ...params]);
+    `, params);
 
     // Early return if no data
     if (!summaryRows || summaryRows.length === 0) {
@@ -2972,6 +3004,13 @@ router.get('/reports/batch-performance', authenticateToken, teacherOrAdmin, asyn
             paramIndex++;
         }
 
+        // A teacher sees the batches they teach only.
+        if (req.user.role === 'teacher') {
+            whereClause += ` AND b.teacher_id = $${paramIndex}`;
+            params.push(req.user.id);
+            paramIndex++;
+        }
+
         // Get batch performance data
         const batchPerformance = await req.db.all(`
             SELECT 
@@ -3086,6 +3125,13 @@ router.get('/reports/batch-sessions/:batchId', authenticateToken, teacherOrAdmin
         if (end_date) {
             whereClause += ` AND s.start_time <= $${paramIndex}`;
             params.push(end_date);
+            paramIndex++;
+        }
+
+        // A teacher sees the batches they teach only (another batch simply has no sessions here).
+        if (req.user.role === 'teacher') {
+            whereClause += ` AND b.teacher_id = $${paramIndex}`;
+            params.push(req.user.id);
             paramIndex++;
         }
 

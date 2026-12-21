@@ -49,4 +49,12 @@ async function passwordProblem(password, { email } = {}) {
     return null;
 }
 
-module.exports = { passwordProblem, MIN_PASSWORD: MIN, MAX_PASSWORD: MAX };
+/** What to tell the person, for each answer of passwordProblem (the portal's routes; the website has its own copy in siteAuth.js). */
+const PASSWORD_MESSAGES = {
+    too_short: `Use at least ${MIN} characters.`,
+    too_long: `Use at most ${MAX} characters.`,
+    too_simple: 'This password is too easy to guess. Mix words, numbers or symbols.',
+    breached: 'This password appeared in a data breach elsewhere. Choose another one.',
+};
+
+module.exports = { passwordProblem, PASSWORD_MESSAGES, MIN_PASSWORD: MIN, MAX_PASSWORD: MAX };

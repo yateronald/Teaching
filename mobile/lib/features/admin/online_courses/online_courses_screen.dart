@@ -7,41 +7,54 @@ import '../../../core/api/api_endpoints.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
+import '../../../core/responsive/responsive_layout.dart';
+import '../common/admin_export.dart';
 import '../common/admin_kit.dart';
+import '../common/admin_nav.dart';
 import '../common/admin_state.dart';
+import 'help_words.dart';
 import 'learner_detail_panel.dart';
 import 'online_billing_tab.dart';
 import 'online_certificates_tab.dart';
+import 'online_config_panel.dart';
 import 'online_courses_model.dart';
+import 'online_insights_tab.dart';
+import 'online_parts.dart';
 import 'online_points_tab.dart';
 
-/// Executive Admin workspace for Website Online Courses:
-///  - Live Free courses vs Paid Plans (Free · Standard · Exam Simulator · Premium) mode switcher
-///  - 4 clickable KPI overview tiles
-///  - People directory with server filters, search & WhatsApp quick action
-///  - Companies directory with website access & company-wide plans
-///  - Plans & Payments studio (delegated to [OnlineBillingTab])
-///  - Certificates & Thresholds Admin (delegated to [OnlineCertificatesTab])
-///  - Points & Referrals Admin (delegated to [OnlinePointsTab])
+/// The website academy, for the administrator:
+///  - a line that says how the academy runs today (free or paid courses, Exam
+///    Simulator store), with the door to its configuration
+///  - People: figures, plan mix and activity, then the directory with its
+///    filters, points per learner and a CSV of what is on screen
+///  - Companies: website access and company-wide plans
+///  - Insights: how the website learners learn ([OnlineInsightsTab])
+///  - Plans & payments ([OnlineBillingTab]), Certificates
+///    ([OnlineCertificatesTab]) and Points ([OnlinePointsTab])
 class OnlineCoursesScreen extends ConsumerStatefulWidget {
-  const OnlineCoursesScreen({super.key});
+  /// Opens another screen of the admin space (Support, Feedback…).
+  final void Function(int tab)? onNavigate;
+
+  const OnlineCoursesScreen({super.key, this.onNavigate});
 
   @override
   ConsumerState<OnlineCoursesScreen> createState() => _OnlineCoursesScreenState();
 }
 
 class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
-  String _tab = 'people'; // 'people' | 'companies' | 'payments' | 'certificates' | 'points'
+  String _tab = 'people'; // 'people' | 'companies' | 'insights' | 'payments' | 'certificates' | 'points'
   LearnModeInfo? _modeInfo;
-  bool _modeBusy = false;
-  bool _examSalesBusy = false;
   int _billingRefresh = 0;
   int _certsRefresh = 0;
   int _pointsRefresh = 0;
+  int _insightsRefresh = 0;
 
   // People directory state
   List<LearnerRow> _people = [];
   OnlineStats? _stats;
+
+  /// Points of the learners on screen, by account number.
+  Map<int, Map<String, dynamic>> _points = {};
   int _peopleTotal = 0;
   int _page = 1;
   bool _peopleLoading = true;
@@ -50,10 +63,16 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   String _tier = '';
   String _level = '';
   String _source = '';
+  String _activity = ''; // '' | 'today' | 'week' | 'month' | 'inactive' | 'never'
+  String _joined = ''; // '' | 'week' | 'month' | 'quarter'
   String _sort = 'recent';
   final _searchCtrl = TextEditingController();
   String _query = '';
   Timer? _debounce;
+
+  /// Plan mix and activity cards: open from the start on a tablet, behind a
+  /// link on a phone, where the list matters more.
+  bool? _overview;
 
   // Companies state
   List<OnlineCompanyRow>? _orgs;
@@ -78,16 +97,19 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
 
   Future<void> _refreshAll() async {
     await _loadMode();
-    if (_tab == 'people') {
-      await _loadPeople(reset: true);
-    } else if (_tab == 'companies') {
-      await _loadOrgs();
-    } else if (_tab == 'payments') {
-      setState(() => _billingRefresh += 1);
-    } else if (_tab == 'certificates') {
-      setState(() => _certsRefresh += 1);
-    } else {
-      setState(() => _pointsRefresh += 1);
+    switch (_tab) {
+      case 'people':
+        await _loadPeople(reset: true);
+      case 'companies':
+        await _loadOrgs();
+      case 'insights':
+        setState(() => _insightsRefresh += 1);
+      case 'payments':
+        setState(() => _billingRefresh += 1);
+      case 'certificates':
+        setState(() => _certsRefresh += 1);
+      default:
+        setState(() => _pointsRefresh += 1);
     }
   }
 
@@ -118,6 +140,8 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
           if (_tier.isNotEmpty) 'tier': _tier,
           if (_level.isNotEmpty) 'level': _level,
           if (_source.isNotEmpty) 'source': _source,
+          if (_activity.isNotEmpty) 'activity': _activity,
+          if (_joined.isNotEmpty) 'joined': _joined,
           if (_query.isNotEmpty) 'q': _query,
         },
       );
@@ -135,6 +159,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
         _stats = stats;
         _peopleLoading = false;
       });
+      _loadPoints(incoming);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -144,9 +169,31 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
     }
   }
 
+  /// The points of the website learners that just arrived on screen.
+  Future<void> _loadPoints(List<LearnerRow> rows) async {
+    final ids = [
+      for (final r in rows)
+        if (r.role == 'learner') r.id,
+    ];
+    if (ids.isEmpty) return;
+    try {
+      final res = await ref.read(apiClientProvider).get('/admin/learn-points/summary', queryParameters: {'ids': ids.join(',')});
+      if (!mounted) return;
+      final people = J.map(J.map(res.data)['people']);
+      setState(() {
+        _points = {
+          ..._points,
+          for (final e in people.entries) int.tryParse(e.key) ?? -1: J.map(e.value),
+        };
+      });
+    } catch (_) {
+      // Points are an extra on the row: the list works without them.
+    }
+  }
+
   Future<void> _loadOrgs() async {
     setState(() {
-      _orgsLoading = _orgs == null;
+      _orgsLoading = true;
       _orgsError = null;
     });
     try {
@@ -165,81 +212,26 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
     }
   }
 
-  Future<void> _switchMode(String nextMode) async {
-    final cur = _modeInfo;
-    if (cur == null || cur.mode == nextMode || _modeBusy) return;
-    final fr = context.isFrench;
-    final toPremium = nextMode == 'premium';
-    final ok = await confirmAdmin(
-      context,
-      title: toPremium
-          ? (fr ? 'Activer les forfaits payants (4 formules) ?' : 'Turn on Paid Plans (Free · Standard · Exam · Premium)?')
-          : (fr ? 'Rendre tous les cours du site gratuits ?' : 'Make website courses free for everyone?'),
-      message: toPremium
-          ? (fr
-              ? 'Gratuit : Module 1 · Standard : 844+ cours & certificats · Simulateur seul : portail TCF/TEF & crédits IA · Premium : tout inclus + crédits IA renouvelés tous les 30 jours.'
-              : 'Free: Module 1 starters · Standard: 844+ courses & certificates · Exam Simulator Only: standalone TCF/TEF portal · Premium: all courses + Exam Simulator & monthly AI credits.')
-          : (fr
-              ? 'Chaque cours et certificat du site ouvre gratuitement. L’accès au Simulateur d’examen reste réservé aux abonnés Simulateur seul ou Premium.'
-              : 'Every website course & certificate opens for free. Exam Simulator Portal access still requires an active Exam Simulator or Premium pass.'),
-      confirmLabel: toPremium ? (fr ? 'Activer les forfaits' : 'Enable Paid Plans') : (fr ? 'Rendre les cours gratuits' : 'Make courses free'),
-      danger: false,
-    );
-    if (!ok || !mounted) return;
-    setState(() => _modeBusy = true);
-    try {
-      final res = await ref.read(apiClientProvider).put('/admin/learners/mode', data: {'mode': nextMode});
-      if (!mounted) return;
-      setState(() => _modeInfo = LearnModeInfo.fromJson(J.map(res.data)));
-      adminToast(
-        context,
-        toPremium
-            ? (fr ? 'Forfaits payants activés (Gratuit · Standard · Premium)' : 'Paid plans enabled (Free · Standard · Premium)')
-            : (fr ? 'Tous les cours sont gratuits pour tous' : 'Every course is free for everyone'),
-      );
-    } catch (e) {
-      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _modeBusy = false);
-    }
+  void _selectTab(String tab) {
+    setState(() => _tab = tab);
+    if (tab == 'companies' && _orgs == null) _loadOrgs();
   }
 
-  Future<void> _switchExamSales(bool nextEnabled) async {
-    final cur = _modeInfo;
-    if (cur == null || cur.examSalesEnabled == nextEnabled || _examSalesBusy) return;
-    final fr = context.isFrench;
-    final ok = await confirmAdmin(
+  Future<void> _openConfig() async {
+    await showAdminPanel<void>(
       context,
-      title: nextEnabled
-          ? (fr ? 'Activer l’achat du Simulateur d’examen ?' : 'Enable Online Exam Simulator Purchases?')
-          : (fr ? 'Mettre l’achat du Simulateur en pause ?' : 'Pause Online Exam Simulator Purchases?'),
-      message: nextEnabled
-          ? (fr
-              ? 'Les pass Simulateur seul (1 à 12 mois) seront achetables en ligne sur la page dédiée et l’accueil, même si les cours restent gratuits.'
-              : 'Standalone Exam Simulator passes (1-12 months) become purchasable online on the dedicated Exam Simulator page and landing spotlight, even while courses remain free.')
-          : (fr
-              ? 'Les visiteurs verront à nouveau « Demander un accès démo ». Les abonnés actuels gardent leur accès.'
-              : 'Visitors return to Demo Request Only. Existing active Exam Simulator subscribers keep their access.'),
-      confirmLabel: nextEnabled ? (fr ? 'Activer les achats' : 'Enable Purchases') : (fr ? 'Mettre en pause' : 'Pause Purchases'),
-      danger: false,
+      tabletWidth: 560,
+      builder: (panelContext) => OnlineConfigPanel(
+        info: _modeInfo,
+        onChanged: (info) {
+          if (mounted) setState(() => _modeInfo = info);
+        },
+        onOpenTab: (tab) {
+          Navigator.of(panelContext).maybePop();
+          _selectTab(tab);
+        },
+      ),
     );
-    if (!ok || !mounted) return;
-    setState(() => _examSalesBusy = true);
-    try {
-      final res = await ref.read(apiClientProvider).put('/admin/learners/exam-sales', data: {'enabled': nextEnabled});
-      if (!mounted) return;
-      setState(() => _modeInfo = LearnModeInfo.fromJson(J.map(res.data)));
-      adminToast(
-        context,
-        nextEnabled
-            ? (fr ? 'Achats Simulateur activés en ligne' : 'Online Exam Simulator purchases enabled')
-            : (fr ? 'Achats Simulateur mis en pause' : 'Online Exam Simulator purchases paused'),
-      );
-    } catch (e) {
-      if (mounted) adminToast(context, apiErrorText(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _examSalesBusy = false);
-    }
   }
 
   Future<void> _openLearner(int id) async {
@@ -262,12 +254,14 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   Future<void> _openAcademy(bool fr) async {
     final uri = Uri.parse('${ApiEndpoints.siteUrl}${fr ? '/fr/apprendre/' : '/learn/'}');
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) {
-      adminToast(context, fr ? 'Impossible d’ouvrir l’académie.' : 'Could not open the Academy.', error: true);
+      adminToast(context, fr ? 'Impossible d’ouvrir le site.' : 'Could not open the website.', error: true);
     }
   }
 
-  bool get _hasExtraFilters =>
-      _filter != 'all' || _tier.isNotEmpty || _level.isNotEmpty || _source.isNotEmpty || _sort != 'recent' || _query.isNotEmpty;
+  /// How many of the filters of the "Filters" panel are set.
+  int get _panelFilters => [_tier, _level, _activity, _joined, _source].where((v) => v.isNotEmpty).length;
+
+  bool get _hasExtraFilters => _filter != 'all' || _panelFilters > 0 || _sort != 'recent' || _query.isNotEmpty;
 
   void _resetFilters() {
     _searchCtrl.clear();
@@ -276,10 +270,131 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
       _tier = '';
       _level = '';
       _source = '';
+      _activity = '';
+      _joined = '';
       _sort = 'recent';
       _query = '';
     });
     _loadPeople(reset: true);
+  }
+
+  List<FilterOption<String>> _tierOptions(bool fr) => [
+        FilterOption('', fr ? 'Tous les forfaits' : 'Any plan'),
+        const FilterOption('premium', 'Premium'),
+        const FilterOption('standard', 'Standard'),
+        FilterOption('exam', fr ? 'Simulateur d’examen seul' : 'Exam Simulator only'),
+        FilterOption('free', fr ? 'Accès gratuit' : 'Free access'),
+        FilterOption('off', fr ? 'Site désactivé' : 'Website off'),
+      ];
+
+  List<FilterOption<String>> _levelOptions(bool fr) => [
+        FilterOption('', fr ? 'Tous les niveaux' : 'Any level'),
+        FilterOption('beginner', fr ? 'Débutant' : 'Beginner'),
+        for (final l in const ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) FilterOption(l, l),
+        FilterOption('none', fr ? 'Non défini' : 'Not set'),
+      ];
+
+  List<FilterOption<String>> _activityOptions(bool fr) => [
+        FilterOption('', fr ? 'Peu importe' : 'Any time'),
+        FilterOption('today', fr ? 'Actifs aujourd’hui' : 'Active today'),
+        FilterOption('week', fr ? 'Actifs sur 7 jours' : 'Active in 7 days'),
+        FilterOption('month', fr ? 'Actifs sur 30 jours' : 'Active in 30 days'),
+        FilterOption('inactive', fr ? 'Inactifs depuis 30 jours ou plus' : 'Inactive 30+ days'),
+        FilterOption('never', fr ? 'Aucune visite' : 'No visit yet'),
+      ];
+
+  List<FilterOption<String>> _joinedOptions(bool fr) => [
+        FilterOption('', fr ? 'Peu importe' : 'Any date'),
+        FilterOption('week', fr ? '7 derniers jours' : 'Last 7 days'),
+        FilterOption('month', fr ? '30 derniers jours' : 'Last 30 days'),
+        FilterOption('quarter', fr ? '90 derniers jours' : 'Last 90 days'),
+      ];
+
+  List<FilterOption<String>> _sourceOptions(bool fr) => [
+        FilterOption('', fr ? 'Toutes les origines' : 'Any source'),
+        const FilterOption('google', 'Google'),
+        FilterOption('email', fr ? 'E-mail' : 'Email'),
+        FilterOption('portal', fr ? 'École ou entreprise' : 'School or company'),
+      ];
+
+  List<FilterOption<String>> _sortOptions(bool fr) => [
+        FilterOption('recent', fr ? 'Demandes, puis récents' : 'Requests, then newest'),
+        FilterOption('seen_desc', fr ? 'Actifs récemment' : 'Recently active'),
+        FilterOption('joined_desc', fr ? 'Comptes les plus récents' : 'Newest accounts'),
+        FilterOption('joined_asc', fr ? 'Comptes les plus anciens' : 'Oldest accounts'),
+        FilterOption('name_asc', fr ? 'Nom de A à Z' : 'Name A to Z'),
+      ];
+
+  /// Plan, level, activity, sign-up date and origin, in a panel: five
+  /// drop-downs would push the list off a phone screen.
+  Future<void> _openFilters() async {
+    final fr = context.isFrench;
+    var tier = _tier, level = _level, activity = _activity, joined = _joined, source = _source;
+    final result = await showAdminPanel<String>(
+      context,
+      tabletWidth: 420,
+      builder: (ctx) => AdminPanel(
+        title: fr ? 'Filtres' : 'Filters',
+        subtitle: fr ? 'Ils s’ajoutent à la recherche et à l’onglet choisi.' : 'They add to the search and the chosen tab.',
+        actions: [
+          AdminButton(fr ? 'Tout effacer' : 'Clear all', primary: false, onPressed: () => Navigator.of(ctx).pop('clear')),
+          AdminButton(fr ? 'Appliquer' : 'Apply', onPressed: () => Navigator.of(ctx).pop('apply')),
+        ],
+        children: [
+          const SizedBox(height: 12),
+          AdminSelect<String>(label: fr ? 'Forfait' : 'Plan', value: tier, options: _tierOptions(fr), onChanged: (v) => tier = v ?? ''),
+          AdminSelect<String>(label: fr ? 'Niveau de français' : 'French level', value: level, options: _levelOptions(fr), onChanged: (v) => level = v ?? ''),
+          AdminSelect<String>(label: fr ? 'Activité' : 'Activity', value: activity, options: _activityOptions(fr), onChanged: (v) => activity = v ?? ''),
+          AdminSelect<String>(label: fr ? 'Inscription' : 'Joined', value: joined, options: _joinedOptions(fr), onChanged: (v) => joined = v ?? ''),
+          AdminSelect<String>(label: fr ? 'Origine du compte' : 'Sign-up', value: source, options: _sourceOptions(fr), onChanged: (v) => source = v ?? ''),
+        ],
+      ),
+    );
+    if (result == null || !mounted) return;
+    final clear = result == 'clear';
+    setState(() {
+      _tier = clear ? '' : tier;
+      _level = clear ? '' : level;
+      _activity = clear ? '' : activity;
+      _joined = clear ? '' : joined;
+      _source = clear ? '' : source;
+    });
+    _loadPeople(reset: true);
+  }
+
+  /// The people on screen, as a file a spreadsheet opens. Same columns as
+  /// the export of the website's admin console.
+  Future<void> _exportCsv() async {
+    String day(DateTime? d) => d == null ? '' : adminFileDay(d);
+    final rows = <List<Object?>>[
+      const ['ID', 'First name', 'Last name', 'Email', 'Account type', 'Company', 'Plan / Access', 'Plan until', 'French level', 'WhatsApp', 'Country', 'Request date', 'Joined', 'Last active'],
+      for (final r in _people)
+        [
+          r.id,
+          r.firstName,
+          r.lastName,
+          r.email,
+          OnlineFmt.roleLabel(r.role, false),
+          r.organization,
+          r.premium
+              ? (r.premiumCombined
+                  ? 'Premium (Standard + Exam)'
+                  : r.premiumTier == 'standard'
+                      ? 'Standard'
+                      : r.premiumTier == 'exam'
+                          ? 'Exam Simulator'
+                          : 'Premium')
+              : (r.hasWebsiteAccess ? 'Free' : 'Website off'),
+          day(r.premiumUntil),
+          r.frenchLevel.isEmpty ? '' : OnlineFmt.levelLabel(r.frenchLevel, false),
+          r.whatsapp,
+          r.country,
+          day(r.requestedAt),
+          day(r.createdAt),
+          day(r.lastSeenAt),
+        ],
+    ];
+    await saveAdminCsv(context, fileName: 'online-learners-${adminFileDay()}.csv', rows: rows, quoteAll: true);
   }
 
   Future<void> _grantCompanyPlan(OnlineCompanyRow org) async {
@@ -339,19 +454,20 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final s = _stats;
+    final supportUnread = ref.watch(supportUnreadProvider);
+    final feedbackWaiting = ref.watch(feedbackWaitingProvider);
 
     return AdminPage(
       onRefresh: _refreshAll,
       children: [
         AdminHeader(
-          overline: fr ? 'Console admin · Académie en ligne' : 'Admin console · Online Academy',
           title: fr ? 'Cours en ligne' : 'Online courses',
           subtitle: fr
-              ? 'Gérez le mode d’accès du site, les apprenants, les entreprises, les forfaits et Paystack.'
-              : 'Manage course access mode, learner accounts, company licenses, subscription plans, and Paystack.',
+              ? 'Apprenants, entreprises, forfaits, certificats et points de l’académie en ligne.'
+              : 'Learners, companies, plans, certificates and points of the website academy.',
           actions: [
             AdminButton(
-              fr ? 'Acad. en ligne' : 'Open Academy',
+              fr ? 'Voir le site' : 'Open the website',
               icon: Icons.open_in_new,
               primary: false,
               onPressed: () => _openAcademy(fr),
@@ -359,137 +475,41 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
           ],
         ),
 
-        // Website Courses Mode & Independent Exam Simulator Store Toggles
-        if (_modeInfo != null) ...[
-          _ModeBanner(info: _modeInfo!, busy: _modeBusy, fr: fr, onSwitch: _switchMode),
-          const SizedBox(height: 10),
-          _ExamSalesBanner(info: _modeInfo!, busy: _examSalesBusy, fr: fr, onSwitch: _switchExamSales),
-          const SizedBox(height: 14),
-        ],
-
-        // 4 Clickable KPI Tiles
-        if (s != null) ...[
-          AdminGrid(
-            minTileWidth: 155,
-            maxColumns: 4,
-            spacing: 10,
-            children: [
-              StatTile(
-                label: fr ? 'Apprenants site' : 'Website learners',
-                value: AdminFmt.number(context, s.learners),
-                sub: fr ? '+${s.newWeek} cette semaine' : '+${s.newWeek} joined this week',
-                icon: Icons.person_outline,
-                color: const Color(0xFF4F46E5),
-                onTap: () {
-                  setState(() {
-                    _tab = 'people';
-                    _filter = _filter == 'learners' ? 'all' : 'learners';
-                  });
-                  _loadPeople(reset: true);
-                },
-              ),
-              StatTile(
-                label: fr ? 'Actifs (7 jours)' : 'Active (7 days)',
-                value: AdminFmt.number(context, s.active7d),
-                sub: fr ? '${s.totalPeople} comptes au total' : '${s.totalPeople} total accounts',
-                icon: Icons.bolt,
-                color: const Color(0xFF2563EB),
-                onTap: () {
-                  setState(() {
-                    _tab = 'people';
-                    _sort = _sort == 'seen_desc' ? 'recent' : 'seen_desc';
-                  });
-                  _loadPeople(reset: true);
-                },
-              ),
-              StatTile(
-                label: fr ? 'Forfaits payants' : 'Paid plans',
-                value: AdminFmt.number(context, s.premiumPeople),
-                sub: '${s.standardPeople} Standard · ${s.examPeople} ${fr ? 'Sim.' : 'Exam'} · ${s.premiumTierPeople} Premium',
-                icon: Icons.workspace_premium_outlined,
-                color: AppColors.good,
-                onTap: () {
-                  setState(() {
-                    _tab = 'people';
-                    _filter = _filter == 'premium' ? 'all' : 'premium';
-                  });
-                  _loadPeople(reset: true);
-                },
-              ),
-              StatTile(
-                label: fr ? 'Demandes ouvertes' : 'Open requests',
-                value: AdminFmt.number(context, s.openRequests),
-                sub: s.openRequests > 0 ? (fr ? 'En attente' : 'Waiting for review') : (fr ? 'Tout est traité' : 'All caught up'),
-                icon: Icons.notifications_active_outlined,
-                color: s.openRequests > 0 ? AppColors.warn : AppColors.textMuted,
-                onTap: () {
-                  setState(() {
-                    _tab = 'people';
-                    _filter = _filter == 'requests' ? 'all' : 'requests';
-                  });
-                  _loadPeople(reset: true);
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-        ],
-
-        // Primary 5-Tab Switcher
-        Container(
-          padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            color: AppColors.pureWhite,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
+        // How the academy runs today, and the door to its configuration.
+        _StatusStrip(info: _modeInfo, fr: fr, onConfigure: _openConfig),
+        if (widget.onNavigate != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
               children: [
-                _TabPill(
-                  selected: _tab == 'people',
-                  icon: Icons.people_outline,
-                  label: fr ? 'Personnes' : 'People',
-                  count: s?.totalPeople,
-                  alertCount: s?.openRequests ?? 0,
-                  onTap: () => setState(() => _tab = 'people'),
+                AdminLink(
+                  supportUnread > 0
+                      ? (fr ? 'Support · $supportUnread non lu${supportUnread > 1 ? 's' : ''}' : 'Support · $supportUnread unread')
+                      : (fr ? 'Support apprenants' : 'Learner support'),
+                  onTap: () => widget.onNavigate!(AdminTab.support),
                 ),
-                const SizedBox(width: 6),
-                _TabPill(
-                  selected: _tab == 'companies',
-                  icon: Icons.apartment_outlined,
-                  label: fr ? 'Entreprises' : 'Companies',
-                  count: _orgs?.length,
-                  onTap: () {
-                    setState(() => _tab = 'companies');
-                    if (_orgs == null) _loadOrgs();
-                  },
-                ),
-                const SizedBox(width: 6),
-                _TabPill(
-                  selected: _tab == 'payments',
-                  icon: Icons.credit_card_outlined,
-                  label: fr ? 'Forfaits & paiements' : 'Plans & payments',
-                  onTap: () => setState(() => _tab = 'payments'),
-                ),
-                const SizedBox(width: 6),
-                _TabPill(
-                  selected: _tab == 'certificates',
-                  icon: Icons.verified_outlined,
-                  label: fr ? 'Certificats' : 'Certificates',
-                  onTap: () => setState(() => _tab = 'certificates'),
-                ),
-                const SizedBox(width: 6),
-                _TabPill(
-                  selected: _tab == 'points',
-                  icon: Icons.stars_outlined,
-                  label: fr ? 'Points & parrainage' : 'Points',
-                  onTap: () => setState(() => _tab = 'points'),
+                AdminLink(
+                  feedbackWaiting > 0
+                      ? (fr ? 'Avis · $feedbackWaiting nouveau${feedbackWaiting > 1 ? 'x' : ''}' : 'Feedback · $feedbackWaiting new')
+                      : (fr ? 'Avis des apprenants' : 'Learner feedback'),
+                  onTap: () => widget.onNavigate!(AdminTab.feedback),
                 ),
               ],
             ),
           ),
+        const SizedBox(height: 6),
+
+        TabStrip(
+          selected: _tab,
+          onSelected: _selectTab,
+          items: [
+            TabStripItem('people', fr ? 'Personnes' : 'People', count: s?.totalPeople, alert: s?.openRequests ?? 0),
+            TabStripItem('companies', fr ? 'Entreprises' : 'Companies', count: _orgs?.length),
+            TabStripItem('insights', fr ? 'Statistiques' : 'Insights'),
+            TabStripItem('payments', fr ? 'Forfaits et paiements' : 'Plans & payments'),
+            TabStripItem('certificates', fr ? 'Certificats' : 'Certificates'),
+            const TabStripItem('points', 'Points'),
+          ],
         ),
         const SizedBox(height: 14),
 
@@ -497,6 +517,8 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
           _buildPeopleTab(fr)
         else if (_tab == 'companies')
           _buildCompaniesTab(fr)
+        else if (_tab == 'insights')
+          OnlineInsightsTab(refreshSignal: _insightsRefresh, onConfigure: _openConfig)
         else if (_tab == 'payments')
           OnlineBillingTab(learnMode: _modeInfo?.mode, refreshSignal: _billingRefresh)
         else if (_tab == 'certificates')
@@ -508,9 +530,107 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   }
 
   Widget _buildPeopleTab(bool fr) {
+    final s = _stats;
+    final wide = MediaQuery.sizeOf(context).width >= ResponsiveLayout.navigationBreakpoint;
+    final overview = _overview ?? wide;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Figures: each one filters the list under it.
+        if (s != null) ...[
+          AdminGrid(
+            minTileWidth: 150,
+            maxColumns: 5,
+            spacing: 10,
+            children: [
+              StatTile(
+                label: fr ? 'Apprenants du site' : 'Website learners',
+                value: AdminFmt.number(context, s.learners),
+                sub: fr ? '${s.portalPeople} autres via écoles et entreprises' : '${s.portalPeople} more from schools & companies',
+                icon: Icons.person_outline,
+                onTap: () {
+                  setState(() => _filter = _filter == 'learners' ? 'all' : 'learners');
+                  _loadPeople(reset: true);
+                },
+              ),
+              StatTile(
+                label: fr ? 'Actifs cette semaine' : 'Active this week',
+                value: AdminFmt.number(context, s.active7d),
+                sub: fr ? '${s.activeToday} aujourd’hui · ${s.active30d} sur 30 jours' : '${s.activeToday} today · ${s.active30d} in 30 days',
+                icon: Icons.bolt_outlined,
+                color: AppColors.frenchBlueLight,
+                onTap: () {
+                  setState(() => _activity = _activity == 'week' ? '' : 'week');
+                  _loadPeople(reset: true);
+                },
+              ),
+              StatTile(
+                label: fr ? 'Nouveaux (30 jours)' : 'New learners (30 days)',
+                value: AdminFmt.number(context, s.newMonth > 0 ? s.newMonth : s.newWeek),
+                sub: fr ? '${s.newWeek} ces 7 derniers jours' : '${s.newWeek} in the last 7 days',
+                icon: Icons.trending_up,
+                color: AppColors.textMuted,
+                onTap: () {
+                  setState(() => _joined = _joined == 'month' ? '' : 'month');
+                  _loadPeople(reset: true);
+                },
+              ),
+              StatTile(
+                label: fr ? 'Forfaits payants' : 'Paid plans',
+                value: AdminFmt.number(context, s.premiumPeople),
+                sub: '${s.premiumTierPeople} Premium · ${s.standardPeople} Standard · ${s.examPeople} ${fr ? 'Simulateur' : 'Exam'}',
+                icon: Icons.workspace_premium_outlined,
+                color: AppColors.good,
+                onTap: () {
+                  setState(() => _filter = _filter == 'premium' ? 'all' : 'premium');
+                  _loadPeople(reset: true);
+                },
+              ),
+              StatTile(
+                label: fr ? 'Demandes ouvertes' : 'Open requests',
+                value: AdminFmt.number(context, s.openRequests),
+                sub: s.openRequests > 0 ? (fr ? 'En attente de réponse' : 'Waiting for an answer') : (fr ? 'Tout est traité' : 'All caught up'),
+                icon: Icons.notifications_none_outlined,
+                color: s.openRequests > 0 ? AppColors.warn : AppColors.textMuted,
+                onTap: () {
+                  setState(() => _filter = _filter == 'requests' ? 'all' : 'requests');
+                  _loadPeople(reset: true);
+                },
+              ),
+            ],
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => setState(() => _overview = !overview),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.adminAccent,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                minimumSize: const Size(0, 44),
+                textStyle: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, fontSize: 12.5),
+              ),
+              icon: Icon(overview ? Icons.expand_less : Icons.expand_more, size: 18),
+              label: Text(
+                overview
+                    ? (fr ? 'Masquer la répartition' : 'Hide the breakdown')
+                    : (fr ? 'Répartition des forfaits et activité' : 'Plan mix and activity'),
+              ),
+            ),
+          ),
+          if (overview) ...[
+            AdminGrid(
+              minTileWidth: 300,
+              maxColumns: 2,
+              children: [
+                _PlanMixCard(stats: s, fr: fr),
+                _ActivityCard(stats: s, fr: fr),
+              ],
+            ),
+            const SizedBox(height: 14),
+          ],
+        ],
+
         AdminCard(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -518,10 +638,11 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
             children: [
               AdminSearchField(
                 controller: _searchCtrl,
-                hint: fr ? 'Nom, e-mail, WhatsApp ou entreprise' : 'Search name, email, WhatsApp or company',
+                hint: fr ? 'Nom, e-mail, WhatsApp ou entreprise' : 'Name, email, WhatsApp or company',
                 onChanged: (v) {
                   _debounce?.cancel();
                   _debounce = Timer(const Duration(milliseconds: 280), () {
+                    if (!mounted) return;
                     setState(() => _query = v.trim());
                     _loadPeople(reset: true);
                   });
@@ -531,11 +652,11 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
               AdminFilterChips<String>(
                 selected: _filter,
                 options: [
-                  FilterOption('all', fr ? 'Tous' : 'All'),
-                  FilterOption('learners', fr ? 'Apprenants site' : 'Website learners'),
-                  FilterOption('portal', fr ? 'Étudiants & entrep.' : 'Students & companies'),
-                  FilterOption('premium', fr ? 'Payants' : 'Paid plans'),
-                  FilterOption('requests', fr ? 'Demandes' : 'Requests', count: (_stats?.openRequests ?? 0) > 0 ? _stats!.openRequests : null),
+                  FilterOption('all', fr ? 'Tous' : 'Everyone', count: s?.totalPeople),
+                  FilterOption('learners', fr ? 'Apprenants du site' : 'Website learners', count: s?.learners),
+                  FilterOption('portal', fr ? 'Écoles et entreprises' : 'Schools & companies', count: s?.portalPeople),
+                  FilterOption('premium', fr ? 'Payants' : 'Paid plans', count: s?.premiumPeople),
+                  FilterOption('requests', fr ? 'Demandes' : 'Requests', count: (s?.openRequests ?? 0) > 0 ? s!.openRequests : null),
                 ],
                 onSelected: (v) {
                   setState(() => _filter = v);
@@ -543,90 +664,58 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
                 },
               ),
               const SizedBox(height: 10),
-              LayoutBuilder(builder: (context, c) {
-                final narrow = c.maxWidth < 460;
-                final dropW = narrow ? (c.maxWidth - 8) / 2 : 178.0;
-                return Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    _MiniDropdown<String>(
-                      width: dropW,
-                      value: _tier,
-                      items: [
-                        FilterOption('', fr ? 'Accès : Tous' : 'Access: All tiers'),
-                        const FilterOption('premium', 'Premium'),
-                        FilterOption('exam', fr ? 'Simulateur seul' : 'Exam Only'),
-                        const FilterOption('standard', 'Standard'),
-                        FilterOption('free', fr ? 'Gratuit' : 'Free website'),
-                        FilterOption('off', fr ? 'Site off' : 'Website off'),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _tier = v ?? '');
-                        _loadPeople(reset: true);
-                      },
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  AdminButton(
+                    _panelFilters > 0 ? (fr ? 'Filtres ($_panelFilters)' : 'Filters ($_panelFilters)') : (fr ? 'Filtres' : 'Filters'),
+                    icon: Icons.tune,
+                    primary: false,
+                    onPressed: _openFilters,
+                  ),
+                  HelpMenuField<String>(
+                    label: fr ? 'Tri' : 'Sort',
+                    value: _sortOptions(fr).firstWhere((o) => o.value == _sort, orElse: () => _sortOptions(fr).first).label,
+                    items: [
+                      for (final o in _sortOptions(fr)) CheckedPopupMenuItem(value: o.value, checked: o.value == _sort, child: Text(o.label)),
+                    ],
+                    onSelected: (v) {
+                      setState(() => _sort = v);
+                      _loadPeople(reset: true);
+                    },
+                  ),
+                  if (_hasExtraFilters)
+                    TextButton(
+                      onPressed: _resetFilters,
+                      child: Text(fr ? 'Réinitialiser' : 'Reset', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700)),
                     ),
-                    _MiniDropdown<String>(
-                      width: dropW,
-                      value: _level,
-                      items: [
-                        FilterOption('', fr ? 'Niveau : Tous' : 'Level: All CEFR'),
-                        FilterOption('beginner', fr ? 'Débutant' : 'Beginner'),
-                        const FilterOption('A1', 'A1'),
-                        const FilterOption('A2', 'A2'),
-                        const FilterOption('B1', 'B1'),
-                        const FilterOption('B2', 'B2'),
-                        const FilterOption('C1', 'C1'),
-                        const FilterOption('C2', 'C2'),
-                        FilterOption('none', fr ? 'Non défini' : 'Not set'),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _level = v ?? '');
-                        _loadPeople(reset: true);
-                      },
+                ],
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _peopleSummary(fr),
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
-                    _MiniDropdown<String>(
-                      width: dropW,
-                      value: _source,
-                      items: [
-                        FilterOption('', fr ? 'Origine : Toutes' : 'Source: All accounts'),
-                        FilterOption('google', fr ? 'Google' : 'Google sign-up'),
-                        FilterOption('email', fr ? 'E-mail' : 'Email sign-up'),
-                        FilterOption('portal', fr ? 'Portail / Entreprise' : 'Portal / Company'),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _source = v ?? '');
-                        _loadPeople(reset: true);
-                      },
-                    ),
-                    _MiniDropdown<String>(
-                      width: dropW,
-                      value: _sort,
-                      items: [
-                        FilterOption('recent', fr ? 'Tri : Demandes & récents' : 'Sort: Requests & newest'),
-                        FilterOption('seen_desc', fr ? 'Tri : Actifs récemment' : 'Sort: Recently active'),
-                        FilterOption('joined_desc', fr ? 'Tri : Plus récents' : 'Sort: Newest joined'),
-                        FilterOption('joined_asc', fr ? 'Tri : Plus anciens' : 'Sort: Oldest joined'),
-                        FilterOption('name_asc', fr ? 'Tri : Nom A → Z' : 'Sort: Name A → Z'),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _sort = v ?? 'recent');
-                        _loadPeople(reset: true);
-                      },
-                    ),
-                    if (_hasExtraFilters)
-                      TextButton(
-                        onPressed: _resetFilters,
-                        child: Text(fr ? 'Réinitialiser' : 'Reset filters', style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                  if (_people.isNotEmpty)
+                    TextButton.icon(
+                      onPressed: _exportCsv,
+                      icon: const Icon(Icons.download_outlined, size: 16),
+                      label: Text(fr ? 'Exporter en CSV' : 'Export as CSV'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.adminAccent,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(0, 40),
+                        textStyle: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, fontSize: 12.5),
                       ),
-                    Text(
-                      fr ? '$_peopleTotal compte${_peopleTotal > 1 ? 's' : ''}' : '$_peopleTotal ${_peopleTotal == 1 ? 'person' : 'people'}',
-                      style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontWeight: FontWeight.w700),
                     ),
-                  ],
-                );
-              }),
+                ],
+              ),
             ],
           ),
         ),
@@ -640,7 +729,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
             icon: Icons.person_search_outlined,
             title: fr ? 'Aucun compte trouvé' : 'No matching people',
             message: _hasExtraFilters
-                ? (fr ? 'Modifiez ou effacez un filtre actif.' : 'Try clearing one of your active filters.')
+                ? (fr ? 'Modifiez ou effacez un des filtres.' : 'Try clearing one of the filters.')
                 : (fr ? 'Les inscrits au site apparaîtront ici.' : 'Website learners will appear here when they sign up.'),
           )
         else ...[
@@ -653,6 +742,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
                 _PersonCard(
                   row: row,
                   fr: fr,
+                  points: _points[row.id],
                   onTap: () => _openLearner(row.id),
                   onWhatsApp: () => _openWhatsApp(row.whatsapp),
                 ),
@@ -675,6 +765,20 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
         ],
       ],
     );
+  }
+
+  /// "38 people · Plan: Premium · Activity: Active in 7 days".
+  String _peopleSummary(bool fr) {
+    String pick(List<FilterOption<String>> options, String value) =>
+        options.firstWhere((o) => o.value == value, orElse: () => options.first).label;
+    return [
+      fr ? '$_peopleTotal compte${_peopleTotal > 1 ? 's' : ''}' : '$_peopleTotal ${_peopleTotal == 1 ? 'person' : 'people'}',
+      if (_tier.isNotEmpty) '${fr ? 'Forfait' : 'Plan'} : ${pick(_tierOptions(fr), _tier)}',
+      if (_level.isNotEmpty) '${fr ? 'Niveau' : 'Level'} : ${pick(_levelOptions(fr), _level)}',
+      if (_activity.isNotEmpty) '${fr ? 'Activité' : 'Activity'} : ${pick(_activityOptions(fr), _activity)}',
+      if (_joined.isNotEmpty) '${fr ? 'Inscription' : 'Joined'} : ${pick(_joinedOptions(fr), _joined)}',
+      if (_source.isNotEmpty) '${fr ? 'Origine' : 'Sign-up'} : ${pick(_sourceOptions(fr), _source)}',
+    ].join(' · ');
   }
 
   Widget _buildCompaniesTab(bool fr) {
@@ -772,318 +876,243 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   }
 }
 
-class _ModeBanner extends StatelessWidget {
-  final LearnModeInfo info;
-  final bool busy;
+/// One line that says how the academy runs today.
+class _StatusStrip extends StatelessWidget {
+  final LearnModeInfo? info;
   final bool fr;
-  final ValueChanged<String> onSwitch;
+  final VoidCallback onConfigure;
 
-  const _ModeBanner({required this.info, required this.busy, required this.fr, required this.onSwitch});
+  const _StatusStrip({required this.info, required this.fr, required this.onConfigure});
 
   @override
   Widget build(BuildContext context) {
-    final free = info.isFree;
-    final bg = free ? AppColors.goodBg : AppColors.adminAccentBg;
-    final border = free ? AppColors.goodBorder : AppColors.adminAccentLine;
-    final accent = free ? AppColors.good : AppColors.adminAccent;
-
+    final info = this.info;
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(14, 5, 6, 5),
       decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
-                child: Icon(free ? Icons.card_giftcard : Icons.workspace_premium, size: 19, color: accent),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(fr ? 'Mode des cours du site' : 'Website courses mode', style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
-                        Pill(free ? (fr ? 'Cours gratuits' : 'Courses free') : 'Free · Std · Exam · Prem', color: accent),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      (free
-                              ? (fr ? 'Chaque cours est ouvert gratuitement. Le Simulateur d’examen reste réservé aux abonnés.' : 'Every course is open for free. Exam Simulator still requires a paid Exam or Premium pass.')
-                              : (fr ? 'Gratuit : Module 1 · Standard : cours · Simulateur : portail TCF/TEF · Premium : tout inclus + IA mensuelle.' : 'Free: Module 1 · Standard: courses · Exam Only: simulator portal · Premium: everything + monthly AI.')) +
-                          (info.updatedAt != null
-                              ? ' · ${fr ? 'Modifié le' : 'Changed'} ${AdminFmt.day(context, info.updatedAt)}${info.updatedBy.isNotEmpty ? ' ${fr ? 'par' : 'by'} ${info.updatedBy}' : ''}'
-                              : ''),
-                      style: AppTypography.caption.copyWith(color: AppColors.text),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<String>(
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-            ),
-            selected: {info.mode},
-            onSelectionChanged: busy ? null : (v) => onSwitch(v.first),
-            segments: [
-              ButtonSegment(
-                value: 'free',
-                icon: const Icon(Icons.card_giftcard, size: 16),
-                label: Text(fr ? 'Gratuit' : 'Free for all', overflow: TextOverflow.ellipsis, maxLines: 1),
-              ),
-              ButtonSegment(
-                value: 'premium',
-                icon: const Icon(Icons.workspace_premium, size: 16),
-                label: Text(fr ? 'Forfaits payants' : 'Paid Plans', overflow: TextOverflow.ellipsis, maxLines: 1),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ExamSalesBanner extends StatelessWidget {
-  final LearnModeInfo info;
-  final bool busy;
-  final bool fr;
-  final ValueChanged<bool> onSwitch;
-
-  const _ExamSalesBanner({required this.info, required this.busy, required this.fr, required this.onSwitch});
-
-  @override
-  Widget build(BuildContext context) {
-    final live = info.examSalesEnabled;
-    final bg = live ? const Color(0xFFF0FDFA) : AppColors.surfaceSoft;
-    final border = live ? const Color(0xFF99F6E4) : AppColors.border;
-    final accent = live ? const Color(0xFF0F766E) : AppColors.textMuted;
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
-                child: Icon(live ? Icons.assignment_turned_in : Icons.lock_outline, size: 19, color: accent),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(fr ? 'Boutique Simulateur d’examen' : 'Exam Simulator store', style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w800, color: AppColors.ink)),
-                        Pill(live ? (fr ? 'Achat activé' : 'Purchase live') : (fr ? 'Démo uniquement' : 'Demo only'), color: accent),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      (live
-                              ? (fr
-                                  ? 'Les pass Simulateur seul (1 à 12 mois) sont achetables en ligne sur le site.'
-                                  : 'Standalone Exam Simulator passes (1-12 mo) are purchasable online on the website.')
-                              : (fr
-                                  ? 'L’achat direct du Simulateur est en pause (demande de démo uniquement).'
-                                  : 'Direct Exam Simulator purchases are paused (demo request only).')) +
-                          (info.examSalesUpdatedAt != null
-                              ? ' · ${fr ? 'Modifié le' : 'Changed'} ${AdminFmt.day(context, info.examSalesUpdatedAt)}${info.examSalesUpdatedBy.isNotEmpty ? ' ${fr ? 'par' : 'by'} ${info.examSalesUpdatedBy}' : ''}'
-                              : ''),
-                      style: AppTypography.caption.copyWith(color: AppColors.text),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<String>(
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-            ),
-            selected: {live ? 'on' : 'off'},
-            onSelectionChanged: busy ? null : (v) => onSwitch(v.first == 'on'),
-            segments: [
-              ButtonSegment(
-                value: 'off',
-                icon: const Icon(Icons.lock_outline, size: 16),
-                label: Text(fr ? 'Démo uniquement' : 'Demo only', overflow: TextOverflow.ellipsis, maxLines: 1),
-              ),
-              ButtonSegment(
-                value: 'on',
-                icon: const Icon(Icons.assignment_turned_in_outlined, size: 16),
-                label: Text(fr ? 'Achat Simulateur ON' : 'Exam purchase on', overflow: TextOverflow.ellipsis, maxLines: 1),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TabPill extends StatelessWidget {
-  final bool selected;
-  final IconData icon;
-  final String label;
-  final int? count;
-  final int alertCount;
-  final VoidCallback onTap;
-
-  const _TabPill({
-    required this.selected,
-    required this.icon,
-    required this.label,
-    this.count,
-    this.alertCount = 0,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.adminAccentBg : Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: selected ? Border.all(color: AppColors.adminAccentLine) : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 16, color: selected ? AppColors.adminAccent : AppColors.textMuted),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: AppTypography.bodySmall.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: selected ? AppColors.adminAccent : AppColors.text,
-                ),
-              ),
-              if (count != null) ...[
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: selected ? AppColors.adminAccent : AppColors.surfaceSoft,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                  child: Text(
-                    '$count',
-                    style: AppTypography.caption.copyWith(fontSize: 11, fontWeight: FontWeight.w800, color: selected ? AppColors.pureWhite : AppColors.textMuted),
-                  ),
-                ),
-              ],
-              if (alertCount > 0) ...[
-                const SizedBox(width: 4),
-                Pill('$alertCount', color: AppColors.warn, solid: true),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MiniDropdown<T> extends StatelessWidget {
-  final double width;
-  final T value;
-  final List<FilterOption<T>> items;
-  final ValueChanged<T?> onChanged;
-
-  const _MiniDropdown({required this.width, required this.value, required this.items, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceSoft,
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
-          value: items.any((i) => i.value == value) ? value : items.first.value,
-          isExpanded: true,
-          isDense: true,
-          style: AppTypography.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-          items: [
-            for (final o in items)
-              DropdownMenuItem(
-                value: o.value,
-                child: Text(o.label, overflow: TextOverflow.ellipsis, maxLines: 1),
-              ),
-          ],
-          onChanged: onChanged,
-        ),
+      child: Row(
+        children: [
+          Expanded(
+            child: info == null
+                ? Text(fr ? 'Lecture des réglages…' : 'Reading the settings…', style: AppTypography.caption.copyWith(color: AppColors.textMuted))
+                : Wrap(
+                    spacing: 16,
+                    runSpacing: 4,
+                    children: [
+                      StateDot(
+                        info.isFree ? (fr ? 'Cours gratuits pour tous' : 'Courses free for everyone') : (fr ? 'Cours payants actifs' : 'Paid courses live'),
+                        color: info.isFree ? AppColors.good : AppColors.adminAccent,
+                      ),
+                      StateDot(
+                        info.examSalesEnabled
+                            ? (fr ? 'Boutique Simulateur ouverte' : 'Exam store open')
+                            : (fr ? 'Boutique Simulateur en pause' : 'Exam store paused'),
+                        color: info.examSalesEnabled ? AppColors.good : AppColors.textSubtle,
+                      ),
+                    ],
+                  ),
+          ),
+          AdminLink(fr ? 'Configurer' : 'Configure', onTap: onConfigure),
+        ],
       ),
     );
   }
+}
+
+int _percent(int n, int total) => total > 0 ? (n * 100 / total).round() : 0;
+
+/// Personal plans across all accounts: one thin bar cut in parts, its legend,
+/// and the share without a plan.
+class _PlanMixCard extends StatelessWidget {
+  final OnlineStats stats;
+  final bool fr;
+  const _PlanMixCard({required this.stats, required this.fr});
+
+  @override
+  Widget build(BuildContext context) {
+    final total = stats.totalPeople;
+    final parts = <(String, int, Color)>[
+      ('Premium', stats.premiumTierPeople, OnlineFmt.tierColor('premium')),
+      ('Standard', stats.standardPeople, OnlineFmt.tierColor('standard')),
+      (fr ? 'Simulateur d’examen' : 'Exam Simulator', stats.examPeople, OnlineFmt.tierColor('exam')),
+    ];
+    final paid = parts.fold<int>(0, (a, p) => a + p.$2);
+    final none = total > paid ? total - paid : 0;
+    final all = [...parts, (fr ? 'Sans forfait personnel' : 'No personal plan', none, AppColors.border)];
+    final shown = all.where((p) => p.$2 > 0).toList();
+
+    return AdminCard(
+      title: fr ? 'Forfaits personnels' : 'Personal plans',
+      icon: Icons.donut_small_outlined,
+      action: Text(
+        fr ? '${AdminFmt.number(context, total)} comptes' : '${AdminFmt.number(context, total)} accounts',
+        style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            label: all.map((p) => '${p.$1} ${p.$2} (${_percent(p.$2, total)}%)').join(', '),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: SizedBox(
+                height: 10,
+                child: shown.isEmpty
+                    ? const ColoredBox(color: AppColors.borderSoft)
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < shown.length; i++) ...[
+                            if (i > 0) const SizedBox(width: 2),
+                            Expanded(flex: shown[i].$2, child: ColoredBox(color: shown[i].$3)),
+                          ],
+                        ],
+                      ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          for (final p in all)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Container(width: 10, height: 10, decoration: BoxDecoration(color: p.$3, borderRadius: BorderRadius.circular(3))),
+                  const SizedBox(width: 9),
+                  Expanded(child: Text(p.$1, style: AppTypography.bodySmall.copyWith(color: AppColors.text))),
+                  Text(
+                    AdminFmt.number(context, p.$2),
+                    style: AppTypography.bodySmall.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  SizedBox(
+                    width: 44,
+                    child: Text(
+                      '${_percent(p.$2, total)}%',
+                      textAlign: TextAlign.right,
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 6),
+          Text(
+            fr ? 'Les forfaits d’entreprise sont dans l’onglet Entreprises.' : 'Company plans are listed on the Companies tab.',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Share of all accounts that used the website today, this week, this month.
+class _ActivityCard extends StatelessWidget {
+  final OnlineStats stats;
+  final bool fr;
+  const _ActivityCard({required this.stats, required this.fr});
+
+  @override
+  Widget build(BuildContext context) {
+    final total = stats.totalPeople;
+    final rows = <(String, int)>[
+      (fr ? 'Aujourd’hui' : 'Today', stats.activeToday),
+      (fr ? '7 derniers jours' : 'Last 7 days', stats.active7d),
+      (fr ? '30 derniers jours' : 'Last 30 days', stats.active30d),
+    ];
+    return AdminCard(
+      title: fr ? 'Comptes qui ont utilisé le site' : 'Accounts that used the website',
+      icon: Icons.insights_outlined,
+      action: Text(
+        fr ? 'sur ${AdminFmt.number(context, total)}' : 'of ${AdminFmt.number(context, total)}',
+        style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final r in rows)
+            MeterLine(
+              label: r.$1,
+              share: total > 0 ? r.$2 / total : 0,
+              figure: AdminFmt.number(context, r.$2),
+              note: '${_percent(r.$2, total)}%',
+              labelWidth: 112,
+            ),
+          const SizedBox(height: 6),
+          Text(
+            fr
+                ? 'Nouveaux comptes : ${stats.newWeek} cette semaine, ${stats.newMonth > 0 ? stats.newMonth : stats.newWeek} en 30 jours.'
+                : 'New accounts: ${stats.newWeek} this week, ${stats.newMonth > 0 ? stats.newMonth : stats.newWeek} in 30 days.',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Active today", "This week"… from the last visit.
+(String, Color) _activityOf(DateTime? seen, bool fr) {
+  if (seen == null) return (fr ? 'Aucune visite' : 'No visit yet', AppColors.textSubtle);
+  final hours = DateTime.now().difference(seen).inHours;
+  if (hours < 24) return (fr ? 'Actif aujourd’hui' : 'Active today', AppColors.good);
+  if (hours < 24 * 7) return (fr ? 'Actif cette semaine' : 'Active this week', AppColors.frenchBlueLight);
+  if (hours < 24 * 30) return (fr ? 'Actif ce mois-ci' : 'Active this month', AppColors.textMuted);
+  return (fr ? 'Inactif' : 'Inactive', AppColors.textSubtle);
 }
 
 class _PersonCard extends StatelessWidget {
   final LearnerRow row;
   final bool fr;
+
+  /// Points of a website learner (`balance`, `pending`…), when known.
+  final Map<String, dynamic>? points;
   final VoidCallback onTap;
   final VoidCallback onWhatsApp;
 
-  const _PersonCard({required this.row, required this.fr, required this.onTap, required this.onWhatsApp});
+  const _PersonCard({required this.row, required this.fr, this.points, required this.onTap, required this.onWhatsApp});
 
   @override
   Widget build(BuildContext context) {
     final hasRequest = row.requestId != null;
     final waDigits = OnlineFmt.whatsappDigits(row.whatsapp);
+    final activity = _activityOf(row.lastSeenAt, fr);
+    final balance = J.i(points?['balance']);
+    final pending = J.i(points?['pending']);
+
+    String planText() {
+      final until = row.premiumUntil;
+      final String text;
+      if (row.premiumCombined) {
+        text = until != null
+            ? (fr ? 'Standard + Simulateur · cours jusqu’au ${AdminFmt.dayShort(context, until)}' : 'Standard + Exam · courses until ${AdminFmt.dayShort(context, until)}')
+            : (fr ? 'Standard + Simulateur · cours sans date de fin' : 'Standard + Exam · courses with no end date');
+      } else {
+        text = until != null
+            ? (fr ? 'Jusqu’au ${AdminFmt.dayShort(context, until)}' : 'Until ${AdminFmt.dayShort(context, until)}')
+            : (fr ? 'Sans date de fin' : 'No end date');
+      }
+      return row.premiumViaCompany ? '$text · ${fr ? 'Entreprise' : 'Company'}' : text;
+    }
 
     return Material(
       color: AppColors.pureWhite,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: hasRequest ? AppColors.warnBorder : AppColors.border, width: hasRequest ? 1.5 : 1),
           ),
           child: Column(
@@ -1135,68 +1164,82 @@ class _PersonCard extends StatelessWidget {
                 children: [
                   if (row.premium)
                     Pill(
-                      OnlineFmt.tierLabel(row.premiumTier, fr),
-                      color: OnlineFmt.tierColor(row.premiumTier),
-                      icon: row.premiumTier == 'standard'
-                          ? Icons.layers_outlined
-                          : row.premiumTier == 'exam'
-                              ? Icons.assignment_turned_in_outlined
-                              : Icons.workspace_premium,
+                      row.premiumCombined ? 'Premium' : OnlineFmt.tierLabel(row.premiumTier, fr),
+                      color: OnlineFmt.tierColor(row.premiumCombined ? 'premium' : row.premiumTier),
+                      icon: row.premiumCombined
+                          ? Icons.workspace_premium
+                          : row.premiumTier == 'standard'
+                              ? Icons.layers_outlined
+                              : row.premiumTier == 'exam'
+                                  ? Icons.assignment_turned_in_outlined
+                                  : Icons.workspace_premium,
                       solid: true,
                     )
                   else
                     Pill(
-                      row.hasWebsiteAccess ? (fr ? 'Gratuit' : 'Free') : (fr ? 'Site off' : 'Website off'),
+                      row.hasWebsiteAccess ? (fr ? 'Gratuit' : 'Free') : (fr ? 'Site désactivé' : 'Website off'),
                       color: row.hasWebsiteAccess ? AppColors.good : AppColors.textMuted,
                     ),
                   Pill(OnlineFmt.roleLabel(row.role, fr), color: OnlineFmt.roleColor(row.role)),
+                  if (row.becameStudentAt != null && row.role == 'student') Pill(fr ? 'Ancien apprenant' : 'Former learner', color: AppColors.textMuted),
                   if (row.organization.isNotEmpty) Pill(row.organization, color: const Color(0xFF0F766E), icon: Icons.apartment_outlined),
+                  if (balance > 0 || pending > 0)
+                    FitPill(
+                      pending > 0
+                          ? (fr
+                              ? '${AdminFmt.number(context, balance)} pts · ${AdminFmt.number(context, pending)} en attente'
+                              : '${AdminFmt.number(context, balance)} pts · ${AdminFmt.number(context, pending)} pending')
+                          : '${AdminFmt.number(context, balance)} pts',
+                      color: AppColors.frenchGold,
+                      icon: Icons.stars_outlined,
+                    ),
                 ],
               ),
-              if (row.premium || row.lastSeenAt != null || waDigits.length >= 7) ...[
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 6,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (row.premium)
-                      Text(
-                        (row.premiumUntil != null
-                                ? (fr ? 'Jusqu’au ${AdminFmt.dayShort(context, row.premiumUntil)}' : 'Until ${AdminFmt.dayShort(context, row.premiumUntil)}')
-                                : (fr ? 'Sans fin' : 'No end date')) +
-                            (row.premiumViaCompany ? (fr ? ' · Entreprise' : ' · Company') : ''),
-                        style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-                      ),
-                    if (row.lastSeenAt != null)
-                      Text(
-                        '${fr ? 'Vu' : 'Active'} ${AdminFmt.relative(context, row.lastSeenAt)}',
-                        style: AppTypography.caption.copyWith(color: AppColors.textSubtle),
-                      ),
-                    if (waDigits.length >= 7)
-                      InkWell(
-                        onTap: onWhatsApp,
-                        borderRadius: BorderRadius.circular(14),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0FDF4),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0xFFBBF7D0)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.chat_outlined, size: 13, color: Color(0xFF15803D)),
-                              const SizedBox(width: 4),
-                              Text(row.whatsapp, style: AppTypography.caption.copyWith(color: const Color(0xFF15803D), fontWeight: FontWeight.w700)),
-                            ],
-                          ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 10,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (row.premium) Text(planText(), style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(width: 7, height: 7, decoration: BoxDecoration(color: activity.$2, shape: BoxShape.circle)),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          row.lastSeenAt == null ? activity.$1 : '${activity.$1} · ${AdminFmt.relative(context, row.lastSeenAt)}',
+                          style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                         ),
                       ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  if (waDigits.length >= 7)
+                    InkWell(
+                      onTap: onWhatsApp,
+                      borderRadius: BorderRadius.circular(6),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.chat_outlined, size: 13, color: Color(0xFF15803D)),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                row.whatsapp,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.caption.copyWith(color: const Color(0xFF15803D), fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               if (hasRequest) ...[
                 const SizedBox(height: 8),
                 Container(

@@ -19,6 +19,17 @@ const MIGRATION_HINT = {
   'demo_availability_requests.proposed_slots': 'backend/database/run-demo-proposed-slots-migration.js',
   'organizations.portal_branding': 'backend/database/run-org-portal-branding-migration.js',
   'organizations.cover_file_id': 'backend/database/run-org-portal-branding-migration.js',
+  'users.learn_welcome': 'backend/database/migrations/046_unified_sign_in_welcome.sql',
+  'users.learning_goal': 'backend/database/migrations/050_learner_goal.sql',
+  'learn_pending_signups.learning_goal': 'backend/database/migrations/050_learner_goal.sql',
+  learn_support_tickets: 'backend/database/run-support-feedback-migration.js',
+  learn_feedback: 'backend/database/run-support-feedback-migration.js',
+  meeting_requests: 'backend/database/migrations/051_learner_meetings_students.sql',
+  meeting_participants: 'backend/database/migrations/051_learner_meetings_students.sql',
+  'users.became_student_at': 'backend/database/migrations/051_learner_meetings_students.sql',
+  learn_vouchers: 'backend/database/run-special-offers-migration.js',
+  learn_gift_grants: 'backend/database/run-special-offers-migration.js',
+  'learn_payments.voucher_id': 'backend/database/run-special-offers-migration.js',
 };
 
 async function probe(db, key, sql, params, hint) {

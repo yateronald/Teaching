@@ -8,6 +8,7 @@ import { apiAsset } from '../../utils/apiAsset';
 import { normalizePortalBranding, portalAntdTheme, shellAccentVars } from '../../utils/portalTheme';
 import { homeFor } from '../../utils/roles';
 import { useTr } from '../../utils/useTr';
+import { MIN_PASSWORD, passwordRefusal } from '../../utils/passwordRules';
 import './ForcePasswordChange.css';
 
 interface Values { currentPassword: string; newPassword: string; confirmPassword: string }
@@ -49,10 +50,10 @@ const ForcePasswordChange: React.FC = () => {
 
   // Live checks: what is required, and what makes the password stronger.
   const checks = useMemo(() => [
-    { ok: typed.length >= 6, required: true, label: tr('At least 6 characters', 'Au moins 6 caractères') },
+    { ok: typed.length >= MIN_PASSWORD, required: true, label: tr(`At least ${MIN_PASSWORD} characters`, `Au moins ${MIN_PASSWORD} caractères`) },
     { ok: typed.length > 0 && current.length > 0 && typed !== current, required: true, label: firstTime ? tr('Different from the temporary password', 'Différent du mot de passe provisoire') : tr('Different from the current password', 'Différent du mot de passe actuel') },
     { ok: /[a-zA-Z]/.test(typed) && /\d/.test(typed), required: false, label: tr('Letters and numbers', 'Des lettres et des chiffres') },
-    { ok: typed.length >= 10 || /[^a-zA-Z0-9]/.test(typed), required: false, label: tr('10 characters or a symbol', '10 caractères ou un symbole') },
+    { ok: typed.length >= 14 || /[^a-zA-Z0-9]/.test(typed), required: false, label: tr('14 characters or a symbol', '14 caractères ou un symbole') },
   ], [typed, current, firstTime, tr]);
   const strength = checks.filter(c => c.ok).length;
   const strengthLabel = !typed ? '' : strength <= 2 ? tr('Weak', 'Faible') : strength === 3 ? tr('Good', 'Bon') : tr('Strong', 'Solide');
@@ -68,7 +69,7 @@ const ForcePasswordChange: React.FC = () => {
         ? tr('This is not the temporary password from the email. Copy it exactly (it is case-sensitive), or ask for a new invitation.',
           'Ce n’est pas le mot de passe provisoire de l’email. Recopiez-le exactement (majuscules comprises), ou demandez une nouvelle invitation.')
         : tr('The current password is incorrect.', 'Le mot de passe actuel est incorrect.'));
-    } else setError(result.error || tr('The password could not be changed.', 'Le mot de passe n’a pas pu être changé.'));
+    } else setError(passwordRefusal(result.code, tr) || result.error || tr('The password could not be changed.', 'Le mot de passe n’a pas pu être changé.'));
   };
 
   const signOut = async () => { await logout(); navigate(company ? `/o/${company.slug}` : '/login', { replace: true }); };
@@ -145,7 +146,7 @@ const ForcePasswordChange: React.FC = () => {
               dependencies={['currentPassword']}
               rules={[
                 { required: true, message: tr('Choose a new password', 'Choisissez un nouveau mot de passe') },
-                { min: 6, message: tr('At least 6 characters', 'Au moins 6 caractères') },
+                { min: MIN_PASSWORD, message: tr(`At least ${MIN_PASSWORD} characters`, `Au moins ${MIN_PASSWORD} caractères`) },
                 ({ getFieldValue }) => ({
                   validator: (_, v) => (!v || v !== getFieldValue('currentPassword')
                     ? Promise.resolve()

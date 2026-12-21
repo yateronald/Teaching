@@ -16,7 +16,7 @@ const LEARN_LINKS: Record<Lang, [string, string][]> = {
 const COURSE_TOPICS: TopicId[] = ['online', 'business', 'kids'];
 /** The page of upcoming groups and current offers. */
 const OFFERS_LABEL: Record<Lang, string> = { en: 'Upcoming groups and offers', fr: 'Prochains groupes et offres' };
-const SIM_PAGE_LABEL: Record<Lang, string> = { en: 'TCF & TEF Exam Simulator', fr: 'Simulateur d’examen TCF & TEF' };
+const SIM_PAGE_LABEL: Record<Lang, string> = { en: 'TCF Exam Simulator', fr: 'Simulateur d’examen TCF' };
 
 interface Props {
   lang: Lang;

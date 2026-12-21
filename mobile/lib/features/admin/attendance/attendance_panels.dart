@@ -67,6 +67,14 @@ class Att {
   }
 }
 
+/// What a panel asks the attendance page to do once it is closed:
+/// `batch` and `student` narrow the page, `insights` opens the batch insights.
+class AttendanceAsk {
+  final String action;
+  final int id;
+  const AttendanceAsk(this.action, this.id);
+}
+
 /// Who came to one session, when they joined and for how long.
 class SessionRosterPanel extends ConsumerStatefulWidget {
   final Map<String, dynamic> session;
@@ -79,6 +87,7 @@ class SessionRosterPanel extends ConsumerStatefulWidget {
 class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
   List<Map<String, dynamic>>? _list;
   List<Map<String, dynamic>> _guests = [];
+  int _lateAfter = 10;
   String? _error;
   String _filter = 'all';
 
@@ -91,13 +100,29 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
     final path = _online ? '/attendance/meeting-roster/$id' : '/attendance/session-details-simple/$id';
     ref.read(apiClientProvider).get(path).then((res) {
       if (!mounted) return;
+      final data = J.map(res.data);
       setState(() {
         _list = J.list(res.data, ['details']);
-        _guests = J.list(J.map(res.data)['guests']);
+        _guests = J.list(data['guests']);
+        final late = J.i(J.map(data['meeting'])['late_after_minutes']);
+        if (late > 0) _lateAfter = late;
       });
     }).catchError((Object e) {
       if (mounted) setState(() => _error = apiErrorText(context, e));
     });
+  }
+
+  static bool _absent(String status) => status != 'present' && status != 'late';
+
+  String _guestRole(String role, bool fr) {
+    switch (role) {
+      case 'teacher':
+        return fr ? 'Professeur' : 'Teacher';
+      case 'admin':
+        return fr ? 'Administrateur' : 'Admin';
+      default:
+        return fr ? 'Invité' : 'Guest';
+    }
   }
 
   @override
@@ -107,16 +132,41 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
     final start = Att.start(s);
     final total = J.i(s['total_students']);
     final rate = total == 0 ? null : Att.attended(s) * 100 / total;
-    final list = (_list ?? const <Map<String, dynamic>>[]).where((x) {
+    final all = _list ?? const <Map<String, dynamic>>[];
+    int count(String f) => all.where((x) {
+          final st = J.s(x['status']);
+          return f == 'absent' ? _absent(st) : st == f;
+        }).length;
+    final list = all.where((x) {
       final st = J.s(x['status']);
       if (_filter == 'all') return true;
-      if (_filter == 'absent') return st != 'present' && st != 'late';
+      if (_filter == 'absent') return _absent(st);
       return st == _filter;
     }).toList();
+    final batchId = s['batch_id'] == null ? null : J.i(s['batch_id']);
+    final loaded = _list != null;
 
     return AdminPanel(
-      title: J.s(s['schedule_title']).isNotEmpty ? J.s(s['schedule_title']) : J.s(s['batch_name']),
-      subtitle: '${AdminFmt.weekdayDay(context, start)} · ${Att.timeText(context, s)} · ${J.s(s['teacher_name'])}',
+      title: J.s(s['batch_name']).isNotEmpty ? J.s(s['batch_name']) : J.s(s['schedule_title']),
+      subtitle: [
+        '${AdminFmt.weekdayDay(context, start)} · ${Att.timeText(context, s)}',
+        [J.s(s['teacher_name']), if (J.s(s['schedule_title']).isNotEmpty && J.s(s['batch_name']).isNotEmpty) J.s(s['schedule_title'])].where((t) => t.isNotEmpty).join(' · '),
+      ].where((t) => t.isNotEmpty).join('\n'),
+      actions: batchId == null
+          ? const []
+          : [
+              AdminButton(
+                fr ? 'Cette promotion' : 'This batch only',
+                icon: Icons.filter_alt_outlined,
+                primary: false,
+                onPressed: () => Navigator.of(context).pop(AttendanceAsk('batch', batchId)),
+              ),
+              AdminButton(
+                fr ? 'Résultats' : 'Insights',
+                icon: Icons.bar_chart,
+                onPressed: () => Navigator.of(context).pop(AttendanceAsk('insights', batchId)),
+              ),
+            ],
       children: [
         Wrap(
           spacing: 6,
@@ -127,6 +177,13 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
             if (J.s(s['meeting_code']).isNotEmpty) Pill(J.s(s['meeting_code']), color: AppColors.textMuted),
           ],
         ),
+        if (_online) ...[
+          const SizedBox(height: 8),
+          Text(
+            fr ? 'Présent = arrivé dans les $_lateAfter premières minutes du cours.' : 'Present = joined within $_lateAfter min of the start.',
+            style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+          ),
+        ],
         const SizedBox(height: 12),
         AdminGrid(
           minTileWidth: 100,
@@ -139,13 +196,17 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
             _Mini(fr ? 'Absents' : 'Absent', '${J.i(s['absent_count'])}', AppColors.bad),
           ],
         ),
+        if (total > 0) ...[
+          const SizedBox(height: 10),
+          AttendanceSplitBar(present: J.i(s['present_count']), late: J.i(s['late_count']), absent: J.i(s['absent_count'])),
+        ],
         PanelSection(fr ? 'Liste' : 'Roster'),
         AdminFilterChips<String>(
           options: [
-            FilterOption('all', fr ? 'Tous' : 'All'),
-            FilterOption('present', fr ? 'Présents' : 'Present'),
-            FilterOption('late', fr ? 'Retards' : 'Late'),
-            FilterOption('absent', fr ? 'Absents' : 'Absent'),
+            FilterOption('all', fr ? 'Tous' : 'All', count: loaded ? all.length : null),
+            FilterOption('present', fr ? 'Présents' : 'Present', count: loaded ? count('present') : null),
+            FilterOption('late', fr ? 'Retards' : 'Late', count: loaded ? count('late') : null),
+            FilterOption('absent', fr ? 'Absents' : 'Absent', count: loaded ? count('absent') : null),
           ],
           selected: _filter,
           onSelected: (v) => setState(() => _filter = v),
@@ -170,7 +231,7 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
                     subtitle: Text(
                       x['check_in_time'] == null
                           ? J.s(x['email'])
-                          : '${_online ? (fr ? 'Arrivé' : 'Joined') : (fr ? 'Pointé' : 'Checked in')} ${AdminFmt.time(context, J.date(x['check_in_time']))}'
+                          : '${_online ? (fr ? 'Arrivé à' : 'Joined') : (fr ? 'Pointé à' : 'Checked in')} ${AdminFmt.time(context, J.date(x['check_in_time']))}'
                               '${x['minutes'] != null ? ' · ${Att.minutesText(x['minutes'], fr)}' : ''}'
                               '${J.i(x['connections']) > 1 ? ' · ${J.i(x['connections'])} ${fr ? 'connexions' : 'connections'}' : ''}',
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
@@ -181,7 +242,10 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
             ),
           ),
         if (_guests.isNotEmpty) ...[
-          PanelSection(fr ? 'Invités (${_guests.length})' : 'Guests (${_guests.length})'),
+          PanelSection(
+            fr ? 'Invités (${_guests.length})' : 'Guests (${_guests.length})',
+            trailing: Text(fr ? 'hors taux de présence' : 'not counted in the rate', style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+          ),
           AdminCard(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
             child: Column(
@@ -192,9 +256,13 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
                     leading: InitialsAvatar(J.s(g['name']), size: 32),
                     title: Text(J.s(g['name']), style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700)),
                     subtitle: Text(
-                      '${J.s(g['role'])}${g['minutes'] != null ? ' · ${Att.minutesText(g['minutes'], fr)}' : ''}',
+                      [
+                        if (g['check_in_time'] != null) '${fr ? 'Arrivé à' : 'Joined'} ${AdminFmt.time(context, J.date(g['check_in_time']))}',
+                        if (g['minutes'] != null) Att.minutesText(g['minutes'], fr),
+                      ].join(' · '),
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
                     ),
+                    trailing: Pill(_guestRole(J.s(g['role']), fr), color: AppColors.textMuted),
                   ),
               ],
             ),
@@ -205,13 +273,42 @@ class _SessionRosterPanelState extends ConsumerState<SessionRosterPanel> {
   }
 }
 
-/// One student's sessions over the period, and their overall rate.
+/// Present, late and absent as three parts of one bar.
+class AttendanceSplitBar extends StatelessWidget {
+  final int present;
+  final int late;
+  final int absent;
+  final double height;
+  const AttendanceSplitBar({super.key, required this.present, required this.late, required this.absent, this.height = 8});
+
+  @override
+  Widget build(BuildContext context) {
+    final total = present + late + absent;
+    if (total == 0) return Container(height: height, decoration: BoxDecoration(color: AppColors.borderSoft, borderRadius: BorderRadius.circular(height)));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(height),
+      child: Row(
+        children: [
+          if (present > 0) Expanded(flex: present, child: Container(height: height, color: AppColors.good)),
+          if (late > 0) Expanded(flex: late, child: Container(height: height, color: AppColors.warn)),
+          if (absent > 0) Expanded(flex: absent, child: Container(height: height, color: AppColors.bad)),
+        ],
+      ),
+    );
+  }
+}
+
+/// One student's sessions over the period: how often they came, whether
+/// they are missing classes right now, and every session one by one.
 class StudentHistoryPanel extends ConsumerStatefulWidget {
   final Map<String, dynamic> student;
   final String kind;
   final DateTime? from;
   final DateTime? to;
-  const StudentHistoryPanel({super.key, required this.student, required this.kind, this.from, this.to});
+
+  /// The period of the page, in words ("last 30 days").
+  final String? periodLabel;
+  const StudentHistoryPanel({super.key, required this.student, required this.kind, this.from, this.to, this.periodLabel});
 
   @override
   ConsumerState<StudentHistoryPanel> createState() => _StudentHistoryPanelState();
@@ -237,66 +334,218 @@ class _StudentHistoryPanelState extends ConsumerState<StudentHistoryPanel> {
     });
   }
 
+  static bool _came(Map<String, dynamic> h) => J.s(h['status']) == 'present' || J.s(h['status']) == 'late';
+
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
     final s = widget.student;
-    final rate = J.i(s['total_sessions']) == 0 ? null : J.n(s['attendance_rate']);
+    final hist = _list;
+    final present = hist?.where((h) => J.s(h['status']) == 'present').length;
+    final late = hist?.where((h) => J.s(h['status']) == 'late').length;
+    final absent = hist?.where((h) => !_came(h)).length;
+    final double? rate = hist != null && hist.isNotEmpty
+        ? (present! + late!) * 100 / hist.length
+        : (J.i(s['total_sessions']) == 0 ? null : J.n(s['attendance_rate']).toDouble());
+    // The list comes newest first: how many of the latest sessions were missed in a row.
+    var streak = 0;
+    for (final h in hist ?? const <Map<String, dynamic>>[]) {
+      if (_came(h)) break;
+      streak++;
+    }
+    final chrono = (hist ?? const <Map<String, dynamic>>[]).reversed.toList();
+    final strip = chrono.length > 30 ? chrono.sublist(chrono.length - 30) : chrono;
+    final batchId = s['batch_id'] == null ? null : J.i(s['batch_id']);
+
     return AdminPanel(
       title: J.name(s),
-      subtitle: '${J.s(s['batch_name'])} · ${J.s(s['email'])}',
+      subtitle: '${J.s(s['email'])}\n${[J.s(s['batch_name']), if (widget.periodLabel != null) widget.periodLabel!].where((t) => t.isNotEmpty).join(' · ')}',
       leading: InitialsAvatar(J.name(s), size: 44),
+      actions: [
+        AdminButton(
+          fr ? 'Cet étudiant' : 'This student only',
+          icon: Icons.filter_alt_outlined,
+          primary: false,
+          onPressed: () => Navigator.of(context).pop(AttendanceAsk('student', J.i(s['id']))),
+        ),
+        if (batchId != null)
+          AdminButton(
+            fr ? 'Résultats' : 'Insights',
+            icon: Icons.bar_chart,
+            onPressed: () => Navigator.of(context).pop(AttendanceAsk('insights', batchId)),
+          ),
+      ],
       children: [
         AdminGrid(
-          minTileWidth: 100,
-          maxColumns: 3,
+          minTileWidth: 72,
+          maxColumns: 4,
           spacing: 8,
           children: [
             _Mini(fr ? 'Présence' : 'Attendance', AdminFmt.percent(rate), Att.tone(rate)),
-            _Mini(fr ? 'Séances suivies' : 'Attended', '${J.i(s['present_count'])} / ${J.i(s['total_sessions'])}', AppColors.adminAccent),
-            _Mini(fr ? 'En ligne' : 'Online', '${J.i(s['online_attended'])} / ${J.i(s['online_sessions'])}', const Color(0xFF0284C7)),
+            _Mini(fr ? 'Présent' : 'Present', present == null ? '–' : '$present', AppColors.good),
+            _Mini(fr ? 'En retard' : 'Late', late == null ? '–' : '$late', AppColors.warn),
+            _Mini(fr ? 'Absent' : 'Absent', absent == null ? '–' : '$absent', AppColors.bad),
           ],
         ),
-        if (rate != null && rate < Att.risk) ...[
+        if (streak >= 2) ...[
           const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: AppColors.badBg, borderRadius: BorderRadius.circular(10), border: Border.all(color: AppColors.badBorder)),
-            child: Text(
-              fr ? 'Sous ${Att.risk} % de présence : un contact avec l’étudiant ou son professeur est conseillé.' : 'Below ${Att.risk}% attendance: consider reaching out to the student or their teacher.',
-              style: AppTypography.bodySmall.copyWith(color: AppColors.bad),
-            ),
+          _Notice(
+            color: AppColors.warn,
+            background: AppColors.warnBg,
+            border: AppColors.warnBorder,
+            title: fr ? 'A manqué les $streak dernières séances.' : 'Missed the last $streak sessions.',
+            text: fr ? 'Un contact avec l’étudiant est conseillé.' : 'Consider reaching out.',
+          ),
+        ] else if (rate != null && rate < Att.risk) ...[
+          const SizedBox(height: 10),
+          _Notice(
+            color: AppColors.bad,
+            background: AppColors.badBg,
+            border: AppColors.badBorder,
+            title: fr ? 'Sous ${Att.risk}\u00A0% de présence.' : 'Below ${Att.risk}% attendance.',
+            text: fr ? 'Un contact avec l’étudiant ou son professeur est conseillé.' : 'Consider reaching out to the student or their teacher.',
           ),
         ],
-        PanelSection(fr ? 'Séances' : 'Sessions'),
+        if (strip.isNotEmpty) ...[
+          PanelSection(fr ? 'Les ${strip.length} dernières séances' : 'Last ${strip.length} sessions'),
+          Wrap(
+            spacing: 3,
+            runSpacing: 3,
+            children: [
+              for (final h in strip)
+                Tooltip(
+                  message: '${AdminFmt.dayShort(context, J.date(h['starts_at']))} · ${Att.statusLabel(_came(h) ? J.s(h['status']) : 'absent', fr)}',
+                  child: Container(
+                    width: 9,
+                    height: 22,
+                    decoration: BoxDecoration(color: Att.statusColor(J.s(h['status'])), borderRadius: BorderRadius.circular(2)),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _Legend(AppColors.good, fr ? 'Présent' : 'Present'),
+              _Legend(AppColors.warn, fr ? 'En retard' : 'Late'),
+              _Legend(AppColors.bad, fr ? 'Absent' : 'Absent'),
+              Text(fr ? 'de la plus ancienne à la plus récente' : 'oldest → newest', style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontSize: 11)),
+            ],
+          ),
+        ],
+        PanelSection(fr ? 'Historique' : 'History'),
         if (_error != null)
           Text(_error!, style: AppTypography.bodySmall.copyWith(color: AppColors.bad))
-        else if (_list == null)
+        else if (hist == null)
           const AdminLoading()
-        else if (_list!.isEmpty)
+        else if (hist.isEmpty)
           Text(fr ? 'Aucune séance sur cette période.' : 'No sessions in this period.', style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted))
         else
           AdminCard(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
             child: Column(
               children: [
-                for (final h in _list!)
-                  ListTile(
-                    dense: true,
-                    leading: Icon(Att.kind(h) == 'meeting' ? Icons.videocam_outlined : Icons.place_outlined, color: AppColors.textSubtle),
-                    title: Text('${AdminFmt.weekdayDay(context, J.date(h['starts_at']))} · ${AdminFmt.time(context, J.date(h['starts_at']))}', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700)),
-                    subtitle: Text(
-                      '${J.s(h['teacher_name'])}${h['minutes'] != null ? ' · ${Att.minutesText(h['minutes'], fr)}' : ''}',
-                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
-                    ),
-                    trailing: Pill(Att.statusLabel(J.s(h['status']), fr), color: Att.statusColor(J.s(h['status']))),
-                  ),
+                for (var i = 0; i < hist.length; i++) ...[
+                  if (i > 0) const Divider(height: 1, color: AppColors.borderSoft),
+                  _historyRow(hist[i], fr),
+                ],
               ],
             ),
           ),
       ],
     );
   }
+
+  Widget _historyRow(Map<String, dynamic> h, bool fr) {
+    final start = J.date(h['starts_at']);
+    final online = Att.kind(h) == 'meeting';
+    final checkIn = J.date(h['check_in_time']);
+    final minutes = h['minutes'] == null || J.n(h['minutes']) == 0 ? null : Att.minutesText(h['minutes'], fr);
+    final detail = [
+      Att.timeText(context, h),
+      if (checkIn != null) '${online ? (fr ? 'arrivé à' : 'joined at') : (fr ? 'pointé à' : 'in at')} ${AdminFmt.time(context, checkIn)}',
+      ?minutes,
+    ].join(' · ');
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      child: Row(
+        children: [
+          Icon(online ? Icons.videocam_outlined : Icons.place_outlined, size: 18, color: AppColors.textSubtle),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  start == null ? '—' : '${AdminFmt.weekdayDay(context, start)} ${start.year}',
+                  style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                ),
+                Text(detail, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                Text(
+                  [online ? (fr ? 'En ligne' : 'Online') : (fr ? 'Présentiel' : 'In person'), J.s(h['teacher_name'])].where((t) => t.isNotEmpty).join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Pill(Att.statusLabel(J.s(h['status']), fr), color: Att.statusColor(J.s(h['status']))),
+        ],
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  final Color color;
+  final Color background;
+  final Color border;
+  final String title;
+  final String text;
+  const _Notice({required this.color, required this.background, required this.border, required this.title, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(10), border: Border.all(color: border)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.warning_amber_rounded, size: 18, color: color),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: '$title ', style: const TextStyle(fontWeight: FontWeight.w800)),
+                  TextSpan(text: text),
+                ]),
+                style: AppTypography.bodySmall.copyWith(color: AppColors.ink, height: 1.4),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+class _Legend extends StatelessWidget {
+  final Color color;
+  final String label;
+  const _Legend(this.color, this.label);
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(width: 9, height: 9, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
+          const SizedBox(width: 5),
+          Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11)),
+        ],
+      );
 }
 
 class _Mini extends StatelessWidget {
@@ -312,9 +561,13 @@ class _Mini extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11)),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 11)),
             const SizedBox(height: 2),
-            Text(value, style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800, color: color)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(value, style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w800, color: color)),
+            ),
           ],
         ),
       );

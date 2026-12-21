@@ -18,7 +18,9 @@ const CEL_RE = /^[a-zA-Z0-9.:_-]{1,120}$/;
 const FREEZE_RE = /^\d{4}-\d{2}-\d{2}\+\d{1,4}$/;
 const LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'test']);
 const REASONS = new Set(['exam', 'work', 'travel', 'life', 'school', 'culture']);
-const GOALS = new Set([5, 10, 15, 20, 30, 45, 60]);
+// A daily goal is a preset or the learner's own number of minutes (5 to 240: under 5
+// minutes would make the daily-goal points too easy).
+const goalOk = (n) => Number.isInteger(n) && n >= 5 && n <= 240;
 const STEP_KINDS = new Set(['mcq', 'fill', 'order', 'match', 'categorize', 'dictation', 'conjugate', 'hotspot', 'dialogue', 'speak', 'write', 'flashcards', 'concept']);
 
 const MAX_WORDS = 2000;
@@ -130,10 +132,12 @@ function mergeMistakes(cur, inc) {
 
 function mergeTime(cur, inc) {
     const out = {};
+    // A day still to come has no study time (the learner's own day may be one ahead of the server's).
+    const latest = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
     for (const src of [cur, inc]) {
         if (!isObj(src)) continue;
         for (const [d, s] of Object.entries(src).slice(0, TIME_DAYS * 2)) {
-            if (!DAY_RE.test(d)) continue;
+            if (!DAY_RE.test(d) || d > latest) continue;
             out[d] = Math.max(out[d] || 0, int(s, 0, MAX_DAY_SECONDS, 0));
         }
     }
@@ -154,7 +158,7 @@ function mergeFreeze(cur, inc) {
 }
 
 function cleanOnboarding(raw) {
-    if (!isObj(raw) || !REASONS.has(raw.reason) || !LEVELS.has(raw.level) || !GOALS.has(Number(raw.minutes))) return null;
+    if (!isObj(raw) || !REASONS.has(raw.reason) || !LEVELS.has(raw.level) || !goalOk(Number(raw.minutes))) return null;
     return { reason: raw.reason, level: raw.level, minutes: Number(raw.minutes), at: int(raw.at, 0, MAX_TS, 0) };
 }
 
@@ -164,8 +168,8 @@ function mergeHabits(cur, inc) {
     const i = isObj(inc) ? inc : {};
     const out = {};
 
-    const curGoal = GOALS.has(Number(c.dailyGoal)) ? Number(c.dailyGoal) : null;
-    const incGoal = GOALS.has(Number(i.dailyGoal)) ? Number(i.dailyGoal) : null;
+    const curGoal = goalOk(Number(c.dailyGoal)) ? Number(c.dailyGoal) : null;
+    const incGoal = goalOk(Number(i.dailyGoal)) ? Number(i.dailyGoal) : null;
     const curAt = int(c.dailyGoalAt, 0, MAX_TS, 0);
     const incAt = int(i.dailyGoalAt, 0, MAX_TS, 0);
     if (incGoal && (!curGoal || incAt >= curAt)) { out.dailyGoal = incGoal; out.dailyGoalAt = Math.max(curAt, incAt); }

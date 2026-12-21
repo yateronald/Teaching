@@ -485,7 +485,8 @@ router.get('/role/students', authenticateToken, adminOnlyMw, async (req, res) =>
 // Get students by teacher (for teachers and admins)
 router.get('/students/teacher/:teacherId', authenticateToken, teacherOrAdmin, async (req, res) => {
     try {
-        const { teacherId } = req.params;
+        // A teacher always gets their own students, whatever id is in the address; admins pick any teacher.
+        const teacherId = req.user.role === 'admin' ? req.params.teacherId : req.user.id;
 
         // Get students with their batch information and quiz scores
         const students = await req.db.all(

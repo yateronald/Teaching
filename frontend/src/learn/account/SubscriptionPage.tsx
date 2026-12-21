@@ -2,32 +2,40 @@
 // Displays 4 plans (Free, Standard, Exam Simulator, Premium) across 1, 3, 6, and 12 month periods
 // synced live with Admin configuration, plus order review checkout, mobile-friendly feature cards,
 // billing FAQ, subscription controls, Exam Portal quick-launch, and downloadable PDF invoices.
+import { dateTag } from '../../locale/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRightOutlined, BookOutlined, CheckCircleFilled, CreditCardOutlined,
-  CrownFilled, CustomerServiceOutlined, DownloadOutlined, EditOutlined,
+  CrownFilled, CustomerServiceOutlined, EditOutlined,
   ExperimentOutlined, ExportOutlined, FileTextOutlined, LineChartOutlined, LoadingOutlined,
   LockOutlined, QuestionCircleOutlined, ReadOutlined, RobotOutlined,
-  SafetyCertificateOutlined, StarFilled, SyncOutlined, TeamOutlined,
+  SafetyCertificateOutlined, StarFilled, SyncOutlined, TagFilled, TeamOutlined,
 } from '@ant-design/icons';
 import { COURSES } from '../catalog';
 import { DICTATIONS } from '../practice/dictation/catalog';
 import { hubPath } from '../paths';
 import { LearnShell, useMounted } from '../shell';
+import { planTicketPath } from '../support/planTicket';
 import type { Lang } from '../types';
-import { PremiumRequest } from './AccessGate';
+import { usePayProvider } from './payProvider';
 import { siteApi, type ApiError } from './api';
 import {
-  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, downloadInvoicePdf, fetchPublicBillingCatalog,
-  formatPrice, launchExamPortal, type BillingPeriod, type CreditScheduleSummary,
-  type Offer, type PaidPlanTier, type PlanCatalog, type PlanPeriodOffer,
+  DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, cleanVoucherCode, downloadInvoicePdf, fetchMyVouchers, fetchPublicBillingCatalog,
+  formatPrice, launchExamPortal, specialOfferCopy, specialOfferOf, type BillingPeriod, type CreditScheduleSummary,
+  type MyVoucher, type Offer, type PaidPlanTier, type PlanCatalog, type PlanPeriodOffer,
 } from './billingApi';
+import { voucherCopy } from './voucherCopy';
 import { CheckoutReviewModal } from './CheckoutReviewModal';
+import { PaymentHistory } from './PaymentHistory';
 import { errorText } from './copy';
 import { accountPath } from './paths';
+import { buyStates, canBuyPlan, combinedEnd, missingHalf } from './planRules';
 import { currentPlan, loadAccount, useAccount } from './store';
+import { PageHead } from '../workspace/Page';
+import { workspaceCopy } from '../workspace/copy';
 import './account.css';
+import './subscription.css';
 
 const COURSE_COUNT = COURSES.length;
 const LESSON_COUNT = COURSES.reduce((sum, c) => sum + c.lessonCount, 0);
@@ -38,11 +46,9 @@ interface Payment {
   reference: string;
   amount: number;
   currency: string;
-  charged_amount?: number;
-  charged_currency?: string;
-  fx_rate?: number | null;
   invoice_number?: string | null;
   has_invoice?: boolean;
+  provider?: 'paystack' | 'polar';
   days: number;
   status: string;
   created_at: string;
@@ -103,8 +109,10 @@ const COPY = {
     currentPlanLabel: 'Your current plan',
     planNames: { visitor: 'Visitor', free: 'Free account', standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium', staff: 'Team access' },
     freeForAllTitle: 'Website courses are open for free right now',
-    freeForAllDesc: `All ${COURSE_COUNT}+ guided courses, ${ROUNDED_LESSONS.toLocaleString('en-US')}+ interactive lessons, practice labs and dictations are currently free. TCF/TEF Exam Simulator Portal access still requires an Exam Simulator or Premium pass.`,
+    freeForAllDesc: `All ${COURSE_COUNT}+ guided courses, ${ROUNDED_LESSONS.toLocaleString('en-US')}+ interactive lessons, practice labs and dictations are currently free. TCF Exam Simulator Portal access still requires an Exam Simulator or Premium pass.`,
     goToCourses: 'Go to courses',
+    freeForAllJoin: 'Create a free account to save your progress and choose your learning path.',
+    signInCta: 'Sign in',
     openPortal: 'Open Exam Portal',
     openingPortal: 'Opening portal…',
     portalDeviceConfirm: 'You already have 2 devices signed into the Exam Simulator Portal. Sign out your previous portal devices and open it on this device?',
@@ -125,13 +133,26 @@ const COPY = {
             : `Billed ${p} monthly`,
     billedOnce: 'One-time pass',
     billedAuto: 'Renews automatically',
-    xofNote: (xof: string) => `Checkout settled in XOF (~${xof}) · Official USD invoice`,
     mostPopular: 'Most popular',
     examBadge: 'Exam Portal Only',
     includedBadge: 'Included in your plan',
     includedFreeBadge: 'Included free right now',
     currentBadge: 'Your current plan',
     extendLink: 'Extend period',
+    // Standard + Exam Simulator bought separately are Premium for as long as both run (planRules.ts).
+    partOfPremium: 'Part of your Premium',
+    madeOf: 'Standard + Exam Simulator',
+    coursesLine: 'Courses (Standard)',
+    examLine: 'Exam simulator',
+    combinedThen: (date: string, after: string) => `Premium until ${date}, then ${after}`,
+    combinedCardNote: 'Your Standard and Exam Simulator plans make Premium together. Extend each one on its own card.',
+    coveredByCourses: 'You already have the courses. Add the Exam Simulator and your plan becomes Premium.',
+    coveredByExam: 'You already have the exam simulator. Add Standard and your plan becomes Premium.',
+    addExamCta: 'Add Exam Simulator',
+    addStandardCta: 'Add Standard',
+    becomesPremium: 'Your plan becomes Premium while both are active.',
+    requestExam: 'Request Exam Simulator',
+    requestStandard: 'Request Standard',
     unavailable: 'Currently unavailable',
     compareJump: 'Compare all plan features',
     resultCtaSuccess: 'Start learning now',
@@ -171,7 +192,7 @@ const COPY = {
       },
       exam: {
         title: 'Exam Simulator',
-        subtitle: 'Focused TCF & TEF Exam Portal access, without paid courses.',
+        subtitle: 'Focused TCF Exam Portal access, without paid courses.',
         features: (ee: number, eo: number) => [
           'Dedicated Exam Simulator Portal login (CE, CO, EE, EO)',
           'Unlimited timed Comprehension series (CE & CO)',
@@ -185,10 +206,10 @@ const COPY = {
       },
       premium: {
         title: 'Premium',
-        subtitle: 'Every A1-C2 course plus full TCF/TEF Exam Simulator access.',
+        subtitle: 'Every A1-C2 course plus full TCF Exam Simulator access.',
         features: (ee: number, eo: number, months: number) => [
           `Everything in Standard (all ${COURSE_COUNT}+ A1 to C2 courses)`,
-          'Full TCF / TEF Exam Simulator Portal access',
+          'Full TCF Exam Simulator Portal access',
           'CO & CE past exam subjects & timed drills',
           ee > 0 || eo > 0
             ? (months > 1 ? `${ee} EE + ${eo} EO credits/mo (refills every 30 days)` : `${ee} EE + ${eo} EO AI credits/mo for Writing & Speaking`)
@@ -213,7 +234,7 @@ const COPY = {
       { id: 'courses', label: 'Guided courses & paths', icon: 'courses', free: '24 modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
       { id: 'labs', label: 'Practice & listening labs', icon: 'labs', free: 'Sample', standard: true, exam: false, premium: true },
       { id: 'dictations', label: 'Studio dictations (graded /20)', icon: 'dictation', free: false, standard: `${DICTATION_COUNT}`, exam: false, premium: `${DICTATION_COUNT}` },
-      { id: 'sim', label: 'Exam Simulator Portal (TCF / TEF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
+      { id: 'sim', label: 'Exam Simulator Portal (TCF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
       { id: 'past', label: 'CO & CE timed exam series', icon: 'past', free: false, standard: false, exam: true, premium: true },
       {
         id: 'ai',
@@ -229,25 +250,27 @@ const COPY = {
       { id: 'support', label: 'Priority learner support', icon: 'support', free: false, standard: false, exam: true, premium: true },
     ],
     trust: [
-      { key: 'secure', title: 'Secure Paystack checkout', sub: 'Encrypted payment processing' },
+      { key: 'secure', title: 'Secure Paystack checkout', titlePolar: 'Secure checkout', sub: 'Encrypted payment processing' },
       { key: 'flexible', title: 'Flexible 1-12 month passes', sub: 'One-time or auto-renew' },
       { key: 'guarantee', title: 'Instant activation', sub: 'Portal & credits unlocked immediately' },
-      { key: 'trusted', title: 'Official PDF invoices', sub: '4.8/5 learner rating', stars: true },
+      { key: 'trusted', title: 'Official PDF invoices', titlePolar: 'Receipt by email', sub: '4.8/5 learner rating', stars: true },
     ],
     faqEyebrow: 'Billing & Access',
     faqTitle: 'Billing & access questions',
     faqSub: 'Clear answers before you subscribe.',
     faqHelpTitle: 'Still have a question?',
-    faqHelpDesc: 'Our team answers billing, invoice, and TCF/TEF exam-prep questions quickly.',
+    faqHelpDesc: 'Our team answers billing, invoice, and TCF exam-prep questions quickly.',
     faqHelpCta: 'Contact our team',
-    faqs: (premEe: number, premEo: number): FaqItem[] => [
+    faqs: (premEe: number, premEo: number, polar = false): FaqItem[] => [
       {
         q: 'How fast is my access unlocked after paying?',
-        a: 'Access activates automatically within seconds of Paystack confirmation. Your courses or Exam Simulator Portal login, initial EE/EO AI credits, and official PDF invoice unlock immediately.',
+        a: polar
+          ? 'Access activates automatically within seconds of the payment confirmation. Your courses or Exam Simulator Portal login and your initial EE/EO AI credits unlock immediately, and the receipt is sent to your email.'
+          : 'Access activates automatically within seconds of Paystack confirmation. Your courses or Exam Simulator Portal login, initial EE/EO AI credits, and official PDF invoice unlock immediately.',
       },
       {
         q: 'What is the difference between Standard, Exam Simulator, and Premium?',
-        a: `Standard opens all ${COURSE_COUNT}+ French courses, practice labs, ${DICTATION_COUNT} dictations, and certificates. Exam Simulator grants dedicated login to the TCF/TEF Exam Simulator Portal (CE, CO, EE, EO) with upfront AI credits, without paid courses. Premium unlocks everything: all courses plus the Exam Simulator Portal and monthly renewing AI credits (${premEe} EE + ${premEo} EO per month).`,
+        a: `Standard opens all ${COURSE_COUNT}+ French courses, practice labs, ${DICTATION_COUNT} dictations, and certificates. Exam Simulator grants dedicated login to the TCF Exam Simulator Portal (CE, CO, EE, EO) with upfront AI credits, without paid courses. Premium unlocks everything: all courses plus the Exam Simulator Portal and monthly renewing AI credits (${premEe} EE + ${premEo} EO per month).`,
       },
       {
         q: 'How do AI credits work on 6-month and 12-month plans?',
@@ -255,15 +278,15 @@ const COPY = {
       },
       {
         q: 'If website courses are temporarily free, is the Exam Simulator free too?',
-        a: 'No. Free-course promotions apply strictly to website courses. Access to the TCF/TEF Exam Simulator Portal and AI feedback credits always requires an active Exam Simulator or Premium pass.',
+        a: 'No. Free-course promotions apply strictly to website courses. Access to the TCF Exam Simulator Portal and AI feedback credits always requires an active Exam Simulator or Premium pass.',
       },
       {
         q: 'Which payment methods, currencies, and device limits apply?',
-        a: 'Paystack supports Visa, Mastercard, and Mobile Money depending on your region (settling USD offers in XOF with an official USD PDF invoice). Exam Simulator Portal access supports up to 2 active devices per learner.',
+        a: polar
+          ? 'You can pay by card (Visa, Mastercard and others), Apple Pay or Google Pay; other local ways to pay appear on the payment page depending on your country. Prices are in US dollars and, depending on your country, sales tax may be added on the payment page. Exam Simulator Portal access supports up to 2 active devices per learner.'
+          : 'Paystack supports Visa, Mastercard, and Mobile Money depending on your region. Prices are in US dollars, and your official PDF invoice is in US dollars too. Exam Simulator Portal access supports up to 2 active devices per learner.',
       },
     ],
-    manualTitle: 'Request plan activation',
-    manualText: 'Online checkout is not active for this offer right now. Send a request and our team will help activate your plan.',
     subHeading: 'Manage recurring subscription',
     subActive: (d: string) => `Next automatic renewal on ${d}.`,
     subNonRenewing: 'Auto-renewal is turned off. Your plan stays active until the end of your paid period.',
@@ -273,6 +296,7 @@ const COPY = {
     cancelConfirm: 'Stop future automatic renewals? Your plan remains active until the end of the period already paid.',
     historyTitle: 'Payment history',
     historySub: 'Your transactions and downloadable PDF invoices.',
+    historySubPolar: 'Your transactions. The receipt of each payment is sent to your email.',
     renewalTag: 'Renewal',
     paidUntil: (d: string) => `Access until ${d}`,
     invoiceBtn: 'Invoice PDF',
@@ -286,7 +310,7 @@ const COPY = {
     } as Record<string, string>,
     results: {
       success: 'Payment confirmed! Your plan is now active and unlocked.',
-      pending: 'Your payment is being verified by Paystack. Access updates automatically within moments.',
+      pending: 'Your payment is being verified. Access updates automatically within moments.',
       failed: 'Your payment did not go through. You were not charged and can try again anytime.',
       cancelled: 'Checkout was cancelled. You were not charged.',
       review: 'We received your payment and are verifying it. Our team will reach out if needed.',
@@ -300,8 +324,10 @@ const COPY = {
     currentPlanLabel: 'Votre formule actuelle',
     planNames: { visitor: 'Visiteur', free: 'Compte gratuit', standard: 'Standard', exam: 'Simulateur Examens', premium: 'Premium', staff: 'Accès équipe' },
     freeForAllTitle: 'Les cours du site sont gratuits pour le moment',
-    freeForAllDesc: `Les ${COURSE_COUNT}+ cours guidés, ${ROUNDED_LESSONS.toLocaleString('fr-CA')}+ leçons, ateliers d’écoute et dictées sont actuellement gratuits. L’accès au Portail Simulateur TCF/TEF nécessite toujours une formule Simulateur Examens ou Premium.`,
+    freeForAllDesc: `Les ${COURSE_COUNT}+ cours guidés, ${ROUNDED_LESSONS.toLocaleString('fr-CA')}+ leçons, ateliers d’écoute et dictées sont actuellement gratuits. L’accès au Portail Simulateur TCF nécessite toujours une formule Simulateur Examens ou Premium.`,
     goToCourses: 'Aller aux cours',
+    freeForAllJoin: 'Créez un compte gratuit pour enregistrer votre progression et choisir votre parcours.',
+    signInCta: 'Se connecter',
     openPortal: 'Ouvrir le Portail Examens',
     openingPortal: 'Ouverture du portail…',
     portalDeviceConfirm: 'Vous avez déjà 2 appareils connectés au Portail Examens. Déconnecter les sessions précédentes et ouvrir sur cet appareil ?',
@@ -322,13 +348,25 @@ const COPY = {
             : `Facturé ${p} par mois`,
     billedOnce: 'Paiement unique',
     billedAuto: 'Renouvellement auto',
-    xofNote: (xof: string) => `Paiement débité en XOF (~${xof}) · Facture USD`,
     mostPopular: 'Le plus choisi',
     examBadge: 'Portail Examens Seul',
     includedBadge: 'Inclus dans votre formule',
     includedFreeBadge: 'Inclus gratuitement',
     currentBadge: 'Votre formule actuelle',
     extendLink: 'Prolonger la période',
+    partOfPremium: 'Fait partie de votre Premium',
+    madeOf: 'Standard + Simulateur d’examen',
+    coursesLine: 'Cours (Standard)',
+    examLine: 'Simulateur d’examen',
+    combinedThen: (date: string, after: string) => `Premium jusqu’au ${date}, puis ${after}`,
+    combinedCardNote: 'Vos formules Standard et Simulateur d’examen forment Premium ensemble. Prolongez chacune sur sa propre carte.',
+    coveredByCourses: 'Vous avez déjà les cours. Ajoutez le Simulateur d’examen et votre formule devient Premium.',
+    coveredByExam: 'Vous avez déjà le simulateur d’examen. Ajoutez Standard et votre formule devient Premium.',
+    addExamCta: 'Ajouter le Simulateur d’examen',
+    addStandardCta: 'Ajouter Standard',
+    becomesPremium: 'Votre formule devient Premium tant que les deux sont actives.',
+    requestExam: 'Demander le Simulateur d’examen',
+    requestStandard: 'Demander Standard',
     unavailable: 'Momentanément indisponible',
     compareJump: 'Comparer toutes les fonctionnalités',
     resultCtaSuccess: 'Commencer maintenant',
@@ -368,9 +406,9 @@ const COPY = {
       },
       exam: {
         title: 'Simulateur Examens',
-        subtitle: 'Accès ciblé au Portail d’examens TCF & TEF, sans cours payants.',
+        subtitle: 'Accès ciblé au Portail d’examens TCF, sans cours payants.',
         features: (ee: number, eo: number) => [
-          'Accès direct au Portail Simulateur TCF & TEF (CE, CO, EE, EO)',
+          'Accès direct au Portail Simulateur TCF (CE, CO, EE, EO)',
           'Séries illimitées chronométrées de compréhension (CE & CO)',
           ee > 0 || eo > 0 ? `${ee} crédits IA EE + ${eo} crédits IA EO crédités dès l’achat` : 'Espace de préparation EE et EO inclus',
           'Chronomètre officiel, statistiques de score et historique',
@@ -382,10 +420,10 @@ const COPY = {
       },
       premium: {
         title: 'Premium',
-        subtitle: 'Tous les cours A1-C2 et le Portail d’examens TCF / TEF complet.',
+        subtitle: 'Tous les cours A1-C2 et le Portail d’examens TCF complet.',
         features: (ee: number, eo: number, months: number) => [
           `Tout le plan Standard (les ${COURSE_COUNT}+ cours A1 à C2)`,
-          'Accès complet au Portail Simulateur TCF / TEF',
+          'Accès complet au Portail Simulateur TCF',
           'Sujets d’annales CO et CE chronométrés',
           ee > 0 || eo > 0
             ? (months > 1 ? `${ee} EE + ${eo} EO/mois (rechargement tous les 30 jours)` : `${ee} EE + ${eo} EO crédits IA/mois pour EE et EO`)
@@ -410,7 +448,7 @@ const COPY = {
       { id: 'courses', label: 'Cours guidés & parcours', icon: 'courses', free: '24 modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
       { id: 'labs', label: 'Ateliers pratiques & écoute', icon: 'labs', free: 'Essai', standard: true, exam: false, premium: true },
       { id: 'dictations', label: 'Dictées studio (notées /20)', icon: 'dictation', free: false, standard: `${DICTATION_COUNT}`, exam: false, premium: `${DICTATION_COUNT}` },
-      { id: 'sim', label: 'Portail Simulateur (TCF / TEF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
+      { id: 'sim', label: 'Portail Simulateur (TCF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
       { id: 'past', label: 'Séries d’examen CO & CE', icon: 'past', free: false, standard: false, exam: true, premium: true },
       {
         id: 'ai',
@@ -426,25 +464,27 @@ const COPY = {
       { id: 'support', label: 'Support prioritaire', icon: 'support', free: false, standard: false, exam: true, premium: true },
     ],
     trust: [
-      { key: 'secure', title: 'Paiement sécurisé Paystack', sub: 'Transactions chiffrées' },
+      { key: 'secure', title: 'Paiement sécurisé Paystack', titlePolar: 'Paiement sécurisé', sub: 'Transactions chiffrées' },
       { key: 'flexible', title: 'Passes de 1 à 12 mois', sub: 'Paiement unique ou récurrent' },
       { key: 'guarantee', title: 'Activation immédiate', sub: 'Portail et crédits débloqués aussitôt' },
-      { key: 'trusted', title: 'Factures PDF officielles', sub: 'Note moyenne 4,8/5', stars: true },
+      { key: 'trusted', title: 'Factures PDF officielles', titlePolar: 'Reçu par e-mail', sub: 'Note moyenne 4,8/5', stars: true },
     ],
     faqEyebrow: 'Facturation & Accès',
     faqTitle: 'Questions fréquentes',
     faqSub: 'Tout savoir sur le paiement et votre abonnement.',
     faqHelpTitle: 'Une autre question ?',
-    faqHelpDesc: 'Notre équipe répond rapidement à vos questions de paiement, factures et examens TCF/TEF.',
+    faqHelpDesc: 'Notre équipe répond rapidement à vos questions de paiement, factures et examens TCF.',
     faqHelpCta: 'Contacter notre équipe',
-    faqs: (premEe: number, premEo: number): FaqItem[] => [
+    faqs: (premEe: number, premEo: number, polar = false): FaqItem[] => [
       {
         q: 'En combien de temps mon accès est-il débloqué après paiement ?',
-        a: 'L’activation est automatique quelques secondes après la confirmation Paystack. Votre accès cours ou Portail Examens, vos crédits IA et votre facture PDF officielle arrivent aussitôt.',
+        a: polar
+          ? 'L’activation est automatique quelques secondes après la confirmation du paiement. Votre accès aux cours ou au Portail Examens et vos crédits IA arrivent aussitôt, et le reçu vous est envoyé par e-mail.'
+          : 'L’activation est automatique quelques secondes après la confirmation Paystack. Votre accès cours ou Portail Examens, vos crédits IA et votre facture PDF officielle arrivent aussitôt.',
       },
       {
         q: 'Quelle différence entre Standard, Simulateur Examens et Premium ?',
-        a: `Standard débloque les ${COURSE_COUNT}+ cours A1-C2, ateliers, ${DICTATION_COUNT} dictées et certificats. Simulateur Examens donne accès uniquement au Portail Simulateur TCF/TEF (CE, CO, EE, EO) avec ses crédits IA immédiats, sans cours payants. Premium réunit tout : cours complets, Portail Examens et ${premEe} EE + ${premEo} EO crédits IA renouvelés chaque mois.`,
+        a: `Standard débloque les ${COURSE_COUNT}+ cours A1-C2, ateliers, ${DICTATION_COUNT} dictées et certificats. Simulateur Examens donne accès uniquement au Portail Simulateur TCF (CE, CO, EE, EO) avec ses crédits IA immédiats, sans cours payants. Premium réunit tout : cours complets, Portail Examens et ${premEe} EE + ${premEo} EO crédits IA renouvelés chaque mois.`,
       },
       {
         q: 'Comment fonctionnent les crédits IA sur les abonnements de 6 ou 12 mois ?',
@@ -452,15 +492,15 @@ const COPY = {
       },
       {
         q: 'Si les cours du site sont gratuits, le Simulateur d’examens devient-il gratuit ?',
-        a: 'Non. La gratuité temporaire concerne uniquement les cours du site. L’accès au Portail Simulateur d’examens TCF/TEF et à la correction IA requiert toujours un abonnement Simulateur Examens ou Premium.',
+        a: 'Non. La gratuité temporaire concerne uniquement les cours du site. L’accès au Portail Simulateur d’examens TCF et à la correction IA requiert toujours un abonnement Simulateur Examens ou Premium.',
       },
       {
         q: 'Quels moyens de paiement et limites d’appareils s’appliquent ?',
-        a: 'Paystack accepte Visa, Mastercard et Mobile Money selon votre pays (avec règlement XOF et facture PDF en USD). L’accès au Portail Examens autorise jusqu’à 2 appareils connectés simultanément par apprenant.',
+        a: polar
+          ? 'Vous pouvez payer par carte (Visa, Mastercard et autres), Apple Pay ou Google Pay ; d’autres moyens locaux s’affichent sur la page de paiement selon votre pays. Les prix sont en dollars américains et, selon votre pays, une taxe peut s’ajouter sur la page de paiement. L’accès au Portail Examens autorise jusqu’à 2 appareils connectés simultanément par apprenant.'
+          : 'Paystack accepte Visa, Mastercard et Mobile Money selon votre pays. Les prix sont en dollars américains, tout comme votre facture PDF officielle. L’accès au Portail Examens autorise jusqu’à 2 appareils connectés simultanément par apprenant.',
       },
     ],
-    manualTitle: 'Demander l’activation',
-    manualText: 'Le paiement en ligne n’est pas disponible pour cette offre pour le moment. Envoyez une demande et notre équipe vous aidera.',
     subHeading: 'Gérer le renouvellement',
     subActive: (d: string) => `Prochain renouvellement automatique le ${d}.`,
     subNonRenewing: 'Le renouvellement automatique est désactivé. Votre formule reste active jusqu’à la fin de la période payée.',
@@ -470,6 +510,7 @@ const COPY = {
     cancelConfirm: 'Arrêter les prochains renouvellements ? Votre accès reste actif jusqu’à la fin de la période payée.',
     historyTitle: 'Historique des paiements',
     historySub: 'Vos transactions et factures PDF téléchargeables.',
+    historySubPolar: 'Vos transactions. Le reçu de chaque paiement vous est envoyé par e-mail.',
     renewalTag: 'Renouvellement',
     paidUntil: (d: string) => `Accès jusqu’au ${d}`,
     invoiceBtn: 'Facture PDF',
@@ -483,7 +524,7 @@ const COPY = {
     } as Record<string, string>,
     results: {
       success: 'Paiement confirmé ! Votre formule est désormais active.',
-      pending: 'Votre paiement est en cours de vérification par Paystack. L’accès se met à jour automatiquement.',
+      pending: 'Votre paiement est en cours de vérification. L’accès se met à jour automatiquement.',
       failed: 'Le paiement n’a pas abouti. Vous n’avez pas été débité et pouvez réessayer.',
       cancelled: 'Paiement annulé. Vous n’avez pas été débité.',
       review: 'Nous avons reçu votre paiement et le vérifions. Notre équipe vous contactera si besoin.',
@@ -492,7 +533,7 @@ const COPY = {
 } as const;
 
 const fmtDate = (iso: string, lang: Lang) =>
-  new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  new Date(iso).toLocaleDateString(dateTag(lang, 'en-CA', 'fr-CA'), { year: 'numeric', month: 'long', day: 'numeric' });
 
 function SproutIcon() {
   return (
@@ -529,23 +570,32 @@ function CompareIcon({ kind }: { kind: CompareRow['icon'] }) {
   }
 }
 
-function CompareCell({ val }: { val: CellVal }) {
-  if (val === true) return <span className="ax-cmp-check" aria-label="Included"><CheckCircleFilled /></span>;
-  if (val === false) return <span className="ax-cmp-dash" aria-label="Not included">-</span>;
+function CompareCell({ val, lang }: { val: CellVal; lang: Lang }) {
+  if (val === true) return <span className="ax-cmp-check" role="img" aria-label={lang === 'fr' ? 'Inclus' : 'Included'}><CheckCircleFilled /></span>;
+  if (val === false) return <span className="ax-cmp-dash" role="img" aria-label={lang === 'fr' ? 'Non inclus' : 'Not included'}>-</span>;
   return <span className="ax-cmp-text">{val}</span>;
 }
 
 export default function SubscriptionPage({ lang }: { lang: Lang }) {
+  const { user } = useAccount();
+  // Discard the previous learner's invoices and checkout state on account changes.
+  return <PlanDetails key={user?.id ?? 'guest'} lang={lang} />;
+}
+
+function PlanDetails({ lang }: { lang: Lang }) {
   const t = COPY[lang];
   const account = useAccount();
   const mounted = useMounted();
-  const { search } = useLocation();
+  const navigate = useNavigate();
+  const { search, pathname } = useLocation();
   const query = useMemo(() => new URLSearchParams(mounted ? search : ''), [search, mounted]);
   const result = query.get('payment');
   const queryPeriod = query.get('period');
   const queryPlan = query.get('plan');
   const queryCheckout = query.get('checkout') === '1';
   const queryAuto = query.get('auto') === '1';
+  // An offer code from the learner's email (?voucher=): filled in on the payment window.
+  const queryVoucher = cleanVoucherCode(query.get('voucher') || '');
 
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
   const [examPeriodOverride, setExamPeriodOverride] = useState<BillingPeriod | null>(null);
@@ -555,7 +605,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   const [publicMode, setPublicMode] = useState<'free' | 'premium' | null>(null);
   const [publicExamSales, setPublicExamSales] = useState<boolean | null>(null);
   const [offersEnabled, setOffersEnabled] = useState(false);
-  const [loadingBilling, setLoadingBilling] = useState(false);
+  const [billingFailed, setBillingFailed] = useState(false);
   const [portalBusy, setPortalBusy] = useState(false);
   const [portalError, setPortalError] = useState('');
   const [reviewState, setReviewState] = useState<{ tier: PaidPlanTier; period: BillingPeriod; isExtension: boolean; auto?: boolean } | null>(null);
@@ -563,10 +613,15 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   const [subError, setSubError] = useState('');
   const [invBusy, setInvBusy] = useState('');
   const [invError, setInvError] = useState('');
-  const [showManualRequest, setShowManualRequest] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const manualRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
+  const [myVouchers, setMyVouchers] = useState<MyVoucher[]>([]);
+  const [chosenCode, setChosenCode] = useState<string | null>(null);
+  const vc = useMemo(() => voucherCopy(lang), [lang]);
+
+  useEffect(() => {
+    if (queryVoucher.length >= 4) setChosenCode(queryVoucher);
+  }, [queryVoucher]);
 
   useEffect(() => {
     if (isBillingPeriod(queryPeriod)) {
@@ -578,19 +633,25 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   const { user, access } = account;
   const isSignedIn = Boolean(user || account.portalUser);
   const userPlan = currentPlan(account);
-  const viaCompany = access.premium?.via === 'company' || billingData?.can_pay === false;
+  // What this learner holds and may still buy (planRules.ts): the holder of one half
+  // (the courses or the exam) is offered the other, and the two together are Premium.
+  const buy = buyStates(access);
+  const half = isSignedIn ? missingHalf(access) : null;
+  const combined = combinedEnd(access);
+  const c = workspaceCopy(lang);
+  const viaCompany = access.premium?.via === 'company' || access.exam?.via === 'company';
+  const restricted = access.staff || viaCompany || billingData?.can_pay === false;
 
   const loadBilling = useCallback(async () => {
     if (!mounted) return;
     if (user) {
-      setLoadingBilling(true);
+      setBillingFailed(false);
       try {
         const res = await siteApi<BillingState>('/learn/billing/me');
         setBillingData(res);
       } catch {
         setBillingData(null);
-      } finally {
-        setLoadingBilling(false);
+        setBillingFailed(true);
       }
       return;
     }
@@ -614,6 +675,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     void loadBilling();
   }, [loadBilling]);
 
+  // The codes the team chose for this account (still usable): listed above the plans.
+  useEffect(() => {
+    if (!mounted || !user) return;
+    let live = true;
+    fetchMyVouchers().then(v => { if (live) setMyVouchers(v); }).catch(() => { /* the plans work without them */ });
+    return () => { live = false; };
+  }, [mounted, user]);
+
   useEffect(() => {
     if (mounted && result) {
       void loadAccount(true);
@@ -632,13 +701,12 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     : Boolean(publicExamSales ?? account.examSalesEnabled);
   const catalog: PlanCatalog = (user ? billingData?.catalog : publicCatalog) || DEFAULT_PLAN_CATALOG;
   const activeSub = billingData?.subscription ?? null;
-  const checkoutOffers = user ? (billingData?.offers ?? []) : publicOffers;
+  const checkoutOffers = user ? billingData?.offers : publicOffers;
   const onlineCheckoutReady = user ? !!billingData?.enabled : offersEnabled;
 
-  const openManualRequest = () => {
-    setShowManualRequest(true);
-    window.setTimeout(() => manualRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
-  };
+  // A plan that cannot be paid online is asked for in a support ticket, already written for
+  // this plan and duration (support/planTicket.ts); the learner sends it from there.
+  const askLink = (tier: PaidPlanTier, p: BillingPeriod) => ({ to: planTicketPath(lang, tier, p), state: { from: pathname } });
 
   const openInvoice = async (p: Payment) => {
     setInvBusy(p.reference);
@@ -671,16 +739,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   };
 
   const alternates = { en: accountPath('subscription', 'en'), fr: accountPath('subscription', 'fr') };
-  const untilDate = access.premium?.until
-    ? fmtDate(access.premium.until, lang)
-    : access.exam?.until
-      ? fmtDate(access.exam.until, lang)
-      : null;
-  const currentBadgeText = access.staff
-    ? t.planNames.staff
-    : freeForAll && userPlan === 'free'
-      ? t.planNames.free
-      : t.planNames[userPlan];
+  const planAccess = access.premium ?? access.exam;
+  const showExamDate = access.premium && access.exam && access.premium.until !== access.exam.until;
+  const hasBilling = !!(activeSub || billingData?.payments.length);
+  const renewalText = activeSub?.status === 'active'
+    ? activeSub.next_payment_date ? t.subActive(fmtDate(activeSub.next_payment_date, lang)) : t.billedAuto
+    : activeSub?.status === 'non-renewing' ? t.subNonRenewing
+    : activeSub?.status === 'attention' ? t.subAttention : '';
+  const currentBadgeText = access.staff ? t.planNames.staff : t.planNames[userPlan];
   const premEe = catalog.premium_ee_credits ?? catalog.premium_ai_credits ?? 30;
   const premEo = catalog.premium_eo_credits ?? catalog.premium_ai_credits ?? 30;
 
@@ -719,7 +785,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       && !blockedByExamSalesOff
       && tierData.active
       && activeOffer.active
-      && checkoutOffers.some(o => o.code === activeOffer.code);
+      && !!checkoutOffers?.some(o => o.code === activeOffer.code);
     const isRecurringBlocked = Boolean(activeOffer.recurring && activeSub && activeSub.status !== 'non-renewing');
     return {
       effPeriod, months, tierData, monthlyOffer, activeOffer, headlinePrice, totalPrice,
@@ -728,6 +794,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   }, [catalog, period, lang, onlineCheckoutReady, checkoutOffers, activeSub, freeForAll, examSalesEnabled]);
 
   const stdView = paidPriceView('standard');
+  // Plans the administrator shows as a special offer, while it lasts (red frame, label, end date).
+  const offerFor = (tier: PaidPlanTier) => {
+    const s = tier === 'standard' && freeForAll ? null : specialOfferOf(catalog, tier);
+    return s ? specialOfferCopy(lang, s) : null;
+  };
+  const stdOffer = offerFor('standard');
+  const examOffer = offerFor('exam');
+  const premOffer = offerFor('premium');
   const examView = paidPriceView('exam', resolvedExamPeriod);
   const premView = paidPriceView('premium');
 
@@ -735,7 +809,8 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     () => t.compareRows(premEe, premEo, examView.activeOffer.ee_credits ?? 0, examView.activeOffer.eo_credits ?? 0),
     [t, premEe, premEo, examView.activeOffer.ee_credits, examView.activeOffer.eo_credits],
   );
-  const faqs = useMemo(() => t.faqs(premEe, premEo), [t, premEe, premEo]);
+  const polarPay = usePayProvider() === 'polar';
+  const faqs = useMemo(() => t.faqs(premEe, premEo, polarPay), [t, premEe, premEo, polarPay]);
 
   const openExamPortal = async () => {
     setPortalBusy(true);
@@ -762,13 +837,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
   // when returning from sign-up/sign-in with ?checkout=1[&auto=1].
   useEffect(() => {
     if (!mounted || !user || !billingData || !queryCheckout || autoOpenedRef.current) return;
-    if (access.staff || viaCompany) return;
+    if (restricted) return;
     const targetTier: PaidPlanTier = queryPlan === 'standard' ? 'standard' : queryPlan === 'exam' ? 'exam' : 'premium';
     if (freeForAll && (targetTier === 'standard' || targetTier === 'premium')) return;
     if (targetTier === 'exam' && !examSalesEnabled) return;
     if (userPlan === 'premium') return;
     if (targetTier === 'standard' && userPlan === 'standard') return;
     if (targetTier === 'exam' && userPlan === 'exam') return;
+    if (!canBuyPlan(access, targetTier)) return;
     const view = targetTier === 'standard' ? stdView : targetTier === 'exam' ? examView : premView;
     const targetPeriod = targetTier === 'exam' ? resolvedExamPeriod : period;
     if (view.canCheckoutOffer) {
@@ -779,21 +855,20 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       setReviewState({ tier: targetTier, period: targetPeriod, isExtension: false, auto: queryAuto });
     }
   }, [
-    mounted, user, billingData, queryCheckout, queryAuto, queryPlan, freeForAll, examSalesEnabled, access.staff,
-    viaCompany, userPlan, stdView, examView, premView, period, resolvedExamPeriod,
+    mounted, user, billingData, queryCheckout, queryAuto, queryPlan, freeForAll, examSalesEnabled, access,
+    restricted, userPlan, stdView, examView, premView, period, resolvedExamPeriod,
   ]);
 
   const renderPaidAction = (tier: PaidPlanTier, view: ReturnType<typeof paidPriceView>) => {
     const isPremiumCard = tier === 'premium';
     const isExamCard = tier === 'exam';
     const btnClass = isPremiumCard ? 'ax-tier-btn is-crimson' : isExamCard ? 'ax-tier-btn is-teal' : 'ax-tier-btn is-navy';
-    const isCurrentTier = isSignedIn && (
-      (tier === 'standard' && userPlan === 'standard')
-      || (tier === 'exam' && userPlan === 'exam')
-      || (tier === 'premium' && userPlan === 'premium')
-    );
+    const state = buy[tier];
+    // The plan in effect, and each half held: with Standard + Exam Simulator, the three cards are "yours".
+    const isCurrentTier = isSignedIn && (tier === userPlan || state === 'extend' || state === 'current');
+    const partOfCombined = !!combined && tier !== 'premium';
 
-    if (view.blockedByFreeCourses && !access.staff && !viaCompany && userPlan !== 'standard' && userPlan !== 'premium') {
+    if (view.blockedByFreeCourses && !restricted && userPlan !== 'standard' && userPlan !== 'premium') {
       return (
         <span className="ax-tier-btn is-current">
           <CheckCircleFilled aria-hidden /> {t.includedFreeBadge}
@@ -803,14 +878,16 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
 
     if (isCurrentTier) {
       const hasPaidExpiry = isExamCard ? Boolean(access.exam?.until) : Boolean(access.premium?.until);
+      // A Premium made of two plans is extended plan by plan, on their own cards.
       const canExtendCurrent = Boolean(
-        user && !access.staff && !viaCompany && hasPaidExpiry && !view.isRecurringBlocked && view.canCheckoutOffer,
+        user && !restricted && hasPaidExpiry && !view.isRecurringBlocked && view.canCheckoutOffer && state === 'extend',
       );
       return (
         <>
           <span className="ax-tier-btn is-current">
-            <CheckCircleFilled aria-hidden /> {t.currentBadge}
+            <CheckCircleFilled aria-hidden /> {partOfCombined ? t.partOfPremium : t.currentBadge}
           </span>
+          {isPremiumCard && combined && <p className="ax-tier-covered">{t.combinedCardNote}</p>}
           {(isExamCard || isPremiumCard) && access.exam && user && (
             <button type="button" className={isExamCard ? 'ax-tier-btn is-teal' : 'ax-tier-btn is-navy'} disabled={portalBusy} onClick={() => void openExamPortal()}>
               {portalBusy ? <LoadingOutlined /> : <ExperimentOutlined aria-hidden />}
@@ -830,11 +907,12 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       );
     }
 
-    if (access.staff || viaCompany) {
+    if (restricted) {
       return (
         <>
           <span className="ax-tier-btn is-muted" aria-disabled="true">
-            {t.includedBadge}
+            {access.staff || (userPlan === 'premium' && tier !== 'premium') || (isExamCard && access.exam)
+              ? t.includedBadge : t.unavailable}
           </span>
           {(isExamCard || isPremiumCard) && access.exam && user && (
             <button type="button" className="ax-tier-extend-link" disabled={portalBusy} onClick={() => void openExamPortal()}>
@@ -858,6 +936,31 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
         </>
       );
     }
+    if (isPremiumCard && state === 'covered') {
+      // The holder of one half does not buy Premium (they would pay again for what they have):
+      // the card sends them to the other half, which makes Premium.
+      const other = half === 'exam' ? examView : stdView;
+      const start = () => {
+        if (!half) return;
+        if (other.canCheckoutOffer) setReviewState({ tier: half, period: other.effPeriod, isExtension: false });
+        else {
+          const ask = askLink(half, other.effPeriod);
+          navigate(ask.to, { state: ask.state });
+        }
+      };
+      const sold = !!half && other.tierData.active && other.activeOffer.active && !other.blockedByFreeCourses;
+      return (
+        <>
+          <p className="ax-tier-covered">{half === 'standard' ? t.coveredByExam : t.coveredByCourses}</p>
+          {sold && (
+            <button type="button" className={btnClass} onClick={start}>
+              <span>{half === 'exam' ? t.addExamCta : t.addStandardCta}</span>
+              <ArrowRightOutlined aria-hidden />
+            </button>
+          )}
+        </>
+      );
+    }
     if (!view.tierData.active || !view.activeOffer.active) {
       return (
         <span className="ax-tier-btn is-muted" aria-disabled="true">
@@ -867,9 +970,9 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
     }
     if (view.blockedByExamSalesOff) {
       return isSignedIn ? (
-        <button type="button" className={btnClass} onClick={openManualRequest}>
+        <Link {...askLink('exam', view.effPeriod)} className={btnClass}>
           {t.cards.exam.ctaRequest}
-        </button>
+        </Link>
       ) : (
         <Link to={lang === 'fr' ? '/fr/simulateur-examen/' : '/exam-simulator/'} className={btnClass}>
           <span>{lang === 'fr' ? 'Voir le simulateur & démo' : 'Explore Exam Simulator'}</span>
@@ -889,28 +992,36 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
         </Link>
       );
     }
+    // The half that is missing: adding it makes Premium.
+    const adding = state === 'add';
     const label = isPremiumCard
       ? (userPlan === 'standard' || userPlan === 'exam' ? t.cards.premium.ctaUpgrade : t.cards.premium.ctaSubscribe)
       : isExamCard
-        ? t.cards.exam.ctaSubscribe
-        : t.cards.standard.ctaSubscribe;
+        ? (adding ? t.addExamCta : t.cards.exam.ctaSubscribe)
+        : (adding ? t.addStandardCta : t.cards.standard.ctaSubscribe);
 
     if (view.canCheckoutOffer) {
       return (
-        <button
-          type="button"
-          className={btnClass}
-          onClick={() => setReviewState({ tier, period: view.effPeriod, isExtension: false })}
-        >
-          <span>{label}</span>
-          <ArrowRightOutlined aria-hidden />
-        </button>
+        <>
+          <button
+            type="button"
+            className={btnClass}
+            onClick={() => setReviewState({ tier, period: view.effPeriod, isExtension: false })}
+          >
+            <span>{label}</span>
+            <ArrowRightOutlined aria-hidden />
+          </button>
+          {adding && <p className="ax-tier-covered is-gold"><CrownFilled aria-hidden /> {t.becomesPremium}</p>}
+        </>
       );
     }
     return (
-      <button type="button" className={btnClass} onClick={openManualRequest}>
-        {isPremiumCard ? t.cards.premium.ctaRequest : isExamCard ? t.cards.exam.ctaRequest : t.cards.standard.ctaRequest}
-      </button>
+      <>
+        <Link {...askLink(tier, view.effPeriod)} className={btnClass}>
+          {isPremiumCard ? t.cards.premium.ctaRequest : isExamCard ? (adding ? t.requestExam : t.cards.exam.ctaRequest) : (adding ? t.requestStandard : t.cards.standard.ctaRequest)}
+        </Link>
+        {adding && <p className="ax-tier-covered is-gold"><CrownFilled aria-hidden /> {t.becomesPremium}</p>}
+      </>
     );
   };
 
@@ -950,7 +1061,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
       seo={{ title: `${t.seoTitle} | Learn French with Natives`, description: t.seoDesc, path: alternates[lang], noindex: true }}
     >
       <section className="ax-plans-page">
-        <div className="lp-wrap ax-plans-shell">
+        <div className={user ? "lp-wrap ax-plans-shell ws-section" : "lp-wrap ax-plans-shell"}>
           {result && t.results[result] && (
             <div className={`ax-sub-result-banner ${result === 'success' ? 'is-ok' : result === 'failed' ? 'is-warn' : 'is-info'}`} role="status">
               <div className="ax-sub-res-main">
@@ -969,94 +1080,130 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
             </div>
           )}
 
-          {/* Header & Signed-in Plan Status Strip */}
-          <header className="ax-plans-head">
-            <div className="ax-plans-head-copy">
-              <h1>{t.pageTitle}</h1>
-              <p>{t.pageSub}</p>
-            </div>
-            {user && (
-              <div className={`ax-plan-pillbar is-${userPlan}`}>
-                <div className="ax-plan-pillbar-meta">
-                  <small>{t.currentPlanLabel}</small>
-                  <strong>
-                    {userPlan === 'premium' && <CrownFilled aria-hidden />}
-                    {userPlan === 'exam' && <ExperimentOutlined aria-hidden />}
-                    {currentBadgeText}
-                  </strong>
-                  {untilDate && !(freeForAll && userPlan === 'free') && <span>{t.until(untilDate)}</span>}
-                  {viaCompany && !access.staff && <span>{t.viaCompany}</span>}
-                  {billingData?.credits && (access.exam || billingData.credits.ee > 0 || billingData.credits.eo > 0) && (
-                    <span className="ax-plan-pillbar-credits">
-                      {t.creditsPill(billingData.credits.ee, billingData.credits.eo)}
-                      {billingData.credit_schedule?.next_renewal_at
-                        ? ` · ${t.nextRefillPill(fmtDate(billingData.credit_schedule.next_renewal_at, lang))}`
-                        : ''}
-                    </span>
+          {user ? (
+            <>
+              <PageHead title={c.subscription} sub={c.subscriptionSub} />
+              <section className="ws-plan-summary" aria-label={t.currentPlanLabel}>
+                <div className="ws-plan-main">
+                  <span><CreditCardOutlined /> {t.currentPlanLabel}</span>
+                  <h2>{currentBadgeText}</h2>
+                  {combined ? <>
+                    {/* Premium made of two plans: each with its own date, and what is left when the first one ends. */}
+                    <p className="ws-plan-made">{t.madeOf}</p>
+                    <p>{t.coursesLine} · {access.premium?.until ? t.until(fmtDate(access.premium.until, lang)) : t.noEnd}</p>
+                    <p>{t.examLine} · {access.exam?.until ? t.until(fmtDate(access.exam.until, lang)) : t.noEnd}</p>
+                    {combined.until && combined.after && (
+                      <p className="ws-plan-then">{t.combinedThen(fmtDate(combined.until, lang), t.planNames[combined.after])}</p>
+                    )}
+                  </> : <>
+                    {planAccess && !access.staff && <p>{planAccess.until ? t.until(fmtDate(planAccess.until, lang)) : t.noEnd}</p>}
+                    {showExamDate && access.exam && <p>{c.examAccess} · {access.exam.until ? t.until(fmtDate(access.exam.until, lang)) : t.noEnd}</p>}
+                  </>}
+                  {!planAccess && userPlan === 'free' && !freeForAll && <p>{t.cards.free.features[0]}</p>}
+                  {half && !restricted && !(half === 'standard' && freeForAll) && (
+                    <p className="ws-plan-tip"><CrownFilled aria-hidden /> {half === 'exam' ? t.coveredByCourses : t.coveredByExam}</p>
                   )}
+                  {viaCompany && !access.staff && <p><TeamOutlined /> {t.viaCompany}</p>}
+                  {activeSub && <p>{activeSub.billing_period && <b>{t.periods[activeSub.billing_period]} · </b>}{renewalText}</p>}
                 </div>
-                <div className="ax-plan-pillbar-links">
-                  {access.exam && (
-                    <button
-                      type="button"
-                      className="ax-plan-pillbar-link is-portal"
-                      disabled={portalBusy}
-                      onClick={() => void openExamPortal()}
-                    >
-                      {portalBusy ? <LoadingOutlined /> : <ExperimentOutlined aria-hidden />}
-                      <span>{portalBusy ? t.openingPortal : t.openPortal}</span>
-                      <ExportOutlined aria-hidden />
-                    </button>
-                  )}
-                  <Link to={hubPath(lang)} className="ax-plan-pillbar-link">
-                    {t.goToCourses} <ArrowRightOutlined aria-hidden />
-                  </Link>
-                  <Link to={accountPath('account', lang)} className="ax-plan-pillbar-link is-subtle">
-                    {t.myProfile}
-                  </Link>
+                {billingData?.credits && (access.exam || billingData.credits.ee > 0 || billingData.credits.eo > 0) && (
+                  <div className="ws-plan-credits">
+                    <strong>{c.aiBalance}</strong>
+                    <dl>
+                      <div><dt>{c.writingCredit}</dt><dd>{billingData.credits.ee}</dd></div>
+                      <div><dt>{c.speakingCredit}</dt><dd>{billingData.credits.eo}</dd></div>
+                    </dl>
+                    {billingData.credit_schedule?.next_renewal_at &&
+                      <p>{t.nextRefillPill(fmtDate(billingData.credit_schedule.next_renewal_at, lang))}</p>}
+                  </div>
+                )}
+                <div className="ws-plan-actions">
+                  {billingData && <a href="#billing-period">{c.plans} <ArrowRightOutlined /></a>}
+                  {access.exam && <button type="button" disabled={portalBusy} onClick={() => void openExamPortal()}>
+                    {portalBusy ? <LoadingOutlined /> : <ExperimentOutlined />}
+                    {portalBusy ? t.openingPortal : t.openPortal} <ExportOutlined />
+                  </button>}
+                  {hasBilling && <a href="#billing-details"><FileTextOutlined /> {activeSub ? c.billing : t.historyTitle}</a>}
+                  {!access.exam && !hasBilling && <Link to={hubPath(lang)}><BookOutlined /> {t.goToCourses}</Link>}
                 </div>
+              </section>
+              {billingData && <nav className="ws-plan-links" aria-label={t.seoTitle}>
+                <a href="#compare-plans">{t.compareTitle}</a>
+                <a href="#billing-faq">{t.faqTitle}</a>
+                {activeSub && !!billingData.payments.length && <a href="#billing-history">{t.historyTitle}</a>}
+              </nav>}
+            </>
+          ) : (
+            <header className="ax-plans-head">
+              <div className="ax-plans-head-copy">
+                <h1>{t.pageTitle}</h1>
+                <p>{t.pageSub}</p>
               </div>
-            )}
-          </header>
+            </header>
+          )}
 
           {portalError && <p className="ax-error" role="alert">{portalError}</p>}
 
-          {viaCompany && !access.staff && (
-            <div className="ax-sub-notice">
-              <TeamOutlined aria-hidden />
-              <div>
-                <strong>{t.viaCompany}</strong>
-                <p>{t.until(untilDate || t.noEnd)}</p>
-              </div>
-            </div>
+          {user && !restricted && (myVouchers.length > 0 || chosenCode) && (
+            <section className="ws-panel ws-codes" aria-labelledby="ws-codes-h">
+              <h2 id="ws-codes-h">{vc.mineTitle}</h2>
+              <p>{myVouchers.length ? vc.mineText : vc.fromLink}</p>
+              <ul>
+                {(myVouchers.length ? myVouchers : chosenCode ? [{ code: chosenCode } as Partial<MyVoucher> & { code: string }] : []).map(v => {
+                  const on = chosenCode === v.code;
+                  return (
+                    <li key={v.code} className={on ? 'is-on' : undefined}>
+                      <div>
+                        <strong className="ws-code">{v.code}</strong>
+                        {v.name && <span>{v.name}{v.discount_type ? ` · ${vc.off(v as MyVoucher)}` : ''}</span>}
+                        {v.ends_at && <small>{vc.until(v.ends_at)}</small>}
+                      </div>
+                      {myVouchers.length > 0 && (on
+                        ? <span className="ws-code-on"><CheckCircleFilled aria-hidden /> {vc.inUse}</span>
+                        : <button type="button" onClick={() => setChosenCode(v.code)}>{vc.use}</button>)}
+                    </li>
+                  );
+                })}
+              </ul>
+              {checkoutOffers?.some(o => o.recurring) && <p className="ws-codes-note">{vc.oneTimeOnly}</p>}
+            </section>
           )}
 
-          {freeForAll && (
-            <section className="ax-freeall-card">
+          {freeForAll && user && (
+            <section className="ws-panel ws-freenow" aria-labelledby="ws-freenow-h">
+              <i aria-hidden><CheckCircleFilled /></i>
               <div>
-                <h2>{t.freeForAllTitle}</h2>
-                <p>{t.freeForAllDesc}</p>
-              </div>
-              <div className="ax-freeall-actions">
-                <Link to={hubPath(lang)} className="lp-btn lp-btn-primary">
-                  {t.goToCourses} <ArrowRightOutlined aria-hidden />
-                </Link>
-                {user && access.exam && (
-                  <button
-                    type="button"
-                    className="lp-btn lp-btn-ghost"
-                    disabled={portalBusy}
-                    onClick={() => void openExamPortal()}
-                  >
-                    {t.openPortal}
-                  </button>
-                )}
+                <h2 id="ws-freenow-h">{c.freeNow}</h2>
+                <p>{c.freeNowText}</p>
               </div>
             </section>
           )}
 
-          {/* 1. Centered 4-Period Billing Selector (1 / 3 / 6 / 12 months) */}
-          <div className="ax-period-wrap" role="tablist" aria-label={lang === 'fr' ? 'Période de facturation' : 'Billing period'}>
+          {freeForAll && !user && (
+            <section className="ax-freeall-card">
+              <div>
+                <h2>{t.freeForAllTitle}</h2>
+                <p>{t.freeForAllDesc}</p>
+                <p className="ax-freeall-join"><CheckCircleFilled aria-hidden /> {t.freeForAllJoin}</p>
+              </div>
+              <div className="ax-freeall-actions">
+                <Link to={accountPath('signUp', lang, hubPath(lang))} className="lp-btn lp-btn-primary">
+                  {t.cards.free.ctaVisitor} <ArrowRightOutlined aria-hidden />
+                </Link>
+                <Link to={accountPath('signIn', lang, hubPath(lang))} className="lp-btn lp-btn-ghost">
+                  {t.signInCta}
+                </Link>
+              </div>
+            </section>
+          )}
+
+          {user && !billingData ? (
+            billingFailed ? <div className="ws-billing-error" role="alert">
+              {c.billingError} <button type="button" onClick={() => void loadBilling()}>{c.retry}</button>
+            </div> : <p className="ax-loading" role="status"><LoadingOutlined /></p>
+          ) : (
+            <>
+          <div id="billing-period" className="ax-period-wrap" role="tablist" aria-label={lang === 'fr' ? 'Période de facturation' : 'Billing period'}>
             <div className="ax-period-pillbox">
               {ALL_PERIODS.map((pKey) => {
                 const discPct = pKey === 'monthly' ? 0 : (catalog.discounts[pKey] ?? 0);
@@ -1079,10 +1226,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {loadingBilling && !billingData && !catalog.configured ? (
-            <p className="ax-loading" role="status"><LoadingOutlined /></p>
-          ) : (
-            <>
+
               {/* 2. Four Pricing Cards: Free, Standard, Exam Simulator, Premium */}
               <div id="plans-grid" className="ax-tier-grid">
                 {/* Free Card */}
@@ -1129,7 +1273,8 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                 </article>
 
                 {/* Standard Card */}
-                <article className={`ax-tier-card is-standard${userPlan === 'standard' ? ' is-user-current' : ''}${focusedTier === 'standard' && userPlan !== 'standard' ? ' is-focused' : ''}`}>
+                <article className={`ax-tier-card is-standard${stdOffer ? ' has-offer' : ''}${userPlan === 'standard' || (isSignedIn && buy.standard === 'extend') ? ' is-user-current' : ''}${focusedTier === 'standard' && userPlan !== 'standard' ? ' is-focused' : ''}`}>
+                  {stdOffer && <span className="ax-offer-pill"><TagFilled aria-hidden /> {stdOffer.tag}</span>}
                   <div className="ax-tier-head">
                     <span className="ax-tier-ico is-blue"><LayersIcon /></span>
                     <div>
@@ -1151,11 +1296,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                         {' · '}{stdView.activeOffer.recurring ? t.billedAuto : t.billedOnce}
                       </p>
                     )}
-                    {!freeForAll && stdView.activeOffer.charge && (
-                      <p className="ax-tier-fx">
-                        {t.xofNote(formatPrice(stdView.activeOffer.charge.amount, stdView.activeOffer.charge.currency, lang))}
-                      </p>
-                    )}
+                    {stdOffer && <p className="ax-offer-note">{stdOffer.until}</p>}
                   </div>
 
                   <ul className="ax-tier-list">
@@ -1173,10 +1314,11 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                 </article>
 
                 {/* Exam Simulator Only Card */}
-                <article className={`ax-tier-card is-exam${userPlan === 'exam' ? ' is-user-current' : ''}${focusedTier === 'exam' && userPlan !== 'exam' ? ' is-focused' : ''}`}>
+                <article className={`ax-tier-card is-exam${examOffer ? ' has-offer' : ''}${userPlan === 'exam' || (isSignedIn && buy.exam === 'extend') ? ' is-user-current' : ''}${focusedTier === 'exam' && userPlan !== 'exam' ? ' is-focused' : ''}`}>
                   <span className="ax-exam-pill">
                     <ExperimentOutlined aria-hidden /> {t.examBadge}
                   </span>
+                  {examOffer && <span className="ax-offer-pill"><TagFilled aria-hidden /> {examOffer.tag}</span>}
 
                   <div className="ax-tier-head">
                     <span className="ax-tier-ico is-teal"><ExperimentOutlined aria-hidden /></span>
@@ -1217,11 +1359,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                     {resolvedExamPeriod !== period && (
                       <p className="ax-tier-fx">{t.examDurationHint(t.periods[resolvedExamPeriod])}</p>
                     )}
-                    {examView.activeOffer.charge && (
-                      <p className="ax-tier-fx">
-                        {t.xofNote(formatPrice(examView.activeOffer.charge.amount, examView.activeOffer.charge.currency, lang))}
-                      </p>
-                    )}
+                    {examOffer && <p className="ax-offer-note">{examOffer.until}</p>}
                     <div className="ax-credit-pills">
                       <span>{t.eeCreditTag(examView.activeOffer.ee_credits ?? 0)}</span>
                       <span>{t.eoCreditTag(examView.activeOffer.eo_credits ?? 0)}</span>
@@ -1245,10 +1383,11 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                 </article>
 
                 {/* Premium Card (Featured Parisian Executive) */}
-                <article className={`ax-tier-card is-premium${userPlan === 'premium' ? ' is-user-current' : ''}${focusedTier === 'premium' && userPlan !== 'premium' ? ' is-focused' : ''}`}>
+                <article className={`ax-tier-card is-premium${premOffer ? ' has-offer' : ''}${userPlan === 'premium' ? ' is-user-current' : ''}${focusedTier === 'premium' && userPlan !== 'premium' ? ' is-focused' : ''}`}>
                   <span className="ax-popular-pill">
                     <CrownFilled aria-hidden /> {t.mostPopular}
                   </span>
+                  {premOffer && <span className="ax-offer-pill"><TagFilled aria-hidden /> {premOffer.tag}</span>}
 
                   <div className="ax-tier-prem-cap">
                     <span className="ax-tier-ico is-gold"><CrownFilled aria-hidden /></span>
@@ -1272,11 +1411,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                           {' · '}{premView.activeOffer.recurring ? t.billedAuto : t.billedOnce}
                         </p>
                       )}
-                      {premView.activeOffer.charge && (
-                        <p className="ax-tier-fx">
-                          {t.xofNote(formatPrice(premView.activeOffer.charge.amount, premView.activeOffer.charge.currency, lang))}
-                        </p>
-                      )}
+                      {premOffer && <p className="ax-offer-note">{premOffer.until}</p>}
                       <div className="ax-credit-pills is-prem">
                         <span>{t.eeCreditPerMoTag(premEe)}</span>
                         <span>{t.eoCreditPerMoTag(premEo)}</span>
@@ -1307,14 +1442,6 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                 <a href="#compare-plans">{t.compareJump}</a>
               </p>
 
-              {showManualRequest && user && (
-                <div ref={manualRef} className="ax-sub-fallback">
-                  <h3>{t.manualTitle}</h3>
-                  <p>{t.manualText}</p>
-                  <PremiumRequest lang={lang} withMessage />
-                </div>
-              )}
-
               {/* 3. Compare Plans Matrix (Desktop Table + Mobile 2x2 Cards) */}
               <section id="compare-plans" className="ax-cmp-section" aria-labelledby="ax-cmp-title">
                 <div className="ax-cmp-intro">
@@ -1342,10 +1469,10 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                               <span>{row.label}</span>
                             </span>
                           </th>
-                          <td className="is-free"><CompareCell val={row.free} /></td>
-                          <td className="is-standard"><CompareCell val={row.standard} /></td>
-                          <td className="is-exam"><CompareCell val={row.exam} /></td>
-                          <td className="is-premium"><CompareCell val={row.premium} /></td>
+                          <td className="is-free"><CompareCell lang={lang} val={row.free} /></td>
+                          <td className="is-standard"><CompareCell lang={lang} val={row.standard} /></td>
+                          <td className="is-exam"><CompareCell lang={lang} val={row.exam} /></td>
+                          <td className="is-premium"><CompareCell lang={lang} val={row.premium} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -1363,19 +1490,19 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                       <div className="ax-cmp-mvals">
                         <div>
                           <span className="ax-cmp-mplan">{t.colFree}</span>
-                          <CompareCell val={row.free} />
+                          <CompareCell lang={lang} val={row.free} />
                         </div>
                         <div className="is-standard">
                           <span className="ax-cmp-mplan">{t.colStandard}</span>
-                          <CompareCell val={row.standard} />
+                          <CompareCell lang={lang} val={row.standard} />
                         </div>
                         <div className="is-exam">
                           <span className="ax-cmp-mplan">{t.colExam}</span>
-                          <CompareCell val={row.exam} />
+                          <CompareCell lang={lang} val={row.exam} />
                         </div>
                         <div className="is-premium">
                           <span className="ax-cmp-mplan">{t.colPremium}</span>
-                          <CompareCell val={row.premium} />
+                          <CompareCell lang={lang} val={row.premium} />
                         </div>
                       </div>
                     </article>
@@ -1394,7 +1521,7 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
                       {item.key === 'trusted' && <LockOutlined />}
                     </span>
                     <div>
-                      <strong>{item.title}</strong>
+                      <strong>{polarPay && 'titlePolar' in item ? item.titlePolar : item.title}</strong>
                       {'stars' in item && item.stars && (
                         <div className="ax-trust-stars" aria-hidden>
                           <StarFilled /><StarFilled /><StarFilled /><StarFilled /><StarFilled />
@@ -1468,20 +1595,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
             </>
           )}
 
-          {/* 6. Active Recurring Subscription Controls & Payment History */}
-          {user && (activeSub || (billingData?.payments.length ?? 0) > 0) && (
-            <div className="ax-sub-manage-grid">
+          {/* Recurring subscription controls and payment history */}
+          {user && hasBilling && (
+            <div id="billing-details" className="ax-sub-manage-grid">
               {activeSub && (
                 <section className="ax-sub-box">
                   <h2>{t.subHeading}{activeSub.name[lang] ? `: ${activeSub.name[lang]}` : ''}</h2>
                   <p className="ax-sub-box-desc">
-                    {activeSub.status === 'active' && activeSub.next_payment_date
-                      ? t.subActive(fmtDate(activeSub.next_payment_date, lang))
-                      : activeSub.status === 'non-renewing'
-                        ? t.subNonRenewing
-                        : activeSub.status === 'attention'
-                          ? t.subAttention
-                          : ''}
+                    {renewalText}
                   </p>
                   {activeSub.status !== 'non-renewing' && (
                     <div className="ax-row">
@@ -1508,43 +1629,14 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
               )}
 
               {billingData && billingData.payments.length > 0 && (
-                <section className="ax-sub-box">
-                  <h2>{t.historyTitle}</h2>
-                  <p className="ax-sub-box-desc">{t.historySub}</p>
-                  <ul className="ax-payments">
-                    {billingData.payments.map(p => (
-                      <li key={p.reference}>
-                        <span className="ax-pay-meta">
-                          <strong>
-                            {p.name[lang] || p.name.en || 'Plan'}
-                            {p.renewal ? ` · ${t.renewalTag}` : ''}
-                            {p.invoice_number && <code className="ax-inv-num">{p.invoice_number}</code>}
-                          </strong>
-                          <small>
-                            {fmtDate(p.paid_at || p.created_at, lang)}
-                            {p.status === 'success' && p.premium_until ? ` · ${t.paidUntil(fmtDate(p.premium_until, lang))}` : ''}
-                          </small>
-                        </span>
-                        <div className="ax-pay-right">
-                          <span className="ax-pay-amount">{formatPrice(p.amount, p.currency, lang)}</span>
-                          <span className={`ax-pay-status is-${p.status}`}>{t.statusLabels[p.status] || p.status}</span>
-                          {p.has_invoice && (
-                            <button
-                              type="button"
-                              className="ax-inv-btn"
-                              disabled={invBusy === p.reference}
-                              onClick={() => void openInvoice(p)}
-                            >
-                              {invBusy === p.reference ? <LoadingOutlined /> : <DownloadOutlined />}
-                              <span>{t.invoiceBtn}</span>
-                            </button>
-                          )}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                  {invError && <p className="ax-error" role="alert">{invError}</p>}
-                </section>
+                <PaymentHistory
+                  payments={billingData.payments}
+                  lang={lang}
+                  labels={{ title: t.historyTitle, sub: polarPay ? t.historySubPolar : t.historySub, renewal: t.renewalTag, paidUntil: t.paidUntil, invoice: t.invoiceBtn, status: t.statusLabels }}
+                  busyRef={invBusy}
+                  error={invError}
+                  onInvoice={p => void openInvoice(p as Payment)}
+                />
               )}
             </div>
           )}
@@ -1565,6 +1657,8 @@ export default function SubscriptionPage({ lang }: { lang: Lang }) {
           isExtension={activeReviewData.isExtension}
           autoStart={Boolean(activeReviewData.auto)}
           availablePeriods={activeReviewData.tierObj.periods}
+          voucher={chosenCode}
+          special={specialOfferOf(catalog, activeReviewData.tier)}
           onSwitchPeriod={(nextP) => {
             setPeriod(nextP);
             setExamPeriodOverride(nextP);

@@ -405,7 +405,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
                     />
                   </label>
                 )}
-                <div className="lx-cat-view-toggle" role="group" aria-label="View mode">
+                <div className="lx-cat-view-toggle" role="group" aria-label={lang === 'fr' ? 'Affichage' : 'View mode'}>
                   <button
                     type="button"
                     className={view === 'grid' ? 'is-on' : ''}
@@ -597,7 +597,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
                 <Link to={TOPIC_PATHS[category.topic][lang]} className="lx-cat-banner-topic">
                   <span className="lx-cat-topic-img" aria-hidden><img src={imageUrl(category.image, 640)} alt="" loading="lazy" decoding="async" width="640" height="360" /></span>
                   <span className="lx-cat-topic-copy">
-                    <strong>{ui.category.related}</strong>
+                    <strong>{ui.category.teacherAsk}</strong>
                     <small>{lang === 'fr' ? 'Des cours en direct avec un professeur natif, en ligne ou en présentiel.' : 'Live classes with a native teacher, online or in person.'}</small>
                   </span>
                   <span className="lx-cat-topic-go">{ui.category.relatedLink} <ArrowRightOutlined aria-hidden /></span>

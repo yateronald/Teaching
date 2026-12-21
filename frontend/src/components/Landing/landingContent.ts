@@ -93,20 +93,20 @@ export const EXAM_NAMES = ['TEF Canada', 'TCF Canada', 'TCF Québec', 'TEFAQ', '
 const en: LandingCopy = {
   meta: {
     title: 'Learn French Online with Native Teachers | TEF & TCF Canada Prep',
-    description: 'Live French classes with certified native teachers and exam simulations scored like TEF Canada and TCF Canada. Reach your CLB target. Book a free demo.',
+    description: 'Live French classes with certified native teachers and exam simulations scored like the TCF Canada. Reach your CLB target. Book a free demo.',
     ogAlt: 'Learn French with Natives: French exam preparation with native teachers',
   },
   skip: 'Skip to main content',
   announce: { tag: 'New', text: 'TCF Canada speaking & writing simulator with an AI examiner.', link: 'See how it works' },
   statsLabel: 'Learn French with Natives in numbers',
   langSuggest: { text: 'Cette page existe aussi en français.', link: 'Voir en français', dismiss: 'Close' },
-  nav: { programs: 'Programs', method: 'Method', simulator: 'Exam simulator', pricing: 'Pricing', platform: 'Platform', reviews: 'Reviews', faq: 'FAQ', signIn: 'Student space', demo: 'Book a free demo', demoShort: 'Free demo', menu: 'Open menu', close: 'Close menu', language: 'Language' },
+  nav: { programs: 'Programs', method: 'Method', simulator: 'Exam simulator', pricing: 'Pricing', platform: 'Platform', reviews: 'Reviews', faq: 'FAQ', signIn: 'Sign in', demo: 'Book a free demo', demoShort: 'Free demo', menu: 'Open menu', close: 'Close menu', language: 'Language' },
   hero: {
     eyebrow: 'TEF Canada · TCF Canada · DELF · DALF',
     before: 'Learn French with',
     accent: 'native teachers',
     after: 'and pass your exam.',
-    sub: 'Live classes with certified native French teachers, full exam simulations scored like the real TEF and TCF Canada, and a personal plan to reach your CLB target.',
+    sub: 'Live classes with certified native French teachers, full exam simulations scored like the real TCF Canada, and a personal plan to reach your CLB target.',
     ctaPrimary: 'Book your free demo',
     ctaSecondary: 'Explore the exam simulator',
     rating: '4.9/5',
@@ -184,7 +184,7 @@ const en: LandingCopy = {
   },
   skills: {
     eyebrow: 'Complete preparation',
-    title: 'The four papers of the TCF and the TEF, in one place.',
+    title: 'The four papers of the TCF, in one place.',
     sub: 'Reading, listening, writing and speaking: prepare all four skills on one platform and track your level after each practice session.',
     items: [
       { code: 'CE', name: 'Compréhension écrite', label: 'Reading', desc: 'Authentic documents from A1 to C2, in exam conditions, with the full correction afterwards.', format: '39 questions · 60 minutes', score: 'Scored on 699 points' },
@@ -285,7 +285,7 @@ const en: LandingCopy = {
     companyLinks: [
       { label: 'Book a free demo', href: '#', demo: true }, { label: 'Student reviews', href: '#reviews' },
       { label: 'How it works', href: '#how' }, { label: 'FAQ', href: '#faq' },
-      { label: 'Contact us', href: `mailto:${CONTACT_EMAIL}` }, { label: 'Student space', href: '/login' },
+      { label: 'Contact us', href: `mailto:${CONTACT_EMAIL}` }, { label: 'Sign in', href: '/learn/sign-in/' },
     ],
     rights: 'All rights reserved.',
     made: 'Made with care for our French learners.',
@@ -295,20 +295,20 @@ const en: LandingCopy = {
 const fr: LandingCopy = {
   meta: {
     title: 'Cours de français en ligne, profs natifs | TEF & TCF Canada',
-    description: 'Cours de français en direct avec des professeurs natifs certifiés et simulations notées comme le TEF et le TCF Canada. Visez votre NCLC. Démo gratuite.',
+    description: 'Cours de français en direct avec des professeurs natifs certifiés et simulations notées comme le TCF Canada. Visez votre NCLC. Démo gratuite.',
     ogAlt: 'Learn French with Natives : préparation aux examens de français avec des professeurs natifs',
   },
   skip: 'Aller au contenu principal',
   announce: { tag: 'Nouveau', text: 'Simulateur d’expression orale et écrite du TCF Canada avec examinateur IA.', link: 'Découvrir' },
   statsLabel: 'Learn French with Natives en chiffres',
   langSuggest: { text: 'This page is also available in English.', link: 'View in English', dismiss: 'Fermer' },
-  nav: { programs: 'Programmes', method: 'Méthode', simulator: 'Simulateur', pricing: 'Tarifs', platform: 'Plateforme', reviews: 'Avis', faq: 'FAQ', signIn: 'Espace étudiant', demo: 'Démo gratuite', demoShort: 'Démo', menu: 'Ouvrir le menu', close: 'Fermer le menu', language: 'Langue' },
+  nav: { programs: 'Programmes', method: 'Méthode', simulator: 'Simulateur', pricing: 'Tarifs', platform: 'Plateforme', reviews: 'Avis', faq: 'FAQ', signIn: 'Se connecter', demo: 'Démo gratuite', demoShort: 'Démo', menu: 'Ouvrir le menu', close: 'Fermer le menu', language: 'Langue' },
   hero: {
     eyebrow: 'TEF Canada · TCF Canada · DELF · DALF',
     before: 'Apprenez le français avec des',
     accent: 'professeurs natifs',
     after: 'et réussissez votre examen.',
-    sub: 'Des cours en direct avec des professeurs natifs certifiés, des simulations d’examen notées comme le vrai TEF et TCF Canada, et un plan personnalisé pour atteindre votre NCLC.',
+    sub: 'Des cours en direct avec des professeurs natifs certifiés, des simulations d’examen notées comme le vrai TCF Canada, et un plan personnalisé pour atteindre votre NCLC.',
     ctaPrimary: 'Réserver ma démo gratuite',
     ctaSecondary: 'Découvrir le simulateur',
     rating: '4,9/5',
@@ -386,7 +386,7 @@ const fr: LandingCopy = {
   },
   skills: {
     eyebrow: 'Préparation complète',
-    title: 'Les quatre épreuves du TCF et du TEF, au même endroit.',
+    title: 'Les quatre épreuves du TCF, au même endroit.',
     sub: 'Compréhension écrite et orale, expression écrite et orale : préparez les quatre compétences sur une seule plateforme et suivez votre niveau après chaque entraînement.',
     items: [
       { code: 'CE', name: 'Compréhension écrite', label: 'Lecture', desc: 'Des documents authentiques, du A1 au C2, en conditions réelles, avec la correction complète.', format: '39 questions · 60 minutes', score: 'Noté sur 699 points' },
@@ -487,7 +487,7 @@ const fr: LandingCopy = {
     companyLinks: [
       { label: 'Réserver une démo gratuite', href: '#', demo: true }, { label: 'Avis des étudiants', href: '#reviews' },
       { label: 'Comment ça marche', href: '#how' }, { label: 'FAQ', href: '#faq' },
-      { label: 'Nous contacter', href: `mailto:${CONTACT_EMAIL}` }, { label: 'Espace étudiant', href: '/login' },
+      { label: 'Nous contacter', href: `mailto:${CONTACT_EMAIL}` }, { label: 'Se connecter', href: '/fr/apprendre/connexion/' },
     ],
     rights: 'Tous droits réservés.',
     made: 'Conçu avec soin pour nos apprenants de français.',

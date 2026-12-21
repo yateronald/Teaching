@@ -132,7 +132,9 @@ export function StudyRoadmap({ lang, plan, mounted, mine = false, onChange, onAd
                           {modQuizPassed ? t.passedWith(mMastery?.bestPercent ?? progress.modPassPct)
                             : doneInMod > 0 ? t.doneOf(doneInMod, steps.length)
                               : now ? t.upNext
-                                : t.activities(steps.length)}
+                                // A signed-in learner reads how the module opens, not only that it is closed.
+                                : shut && signedIn ? t.after(mod.index - 1)
+                                  : t.activities(steps.length)}
                         </small>
                       </span>
                       {shut && <><LockOutlined className="sp-item-lock" aria-hidden /><span className="lp-visually-hidden">{t.locked}</span></>}

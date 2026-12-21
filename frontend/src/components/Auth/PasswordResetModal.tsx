@@ -13,6 +13,7 @@ import {
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
+import { MIN_PASSWORD, passwordRefusal } from '../../utils/passwordRules'; // the backend rule
 import './PasswordResetModal.css';
 
 interface Props {
@@ -27,7 +28,6 @@ type Step = 'request' | 'verify' | 'reset' | 'done';
 
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN_SEC = 30;
-const MIN_PASSWORD = 6; // mirrors the backend rule
 
 const EMPTY = Array<string>(OTP_LENGTH).fill('');
 
@@ -49,7 +49,7 @@ const strengthOf = (pw: string) => {
 
 const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '', onSuccess }) => {
   const { requestPasswordReset, verifyPasswordReset, completePasswordReset } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [form] = Form.useForm();
 
   const [step, setStep] = useState<Step>('request');
@@ -99,8 +99,9 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
   const expired = step === 'verify' && !!expiresAt && timeLeft <= 0;
   const code = digits.join('');
 
-  const errorText = (res: { error?: string }) =>
-    res.error === 'Network error' ? t('reset.network_error') : t('reset.generic_error');
+  const tr = (en: string, fr: string) => (String(i18n.language || '').startsWith('fr') ? fr : en);
+  const errorText = (res: { error?: string; code?: string }) =>
+    res.error === 'Network error' ? t('reset.network_error') : (passwordRefusal(res.code, tr) || t('reset.generic_error'));
 
   const resetState = () => {
     setStep('request');

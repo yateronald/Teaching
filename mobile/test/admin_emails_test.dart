@@ -353,9 +353,9 @@ void main() {
     expect(find.text('A form'), findsWidgets, reason: 'the form email says what its button opens');
     expect(find.text('2 answer(s)'), findsOneWidget);
     expect(find.text('Sending'), findsWidgets);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Drafts  1'));
+    await tester.tap(find.widgetWithText(InkWell, 'Drafts').first);
     await tester.pumpAndSettle();
-    expect(find.text('Sent'), findsNothing);
+    expect(find.text('Sent'), findsOneWidget, reason: 'only the filter is left: no sent email is listed');
   });
 
   testWidgets('in French, rates read « 41 % »', (tester) async {

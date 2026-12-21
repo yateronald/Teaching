@@ -1,0 +1,118 @@
+/* Meetings: the learner's online meetings and requests (meetings/MeetingsPage.tsx).
+   Built on the Support page (support.css): its table, its request page (a thread and a details
+   panel), its fields and its status words, with the shared values of the learner space (--ws-*).
+   What is added here: the columns of the two tables, the lists of times, the choice of a time,
+   and the lines where the learner writes their times. */
+
+.mtg-note { margin: 12px 2px 0; color: var(--ws-muted); font-size: 13px; line-height: 1.45; }
+.ws-tabs a > b.mtg-tab-badge { margin-left: 2px; }
+
+/* ── The tables ── */
+.mtg-table .tk-thead, .mtg-table .tk-tr { grid-template-columns: minmax(0, 1fr) 132px 132px 112px 148px; }
+.mtg-table.is-past .tk-thead, .mtg-table.is-past .tk-tr { grid-template-columns: minmax(0, 1fr) 132px 132px 150px; }
+.mtg-table.is-requests .tk-thead, .mtg-table.is-requests .tk-tr { grid-template-columns: minmax(0, 1fr) 64px 168px 104px 196px; }
+.mtg-table li.tk-tr:last-child { border-bottom: 0; }
+.mtg-table li.tk-tr:hover { background: transparent; }
+.mtg-td-date, .mtg-td-time, .mtg-td-when { display: grid; gap: 2px; min-width: 0; }
+.mtg-td-date b, .mtg-td-time b, .mtg-td-when b {
+  overflow: hidden; color: var(--ws-ink); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap;
+}
+.mtg-td-date small, .mtg-td-time small, .mtg-td-when small { color: var(--ws-muted); font-size: 12.5px; white-space: nowrap; }
+.mtg-td-action { display: flex; justify-content: flex-end; }
+.mtg-td-action small { color: var(--ws-muted); font-size: 12.5px; white-space: nowrap; }
+.mtg-td-action .ws-btn { min-height: 36px; padding-inline: 14px; }
+.mtg-tr.is-live .tk-subject strong { color: var(--ws-ok); }
+.mtg-row-error { grid-column: 1 / -1; margin: 4px 0 0 !important; }
+.mtg-table .tk-tr.is-closed .tk-subject strong { color: var(--ws-ink-2); font-weight: 600; }
+.mtg-table.is-past .tk-subject strong { color: var(--ws-ink-2); }
+
+@container (max-width: 760px) {
+  .mtg-table .tk-thead { display: none; }
+  .mtg-table .tk-tr, .mtg-table.is-past .tk-tr, .mtg-table.is-requests .tk-tr {
+    grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 16px;
+  }
+  .mtg-table .tk-td-subject { grid-column: 1 / -1; }
+  .mtg-table .mtg-td-date { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .mtg-table .mtg-td-time { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .mtg-table .tk-td-status { grid-column: 2; grid-row: 2; justify-self: end; }
+  .mtg-table .mtg-td-action { grid-column: 2; grid-row: 3; }
+  .mtg-table.is-requests .mtg-td-when { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .mtg-table.is-requests .tk-td-ref { display: none; }
+  .mtg-table.is-requests .tk-td-when { grid-column: 2; grid-row: 3; justify-self: end; }
+}
+
+/* ── One request: the times in a message, the answer under the thread ── */
+.mtg-comment-body { display: grid; gap: 12px; padding: 13px 14px 14px; }
+.mtg-comment-text { margin: 0; color: var(--ws-ink); font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mtg-times-label { margin: 0 0 -4px; color: #61708a; font: 750 11.5px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; }
+.mtg-times { margin: 0; padding: 0; list-style: none; border: 1px solid var(--ws-line); border-radius: 10px; }
+.mtg-times li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 9px 12px;
+  border-top: 1px solid var(--ws-line); font-size: 14.5px; line-height: 1.45;
+}
+.mtg-times li:first-child { border-top: 0; }
+.mtg-times li span:first-child { color: var(--ws-ink); font-weight: 650; }
+.mtg-times li span:last-child { color: var(--ws-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.mtg-answer { display: grid; gap: 14px; }
+.mtg-answer h2 { margin: 0; color: var(--ws-ink); font: 800 17px/1.3 var(--display); letter-spacing: -.02em; }
+.mtg-answer > p { margin: 0; max-width: 68ch; color: var(--ws-ink-2); font-size: 14.5px; line-height: 1.55; }
+.mtg-answer > h2 + p { margin-top: -8px; }
+.mtg-answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mtg-answer-actions > .mtg-cancel, .mtg-answer-actions > .tk-confirm { margin-left: auto; }
+
+/* The suggested times: a list of choices, one radio button each. */
+.mtg-choice { display: grid; border: 1px solid var(--ws-line-2); border-radius: 12px; background: var(--ws-surface); overflow: hidden; }
+.mtg-option {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--ws-line);
+  cursor: pointer; transition: background-color .12s, box-shadow .12s;
+}
+.mtg-option:first-child { border-top: 0; }
+.mtg-option:hover { background: #fafcff; }
+.mtg-option.is-on { background: var(--ws-accent-soft); box-shadow: inset 3px 0 0 var(--ws-accent); }
+.mtg-option:focus-within { outline: 2px solid var(--ws-accent); outline-offset: -2px; }
+.mtg-option input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ws-accent); cursor: inherit; }
+.mtg-option > span { display: grid; gap: 2px; min-width: 0; }
+.mtg-option b { color: var(--ws-ink); font-size: 15px; font-weight: 700; }
+.mtg-option small { color: var(--ws-ink-2); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.mtg-option.is-gone { cursor: not-allowed; opacity: .55; }
+
+/* ── The times a learner offers: one line each (day, time), up to six ── */
+.mtg-when { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mtg-when legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; color: var(--ws-ink); font: 700 14.5px/1.3 var(--sans); }
+.mtg-when legend span { color: var(--ws-bad); }
+.mtg-when legend + .tk-help { clear: both; margin-top: -6px; }
+.mtg-when-meta { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 12px 16px; align-items: start; }
+.mtg-when-meta .tk-field > label { font-size: 13.5px; font-weight: 650; color: var(--ws-ink-2); }
+.mtg-zone { max-width: none; }
+
+.mtg-slots { display: grid; gap: 8px; }
+.mtg-slots-head, .mtg-slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 96px; gap: 6px 10px; align-items: center; }
+.mtg-slots-head { color: #61708a; font: 750 11.5px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; }
+.mtg-slot-n { color: var(--ws-muted); font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.mtg-slot .tk-select { max-width: none; }
+.mtg-slot-remove { justify-self: start; min-height: 40px; }
+.mtg-slot-error { grid-column: 2 / -1; margin: -2px 0 2px; color: var(--ws-bad); font-size: 13px; font-weight: 650; line-height: 1.4; }
+.mtg-add { justify-self: start; margin-top: 2px; }
+.tk-page input[type=date] {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ws-line-2); border-radius: 10px; background: var(--ws-surface);
+  color: var(--ws-ink); font: 400 15.5px/1.5 var(--sans); transition: border-color .15s, box-shadow .15s;
+}
+.tk-page input[type=date]:hover { border-color: #9db4dd; }
+.tk-page input[type=date]:focus-visible { outline: 0; border-color: var(--ws-accent); box-shadow: 0 0 0 3px #174fc82e; }
+
+@media (max-width: 640px) {
+  .mtg-when-meta { grid-template-columns: minmax(0, 1fr); }
+  .mtg-slots-head { display: none; }
+  .mtg-slot { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 40px; }
+  .mtg-slot-n { display: none; }
+  .mtg-slot-remove { padding-inline: 0; justify-self: center; width: 40px; }
+  .mtg-slot-remove span { display: none; }
+  .mtg-slot-error { grid-column: 1 / -1; }
+  .mtg-answer-actions .ws-btn { flex: 1 1 100%; }
+  .mtg-answer-actions > .mtg-cancel, .mtg-answer-actions > .tk-confirm { margin-left: 0; }
+  .tk-page input[type=date] { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtg-option { transition: none; }
+}

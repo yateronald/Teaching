@@ -103,7 +103,13 @@ export function skillMilestone(
 export type Lang = 'en' | 'fr';
 type Tr = (en: string, fr: string) => string;
 /** The skill's name in the reader's language, and the other one (shown smaller). */
-export const skillName = (k: SkillKey, lang: Lang = 'en') => (lang === 'fr' ? SKILLS[k].french : SKILLS[k].english);
+const SKILL_NAME: Record<SkillKey, Record<Lang, string>> = {
+    ce: { en: 'Reading', fr: 'Compréhension écrite' },
+    co: { en: 'Listening', fr: 'Compréhension orale' },
+    ee: { en: 'Writing', fr: 'Expression écrite' },
+    eo: { en: 'Speaking', fr: 'Expression orale' },
+};
+export const skillName = (k: SkillKey, lang: Lang = 'en') => SKILL_NAME[k][lang];
 export const skillOther = (k: SkillKey, lang: Lang = 'en') => (lang === 'fr' ? SKILLS[k].english : SKILLS[k].french);
 const FORMAT_FR: Record<SkillKey, string> = {
     ce: '39 questions · 60 min', co: '39 questions · 35 min',
@@ -237,11 +243,12 @@ export const daysLeft = (iso: string | null | undefined) => {
     return Math.ceil((asDate(iso).getTime() - Date.now()) / 86_400_000);
 };
 
-export const durationText = (seconds: number | null | undefined) => {
+export const durationText = (seconds: number | null | undefined, tr: Tr = english) => {
     if (!seconds || seconds <= 0) return '—';
     const m = Math.round(seconds / 60);
-    if (m < 60) return `${m} min`;
-    return `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim();
+    if (m < 60) return tr(`${m} min`, `${m} min`);
+    const h = Math.floor(m / 60);
+    return m % 60 ? tr(`${h} h ${m % 60} min`, `${h} h ${m % 60} min`) : tr(`${h} h`, `${h} h`);
 };
 
 export const minutesText = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60 ? `${minutes % 60} min` : ''}`.trim());

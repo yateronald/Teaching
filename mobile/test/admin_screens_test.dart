@@ -582,7 +582,7 @@ void main() {
     expect(find.text('Expired'), findsWidgets);
     expect(find.text('Disabled'), findsWidgets);
     expect(find.text('10 / 10'), findsOneWidget, reason: 'the full package of the expired company');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Expired  1'));
+    await tester.tap(find.widgetWithText(InkWell, 'Expired').first);
     await tester.pumpAndSettle();
     expect(find.text('3 / 5'), findsNothing, reason: 'the filter keeps the expired company only');
     expect(find.text('10 / 10'), findsOneWidget);
@@ -700,7 +700,7 @@ void main() {
     expect(find.text('Invited'), findsOneWidget);
     expect(find.text('Off'), findsOneWidget, reason: 'Koffi is deactivated');
     expect(find.text('Given to Awa Diallo'), findsOneWidget);
-    expect(find.text('The company gave 3 EE, 1 EO to each of 1 learner(s)'), findsOneWidget);
+    expect(find.text('The company gave 3 EE, 1 EO to 1 learner'), findsOneWidget);
     expect(find.text('Delete the company'), findsNothing, reason: 'a company with accounts cannot be deleted');
   });
 
@@ -754,7 +754,7 @@ void main() {
     expect(find.text('2'), findsWidgets, reason: 'reserve before');
     expect(find.text('INV-204'), findsOneWidget);
     expect(find.textContaining('Ada Admin · Administrator'), findsWidgets);
-    expect(find.textContaining('2 extension(s) · +1277 d'), findsOneWidget, reason: 'the summary');
+    expect(find.textContaining('2 extensions · +1277 d'), findsOneWidget, reason: 'the summary');
     expect(find.text('22 EE · 5 EO'), findsOneWidget);
     expect(find.text('5 → 3'), findsOneWidget, reason: 'package history');
   });
@@ -762,10 +762,10 @@ void main() {
   testWidgets('the history can be filtered', (tester) async {
     final api = await _show(tester, const CompanyDetailPanel(companyId: 4), size: const Size(1024, 4000));
     expect(api.queries['/admin/organizations/4/history']?['category'], isNull);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Access'));
+    await tester.tap(find.widgetWithText(InkWell, 'Access').first);
     await tester.pumpAndSettle();
     expect(api.queries['/admin/organizations/4/history']?['category'], 'access');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Credits (admin)'));
+    await tester.tap(find.widgetWithText(InkWell, 'Credits (admin)').first);
     await tester.pumpAndSettle();
     expect(api.queries['/admin/organizations/4/history']?['category'], 'credits');
   });

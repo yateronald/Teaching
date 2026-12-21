@@ -293,6 +293,8 @@ void main() {
   for (final (size, lang) in [(const Size(360, 740), 'fr'), (const Size(320, 640), 'en')]) {
     testWidgets('the free courses fit a ${size.width.round()} px screen ($lang)', (tester) async {
       await _show(tester, size: size, lang: lang);
+      await tester.ensureVisible(find.byKey(const Key('monitoring-tab-learning')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('monitoring-tab-learning')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

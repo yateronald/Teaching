@@ -13,11 +13,15 @@ class OfferEditorPanel extends ConsumerStatefulWidget {
   final List<String> currencies;
   final List<String> merchantCurrencies;
 
+  /// The payment company in use: 'paystack' | 'polar'.
+  final String company;
+
   const OfferEditorPanel({
     super.key,
     this.offer,
     required this.currencies,
     required this.merchantCurrencies,
+    this.company = 'paystack',
   });
 
   @override
@@ -110,6 +114,8 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
   @override
   Widget build(BuildContext context) {
     final fr = context.isFrench;
+    final isPolar = widget.company == 'polar';
+    final companyName = OnlineFmt.companyName(widget.company);
     final canConvertUsd = !_recurring && _currency == 'USD' && widget.merchantCurrencies.contains('XOF');
     final currencyMismatch = widget.merchantCurrencies.isNotEmpty &&
         !widget.merchantCurrencies.contains(_currency) &&
@@ -146,9 +152,13 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                     border: Border.all(color: AppColors.warnBorder),
                   ),
                   child: Text(
-                    fr
-                        ? '$_currency n’est pas activé sur votre compte Paystack (activés : ${widget.merchantCurrencies.join(', ')}).'
-                        : '$_currency is not currently enabled on your Paystack account (enabled: ${widget.merchantCurrencies.join(', ')}).',
+                    isPolar
+                        ? (fr
+                            ? 'Le paiement Polar n’encaisse que des prix en dollars américains : une offre en $_currency ne pourra pas être payée.'
+                            : 'The Polar checkout charges US dollar prices only: an offer in $_currency cannot be paid.')
+                        : (fr
+                            ? '$_currency n’est pas activé sur votre compte $companyName (activés : ${widget.merchantCurrencies.join(', ')}).'
+                            : '$_currency is not currently enabled on your $companyName account (enabled: ${widget.merchantCurrencies.join(', ')}).'),
                     style: AppTypography.caption.copyWith(color: const Color(0xFF92400E), fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -215,8 +225,8 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                             widget.merchantCurrencies.isEmpty
                                 ? c
                                 : widget.merchantCurrencies.contains(c)
-                                    ? '$c (Paystack)'
-                                    : (c == 'USD' && widget.merchantCurrencies.contains('XOF') ? 'USD (→ XOF)' : '$c (!)'),
+                                    ? '$c ($companyName)'
+                                    : (c == 'USD' && widget.merchantCurrencies.contains('XOF') ? 'USD' : '$c (!)'),
                           ),
                       ],
                       onChanged: (v) => setState(() => _currency = v ?? _currency),
@@ -311,9 +321,19 @@ class _OfferEditorPanelState extends ConsumerState<OfferEditorPanel> {
                 value: _recurring,
                 onChanged: (v) => setState(() => _recurring = v),
               ),
+              if (_recurring && isPolar)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    fr
+                        ? 'Polar encaisse chaque paiement une seule fois, sans renouvellement automatique : cette offre ne pourra pas être payée en ligne tant que Polar est le prestataire.'
+                        : 'Polar takes each payment once, with no automatic renewal: this offer cannot be paid online while Polar is the payment company.',
+                    style: AppTypography.caption.copyWith(color: const Color(0xFF92400E), fontWeight: FontWeight.w600, height: 1.4),
+                  ),
+                ),
               if (_recurring)
                 AdminField(
-                  label: fr ? 'Code plan Paystack *' : 'Paystack plan code *',
+                  label: fr ? 'Code de plan Paystack *' : 'Paystack plan code *',
                   controller: _planCode,
                   hint: 'PLN_...',
                   validator: (v) => !_recurring || RegExp(r'^PLN_[A-Za-z0-9]+$').hasMatch((v ?? '').trim())

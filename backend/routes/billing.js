@@ -6,15 +6,22 @@
  *   POST /api/learn/billing/checkout            { offer } → Paystack's checkout address
  *   POST /api/learn/billing/subscription/cancel stop the renewals (Premium stays until the end)
  *   POST /api/learn/billing/subscription/card   Paystack's page to change the card
- *   GET  /api/learn/billing/callback            where Paystack sends the browser back
+ *   GET  /api/learn/billing/callback            where Paystack or Polar sends the browser back
  *   POST /api/learn/billing/webhook/paystack    Paystack's signed notifications
+ *   POST /api/learn/billing/webhook/polar       Polar's signed notifications
+ *
+ * One payment company serves the checkout at a time (chosen by an administrator);
+ * earlier payments keep the company they were made with.
  *
  * Nothing the browser says is believed: see services/billing.js.
  */
 const express = require('express');
 const site = require('../services/siteSession');
 const paystack = require('../services/paystack');
+const polar = require('../services/polar');
 const billing = require('../services/billing');
+const offers = require('../services/learnOffers');
+const rateLimit = require('express-rate-limit');
 const learnMode = require('../services/learnMode');
 const aiCredits = require('../services/aiCreditService');
 const creditRenewals = require('../services/creditRenewalService');
@@ -26,6 +33,7 @@ const REF_RE = /^[A-Za-z0-9._=-]{6,100}$/;
 
 const fail = (res, err) => {
     if (err instanceof billing.BillingError) return res.status(err.status).json({ error: err.message, code: err.code });
+    if (err instanceof offers.OfferError) return res.status(err.status).json({ error: err.message, code: err.code, ...err.extra });
     console.error('[billing]', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.', code: 'FAILED' });
 };
@@ -40,10 +48,12 @@ router.get('/offers', noStore, async (req, res) => {
         const checkoutEnabled = await billing.enabled(req.db);
         const [rawOffers, catalog] = await Promise.all([
             checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free', examSalesEnabled }) : Promise.resolve([]),
-            billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
+            // Prices as the administrator set them (US dollars): the website never shows what
+            // a payment company may debit in another currency.
+            billing.getPlanCatalog(req.db, { includeInactive: false }),
         ]);
-        const offers = checkoutEnabled ? await billing.enrichOffersWithCharge(rawOffers) : [];
-        res.json({ enabled: checkoutEnabled, mode, exam_sales_enabled: examSalesEnabled, offers, catalog });
+        const offers = checkoutEnabled ? rawOffers.map(o => billing.publicOffer(o)) : [];
+        res.json({ enabled: checkoutEnabled, provider: await billing.activeProvider(req.db), mode, exam_sales_enabled: examSalesEnabled, offers, catalog });
     } catch (err) { fail(res, err); }
 });
 
@@ -61,9 +71,9 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
         await creditRenewals.syncUserCredits(req.db, uid).catch(() => []);
         const [rawOffers, catalog, payments, sub, creditSchedule, balance] = await Promise.all([
             checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free', examSalesEnabled }) : Promise.resolve([]),
-            billing.getPlanCatalog(req.db, { includeInactive: false, withCharge: checkoutEnabled }),
+            billing.getPlanCatalog(req.db, { includeInactive: false }),
             req.db.all(
-                `SELECT p.reference, p.amount, p.currency, p.display_amount, p.display_currency, p.fx_rate, p.invoice_number,
+                `SELECT p.reference, p.provider, p.amount, p.currency, p.display_amount, p.display_currency, p.invoice_number,
                         p.days, p.status, p.created_at, p.paid_at, p.renewal,
                         o.name_en, o.name_fr, o.plan_tier, o.billing_period, l.ends_at AS premium_until
                    FROM learn_payments p LEFT JOIN learn_offers o ON o.id = p.offer_id LEFT JOIN learn_licenses l ON l.id = p.license_id
@@ -78,9 +88,10 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
             creditRenewals.getUserCreditScheduleSummary(req.db, uid).catch(() => null),
             aiCredits.getBalance(req.db, uid).catch(() => null),
         ]);
-        const enrichedOffers = checkoutEnabled ? await billing.enrichOffersWithCharge(rawOffers) : [];
+        const enrichedOffers = checkoutEnabled ? rawOffers.map(o => billing.publicOffer(o)) : [];
         res.json({
             enabled: checkoutEnabled,
+            provider: await billing.activeProvider(req.db),
             mode,
             exam_sales_enabled: examSalesEnabled,
             catalog,
@@ -89,13 +100,13 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
             credit_schedule: creditSchedule,
             payments: payments.map(p => ({
                 reference: p.reference,
+                // The price of the plan, in the currency it is sold in (US dollars).
                 amount: Number(p.display_amount ?? p.amount),
                 currency: p.display_currency || p.currency,
-                charged_amount: Number(p.amount),
-                charged_currency: p.currency,
-                fx_rate: p.fx_rate ? Number(p.fx_rate) : null,
                 invoice_number: p.invoice_number || null,
-                has_invoice: p.status === 'success',
+                // With Polar, the seller of record, the receipt comes from Polar by email: we issue none.
+                has_invoice: p.status === 'success' && p.provider !== 'polar',
+                provider: p.provider === 'polar' ? 'polar' : 'paystack',
                 days: p.days,
                 status: p.status,
                 created_at: p.created_at,
@@ -124,7 +135,7 @@ router.get('/payments/:reference/invoice.pdf', noStore, site.siteAuth({ required
         const reference = String(req.params.reference || '');
         if (!REF_RE.test(reference)) return res.status(400).json({ error: 'Invalid reference.', code: 'BAD_REF' });
         const row = await req.db.get(
-            "SELECT id FROM learn_payments WHERE reference = $1 AND user_id = $2 AND status = 'success'",
+            "SELECT id FROM learn_payments WHERE reference = $1 AND user_id = $2 AND status = 'success' AND provider <> 'polar'",
             [reference, req.siteUser.id]);
         if (!row) return res.status(404).json({ error: 'Invoice not found.', code: 'NO_INVOICE' });
         const doc = await billing.buildInvoicePdfForPayment(req.db, row.id);
@@ -140,8 +151,36 @@ router.get('/payments/:reference/invoice.pdf', noStore, site.siteAuth({ required
 router.post('/checkout', noStore, site.siteWriteGuard, site.siteAuth({ required: true }), async (req, res) => {
     try {
         const user = await req.db.get('SELECT * FROM users WHERE id = $1', [req.siteUser.id]);
-        const out = await billing.startCheckout(req.db, { user, offerCode: req.body?.offer, ip: ipOf(req), lang: req.body?.lang === 'fr' ? 'fr' : 'en' });
+        const voucher = typeof req.body?.voucher === 'string' && req.body.voucher.trim() ? req.body.voucher.slice(0, 40) : null;
+        const out = await billing.startCheckout(req.db, { user, offerCode: req.body?.offer, ip: ipOf(req), lang: req.body?.lang === 'fr' ? 'fr' : 'en', voucher });
         res.json({ url: out.url });
+    } catch (err) { fail(res, err); }
+});
+
+// ── Vouchers (special offers) ──
+// What a code does to a plan, before paying. Nothing is held here: the payment checks it again.
+// A few tries per account (the address has its own limit in server.js): codes cannot be guessed one by one.
+const voucherTries = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    keyGenerator: (req) => `u:${req.siteUser?.id || 0}`,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { error: 'Too many codes tried. Please wait 15 minutes and try again.', code: 'TOO_MANY' },
+});
+router.post('/voucher', noStore, site.siteWriteGuard, site.siteAuth({ required: true }), voucherTries, async (req, res) => {
+    try {
+        const user = await req.db.get('SELECT id, role FROM users WHERE id = $1', [req.siteUser.id]);
+        if (!user || user.role === 'admin' || user.role === 'teacher') return res.status(400).json({ error: 'Team accounts already have everything.', code: 'STAFF' });
+        const code = typeof req.body?.code === 'string' ? req.body.code : '';
+        res.json(await offers.quote(req.db, { user, code, offerCode: req.body?.offer }));
+    } catch (err) { fail(res, err); }
+});
+
+/** The vouchers chosen for this person, still usable: shown on their Subscription page. */
+router.get('/vouchers', noStore, site.siteAuth({ required: true }), async (req, res) => {
+    try {
+        res.json({ vouchers: await offers.myVouchers(req.db, { id: req.siteUser.id }) });
     } catch (err) { fail(res, err); }
 });
 
@@ -177,9 +216,11 @@ router.post('/subscription/card', noStore, site.siteWriteGuard, site.siteAuth({ 
     }
 });
 
-// ── Back from Paystack (the browser) ──
-// The address in the query is only a hint: the payment is checked with
-// Paystack's API before anything happens, then the person lands on My account.
+// ── Back from Paystack or Polar (the browser) ──
+// The address in the query is only a hint: the payment is checked with the
+// payment company's API before anything happens, then the person lands on
+// their Subscription page.
+const pause = (ms) => new Promise(r => setTimeout(r, ms));
 router.get('/callback', noStore, async (req, res) => {
     const reference = String(req.query.reference || req.query.trxref || '');
     let outcome = 'pending';
@@ -188,7 +229,14 @@ router.get('/callback', noStore, async (req, res) => {
         try {
             const p = await req.db.get('SELECT u.preferred_lang FROM learn_payments p JOIN users u ON u.id = p.user_id WHERE p.reference = $1', [reference]);
             lang = p?.preferred_lang === 'fr' ? 'fr' : 'en';
-            const r = await billing.fulfil(req.db, reference, { via: 'callback' });
+            let r = await billing.fulfil(req.db, reference, { via: 'callback' });
+            // Polar sends the browser back the instant the card is accepted, a few seconds before
+            // its order is written (seen in the sandbox): wait for it rather than answer "still
+            // pending". Only then: a checkout nobody paid answers at once.
+            for (let i = 0; i < 10 && r.outcome === 'pending' && r.settling; i++) {
+                await pause(1500);
+                r = await billing.fulfil(req.db, reference, { via: 'callback' });
+            }
             outcome = { success: 'success', already: 'success', failed: 'failed', abandoned: 'cancelled', review: 'review', unknown: 'failed' }[r.outcome] || 'pending';
         } catch (err) {
             console.error('[billing] callback check failed:', err.message);
@@ -217,6 +265,28 @@ router.post('/webhook/paystack', async (req, res) => {
     } catch (err) {
         // A temporary problem (database, Paystack's API): a non-200 answer makes Paystack retry.
         console.error('[billing] webhook failed:', err.message);
+        res.status(503).end();
+    }
+});
+
+// ── Polar's notifications ──
+// Same raw body (server.js). The signature covers "id.timestamp.body" with our
+// webhook secret; the event's id makes a notification count once.
+router.post('/webhook/polar', async (req, res) => {
+    const raw = req.body;
+    if (!Buffer.isBuffer(raw)) return res.status(400).end();
+    if (!polar.validSignature(raw, req.headers)) {
+        console.warn('[billing] Polar webhook refused: bad signature');
+        return res.status(403).end();
+    }
+    let body;
+    try { body = JSON.parse(raw.toString('utf8')); } catch { return res.status(400).end(); }
+    try {
+        const outcome = await billing.handlePolarWebhook(req.db, body, String(req.headers['webhook-id']));
+        res.status(200).json({ ok: true, outcome });
+    } catch (err) {
+        // A temporary problem (database, Polar's API): a non-2xx answer makes Polar send it again.
+        console.error('[billing] Polar webhook failed:', err.message);
         res.status(503).end();
     }
 });
