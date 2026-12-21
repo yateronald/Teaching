@@ -104,6 +104,7 @@ router.post('/tickets', opens, async (req, res) => {
             },
         }, { io: req.io });
         if (!made.duplicate) void mail.announceTicket(req.db, made, req.siteUser);
+        const thread = await support.threadForLearner(req.db, req.siteUser.id, made.ref, { markRead: false });
         return res.status(made.duplicate ? 200 : 201).json(thread);
     } catch (err) {
         return fail(res, err, 'create');
