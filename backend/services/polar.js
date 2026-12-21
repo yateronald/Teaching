@@ -73,6 +73,15 @@ const scrub = (s) => String(s || '')
     .replace(/polar_[a-z]+_[A-Za-z0-9]+/g, '<key>')
     .replace(/whsec_[A-Za-z0-9+/=_-]+/g, '<secret>');
 
+/** Polar's reason in one line. A refused request lists its fields: they are named (never their values). */
+function reasonOf(data, status) {
+    if (typeof data?.detail === 'string') return data.detail;
+    if (Array.isArray(data?.detail) && data.detail.length) {
+        return [...new Set(data.detail.map((d) => `${(d?.loc || []).slice(-1)[0] ?? 'request'}: ${d?.msg || 'refused'}`))].slice(0, 3).join('; ');
+    }
+    return data?.error || `HTTP ${status}`;
+}
+
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -118,7 +127,7 @@ async function call(method, path, body, { patient = false } = {}) {
         const detail = scrub(text).slice(0, 600);
         const msg = res.status === 429
             ? 'too many requests for the moment (try again in a minute)'
-            : scrub(data?.detail && typeof data.detail === 'string' ? data.detail : data?.error || `HTTP ${res.status}`).slice(0, 160);
+            : scrub(reasonOf(data, res.status)).slice(0, 240);
         throw new PolarError(`Polar: ${msg}`, { status: res.status, transient: res.status >= 500 || res.status === 429, detail });
     }
     return data;

@@ -366,7 +366,7 @@ router.get('/billing', async (req, res) => {
     try {
         if (!(await billingReady(req, res))) return;
         await billing.ensurePlanSchema(req.db);
-        const api = String(process.env.API_PUBLIC_URL || '').replace(/\/+$/, '').replace(/\/api$/, '');
+        const api = billing.apiBase();
         // One payment company serves the checkout, chosen on this page: the page shows that one.
         const company = await billing.providerInfo(req.db);
         const provider = company.provider;

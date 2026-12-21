@@ -159,7 +159,21 @@ const CANONICAL_COPY = {
 };
 
 const siteBase = () => String(process.env.LEARN_SITE_URL || process.env.FRONTEND_URL || '').trim().replace(/\/+$/, '');
-const apiBase = () => String(process.env.API_PUBLIC_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '');
+/**
+ * This API's public address (API_PUBLIC_URL), always complete: the payment companies send the
+ * buyer back to it, and Polar refuses to open its page for an address without "https://…".
+ * A server where the setting is missing or unreadable uses the live address.
+ */
+function apiBase() {
+    const raw = String(process.env.API_PUBLIC_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '');
+    if (raw) {
+        try {
+            const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+            if (u.hostname === 'localhost' || u.hostname.includes('.')) return `${u.origin}${u.pathname}`.replace(/\/+$/, '');
+        } catch { /* unreadable: as if it were missing */ }
+    }
+    return process.env.NODE_ENV === 'production' ? 'https://api.learnfrenchwithnatives.com' : `http://localhost:${process.env.PORT || 5000}`;
+}
 const ACCOUNT_PAGE = { en: '/learn/account/', fr: '/fr/apprendre/compte/' };
 const SUBSCRIPTION_PAGE = { en: '/learn/subscription/', fr: '/fr/apprendre/abonnement/' };
 const accountUrl = (lang, query) => `${siteBase()}${ACCOUNT_PAGE[lang === 'fr' ? 'fr' : 'en']}${query ? `?${query}` : ''}`;
@@ -1673,7 +1687,7 @@ module.exports = {
     CURRENCIES, PLAN_TIERS, BILLING_PERIODS, PERIOD_DAYS, CANONICAL_PLAN_CODES, DEFAULT_PLAN_CONFIG,
     BillingError, ensurePlanSchema, enabled, publicOffer, activeOffers,
     getPlanCatalog, savePlanCatalog, cleanOffer, startCheckout, fulfil, reversePayment, handleWebhook,
-    accountUrl, subscriptionUrl, buildInvoicePdfForPayment, sendInvoiceEmail, withUserLock,
+    apiBase, accountUrl, subscriptionUrl, buildInvoicePdfForPayment, sendInvoiceEmail, withUserLock,
     PROVIDERS, activeProvider, providerStatus, providerInfo, setProvider,
     polarSchemaReady, polarProductSpec, syncPolarProducts, queuePolarSync, polarSyncState, handlePolarWebhook,
 };
