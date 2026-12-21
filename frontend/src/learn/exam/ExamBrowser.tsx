@@ -260,7 +260,7 @@ export function ExamBrowser({ lang, at, go, onPlans, room, version }: {
             );
           })}
           {visibleItems.map((it, i) => (
-            <ItemCard key={it.id} c={c} it={it} corrected={corrected} fallback={c.format[skill]} freeMax={shown.free_attempts} index={visibleFolders.length + i}
+            <ItemCard key={it.id} c={c} it={it} corrected={corrected} fallback={c.format[skill]} index={visibleFolders.length + i}
               busy={room.opening === jobKey(jobOf(it))} onOpen={() => openItem(it)} />
           ))}
         </div>
@@ -302,51 +302,42 @@ function AccessBox({ c, data, skill, onPlans }: { c: ExamCopy; data: Browse; ski
 
 /* ── One series or one subject ── */
 
-function ItemCard({ c, it, corrected, fallback, freeMax, index, busy, onOpen }: {
-  c: ExamCopy; it: BrowseItem; corrected: boolean; fallback: string; freeMax: number; index: number; busy: boolean; onOpen: () => void;
+function ItemCard({ c, it, corrected, fallback, index, busy, onOpen }: {
+  c: ExamCopy; it: BrowseItem; corrected: boolean; fallback: string; index: number; busy: boolean; onOpen: () => void;
 }) {
   const locked = it.access === 'premium';
-  const used = it.access === 'free' && it.attempts_left === 0 && it.state !== 'running';
+  const running = it.state === 'running';
+  const used = it.access === 'free' && it.attempts_left === 0 && !running;
   const soon = it.state === 'soon';
   const gold = locked || used;
-  const action = soon ? c.pillSoon
-    : gold ? c.unlock
-      : it.state === 'running' ? c.resumeItem
-        : it.attempts > 0 ? c.retake
-          : corrected ? c.startSubject : c.startSeries;
-  // A subject without a theme of its own (speaking) shows its format, so no card is left bare.
-  const sub = corrected ? it.theme || fallback
-    : it.questions ? c.questionsPoints(it.questions, it.points || 699) : null;
-  const freeLeft = it.access === 'free' && it.attempts_left != null ? c.attemptsLeft(it.attempts_left, freeMax) : null;
+  const best = locked ? null : it.best;
+  const action = soon ? c.pillSoon : gold ? c.unlock : running ? c.resumeItem : it.attempts > 0 ? c.retake : c.startSubject;
+  const left = it.access === 'free' && it.attempts_left != null ? c.attemptsLeft(it.attempts_left) : null;
+  const tries = left ?? (it.attempts > 0 ? c.attemptsN(it.attempts) : null);
+  const score = best && <span className="exb-score"><b>{scoreText(best.score, best.max)}</b> {scoreUnit(best.max)}</span>;
+  const ago = it.attempts > 0 && it.last_at && left == null ? <i className="exb-ago"> · {agoOf(it.last_at, c)}</i> : null;
+  // A series says its score, or what it holds. A subject says its theme (its
+  // format when it has none, for speaking); its score goes at the foot.
+  const line = running ? <span className="exb-live"><i aria-hidden /> {c.inProgress}</span>
+    : corrected ? it.theme || fallback
+      : score || (!locked && tries) || (it.questions ? c.questionsN(it.questions) : null);
+  const note = running || locked ? null : corrected ? score || tries : best ? tries : null;
 
   return (
     <button type="button" style={order(index)} disabled={soon} aria-busy={busy || undefined}
-      className={`exb-card exb-item is-${it.access}${gold ? ' is-gold' : ''}${it.attempts > 0 ? ' is-done' : ''}${it.state === 'running' ? ' is-running' : ''}`}
+      className={`exb-card exb-item is-${it.access}${gold ? ' is-gold' : ''}`}
       aria-label={gold ? c.lockedItem(it.name) : `${it.name}: ${action}`} onClick={onOpen}>
       <span className="exb-item-top">
-        <span className="exb-tile" aria-hidden>{locked ? <LockFilled /> : it.attempts > 0 ? <CheckCircleFilled /> : it.number}</span>
-        <span className="exb-card-name">
-          <strong>{it.name}</strong>
-          {sub && <small className={corrected && it.theme ? 'is-theme' : ''}>{sub}</small>}
-        </span>
-        {it.access === 'free' && <span className="exb-tag is-free"><GiftFilled aria-hidden /> {c.tagFree}</span>}
+        <strong>{it.name}</strong>
+        {best?.cefr ? <span className="exb-level">{best.cefr}</span>
+          : gold ? <LockFilled className="exb-lock" aria-hidden />
+            : it.access === 'free' && <span className="exb-free">{c.tagFree}</span>}
       </span>
+      <span className={`exb-item-line${corrected && !running ? ' is-theme' : ''}`}>{line}</span>
+      <span className="exb-item-rule" aria-hidden>{best && <i style={{ width: `${Math.min(100, Math.round((best.score / best.max) * 100))}%` }} />}</span>
       <span className="exb-item-foot">
-        <span className="exb-record">
-          {locked ? <span className="exb-tag is-premium"><CrownFilled aria-hidden /> {c.premium}</span>
-            : it.state === 'running' ? <span className="exb-live"><i aria-hidden /> {c.inProgress}</span>
-              : it.best ? <>
-                <span className="exb-score"><b>{scoreText(it.best.score, it.best.max)}</b> {scoreUnit(it.best.max)}</span>
-                {it.best.cefr && <span className="ex-cefr">{it.best.cefr}</span>}
-                <span className="exb-when">{used ? c.attemptsUsed : freeLeft ?? `${c.attemptsN(it.attempts)} · ${agoOf(it.last_at, c)}`}</span>
-              </>
-                : <span className="exb-none">{used ? c.attemptsUsed : freeLeft ?? c.notAttempted}</span>}
-        </span>
-        <span className={`exb-cta${gold ? ' is-gold' : ''}`}>
-          {busy && <LoadingOutlined aria-hidden />}
-          {action}
-          {!soon && !busy && <ArrowRightOutlined className="exb-arrow" aria-hidden />}
-        </span>
+        <span className={`exb-cta${gold ? ' is-gold' : ''}`}>{busy && <LoadingOutlined aria-hidden />}{action}</span>
+        {note ? <span className="exb-note">{note}{ago}</span> : !soon && <ArrowRightOutlined className="exb-arrow" aria-hidden />}
       </span>
     </button>
   );

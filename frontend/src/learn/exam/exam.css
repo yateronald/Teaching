@@ -180,7 +180,7 @@
 @media (prefers-reduced-motion: reduce) { .exu-art-in { animation: none; } }
 
 /* ════ Browsing a skill: series, or years, months and subjects ════ */
-.exb { display: grid; gap: var(--ws-gap, 20px); min-width: 0; }
+.exb { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ws-gap, 20px); min-width: 0; }
 .exb-head {
   position: relative; display: grid; gap: 18px; overflow: hidden; padding: clamp(18px, 2.2vw, 26px);
   border: 1px solid var(--x-line); border-radius: 20px; background: #fff; box-shadow: var(--x-shadow);
@@ -296,49 +296,35 @@
 .exb-chev { flex: none; color: #a7b3c6; font-size: 13px; transition: transform .18s, color .18s; }
 .exb-folder:hover .exb-chev { color: var(--ex-skill); transform: translateX(4px); }
 
-.exb .exb-item { flex-direction: column; gap: 14px; padding: 16px 16px 10px; }
-.exb-item-top { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
-.exb-item-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; margin-top: auto; padding-top: 10px;
-  border-top: 1px solid var(--x-line);
-}
-.exb-record { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; min-width: 0; color: var(--x-muted); font-size: 12.5px; line-height: 1.35; }
-.exb-score b { color: var(--x-ink); font: 800 15.5px/1 var(--x-display); font-variant-numeric: tabular-nums; }
-.exb-record .ex-cefr { min-height: 20px; padding: 1px 7px; font-size: 11.5px; }
-.exb-when { flex-basis: 100%; font-size: 12px; }
-.exb-none { font-size: 13px; }
-.exb-live { display: inline-flex; align-items: center; gap: 7px; color: var(--x-warn); font-weight: 700; font-size: 13px; }
-.exb-live i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: exb-pulse 1.4s ease-in-out infinite; }
-.exb-cta { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--ex-skill); font: 750 13.5px/1.2 var(--x-sans); white-space: nowrap; }
+/* One series or one subject: its name and level, its score or what it holds,
+   a line filled up to the best score, then the action. */
+.exb .exb-item { flex-direction: column; padding: 14px 16px 13px; }
+.exb-item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 22px; }
+.exb-item-top strong { min-width: 0; color: var(--x-ink); font: 800 16px/1.3 var(--x-display); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.exb-level { flex: none; padding: 2px 7px; border-radius: 6px; background: var(--ex-soft); color: var(--ex-skill); font: 800 12px/1.4 var(--x-sans); }
+.exb-free { flex: none; color: var(--x-ok); font: 700 12.5px/1.4 var(--x-sans); }
+.exb-lock { flex: none; color: #a3aebf; font-size: 13px; }
+.exb-item-line { width: 100%; margin: 3px 0 11px; color: var(--x-muted); font-size: 13px; line-height: 1.45; }
+.exb-item-line.is-theme { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.exb-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exb-score b { color: var(--x-ink); font-weight: 750; }
+.exb-live { display: inline-flex; align-items: center; gap: 7px; color: var(--x-warn); font-weight: 700; }
+.exb-live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: exb-pulse 1.4s ease-in-out infinite; }
+.exb-item-rule { display: block; flex: none; width: 100%; height: 3px; margin-top: auto; overflow: hidden; border-radius: 3px; background: #edf1f7; }
+.exb-item-rule i { display: block; height: 100%; border-radius: 3px; background: var(--ex-skill); }
+.exb-item-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; width: 100%; margin-top: 10px; }
+.exb-cta { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--ex-skill); font: 750 13.5px/1.35 var(--x-sans); white-space: nowrap; }
 .exb-cta.is-gold { color: var(--x-gold); }
-.exb-arrow { font-size: 12px; transition: transform .18s; }
-.exb-card:hover:not(:disabled) .exb-arrow { transform: translateX(4px); }
-.exb-tag { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 3px 9px; border-radius: 999px; font: 800 11.5px/1.4 var(--x-sans); letter-spacing: .02em; white-space: nowrap; }
-.exb-tag.is-free { background: var(--x-ok-soft); color: var(--x-ok); }
-/* The "Free" tag sits in the corner, so the name and its figures keep the whole line. */
-.exb-item-top > .exb-tag { position: absolute; top: 12px; right: 12px; }
-.exb-item.is-free .exb-card-name strong { padding-right: 64px; }
-.exb-tag.is-premium { border: 1px solid #ecd28a; background: linear-gradient(180deg, #fff8e1, #fdeeb9); color: #6b4500; }
-.exb-tag.is-premium .anticon { color: #b7791f; }
-
-/* A free series, a series done, a series that needs a plan */
-.exb .exb-item.is-free { border-color: #bfe5d3; }
-.exb-item.is-free::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--x-ok); }
-.exb-item.is-done:not(.is-gold) .exb-tile { background: var(--x-ok-soft); color: var(--x-ok); font-size: 20px; }
-.exb-item.is-done:not(.is-gold):hover .exb-tile { background: var(--x-ok); color: #fff; }
-.exb .exb-item.is-premium { background: linear-gradient(180deg, #fafbfd, #fff 60%); }
-.exb-item.is-premium .exb-tile { background: #eef1f6; color: #8793a8; font-size: 17px; }
-.exb-item.is-premium .exb-card-name strong { color: var(--x-ink-2); }
-.exb .exb-item.is-gold:hover:not(:disabled) { border-color: #e6c670; box-shadow: 0 2px 4px #b7791f14, 0 14px 30px -12px #b7791f4d; }
-.exb-item.is-gold:hover:not(:disabled) .exb-tile { background: linear-gradient(180deg, #ffe08a, #f5bd32); color: #3a2800; }
-.exb-item.is-gold::after {
-  content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: linear-gradient(110deg, transparent 38%, #fff1b8a6 50%, transparent 62%) 130% 0 / 260% 100% no-repeat;
-}
-.exb-item.is-gold:hover:not(:disabled)::after { opacity: 1; animation: exb-sheen .85s ease-out both; }
+.exb-note { color: var(--x-muted); font-size: 12.5px; line-height: 1.35; }
+.exb-ago { font-style: normal; }
+.exb-arrow { color: #a7b3c6; font-size: 12px; transition: transform .18s, color .18s; }
+.exb-card:hover:not(:disabled) .exb-arrow { color: var(--ex-skill); transform: translateX(3px); }
+.exb-item.is-premium .exb-item-top strong { color: var(--x-ink-2); }
+.exb .exb-item.is-gold:hover:not(:disabled) { border-color: #e6c670; }
+.exb-item.is-gold:hover:not(:disabled) :is(.exb-lock, .exb-arrow) { color: var(--x-gold); }
 
 .exb .exb-card.is-skeleton {
-  min-height: 132px; border-color: transparent; box-shadow: none; cursor: default;
+  min-height: 114px; border-color: transparent; box-shadow: none; cursor: default;
   background: linear-gradient(100deg, #eef2f8 30%, #f7f9fc 50%, #eef2f8 70%) 0 0 / 220% 100%;
   animation: exb-card-in .3s both, exb-shimmer 1.3s linear infinite; animation-delay: calc(var(--i, 0) * 28ms), 0s;
 }
@@ -371,7 +357,6 @@
 @keyframes exb-card-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
 @keyframes exb-card-forward { from { opacity: 0; transform: translateX(22px); } }
 @keyframes exb-card-back { from { opacity: 0; transform: translateX(-22px); } }
-@keyframes exb-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @keyframes exb-pulse { 50% { opacity: .35; transform: scale(.78); } }
 @keyframes exb-shimmer { to { background-position: -220% 0; } }
 @keyframes exb-blink { 50% { opacity: .5; } }
@@ -627,7 +612,6 @@
 @media (max-width: 1040px) {
   .exd-top, .exd-cols { grid-template-columns: minmax(0, 1fr); }
   .exd-col.is-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .exb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exb-id { grid-template-columns: auto minmax(0, 1fr); }
   .exb-box { grid-column: 1 / -1; max-width: none; }
   .exb-box .ex-gold { grid-column: auto; margin-top: 0; }
@@ -656,7 +640,6 @@
   .exd-table td[data-label] { display: grid; gap: 2px; text-align: left; }
   .exd-table td[data-label]::before { content: attr(data-label); color: var(--x-muted); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
   .exd-table-go { display: none; }
-  .exb-grid, .exb-grid.is-subjects { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .exd-sums { gap: 8px; }
   .exd .exd-sum { padding: 10px; gap: 9px; }
   .exd-sum .ex-card-ico { width: 36px; height: 36px; border-radius: 11px; font-size: 17px; }
@@ -684,13 +667,31 @@
   .exb-crumbs li:first-child { display: none; }
   .exb-crumbs li:nth-child(2)::before { content: none; }
 }
+/* Series, years, months and subjects on a small screen: three to a row, two on a phone. */
+@media (max-width: 760px) {
+  .exb-grid, .exb-grid.is-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .exb .exb-item { padding: 12px 12px 11px; border-radius: 14px; }
+  .exb-item-top { gap: 6px; }
+  .exb-item-top strong { font-size: 15px; }
+  .exb-item-line { margin-bottom: 9px; }
+  .exb-item-line.is-theme { -webkit-line-clamp: 3; line-clamp: 3; font-size: 12.5px; }
+  .exb-item-foot { gap: 2px 6px; margin-top: 8px; }
+  .exb-cta { font-size: 13px; }
+  .exb-note { font-size: 11.5px; letter-spacing: -.005em; }
+  .exb-ago, .exb-folder .exb-tile { display: none; }
+  .exb .exb-folder { gap: 8px; min-height: 0; padding: 12px; border-radius: 14px; }
+  .exb .exb-card.is-skeleton { min-height: 98px; }
+}
+@media (max-width: 559px) {
+  .exb-grid, .exb-grid.is-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ex-card, .ex-page :is(.ex-go, .ex-gold) { transition: none; }
   .ex-card:hover, .ex-page :is(.ex-go, .ex-gold):hover { transform: none; }
   .exd-modal, .exr-loading, .exd-opening, .ex-skills > .ex-card { animation: none; }
   .exd .exd-sum { transition: none; }
   .exd .exd-sum:hover { transform: none; }
-  .exb-head, .exb-box, .exb-tools, .exb-ico, .exb .exb-name h1, .exb .exb-card, .exb-item.is-gold::after, .exb-live i, .exb-sk { animation: none !important; }
+  .exb-head, .exb-box, .exb-tools, .exb-ico, .exb .exb-name h1, .exb .exb-card, .exb-live i, .exb-sk { animation: none !important; }
   .exb .exb-card, .exb-tile, .exb-arrow, .exb-chev, .exb-bar i, .exb .exb-back .anticon { transition: none; }
   .exb .exb-card:hover:not(:disabled), .exb .exb-card:active:not(:disabled), .exb-card:hover:not(:disabled) .exb-tile { transform: none; }
 }

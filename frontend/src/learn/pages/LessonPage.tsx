@@ -31,6 +31,7 @@ import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
 import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { lastLesson } from '../workspace/lastLesson';
+import { LessonView } from '../workspace/LessonView';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
 import { LessonEndNote, SaveWordButton } from '../habits/LessonBits';
 
@@ -137,30 +138,89 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
     return { href: lessonPath(course, prev, lang), label: t.goReview(prev.level ?? ''), verdict: { tone: 'review' as const, text: t.review(prev.level ?? '') } };
   })();
 
+  /** What stands in place of the start button while the lesson is not open to the learner. */
+  const closed = gated ? (
+      opening ? <p className="ax-opening" role="status"><LoadingOutlined /> {ac.opening}</p>
+      : unlock.error && lesson.locked && canOpen(access.level, lesson.locked) ? (
+        <div className="ax-gate"><p className="ax-gate-text">{ac.openFailed}</p><div><button type="button" className="lp-btn lp-btn-primary" onClick={unlock.retry}>{ac.tryAgain}</button></div></div>
+      ) : <AccessGate lang={lang} tier={gated} />
+    ) : locked ? (
+      <div className="lx-locked">
+        <p className="lx-locked-t"><LockOutlined /> {t.lockedTitle}</p>
+        <p>{t.lockedText(LEVELS[lvlIdx - 1])}</p>
+        <div className="lp-hero-ctas">
+          <Link to={`${coursePath(course, lang)}#test`} className="lp-btn lp-btn-primary"><RiseOutlined />{t.testStart}</Link>
+          <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setForce(true)}>{t.tryAnyway}</button>
+        </div>
+      </div>
+  ) : null;
+  const points = (
+    <ul className="lx-notes-points">
+      {lesson.notes.points.map((pt, i) => <li key={i}><span className="lx-n">{i + 1}</span><Rich text={tx(pt, lang)} /></li>)}
+    </ul>
+  );
+  const vocab = lesson.notes.vocab ?? [];
+  const words = vocab.length > 0 ? (
+    <table className="lx-vocab">
+      <tbody>
+        {vocab.map(([fr, g]) => (
+          <tr key={fr}>
+            <td className="lx-vocab-fr">
+              {mounted && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span>
+              {mounted && !gated && (
+                <SaveWordButton
+                  lang={lang}
+                  w={fr}
+                  e={typeof g === 'string' ? g : g.en}
+                  f={typeof g === 'string' ? undefined : g.fr}
+                  s={lesson.id}
+                  p={lessonPath(course, lesson, lang)}
+                />
+              )}
+            </td>
+            <td>{gloss(g, lang, fr) || (typeof g === 'string' ? g : g.en)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : null;
+  const teacher = <TeacherCta lang={lang} offer={course.offer} audience={audienceOfCategory(course.category, course.id)} variant={writes ? 'writing' : speaks ? 'speaking' : 'general'} compact />;
+  const place = ladder ? t.level(lesson.level!) : l.lessonOf(idx + 1, lessons.length);
+
   return (
     <>
+      {mounted && account.user ? (
+        <LessonView
+          lang={lang}
+          course={course}
+          lesson={lesson}
+          prev={prev}
+          next={next}
+          place={place}
+          start={closed ?? (
+            <>
+              <button type="button" className="ws-btn is-primary" onClick={start}><PlayCircleFilled aria-hidden />{rec ? l.restart : l.start}</button>
+              {rec && next && !ladder && <Link to={lessonPath(course, next, lang)} className="ws-btn is-ghost">{l.nextLesson}<ArrowRightOutlined aria-hidden /></Link>}
+              <p className="ws-lesson-facts">
+                <span><ClockCircleOutlined aria-hidden /> {ui.minutes(lesson.minutes)} · {ui.steps(lesson.steps.length)}</span>
+                {rec && <span className="is-best"><CheckCircleFilled aria-hidden /> {l.best(Math.round(rec.best * 100))}</span>}
+              </p>
+            </>
+          )}
+          summary={lesson.notes.points.length > 0 ? points : undefined}
+          summaryNote={gated ? ac.outlineNote : l.notesSub}
+          vocab={words ?? undefined}
+          teacher={teacher}
+        />
+      ) : <>
       <section className="lx-lesson-hero" aria-labelledby="lx-lesson-title">
         <div className="lp-wrap lx-lesson-grid">
           <div>
             <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [tx(cat.name, lang), categoryPath(cat, lang)], [tx(course.title, lang), coursePath(course, lang)], [title]]} />
-            <p className="lx-lesson-k"><LevelChip level={lesson.level ?? course.level} size="sm" /> {ladder ? t.level(lesson.level!) : l.lessonOf(idx + 1, lessons.length)} · {tx(course.title, lang)}</p>
+            <p className="lx-lesson-k"><LevelChip level={lesson.level ?? course.level} size="sm" /> {place} · {tx(course.title, lang)}</p>
             <h1 id="lx-lesson-title">{title}</h1>
             <p className="lx-hero-sub">{tx(lesson.summary, lang)}</p>
-            {gated ? (
-              opening ? <p className="ax-opening" role="status"><LoadingOutlined /> {ac.opening}</p>
-              : unlock.error && lesson.locked && canOpen(access.level, lesson.locked) ? (
-                <div className="ax-gate"><p className="ax-gate-text">{ac.openFailed}</p><div><button type="button" className="lp-btn lp-btn-primary" onClick={unlock.retry}>{ac.tryAgain}</button></div></div>
-              ) : <AccessGate lang={lang} tier={gated} />
-            ) : locked ? (
-              <div className="lx-locked">
-                <p className="lx-locked-t"><LockOutlined /> {t.lockedTitle}</p>
-                <p>{t.lockedText(LEVELS[lvlIdx - 1])}</p>
-                <div className="lp-hero-ctas">
-                  <Link to={`${coursePath(course, lang)}#test`} className="lp-btn lp-btn-primary"><RiseOutlined />{t.testStart}</Link>
-                  <button type="button" className="lp-btn lp-btn-ghost" onClick={() => setForce(true)}>{t.tryAnyway}</button>
-                </div>
-              </div>
-            ) : (
+            {closed ?? (
             <div className="lx-lesson-start">
               <button type="button" className="lp-btn lp-btn-primary lp-btn-lg lx-start-btn" onClick={start}>
                 <PlayCircleFilled />{rec ? l.restart : l.start}
@@ -185,34 +245,11 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
           <article className="lx-notes">
             <h2 id="lx-notes" className="lx-h2">{l.notes}</h2>
             <p className="lx-notes-sub">{gated ? ac.outlineNote : l.notesSub}</p>
-            <ul className="lx-notes-points">
-              {lesson.notes.points.map((pt, i) => <li key={i}><span className="lx-n">{i + 1}</span><Rich text={tx(pt, lang)} /></li>)}
-            </ul>
-            {lesson.notes.vocab && lesson.notes.vocab.length > 0 && (
+            {points}
+            {words && (
               <>
                 <h3 className="lx-h3">{l.vocab}</h3>
-                <table className="lx-vocab">
-                  <tbody>
-                    {lesson.notes.vocab.map(([fr, g]) => (
-                      <tr key={fr}>
-                        <td className="lx-vocab-fr">
-                          {mounted && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span>
-                          {mounted && !gated && (
-                            <SaveWordButton
-                              lang={lang}
-                              w={fr}
-                              e={typeof g === 'string' ? g : g.en}
-                              f={typeof g === 'string' ? undefined : g.fr}
-                              s={lesson.id}
-                              p={lessonPath(course, lesson, lang)}
-                            />
-                          )}
-                        </td>
-                        <td>{gloss(g, lang, fr) || (typeof g === 'string' ? g : g.en)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                {words}
               </>
             )}
             <nav className="lx-lesson-nav" aria-label={tx(course.title, lang)}>
@@ -224,10 +261,11 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
           </article>
           <aside className="lx-side">
             <figure className="lx-side-img"><img src={imageUrl(course.image, 640)} alt="" loading="lazy" width="640" height="360" /></figure>
-            <TeacherCta lang={lang} offer={course.offer} audience={audienceOfCategory(course.category, course.id)} variant={writes ? 'writing' : speaks ? 'speaking' : 'general'} compact />
+            {teacher}
           </aside>
         </div>
       </section>
+      </>}
 
       {phase === 'play' && (
         <Overlay>

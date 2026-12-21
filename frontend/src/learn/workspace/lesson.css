@@ -1,0 +1,93 @@
+/* A lesson page in the learner space (LessonView.tsx). Colours, corners and
+   shadows come from the names set on .ws-frame in workspace.css. */
+.ws-frame .ws-lesson { padding-block: 20px 56px; }
+
+/* The way back to the course, always the first thing on the page */
+.ws-lesson-top { display: flex; align-items: center; gap: 14px; min-width: 0; margin-bottom: 16px; }
+.ws-lesson-top > .ws-btn { flex: none; min-height: 44px; }
+.ws-lesson-top > span { min-width: 0; overflow: hidden; color: var(--ws-muted); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.ws-lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 31%); gap: var(--ws-gap); align-items: start; margin-top: var(--ws-gap); }
+.ws-lesson-main { display: grid; gap: var(--ws-gap); min-width: 0; order: -1; }
+.ws-lesson-side { display: grid; gap: var(--ws-gap); min-width: 0; position: sticky; top: calc(var(--ws-top-h) + 18px); }
+
+/* Start */
+.ws-lesson-start { gap: 12px; }
+.ws-frame .ws-lesson-start .ws-btn { width: 100%; min-height: 48px; font-size: 15px; }
+.ws-frame .ws-lesson-start .ws-btn.is-primary { min-height: 52px; font-size: 16px; }
+.ws-lesson-start .ws-btn.is-primary .anticon { font-size: 20px; }
+.ws-frame .ws-lesson-facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; margin: 0; color: var(--ws-muted); font-size: 14px; font-weight: 600; }
+.ws-lesson-facts > span { display: inline-flex; align-items: center; gap: 6px; }
+.ws-lesson-facts > .is-best { color: var(--ws-ok); font-weight: 700; }
+/* What stands in place of the button (a plan, a level to reach): the card is already there */
+.ws-frame .ws-lesson-start :is(.ax-gate, .lx-locked) { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.ws-frame .ws-lesson-start .lp-hero-ctas { display: grid; justify-content: stretch; gap: 10px; margin-top: 12px; animation: none; }
+.ws-frame .ws-lesson-start .lp-hero-ctas .lp-btn { width: 100%; min-height: 48px; justify-content: center; text-align: center; white-space: normal; }
+.ws-frame .ws-lesson-start .ax-opening { margin: 0; }
+
+/* What the lesson contains */
+.ws-frame .ws-lesson-main h3 { margin: 20px 0 10px; color: var(--ws-ink); font: 750 15px/1.4 var(--sans); letter-spacing: 0; }
+.ws-lesson-goals { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ws-lesson-goals li { display: flex; align-items: flex-start; gap: 11px; color: var(--ws-ink-2); font-size: 15px; line-height: 1.5; }
+.ws-lesson-goals .anticon { flex: none; margin-top: 4px; color: var(--ws-ok); font-size: 14px; }
+.ws-lesson-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.ws-lesson-kinds li { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; border-top: 1px solid var(--ws-line); color: var(--ws-ink-2); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.ws-lesson-kinds .anticon { flex: none; color: var(--ws-accent); font-size: 16px; }
+.ws-lesson-kinds li > span:not(.anticon) { min-width: 0; overflow-wrap: anywhere; }
+.ws-lesson-kinds b { flex: none; margin-left: auto; color: var(--ws-muted); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Its summary and its words: plain lines inside the card */
+.ws-frame .ws-lesson-note { margin: 4px 0 6px; color: var(--ws-muted); font-size: 14px; }
+.ws-frame .ws-lesson .lx-notes-points { gap: 0; }
+.ws-frame .ws-lesson .lx-notes-points li { gap: 12px; padding: 13px 0; border: 0; border-top: 1px solid var(--ws-line); border-radius: 0; background: none; color: var(--ws-ink-2); font-size: 15px; line-height: 1.6; }
+.ws-frame .ws-lesson .lx-notes-points li:first-child { border-top: 0; }
+.ws-frame .ws-lesson .lx-notes-points li:last-child { padding-bottom: 0; }
+.ws-frame .ws-lesson .lx-vocab { margin-top: 8px; border: 0; border-radius: 0; background: none; font-size: 15px; }
+.ws-frame .ws-lesson .lx-vocab tr { border-top: 1px solid var(--ws-line); background: none; }
+.ws-frame .ws-lesson .lx-vocab tr:first-child { border-top: 0; }
+.ws-frame .ws-lesson .lx-vocab td { padding: 8px 0; border-bottom: 0; line-height: 1.4; }
+.ws-frame .ws-lesson .lx-vocab tr:last-child td { padding-bottom: 0; }
+.ws-frame .ws-lesson .lx-vocab .hb-save { margin-left: auto; }
+.ws-frame .ws-lesson .lx-vocab td + td { width: 46%; padding-left: 14px; }
+
+/* The lessons around it */
+.ws-lesson-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ws-lesson-nav > a:not(.ws-btn) {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 14px 16px; border: 1px solid var(--ws-line); border-radius: 14px;
+  background: var(--ws-surface); box-shadow: var(--ws-shadow); color: var(--ws-ink); text-decoration: none; transition: border-color .15s, box-shadow .15s;
+}
+.ws-lesson-nav > a:not(.ws-btn):hover { border-color: #9db4dd; box-shadow: var(--ws-shadow-up); }
+.ws-lesson-nav > a:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-lesson-nav small { display: flex; align-items: center; gap: 7px; color: var(--ws-accent); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.ws-lesson-nav small .anticon { font-size: 11px; }
+.ws-lesson-nav strong { font: 750 15px/1.35 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.ws-lesson-nav > .is-next { align-items: flex-end; text-align: right; }
+.ws-lesson-nav > .is-next:first-child { grid-column: 1 / -1; }
+.ws-lesson-nav > .ws-btn { grid-column: 1 / -1; min-height: 46px; }
+
+@media (max-width: 960px) {
+  /* One column: the start card right under the cover, the offer of a teacher at the end */
+  .ws-lesson-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-lesson-side { display: contents; }
+  .ws-lesson-start { order: -2; }
+  .ws-lesson-teacher { order: 1; }
+}
+@media (max-width: 720px) {
+  .ws-frame .ws-lesson { padding-block: 12px 24px; }
+  .ws-lesson-top { gap: 10px; margin-bottom: 12px; }
+  .ws-lesson-top > span { font-size: 13.5px; }
+  .ws-lesson-grid { gap: 12px; margin-top: 12px; }
+  .ws-lesson-main { gap: 12px; }
+  .ws-frame .ws-lesson .ws-cover { min-height: 0; padding: 20px 18px; }
+  .ws-lesson .ws-cover::after { background: linear-gradient(90deg, #08244b 45%, #08244be6 72%, #08244b8c); }
+  .ws-frame .ws-lesson .ws-cover h1 { margin: 9px 0 7px; font-size: clamp(23px, 6.6vw, 28px); line-height: 1.18; }
+  .ws-frame .ws-lesson .ws-panel h2 { font-size: 18px; }
+  .ws-lesson-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .ws-lesson-kinds li { gap: 8px; font-size: 13.5px; }
+  .ws-lesson-nav { gap: 10px; }
+  .ws-lesson-nav > a:not(.ws-btn) { padding: 12px; }
+  .ws-lesson-nav strong { font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .ws-frame .ws-lesson-teacher .lp-btn { padding-inline: 12px; white-space: normal; }
+}
