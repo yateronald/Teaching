@@ -10,10 +10,10 @@
  *   GET  /goal        PUT /goal            the learner's exam goal
  *   POST /request                          asks the team for a plan, when it cannot be bought online
  *
- * The free series (reading and listening) run in the Exam Simulator's own exam
- * pages, shown inside the learner's space. Those pages get, under /room, the
- * addresses they already know, in the same format:
- *   GET  /room/tcf/student/:skill/series/:id                      a free series WITHOUT its answers
+ * The free series (reading and listening), and those a gift opens, run in the
+ * Exam Simulator's own exam pages, shown inside the learner's space. Those pages
+ * get, under /room, the addresses they already know, in the same format:
+ *   GET  /room/tcf/student/:skill/series/:id                      an open series WITHOUT its answers
  *   POST /room/tcf/student/:skill/series/:id/start                opens or resumes the attempt
  *   PUT  /room/tcf/student/:skill/attempts/:attemptId/progress    saves the answers given so far
  *   POST /room/tcf/student/:skill/series/:id/submit               hands the copy in; it is graded here
@@ -25,12 +25,17 @@
  * How it is kept safe:
  *   - Website session only (HttpOnly cookie, checked on every request with the
  *     account's access read from the database); writes must come from the site, as JSON.
- *   - The free series are chosen by the server (FREE_SERIES per skill). An
- *     address under /room names a series, and the only ones that open are the
- *     free series of that skill: any other number is refused, for every
- *     account, with or without a plan.
- *   - A learner without a plan hands each free series in FREE_ATTEMPTS times;
+ *   - The free series are chosen by the server (FREE_SERIES per skill), and so
+ *     are those a gift opens for this learner until its last day (examSeries.js:
+ *     the gift holds a number, the server turns it into series, on every
+ *     request). An address under /room names a series, and only these open: any
+ *     other number is refused, for every account, with or without a plan, and
+ *     so are its pictures and its recordings.
+ *   - A free trial (learnTrials.js) opens reading and listening series the same way, and
+ *     writing or speaking as an exam plan would: each skill is asked for by itself (opensAll).
+ *   - A learner without a plan hands each of these series in FREE_ATTEMPTS times;
  *     the count is read again when the copy is handed in.
+ *   - A test begun before a gift ended can be finished; nothing can be started after.
  *   - /browse lists names and figures only (no question, no document, no
  *     recording). "Premium" is a label there: what a plan opens is opened by
  *     the Exam Simulator, behind its own sign-in, device limit and checks.
@@ -46,9 +51,11 @@ const rateLimit = require('express-rate-limit');
 const { ipKeyGenerator } = require('express-rate-limit');
 const site = require('../services/siteSession');
 const access = require('../services/learnAccess');
+const trials = require('../services/learnTrials');
 const candidates = require('../services/candidateService');
 const examScale = require('../services/examScale');
 const aiCredits = require('../services/aiCreditService');
+const examSeries = require('../services/examSeries');
 const { hasTable } = require('../services/schemaFeatures');
 const examSpace = require('./examSpace');
 const { examRoom } = require('./tcfExamPrep');
@@ -79,11 +86,8 @@ const intParam = (v) => { const n = Number(v); return Number.isInteger(n) && n >
 
 /* ── What there is to practise ── */
 
-// Table names come from these lists only, never from a request.
-const ROOM = {
-    ce: { type: 'ce_series', series: 'tcf_ce_series', questions: 'tcf_ce_questions', attempts: 'tcf_ce_quiz_attempts', setting: 'exam_free_ce', minutes: 60 },
-    co: { type: 'co_series', series: 'tcf_co_series', questions: 'tcf_co_questions', attempts: 'tcf_co_quiz_attempts', setting: 'exam_free_co', minutes: 35 },
-};
+// Table names come from these lists only (ROOM: services/examSeries.js), never from a request.
+const { ROOM, TEST_SKILLS, FREE_SERIES, FREE_ATTEMPTS, numberIn, seriesCatalog } = examSeries;
 const SUBJECTS = {
     ee: {
         type: 'ee_combinaison', years: 'tcf_ee_years', months: 'tcf_ee_months', leaves: 'tcf_ee_combinaisons',
@@ -94,71 +98,49 @@ const SUBJECTS = {
         practised: "SELECT COUNT(DISTINCT partie_id)::int AS n FROM eo_simulations WHERE user_id = $1 AND status = 'completed' AND partie_id IS NOT NULL",
     },
 };
-const TEST_SKILLS = Object.keys(ROOM);
-/** A learner without an exam plan gets this many series of reading and of listening. */
-const FREE_SERIES = 2;
-/** ...and may hand each of them in this many times. */
-const FREE_ATTEMPTS = 3;
 const GRACE_SECONDS = 90;
 const MAX_ANSWERS = 200;
 const SETTLE_MS = 60 * 1000;
 
 const hasExamPlan = (req) => !!req.siteAccess.exam;
+/** The free trial of the signed-in learner while it runs, or null. */
+const trialNow = (req) => (req.siteAccess.trial?.state === 'running' ? req.siteAccess.trial : null);
+/** True when the whole of a skill is open: an exam plan, or a trial that includes writing or speaking. */
+const opensAll = (req, skill) => hasExamPlan(req) || !!trialNow(req)?.skills.includes(skill);
 
-/** "Série 2" comes before "Série 10": by the first number in the name, then by name. */
-const numberIn = (name) => { const m = String(name || '').match(/\d{1,6}/); return m ? Number(m[0]) : null; };
-const byName = (a, b) => (numberIn(a.name) ?? 1e9) - (numberIn(b.name) ?? 1e9)
-    || String(a.name).localeCompare(String(b.name), 'fr') || a.id - b.id;
-
-let catalogCache = { at: 0, value: null };
-/**
- * The series of reading and of listening, in the order learners see them, and
- * the free ones: those an administrator chose (learn_settings: exam_free_ce,
- * exam_free_co, a list of series numbers), or else the first FREE_SERIES that
- * have questions.
- */
-async function seriesCatalog(db) {
-    if (catalogCache.value && Date.now() - catalogCache.at < SETTLE_MS) return catalogCache.value;
-    const chosen = {};
-    try {
-        const rows = await db.all("SELECT key, value FROM learn_settings WHERE key IN ('exam_free_ce', 'exam_free_co')");
-        rows.forEach(r => { chosen[r.key] = String(r.value || '').split(/[^0-9]+/).map(intParam).filter(Boolean); });
-    } catch {
-        // No settings yet: the first series of each skill.
-    }
-    const value = {};
-    for (const skill of TEST_SKILLS) {
-        const room = ROOM[skill];
-        value[skill] = { list: [], free: [] };
-        if (!(await hasTable(db, room.attempts)) || !(await hasTable(db, room.series))) continue;
-        const rows = await db.all(
-            `SELECT s.id, s.name, s.description, s.duration_minutes${skill === 'co' ? ', s.intro_audio_kdrive_file_id' : ''},
-                    COUNT(q.id)::int AS questions, COALESCE(SUM(q.points), 0) AS points
-               FROM ${room.series} s LEFT JOIN ${room.questions} q ON q.series_id = s.id
-              GROUP BY s.id`);
-        const list = rows.map(row => ({
-            id: Number(row.id),
-            name: row.name,
-            description: row.description || null,
-            minutes: Number(row.duration_minutes) > 0 ? Number(row.duration_minutes) : room.minutes,
-            questions: Number(row.questions) || 0,
-            points: Math.round(Number(row.points)) || 0,
-            // Where the spoken instructions are kept: used here only, never sent.
-            intro: row.intro_audio_kdrive_file_id || null,
-        })).sort(byName);
-        const ready = list.filter(s => s.questions > 0);
-        const picked = (chosen[room.setting] || []).map(id => ready.find(s => s.id === id)).filter(Boolean);
-        value[skill] = { list, free: (picked.length ? picked : ready).slice(0, FREE_SERIES).map(s => s.id) };
-    }
-    catalogCache = { at: Date.now(), value };
-    return value;
+/** The series a gift opens for the signed-in learner (read once per request; a plan opens them all by itself). */
+function offeredTo(req) {
+    if (!req.offeredSeries) req.offeredSeries = examSeries.offeredSeries(req.db, req.siteUser.id);
+    return req.offeredSeries;
 }
 
-/** The free series of a skill with this number, or null. */
-async function freeSeriesById(db, skill, seriesId) {
-    const shelf = (await seriesCatalog(db))[skill];
+/**
+ * The series of a skill with this number, when this learner may open it here: a free one
+ * (gate 'free'), one a gift opens ('gift'), or one whose gift has just ended ('closing': a
+ * test already begun can be finished, its correction read, and nothing else). Null otherwise.
+ * since: the day its gift began; only the tests begun from then on count against its attempts
+ * (null: they all count).
+ */
+async function openSeriesById(req, skill, seriesId) {
     const id = Number(seriesId);
-    return shelf && shelf.free.includes(id) ? shelf.list.find(s => s.id === id) || null : null;
+    const shelf = (await seriesCatalog(req.db))[skill];
+    const series = shelf ? shelf.list.find(s => s.id === id) : null;
+    if (!series) return null;
+    if (shelf.free.includes(id)) return { ...series, gate: 'free', since: null };
+    const offered = (await offeredTo(req))[skill];
+    if (offered.open.has(id)) return { ...series, gate: 'gift', since: offered.open.get(id).since };
+    return offered.closing.has(id) ? { ...series, gate: 'closing', since: offered.closing.get(id).since } : null;
+}
+
+/**
+ * The same series, for its recordings and pictures. Once its gift has ended they are sent only
+ * to a learner with a test of their own on it, to finish it or read its correction.
+ */
+async function filesOf(req, skill, seriesId) {
+    const series = await openSeriesById(req, skill, seriesId);
+    if (series?.gate !== 'closing') return series;
+    const own = await req.db.get(`SELECT 1 AS ok FROM ${ROOM[skill].attempts} WHERE series_id = $1 AND student_id = $2 LIMIT 1`, [series.id, req.siteUser.id]);
+    return own ? series : null;
 }
 
 let countCache = { at: 0, value: null };
@@ -263,7 +245,7 @@ async function gradeAttempt(db, skill, attempt, answers, { auto, late }) {
  * when it has answers, and discarded when it has none. Returns the attempt
  * that can still be resumed, if any.
  */
-async function settleAttempt(db, skill, seriesId, userId, { limited = false } = {}) {
+async function settleAttempt(db, skill, seriesId, userId, { limited = false, since = null } = {}) {
     const open = await openAttempt(db, skill, seriesId, userId);
     if (!open) return null;
     if (secondsLeft(open) > 0) return open;
@@ -271,21 +253,36 @@ async function settleAttempt(db, skill, seriesId, userId, { limited = false } = 
     if (!isLate(open)) return null;
     const draft = readDraft(open.answers);
     // Without a plan, a copy left open beside the last free attempt is not collected: the limit holds here too.
-    const used = limited && (await seriesRecord(db, skill, seriesId, userId)).attempts >= FREE_ATTEMPTS;
+    const used = limited && (await seriesRecord(db, skill, seriesId, userId, since)).used >= FREE_ATTEMPTS;
     if (!used && draft.some(a => a.selected_answer)) await gradeAttempt(db, skill, open, draft, { auto: true, late: true });
     else await db.run(`DELETE FROM ${ROOM[skill].attempts} WHERE id = $1 AND completed_at IS NULL`, [open.id]);
     return null;
 }
 
-/** The learner's record on one series: results handed in, and the best one. */
-async function seriesRecord(db, skill, seriesId, userId) {
+/** The learner's record on one series: results handed in, those that count against the limit (begun since the gift did, if one opens it), and the best one. */
+async function seriesRecord(db, skill, seriesId, userId, since = null) {
     const room = ROOM[skill];
     const [count, best] = await Promise.all([
-        db.get(`SELECT COUNT(*)::int AS n FROM ${room.attempts} WHERE series_id = $1 AND student_id = $2 AND completed_at IS NOT NULL`, [seriesId, userId]),
+        db.get(
+            `SELECT COUNT(*)::int AS n, COUNT(*) FILTER (WHERE $3::timestamptz IS NULL OR COALESCE(started_at, completed_at) >= $3::timestamptz)::int AS used
+               FROM ${room.attempts} WHERE series_id = $1 AND student_id = $2 AND completed_at IS NOT NULL`, [seriesId, userId, since]),
         db.get(`SELECT earned_points, total_points, score_percentage, cefr_level FROM ${room.attempts}
                  WHERE series_id = $1 AND student_id = $2 AND completed_at IS NOT NULL ORDER BY earned_points DESC, id DESC LIMIT 1`, [seriesId, userId]),
     ]);
-    return { attempts: Number(count?.n) || 0, best: best || null };
+    return { attempts: Number(count?.n) || 0, used: Number(count?.used) || 0, best: best || null };
+}
+
+/** Results handed in on each offered series, from tests begun since its gift did: Map(series id → number). */
+async function usedOnOffered(db, skill, userId, offered) {
+    const ids = [...offered.keys()];
+    if (!ids.length) return new Map();
+    const rows = await db.all(
+        `SELECT o.id, COUNT(a.id)::int AS n
+           FROM unnest($2::int[], $3::timestamptz[]) AS o(id, since)
+           LEFT JOIN ${ROOM[skill].attempts} a
+             ON a.series_id = o.id AND a.student_id = $1 AND a.completed_at IS NOT NULL AND COALESCE(a.started_at, a.completed_at) >= o.since
+          GROUP BY o.id`, [userId, ids, ids.map(id => offered.get(id).since)]);
+    return new Map(rows.map(r => [Number(r.id), Number(r.n)]));
 }
 
 /** A question as the learner gets it: never its answer, never where its files are kept. */
@@ -330,12 +327,25 @@ async function planOf(req) {
         combined: !!a.combined,
         // Had a plan before: the words are "renew", not "discover".
         expired: !a.exam && await access.hadExpiredExamLicense(req.db, req.siteUser.id).catch(() => false),
+        // The free trial (running, or ended not long ago), for somebody without an exam plan.
+        trial: a.exam ? null : trials.publicTrial(a.trial),
     };
 }
 
-/** AI corrections left (writing, speaking) for a learner with a plan. */
+/**
+ * AI corrections left (writing, speaking). Without a plan the number is only shown: the
+ * subjects stay closed, whatever it is (a plan is checked where a test starts).
+ */
 async function creditsOf(req) {
-    if (!hasExamPlan(req) || req.siteAccess.staff) return null;
+    if (req.siteAccess.staff) return null;
+    if (!hasExamPlan(req)) {
+        try {
+            const row = await req.db.get('SELECT ee_credits, eo_credits FROM student_ai_credits WHERE user_id = $1', [req.siteUser.id]);
+            return { ee: Number(row?.ee_credits) || 0, eo: Number(row?.eo_credits) || 0 };
+        } catch {
+            return null;
+        }
+    }
     const balance = await aiCredits.getBalance(req.db, req.siteUser.id).catch(() => null);
     return balance ? { ee: Number(balance.ee_credits) || 0, eo: Number(balance.eo_credits) || 0 } : null;
 }
@@ -347,22 +357,33 @@ const skillParam = (req, res) => {
     return null;
 };
 
+/** What a gift opens in a skill: how many series, and the day the first of them closes. */
+function offerOf(offered) {
+    if (!offered || !offered.open.size) return null;
+    const all = [...offered.open.values()];
+    const ends = all.map(o => new Date(o.until).getTime());
+    // trial: they all come from the free trial, no gift among them.
+    return { series: offered.open.size, until: new Date(Math.min(...ends)).toISOString(), trial: all.every(o => o.trial) };
+}
+
 /* ── The practice page ── */
 
 router.get('/practice', async (req, res) => {
     try {
         const uid = req.siteUser.id;
-        const [shelves, counts, all, plan] = await Promise.all([
-            seriesCatalog(req.db), catalogCounts(req.db), examSpace.history(req.db, uid, { limit: 400 }), planOf(req),
+        const [shelves, counts, all, plan, offered] = await Promise.all([
+            seriesCatalog(req.db), catalogCounts(req.db), examSpace.history(req.db, uid, { limit: 400 }), planOf(req), offeredTo(req),
         ]);
         const skills = examSpace.SKILLS.map(skill => {
             const summary = examSpace.skillSummary(skill, all.filter(a => a.skill === skill));
             return {
                 skill,
                 total: counts[skill] || 0,
-                open: plan.exam,
+                open: opensAll(req, skill),
                 // How many series a learner without a plan may practise (reading, listening).
                 free: shelves[skill]?.free.length ? { series: shelves[skill].free.length, attempts_max: FREE_ATTEMPTS } : null,
+                // The series a gift opens on top of them, until this day.
+                offered: plan.exam ? null : offerOf(offered[skill]),
                 attempts: summary.attempts,
                 best: summary.best,
                 estimate: summary.estimate,
@@ -391,17 +412,21 @@ function bestOf(skill, raw) {
 
 /**
  * What the learner sees of each item: its name and figures, their own record
- * on it, and whether it is open (a plan), free (no plan needed) or premium.
+ * on it, and whether it is open (a plan), free (no plan needed: a free series,
+ * or one a gift opens until offered_until) or premium.
  */
-async function leavesFor(req, skill, rows, { free = [] } = {}) {
+async function leavesFor(req, skill, rows, { free = [], offered = null } = {}) {
     const type = (ROOM[skill] || SUBJECTS[skill]).type;
-    const plan = hasExamPlan(req);
+    const plan = opensAll(req, skill);
     const withRecord = await examRoom.attachLeafProgress(req.db, req.siteUser.id, rows.map(r => ({ ...r, type, content_id: r.id })));
+    const used = !plan && offered ? await usedOnOffered(req.db, skill, req.siteUser.id, offered.open) : null;
     return withRecord.map((r, i) => {
         const p = r.progress || { attempts: 0, best: null, last_at: null, running: false };
-        const isFree = free.includes(r.id);
+        const until = !plan && offered ? offered.open.get(r.id)?.until || null : null;
+        // A gift that has just ended leaves the test already begun open, so that it can be handed in.
+        const isFree = free.includes(r.id) || !!until || (!!offered && offered.closing.has(r.id) && p.running);
         const ready = r.questions === undefined || r.questions > 0;
-        const left = !plan && isFree ? Math.max(0, FREE_ATTEMPTS - p.attempts) : null;
+        const left = !plan && isFree ? Math.max(0, FREE_ATTEMPTS - (until ? used.get(r.id) || 0 : p.attempts)) : null;
         const gate = plan ? 'open' : isFree ? 'free' : 'premium';
         return {
             id: r.id,
@@ -414,7 +439,9 @@ async function leavesFor(req, skill, rows, { free = [] } = {}) {
             // The topic of a writing subject is part of what a plan opens: a locked card carries its name only.
             theme: gate === 'premium' ? null : r.theme || null,
             access: gate,
-            state: !ready ? 'soon' : p.running ? 'running' : p.attempts > 0 ? 'done' : 'new',
+            offered_until: until,
+            // A test left open on a series that is now closed is not something to resume.
+            state: !ready ? 'soon' : p.running && gate !== 'premium' ? 'running' : p.attempts > 0 ? 'done' : 'new',
             attempts: p.attempts,
             attempts_left: left,
             best: bestOf(skill, p.best),
@@ -428,16 +455,27 @@ router.get('/browse', async (req, res) => {
         const skill = examSpace.SKILLS.includes(req.query.skill) ? req.query.skill : null;
         if (!skill) return fail(res, 400, 'INVALID', 'Choose a skill.');
         const uid = req.siteUser.id;
-        const plan = hasExamPlan(req);
-        const base = { skill, plan: { exam: plan }, credits: await creditsOf(req), free_attempts: FREE_ATTEMPTS };
+        const plan = opensAll(req, skill);
+        const trial = hasExamPlan(req) ? null : trialNow(req);
+        const base = { skill, plan: { exam: plan, trial: plan && trial ? { until: trial.until } : null }, credits: await creditsOf(req), free_attempts: FREE_ATTEMPTS };
 
         if (ROOM[skill]) {
             const shelf = (await seriesCatalog(req.db))[skill];
-            // A free copy left open past its time is collected first, so that the list tells the truth.
-            if (!plan) for (const id of shelf.free) await settleAttempt(req.db, skill, id, uid, { limited: true });
-            const items = await leavesFor(req, skill, shelf.list.map(({ intro, description, ...s }) => s), { free: shelf.free });
+            const offered = plan ? null : (await offeredTo(req))[skill];
+            // A copy left open past its time is collected first, so that the list tells the truth.
+            if (!plan && shelf.list.length) {
+                const left = await req.db.all(
+                    `SELECT DISTINCT series_id FROM ${ROOM[skill].attempts} WHERE student_id = $1 AND completed_at IS NULL`, [uid]);
+                for (const id of left.map(r => Number(r.series_id))) {
+                    if (shelf.free.includes(id) || offered.open.has(id) || offered.closing.has(id)) {
+                        const gift = shelf.free.includes(id) ? null : offered.open.get(id) || offered.closing.get(id);
+                        await settleAttempt(req.db, skill, id, uid, { limited: true, since: gift?.since ?? null });
+                    }
+                }
+            }
+            const items = await leavesFor(req, skill, shelf.list.map(({ intro, description, ...s }) => s), { free: shelf.free, offered });
             return res.json({
-                ...base, level: 'series', path: [], folders: [], items, free_series: shelf.free.length,
+                ...base, level: 'series', path: [], folders: [], items, free_series: shelf.free.length, offered: offerOf(offered),
                 totals: { items: items.length, practised: items.filter(i => i.attempts > 0).length },
             });
         }
@@ -557,13 +595,14 @@ router.put('/goal', limit(30, HOUR), async (req, res) => {
     }
 });
 
-/* ── The exam room: the free series, in the Exam Simulator's own format ── */
+/* ── The exam room: the open series, in the Exam Simulator's own format ── */
 
 // The learner's space shows the Exam Simulator's own exam pages. Those pages
 // ask for /tcf/student/... addresses: the same addresses exist here, under
-// /room, behind the website session. They open the free series only. Any other
-// series is refused, for every account, with or without a plan (a plan is used
-// through the Exam Simulator's own addresses, behind its own checks).
+// /room, behind the website session. They open the free series, and those a gift
+// opens for this learner. Any other series is refused, for every account, with or
+// without a plan (a plan is used through the Exam Simulator's own addresses,
+// behind its own checks).
 
 const room = express.Router();
 router.use('/room/tcf/student', room);
@@ -572,34 +611,36 @@ const NOT_FREE = 'This series is part of the Exam Simulator plans. The free seri
 const NO_ATTEMPT = 'Attempt not found or already submitted';
 const USED = 'You have used your free attempts on this series.';
 
-/** The free series the address names, or null (the refusal is already sent) when it names anything else. */
-async function namedFreeSeries(req, res, skill, rawId) {
+const notOpen = (res) => fail(res, 403, 'NOT_FREE_TEST', NOT_FREE);
+/** The open series the address names, or null (the refusal is already sent) when it names anything else. */
+async function namedSeries(req, res, skill, rawId) {
     const id = intParam(rawId);
-    const series = id ? await freeSeriesById(req.db, skill, id) : null;
-    if (!series) fail(res, 403, 'NOT_FREE_TEST', NOT_FREE);
+    const series = id ? await openSeriesById(req, skill, id) : null;
+    if (!series) notOpen(res);
     return series;
 }
 
-/** True (after answering) when a learner without a plan has no free attempt left on this series. */
-async function freeAttemptsUsed(req, res, skill, seriesId) {
+/** True (after answering) when a learner without a plan has no attempt left on this series. */
+async function freeAttemptsUsed(req, res, skill, series) {
     if (hasExamPlan(req)) return false;
-    const done = await seriesRecord(req.db, skill, seriesId, req.siteUser.id);
-    if (done.attempts < FREE_ATTEMPTS) return false;
+    const done = await seriesRecord(req.db, skill, series.id, req.siteUser.id, series.since);
+    if (done.used < FREE_ATTEMPTS) return false;
     fail(res, 403, 'FREE_TESTS_USED', USED, { attempts_max: FREE_ATTEMPTS });
     return true;
 }
 
-// GET /room/tcf/student/:skill/series/:id: a free series without its answers, the learner's record, a running attempt
+// GET /room/tcf/student/:skill/series/:id: an open series without its answers, the learner's record, a running attempt
 room.get('/:skill/series/:id', async (req, res) => {
     try {
         const skill = skillParam(req, res);
         if (!skill) return undefined;
-        const series = await namedFreeSeries(req, res, skill, req.params.id);
+        const series = await namedSeries(req, res, skill, req.params.id);
         if (!series) return undefined;
         const uid = req.siteUser.id;
-        const running = await settleAttempt(req.db, skill, series.id, uid, { limited: !hasExamPlan(req) });
+        const running = await settleAttempt(req.db, skill, series.id, uid, { limited: !hasExamPlan(req), since: series.since });
+        if (series.gate === 'closing' && !running) return notOpen(res);
         const questions = await learnerQuestions(req.db, skill, series.id);
-        const record = await seriesRecord(req.db, skill, series.id, uid);
+        const record = await seriesRecord(req.db, skill, series.id, uid, series.since);
         // The first recordings and pictures are fetched while the learner reads the instructions.
         if (skill === 'co') {
             req.db.all('SELECT audio_kdrive_file_id, image_kdrive_file_id FROM tcf_co_questions WHERE series_id = $1 ORDER BY question_order ASC LIMIT 6', [series.id])
@@ -644,15 +685,17 @@ room.post('/:skill/series/:id/start', limit(12, HOUR), async (req, res) => {
     try {
         const skill = skillParam(req, res);
         if (!skill) return undefined;
-        const series = await namedFreeSeries(req, res, skill, req.params.id);
+        const series = await namedSeries(req, res, skill, req.params.id);
         if (!series) return undefined;
         const uid = req.siteUser.id;
 
-        const running = await settleAttempt(req.db, skill, series.id, uid, { limited: !hasExamPlan(req) });
+        const running = await settleAttempt(req.db, skill, series.id, uid, { limited: !hasExamPlan(req), since: series.since });
         if (running && skill === 'ce' && req.body?.restart !== true) {
             return res.json({ attempt_id: Number(running.id), remaining_seconds: secondsLeft(running), answers: readDraft(running.answers), resumed: true });
         }
-        if (await freeAttemptsUsed(req, res, skill, series.id)) return undefined;
+        // The gift has ended: the test already begun can be finished, not started again.
+        if (series.gate === 'closing') return notOpen(res);
+        if (await freeAttemptsUsed(req, res, skill, series)) return undefined;
         await dropOpenAttempts(req.db, skill, series.id, uid);
 
         const row = await req.db.get(
@@ -673,12 +716,12 @@ room.post('/:skill/series/:id/start', limit(12, HOUR), async (req, res) => {
     }
 });
 
-/** The learner's open attempt with this number, on a free series of the skill. */
-async function openFreeAttempt(req, skill, attemptId) {
+/** The learner's open attempt with this number, on an open series of the skill. */
+async function openLearnerAttempt(req, skill, attemptId) {
     const r = ROOM[skill];
     const row = await req.db.get(
         `SELECT series_id FROM ${r.attempts} WHERE id = $1 AND student_id = $2 AND completed_at IS NULL`, [attemptId, req.siteUser.id]);
-    if (!row || !(await freeSeriesById(req.db, skill, row.series_id))) return null;
+    if (!row || !(await openSeriesById(req, skill, row.series_id))) return null;
     const attempt = await openAttempt(req.db, skill, row.series_id, req.siteUser.id);
     return attempt && Number(attempt.id) === attemptId ? attempt : null;
 }
@@ -691,7 +734,7 @@ room.put('/:skill/attempts/:attemptId/progress', limit(900, HOUR), async (req, r
         const attemptId = intParam(req.params.attemptId);
         const list = req.body?.answers;
         if (!attemptId || !Array.isArray(list) || list.length > MAX_ANSWERS) return fail(res, 400, 'INVALID', 'answers array required');
-        const attempt = await openFreeAttempt(req, skill, attemptId);
+        const attempt = await openLearnerAttempt(req, skill, attemptId);
         if (!attempt) return fail(res, 404, 'NO_ATTEMPT', NO_ATTEMPT);
         if (isLate(attempt)) return fail(res, 409, 'TIME_UP', 'Time is up for this attempt.');
         await req.db.run(`UPDATE ${ROOM[skill].attempts} SET answers = $1 WHERE id = $2 AND completed_at IS NULL`,
@@ -708,7 +751,7 @@ room.post('/:skill/series/:id/submit', limit(30, HOUR), async (req, res) => {
     try {
         const skill = skillParam(req, res);
         if (!skill) return undefined;
-        const series = await namedFreeSeries(req, res, skill, req.params.id);
+        const series = await namedSeries(req, res, skill, req.params.id);
         if (!series) return undefined;
         const attemptId = intParam(req.body?.attempt_id);
         const list = req.body?.answers;
@@ -719,7 +762,7 @@ room.post('/:skill/series/:id/submit', limit(30, HOUR), async (req, res) => {
         const attempt = await openAttempt(req.db, skill, series.id, uid);
         if (!attempt || Number(attempt.id) !== attemptId) return fail(res, 404, 'NO_ATTEMPT', NO_ATTEMPT);
         // A copy opened beside the last free one is not graded: the count is read again here, not only at the start.
-        if (await freeAttemptsUsed(req, res, skill, series.id)) {
+        if (await freeAttemptsUsed(req, res, skill, series)) {
             await dropOpenAttempts(req.db, skill, series.id, uid);
             return undefined;
         }
@@ -750,7 +793,7 @@ room.get('/:skill/attempts/:attemptId/correction', limit(120, TEN_MINUTES), asyn
               WHERE a.id = $1 AND a.student_id = $2 AND a.completed_at IS NOT NULL`, [id, req.siteUser.id]);
         if (!attempt) return fail(res, 404, 'NOT_FOUND', 'Attempt not found');
         // A result on another series keeps its score here; its questions are read in the Exam Simulator, with a plan.
-        if (!(await freeSeriesById(req.db, skill, attempt.series_id))) {
+        if (!(await openSeriesById(req, skill, attempt.series_id))) {
             return fail(res, 403, 'PLAN_REQUIRED', 'The correction of this series needs an active exam plan.');
         }
         let answers = attempt.answers;
@@ -772,12 +815,12 @@ room.get('/:skill/attempts/:attemptId/correction', limit(120, TEN_MINUTES), asyn
     }
 });
 
-/* ── Pictures and recordings of the free series ── */
+/* ── Pictures and recordings of the open series ── */
 
 const IMAGE_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif' };
 const mediaLimit = limit(600, TEN_MINUTES);
 
-/** Sends a file of a free series. Kept by the learner's own browser for an hour, never by anything shared. */
+/** Sends a file of an open series. Kept by the learner's own browser for an hour, never by anything shared. */
 async function sendFile(res, fileId, type) {
     const buf = await examRoom.getExamMedia(fileId);
     res.setHeader('Cache-Control', 'private, max-age=3600');
@@ -801,7 +844,7 @@ room.get('/ce/questions/:id/image', mediaLimit, async (req, res) => {
         const id = intParam(req.params.id);
         const q = id ? await req.db.get('SELECT series_id, image_url FROM tcf_ce_questions WHERE id = $1', [id]) : null;
         const ref = q && examRoom.ceImageRef(q.image_url);
-        if (!ref || !(await freeSeriesById(req.db, 'ce', q.series_id))) return noFile(res);
+        if (!ref || !(await filesOf(req, 'ce', q.series_id))) return noFile(res);
         return await sendFile(res, ref.fileId, IMAGE_TYPES[ref.ext] || 'image/png');
     } catch (err) {
         return mediaFailed(res, err);
@@ -816,7 +859,7 @@ room.get('/co/questions/:id/audio', mediaLimit, async (req, res) => {
     try {
         const id = intParam(req.params.id);
         const q = id ? await coQuestion(req.db, id) : null;
-        if (!q || !q.audio_kdrive_file_id || !(await freeSeriesById(req.db, 'co', q.series_id))) return noFile(res);
+        if (!q || !q.audio_kdrive_file_id || !(await filesOf(req, 'co', q.series_id))) return noFile(res);
         // Sent as plain bytes, as the Exam Simulator does: the player gives them their type.
         return await sendFile(res, q.audio_kdrive_file_id, 'application/octet-stream');
     } catch (err) {
@@ -829,7 +872,7 @@ room.get('/co/questions/:id/image', mediaLimit, async (req, res) => {
     try {
         const id = intParam(req.params.id);
         const q = id ? await coQuestion(req.db, id) : null;
-        if (!q || !q.image_kdrive_file_id || !(await freeSeriesById(req.db, 'co', q.series_id))) return noFile(res);
+        if (!q || !q.image_kdrive_file_id || !(await filesOf(req, 'co', q.series_id))) return noFile(res);
         return await sendFile(res, q.image_kdrive_file_id, IMAGE_TYPES[path.extname(q.image_file_name || '').toLowerCase()] || 'image/jpeg');
     } catch (err) {
         return mediaFailed(res, err);
@@ -839,7 +882,7 @@ room.get('/co/questions/:id/image', mediaLimit, async (req, res) => {
 // GET /room/tcf/student/co/series/:id/intro-audio: the spoken instructions of a listening series
 room.get('/co/series/:id/intro-audio', mediaLimit, async (req, res) => {
     try {
-        const series = await freeSeriesById(req.db, 'co', intParam(req.params.id));
+        const series = await filesOf(req, 'co', intParam(req.params.id));
         if (!series || !series.intro) return noFile(res);
         return await sendFile(res, series.intro, 'application/octet-stream');
     } catch (err) {
@@ -847,7 +890,7 @@ room.get('/co/series/:id/intro-audio', mediaLimit, async (req, res) => {
     }
 });
 
-// Anything else under /room is not part of the free series.
+// Anything else under /room is not part of the open series.
 room.use((req, res) => fail(res, 404, 'NOT_FOUND', 'Not found.'));
 
 /* ── "I would like this plan" (when it cannot be bought online) ── */

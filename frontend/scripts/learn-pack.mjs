@@ -63,6 +63,7 @@ try {
   const { DICTATIONS } = await vite.ssrLoadModule('/src/learn/practice/dictation/catalog.ts');
   const { DICTATION_VOICES } = await vite.ssrLoadModule('/src/learn/practice/dictation/types.ts');
   const { countWords } = await vite.ssrLoadModule('/src/learn/practice/dictation/diff.ts');
+  const { DRILLS } = await vite.ssrLoadModule('/src/learn/practice/drills/meta.ts');
 
   // ── 1. The access lists, from module 1 of each path ──
   const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -88,6 +89,8 @@ try {
       }
     }
   }
+  // Grammar and vocabulary practice: its own list says which ones open the collection.
+  DRILLS.forEach(d => { if (d.open) (d.open === 'visitor' ? visitor : free).items.add(`drill:${d.id}`); });
   visitor.courses.forEach(c => free.courses.add(c));
   visitor.items.forEach(i => free.items.add(i));
   visitor.ladders.forEach((lv, c) => { if (!free.ladders.has(c)) free.ladders.set(c, new Set()); lv.forEach(l => free.ladders.get(c).add(l)); });
@@ -136,10 +139,10 @@ try {
   removeDir(`${OUT}.tmp`);
   const TMP = `${OUT}.tmp`;
   fs.mkdirSync(path.join(TMP, 'courses'), { recursive: true });
-  for (const kind of ['text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'game']) {
+  for (const kind of ['text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'drill', 'game']) {
     fs.mkdirSync(path.join(TMP, 'practice', kind), { recursive: true });
   }
-  for (const dir of ['courses', 'practice/texts', 'practice/ear', 'practice/dialogues']) {
+  for (const dir of ['courses', 'practice/texts', 'practice/ear', 'practice/drills', 'practice/dialogues']) {
     fs.mkdirSync(path.join(TMP, 'public', dir), { recursive: true });
   }
 
@@ -281,6 +284,29 @@ try {
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
       }));
       addSamples('practice/ear', id, [course.items, course.rule], { id }, 2);
+    }
+  }
+
+  // 4b2. Grammar and vocabulary practice
+  const drillMeta = new Map(DRILLS.map(d => [d.id, d]));
+  const drillFiles = fs.readdirSync(path.join(root, 'src/learn/practice/drills/content')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
+  for (const id of drillFiles) {
+    if (!drillMeta.has(id)) throw new Error(`practice/drills/content/${id}.ts is not in practice/drills/meta.ts`);
+    const drill = (await vite.ssrLoadModule(`/src/learn/practice/drills/content/${id}.ts`)).default;
+    if (drill.id !== id) throw new Error(`practice/drills/content/${id}.ts says id ${drill.id}`);
+    const tier = itemTierOf('drill', id);
+    practiceCounts[tier]++;
+    locales.practice('drill', id, drill, tier);
+    if (tier === 'visitor') {
+      openTexts.push(JSON.stringify(drill));
+    } else {
+      lockedTexts.push(JSON.stringify(drill));
+      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'drills', `${id}.json`), JSON.stringify({ id, locked: tier }));
+      fs.writeFileSync(path.join(TMP, 'practice', 'drill', `${id}.json`), JSON.stringify({
+        id, tier, data: drill,
+        audio: { keys: [], sealed: [] },
+      }));
+      addSamples('practice/drill', id, [drill.steps, drill.exam], { id }, 3);
     }
   }
 
@@ -698,6 +724,8 @@ function publicSourceText(visitorLists, rootDir) {
       if (tm && !visitorLists.items.has(`text:${tm[1]}`)) continue;
       const em = /^learn\/practice\/ear\/courses\/(.+)\.ts$/.exec(rel);
       if (em && !visitorLists.items.has(`ear:${em[1]}`)) continue;
+      const pm = /^learn\/practice\/drills\/content\/(.+)\.ts$/.exec(rel);
+      if (pm && !visitorLists.items.has(`drill:${pm[1]}`)) continue;
       if (/^learn\/practice\/dialogues\/content\/.+\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/(missions|missionSeries)\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/dictation\/data.*\.ts$/.test(rel)) continue;

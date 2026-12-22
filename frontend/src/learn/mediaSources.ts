@@ -19,6 +19,7 @@ import type { Dialogue } from './practice/dialogues/types';
 import { DIALOGUES, dialogueCoverKey } from './practice/dialogues/meta';
 import { DICTATIONS } from './practice/dictation/catalog';
 import { DICTATION_VOICES } from './practice/dictation/types';
+import { DRILLS } from './practice/drills/meta';
 import type { Lesson, Step, Voice } from './types';
 
 const modules = import.meta.glob<{ default: Lesson[] }>('./content/courses/*.ts', { eager: true });
@@ -134,6 +135,8 @@ export function collectMedia({ courses = true }: { courses?: boolean } = {}) {
     mod.default.examples.forEach(e => { seal(e.say, e.voice); if (e.natural) seal(e.natural, e.voice); });
     mod.default.items.forEach(it => seal(it.say, it.voice));
   }
+  // Grammar and vocabulary practice: a picture each.
+  DRILLS.forEach(d => images.add(d.image));
   // Dialogues: a picture each, and every line in its speaker's voice.
   DIALOGUES.forEach(d => images.add(dialogueCoverKey(d)));
   for (const mod of Object.values(dialogueModules)) {

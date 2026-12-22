@@ -30,6 +30,7 @@ import { DIALOGUES, dialoguePath } from '../dialogues/meta';
 import { EAR, earPath } from '../ear/meta';
 import { LISTENING, exercisePath, listeningPath } from '../listening/catalog';
 import { DICTATIONS, dictationCoursePath, dictationPath } from '../dictation/catalog';
+import { DRILLS, drillPath, drillsOf, drillsPath } from '../drills/meta';
 import { skillOverview } from '../overview';
 import { SkillTabs } from '../parts';
 import { minutesText } from '../../minutes';
@@ -41,7 +42,7 @@ const HOW_ICONS = [<ClockCircleOutlined />, <SoundOutlined />, <CheckOutlined />
 interface QuickPick {
   id: string;
   tierKey: string;
-  kind: 'text' | 'mission' | 'dialogue' | 'ear' | 'doc';
+  kind: 'text' | 'mission' | 'dialogue' | 'ear' | 'doc' | 'drill';
   badge: string;
   title: string;
   summary: string;
@@ -67,7 +68,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
   const readingTotal = TEXTS.length + MISSIONS.length;
   const listeningTotal = DIALOGUES.length + EAR.length + LISTENING.length;
   const dictationTotal = DICTATIONS.length;
-  const totalAll = readingTotal + listeningTotal + dictationTotal;
+  const totalAll = readingTotal + listeningTotal + dictationTotal + DRILLS.length;
 
   // Build 4 curated 1-click quick-start activities for the selected CEFR level.
   const quickPicks = useMemo<QuickPick[]>(() => {
@@ -86,7 +87,21 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
         to: textPath(txt, lang),
       });
     }
-    const mis = MISSIONS.find(m => m.level === pickLevel);
+    const drill = DRILLS.find(d => d.level === pickLevel && !d.span);
+    if (drill) {
+      out.push({
+        id: `g-${drill.id}`,
+        tierKey: `drill:${drill.id}`,
+        kind: 'drill',
+        badge: drill.skill === 'grammar' ? (lang === 'fr' ? 'Grammaire' : 'Grammar') : (lang === 'fr' ? 'Vocabulaire' : 'Vocabulary'),
+        title: drill.title,
+        summary: tx(drill.summary, lang),
+        meta: `${drill.exercises} ex. · ${minutesText(drill.minutes, lang)}`,
+        level: drill.level,
+        to: drillPath(drill, lang),
+      });
+    }
+    const mis = drill ? undefined : MISSIONS.find(m => m.level === pickLevel);
     if (mis) {
       out.push({
         id: `m-${mis.id}`,
@@ -219,6 +234,18 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
     const studios = openSkills.map(s => {
       const isReading = s.id === 'reading';
       const isListening = s.id === 'listening';
+      if (s.id === 'grammar' || s.id === 'vocabulary') {
+        const series = drillsOf(s.id).filter(d => d.format === 'exam').length;
+        return {
+          s,
+          total: drillsOf(s.id).length,
+          span: 'A1–C2',
+          parts: [
+            { label: fr ? 'Exercices interactifs' : 'Interactive exercises', count: drillsOf(s.id).length - series, to: drillsPath(s.id, lang) },
+            { label: fr ? 'Séries d’examen' : 'Exam series', count: series, to: `${drillsPath(s.id, lang)}#exam` },
+          ],
+        };
+      }
       return {
         s,
         total: isReading ? readingTotal : isListening ? listeningTotal : dictationTotal,
@@ -368,6 +395,18 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
                     <ArrowRightOutlined className="px-hc-go" aria-hidden />
                   </Link>
                 </li>
+                {openSkills.filter(s => s.id === 'grammar' || s.id === 'vocabulary').map(s => (
+                  <li key={s.id}>
+                    <Link to={s.path!}>
+                      <span className="px-hc-ico">{s.icon}</span>
+                      <span>
+                        <strong>{s.id === 'grammar' ? (lang === 'fr' ? 'Atelier de grammaire' : 'Grammar studio') : (lang === 'fr' ? 'Atelier de vocabulaire' : 'Vocabulary studio')}</strong>
+                        <small>{s.count} · A1–C2</small>
+                      </span>
+                      <ArrowRightOutlined className="px-hc-go" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
               </ul>
               <Link to={placementPath(lang)} className="px-hc-foot">
                 <ThunderboltOutlined aria-hidden />
@@ -391,13 +430,16 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
             <p>{p.skillsSub}</p>
           </header>
 
-          <ul className="px-flagships is-three">
+          <ul className="px-flagships is-five">
             {openSkills.map(s => {
               const isReading = s.id === 'reading';
               const isListening = s.id === 'listening';
-              const total = isReading ? readingTotal : isListening ? listeningTotal : dictationTotal;
+              const drills = s.id === 'grammar' || s.id === 'vocabulary' ? drillsOf(s.id) : null;
+              const total = drills ? drills.length : isReading ? readingTotal : isListening ? listeningTotal : dictationTotal;
               const levelSpan = isReading ? 'A1–C1' : 'A1–C2';
-              const subtracks = isReading
+              const subtracks = drills
+                ? drills.filter(d => !d.span).slice(0, 2).map(d => ({ label: d.title, count: d.level as string | number, to: drillPath(d, lang), icon: s.icon }))
+                : isReading
                 ? [
                     { label: lang === 'fr' ? 'Textes avec audio' : 'Texts with audio', count: TEXTS.length, to: `${readingPath(lang)}#texts`, icon: <ReadOutlined /> },
                     { label: lang === 'fr' ? 'Missions de lecture' : 'Reading missions', count: MISSIONS.length, to: `${readingPath(lang)}#missions`, icon: <CompassOutlined /> },
@@ -465,7 +507,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
           </ul>
 
           {/* Compact Upcoming Skills Roadmap */}
-          <div className="px-roadmap" aria-label={p.soonCard}>
+          {upcomingSkills.length > 0 && <div className="px-roadmap" aria-label={p.soonCard}>
             <div className="px-roadmap-head">
               <span className="px-roadmap-pill"><ClockCircleOutlined aria-hidden /> {p.soonCard}</span>
               <p>{p.soonNote}</p>
@@ -481,7 +523,7 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </section>
 

@@ -31,6 +31,7 @@ const { checkEmail, cleanEmail, emailKey, maskEmail } = require('../services/ema
 const { passwordProblem } = require('../services/passwordPolicy');
 const { validateWhatsApp, cleanFrenchLevel } = require('../services/phoneValidation');
 const access = require('../services/learnAccess');
+const trials = require('../services/learnTrials');
 const site = require('../services/siteSession');
 const google = require('../services/googleAuth');
 const billing = require('../services/billing');
@@ -456,7 +457,7 @@ router.post('/exam-portal-token', site.siteAuth({ required: true }), portalToken
 
         let examAccess = null;
         if (fresh.role === 'learner') {
-            const examLic = await access.activeExamLicense(req.db, fresh);
+            const examLic = await access.examPass(req.db, fresh);
             if (!examLic) {
                 const expired = await access.hadExpiredExamLicense(req.db, fresh.id);
                 return fail(
@@ -707,6 +708,7 @@ async function completeSignup(req, res, row) {
     }
     if (!user) return fail(res, 409, 'EMAIL_TAKEN', 'An account already uses this email. Please sign in.');
     await access.logAccess(req.db, { userId: user.id, action: 'signup', detail: { source: 'email' } });
+    await trials.startFor(req.db, user, { ip: ipOf(req) });
     return signedIn(req, res, user, { created: true });
 }
 
@@ -1301,6 +1303,7 @@ router.post('/google/complete', async (req, res) => {
         site.clearFlowCookie(res, 'lfwn_gn');
         if (!user) return fail(res, 409, 'EMAIL_TAKEN', 'An account already exists with this email. Please sign in instead.');
         await access.logAccess(req.db, { userId: user.id, action: 'signup', detail: { source: 'google' } });
+        await trials.startFor(req.db, user, { ip: ipOf(req) });
         return signedIn(req, res, user, { created: true, next: g.next });
     } catch (err) {
         console.error('[site-auth] Google sign-up failed:', err.message);

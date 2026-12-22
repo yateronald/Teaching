@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRightOutlined, BookOutlined, CloseOutlined, CustomerServiceOutlined,
   DownOutlined, EditOutlined, PlayCircleOutlined, ReadOutlined, SearchOutlined,
+  ApartmentOutlined,
 } from '@ant-design/icons';
 import { imageUrl } from '../categories';
 import { openPremiumModal } from '../account/premiumModal';
@@ -38,6 +39,7 @@ const KIND_ICON: Record<SearchKind, ReactNode> = {
   dictation: <EditOutlined />,
   listening: <CustomerServiceOutlined />,
   reading: <ReadOutlined />,
+  drill: <ApartmentOutlined />,
   game: <PlayCircleOutlined />,
 };
 
@@ -102,6 +104,7 @@ export function AcademySearchResults({
       dictation: 0,
       listening: 0,
       reading: 0,
+      drill: 0,
       game: 0,
     };
     const words = foldSearch(query.trim()).split(/\s+/).filter(Boolean);
@@ -120,6 +123,7 @@ export function AcademySearchResults({
     ['dictation', c.dictations],
     ['listening', c.listening],
     ['reading', c.reading],
+    ['drill', c.drills],
     ['game', c.games],
   ];
 

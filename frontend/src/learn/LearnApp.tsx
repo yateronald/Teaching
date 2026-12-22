@@ -42,6 +42,10 @@ import DialoguePage from './practice/dialogues/DialoguePage';
 import { loadDialogue } from './practice/dialogues/registry';
 import DictationLibraryPage from './practice/dictation/DictationLibraryPage';
 import DictationCoursePage from './practice/dictation/DictationCoursePage';
+import DrillLibraryPage from './practice/drills/DrillLibraryPage';
+import DrillPage from './practice/drills/DrillPage';
+import { drillPath } from './practice/drills/meta';
+import { loadDrill } from './practice/drills/registry';
 import { loadAdvanced } from './practice/listening/advanced';
 import { loadText } from './practice/registry';
 import { itemTier } from './access';
@@ -137,6 +141,8 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
     case 'dialogue': return gate(`dialogue:${route.dialogue.id}`, route.dialogue.title, both(route.dialogue, dialoguePath), <DialoguePage key={route.dialogue.id} lang={route.lang} meta={route.dialogue} />, dialogueCoverKey(route.dialogue));
     case 'dictation': return <DictationLibraryPage lang={route.lang} />;
     case 'dictation-course': return gate(`dictation:${route.dictation.id}`, route.dictation.title, both(route.dictation, dictationCoursePath), <DictationCoursePage key={route.dictation.id} lang={route.lang} course={route.dictation} />, route.dictation.image);
+    case 'drills': return <DrillLibraryPage key={route.skill} lang={route.lang} skill={route.skill} />;
+    case 'drill': return gate(`drill:${route.drill.id}`, route.drill.title, both(route.drill, drillPath), <DrillPage key={route.drill.id} lang={route.lang} meta={route.drill} />, route.drill.image);
     default: return <Missing lang={lang} />;
   }
 }
@@ -153,6 +159,7 @@ export async function prepareForPath(pathname: string) {
   }
   if (route.type === 'text' && itemTier(`text:${route.text.id}`) === 'visitor') await loadText(route.text.id);
   if (route.type === 'ear-course' && itemTier(`ear:${route.ear.id}`) === 'visitor') await loadEar(route.ear.id);
+  if (route.type === 'drill' && itemTier(`drill:${route.drill.id}`) === 'visitor') await loadDrill(route.drill.id);
   if (route.type === 'dialogue' && itemTier(`dialogue:${route.dialogue.id}`) === 'visitor') await loadDialogue(route.dialogue.id, route.dialogue.theme);
   if (route.type === 'listening-exercise' && route.exercise.lazy && itemTier(`doc:${route.exercise.id}`) === 'visitor') await loadAdvanced(route.exercise.level);
   // Level pages list the lesson of each levelled course at that level.

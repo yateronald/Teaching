@@ -1,6 +1,6 @@
 // Support emails of the learning space: "you have an answer" to the learner,
 // and (only when an address is configured) "a new ticket" to the team.
-// English or French, in the language the ticket was written in.
+// In English, like every email (../language.js).
 const { baseHtml, ctaButton, escapeHtml } = require('./base');
 
 const p = (html) => `<p style="margin:0 0 16px; font-size:14.5px; color:#475569; line-height:1.65;">${html}</p>`;
@@ -51,4 +51,4 @@ function supportNewTicket({ ref, subject, body, from, url }) {
     };
 }
 
-module.exports = { supportReply, supportNewTicket };
+module.exports = require('../language').inMailLanguage({ supportReply, supportNewTicket });

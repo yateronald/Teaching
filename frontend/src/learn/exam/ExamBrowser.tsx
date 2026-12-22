@@ -13,7 +13,7 @@ import type { Lang } from '../types';
 import { EmptyState } from '../workspace/Page';
 import { isTestSkill, loadBrowse, type Browse, type BrowseFolder, type BrowseItem, type SkillKey } from './api';
 import { examCopy, type ExamCopy } from './copy';
-import { SKILL_ICON, agoOf, errorLine, skillStyle } from './parts';
+import { SKILL_ICON, agoOf, errorLine, fmtDate, skillStyle } from './parts';
 import { jobKey, type ExamRoomHost, type RoomJob } from './room';
 
 export interface BrowseAt { skill: SkillKey; year: number | null; month: number | null }
@@ -140,7 +140,9 @@ export function ExamBrowser({ lang, at, go, onPlans, room, version }: {
     }
     // Writing and speaking use one AI correction per new attempt: none left, the Exam Simulator's own notice says so.
     if ((skill === 'ee' || skill === 'eo') && shown?.credits && shown.credits[skill] <= 0 && it.state !== 'running') {
-      void room.open({ kind: 'credits', skill }, 'portal');
+      // On the free trial there is nothing to wait for: the plans.
+      if (shown.plan.trial) onPlans(skill);
+      else void room.open({ kind: 'credits', skill }, 'portal');
       return;
     }
     void room.open(jobOf(it), 'portal');
@@ -148,7 +150,7 @@ export function ExamBrowser({ lang, at, go, onPlans, room, version }: {
 
   const filters: { key: Filter; label: string; n: number }[] = [
     { key: 'all', label: c.all, n: counts.all },
-    ...(!hasPlan && counts.free > 0 && counts.free < counts.all ? [{ key: 'free' as Filter, label: c.filterFree, n: counts.free }] : []),
+    ...(!hasPlan && counts.free > 0 && counts.free < counts.all ? [{ key: 'free' as Filter, label: shown?.offered ? c.filterOpen : c.filterFree, n: counts.free }] : []),
     { key: 'todo', label: c.filterTodo, n: counts.todo },
     ...(counts.done > 0 ? [{ key: 'done' as Filter, label: c.filterDone, n: counts.done }] : []),
   ];
@@ -260,7 +262,7 @@ export function ExamBrowser({ lang, at, go, onPlans, room, version }: {
             );
           })}
           {visibleItems.map((it, i) => (
-            <ItemCard key={it.id} c={c} it={it} corrected={corrected} fallback={c.format[skill]} index={visibleFolders.length + i}
+            <ItemCard key={it.id} c={c} it={it} corrected={corrected} fallback={c.format[skill]} index={visibleFolders.length + i} trial={!!shown.offered?.trial}
               busy={room.opening === jobKey(jobOf(it))} onOpen={() => openItem(it)} />
           ))}
         </div>
@@ -273,12 +275,14 @@ export function ExamBrowser({ lang, at, go, onPlans, room, version }: {
 
 function AccessBox({ c, data, skill, onPlans }: { c: ExamCopy; data: Browse; skill: SkillKey; onPlans: () => void }) {
   const corrected = skill === 'ee' || skill === 'eo';
+  const left = corrected && data.credits ? data.credits[skill as 'ee' | 'eo'] : null;
   if (data.plan.exam) {
-    const left = corrected && data.credits ? data.credits[skill as 'ee' | 'eo'] : null;
+    const trial = data.plan.trial ?? null;
     return left != null ? (
       <aside className={`exb-box is-credits${left <= 0 ? ' is-empty' : ''}`}>
         <ThunderboltFilled aria-hidden />
-        <div><strong>{c.boxCredits(left, skill)}</strong><span>{c.boxCreditsNote}</span></div>
+        <div><strong>{c.boxCredits(left, skill)}</strong><span>{!trial ? c.boxCreditsNote : left > 0 ? c.boxTrialNote(fmtDate(trial.until, c)) : c.trialUsedUp}</span></div>
+        {trial && left <= 0 && <button type="button" className="ex-gold" onClick={onPlans}><CrownFilled aria-hidden /> {c.seePlans}</button>}
       </aside>
     ) : (
       <aside className="exb-box is-open">
@@ -288,12 +292,16 @@ function AccessBox({ c, data, skill, onPlans }: { c: ExamCopy; data: Browse; ski
     );
   }
   const free = data.free_series ?? 0;
+  const offered = corrected ? null : data.offered ?? null;
+  // Credits the learner still has, without a plan to use them.
+  const kept = left != null && left > 0 ? left : 0;
   return (
     <aside className={`exb-box ${!corrected && free > 0 ? 'is-free' : 'is-premium'}`}>
       {!corrected && free > 0 ? <GiftFilled aria-hidden /> : <CrownFilled aria-hidden />}
       <div>
-        <strong>{!corrected && free > 0 ? c.boxFreeTitle(free) : c.premium}</strong>
-        <span>{!corrected && free > 0 ? c.boxFreeText(data.free_attempts) : c.boxPremiumText}</span>
+        <strong>{offered ? c.boxOfferTitle(free + offered.series) : !corrected && free > 0 ? c.boxFreeTitle(free) : kept ? c.boxCredits(kept, skill) : c.premium}</strong>
+        <span>{offered ? (offered.trial ? c.boxTrialText : c.boxOfferText)(offered.series, fmtDate(offered.until, c), data.free_attempts)
+          : !corrected && free > 0 ? c.boxFreeText(data.free_attempts) : kept ? c.boxCreditsKept : c.boxPremiumText}</span>
       </div>
       <button type="button" className="ex-gold" onClick={onPlans}><CrownFilled aria-hidden /> {c.seePlans}</button>
     </aside>
@@ -302,8 +310,10 @@ function AccessBox({ c, data, skill, onPlans }: { c: ExamCopy; data: Browse; ski
 
 /* ── One series or one subject ── */
 
-function ItemCard({ c, it, corrected, fallback, index, busy, onOpen }: {
+function ItemCard({ c, it, corrected, fallback, index, busy, trial, onOpen }: {
   c: ExamCopy; it: BrowseItem; corrected: boolean; fallback: string; index: number; busy: boolean; onOpen: () => void;
+  /** The series opened here come from the free trial (otherwise from a gift). */
+  trial: boolean;
 }) {
   const locked = it.access === 'premium';
   const running = it.state === 'running';
@@ -331,7 +341,7 @@ function ItemCard({ c, it, corrected, fallback, index, busy, onOpen }: {
         <strong>{it.name}</strong>
         {best?.cefr ? <span className="exb-level">{best.cefr}</span>
           : gold ? <LockFilled className="exb-lock" aria-hidden />
-            : it.access === 'free' && <span className="exb-free">{c.tagFree}</span>}
+            : it.access === 'free' && <span className="exb-free">{it.offered_until ? (trial ? c.tagTrial : c.tagOffered) : c.tagFree}</span>}
       </span>
       <span className={`exb-item-line${corrected && !running ? ' is-theme' : ''}`}>{line}</span>
       <span className="exb-item-rule" aria-hidden>{best && <i style={{ width: `${Math.min(100, Math.round((best.score / best.max) * 100))}%` }} />}</span>

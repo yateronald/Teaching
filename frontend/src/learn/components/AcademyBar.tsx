@@ -7,6 +7,7 @@ import {
   CompassOutlined, CustomerServiceOutlined, DownOutlined, EditOutlined,
   ReadOutlined, SearchOutlined, ThunderboltOutlined,
   TrophyOutlined,
+  ApartmentOutlined,
 } from '@ant-design/icons';
 import { CATEGORIES } from '../categories';
 import { COURSES } from '../catalog';
@@ -14,12 +15,13 @@ import { GAMES, gamesPath } from '../games/meta';
 import { THEME_COLLECTIONS } from '../libraryCatalog';
 import { LEVEL_COPY, levelPath } from '../levels';
 import { hubPath, libraryCollectionPath, libraryPath, placementPath, progressPath, resolveLearnPath } from '../paths';
-import { TEXTS, practicePath, readingPath } from '../practice/meta';
+import { TEXTS, practicePath, readingPath, skillById } from '../practice/meta';
 import { MISSIONS } from '../practice/missions';
 import { DIALOGUES } from '../practice/dialogues/meta';
 import { EAR } from '../practice/ear/meta';
 import { LISTENING, listeningPath } from '../practice/listening/catalog';
 import { DICTATIONS, dictationPath } from '../practice/dictation/catalog';
+import { drillsOf, drillsPath } from '../practice/drills/meta';
 import { LEVELS, tx, type Lang, type Level } from '../types';
 import { getStepCompletion, useActivitySnapshot, useStudyPath } from '../studyPath/activityStore';
 import { TOTAL_ACADEMY_ITEMS, buildStudyPlan, levelActivityStats } from '../studyPath/builder';
@@ -257,6 +259,8 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
     route.type === 'dialogue' ||
     route.type === 'dictation' ||
     route.type === 'dictation-course' ||
+    route.type === 'drills' ||
+    route.type === 'drill' ||
     route.type === 'games' ||
     route.type === 'game';
 
@@ -461,6 +465,18 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
                         <ArrowRightOutlined />
                       </Link>
                     </li>
+                    {(['grammar', 'vocabulary'] as const).map(id => (
+                      <li key={id}>
+                        <Link to={drillsPath(id, lang)} onClick={() => setMenu(null)}>
+                          {id === 'grammar' ? <ApartmentOutlined /> : <BookOutlined />}
+                          <span>
+                            <strong>{tx(skillById(id).name, lang)}</strong>
+                            <small>{drillsOf(id).length} {lang === 'fr' ? 'exercices interactifs · A1–C2' : 'interactive exercises · A1–C2'}</small>
+                          </span>
+                          <ArrowRightOutlined />
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
 
                   <div className="ac-lib-foot-links">

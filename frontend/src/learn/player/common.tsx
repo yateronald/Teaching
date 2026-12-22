@@ -15,7 +15,8 @@ export function Rich({ text, className }: { text: string; className?: string }) 
     <span className={className}>
       {parts.map((p, i) => {
         if (p.startsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
-        if (p.startsWith('__')) return <mark key={i} className="lx-hl">{p.slice(2, -2)}</mark>;
+        // Both ends: a sentence may begin with a blank (« ___ gèle »).
+        if (/^__[^_]+__$/.test(p)) return <mark key={i} className="lx-hl">{p.slice(2, -2)}</mark>;
         return <React.Fragment key={i}>{p}</React.Fragment>;
       })}
     </span>

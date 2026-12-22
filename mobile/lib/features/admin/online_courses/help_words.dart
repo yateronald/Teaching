@@ -82,6 +82,8 @@ class HelpWords {
         return fr ? 'Gratuit' : 'Free';
       case 'visitor':
         return fr ? 'Visiteur' : 'Visitor';
+      case 'trial':
+        return fr ? 'Essai gratuit' : 'Free trial';
       case 'standard':
         return 'Standard';
       case 'exam':

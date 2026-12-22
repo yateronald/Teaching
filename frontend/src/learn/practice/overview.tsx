@@ -11,6 +11,7 @@ import { LISTENING } from './listening/catalog';
 import { EAR } from './ear/meta';
 import { DIALOGUES } from './dialogues/meta';
 import { DICTATIONS } from './dictation/catalog';
+import { drillLevels, drillsOf } from './drills/meta';
 import type { SkillId } from './types';
 
 export interface SkillOverview {
@@ -29,7 +30,7 @@ export interface SkillOverview {
 }
 
 const IMAGE: Record<SkillId, string> = {
-  reading: 'cat-reading', listening: 'cat-listening', dictation: 'cat-spelling', grammar: 'cat-grammar', vocabulary: 'cat-beginner',
+  reading: 'cat-reading', listening: 'cat-listening', dictation: 'cat-spelling', grammar: 'drill-les-pronoms-a-leur-place', vocabulary: 'drill-chez-moi',
 };
 const ICON: Record<SkillId, ReactNode> = {
   reading: <ReadOutlined />, listening: <CustomerServiceOutlined />, dictation: <EditOutlined />, grammar: <ApartmentOutlined />, vocabulary: <BookOutlined />,
@@ -56,6 +57,7 @@ export function skillOverview(lang: Lang): SkillOverview[] {
     if (s.id === 'dictation') {
       return { ...base, path: skillPath(s, lang), count: c.skill.dictation.count(DICTATIONS.length), levels: at(DICTATIONS.map(d => d.level)) };
     }
-    return { ...base, path: skillPath(s, lang), count: undefined };
+    const drills = drillsOf(s.id);
+    return { ...base, path: skillPath(s, lang), count: c.skill[s.id].count(drills.length), levels: at(drills.flatMap(drillLevels)) };
   });
 }

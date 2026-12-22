@@ -29,6 +29,10 @@ import { checkDialogue } from './practice/dialogues/check';
 import { registerDialogue } from './practice/dialogues/registry';
 import type { Dialogue } from './practice/dialogues/types';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './practice/dictation/catalog';
+import { DRILLS, drillPath, drillsPath } from './practice/drills/meta';
+import { checkDrill } from './practice/drills/check';
+import { registerDrill } from './practice/drills/registry';
+import type { Drill } from './practice/drills/types';
 import { c1Listening } from './practice/listening/c1';
 import { c2Listening } from './practice/listening/c2';
 import { registerAdvanced } from './practice/listening/advanced';
@@ -37,6 +41,7 @@ import { accountPath, type AccountPage } from './account/paths';
 const modules = import.meta.glob<{ default: Lesson[]; about?: CourseAbout }>('./content/courses/*.ts', { eager: true });
 const textModules = import.meta.glob<{ default: ReadingText }>('./practice/texts/*.ts', { eager: true });
 const earModules = import.meta.glob<{ default: EarCourse }>('./practice/ear/courses/*.ts', { eager: true });
+const drillModules = import.meta.glob<{ default: Drill }>('./practice/drills/content/*.ts', { eager: true });
 const dialogueModules = import.meta.glob<{ default: Record<string, Dialogue> }>('./practice/dialogues/content/*.ts', { eager: true });
 
 export interface LearnPage { path: string; lang: Lang; alternates: Record<Lang, string>; priority: string; sitemap: boolean; prerender: boolean }
@@ -75,6 +80,13 @@ export function prepareLearn(): string[] {
     if (!course) { warnings.push(`ear course ${e.id} has no content file`); continue; }
     registerEar(course);
     if (!course.locked) warnings.push(...checkEar(e, course));
+  }
+  // Grammar and vocabulary practice: registered, and checked against practice/drills/meta.ts.
+  for (const d of DRILLS) {
+    const drill = drillModules[`./practice/drills/content/${d.id}.ts`]?.default;
+    if (!drill) { warnings.push(`drill ${d.id} has no content file`); continue; }
+    registerDrill(drill);
+    if (!drill.locked) warnings.push(...checkDrill(d, drill));
   }
   // Dialogues: registered, and checked against their entry in practice/dialogues/meta.ts.
   const listed = new Set(DIALOGUES.map(d => d.id));
@@ -153,5 +165,7 @@ export function learnPages(): LearnPage[] {
   DIALOGUES.forEach(d => both(l => dialoguePath(d, l), '0.7'));
   both(dictationPath, '0.8');
   DICTATIONS.forEach(d => both(l => dictationCoursePath(d, l), '0.7'));
+  (['grammar', 'vocabulary'] as const).forEach(skill => both(l => drillsPath(skill, l), '0.8'));
+  DRILLS.forEach(d => both(l => drillPath(d, l), '0.7'));
   return pages;
 }

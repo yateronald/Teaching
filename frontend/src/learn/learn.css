@@ -1454,7 +1454,7 @@ a.lx-pmenu-item:hover { background: var(--paper); border-color: var(--line); }
     transition-delay: 0.25s;
   }
 }
-.lx-tr-btn { width: auto; gap: 4px; padding-inline: 10px; }
+.lx-tr-btn { display: inline-flex; align-items: center; justify-content: center; width: auto; gap: 4px; padding-inline: 10px; }
 .lx-tr-btn small { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
 .lx-tr-btn.is-on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
 @media (prefers-reduced-motion: reduce) {

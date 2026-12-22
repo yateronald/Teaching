@@ -14,7 +14,7 @@ import {
 } from '@ant-design/icons';
 import { COURSES } from '../catalog';
 import { DICTATIONS } from '../practice/dictation/catalog';
-import { hubPath } from '../paths';
+import { habitPath, hubPath } from '../paths';
 import { LearnShell, useMounted } from '../shell';
 import { planTicketPath } from '../support/planTicket';
 import type { Lang } from '../types';
@@ -31,7 +31,8 @@ import { PaymentHistory } from './PaymentHistory';
 import { errorText } from './copy';
 import { accountPath } from './paths';
 import { buyStates, canBuyPlan, combinedEnd, missingHalf } from './planRules';
-import { currentPlan, loadAccount, useAccount } from './store';
+import { currentPlan, loadAccount, runningTrial, useAccount } from './store';
+import { trialCopy, trialDaysLeft, trialHasExam } from './trialCopy';
 import { PageHead } from '../workspace/Page';
 import { workspaceCopy } from '../workspace/copy';
 import './account.css';
@@ -639,6 +640,11 @@ function PlanDetails({ lang }: { lang: Lang }) {
   const half = isSignedIn ? missingHalf(access) : null;
   const combined = combinedEnd(access);
   const c = workspaceCopy(lang);
+  // The free trial of a new account. A plan bought meanwhile takes the first place; the trial is then a line beside it.
+  const trial = access.staff ? null : runningTrial(access);
+  const onTrial = userPlan === 'trial' && !!trial;
+  const trialOver = access.trial?.state === 'ended' && userPlan === 'free' ? access.trial : null;
+  const tc = trialCopy(lang);
   const viaCompany = access.premium?.via === 'company' || access.exam?.via === 'company';
   const restricted = access.staff || viaCompany || billingData?.can_pay === false;
 
@@ -746,7 +752,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
     ? activeSub.next_payment_date ? t.subActive(fmtDate(activeSub.next_payment_date, lang)) : t.billedAuto
     : activeSub?.status === 'non-renewing' ? t.subNonRenewing
     : activeSub?.status === 'attention' ? t.subAttention : '';
-  const currentBadgeText = access.staff ? t.planNames.staff : t.planNames[userPlan];
+  const currentBadgeText = access.staff ? t.planNames.staff : userPlan === 'trial' ? tc.name : t.planNames[userPlan];
   const premEe = catalog.premium_ee_credits ?? catalog.premium_ai_credits ?? 30;
   const premEo = catalog.premium_eo_credits ?? catalog.premium_ai_credits ?? 30;
 
@@ -1099,6 +1105,13 @@ function PlanDetails({ lang }: { lang: Lang }) {
                     {planAccess && !access.staff && <p>{planAccess.until ? t.until(fmtDate(planAccess.until, lang)) : t.noEnd}</p>}
                     {showExamDate && access.exam && <p>{c.examAccess} · {access.exam.until ? t.until(fmtDate(access.exam.until, lang)) : t.noEnd}</p>}
                   </>}
+                  {onTrial && <>
+                    <p>{tc.until(trial.until)} · <b>{tc.left(trialDaysLeft(trial))}</b></p>
+                    <p>{tc.includes(trial)}</p>
+                    {!freeForAll && <p className="ws-plan-then">{tc.keep}</p>}
+                  </>}
+                  {trial && !onTrial && <p>{tc.beside(trial.until)}</p>}
+                  {trialOver && !freeForAll && <p>{tc.ended(trialOver.until)}</p>}
                   {!planAccess && userPlan === 'free' && !freeForAll && <p>{t.cards.free.features[0]}</p>}
                   {half && !restricted && !(half === 'standard' && freeForAll) && (
                     <p className="ws-plan-tip"><CrownFilled aria-hidden /> {half === 'exam' ? t.coveredByCourses : t.coveredByExam}</p>
@@ -1106,7 +1119,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
                   {viaCompany && !access.staff && <p><TeamOutlined /> {t.viaCompany}</p>}
                   {activeSub && <p>{activeSub.billing_period && <b>{t.periods[activeSub.billing_period]} · </b>}{renewalText}</p>}
                 </div>
-                {billingData?.credits && (access.exam || billingData.credits.ee > 0 || billingData.credits.eo > 0) && (
+                {billingData?.credits && (access.exam || (trial && (trial.ee > 0 || trial.eo > 0)) || billingData.credits.ee > 0 || billingData.credits.eo > 0) && (
                   <div className="ws-plan-credits">
                     <strong>{c.aiBalance}</strong>
                     <dl>
@@ -1124,6 +1137,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
                     {portalBusy ? t.openingPortal : t.openPortal} <ExportOutlined />
                   </button>}
                   {hasBilling && <a href="#billing-details"><FileTextOutlined /> {activeSub ? c.billing : t.historyTitle}</a>}
+                  {!access.exam && trial && trialHasExam(trial) && <Link to={habitPath('examPractice', lang)}><ExperimentOutlined /> {c.examPractice}</Link>}
                   {!access.exam && !hasBilling && <Link to={hubPath(lang)}><BookOutlined /> {t.goToCourses}</Link>}
                 </div>
               </section>

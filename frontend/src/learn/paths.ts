@@ -24,6 +24,8 @@ import { DIALOGUES, DIALOGUE_SLUG } from './practice/dialogues/meta';
 import type { DialogueMeta } from './practice/dialogues/types';
 import { DICTATIONS } from './practice/dictation/catalog';
 import type { DictationCourse } from './practice/dictation/types';
+import { DRILLS } from './practice/drills/meta';
+import type { DrillMeta, DrillSkill } from './practice/drills/types';
 import type { TextMeta } from './practice/types';
 import type { CategoryMeta, CourseMeta, Lang, Lesson, Level } from './types';
 import { accountPageOf, type AccountPage } from './account/paths';
@@ -111,6 +113,8 @@ export type LearnRoute =
   | { type: 'dialogue'; lang: Lang; dialogue: DialogueMeta }
   | { type: 'dictation'; lang: Lang }
   | { type: 'dictation-course'; lang: Lang; dictation: DictationCourse }
+  | { type: 'drills'; lang: Lang; skill: DrillSkill }
+  | { type: 'drill'; lang: Lang; drill: DrillMeta }
   | { type: 'account'; lang: Lang; page: AccountPage }
   | { type: 'none'; lang: Lang };
 
@@ -172,6 +176,13 @@ export function resolveLearnPath(pathname: string): LearnRoute {
       if (rest.length === 2) return { type: 'dictation', lang };
       const dictation = rest.length === 3 ? DICTATIONS.find(d => d.slug === rest[2]) : undefined;
       return dictation ? { type: 'dictation-course', lang, dictation } : { type: 'none', lang };
+    }
+    // Grammar and vocabulary: /learn/practice/grammar/<id>/
+    const skill = (['grammar', 'vocabulary'] as const).find(id => rest[1] === skillById(id).slug[lang]);
+    if (skill) {
+      if (rest.length === 2) return { type: 'drills', lang, skill };
+      const drill = rest.length === 3 ? DRILLS.find(d => d.skill === skill && d.id === rest[2]) : undefined;
+      return drill ? { type: 'drill', lang, drill } : { type: 'none', lang };
     }
     if (rest[1] !== skillById('reading').slug[lang]) return { type: 'none', lang };
     if (rest.length === 2) return { type: 'reading', lang };

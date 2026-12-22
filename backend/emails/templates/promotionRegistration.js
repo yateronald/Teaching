@@ -2,7 +2,7 @@ const { baseHtml, detailCard, infoStrip, ctaButton, escapeHtml } = require('./ba
 
 /**
  * The email a visitor receives after registering for a campaign (a group
- * class, an offer, an event), in the language of the page they were on.
+ * class, an offer, an event) (in English, like every email: ../language.js).
  */
 
 const WORDS = {
@@ -53,7 +53,8 @@ const amount = (lang, value, currency) => new Intl.NumberFormat(lang === 'fr' ? 
 function buildPromotionRegistrationTemplate({ lang, name, promotion, waitlist, detailsUrl }) {
     const l = lang === 'fr' ? 'fr' : 'en';
     const w = WORDS[l];
-    const t = promotion.text[l];
+    // An offer written in French only keeps its own title and times.
+    const t = promotion.text[l]?.title ? promotion.text[l] : promotion.text.fr || promotion.text.en || {};
     const title = t.title || '';
     const subject = waitlist ? w.waitSubject(title) : w.subject(title);
 
@@ -89,4 +90,4 @@ function buildPromotionRegistrationTemplate({ lang, name, promotion, waitlist, d
     return { subject, html, text };
 }
 
-module.exports = { buildPromotionRegistrationTemplate };
+module.exports = require('../language').inMailLanguage({ buildPromotionRegistrationTemplate });

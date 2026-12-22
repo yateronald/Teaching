@@ -30,6 +30,11 @@ const MIGRATION_HINT = {
   learn_vouchers: 'backend/database/run-special-offers-migration.js',
   learn_gift_grants: 'backend/database/run-special-offers-migration.js',
   'learn_payments.voucher_id': 'backend/database/run-special-offers-migration.js',
+  learn_exam_series_grants: 'backend/database/run-gift-series-migration.js',
+  learn_trials: 'backend/database/run-free-trial-migration.js',
+  'learn_vouchers.occasion': 'backend/database/run-offer-occasions-migration.js',
+  'learn_gifts.occasion': 'backend/database/run-offer-occasions-migration.js',
+  learn_plan_notices: 'backend/database/run-free-trial-migration.js',
 };
 
 async function probe(db, key, sql, params, hint) {

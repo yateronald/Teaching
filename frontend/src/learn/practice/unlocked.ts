@@ -1,6 +1,6 @@
 // Authenticated server loader for practice items & games that are stripped
 // from the public bundle (texts, missions, dialogues, ear labs, listening docs,
-// dictations, and game entitlement verification). Immediately purges cached
+// dictations, grammar and vocabulary drills, and game entitlement verification). Immediately purges cached
 // unlocked data whenever account access is downgraded.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { canOpen, itemTier } from '../access';
@@ -11,7 +11,7 @@ import { addTranslations, locale } from '../../locale/core';
 import { registerTextAudio } from './useNarration';
 import type { Narration, NarrationId } from './types';
 
-export type PracticeKind = 'text' | 'mission' | 'dialogue' | 'ear' | 'doc' | 'dictation' | 'game';
+export type PracticeKind = 'text' | 'mission' | 'dialogue' | 'ear' | 'doc' | 'dictation' | 'drill' | 'game';
 
 interface PracticeApiResponse<T> {
   id: string;

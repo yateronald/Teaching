@@ -196,6 +196,15 @@
 .oc-row-text span { font-size: 12.5px; color: var(--ol-muted); }
 .oc-row-text label { cursor: pointer; }
 
+/* The controls of a row, a value that cannot be changed, and the summary under the rows */
+.oc-row-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.oc-row-fixed { font-size: 13px; font-weight: 600; color: var(--ol-text); }
+.oc-note { padding: 14px 20px; border-top: 1px solid var(--ol-line-soft); font-size: 13px; line-height: 1.55; color: var(--ol-text); }
+.oc-note strong { color: var(--ol-ink); }
+.oc-note span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ol-muted); }
+.oc-problem { font-size: 12.5px; color: #b42318; }
+.oc-foot-actions { display: flex; gap: 8px; margin-left: auto; }
+
 /* Small figures under a card */
 .oc-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ol-line-soft); }
 .oc-figures > div { padding: 14px 20px; }
@@ -222,6 +231,7 @@
   .oc-figures > div:nth-child(3) { border-left: 0; }
   .oc-figures > div:nth-child(n + 3) { border-top: 1px solid var(--ol-line-soft); }
   .oc-row { flex-wrap: wrap; }
+  .oc-row-set { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .oc-nav-item, .oc-nav-ic, .oc-choice { transition: none; }

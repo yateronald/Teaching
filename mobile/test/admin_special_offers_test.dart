@@ -24,6 +24,15 @@ class _FakeOffersApi extends ApiClient {
 
   final sent = <String, dynamic>{};
   final patched = <String, dynamic>{};
+  bool withSeries = true;
+  bool withOccasions = true;
+
+  static final _occasions = [
+    {'key': 'christmas', 'name': 'Christmas', 'date': '2026-12-25', 'around': false, 'custom': false, 'greeting': 'Merry Christmas', 'picture': 'christmas'},
+    {'key': 'new_year', 'name': 'New Year', 'date': '2027-01-01', 'around': false, 'custom': false, 'greeting': 'Happy New Year', 'picture': 'new-year'},
+    {'key': 'eid_al_fitr', 'name': 'Eid al-Fitr', 'date': '2027-03-09', 'around': true, 'custom': false, 'greeting': 'Eid Mubarak', 'picture': 'eid'},
+    {'key': 'custom', 'name': 'Another occasion', 'date': null, 'around': false, 'custom': true, 'greeting': null, 'picture': 'celebration'},
+  ];
 
   static final _plans = [
     {'code': 'premium-monthly', 'name': {'en': 'Premium — Monthly', 'fr': 'Premium — Mensuel'}, 'tier': 'premium', 'amount': 2900, 'currency': 'USD', 'recurring': false, 'active': true},
@@ -62,10 +71,15 @@ class _FakeOffersApi extends ApiClient {
     'id': 4,
     'name': 'A gift for the holidays',
     'message': '',
+    'occasion': 'christmas',
+    'occasion_greeting': null,
     'days': 3,
     'audience': 'free',
     'free_plan': 'premium',
     'premium_scope': 'both',
+    'plan_days': true,
+    'ce_series': 5,
+    'co_series': 999,
     'ee_credits': 2,
     'eo_credits': 2,
     'send_email': true,
@@ -87,7 +101,7 @@ class _FakeOffersApi extends ApiClient {
   Future<Response<T>> get<T>(String path, {Map<String, dynamic>? queryParameters, Options? options}) async {
     switch (path) {
       case '/admin/offers/summary':
-        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans});
+        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
       case '/admin/offers/vouchers':
         return _ok<T>(path, {
           'vouchers': [_voucher(1, 'K7QP-M2XD', 'active', audience: 'people'), _voucher(2, 'SUMMER25', 'ended')],
@@ -110,6 +124,7 @@ class _FakeOffersApi extends ApiClient {
           'people': [
             {'id': 11, 'name': 'Olivera Diallo', 'email': 'olivera@example.com', 'outcome': 'granted', 'tiers': ['premium'], 'ends_before': null, 'ends_after': '2026-12-18T09:00:00Z', 'ee_credits': 2, 'eo_credits': 2, 'reason': null, 'handled_at': '2026-12-15T09:00:30Z', 'emailed_at': '2026-12-15T09:00:31Z'},
             {'id': 12, 'name': 'Tahera Bashar', 'email': 'tahera@example.com', 'outcome': 'skipped', 'tiers': [], 'ends_before': null, 'ends_after': null, 'ee_credits': 0, 'eo_credits': 0, 'reason': 'company', 'handled_at': null, 'emailed_at': null},
+            {'id': 13, 'name': 'Kofi Mensah', 'email': 'kofi@example.com', 'outcome': 'extended', 'tiers': ['standard'], 'ends_before': null, 'ends_after': '2027-02-03T09:00:00Z', 'ee_credits': 0, 'eo_credits': 0, 'reason': null, 'handled_at': '2026-12-15T09:00:30Z', 'emailed_at': null, 'series': {'ce': 5, 'co': 999, 'until': '2026-12-18T09:00:00Z', 'open': true, 'ended_at': null}},
           ],
         });
     }
@@ -120,6 +135,20 @@ class _FakeOffersApi extends ApiClient {
   Future<Response<T>> post<T>(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options, ProgressCallback? onSendProgress}) async {
     sent[path] = data;
     if (path == '/admin/offers/vouchers') return _ok<T>(path, {..._voucher(9, 'NEWYEAR25', 'active'), 'recipients': [], 'uses': []});
+    if (path == '/admin/offers/gifts/preview') {
+      return _ok<T>(path, {
+        'counts': {'total': 3, 'granted': 2, 'extended': 0, 'skipped': 1, 'series': 2, 'only_series': 2, 'by_plan': {'free': 2, 'standard': 0, 'exam': 0, 'premium': 1}, 'skipped_by': {'has_series': 1}},
+        'people': <dynamic>[],
+      });
+    }
+    if (path == '/admin/offers/email-preview') {
+      return _ok<T>(path, {
+        'emails': [
+          for (final k in const ['free', 'premium']) {'key': k, 'subject': 'Happy New Year: 3 days, on us ($k)', 'html': '<p>x</p>', 'text': 'Hi Marie,\n\nHappy New Year!'},
+        ],
+      });
+    }
+    if (path.endsWith('/end-series')) return _ok<T>(path, {..._gift, 'people': <dynamic>[]});
     return _ok<T>(path, {'ok': true});
   }
 
@@ -130,11 +159,13 @@ class _FakeOffersApi extends ApiClient {
   }
 }
 
-Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en'}) async {
+Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final api = _FakeOffersApi();
+  final api = _FakeOffersApi()
+    ..withSeries = withSeries
+    ..withOccasions = withOccasions;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -169,6 +200,9 @@ void main() {
     expect(OfferWords.discount({'discount_type': 'fixed', 'amount_off': 500}, false), r'$5.00 off');
     expect(cleanOfferCode('k7qp m2xd!'), 'K7QPM2XD');
     expect(OfferWords.sellable(_FakeOffersApi._plans).length, 2);
+    expect(OfferWords.series(5, 999, false), '5 reading series and every listening series');
+    expect(OfferWords.series(1, 0, true), '1 série de compréhension écrite');
+    expect(OfferWords.series(0, 0, true), '');
   });
 
   testWidgets('the list fits a small phone and a tablet, in English and French', (tester) async {
@@ -222,18 +256,188 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('days offered: the list and one gift person by person', (tester) async {
-    await _show(tester, size: const Size(360, 780));
-    await tester.scrollUntilVisible(find.text('Days offered'), 200, scrollable: find.byType(Scrollable).first);
-    await tester.tap(find.text('Days offered'));
+  testWidgets('gifts: the list, one gift person by person, and its series closed for one person', (tester) async {
+    final api = await _show(tester, size: const Size(360, 780));
+    await tester.scrollUntilVisible(find.text('Gifts'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Gifts'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('A gift for the holidays'), 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('A gift for the holidays'));
     await tester.pumpAndSettle();
-    expect(find.text('Free access given'), findsOneWidget);
+    expect(find.text('New access opened'), findsOneWidget);
+    expect(find.text('5 reading series and every listening series'), findsOneWidget);
     // The people come below the figures, in the panel's own list.
     await tester.scrollUntilVisible(find.textContaining('Managed by a company'), 200, scrollable: find.byType(Scrollable).last);
     expect(find.textContaining('Managed by a company'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Kofi Mensah'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('+3 days on the courses, until'), findsOneWidget);
+    expect(find.textContaining('5 reading series and every listening series, until'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Close'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Close the series'));
+    await tester.pumpAndSettle();
+    expect(api.sent.containsKey('/admin/offers/gifts/4/people/13/end-series'), isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a gift of series only is sent with the server’s fields, and a number too high is stopped', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1400));
+    await tester.tap(find.byKey(const Key('offers-give-days')));
+    await tester.pumpAndSettle();
+    Future<void> choose(String field, String option) async {
+      await tester.ensureVisible(find.text(field));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(field), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(option).last);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.enterText(find.byKey(const Key('gift-name')), 'Reading week');
+    await choose('For', 'Every free learner');
+    await choose('A free account gets', 'No plan: only the series below');
+    await choose('A person who already has a plan gets', 'Only the series below (for Standard)');
+    // Nothing chosen yet: nothing to send.
+    await tester.tap(find.byKey(const Key('gift-send')));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose what the gift gives: a plan, days, or series.'), findsOneWidget);
+
+    await choose('Reading (CE)', 'A number');
+    await tester.enterText(find.byKey(const Key('gift-ce-count')), '39');
+    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await tester.tap(find.byKey(const Key('gift-send')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Reading: 1 to 38 series'), findsOneWidget);
+    expect(api.sent.containsKey('/admin/offers/gifts'), isFalse);
+
+    await tester.enterText(find.byKey(const Key('gift-ce-count')), '6');
+    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await tester.tap(find.byKey(const Key('gift-send')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('6 reading series (2)'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Send the gift').last);
+    await tester.pumpAndSettle();
+    final body = api.sent['/admin/offers/gifts'] as Map;
+    expect(body['free_plan'], 'none');
+    expect(body['plan_days'], false);
+    expect(body['ce_series'], 6);
+    expect(body['co_series'], 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  Future<void> choose(WidgetTester tester, String field, String option) async {
+    await tester.ensureVisible(find.text(field).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(field).last, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining(option).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a gift for the New Year: the name follows, the email is shown, and the occasion is sent', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1400));
+    await tester.tap(find.byKey(const Key('offers-give-days')));
+    await tester.pumpAndSettle();
+    String name() => tester.widget<TextFormField>(find.descendant(of: find.byKey(const Key('gift-name')), matching: find.byType(TextFormField))).controller!.text;
+
+    await choose(tester, 'Occasion', 'Christmas');
+    expect(name(), 'Christmas gift');
+    expect(find.text('Merry Christmas'), findsOneWidget);
+    await choose(tester, 'Occasion', 'New Year');
+    expect(name(), 'New Year gift');
+    // A name written by the admin is kept.
+    await tester.enterText(find.byKey(const Key('gift-name')), 'For our learners');
+    await choose(tester, 'Occasion', 'Eid al-Fitr · around 9 Mar 2027');
+    expect(name(), 'For our learners');
+    expect(find.text('Eid Mubarak'), findsOneWidget);
+
+    await choose(tester, 'For', 'Every free learner');
+    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    // The occasion changes nothing to what the gift gives: it is left out of that question.
+    expect((api.sent['/admin/offers/gifts/preview'] as Map).containsKey('occasion'), isFalse);
+
+    await tester.ensureVisible(find.byKey(const Key('offer-see-email')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('offer-see-email')));
+    await tester.pumpAndSettle();
+    final asked = api.sent['/admin/offers/email-preview'] as Map;
+    expect([asked['kind'], asked['occasion']], ['gift', 'eid_al_fitr']);
+    expect(find.text('Happy New Year: 3 days, on us (free)'), findsOneWidget);
+    await choose(tester, 'For somebody with', 'Premium');
+    expect(find.text('Happy New Year: 3 days, on us (premium)'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close').last);
+    await tester.pumpAndSettle();
+
+    // Another occasion needs its own greeting.
+    await tester.drag(find.byType(ListView).last, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    await choose(tester, 'Occasion', 'Another occasion');
+    await tester.tap(find.byKey(const Key('gift-send')));
+    await tester.pumpAndSettle();
+    expect(find.text('Write the greeting of the occasion: it is the title of the email.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('offer-greeting')), 'Happy World Teachers’ Day');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('gift-send')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Send the gift').last);
+    await tester.pumpAndSettle();
+    final body = api.sent['/admin/offers/gifts'] as Map;
+    expect([body['occasion'], body['occasion_greeting'], body['name']], ['custom', 'Happy World Teachers’ Day', 'For our learners']);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a voucher keeps the standard email unless an occasion is chosen, and it can be changed later', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1400));
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    expect(find.text('Standard email'), findsOneWidget);
+    await choose(tester, 'Occasion', 'New Year');
+    await choose(tester, 'Occasion', 'Standard email');
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Plain offer');
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    final body = api.sent['/admin/offers/vouchers'] as Map;
+    expect(body.containsKey('occasion'), isTrue);
+    expect([body['occasion'], body['occasion_greeting']], [null, null]);
+
+    await tester.tap(find.byTooltip('Close').last, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('K7QP-M2XD').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await choose(tester, 'Occasion', 'Christmas');
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    expect((api.patched['/admin/offers/vouchers/1'] as Map)['occasion'], 'christmas');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('before the database update 055, only the standard email', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1400), withOccasions: false);
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    expect(find.text('Occasion'), findsNothing);
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Plain offer');
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    expect((api.sent['/admin/offers/vouchers'] as Map).containsKey('occasion'), isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('before the database update 053, the form gives days only', (tester) async {
+    await _show(tester, size: const Size(1200, 1400), withSeries: false);
+    await tester.tap(find.byKey(const Key('offers-give-days')));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading (CE)'), findsNothing);
+    expect(find.text('A person who already has a plan gets'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -258,7 +462,13 @@ void main() {
 
     await tester.tap(find.byKey(const Key('offers-give-days')));
     await tester.pumpAndSettle();
-    expect(find.text('Offrir des jours'), findsWidgets);
+    expect(find.text('Envoyer un cadeau'), findsWidgets);
     expect(tester.takeException(), isNull);
+    // Down the whole form: the series and the corrections fit too.
+    for (var i = 0; i < 8; i++) {
+      await tester.drag(find.byType(ListView).last, const Offset(0, -300), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
   });
 }

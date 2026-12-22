@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import { LEVELS, type Lang, type Level } from '../types';
 import { PASS_MARK, courseDone, useProgress, type Progress } from '../progress';
 import { formatGrade, type DictationBest } from '../practice/dictation/diff';
+import { DRILL_KEY, betterDrill, type DrillBest } from '../practice/drills/store';
 import { isSignedIn, signedInUserId } from '../account/store';
 import { notifyProgressChanged } from '../account/progressSyncBus';
 import { isStudyGoal, type SavedStudyPath, type StepCompletion, type StudyGoalId, type StudyStep } from './types';
@@ -17,6 +18,7 @@ const DIALOGUE_AT_KEY = 'lfwn-dialogue-at';
 const EAR_KEY = 'lfwn-ear';
 const EAR_AT_KEY = 'lfwn-ear-at';
 const DICTATION_KEY = 'lfwn-dictation-v1';
+const DRILLS_KEY = DRILL_KEY;
 const ACTIVITY_EVENT = 'lfwn-activity-update';
 
 const ALL_PRACTICE_PREFIXES = [
@@ -27,6 +29,7 @@ const ALL_PRACTICE_PREFIXES = [
   DICTATION_KEY,
   DOCS_KEY,
   MISSIONS_KEY,
+  DRILLS_KEY,
 ];
 
 function scopedKey(base: string): string | null {
@@ -154,6 +157,8 @@ export interface PracticeActivitySnapshot {
   missions: Record<string, number>;
   dialogueAt?: Record<string, number>;
   earAt?: Record<string, number>;
+  /** Grammar and vocabulary practice: the best result of each one. */
+  drills?: Record<string, DrillBest>;
 }
 
 const EMPTY_PRACTICE: PracticeActivitySnapshot = {
@@ -190,6 +195,7 @@ function readPracticeSnapshot(): PracticeActivitySnapshot {
   practiceLoadedForKey = tag;
   const dialogueAt = safeParse<Record<string, number>>(scopedKey(DIALOGUE_AT_KEY), {});
   const earAt = safeParse<Record<string, number>>(scopedKey(EAR_AT_KEY), {});
+  const drills = safeParse<Record<string, DrillBest>>(scopedKey(DRILLS_KEY), {});
   practiceCache = {
     dialogues: safeParse<Record<string, [number, number]>>(scopedKey(DIALOGUE_KEY), {}),
     ear: safeParse<Record<string, number>>(scopedKey(EAR_KEY), {}),
@@ -198,6 +204,7 @@ function readPracticeSnapshot(): PracticeActivitySnapshot {
     missions: safeParse<Record<string, number>>(scopedKey(MISSIONS_KEY), {}),
     ...(Object.keys(dialogueAt).length ? { dialogueAt } : {}),
     ...(Object.keys(earAt).length ? { earAt } : {}),
+    ...(Object.keys(drills).length ? { drills } : {}),
   };
   return practiceCache;
 }
@@ -284,6 +291,8 @@ export function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<P
     const n = Number(v) || 0;
     if (n > 0 && (!missions[k] || n < missions[k])) missions[k] = n;
   }
+  const drills: Record<string, DrillBest> = { ...(cur.drills ?? {}) };
+  for (const [k, v] of Object.entries(inc.drills ?? {})) drills[k] = betterDrill(drills[k], v);
   return {
     dialogues,
     ear,
@@ -292,6 +301,7 @@ export function mergePracticeLocal(cur: PracticeActivitySnapshot, inc: Partial<P
     missions,
     ...(Object.keys(dialogueAt).length ? { dialogueAt } : {}),
     ...(Object.keys(earAt).length ? { earAt } : {}),
+    ...(Object.keys(drills).length ? { drills } : {}),
   };
 }
 
@@ -312,6 +322,7 @@ export function hydrateServerActivity(
         missions: { ...(serverPractice.missions ?? {}) },
         ...(serverPractice.dialogueAt ? { dialogueAt: { ...serverPractice.dialogueAt } } : {}),
         ...(serverPractice.earAt ? { earAt: { ...serverPractice.earAt } } : {}),
+        ...(serverPractice.drills ? { drills: { ...serverPractice.drills } } : {}),
       })
     : (mergeLocal ? curPractice : EMPTY_PRACTICE);
 
@@ -323,6 +334,7 @@ export function hydrateServerActivity(
     localStorage.setItem(`${MISSIONS_KEY}:u:${uid}`, JSON.stringify(nextPractice.missions));
     if (nextPractice.dialogueAt) localStorage.setItem(`${DIALOGUE_AT_KEY}:u:${uid}`, JSON.stringify(nextPractice.dialogueAt));
     if (nextPractice.earAt) localStorage.setItem(`${EAR_AT_KEY}:u:${uid}`, JSON.stringify(nextPractice.earAt));
+    if (nextPractice.drills) localStorage.setItem(`${DRILLS_KEY}:u:${uid}`, JSON.stringify(nextPractice.drills));
   } catch { /* ignore */ }
   practiceCache = nextPractice;
   practiceLoadedForKey = String(uid);
@@ -391,6 +403,15 @@ export function saveMissionDone(id: string) {
     /* private window */
   }
   notifyActivityChanged();
+}
+
+// A result just saved (here or in another tab) is read again at the next look, whatever
+// the page shows. Without this, a page with no subscriber kept its old copy, and the
+// account sync wrote that copy back over the new result.
+if (typeof window !== 'undefined') {
+  const forget = () => { practiceLoadedForKey = null; };
+  window.addEventListener(ACTIVITY_EVENT, forget);
+  window.addEventListener('storage', forget);
 }
 
 function subscribePractice(cb: () => void) {
@@ -516,6 +537,7 @@ export function countTotalCompleted(snap: ActivitySnapshot): {
   ear: number;
   docs: number;
   dictations: number;
+  drills: number;
   total: number;
 } {
   const lessons = Object.keys(snap.progress.lessons).length;
@@ -525,6 +547,7 @@ export function countTotalCompleted(snap: ActivitySnapshot): {
   const ear = Object.keys(snap.practice.ear).length;
   const docs = Object.keys(snap.practice.docs).length;
   const dictations = Object.keys(snap.practice.dictations).length;
+  const drills = Object.keys(snap.practice.drills ?? {}).length;
   return {
     lessons,
     texts,
@@ -533,6 +556,7 @@ export function countTotalCompleted(snap: ActivitySnapshot): {
     ear,
     docs,
     dictations,
-    total: lessons + texts + missions + dialogues + ear + docs + dictations,
+    drills,
+    total: lessons + texts + missions + dialogues + ear + docs + dictations + drills,
   };
 }

@@ -1,6 +1,7 @@
 // Admin → Online courses → Configuration.
-// Every setting of the website academy in one place, in five sections:
+// Every setting of the website academy in one place, in six sections:
 //   access        free or paid courses, Exam Simulator store
+//   trial         the free trial of new accounts, the emails before an access ends
 //   plans         plans, prices, AI credits and the payment company (Paystack or Polar)
 //   certificates  final exams and pass marks
 //   points        the amounts of the points program (versioned)
@@ -10,7 +11,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Alert, App, Button, ConfigProvider, Popconfirm, Skeleton, Switch } from 'antd';
 import {
-  CreditCardOutlined, ExportOutlined, MailOutlined, RobotOutlined, SafetyCertificateOutlined,
+  CreditCardOutlined, ExportOutlined, FieldTimeOutlined, MailOutlined, RobotOutlined, SafetyCertificateOutlined,
   ShopOutlined, TrophyOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -18,15 +19,17 @@ import { call } from '../../Org/orgModel';
 import BillingAdmin from './BillingAdmin';
 import CertificatesAdmin from './CertificatesAdmin';
 import CoursesModeSwitch, { type ModeInfo } from './CoursesModeSwitch';
+import FreeTrialSettings from './FreeTrialSettings';
 import OnlineCoursesNav from './OnlineCoursesNav';
 import PointsAdmin from './points/PointsAdmin';
 import './OnlineLearners.css';
 import './OnlineCoursesSettings.css';
 
-type Section = 'access' | 'plans' | 'certificates' | 'points' | 'emails';
+type Section = 'access' | 'trial' | 'plans' | 'certificates' | 'points' | 'emails';
 
 const SECTIONS: { key: Section; icon: ReactNode; title: string; desc: string }[] = [
   { key: 'access', icon: <ShopOutlined />, title: 'Access & sales', desc: 'Free or paid courses, Exam Simulator store' },
+  { key: 'trial', icon: <FieldTimeOutlined />, title: 'Free trial', desc: 'New accounts, emails before the end' },
   { key: 'plans', icon: <CreditCardOutlined />, title: 'Plans & pricing', desc: 'Prices, periods, AI credits, payment company' },
   { key: 'certificates', icon: <SafetyCertificateOutlined />, title: 'Certificates', desc: 'Final exams and pass marks' },
   { key: 'points', icon: <TrophyOutlined />, title: 'Points program', desc: 'Rewards for invitations and learning' },
@@ -102,6 +105,7 @@ export default function OnlineCoursesSettings() {
             </div>
 
             {section === 'access' && <CoursesModeSwitch onChange={setMode} />}
+            {section === 'trial' && <FreeTrialSettings coursesFree={mode?.mode === 'free'} />}
             {section === 'plans' && <BillingAdmin part="setup" learnMode={mode?.mode ?? null} />}
             {section === 'certificates' && <CertificatesAdmin part="settings" />}
             {section === 'points' && <PointsAdmin scope="rules" />}
@@ -115,6 +119,7 @@ export default function OnlineCoursesSettings() {
 
 const SECTION_INTRO: Record<Section, string> = {
   access: 'Choose whether the courses are free or sold as plans, and whether Exam Simulator passes can be bought online. Changes apply to the website at once.',
+  trial: 'What a new account can try before choosing a plan, and the emails that announce the end of a trial, an offered access or a plan.',
   plans: 'Prices for each plan and period, the AI credits they include, and the payment company (Paystack or Polar) used for checkout.',
   certificates: 'Turn final exams on or off and set the scores learners need for modules and certificates.',
   points: 'Points for invitations and learning, ambassador levels, holds and the rewards shop.',

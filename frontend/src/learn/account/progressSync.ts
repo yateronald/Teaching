@@ -25,6 +25,7 @@ import {
   resetStudyActivityStorage,
   type PracticeActivitySnapshot,
 } from '../studyPath/activityStore';
+import { pctOf } from '../practice/drills/store';
 import type { SavedStudyPath } from '../studyPath/types';
 import { habitsAhead, recentEntries } from '../habits/model';
 
@@ -160,6 +161,7 @@ function hasAnyLocalData(
     || Object.keys(pr.dictations ?? {}).length > 0
     || Object.keys(pr.docs ?? {}).length > 0
     || Object.keys(pr.missions ?? {}).length > 0
+    || Object.keys(pr.drills ?? {}).length > 0
     || Boolean(sp?.picked),
   );
 }
@@ -275,6 +277,7 @@ function buildCompactPatchPayload() {
       missions: pr.missions,
       ...(pr.dialogueAt ? { dialogueAt: pr.dialogueAt } : {}),
       ...(pr.earAt ? { earAt: pr.earAt } : {}),
+      ...(pr.drills ? { drills: topRecentMap(pr.drills, 12) } : {}),
     },
     studyPath: sp,
   };
@@ -346,6 +349,10 @@ function mergedDiffersFromServer(
   }
   for (const [id, at] of Object.entries(mergedPr.missions)) {
     if (at > (spr?.missions?.[id] ?? 0)) return true;
+  }
+  for (const [id, rec] of Object.entries(mergedPr.drills ?? {})) {
+    const sRec = spr?.drills?.[id];
+    if (!sRec || pctOf(rec) > pctOf(sRec) || rec.at > (sRec.at ?? 0)) return true;
   }
 
   if (mergedSp?.picked && (!ssp?.picked || (mergedSp.updatedAt ?? 0) > (ssp.updatedAt ?? 0))) return true;

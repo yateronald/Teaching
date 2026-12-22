@@ -71,4 +71,4 @@ function paymentInvoice({
     };
 }
 
-module.exports = { paymentInvoice };
+module.exports = require('../language').inMailLanguage({ paymentInvoice });

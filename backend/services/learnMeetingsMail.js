@@ -155,7 +155,7 @@ async function announceProposed(db, request, admin) {
 }
 
 /**
- * The people just added to a meeting (or, with `changed`, all of them after a new time): an email each (in their language and time zone),
+ * The people just added to a meeting (or, with `changed`, all of them after a new time): an email each (in their time zone),
  * and their page refreshed. `request` is the request it answers, when there is one.
  */
 async function announceParticipants(db, meeting, people, { host, request = null, changed = false } = {}) {

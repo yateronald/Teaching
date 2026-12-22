@@ -243,7 +243,7 @@ export function UserMenu({ lang, variant = 'header' }: { lang: Lang; variant?: '
               <CrownOutlined aria-hidden />
               <span>{t.subscription}</span>
               {/* The plan only: a staff role is already shown in the menu head. */}
-              {['premium', 'standard', 'exam', 'free'].includes(identity.variant) && (
+              {['premium', 'standard', 'exam', 'trial', 'free'].includes(identity.variant) && (
                 <em className={`lp-um-tag is-${identity.variant}`}>{subTag}</em>
               )}
             </Link>

@@ -52,7 +52,7 @@ export async function extract() {
 
     // ── What lists show ──
     const cat = add('catalog', 1, 'catalog');
-    for (const p of ['catalog', 'categories', 'levels', 'libraryCatalog', 'verbCatalog', 'situationTopics', 'content/placement', 'games/meta', 'studyPath/types', 'studyPath/copy', 'practice/meta', 'practice/dialogues/meta', 'practice/ear/meta']) {
+    for (const p of ['catalog', 'categories', 'levels', 'libraryCatalog', 'verbCatalog', 'situationTopics', 'content/placement', 'games/meta', 'studyPath/types', 'studyPath/copy', 'practice/meta', 'practice/dialogues/meta', 'practice/ear/meta', 'practice/drills/meta']) {
       const mod = await load(p).catch(err => { console.warn(`  ⚠ ${p}: ${err.message.split('\n')[0]}`); return {}; });
       for (const v of Object.values(mod)) if (typeof v !== 'function') walk(v, cat, { same: true });
     }
@@ -107,6 +107,7 @@ export async function extract() {
     await practice('texts', 9, await all('practice/texts'));
     await practice('dialogues', 9, (await all('practice/dialogues/content')).flatMap(Object.values));
     await practice('ear', 9, await all('practice/ear/courses'));
+    await practice('drills', 9, await all('practice/drills/content'));
     const { c1Listening } = await load('practice/listening/c1');
     const { c2Listening } = await load('practice/listening/c2');
     await practice('listening', 9, [LISTENING, c1Listening, c2Listening]);

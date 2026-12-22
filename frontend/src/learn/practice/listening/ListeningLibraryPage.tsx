@@ -12,6 +12,7 @@ import { isTierLocked, useAccount } from '../../account/store';
 import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { tx, type Lang } from '../../types';
+import { UI } from '../../ui';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
@@ -110,7 +111,7 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
             <Crumbs
               lang={lang}
               items={[
-                [lang === 'fr' ? 'Cours gratuits' : 'Free courses', hubPath(lang)],
+                [UI[lang].learnHome, hubPath(lang)],
                 [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)],
                 [c.library],
               ]}

@@ -9,6 +9,7 @@ import {
   DatabaseOutlined, DownloadOutlined, EditOutlined, LockOutlined,
   PlayCircleFilled, ReadOutlined, SafetyCertificateOutlined, SearchOutlined,
   SyncOutlined, TrophyOutlined, WarningFilled,
+  ApartmentOutlined,
 } from '@ant-design/icons';
 import { apiUrl, siteApi } from '../account/api';
 import { resolveUserBadge } from '../account/identity';
@@ -27,6 +28,7 @@ import {
 } from '../paths';
 import { dictationPath } from '../practice/dictation/catalog';
 import { listeningPath } from '../practice/listening/catalog';
+import { drillsPath } from '../practice/drills/meta';
 import { readingPath } from '../practice/meta';
 import {
   BADGES,
@@ -62,6 +64,7 @@ const SKILL_ICON: Record<SkillPerformanceRow['id'], React.ReactNode> = {
   reading: <ReadOutlined aria-hidden />,
   listening: <CustomerServiceOutlined aria-hidden />,
   dictation: <EditOutlined aria-hidden />,
+  drills: <ApartmentOutlined aria-hidden />,
   games: <TrophyOutlined aria-hidden />,
 };
 
@@ -93,7 +96,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
   const [courseQuery, setCourseQuery] = useState('');
   const [showAllCourses, setShowAllCourses] = useState(false);
 
-  const [practiceTab, setPracticeTab] = useState<'listening' | 'dictation' | 'reading' | 'games'>('listening');
+  const [practiceTab, setPracticeTab] = useState<'listening' | 'dictation' | 'reading' | 'drills' | 'games'>('listening');
   const [practiceTabPicked, setPracticeTabPicked] = useState(false);
   const [showAllPractice, setShowAllPractice] = useState(false);
 
@@ -170,8 +173,9 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
     if (vm.listening.length > 0) setPracticeTab('listening');
     else if (vm.dictations.length > 0) setPracticeTab('dictation');
     else if (vm.reading.length > 0) setPracticeTab('reading');
+    else if (vm.drills.length > 0) setPracticeTab('drills');
     else if (vm.games.some(g => g.played)) setPracticeTab('games');
-  }, [practiceTabPicked, vm.listening.length, vm.dictations.length, vm.reading.length, vm.games]);
+  }, [practiceTabPicked, vm.listening.length, vm.dictations.length, vm.reading.length, vm.drills.length, vm.games]);
 
   const courseLevelsPresent = useMemo(() => {
     const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -896,6 +900,7 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                       ['listening', `${fr ? 'Écoute' : 'Listening'} (${vm.listening.length})`],
                       ['dictation', `${fr ? 'Dictées' : 'Dictation'} (${vm.dictations.length})`],
                       ['reading', `${fr ? 'Lecture' : 'Reading'} (${vm.reading.length})`],
+                      ['drills', `${fr ? 'Grammaire et vocabulaire' : 'Grammar & vocabulary'} (${vm.drills.length})`],
                       ['games', `${fr ? 'Jeux' : 'Games'} (${vm.games.filter(g => g.played).length}/5)`],
                     ] as const).map(([key, label]) => (
                       <button
@@ -1012,6 +1017,40 @@ export default function ProgressPage({ lang }: { lang: Lang }) {
                       {vm.reading.length > 10 && (
                         <button type="button" className="ld-mod-toggle" onClick={() => setShowAllPractice(v => !v)}>
                           {showAllPractice ? (fr ? 'Réduire' : 'Show fewer') : (fr ? `Voir les ${vm.reading.length} lectures` : `Show all ${vm.reading.length} items`)}
+                        </button>
+                      )}
+                    </>
+                  )
+                )}
+
+                {practiceTab === 'drills' && (
+                  vm.drills.length === 0 ? (
+                    <div className="ld-empty-box">
+                      <p>{fr ? 'Aucun exercice de grammaire ou de vocabulaire terminé pour le moment.' : 'No grammar or vocabulary exercises completed yet.'}</p>
+                      <Link to={drillsPath('grammar', lang)} className="lp-btn lp-btn-ghost lp-btn-sm">
+                        {fr ? 'Pratiquer la grammaire' : 'Practise grammar'} <ArrowRightOutlined />
+                      </Link>
+                    </div>
+                  ) : (
+                    <>
+                      <ul className="ld-prac-list">
+                        {(showAllPractice ? vm.drills : vm.drills.slice(0, 10)).map(row => (
+                          <li key={row.id} className="ld-prac-row">
+                            <Link to={row.href}>
+                              <LevelChip level={row.level} size="sm" />
+                              <span className="ld-prac-title">
+                                <strong>{row.title}</strong>
+                                <small>{row.kindLabel}{row.at > 0 ? ` · ${formatShortDate(row.at, lang)}` : ''}</small>
+                              </span>
+                              <span className={`ld-score-pill${row.pct >= 80 ? ' is-ok' : ''}`}>{row.scoreLabel} ({row.pct}%)</span>
+                              <ArrowRightOutlined aria-hidden />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      {vm.drills.length > 10 && (
+                        <button type="button" className="ld-mod-toggle" onClick={() => setShowAllPractice(v => !v)}>
+                          {showAllPractice ? (fr ? 'Réduire' : 'Show fewer') : (fr ? `Voir les ${vm.drills.length} exercices` : `Show all ${vm.drills.length} items`)}
                         </button>
                       )}
                     </>

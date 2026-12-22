@@ -1,5 +1,5 @@
 // Meeting emails of the learning space.
-//   To the learner (English or French, in their language): request received, other times
+//   To the learner (in English, like every email: ../language.js): request received, other times
 //   suggested, meeting scheduled, request declined, meeting cancelled; to a teacher asked to
 //   lead a meeting; to a learner made a student.
 //   To the team (English): a new request, new times offered, a suggested time confirmed,
@@ -235,4 +235,7 @@ function studentAccess({ lang, name, url, needsPassword }) {
     return render({ lang, subject, title: subject, preheader: subject, bodyHtml, text });
 }
 
-module.exports = { meetingScheduled, requestReceived, timesProposed, requestDeclined, meetingCancelled, hostAssigned, teamRequest, studentAccess, when, times };
+module.exports = {
+    ...require('../language').inMailLanguage({ meetingScheduled, requestReceived, timesProposed, requestDeclined, meetingCancelled, hostAssigned, teamRequest, studentAccess }),
+    when, times,
+};

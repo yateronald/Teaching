@@ -1,5 +1,6 @@
 // Pieces shared by the pages of the practice space: the skill tabs, a text’s
 // card and status, and the reading score.
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightOutlined, CheckCircleFilled, ClockCircleOutlined, ReadOutlined, SoundOutlined } from '@ant-design/icons';
 import { itemTier } from '../access';
@@ -136,8 +137,19 @@ export function TextCard({ text, lang, p }: { text: TextMeta; lang: Lang; p: Pro
 /** Reading, Listening, Dictation, Grammar, Vocabulary: the open ones are links. */
 export function SkillTabs({ lang, active }: { lang: Lang; active?: SkillId }) {
   const c = P[lang];
+  // On a phone the row scrolls sideways: the open tab is always brought into view.
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = row.current;
+    const on = bar?.querySelector<HTMLElement>('[aria-current]');
+    if (!bar || !on) return;
+    const box = bar.scrollWidth > bar.clientWidth ? bar : bar.querySelector('ul')!;
+    const a = on.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    if (a.left < b.left || a.right > b.right) box.scrollLeft += a.left - b.left - 16;
+  }, [active]);
   return (
-    <nav className="rx-tabs" aria-label={c.skills}>
+    <nav className="rx-tabs" aria-label={c.skills} ref={row}>
       <ul>
         {SKILLS.map(s => (
           <li key={s.id}>

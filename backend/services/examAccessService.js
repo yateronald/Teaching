@@ -15,17 +15,22 @@ const PAST = new Date(0);
  * Builds category-level assignment entries when a user holds an active personal
  * paid 'exam' or 'premium' license in learn_licenses. Never triggered by 'standard'
  * licenses or courses-free mode.
+ * A free trial opens its own parts the same way, writing and/or speaking and nothing
+ * else, and only until its last moment.
  */
+const TRIAL_CATEGORY = { ee: 'Expression Écrite', eo: 'Expression Orale' };
 async function paidExamLicenseAssignments(db, userId) {
-  const examLic = await learnAccess.activeExamLicense(db, { id: userId, organization_id: null }).catch(() => null);
-  if (!examLic) return [];
-  const cats = await db.all('SELECT id FROM tcf_categories').catch(() => []);
+  const examLic = await learnAccess.examPass(db, { id: userId, organization_id: null }).catch(() => null);
+  if (!examLic || examLic.closing) return [];
+  const cats = examLic.skills
+    ? await db.all('SELECT id FROM tcf_categories WHERE name = ANY($1::text[])', [examLic.skills.map(k => TRIAL_CATEGORY[k])]).catch(() => [])
+    : await db.all('SELECT id FROM tcf_categories').catch(() => []);
   return cats.map(c => ({
     content_type: 'category',
     content_id: Number(c.id),
     expires_at: examLic.until,
     assigned_at: examLic.starts_at,
-    group_name: examLic.tier === 'premium' ? 'Premium' : 'Exam Simulator',
+    group_name: examLic.tier === 'premium' ? 'Premium' : examLic.tier === 'trial' ? 'Free trial' : 'Exam Simulator',
     organization_id: null,
   }));
 }

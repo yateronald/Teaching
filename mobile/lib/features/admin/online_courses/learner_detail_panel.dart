@@ -8,6 +8,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 import 'help_words.dart';
+import 'offers/offers_model.dart' show OfferWords;
 import 'online_courses_model.dart';
 import 'points_learner_panel.dart';
 
@@ -446,6 +447,71 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
   }
 
   /// Why the plan is Premium, and what is left when the first of the two plans ends.
+  /// The free trial of a new account: what it opens, its dates, and the way to end it.
+  Widget _trialLine(LearnerDetail d, bool fr) {
+    final t = d.trial!;
+    final running = d.trialRunning;
+    final ce = J.i(t['ce']), co = J.i(t['co']), ee = J.i(t['ee']), eo = J.i(t['eo']);
+    final parts = [
+      fr ? 'tous les cours' : 'every course',
+      if (ce > 0 || co > 0) OfferWords.series(ce, co, fr),
+      if (ee > 0) fr ? '$ee crédit${ee > 1 ? 's' : ''} IA à l’écrit' : '$ee writing AI credit${ee == 1 ? '' : 's'}',
+      if (eo > 0) fr ? '$eo crédit${eo > 1 ? 's' : ''} IA à l’oral' : '$eo speaking AI credit${eo == 1 ? '' : 's'}',
+    ].join(', ');
+    final beside = running && d.accessPlan != 'trial';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 10),
+        const Divider(height: 1, color: AppColors.borderSoft),
+        Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${running ? (fr ? 'Essai gratuit' : 'Free trial') : (fr ? 'Essai gratuit, terminé' : 'Free trial, ended')}${fr ? ' : ' : ': '}${OfferWords.days(J.i(t['days']), fr)}, $parts',
+                      style: AppTypography.bodySmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600, height: 1.4),
+                    ),
+                    Text(
+                      '${fr ? 'Du' : 'From'} ${AdminFmt.day(context, J.date(t['starts_at']))} ${fr ? 'au' : 'to'} ${AdminFmt.day(context, J.date(t['until']))}'
+                      '${beside ? (fr ? ', à côté de la formule' : ', beside the plan') : ''}',
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (running)
+              TextButton(
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        final ok = await confirmAdmin(
+                          context,
+                          title: fr ? 'Terminer cet essai gratuit maintenant ?' : 'End this free trial now?',
+                          message: fr
+                              ? 'Ce qu’il ouvrait se ferme tout de suite et les crédits IA restants sont repris. La personne ne reçoit pas d’e-mail.'
+                              : 'What it opened closes at once and the unused AI credits are taken back. They are not emailed.',
+                          confirmLabel: fr ? 'Terminer l’essai' : 'End the trial',
+                        );
+                        if (!ok || !mounted) return;
+                        await _act(
+                          () => ref.read(apiClientProvider).post('/admin/learners/${d.id}/trial/end', data: const <String, dynamic>{}),
+                          fr ? 'Essai gratuit terminé' : 'Free trial ended',
+                        );
+                      },
+                child: Text(fr ? 'Terminer' : 'End', style: AppTypography.bodySmall.copyWith(color: AppColors.adminAccent, fontWeight: FontWeight.w700)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
   String _combinedNote(BuildContext context, LearnerDetail d, bool fr) {
     final after = switch (d.planAfter) {
       'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
@@ -657,7 +723,20 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (d.accessLevel == 'premium' || d.accessPlan == 'exam' || d.hasExamAccess) ...[
+              if (d.accessPlan == 'trial') ...[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FitPill(OnlineFmt.tierLabel('trial', fr), color: OnlineFmt.tierColor('trial'), solid: true),
+                    Text(
+                      fr ? 'Actif jusqu’au ${AdminFmt.day(context, J.date(d.trial?['until']))}' : 'Active until ${AdminFmt.day(context, J.date(d.trial?['until']))}',
+                      style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ] else if (d.accessLevel == 'premium' || d.accessPlan == 'exam' || d.hasExamAccess) ...[
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
@@ -750,6 +829,51 @@ class _LearnerDetailPanelState extends ConsumerState<LearnerDetailPanel> {
                     Text(
                       fr ? 'Portail étudiant / entreprise uniquement' : 'Student / company portal only',
                       style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ],
+              if (d.trial != null) _trialLine(d, fr),
+              for (final s in d.examSeries) ...[
+                const SizedBox(height: 10),
+                const Divider(height: 1, color: AppColors.borderSoft),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${fr ? 'Séries d’examen offertes : ' : 'Exam series offered: '}${OfferWords.series(J.i(s['ce']), J.i(s['co']), fr)}',
+                              style: AppTypography.bodySmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w600),
+                            ),
+                            Text(
+                              '${J.s(s['name'])}, ${fr ? 'jusqu’au' : 'until'} ${AdminFmt.day(context, J.date(s['ends_at']))}',
+                              style: AppTypography.caption.copyWith(color: AppColors.textMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () async {
+                              final ok = await confirmAdmin(
+                                context,
+                                title: fr ? 'Fermer ces séries maintenant ?' : 'Close these series now?',
+                                message: fr ? 'Les résultats restent enregistrés.' : 'The results stay saved.',
+                                confirmLabel: fr ? 'Fermer les séries' : 'Close the series',
+                              );
+                              if (!ok || !mounted) return;
+                              await _act(
+                                () => ref.read(apiClientProvider).post('/admin/offers/gifts/${J.i(s['gift_id'])}/people/${d.id}/end-series', data: const <String, dynamic>{}),
+                                fr ? 'Séries fermées' : 'Series closed',
+                              );
+                            },
+                      child: Text(fr ? 'Fermer' : 'Close', style: AppTypography.bodySmall.copyWith(color: AppColors.adminAccent, fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),

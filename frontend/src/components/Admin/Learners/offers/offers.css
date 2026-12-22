@@ -81,6 +81,13 @@
 .so-inline { display: flex; flex-wrap: wrap; gap: 10px; }
 .so-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
 .so-radios { display: flex; flex-direction: column; gap: 6px; }
+.so-series { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.so-series > span { width: 74px; font-size: 13px; color: var(--ol-text); }
+.so-series small { font-size: 12px; color: var(--ol-muted); }
+.so-got { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.so-people .so-got { align-items: flex-end; text-align: right; }
+.so-close-series.ant-btn { height: auto; padding: 0; font-size: 12.5px; }
+.so-first::first-letter { text-transform: uppercase; }
 .so-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
 .so-code-input input, .so-code-input { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.05em; }
 
@@ -140,6 +147,21 @@
 .so-use { white-space: nowrap; }
 .so-use.is-released { color: var(--ol-muted); }
 .so-use em { font-style: normal; color: #b45309; }
+
+/* ── The occasion of the email: its day beside its name, then its picture and greeting ── */
+.so-occ-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.so-occ-opt span { overflow: hidden; text-overflow: ellipsis; }
+.so-occ-opt small { flex: none; font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums; }
+.so-occ { margin: 0; border: 1px solid var(--ol-line); border-radius: 10px; overflow: hidden; background: #fff; }
+.so-occ img { display: block; width: 100%; height: auto; aspect-ratio: 580 / 190; }
+.so-occ figcaption { padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--ol-ink); overflow-wrap: anywhere; }
+
+/* ── The email, before it is sent ── */
+.so-mail-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.so-mail-subject { display: flex; gap: 10px; align-items: baseline; margin: 0 0 12px; font-size: 13px; }
+.so-mail-subject span { flex: none; color: var(--ol-muted); }
+.so-mail-subject strong { color: var(--ol-ink); overflow-wrap: anywhere; }
+.so-mail-frame { display: block; width: 100%; height: min(62vh, 640px); margin-bottom: 10px; border: 1px solid var(--ol-line); border-radius: 10px; background: #f4f0e8; }
 
 .so-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .so-foot-actions { display: flex; gap: 8px; flex: none; }

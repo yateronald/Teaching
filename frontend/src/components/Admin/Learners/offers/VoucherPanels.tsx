@@ -8,9 +8,10 @@ import dayjs, { type Dayjs } from 'dayjs';
 import { call } from '../../../Org/orgModel';
 import { OfferPeoplePicker, type PickedOfferPerson } from './OfferPeople';
 import { Field, PanelHead, Section, StateLabel } from './parts';
+import { EmailPreviewButton, OccasionField, occasionTitle } from './OccasionParts';
 import {
-  discountText, fmtDate, money, offerError, plansText, plural, voucherPlans,
-  type OfferPlan, type Voucher, type VoucherDetail,
+  NO_OCCASION, discountText, fmtDate, money, occasionBody, occasionText, offerError, plansText, plural, voucherPlans,
+  type Occasion, type OccasionChoice, type OfferPlan, type Voucher, type VoucherDetail,
 } from './offersModel';
 
 type ApiCall = (path: string, init?: RequestInit) => Promise<Response>;
@@ -21,7 +22,7 @@ const copy = async (text: string, done: (ok: boolean) => void) => {
 
 // ═══ New voucher ═══
 interface Draft {
-  name: string; message: string;
+  occasion: OccasionChoice; name: string; message: string;
   type: 'percent' | 'fixed'; percent: number | null; amount: number | null;
   plansMode: 'all' | 'some'; plans: string[];
   audience: 'everyone' | 'people'; people: PickedOfferPerson[]; email: boolean;
@@ -29,13 +30,15 @@ interface Draft {
   start: Dayjs | null; end: Dayjs | null; maxUses: number | null; perPerson: number;
 }
 const EMPTY: Draft = {
-  name: '', message: '', type: 'percent', percent: 20, amount: null, plansMode: 'all', plans: [],
+  occasion: NO_OCCASION, name: '', message: '', type: 'percent', percent: 20, amount: null, plansMode: 'all', plans: [],
   audience: 'everyone', people: [], email: true, codeMode: 'auto', code: '',
   start: null, end: null, maxUses: null, perPerson: 1,
 };
 
-export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isMobile }: {
+export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isMobile, occasions }: {
   open: boolean; onClose: () => void; onCreated: (v: VoucherDetail) => void; apiCall: ApiCall; plans: OfferPlan[]; isMobile: boolean;
+  /** The days a voucher can be sent for; null: not available yet. */
+  occasions: Occasion[] | null;
 }) {
   const { message, modal } = App.useApp();
   const [d, setD] = useState<Draft>(EMPTY);
@@ -44,6 +47,29 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
   useEffect(() => { if (open) { setD(EMPTY); setError(''); } }, [open]);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD(x => ({ ...x, [k]: v }));
   const sellable = voucherPlans(plans);
+
+  // The name follows the occasion until somebody writes one of their own.
+  const pickOccasion = (v: OccasionChoice) => setD(x => {
+    const titleOf = (key: string | null) => { const o = occasions?.find(i => i.key === key); return o && !o.custom ? occasionTitle(o, 'offer') : ''; };
+    const own = x.name.trim() !== '' && x.name !== titleOf(x.occasion.occasion);
+    return { ...x, occasion: v, name: own ? x.name : titleOf(v.occasion) };
+  });
+  const body = () => ({
+    name: d.name.trim(),
+    message: d.message.trim(),
+    discount_type: d.type,
+    ...(d.type === 'percent' ? { percent_off: d.percent } : { amount_off: Math.round((d.amount || 0) * 100) }),
+    plan_codes: d.plansMode === 'some' ? d.plans : null,
+    audience: d.audience,
+    people: d.audience === 'people' ? d.people.map(x => x.value) : [],
+    send_email: d.email,
+    code: d.codeMode === 'own' ? d.code : null,
+    starts_at: d.start ? d.start.toISOString() : null,
+    ends_at: d.end ? d.end.toISOString() : null,
+    max_uses: d.maxUses,
+    per_person: d.perPerson,
+    ...occasionBody(d.audience === 'people' ? d.occasion : NO_OCCASION),
+  });
 
   const example = useMemo(() => {
     const p = d.plansMode === 'some' ? sellable.filter(x => d.plans.includes(x.code)) : sellable;
@@ -56,6 +82,7 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
 
   const problem = (): string | null => {
     if (!d.name.trim()) return 'Give the offer a name.';
+    if (d.audience === 'people' && d.occasion.occasion === 'custom' && !d.occasion.greeting.trim()) return 'Write the greeting of the occasion: it is the title of the email.';
     if (d.type === 'percent' && !(d.percent && d.percent >= 1 && d.percent <= 95)) return 'The percentage must be between 1 and 95.';
     if (d.type === 'fixed' && !(d.amount && d.amount >= 1)) return 'The amount must be at least US$1.';
     if (d.plansMode === 'some' && !d.plans.length) return 'Choose at least one plan.';
@@ -77,7 +104,7 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
       content: (
         <div className="so-confirm">
           <p><strong>{d.type === 'percent' ? `${d.percent}% off` : `${money(Math.round((d.amount || 0) * 100))} off`}</strong> {d.plansMode === 'all' ? 'every one-time plan' : plansText(d.plans, plans)}, for {who}.</p>
-          {d.audience === 'people' && d.email && <p>Each of them receives the code by email now.</p>}
+          {d.audience === 'people' && d.email && <p>Each of them receives the code by email now{d.occasion.occasion ? `, with the email of the occasion: ${occasionText({ occasion: d.occasion.occasion, occasion_greeting: d.occasion.greeting.trim() }, occasions)}` : ''}.</p>}
           {d.audience === 'everyone' && <p>Nobody is emailed: share the code yourself.</p>}
         </div>
       ),
@@ -85,21 +112,7 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
       onOk: async () => {
         setBusy(true);
         try {
-          const out = await call<VoucherDetail>(apiCall, '/admin/offers/vouchers', 'POST', {
-            name: d.name.trim(),
-            message: d.message.trim(),
-            discount_type: d.type,
-            ...(d.type === 'percent' ? { percent_off: d.percent } : { amount_off: Math.round((d.amount || 0) * 100) }),
-            plan_codes: d.plansMode === 'some' ? d.plans : null,
-            audience: d.audience,
-            people: d.audience === 'people' ? d.people.map(x => x.value) : [],
-            send_email: d.email,
-            code: d.codeMode === 'own' ? d.code : null,
-            starts_at: d.start ? d.start.toISOString() : null,
-            ends_at: d.end ? d.end.toISOString() : null,
-            max_uses: d.maxUses,
-            per_person: d.perPerson,
-          });
+          const out = await call<VoucherDetail>(apiCall, '/admin/offers/vouchers', 'POST', body());
           message.success(`Voucher ${out.code} created`);
           onCreated(out);
         } catch (e) {
@@ -125,6 +138,8 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
       <PanelHead overline="Special offers" title="New voucher" sub="A code that lowers the price of one payment. The server works the price out; nobody can change it on the page." onClose={onClose} />
       <div className="so-body">
         <Section title="The offer">
+          <OccasionField id="so-v-occ" list={occasions} value={d.occasion} onChange={pickOccasion}
+            note={d.audience === 'everyone' && d.occasion.occasion ? 'The occasion is for the email. A code for anyone is not emailed: under “Who can use it”, choose the people to send it to.' : undefined} />
           <Field label="Name" htmlFor="so-v-name" help="People see it in the email, on the plans page and on the payment page.">
             <Input id="so-v-name" value={d.name} maxLength={80} placeholder="End of year offer" onChange={e => set('name', e.target.value)} />
           </Field>
@@ -173,6 +188,7 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
             <>
               <OfferPeoplePicker apiCall={apiCall} value={d.people} onChange={v => set('people', v)} />
               <Checkbox checked={d.email} onChange={e => set('email', e.target.checked)}>Email the code to them now</Checkbox>
+              <EmailPreviewButton apiCall={apiCall} isMobile={isMobile} body={() => ({ kind: 'voucher', ...body(), people: [] })} />
               <p className="so-help">Only these accounts can use the code, signed in. With Polar, the discount has no code of its own on Polar: it is added by our server to the payments of these people only.</p>
             </>
           )}
@@ -213,8 +229,8 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
 // ═══ One voucher ═══
 const USE_STATUS: Record<VoucherDetail['uses'][number]['status'], string> = { used: 'Paid', reserved: 'Payment open', released: 'Not paid' };
 
-export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile }: {
-  id: number | null; onClose: () => void; onChanged: () => void; apiCall: ApiCall; plans: OfferPlan[]; isMobile: boolean;
+export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile, occasions }: {
+  id: number | null; onClose: () => void; onChanged: () => void; apiCall: ApiCall; plans: OfferPlan[]; isMobile: boolean; occasions: Occasion[] | null;
 }) {
   const { message, modal } = App.useApp();
   const [v, setV] = useState<VoucherDetail | null>(null);
@@ -305,7 +321,7 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
               </div>
             )}
 
-            {editing && <VoucherEdit v={v} plans={plans} busy={busy} onSave={body => void patch(body, 'Changes saved').then(() => setEditing(false))} />}
+            {editing && <VoucherEdit v={v} plans={plans} busy={busy} occasions={occasions} apiCall={apiCall} isMobile={isMobile} onSave={body => void patch(body, 'Changes saved').then(() => setEditing(false))} />}
 
             <Section title="Offer">
               <dl className="so-kv">
@@ -315,6 +331,7 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
                 <dt>Valid</dt><dd>{fmtDate(v.starts_at, true)} – {v.ends_at ? fmtDate(v.ends_at, true) : 'no end date'}</dd>
                 <dt>Uses</dt><dd>{v.used}{v.max_uses ? ` of ${v.max_uses}` : ''} paid{v.held ? `, ${v.held} payment page${v.held > 1 ? 's' : ''} open` : ''} · {v.per_person} per person</dd>
                 <dt>Discount given</dt><dd>{money(v.discount_total)}</dd>
+                {v.audience === 'people' && occasions && <><dt>Email</dt><dd>{occasionText(v, occasions)}</dd></>}
                 {v.message && <><dt>Message</dt><dd className="so-pre">{v.message}</dd></>}
                 <dt>Made</dt><dd>{fmtDate(v.created_at, true)}{v.created_by_name ? ` by ${v.created_by_name}` : ''}</dd>
               </dl>
@@ -371,7 +388,9 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
   );
 }
 
-function VoucherEdit({ v, plans, busy, onSave }: { v: Voucher; plans: OfferPlan[]; busy: boolean; onSave: (body: Record<string, unknown>) => void }) {
+function VoucherEdit({ v, plans, busy, onSave, occasions, apiCall, isMobile }: {
+  v: Voucher; plans: OfferPlan[]; busy: boolean; onSave: (body: Record<string, unknown>) => void; occasions: Occasion[] | null; apiCall: ApiCall; isMobile: boolean;
+}) {
   const [name, setName] = useState(v.name);
   const [msg, setMsg] = useState(v.message);
   const [end, setEnd] = useState<Dayjs | null>(v.ends_at ? dayjs(v.ends_at) : null);
@@ -379,7 +398,11 @@ function VoucherEdit({ v, plans, busy, onSave }: { v: Voucher; plans: OfferPlan[
   const [perPerson, setPerPerson] = useState(v.per_person);
   const [some, setSome] = useState(!!v.plan_codes);
   const [codes, setCodes] = useState<string[]>(v.plan_codes || []);
+  const [occasion, setOccasion] = useState<OccasionChoice>({ occasion: v.occasion, greeting: v.occasion_greeting || '' });
+  const emailed = v.audience === 'people';
+  const noGreeting = emailed && occasion.occasion === 'custom' && !occasion.greeting.trim();
   const sellable = voucherPlans(plans);
+  const words = { name: name.trim(), message: msg.trim(), ends_at: end ? end.toISOString() : null, per_person: perPerson, plan_codes: some ? codes : null };
   return (
     <Section title="Edit">
       <Field label="Name"><Input value={name} maxLength={80} onChange={e => setName(e.target.value)} /></Field>
@@ -394,10 +417,12 @@ function VoucherEdit({ v, plans, busy, onSave }: { v: Voucher; plans: OfferPlan[
       <Radio.Group value={some ? 'some' : 'all'} onChange={e => setSome(e.target.value === 'some')}
         options={[{ value: 'all', label: 'Every one-time plan' }, { value: 'some', label: 'Chosen plans only' }]} />
       {some && <Checkbox.Group className="so-plan-list" value={codes} onChange={x => setCodes(x as string[])} options={sellable.map(p => ({ value: p.code, label: p.name.en }))} />}
+      {emailed && <OccasionField id="so-ve-occ" list={occasions} value={occasion} onChange={setOccasion} note="For the emails sent from now on. The people already emailed keep the email they received." />}
+      {emailed && <EmailPreviewButton apiCall={apiCall} isMobile={isMobile} body={() => ({ kind: 'voucher', ...words, code: v.code, discount_type: v.discount_type, percent_off: v.percent_off, amount_off: v.amount_off, ...occasionBody(occasion) })} />}
       <p className="so-help">The discount itself and the code cannot change: payments already opened keep the price they were shown. Make a new voucher instead.</p>
       <div className="so-actions">
-        <Button type="primary" loading={busy} disabled={!name.trim() || (some && !codes.length)} onClick={() => onSave({
-          name: name.trim(), message: msg.trim(), ends_at: end ? end.toISOString() : null, max_uses: maxUses, per_person: perPerson, plan_codes: some ? codes : null,
+        <Button type="primary" loading={busy} disabled={!name.trim() || noGreeting || (some && !codes.length)} onClick={() => onSave({
+          ...words, max_uses: maxUses, ...(emailed && occasions ? occasionBody(occasion) : {}),
         })}>Save changes</Button>
       </div>
     </Section>

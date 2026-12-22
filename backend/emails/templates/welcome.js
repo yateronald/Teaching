@@ -46,7 +46,7 @@ function buildWelcomeTemplate({ username, tempPassword, loginUrl }) {
       })}
 
       <p style="margin: 18px 0 0; font-size: 13px; color: #94a3b8; line-height: 1.6;">
-        À très bientôt 🇫🇷
+        See you very soon 🇫🇷
       </p>
     `;
 

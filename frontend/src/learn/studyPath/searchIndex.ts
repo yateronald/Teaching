@@ -12,10 +12,11 @@ import { DIALOGUES, dialogueCoverKey, dialoguePath } from '../practice/dialogues
 import { EAR, earPath } from '../practice/ear/meta';
 import { LISTENING, exercisePath, listeningCoverKey } from '../practice/listening/catalog';
 import { DICTATIONS, dictationCoursePath } from '../practice/dictation/catalog';
+import { DRILLS, drillLevels, drillPath, levelText } from '../practice/drills/meta';
 import { locale, sourceOf } from '../../locale/core';
 import { tx, type Lang, type Level } from '../types';
 
-export type SearchKind = 'course' | 'dictation' | 'listening' | 'reading' | 'game';
+export type SearchKind = 'course' | 'dictation' | 'listening' | 'reading' | 'drill' | 'game';
 
 export interface SearchEntry {
   id: string;
@@ -64,6 +65,7 @@ export function searchEntryTier(id: string): Tier {
   if (id.startsWith('ear-')) return itemTier(`ear:${id.slice(4)}`);
   if (id.startsWith('doc-')) return itemTier(`doc:${id.slice(4)}`);
   if (id.startsWith('text-')) return itemTier(`text:${id.slice(5)}`);
+  if (id.startsWith('drill-')) return itemTier(`drill:${id.slice(6)}`);
   if (id.startsWith('mission-')) return itemTier(`mission:${id.slice(8)}`);
   if (id.startsWith('game-')) return itemTier(`game:${id.slice(5)}`);
   return 'visitor';
@@ -254,6 +256,25 @@ export function getSearchIndex(lang: Lang): SearchEntry[] {
       to: missionPath(m, lang),
       haystack: foldSearch(`${title} ${subtitle} mission lecture reading ${m.level}`),
       image: missionCoverKey(m),
+    });
+  }
+
+  // Grammar and vocabulary practice
+  for (const d of DRILLS) {
+    const point = tx(d.point, lang);
+    const summary = tx(d.summary, lang);
+    const area = d.skill === 'grammar' ? 'grammaire grammar' : 'vocabulaire vocabulary lexique mots words';
+    out.push({
+      id: `drill-${d.id}`,
+      kind: 'drill',
+      sublabel: d.skill === 'grammar' ? (fr ? 'Grammaire' : 'Grammar') : (fr ? 'Vocabulaire' : 'Vocabulary'),
+      title: d.title,
+      subtitle: point,
+      levelLabel: levelText(d),
+      levels: drillLevels(d),
+      to: drillPath(d, lang),
+      haystack: foldSearch(`${d.title} ${point} ${summary} ${area} exercice exercise ${d.exam} ${levelText(d)}`),
+      image: d.image,
     });
   }
 

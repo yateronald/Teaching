@@ -13,7 +13,7 @@ interface User {
     last_name: string;
     role: 'admin' | 'teacher' | 'student' | 'candidate' | 'org_admin' | 'learner';
     created_at: string;
-    exam_access?: { active: boolean; tier: 'exam' | 'premium'; until: string | null } | null;
+    exam_access?: { active: boolean; tier: 'exam' | 'premium' | 'trial'; until: string | null } | null;
     // IANA timezone identifier (e.g. 'America/Toronto'). Defaults to 'UTC'
     // if the user hasn't set one. Used to localize all displayed times.
     timezone?: string;

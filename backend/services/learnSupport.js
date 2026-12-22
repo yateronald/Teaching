@@ -425,6 +425,7 @@ async function threadForAdmin(db, ref, { markRead = true } = {}) {
         `SELECT tier, ends_at FROM learn_licenses
           WHERE user_id = $1 AND revoked_at IS NULL AND starts_at <= now() AND (ends_at IS NULL OR ends_at > now())
           ORDER BY tier`, [row.user_id]).catch(() => []);
+    const trialEnd = plans.length ? null : (await require('./learnTrials').running(db, row.user_id).catch(() => null))?.until;
     const ticket = adminTicket(row);
     return {
         read,
@@ -436,7 +437,7 @@ async function threadForAdmin(db, ref, { markRead = true } = {}) {
                 role: row.user_role,
                 country: row.country || null,
                 since: row.user_created_at,
-                plans: plans.map((p) => ({ tier: p.tier, until: p.ends_at || null })),
+                plans: trialEnd ? [{ tier: 'trial', until: trialEnd }] : plans.map((p) => ({ tier: p.tier, until: p.ends_at || null })),
                 others: others.map((o) => ({ ref: refOf(o.id), subject: o.subject, status: o.status, created_at: o.created_at })),
             },
         },

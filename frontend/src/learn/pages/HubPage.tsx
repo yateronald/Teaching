@@ -19,6 +19,7 @@ import {
   CompassOutlined, CustomerServiceOutlined, DownOutlined, DragOutlined, EditOutlined,
   FileTextOutlined, PlayCircleFilled, PlayCircleOutlined, ReadOutlined, ReloadOutlined,
   SearchOutlined, SoundOutlined, SwapOutlined, ThunderboltOutlined, TrophyOutlined, UpOutlined,
+  ApartmentOutlined,
 } from '@ant-design/icons';
 import { chime, speak, usePlaying } from '../audio';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
@@ -36,6 +37,7 @@ import { DIALOGUES } from '../practice/dialogues/meta';
 import { EAR } from '../practice/ear/meta';
 import { LISTENING, listeningPath } from '../practice/listening/catalog';
 import { DICTATIONS, dictationPath } from '../practice/dictation/catalog';
+import { DRILLS, drillsOf, drillsPath } from '../practice/drills/meta';
 import { levelBand, openAcademySearch } from '../studyPath/searchIndex';
 import { HeroSearch } from '../components/AcademySearch';
 import { PathChoice, PathPickerDialog } from '../components/PathPicker';
@@ -496,6 +498,8 @@ const STUDIOS = [
   { id: 'reading', image: 'cat-reading', icon: <ReadOutlined /> },
   { id: 'listening', image: 'cat-listening', icon: <CustomerServiceOutlined /> },
   { id: 'dictation', image: 'cat-spelling', icon: <EditOutlined /> },
+  { id: 'grammar', image: 'drill-les-pronoms-a-leur-place', icon: <ApartmentOutlined /> },
+  { id: 'vocabulary', image: 'drill-chez-moi', icon: <BookOutlined /> },
 ] as const;
 
 export default function HubPage({ lang }: { lang: Lang }) {
@@ -575,7 +579,7 @@ function PublicHub({ lang }: { lang: Lang }) {
 
   const readingTotal = TEXTS.length + MISSIONS.length;
   const listeningTotal = DIALOGUES.length + EAR.length + LISTENING.length;
-  const practiceTotal = readingTotal + listeningTotal + DICTATIONS.length;
+  const practiceTotal = readingTotal + listeningTotal + DICTATIONS.length + DRILLS.length;
   const lessonsTotal = COURSES.reduce((n, c) => n + c.lessonCount, 0);
 
   const last = mounted ? snap.progress.last : undefined;
@@ -599,6 +603,8 @@ function PublicHub({ lang }: { lang: Lang }) {
     reading: { name: fr ? 'Atelier de lecture' : 'Reading Studio', desc: fr ? 'Textes lus par des natifs, mots cliquables et missions de lecture.' : 'Native-read texts, tap-to-translate words and reading missions.', count: readingTotal, to: readingPath(lang) },
     listening: { name: fr ? 'Atelier d’écoute' : 'Listening Studio', desc: fr ? 'Dialogues à deux voix, entraînement de l’oreille et documents authentiques.' : 'Two-voice dialogues, ear training and authentic documents.', count: listeningTotal, to: listeningPath(lang) },
     dictation: { name: fr ? 'Atelier de dictée' : 'Dictation Studio', desc: fr ? 'Récits, homophones, verbes et défis d’examen, avec deux voix natives.' : 'Stories, homophones, verbs and exam challenges, with two native voices.', count: DICTATIONS.length, to: dictationPath(lang) },
+    grammar: { name: fr ? 'Atelier de grammaire' : 'Grammar Studio', desc: fr ? 'Histoires à compléter, chasses aux erreurs et questions comme au TCF et au TEF.' : 'Stories to complete, mistakes to hunt and questions like the TCF and the TEF.', count: drillsOf('grammar').length, to: drillsPath('grammar', lang) },
+    vocabulary: { name: fr ? 'Atelier de vocabulaire' : 'Vocabulary Studio', desc: fr ? 'Les mots de la vie réelle, à associer, à classer et à utiliser dans une conversation.' : 'Real-life words to match, to rank and to use in a conversation.', count: drillsOf('vocabulary').length, to: drillsPath('vocabulary', lang) },
   };
   const catLink = (id: string) => {
     const cat = CATEGORIES.find(c => c.id === id);

@@ -139,10 +139,11 @@ async function authenticateToken(req, res, next) {
         }
 
         // Website learners may ONLY enter the portal when holding an active
-        // Exam Simulator ('exam') or Premium ('premium') license, and ONLY inside
-        // the deny-by-default exam candidate sandbox.
+        // Exam Simulator ('exam') or Premium ('premium') license, or a free trial
+        // that opens writing or speaking, and ONLY inside the deny-by-default exam
+        // candidate sandbox. What is open there: examAccessService.learnerAssignments.
         if (user.role === 'learner') {
-            const examLic = await learnAccess.activeExamLicense(req.db, user);
+            const examLic = await learnAccess.examPass(req.db, user);
             if (!examLic) {
                 const expired = await learnAccess.hadExpiredExamLicense(req.db, user.id);
                 return res.status(403).json(expired ? {

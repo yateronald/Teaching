@@ -651,6 +651,7 @@
   border: 0;
   background: none;
   font: inherit;
+  text-align: start;
   color: var(--ol-muted);
   cursor: pointer;
 }
@@ -754,6 +755,11 @@
   border: 1px solid #a7f3d0;
   background: #ecfdf5;
   color: #047857;
+}
+.ol-access-pill.is-trial {
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0369a1;
 }
 .ol-access-pill.is-off {
   border: 1px solid var(--ol-line);

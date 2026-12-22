@@ -44,6 +44,9 @@ class OnlineStats {
   final int standardPeople;
   final int examPeople;
   final int premiumTierPeople;
+
+  /// People on the free trial of a new account, without a plan of their own.
+  final int trialPeople;
   final int active7d;
   final int openRequests;
   /// New website learners in the last 30 days.
@@ -60,6 +63,7 @@ class OnlineStats {
     required this.standardPeople,
     required this.examPeople,
     required this.premiumTierPeople,
+    this.trialPeople = 0,
     required this.active7d,
     required this.openRequests,
     this.newMonth = 0,
@@ -76,6 +80,7 @@ class OnlineStats {
         standardPeople: J.i(m['standard_people']),
         examPeople: J.i(m['exam_people']),
         premiumTierPeople: J.i(m['premium_tier_people'] ?? m['premium_people']),
+        trialPeople: J.i(m['trial_people']),
         active7d: J.i(m['active_7d'] ?? m['new_week']),
         openRequests: J.i(m['open_requests']),
         newMonth: J.i(m['new_month']),
@@ -115,6 +120,8 @@ class LearnerRow {
   final bool premiumCombined;
   /// When this website learner was made a student of the school (null otherwise).
   final DateTime? becameStudentAt;
+  /// The day the free trial ends, while it runs (null otherwise).
+  final DateTime? trialUntil;
 
   const LearnerRow({
     required this.id,
@@ -145,6 +152,7 @@ class LearnerRow {
     required this.lastSeenAt,
     this.premiumCombined = false,
     this.becameStudentAt,
+    this.trialUntil,
   });
 
   String get fullName {
@@ -184,6 +192,7 @@ class LearnerRow {
         lastSeenAt: J.date(m['last_seen_at']),
         premiumCombined: _flag(m['premium_combined']),
         becameStudentAt: J.date(m['became_student_at']),
+        trialUntil: J.date(m['trial_until']),
       );
 }
 
@@ -376,7 +385,7 @@ class LearnerDetail {
   final String orgLearnAccess;
 
   final String accessLevel; // 'visitor' | 'free' | 'exam' | 'premium'
-  final String accessPlan; // 'visitor' | 'free' | 'standard' | 'exam' | 'premium'
+  final String accessPlan; // 'visitor' | 'free' | 'trial' | 'standard' | 'exam' | 'premium'
   final bool accessWebsite;
   final DateTime? accessUntil;
   final String accessVia;
@@ -388,6 +397,9 @@ class LearnerDetail {
   final int? aiCreditsEe;
   final int? aiCreditsEo;
   final CreditScheduleInfo? creditSchedule;
+
+  /// Reading and listening series opened by a gift, still open today: gift_id, name, ce, co, ends_at.
+  final List<Map<String, dynamic>> examSeries;
 
   final List<LearnerLicense> licenses;
   final List<LearnerHistoryItem> history;
@@ -409,6 +421,8 @@ class LearnerDetail {
   final bool hasCoursePlan;
   /// Learner ⇄ student switch; null from a server that does not send it.
   final StudentAccess? student;
+  /// The free trial of a new account: state ('running' or 'ended'), days, starts_at, until, ce, co, ee, eo. Null when there is none to show.
+  final Map<String, dynamic>? trial;
 
   const LearnerDetail({
     required this.id,
@@ -443,6 +457,7 @@ class LearnerDetail {
     this.aiCreditsEe,
     this.aiCreditsEo,
     this.creditSchedule,
+    this.examSeries = const [],
     required this.licenses,
     required this.history,
     required this.requests,
@@ -456,7 +471,10 @@ class LearnerDetail {
     this.coursesVia = '',
     this.hasCoursePlan = false,
     this.student,
+    this.trial,
   });
+
+  bool get trialRunning => trial != null && J.s(trial!['state']) == 'running';
 
   String get fullName {
     final full = '$firstName $lastName'.trim();
@@ -507,6 +525,7 @@ class LearnerDetail {
       examTier: J.s(exam['tier']),
       aiCreditsEe: creditsMap == null ? null : J.i(creditsMap['ee']),
       aiCreditsEo: creditsMap == null ? null : J.i(creditsMap['eo']),
+      examSeries: J.list(m['exam_series']),
       creditSchedule: schedMap == null ? null : CreditScheduleInfo.fromJson(schedMap),
       licenses: J.list(m['licenses']).map(LearnerLicense.fromJson).toList(),
       history: J.list(m['history']).map(LearnerHistoryItem.fromJson).toList(),
@@ -521,6 +540,7 @@ class LearnerDetail {
       coursesVia: J.s(prem['via']),
       hasCoursePlan: access['premium'] is Map,
       student: m['student'] is Map ? StudentAccess.fromJson(J.map(m['student'])) : null,
+      trial: access['trial'] is Map ? J.map(access['trial']) : null,
     );
   }
 }
@@ -1404,12 +1424,14 @@ class OnlineFmt {
   static String tierLabel(String tier, bool fr) => switch (tier) {
         'standard' => 'Standard',
         'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
+        'trial' => fr ? 'Essai gratuit' : 'Free trial',
         _ => 'Premium',
       };
 
   static Color tierColor(String tier) => switch (tier) {
         'standard' => const Color(0xFF2563EB),
         'exam' => const Color(0xFF0F766E),
+        'trial' => const Color(0xFF0B7A50),
         _ => AppColors.frenchGold,
       };
 
@@ -1442,6 +1464,12 @@ class OnlineFmt {
         'premium_granted' => fr ? 'Forfait activé' : 'Plan activated',
         'premium_revoked' => fr ? 'Forfait terminé' : 'Plan ended',
         'exam_access_granted' => fr ? 'Accès Simulateur activé' : 'Exam Portal enabled',
+        'gift_days' => fr ? 'Cadeau reçu' : 'Gift received',
+        'trial_started' => fr ? 'Essai gratuit commencé' : 'Free trial started',
+        'trial_refused' => fr ? 'Essai gratuit non accordé' : 'No free trial given',
+        'trial_ended' => fr ? 'Essai gratuit terminé par l’équipe' : 'Free trial ended by the team',
+        'ending_notice' => fr ? 'Prévenu que son accès se termine' : 'Told that their access ends soon',
+        'exam_series_ended' => fr ? 'Séries offertes fermées' : 'Offered exam series closed',
         'premium_requested' => fr ? 'A demandé Premium' : 'Asked for Premium',
         'premium_request_dismissed' => fr ? 'Demande classée' : 'Request dismissed',
         'website_access' => fr ? 'Accès site modifié' : 'Website access changed',

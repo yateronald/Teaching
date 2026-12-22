@@ -88,6 +88,7 @@
 .ws-frame .ws-nav .ws-plan.is-standard { background: #e0ecff; color: #16448e; }
 .ws-frame .ws-nav .ws-plan.is-premium { background: #fff4d6; color: #8a5a00; }
 .ws-frame .ws-nav .ws-plan.is-exam { background: #e6f7f4; color: #0f766e; }
+.ws-frame .ws-nav .ws-plan.is-trial { background: #e7f6ee; color: #0b6b47; }
 .ws-frame > .ws-side .ws-plan { display: none; }
 .ws-frame .ws-nav small { flex: none; margin-left: auto; min-width: 22px; padding: 2px 6px; color: #1654bd; background: #ebf2ff; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.35; text-align: center; }
 /* Someone is waiting for the learner to read (an answer of the support team): red, and it stays red on the open page. */
@@ -118,6 +119,8 @@
 .ws-frame .ws-upgrade:hover { border-color: #d9b655; box-shadow: 0 6px 14px -8px #b9860099; }
 .ws-frame .ws-upgrade:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
 .ws-upgrade .anticon { flex: none; font-size: 17px; color: #c28a00; }
+/* The days left of a free trial, under the way to the plans. */
+.ws-upgrade small { display: block; margin-top: 1px; color: #7c5a10; font-size: 12px; font-weight: 600; line-height: 1.25; }
 /* The way to the account's own platform (a student's, a teacher's, an administrator's). */
 .ws-frame .ws-switch {
   display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 9px 10px;
@@ -250,6 +253,7 @@
 .ws-frame .ws-tools .lp-user-pill.is-premium .lp-user-role { color: #8a5a00; }
 .ws-frame .ws-tools .lp-user-pill.is-premium .lp-user-role .anticon { color: #c28a00; font-size: 11px; }
 .ws-frame .ws-tools .lp-user-pill.is-exam .lp-user-role { color: #0f766e; }
+.ws-frame .ws-tools .lp-user-pill.is-trial .lp-user-role { color: #0b6b47; }
 .ws-frame .ws-tools .lp-user-pill.is-portal .lp-user-role { color: #047857; }
 .ws-tools .lp-user-pill .lp-um-caret { grid-area: 1 / 3 / 3 / 4; }
 .ws-frame .ws-tools .lp-um-item, .ws-frame .ws-tools .lp-langs-item { padding: 11px 14px; font-size: 14px; }
@@ -652,7 +656,7 @@ body:has(.ws-drawer[open]) { overflow: hidden; }
   .ws-practice nav a { font-size: 13px; padding: 9px; }
 }
 
-.ws-shortcuts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: var(--ws-gap); }
+.ws-shortcuts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: var(--ws-gap); }
 .ws-frame .ws-dash .ws-shortcuts a {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   padding: 13px; border: 1px solid var(--ws-line); background: white; border-radius: 14px; font-size: 15px; font-weight: 650;

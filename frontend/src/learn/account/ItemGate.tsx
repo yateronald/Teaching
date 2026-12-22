@@ -14,6 +14,7 @@ import { AccessGate, TierBadge } from './AccessGate';
 import { ACCOUNT_COPY } from './copy';
 import { PremiumInfoWidget } from './PremiumWidget';
 import { effectiveLevel, useAccount } from './store';
+import { trialCopy } from './trialCopy';
 
 export function ItemGate({ lang, itemKey, title, alternates, image, children }: {
   lang: Lang; itemKey: string; title: string; alternates: Record<Lang, string>; image?: string; children: ReactNode;
@@ -68,7 +69,7 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
           <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [title]]} />
           {account.revokedNotice && (
             <p className="ax-revoked-banner" role="status">
-              {lang === 'fr'
+              {account.revokedNotice.reason === 'trial' ? trialCopy(lang).justEnded : lang === 'fr'
                 ? 'Le mode Premium vient d’être activé. Connectez-vous ou passez à Premium pour continuer cette activité.'
                 : 'Premium access was just enabled. Sign in or upgrade your account to continue this activity.'}
             </p>

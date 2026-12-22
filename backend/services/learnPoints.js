@@ -594,8 +594,12 @@ async function redeem(db, user, access, rewardId) {
             const last = await db.get(
                 'SELECT max(ends_at) AS end FROM learn_licenses WHERE user_id = $1 AND tier = $2 AND revoked_at IS NULL AND ends_at > now()',
                 [user.id, tier]);
-            const start = last?.end && new Date(last.end) > new Date() ? new Date(last.end) : new Date();
-            const end = new Date(start.getTime() + reward.days * DAY);
+            const later = last?.end && new Date(last.end) > new Date() ? new Date(last.end) : null;
+            const start = later || new Date();
+            // During a free trial that already opens all of it, the days are counted from the end of the trial.
+            const trials = require('./learnTrials');
+            const from = later ? start : trials.countFrom(await trials.running(db, user.id), { tier }, start);
+            const end = new Date(from.getTime() + reward.days * DAY);
             const reason = `Points exchange: ${reward.days} days (${reward.points} points)`;
             const license = await db.get(
                 `INSERT INTO learn_licenses (user_id, tier, source, starts_at, ends_at, reason, external_ref)

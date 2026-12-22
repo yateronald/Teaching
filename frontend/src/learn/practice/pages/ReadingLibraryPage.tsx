@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   AppstoreOutlined, ArrowRightOutlined, BarsOutlined, CheckOutlined,
-  ClockCircleOutlined, CloseOutlined, CompassOutlined, CustomerServiceOutlined,
+  ClockCircleOutlined, CloseOutlined, CompassOutlined,
   DownOutlined, FileTextOutlined, ReadOutlined, SearchOutlined,
   SoundOutlined, UpOutlined,
 } from '@ant-design/icons';
@@ -481,7 +481,7 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
           </>
         )}
 
-        <p className="rx-soon"><CustomerServiceOutlined aria-hidden /> {l.soonText}</p>
+        <p className="rx-soon"><Link to={practicePath(lang)}>{l.nextText} <ArrowRightOutlined aria-hidden /></Link></p>
       </section>
 
       <section className="lp-section lp-tint" aria-labelledby="rx-how-title">

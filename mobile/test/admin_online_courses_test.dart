@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:mobile/core/api/api_client.dart';
 import 'package:mobile/core/auth/token_storage.dart';
 import 'package:mobile/features/admin/demo_requests/demo_detail_panel.dart';
+import 'package:mobile/features/admin/online_courses/free_trial_panel.dart';
 import 'package:mobile/features/admin/online_courses/online_courses_model.dart';
 import 'package:mobile/features/admin/online_courses/online_courses_screen.dart';
 
@@ -82,6 +83,27 @@ class _FakeOnlineApi extends ApiClient {
         'stats': {'paid': 12, 'review': 1, 'subscriptions': 4, 'problems': 0},
       };
 
+  static final Map<String, dynamic> _trial = {
+    'ready': true,
+    'config': {'on': false, 'days': 7, 'ce': 0, 'co': 0, 'ee': 0, 'eo': 0},
+    'updated_at': null,
+    'updated_by': null,
+    'notices': {
+      'trial': {'on': true, 'days': 1},
+      'gift': {'on': true, 'days': 1},
+      'plan': {'on': true, 'days': 1},
+    },
+    'notices_updated_at': null,
+    'notices_updated_by': null,
+    'stats': {'given': 12, 'running': 5, 'customers': 2, 'refused_30d': 1},
+    'notices_sent_30d': {'trial': 3, 'gift': 0, 'plan': 0},
+    'limits': {'days': 90, 'credits': 50, 'notice_days': 30, 'all_series': 999, 'attempts': 3},
+    'series': {
+      'ce': {'free': 2, 'more': 38},
+      'co': {'free': 2, 'more': 38},
+    },
+  };
+
   static final Map<String, dynamic> _routes = {
     '/admin/learners': {
       'rows': [
@@ -137,8 +159,24 @@ class _FakeOnlineApi extends ApiClient {
           'request_id': null,
           'last_seen_at': null,
         },
+        {
+          'id': 13,
+          'first_name': 'Awa',
+          'last_name': 'Traore',
+          'email': 'awa@example.com',
+          'role': 'learner',
+          'is_active': true,
+          'created_at': '2026-12-20T10:00:00Z',
+          'signup_source': 'email',
+          'email_verified': true,
+          'learn_access': 'free',
+          'premium': false,
+          'trial_until': '2099-12-27T10:00:00Z',
+          'request_id': null,
+          'last_seen_at': null,
+        },
       ],
-      'total': 2,
+      'total': 3,
       'page': 1,
       'limit': 25,
       'stats': {
@@ -202,6 +240,33 @@ class _FakeOnlineApi extends ApiClient {
       'devices': 1,
       'lessons_opened_30d': 14,
     },
+    '/admin/learners/13': {
+      'user': {
+        'id': 13,
+        'first_name': 'Awa',
+        'last_name': 'Traore',
+        'email': 'awa@example.com',
+        'role': 'learner',
+        'is_active': true,
+        'created_at': '2026-12-20T10:00:00Z',
+        'signup_source': 'email',
+        'email_verified': true,
+        'learn_access': 'free',
+      },
+      'access': {
+        'level': 'premium',
+        'plan': 'trial',
+        'website': true,
+        'premium': null,
+        'trial': {'state': 'running', 'days': 7, 'starts_at': '2026-12-20T10:00:00Z', 'until': '2099-12-27T10:00:00Z', 'ce': 3, 'co': 999, 'ee': 2, 'eo': 0},
+      },
+      'licenses': [],
+      'history': [],
+      'requests': [],
+      'devices': 1,
+      'lessons_opened_30d': 2,
+    },
+    '/admin/learners/trial': _trial,
     '/admin/learners/organizations': {
       'rows': [
         {
@@ -284,6 +349,12 @@ class _FakeOnlineApi extends ApiClient {
     if (path == '/admin/learners/mode' && data is Map) {
       _mode = '${data['mode']}';
       return _ok<T>(path, {'mode': _mode, 'updated_at': '2026-11-24T12:30:00Z', 'updated_by': 'Yao Maxime'});
+    }
+    if (path == '/admin/learners/trial' && data is Map) {
+      return _ok<T>(path, {..._trial, 'config': data, 'updated_at': '2026-12-21T10:00:00Z', 'updated_by': 'Yao Maxime'});
+    }
+    if (path == '/admin/learners/trial/notices' && data is Map) {
+      return _ok<T>(path, {..._trial, 'notices': data, 'notices_updated_at': '2026-12-21T10:00:00Z', 'notices_updated_by': 'Yao Maxime'});
     }
     if (path == '/admin/learners/billing/plans') {
       return _ok<T>(path, {'ok': true, 'catalog': _catalog, 'offers': _billing()['offers']});
@@ -496,6 +567,105 @@ void main() {
     expect(find.text('Learning Profile'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Goals & Expectations'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Goals & Expectations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Free trial settings are checked, confirmed, then saved with exactly the chosen values', (tester) async {
+    final api = await _show(tester, const FreeTrialPanel(), size: const Size(1200, 2200));
+    expect(find.text('Running now'), findsOneWidget);
+    expect(find.textContaining('Nothing more than a free account'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('trial-on')));
+    await tester.enterText(find.byKey(const Key('trial-days')), '120');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('trial-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose between 1 and 90 days.'), findsWidgets);
+    expect(api.sent['/admin/learners/trial'], isNull);
+
+    await tester.enterText(find.byKey(const Key('trial-days')), '7');
+    Future<void> choose(String skill, String option) async {
+      await tester.tap(find.byKey(Key('trial-$skill')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(option).last);
+      await tester.pumpAndSettle();
+    }
+
+    await choose('ce', 'A number');
+    // The list and the number beside it are level.
+    final list = tester.getRect(find.descendant(of: find.byKey(const Key('trial-ce')), matching: find.byType(InputDecorator)));
+    final number = tester.getRect(find.descendant(of: find.byKey(const Key('trial-ce-count')), matching: find.byType(InputDecorator)));
+    expect([number.top, number.bottom], [closeTo(list.top, .5), closeTo(list.bottom, .5)]);
+    await tester.enterText(find.byKey(const Key('trial-ce-count')), '5');
+    await choose('co', 'Every series');
+    await choose('ee', 'With AI credits');
+    await tester.enterText(find.byKey(const Key('trial-ee-count')), '2');
+    await tester.pumpAndSettle();
+    const sentence = '7 days with every course, 5 more reading series, every listening series and 2 writing corrections.';
+    expect(find.text(sentence), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('trial-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Give this free trial to every new account?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(api.sent['/admin/learners/trial'], isNull);
+
+    await tester.tap(find.byKey(const Key('trial-save')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Turn on'));
+    await tester.pumpAndSettle();
+    expect(api.sent['/admin/learners/trial'], {'on': true, 'days': 7, 'ce': 5, 'co': 999, 'ee': 2, 'eo': 0});
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Emails before the end are saved on their own, with days between 1 and 30', (tester) async {
+    final api = await _show(tester, const FreeTrialPanel(), size: const Size(1200, 2200));
+    await tester.enterText(find.byKey(const Key('notice-trial-days')), '31');
+    await tester.tap(find.byKey(const Key('notices-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('End of a free trial: choose between 1 and 30 days.'), findsOneWidget);
+    expect(api.sent['/admin/learners/trial/notices'], isNull);
+
+    await tester.enterText(find.byKey(const Key('notice-trial-days')), '2');
+    await tester.tap(find.byKey(const Key('notice-gift-on')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('notices-save')));
+    await tester.pumpAndSettle();
+    expect(api.sent['/admin/learners/trial/notices'], {
+      'trial': {'on': true, 'days': 2},
+      'gift': {'on': false, 'days': 1},
+      'plan': {'on': true, 'days': 1},
+    });
+    expect(api.sent['/admin/learners/trial'], isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Free trial settings fit a 360px phone in EN & FR', (tester) async {
+    for (final lang in ['en', 'fr']) {
+      await _show(tester, const FreeTrialPanel(coursesFree: true), lang: lang);
+      await tester.scrollUntilVisible(find.byKey(const Key('notices-save')), 250, scrollable: find.byType(Scrollable).first);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('A learner on a free trial says so in the list, and the trial can be ended', (tester) async {
+    final api = await _show(tester, const OnlineCoursesScreen(), size: const Size(1200, 1200));
+    await tester.scrollUntilVisible(find.text('Awa Traore'), 250, scrollable: find.byType(Scrollable).first);
+    expect(find.textContaining('Free trial · until'), findsOneWidget);
+    await tester.tap(find.text('Awa Traore'));
+    await tester.pumpAndSettle();
+
+    final line = find.textContaining('Free trial: 7 days, every course, 3 reading series and every listening series, 2 writing AI credits');
+    await tester.scrollUntilVisible(line, 250, scrollable: find.byType(Scrollable).last);
+    expect(line, findsOneWidget);
+    await tester.tap(find.text('End'));
+    await tester.pumpAndSettle();
+    expect(find.text('End this free trial now?'), findsOneWidget);
+    expect(api.sent['/admin/learners/13/trial/end'], isNull);
+    await tester.tap(find.text('End the trial'));
+    await tester.pumpAndSettle();
+    expect(api.sent['/admin/learners/13/trial/end'], isNotNull);
     expect(tester.takeException(), isNull);
   });
 

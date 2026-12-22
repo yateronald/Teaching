@@ -30,11 +30,12 @@ import LearnerInsights from './LearnerInsights';
 import OnlineCoursesNav from './OnlineCoursesNav';
 import PointsAdmin from './points/PointsAdmin';
 import PointsLearnerDrawer from './points/PointsLearnerDrawer';
+import { seriesText } from './offers/offersModel';
 import type { PeopleSummary } from './points/pointsModel';
 import './OnlineLearners.css';
 
 type Filter = 'all' | 'learners' | 'portal' | 'premium' | 'requests';
-type TierFilter = '' | 'premium' | 'standard' | 'exam' | 'free' | 'off';
+type TierFilter = '' | 'premium' | 'standard' | 'exam' | 'trial' | 'free' | 'off';
 type LevelFilter = '' | 'beginner' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2' | 'none';
 type SourceFilter = '' | 'google' | 'email' | 'portal';
 type SortKey = 'recent' | 'seen_desc' | 'joined_desc' | 'joined_asc' | 'name_asc';
@@ -52,6 +53,8 @@ interface Row {
   premium: boolean; premium_tier?: PlanTier; premium_until: string | null; premium_source: string | null; premium_via_company: boolean;
   /** Standard and a separate Exam Simulator plan at the same time: the learner's plan is Premium while both run. */
   premium_combined?: boolean;
+  /** The end of a free trial that is running. */
+  trial_until?: string | null;
   request_id: number | null; requested_at: string | null; request_message: string | null; last_seen_at: string | null;
 }
 
@@ -65,6 +68,8 @@ interface Stats {
   standard_people?: number;
   exam_people?: number;
   premium_tier_people?: number;
+  /** People on a free trial who hold no plan. */
+  trial_people?: number;
   active_today?: number;
   active_7d?: number;
   active_30d?: number;
@@ -85,7 +90,8 @@ interface Detail {
   };
   access: {
     level: 'visitor' | 'free' | 'premium';
-    plan?: 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
+    plan?: 'visitor' | 'free' | 'trial' | 'standard' | 'exam' | 'premium';
+    trial?: { state: 'running' | 'ended'; days: number; starts_at: string; until: string; ce: number; co: number; ee: number; eo: number } | null;
     /** Premium made of two plans bought separately; it ends when the first of them does, and `after` is what is left. */
     combined?: boolean;
     plan_until?: string | null;
@@ -96,6 +102,8 @@ interface Detail {
   };
   ai_credits?: { ee: number; eo: number } | null;
   credit_schedule?: { grant_mode: string; monthly_ee: number; monthly_eo: number; cycles_granted: number; total_cycles: number; next_renewal_at: string | null } | null;
+  /** Reading and listening series opened by a gift, still open today. */
+  exam_series?: { gift_id: number; name: string; ce: number; co: number; starts_at: string; ends_at: string }[];
   licenses: { id: number; tier?: PlanTier; source: string; starts_at: string; ends_at: string | null; reason: string | null; created_at: string; revoked_at: string | null; revoke_reason: string | null; via_company: boolean; active: boolean; created_by_name: string | null }[];
   history: { action: string; detail: Record<string, unknown> | null; created_at: string; actor_name: string | null }[];
   requests: { id: number; message: string | null; status: string; created_at: string }[];
@@ -120,13 +128,15 @@ const ROLE_LABEL: Record<string, string> = {
   org_admin: 'Company manager',
 };
 const ACTION_LABEL: Record<string, string> = {
-  signup: 'Signed up', premium_granted: 'Plan activated', premium_revoked: 'Plan ended', exam_access_granted: 'Exam Portal enabled manually', premium_requested: 'Asked for Premium',
+  signup: 'Signed up', premium_granted: 'Plan activated', premium_revoked: 'Plan ended', exam_access_granted: 'Exam Portal enabled manually', gift_days: 'Gift received', exam_series_ended: 'Offered exam series closed', premium_requested: 'Asked for Premium',
   premium_request_dismissed: 'Request dismissed', website_access: 'Website access changed', google_linked: 'Google sign-in added',
   google_unlinked: 'Google sign-in removed', password_changed: 'Password changed', password_reset: 'Password reset', suspended: 'Suspended', restored: 'Restored',
   points_adjusted: 'Points adjusted', points_frozen: 'Points frozen', points_unfrozen: 'Points unfrozen',
   points_entry_approve: 'Points line approved', points_entry_release: 'Points hold ended', points_entry_cancel: 'Points line cancelled',
   points_entry_reverse: 'Points taken back', referral_approved: 'Invitation approved', referral_rejected: 'Invitation rejected',
   student_access: 'Student access changed', password_renewed: 'Password renewed (90-day rule)',
+  trial_started: 'Free trial started', trial_refused: 'No free trial given', trial_ended: 'Free trial ended by the team',
+  ending_notice: 'Told that their access ends soon',
 };
 const historyLabel = (h: { action: string; detail: Record<string, unknown> | null }) =>
   h.action === 'student_access' ? (h.detail?.value === 'on' ? 'Made a student of the school' : 'Back to website learner')
@@ -165,6 +175,14 @@ function AccessBadge({ row }: { row: Row }) {
       </div>
     );
   }
+  if (row.trial_until) {
+    return (
+      <div className="ol-access-cell">
+        <span className="ol-access-pill is-trial">Free trial</span>
+        <span className="ol-access-sub">Until {fmtDate(row.trial_until, L)}</span>
+      </div>
+    );
+  }
   const website = row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free';
   return (
     <div className="ol-access-cell">
@@ -180,6 +198,7 @@ const PLAN_OPTIONS = [
   { value: 'premium', label: 'Premium' },
   { value: 'standard', label: 'Standard' },
   { value: 'exam', label: 'Exam Simulator only' },
+  { value: 'trial', label: 'Free trial' },
   { value: 'free', label: 'Free access' },
   { value: 'off', label: 'Website off' },
 ];
@@ -279,7 +298,7 @@ function PlanMix({ s }: { s: Stats }) {
           <em>{pct(none, total)}%</em>
         </li>
       </ul>
-      <p className="ol-mix-note">Company plans are listed on the Companies tab.</p>
+      <p className="ol-mix-note">{s.trial_people ? `${fmtN(s.trial_people)} of the people without a plan ${s.trial_people === 1 ? 'is' : 'are'} on a free trial. ` : ''}Company plans are listed on the Companies tab.</p>
     </section>
   );
 }
@@ -453,8 +472,8 @@ export default function OnlineLearners() {
         row.email,
         ROLE_LABEL[row.role] || row.role,
         row.organization || '',
-        row.premium ? (row.premium_combined ? 'Premium (Standard + Exam)' : row.premium_tier === 'standard' ? 'Standard' : row.premium_tier === 'exam' ? 'Exam Simulator' : 'Premium') : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
-        row.premium_until ? dayjs(row.premium_until).format('YYYY-MM-DD') : '',
+        row.premium ? (row.premium_combined ? 'Premium (Standard + Exam)' : row.premium_tier === 'standard' ? 'Standard' : row.premium_tier === 'exam' ? 'Exam Simulator' : 'Premium') : row.trial_until ? 'Free trial' : (row.role === 'learner' || row.learn_access === 'free' || row.organization_access === 'free' ? 'Free' : 'Website off'),
+        row.premium_until || (!row.premium && row.trial_until) ? dayjs(row.premium_until || row.trial_until).format('YYYY-MM-DD') : '',
         row.french_level ? levelText(row.french_level) : '',
         row.whatsapp || '',
         row.country || '',
@@ -1241,6 +1260,28 @@ function ExamAccessManager({
   );
 }
 
+/** What a free trial gives, with the button to end it. */
+function TrialLine({ trial, beside, busy, onEnd }: { trial: NonNullable<Detail['access']['trial']>; beside: boolean; busy: boolean; onEnd: () => void }) {
+  const credits = [trial.ee && `${trial.ee} writing`, trial.eo && `${trial.eo} speaking`].filter(Boolean).join(' and ');
+  const parts = ['every course', seriesText(trial), credits && `${credits} AI credits`].filter(Boolean).join(', ');
+  const running = trial.state === 'running';
+  return (
+    <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--ol-line-soft)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, fontSize: 12.5, color: 'var(--ol-text)' }}>
+      <span style={{ minWidth: 0 }}>
+        {running ? 'Free trial' : 'Free trial, ended'}: <strong>{trial.days} day{trial.days === 1 ? '' : 's'}</strong>, {parts}
+        <span style={{ display: 'block', color: 'var(--ol-muted)' }}>
+          {fmtDate(trial.starts_at, L)} to {fmtDate(trial.until, L)}{running && beside ? '. It runs beside the plan.' : ''}
+        </span>
+      </span>
+      {running && (
+        <Popconfirm title="End this free trial now?" description="What it opened closes at once and the unused AI credits are taken back. They are not emailed." okText="End the trial" onConfirm={onEnd}>
+          <Button size="small" disabled={busy}>End the trial</Button>
+        </Popconfirm>
+      )}
+    </div>
+  );
+}
+
 function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null; onClose: () => void; onChanged: () => void; isMobile: boolean }) {
   const { apiCall } = useAuth();
   const { message } = App.useApp();
@@ -1285,6 +1326,7 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
   const u = d?.user;
   const openRequest = d?.requests.find(r => r.status === 'open');
   const portal = u && u.role !== 'learner';
+  const trial = d?.access.trial ?? null;
   const copyEmail = async (email: string) => {
     try { await navigator.clipboard.writeText(email); message.success('Email copied'); } catch { message.error('Clipboard unavailable'); }
   };
@@ -1377,7 +1419,12 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
 
             <div className="ol-dcard">
               <h4>Current website &amp; exam access</h4>
-              {d.access.level === 'premium' ? (() => {
+              {d.access.plan === 'trial' && d.access.trial ? (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <span className="ol-access-pill is-trial">Free trial</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--ol-muted)' }}>Until {fmtDate(d.access.trial.until, L)}, then a free account</span>
+                </div>
+              ) : d.access.level === 'premium' ? (() => {
                 const combined = !!d.access.combined;
                 const isStd = !combined && (d.access.plan || d.access.premium?.tier) === 'standard';
                 const afterName = d.access.after === 'exam' ? 'Exam Simulator' : d.access.after === 'standard' ? 'Standard' : d.access.after === 'premium' ? 'Premium (courses)' : 'Free';
@@ -1437,6 +1484,25 @@ function PersonDrawer({ id, onClose, onChanged, isMobile }: { id: number | null;
                       Next refill ({d.credit_schedule.cycles_granted}/{d.credit_schedule.total_cycles}): {fmtDate(d.credit_schedule.next_renewal_at, L)}
                     </span>
                   )}
+                </div>
+              )}
+
+              {trial && <TrialLine trial={trial} busy={busy} beside={d.access.plan !== 'trial'} onEnd={() => void act(() => call(apiCall, `/admin/learners/${u.id}/trial/end`, 'POST', { reason: 'Ended by an administrator' }), 'Free trial ended')} />}
+
+              {(d.exam_series?.length ?? 0) > 0 && (
+                <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--ol-line-soft)', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12.5, color: 'var(--ol-text)' }}>
+                  {d.exam_series!.map(s => (
+                    <div key={s.gift_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <span style={{ minWidth: 0 }}>
+                        Exam series offered: <strong>{seriesText(s)}</strong>
+                        <span style={{ display: 'block', color: 'var(--ol-muted)' }}>{s.name}, until {fmtDate(s.ends_at, L)}</span>
+                      </span>
+                      <Popconfirm title="Close these series now?" description="The results stay saved." okText="Close the series"
+                        onConfirm={() => void act(() => call(apiCall, `/admin/offers/gifts/${s.gift_id}/people/${u.id}/end-series`, 'POST', {}), 'Series closed')}>
+                        <Button size="small" disabled={busy}>Close</Button>
+                      </Popconfirm>
+                    </div>
+                  ))}
                 </div>
               )}
 

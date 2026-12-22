@@ -7,6 +7,12 @@ export interface Result {
   explain?: string;
   /** Right, with a remark (missing accents). */
   warning?: string;
+  /** Items placed right, when an activity has several (sorting). */
+  got?: number;
+  /** The items put in the wrong place, with the names of the two places. */
+  misplaced?: { item: string; yours: string; right: string }[];
+  /** What the learner wrote or built. */
+  yours?: string;
 }
 
 export interface StepHandle {

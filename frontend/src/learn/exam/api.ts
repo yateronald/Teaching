@@ -4,6 +4,7 @@
 // The tests themselves run in the exam room (see ./room).
 import type { Attempt, Goal, Overview, SkillKey, SkillSummary } from '../../components/Candidate/candidateModel';
 import { siteApi, type ApiError } from '../account/api';
+import type { TrialAccess } from '../account/store';
 
 export type { Attempt, Goal, SkillKey, SkillSummary };
 /** The skills taken as multiple-choice series (reading, listening). */
@@ -11,7 +12,7 @@ export type TestSkill = 'ce' | 'co';
 export const isTestSkill = (k: SkillKey): k is TestSkill => k === 'ce' || k === 'co';
 
 export interface ExamPlan {
-  tier: 'visitor' | 'free' | 'standard' | 'exam' | 'premium' | 'staff';
+  tier: 'visitor' | 'free' | 'trial' | 'standard' | 'exam' | 'premium' | 'staff';
   /** An active Exam Simulator or Premium plan (or a team account). */
   exam: boolean;
   exam_tier: 'exam' | 'premium' | null;
@@ -21,6 +22,8 @@ export interface ExamPlan {
   expired: boolean;
   /** Premium made of Standard + Exam Simulator bought separately. */
   combined?: boolean;
+  /** The free trial (running, or ended not long ago) of somebody without an exam plan. */
+  trial?: TrialAccess | null;
 }
 
 export interface Best { attempt_id?: number; score: number; max: number; cefr: string | null; nclc: number | null; at?: string }
@@ -32,11 +35,16 @@ export interface PracticeSkill {
   open: boolean;
   /** Reading, listening: how many series a learner without a plan may practise, and how many times each. */
   free: { series: number; attempts_max: number } | null;
+  /** Reading, listening: the series a gift opens on top of them, and the day it ends. */
+  offered?: Offered | null;
   attempts: number;
   best: SkillSummary['best'];
   estimate: SkillSummary['estimate'];
   last_at: string | null;
 }
+
+/** trial: these series come from the free trial, and not from a gift. */
+export interface Offered { series: number; until: string; trial?: boolean }
 
 export interface Practice {
   plan: ExamPlan;
@@ -64,8 +72,10 @@ export interface BrowseItem {
   minutes: number | null;
   /** Writing: what the subject is about. */
   theme: string | null;
-  /** open: the learner's plan opens it. free: no plan needed. premium: a plan is needed. */
+  /** open: the learner's plan opens it. free: no plan needed (a free series, or an offered one). premium: a plan is needed. */
   access: ItemAccess;
+  /** The day a gift that opens this series ends. */
+  offered_until?: string | null;
   state: ItemState;
   attempts: number;
   /** Free series only: how many times it can still be handed in. */
@@ -88,10 +98,13 @@ export interface BrowseFolder {
 
 export interface Browse {
   skill: SkillKey;
-  plan: { exam: boolean };
+  /** exam: the whole skill is open. trial: it is, thanks to the free trial (writing, speaking), until that day. */
+  plan: { exam: boolean; trial?: { until: string } | null };
   credits: Credits | null;
   free_attempts: number;
   free_series?: number;
+  /** The series of this skill a gift opens. */
+  offered?: Offered | null;
   level: 'series' | 'year' | 'month' | 'subject';
   /** Where this level is: the year, then the month. */
   path: BrowseFolder[];

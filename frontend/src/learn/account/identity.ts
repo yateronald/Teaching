@@ -2,7 +2,8 @@
 // (admin, teacher, student, candidate, org_admin) and public website learners.
 import type { Lang } from '../types';
 import { accountPath } from './paths';
-import { currentPlan, type AccountState } from './store';
+import { currentPlan, holdsCourses, type AccountState } from './store';
+import { trialCopy } from './trialCopy';
 
 export interface UserBadgeInfo {
   name: string;
@@ -11,7 +12,7 @@ export interface UserBadgeInfo {
   badge: string;
   href: string;
   accountHref: string;
-  variant: 'staff' | 'portal' | 'premium' | 'standard' | 'exam' | 'free';
+  variant: 'staff' | 'portal' | 'premium' | 'standard' | 'exam' | 'trial' | 'free';
   external: boolean;
 }
 
@@ -66,16 +67,18 @@ export function resolveUserBadge(account: AccountState, lang: Lang): UserBadgeIn
       external: true,
     };
   }
-  const hasPaid = account.access.level === 'premium';
+  const hasPaid = holdsCourses(account.access);
   // Standard and Exam Simulator held together are Premium.
   const isStandard = hasPaid && currentPlan(account) === 'standard';
   const isExamOnly = !hasPaid && Boolean(account.access.exam);
-  const variant = isStandard ? 'standard' : hasPaid ? 'premium' : isExamOnly ? 'exam' : 'free';
+  // A new account on its free trial: a name of its own, never the one of a plan that is bought.
+  const onTrial = currentPlan(account) === 'trial';
+  const variant = isStandard ? 'standard' : hasPaid ? 'premium' : isExamOnly ? 'exam' : onTrial ? 'trial' : 'free';
   return {
     name,
     fullName,
     initial,
-    badge: isStandard ? 'Standard' : hasPaid ? 'Premium' : isExamOnly ? (fr ? 'Examen' : 'Exam') : (fr ? 'Gratuit' : 'Free'),
+    badge: isStandard ? 'Standard' : hasPaid ? 'Premium' : isExamOnly ? (fr ? 'Examen' : 'Exam') : onTrial ? trialCopy(lang).name : (fr ? 'Gratuit' : 'Free'),
     href: acct,
     accountHref: acct,
     variant,

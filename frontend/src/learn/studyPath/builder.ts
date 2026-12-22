@@ -17,6 +17,7 @@ import { VERB_COURSES, VERB_ROWS } from '../verbCatalog';
 import { EXPANSION_MODULES } from './expansionModules';
 import { SITUATION_COURSES } from '../catalogSituations';
 import { SITUATION_TOPICS } from '../situationTopics';
+import { DRILLS, drillLevels } from '../practice/drills/meta';
 import { canadaExamModules } from './canadaExamTracks';
 import type { StudyGoalId, StudyModule, StudyPlan, StudyStep } from './types';
 
@@ -27,6 +28,8 @@ export interface LevelActivityStats {
   reading: number;
   listening: number;
   dictations: number;
+  /** Grammar and vocabulary practice (an exam series counts at each of its levels). */
+  drills: number;
   total: number;
 }
 
@@ -40,6 +43,7 @@ export function levelActivityStats(level: Level): LevelActivityStats {
     EAR.filter(e => e.level === level).length +
     LISTENING.filter(l => l.level === level).length;
   const dictations = DICTATIONS.filter(d => d.level === level).length;
+  const drills = DRILLS.filter(d => drillLevels(d).includes(level)).length;
   return {
     level,
     courses,
@@ -47,7 +51,8 @@ export function levelActivityStats(level: Level): LevelActivityStats {
     reading,
     listening,
     dictations,
-    total: courses + ladder + reading + listening + dictations,
+    drills,
+    total: courses + ladder + reading + listening + dictations + drills,
   };
 }
 
@@ -60,6 +65,7 @@ export const TOTAL_ACADEMY_ITEMS =
   EAR.length +
   LISTENING.length +
   DICTATIONS.length +
+  DRILLS.length +
   GAMES.length +
   1; // Adaptive Placement Test
 

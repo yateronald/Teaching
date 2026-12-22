@@ -14,6 +14,7 @@ import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { loc } from '../../../locale/core';
 import { tx, type Lang } from '../../types';
+import { UI } from '../../ui';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { practicePath } from '../meta';
 import { listeningPath } from '../listening/catalog';
@@ -371,7 +372,7 @@ export default function DialoguePage({ lang, meta }: { lang: Lang; meta: Dialogu
       <div className="ear-page dlg-page">
         <div className="lp-wrap">
           <Crumbs lang={lang} items={[
-            [lang === 'fr' ? 'Cours gratuits' : 'Free courses', hubPath(lang)],
+            [UI[lang].learnHome, hubPath(lang)],
             [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)],
             [lang === 'fr' ? 'Écoute' : 'Listening', listeningPath(lang)],
             [c.track, dialoguesPath(lang)],

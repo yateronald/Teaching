@@ -85,7 +85,7 @@ function useLearnMeta(lang: Lang) {
  */
 const EXERCISES = new Set<string>([
   'lesson', 'final', 'placement', 'module-assessment', 'path-assessment', 'game', 'text', 'reading-mission',
-  'listening-exercise', 'ear-course', 'dialogue', 'dictation-course', 'habit',
+  'listening-exercise', 'ear-course', 'dialogue', 'dictation-course', 'drill', 'habit',
 ]);
 /** For the element around an exercise: Google's class, and the HTML attribute for the other translators. */
 export const KEEP_FRENCH = { className: 'notranslate', translate: 'no' } as const;

@@ -8,6 +8,8 @@
  *    reason, until online payment exists. Every change is in the history.
  *  - Website access of portal accounts (off / free), per person or per company.
  *  - Premium requests sent from the website.
+ *  - The free trial of new accounts and the emails sent before a trial, a gift or a
+ *    plan ends (services/learnTrials.js, services/planNotices.js): settings and figures.
  *
  * Administrators only. To anyone else these addresses do not exist: the answer
  * is the same "not found" as an unknown address.
@@ -22,6 +24,10 @@ const storage = require('../services/certificateStorage');
 const aiCredits = require('../services/aiCreditService');
 const sessions = require('../services/sessionService');
 const learnMeetingsMail = require('../services/learnMeetingsMail');
+const offers = require('../services/learnOffers');
+const trials = require('../services/learnTrials');
+const planNotices = require('../services/planNotices');
+const examSeries = require('../services/examSeries');
 const { hasColumn } = require('../services/schemaFeatures');
 
 const router = express.Router();
@@ -80,7 +86,7 @@ router.get('/', async (req, res) => {
     try {
         const filter = ['learners', 'portal', 'premium', 'requests'].includes(req.query.filter) ? req.query.filter : 'all';
         const level = ['beginner', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'none'].includes(req.query.level) ? req.query.level : '';
-        const tier = ['premium', 'standard', 'exam', 'free', 'off'].includes(req.query.tier) ? req.query.tier : '';
+        const tier = ['premium', 'standard', 'exam', 'trial', 'free', 'off'].includes(req.query.tier) ? req.query.tier : '';
         const source = ['google', 'email', 'portal'].includes(req.query.source) ? req.query.source : '';
         const activity = ['today', 'week', 'month', 'inactive', 'never'].includes(req.query.activity) ? req.query.activity : '';
         const joined = ['week', 'month', 'quarter'].includes(req.query.joined) ? req.query.joined : '';
@@ -99,7 +105,10 @@ router.get('/', async (req, res) => {
         if (tier === 'premium') where.push(`l.id IS NOT NULL AND (COALESCE(l.tier, 'premium') = 'premium' OR ${COMBINED})`);
         if (tier === 'standard') where.push(`l.id IS NOT NULL AND l.tier = 'standard' AND NOT ${COMBINED}`);
         if (tier === 'exam') where.push("l.id IS NOT NULL AND l.tier = 'exam'");
-        if (tier === 'free') where.push("l.id IS NULL AND (u.role = 'learner' OR u.learn_access = 'free' OR o.learn_access = 'free' OR (u.role = 'student' AND u.organization_id IS NULL))");
+        // A free trial counts as the plan of somebody who has no other (before migration 054: nobody has one).
+        const withTrials = await trials.ready(req.db);
+        if (tier === 'trial') where.push('l.id IS NULL AND t.ends_at IS NOT NULL');
+        if (tier === 'free') where.push("l.id IS NULL AND t.ends_at IS NULL AND (u.role = 'learner' OR u.learn_access = 'free' OR o.learn_access = 'free' OR (u.role = 'student' AND u.organization_id IS NULL))");
         if (tier === 'off') where.push("l.id IS NULL AND u.role <> 'learner' AND u.learn_access <> 'free' AND COALESCE(o.learn_access, 'off') <> 'free' AND NOT (u.role = 'student' AND u.organization_id IS NULL)");
         if (source === 'google') where.push("(u.signup_source = 'google' OR u.google_sub IS NOT NULL)");
         if (source === 'email') where.push("(u.role = 'learner' AND u.signup_source = 'email' AND u.google_sub IS NULL)");
@@ -126,6 +135,9 @@ router.get('/', async (req, res) => {
                  WHERE ${ACTIVE} AND (user_id = u.id OR (u.organization_id IS NOT NULL AND organization_id = u.organization_id))
                  ORDER BY (tier = 'premium') DESC, (tier = 'standard') DESC, (user_id IS NOT NULL) DESC, ends_at DESC NULLS FIRST LIMIT 1) l ON true
             LEFT JOIN learn_premium_requests r ON r.user_id = u.id AND r.status = 'open'
+            LEFT JOIN ${withTrials
+        ? "learn_trials t ON t.user_id = u.id AND t.revoked_at IS NULL AND t.ends_at > now() AND u.organization_id IS NULL AND u.role IN ('learner', 'student')"
+        : '(SELECT NULL::timestamptz AS ends_at) t ON false'}
             LEFT JOIN LATERAL (
                 SELECT max(s.last_seen_at) AS seen FROM user_sessions s WHERE s.user_id = u.id AND s.door = 'website') ls ON true
             WHERE ${where.join(' AND ')}`;
@@ -139,6 +151,7 @@ router.get('/', async (req, res) => {
                     l.id IS NOT NULL AS premium, l.tier AS premium_tier, l.ends_at AS premium_until, l.source AS premium_source,
                     (l.user_id IS NULL AND l.id IS NOT NULL) AS premium_via_company,
                     (l.id IS NOT NULL AND ${COMBINED}) AS premium_combined,
+                    t.ends_at AS trial_until,
                     r.id AS request_id, r.created_at AS requested_at, r.message AS request_message,
                     ls.seen AS last_seen_at${await hasColumn(req.db, 'users', 'became_student_at') ? ',\n                    u.became_student_at' : ''}
              ${from}
@@ -157,6 +170,8 @@ router.get('/', async (req, res) => {
                     (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '1 day')::int AS active_today,
                     (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '7 days')::int AS active_7d,
                     (SELECT COUNT(DISTINCT user_id) FROM user_sessions WHERE door = 'website' AND last_seen_at > now() - INTERVAL '30 days')::int AS active_30d,
+                    ${withTrials ? `(SELECT COUNT(*) FROM learn_trials t WHERE t.user_id IS NOT NULL AND t.revoked_at IS NULL AND t.ends_at > now()
+                        AND NOT EXISTS (SELECT 1 FROM learn_licenses l WHERE l.user_id = t.user_id AND ${ACTIVE}))::int` : '0'} AS trial_people,
                     (SELECT COUNT(*) FROM learn_premium_requests WHERE status = 'open')::int AS open_requests`,
             [WEBSITE_ROLES]);
         res.json({ rows, total: total.n, page, limit, stats });
@@ -347,6 +362,58 @@ router.put('/exam-sales', async (req, res) => {
         });
     }
     res.json(await learnMode.modeInfo(req.db));
+});
+
+// ── The free trial of new accounts, and the emails sent before something ends ──
+async function trialPage(db) {
+    const ready = await trials.ready(db);
+    const [config, notices, series, stats, sent, saved, savedNotices] = await Promise.all([
+        trials.getConfig(db),
+        planNotices.getConfig(db),
+        examSeries.offerable(db),
+        ready ? trials.stats(db) : null,
+        ready ? planNotices.stats(db) : null,
+        trials.savedBy(db, trials.SETTING),
+        trials.savedBy(db, planNotices.SETTING),
+    ]);
+    return {
+        ready, config, ...saved, notices, notices_updated_at: savedNotices.updated_at, notices_updated_by: savedNotices.updated_by,
+        stats, notices_sent_30d: sent,
+        // What the form may choose: the server checks the same limits again.
+        limits: { days: trials.MAX_DAYS, credits: trials.MAX_CREDITS, notice_days: planNotices.MAX_DAYS, all_series: examSeries.ALL_SERIES, attempts: examSeries.FREE_ATTEMPTS },
+        series,
+    };
+}
+const trialFailed = (res, err, what) => {
+    if (err instanceof trials.TrialError) return res.status(err.status).json({ error: err.message, code: err.code });
+    console.error(`[admin-learners] ${what} failed:`, err.message);
+    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
+};
+
+router.get('/trial', async (req, res) => {
+    try {
+        res.json(await trialPage(req.db));
+    } catch (err) {
+        trialFailed(res, err, 'trial settings');
+    }
+});
+
+router.put('/trial', async (req, res) => {
+    try {
+        await trials.saveConfig(req.db, req.body, req.user.id);
+        res.json(await trialPage(req.db));
+    } catch (err) {
+        trialFailed(res, err, 'trial settings not saved');
+    }
+});
+
+router.put('/trial/notices', async (req, res) => {
+    try {
+        await planNotices.saveConfig(req.db, req.body, req.user.id);
+        res.json(await trialPage(req.db));
+    } catch (err) {
+        trialFailed(res, err, 'notice settings not saved');
+    }
 });
 
 // ── Online payment (Paystack or Polar): prices and payments ──
@@ -663,10 +730,11 @@ router.get('/:id', async (req, res) => {
             req.db.get("SELECT COUNT(*)::int AS n FROM learn_content_log WHERE user_id = $1 AND created_at > now() - INTERVAL '30 days'", [u.id]),
         ]);
         const creditRenewals = require('../services/creditRenewalService');
-        const [org, credits, creditSchedule] = await Promise.all([
+        const [org, credits, creditSchedule, examSeries] = await Promise.all([
             u.organization_id ? req.db.get('SELECT id, name, learn_access FROM organizations WHERE id = $1', [u.organization_id]) : Promise.resolve(null),
             aiCredits.getBalance(req.db, u.id).catch(() => null),
             creditRenewals.getUserCreditScheduleSummary(req.db, u.id).catch(() => null),
+            offers.seriesOf(req.db, u.id).catch(() => []),
         ]);
         const a = await access.accessFor(req.db, u);
         res.json({
@@ -683,6 +751,8 @@ router.get('/:id', async (req, res) => {
             access: access.publicAccess(a),
             ai_credits: { ee: Number(credits?.ee_credits) || 0, eo: Number(credits?.eo_credits) || 0 },
             credit_schedule: creditSchedule,
+            // Reading and listening series a gift opens for this person today (learnOffers.js).
+            exam_series: examSeries,
             licenses, history, requests,
             devices: devices.n,
             lessons_opened_30d: contentCount.n,
@@ -727,11 +797,28 @@ router.post('/:id/premium', async (req, res) => {
     res.json({ ok: true, license: row });
 });
 
+// Ends somebody's free trial now: what it opened closes at once, the unused AI corrections are taken back.
+router.post('/:id/trial/end', async (req, res) => {
+    try {
+        const id = intParam(req.params.id);
+        const u = id && await websiteAccount(req.db, id);
+        if (!u) return notFound(res);
+        const ended = await trials.endFor(req.db, { userId: u.id, actorId: req.user.id, reason: cleanReason(req.body?.reason) });
+        if (!ended) return res.status(409).json({ error: 'This account has no free trial running.', code: 'NO_TRIAL' });
+        return res.json({ ok: true });
+    } catch (err) {
+        return trialFailed(res, err, 'trial not ended');
+    }
+});
+
 router.post('/:id/premium/revoke', async (req, res) => {
     const id = intParam(req.params.id);
     const u = id && await websiteAccount(req.db, id);
     if (!u) return notFound(res);
-    const n = await access.revokePremium(req.db, { userId: u.id, source: null, reason: cleanReason(req.body?.reason), actorId: req.user.id });
+    const reason = cleanReason(req.body?.reason);
+    const n = await access.revokePremium(req.db, { userId: u.id, source: null, reason, actorId: req.user.id });
+    // Everything given ends here, the exam series of a gift included.
+    await offers.endSeries(req.db, { userId: u.id, actorId: req.user.id, reason });
     learnEvents.notifyUser(u.id, 'premium_revoked');
     res.json({ ok: true, ended: n });
 });
@@ -854,6 +941,7 @@ router.post('/:id/exam-access/revoke', async (req, res) => {
             reason: cleanReason(req.body?.reason) || 'Exam access revoked by administrator',
             actorId: req.user.id,
         });
+        await offers.endSeries(req.db, { userId: u.id, actorId: req.user.id, reason: cleanReason(req.body?.reason) });
         learnEvents.notifyUser(u.id, 'premium_revoked');
         return res.json({ ok: true, ended });
     } catch (err) {

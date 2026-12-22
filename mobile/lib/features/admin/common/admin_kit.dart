@@ -904,6 +904,9 @@ class AdminPanel extends StatelessWidget {
   final Widget? leading;
   final List<Widget> children;
   final List<Widget> actions;
+
+  /// What stops the form, shown above the buttons: seen wherever the form is scrolled.
+  final Widget? problem;
   final EdgeInsetsGeometry padding;
 
   const AdminPanel({
@@ -913,6 +916,7 @@ class AdminPanel extends StatelessWidget {
     this.leading,
     required this.children,
     this.actions = const [],
+    this.problem,
     this.padding = const EdgeInsets.fromLTRB(18, 8, 18, 24),
   });
 
@@ -955,12 +959,19 @@ class AdminPanel extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.viewPaddingOf(context).bottom * 0),
             child: SafeArea(
               top: false,
-              child: Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (var i = 0; i < actions.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 10),
-                    Expanded(child: actions[i]),
-                  ],
+                  if (problem != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: problem),
+                  Row(
+                    children: [
+                      for (var i = 0; i < actions.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 10),
+                        Expanded(child: actions[i]),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ),

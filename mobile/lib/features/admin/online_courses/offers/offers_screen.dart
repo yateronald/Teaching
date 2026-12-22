@@ -48,6 +48,9 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
 
   List<Map<String, dynamic>> get _plans => J.list(_summary['plans']);
 
+  /// null until the server has them (its database update 055).
+  List<Map<String, dynamic>>? get _occasions => _summary['occasions'] is List ? J.list(_summary['occasions']) : null;
+
   Future<void> _load({bool quiet = false}) async {
     _follow?.cancel();
     if (!quiet) {
@@ -94,7 +97,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   }
 
   Future<void> _newVoucher() async {
-    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans));
+    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans, occasions: _occasions));
     if (!mounted) return;
     if (made != null && made['id'] != null) {
       adminToast(context, context.isFrench ? 'Bon ${J.s(made['code'])} créé' : 'Voucher ${J.s(made['code'])} created');
@@ -104,12 +107,12 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   }
 
   Future<void> _openVoucher(int id) async {
-    await showAdminPanel<void>(context, tabletWidth: 600, builder: (_) => VoucherPanel(id: id, plans: _plans));
+    await showAdminPanel<void>(context, tabletWidth: 600, builder: (_) => VoucherPanel(id: id, plans: _plans, occasions: _occasions));
     if (mounted) _load(quiet: true);
   }
 
   Future<void> _newGift() async {
-    final sent = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 600, builder: (_) => const NewGiftPanel());
+    final sent = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 600, builder: (_) => NewGiftPanel(there: J.map(_summary['series']), occasions: _occasions));
     if (!mounted) return;
     if (sent != null && sent['id'] != null) {
       adminToast(context, context.isFrench ? 'Le cadeau est en route' : 'The gift is on its way');
@@ -120,7 +123,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   }
 
   Future<void> _openGift(int id) async {
-    await showAdminPanel<void>(context, tabletWidth: 640, builder: (_) => GiftPanel(id: id));
+    await showAdminPanel<void>(context, tabletWidth: 640, builder: (_) => GiftPanel(id: id, occasions: _occasions));
     if (mounted) _load(quiet: true);
   }
 
@@ -146,9 +149,9 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
         AdminHeader(
           overline: fr ? 'Cours en ligne' : 'Online courses',
           title: fr ? 'Offres spéciales' : 'Special offers',
-          subtitle: fr ? 'Des bons qui baissent un prix, et des jours offerts aux apprenants.' : 'Vouchers that lower a price, and days offered to learners.',
+          subtitle: fr ? 'Des bons qui baissent un prix, et des cadeaux aux apprenants.' : 'Vouchers that lower a price, and gifts to learners.',
           actions: [
-            AdminButton(fr ? 'Offrir des jours' : 'Give days', key: const Key('offers-give-days'), icon: Icons.card_giftcard_outlined, primary: false, onPressed: _newGift),
+            AdminButton(fr ? 'Envoyer un cadeau' : 'Send a gift', key: const Key('offers-give-days'), icon: Icons.card_giftcard_outlined, primary: false, onPressed: _newGift),
             AdminButton(fr ? 'Nouveau bon' : 'New voucher', key: const Key('offers-new-voucher'), icon: Icons.add, onPressed: _newVoucher),
           ],
         ),
@@ -160,7 +163,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
             StatTile(label: fr ? 'Bons actifs' : 'Active vouchers', value: '${J.i(_summary['active_vouchers'])}', icon: Icons.local_offer_outlined),
             StatTile(label: fr ? 'Paiements avec un bon' : 'Payments with a voucher', value: AdminFmt.number(context, J.i(_summary['uses'])), icon: Icons.receipt_long_outlined, color: AppColors.good),
             StatTile(label: fr ? 'Réduction accordée' : 'Discount given', value: OfferWords.money(J.n(_summary['discount_total'])), icon: Icons.savings_outlined, color: AppColors.warn),
-            StatTile(label: fr ? 'Personnes avec des jours offerts' : 'People given days', value: AdminFmt.number(context, J.i(_summary['gifted_people'])), icon: Icons.card_giftcard_outlined, color: AppColors.frenchBlueLight),
+            StatTile(label: fr ? 'Personnes avec un cadeau' : 'People with a gift', value: AdminFmt.number(context, J.i(_summary['gifted_people'])), icon: Icons.card_giftcard_outlined, color: AppColors.frenchBlueLight),
           ],
         ),
         const SizedBox(height: 16),
@@ -169,7 +172,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
           onSelected: (t) => setState(() => _tab = t),
           items: [
             TabStripItem('vouchers', fr ? 'Bons de réduction' : 'Vouchers', count: _vouchers.length),
-            TabStripItem('gifts', fr ? 'Jours offerts' : 'Days offered', count: _gifts.length),
+            TabStripItem('gifts', fr ? 'Cadeaux' : 'Gifts', count: _gifts.length),
           ],
         ),
         const SizedBox(height: 12),
@@ -217,8 +220,8 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
             child: _gifts.isEmpty
                 ? AdminEmpty(
                     icon: Icons.card_giftcard_outlined,
-                    title: fr ? 'Aucun jour offert pour l’instant' : 'No days offered yet',
-                    message: fr ? 'Offrez quelques jours d’accès aux comptes gratuits, ou des jours en plus à ceux qui ont une formule.' : 'Give a few days of free access to free accounts, or more days to those who have a plan.',
+                    title: fr ? 'Aucun cadeau pour l’instant' : 'No gift yet',
+                    message: fr ? 'Offrez quelques jours d’accès, des séries d’examen, ou des jours en plus à ceux qui ont une formule.' : 'Give a few days of free access, exam series, or more days to those who have a plan.',
                   )
                 : Column(
                     children: [
@@ -300,7 +303,7 @@ class _GiftRow extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: Text(J.s(g['name']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.bodyMedium.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700))),
-                Text(fr ? '${J.i(g['days'])} jours' : '${J.i(g['days'])} days', style: AppTypography.bodySmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700)),
+                Text(OfferWords.days(J.i(g['days']), fr), style: AppTypography.bodySmall.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700)),
               ],
             ),
             const SizedBox(height: 3),
@@ -313,7 +316,7 @@ class _GiftRow extends StatelessWidget {
                 ? StateDot(fr ? 'En cours (${J.i(g['pending'])} restants)' : 'Being given (${J.i(g['pending'])} left)', color: AppColors.frenchBlueLight)
                 : Text(
                     [
-                      fr ? '${J.i(g['granted'])} accès gratuit(s)' : '${J.i(g['granted'])} free access',
+                      fr ? '${J.i(g['granted'])} accès ouvert(s)' : '${J.i(g['granted'])} opened',
                       fr ? '${J.i(g['extended'])} prolongé(s)' : '${J.i(g['extended'])} extended',
                       if (J.i(g['skipped']) > 0) fr ? '${J.i(g['skipped'])} laissé(s) de côté' : '${J.i(g['skipped'])} left out',
                     ].join(' · '),

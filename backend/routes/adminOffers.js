@@ -10,10 +10,12 @@
  *   POST   /vouchers/:id/people     more people (emailed unless send_email is false)
  *   DELETE /vouchers/:id/people/:userId
  *   POST   /vouchers/:id/email      the email again to the people not told yet (resend: all of them)
+ *   POST   /email-preview           the email of a voucher or a gift being prepared, for somebody made up
  *   POST   /gifts/preview           what a gift of days would do, before sending it
  *   GET    /gifts                   the gifts sent
  *   POST   /gifts                   send a gift of days (handled in the background)
  *   GET    /gifts/:id               one gift, person by person
+ *   POST   /gifts/:id/people/:userId/end-series   closes the exam series this gift opened for one person
  *
  * Administrators only; anyone else gets "not found", as on the Learners pages. Every change
  * is written in the access history (learn_access_log).
@@ -99,6 +101,8 @@ router.post('/vouchers/:id/email', sends, handle(async (req) => {
     return { ok: true, queued };
 }));
 
+router.post('/email-preview', handle((req) => offers.previewEmail(req.db, req.body)));
+
 router.post('/gifts/preview', handle((req) => offers.previewGift(req.db, req.body)));
 router.get('/gifts', handle(async (req) => ({ gifts: await offers.listGifts(req.db) })));
 router.post('/gifts', sends, handle((req) => offers.createGift(req.db, { actorId: req.user.id, body: req.body })));
@@ -106,6 +110,12 @@ router.get('/gifts/:id', handle((req) => {
     const id = idOf(req.params.id);
     if (!id) throw new offers.OfferError(404, 'NOT_FOUND', 'This gift no longer exists.');
     return offers.giftDetail(req.db, id);
+}));
+router.post('/gifts/:id/people/:userId/end-series', handle((req) => {
+    const giftId = idOf(req.params.id);
+    const userId = idOf(req.params.userId);
+    if (!giftId || !userId) throw new offers.OfferError(404, 'NOT_FOUND', 'This person is not in this gift.');
+    return offers.endGiftSeries(req.db, { actorId: req.user.id, giftId, userId });
 }));
 
 module.exports = router;

@@ -107,7 +107,7 @@ export default function SpecialOffers() {
     { title: 'Who', key: 'a', render: (_, g) => (g.audience === 'people' ? plural(g.people_count, 'chosen person', 'chosen people') : AUDIENCE_LABEL[g.audience]) },
     {
       title: 'Result', key: 'r', render: (_, g) => (
-        <span className="so-muted-cell">{[g.granted && `${g.granted} free access`, g.extended && `${g.extended} extended`, g.skipped && `${g.skipped} left out`].filter(Boolean).join(' · ') || '—'}</span>
+        <span className="so-muted-cell">{[g.granted && `${g.granted} opened`, g.extended && `${g.extended} extended`, g.skipped && `${g.skipped} left out`].filter(Boolean).join(' · ') || '—'}</span>
       ),
     },
     {
@@ -121,7 +121,7 @@ export default function SpecialOffers() {
     { key: 'v', tone: 'indigo', label: 'Active vouchers', value: String(summary.active_vouchers), sub: 'Codes that can be used today' },
     { key: 'u', tone: 'green', label: 'Payments with a voucher', value: summary.uses.toLocaleString('en-US'), sub: 'Paid with a code' },
     { key: 'm', tone: 'amber', label: 'Discount given', value: money(summary.discount_total), sub: 'Taken off those payments' },
-    { key: 'g', tone: 'blue', label: 'People given days', value: summary.gifted_people.toLocaleString('en-US'), sub: 'Free access or more days' },
+    { key: 'g', tone: 'blue', label: 'People with a gift', value: summary.gifted_people.toLocaleString('en-US'), sub: 'Free access, days or series' },
   ] : [];
 
   const emptyVouchers = (
@@ -139,12 +139,12 @@ export default function SpecialOffers() {
           <div>
             <div className="ol-overline">Online courses</div>
             <h1 className="ol-title">Special offers</h1>
-            <p className="ol-subtitle">Vouchers that lower a price, and days offered to learners. Every offer is emailed and recorded.</p>
+            <p className="ol-subtitle">Vouchers that lower a price, and gifts to learners. Every offer is emailed and recorded.</p>
           </div>
           <div className="ol-header-actions">
             <OnlineCoursesNav current="offers" />
             {state === 'ready' && <>
-              <Button icon={<GiftOutlined />} onClick={() => setNewGift(true)}>Give days</Button>
+              <Button icon={<GiftOutlined />} onClick={() => setNewGift(true)}>Send a gift</Button>
               <Button type="primary" icon={<PlusOutlined />} onClick={() => setNewVoucher(true)}>New voucher</Button>
             </>}
           </div>
@@ -187,7 +187,7 @@ export default function SpecialOffers() {
                   <TagOutlined /><span>Vouchers</span>{vouchers && <span className="ol-nav-count">{vouchers.length}</span>}
                 </button>
                 <button type="button" role="tab" aria-selected={tab === 'gifts'} className={`ol-nav-tab${tab === 'gifts' ? ' is-active' : ''}`} onClick={() => setParam('tab', 'gifts')}>
-                  <GiftOutlined /><span>Days offered</span>{gifts && <span className="ol-nav-count">{gifts.length}</span>}
+                  <GiftOutlined /><span>Gifts</span>{gifts && <span className="ol-nav-count">{gifts.length}</span>}
                 </button>
               </div>
               <Button icon={<ReloadOutlined />} onClick={() => void load()}>Refresh</Button>
@@ -223,13 +223,13 @@ export default function SpecialOffers() {
                     )}
               </section>
             ) : (
-              <section className="ol-panel" aria-label="Days offered">
+              <section className="ol-panel" aria-label="Gifts">
                 {!gifts ? <div className="so-pad"><Skeleton active paragraph={{ rows: 5 }} /></div>
                   : gifts.length === 0 ? (
                     <div className="ol-empty">
-                      <strong>No days offered yet</strong>
-                      <span>Give a few days of free access to free accounts, or more days to those who have a plan.</span>
-                      <Button type="primary" icon={<GiftOutlined />} onClick={() => setNewGift(true)}>Give days</Button>
+                      <strong>No gift yet</strong>
+                      <span>Give a few days of free access, reading and listening series, or more days to those who have a plan.</span>
+                      <Button type="primary" icon={<GiftOutlined />} onClick={() => setNewGift(true)}>Send a gift</Button>
                     </div>
                   ) : r.isMobile ? (
                     <div className="ol-cards">
@@ -237,7 +237,7 @@ export default function SpecialOffers() {
                         <button key={g.id} type="button" className="ol-card so-card" onClick={() => setParam('gift', String(g.id))}>
                           <span className="so-card-top"><strong>{g.name}</strong><span className="so-num">{g.days} days</span></span>
                           <small>{g.audience === 'people' ? plural(g.people_count, 'chosen person', 'chosen people') : AUDIENCE_LABEL[g.audience]} · {fmtDate(g.created_at)}</small>
-                          <small>{g.status === 'sending' ? `Being given (${g.pending} left)` : `${g.granted} free access · ${g.extended} extended${g.skipped ? ` · ${g.skipped} left out` : ''}`}</small>
+                          <small>{g.status === 'sending' ? `Being given (${g.pending} left)` : `${g.granted} opened · ${g.extended} extended${g.skipped ? ` · ${g.skipped} left out` : ''}`}</small>
                         </button>
                       ))}
                     </div>
@@ -250,12 +250,12 @@ export default function SpecialOffers() {
           </>
         )}
 
-        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile}
+        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null}
           onCreated={v => { setNewVoucher(false); void load(); setParam('voucher', String(v.id)); }} />
-        <VoucherDrawer id={openVoucher} onClose={() => setParam('voucher', null)} onChanged={() => void load()} apiCall={apiCall} plans={plans} isMobile={r.isMobile} />
-        <NewGiftDrawer open={newGift} onClose={() => setNewGift(false)} apiCall={apiCall} isMobile={r.isMobile}
+        <VoucherDrawer id={openVoucher} onClose={() => setParam('voucher', null)} onChanged={() => void load()} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} />
+        <NewGiftDrawer open={newGift} onClose={() => setNewGift(false)} apiCall={apiCall} isMobile={r.isMobile} there={summary?.series ?? null} occasions={summary?.occasions ?? null}
           onSent={g => { setNewGift(false); void load(); patch({ tab: 'gifts', gift: String(g.id) }); }} />
-        <GiftDrawer id={openGift} onClose={() => setParam('gift', null)} apiCall={apiCall} isMobile={r.isMobile} />
+        <GiftDrawer id={openGift} onClose={() => setParam('gift', null)} apiCall={apiCall} isMobile={r.isMobile} occasions={summary?.occasions ?? null} />
       </div>
     </ConfigProvider>
   );

@@ -35,7 +35,7 @@ export const Order = forwardRef<StepHandle, StepProps<OrderStep>>(function Order
       const ok = [step.words, ...(step.alt ?? [])].some(ws => normalize(ws.join(' ')) === given);
       setVerdict(ok);
       if (ok) speak(step.words.join(' '));
-      return { correct: ok, answer: step.words.join(' '), explain: tx(step.explain, lang) || undefined };
+      return { correct: ok, answer: step.words.join(' '), yours: sentence(answer), explain: tx(step.explain, lang) || undefined };
     },
   }), [answer, step, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -159,6 +159,8 @@ export const Categorize = forwardRef<StepHandle, StepProps<CategorizeStep>>(func
       const ok = items.every(it => where[it.id] === it.bucket);
       return {
         correct: ok,
+        got: items.filter(it => where[it.id] === it.bucket).length,
+        misplaced: items.filter(it => where[it.id] !== it.bucket).map(it => ({ item: it.text, yours: tx(step.buckets[where[it.id]], 'fr'), right: tx(step.buckets[it.bucket], 'fr') })),
         answer: step.buckets.map((bk, b) => `${frWithEn(bk, lang)}: ${items.filter(it => it.bucket === b).map(it => it.text).join(', ')}`).join(' · '),
         explain: tx(step.explain, lang) || undefined,
       };

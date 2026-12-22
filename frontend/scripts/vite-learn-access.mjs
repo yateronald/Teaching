@@ -45,6 +45,12 @@ export default function learnAccess() {
         if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
       }
 
+      const drillMod = /\/src\/learn\/practice\/drills\/content\/([a-z0-9-]+)\.ts$/.exec(file);
+      if (drillMod) {
+        const stub = path.join(dir, 'practice', 'drills', `${drillMod[1]}.json`);
+        if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
+      }
+
       const dlgMod = /\/src\/learn\/practice\/dialogues\/content\/([a-z0-9-]+)\.ts$/.exec(file);
       if (dlgMod) {
         const stub = path.join(dir, 'practice', 'dialogues', `${dlgMod[1]}.json`);

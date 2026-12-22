@@ -283,6 +283,7 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
         const FilterOption('premium', 'Premium'),
         const FilterOption('standard', 'Standard'),
         FilterOption('exam', fr ? 'Simulateur d’examen seul' : 'Exam Simulator only'),
+        FilterOption('trial', fr ? 'Essai gratuit' : 'Free trial'),
         FilterOption('free', fr ? 'Accès gratuit' : 'Free access'),
         FilterOption('off', fr ? 'Site désactivé' : 'Website off'),
       ];
@@ -1174,6 +1175,11 @@ class _PersonCard extends StatelessWidget {
                                   ? Icons.assignment_turned_in_outlined
                                   : Icons.workspace_premium,
                       solid: true,
+                    )
+                  else if (row.trialUntil != null)
+                    FitPill(
+                      '${OnlineFmt.tierLabel('trial', fr)} · ${fr ? 'jusqu’au' : 'until'} ${AdminFmt.day(context, row.trialUntil)}',
+                      color: OnlineFmt.tierColor('trial'),
                     )
                   else
                     Pill(

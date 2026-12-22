@@ -128,6 +128,7 @@ const STUDIO_IDS = [
   'fine-points-style',
   'gr-contracted-articles',
   'gr-adjective-position',
+  'g-indirect-questions',
 ];
 
 const EARLIER_SPECS = [

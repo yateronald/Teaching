@@ -25,6 +25,7 @@ export type RecentActivityKind =
   | 'ear'
   | 'doc'
   | 'dictation'
+  | 'drill'
   | 'game'
   | 'story'
   | 'daily';

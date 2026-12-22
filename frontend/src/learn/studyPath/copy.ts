@@ -2,10 +2,13 @@
 import { b, type CategoryId, type Level, type T } from '../types';
 import { COURSES } from '../catalog';
 import { CATEGORIES } from '../categories';
+import { GAMES } from '../games/meta';
 import { TOTAL_ACADEMY_ITEMS } from './builder';
 
 const N_COURSES = COURSES.length;
 const N_ITEMS = TOTAL_ACADEMY_ITEMS;
+/** Everything to practise: all but the courses, the games and the placement test. */
+const N_LABS = TOTAL_ACADEMY_ITEMS - COURSES.length - GAMES.length - 1;
 import type { GoalMeta, StudyGoalId, StudyStepKind } from './types';
 
 export const GOALS: GoalMeta[] = [
@@ -143,7 +146,7 @@ export const STUDY_COPY = {
       levelMenuSub: 'Every level combines its guided study path, courses, listening, reading & dictations.',
       libraryMenuTitle: 'Explore the Free Library',
       libraryCourses: `${N_COURSES} structured courses (${CATEGORIES.length} paths)`,
-      libraryPractice: '407 Practice Labs',
+      libraryPractice: `${N_LABS} Practice Labs`,
       libraryGames: 'French Games',
       openAllLibrary: 'Open full library explorer',
       reading: 'Reading Studio',
@@ -159,6 +162,7 @@ export const STUDY_COPY = {
       dictations: 'Dictations',
       listening: 'Listening',
       reading: 'Reading',
+      drills: 'Grammar & vocabulary',
       games: 'Games',
       allLevels: 'All levels',
       results: (n: number) => `${n} result${n === 1 ? '' : 's'}`,
@@ -215,6 +219,7 @@ export const STUDY_COPY = {
       subDictations: 'Dictations',
       subListening: 'Listening',
       subReading: 'Reading',
+      subDrills: 'Grammar & vocabulary',
       subExam: 'TCF / TEF Ladder',
       showMore: (n: number) => `Show ${n} more`,
       showFewer: 'Show fewer',
@@ -234,7 +239,7 @@ export const STUDY_COPY = {
       levelMenuSub: 'Chaque niveau réunit son parcours guidé, ses cours, écoutes, lectures et dictées.',
       libraryMenuTitle: 'Explorer la bibliothèque libre',
       libraryCourses: `${N_COURSES} cours structurés (${CATEGORIES.length} parcours)`,
-      libraryPractice: '407 ateliers pratiques',
+      libraryPractice: `${N_LABS} ateliers pratiques`,
       libraryGames: 'Jeux de français',
       openAllLibrary: 'Ouvrir toute la bibliothèque',
       reading: 'Atelier de lecture',
@@ -250,6 +255,7 @@ export const STUDY_COPY = {
       dictations: 'Dictées',
       listening: 'Écoute',
       reading: 'Lecture',
+      drills: 'Grammaire et vocabulaire',
       games: 'Jeux',
       allLevels: 'Tous niveaux',
       results: (n: number) => `${n} résultat${n > 1 ? 's' : ''}`,
@@ -306,6 +312,7 @@ export const STUDY_COPY = {
       subDictations: 'Dictées',
       subListening: 'Écoute',
       subReading: 'Lecture',
+      subDrills: 'Grammaire et vocabulaire',
       subExam: 'TCF / TEF',
       showMore: (n: number) => `Afficher ${n} de plus`,
       showFewer: 'Réduire',

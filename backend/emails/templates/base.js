@@ -297,6 +297,8 @@ function baseHtml({
     footerText = null,
     whiteLabel = false,
     tagline = null,
+    // A picture across the top of the card (580 x 190, sent twice as large), or null.
+    picture = null,
 }) {
     const logoUrl = logo || getLogoUrl();
     const safeAccent = typeof accentColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(accentColor) ? accentColor : BRAND.primary;
@@ -366,7 +368,14 @@ function baseHtml({
               </table>
             </td>
           </tr>
-
+${picture ? `
+          <!-- Picture (decorative: the title says it all when pictures are blocked) -->
+          <tr>
+            <td style="padding: 0; line-height: 0; font-size: 0; background-color: ${BRAND.cardBg};">
+              <img src="${escapeHtml(picture)}" alt="" width="580" style="display: block; width: 100%; max-width: 580px; height: auto; border: 0;" />
+            </td>
+          </tr>
+` : ''}
           <!-- Header -->
           <tr>
             <td class="email-header" style="padding: 28px 36px 0; text-align: left;">

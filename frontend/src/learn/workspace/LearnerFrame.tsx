@@ -12,7 +12,8 @@ import { resolveUserBadge } from '../account/identity';
 import { UserMenu } from '../account/UserMenu';
 import { accountPath } from '../account/paths';
 import { platformHint, platformName, switchLabel, switchToPortalFromMenu } from '../account/platforms';
-import { markWelcomeSeen, useAccount } from '../account/store';
+import { holdsCourses, markWelcomeSeen, runningTrial, useAccount } from '../account/store';
+import { trialCopy, trialDaysLeft } from '../account/trialCopy';
 import { GlobalSearchModal } from '../components/AcademyBar';
 import { useFeedbackPrompt } from '../feedback/usePrompt';
 import { gamesPath } from '../games/meta';
@@ -115,7 +116,7 @@ export function LearnerFrame({ lang, alternates, children }: {
   // The learner's plan (Free, Standard, Premium, Exam): under their name in the top bar, and
   // beside « Subscription » in the menu drawer, where the top bar has no room for it.
   const badge = resolveUserBadge(account, lang);
-  const plan = badge && ['free', 'standard', 'exam', 'premium'].includes(badge.variant) ? { name: badge.badge, kind: badge.variant } : undefined;
+  const plan = badge && ['free', 'trial', 'standard', 'exam', 'premium'].includes(badge.variant) ? { name: badge.badge, kind: badge.variant } : undefined;
   // Meetings with our team: in red while one is live (someone waits for the learner) or while a
   // time our team suggested waits for the learner's answer, else the meetings to come.
   const meetings = useMeetingSummary(account.user?.id);
@@ -181,8 +182,9 @@ export function LearnerFrame({ lang, alternates, children }: {
   const ask = useFeedbackPrompt({
     userId: account.user?.id, role: account.user?.role, calm: pause, blocked: !!guide || welcomeDue || search,
   });
-  // While courses are sold, a learner without a paid plan sees where the plans are.
-  const sells = account.mode === 'premium' && account.access.level !== 'premium' && !account.access.staff;
+  // While courses are sold, a learner without a paid plan sees where the plans are (with the days left of a free trial).
+  const sells = account.mode === 'premium' && !holdsCourses(account.access) && !account.access.staff;
+  const trial = runningTrial(account.access);
   useEffect(() => {
     const open = () => { drawer.current?.close(); setSearch(true); };
     const onKey = (e: KeyboardEvent) => {
@@ -238,7 +240,7 @@ export function LearnerFrame({ lang, alternates, children }: {
               <span className="ws-switch-text"><strong>{toOwn}</strong><small>{platformHint(own.role, lang)}</small></span>
             </button>}
             {sells && <Link to={subscription} className="ws-upgrade" data-tip={c.upgrade} onClick={() => drawer.current?.close()}>
-              <CrownFilled aria-hidden /><span>{c.upgrade}</span>
+              <CrownFilled aria-hidden /><span>{c.upgrade}{trial && <small>{trialCopy(lang).left(trialDaysLeft(trial))}</small>}</span>
             </Link>}
           </div>
         )}

@@ -7,6 +7,7 @@ import '../../../../core/constants/app_typography.dart';
 import '../../../../core/localization/translations.dart';
 import '../../common/admin_kit.dart';
 import '../online_parts.dart';
+import 'occasion_parts.dart';
 import 'offer_people.dart';
 import 'offers_model.dart';
 
@@ -68,7 +69,10 @@ class OfferDateField extends StatelessWidget {
 // ═══ New voucher ═══
 class NewVoucherPanel extends ConsumerStatefulWidget {
   final List<Map<String, dynamic>> plans;
-  const NewVoucherPanel({super.key, required this.plans});
+
+  /// The occasions of the email (null: not available yet).
+  final List<Map<String, dynamic>>? occasions;
+  const NewVoucherPanel({super.key, required this.plans, this.occasions});
 
   @override
   ConsumerState<NewVoucherPanel> createState() => _NewVoucherPanelState();
@@ -77,6 +81,7 @@ class NewVoucherPanel extends ConsumerStatefulWidget {
 class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
   final _name = TextEditingController();
   final _message = TextEditingController();
+  late final _occasion = OccasionChoice(widget.occasions);
   final _value = TextEditingController(text: '20');
   final _code = TextEditingController();
   final _maxUses = TextEditingController();
@@ -94,6 +99,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
 
   @override
   void dispose() {
+    _occasion.dispose();
     for (final c in [_name, _message, _value, _code, _maxUses, _perPerson]) {
       c.dispose();
     }
@@ -103,6 +109,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
   String? _problem(bool fr) {
     final v = num.tryParse(_value.text.replaceAll(',', '.'));
     if (_name.text.trim().isEmpty) return fr ? 'Donnez un nom à l’offre.' : 'Give the offer a name.';
+    if (_occasion.greetingMissing) return fr ? 'Écrivez le titre de l’e-mail pour cette occasion.' : 'Write the greeting of the occasion: it is the title of the email.';
     if (_type == 'percent' && (v == null || v < 1 || v > 95)) return fr ? 'Le pourcentage doit être entre 1 et 95.' : 'The percentage must be between 1 and 95.';
     if (_type == 'fixed' && (v == null || v < 1)) return fr ? 'Le montant doit être d’au moins 1 US\$.' : 'The amount must be at least US\$1.';
     if (_somePlans && _plans.isEmpty) return fr ? 'Choisissez au moins une formule.' : 'Choose at least one plan.';
@@ -115,6 +122,25 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
     final per = int.tryParse(_perPerson.text.trim()) ?? 0;
     if (per < 1 || per > 20) return fr ? 'Utilisations par personne : entre 1 et 20.' : 'Uses per person: between 1 and 20.';
     return null;
+  }
+
+  Map<String, dynamic> _body() {
+    final v = num.tryParse(_value.text.replaceAll(',', '.')) ?? 0;
+    return {
+      'name': _name.text.trim(),
+      'message': _message.text.trim(),
+      ..._occasion.body,
+      'discount_type': _type,
+      if (_type == 'percent') 'percent_off': v.round() else 'amount_off': (v * 100).round(),
+      'plan_codes': _somePlans ? _plans.toList() : null,
+      'audience': _audience,
+      'people': _audience == 'people' ? [for (final p in _people) J.i(p['id'])] : <int>[],
+      'send_email': _email,
+      'code': _ownCode ? _code.text : null,
+      'ends_at': _ends?.toUtc().toIso8601String(),
+      'max_uses': int.tryParse(_maxUses.text.trim()),
+      'per_person': int.tryParse(_perPerson.text.trim()) ?? 1,
+    };
   }
 
   Future<void> _create() async {
@@ -141,20 +167,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
     if (!ok || !mounted) return;
     setState(() => _busy = true);
     try {
-      final res = await ref.read(apiClientProvider).post('/admin/offers/vouchers', data: {
-        'name': _name.text.trim(),
-        'message': _message.text.trim(),
-        'discount_type': _type,
-        if (_type == 'percent') 'percent_off': v.round() else 'amount_off': (v * 100).round(),
-        'plan_codes': _somePlans ? _plans.toList() : null,
-        'audience': _audience,
-        'people': _audience == 'people' ? [for (final p in _people) J.i(p['id'])] : <int>[],
-        'send_email': _email,
-        'code': _ownCode ? _code.text : null,
-        'ends_at': _ends?.toUtc().toIso8601String(),
-        'max_uses': _maxUses.text.trim().isEmpty ? null : int.parse(_maxUses.text.trim()),
-        'per_person': int.parse(_perPerson.text.trim()),
-      });
+      final res = await ref.read(apiClientProvider).post('/admin/offers/vouchers', data: _body());
       if (!mounted) return;
       Navigator.of(context).pop(J.map(res.data));
     } catch (e) {
@@ -177,13 +190,18 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
         AdminButton(fr ? 'Annuler' : 'Cancel', primary: false, onPressed: () => Navigator.of(context).maybePop()),
         AdminButton(fr ? 'Créer' : 'Create voucher', busy: _busy, onPressed: _create),
       ],
+      problem: _error == null ? null : Text(_error!, key: const Key('voucher-error'), style: AppTypography.bodySmall.copyWith(color: AppColors.bad, fontWeight: FontWeight.w600)),
       children: [
-        if (_error != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Text(_error!, key: const Key('voucher-error'), style: AppTypography.bodySmall.copyWith(color: AppColors.bad, fontWeight: FontWeight.w600)),
-          ),
         PanelSection(fr ? 'L’offre' : 'The offer'),
+        OccasionField(
+          choice: _occasion,
+          onChanged: () => setState(() => _occasion.suggest(_name, 'offer')),
+          note: _audience == 'people'
+              ? null
+              : (fr
+                  ? 'L’occasion sert à l’e-mail. Un code pour tous n’est pas envoyé : sous « Qui peut l’utiliser », choisissez les personnes à prévenir.'
+                  : 'The occasion is for the email. A code for anyone is not emailed: under “Who can use it”, choose the people to send it to.'),
+        ),
         AdminField(key: const Key('voucher-name'), label: fr ? 'Nom (vu par les apprenants)' : 'Name (people see it)', controller: _name, hint: fr ? 'Offre de fin d’année' : 'End of year offer'),
         AdminField(label: fr ? 'Message (facultatif)' : 'Message (optional)', controller: _message, maxLines: 3),
         PanelSection(fr ? 'Réduction' : 'Discount'),
@@ -250,6 +268,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
             title: Text(fr ? 'Leur envoyer le code par e-mail maintenant' : 'Email the code to them now', style: AppTypography.bodySmall.copyWith(color: AppColors.ink)),
             onChanged: (v) => setState(() => _email = v),
           ),
+          if (_email) EmailPreviewLink(choice: _occasion, body: () => {..._body(), 'kind': 'voucher'}),
           OfferHelp(fr
               ? 'Seuls ces comptes peuvent utiliser le code, une fois connectés. Avec Polar, la réduction n’a pas de code sur Polar : notre serveur l’ajoute aux paiements de ces personnes seulement.'
               : 'Only these accounts can use the code, signed in. With Polar, the discount has no code on Polar: our server adds it to the payments of these people only.'),
@@ -288,7 +307,8 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
 class VoucherPanel extends ConsumerStatefulWidget {
   final int id;
   final List<Map<String, dynamic>> plans;
-  const VoucherPanel({super.key, required this.id, required this.plans});
+  final List<Map<String, dynamic>>? occasions;
+  const VoucherPanel({super.key, required this.id, required this.plans, this.occasions});
 
   @override
   ConsumerState<VoucherPanel> createState() => _VoucherPanelState();
@@ -411,12 +431,13 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
               ),
           ],
         ),
-        if (_editing) _VoucherEdit(v: v, plans: widget.plans, busy: _busy, onSave: (body) async {
+        if (_editing) _VoucherEdit(v: v, plans: widget.plans, occasions: forPeople ? widget.occasions : null, busy: _busy, onSave: (body) async {
           await _patch(body, fr ? 'Modifications enregistrées' : 'Changes saved');
           if (mounted) setState(() => _editing = false);
         }),
         PanelSection(fr ? 'Offre' : 'Offer'),
         OfferFact(fr ? 'Réduction' : 'Discount', OfferWords.discount(v, fr)),
+        if (OccasionWords.of(v, widget.occasions, fr).isNotEmpty) OfferFact('Occasion', OccasionWords.of(v, widget.occasions, fr)),
         OfferFact(fr ? 'Formules' : 'Plans', OfferWords.plans(v['plan_codes'], widget.plans, fr)),
         OfferFact(fr ? 'Pour' : 'For', forPeople ? OfferWords.count(J.i(v['people']), fr ? 'personne choisie' : 'chosen person', fr ? 'personnes choisies' : 'chosen people') : (fr ? 'Toute personne qui a le code' : 'Anyone with the code')),
         OfferFact(fr ? 'Début' : 'Starts', AdminFmt.day(context, J.date(v['starts_at']))),
@@ -530,9 +551,12 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
 class _VoucherEdit extends StatefulWidget {
   final Map<String, dynamic> v;
   final List<Map<String, dynamic>> plans;
+
+  /// null for a code given to everyone: it is not emailed.
+  final List<Map<String, dynamic>>? occasions;
   final bool busy;
   final Future<void> Function(Map<String, dynamic> body) onSave;
-  const _VoucherEdit({required this.v, required this.plans, required this.busy, required this.onSave});
+  const _VoucherEdit({required this.v, required this.plans, required this.occasions, required this.busy, required this.onSave});
 
   @override
   State<_VoucherEdit> createState() => _VoucherEditState();
@@ -541,6 +565,7 @@ class _VoucherEdit extends StatefulWidget {
 class _VoucherEditState extends State<_VoucherEdit> {
   late final _name = TextEditingController(text: J.s(widget.v['name']));
   late final _message = TextEditingController(text: J.s(widget.v['message']));
+  late final _occasion = OccasionChoice(widget.occasions, of: widget.v);
   late final _maxUses = TextEditingController(text: widget.v['max_uses'] == null ? '' : '${J.i(widget.v['max_uses'])}');
   late final _perPerson = TextEditingController(text: '${J.i(widget.v['per_person'])}');
   late DateTime? _ends = J.date(widget.v['ends_at']);
@@ -550,6 +575,7 @@ class _VoucherEditState extends State<_VoucherEdit> {
 
   @override
   void dispose() {
+    _occasion.dispose();
     for (final c in [_name, _message, _maxUses, _perPerson]) {
       c.dispose();
     }
@@ -563,6 +589,11 @@ class _VoucherEditState extends State<_VoucherEdit> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PanelSection(fr ? 'Modifier' : 'Edit'),
+        OccasionField(
+          choice: _occasion,
+          onChanged: () => setState(() {}),
+          note: fr ? 'Pour les prochains e-mails de ce bon : ceux déjà envoyés ne changent pas.' : 'For the next emails of this voucher: those already sent do not change.',
+        ),
         AdminField(label: fr ? 'Nom' : 'Name', controller: _name),
         AdminField(label: fr ? 'Message' : 'Message', controller: _message, maxLines: 3),
         OfferDateField(label: fr ? 'Fin' : 'Ends', value: _ends, emptyText: fr ? 'Sans date de fin' : 'No end date', onChanged: (d) => setState(() => _ends = d)),
@@ -595,14 +626,15 @@ class _VoucherEditState extends State<_VoucherEdit> {
           onPressed: () {
             final per = int.tryParse(_perPerson.text.trim()) ?? 0;
             final max = _maxUses.text.trim();
-            if (_name.text.trim().isEmpty || per < 1 || per > 20 || (max.isNotEmpty && (int.tryParse(max) ?? 0) < 1) || (_some && _plans.isEmpty)) {
-              setState(() => _error = fr ? 'Vérifiez le nom, les limites et les formules.' : 'Check the name, the limits and the plans.');
+            if (_name.text.trim().isEmpty || per < 1 || per > 20 || (max.isNotEmpty && (int.tryParse(max) ?? 0) < 1) || (_some && _plans.isEmpty) || _occasion.greetingMissing) {
+              setState(() => _error = fr ? 'Vérifiez le nom, le titre de l’e-mail, les limites et les formules.' : 'Check the name, the greeting, the limits and the plans.');
               return;
             }
             setState(() => _error = null);
             widget.onSave({
               'name': _name.text.trim(),
               'message': _message.text.trim(),
+              ..._occasion.body,
               'ends_at': _ends?.toUtc().toIso8601String(),
               'max_uses': max.isEmpty ? null : int.parse(max),
               'per_person': per,

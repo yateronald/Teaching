@@ -252,6 +252,13 @@ function start(db) {
             await require('./learnReferrals').processRewards(db);
         } catch (err) {
             console.error('[learn-points] pass failed:', err.message);
+        }
+        // Free trials that are over are closed, then the "ending soon" emails (their own settings).
+        try {
+            await require('./learnTrials').sweep(db);
+            await require('./planNotices').runOnce(db);
+        } catch (err) {
+            console.error('[plan-notices] pass failed:', err.message);
         } finally {
             running = false;
         }

@@ -14,6 +14,13 @@
  *             of both halves the courses, the exam or both, as the administrator chose, with
  *             extra AI corrections when the exam is part of the gift. A plan with no end date
  *             has nothing to extend. Each person is handled once per gift, whatever happens.
+ *             A gift may also open reading (CE) and listening (CO) series of the exam practice,
+ *             a number of them or all, for the same number of days starting now (migration 053):
+ *             with a plan or on their own, for the people who have no exam plan. Writing and
+ *             speaking are not part of it. The limit is applied by services/examSeries.js.
+ *             The email of each person lists what is included and what is not.
+ *             Somebody on their free trial receives the gift at once. Its days are counted from
+ *             today, or from the end of a trial that already opens all of it (planFor).
  *
  * Polar. Every voucher has its own discount on Polar, made WITHOUT a code: nobody can type
  * it on Polar's page. Our server adds it (discount_id) to a checkout it opens for an account
@@ -28,17 +35,26 @@
  * (released). A payment confirmed over a limit (two pages left open, both paid) is never
  * undone: the person paid. It is marked for the team (over_limit) instead.
  *
+ * Occasions (migration 055). A voucher or a gift can be made for a day of the calendar
+ * (services/learnOccasions.js): its email then opens with the wishes of that day. Without
+ * one, the email is the standard one. Only the words and the picture change, never what is
+ * given. previewEmail shows an email before it is sent, made by the same code.
+ *
  * Emails: LEARN_EMAIL_DRY_RUN=true writes them to the log instead of sending them.
  */
 const crypto = require('crypto');
-const { hasTable } = require('./schemaFeatures');
+const { hasTable, hasColumn } = require('./schemaFeatures');
 const access = require('./learnAccess');
+const examSeries = require('./examSeries');
+const occasions = require('./learnOccasions');
+const trials = require('./learnTrials');
 const polar = require('./polar');
 const aiCredits = require('./aiCreditService');
 const learnEvents = require('./learnEvents');
 const invoicePdf = require('./invoicePdf');
 const templates = require('../emails/templates/learnOffers');
 const { sendEmail } = require('../emails/brevoService');
+const { MAIL_LANG } = require('../emails/language');
 const { maskEmail } = require('./emailIdentity');
 
 // billing.js loads this file: it is read when needed, not at the top.
@@ -74,6 +90,33 @@ async function ready(db) {
     return (await hasTable(db, 'learn_vouchers')) && (await hasTable(db, 'learn_gift_grants'));
 }
 
+/** Whether offers can be made for an occasion on this database (migration 055). */
+async function occasionsReady(db) {
+    return (await hasColumn(db, 'learn_vouchers', 'occasion')) && (await hasColumn(db, 'learn_gifts', 'occasion'));
+}
+
+/**
+ * The occasion chosen for an offer: { occasion, occasion_greeting }, both null for the standard
+ * email. A key this server does not know is refused. A day that is not in the list ('custom')
+ * comes with its own greeting, on one line: it is the title and the subject of the email.
+ */
+function cleanOccasion(b) {
+    const key = b?.occasion;
+    if (key === undefined || key === null || key === '') return { occasion: null, occasion_greeting: null };
+    const o = typeof key === 'string' ? occasions.find(key) : null;
+    if (!o) throw new OfferError(400, 'BAD_OCCASION', 'This occasion is not in the list.');
+    if (!o.custom) return { occasion: o.key, occasion_greeting: null };
+    const greeting = String(b.occasion_greeting ?? '').replace(/[\s\p{C}]+/gu, ' ').trim().slice(0, occasions.MAX_GREETING).replace(/[\s.,:;!]+$/, '');
+    if (!greeting) throw new OfferError(400, 'GREETING_REQUIRED', 'Write the greeting of the occasion: it is the title of the email.');
+    return { occasion: o.key, occasion_greeting: greeting };
+}
+
+async function checkOccasion(db, chosen) {
+    if (chosen.occasion && !(await occasionsReady(db))) {
+        throw new OfferError(503, 'OCCASIONS_NOT_READY', 'Run the occasions migration first (backend/database/run-offer-occasions-migration.js).');
+    }
+}
+
 /** One thing at a time per key: two payments with the same voucher are counted one after the other. (The API runs as one process.) */
 const locks = new Map();
 async function withLock(key, fn) {
@@ -95,21 +138,13 @@ const planName = (tier, lang) => {
     const n = PLAN_NAME[tier] || 'Premium';
     return typeof n === 'string' ? n : n[lang] || n.en;
 };
-const PLAN_INCLUDES = {
-    standard: { en: 'Every self-paced course, from A1 to C2', fr: 'Tous les cours en autonomie, de A1 à C2' },
-    exam: { en: 'The Exam Simulator for the TCF Canada', fr: 'Le Simulateur d’examen pour le TCF Canada' },
-    premium: { en: 'Every course and the Exam Simulator for the TCF Canada', fr: 'Tous les cours et le Simulateur d’examen pour le TCF Canada' },
-};
-const PART_LABEL = {
-    standard: { en: 'Courses (Standard)', fr: 'Cours (Standard)' },
-    exam: { en: 'Exam Simulator', fr: 'Simulateur d’examen' },
-    premium: { en: 'Premium (courses and exam)', fr: 'Premium (cours et examen)' },
-};
-function creditsLabel(ee, eo, lang) {
+/** "2 for writing and 1 for speaking"; named: "2 corrections for writing and 1 for speaking". */
+function creditsLabel(ee, eo, lang, named = false) {
     const fr = lang === 'fr';
     const parts = [];
-    if (ee) parts.push(fr ? `${ee} en expression écrite` : `${ee} for writing`);
-    if (eo) parts.push(fr ? `${eo} en expression orale` : `${eo} for speaking`);
+    const n = (k) => (named && !parts.length ? `${k} correction${k > 1 ? 's' : ''}` : `${k}`);
+    if (ee) parts.push(fr ? `${n(ee)} en expression écrite` : `${n(ee)} for writing`);
+    if (eo) parts.push(fr ? `${n(eo)} en expression orale` : `${n(eo)} for speaking`);
     return parts.join(fr ? ' et ' : ' and ');
 }
 function dateLabel(at, lang, tz) {
@@ -120,6 +155,96 @@ function dateLabel(at, lang, tz) {
         return new Intl.DateTimeFormat(locale, { ...opts, timeZone: 'UTC' }).format(new Date(at));
     }
 }
+
+/**
+ * The lines of a gift email: what the person received, what the gift does not include, and
+ * what it leaves as it was. Worked out from what was really given (grantOne), never from
+ * what was asked.
+ *   gift    { days }
+ *   done    { plan, written: [{ tier, ends_at }], series: { ce, co, ends_at } | null, ee, eo, held,
+ *             trial: { until, after } | null }  after: the days are counted from the end of the trial
+ * Returns [{ label, value, strong? }] as plain text.
+ */
+function giftLines(gift, done, lang, tz) {
+    const fr = lang === 'fr';
+    const { plan, written, series, ee, eo, held, trial } = done;
+    const day = (at) => dateLabel(at, lang, tz);
+    // Said to somebody on their free trial: it goes on, and from when the offered days are counted.
+    const afterTrial = !trial ? [] : [{
+        label: fr ? 'Votre essai gratuit' : 'Your free trial',
+        value: trial.after
+            ? (fr ? 'Il continue : les jours offerts s’ajoutent après sa fin' : 'It goes on: the free days are added after it ends')
+            : (fr ? `Il continue aussi, jusqu’au ${day(trial.until)}` : `It also goes on, until ${day(trial.until)}`),
+    }];
+    const until = (at) => (fr ? `jusqu’au ${day(at)}` : `until ${day(at)}`);
+    const daysLabel = fr ? `${gift.days} jour${gift.days > 1 ? 's' : ''}` : `${gift.days} day${gift.days > 1 ? 's' : ''}`;
+    // French agrees with the line it is on: inclus (m), incluse (f), incluses (fp).
+    const notIncluded = (g = 'm') => (fr ? `Non inclus${{ m: '', f: 'e', fp: 'es' }[g]} dans ce cadeau` : 'Not included in this gift');
+    const EXAM = fr ? 'Simulateur d’examen (TCF Canada)' : 'Exam Simulator (TCF Canada)';
+    const COURSES = fr ? 'Cours' : 'Courses';
+    const credits = ee || eo ? creditsLabel(ee, eo, lang) : '';
+    const count = (n) => {
+        if (!n) return notIncluded('f');
+        if (n >= examSeries.ALL_SERIES) return fr ? 'Toutes les séries' : 'Every series';
+        const free = examSeries.FREE_SERIES;
+        return fr ? `${n} série${n > 1 ? 's' : ''}, en plus des ${free} gratuites` : `${n} series, on top of the ${free} free ones`;
+    };
+    const seriesLines = (withDate) => {
+        const line = (n) => (n && withDate ? `${count(n)}, ${until(series.ends_at)}` : count(n));
+        return [
+            { label: fr ? 'Compréhension écrite (CE)' : 'Reading (CE)', value: line(series.ce) },
+            { label: fr ? 'Compréhension orale (CO)' : 'Listening (CO)', value: line(series.co) },
+            { label: fr ? 'Essais' : 'Attempts', value: fr ? `${examSeries.FREE_ATTEMPTS} par série` : `${examSeries.FREE_ATTEMPTS} for each series` },
+            { label: fr ? 'Expression écrite et orale (EE, EO)' : 'Writing and speaking (EE, EO)', value: notIncluded('fp') },
+        ];
+    };
+
+    if (!written.length) {
+        // The series on their own.
+        return [
+            ...seriesLines(false),
+            { label: fr ? 'Durée' : 'Length', value: daysLabel },
+            ...(trial?.after ? afterTrial : []),
+            { label: fr ? 'Jusqu’au' : 'Until', value: day(series.ends_at) },
+            ...(trial?.after ? [] : afterTrial),
+        ];
+    }
+
+    if (plan.outcome === 'granted') {
+        const { tier, ends_at: end } = written[0];
+        const exam = tier !== 'standard';
+        return [
+            { label: fr ? 'Formule' : 'Plan', value: planName(tier, lang), strong: true },
+            { label: COURSES, value: tier === 'exam' ? notIncluded() : (fr ? 'Tous les cours en autonomie, de A1 à C2' : 'Every self-paced course, from A1 to C2') },
+            ...(exam ? [
+                { label: EXAM, value: fr ? 'Toutes les séries de compréhension écrite et orale' : 'Every reading and listening series' },
+                { label: fr ? 'Expression écrite et orale, corrigées par l’IA' : 'Writing and speaking, corrected by AI', value: ee || eo ? creditsLabel(ee, eo, lang, true) : notIncluded('fp') },
+            ] : series ? seriesLines(Math.abs(new Date(series.ends_at) - new Date(end)) > 60e3) : [{ label: EXAM, value: notIncluded() }]),
+            { label: fr ? 'Durée' : 'Length', value: daysLabel },
+            ...(trial?.after ? afterTrial : []),
+            { label: fr ? 'Jusqu’au' : 'Until', value: day(end) },
+            ...(trial?.after ? [] : afterTrial),
+        ];
+    }
+
+    // More days on a plan: each part extended, then the part left as it was.
+    const partLabel = (t) => (t === 'standard' ? COURSES : t === 'exam' ? EXAM : (fr ? 'Cours et Simulateur d’examen' : 'Courses and Exam Simulator'));
+    const has = (t) => written.some((l) => l.tier === t || l.tier === 'premium');
+    const asBefore = (end) => (end
+        ? (fr ? `${until(end)}, comme avant` : `${until(end)}, as before`)
+        : (fr ? 'sans date de fin, comme avant' : 'no end date, as before'));
+    const lines = [
+        { label: fr ? 'Jours ajoutés' : 'Days added', value: `+ ${daysLabel}`, strong: true },
+        ...written.map((l) => ({ label: partLabel(l.tier), value: until(l.ends_at) })),
+    ];
+    if (held?.courses && !has('standard')) lines.push({ label: COURSES, value: asBefore(held.courses.end) });
+    if (held?.exam && !has('exam')) lines.push({ label: EXAM, value: asBefore(held.exam.end) });
+    if (held?.exam) lines.push({ label: fr ? 'Corrections IA en plus' : 'Extra AI corrections', value: credits || notIncluded('fp') });
+    else if (series) lines.push(...seriesLines(true));
+    else lines.push({ label: EXAM, value: notIncluded() });
+    return lines;
+}
+
 const discountLabel = (v, lang) => (v.discount_type === 'percent'
     ? (lang === 'fr' ? `${v.percent_off} %` : `${v.percent_off}%`)
     : invoicePdf.formatMoney(Number(v.amount_off), 'USD', lang));
@@ -462,6 +587,10 @@ async function createVoucher(db, { actorId, body }) {
     const endsAt = dateOrNull(b.ends_at, 'end');
     if (endsAt && endsAt <= startsAt) throw new OfferError(400, 'BAD_DATE', 'The end must come after the start.');
     if (endsAt && endsAt <= new Date()) throw new OfferError(400, 'BAD_DATE', 'The end is already past.');
+    // The occasion is only for the email: a code for everyone is not emailed.
+    const chosen = audience === 'people' ? cleanOccasion(b) : cleanOccasion(null);
+    await checkOccasion(db, chosen);
+    const extra = chosen.occasion ? [chosen.occasion, chosen.occasion_greeting] : [];
 
     let code = b.code ? normCode(b.code) : null;
     if (code && !CODE_RE.test(code)) throw new OfferError(400, 'BAD_CODE', 'A code has 4 to 24 letters, digits or dashes, and starts with a letter or a digit.');
@@ -469,10 +598,10 @@ async function createVoucher(db, { actorId, body }) {
     for (let attempt = 0; attempt < 5 && !v; attempt++) {
         const tryCode = code || newCode();
         v = await db.get(
-            `INSERT INTO learn_vouchers (code, name, message, discount_type, percent_off, amount_off, plan_codes, audience, max_uses, per_person, starts_at, ends_at, created_by, updated_by)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13)
+            `INSERT INTO learn_vouchers (code, name, message, discount_type, percent_off, amount_off, plan_codes, audience, max_uses, per_person, starts_at, ends_at, created_by, updated_by${extra.length ? ', occasion, occasion_greeting' : ''})
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13${extra.length ? ', $14, $15' : ''})
              ON CONFLICT ((upper(code))) DO NOTHING RETURNING *`,
-            [tryCode, name, message, type, percent, amount, plans, audience, maxUses, perPerson, startsAt.toISOString(), endsAt ? endsAt.toISOString() : null, actorId]);
+            [tryCode, name, message, type, percent, amount, plans, audience, maxUses, perPerson, startsAt.toISOString(), endsAt ? endsAt.toISOString() : null, actorId, ...extra]);
         if (!v && code) throw new OfferError(409, 'CODE_TAKEN', 'This code is already used by another offer.');
     }
     if (!v) throw new OfferError(500, 'FAILED', 'A code could not be made. Please try again.');
@@ -481,7 +610,7 @@ async function createVoucher(db, { actorId, body }) {
             `INSERT INTO learn_voucher_people (voucher_id, user_id, added_by)
              SELECT $1, unnest($2::int[]), $3 ON CONFLICT DO NOTHING`, [v.id, people, actorId]);
     }
-    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans } });
+    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans, ...(chosen.occasion ? { occasion: chosen.occasion } : {}) } });
     queuePolarSync(db, v.id);
     if (people.length && b.send_email !== false) queueVoucherEmails(db, v.id);
     return voucherDetail(db, v.id);
@@ -513,6 +642,11 @@ async function updateVoucher(db, { actorId, id, body }) {
         set.per_person = p;
     }
     if (b.plan_codes !== undefined) set.plan_codes = await cleanPlans(db, b.plan_codes);
+    if (b.occasion !== undefined) {
+        const chosen = cleanOccasion(b);
+        await checkOccasion(db, chosen);
+        if (await occasionsReady(db)) Object.assign(set, chosen);
+    }
     if (b.status !== undefined) {
         if (!['active', 'paused', 'ended'].includes(b.status)) throw new OfferError(400, 'BAD_STATUS', 'Unknown status.');
         if (v.status === 'ended' && b.status !== 'ended') throw new OfferError(409, 'ENDED', 'An ended offer cannot start again: make a new one.');
@@ -550,6 +684,28 @@ async function removeVoucherPerson(db, { actorId, id, userId }) {
     return voucherDetail(db, id);
 }
 
+/** The email of a voucher for one person. offers: the plans it applies to, null when all of them. */
+function voucherMail(v, u, offers) {
+    const lang = MAIL_LANG;
+    return templates.voucher({
+        lang,
+        name: u.first_name,
+        title: v.name,
+        message: v.message,
+        code: v.code,
+        discountLabel: discountLabel(v, lang),
+        plansLabel: offers ? offers.map((o) => (lang === 'fr' ? o.name_fr : o.name_en) || o.code).join(', ') : (lang === 'fr' ? 'Toutes les formules' : 'Every plan'),
+        untilLabel: dateLabel(v.ends_at, lang, u.timezone),
+        uses: Number(v.per_person),
+        applyUrl: billing().subscriptionUrl(langOf(u), `voucher=${encodeURIComponent(v.code)}`).replace(/^\/+/, `${siteBase()}/`),
+        occasion: occasions.forEmail(v),
+    });
+}
+
+const plansOf = async (db, codes) => (Array.isArray(codes) && codes.length
+    ? db.all('SELECT code, name_en, name_fr FROM learn_offers WHERE code = ANY($1::text[]) ORDER BY sort, id', [codes])
+    : null);
+
 /** The voucher email to the people of a voucher not told yet (or all of them again: resend). */
 const mailing = new Set();
 function queueVoucherEmails(db, id, { resend = false } = {}) {
@@ -564,23 +720,9 @@ function queueVoucherEmails(db, id, { resend = false } = {}) {
                    FROM learn_voucher_people p JOIN users u ON u.id = p.user_id
                   WHERE p.voucher_id = $1 AND u.is_active = true ${resend ? '' : 'AND p.emailed_at IS NULL'}
                   ORDER BY p.added_at`, [id]);
-            const offers = Array.isArray(v.plan_codes) && v.plan_codes.length
-                ? await db.all('SELECT code, name_en, name_fr FROM learn_offers WHERE code = ANY($1::text[]) ORDER BY sort, id', [v.plan_codes])
-                : null;
+            const offers = await plansOf(db, v.plan_codes);
             for (const u of people) {
-                const lang = langOf(u);
-                const mail = templates.voucher({
-                    lang,
-                    name: u.first_name,
-                    title: v.name,
-                    message: v.message,
-                    code: v.code,
-                    discountLabel: discountLabel(v, lang),
-                    plansLabel: offers ? offers.map((o) => (lang === 'fr' ? o.name_fr : o.name_en) || o.code).join(', ') : (lang === 'fr' ? 'Toutes les formules' : 'Every plan'),
-                    untilLabel: dateLabel(v.ends_at, lang, u.timezone),
-                    uses: Number(v.per_person),
-                    applyUrl: billing().subscriptionUrl(lang, `voucher=${encodeURIComponent(v.code)}`).replace(/^\/+/, `${siteBase()}/`),
-                });
+                const mail = voucherMail(v, u, offers);
                 if (await deliver(u.email, mail, `voucher ${v.id}`)) {
                     await db.run('UPDATE learn_voucher_people SET emailed_at = now() WHERE voucher_id = $1 AND user_id = $2', [id, u.id]);
                 }
@@ -600,6 +742,9 @@ const voucherOut = (v, n = {}) => ({
     code: v.code,
     name: v.name,
     message: v.message || '',
+    // The day it is sent for (null: the standard email), and the greeting of a day of one's own.
+    occasion: v.occasion || null,
+    occasion_greeting: v.occasion_greeting || null,
     discount_type: v.discount_type,
     percent_off: v.percent_off == null ? null : Number(v.percent_off),
     amount_off: v.amount_off == null ? null : Number(v.amount_off),
@@ -701,38 +846,60 @@ async function licensesOf(db, ids, { notGift = null } = {}) {
     return out;
 }
 
-/** What this person holds, as one word for the pages: free | standard | exam | premium. */
-function holdingWord(h) {
+/** What this person holds, as one word for the pages: free | trial | standard | exam | premium. */
+function holdingWord(h, trial = null) {
     if (h.courses && h.exam) return 'premium';
     if (h.courses) return 'standard';
     if (h.exam) return 'exam';
-    return 'free';
+    return trial ? 'trial' : 'free';
 }
+
+/** Whether gifts can open exam series on this database (migration 053). */
+const seriesReady = (db) => examSeries.offersReady(db);
 
 /**
  * What a gift does for one person (nothing is written):
- *   { outcome: 'granted'|'extended', parts: [{ tier, from }], credits } or { outcome: 'skipped', reason }
+ *   { outcome: 'granted'|'extended', parts: [{ tier, from }], series: { ce, co } | null, credits }
+ *   or { outcome: 'skipped', reason }
+ * granted: something new is opened (a plan, or exam series on their own: parts is then empty).
+ * extended: more days on the plan the person has (and the series too, for the holder of the courses).
+ * The series are for people without an exam plan: a plan already opens every one of them.
+ * trial: their free trial (learnTrials.running), or null. Everything opens at once (`now`); the
+ * days are counted from today, or from the end of a trial that already opens all of it
+ * (learnTrials.countFrom): `from` for a plan, `seriesFrom` for the series.
  */
-function planFor(user, h, gift, now = new Date()) {
+function planFor(user, h, gift, now = new Date(), trial = null) {
     if (!user.is_active) return { outcome: 'skipped', reason: 'inactive' };
     if (access.STAFF.has(user.role)) return { outcome: 'skipped', reason: 'staff' };
     if (!GIFT_ROLES.includes(user.role)) return { outcome: 'skipped', reason: 'role' };
     if (user.organization_id) return { outcome: 'skipped', reason: 'company' };
     const exam = Number(gift.ee_credits) > 0 || Number(gift.eo_credits) > 0;
+    const asked = { ce: Number(gift.ce_series) || 0, co: Number(gift.co_series) || 0 };
+    const some = asked.ce > 0 || asked.co > 0;
+    // A student whose exams the school set up does them in the school's own space (exam_portal).
+    const series = some && !h.exam && !user.exam_portal ? asked : null;
+    const seriesFrom = series ? trials.countFrom(trial, { series }, now) : null;
     if (!h.courses && !h.exam) {
-        const tier = PLAN_TIERS.includes(gift.free_plan) ? gift.free_plan : 'premium';
-        return { outcome: 'granted', parts: [{ tier, from: now }], credits: exam && tier !== 'standard' };
+        const tier = gift.free_plan === 'none' ? null : PLAN_TIERS.includes(gift.free_plan) ? gift.free_plan : 'premium';
+        const withExam = tier === 'exam' || tier === 'premium';
+        if (!tier && !series) return { outcome: 'skipped', reason: some ? 'portal' : 'nothing' };
+        return { outcome: 'granted', parts: tier ? [{ tier, from: trials.countFrom(trial, { tier }, now), now: true }] : [], series: withExam ? null : series, seriesFrom, credits: exam && withExam };
+    }
+    const onlySeries = { outcome: 'granted', parts: [], series, seriesFrom, credits: false };
+    if (gift.plan_days === false) {
+        if (series) return onlySeries;
+        return { outcome: 'skipped', reason: some && h.exam ? 'has_series' : some ? 'portal' : 'nothing' };
     }
     let want;
     if (h.courses && h.exam) want = gift.premium_scope === 'courses' ? ['courses'] : gift.premium_scope === 'exam' ? ['exam'] : ['courses', 'exam'];
     else want = h.courses ? ['courses'] : ['exam'];
     const open = want.filter((w) => h[w].end);
-    if (!open.length) return { outcome: 'skipped', reason: 'no_end' };
+    if (!open.length) return series ? onlySeries : { outcome: 'skipped', reason: 'no_end' };
     const later = (d) => (d > now ? d : now);
     let parts;
     if (open.length === 2 && h.courses.end.getTime() === h.exam.end.getTime()) parts = [{ tier: 'premium', from: later(h.courses.end) }];
     else parts = open.map((w) => ({ tier: w === 'courses' ? 'standard' : 'exam', from: later(h[w].end) }));
-    return { outcome: 'extended', parts, credits: exam && parts.some((p) => p.tier !== 'standard'), before: new Date(Math.max(...open.map((w) => h[w].end.getTime()))) };
+    return { outcome: 'extended', parts, series, seriesFrom, credits: exam && parts.some((p) => p.tier !== 'standard'), before: new Date(Math.max(...open.map((w) => h[w].end.getTime()))) };
 }
 
 function cleanGift(b) {
@@ -746,18 +913,52 @@ function cleanGift(b) {
     const ee = g.ee_credits === undefined || g.ee_credits === '' ? 0 : int(g.ee_credits);
     const eo = g.eo_credits === undefined || g.eo_credits === '' ? 0 : int(g.eo_credits);
     if (!(ee >= 0 && ee <= 50 && eo >= 0 && eo <= 50)) throw new OfferError(400, 'BAD_CREDITS', 'Extra AI corrections: between 0 and 50 of each.');
+    const seriesCount = (v) => {
+        if (v === undefined || v === null || v === '') return 0;
+        const n = v === 'all' ? examSeries.ALL_SERIES : int(v);
+        if (!((n >= 0 && n <= examSeries.MAX_SERIES) || n === examSeries.ALL_SERIES)) throw new OfferError(400, 'BAD_SERIES', 'Reading and listening series: none, a number, or every series.');
+        return n;
+    };
+    const ceSeries = seriesCount(g.ce_series);
+    const coSeries = seriesCount(g.co_series);
+    // A choice the server does not know is refused, never replaced by a larger gift.
+    const freePlan = g.free_plan;
+    if (freePlan !== 'none' && !PLAN_TIERS.includes(freePlan)) throw new OfferError(400, 'BAD_PLAN', 'Choose what free accounts receive: a plan, or no plan.');
+    const planDays = g.plan_days ?? true;
+    const scope = g.premium_scope ?? 'both';
+    if (typeof planDays !== 'boolean' || !SCOPES.includes(scope)) throw new OfferError(400, 'BAD_CHOICE', 'Choose what plan holders receive.');
+    if (freePlan === 'none' && !planDays && !ceSeries && !coSeries) throw new OfferError(400, 'EMPTY_GIFT', 'Choose what the gift gives: a plan, days, or reading and listening series.');
     return {
         name,
         message: cleanText(g.message, 1000) || null,
         days,
         audience,
-        free_plan: PLAN_TIERS.includes(g.free_plan) ? g.free_plan : 'premium',
-        premium_scope: SCOPES.includes(g.premium_scope) ? g.premium_scope : 'both',
+        free_plan: freePlan,
+        plan_days: planDays,
+        ce_series: ceSeries,
+        co_series: coSeries,
+        premium_scope: scope,
         ee_credits: ee,
         eo_credits: eo,
         send_email: g.send_email !== false,
+        ...cleanOccasion(g),
         people: g.people,
     };
+}
+
+/** The choices of migration 053 need its tables; a number of series cannot be more than there are to give. */
+async function checkSeries(db, gift) {
+    const isNew = gift.ce_series > 0 || gift.co_series > 0 || gift.free_plan === 'none' || !gift.plan_days;
+    if (!isNew) return;
+    if (!(await seriesReady(db))) throw new OfferError(503, 'SERIES_NOT_READY', 'Run the gift series migration first (backend/database/run-gift-series-migration.js).');
+    if (!gift.ce_series && !gift.co_series) return;
+    const there = await examSeries.offerable(db);
+    for (const [skill, word] of [['ce', 'reading'], ['co', 'listening']]) {
+        const n = gift[`${skill}_series`];
+        const { more } = there[skill];
+        if (n > 0 && !more) throw new OfferError(400, 'BAD_SERIES', `There is no ${word} series to give yet, apart from the free ones.`);
+        if (n > more && n !== examSeries.ALL_SERIES) throw new OfferError(400, 'BAD_SERIES', `There are ${more} ${word} series to give, apart from the free ones: choose at most ${more}, or every series.`);
+    }
 }
 
 /** The people a gift reaches: chosen ones, or every learner of a group. */
@@ -777,22 +978,40 @@ async function giftPeople(db, gift) {
           ORDER BY u.id`);
 }
 
+/** Marks the students whose exams the school set up: the Exam pages of the website send them to the school's space. */
+async function markPortal(db, people) {
+    const ids = people.filter((p) => p.role === 'student').map((p) => p.id);
+    if (!ids.length) return people;
+    const rows = await db.all(
+        `SELECT DISTINCT s.id FROM unnest($1::int[]) AS s(id)
+           JOIN tcf_exam_assignments a ON (a.student_id = s.id OR a.batch_id IN (SELECT batch_id FROM batch_students WHERE student_id = s.id))
+          WHERE a.expires_at IS NULL OR a.expires_at > now()`, [ids]).catch(() => []);
+    const marked = new Set(rows.map((r) => Number(r.id)));
+    return people.map((p) => (marked.has(p.id) ? { ...p, exam_portal: true } : p));
+}
+
 const ADD_DAYS = (from, days) => new Date(from.getTime() + days * 864e5);
 
 /** What a gift would do, before it is sent: the counts, and each person when they were chosen by name. */
 async function previewGift(db, body) {
     if (!(await ready(db))) throw new OfferError(503, 'NOT_READY', 'Run the special offers migration first (backend/database/run-special-offers-migration.js).');
     const gift = cleanGift(body);
-    const people = await giftPeople(db, gift);
-    const lic = await licensesOf(db, people.map((p) => p.id));
-    const counts = { total: people.length, granted: 0, extended: 0, skipped: 0, by_plan: { free: 0, standard: 0, exam: 0, premium: 0 }, skipped_by: {} };
+    await checkSeries(db, gift);
+    const people = await markPortal(db, await giftPeople(db, gift));
+    const ids = people.map((p) => p.id);
+    const [lic, trying] = [await licensesOf(db, ids), await trials.runningMany(db, ids)];
+    const counts = { total: people.length, granted: 0, extended: 0, skipped: 0, series: 0, only_series: 0, by_plan: { free: 0, trial: 0, standard: 0, exam: 0, premium: 0 }, skipped_by: {} };
     const now = new Date();
     const list = [];
     for (const u of people) {
         const h = halvesOf(lic.get(u.id) || []);
-        const plan = planFor(u, h, gift, now);
+        const trial = trying.get(u.id) || null;
+        const word = holdingWord(h, trial);
+        const plan = planFor(u, h, gift, now, trial);
         counts[plan.outcome] += 1;
-        counts.by_plan[holdingWord(h)] += 1;
+        counts.by_plan[word] += 1;
+        if (plan.series) counts.series += 1;
+        if (plan.series && !plan.parts.length) counts.only_series += 1;
         if (plan.outcome === 'skipped') counts.skipped_by[plan.reason] = (counts.skipped_by[plan.reason] || 0) + 1;
         if (list.length < 200) {
             list.push({
@@ -800,11 +1019,12 @@ async function previewGift(db, body) {
                 name: nameOf(u) || u.email,
                 email: u.email,
                 role: u.role,
-                plan: holdingWord(h),
+                plan: word,
                 outcome: plan.outcome,
                 reason: plan.reason || null,
                 tiers: plan.parts ? plan.parts.map((p) => p.tier) : [],
-                until: plan.parts ? new Date(Math.max(...plan.parts.map((p) => ADD_DAYS(p.from, gift.days).getTime()))).toISOString() : null,
+                until: plan.parts?.length ? new Date(Math.max(...plan.parts.map((p) => ADD_DAYS(p.from, gift.days).getTime()))).toISOString() : null,
+                series: plan.series ? { ...plan.series, until: ADD_DAYS(plan.seriesFrom, gift.days).toISOString() } : null,
             });
         }
     }
@@ -814,16 +1034,22 @@ async function previewGift(db, body) {
 async function createGift(db, { actorId, body }) {
     if (!(await ready(db))) throw new OfferError(503, 'NOT_READY', 'Run the special offers migration first (backend/database/run-special-offers-migration.js).');
     const gift = cleanGift(body);
+    await checkSeries(db, gift);
+    await checkOccasion(db, gift);
     const people = await giftPeople(db, gift);
     if (!people.length) throw new OfferError(400, 'NOBODY', 'Nobody is in this group today.');
+    // The columns of later migrations are written only where they exist (053: the series, 055: the occasion).
+    const columns = ['name', 'message', 'days', 'audience', 'free_plan', 'premium_scope', 'ee_credits', 'eo_credits', 'send_email',
+        ...(await seriesReady(db) ? ['ce_series', 'co_series', 'plan_days'] : []),
+        ...(gift.occasion ? ['occasion', 'occasion_greeting'] : [])];
     const row = await db.get(
-        `INSERT INTO learn_gifts (name, message, days, audience, free_plan, premium_scope, ee_credits, eo_credits, send_email, people_count, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
-        [gift.name, gift.message, gift.days, gift.audience, gift.free_plan, gift.premium_scope, gift.ee_credits, gift.eo_credits, gift.send_email, people.length, actorId]);
+        `INSERT INTO learn_gifts (people_count, created_by, ${columns.join(', ')})
+         VALUES ($1, $2, ${columns.map((_, i) => `$${i + 3}`).join(', ')}) RETURNING *`,
+        [people.length, actorId, ...columns.map((c) => gift[c])]);
     await db.run(
         'INSERT INTO learn_gift_grants (gift_id, user_id) SELECT $1, unnest($2::int[]) ON CONFLICT DO NOTHING',
         [row.id, people.map((p) => p.id)]);
-    await access.logAccess(db, { actorId, action: 'gift_sent', detail: { gift: row.id, days: gift.days, audience: gift.audience, people: people.length, free_plan: gift.free_plan, premium_scope: gift.premium_scope, ee: gift.ee_credits, eo: gift.eo_credits } });
+    await access.logAccess(db, { actorId, action: 'gift_sent', detail: { gift: row.id, days: gift.days, audience: gift.audience, people: people.length, free_plan: gift.free_plan, premium_scope: gift.premium_scope, plan_days: gift.plan_days, ee: gift.ee_credits, eo: gift.eo_credits, ce_series: gift.ce_series, co_series: gift.co_series, ...(gift.occasion ? { occasion: gift.occasion } : {}) } });
     runGift(db, row.id, actorId);
     return giftDetail(db, row.id);
 }
@@ -840,15 +1066,18 @@ async function grantOne(db, gift, userId, actorId) {
         }
         const lic = await licensesOf(db, [userId], { notGift: gift.id });
         const dbNow = new Date((await db.get('SELECT now() AS now')).now);
-        const plan = planFor(u, halvesOf(lic.get(userId) || []), gift, dbNow);
+        const held = halvesOf(lic.get(userId) || []);
+        const trying = await trials.running(db, userId);
+        const plan = planFor((await markPortal(db, [u]))[0], held, gift, dbNow, trying);
         if (plan.outcome === 'skipped') {
             await db.run("UPDATE learn_gift_grants SET outcome = 'skipped', skip_reason = $3, handled_at = now() WHERE gift_id = $1 AND user_id = $2", [gift.id, userId, plan.reason]);
             return { user: u, plan };
         }
         const written = [];
         for (const part of plan.parts) {
-            const start = part.from > dbNow ? part.from : dbNow;
-            const end = ADD_DAYS(start, gift.days);
+            const from = part.from > dbNow ? part.from : dbNow;
+            const start = part.now ? dbNow : from;
+            const end = ADD_DAYS(from, gift.days);
             const ref = `gift:${gift.id}:${userId}:${part.tier}`;
             let lic1 = await db.get(
                 `INSERT INTO learn_licenses (user_id, tier, source, starts_at, ends_at, reason, external_ref, created_by)
@@ -858,6 +1087,16 @@ async function grantOne(db, gift, userId, actorId) {
                 [userId, part.tier, start.toISOString(), end.toISOString(), `Gift: ${gift.name}`.slice(0, 200), ref, actorId]);
             if (!lic1) lic1 = await db.get("SELECT id, tier, ends_at FROM learn_licenses WHERE source = 'gift' AND external_ref = $1", [ref]);
             written.push(lic1);
+        }
+        // The series start now, whatever the plan does: a number per skill, once per gift and person.
+        let series = null;
+        if (plan.series) {
+            await db.run(
+                `INSERT INTO learn_exam_series_grants (user_id, gift_id, ce_series, co_series, starts_at, ends_at, created_by)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (gift_id, user_id) DO NOTHING`,
+                [userId, gift.id, plan.series.ce, plan.series.co, dbNow.toISOString(), ADD_DAYS(plan.seriesFrom, gift.days).toISOString(), actorId]);
+            const row = await db.get('SELECT ce_series, co_series, ends_at FROM learn_exam_series_grants WHERE gift_id = $1 AND user_id = $2', [gift.id, userId]);
+            series = { ce: Number(row.ce_series), co: Number(row.co_series), ends_at: row.ends_at };
         }
         const ee = plan.credits ? Number(gift.ee_credits) || 0 : 0;
         const eo = plan.credits ? Number(gift.eo_credits) || 0 : 0;
@@ -869,48 +1108,43 @@ async function grantOne(db, gift, userId, actorId) {
             [userId, type, gift.id]));
         if (ee && !(await given('ee'))) await aiCredits.grantCredits(db, userId, 'ee', ee, creditOpts);
         if (eo && !(await given('eo'))) await aiCredits.grantCredits(db, userId, 'eo', eo, creditOpts);
-        const after = new Date(Math.max(...written.map((l) => new Date(l.ends_at).getTime())));
+        // The end of the plan part; the series carry their own (learn_exam_series_grants).
+        const after = written.length ? new Date(Math.max(...written.map((l) => new Date(l.ends_at).getTime()))).toISOString() : null;
         await db.run(
             `UPDATE learn_gift_grants SET outcome = $3, tiers = $4, ends_before = $5, ends_after = $6, ee_credits = $7, eo_credits = $8, handled_at = now()
               WHERE gift_id = $1 AND user_id = $2`,
-            [gift.id, userId, plan.outcome, written.map((l) => l.tier), plan.before ? plan.before.toISOString() : null, after.toISOString(), ee, eo]);
-        await access.logAccess(db, { userId, actorId, action: 'gift_days', detail: { gift: gift.id, days: gift.days, outcome: plan.outcome, tiers: written.map((l) => l.tier), licenses: written.map((l) => l.id), ends_at: after.toISOString(), ee, eo } });
-        learnEvents.notifyUser(userId, 'premium_granted');
-        return { user: u, plan, written, ee, eo };
+            [gift.id, userId, plan.outcome, written.map((l) => l.tier), plan.before ? plan.before.toISOString() : null, after, ee, eo]);
+        await access.logAccess(db, { userId, actorId, action: 'gift_days', detail: { gift: gift.id, days: gift.days, outcome: plan.outcome, tiers: written.map((l) => l.tier), licenses: written.map((l) => l.id), ends_at: after, ee, eo, ...(series ? { series } : {}) } });
+        learnEvents.notifyUser(userId, written.length ? 'premium_granted' : 'exam_series');
+        const trial = trying && { until: trying.until, after: (plan.parts[0]?.from || plan.seriesFrom) > dbNow };
+        return { user: u, plan, written, series, ee, eo, held, trial };
     });
 }
 
-async function giftEmail(db, gift, done) {
-    const { user: u, plan, written, ee, eo } = done;
-    const lang = langOf(u);
-    const credits = ee || eo ? creditsLabel(ee, eo, lang) : '';
-    let mail;
-    if (plan.outcome === 'granted') {
-        const tier = written[0].tier;
-        mail = templates.freeAccess({
-            lang,
-            name: u.first_name,
-            title: gift.name,
-            message: gift.message,
-            days: gift.days,
-            planLabel: planName(tier, lang),
-            includes: PLAN_INCLUDES[tier][lang],
-            untilLabel: dateLabel(written[0].ends_at, lang, u.timezone),
-            credits,
-            startUrl: `${siteBase()}${lang === 'fr' ? '/fr/apprendre/' : '/learn/'}`,
-        });
-    } else {
-        mail = templates.extension({
-            lang,
-            name: u.first_name,
-            title: gift.name,
-            message: gift.message,
-            days: gift.days,
-            lines: written.map((l) => ({ label: PART_LABEL[l.tier][lang], untilLabel: dateLabel(l.ends_at, lang, u.timezone) })),
-            credits,
-            accountUrl: `${siteBase()}${lang === 'fr' ? '/fr/apprendre/abonnement/' : '/learn/subscription/'}`,
-        });
+/** The email of one person, from what they were really given. */
+function giftMail(gift, done) {
+    const { user: u, plan, written, series, held } = done;
+    const lang = MAIL_LANG;
+    const fr = langOf(u) === 'fr'; // for the links only
+    const site = siteBase();
+    const learn = `${site}${fr ? '/fr/apprendre/' : '/learn/'}`;
+    const practice = `${learn}${fr ? 'entrainement-examen/' : 'exam-practice/'}`;
+    const common = { lang, name: u.first_name, title: gift.name, message: gift.message, days: gift.days, occasion: occasions.forEmail(gift), lines: giftLines(gift, done, lang, u.timezone).map((l) => ({ ...l, value: l.value.charAt(0).toUpperCase() + l.value.slice(1) })) };
+    if (!written.length) {
+        return templates.examSeries({ ...common, untilLabel: dateLabel(series.ends_at, lang, u.timezone), hasPlan: !!held.courses, startUrl: practice });
     }
+    if (plan.outcome === 'granted') {
+        const { tier, ends_at: end } = written[0];
+        return templates.freeAccess({ ...common, planLabel: planName(tier, lang), untilLabel: dateLabel(end, lang, u.timezone), startUrl: tier === 'exam' ? practice : learn });
+    }
+    // Someone who holds both halves is told which one the days are for.
+    const only = written.length === 1 && written[0].tier !== 'premium' && held.courses && held.exam;
+    return templates.extension({ ...common, on: only ? written[0].tier : 'plan', accountUrl: `${site}${fr ? '/fr/apprendre/abonnement/' : '/learn/subscription/'}` });
+}
+
+async function giftEmail(db, gift, done) {
+    const u = done.user;
+    const mail = giftMail(gift, done);
     if (await deliver(u.email, mail, `gift ${gift.id}`)) {
         await db.run('UPDATE learn_gift_grants SET emailed_at = now() WHERE gift_id = $1 AND user_id = $2', [gift.id, u.id]);
     }
@@ -944,7 +1178,9 @@ function runGift(db, giftId, actorId) {
                         console.error(`[learn-offers] gift ${giftId}, person ${uid}:`, err.message);
                         const started = await db.get(
                             "SELECT 1 AS x FROM learn_licenses WHERE source = 'gift' AND external_ref = ANY($1::text[]) LIMIT 1",
-                            [PLAN_TIERS.map((t) => `gift:${giftId}:${uid}:${t}`)]).catch(() => null);
+                            [PLAN_TIERS.map((t) => `gift:${giftId}:${uid}:${t}`)]).catch(() => null)
+                            || (await seriesReady(db) && await db.get(
+                                'SELECT 1 AS x FROM learn_exam_series_grants WHERE gift_id = $1 AND user_id = $2', [giftId, uid]).catch(() => null));
                         if (started) retryLater.push(uid);
                         else await db.run("UPDATE learn_gift_grants SET outcome = 'skipped', skip_reason = 'error', handled_at = now() WHERE gift_id = $1 AND user_id = $2 AND outcome = 'pending'", [giftId, uid]).catch(() => {});
                     }
@@ -978,10 +1214,16 @@ const giftOut = (g) => ({
     id: g.id,
     name: g.name,
     message: g.message || '',
+    occasion: g.occasion || null,
+    occasion_greeting: g.occasion_greeting || null,
     days: Number(g.days),
     audience: g.audience,
     free_plan: g.free_plan,
     premium_scope: g.premium_scope,
+    plan_days: g.plan_days !== false,
+    // How many series of reading and of listening (999: every series).
+    ce_series: Number(g.ce_series) || 0,
+    co_series: Number(g.co_series) || 0,
     ee_credits: Number(g.ee_credits),
     eo_credits: Number(g.eo_credits),
     send_email: !!g.send_email,
@@ -1016,18 +1258,121 @@ async function giftDetail(db, id) {
         `SELECT g.*, trim(coalesce(c.first_name, '') || ' ' || coalesce(c.last_name, '')) AS created_by_name, ${GIFT_COUNTS_SQL}
            FROM learn_gifts g LEFT JOIN users c ON c.id = g.created_by WHERE g.id = $1`, [id]);
     if (!g) throw new OfferError(404, 'NOT_FOUND', 'This gift no longer exists.');
+    const withSeries = await seriesReady(db);
     const lines = await db.all(
         `SELECT x.user_id, u.first_name, u.last_name, u.email, x.outcome, x.tiers, x.ends_before, x.ends_after, x.ee_credits, x.eo_credits, x.skip_reason, x.handled_at, x.emailed_at
+                ${withSeries ? ', s.ce_series, s.co_series, s.ends_at AS series_until, s.revoked_at AS series_ended, (s.revoked_at IS NULL AND s.ends_at > now()) AS series_open' : ''}
            FROM learn_gift_grants x JOIN users u ON u.id = x.user_id
+                ${withSeries ? 'LEFT JOIN learn_exam_series_grants s ON s.gift_id = x.gift_id AND s.user_id = x.user_id' : ''}
           WHERE x.gift_id = $1 ORDER BY x.id LIMIT 1000`, [id]);
     return {
         ...giftOut(g),
         people: lines.map((x) => ({
             id: x.user_id, name: nameOf(x) || x.email, email: x.email, outcome: x.outcome, tiers: x.tiers || [],
             ends_before: x.ends_before, ends_after: x.ends_after, ee_credits: Number(x.ee_credits), eo_credits: Number(x.eo_credits),
+            series: x.series_until ? { ce: Number(x.ce_series), co: Number(x.co_series), until: x.series_until, open: !!x.series_open, ended_at: x.series_ended || null } : null,
             reason: x.skip_reason, handled_at: x.handled_at, emailed_at: x.emailed_at,
         })),
     };
+}
+
+// ── The email, before it is sent ──
+/** Somebody made up, for the previews: never a real account. */
+const SAMPLE = { id: 0, first_name: 'Marie', last_name: '', email: null, role: 'learner', organization_id: null, is_active: true, preferred_lang: 'en', timezone: null };
+const SAMPLE_CODE = 'K7QP-M2XD';
+/** The people a gift email can differ for, by the plan they hold. */
+const READERS = [
+    { key: 'free', holds: [] },
+    { key: 'standard', holds: ['standard'] },
+    { key: 'exam', holds: ['exam'] },
+    { key: 'premium', holds: ['premium'] },
+];
+
+/**
+ * The emails of an offer being prepared, made by the code that sends them, for somebody made up.
+ * Nothing is written and nobody is emailed.
+ *   body  { kind: 'voucher' | 'gift', … the fields of the form }
+ * Returns { emails: [{ key, subject, html }] }: one for a voucher; for a gift, one for each plan
+ * a person can hold and receive something with.
+ */
+async function previewEmail(db, body) {
+    const b = body || {};
+    const now = new Date();
+    if (b.kind === 'voucher') {
+        const type = b.discount_type === 'fixed' ? 'fixed' : 'percent';
+        const percent = int(b.percent_off);
+        const amount = Math.round(Number(b.amount_off));
+        const code = normCode(b.code);
+        const v = {
+            name: cleanText(b.name, 80) || 'Special offer',
+            message: cleanText(b.message, 1000) || null,
+            code: CODE_RE.test(code) ? code : SAMPLE_CODE,
+            discount_type: type,
+            percent_off: percent >= 1 && percent <= 95 ? percent : 20,
+            amount_off: amount >= 100 && amount <= 100000000 ? amount : 1000,
+            per_person: Math.min(20, Math.max(1, int(b.per_person) || 1)),
+            ends_at: dateOrNull(b.ends_at, 'end'),
+            ...cleanOccasion(b),
+        };
+        const mail = voucherMail(v, SAMPLE, await plansOf(db, await cleanPlans(db, b.plan_codes)));
+        return { emails: [{ key: 'voucher', subject: mail.subject, html: mail.html, text: mail.text }] };
+    }
+    if (b.kind !== 'gift') throw new OfferError(400, 'BAD_KIND', 'Choose a voucher or a gift.');
+    const gift = { id: 0, ...cleanGift({ ...b, name: cleanText(b.name, 80) || 'Gift', people: [] }) };
+    await checkSeries(db, gift);
+    const planEnd = ADD_DAYS(now, 30);
+    const emails = [];
+    for (const { key, holds } of READERS) {
+        if ((gift.audience === 'free' && holds.length) || (gift.audience === 'paid' && !holds.length)) continue;
+        const held = halvesOf(holds.map((tier) => ({ tier, ends_at: planEnd })));
+        const plan = planFor(SAMPLE, held, gift, now);
+        if (plan.outcome === 'skipped') continue;
+        const mail = giftMail(gift, {
+            user: SAMPLE,
+            plan,
+            written: plan.parts.map((p) => ({ tier: p.tier, ends_at: ADD_DAYS(p.from, gift.days) })),
+            series: plan.series ? { ...plan.series, ends_at: ADD_DAYS(plan.seriesFrom, gift.days) } : null,
+            ee: plan.credits ? gift.ee_credits : 0,
+            eo: plan.credits ? gift.eo_credits : 0,
+            held,
+            trial: null,
+        });
+        emails.push({ key, subject: mail.subject, html: mail.html, text: mail.text });
+    }
+    return { emails };
+}
+
+/** The exam series gifts open for one person today, for their page in the administration. */
+async function seriesOf(db, userId) {
+    if (!(await seriesReady(db))) return [];
+    const rows = await db.all(
+        `SELECT s.gift_id, g.name, s.ce_series, s.co_series, s.starts_at, s.ends_at
+           FROM learn_exam_series_grants s JOIN learn_gifts g ON g.id = s.gift_id
+          WHERE s.user_id = $1 AND s.revoked_at IS NULL AND s.ends_at > now() ORDER BY s.ends_at DESC LIMIT 50`, [userId]);
+    return rows.map((r) => ({ gift_id: r.gift_id, name: r.name, ce: Number(r.ce_series), co: Number(r.co_series), starts_at: r.starts_at, ends_at: r.ends_at }));
+}
+
+/**
+ * Closes, now, the exam series gifts opened for one person: those of one gift, or all of them,
+ * with the time left after the end to finish a test. Returns how many gifts.
+ */
+async function endSeries(db, { actorId = null, userId, giftId = null, reason = null }) {
+    if (!(await seriesReady(db))) return 0;
+    const rows = await db.all(
+        `UPDATE learn_exam_series_grants SET revoked_at = now(), revoked_by = $2
+          WHERE user_id = $1 AND revoked_at IS NULL AND ends_at > now() - INTERVAL '${examSeries.CLOSING}' AND ($3::int IS NULL OR gift_id = $3::int)
+          RETURNING gift_id, ce_series, co_series, ends_at`, [userId, actorId, giftId]);
+    if (rows.length) {
+        await access.logAccess(db, { userId, actorId, action: 'exam_series_ended', detail: { gifts: rows.map((r) => r.gift_id), reason } });
+        learnEvents.notifyUser(userId, 'exam_series');
+    }
+    return rows.length;
+}
+
+/** The team ends the series of one person of a gift: the gift as it stands after. */
+async function endGiftSeries(db, { actorId, giftId, userId }) {
+    if (!(await endSeries(db, { actorId, userId, giftId }))) throw new OfferError(409, 'NOTHING_OPEN', 'These series are already closed.');
+    return giftDetail(db, giftId);
 }
 
 // ── Administrators: people to choose, and the summary ──
@@ -1038,12 +1383,14 @@ async function searchPeople(db, q) {
           WHERE u.is_active = true AND u.role = ANY($2::text[]) AND u.organization_id IS NULL
             AND ($1 = '' OR u.email ILIKE '%' || $1 || '%' OR (coalesce(u.first_name, '') || ' ' || coalesce(u.last_name, '')) ILIKE '%' || $1 || '%')
           ORDER BY u.first_name, u.last_name, u.id LIMIT 30`, [term, GIFT_ROLES]);
-    const lic = await licensesOf(db, rows.map((r) => r.id));
+    const ids = rows.map((r) => r.id);
+    const [lic, trying] = [await licensesOf(db, ids), await trials.runningMany(db, ids)];
     return rows.map((r) => {
         const h = halvesOf(lic.get(r.id) || []);
-        const ends = [h.courses?.end, h.exam?.end].filter(Boolean).map((d) => d.getTime());
+        const word = holdingWord(h, trying.get(r.id));
+        const ends = word === 'trial' ? [trying.get(r.id).until.getTime()] : [h.courses?.end, h.exam?.end].filter(Boolean).map((d) => d.getTime());
         return {
-            id: r.id, name: nameOf(r) || r.email, email: r.email, role: r.role, plan: holdingWord(h),
+            id: r.id, name: nameOf(r) || r.email, email: r.email, role: r.role, plan: word,
             until: ends.length ? new Date(Math.max(...ends)).toISOString() : null,
             no_end: !!((h.courses && !h.courses.end) || (h.exam && !h.exam.end)),
         };
@@ -1065,6 +1412,10 @@ async function summary(db) {
         gifted_people: Number(row.gifted_people) || 0,
         gifts_sending: Number(row.gifts_sending) || 0,
         polar: polar.config().enabled ? { mode: polar.config().mode } : null,
+        // How many reading and listening series a gift can open (null before migration 053).
+        series: (await seriesReady(db)) ? await examSeries.offerable(db) : null,
+        // The days an offer can be sent for, the nearest first (null before migration 055).
+        occasions: (await occasionsReady(db)) ? occasions.upcoming() : null,
         plans: offers.map((o) => ({
             code: o.code, name: { en: o.name_en, fr: o.name_fr }, tier: o.plan_tier || 'premium',
             amount: Number(o.amount), currency: o.currency, recurring: !!o.recurring, active: !!o.active,
@@ -1075,7 +1426,10 @@ async function summary(db) {
 module.exports = {
     OfferError, ready, normCode, quote, reserve, adjustHeld, release, claimUse, myVouchers, polarDiscountFor,
     createVoucher, updateVoucher, addVoucherPeople, removeVoucherPerson, queueVoucherEmails, listVouchers, voucherDetail,
-    previewGift, createGift, listGifts, giftDetail, resumeGifts, searchPeople, summary,
+    previewGift, previewEmail, createGift, listGifts, giftDetail, resumeGifts, searchPeople, summary,
+    seriesOf, endSeries, endGiftSeries,
     // for the tests
-    priceWith, planFor, halvesOf, stateOf,
+    priceWith, planFor, halvesOf, stateOf, giftLines, giftMail, voucherMail, cleanOccasion,
+    // shared with services/planNotices.js
+    deliver, dateLabel, langOf, planName, creditsLabel, siteBase,
 };

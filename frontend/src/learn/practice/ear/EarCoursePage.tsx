@@ -14,6 +14,7 @@ import { RichBlock } from '../../player/common';
 import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { tx, type Lang } from '../../types';
+import { UI } from '../../ui';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { practicePath } from '../meta';
 import { listeningPath } from '../listening/catalog';
@@ -285,7 +286,7 @@ export default function EarCoursePage({ lang, meta }: { lang: Lang; meta: EarMet
       <div className="ear-page">
         <div className="lp-wrap">
           <Crumbs lang={lang} items={[
-            [lang === 'fr' ? 'Cours gratuits' : 'Free courses', hubPath(lang)],
+            [UI[lang].learnHome, hubPath(lang)],
             [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)],
             [lang === 'fr' ? 'Écoute' : 'Listening', listeningPath(lang)],
             [meta.title],

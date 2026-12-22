@@ -16,7 +16,7 @@ const VALID_GOALS = new Set(['complete', 'exams', 'tcf', 'tef', 'diploma', 'flue
 const VALID_LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 const VALID_RECENT_KINDS = new Set([
     'lesson', 'final', 'course_test', 'placement',
-    'text', 'mission', 'dialogue', 'ear', 'doc', 'dictation',
+    'text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'drill',
     'game', 'story', 'daily',
 ]);
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -38,6 +38,7 @@ const LIMITS = Object.freeze({
     dictations: 1000,
     docs: 1000,
     missions: 1000,
+    drills: 1000,
 });
 
 const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
@@ -313,6 +314,12 @@ function mergeProgress(curRaw, incRaw) {
     };
 }
 
+/** One result of a practice: points, out of how many, and when. */
+function cleanDrill(raw, fallbackAt) {
+    const of = Math.round(cleanNum(raw.of, 1, 1000, 1));
+    return { got: Math.round(cleanNum(raw.got, 0, of, 0)), of, at: cleanNum(raw.at, 0, 1e14, fallbackAt) };
+}
+
 function mergePractice(curRaw, incRaw) {
     const cur = isObj(curRaw) ? curRaw : EMPTY_PRACTICE;
     const inc = isObj(incRaw) ? incRaw : {};
@@ -405,6 +412,26 @@ function mergePractice(curRaw, incRaw) {
         }
     }
 
+    // Grammar and vocabulary practice: the best result of each one, and the last time it was done.
+    const drills = { ...(isObj(cur.drills) ? cur.drills : {}) };
+    if (isObj(inc.drills)) {
+        for (const [k, v] of Object.entries(inc.drills).slice(0, LIMITS.drills)) {
+            if (!SAFE_KEY_RE.test(k) || !isObj(v)) continue;
+            const prev = isObj(drills[k]) ? drills[k] : undefined;
+            const next = cleanDrill(v, prev?.at || Date.now());
+            if (!prev) { drills[k] = next; continue; }
+            const known = cleanDrill(prev, 0);
+            const best = next.got / next.of > known.got / known.of ? next : known;
+            drills[k] = { got: best.got, of: best.of, at: Math.max(known.at, next.at) };
+        }
+        // An account keeps a bounded number of results, the latest ones.
+        const kept = Object.entries(drills);
+        if (kept.length > LIMITS.drills) {
+            kept.sort((a, b) => cleanNum(b[1]?.at, 0, 1e14, 0) - cleanNum(a[1]?.at, 0, 1e14, 0));
+            kept.slice(LIMITS.drills).forEach(([k]) => { delete drills[k]; });
+        }
+    }
+
     return {
         dialogues,
         ear,
@@ -413,6 +440,7 @@ function mergePractice(curRaw, incRaw) {
         missions,
         ...(Object.keys(dialogueAt).length ? { dialogueAt } : {}),
         ...(Object.keys(earAt).length ? { earAt } : {}),
+        ...(Object.keys(drills).length ? { drills } : {}),
     };
 }
 
@@ -550,6 +578,11 @@ function extractActivityEvents(progressRaw, practiceRaw) {
     for (const [id, at] of Object.entries(isObj(pr.missions) ? pr.missions : {})) {
         if (!at) continue;
         putEvent({ kind: 'mission', itemId: id, title: id, pct: 100, at });
+    }
+    for (const [id, r] of Object.entries(isObj(pr.drills) ? pr.drills : {})) {
+        if (!isObj(r) || !r.at) continue;
+        const { got, of, at } = cleanDrill(r, 0);
+        putEvent({ kind: 'drill', itemId: id, title: id, score: got, maxScore: of, pct: Math.round((got * 100) / of), at });
     }
 
     return [...byKey.values()].sort((a, b) => b.at - a.at).slice(0, 200);

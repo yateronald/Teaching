@@ -1,19 +1,19 @@
 // Exam practice: the four skills of the TCF. A card opens the skill: its series
 // (reading, listening), or its years, months and subjects (writing, speaking).
-// Without a plan, the first series of reading and of listening are free and
-// the rest is Premium. The tests run here, in the Exam Simulator's own pages.
+// Without a plan, the first series of reading and of listening are free, a gift
+// may open a few more until a date, and the rest is Premium. The tests run here, in the Exam Simulator's own pages.
 // What is open is decided by the server: this page only shows it.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRightOutlined, CheckCircleFilled, CheckOutlined, ClockCircleOutlined, CrownFilled, DashboardOutlined,
-  ExportOutlined, FileTextOutlined, GiftOutlined, LoadingOutlined, LockFilled, PlayCircleFilled, ReloadOutlined,
-  ThunderboltFilled,
+  ExportOutlined, FileTextOutlined, GiftOutlined, LoadingOutlined, PlayCircleFilled, ReloadOutlined,
 } from '@ant-design/icons';
 import { SKILL_ORDER, scoreText, scoreUnit } from '../../components/Candidate/candidateModel';
 import { DEFAULT_PLAN_CATALOG, fetchPublicBillingCatalog, type PlanCatalog } from '../account/billingApi';
 import { buyStates, canBuyPlan } from '../account/planRules';
 import { useAccount, type SiteAccess } from '../account/store';
+import { trialHasExam } from '../account/trialCopy';
 import { COURSES } from '../catalog';
 import { habitPath } from '../paths';
 import { LearnShell, useMounted } from '../shell';
@@ -94,7 +94,7 @@ function PracticeAccount({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (state === 'ready') refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examUntil, account.access.plan]);
+  }, [examUntil, account.access.plan, account.access.trial?.state, account.access.trial?.until]);
 
   const hasPlan = !!data?.plan.exam;
   useEffect(() => {
@@ -104,12 +104,13 @@ function PracticeAccount({ lang }: { lang: Lang }) {
     return () => { alive = false; };
   }, [userId, state, hasPlan]);
 
-  // The lowest price that opens the four skills, shown under each Premium button
+  // The plans that open the four skills with their lowest price, shown on a closed card
   // (a learner who has the courses is offered the Exam Simulator only: planRules.ts).
   const adding = buyStates(account.access).exam === 'add';
-  const fromPrice = catalog
-    ? lowestMonthly(catalog, 'exam', lang) ?? (canBuyPlan(account.access, 'premium') ? lowestMonthly(catalog, 'premium', lang) : null)
-    : null;
+  const prices = [
+    [c.planExam, catalog && lowestMonthly(catalog, 'exam', lang)],
+    [c.premium, catalog && canBuyPlan(account.access, 'premium') ? lowestMonthly(catalog, 'premium', lang) : null],
+  ].filter((p): p is [string, string] => !!p[1]);
 
   const here = habitPath('examPractice', lang);
   const seo = {
@@ -144,7 +145,8 @@ function PracticeAccount({ lang }: { lang: Lang }) {
                   {SKILL_ORDER.map(k => {
                     const s = data.skills.find(x => x.skill === k);
                     return s ? (
-                      <SkillCard key={k} c={c} s={s} hasPlan={hasPlan} credits={data.credits} fromPrice={fromPrice} adding={adding}
+                      <SkillCard key={k} c={c} s={s} hasPlan={hasPlan} trial={data.plan.trial?.state === 'running' ? data.plan.trial.until : null}
+                        credits={data.credits} prices={prices} adding={adding}
                         onOpen={() => go({ skill: k, year: null, month: null })} onPlans={() => setUpgrade({ focus: k })} />
                     ) : null;
                   })}
@@ -187,6 +189,37 @@ function Banner({ c, data, busy, adding, onPlans, onSimulator }: {
       </div>
     );
   }
+  // The free trial, when it opens a part of the exam: until when, then that it is over.
+  const trial = plan.trial && trialHasExam(plan.trial) ? plan.trial : null;
+  if (trial && (trial.state === 'running' || !plan.expired)) {
+    const on = trial.state === 'running';
+    return (
+      <div className={`ex-banner ${on ? 'is-open' : 'is-ended'}`}>
+        <span className="ex-banner-ico" aria-hidden>{on ? <GiftOutlined /> : <ClockCircleOutlined />}</span>
+        <div>
+          <strong>{on ? c.trialBannerTitle(fmtDate(trial.until, c)) : c.trialOverTitle}</strong>
+          <p>{on ? c.trialBannerText : c.trialOverText(data.free_series || 1)}</p>
+        </div>
+        <button type="button" className="ex-gold" onClick={onPlans}><CrownFilled aria-hidden /> {adding ? c.addExam : c.seePlans}</button>
+      </div>
+    );
+  }
+  // Series a gift opens: said first, with the day they close.
+  const offered = data.skills.map(s => s.offered).filter(o => !!o);
+  if (offered.length) {
+    const of = (k: SkillKey) => data.skills.find(s => s.skill === k)?.offered?.series ?? 0;
+    const first = offered.map(o => o.until).sort()[0];
+    return (
+      <div className="ex-banner is-open">
+        <span className="ex-banner-ico" aria-hidden><GiftOutlined /></span>
+        <div>
+          <strong>{c.offerBannerTitle(of('ce'), of('co'))}</strong>
+          <p>{c.offerBannerText(fmtDate(first, c), data.free_attempts)}</p>
+        </div>
+        <button type="button" className="ex-gold" onClick={onPlans}><CrownFilled aria-hidden /> {plan.expired ? c.renew : adding ? c.addExam : c.seePlans}</button>
+      </div>
+    );
+  }
   return (
     <div className={`ex-banner ${plan.expired ? 'is-ended' : 'is-free'}`}>
       <span className="ex-banner-ico" aria-hidden>{plan.expired ? <ClockCircleOutlined /> : <GiftOutlined />}</span>
@@ -201,19 +234,38 @@ function Banner({ c, data, busy, adding, onPlans, onSimulator }: {
 
 /* ── One skill ── */
 
-function SkillCard({ c, s, hasPlan, credits, fromPrice, adding, onOpen, onPlans }: {
-  c: ExamCopy; s: PracticeSkill; hasPlan: boolean; credits: Practice['credits']; fromPrice: string | null;
+function SkillCard({ c, s, hasPlan, trial, credits, prices, adding, onOpen, onPlans }: {
+  c: ExamCopy; s: PracticeSkill; hasPlan: boolean; credits: Practice['credits'];
+  /** The plans that open a closed skill: name, lowest monthly price. */
+  prices: [string, string][];
+  /** The day the free trial ends, while it runs. */
+  trial: string | null;
   /** The learner already has the courses: what is missing is the Exam Simulator. */
   adding: boolean;
   onOpen: () => void; onPlans: () => void;
 }) {
   const k = s.skill;
   const corrected = k === 'ee' || k === 'eo';
-  const free = !hasPlan && !corrected ? s.free : null;
+  // Writing or speaking opened by the free trial, without a plan.
+  const open = hasPlan || (corrected && s.open);
+  const free = !open && !corrected ? s.free : null;
+  const offered = free ? s.offered ?? null : null;
   // Writing and speaking are corrected by AI: without a plan, the card is Premium.
-  const premium = !hasPlan && corrected;
-  const soon = !hasPlan && !corrected && !free;
+  const premium = !open && corrected;
+  const soon = !open && !corrected && !free;
   const left = corrected && credits ? credits[k as 'ee' | 'eo'] : null;
+  const openSeries = open ? s.total : (free?.series ?? 0) + (offered?.series ?? 0);
+
+  const rows: [string, string][] = [];
+  if (premium) {
+    for (const [name, price] of prices) rows.push([name, c.from(price)]);
+  } else if (corrected) {
+    if (left != null) rows.push([c.rowCredits, c.leftN(left)]);
+    if (!hasPlan && trial) rows.push([c.rowTrialUntil, fmtDate(trial, c)]);
+  } else if (!soon) {
+    rows.push([offered || open ? c.rowOpen : c.rowFree, c.outOf(openSeries, s.total)]);
+    if (offered) rows.push([offered.trial ? c.rowTrialUntil : c.rowOfferUntil, fmtDate(offered.until, c)]);
+  }
 
   return (
     <article className={`ex-card${premium ? ' is-locked' : ''}`} style={skillStyle(k)}>
@@ -223,7 +275,7 @@ function SkillCard({ c, s, hasPlan, credits, fromPrice, adding, onOpen, onPlans 
           <h2>{c.skill[k]}</h2>
           <span><b>{k.toUpperCase()}</b> {c.skillOther[k]}</span>
         </div>
-        {hasPlan ? <span className="ws-pill is-ok"><CheckOutlined aria-hidden /> {c.pillOpen}</span>
+        {open ? <span className="ws-pill is-ok"><CheckOutlined aria-hidden /> {c.pillOpen}</span>
           : soon ? <span className="ws-pill is-plain">{c.pillSoon}</span>
             : free ? <span className="ws-pill"><GiftOutlined aria-hidden /> {c.pillFree}</span>
               : <span className="ex-premium"><CrownFilled aria-hidden /> {c.premium}</span>}
@@ -236,39 +288,31 @@ function SkillCard({ c, s, hasPlan, credits, fromPrice, adding, onOpen, onPlans 
         {s.total > 0 && <li>{corrected ? c.subjectCount(s.total) : c.seriesCount(s.total)}</li>}
       </ul>
 
-      <div className="ex-card-result">
-        {s.best ? <>
-          <span className="ex-card-k">{c.best}</span>
-          <strong>{scoreText(s.best.score, s.best.max)} <small>{scoreUnit(s.best.max)}</small></strong>
-          <LevelChips cefr={s.best.cefr} nclc={s.best.nclc} c={c} />
-        </> : <span className="ex-card-none">{premium ? <><LockFilled aria-hidden /> {adding ? c.needsExam : c.needsPlan}</> : c.noResult}</span>}
-      </div>
+      {/* What is open, until when, and the best result: the same rows on the four cards. */}
+      <dl className="ex-card-rows">
+        {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        <div className="is-best">
+          <dt>{c.rowBest}</dt>
+          <dd>{s.best ? <>
+            <strong>{scoreText(s.best.score, s.best.max)} <small>{scoreUnit(s.best.max)}</small></strong>
+            <LevelChips cefr={s.best.cefr} nclc={s.best.nclc} c={c} />
+          </> : <span className="ex-card-none">{c.rowNone}</span>}</dd>
+        </div>
+      </dl>
 
+      {/* One button and, without the exam plan, one link: always the same height, so the buttons stay level. */}
       <footer className="ex-card-foot">
-        {soon ? <small className="ex-card-note">{c.notReady}</small>
-          : premium ? <>
-            {/* Premium: the card opens the years, months and subjects; each subject then shows the plans. */}
-            <button type="button" className="ex-gold is-wide" onClick={onOpen} aria-label={`${c.premium}: ${c.browseSubjects}`}>
-              <CrownFilled aria-hidden /> {c.premium} <ArrowRightOutlined aria-hidden />
-            </button>
+        {soon ? <small className="ex-card-note">{c.notReady}</small> : <>
+          {/* Premium: the card opens the years, months and subjects; each subject then shows the plans. */}
+          <button type="button" className={premium ? 'ex-gold is-wide' : 'ex-go'} onClick={onOpen} aria-label={premium ? `${c.premium}: ${c.browseSubjects}` : undefined}>
+            {premium ? <CrownFilled aria-hidden /> : <PlayCircleFilled aria-hidden />} {premium ? c.premium : free ? c.startOnCard : c.practise} <ArrowRightOutlined aria-hidden />
+          </button>
+          {!hasPlan && (
             <button type="button" className="ex-card-open" onClick={onPlans}>
-              {adding ? c.addExam : c.seePlans}{fromPrice ? ` · ${c.from(fromPrice)}` : ''}
+              {free && s.total > openSeries ? c.unlockSeries(s.total) : adding ? c.addExam : c.seePlans}
             </button>
-          </> : <>
-            <button type="button" className="ex-go" onClick={onOpen}>
-              <PlayCircleFilled aria-hidden /> {free ? c.startForFree : c.practise} <ArrowRightOutlined aria-hidden />
-            </button>
-            {free ? <>
-              <small className="ex-card-note"><GiftOutlined aria-hidden /> {c.freeOutOf(free.series, s.total)}</small>
-              {s.total > free.series && (
-                <button type="button" className="ex-more" onClick={onPlans}><CrownFilled aria-hidden /> {c.unlockSeries(s.total)}</button>
-              )}
-            </> : left != null ? (
-              <small className="ex-card-note"><ThunderboltFilled aria-hidden /> {c.creditsLeft(left)}</small>
-            ) : (
-              <small className="ex-card-note">{corrected ? c.browseSubjects : c.browseSeries}</small>
-            )}
-          </>}
+          )}
+        </>}
       </footer>
     </article>
   );

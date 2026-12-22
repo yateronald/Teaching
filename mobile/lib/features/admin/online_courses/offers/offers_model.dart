@@ -6,7 +6,8 @@ import '../../../../core/constants/app_typography.dart';
 import '../../common/admin_kit.dart';
 
 /// Special offers (Online courses → Special offers), as on the web admin:
-/// vouchers that lower the price of one payment, and days offered to learners.
+/// vouchers that lower the price of one payment, and gifts to learners (days of a
+/// plan, reading and listening series of the exam).
 /// Server: /api/admin/offers (backend/routes/adminOffers.js). Prices in US
 /// dollars, amounts in cents as the server sends them.
 class OfferWords {
@@ -41,18 +42,40 @@ class OfferWords {
 
   static String plan(String tier, bool fr) => switch (tier) {
     'free' => fr ? 'Gratuit' : 'Free',
+    'trial' => fr ? 'Essai gratuit' : 'Free trial',
     'standard' => 'Standard',
     'exam' => fr ? 'Simulateur d’examen' : 'Exam Simulator',
     'premium' => 'Premium',
+    'none' => fr ? 'Aucune formule' : 'No plan',
     _ => tier,
   };
 
+  /// The part of a plan that gets more days.
   static String part(String tier, bool fr) => switch (tier) {
-    'standard' => fr ? 'les cours (Standard)' : 'the courses (Standard)',
-    'exam' => fr ? 'le Simulateur d’examen' : 'the Exam Simulator',
-    'premium' => fr ? 'Premium (cours et examen)' : 'Premium (courses and exam)',
+    'standard' => fr ? 'les cours' : 'the courses',
+    'exam' => fr ? 'l’examen' : 'the exam',
+    'premium' => fr ? 'les cours et l’examen' : 'the courses and the exam',
     _ => tier,
   };
+
+  /// "Every series", in a gift (the server's own number for it).
+  static const everySeries = 999;
+
+  static String _seriesOf(int n, String skill, bool fr) {
+    final name = skill == 'ce' ? (fr ? 'compréhension écrite' : 'reading') : (fr ? 'compréhension orale' : 'listening');
+    if (n >= everySeries) return fr ? 'toutes les séries de $name' : 'every $name series';
+    return fr ? '$n ${n > 1 ? 'séries' : 'série'} de $name' : '$n $name series';
+  }
+
+  /// "5 reading series and every listening series" ('' when there are none).
+  static String series(int ce, int co, bool fr) => [
+        if (ce > 0) _seriesOf(ce, 'ce', fr),
+        if (co > 0) _seriesOf(co, 'co', fr),
+      ].join(fr ? ' et ' : ' and ');
+
+  static String days(int n, bool fr) => fr ? '$n ${n > 1 ? 'jours' : 'jour'}' : '$n ${n == 1 ? 'day' : 'days'}';
+
+  static String capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
   static String audience(String a, bool fr) => switch (a) {
     'people' => fr ? 'Personnes choisies' : 'Chosen people',
@@ -64,6 +87,9 @@ class OfferWords {
 
   static String skip(String reason, bool fr) => switch (reason) {
     'no_end' => fr ? 'Formule sans date de fin' : 'Plan with no end date',
+    'nothing' => fr ? 'Rien de choisi pour ce compte' : 'Nothing chosen for this account',
+    'has_series' => fr ? 'A déjà toutes les séries' : 'Already has every series',
+    'portal' => fr ? 'Examens donnés par l’école' : 'Exams set up by the school',
     'company' => fr ? 'Géré par une entreprise' : 'Managed by a company',
     'staff' => fr ? 'Compte de l’équipe' : 'Team account',
     'role' => fr ? 'Pas un apprenant' : 'Not a learner',
@@ -99,14 +125,19 @@ class OfferWords {
 
   static String count(num n, String one, String many) => '${n.toInt()} ${n == 1 ? one : many}';
 
-  /// What one person received from a gift (or why not).
-  static String outcome(Map<String, dynamic> x, int days, bool fr) {
+  /// What one person received from a gift, one line for each part, with its last day (or why nothing).
+  static String received(BuildContext context, Map<String, dynamic> x, int count, bool fr, {required dynamic planEnd}) {
     final o = J.s(x['outcome']);
     if (o == 'skipped') return skip(J.s(x['reason']), fr);
     if (o == 'pending') return fr ? 'En attente' : 'Waiting';
-    final tiers = x['tiers'] is List ? (x['tiers'] as List).map((t) => part('$t', fr)).join(' + ') : '';
-    if (o == 'granted') return fr ? '$days jours : $tiers' : '$days days of $tiers';
-    return fr ? '+$days jours sur $tiers' : '+$days days on $tiers';
+    String until(dynamic d) => d == null ? '' : '${fr ? ', jusqu’au' : ', until'} ${AdminFmt.day(context, J.date(d))}';
+    final tiers = x['tiers'] is List ? (x['tiers'] as List).map((t) => '$t').toList() : const <String>[];
+    final s = J.map(x['series']);
+    return [
+      if (tiers.isNotEmpty && o == 'granted') '${days(count, fr)} ${fr ? 'de' : 'of'} ${tiers.map((t) => plan(t, fr)).join(' + ')}${until(planEnd)}',
+      if (tiers.isNotEmpty && o != 'granted') '+${days(count, fr)} ${fr ? 'sur' : 'on'} ${tiers.map((t) => part(t, fr)).join(fr ? ' et ' : ' and ')}${until(planEnd)}',
+      if (s.isNotEmpty) '${capital(series(J.i(s['ce']), J.i(s['co']), fr))}${until(s['until'])}',
+    ].join('\n');
   }
 }
 

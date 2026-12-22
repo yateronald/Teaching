@@ -23,6 +23,8 @@ import { DICTATIONS, dictationCoursePath, dictationPath } from '../practice/dict
 import { DIALOGUES, dialoguePath } from '../practice/dialogues/meta';
 import { EAR, earPath } from '../practice/ear/meta';
 import { LISTENING, exercisePath, listeningPath } from '../practice/listening/catalog';
+import { DRILLS, drillPath, drillsPath, levelText } from '../practice/drills/meta';
+import { pctOf } from '../practice/drills/store';
 import { TEXTS, readingPath, textPath } from '../practice/meta';
 import { MISSIONS, missionPath } from '../practice/missions';
 import { getStepCompletion, type PracticeActivitySnapshot } from '../studyPath/activityStore';
@@ -141,7 +143,7 @@ export interface PathProgressCard {
 }
 
 export interface SkillPerformanceRow {
-  id: 'courses' | 'reading' | 'listening' | 'dictation' | 'games';
+  id: 'courses' | 'reading' | 'listening' | 'dictation' | 'drills' | 'games';
   label: string;
   count: number;
   countLabel: string;
@@ -198,6 +200,18 @@ export interface ReadingDetailRow {
   kindLabel: string;
   title: string;
   level: Level;
+  scoreLabel: string;
+  pct: number;
+  at: number;
+  href: string;
+}
+
+/** Grammar and vocabulary practice. */
+export interface DrillDetailRow {
+  id: string;
+  kindLabel: string;
+  title: string;
+  level: string;
   scoreLabel: string;
   pct: number;
   at: number;
@@ -291,6 +305,7 @@ export interface DashboardViewModel {
   dictations: DictationDetailRow[];
   listening: ListeningDetailRow[];
   reading: ReadingDetailRow[];
+  drills: DrillDetailRow[];
   games: GameDetailRow[];
   certificates: EarnedCertificate[];
   calendarDays: CalendarDayCell[];
@@ -349,6 +364,7 @@ function kindLabelFor(kind: TimelineEntry['kind'], lang: Lang): string {
     case 'ear': return fr ? 'Oreille' : 'Ear lab';
     case 'doc': return fr ? 'Écoute' : 'Listening';
     case 'dictation': return fr ? 'Dictée' : 'Dictation';
+    case 'drill': return fr ? 'Grammaire et vocabulaire' : 'Grammar & vocabulary';
     case 'game': return fr ? 'Mini-jeu' : 'Mini-game';
     case 'story': return fr ? 'Histoire' : 'Story';
     case 'daily': return fr ? 'Mot du jour' : 'Daily word';
@@ -670,6 +686,25 @@ export function buildDashboardViewModel(params: {
   }
   readingRows.sort((a, b) => (b.at - a.at) || (b.pct - a.pct));
 
+  // Practice details: Grammar and vocabulary
+  const drillByIdMap = new Map(DRILLS.map(d => [d.id, d]));
+  const drillRows: DrillDetailRow[] = [];
+  for (const [id, rec] of Object.entries(practice.drills ?? {})) {
+    const meta = drillByIdMap.get(id);
+    if (!meta || !rec) continue;
+    drillRows.push({
+      id,
+      kindLabel: meta.skill === 'grammar' ? (fr ? 'Grammaire' : 'Grammar') : (fr ? 'Vocabulaire' : 'Vocabulary'),
+      title: meta.title,
+      level: levelText(meta),
+      scoreLabel: `${rec.got}/${rec.of}`,
+      pct: pctOf(rec),
+      at: rec.at ?? 0,
+      href: drillPath(meta, lang),
+    });
+  }
+  drillRows.sort((a, b) => (b.at - a.at) || (b.pct - a.pct));
+
   // Games breakdown
   const storyStars = EPISODES.reduce((sum, ep) => sum + (p.story?.[ep.id] ?? 0), 0);
   const storyDone = Object.keys(p.story ?? {}).length;
@@ -740,6 +775,9 @@ export function buildDashboardViewModel(params: {
   const dictationAvgGrade = dictationRows.length > 0
     ? Math.round((dictationRows.reduce((s, r) => s + r.grade, 0) / dictationRows.length) * 10) / 10
     : null;
+  const drillsAvg = drillRows.length > 0
+    ? Math.round(drillRows.reduce((s, r) => s + r.pct, 0) / drillRows.length)
+    : null;
   const gamesPlayedCount = gameRows.filter(g => g.played).length;
   const totalGamePlays = Object.values(p.games ?? {}).reduce((s, g) => s + g.plays, 0) + storyDone + (p.daily?.wins ?? 0);
   const gamesPct = GAMES.length > 0 ? Math.round((gamesPlayedCount * 100) / GAMES.length) : 0;
@@ -786,6 +824,16 @@ export function buildDashboardViewModel(params: {
       href: dictationPath(lang),
     },
     {
+      id: 'drills',
+      label: fr ? 'Grammaire et vocabulaire' : 'Grammar & vocabulary',
+      count: drillRows.length,
+      countLabel: fr ? `${drillRows.length} exercice${drillRows.length > 1 ? 's' : ''}` : `${drillRows.length} exercise${drillRows.length === 1 ? '' : 's'}`,
+      scorePct: drillsAvg,
+      barPct: drillsAvg ?? 0,
+      metricLabel: drillsAvg !== null ? `${drillsAvg}%` : (fr ? 'À débuter' : 'Not started'),
+      href: drillsPath('grammar', lang),
+    },
+    {
       id: 'games',
       label: fr ? 'Jeux rapides' : 'Mini-games',
       count: totalGamePlays,
@@ -801,7 +849,7 @@ export function buildDashboardViewModel(params: {
   const strongestSkill = practisedSkills.length > 0
     ? [...practisedSkills].sort((a, b) => ((b.scorePct ?? 0) - (a.scorePct ?? 0)) || (b.count - a.count))[0]
     : null;
-  const unstartedCore = skills.slice(0, 4).find(s => s.count === 0) ?? null;
+  const unstartedCore = skills.slice(0, 5).find(s => s.count === 0) ?? null;
   const suggestedFocus = practisedSkills.length > 0
     ? (unstartedCore ?? [...practisedSkills].sort((a, b) => (a.scorePct ?? 100) - (b.scorePct ?? 100))[0])
     : null;
@@ -852,6 +900,7 @@ export function buildDashboardViewModel(params: {
   for (const at of Object.values(practice.dialogueAt ?? {})) bumpLocalDay(at);
   for (const at of Object.values(practice.earAt ?? {})) bumpLocalDay(at);
   for (const at of Object.values(practice.missions)) bumpLocalDay(at);
+  for (const r of Object.values(practice.drills ?? {})) bumpLocalDay(r.at);
   for (const a of moduleAttempts) bumpLocalDay(a.submittedAt);
   for (const a of finalAttempts) bumpLocalDay(a.submittedAt);
   for (const c of certificates) bumpLocalDay(c.issuedAt);
@@ -1032,6 +1081,13 @@ export function buildDashboardViewModel(params: {
         subtitle = `Mission · ${meta.level}`;
         to = missionPath(meta, lang);
       }
+    } else if (r.kind === 'drill') {
+      const meta = drillByIdMap.get(r.id);
+      if (meta) {
+        title = meta.title;
+        subtitle = `${meta.skill === 'grammar' ? (fr ? 'Grammaire' : 'Grammar') : (fr ? 'Vocabulaire' : 'Vocabulary')} · ${levelText(meta)}`;
+        to = drillPath(meta, lang);
+      }
     } else if (r.kind === 'game' || r.kind === 'daily') {
       const gm = GAMES.find(x => x.id === r.id);
       if (gm) {
@@ -1130,6 +1186,22 @@ export function buildDashboardViewModel(params: {
       title: row.title,
       subtitle: `${row.kindLabel} · ${row.level}`,
       badgeText: row.kind === 'text' ? row.scoreLabel : undefined,
+      badgeTone: row.pct >= 80 ? 'ok' : 'info',
+      at: row.at,
+      to: row.href,
+    });
+  }
+  for (const row of drillRows) {
+    if (!row.at) continue;
+    addTimeline({
+      key: `dr:${row.id}:${row.at}`,
+      rawId: row.id,
+      kind: 'drill',
+      group: 'practice',
+      kindLabel: kindLabelFor('drill', lang),
+      title: row.title,
+      subtitle: `${row.kindLabel} · ${row.level}`,
+      badgeText: `${row.pct}%`,
       badgeTone: row.pct >= 80 ? 'ok' : 'info',
       at: row.at,
       to: row.href,
@@ -1244,6 +1316,7 @@ export function buildDashboardViewModel(params: {
     + readingRows.length
     + listeningRows.length
     + dictationRows.length
+    + drillRows.length
     + Object.keys(p.games ?? {}).length
     + storyDone
     + (p.daily?.wins ?? 0)
@@ -1255,7 +1328,7 @@ export function buildDashboardViewModel(params: {
     verified: Boolean(serverData?.dbStats?.verified ?? serverData),
     lastSavedAt: serverData?.dbStats?.lastSavedAt ?? serverData?.updatedAt ?? null,
     lessonsSaved: allLessonVals.length + Object.keys(p.finals).length,
-    practiceSaved: readingRows.length + listeningRows.length + dictationRows.length,
+    practiceSaved: readingRows.length + listeningRows.length + dictationRows.length + drillRows.length,
     quizzesSaved: modulesPassed + finalAttempts.length,
     certificatesSaved: certificates.length,
     totalEvents: serverData?.dbStats?.totalEvents ?? Math.max(totalActivities + moduleAttempts.length + finalAttempts.length, timeline.length),
@@ -1291,6 +1364,7 @@ export function buildDashboardViewModel(params: {
     dictations: dictationRows,
     listening: listeningRows,
     reading: readingRows,
+    drills: drillRows,
     games: gameRows,
     certificates,
     calendarDays,

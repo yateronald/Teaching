@@ -48,7 +48,7 @@ class OfferPersonLine extends StatelessWidget {
                 if (line.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text(line, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                    child: Text(line, maxLines: line.contains('\n') ? 8 : 2, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
                   ),
               ],
             ),

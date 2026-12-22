@@ -34,13 +34,28 @@ export interface PortalUser {
   role: string;
 }
 
-export type PlanTier = 'visitor' | 'free' | 'standard' | 'exam' | 'premium';
+export type PlanTier = 'visitor' | 'free' | 'trial' | 'standard' | 'exam' | 'premium';
 export type PaidPlan = 'standard' | 'exam' | 'premium';
 /**
  * What the server lets this person do with a plan (see planRules.ts):
  * `new`, `add` and `extend` open a payment; `included`, `covered` and `current` do not.
  */
 export type BuyState = 'new' | 'add' | 'extend' | 'included' | 'covered' | 'current';
+/**
+ * The free trial of a new account: running, or ended not long ago. It opens every course, and
+ * the parts of the exam practice the administrator chose: series of reading and listening on
+ * top of the free ones (999: all of them), AI corrections for writing and speaking (0: closed).
+ */
+export interface TrialAccess {
+  state: 'running' | 'ended';
+  days: number;
+  starts_at: string;
+  until: string;
+  ce: number;
+  co: number;
+  ee: number;
+  eo: number;
+}
 export interface SiteAccess {
   level: AccessLevel;
   /** The plan held in effect: Standard and Exam Simulator together are Premium. */
@@ -56,6 +71,8 @@ export interface SiteAccess {
   plan_until?: string | null;
   after?: PlanTier | null;
   buy?: Record<PaidPlan, BuyState>;
+  /** The free trial given at sign-up. Not a plan that was bought: every plan stays on offer. */
+  trial?: TrialAccess | null;
   /** A student with exams set up by an administrator: the portal page where they are done. */
   exam_portal?: string;
 }
@@ -87,7 +104,7 @@ export interface AccountState {
   /** Required score (%) on the final path exam to earn the certificate. */
   finalPassPercent: number;
   /** Non-null right after an active session was downgraded (e.g. Admin enabled Premium mid-lesson). */
-  revokedNotice: { at: number; reason: 'mode' | 'access' } | null;
+  revokedNotice: { at: number; reason: 'mode' | 'access' | 'trial' } | null;
 }
 
 const VISITOR: SiteAccess = { level: 'visitor', website: false, staff: false, premium: null };
@@ -121,11 +138,18 @@ export const isSignedIn = (): boolean => !!state.user;
 export const signedInUserId = (): number | null => state.user?.id ?? null;
 export const subscribeAccount = subscribe;
 
+/** The free trial while it runs, or null. */
+export const runningTrial = (a: SiteAccess): TrialAccess | null => (a.trial?.state === 'running' ? a.trial : null);
+/** The courses are open thanks to a plan (bought, offered, or the company's), and not only to the free trial. */
+export const holdsCourses = (a: SiteAccess): boolean => a.level === 'premium' && (a.staff || !!a.premium || !runningTrial(a));
+
 export const effectiveLevel = (s: AccountState): AccessLevel => (s.mode === 'free' ? 'premium' : s.access.level);
 export const currentPlan = (s: AccountState): PlanTier => {
   if (s.access.staff) return 'premium';
   // The server's word first: Standard and Exam Simulator held together are Premium.
   if (s.access.plan === 'premium') return 'premium';
+  // The free trial opens the courses without being a plan: one bought meanwhile gives its name.
+  if (runningTrial(s.access) && !s.access.premium) return s.access.exam ? 'exam' : 'trial';
   if (s.access.level === 'premium') {
     // The same rule from the two plans, for an answer that does not carry it yet.
     if (s.access.premium?.tier === 'standard' && s.access.exam && s.access.exam.tier !== 'premium') return 'premium';
@@ -157,6 +181,18 @@ function rememberMember(on: boolean) {
   } catch { /* storage unavailable */ }
 }
 
+let trialTimer = 0;
+/** The account is read again just after the trial ends, so that an open page tells the truth (the server closes it by itself). */
+function watchTrialEnd() {
+  if (typeof window === 'undefined') return;
+  window.clearTimeout(trialTimer);
+  const trial = runningTrial(state.access);
+  if (!trial) return;
+  const wait = new Date(trial.until).getTime() - Date.now() + 1500;
+  // Past already on a device whose clock is ahead: once a minute, not again and again. Never more than a day (the limit of a timer is near).
+  trialTimer = window.setTimeout(() => { void loadAccount(true); }, wait > 0 ? Math.min(wait, 86_400_000) : 60_000);
+}
+
 function applyState(patch: Partial<AccountState>) {
   const prev = state;
   const prevLevel = effectiveLevel(prev);
@@ -169,12 +205,14 @@ function applyState(patch: Partial<AccountState>) {
   const downgraded = (prev.status === 'ready' && RANK[nextLevel] < RANK[prevLevel])
     || (prev.mode === 'free' && next.mode === 'premium' && RANK[nextLevel] < RANK.premium);
   if (downgraded) {
-    next.revokedNotice = { at: Date.now(), reason: prev.mode !== next.mode ? 'mode' : 'access' };
+    const trialOver = !!runningTrial(prev.access) && !runningTrial(next.access) && prev.user?.id === next.user?.id;
+    next.revokedNotice = { at: Date.now(), reason: prev.mode !== next.mode ? 'mode' : trialOver ? 'trial' : 'access' };
   }
   if (prev.mode !== next.mode || prev.payments !== next.payments || prev.examSalesEnabled !== next.examSalesEnabled) {
     invalidateBillingCatalogCache();
   }
   state = next;
+  watchTrialEnd();
   if (next.status === 'ready' && (prev.status !== 'ready' || !prev.user !== !next.user)) rememberMember(!!next.user);
   if (downgraded) {
     revokeListeners.forEach(fn => {

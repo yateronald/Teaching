@@ -25,6 +25,8 @@ import { DIALOGUES, dialoguePath } from '../practice/dialogues/meta';
 import { EAR, earPath } from '../practice/ear/meta';
 import { LISTENING, exercisePath } from '../practice/listening/catalog';
 import { DICTATIONS, dictationCoursePath } from '../practice/dictation/catalog';
+import { DrillCard } from '../practice/drills/DrillCard';
+import { DRILLS, drillLevels } from '../practice/drills/meta';
 import { StudyRoadmap } from '../components/StudyRoadmap';
 import { setStudyLevel, useStudyPath } from '../studyPath/activityStore';
 import { buildStudyPlan, levelActivityStats } from '../studyPath/builder';
@@ -54,7 +56,7 @@ function useManyLessons(ids: string[]): Record<string, Lesson[]> {
   return map;
 }
 
-type BrowseFilter = 'all' | 'courses' | 'dictations' | 'listening' | 'reading' | 'exam';
+type BrowseFilter = 'all' | 'courses' | 'dictations' | 'listening' | 'reading' | 'drills' | 'exam';
 
 interface FlatResource {
   id: string;
@@ -118,6 +120,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
   const [browseFilter, setBrowseFilter] = useState<BrowseFilter>('all');
   const [showAllDicts, setShowAllDicts] = useState(false);
   const [showAllListen, setShowAllListen] = useState(false);
+  const [showAllDrills, setShowAllDrills] = useState(false);
 
   // Sync default goal to learner's saved goal once mounted
   useEffect(() => {
@@ -220,6 +223,8 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
     }
     return out;
   }, [category, level, lang, fr]);
+
+  const levelDrills = category ? [] : DRILLS.filter(d => drillLevels(d).includes(level));
 
   const path = category ? categoryLevelPath(category, level, lang) : levelPath(level, lang);
   const alternates = category
@@ -378,6 +383,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
                   ['dictations', lc.subDictations, levelDictations.length],
                   ['listening', lc.subListening, levelListening.length],
                   ['reading', lc.subReading, levelReading.length],
+                  ['drills', lc.subDrills, levelDrills.length],
                   ['exam', lc.subExam, ladder.length],
                 ] as [BrowseFilter, string, number][]).filter(([, , n]) => n > 0).map(([id, label, n]) => (
                   <button
@@ -485,6 +491,22 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
                     <div className="lv-more-row">
                       <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => setShowAllListen(v => !v)}>
                         {showAllListen ? <>{lc.showFewer} <UpOutlined /></> : <>{lc.showMore(levelListening.length - 8)} <DownOutlined /></>}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(browseFilter === 'all' || browseFilter === 'drills') && levelDrills.length > 0 && (
+                <div className="lv-block">
+                  <div className="lv-block-head">
+                    <h3>{fr ? `Grammaire et vocabulaire ${level}` : `Level ${level} Grammar & Vocabulary`} ({levelDrills.length})</h3>
+                  </div>
+                  <ul className="dr-cards">{(showAllDrills || browseFilter === 'drills' ? levelDrills : levelDrills.slice(0, 8)).map(d => <li key={d.id}><DrillCard d={d} lang={lang} /></li>)}</ul>
+                  {browseFilter !== 'drills' && levelDrills.length > 8 && (
+                    <div className="lv-more-row">
+                      <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={() => setShowAllDrills(v => !v)}>
+                        {showAllDrills ? <>{lc.showFewer} <UpOutlined /></> : <>{lc.showMore(levelDrills.length - 8)} <DownOutlined /></>}
                       </button>
                     </div>
                   )}

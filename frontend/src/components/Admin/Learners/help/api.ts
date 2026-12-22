@@ -159,7 +159,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
   exam: 'Exam practice', account: 'Account', other: 'Other',
 };
 export const PLAN_LABEL: Record<string, string> = {
-  free: 'Free', visitor: 'Visitor', standard: 'Standard', exam: 'Exam', premium: 'Premium',
+  free: 'Free', trial: 'Free trial', visitor: 'Visitor', standard: 'Standard', exam: 'Exam', premium: 'Premium',
 };
 export const ROLE_LABEL: Record<string, string> = {
   learner: 'Website learner', student: 'Student', candidate: 'Company candidate', org_admin: 'Company manager',

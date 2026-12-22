@@ -5,6 +5,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
+import 'free_trial_panel.dart';
 import 'online_courses_model.dart';
 
 /// How the website academy works, in one place: whether the courses are free
@@ -319,6 +320,13 @@ class _OnlineConfigPanelState extends ConsumerState<OnlineConfigPanel> {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
+              _LinkRow(
+                icon: Icons.hourglass_top_outlined,
+                title: fr ? 'Essai gratuit' : 'Free trial',
+                text: fr ? 'Durée, parties de l’examen, e-mails avant la fin' : 'Length, exam parts, emails before the end',
+                onTap: () => showAdminPanel<void>(context, builder: (_) => FreeTrialPanel(coursesFree: info?.isFree ?? false)),
+              ),
+              const Divider(height: 1, color: AppColors.borderSoft),
               _LinkRow(
                 icon: Icons.credit_card_outlined,
                 title: fr ? 'Forfaits et tarifs' : 'Plans & pricing',

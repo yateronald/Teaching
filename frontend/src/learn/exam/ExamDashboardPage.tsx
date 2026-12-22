@@ -26,7 +26,7 @@ import { EmptyState, PageHead, PageTabs } from '../workspace/Page';
 import { PageSkeleton } from '../workspace/Skeleton';
 import {
   isTestSkill, loadOverview, loadResults, saveGoal,
-  type Attempt, type ExamOverview, type Goal, type Results, type SkillKey, type SkillSummary,
+  type Attempt, type ExamOverview, type ExamPlan, type Goal, type Results, type SkillKey, type SkillSummary,
 } from './api';
 import { examCopy, type ExamCopy } from './copy';
 import { ExamUpgradeModal } from './ExamUpgrade';
@@ -75,6 +75,7 @@ function DashboardAccount({ lang }: { lang: Lang }) {
   }, [mounted, account.status, userId, load]);
 
   const hasPlan = !!data?.plan.exam;
+  const opens = (k: SkillKey) => !!data && skillOpen(data.plan, k);
   const practice = habitPath('examPractice', lang);
   const here = habitPath('examDashboard', lang);
 
@@ -85,13 +86,13 @@ function DashboardAccount({ lang }: { lang: Lang }) {
     needsPlan: job => setUpgrade({ focus: job.kind === 'review' ? job.skill : null }),
   });
   const openAttempt = (a: Attempt) => {
-    if (hasPlan) void room.open({ kind: 'review', skill: a.skill, id: a.id, attempt: a }, 'portal');
+    if (hasPlan || (opens(a.skill) && !isTestSkill(a.skill))) void room.open({ kind: 'review', skill: a.skill, id: a.id, attempt: a }, 'portal');
     else if (isTestSkill(a.skill)) void room.open({ kind: 'review', skill: a.skill, id: a.id, attempt: a }, 'site');
     else setUpgrade({ focus: a.skill });
   };
   // Practising a skill: its series or subjects, on the practice page. Writing and speaking need a plan.
   const practise = (k: SkillKey) => {
-    if (hasPlan || isTestSkill(k)) navigate(`${practice}?skill=${k}`);
+    if (opens(k)) navigate(`${practice}?skill=${k}`);
     else setUpgrade({ focus: k });
   };
 
@@ -150,10 +151,14 @@ function DashboardAccount({ lang }: { lang: Lang }) {
 
 type Step = { kind: 'measure' | 'boost' | 'keep' | 'locked'; skill?: SkillKey; title: string; text: string };
 
+/** A skill this learner may practise: with a plan all of them; without one, reading and listening, and what the free trial opens. */
+const skillOpen = (plan: ExamPlan, k: SkillKey): boolean => plan.exam || isTestSkill(k)
+  || (plan.trial?.state === 'running' && (k === 'ee' ? plan.trial.ee : plan.trial.eo) > 0);
+
 function nextStep(c: ExamCopy, data: ExamOverview): Step {
   const by = new Map(data.skills.map(s => [s.skill, s]));
   const missing = SKILL_ORDER.filter(k => !by.get(k)?.estimate);
-  const open = (k: SkillKey) => data.plan.exam || k === 'ce' || k === 'co';
+  const open = (k: SkillKey) => skillOpen(data.plan, k);
   const first = missing.find(open);
   if (first) return { kind: 'measure', skill: first, title: c.stepMeasure(c.skill[first]), text: c.stepMeasureText };
   const target = data.goal?.target_nclc ?? null;
@@ -610,6 +615,26 @@ function PlanCard({ c, lang, data, busy, onPlans, onSimulator }: {
 }) {
   const { plan, credits } = data;
   const refill = data.credit_schedule?.next_renewal_at ?? null;
+  const trial = plan.trial?.state === 'running' ? plan.trial : null;
+  if (!plan.exam && trial) {
+    // The free trial of a new account: its end, the corrections it gives, and the plans.
+    const parts = (['ee', 'eo'] as const).filter(k => trial[k] > 0);
+    return (
+      <section className="exd-card exd-plan">
+        <header className="exd-card-head"><h2>{c.myPlan}</h2><span className="ws-pill">{c.trialPlan}</span></header>
+        <p>{c.planUntil(fmtDate(trial.until, c))}</p>
+        {credits && parts.length > 0 && <>
+          <p className="exd-kicker"><ThunderboltFilled aria-hidden /> {c.credits}</p>
+          <div className="exd-credits">
+            {parts.map(k => (
+              <div key={k} style={skillStyle(k)}><i aria-hidden>{SKILL_ICON[k]}</i><span>{c.skill[k]}</span><b>{credits[k]}</b></div>
+            ))}
+          </div>
+        </>}
+        <button type="button" className="ex-gold is-wide" onClick={onPlans}><CrownFilled aria-hidden /> {c.seePlans}</button>
+      </section>
+    );
+  }
   if (!plan.exam) {
     return (
       <section className="exd-card exd-plan is-free">

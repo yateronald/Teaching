@@ -97,7 +97,7 @@ const OrgSettings: React.FC = () => {
                       <Input value={name} onChange={e => setName(e.target.value)} maxLength={160} disabled={!open} /></div>
                     <div className="og-field"><label>{tr('Default language', 'Langue par défaut')}</label>
                       <Segmented value={language} onChange={v => setLanguage(v as 'fr' | 'en')} disabled={!open} options={[{ value: 'fr', label: 'Français' }, { value: 'en', label: 'English' }]} />
-                      <small>{tr('Used for invitation emails and for learners who have not chosen a language.', 'Utilisée pour les emails d’invitation et pour les apprenants qui n’ont pas choisi de langue.')}</small></div>
+                      <small>{tr('Used for learners who have not chosen a language. Emails are always in English.', 'Utilisée pour les apprenants qui n’ont pas choisi de langue. Les emails sont toujours en anglais.')}</small></div>
                     <div className="og-foot"><ChangeButton type="primary" icon={<SaveOutlined />} onClick={saveGeneral} loading={saving} disabled={!dirty || !name.trim()}>{tr('Save', 'Enregistrer')}</ChangeButton></div>
                   </div>
                 </section>

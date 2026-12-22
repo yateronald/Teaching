@@ -18,7 +18,7 @@ const texts = require('../services/learnTexts');
 const router = express.Router();
 
 const PACK = path.resolve(process.env.LEARN_PRIVATE_DIR || path.join(__dirname, '..', '..', 'frontend', 'learn-private'));
-const PRACTICE_KINDS = new Set(['text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'game']);
+const PRACTICE_KINDS = new Set(['text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'drill', 'game']);
 
 // Each file is kept in memory and read again when the build replaced it.
 const cache = new Map();

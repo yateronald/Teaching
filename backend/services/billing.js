@@ -39,6 +39,7 @@ const { getExamSalesEnabled, isFreeForAll } = require('./learnMode');
 const { maskEmail } = require('./emailIdentity');
 const { paymentInvoice } = require('../emails/templates/learnInvoice');
 const { sendEmail } = require('../emails/brevoService');
+const { MAIL_LANG } = require('../emails/language');
 
 const CURRENCIES = ['NGN', 'GHS', 'ZAR', 'KES', 'USD', 'XOF', 'EGP', 'RWF'];
 const COMPANY_ROLES = new Set(['candidate', 'org_admin']);
@@ -1348,7 +1349,7 @@ async function reversePayment(db, reference, status, reason) {
         await creditRenewals.revokeSchedulesForLicenses(db, revoked.map(r => r.id), { reason: status }).catch(() => []);
         const u = await db.get('SELECT id, role FROM users WHERE id = $1', [p.user_id]).catch(() => null);
         if (u?.role === 'learner') {
-            const stillExam = await access.activeExamLicense(db, { id: p.user_id, organization_id: null }).catch(() => null);
+            const stillExam = await access.examPass(db, { id: p.user_id, organization_id: null }).catch(() => null);
             if (!stillExam) {
                 await require('./sessionService').endAllForUser(db, p.user_id, status, null, { portal: true }).catch(() => 0);
             }
@@ -1548,7 +1549,7 @@ async function handlePolarWebhook(db, body, webhookId) {
 }
 
 // ── Invoices (PDF generation & Brevo delivery) ──
-async function buildInvoicePdfForPayment(db, paymentId) {
+async function buildInvoicePdfForPayment(db, paymentId, inLang = null) {
     const row = await db.get(
         `SELECT p.*,
                 u.first_name, u.last_name, u.email, u.country, u.whatsapp, u.preferred_lang,
@@ -1575,7 +1576,8 @@ async function buildInvoicePdfForPayment(db, paymentId) {
         }
     }
 
-    const lang = row.preferred_lang === 'fr' ? 'fr' : 'en';
+    const siteLang = row.preferred_lang === 'fr' ? 'fr' : 'en';
+    const lang = inLang || siteLang;
     const customerName = `${row.first_name || ''} ${row.last_name || ''}`.trim() || row.email;
     const displayAmount = Number(row.display_amount ?? row.amount);
     const displayCurrency = row.display_currency || row.currency;
@@ -1612,6 +1614,7 @@ async function buildInvoicePdfForPayment(db, paymentId) {
         filename: `Invoice-${invoiceNumber}.pdf`,
         row,
         lang,
+        siteLang,
     };
 }
 
@@ -1624,16 +1627,16 @@ async function sendInvoiceEmail(db, paymentId) {
     if (!claimed) return { skipped: true };
 
     try {
-        const built = await buildInvoicePdfForPayment(db, paymentId);
+        const built = await buildInvoicePdfForPayment(db, paymentId, MAIL_LANG);
         if (!built) {
             await db.run('UPDATE learn_payments SET invoice_emailed_at = NULL WHERE id = $1', [paymentId]).catch(() => {});
             return { skipped: true };
         }
 
-        const { buffer, invoiceNumber, filename, row, lang } = built;
+        const { buffer, invoiceNumber, filename, row, lang, siteLang } = built;
         const base = siteBase() || 'https://www.learnfrenchwithnatives.com';
-        const coursesUrl = `${base}${lang === 'fr' ? '/fr/apprendre/' : '/learn/'}`;
-        const subscriptionUrlVal = `${base}${SUBSCRIPTION_PAGE[lang]}`;
+        const coursesUrl = `${base}${siteLang === 'fr' ? '/fr/apprendre/' : '/learn/'}`;
+        const subscriptionUrlVal = `${base}${SUBSCRIPTION_PAGE[siteLang]}`;
         const displayCurrency = row.display_currency || row.currency;
         const displayAmount = Number(row.display_amount ?? row.amount);
         const formattedDisplay = invoicePdf.formatMoney(displayAmount, displayCurrency, lang);

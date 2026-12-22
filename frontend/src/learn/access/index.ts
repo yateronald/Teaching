@@ -48,7 +48,7 @@ export function courseTier(courseId: string): Tier {
   return 'premium';
 }
 
-/** The tier of a practice item or game: "dialogue:<id>", "text:<id>", "ear:<id>", "doc:<id>", "dictation:<id>", "mission:<id>", "game:<id>". */
+/** The tier of a practice item or game: "dialogue:<id>", "text:<id>", "ear:<id>", "doc:<id>", "dictation:<id>", "drill:<id>", "mission:<id>", "game:<id>". */
 export function itemTier(key: string): Tier {
   if (!ACCESS_GENERATED) return 'visitor';
   if (VISITOR.items.has(key)) return 'visitor';

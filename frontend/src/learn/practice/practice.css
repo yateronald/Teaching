@@ -533,6 +533,10 @@
 
 .px-flagships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .px-flagships.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+/* Five skills: three cards, then two wider ones. */
+.px-flagships.is-five { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; }
+.px-flagships.is-five > li { grid-column: span 2; }
+.px-flagships.is-five > li:nth-child(n + 4) { grid-column: span 3; }
 .px-flagships > li { min-width: 0; }
 .px-flagship { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); transition: border-color .2s, box-shadow .2s, transform .2s; }
 .px-flagship:hover { border-color: var(--blue-line); box-shadow: var(--shadow-md); transform: translateY(-2px); }
@@ -601,9 +605,12 @@
 @media (max-width: 1040px) {
   .px-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .px-flagships.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .px-flagships.is-five > li, .px-flagships.is-five > li:nth-child(n + 4) { grid-column: span 3; }
+  .px-flagships.is-five > li:first-child { grid-column: span 6; }
 }
 @media (max-width: 920px) {
-  .px-hero-grid, .px-flagships, .px-flagships.is-three, .px-roadmap-list, .px-start { grid-template-columns: minmax(0, 1fr); }
+  .px-hero-grid, .px-flagships, .px-flagships.is-three, .px-flagships.is-five, .px-roadmap-list, .px-start { grid-template-columns: minmax(0, 1fr); }
+  .px-flagships.is-five > li:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 640px) {
   .rx-hero-bar { gap: 8px; margin-bottom: 12px; }

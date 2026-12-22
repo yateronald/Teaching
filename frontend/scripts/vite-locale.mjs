@@ -16,7 +16,7 @@ import { applyEdits, scan } from './locale/scan.mjs';
  * inside the learning space (learn/exam/room). Not the portal, not the lessons (content goes through tx()).
  */
 export const COVERED = /\/src\/(?:(?:learn|promo|components\/Landing)\/.+|components\/(?:Student\/(?:COQuizTaking|OutOfCreditsModal)|ExamSim\/CoAudioPlayer|Candidate\/(?:AttemptReview|candidateModel)))\.tsx?$/;
-export const CONTENT = /\/src\/learn\/(?:content\/(?!registry)|practice\/(?:texts|ear\/courses|dialogues\/content|listening\/(?:catalog|c1|c2)|dictation\/data)|catalog\w*\.ts$|types\.ts$|paths\.ts$|games\/(?:words|story|tower)\.ts$)/;
+export const CONTENT = /\/src\/learn\/(?:content\/(?!registry)|practice\/(?:texts|ear\/courses|drills\/content|dialogues\/content|listening\/(?:catalog|c1|c2)|dictation\/data)|catalog\w*\.ts$|types\.ts$|paths\.ts$|games\/(?:words|story|tower)\.ts$)/;
 
 export default function locale() {
   let root = '';

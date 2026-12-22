@@ -4,6 +4,7 @@ import {
   ArrowRightOutlined, BookOutlined, CheckOutlined, ClockCircleOutlined, CloseOutlined, CompassOutlined, DownOutlined, MinusOutlined, PlusOutlined,
   CustomerServiceOutlined, EditOutlined, LockOutlined, PlayCircleFilled, ReadOutlined,
   ReloadOutlined, RightOutlined, SafetyCertificateOutlined, TrophyOutlined,
+  ApartmentOutlined, FontSizeOutlined,
 } from '@ant-design/icons';
 import { courseTier, lessonTier, stepTier } from '../access';
 import { openPremiumModal } from '../account/premiumModal';
@@ -16,7 +17,8 @@ import { DAILY_GOALS, dayKey, isDailyGoal, MAX_DAILY_GOAL, MIN_DAILY_GOAL, minut
 import { setDailyGoal, useHabits } from '../habits/store';
 import { AUTOSTART, habitPath, hubPath, lessonPath, placementPath, progressPath } from '../paths';
 import { useProgress } from '../progress';
-import { readingPath } from '../practice/meta';
+import { drillsPath } from '../practice/drills/meta';
+import { readingPath, skillById } from '../practice/meta';
 import { listeningPath } from '../practice/listening/catalog';
 import { dictationPath } from '../practice/dictation/catalog';
 import { lastLesson } from './lastLesson';
@@ -309,6 +311,8 @@ export function Dashboard({ lang, user, plan, picked, change }: {
       <Link to={readingPath(lang)}><ReadOutlined /> {c.reading}</Link>
       <Link to={listeningPath(lang)}><CustomerServiceOutlined /> {c.listening}</Link>
       <Link to={dictationPath(lang)}><EditOutlined /> {c.dictation}</Link>
+      <Link to={drillsPath('grammar', lang)}><ApartmentOutlined /> {tx(skillById('grammar').name, lang)}</Link>
+      <Link to={drillsPath('vocabulary', lang)}><FontSizeOutlined /> {tx(skillById('vocabulary').name, lang)}</Link>
       <Link to={categoryPath(categoryById('verbs')!, lang)}><BookOutlined /> {c.verbs}</Link>
     </nav>
     {recommended.length > 0 && <section className="ws-shelf ws-recs">

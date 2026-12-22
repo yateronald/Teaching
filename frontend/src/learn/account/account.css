@@ -324,12 +324,14 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 .ax-acct-btn.is-premium .ax-avatar { background: #0b1733; color: #f6d586; }
 .ax-acct-btn.is-standard .ax-avatar { background: linear-gradient(135deg, #1d4ed8, #0f3673); color: #fff; }
 .ax-acct-btn.is-exam .ax-avatar { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; }
+.ax-acct-btn.is-trial .ax-avatar { background: linear-gradient(135deg, #0b7a50, #0f9a66); color: #fff; }
 .ax-acct-btn.is-staff .ax-avatar { background: linear-gradient(135deg, #0b1733, #2c5282); }
 .ax-acct-btn.is-portal .ax-avatar { background: #0f8a5f; }
 .ax-acct-tier { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--blue-soft, #edf1f5); color: var(--blue); font-size: 11.5px; font-weight: 800; }
 .ax-acct-btn.is-premium .ax-acct-tier { background: #0b1733; color: #f6d586; }
 .ax-acct-btn.is-standard .ax-acct-tier { background: #e0ecff; color: #16448e; }
 .ax-acct-btn.is-exam .ax-acct-tier { background: #e6f7f4; color: #0f766e; }
+.ax-acct-btn.is-trial .ax-acct-tier { background: #e7f6ee; color: #0b6b47; }
 .ax-acct-btn.is-staff .ax-acct-tier { background: #e8eef8; color: #0b1733; }
 .ax-acct-btn.is-portal .ax-acct-tier { background: #e8f7ef; color: #065f46; }
 
@@ -1024,6 +1026,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 .ax-prof-ava.is-premium { background: linear-gradient(135deg, #d49a2a, #a67113); border-color: rgba(253, 224, 71, 0.55); }
 .ax-prof-ava.is-standard { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: rgba(147, 197, 253, 0.55); }
 .ax-prof-ava.is-exam { background: linear-gradient(135deg, #0f766e, #0d9488); border-color: rgba(94, 234, 212, 0.55); }
+.ax-prof-ava.is-trial { background: linear-gradient(135deg, #0b7a50, #0f9a66); border-color: rgba(110, 231, 183, 0.5); }
 .ax-prof-ava.is-staff { background: linear-gradient(135deg, #a83342, #7c1d2b); border-color: rgba(255, 255, 255, 0.36); }
 .ax-prof-ava.is-portal { background: linear-gradient(135deg, #0f7a52, #059669); border-color: rgba(110, 231, 183, 0.5); }
 

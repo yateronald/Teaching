@@ -6,6 +6,7 @@ import { beforeSpeak, hasRecording, prefetchRecording, speak, stop, usePlaying }
 import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip } from '../../shell';
 import { tx, type Lang } from '../../types';
+import { UI } from '../../ui';
 import { practicePath } from '../meta';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
 import { listeningCopy } from './copy';
@@ -97,7 +98,7 @@ function ExerciseBody({ exercise: e, lang }: { exercise: ListeningExercise; lang
     seo={{ title: `${e.title} · ${c.lab} ${e.level}`, description: tx(e.summary, lang), path: exercisePath(e, lang) }}>
     <div className="rxl-workspace">
       <div className="lp-wrap">
-        <Crumbs lang={lang} items={[[lang === 'fr' ? 'Cours gratuits' : 'Free courses', hubPath(lang)], [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)], [c.library, listeningPath(lang)], [e.title]]} />
+        <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)], [c.library, listeningPath(lang)], [e.title]]} />
       </div>
       <div className="rxl-shell lp-wrap">
         <Link to={listeningPath(lang)} className="rxl-back"><ArrowLeftOutlined aria-hidden /> {c.back}</Link>

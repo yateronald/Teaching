@@ -107,7 +107,8 @@ function Inline({ text }: { text: string }) {
           const t = p.slice(2, -2);
           return <strong key={i} className={t.length <= 28 ? 'is-short' : undefined}>{t}</strong>;
         }
-        if (p.startsWith('__')) return <mark key={i} className="lx-hl">{p.slice(2, -2)}</mark>;
+        // Both ends: a sentence may begin with a blank (« ___ gèle »).
+        if (/^__[^_]+__$/.test(p)) return <mark key={i} className="lx-hl">{p.slice(2, -2)}</mark>;
         return <React.Fragment key={i}>{p}</React.Fragment>;
       })}
     </>

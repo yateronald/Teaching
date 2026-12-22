@@ -26,8 +26,15 @@
  * and Exam Simulator bought separately are two licenses: together they ARE
  * Premium for as long as both run, and when one of them ends the plan is the
  * one that is left. Nothing is stored for that, so it cannot get out of step.
+ *
+ * A new account may start with a free trial (learnTrials.js). It is not a license: while it
+ * runs the plan reads 'trial', every course is open, and so are the parts of the exam practice
+ * the administrator chose. A plan bought meanwhile takes over the name; the trial stays beside it.
  */
 const { hasTable } = require('./schemaFeatures');
+
+// learnTrials.js reads this file: it is read when needed, not at the top.
+const trials = () => require('./learnTrials');
 
 const LEVELS = ['visitor', 'free', 'premium'];
 const PLAN_TIERS = ['standard', 'exam', 'premium'];
@@ -92,6 +99,22 @@ async function activeExamLicense(db, user) {
         until,
         via: 'account',
     };
+}
+
+/**
+ * What opens the Exam Simulator for this person right now, or null:
+ *   an exam plan   all of it (skills: null)
+ *   a free trial   writing and/or speaking only (skills: ['ee', 'eo']), until its last moment.
+ *                  For two hours after it (closing) the door stays open to finish a test
+ *                  already begun: learnerAssignments then opens nothing new.
+ */
+async function examPass(db, user) {
+    const license = await activeExamLicense(db, user);
+    if (license) return { ...license, skills: null, closing: false };
+    if (!user?.id) return null;
+    const t = await trials().trialOf(db, user.id);
+    if (!t || t.state === 'ended' || !t.skills.length) return null;
+    return { id: null, tier: 'trial', source: 'trial', starts_at: t.starts_at, until: t.until, via: 'account', skills: t.skills, closing: t.state === 'closing' };
 }
 
 /** True when a user previously held an Exam Simulator or Premium license (expired/revoked). */
@@ -210,10 +233,14 @@ async function accessFor(db, user) {
     }
     if (!(await ready(db))) return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam: null, buy: NOTHING_HELD, reason: 'not_ready' };
 
-    const [license, examLicense] = await Promise.all([
+    // A trial belongs to somebody who signed up on the website; it goes on if the school makes them a student.
+    const mayTry = !user.organization_id && (user.role === 'learner' || user.role === 'student');
+    const [license, examLicense, trial] = await Promise.all([
         activePremium(db, user),
         activeExamLicense(db, user),
+        mayTry ? trials().trialOf(db, user.id) : null,
     ]);
+    const onTrial = trial?.state === 'running';
     const tier = license ? (license.tier === 'standard' ? 'standard' : 'premium') : null;
     let until = license?.ends_at ?? null;
     if (license?.user_id && until) {
@@ -230,18 +257,20 @@ async function accessFor(db, user) {
     const exam = examLicense ? { until: examLicense.until || null, via: examLicense.via, source: examLicense.source, tier: examLicense.tier } : null;
     const state = planState(premium, exam);
     const effectivePlan = state.plan;
-    const held = { combined: state.combined, planUntil: state.planUntil, after: state.after, buy: state.buy };
+    const held = {
+        combined: state.combined, planUntil: state.plan ? state.planUntil : onTrial ? trial.until : null, after: state.after, buy: state.buy, trial,
+    };
 
     if (user.role === 'learner') {
         return {
             website: true,
-            level: premium ? 'premium' : 'free',
-            plan: effectivePlan || 'free',
+            level: premium || onTrial ? 'premium' : 'free',
+            plan: effectivePlan || (onTrial ? 'trial' : 'free'),
             staff: false,
             premium,
             exam,
             ...held,
-            reason: effectivePlan || 'learner',
+            reason: effectivePlan || (onTrial ? 'trial' : 'learner'),
         };
     }
     if (PORTAL.has(user.role)) {
@@ -257,6 +286,7 @@ async function accessFor(db, user) {
         // portal's Exam Preparation, so the website's Exam pages send the student there.
         const assigned = user.role === 'student' ? { assigned_exams: await assignedExamCount(db, user.id) } : {};
         if (premium) return { website: true, level: 'premium', plan: effectivePlan, staff: false, premium, exam, ...held, ...assigned, reason: effectivePlan };
+        if (onTrial) return { website: true, level: 'premium', plan: effectivePlan || 'trial', staff: false, premium: null, exam, ...held, ...assigned, reason: 'trial' };
         if (enabled) return { website: true, level: 'free', plan: exam ? 'exam' : 'free', staff: false, premium: null, exam, ...held, ...assigned, reason: user.learn_access === 'free' ? 'enabled' : orgAccess === 'free' ? 'company' : 'student' };
         return { website: false, level: 'visitor', plan: 'visitor', staff: false, premium: null, exam, ...held, reason: 'website_off' };
     }
@@ -334,7 +364,7 @@ async function revokePremium(db, { userId = null, organizationId = null, source 
         if (userId) {
             const u = await db.get('SELECT id, role FROM users WHERE id = $1', [userId]).catch(() => null);
             if (u?.role === 'learner') {
-                const stillExam = await activeExamLicense(db, { id: userId, organization_id: null }).catch(() => null);
+                const stillExam = await examPass(db, { id: userId, organization_id: null }).catch(() => null);
                 if (!stillExam) {
                     await require('./sessionService').endAllForUser(db, userId, reason || 'revoked', null, { portal: true }).catch(() => 0);
                 }
@@ -359,12 +389,14 @@ const publicAccess = (a) => ({
     after: a.after || null,
     // What this person may still buy: see planState.
     buy: a.buy || NOTHING_HELD,
+    // The free trial: running, or ended not long ago. Null for everybody else.
+    trial: trials().publicTrial(a.trial),
     // A student with exams set up by an administrator: their Exam pages are the portal's Exam Preparation.
     ...(a.assigned_exams ? { exam_portal: '/app/my-exams' } : {}),
 });
 
 module.exports = {
     LEVELS, PLAN_TIERS, COURSE_TIERS, EXAM_TIERS, reaches, ready, accessFor, activePremium,
-    activeExamLicense, hadExpiredExamLicense, grantPremium, revokePremium, logAccess, publicAccess, STAFF, PORTAL,
+    activeExamLicense, examPass, hadExpiredExamLicense, grantPremium, revokePremium, logAccess, publicAccess, STAFF, PORTAL,
     planState, canBuy,
 };

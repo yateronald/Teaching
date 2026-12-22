@@ -98,4 +98,4 @@ function resetCode({ lang, name, code }) {
     return { subject, html: baseHtml({ subject, preheader: subject, title: fr ? 'Nouveau mot de passe' : 'New password', bodyHtml, lang }), text };
 }
 
-module.exports = { signupCode, existingAccount, googleLinked, resetCode };
+module.exports = require('../language').inMailLanguage({ signupCode, existingAccount, googleLinked, resetCode });

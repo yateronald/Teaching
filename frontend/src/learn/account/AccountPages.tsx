@@ -35,7 +35,8 @@ import {
   type FrenchLevelValue,
 } from './phone';
 import SubscriptionPage from './SubscriptionPage';
-import { loadAccount, setAccount, signedIn, signOut, useAccount, type SiteAccess, type SiteUser, type WelcomeState } from './store';
+import { currentPlan, holdsCourses, loadAccount, runningTrial, setAccount, signedIn, signOut, useAccount, type SiteAccess, type SiteUser, type WelcomeState } from './store';
+import { trialCopy, trialDaysLeft } from './trialCopy';
 import './account.css';
 import { PathPickerDialog } from '../components/PathPicker';
 import { useStudyPath } from '../studyPath/activityStore';
@@ -1296,7 +1297,10 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const countryLabel = user.country ? countries(lang).find(x => x.code === user.country)?.name || user.country : '';
   const memberSince = formatShortDate(user.created_at, lang);
   const untilDate = formatShortDate(access.premium?.until || access.exam?.until, lang, true);
-  const hasPaidPlan = access.level === 'premium';
+  const hasPaidPlan = holdsCourses(access);
+  // The free trial of a new account: not a plan, so the plans stay on offer.
+  const trial = currentPlan(account) === 'trial' ? runningTrial(access) : null;
+  const tc = trialCopy(lang);
   // Standard and Exam Simulator held together are Premium, until the first of the two ends (planRules.ts).
   const combinedPlan = combinedEnd(access);
   const combinedUntil = formatShortDate(combinedPlan?.until, lang, true);
@@ -1306,18 +1310,22 @@ export function AccountPage({ lang }: { lang: Lang }) {
   const hasExamPortal = Boolean(access.exam);
   const isPremium = hasPaidPlan && !isStandard;
   const showUpgradeCta = !isPremium && !access.staff;
-  const variant = identity?.variant ?? (isStandard ? 'standard' : isPremium ? 'premium' : isExamOnly ? 'exam' : 'free');
+  const variant = identity?.variant ?? (isStandard ? 'standard' : isPremium ? 'premium' : isExamOnly ? 'exam' : trial ? 'trial' : 'free');
   const tierLabel = access.staff
     ? (identity?.badge || 'Team')
     : hasPaidPlan
       ? (isStandard ? 'Standard' : c.levelPremium)
       : isExamOnly
         ? (lang === 'fr' ? 'Simulateur d’examen' : 'Exam Simulator')
+        : trial
+        ? tc.name
         : mode === 'free'
           ? c.freeBadge
           : c.levelFree;
-  const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan && !isExamOnly)
+  const planSummarySub = access.staff || (mode === 'free' && !hasPaidPlan && !isExamOnly && !trial)
     ? c.allAccessUnlocked
+    : trial
+    ? `${tc.until(trial.until)} · ${tc.left(trialDaysLeft(trial))}`
     : combinedPlan
       ? (combinedUntil
           ? (lang === 'fr' ? `Standard + Simulateur d’examen · Premium jusqu’au ${combinedUntil}` : `Standard + Exam Simulator · Premium until ${combinedUntil}`)

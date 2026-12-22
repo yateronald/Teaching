@@ -1,7 +1,7 @@
 const { baseHtml, detailCard, infoStrip, ctaButton, escapeHtml, BRAND } = require('./base');
 
 /**
- * Emails of a company's space, in the language the company chose (fr or en):
+ * Emails of a company's space, in English like every email (../language.js):
  *  - the invitation of a new manager or learner, with a temporary password;
  *  - the notice that the company's access ends soon.
  */
@@ -149,4 +149,4 @@ function buildCompanyExpiryTemplate({ lang, name, orgName, accessEndsAt, daysLef
     return { subject, html, text };
 }
 
-module.exports = { buildCompanyInviteTemplate, buildCompanyExpiryTemplate };
+module.exports = require('../language').inMailLanguage({ buildCompanyInviteTemplate, buildCompanyExpiryTemplate });

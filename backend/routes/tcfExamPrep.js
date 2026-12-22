@@ -5147,6 +5147,9 @@ async function eeLoadRunning(db, studentId, combinaisonId) {
       ORDER BY started_at DESC LIMIT 1`, [studentId, combinaisonId]);
 }
 
+/** An attempt that can go on: written within its time, or handed in and waiting for its correction. Its credit is spent already. */
+const eeCanGoOn = (running) => !!running && (running.status === 'error' || running.remaining_seconds > 0);
+
 const eeAnswersOf = (row) => [row.task1_answer || '', row.task2_answer || '', row.task3_answer || ''];
 const eeClean = (answers) => [0, 1, 2].map(i => String((Array.isArray(answers) ? answers[i] : '') || '').replace(/\r\n/g, '\n').slice(0, EE_MAX_ANSWER_CHARS));
 const eeWords = (answers) => answers.reduce((n, a) => n + eeEvaluator.wordCount(a), 0);
@@ -5156,7 +5159,8 @@ router.get('/ee/simulation/combinaison/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const studentId = req.user.id;
-    if (!await checkExamAccess(req.db, studentId, 'ee_combinaison', id)) {
+    // An access that has just ended still lets a running attempt be finished, nothing else.
+    if (!await checkExamAccess(req.db, studentId, 'ee_combinaison', id) && !eeCanGoOn(await eeLoadRunning(req.db, studentId, Number(id) || 0))) {
       return res.status(403).json({ error: 'Ce contenu ne vous est pas attribué ou votre accès a expiré.' });
     }
     const comb = await req.db.get(
@@ -5194,13 +5198,15 @@ router.post('/ee/simulation/start', limit(20, HOUR), async (req, res) => {
     const studentId = req.user.id;
     const combinaisonId = Number(req.body?.combinaison_id);
     if (!combinaisonId) return res.status(400).json({ error: 'combinaison_id is required' });
-    if (!await checkExamAccess(req.db, studentId, 'ee_combinaison', combinaisonId)) {
+    const allowed = await checkExamAccess(req.db, studentId, 'ee_combinaison', combinaisonId);
+    const running = await eeLoadRunning(req.db, studentId, combinaisonId);
+    // Without access, only the attempt that is running goes on: a new one is never opened below.
+    if (!allowed && !eeCanGoOn(running)) {
       return res.status(403).json({ error: 'Ce contenu ne vous est pas attribué ou votre accès a expiré.' });
     }
     const taches = await eeLoadTasks(req.db, combinaisonId);
     if (!taches.length) return res.status(404).json({ error: 'Cette combinaison ne contient aucune tâche.' });
 
-    const running = await eeLoadRunning(req.db, studentId, combinaisonId);
     if (running && running.status === 'error') {
       // Written and handed in, but the correction failed: correct it again, no new credit.
       return res.json({ simulation_id: running.id, resumed: true, needs_correction: true, answers: eeAnswersOf(running), remaining_seconds: 0 });
@@ -5213,6 +5219,8 @@ router.post('/ee/simulation/start', limit(20, HOUR), async (req, res) => {
       const words = eeWords(eeAnswersOf(running));
       if (words > 0) return res.status(409).json({ error: 'EXPIRED_ATTEMPT', simulation_id: running.id, words });
     }
+
+    if (!allowed) return res.status(403).json({ error: 'Ce contenu ne vous est pas attribué ou votre accès a expiré.' });
 
     const aiCredits = require('../services/aiCreditService');
     const creditRenewals = require('../services/creditRenewalService');

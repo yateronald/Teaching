@@ -98,6 +98,43 @@ export function examCopy(lang: Lang) {
       `${n > 1 ? `Les ${n} premières séries de compréhension écrite et de compréhension orale sont gratuites` : 'La première série de compréhension écrite et de compréhension orale est gratuite'}, sur le barème officiel. Les autres séries, et l’expression écrite et orale corrigées par l’IA, s’ouvrent avec une formule.`,
       `पठन और श्रवण की पहली ${n > 1 ? `${n} ` : ''}सीरीज़ मुफ़्त ${n > 1 ? 'हैं' : 'है'}, आधिकारिक स्केल पर। बाकी सीरीज़, और AI से जाँचा जाने वाला लेखन व बोलना, प्लान के साथ खुलते हैं।`,
       `ਪੜ੍ਹਨ ਅਤੇ ਸੁਣਨ ਦੀ${n > 1 ? `ਆਂ ਪਹਿਲੀਆਂ ${n}` : ' ਪਹਿਲੀ'} ਸੀਰੀਜ਼ ਮੁਫ਼ਤ ${n > 1 ? 'ਹਨ' : 'ਹੈ'}, ਅਧਿਕਾਰਤ ਸਕੇਲ ’ਤੇ। ਬਾਕੀ ਸੀਰੀਜ਼, ਅਤੇ AI ਨਾਲ ਜਾਂਚਿਆ ਜਾਣ ਵਾਲਾ ਲਿਖਣਾ ਤੇ ਬੋਲਣਾ, ਪਲਾਨ ਨਾਲ ਖੁੱਲ੍ਹਦੇ ਹਨ।`),
+    offerBannerTitle: (ce: number, co: number) => {
+      const both = ce > 0 && co > 0;
+      const s = (n: number) => (n > 1 ? 's' : '');
+      return t(
+        `A gift for you: ${[ce && `${ce} reading series`, co && `${co} listening series`].filter(Boolean).join(' and ')}`,
+        `Un cadeau pour vous : ${both ? `${ce} série${s(ce)} de compréhension écrite et ${co} de compréhension orale`
+          : ce ? `${ce} série${s(ce)} de compréhension écrite` : `${co} série${s(co)} de compréhension orale`}`,
+        `आपके लिए उपहार: ${[ce && `पठन की ${ce} सीरीज़`, co && `श्रवण की ${co} सीरीज़`].filter(Boolean).join(' और ')}`,
+        `ਤੁਹਾਡੇ ਲਈ ਤੋਹਫ਼ਾ: ${[ce && `ਪੜ੍ਹਨ ਦੀਆਂ ${ce} ਸੀਰੀਜ਼`, co && `ਸੁਣਨ ਦੀਆਂ ${co} ਸੀਰੀਜ਼`].filter(Boolean).join(' ਅਤੇ ')}`,
+      );
+    },
+    offerBannerText: (date: string, max: number) => t(
+      `Open until ${date}, on top of the free series, with ${max} attempts each. Writing and Speaking open with a plan.`,
+      `À vous jusqu’au ${date}, en plus des séries gratuites, avec ${max} essais par série. L’expression écrite et l’expression orale s’ouvrent avec une formule.`,
+      `ये मुफ़्त सीरीज़ के अलावा ${date} तक खुली हैं, हर सीरीज़ के ${max} प्रयास के साथ। लेखन और बोलना प्लान के साथ खुलते हैं।`,
+      `ਇਹ ਮੁਫ਼ਤ ਸੀਰੀਜ਼ ਤੋਂ ਇਲਾਵਾ ${date} ਤੱਕ ਖੁੱਲ੍ਹੀਆਂ ਹਨ, ਹਰ ਸੀਰੀਜ਼ ਦੀਆਂ ${max} ਕੋਸ਼ਿਸ਼ਾਂ ਨਾਲ। ਲਿਖਣਾ ਅਤੇ ਬੋਲਣਾ ਪਲਾਨ ਨਾਲ ਖੁੱਲ੍ਹਦੇ ਹਨ।`,
+    ),
+    // ── The free trial of a new account ──
+    trialBannerTitle: (date: string) => t(`Your free trial runs until ${date}`, `Votre essai gratuit court jusqu’au ${date}`, `आपका मुफ़्त ट्रायल ${date} तक है`, `ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ${date} ਤੱਕ ਹੈ`),
+    trialBannerText: t(
+      'Each skill below shows what is open. Choose a plan to keep the four skills after the trial.',
+      'Chaque épreuve ci-dessous indique ce qui est ouvert. Choisissez une formule pour garder les quatre épreuves après l’essai.',
+      'नीचे हर कौशल में दिखता है कि क्या खुला है। ट्रायल के बाद भी चारों कौशल रखने के लिए प्लान चुनें।',
+      'ਹੇਠਾਂ ਹਰ ਹੁਨਰ ਵਿੱਚ ਦਿਸਦਾ ਹੈ ਕਿ ਕੀ ਖੁੱਲ੍ਹਾ ਹੈ। ਟ੍ਰਾਇਲ ਤੋਂ ਬਾਅਦ ਵੀ ਚਾਰੇ ਹੁਨਰ ਰੱਖਣ ਲਈ ਪਲਾਨ ਚੁਣੋ।'),
+    trialOverTitle: t('Your free trial has ended', 'Votre essai gratuit est terminé', 'आपका मुफ़्त ट्रायल ख़त्म हो गया है', 'ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਖ਼ਤਮ ਹੋ ਗਿਆ ਹੈ'),
+    trialOverText: (n: number) => t(
+      `Your results are kept, and the first ${n} series of Reading and of Listening stay free. Choose a plan to open the four skills.`,
+      `Vos résultats sont conservés, et les ${n} premières séries de compréhension écrite et orale restent gratuites. Choisissez une formule pour ouvrir les quatre épreuves.`,
+      `आपके नतीजे सुरक्षित हैं, और पठन व श्रवण की पहली ${n} सीरीज़ मुफ़्त रहती हैं। चारों कौशल खोलने के लिए प्लान चुनें।`,
+      `ਤੁਹਾਡੇ ਨਤੀਜੇ ਸੁਰੱਖਿਅਤ ਹਨ, ਅਤੇ ਪੜ੍ਹਨ ਤੇ ਸੁਣਨ ਦੀਆਂ ਪਹਿਲੀਆਂ ${n} ਸੀਰੀਜ਼ ਮੁਫ਼ਤ ਰਹਿੰਦੀਆਂ ਹਨ। ਚਾਰੇ ਹੁਨਰ ਖੋਲ੍ਹਣ ਲਈ ਪਲਾਨ ਚੁਣੋ।`),
+    trialPlan: t('Free trial', 'Essai gratuit', 'मुफ़्त ट्रायल', 'ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ'),
+    trialUsedUp: t('The AI corrections of your trial are used', 'Les corrections IA de l’essai sont utilisées', 'ट्रायल की सभी AI जाँच इस्तेमाल हो चुकी हैं', 'ਟ੍ਰਾਇਲ ਦੀਆਂ ਸਾਰੀਆਂ AI ਜਾਂਚਾਂ ਵਰਤੀਆਂ ਜਾ ਚੁੱਕੀਆਂ ਹਨ'),
+    boxTrialText: (n: number, date: string, max: number) => t(
+      `${n} with your free trial until ${date} · ${max} attempts each`, `dont ${n} avec votre essai gratuit jusqu’au ${date} · ${max} essais chacune`,
+      `इनमें ${n} मुफ़्त ट्रायल के साथ ${date} तक · हर एक के ${max} प्रयास`, `ਇਹਨਾਂ ਵਿੱਚੋਂ ${n} ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਨਾਲ ${date} ਤੱਕ · ਹਰ ਇੱਕ ਦੀਆਂ ${max} ਕੋਸ਼ਿਸ਼ਾਂ`),
+    boxTrialNote: (date: string) => t(`Free trial until ${date} · 1 per new attempt`, `Essai gratuit jusqu’au ${date} · 1 par nouvel essai`, `मुफ़्त ट्रायल ${date} तक · हर नए प्रयास पर 1`, `ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ${date} ਤੱਕ · ਹਰ ਨਵੀਂ ਕੋਸ਼ਿਸ਼ ’ਤੇ 1`),
+    tagTrial: t('Trial', 'Essai', 'ट्रायल', 'ਟ੍ਰਾਇਲ'),
     openBannerTitle: t('Your plan opens the four skills', 'Votre formule ouvre les quatre épreuves', 'आपका प्लान चारों कौशल खोलता है', 'ਤੁਹਾਡਾ ਪਲਾਨ ਚਾਰੇ ਹੁਨਰ ਖੋਲ੍ਹਦਾ ਹੈ'),
     openBannerText: t(
       'Every series and every AI-corrected simulation is open, right here. Your results go to your exam dashboard.',
@@ -121,9 +158,17 @@ export function examCopy(lang: Lang) {
     estimated: t('Estimated', 'Estimé', 'अनुमानित', 'ਅੰਦਾਜ਼ਨ'),
     noResult: t('No result yet', 'Aucun résultat', 'अभी कोई नतीजा नहीं', 'ਅਜੇ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ'),
     attemptsLeft: (n: number) => t(`${n} attempt${n === 1 ? '' : 's'} left`, `${n} essai${n > 1 ? 's' : ''} restant${n > 1 ? 's' : ''}`, `${n} प्रयास बाकी`, `${n} ${n === 1 ? 'ਕੋਸ਼ਿਸ਼' : 'ਕੋਸ਼ਿਸ਼ਾਂ'} ਬਾਕੀ`),
+    // The rows of a skill card: what is open, until when, and the best result.
+    rowOpen: t('Series open', 'Séries ouvertes', 'खुली सीरीज़', 'ਖੁੱਲ੍ਹੀਆਂ ਸੀਰੀਜ਼'),
+    rowFree: t('Free series', 'Séries gratuites', 'मुफ़्त सीरीज़', 'ਮੁਫ਼ਤ ਸੀਰੀਜ਼'),
+    outOf: (n: number, total: number) => t(`${n} of ${total}`, `${n} sur ${total}`, `${total} में से ${n}`, `${total} ਵਿੱਚੋਂ ${n}`),
+    rowCredits: t('AI corrections', 'Corrections IA', 'AI जाँच', 'AI ਜਾਂਚਾਂ'),
+    leftN: (n: number) => t(`${n} left`, `${n} restante${n > 1 ? 's' : ''}`, `${n} बाकी`, `${n} ਬਾਕੀ`),
+    rowTrialUntil: t('Free trial until', 'Essai gratuit jusqu’au', 'मुफ़्त ट्रायल की आख़िरी तारीख़', 'ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼'),
+    rowOfferUntil: t('Offered until', 'Offert jusqu’au', 'उपहार की आख़िरी तारीख़', 'ਤੋਹਫ਼ੇ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼'),
+    rowBest: t('Best result', 'Meilleur résultat', 'सबसे अच्छा नतीजा', 'ਸਭ ਤੋਂ ਵਧੀਆ ਨਤੀਜਾ'),
+    rowNone: t('None yet', 'Aucun', 'अभी नहीं', 'ਅਜੇ ਨਹੀਂ'),
     unlockSeries: (n: number) => t(`Unlock the ${n} series`, `Débloquer les ${n} séries`, `${n} सीरीज़ अनलॉक करें`, `${n} ਸੀਰੀਜ਼ ਅਨਲੌਕ ਕਰੋ`),
-    needsPlan: t('Included in Exam Simulator and Premium', 'Inclus dans Simulateur d’examen et Premium', 'Exam Simulator और Premium में शामिल', 'Exam Simulator ਅਤੇ Premium ਵਿੱਚ ਸ਼ਾਮਲ'),
-    creditsLeft: (n: number) => t(n === 1 ? '1 AI correction left' : `${n} AI corrections left`, `${n} correction${n > 1 ? 's' : ''} IA restante${n > 1 ? 's' : ''}`, `${n} AI जाँच बाकी`, n === 1 ? '1 AI ਜਾਂਚ ਬਾਕੀ' : `${n} AI ਜਾਂਚਾਂ ਬਾਕੀ`),
     plansTitle: t('Two ways to open the four skills', 'Deux façons d’ouvrir les quatre épreuves', 'चारों कौशल खोलने के दो तरीके', 'ਚਾਰੇ ਹੁਨਰ ਖੋਲ੍ਹਣ ਦੇ ਦੋ ਤਰੀਕੇ'),
     from: (price: string) => t(`From ${price} / month`, `Dès ${price} / mois`, `${price} / माह से`, `${price} / ਮਹੀਨੇ ਤੋਂ`),
     choose: (plan: string) => t(`Choose ${plan}`, `Choisir ${plan}`, `${plan} चुनें`, `${plan} ਚੁਣੋ`),
@@ -199,7 +244,6 @@ export function examCopy(lang: Lang) {
     plansTitleAdd: t('Add the exam to your courses', 'Ajoutez l’examen à vos cours', 'अपने कोर्स में परीक्षा जोड़ें', 'ਆਪਣੇ ਕੋਰਸਾਂ ਵਿੱਚ ਪ੍ਰੀਖਿਆ ਜੋੜੋ'),
     addExam: t('Add the Exam Simulator', 'Ajouter le Simulateur d’examen', 'Exam Simulator जोड़ें', 'Exam Simulator ਜੋੜੋ'),
     plansTitleOne: t('Open the four skills', 'Ouvrez les quatre épreuves', 'चारों कौशल खोलें', 'ਚਾਰੇ ਹੁਨਰ ਖੋਲ੍ਹੋ'),
-    needsExam: t('Included in the Exam Simulator', 'Inclus dans le Simulateur d’examen', 'Exam Simulator में शामिल', 'Exam Simulator ਵਿੱਚ ਸ਼ਾਮਲ'),
     planCovered: t(
       'You already have the courses: choose the Exam Simulator, and your plan becomes Premium.',
       'Vous avez déjà les cours : choisissez le Simulateur d’examen, et votre formule devient Premium.',
@@ -211,12 +255,10 @@ export function examCopy(lang: Lang) {
 
     // ── Browsing a skill: series, or years, months and subjects ──
     crumbRoot: t('Exam practice', 'Entraînement à l’examen', 'परीक्षा अभ्यास', 'ਪ੍ਰੀਖਿਆ ਅਭਿਆਸ'),
-    browseSeries: t('Browse the series', 'Voir les séries', 'सीरीज़ देखें', 'ਸੀਰੀਜ਼ ਵੇਖੋ'),
     browseSubjects: t('Browse the subjects', 'Voir les sujets', 'विषय देखें', 'ਵਿਸ਼ੇ ਵੇਖੋ'),
+    /** The same on a skill card, where the French has to fit on one line (its rows already say what is free). */
+    startOnCard: t('Start for free', 'Commencer', 'मुफ़्त में शुरू करें', 'ਮੁਫ਼ਤ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰੋ'),
     startForFree: t('Start for free', 'Commencer gratuitement', 'मुफ़्त में शुरू करें', 'ਮੁਫ਼ਤ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰੋ'),
-    freeOutOf: (n: number, total: number) => t(
-      `${n} free series out of ${total}`, `${n} série${n > 1 ? 's' : ''} gratuite${n > 1 ? 's' : ''} sur ${total}`,
-      `${total} में से ${n} सीरीज़ मुफ़्त`, `${total} ਵਿੱਚੋਂ ${n} ਸੀਰੀਜ਼ ਮੁਫ਼ਤ`),
     seriesN: (n: number) => t(`${n} series`, `${n} série${n > 1 ? 's' : ''}`, `${n} सीरीज़`, `${n} ਸੀਰੀਜ਼`),
     subjectsN: (n: number, k: SkillKey) => (k === 'ee'
       ? t(n === 1 ? '1 combination' : `${n} combinations`, `${n} combinaison${n > 1 ? 's' : ''}`, `${n} संयोजन`, `${n} ਸੁਮੇਲ`)
@@ -230,6 +272,7 @@ export function examCopy(lang: Lang) {
       eo: t('3 tasks · 12 minutes · live AI examiner', '3 tâches · 12 minutes · examinateur IA en direct', '3 कार्य · 12 मिनट · लाइव AI परीक्षक', '3 ਕੰਮ · 12 ਮਿੰਟ · ਲਾਈਵ AI ਪ੍ਰੀਖਿਅਕ'),
     } as Record<SkillKey, string>,
     practisedOf: (n: number, total: number) => t(`${n} of ${total} practised`, `${n} sur ${total} travaillé${n > 1 ? 's' : ''}`, `${total} में से ${n} का अभ्यास`, `${total} ਵਿੱਚੋਂ ${n} ਦਾ ਅਭਿਆਸ`),
+    filterOpen: t('Open', 'Ouvertes', 'खुली', 'ਖੁੱਲ੍ਹੀਆਂ'),
     filterFree: t('Free', 'Gratuites', 'मुफ़्त', 'ਮੁਫ਼ਤ'),
     filterTodo: t('Not started', 'À faire', 'शुरू नहीं', 'ਸ਼ੁਰੂ ਨਹੀਂ'),
     filterDone: t('Practised', 'Travaillées', 'अभ्यास किया', 'ਅਭਿਆਸ ਕੀਤਾ'),
@@ -251,15 +294,23 @@ export function examCopy(lang: Lang) {
     resumeItem: t('Resume', 'Reprendre', 'जारी रखें', 'ਜਾਰੀ ਰੱਖੋ'),
     retake: t('Retake', 'Refaire', 'दोबारा दें', 'ਦੁਬਾਰਾ ਦਿਓ'),
     unlock: t('Unlock', 'Débloquer', 'अनलॉक करें', 'ਅਨਲੌਕ ਕਰੋ'),
+    tagOffered: t('Gift', 'Offerte', 'उपहार', 'ਤੋਹਫ਼ਾ'),
     tagFree: t('Free', 'Gratuit', 'मुफ़्त', 'ਮੁਫ਼ਤ'),
     lockedItem: (name: string) => t(`${name}: Premium, see the plans`, `${name} : Premium, voir les formules`, `${name}: Premium, प्लान देखें`, `${name}: Premium, ਪਲਾਨ ਵੇਖੋ`),
     openFolder: (name: string) => t(`Open ${name}`, `Ouvrir ${name}`, `${name} खोलें`, `${name} ਖੋਲ੍ਹੋ`),
     boxFreeTitle: (n: number) => t(n === 1 ? '1 free series' : `${n} free series`, `${n} série${n > 1 ? 's' : ''} gratuite${n > 1 ? 's' : ''}`, `${n} मुफ़्त सीरीज़`, `${n} ਮੁਫ਼ਤ ਸੀਰੀਜ਼`),
+    boxOfferTitle: (n: number) => t(`${n} series open`, `${n} séries ouvertes`, `${n} सीरीज़ खुली हैं`, `${n} ਸੀਰੀਜ਼ ਖੁੱਲ੍ਹੀਆਂ ਹਨ`),
+    boxOfferText: (n: number, date: string, max: number) => t(
+      `${n} offered until ${date} · ${max} attempts each`, `dont ${n} offerte${n > 1 ? 's' : ''} jusqu’au ${date} · ${max} essais chacune`,
+      `${n} उपहार में, ${date} तक · हर एक के ${max} प्रयास`, `${n} ਤੋਹਫ਼ੇ ਵਜੋਂ, ${date} ਤੱਕ · ਹਰ ਇੱਕ ਦੀਆਂ ${max} ਕੋਸ਼ਿਸ਼ਾਂ`,
+    ),
     boxFreeText: (max: number) => t(`${max} attempts each · the rest with a plan`, `${max} essais chacune · le reste avec une formule`, `हर एक के ${max} प्रयास · बाकी प्लान के साथ`, `ਹਰ ਇੱਕ ਦੀਆਂ ${max} ਕੋਸ਼ਿਸ਼ਾਂ · ਬਾਕੀ ਪਲਾਨ ਨਾਲ`),
     boxPremiumText: t('Corrected by AI · with a plan', 'Corrigé par l’IA · avec une formule', 'AI द्वारा जाँच · प्लान के साथ', 'AI ਵੱਲੋਂ ਜਾਂਚ · ਪਲਾਨ ਨਾਲ'),
     boxCredits: (n: number, k: SkillKey) => (k === 'ee'
       ? t(n === 1 ? '1 writing credit' : `${n} writing credits`, `${n} crédit${n > 1 ? 's' : ''} d’écriture`, `${n} लेखन क्रेडिट`, `${n} ਲਿਖਣ ਕ੍ਰੈਡਿਟ`)
       : t(n === 1 ? '1 speaking credit' : `${n} speaking credits`, `${n} crédit${n > 1 ? 's' : ''} d’oral`, `${n} बोलने के क्रेडिट`, `${n} ਬੋਲਣ ਕ੍ਰੈਡਿਟ`)),
+    /** Credits of a learner whose plan has ended. */
+    boxCreditsKept: t('Kept for you · usable with a plan', 'Conservés · utilisables avec une formule', 'आपके लिए सुरक्षित · प्लान के साथ उपयोग करें', 'ਤੁਹਾਡੇ ਲਈ ਸੁਰੱਖਿਅਤ · ਪਲਾਨ ਨਾਲ ਵਰਤੋ'),
     boxCreditsNote: t('1 per new attempt', '1 par nouvel essai', 'हर नए प्रयास पर 1', 'ਹਰ ਨਵੀਂ ਕੋਸ਼ਿਸ਼ ’ਤੇ 1'),
     boxOpen: t('Included in your plan', 'Inclus dans votre formule', 'आपके प्लान में शामिल', 'ਤੁਹਾਡੇ ਪਲਾਨ ਵਿੱਚ ਸ਼ਾਮਲ'),
     boxOpenText: t('Unlimited attempts', 'Essais illimités', 'असीमित प्रयास', 'ਅਸੀਮਤ ਕੋਸ਼ਿਸ਼ਾਂ'),

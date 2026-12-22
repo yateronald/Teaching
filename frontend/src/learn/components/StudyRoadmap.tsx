@@ -17,9 +17,10 @@ import { LEVEL_COPY, levelPath } from '../levels';
 import { pathAssessmentPath } from '../paths';
 import { DIALOGUES } from '../practice/dialogues/meta';
 import { DICTATIONS, dictationPath } from '../practice/dictation/catalog';
+import { drillsOf, drillsPath } from '../practice/drills/meta';
 import { EAR } from '../practice/ear/meta';
 import { LISTENING, listeningPath } from '../practice/listening/catalog';
-import { TEXTS, readingPath } from '../practice/meta';
+import { TEXTS, readingPath, skillById } from '../practice/meta';
 import { MISSIONS } from '../practice/missions';
 import { useProgress } from '../progress';
 import { LevelChip, useDemo } from '../shell';
@@ -248,6 +249,7 @@ function PathExtras({ lang, plan, withRoom, toLevel }: {
             <Link to={readingPath(lang)}>{t.reading} <i>{TEXTS.length + MISSIONS.length}</i></Link>
             <Link to={listeningPath(lang)}>{t.listening} <i>{DIALOGUES.length + EAR.length + LISTENING.length}</i></Link>
             <Link to={dictationPath(lang)}>{t.dictation} <i>{DICTATIONS.length}</i></Link>
+            {(['grammar', 'vocabulary'] as const).map(id => <Link key={id} to={drillsPath(id, lang)}>{tx(skillById(id).name, lang)} <i>{drillsOf(id).length}</i></Link>)}
           </p>
           {withRoom && <Link to={levelPath(plan.level, lang)} className="lx-link">{c.openClassroom(plan.level)} <ArrowRightOutlined aria-hidden /></Link>}
         </div>

@@ -1,6 +1,6 @@
 // Learning emails of the website (opt-out in every email and in the account):
 // the streak reminder, the comeback nudge and the weekly progress report.
-// English or French, in the learner's language.
+// In English, like every email (../language.js).
 const { baseHtml, ctaButton, infoStrip, escapeHtml } = require('./base');
 
 const p = (html) => `<p style="margin:0 0 16px; font-size:14.5px; color:#475569; line-height:1.65;">${html}</p>`;
@@ -90,4 +90,4 @@ function weeklyReport({ lang, name, minutes, activeDays, lessons, xp, words, str
     return { subject, html: baseHtml({ subject, preheader, title: fr ? 'Votre bilan de la semaine' : 'Your weekly report', bodyHtml, lang }), text };
 }
 
-module.exports = { streakReminder, comeback, weeklyReport };
+module.exports = require('../language').inMailLanguage({ streakReminder, comeback, weeklyReport });

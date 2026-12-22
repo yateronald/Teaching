@@ -3,8 +3,16 @@
 
 export type VoucherState = 'active' | 'scheduled' | 'paused' | 'ended';
 export type PlanTier = 'standard' | 'exam' | 'premium';
+/** What a person holds today. */
+export type HeldPlan = 'free' | 'trial' | PlanTier;
 export type GiftAudience = 'people' | 'free' | 'paid' | 'everyone';
 export type GiftScope = 'courses' | 'exam' | 'both';
+/** What a free account gets: a plan, or none (the exam series only). */
+export type GiftPlan = PlanTier | 'none';
+export type SeriesSkill = 'ce' | 'co';
+/** How many reading (ce) and listening (co) series a gift opens; ALL_SERIES: every one of them. */
+export type SeriesCount = Record<SeriesSkill, number>;
+export const ALL_SERIES = 999;
 
 export interface OfferPlan {
   code: string;
@@ -16,6 +24,24 @@ export interface OfferPlan {
   active: boolean;
 }
 
+/** A day an offer can be sent for (backend/services/learnOccasions.js), the nearest first. */
+export interface Occasion {
+  key: string; name: string;
+  /** YYYY-MM-DD, null when it has no day of its own. */
+  date: string | null;
+  /** The day depends on the moon or on the country. */
+  around: boolean;
+  /** Any other day: the administrator writes the greeting. */
+  custom: boolean;
+  greeting: string | null; picture: string;
+}
+/** What the form chose: null, the standard email. greeting: only used by a day of one's own. */
+export interface OccasionChoice { occasion: string | null; greeting: string }
+export const NO_OCCASION: OccasionChoice = { occasion: null, greeting: '' };
+export const occasionBody = (c: OccasionChoice) => ({ occasion: c.occasion, occasion_greeting: c.greeting.trim() || null });
+/** One email of an offer being prepared; key: 'voucher', or the plan of the person ('free' when none). */
+export interface EmailPreview { key: string; subject: string; html: string }
+
 export interface OffersSummary {
   active_vouchers: number;
   uses: number;
@@ -23,6 +49,10 @@ export interface OffersSummary {
   gifted_people: number;
   gifts_sending: number;
   polar: { mode: 'test' | 'live' | 'off' } | null;
+  /** The series there are to give (null until the database update 053 has been run). */
+  series?: Record<SeriesSkill, { free: number; more: number }> | null;
+  /** The days an offer can be sent for (null until the database update 055 has been run). */
+  occasions?: Occasion[] | null;
   plans: OfferPlan[];
 }
 
@@ -31,6 +61,8 @@ export interface Voucher {
   code: string;
   name: string;
   message: string;
+  occasion: string | null;
+  occasion_greeting: string | null;
   discount_type: 'percent' | 'fixed';
   percent_off: number | null;
   amount_off: number | null;
@@ -66,10 +98,16 @@ export interface Gift {
   id: number;
   name: string;
   message: string;
+  occasion: string | null;
+  occasion_greeting: string | null;
   days: number;
   audience: GiftAudience;
-  free_plan: PlanTier;
+  free_plan: GiftPlan;
   premium_scope: GiftScope;
+  /** false: people who have a plan got no extra days (the holders of the courses, the series only). */
+  plan_days: boolean;
+  ce_series: number;
+  co_series: number;
   ee_credits: number;
   eo_credits: number;
   send_email: boolean;
@@ -90,20 +128,23 @@ export interface GiftLine {
   outcome: 'pending' | 'granted' | 'extended' | 'skipped';
   tiers: PlanTier[]; ends_before: string | null; ends_after: string | null;
   ee_credits: number; eo_credits: number; reason: string | null; handled_at: string | null; emailed_at: string | null;
+  series: (SeriesCount & { until: string; open: boolean; ended_at: string | null }) | null;
 }
 export interface GiftDetail extends Gift { people: GiftLine[] }
 
 export interface GiftPreview {
   counts: {
     total: number; granted: number; extended: number; skipped: number;
-    by_plan: Record<'free' | PlanTier, number>;
+    /** People who get exam series, and among them those who get nothing else. */
+    series: number; only_series: number;
+    by_plan: Record<HeldPlan, number>;
     skipped_by: Record<string, number>;
   };
-  people: { id: number; name: string; email: string; role: string; plan: 'free' | PlanTier; outcome: GiftLine['outcome']; reason: string | null; tiers: PlanTier[]; until: string | null }[];
+  people: { id: number; name: string; email: string; role: string; plan: HeldPlan; outcome: GiftLine['outcome']; reason: string | null; tiers: PlanTier[]; until: string | null; series: (SeriesCount & { until: string }) | null }[];
 }
 
 export interface OfferPerson {
-  id: number; name: string; email: string; role: string; plan: 'free' | PlanTier; until: string | null; no_end: boolean;
+  id: number; name: string; email: string; role: string; plan: HeldPlan; until: string | null; no_end: boolean;
 }
 
 // ── Words ──
@@ -122,13 +163,21 @@ export const STATE_LABEL: Record<VoucherState, string> = {
   active: 'Active', scheduled: 'Starts later', paused: 'Paused', ended: 'Ended',
 };
 
-export const PLAN_LABEL: Record<'free' | PlanTier, string> = {
-  free: 'Free', standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium',
+export const PLAN_LABEL: Record<HeldPlan, string> = {
+  free: 'Free', trial: 'Free trial', standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium',
 };
 
+/** The part of a plan that gets more days. */
 export const PART_LABEL: Record<PlanTier, string> = {
-  standard: 'Courses (Standard)', exam: 'Exam Simulator', premium: 'Premium (courses and exam)',
+  standard: 'the courses', exam: 'the exam', premium: 'the courses and the exam',
 };
+
+const SKILL_WORD: Record<SeriesSkill, string> = { ce: 'reading', co: 'listening' };
+/** "5 reading series and every listening series" ('' when there are none). */
+export const seriesText = (s: SeriesCount | null | undefined) => (['ce', 'co'] as SeriesSkill[])
+  .filter(k => (s?.[k] ?? 0) > 0)
+  .map(k => `${s![k] >= ALL_SERIES ? 'every' : s![k]} ${SKILL_WORD[k]} series`)
+  .join(' and ');
 
 export const AUDIENCE_LABEL: Record<GiftAudience, string> = {
   people: 'Chosen people',
@@ -139,6 +188,9 @@ export const AUDIENCE_LABEL: Record<GiftAudience, string> = {
 
 export const SKIP_LABEL: Record<string, string> = {
   no_end: 'Plan with no end date',
+  nothing: 'Nothing chosen for this account',
+  has_series: 'Already has every series',
+  portal: 'Exams set up by the school',
   company: 'Managed by a company',
   staff: 'Team account',
   role: 'Not a learner',
@@ -161,6 +213,13 @@ export function planLine(p: Pick<OfferPerson, 'plan' | 'until' | 'no_end'>) {
   if (p.plan === 'free') return 'Free';
   return `${PLAN_LABEL[p.plan]}${p.no_end ? ', no end date' : p.until ? ` until ${fmtDate(p.until)}` : ''}`;
 }
+
+/** The email an offer uses, in words: "Standard", "Christmas", or the greeting written for another day. */
+export const occasionText = (x: { occasion: string | null; occasion_greeting: string | null }, list: Occasion[] | null | undefined) => {
+  if (!x.occasion) return 'Standard';
+  const o = list?.find(i => i.key === x.occasion);
+  return o && !o.custom ? o.name : x.occasion_greeting || o?.name || x.occasion;
+};
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
