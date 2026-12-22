@@ -203,6 +203,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 .ax-form > .ax-or { margin: 0; }
 .ax-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; opacity: 0; }
 .ax-submit { width: 100%; justify-content: center; min-height: 48px; }
+.ax-submit:disabled { opacity: 0.5; box-shadow: none; transform: none; cursor: default; }
 .ax-error { margin: 0; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 11px; background: #fff5f5; color: #a8071a; font-size: 14px; font-weight: 500; line-height: 1.45; }
 .ax-exists { display: grid; gap: 8px; margin: 0 0 18px; padding: 15px 16px; border: 1px solid #fecaca; border-left: 4px solid #cf1322; border-radius: 12px; background: #fff5f5; }
 .ax-exists-t { margin: 0; font-size: 15px; font-weight: 800; color: #a8071a; }
@@ -218,6 +219,17 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 .ax-links a, .ax-linkbtn { color: var(--blue); font-weight: 650; }
 .ax-linkbtn { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .ax-linkbtn:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+/* The code page of a forgotten password: its two links side by side, then what to do when nothing arrives. */
+.ax-code-links { gap: 8px 22px; }
+.ax-noemail { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line, #e6e0d4); font-size: 14px; line-height: 1.5; color: var(--text, #384257); }
+.ax-noemail summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; list-style: none; font-weight: 650; color: var(--ink, #0b1733); cursor: pointer; }
+.ax-noemail summary::-webkit-details-marker { display: none; }
+.ax-noemail summary .anticon { font-size: 12px; color: var(--muted, #5d687d); transition: transform 0.18s ease; }
+.ax-noemail[open] summary .anticon { transform: rotate(180deg); }
+.ax-noemail summary:focus-visible { outline: 2px solid var(--blue, #183961); outline-offset: 3px; border-radius: 4px; }
+.ax-noemail ul { display: grid; gap: 7px; margin: 10px 0 0; padding-left: 18px; }
+.ax-noemail li { overflow-wrap: anywhere; }
+.ax-noemail a { color: var(--blue, #183961); font-weight: 600; }
 .ax-suggest { padding: 12px 14px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff7ed; }
 .ax-suggest p { margin: 0 0 10px; font-weight: 600; color: #9a3412; }
 .ax-suggest div { display: flex; flex-wrap: wrap; gap: 8px; }

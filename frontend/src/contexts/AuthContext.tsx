@@ -88,7 +88,7 @@ export interface AuthContextType {
     verifyEmailChange: (code: string) => Promise<{ success: boolean; error?: string; user?: User; attemptsLeft?: number }>;
     resendEmailChange: () => Promise<{ success: boolean; error?: string; expiresAt?: string; attemptsLeft?: number }>;
     // Password reset additions
-    requestPasswordReset: (email: string) => Promise<{ success: boolean; error?: string; expiresAt?: string; attemptsLeft?: number }>;
+    requestPasswordReset: (email: string) => Promise<{ success: boolean; error?: string; code?: string; expiresAt?: string; attemptsLeft?: number }>;
     verifyPasswordReset: (email: string, code: string) => Promise<{ success: boolean; error?: string; token?: string; resetExpiresAt?: string; attemptsLeft?: number }>;
     completePasswordReset: (email: string, token: string, newPassword: string) => Promise<{ success: boolean; error?: string; code?: string; expired?: boolean }>;
 }
@@ -537,7 +537,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             });
             const data = await resp.json().catch(() => ({}));
             if (resp.ok) return { success: true, expiresAt: data.expiresAt, attemptsLeft: data.attemptsLeft };
-            return { success: false, error: data.error };
+            return { success: false, error: data.error, code: data.code };
         } catch (e) {
             console.error('requestPasswordReset error', e);
             return { success: false, error: 'Network error' };

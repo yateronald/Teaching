@@ -140,7 +140,8 @@ router.post('/', [
     authenticateToken,
     adminOnlyMw,
     body('username').isLength({ min: 3 }).trim(),
-    body('email').isEmail().normalizeEmail(),
+    // What follows a hyphen stays: at Yahoo, jean-paul@ and jean@ are two people.
+    body('email').isEmail().normalizeEmail({ yahoo_remove_subaddress: false }),
     // password is no longer provided by client; it will be auto-generated
     body('role').isIn(ROLES),
     body('first_name').isLength({ min: 1 }).trim(),
@@ -236,7 +237,7 @@ router.put('/:id', [
     authenticateToken,
     adminOnlyMw,
     body('username').optional().isLength({ min: 3 }).trim(),
-    body('email').optional().isEmail().normalizeEmail(),
+    body('email').optional().isEmail().normalizeEmail({ yahoo_remove_subaddress: false }),
     body('role').optional().isIn(ROLES),
     body('first_name').optional().isLength({ min: 1 }).trim(),
     body('last_name').optional().isLength({ min: 1 }).trim(),

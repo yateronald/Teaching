@@ -388,7 +388,7 @@ router.put('/profile', [
     body('first_name').optional().isLength({ min: 1 }).trim(),
     body('last_name').optional().isLength({ min: 1 }).trim(),
     body('username').optional().isLength({ min: 3 }).trim(),
-    body('email').optional().isEmail().normalizeEmail(),
+    body('email').optional().isEmail().normalizeEmail({ yahoo_remove_subaddress: false }),
     body('timezone').optional().isString().isLength({ max: 64 }),
 ], async (req, res) => {
     try {

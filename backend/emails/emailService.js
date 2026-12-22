@@ -44,9 +44,10 @@ const APP_BASE = (process.env.FRONTEND_URL || 'https://learnfrenchwithnatives.co
 // ─────────────────────────────────────────────────────────────────────────
 // Account & security
 // ─────────────────────────────────────────────────────────────────────────
+// `urgent`: a code, never held for another day. `important`: goes before the ordinary emails (brevoService.js).
 async function sendEmailChangeVerification({ to, username, oldEmail, newEmail, code }) {
     const { subject, html, text } = buildEmailChangeVerificationTemplate({ username, oldEmail, newEmail, code });
-    return sendEmail({ from: getFromEmail(), to, subject, html, text });
+    return sendEmail({ from: getFromEmail(), to, subject, html, text, urgent: true });
 }
 
 async function sendEmailChangeNotifications({ oldEmail, newEmail, username }) {
@@ -61,24 +62,24 @@ async function sendEmailChangeNotifications({ oldEmail, newEmail, username }) {
 
 async function sendPasswordResetOTP({ to, username, code }) {
     const { subject, html, text } = buildPasswordResetOTPTemplate({ username, code });
-    return sendEmail({ from: getFromEmail(), to, subject, html, text });
+    return sendEmail({ from: getFromEmail(), to, subject, html, text, urgent: true });
 }
 
 async function sendPasswordResetSuccess({ to, username }) {
     const { subject, html, text } = buildPasswordResetSuccessTemplate({ username });
-    return sendEmail({ from: getFromEmail(), to, subject, html, text });
+    return sendEmail({ from: getFromEmail(), to, subject, html, text, important: true });
 }
 
 async function sendWelcomeEmail({ to, username, tempPassword }) {
     const loginUrl = `${APP_BASE}/login`;
     const { subject, html, text } = buildWelcomeTemplate({ username, tempPassword, loginUrl });
-    return sendEmail({ from: getFromEmail(), to, subject, html, text });
+    return sendEmail({ from: getFromEmail(), to, subject, html, text, important: true });
 }
 
 async function sendAdminPasswordReset({ to, username, tempPassword }) {
     const loginUrl = `${APP_BASE}/login`;
     const { subject, html, text } = buildAdminPasswordResetTemplate({ username, tempPassword, loginUrl });
-    return sendEmail({ from: getFromEmail(), to, subject, html, text });
+    return sendEmail({ from: getFromEmail(), to, subject, html, text, important: true });
 }
 
 // ─────────────────────────────────────────────────────────────────────────

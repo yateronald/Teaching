@@ -39,7 +39,9 @@ const learnMode = require('../services/learnMode');
 const certificates = require('../services/learnPathCertificates');
 const learnEvents = require('../services/learnEvents');
 const templates = require('../emails/templates/learnAccount');
-const { sendEmail } = require('../emails/brevoService');
+const { buildPasswordResetSuccessTemplate } = require('../emails/templates/passwordResetSuccess');
+const { sendEmail, canSendNow } = require('../emails/brevoService');
+const resetAsks = require('../services/resetAsks');
 
 const router = express.Router();
 router.use(site.siteWriteGuard);
@@ -83,8 +85,12 @@ function safeNext(next, lang) {
     return n;
 }
 
-/** Emails of the website. LEARN_EMAIL_DRY_RUN=true writes them to the log instead (local tests). */
-function mail(to, { subject, html, text }) {
+/**
+ * Emails of the website. LEARN_EMAIL_DRY_RUN=true writes them to the log instead (local tests).
+ * `urgent`: a code, for a person waiting with the page open; `important`: a security notice
+ * (emails/brevoService.js).
+ */
+function mail(to, { subject, html, text }, { urgent = false, important = false } = {}) {
     if (String(process.env.LEARN_EMAIL_DRY_RUN || '').toLowerCase() === 'true') {
         console.log(`[learn-email] not sent (dry run) to ${maskEmail(to)}: ${subject}`);
         if (process.env.NODE_ENV !== 'production') console.log(`[learn-email] ${text.replace(/\n+/g, ' | ')}`);
@@ -92,7 +98,7 @@ function mail(to, { subject, html, text }) {
     }
     const from = process.env.EMAIL_FROM || process.env.EMAIL_USER || 'support@learnfrenchwithnatives.com';
     const fromName = process.env.EMAIL_FROM_NAME || 'Learn French with Natives';
-    return sendEmail({ from: from.includes('<') ? from : `${fromName} <${from}>`, to, subject, html, text })
+    return sendEmail({ from: from.includes('<') ? from : `${fromName} <${from}>`, to, subject, html, text, urgent, important })
         .catch(err => console.error(`[learn-email] failed to ${maskEmail(to)}:`, err.message));
 }
 
@@ -652,6 +658,9 @@ router.post('/signup', async (req, res) => {
             "SELECT COUNT(*)::int AS n FROM learn_pending_signups WHERE email_key = $1 AND created_at > now() - INTERVAL '1 hour'", [check.key]);
         if (recent.n >= 5) return fail(res, 429, 'TOO_MANY', 'Too many attempts with this email. Please try again in an hour.');
 
+        // No code can leave: said before anything is written, the same for every email.
+        if (!(await mailCanLeave())) return fail(res, 503, 'MAIL_UNAVAILABLE', MAIL_DOWN);
+
         // Equalize response timing before revealing that this email already has an account.
         const passwordHash = await bcrypt.hash(String(b.password), 12);
         const existing = await req.db.get(
@@ -679,7 +688,7 @@ router.post('/signup', async (req, res) => {
             [sha256(handle), sha256(link), hmac(`${handle}:${code}`), check.email, check.key,
                 wide ? firstName : cleanName(`${firstName} ${named.last}`), passwordHash, country, profile.whatsapp, profile.frenchLevel, lang, !!b.marketing, TERMS_VERSION, expires, ipOf(req),
                 ...(wide ? [named.last, goal || null] : [])]);
-        mail(check.email, templates.signupCode({ lang, name: firstName, code, confirmUrl: pageUrl(lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }));
+        mail(check.email, templates.signupCode({ lang, name: firstName, code, confirmUrl: pageUrl(lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }), { urgent: true });
         return res.json({ handle, email: check.email, resend_in: RESEND_SECONDS });
     } catch (err) {
         console.error('[site-auth] sign-up failed:', err.message);
@@ -762,6 +771,8 @@ router.post('/signup/resend', async (req, res) => {
         const wait = RESEND_SECONDS - Math.floor((Date.now() - new Date(row.last_sent_at).getTime()) / 1000);
         if (wait > 0) return fail(res, 429, 'WAIT', `Please wait ${wait} seconds.`, { resend_in: wait });
         if (row.sends >= MAX_SENDS) return fail(res, 429, 'TOO_MANY', 'Too many codes sent. Please start again in an hour.');
+        // The code already sent stays right when another one cannot leave.
+        if (!(await mailCanLeave())) return fail(res, 503, 'MAIL_UNAVAILABLE', MAIL_DOWN);
         const code = newCode();
         const link = newHandle();
         const resendLang = langOf(row.lang);
@@ -770,7 +781,7 @@ router.post('/signup/resend', async (req, res) => {
         await req.db.run(
             'UPDATE learn_pending_signups SET code_hash = $2, link_hash = $3, attempts = 0, sends = sends + 1, last_sent_at = now() WHERE id = $1',
             [row.id, hmac(`${handle}:${code}`), sha256(link)]);
-        mail(row.email, templates.signupCode({ lang: row.lang, name: row.first_name, code, confirmUrl: pageUrl(row.lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }));
+        mail(row.email, templates.signupCode({ lang: row.lang, name: row.first_name, code, confirmUrl: pageUrl(row.lang, 'signUp', `?confirm=${encodeURIComponent(link)}${nextQuery}`) }), { urgent: true });
         return res.json({ ok: true, resend_in: RESEND_SECONDS });
     } catch (err) {
         console.error('[site-auth] resend failed:', err.message);
@@ -1005,31 +1016,98 @@ router.put('/password', site.siteAuth({ required: true }), async (req, res) => {
 });
 
 // ═══ Forgotten password ═══
+// Three steps: the email (a code leaves), the code (checked, not used up), the new password.
+// The answers are the same whether the email has an account or not; only the owner of the
+// inbox learns more, from the email.
+
+/** Wrong codes one account may receive in a day, all its codes together. Past it no code is right. */
+const RESET_WRONG_PER_DAY = 30;
+const MAIL_DOWN = 'We cannot send emails right now. Please try again later.';
+
+/** Codes can leave now (LEARN_EMAIL_DRY_RUN writes them to the log: always possible). */
+const mailCanLeave = async () => String(process.env.LEARN_EMAIL_DRY_RUN || '').toLowerCase() === 'true' || canSendNow();
+
+/**
+ * Checks a code against its request, and counts the try before comparing: tries sent at the
+ * same moment cannot pass the limit together. The right code is not counted.
+ * Resolves to { row } or { refusal: [status, code, message, extra] }.
+ */
+async function checkResetCode(db, body) {
+    const handle = String(body?.handle || '');
+    const code = String(body?.code || '').replace(/\D/g, '');
+    const row = handle && await db.get(
+        "SELECT * FROM learn_codes WHERE handle_hash = $1 AND purpose = 'reset' AND used_at IS NULL AND expires_at > now()", [sha256(handle)]);
+    if (!row) return { refusal: [400, 'CODE_OLD', 'This code has expired. Ask for a new one.'] };
+    const tried = await db.get('UPDATE learn_codes SET attempts = attempts + 1 WHERE id = $1 AND attempts < $2 RETURNING attempts', [row.id, MAX_TRIES]);
+    if (!tried) return { refusal: [400, 'CODE_LOCKED', 'Too many wrong codes. Ask for a new one.'] };
+    const day = row.user_id && await db.get(
+        "SELECT COALESCE(SUM(attempts), 0)::int AS n FROM learn_codes WHERE user_id = $1 AND purpose = 'reset' AND created_at > now() - INTERVAL '1 day'", [row.user_id]);
+    const right = !!row.code_hash && code.length === 6 && sameHex(row.code_hash, hmac(`${handle}:${code}`));
+    if (!right || Number(day?.n) > RESET_WRONG_PER_DAY) {
+        const left = Math.max(0, MAX_TRIES - tried.attempts);
+        return left
+            ? { refusal: [400, 'CODE_WRONG', 'This code is not right. Check the email and try again.', { tries_left: left }] }
+            : { refusal: [400, 'CODE_LOCKED', 'Too many wrong codes. Ask for a new one.'] };
+    }
+    await db.run('UPDATE learn_codes SET attempts = GREATEST(attempts - 1, 0) WHERE id = $1', [row.id]);
+    return { row };
+}
+
 router.post('/password/forgot', async (req, res) => {
     try {
         if (!(await requireReady(req, res))) return;
         const email = cleanEmail(req.body?.email);
         if (!email) return fail(res, 400, 'BAD_EMAIL', EMAIL_MESSAGES.invalid);
+        // Told to everybody alike, before any account is looked up.
+        if (resetAsks.full(email)) return fail(res, 429, 'RESET_LIMIT', resetAsks.MESSAGE);
+        if (!(await mailCanLeave())) return fail(res, 503, 'MAIL_UNAVAILABLE', MAIL_DOWN);
+        resetAsks.add(email);
         const lang = langOf(req.body?.lang);
         const handle = newHandle();
         const user = await findByEmail(req.db, email);
-        let target = null;
-        // Every account of the school may choose a new password here, with or without the
-        // courses. A company account does it on its company's own sign-in page.
-        if (user && user.is_active && !user.organization_id && user.role !== 'org_admin') {
+        let owner = null;
+        if (user && user.is_active) {
             const recent = await req.db.get(
                 "SELECT COUNT(*)::int AS n FROM learn_codes WHERE user_id = $1 AND purpose = 'reset' AND created_at > now() - INTERVAL '1 hour'", [user.id]);
-            if (recent.n < 3) target = user;
+            if (recent.n < resetAsks.PER_HOUR) owner = user;
         }
+        // Every account of the school may choose a new password here, with or without the
+        // courses. A company account does it on its company's own sign-in page: its owner is
+        // told so by email, instead of waiting for a code.
+        const company = !!owner && (!!owner.organization_id || owner.role === 'org_admin');
         const code = newCode();
         await req.db.run(
             `INSERT INTO learn_codes (handle_hash, user_id, purpose, code_hash, expires_at) VALUES ($1, $2, 'reset', $3, now() + make_interval(mins => $4))`,
-            [sha256(handle), target ? target.id : null, target ? hmac(`${handle}:${code}`) : null, CODE_MINUTES]);
-        if (target) mail(target.email, templates.resetCode({ lang: target.preferred_lang || lang, name: target.first_name, code }));
+            [sha256(handle), owner ? owner.id : null, owner && !company ? hmac(`${handle}:${code}`) : null, CODE_MINUTES]);
+        if (company) {
+            const org = owner.organization_id && await req.db.get('SELECT name, slug, status FROM organizations WHERE id = $1', [owner.organization_id]).catch(() => null);
+            mail(owner.email, templates.resetAtCompany({
+                lang: owner.preferred_lang || lang, name: owner.first_name, company: org?.name || '',
+                signInUrl: org?.slug && org.status !== 'suspended' ? `${siteBase()}/o/${encodeURIComponent(org.slug)}` : '',
+            }), { urgent: true });
+        } else if (owner) {
+            mail(owner.email, templates.resetCode({ lang: owner.preferred_lang || lang, name: owner.first_name, code }), { urgent: true });
+        }
         // The same answer whether or not the email has an account.
-        res.json({ handle });
+        res.json({ handle, resend_in: RESEND_SECONDS, minutes: CODE_MINUTES });
     } catch (err) {
         console.error('[site-auth] forgot failed:', err.message);
+        fail(res, 500, 'FAILED', 'Something went wrong. Please try again.');
+    }
+});
+
+// The code alone, so that the page asks for the new password only once it is right. Nothing
+// is opened by this answer: the password still needs the same code.
+router.post('/password/check', async (req, res) => {
+    try {
+        if (!(await requireReady(req, res))) return;
+        const { row, refusal } = await checkResetCode(req.db, req.body);
+        if (refusal) return fail(res, ...refusal);
+        // Time to choose the password, counted from now.
+        await req.db.run('UPDATE learn_codes SET expires_at = GREATEST(expires_at, now() + make_interval(mins => $2)) WHERE id = $1 AND used_at IS NULL AND created_at > now() - INTERVAL \'1 hour\'', [row.id, CODE_MINUTES]);
+        res.json({ ok: true, minutes: CODE_MINUTES });
+    } catch (err) {
+        console.error('[site-auth] reset code check failed:', err.message);
         fail(res, 500, 'FAILED', 'Something went wrong. Please try again.');
     }
 });
@@ -1037,16 +1115,8 @@ router.post('/password/forgot', async (req, res) => {
 router.post('/password/reset', async (req, res) => {
     try {
         if (!(await requireReady(req, res))) return;
-        const handle = String(req.body?.handle || '');
-        const code = String(req.body?.code || '').replace(/\D/g, '');
-        const row = handle && await req.db.get(
-            "SELECT * FROM learn_codes WHERE handle_hash = $1 AND purpose = 'reset' AND used_at IS NULL AND expires_at > now()", [sha256(handle)]);
-        if (!row) return fail(res, 400, 'CODE_EXPIRED', 'This code has expired. Ask for a new one.');
-        if (row.attempts >= MAX_TRIES) return fail(res, 400, 'CODE_LOCKED', 'Too many wrong codes. Ask for a new one.');
-        const tried = await req.db.get('UPDATE learn_codes SET attempts = attempts + 1 WHERE id = $1 RETURNING attempts', [row.id]);
-        if (!row.code_hash || code.length !== 6 || !sameHex(row.code_hash, hmac(`${handle}:${code}`))) {
-            return fail(res, 400, 'CODE_WRONG', 'This code is not right. Check the email and try again.', { tries_left: Math.max(0, MAX_TRIES - tried.attempts) });
-        }
+        const { row, refusal } = await checkResetCode(req.db, req.body);
+        if (refusal) return fail(res, ...refusal);
         const user = await req.db.get('SELECT * FROM users WHERE id = $1', [row.user_id]);
         const problem = await passwordProblem(req.body?.password, { email: user.email });
         if (problem) return fail(res, 400, `PASSWORD_${problem.toUpperCase()}`, PASSWORD_MESSAGES[problem]);
@@ -1061,10 +1131,12 @@ router.post('/password/reset', async (req, res) => {
         // Whoever knew the old password is signed out everywhere.
         await sessions.endAllForUser(req.db, user.id, 'password').catch(() => 0);
         await access.logAccess(req.db, { userId: user.id, actorId: user.id, action: 'password_reset' });
+        // The owner of the inbox is told, in case it was someone else.
+        mail(user.email, buildPasswordResetSuccessTemplate({ username: user.first_name }), { important: true });
         // A learner is signed in at once. Every other account signs in with its new password,
         // on the sign-in page, which opens its own platform too.
-        const refusal = user.role === 'learner' ? await websiteRefusal(req.db, user) : { code: 'SIGN_IN' };
-        if (refusal) return res.json({ ok: true, signed_in: false });
+        const elsewhere = user.role === 'learner' ? await websiteRefusal(req.db, user) : { code: 'SIGN_IN' };
+        if (elsewhere) return res.json({ ok: true, signed_in: false });
         return signedIn(req, res, user, { ok: true, signed_in: true, platforms: ['learning'] });
     } catch (err) {
         console.error('[site-auth] reset failed:', err.message);

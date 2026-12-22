@@ -209,10 +209,6 @@
     "title_verify": "Check your email",
     "title_new": "Create a new password",
     "title_done": "Password updated",
-    "step_account": "Email",
-    "step_verify": "Verify",
-    "step_new_password": "New password",
-    "step_of": "Step {{current}} of {{total}}",
     "intro_email": "Enter the email linked to your account and we'll send you a 6-digit code to reset your password.",
     "intro_otp": "Enter the 6-digit code sent to your email.",
     "intro_new_password": "Your email is verified. Choose a strong password you don't use anywhere else.",
@@ -237,7 +233,7 @@
     "new_password_label": "New password",
     "new_password_placeholder": "Enter a new password",
     "new_password_required": "Please enter a new password",
-    "new_password_min": "Must be at least 6 characters",
+    "new_password_min": "Use at least {{count}} characters",
     "confirm_password_label": "Confirm new password",
     "confirm_password_placeholder": "Re-enter the new password",
     "confirm_password_required": "Please confirm your password",
@@ -264,6 +260,8 @@
     "session_invalid": "Reset session is invalid. Please start again.",
     "session_expired": "This reset session has expired. Please request a new code.",
     "network_error": "We couldn't reach the server. Check your connection and try again.",
+    "mail_unavailable": "We cannot send emails right now. Please try again later.",
+    "too_many_codes": "You have already asked for 3 codes in the last hour. Use the latest one, or try again in an hour.",
     "generic_error": "Something went wrong. Please try again."
   },
   "forceChange": {

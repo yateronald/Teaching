@@ -279,7 +279,8 @@
   .au-tile:nth-child(3) { --shift: 32px; }
 }
 @media (max-width: 960px) {
-  .au { grid-template-columns: minmax(0, 1fr); }
+  /* The band keeps its own height: a short page does not stretch it. */
+  .au { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .au-side { position: relative; height: auto; gap: 16px; padding: 16px 18px 22px; }
   .au-brand { padding-right: 150px; }
   .au-brand img { width: 36px; height: 36px; }

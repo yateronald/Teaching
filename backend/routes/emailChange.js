@@ -4,6 +4,7 @@ const { emailInUse } = require('../services/emailIdentity');
 const router = express.Router();
 const { authenticateToken } = require('../middleware/auth');
 const { sendEmailChangeVerification, sendEmailChangeNotifications } = require('../emails/emailService');
+const { canSendNow } = require('../emails/brevoService');
 
 // Utils
 // Six digits from the secure generator: Math.random can be predicted, a code must not be.
@@ -51,6 +52,11 @@ router.post('/request', authenticateToken, async (req, res) => {
     );
     if ((day?.n || 0) >= DAY_REQUESTS || (day?.tries || 0) >= DAY_TRIES) {
       return res.status(429).json({ error: 'Too many codes asked for today. Please try again tomorrow.' });
+    }
+
+    // Asked before anything is written: a request whose code never leaves would block the next one.
+    if (!(await canSendNow())) {
+      return res.status(503).json({ error: 'We cannot send emails right now. Please try again later.', code: 'MAIL_UNAVAILABLE' });
     }
 
     // Invalidate previous pending requests for this user
@@ -166,6 +172,10 @@ router.post('/resend', authenticateToken, async (req, res) => {
 
     if (request.attempts >= DAY_TRIES) {
       return res.status(429).json({ error: 'Too many codes asked for today. Please try again tomorrow.' });
+    }
+
+    if (!(await canSendNow())) {
+      return res.status(503).json({ error: 'We cannot send emails right now. Please try again later.', code: 'MAIL_UNAVAILABLE' });
     }
 
     const newCode = generateCode();

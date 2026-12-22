@@ -17,6 +17,8 @@ const { hashPassword } = require('../middleware/auth');
 const sessions = require('../services/sessionService');
 const { passwordProblem, PASSWORD_MESSAGES } = require('../services/passwordPolicy');
 const { sendPasswordResetOTP, sendPasswordResetSuccess } = require('../emails/emailService');
+const { canSendNow } = require('../emails/brevoService');
+const resetAsks = require('../services/resetAsks');
 
 const router = express.Router();
 
@@ -41,9 +43,14 @@ function addMinutes(date, minutes) {
   return new Date(date.getTime() + minutes * 60000);
 }
 
+// The address as it was typed, without spaces or capitals. normalizeEmail() is not used here:
+// it drops what follows a hyphen at Yahoo (jean-paul@yahoo.com became jean@yahoo.com), so the
+// account was not found and no email left. Gmail dots and +tags are handled by userByEmail.
+const emailField = () => body('email').isString().bail().trim().toLowerCase().isLength({ max: 254 }).isEmail();
+
 // Request password reset: always respond success to avoid user enumeration
 router.post('/request', [
-  body('email').isEmail().normalizeEmail()
+  emailField()
 ], async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -56,6 +63,14 @@ router.post('/request', [
   const same = () => res.json({ success: true, expiresAt, attemptsLeft: TRIES_PER_CODE });
   try {
     const db = req.db;
+
+    // Said to everybody alike, before the account is looked up: no email can leave now, or
+    // this address has already asked for its codes of the hour.
+    if (resetAsks.full(email)) return res.status(429).json({ error: resetAsks.MESSAGE, code: 'RESET_LIMIT' });
+    if (!(await canSendNow())) {
+      return res.status(503).json({ error: 'We cannot send emails right now. Please try again later.', code: 'MAIL_UNAVAILABLE' });
+    }
+    resetAsks.add(email);
 
     const user = await userByEmail(db, email, 'id, username, first_name, email');
     // Always respond with success, even if user not found
@@ -93,7 +108,7 @@ router.post('/request', [
 
 // Verify OTP code and issue a short-lived reset token
 router.post('/verify', [
-  body('email').isEmail().normalizeEmail(),
+  emailField(),
   body('code').isLength({ min: 4, max: 12 })
 ], async (req, res) => {
   const errors = validationResult(req);
@@ -163,7 +178,7 @@ router.post('/verify', [
 
 // Complete password reset with token
 router.post('/reset', [
-  body('email').isEmail().normalizeEmail(),
+  emailField(),
   body('token').isString().isLength({ min: 10, max: 200 }),
   body('newPassword').isString()
 ], async (req, res) => {

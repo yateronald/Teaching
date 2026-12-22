@@ -619,10 +619,11 @@
   padding: 28px 0 24px;
 }
 
+/* The language menu opens below the band, over the card: the band does not cut it. */
 .cp-mobile-banner {
   display: none;
   position: relative;
-  overflow: hidden;
+  z-index: 3;
   isolation: isolate;
   margin: 0 -20px;
   padding: 16px 20px;
@@ -1201,7 +1202,8 @@
   .cp-login:not(.cp-force-desktop) .cp-mobile-banner { margin: 0 -14px; padding: 14px 16px; }
   .cp-login:not(.cp-force-desktop) .cp-centered-top,
   .cp-login:not(.cp-force-desktop) .cp-minimal-top { padding: 16px 14px 0; }
-  .cp-login:not(.cp-force-desktop) .cp-card { padding: 24px 18px 22px; border-radius: 14px; }
+  /* Its padding stays inside the screen: the page does not slide sideways. */
+  .cp-login:not(.cp-force-desktop) .cp-card { box-sizing: border-box; padding: 24px 18px 22px; border-radius: 14px; }
 }
 
 /* Explicit Mobile Preview Frame */
@@ -1213,7 +1215,7 @@
 .cp-force-mobile .cp-centered-top,
 .cp-force-mobile .cp-minimal-top { padding: 16px 14px 0; }
 .cp-force-mobile .cp-top-link span { display: none; }
-.cp-force-mobile .cp-card { padding: 22px 18px 20px; border-radius: 14px; }
+.cp-force-mobile .cp-card { box-sizing: border-box; padding: 22px 18px 20px; border-radius: 14px; }
 .cp-force-mobile .cp-card-title { font-size: 22px; }
 .cp-force-mobile .cp-centered-headline,
 .cp-force-mobile .cp-minimal-headline { font-size: 21px; }

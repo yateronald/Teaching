@@ -3,13 +3,11 @@ import { Button, ConfigProvider, Form, Input, Modal } from 'antd';
 import {
   ArrowLeftOutlined,
   CheckCircleFilled,
-  CheckOutlined,
   ClockCircleOutlined,
   CloseOutlined,
   ExclamationCircleFilled,
   LockOutlined,
   MailOutlined,
-  SafetyCertificateOutlined,
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
@@ -100,8 +98,12 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
   const code = digits.join('');
 
   const tr = (en: string, fr: string) => (String(i18n.language || '').startsWith('fr') ? fr : en);
-  const errorText = (res: { error?: string; code?: string }) =>
-    res.error === 'Network error' ? t('reset.network_error') : (passwordRefusal(res.code, tr) || t('reset.generic_error'));
+  const errorText = (res: { error?: string; code?: string }) => {
+    if (res.error === 'Network error') return t('reset.network_error');
+    if (res.code === 'MAIL_UNAVAILABLE') return t('reset.mail_unavailable');
+    if (res.code === 'RESET_LIMIT') return t('reset.too_many_codes');
+    return passwordRefusal(res.code, tr) || t('reset.generic_error');
+  };
 
   const resetState = () => {
     setStep('request');
@@ -231,16 +233,13 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
   };
 
   /* ── View ── */
-  const stepIndex = step === 'request' ? 0 : step === 'verify' ? 1 : 2;
-  const stepNames = [t('reset.step_account'), t('reset.step_verify'), t('reset.step_new_password')];
   const strength = strengthOf(newPassword);
   const checks = passwordChecks(newPassword);
   const strengthName = ['', t('reset.strength_weak'), t('reset.strength_fair'), t('reset.strength_good'), t('reset.strength_strong')][strength];
 
   const header = {
-    request: { icon: <MailOutlined />, title: t('reset.title_request'), text: <>{t('reset.intro_email')}</> },
+    request: { title: t('reset.title_request'), text: <>{t('reset.intro_email')}</> },
     verify: {
-      icon: <SafetyCertificateOutlined />,
       title: t('reset.title_verify'),
       text: (
         <>
@@ -251,8 +250,8 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
         </>
       ),
     },
-    reset: { icon: <LockOutlined />, title: t('reset.title_new'), text: <>{t('reset.intro_new_password')}</> },
-    done: { icon: <CheckOutlined />, title: t('reset.title_done'), text: <>{t('reset.done_text')}</> },
+    reset: { title: t('reset.title_new'), text: <>{t('reset.intro_new_password')}</> },
+    done: { title: t('reset.title_done'), text: <>{t('reset.done_text')}</> },
   }[step];
 
   return (
@@ -281,19 +280,7 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
             </button>
           </div>
 
-          {step !== 'done' && (
-            <div className="pr-progress">
-              <div className="pr-progress-bars" aria-hidden>
-                {[0, 1, 2].map(i => <span key={i} className={i < stepIndex ? 'is-done' : i === stepIndex ? 'is-current' : ''} />)}
-              </div>
-              <span className="pr-progress-label">
-                {t('reset.step_of', { current: stepIndex + 1, total: 3 })} · <b>{stepNames[stepIndex]}</b>
-              </span>
-            </div>
-          )}
-
           <div key={step} className="pr-stage">
-            <div className={`pr-icon is-${step}`}>{header.icon}</div>
             <h3 className="pr-title">{header.title}</h3>
             <p className="pr-text">{header.text}</p>
 
@@ -375,7 +362,7 @@ const PasswordResetModal: React.FC<Props> = ({ open, onClose, initialEmail = '',
                 <Form.Item name="newPassword" label={t('reset.new_password_label')} className="pr-item-tight"
                   rules={[
                     { required: true, message: t('reset.new_password_required') },
-                    { min: MIN_PASSWORD, message: t('reset.new_password_min') },
+                    { min: MIN_PASSWORD, message: t('reset.new_password_min', { count: MIN_PASSWORD }) },
                   ]}>
                   <Input.Password size="large" prefix={<LockOutlined />} placeholder={t('reset.new_password_placeholder')} autoComplete="new-password" autoFocus />
                 </Form.Item>

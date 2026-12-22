@@ -87,6 +87,14 @@ export const SERVER_ERRORS: Record<string, Record<Lang, string>> = {
     en: 'Too many wrong codes. Ask for a new one.',
     fr: 'Trop de codes erronés. Demandez-en un nouveau.',
   },
+  MAIL_UNAVAILABLE: {
+    en: 'We cannot send emails right now. Please try again later.',
+    fr: 'Nous ne pouvons pas envoyer d’emails pour le moment. Réessayez plus tard.',
+  },
+  RESET_LIMIT: {
+    en: 'You have already asked for 3 codes in the last hour. Use the latest one, or try again in an hour.',
+    fr: 'Vous avez déjà demandé 3 codes en une heure. Utilisez le dernier reçu, ou réessayez dans une heure.',
+  },
   CODE_USED: {
     en: 'This is already done. Please sign in.',
     fr: 'C’est déjà fait. Connectez-vous.',

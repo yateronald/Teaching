@@ -44,6 +44,7 @@ import { goalById } from '../studyPath/copy';
 import { PageHead } from '../workspace/Page';
 import { workspaceCopy } from '../workspace/copy';
 
+import { CONTACT_EMAIL } from '../../components/Landing/landingContent';
 import { LEGAL_PATHS } from '../../legal/paths';
 
 const TERMS_URL = (import.meta.env.VITE_TERMS_URL as string | undefined) || '';
@@ -115,11 +116,11 @@ function Field({ label, children, hint, right }: { label: string; children: Reac
   );
 }
 
-function PasswordInput({ c, value, onChange, autoComplete, id }: { c: Copy; value: string; onChange: (v: string) => void; autoComplete: string; id?: string }) {
+function PasswordInput({ c, value, onChange, autoComplete, id, autoFocus }: { c: Copy; value: string; onChange: (v: string) => void; autoComplete: string; id?: string; autoFocus?: boolean }) {
   const [show, setShow] = useState(false);
   return (
     <span className="ax-pass">
-      <input id={id} type={show ? 'text' : 'password'} value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} required maxLength={128} />
+      <input id={id} type={show ? 'text' : 'password'} value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} autoFocus={autoFocus} required maxLength={128} />
       <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? c.hidePassword : c.showPassword} title={show ? c.hidePassword : c.showPassword}>
         {show ? <EyeInvisibleOutlined /> : <EyeOutlined />}
       </button>
@@ -248,15 +249,15 @@ function ErrorLine({ text }: { text: string }) {
   return text ? <p className="ax-error" role="alert">{text}</p> : null;
 }
 
-function ExistingAccountAlert({ lang, next }: { lang: Lang; next: string }) {
+function ExistingAccountAlert({ lang, next, email }: { lang: Lang; next: string; email: string }) {
   const c = ACCOUNT_COPY[lang];
   return (
     <div className="ax-exists" role="alert">
       <p className="ax-exists-t">{c.emailExistsTitle}</p>
       <p className="ax-exists-p">{c.emailExistsText}</p>
       <div className="ax-exists-links">
-        <Link to={accountPath('signIn', lang, next)} className="lp-btn lp-btn-primary">{c.signIn}</Link>
-        <Link to={accountPath('forgot', lang)} className="lp-btn lp-btn-ghost">{c.forgot}</Link>
+        <Link to={accountPath('signIn', lang, next)} state={{ email }} className="lp-btn lp-btn-primary">{c.signIn}</Link>
+        <Link to={accountPath('forgot', lang)} state={{ email }} className="lp-btn lp-btn-ghost">{c.forgot}</Link>
       </div>
     </div>
   );
@@ -442,6 +443,7 @@ export function SignInPage({ lang }: { lang: Lang }) {
   const [renewal, setRenewal] = useState<PasswordRenewal | null>(null);
   const [newPassword, setNewPassword] = useState('');
   const linking = q.get('link') === 'google';
+  useTypedEmail(setEmail);
   // A page of the account's own platform to return to (its sign-in there has ended), or the wish to open it.
   const portalNext = safePortalNext(q.get('next'));
   const wantsPortal = !!portalNext || q.get('switch') === 'portal';
@@ -680,7 +682,7 @@ export function SignInPage({ lang }: { lang: Lang }) {
         )}
         <Field
           label={c.password}
-          right={!linking ? <Link to={accountPath('forgot', lang)} className="ax-inline-link">{c.forgot}</Link> : undefined}
+          right={!linking ? <Link to={accountPath('forgot', lang)} state={{ email: email.trim() }} className="ax-inline-link">{c.forgot}</Link> : undefined}
         >
           <PasswordInput c={c} value={password} onChange={setPassword} autoComplete="current-password" />
         </Field>
@@ -926,7 +928,7 @@ export function SignUpPage({ lang }: { lang: Lang }) {
     <Frame lang={lang} page="signUp" title={c.signUpTitle} sub={c.signUpSub}>
       <AuthTabs lang={lang} active="signUp" next={next} />
       <CheckoutIntentBanner lang={lang} next={next} />
-      {existingEmail && <ExistingAccountAlert lang={lang} next={next} />}
+      {existingEmail && <ExistingAccountAlert lang={lang} next={next} email={f.email.trim()} />}
       <form className="ax-form" onSubmit={e => { e.preventDefault(); send(); }}>
         {/* The two choices come first: they hold for both ways of signing up, Google and the form. */}
         <div className="ax-consent">
@@ -996,80 +998,218 @@ export function SignUpPage({ lang }: { lang: Lang }) {
 
 // ── Forgotten password ──
 
+const RESET_KEY = 'lfwn-reset';
+const RESET_MINUTES = 15;
+
+/**
+ * The code that was asked for. Kept for this tab only, without the code itself: a phone often
+ * reloads the page of the browser while the person reads the email in another app.
+ */
+function readReset(): { email: string; handle: string } | null {
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RESET_KEY) || 'null');
+    return r && typeof r.email === 'string' && typeof r.handle === 'string' && Number(r.until) > Date.now() ? r : null;
+  } catch {
+    return null;
+  }
+}
+function keepReset(r: { email: string; handle: string } | null) {
+  try {
+    if (r) sessionStorage.setItem(RESET_KEY, JSON.stringify({ ...r, until: Date.now() + RESET_MINUTES * 60_000 }));
+    else sessionStorage.removeItem(RESET_KEY);
+  } catch { /* private window: the page works without it */ }
+}
+
+/** The email typed on the page that led here (sign-in and forgotten password pass it to each other, never in the address). */
+function useTypedEmail(set: (email: string) => void) {
+  const { state } = useLocation();
+  const typed = (state as { email?: unknown } | null)?.email;
+  useEffect(() => {
+    if (typeof typed === 'string' && typed) set(typed);
+  }, [typed, set]);
+}
+
+/** Codes that ended: another one has to be asked for. */
+const CODE_OVER = new Set(['CODE_OLD', 'CODE_LOCKED', 'CODE_USED']);
+
 export function ForgotPage({ lang }: { lang: Lang }) {
   const c = ACCOUNT_COPY[lang];
   const navigate = useNavigate();
+  const [step, setStep] = useState<'email' | 'code' | 'password' | 'done'>('email');
   const [email, setEmail] = useState('');
   const [handle, setHandle] = useState('');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
+  const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [done, setDone] = useState(false);
+  const [note, setNote] = useState('');
+  /** Where a learner goes once the password is saved; null: the account signs in on the sign-in page. */
+  const [home, setHome] = useState<string | null>(null);
+  const codeBox = useRef<HTMLInputElement>(null);
+  useTypedEmail(setEmail);
 
-  const ask = async (ev: FormEvent) => {
-    ev.preventDefault();
+  useEffect(() => {
+    const kept = readReset();
+    if (!kept) return;
+    setEmail(kept.email);
+    setHandle(kept.handle);
+    setStep('code');
+  }, []);
+  useEffect(() => {
+    if (wait <= 0) return;
+    const t = setTimeout(() => setWait(w => w - 1), 1000);
+    return () => clearTimeout(t);
+  }, [wait]);
+
+  const run = async (job: () => Promise<void>) => {
+    if (busy) return;
     setBusy(true);
     setError('');
+    setNote('');
     try {
-      const data = await siteApi<{ handle: string }>('/site-auth/password/forgot', { body: { email, lang } });
-      setHandle(data.handle);
+      await job();
     } catch (e) {
-      setError(errorText(lang, asError(e)));
+      const err = asError(e);
+      if (step !== 'email' && CODE_OVER.has(err.code)) {
+        setCode('');
+        setWait(0);
+        setStep('code');
+      } else if (err.code === 'CODE_WRONG') {
+        setCode('');
+        codeBox.current?.focus();
+      }
+      setError(errorText(lang, err));
     } finally {
       setBusy(false);
     }
   };
-  const reset = async (ev: FormEvent) => {
-    ev.preventDefault();
-    setBusy(true);
-    setError('');
-    try {
-      const data = await siteApi<{ signed_in: boolean; user?: SiteUser; access?: SiteAccess }>('/site-auth/password/reset', { body: { handle, code, password } });
-      if (data.signed_in && data.user && data.access) {
-        storePortalToken(null);
-        signedIn({ user: data.user, access: data.access });
-        navigate(accountPath('account', lang), { replace: true });
-      } else setDone(true);
-    } catch (e) {
-      setError(errorText(lang, asError(e)));
-    } finally {
-      setBusy(false);
+
+  const ask = (again = false) => run(async () => {
+    const to = email.trim();
+    const data = await siteApi<{ handle: string; resend_in?: number }>('/site-auth/password/forgot', { body: { email: to, lang } });
+    setEmail(to);
+    setHandle(data.handle);
+    setCode('');
+    setWait(data.resend_in || 60);
+    keepReset({ email: to, handle: data.handle });
+    setStep('code');
+    if (again) {
+      setNote(c.codeSentAgain);
+      codeBox.current?.focus();
     }
+  });
+
+  const check = (value: string) => run(async () => {
+    await siteApi('/site-auth/password/check', { body: { handle, code: value } });
+    setStep('password');
+  });
+
+  const typeCode = (raw: string) => {
+    const value = raw.replace(/\D/g, '').slice(0, 6);
+    setCode(value);
+    if (error) setError('');
+    // The sixth digit (typed, pasted, or filled by the phone) checks the code by itself.
+    if (value.length === 6 && value !== code) void check(value);
   };
 
-  if (done) {
+  const save = () => run(async () => {
+    const data = await siteApi<{ signed_in: boolean; user?: SiteUser; access?: SiteAccess }>('/site-auth/password/reset', { body: { handle, code, password } });
+    keepReset(null);
+    setPassword('');
+    if (data.signed_in && data.user && data.access) {
+      storePortalToken(null);
+      signedIn({ user: data.user, access: data.access });
+      setHome(data.access.plan === 'exam' ? habitPath('examPractice', lang) : hubPath(lang));
+    }
+    setStep('done');
+  });
+
+  const otherEmail = () => {
+    keepReset(null);
+    setHandle('');
+    setCode('');
+    setWait(0);
+    setError('');
+    setNote('');
+    setStep('email');
+  };
+
+  const back = <div className="ax-links"><Link to={accountPath('signIn', lang)} state={{ email }}>{c.backToSignIn}</Link></div>;
+
+  if (step === 'done') {
     return (
-      <Frame lang={lang} page="forgot" title={c.forgotTitle} sub={c.resetDone} aside={false}>
-        <Link to={accountPath('signIn', lang)} className="lp-btn lp-btn-primary">{c.backToSignIn}</Link>
+      <Frame lang={lang} page="forgot" title={c.resetDoneTitle} sub={home ? c.resetDoneSignedIn : c.resetDone}>
+        <button type="button" className="lp-btn lp-btn-primary ax-submit" autoFocus
+          onClick={() => (home ? navigate(home, { replace: true }) : navigate(accountPath('signIn', lang), { replace: true, state: { email } }))}>
+          {home ? c.resetContinue : AUTH_COPY[lang].submit}<ArrowRightOutlined />
+        </button>
       </Frame>
     );
   }
-  return (
-    <Frame lang={lang} page="forgot" title={c.forgotTitle} sub={handle ? c.resetCodeSub(email) : c.forgotSub} aside={false}>
-      {!handle ? (
-        <form className="ax-form" onSubmit={ask}>
-          <Field label={c.email}>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required maxLength={254} />
-          </Field>
-          <ErrorLine text={error} />
-          <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy}>{busy ? <LoadingOutlined /> : <MailOutlined />}{c.sendCode}</button>
-        </form>
-      ) : (
-        <form className="ax-form" onSubmit={reset}>
-          <Field label={c.codeLabel}>
-            <input className="ax-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code}
-              onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} required autoFocus />
-          </Field>
+
+  if (step === 'password') {
+    return (
+      <Frame lang={lang} page="forgot" title={c.newPasswordTitle} sub={c.newPasswordSub}>
+        <form key="password" className="ax-form" onSubmit={e => { e.preventDefault(); void save(); }}>
+          {/* For password managers: the account whose password changes. */}
+          <input type="email" value={email} autoComplete="username" readOnly hidden />
           <Field label={c.newPassword} hint={c.passwordHint}>
-            <PasswordInput c={c} value={password} onChange={setPassword} autoComplete="new-password" />
+            <PasswordInput c={c} value={password} onChange={v => { setPassword(v); if (error) setError(''); }} autoComplete="new-password" autoFocus />
             <PasswordStrengthMeter password={password} c={c} />
           </Field>
           <ErrorLine text={error} />
-          <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy || code.length !== 6}>{busy ? <LoadingOutlined /> : <LockOutlined />}{c.resetButton}</button>
+          <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy || !password}>
+            {busy ? <LoadingOutlined /> : <LockOutlined />}{c.resetButton}
+          </button>
         </form>
-      )}
-      <div className="ax-links"><Link to={accountPath('signIn', lang)}>{c.backToSignIn}</Link></div>
+        {back}
+      </Frame>
+    );
+  }
+
+  if (step === 'code') {
+    return (
+      <Frame lang={lang} page="forgot" title={c.codeTitle} sub={c.resetCodeSub(email)}>
+        {/* Each step has its own form (key): its field is a new one and takes the cursor. */}
+        <form key="code" className="ax-form" onSubmit={e => { e.preventDefault(); void check(code); }}>
+          <Field label={c.codeLabel}>
+            <input ref={codeBox} className="ax-code" inputMode="numeric" autoComplete="one-time-code" maxLength={12} value={code}
+              onChange={e => typeCode(e.target.value)} readOnly={busy} required autoFocus />
+          </Field>
+          <ErrorLine text={error} />
+          {note && <p className="ax-hint is-ok" role="status">{note}</p>}
+          <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy || code.length !== 6}>
+            {busy && <LoadingOutlined />}{c.codeContinue}
+          </button>
+        </form>
+        <div className="ax-links ax-code-links">
+          <button type="button" className="ax-linkbtn" onClick={() => void ask(true)} disabled={wait > 0 || busy}>{wait > 0 ? c.resendIn(wait) : c.resend}</button>
+          <button type="button" className="ax-linkbtn" onClick={otherEmail} disabled={busy}>{c.changeEmail}</button>
+        </div>
+        <details className="ax-noemail">
+          <summary>{c.noEmailTitle}<DownOutlined aria-hidden /></summary>
+          <ul>
+            <li>{c.noEmailSpam}</li>
+            <li>{c.noEmailTypo(email)}</li>
+            <li>{c.noEmailGoogle}</li>
+            <li>{c.noEmailContact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          </ul>
+        </details>
+      </Frame>
+    );
+  }
+
+  return (
+    <Frame lang={lang} page="forgot" title={c.forgotTitle} sub={c.forgotSub}>
+      <form key="email" className="ax-form" onSubmit={e => { e.preventDefault(); void ask(); }}>
+        <Field label={c.email}>
+          <input type="email" value={email} onChange={e => { setEmail(e.target.value); if (error) setError(''); }} autoComplete="username" required maxLength={254} />
+        </Field>
+        <ErrorLine text={error} />
+        <button type="submit" className="lp-btn lp-btn-primary ax-submit" disabled={busy}>{busy ? <LoadingOutlined /> : <MailOutlined />}{c.sendCode}</button>
+      </form>
+      {back}
     </Frame>
   );
 }
@@ -1160,7 +1300,7 @@ export function CompletePage({ lang }: { lang: Lang }) {
   return (
     <Frame lang={lang} page="complete" title={c.completeTitle} sub={pending ? c.completeSub(pending.email) : undefined}>
       <CheckoutIntentBanner lang={lang} next={googleNext} />
-      {existingEmail && <ExistingAccountAlert lang={lang} next={hubPath(lang)} />}
+      {existingEmail && <ExistingAccountAlert lang={lang} next={hubPath(lang)} email={pending?.email || ''} />}
       {pending ? (
         <form className="ax-form" onSubmit={submit}>
           <div className="ax-form-split">

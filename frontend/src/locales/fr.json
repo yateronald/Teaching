@@ -209,10 +209,6 @@
     "title_verify": "Vérifiez vos e-mails",
     "title_new": "Créez un nouveau mot de passe",
     "title_done": "Mot de passe mis à jour",
-    "step_account": "E-mail",
-    "step_verify": "Vérification",
-    "step_new_password": "Nouveau mot de passe",
-    "step_of": "Étape {{current}} sur {{total}}",
     "intro_email": "Saisissez l'e-mail associé à votre compte : nous vous enverrons un code à 6 chiffres pour réinitialiser votre mot de passe.",
     "intro_otp": "Saisissez le code à 6 chiffres envoyé à votre adresse e-mail.",
     "intro_new_password": "Votre e-mail est vérifié. Choisissez un mot de passe robuste que vous n'utilisez nulle part ailleurs.",
@@ -237,7 +233,7 @@
     "new_password_label": "Nouveau mot de passe",
     "new_password_placeholder": "Saisissez un nouveau mot de passe",
     "new_password_required": "Veuillez saisir un nouveau mot de passe",
-    "new_password_min": "Doit contenir au moins 6 caractères",
+    "new_password_min": "Utilisez au moins {{count}} caractères",
     "confirm_password_label": "Confirmer le nouveau mot de passe",
     "confirm_password_placeholder": "Saisissez-le à nouveau",
     "confirm_password_required": "Veuillez confirmer votre mot de passe",
@@ -264,6 +260,8 @@
     "session_invalid": "La session de réinitialisation est invalide. Veuillez recommencer.",
     "session_expired": "Cette session de réinitialisation a expiré. Demandez un nouveau code.",
     "network_error": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "mail_unavailable": "Nous ne pouvons pas envoyer d’e-mails pour le moment. Réessayez plus tard.",
+    "too_many_codes": "Vous avez déjà demandé 3 codes en une heure. Utilisez le dernier reçu, ou réessayez dans une heure.",
     "generic_error": "Une erreur est survenue. Veuillez réessayer."
   },
   "forceChange": {

@@ -98,4 +98,28 @@ function resetCode({ lang, name, code }) {
     return { subject, html: baseHtml({ subject, preheader: subject, title: fr ? 'Nouveau mot de passe' : 'New password', bodyHtml, lang }), text };
 }
 
-module.exports = require('../language').inMailLanguage({ signupCode, existingAccount, googleLinked, resetCode });
+/**
+ * A new password was asked on the public page for a company account, which chooses it on its
+ * company's own sign-in page. `signInUrl` is empty when that page is not known.
+ */
+function resetAtCompany({ lang, name, company, signInUrl }) {
+    const fr = lang === 'fr';
+    const subject = fr ? 'Votre nouveau mot de passe' : 'Your new password';
+    const who = company ? escapeHtml(company) : (fr ? 'votre entreprise' : 'your company');
+    const bodyHtml = `
+      ${hello(name, fr)}
+      ${p(fr
+        ? `Votre compte est celui de <strong>${who}</strong>. Il a sa propre page de connexion : c’est là que vous pouvez choisir un nouveau mot de passe, avec « Mot de passe oublié ? ».`
+        : `Your account belongs to <strong>${who}</strong>. It has its own sign-in page: that is where you can choose a new password, with “Forgot password?”.`)}
+      ${signInUrl
+        ? ctaButton({ label: fr ? 'Ouvrir la page de mon entreprise' : 'Open my company’s page', href: signInUrl })
+        : p(fr ? 'Demandez l’adresse de cette page au responsable de votre entreprise.' : 'Ask your company manager for the address of that page.')}
+      ${infoStrip({ tone: 'muted', text: fr ? 'Si vous n’avez rien demandé, ignorez cet email : votre mot de passe ne change pas.' : 'If you did not ask for it, ignore this email: your password stays the same.' })}`;
+    const plain = company || (fr ? 'votre entreprise' : 'your company');
+    const text = fr
+        ? `Votre compte est celui de ${plain}. Choisissez un nouveau mot de passe sur sa page de connexion${signInUrl ? ` : ${signInUrl}` : ', dont l’adresse vous est donnée par votre responsable.'}`
+        : `Your account belongs to ${plain}. Choose a new password on its sign-in page${signInUrl ? `: ${signInUrl}` : '. Your company manager can give you its address.'}`;
+    return { subject, html: baseHtml({ subject, preheader: subject, title: subject, bodyHtml, lang }), text };
+}
+
+module.exports = require('../language').inMailLanguage({ signupCode, existingAccount, googleLinked, resetCode, resetAtCompany });
