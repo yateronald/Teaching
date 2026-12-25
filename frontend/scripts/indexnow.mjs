@@ -110,7 +110,7 @@ async function writeState(file, urls) {
 
 const MEANING = {
   400: 'the request is not in the expected format',
-  403: 'the key was refused: is the key file online?',
+  403: 'the key is not accepted yet. The key file is online (checked just before), so on a first sending wait a few hours, then run the same command again',
   422: 'some addresses do not belong to the site, or the key does not match',
   429: 'too many requests: wait a few hours, then run the same command again',
 };
@@ -124,7 +124,9 @@ async function post(key, urlList) {
   });
   // 202: received, the key will be checked a little later.
   if (res.status === 200 || res.status === 202) return res.status;
-  throw new Error(`IndexNow answered ${res.status}${MEANING[res.status] ? ` (${MEANING[res.status]})` : ''}`);
+  // Its own words say more than the number, e.g. that the site is still being verified.
+  const said = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 300);
+  throw new Error(`IndexNow answered ${res.status}${MEANING[res.status] ? ` (${MEANING[res.status]})` : ''}${said ? `\n  Its message: ${said}` : ''}`);
 }
 
 /** The engines check the key at this address: without it, everything would be refused. */

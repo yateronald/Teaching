@@ -63,7 +63,14 @@
 .hp-door.is-live { --shutter: #1d4574; background: var(--blue); }
 .hp-door.is-online { --shutter: #b43a4a; background: var(--red); }
 .hp-window { position: relative; height: clamp(200px, 29vh, 290px); overflow: hidden; background: #0a1633; perspective: 1500px; }
-.lp .hp-window img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.lp .hp-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transition: transform 1s var(--ease); }
+/* On a low window (phone, short screen) the faces stay in view, not the desk. */
+.lp .hp-door.is-online .hp-window img { object-position: 50% 10%; }
+/* Two narrow columns (tablet): a lower window, so the teacher and both students show. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hp-window { height: clamp(176px, 25vw, 240px); }
+  .lp .hp-door.is-live .hp-window img { object-position: 78% 28%; }
+}
 .hp-door:hover .hp-window img { transform: scale(1.045); }
 .hp-leaf {
   position: absolute; top: 0; bottom: 0; width: 50.3%; visibility: hidden; backface-visibility: hidden;

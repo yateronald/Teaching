@@ -34,7 +34,7 @@ export async function countCatalog(root) {
   const byCategory = {};
   for (const c of COURSES) byCategory[c.category] = (byCategory[c.category] ?? 0) + 1;
   return {
-    files: Object.keys(out.metafile.inputs).filter(f => f !== '<stdin>').map(f => path.resolve(root, f)),
+    files: Object.keys(out.metafile.inputs).filter(f => !f.startsWith('<')).map(f => path.resolve(root, f)),
     counts: {
       COURSE_COUNT: COURSES.length,
       LESSON_COUNT: COURSES.reduce((n, c) => n + c.lessonCount, 0),

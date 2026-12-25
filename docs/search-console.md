@@ -297,6 +297,8 @@ node scripts/indexnow.mjs --state=/home/deploy/apps/.indexnow-state.json --dist=
 - **✓ … addresses sent (answer 200)** or **(answer 202)**: done.
 - **Nothing new to send**: no page has changed since the last time. This is fine.
 - **is not online yet**: the update is not finished, or it did not work. Wait, then try again.
+- **403**: the key is not accepted yet. This can happen the first time, while the key is being
+  checked. Wait a few hours, then run the same line again.
 - **429**: too many messages. Wait a few hours, then run the same line again. It sends only
   what is left.
 
