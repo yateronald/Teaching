@@ -5,12 +5,12 @@ import { BRAND_LOGO, CONTACT_EMAIL, LANDING, PATHS, type Lang } from './landingC
 import { LanguageLinks } from './LanguageMenu';
 import { EXAM_SIMULATOR_PATHS, OFFERS_PATHS, TOPIC_PATHS, type TopicId } from './sitePages';
 import { TOPICS } from './topicContent';
-import { LEARN_HOME } from '../../learn/entry';
 import { LEGAL_PATHS } from '../../legal/paths';
+import { publicAddress } from '../../locale/addresses';
 
 const LEARN_LINKS: Record<Lang, [string, string][]> = {
-  en: [['Free French courses', '/learn/'], ['Free level test', '/learn/french-level-test/'], ['French games', '/learn/games/']],
-  fr: [['Cours de français gratuits', '/fr/apprendre/'], ['Test de niveau gratuit', '/fr/apprendre/test-de-niveau/'], ['Jeux de français', '/fr/apprendre/jeux/']],
+  en: [['All online courses', '/learn/'], ['Free level test', '/learn/french-level-test/'], ['French games', '/learn/games/']],
+  fr: [['Tous les cours en ligne', '/fr/apprendre/'], ['Test de niveau gratuit', '/fr/apprendre/test-de-niveau/'], ['Jeux de français', '/fr/apprendre/jeux/']],
 };
 
 const COURSE_TOPICS: TopicId[] = ['online', 'business', 'kids'];
@@ -31,7 +31,7 @@ interface Props {
  */
 const SiteFooter: React.FC<Props> = ({ lang, sectionBase = '', onDemo }) => {
   const f = LANDING[lang].footer;
-  const href = (h: string) => (h.startsWith('#') ? `${sectionBase}${h}` : h);
+  const href = (h: string) => publicAddress(h.startsWith('#') ? `${sectionBase}${h}` : h);
   return (
     <footer className="lp-footer">
       <div className="lp-wrap">
@@ -51,13 +51,19 @@ const SiteFooter: React.FC<Props> = ({ lang, sectionBase = '', onDemo }) => {
               {f.examLinks.map(x => <li key={x.topic}><Link to={TOPIC_PATHS[x.topic][lang]}>{x.label}</Link></li>)}
             </ul>
           </nav>
-          <nav aria-label={f.courses}>
-            <p className="lp-footer-title">{f.courses}</p>
+          <nav aria-label={f.live}>
+            <p className="lp-footer-title">{f.live}</p>
             <ul>
               {COURSE_TOPICS.map(id => <li key={id}><Link to={TOPIC_PATHS[id][lang]}>{TOPICS[lang][id].name}</Link></li>)}
               <li><Link to={OFFERS_PATHS[lang]}>{OFFERS_LABEL[lang]}</Link></li>
-              {f.courseLinks.map(x => <li key={x.label}><a href={href(x.href)}>{x.label}</a></li>)}
-              {LEARN_LINKS[lang].map(([label, to]) => <li key={to}><Link to={to} className={to === LEARN_HOME[lang] ? 'lp-footer-learn' : undefined}>{label}</Link></li>)}
+              {f.liveLinks.map(x => <li key={x.label}><a href={href(x.href)}>{x.label}</a></li>)}
+            </ul>
+          </nav>
+          <nav aria-label={f.online}>
+            <p className="lp-footer-title">{f.online}</p>
+            <ul>
+              {LEARN_LINKS[lang].map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+              {f.onlineLinks.map(x => <li key={x.label}><a href={href(x.href)}>{x.label}</a></li>)}
             </ul>
           </nav>
           <nav aria-label={f.company}>

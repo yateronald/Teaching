@@ -17,13 +17,13 @@ import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
 import { DRILL_COPY } from './copy';
 import { DrillCard } from './DrillCard';
-import { drillLevels, drillsOf, drillsPath } from './meta';
+import { practiceListJsonLd } from '../schema';
+import { drillLevels, drillPath, drillsOf, drillsPath } from './meta';
 import { TRY } from './try';
 import type { DrillFormat, DrillMeta, DrillSkill } from './types';
 import '../practice.css';
 import './drills.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 const FORMATS: DrillFormat[] = ['workshop', 'story', 'hunt', 'exam'];
 /** With every level on the page, each one shows its first practices: one row of four,
  * two rows of three (the CSS shows six then), or two rows of two on a phone.
@@ -85,9 +85,10 @@ export default function DrillLibraryPage({ lang, skill }: { lang: Lang; skill: D
   ].filter(g => g.list.length);
   const seeAll = (open: () => void) => { open(); document.getElementById('dr-list-title')?.scrollIntoView({ block: 'start' }); };
   const href = drillsPath(skill, lang);
-  const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.title.join(' '), description: s.metaDescription, url: `${SITE}${href}`, inLanguage: lang,
-  };
+  const jsonLd = practiceListJsonLd({
+    lang, path: href, name: s.title.join(' '), description: s.metaDescription, items: all.map(d => ({ name: d.title, path: drillPath(d, lang) })),
+    trail: [[P[lang].crumb, practicePath(lang)], [s.crumb, href]],
+  });
   return (
     <LearnShell lang={lang} alternates={{ en: drillsPath(skill, 'en'), fr: drillsPath(skill, 'fr') }}
       seo={{ title: s.metaTitle, description: s.metaDescription, path: href, jsonLd, image: absoluteMediaUrl(imageUrl(all[0].image)) }}>

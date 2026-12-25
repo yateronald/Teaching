@@ -288,7 +288,7 @@ const lessons: Lesson[] = [
           ['Je souhaite réagir à votre récent dossier…', b('I wish to respond to your recent feature…', 'Entrée dynamique citant l’article')],
           ['En somme, plutôt que de…', b('In short, rather than…', 'Transition vers la solution finale')],
           ['Il serait plus judicieux de…', b('It would be wiser to…', 'Proposition constructive au conditionnel')],
-          ['Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.', b('Yours faithfully (formal newspaper closing)', 'Formule de politesse finale formelle')],
+          ['Veuillez agréer, Madame, Monsieur, mes salutations distinguées.', b('Yours faithfully (formal newspaper closing)', 'Formule de politesse finale formelle')],
         ],
       ),
       mc(
@@ -330,11 +330,11 @@ const lessons: Lesson[] = [
       ),
       ord(
         P.order,
-        'Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.',
+        'Veuillez agréer, Madame, Monsieur, mes salutations distinguées.',
         {
-          tr: b('Please accept, Madam/Sir, the expression of my distinguished regards.', 'Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.'),
+          tr: b('Please accept, Madam/Sir, my distinguished regards.', 'Veuillez agréer, Madame, Monsieur, mes salutations distinguées.'),
           extra: ['merci'],
-          explain: b('Veuillez agréer, + Madame, Monsieur, + l’expression de mes salutations distinguées.', 'Formule épistolaire standard et sans faute pour conclure une lettre au journal.'),
+          explain: b('Veuillez agréer, + Madame, Monsieur, + mes salutations distinguées.', 'Formule épistolaire standard et sans faute pour conclure une lettre au journal.'),
         },
       ),
       write(
@@ -347,7 +347,7 @@ const lessons: Lesson[] = [
           b('Three non-overlapping arguments supported by concrete examples', 'Trois arguments distincts étayés par des exemples concrets'),
           b('Fair concession + rebuttal + policy fix within 210–255 words', 'Concession loyale, réfutation, proposition concrète et 210–255 mots'),
         ],
-        'Madame, Monsieur,\n\nVotre récent article proposant d’interdire totalement les locations meublées de courte durée dans nos centres-villes pose une question légitime. Si la crise du logement appelle des réponses fermes, une prohibition absolue me paraît pourtant contre-productive.\n\nTout d’abord, il convient de distinguer les investisseurs commerciaux des habitants ordinaires. Dans mon immeuble, par exemple, deux jeunes familles louent leur appartement quinze jours en août pendant leurs vacances afin de boucler leur budget annuel, sans retirer aucun bien du marché locatif.\n\nEnsuite, ces hébergements soutiennent la diversité économique locale. Lors de festivals ou de congrès, les hôtels affichent vite complet ; accueillir des visiteurs chez l’habitant fait alors travailler les boulangeries, cafés et librairies de quartier.\n\nEnfin, une interdiction radicale encouragerait inévitablement un marché parallèle de sous-locations non déclarées, bien plus difficile à contrôler pour les inspecteurs municipaux.\n\nCertes, il est indéniable que l’achat d’immeubles entiers pour le seul tourisme chasse les résidents permanents et fragilise les écoles de quartier. Toutefois, ce glissement résulte d’un manque d’encadrement, non de l’hébergement occasionnel lui-même.\n\nPlutôt que de tout fermer, la ville gagnerait à imposer un enregistrement numérique bloquant automatiquement chaque logement au-delà de quatre-vingt-dix nuits par an. Réguler les excès protège mieux les habitants qu’une interdiction aveugle.\n\nVeuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.\n\nNadia Benali',
+        'Madame, Monsieur,\n\nVotre récent article proposant d’interdire totalement les locations meublées de courte durée dans nos centres-villes pose une question légitime. Si la crise du logement appelle des réponses fermes, une prohibition absolue me paraît pourtant contre-productive.\n\nTout d’abord, il convient de distinguer les investisseurs commerciaux des habitants ordinaires. Dans mon immeuble, par exemple, deux jeunes familles louent leur appartement quinze jours en août pendant leurs vacances afin de boucler leur budget annuel, sans retirer aucun bien du marché locatif.\n\nEnsuite, ces hébergements soutiennent la diversité économique locale. Lors de festivals ou de congrès, les hôtels affichent vite complet ; accueillir des visiteurs chez l’habitant fait alors travailler les boulangeries, cafés et librairies de quartier.\n\nEnfin, une interdiction radicale encouragerait inévitablement un marché parallèle de sous-locations non déclarées, bien plus difficile à contrôler pour les inspecteurs municipaux.\n\nCertes, il est indéniable que l’achat d’immeubles entiers pour le seul tourisme chasse les résidents permanents et fragilise les écoles de quartier. Toutefois, ce glissement résulte d’un manque d’encadrement, non de l’hébergement occasionnel lui-même.\n\nPlutôt que de tout fermer, la ville gagnerait à imposer un enregistrement numérique bloquant automatiquement chaque logement au-delà de quatre-vingt-dix nuits par an. Réguler les excès protège mieux les habitants qu’une interdiction aveugle.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nNadia Benali',
         {
           phrases: ['Si la crise du logement appelle…', 'Tout d’abord, il convient de distinguer…', 'Certes, il est indéniable que…', 'Plutôt que de tout fermer…'],
         },

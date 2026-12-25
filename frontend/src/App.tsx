@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useState } from 'react';
+import { unstable_HistoryRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { createSiteHistory } from './locale/history';
 import { CLASS_ROLES } from './utils/roles';
 import LandingPage from './components/Landing/LandingPage';
 // Loaded with the landing page (not on demand): these pages arrive pre-rendered,
@@ -418,8 +419,10 @@ export function SiteRoutes() {
 }
 
 function App() {
+  // The browser's own history, which also knows the addresses of Hindi and Punjabi (/hi/…, /pa/…).
+  const [history] = useState(createSiteHistory);
   return (
-    <Router>
+    <Router history={history}>
       <SiteRoutes />
     </Router>
   );

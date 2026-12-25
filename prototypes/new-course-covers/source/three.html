@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Jakarta;src:url(lib/plus-jakarta-sans-latin-v12.woff2);font-weight:200 800}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:675px;overflow:hidden;font-family:Jakarta;position:relative}
+canvas{position:absolute;inset:0;width:1200px;height:675px}
+h1{position:absolute;left:62px;bottom:60px;color:#fdf3df;font-size:var(--fs,92px);line-height:1;font-weight:800;letter-spacing:-3px;white-space:pre-line}
+h1 i{font-style:normal;margin-right:-.13em}</style><body><canvas id="c" width="1200" height="675"></canvas><h1 id="t"></h1>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'a/geometries/RoundedBoxGeometry.js';
+const q=new URLSearchParams(location.search), which=q.get('c'), N=Number(q.get('n')??140);
+const COL={navy:'#16336b',deep:'#0f2450',blue:'#2456c9',cream:'#f6ead2',white:'#fbf7ee',red:'#d23f31',gold:'#f0a92e',teal:'#12897c',coral:'#ef7358',ink:'#14264d',sand:'#e6cfa2'};
+const r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:false,preserveDrawingBuffer:true});
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.setPixelRatio(1);
+const s=new T.Scene();
+const M=(c,o={})=>new T.MeshStandardMaterial({color:COL[c]??c,roughness:.62,metalness:0,...o});
+const add=(g,m,x,y,z,ry=0,p=s)=>{const o=new T.Mesh(g,typeof m==='string'?M(m):m);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,c,x,y,z,ry=0,rad=.05,p=s)=>add(new RoundedBoxGeometry(w,h,d,5,Math.min(rad,w/2.01,h/2.01,d/2.01)),c,x,y+h/2,z,ry,p);
+const cyl=(rt,rb,h,c,x,y,z,p=s,seg=48)=>add(new T.CylinderGeometry(rt,rb,h,seg),c,x,y+h/2,z,0,p);
+const room=(floor,wall)=>{const f=new T.Mesh(new T.PlaneGeometry(80,80),M(floor,{roughness:.9}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);const w=new T.Mesh(new T.PlaneGeometry(80,40),M(wall,{roughness:.95}));w.position.set(0,10,-3.4);w.receiveShadow=true;s.add(w)};
+const cam=new T.PerspectiveCamera(26,1200/675,.1,100);
+let look=new T.Vector3(-1.55,1.42,0);cam.position.set(-.3,3.4,12.2);
+let title='',fs='';const view=(x,y,d)=>{look.set(x,y,0);cam.position.set(x+1.1,y+1.95,d)};
+function shapeSolid(pts,depth,c,x,y,z,ry=0,bev=.03){const sh=new T.Shape();pts.forEach(([a,b],i)=>i?sh.lineTo(a,b):sh.moveTo(a,b));const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:32});g.translate(0,0,-depth/2);return add(g,c,x,y,z,ry)}
+
+const scenes={
+ civ(){ room('navy','navy');title='L’examen\ncivique';view(-.42,1.86,13.1);
+  // colour plinths
+  box(4.7,.42,2.5,'blue',1.35,0,-.7,0,.07);
+  // temple
+  const y=.42;box(3.9,.16,1.95,'cream',1.35,y,-.75,0,.03);box(3.62,.16,1.72,'cream',1.35,y+.16,-.8,0,.03);box(3.36,.16,1.5,'cream',1.35,y+.32,-.85,0,.03);
+  const b=y+.48;box(2.75,1.55,.75,'sand',1.35,b,-1.15,0,.02);box(.56,1.08,.06,'navy',1.35,b,-.755,0,.02);
+  for(let i=0;i<6;i++){const x=1.35-1.4+i*.56;cyl(.112,.135,1.42,'white',x,b+.06,-.42);box(.33,.07,.33,'white',x,b,-.42,0,.015);box(.34,.08,.34,'white',x,b+1.47,-.42,0,.015)}
+  box(3.3,.24,1.42,'cream',1.35,b+1.55,-.82,0,.02);
+  shapeSolid([[-1.78,0],[1.78,0],[0,.78]],1.36,'cream',1.35,b+1.82,-.82,0,.04);
+  shapeSolid([[-1.2,0],[1.2,0],[0,.52]],.04,'red',1.35,b+1.93,-.1,0,.01);
+  // flag
+  const fx=1.35,fy=b+2.62;cyl(.022,.022,1.0,'gold',fx,fy-.1,-.82);
+  const fg=(c,k)=>{const g=new T.BoxGeometry(.3,.52,.03,10,1,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)+k*.3+.17;p.setX(i,X);p.setZ(i,p.getZ(i)+Math.sin(X*6.2)*.055)}g.computeVertexNormals();add(g,c,fx,fy+.6,-.82)};
+  fg('blue',0);fg('white',1);fg('red',2);
+  // ballot box and envelopes
+  const bx=new T.Group();s.add(bx);bx.position.set(3.05,0,1.25);bx.rotation.y=-.42;
+  box(1.25,1.02,1.0,'teal',0,0,0,0,.07,bx);box(1.36,.15,1.1,'white',0,1.02,0,0,.05,bx);box(.72,.02,.1,'ink',0,1.165,0,0,.008,bx);
+  const en=box(.62,.52,.03,'cream',0,1.0,0,0,.01,bx);en.position.y=1.36;en.rotation.z=.09;const flap=new T.Shape();flap.moveTo(-.3,.26);flap.lineTo(.3,.26);flap.lineTo(0,-.02);const fl=add(new T.ExtrudeGeometry(flap,{depth:.012,bevelEnabled:false}),'sand',0,1.36,.016,0,bx);fl.rotation.z=.09;
+  // loose blocks
+  box(.52,.52,.52,'gold',-.62,0,1.15,.35,.06);box(.52,.52,.52,'red',.05,0,1.45,-.2,.06);box(.44,.44,.44,'cream',-.58,.52,1.15,.7,.06);
+ },
+ cam(){ room('teal','teal');title='L’entretien\nCampus\nFrance';fs='84px';view(-.36,1.04,10.5);
+  // suitcase
+  const g=new T.Group();s.add(g);g.position.set(2.35,.12,-.35);g.rotation.y=-.3;
+  box(2.35,1.75,.86,'coral',0,0,0,0,.2,g);for(const x of[-.72,.72]){box(.17,1.77,.89,'cream',x,-.01,0,0,.05,g);box(.24,.16,.06,'gold',x,.98,.44,0,.02,g)}
+  const h=new T.Mesh(new T.TorusGeometry(.32,.062,20,48,Math.PI),M('ink'));h.position.set(0,1.75,0);h.castShadow=true;g.add(h);
+  for(const x of[-.85,.85])cyl(.1,.1,.12,'ink',x,-.12,0,g);
+  // books
+  const bk=(w,c,y,ry,x=-.05,z=.35)=>{const k=new T.Group();s.add(k);k.position.set(x,y,z);k.rotation.y=ry;box(w,.05,1.12,c,0,0,0,0,.02,k);box(w-.09,.21,1.02,'white',.02,.05,0,0,.01,k);box(w,.05,1.12,c,0,.26,0,0,.02,k);const sp=box(.07,.31,1.12,c,-w/2+.03,0,0,0,.03,k)};
+  bk(1.75,'blue',0,.16);bk(1.62,'gold',.31,-.08);bk(1.5,'red',.62,.22);
+  // graduation cap on books
+  const c=new T.Group();s.add(c);c.position.set(-.02,.93,.35);c.rotation.y=.5;
+  cyl(.42,.46,.34,'ink',0,0,0,c);const bd=box(1.28,.07,1.28,'navy',0,.34,0,Math.PI/4*0,.02,c);cyl(.06,.06,.05,'gold',0,.41,0,c);
+  const cv=new T.CatmullRomCurve3([new T.Vector3(0,.44,0),new T.Vector3(.35,.45,.3),new T.Vector3(.63,.43,.55),new T.Vector3(.67,.2,.58),new T.Vector3(.67,-.02,.58)]);const tb=new T.Mesh(new T.TubeGeometry(cv,40,.02,10),M('gold'));tb.castShadow=true;c.add(tb);cyl(.035,.07,.24,'gold',.67,-.24,.58,c);
+  // speech blocks = interview
+  const sp=(w,hh,c0,x,y,z,ry,dir)=>{const sh=new T.Shape(),R=.13;const a=-w/2,b=w/2;sh.moveTo(a+R,0);if(dir<0){sh.lineTo(a+.25,0);sh.lineTo(a+.2,-.24);sh.lineTo(a+.52,0)}sh.lineTo(b-R,0);if(dir>0){}sh.quadraticCurveTo(b,0,b,R);sh.lineTo(b,hh-R);sh.quadraticCurveTo(b,hh,b-R,hh);sh.lineTo(a+R,hh);sh.quadraticCurveTo(a,hh,a,hh-R);sh.lineTo(a,R);sh.quadraticCurveTo(a,0,a+R,0);const e=new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:4});return add(e,c0,x,y,z,ry)};
+  box(.46,.46,.46,'gold',1.35,0,1.25,.4,.06);box(.4,.4,.4,'cream',1.85,0,1.45,-.2,.05);
+ },
+ inf(){ room('#c9482f','#c9482f');title='Infirmier,\ninfirmière';fs='84px';view(-.36,1.04,10.5);
+  // first-aid case (green cross, not the protected red cross)
+  const g=new T.Group();s.add(g);g.position.set(2.1,0,-.45);g.rotation.y=-.24;
+  box(2.7,1.8,1.05,'white',0,0,0,0,.2,g);box(2.72,.05,1.07,'sand',0,1.18,0,0,.02,g);
+  box(.3,.92,.08,'teal',0,.36,.53,0,.03,g);box(.92,.3,.081,'teal',0,.67,.53,0,.03,g);
+  const h=new T.Mesh(new T.TorusGeometry(.4,.075,20,48,Math.PI),M('ink'));h.position.set(0,1.8,0);h.castShadow=true;g.add(h);
+  // stethoscope
+  const pts=[[-1.05,1.62,.05],[-1.0,1.0,.42],[-.82,.42,.7],[-.45,.09,.95],[.1,.07,1.3],[.75,.07,1.5],[1.25,.07,1.42]].map(p=>new T.Vector3(...p));
+  const tube=(ps,rad,c)=>{const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps),120,rad,16),M(c));m.castShadow=m.receiveShadow=true;s.add(m)};
+  tube([[-.35,.08,.55],[.0,.08,1.0],[.6,.08,1.45],[1.3,.08,1.62],[2.0,.08,1.55],[2.55,.09,1.35]].map(p=>new T.Vector3(...p)),.062,'navy');
+  tube([[-.35,.08,.55],[-.75,.08,.35],[-.98,.08,.6],[-1.1,.08,1.05]].map(p=>new T.Vector3(...p)),.05,'navy');
+  tube([[-.35,.08,.55],[-.5,.08,.05],[-.95,.08,-.25],[-1.2,.08,-.2]].map(p=>new T.Vector3(...p)),.05,'navy');
+  for(const[x,z]of[[-1.08,1.12],[-1.29,-.19]]){const e=add(new T.SphereGeometry(.09,24,18),'cream',x,.09,z)}
+  cyl(.27,.27,.1,'gold',2.75,0,1.3);cyl(.21,.23,.09,'cream',2.75,.1,1.3);
+  // capsules, blocks
+  const cap=(x,z,ry,a,b)=>{const k=new T.Group();s.add(k);k.position.set(x,.15,z);k.rotation.y=ry;const mk=(c,sg)=>{const m=new T.Mesh(new T.CapsuleGeometry(.15,.2,12,28),M(c,{roughness:.35}));m.rotation.z=Math.PI/2;m.position.x=sg*.1;m.scale.setScalar(sg>0?1.012:1);m.castShadow=m.receiveShadow=true;k.add(m)};mk(a,-1);mk(b,1)};
+  cap(.35,.42,.5,'gold','white');box(.5,.5,.5,'navy',.25,0,-.35,.35,.06);box(.4,.4,.4,'gold',.23,.5,-.35,-.1,.05);
+ },
+};
+scenes[which]();cam.lookAt(look);cam.updateMatrixWorld();
+document.getElementById('t').innerHTML=title.replace('’','<i>’</i>');if(fs)document.body.style.setProperty('--fs',fs);
+
+// Many soft shadows averaged = natural daylight in the corners.
+const mk=(sz,b)=>{const l=new T.DirectionalLight('#fff',1);l.castShadow=true;l.shadow.mapSize.set(sz,sz);const c=l.shadow.camera;c.left=-7;c.right=7;c.top=7;c.bottom=-5;c.near=1;c.far=40;l.shadow.bias=-.0004;l.shadow.normalBias=.025;s.add(l);s.add(l.target);l.target.position.set(1,1,0);return l};
+const sun=mk(2048),sky=mk(1024);sun.color.set('#fff0d8');sky.color.set('#e4edff');s.add(new T.HemisphereLight('#dfe8ff','#a98f78',.42));
+const opt={type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter};
+const one=new T.WebGLRenderTarget(1200,675,{...opt,type:T.HalfFloatType}),sum=new T.WebGLRenderTarget(1200,675,opt);
+const oc=new T.OrthographicCamera(-1,1,1,-1,0,1);const quad=(m)=>{const x=new T.Scene();x.add(new T.Mesh(new T.PlaneGeometry(2,2),m));return x};
+const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const acc=quad(new T.ShaderMaterial({uniforms:{t:{value:one.texture},k:{value:1/N}},vertexShader:vs,fragmentShader:'varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}',blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,depthTest:false}));
+const fin=quad(new T.ShaderMaterial({uniforms:{t:{value:sum.texture}},vertexShader:vs,fragmentShader:`varying vec2 v;uniform sampler2D t;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){vec3 c=texture2D(t,v).rgb;c*=1.16;vec2 d=v-vec2(.55,.5);c*=1.-.32*dot(d,d);c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));c=clamp(c,0.,1.);c+=(h(v*vec2(1200.,675.))-.5)*.012;gl_FragColor=vec4(c,1.);}`,depthTest:false}));
+r.autoClear=false;r.setRenderTarget(sum);r.setClearColor(0,0);r.clear();
+const halt=(i,b)=>{let f=1,x=0;while(i>0){f/=b;x+=f*(i%b);i=Math.floor(i/b)}return x};
+for(let i=1;i<=N;i++){
+ const a=halt(i,2)*6.2832,u=halt(i,3),R=Math.sqrt(u)*.95;sun.position.set(-5.2+Math.cos(a)*R*1.6,9.2+Math.sin(a)*R,7.5);sun.intensity=2.35;
+ const p=halt(i,5)*6.2832,z=Math.sqrt(halt(i,7)*.93+.05),k=Math.sqrt(1-z*z);sky.position.set(1+Math.cos(p)*k*16,1+z*16,Math.abs(Math.sin(p))*k*16+.5);sky.intensity=1.25;
+ cam.setViewOffset(1200,675,halt(i,11)-.5,halt(i,13)-.5,1200,675);
+ r.setRenderTarget(one);r.setClearColor(0,1);r.clear();r.render(s,cam);r.setRenderTarget(sum);r.render(acc,oc);
+}
+r.setRenderTarget(null);r.render(fin,oc);
+document.fonts.load('800 80px Jakarta').then(()=>requestAnimationFrame(()=>{window.__done=true}));
+</script></body>

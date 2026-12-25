@@ -93,7 +93,10 @@ export interface AccountState {
   google: boolean;
   /** Online payment (Paystack) is available. */
   payments: boolean;
-  /** free: everything open to everyone (set by an administrator); premium: the access levels apply; null: not known yet. */
+  /**
+   * free: everything open to everyone (set by an administrator); premium: the access levels apply.
+   * null: not known yet on a device where someone signed in: nothing is said to be open or locked.
+   */
   mode: 'free' | 'premium' | null;
   /** Independent toggle: true when Admin opened self-serve Exam Simulator Only purchases. */
   examSalesEnabled: boolean;
@@ -108,6 +111,12 @@ export interface AccountState {
 }
 
 const VISITOR: SiteAccess = { level: 'visitor', website: false, staff: false, premium: null };
+/**
+ * Before the account is known, in the pre-rendered pages and at hydration: a visitor of the site
+ * as it runs (Premium courses, Google sign-in). The page then says the truth to search engines,
+ * and nothing moves for a visitor when the answer arrives. It is only for display: the lessons
+ * themselves come from the server, which checks the access every time.
+ */
 const INITIAL: AccountState = {
   status: 'unknown',
   user: null,
@@ -115,9 +124,9 @@ const INITIAL: AccountState = {
   access: VISITOR,
   welcome: null,
   premiumRequest: null,
-  google: false,
+  google: true,
   payments: false,
-  mode: null,
+  mode: 'premium',
   examSalesEnabled: false,
   certificatesEnabled: true,
   modulePassPercent: 80,
@@ -127,7 +136,18 @@ const INITIAL: AccountState = {
 
 const RANK: Record<AccessLevel, number> = { visitor: 0, free: 1, premium: 2 };
 
-let state: AccountState = INITIAL;
+/**
+ * Someone is signed in on this device. index.html reads it (only that: no
+ * name, no access level) to keep a learning page hidden until the account is
+ * known, so a signed-in learner does not see the public page first.
+ */
+export const MEMBER_HINT = 'lfwn-member';
+const hasMemberHint = () => {
+  try { return typeof window !== 'undefined' && localStorage.getItem(MEMBER_HINT) === '1'; } catch { return false; }
+};
+
+/** There, no lock is shown either while the account is on its way: the learner may well have the plan. */
+let state: AccountState = hasMemberHint() ? { ...INITIAL, mode: null } : INITIAL;
 const listeners = new Set<() => void>();
 const revokeListeners = new Set<(nextLevel: AccessLevel, mode: 'free' | 'premium' | null) => void>();
 const emit = () => listeners.forEach(l => l());
@@ -159,7 +179,7 @@ export const currentPlan = (s: AccountState): PlanTier => {
   if (s.access.exam) return 'exam';
   return s.user ? 'free' : 'visitor';
 };
-export const freeForAllCopy = (s: AccountState) => s.mode !== 'premium';
+export const freeForAllCopy = (s: AccountState) => s.mode === 'free';
 export const isTierLocked = (s: AccountState, tier: Tier): boolean => s.mode === 'premium' && !canOpen(effectiveLevel(s), tier);
 
 /** Subscribes a cache/registry cleanup callback invoked immediately when access drops. */
@@ -168,12 +188,6 @@ export function registerAccessRevokeListener(fn: (nextLevel: AccessLevel, mode: 
   return () => { revokeListeners.delete(fn); };
 }
 
-/**
- * Someone is signed in on this device. index.html reads it (only that: no
- * name, no access level) to keep a learning page hidden until the account is
- * known, so a signed-in learner does not see the public page first.
- */
-export const MEMBER_HINT = 'lfwn-member';
 function rememberMember(on: boolean) {
   try {
     if (on) localStorage.setItem(MEMBER_HINT, '1');
@@ -242,7 +256,8 @@ function broadcastRefresh() {
 }
 
 setModeHeaderObserver((hdrMode) => {
-  if (state.mode && state.mode !== hdrMode) {
+  // Before the first answer the mode is only an assumption, and that answer is already on its way.
+  if (state.status !== 'unknown' && state.mode && state.mode !== hdrMode) {
     applyState({ mode: hdrMode });
     void loadAccount(true);
   }
@@ -366,7 +381,8 @@ export function loadAccount(force = false): Promise<void> {
         welcome: null,
         mode: cfg?.mode === 'free' ? 'free' : 'premium',
         examSalesEnabled: Boolean(cfg?.exam_sales_enabled),
-        ...(cfg ? { google: !!cfg.google, payments: !!cfg.payments } : {}),
+        // Nothing answers since the page opened: the Google button would lead nowhere.
+        ...(cfg ? { google: !!cfg.google, payments: !!cfg.payments } : state.status === 'unknown' ? { google: false } : {}),
         ...(typeof cfg?.certificates_enabled === 'boolean' ? { certificatesEnabled: cfg.certificates_enabled } : {}),
         ...(typeof cfg?.module_pass_percent === 'number' && Number.isFinite(cfg.module_pass_percent) ? { modulePassPercent: cfg.module_pass_percent } : {}),
         ...(typeof cfg?.final_pass_percent === 'number' && Number.isFinite(cfg.final_pass_percent) ? { finalPassPercent: cfg.final_pass_percent } : {}),

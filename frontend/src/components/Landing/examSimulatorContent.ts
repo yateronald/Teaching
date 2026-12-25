@@ -1,3 +1,4 @@
+import { COURSE_COUNT } from 'virtual:learn-counts';
 import type { Lang } from './landingContent';
 import type { BillingPeriod } from '../../learn/account/billingApi';
 
@@ -125,7 +126,7 @@ const en: ExamSimulatorPageCopy = {
   meta: {
     title: 'TCF Exam Simulator | Timed Mock Exams & Instant Scoring',
     description:
-      'Practice speaking, writing, listening, and reading in real TCF Canada conditions. Unlimited CO & CE series, scored EE & EO simulations, instant portal activation.',
+      'Practice speaking, writing, listening and reading in real TCF Canada conditions: unlimited CO and CE series, scored EE and EO simulations.',
     ogAlt: 'Learn French with Natives Exam Simulator preview across speaking, writing, listening, and reading',
   },
   breadcrumbHome: 'Home',
@@ -380,7 +381,7 @@ const en: ExamSimulatorPageCopy = {
   extendPassLink: 'Extend this pass',
   alreadyAccount: 'Already have an account?',
   signInLink: 'Sign in with email or Google',
-  comparePremiumNote: 'Want all 844+ guided French courses included too?',
+  comparePremiumNote: `Want all ${COURSE_COUNT} guided French courses included too?`,
   comparePremiumLink: 'Compare Standard and Premium',
   unlimitedComprehension: 'Unlimited CO & CE exam series',
   aiCreditsLabel: (ee, eo) => `${ee} EE + ${eo} EO AI credits unlocked immediately`,
@@ -418,7 +419,7 @@ const en: ExamSimulatorPageCopy = {
   faqs: [
     {
       q: 'Does an Exam Simulator Only pass unlock the paid online French courses?',
-      a: 'No. Exam Simulator Only gives dedicated access to the TCF Exam Simulator Portal (CO, CE, EE, EO) plus AI grading credits. Guided paid courses (844+ modules and certificates) remain separate unless Website Courses are open for free or you subscribe to Standard or Premium.',
+      a: `No. Exam Simulator Only gives dedicated access to the TCF Exam Simulator Portal (CO, CE, EE, EO) plus AI grading credits. The guided courses (${COURSE_COUNT}, with their certificates) remain separate unless Website Courses are open for free or you subscribe to Standard or Premium.`,
     },
     {
       q: 'How are EE and EO AI credits delivered on 6-month or 12-month Exam Simulator passes?',
@@ -702,7 +703,7 @@ const fr: ExamSimulatorPageCopy = {
   extendPassLink: 'Prolonger ce pass',
   alreadyAccount: 'Déjà inscrit ?',
   signInLink: 'Connexion email ou Google',
-  comparePremiumNote: 'Vous voulez aussi les 844+ cours de français guidés ?',
+  comparePremiumNote: `Vous voulez aussi les ${COURSE_COUNT} cours de français guidés ?`,
   comparePremiumLink: 'Comparer avec Standard et Premium',
   unlimitedComprehension: 'Séries CO et CE illimitées',
   aiCreditsLabel: (ee, eo) => `+${ee} crédits EE et +${eo} crédits EO débloqués aussitôt`,
@@ -740,7 +741,7 @@ const fr: ExamSimulatorPageCopy = {
   faqs: [
     {
       q: 'Un pass Simulateur seul donne-t-il accès aux cours payants du site ?',
-      a: 'Non. Le pass Simulateur seul débloque uniquement le Portail Simulateur TCF (CO, CE, EE, EO) avec ses crédits de correction IA. Les parcours payants (844+ cours et certificats) restent séparés sauf gratuité temporaire ou abonnement Standard / Premium.',
+      a: `Non. Le pass Simulateur seul débloque uniquement le Portail Simulateur TCF (CO, CE, EE, EO) avec ses crédits de correction IA. Les cours guidés (${COURSE_COUNT}, avec leurs certificats) restent séparés sauf gratuité temporaire ou abonnement Standard / Premium.`,
     },
     {
       q: 'Comment sont attribués les crédits IA sur un pass Simulateur de 6 ou 12 mois ?',

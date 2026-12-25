@@ -33,7 +33,7 @@ import { ACCESS_GENERATED, itemTier } from '../../access';
 import { ScoreRing, TextCard } from '../parts';
 import { useText } from '../registry';
 import { useUnlockedPractice } from '../unlocked';
-import { textJsonLd } from '../schema';
+import { itemSeo } from '../itemSeo';
 import { nextText } from '../stats';
 import { RATES, useNarration, type NarrationApi } from '../useNarration';
 import type { NarrationId, ReadingText, TextMeta } from '../types';
@@ -682,10 +682,8 @@ export default function ReadingTextPage({ lang, meta }: { lang: Lang; meta: Text
       lang={lang}
       alternates={{ en: textPath(meta, 'en'), fr: textPath(meta, 'fr') }}
       seo={{
-        title: c.text.metaTitle(meta.title, meta.level),
-        description: c.text.metaDescription(tx(meta.subtitle, lang)),
+        ...itemSeo(`text:${meta.id}`, lang)!,
         path,
-        jsonLd: textJsonLd(meta, lang),
         image: absoluteMediaUrl(imageUrl(meta.image)),
       }}
     >

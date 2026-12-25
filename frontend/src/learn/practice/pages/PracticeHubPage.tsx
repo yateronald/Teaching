@@ -25,6 +25,7 @@ import { LEVELS, tx, type Lang, type Level } from '../../types';
 import { UI } from '../../ui';
 import { P } from '../copy';
 import { TEXTS, practicePath, readingPath, textPath } from '../meta';
+import { practiceListJsonLd } from '../schema';
 import { MISSIONS, missionPath } from '../missions';
 import { DIALOGUES, dialoguePath } from '../dialogues/meta';
 import { EAR, earPath } from '../ear/meta';
@@ -36,7 +37,6 @@ import { SkillTabs } from '../parts';
 import { minutesText } from '../../minutes';
 import '../practice.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 const HOW_ICONS = [<ClockCircleOutlined />, <SoundOutlined />, <CheckOutlined />];
 
 interface QuickPick {
@@ -178,16 +178,10 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
     return out.slice(0, 4);
   }, [pickLevel, lang, c.text]);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: `${p.title[0]} ${p.title[1]}`,
-    description: p.metaDescription,
-    url: `${SITE}${practicePath(lang)}`,
-    inLanguage: lang,
-    isAccessibleForFree: true,
-    hasPart: openSkills.filter(s => s.path).map(s => ({ '@type': 'CollectionPage', name: s.name, url: `${SITE}${s.path}` })),
-  };
+  const jsonLd = practiceListJsonLd({
+    lang, path: practicePath(lang), name: `${p.title[0]} ${p.title[1]}`, description: p.metaDescription,
+    items: openSkills.flatMap(s => (s.path ? [{ name: s.name, path: s.path }] : [])), trail: [[P[lang].crumb, practicePath(lang)]],
+  });
 
   const quickPickCards = (
     <ul className="px-picks">

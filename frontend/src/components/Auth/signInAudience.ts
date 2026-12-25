@@ -95,7 +95,7 @@ export function welcomeFor(p: Presentation, tr: Tr): Welcome {
         sub: tr('Your classes, homework and progress are waiting for you.', 'Vos cours, vos devoirs et votre progression vous attendent.'),
         side: {
           eyebrow: tr('Official preparation', 'Préparation officielle'),
-          title: tr('Join 1,000+ students who trusted us', 'Rejoignez plus de 1 000 étudiants qui nous ont fait confiance'),
+          title: tr('Join 3,000+ learners who trusted us', 'Rejoignez plus de 3 000 apprenants qui nous ont fait confiance'),
           chips: ['TEF Canada', 'DELF', 'DALF', 'TCF', 'TEFAQ'],
           stats: true,
         },
@@ -120,7 +120,7 @@ export function welcomeFor(p: Presentation, tr: Tr): Welcome {
         sub: tr('Enter your password to continue.', 'Saisissez votre mot de passe pour continuer.'),
         side: {
           eyebrow: tr('Official preparation', 'Préparation officielle'),
-          title: tr('Join 1,000+ students who trusted us', 'Rejoignez plus de 1 000 étudiants qui nous ont fait confiance'),
+          title: tr('Join 3,000+ learners who trusted us', 'Rejoignez plus de 3 000 apprenants qui nous ont fait confiance'),
           chips: ['TEF Canada', 'DELF', 'DALF', 'TCF', 'TEFAQ'],
           stats: true,
         },

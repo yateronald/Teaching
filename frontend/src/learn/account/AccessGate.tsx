@@ -51,11 +51,12 @@ export function AccessGate({ lang, tier, kind = 'lesson' }: { lang: Lang; tier: 
   const c = ACCOUNT_COPY[lang];
   const account = useAccount();
   const { pathname } = useLocation();
-  // Before the access is known, nothing is said to be locked (the courses may be free for everyone).
-  if (account.status === 'unknown') return <p className="ax-opening" role="status"><LoadingOutlined /> {c.checking}</p>;
+  // Someone signed in on this device and the answer is on its way: their plan may open it.
+  // Anyone else sees the gate at once, as in the pre-rendered page (store.ts, INITIAL).
+  if (account.status === 'unknown' && account.mode === null) return <p className="ax-opening" role="status"><LoadingOutlined /> {c.checking}</p>;
   const signedIn = !!account.user;
   const premium = tier === 'premium';
-  const title = premium ? c.lockPremiumTitle : c.lockFreeTitle;
+  const title = premium ? (kind === 'item' ? c.lockItemTitle : c.lockPremiumTitle) : c.lockFreeTitle;
   // The Exam Simulator is already theirs: the courses come with Standard, and the two together are Premium.
   const addStandard = signedIn && premium && missingHalf(account.access) === 'standard';
   const text = addStandard ? c.lockAddStandard : kind === 'item'

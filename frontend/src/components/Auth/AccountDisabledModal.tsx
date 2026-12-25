@@ -121,7 +121,7 @@ const AccountDisabledModal: React.FC<AccountDisabledModalProps> = ({
               }}>
                 <MailOutlined style={{ color: '#cf1322', marginRight: '8px' }} />
                 <Text style={{ color: '#cf1322' }}>
-                  Contact Administrator: admin@frenchlearning.com
+                  Contact Administrator: support@learnfrenchwithnatives.com
                 </Text>
               </div>
             )}

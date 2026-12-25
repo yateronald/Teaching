@@ -85,7 +85,7 @@ export default function ModuleAssessmentPage({ lang, goal, level, moduleId }: Pr
 
         {account.user ? (
           <ModuleAssessmentRunner key={`${account.user.id}-${goal}-${level}-${moduleId}`} lang={lang} goal={goal} level={level} moduleId={moduleId} />
-        ) : account.status === 'unknown' ? (
+        ) : account.status === 'unknown' && account.mode === null ? (
           <section className="lfc-panel"><p role="status">{fr ? 'Chargement de votre session…' : 'Loading your session…'}</p></section>
         ) : (
           <section className="lfc-panel">

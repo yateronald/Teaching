@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   BarChartOutlined, BookOutlined, CrownFilled, CrownOutlined, DownOutlined, ExperimentOutlined, ExportOutlined, LoadingOutlined, LogoutOutlined, SwapOutlined, UserOutlined,
 } from '@ant-design/icons';
-import { habitPath, progressPath } from '../paths';
+import { habitPath, progressPath } from '../memberPaths';
 import { PointsCoin, PointsPill } from '../points/PointsPill';
 import { usePoints } from '../points/store';
 import type { Lang } from '../types';

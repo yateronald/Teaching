@@ -33,7 +33,8 @@ const BY_TOPIC: [RegExp, HeroTheme][] = [
 const BY_CATEGORY: Record<CategoryId, HeroTheme> = {
   beginner: 'everyday', grammar: 'grammar', conjugation: 'verbs', verbs: 'verbs', spelling: 'spelling',
   listening: 'listening', reading: 'reading', pronunciation: 'pronunciation', conversation: 'conversation',
-  expressions: 'conversation', tcf: 'exam', 'tef-quebec': 'quebec', 'delf-dalf': 'exam', business: 'work',
+  expressions: 'conversation', tcf: 'exam', 'tef-quebec': 'quebec', 'delf-dalf': 'exam', france: 'exam', business: 'work',
+  canada: 'quebec', 'france-work': 'work', schools: 'exam',
   sport: 'everyday', culture: 'reading', travel: 'travel', environment: 'everyday', food: 'cafe',
   technology: 'work', wellbeing: 'health', community: 'conversation', study: 'grammar',
 };

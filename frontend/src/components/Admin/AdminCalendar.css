@@ -126,7 +126,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.ac-nav::-webkit-scrollbar { display: none; }
 
 .ac-month-label {
   font-size: 16px;
@@ -295,4 +299,9 @@
   .ac-weekdays, .ac-grid {
     display: none;
   }
+}
+
+/* On a phone: the whole width. */
+@media (max-width: 640px) {
+  .ac-nav { width: 100%; padding: 7px 0; }
 }

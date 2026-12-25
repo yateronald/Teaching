@@ -14,8 +14,9 @@ import {
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import { useDemoModal, usePublicPage } from './publicPage';
-import { useMounted } from '../../learn/shell';
-import { CheckoutReviewModal } from '../../learn/account/CheckoutReviewModal';
+import { COURSE_COUNT, DICTATION_COUNT } from 'virtual:learn-counts';
+import { useCheckoutReview } from './checkoutReview';
+import { useMounted } from '../../learn/useMounted';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, fetchPublicBillingCatalog, formatPeriodMeta,
   formatPrice, launchExamPortalWithConfirm, specialOfferOf, type BillingPeriod, type PlanCatalog,
@@ -51,16 +52,18 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
   const [examKey, setExamKey] = useState<SupportedExamKey>('tcf-canada');
   const [activeAccent, setActiveAccent] = useState<string>('é');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [answered, setAnswered] = useState(false);
   const [portalBusy, setPortalBusy] = useState(false);
   const [portalError, setPortalError] = useState('');
-  const [reviewState, setReviewState] = useState<{ period: BillingPeriod; isExtension: boolean } | null>(null);
 
   usePublicPage(lang);
 
   useEffect(() => {
     let alive = true;
     fetchPublicBillingCatalog(false).then((res) => {
-      if (alive && res) setCatalogRes(res);
+      if (!alive) return;
+      if (res) setCatalogRes(res);
+      setAnswered(true);
     });
     return () => { alive = false; };
   }, []);
@@ -72,12 +75,18 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
     [examPeriods],
   );
   const paymentsEnabled = Boolean(catalogRes?.enabled);
+  const { CheckoutReview, review: reviewState, setReview: setReviewState, openReview, reviewError } =
+    useCheckoutReview<{ period: BillingPeriod; isExtension: boolean }>(lang, Boolean(account.user) && paymentsEnabled);
   const examSalesLive = Boolean(
     mounted
     && (catalogRes?.exam_sales_enabled || account.examSalesEnabled)
     && catalog.tiers.exam?.active
     && activeExamPeriods.length > 0,
   );
+  // The finished page, and the page until the server has answered: the passes without
+  // their price, never "paused", which nobody knows yet (a search engine reads it).
+  const waiting = !mounted || !answered;
+  const passesOpen = waiting || examSalesLive;
   const freeCoursesMode = mounted ? (catalogRes?.mode === 'free' || account.mode === 'free') : false;
 
   const userPlan = currentPlan(account);
@@ -97,8 +106,8 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
       navigate(accountPath('subscription', lang));
       return;
     }
-    setReviewState({ period: targetPeriod, isExtension: userPlan === 'exam' });
-  }, [account.user, account.access.staff, viaCompany, userPlan, examSalesLive, paymentsEnabled, lang, navigate]);
+    openReview({ period: targetPeriod, isExtension: userPlan === 'exam' });
+  }, [account.user, account.access.staff, viaCompany, userPlan, examSalesLive, paymentsEnabled, lang, navigate, openReview]);
 
   const { openDemo, openExamOffer, modal } = useDemoModal({
     lang,
@@ -172,7 +181,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                       <span>{portalBusy ? copy.openingPortal : copy.heroCtaPortal}</span>
                       <ArrowRightOutlined />
                     </button>
-                  ) : examSalesLive ? (
+                  ) : passesOpen ? (
                     <a href="#exam-plans" className="lp-btn lp-btn-primary lp-btn-lg">
                       <span>{copy.heroCtaPlans}</span>
                       <ArrowRightOutlined />
@@ -478,7 +487,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
             <div className="lp-wrap">
               <header className="es-head">
                 <h2 id="es-plans-title">{copy.plansTitle}</h2>
-                <p>{examSalesLive ? copy.plansSubLive : copy.plansSubPaused}</p>
+                <p>{passesOpen ? copy.plansSubLive : copy.plansSubPaused}</p>
               </header>
 
               {freeCoursesMode && examSalesLive && (
@@ -510,7 +519,22 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                 </div>
               )}
 
-              {examSalesLive ? (
+              {waiting ? (
+                <div className="es-plans-grid">
+                  {activeExamPeriods.map(pKey => (
+                    <article key={pKey} className={`es-plan-col${pKey === featuredPeriod && activeExamPeriods.length > 1 ? ' is-highlight' : ''}`}>
+                      <div>
+                        <div className="es-plan-top"><h3>{copy.periodNames[pKey]}</h3></div>
+                        <div className="es-plan-price"><strong className="es-plan-wait" aria-hidden /></div>
+                        {pKey !== 'monthly' && <p className="es-plan-permo" aria-hidden>&nbsp;</p>}
+                        <ul className="es-plan-features">
+                          <li><CheckOutlined aria-hidden /><span>{copy.unlimitedComprehension}</span></li>
+                        </ul>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : examSalesLive ? (
                 <div className="es-plans-grid">
                   {activeExamPeriods.map((pKey) => {
                     const offer = examPeriods[pKey];
@@ -623,6 +647,8 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                 </div>
               )}
 
+              {reviewError && <p className="es-err" role="alert">{reviewError}</p>}
+
               <div className="es-compare-foot">
                 <span>{copy.comparePremiumNote}</span>
                 <Link to={accountPath('subscription', lang)}>
@@ -646,7 +672,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                   <li key={s.title}>
                     <span className="es-steps-num" aria-hidden>{idx + 1}</span>
                     <h3>{s.title}</h3>
-                    <p>{catalogRes?.provider === 'polar' && s.descPolar ? s.descPolar : s.desc}</p>
+                    <p>{s.descPolar && catalogRes?.provider !== 'paystack' ? s.descPolar : s.desc}</p>
                   </li>
                 ))}
               </ol>
@@ -681,7 +707,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                           <span>{item.q}</span>
                           <span className="es-faq-icon" aria-hidden />
                         </button>
-                        {expanded && <p className="es-faq-a">{item.a}</p>}
+                        <p className="es-faq-a" hidden={!expanded}>{item.a}</p>
                       </div>
                     );
                   })}
@@ -708,7 +734,7 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
                       <span>{portalBusy ? copy.openingPortal : copy.heroCtaPortal}</span>
                       <ArrowRightOutlined />
                     </button>
-                  ) : examSalesLive ? (
+                  ) : passesOpen ? (
                     <a href="#exam-plans" className="lp-btn lp-btn-light lp-btn-lg">
                       <span>{copy.heroCtaPlans}</span>
                       <ArrowRightOutlined />
@@ -732,8 +758,8 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
         <SiteFooter lang={lang} sectionBase={PATHS[lang]} onDemo={openDemo} />
         {modal}
 
-        {reviewState && account.user && reviewOffer && (
-          <CheckoutReviewModal
+        {CheckoutReview && reviewState && account.user && reviewOffer && (
+          <CheckoutReview
             lang={lang}
             open={!!reviewState}
             onClose={() => setReviewState(null)}
@@ -744,6 +770,8 @@ const ExamSimulatorPage: React.FC<Props> = ({ lang = 'en' }) => {
             eeCredits={reviewEe}
             eoCredits={reviewEo}
             userEmail={account.user.email}
+            courseCount={COURSE_COUNT}
+            dictationCount={DICTATION_COUNT}
             isExtension={reviewState.isExtension}
             availablePeriods={examPeriods}
             special={specialOfferOf(catalog, 'exam')}

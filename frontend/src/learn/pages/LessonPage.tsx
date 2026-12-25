@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { ArrowLeftOutlined, ArrowRightOutlined, CheckCircleFilled, CheckOutlined, ClockCircleOutlined, LoadingOutlined, LockOutlined, PlayCircleFilled, RiseOutlined } from '@ant-design/icons';
-import NotFound from '../../components/Landing/NotFound';
+import MissingPage from './MissingPage';
 import { CATEGORIES, categoryPath, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { coursePath } from '../catalog';
@@ -13,6 +13,7 @@ import { finalPath, hasAutostart, hubPath, lessonPath } from '../paths';
 import { saveLessonResult } from '../lessonResult';
 import { ladderState, PASS_MARK, REVIEW_MARK, useProgress, type BadgeId } from '../progress';
 import { lessonJsonLd } from '../schema';
+import { courseSeo, lessonSeo } from '../seoText';
 import { Crumbs, KEEP_FRENCH, LearnShell, LevelChip, TeacherCta, useDemo, useMounted } from '../shell';
 import { sourceOf } from '../../locale/core';
 import { gloss, LEVELS, tx, txSource, type CourseMeta, type Lang, type Lesson } from '../types';
@@ -29,7 +30,7 @@ import { stop as stopAudio } from '../audio';
 import { AccessGate } from '../account/AccessGate';
 import { useCourseUnlock } from '../account/useCourseUnlock';
 import { ACCOUNT_COPY } from '../account/copy';
-import { effectiveLevel, freeForAllCopy, isTierLocked, useAccount } from '../account/store';
+import { effectiveLevel, isTierLocked, useAccount } from '../account/store';
 import { lastLesson } from '../workspace/lastLesson';
 import { LessonView } from '../workspace/LessonView';
 import { LoginTrackReminder } from '../account/LoginTrackReminder';
@@ -154,11 +155,12 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
         </div>
       </div>
   ) : null;
-  const points = (
+  // A locked lesson keeps the points that would give an exercise away: some have no summary, or no words.
+  const points = lesson.notes.points.length > 0 ? (
     <ul className="lx-notes-points">
       {lesson.notes.points.map((pt, i) => <li key={i}><span className="lx-n">{i + 1}</span><Rich text={tx(pt, lang)} /></li>)}
     </ul>
-  );
+  ) : null;
   const vocab = lesson.notes.vocab ?? [];
   const words = vocab.length > 0 ? (
     <table className="lx-vocab">
@@ -166,7 +168,8 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
         {vocab.map(([fr, g]) => (
           <tr key={fr}>
             <td className="lx-vocab-fr">
-              {mounted && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span>
+              {/* The recordings of a locked lesson come with it: no button before. */}
+              {mounted && !gated && <AudioButton text={fr} lang={lang} size="sm" />}<span lang="fr">{fr}</span>
               {mounted && !gated && (
                 <SaveWordButton
                   lang={lang}
@@ -186,6 +189,9 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
   ) : null;
   const teacher = <TeacherCta lang={lang} offer={course.offer} audience={audienceOfCategory(course.category, course.id)} variant={writes ? 'writing' : speaks ? 'speaking' : 'general'} compact />;
   const place = ladder ? t.level(lesson.level!) : l.lessonOf(idx + 1, lessons.length);
+  const note = !gated ? l.notesSub : points && words ? ac.outlineNote : points ? ac.outlineSummary : ac.outlineWords;
+  /** The rest of the course: its other lessons, in their order. */
+  const others = lessons.map((x, i) => ({ x, n: i + 1 })).filter(({ x }) => x.id !== lesson.id);
 
   return (
     <>
@@ -207,8 +213,8 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
               </p>
             </>
           )}
-          summary={lesson.notes.points.length > 0 ? points : undefined}
-          summaryNote={gated ? ac.outlineNote : l.notesSub}
+          summary={points ?? undefined}
+          summaryNote={note}
           vocab={words ?? undefined}
           teacher={teacher}
         />
@@ -229,7 +235,7 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
               {rec && <span className="lx-best"><CheckCircleFilled /> {l.best(Math.round(rec.best * 100))}</span>}
             </div>
             )}
-            <LoginTrackReminder lang={lang} context="lesson" variant="inline" />
+            {!gated && <LoginTrackReminder lang={lang} context="lesson" variant="inline" />}
             <noscript><p className="lx-note">{l.noJs}</p></noscript>
           </div>
           <div className="lx-objectives">
@@ -240,16 +246,36 @@ function LessonBody({ lang, course, lesson, lessons, unlock }: { lang: Lang; cou
         </div>
       </section>
 
-      <section className="lp-section lx-notes-sec" aria-labelledby="lx-notes">
+      <section className="lp-section lx-notes-sec" aria-labelledby={points || words ? 'lx-notes' : 'lx-others'}>
         <div className="lp-wrap lx-cat-layout">
           <article className="lx-notes">
-            <h2 id="lx-notes" className="lx-h2">{l.notes}</h2>
-            <p className="lx-notes-sub">{gated ? ac.outlineNote : l.notesSub}</p>
-            {points}
-            {words && (
+            {(points || words) && (
               <>
-                <h3 className="lx-h3">{l.vocab}</h3>
-                {words}
+                <h2 id="lx-notes" className="lx-h2">{points ? l.notes : l.vocab}</h2>
+                <p className="lx-notes-sub">{note}</p>
+              </>
+            )}
+            {points}
+            {points && words && <h3 className="lx-h3">{l.vocab}</h3>}
+            {words}
+            {others.length > 0 && (
+              <>
+                <h2 id="lx-others" className="lx-h2 ax-others-title">{ac.courseLessons(others.length)}</h2>
+                <ol className="lx-syllabus">
+                  {others.map(({ x, n }) => (
+                    <li key={x.id}>
+                      <Link to={lessonPath(course, x, lang)} className="lx-lesson-row">
+                        <span className="lx-lesson-n" aria-hidden>{ladder && x.level ? x.level : n}</span>
+                        <div>
+                          <h3>{tx(x.title, lang)}</h3>
+                          <p>{tx(x.summary, lang)}</p>
+                          <div className="lx-lesson-meta"><span><ClockCircleOutlined aria-hidden /> {ui.minutes(x.minutes)}</span><span>{ui.steps(x.steps.length)}</span></div>
+                        </div>
+                        <span className="lx-round-arrow" aria-hidden><ArrowRightOutlined /></span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
               </>
             )}
             <nav className="lx-lesson-nav" aria-label={tx(course.title, lang)}>
@@ -323,18 +349,16 @@ export default function LessonPage({ lang, course, lessonSlug }: { lang: Lang; c
   const lessons = useLessons(course.id);
   // Locked lessons the account may open come from the server (they replace the outlines).
   const unlock = useCourseUnlock(course.id, lessons);
-  const freeAll = freeForAllCopy(useAccount());
   const lesson = lessons?.find(l => l.slug[lang] === lessonSlug);
-  if (lessons && !lesson) return <NotFound lang={lang} />;
-  const ui = UI[lang];
+  if (lessons && !lesson) return <MissingPage lang={lang} />;
   const alternates = lesson ? { en: lessonPath(course, lesson, 'en'), fr: lessonPath(course, lesson, 'fr') } : { en: coursePath(course, 'en'), fr: coursePath(course, 'fr') };
   return (
     <LearnShell
       lang={lang}
       alternates={alternates}
-      seo={lesson
-        ? { title: ui.lesson.metaTitle(tx(lesson.title, lang), tx(course.title, lang), !freeAll && lessonTier(course.id, lesson) === 'premium'), description: `${tx(lesson.summary, lang)} ${lesson.objectives.map(o => tx(o, lang)).join(' · ')}`.slice(0, 290), path: lessonPath(course, lesson, lang), jsonLd: lessonJsonLd(course, lesson, lang), image: absoluteMediaUrl(imageUrl(course.image)) }
-        : { title: tx(course.title, lang), description: tx(course.subtitle, lang), path: coursePath(course, lang) }}
+      seo={lesson && lessons
+        ? { ...lessonSeo(course, lesson, lessons, lang), path: lessonPath(course, lesson, lang), jsonLd: lessonJsonLd(course, lesson, lang), image: absoluteMediaUrl(imageUrl(course.image)) }
+        : { ...courseSeo(course, lang), path: coursePath(course, lang) }}
     >
       {lesson && lessons ? <LessonBody lang={lang} course={course} lesson={lesson} lessons={lessons} unlock={unlock} /> : <div className="lx-loading" role="status" />}
     </LearnShell>

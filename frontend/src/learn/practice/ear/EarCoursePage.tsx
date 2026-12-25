@@ -15,6 +15,7 @@ import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { tx, type Lang } from '../../types';
 import { UI } from '../../ui';
+import { itemSeo } from '../itemSeo';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { practicePath } from '../meta';
 import { listeningPath } from '../listening/catalog';
@@ -29,7 +30,6 @@ import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { recordPracticeActivity } from '../../progress';
 import './ear.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 const STEPS: EarStep[] = ['pick', 'fill', 'situation'];
 
 interface Result { ok: boolean; exact: boolean; given: string }
@@ -267,22 +267,10 @@ export default function EarCoursePage({ lang, meta }: { lang: Lang; meta: EarMet
       setPhase('done');
     } else setI(x => x + 1);
   };
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    name: meta.title,
-    description: tx(meta.summary, lang),
-    url: `${SITE}${earPath(meta, lang)}`,
-    inLanguage: 'fr',
-    learningResourceType: 'Listening exercise',
-    educationalLevel: meta.level,
-    isAccessibleForFree: true,
-    timeRequired: `PT${meta.minutes}M`,
-  };
 
   return (
     <LearnShell lang={lang} alternates={{ en: earPath(meta, 'en'), fr: earPath(meta, 'fr') }}
-      seo={{ title: `${meta.title} · ${c.track} ${meta.level}`, description: tx(meta.summary, lang), path: earPath(meta, lang), jsonLd }}>
+      seo={{ ...itemSeo(`ear:${meta.id}`, lang)!, path: earPath(meta, lang) }}>
       <div className="ear-page">
         <div className="lp-wrap">
           <Crumbs lang={lang} items={[

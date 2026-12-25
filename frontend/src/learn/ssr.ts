@@ -36,6 +36,9 @@ import type { Drill } from './practice/drills/types';
 import { c1Listening } from './practice/listening/c1';
 import { c2Listening } from './practice/listening/c2';
 import { registerAdvanced } from './practice/listening/advanced';
+import { registerDictationIntros, registerListeningIntros } from './practice/intro';
+import dictationIntros from './practice/intros/dictation.json';
+import listeningIntros from './practice/intros/listening.json';
 import { accountPath, type AccountPage } from './account/paths';
 
 const modules = import.meta.glob<{ default: Lesson[]; about?: CourseAbout }>('./content/courses/*.ts', { eager: true });
@@ -105,7 +108,10 @@ export function prepareLearn(): string[] {
   // Advanced listening documents: registered, and their library entries checked against the content.
   const advanced = [...c1Listening, ...c2Listening];
   registerAdvanced(advanced);
-  for (const s of LISTENING.filter(e => e.lazy)) {
+  // What the pages of the locked dictations and listening documents say about them.
+  registerDictationIntros(dictationIntros);
+  registerListeningIntros(listeningIntros);
+  for (const s of LISTENING.filter(e => e.lazy && !e.locked)) {
     const e = advanced.find(x => x.id === s.id);
     if (!e) { warnings.push(`listening ${s.id}: no content in c1.ts / c2.ts`); continue; }
     if (e.locked) continue;

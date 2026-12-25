@@ -43,6 +43,10 @@ const EXAM_CATEGORY_IDS: CategoryId[] = [
   'tcf',
   'tef-quebec',
   'delf-dalf',
+  'france',
+  'canada',
+  'france-work',
+  'schools',
   'business',
 ];
 
@@ -390,6 +394,10 @@ const RELATED_BY_CAT: Record<CategoryId, string[]> = {
   tcf: ['tef-quebec', 'canada-quebec', 'listening', 'reading'],
   'tef-quebec': ['tcf', 'canada-quebec', 'work-career', 'listening'],
   'delf-dalf': ['reading', 'grammar', 'study-education', 'tcf'],
+  france: ['france-work', 'home-daily-life', 'work-career', 'tcf'],
+  canada: ['canada-quebec', 'tef-quebec', 'tcf', 'work-career'],
+  'france-work': ['france', 'work-career', 'study-education', 'business'],
+  schools: ['delf-dalf', 'study-education', 'grammar', 'conversation'],
   business: ['work-career', 'conversation', 'tef-quebec', 'technology-digital'],
   sport: [],
   culture: [],

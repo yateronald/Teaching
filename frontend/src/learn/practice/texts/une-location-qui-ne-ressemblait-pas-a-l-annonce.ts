@@ -30,7 +30,7 @@ const text: ReadingText = {
     ] },
     { s: [
       ['À défaut de réponse de votre part dans un délai de quinze jours, je me verrai contraint de saisir le médiateur de la consommation.', 'Failing a reply from you within fifteen days, I will be obliged to refer the matter to the consumer ombudsman.'],
-      ['Dans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.', 'I look forward to your reply. Yours faithfully,'],
+      ['Dans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.', 'I look forward to your reply. Yours faithfully,'],
     ] },
     { lines: true, s: [['Nicolas Ferrand', 'Nicolas Ferrand']] },
   ],

@@ -55,7 +55,7 @@ export function usePathProgress(plan: StudyPlan, lang: Lang, mounted: boolean) {
     mastery,
     failed,
     /** Nothing is shown as locked or passed before the server has answered. */
-    waiting: account.status === 'unknown' || (signedIn && !mastery.status && !failed),
+    waiting: (account.status === 'unknown' && account.mode === null) || (signedIn && !mastery.status && !failed),
     evaluated,
     active,
     /** In the module to do now; none when only its quiz is left. */

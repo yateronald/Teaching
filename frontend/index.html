@@ -101,9 +101,11 @@
     <script>
       (function () {
         var page = document.documentElement.getAttribute('data-page');
-        var path = location.pathname;
+        // /hi/… and /pa/…: the English page of that address, ready in Hindi or Punjabi (src/locale/addresses.ts).
+        var own = /^\/(hi|pa)(?=\/|$)/.test(location.pathname);
+        var path = own ? location.pathname.slice(3).replace(/^\/*/, '/') : location.pathname;
         var isKnownSpa = /^\/(app|login|force-change-password|meeting|demo-availability|dashboard|teacher-dashboard|student-dashboard|profile|batches|my-quizzes|my-results|my-marksheet|my-resources|my-schedule|student-quizzes|student-resources|student-schedule|teacher-batches|quiz-management|resources|schedules)(\/|$)|^\/o\/[a-z0-9-]{1,80}\/?$|^\/learn\/(sign-in|sign-up|forgot-password|account|subscription|complete-account|my-progress)\/?$|^\/fr\/apprendre\/(connexion|inscription|mot-de-passe-oublie|compte|abonnement|finaliser-compte|ma-progression)\/?$|^\/(learn\/practice\/reading|fr\/apprendre\/pratique\/lecture)\/mission\/[a-z0-9_-]+\/?$|^\/(learn|fr\/apprendre)\/[^/]+\/[^/]+\/(final-assessment|evaluation-finale)\/?$/i.test(path);
-        if ((page && page !== '*' && path.replace(/\/?$/, '/') !== page) || (page === '*' && isKnownSpa)) {
+        if ((page && page !== '*' && location.pathname.replace(/\/?$/, '/') !== page) || (page === '*' && isKnownSpa)) {
           document.documentElement.classList.add('app-route');
           document.title = 'Learn French with Natives';
         }
@@ -111,11 +113,12 @@
           try { if (localStorage.getItem('lfwn-member') === '1') document.documentElement.classList.add('member-wait'); } catch (e) { /* shown at once */ }
         }
         // The same rules as src/locale/choice.ts, which decides.
-        if (!isKnownSpa && !/^\/fr(\/|$)/.test(path)) {
+        // A page of /hi/… or /pa/… that arrived ready is shown at once; the "page not found" one is English until then.
+        if ((!own || page === '*') && !isKnownSpa && !/^\/fr(\/|$)/.test(path)) {
           try {
             var asked = /[?&]lang=(en|hi|pa)/.exec(location.search);
             var saved = JSON.parse(localStorage.getItem('lfwn-locale') || 'null');
-            var lang = asked ? asked[1] : saved ? saved.locale : /^(hi|pa)/i.test(navigator.language) || /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? '?' : 'en';
+            var lang = own ? 'hi' : asked ? asked[1] : saved ? saved.locale : /^(hi|pa)/i.test(navigator.language) || /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? '?' : 'en';
             if (lang !== 'en') document.documentElement.classList.add('lang-wait');
           } catch (e) { /* English */ }
         }

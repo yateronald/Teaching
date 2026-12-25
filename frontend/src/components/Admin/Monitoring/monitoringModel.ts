@@ -112,7 +112,8 @@ export const PAGE_KIND_LABEL: Record<string, string> = {
 export const CATEGORY_LABEL: Record<string, string> = {
     beginner: 'Beginner French', grammar: 'French Grammar', conjugation: 'Conjugation', verbs: 'French Verbs', spelling: 'Spelling', listening: 'Listening',
     reading: 'Reading', pronunciation: 'Pronunciation', conversation: 'Conversation', expressions: 'Expressions & Idioms', tcf: 'TCF Canada',
-    'tef-quebec': 'TEF Canada & Québec', 'delf-dalf': 'DELF & DALF', business: 'Business French', other: 'Other',
+    'tef-quebec': 'TEF Canada & Québec', 'delf-dalf': 'DELF & DALF', france: 'Living in France',
+    canada: 'Work & Citizenship in Canada', 'france-work': 'Study & Work in France', schools: 'School & International Exams', business: 'Business French', other: 'Other',
 };
 
 /** "passe-compose" → "Passe compose", when the site has not told the title yet. */

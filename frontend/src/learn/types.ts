@@ -24,7 +24,7 @@ export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export type CategoryId =
   | 'beginner' | 'grammar' | 'conjugation' | 'verbs' | 'spelling' | 'listening' | 'reading'
-  | 'pronunciation' | 'conversation' | 'expressions' | 'tcf' | 'tef-quebec' | 'delf-dalf' | 'business'
+  | 'pronunciation' | 'conversation' | 'expressions' | 'tcf' | 'tef-quebec' | 'delf-dalf' | 'france' | 'canada' | 'france-work' | 'schools' | 'business'
   | 'sport' | 'culture' | 'travel' | 'environment' | 'food' | 'technology' | 'wellbeing' | 'community' | 'study';
 
 /** A voice for generated audio: two women, two men. */
@@ -276,6 +276,8 @@ export interface CategoryMeta {
   tagline: T;
   description: T;
   image: string;
+  /** The pictures of this path are posters with a title: shown whole, never cropped. */
+  poster?: boolean;
   /** A public page of the site that sells the matching course (internal link). */
   topic?: 'tcf-canada' | 'tef-canada' | 'quebec' | 'delf-dalf' | 'online' | 'business' | 'kids';
 }

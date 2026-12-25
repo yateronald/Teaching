@@ -7,6 +7,7 @@ import {
   SettingOutlined, StarOutlined, SwapOutlined, TrophyOutlined, VideoCameraOutlined,
 } from '@ant-design/icons';
 import { BRAND_LOGO, LANDING, PATHS } from '../../components/Landing/landingContent';
+import { publicAddress } from '../../locale/addresses';
 import { LanguageMenu } from '../../components/Landing/LanguageMenu';
 import { resolveUserBadge } from '../account/identity';
 import { UserMenu } from '../account/UserMenu';
@@ -246,7 +247,7 @@ export function LearnerFrame({ lang, alternates, children }: {
         )}
         <div className="ws-nav ws-foot">
           {item({ key: 'settings', to: settings, label: c.settings, icon: <SettingOutlined /> })}
-          <a className="ws-icon" href={PATHS[lang]} title={folded ? undefined : c.website} data-tip={c.website} aria-label={c.website}><GlobalOutlined /></a>
+          <a className="ws-icon" href={publicAddress(PATHS[lang])} title={folded ? undefined : c.website} data-tip={c.website} aria-label={c.website}><GlobalOutlined /></a>
         </div>
       </div>
     </>

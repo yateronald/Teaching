@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Jakarta;src:url(lib/plus-jakarta-sans-latin-v12.woff2);font-weight:200 800}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:675px;overflow:hidden;font-family:Jakarta;background:#0f2348}
+.full{width:1200px;height:675px;object-fit:cover;display:block}
+/* B: photo with a title panel */
+.b{position:relative;width:1200px;height:675px;display:grid;grid-template-columns:520px 1fr;background:var(--bg)}
+.b .txt{padding:110px 26px 62px 62px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--fg)}
+.b .grp{font-size:27px;font-weight:600;opacity:.82;margin-bottom:16px;letter-spacing:-.2px}
+.b h1{font-size:var(--fs,78px);line-height:1.02;font-weight:800;letter-spacing:-2.6px;text-wrap:balance}
+.b .lv{margin-top:26px;font-size:30px;font-weight:700;color:var(--ac)}
+.b h1 i{font-style:normal;margin-right:-.13em}
+.b .ph{overflow:hidden;position:relative}
+.b .ph img{position:absolute;height:100%;width:auto;left:var(--x,-300px);top:0}
+</style>
+<body><script>
+const C={
+  civ:{img:'course-tcf-exam-day',grp:'Vivre en France',t:'L’examen civique',lv:'A2 – B1',bg:'#12305f',fg:'#fdf6e9',ac:'#f3b13c',x:'-250px'},
+  cam:{img:'course-scene-oral-rehearsal',grp:'Étudier en France',t:'L’entretien Campus France',lv:'B1 – B2',bg:'#f6ecd8',fg:'#12305f',ac:'#c23a2b',x:'-215px',fs:'74px'},
+  inf:{img:'course-bs-healthcare-clinic',grp:'Travailler en France',t:'Infirmier, infirmière',lv:'B2',bg:'#0f5c58',fg:'#fdf6e9',ac:'#f6c56a',x:'-200px',fs:'78px'},
+};
+const q=new URLSearchParams(location.search),c=C[q.get('c')];
+document.body.innerHTML=q.get('d')==='a'
+  ?`<img class="full" src="lib/${c.img}.webp">`
+  :`<div class="b" style="--bg:${c.bg};--fg:${c.fg};--ac:${c.ac};--x:${c.x};--fs:${c.fs??'82px'}"><div class="txt"><div class="grp">${c.grp}</div><h1>${c.t.replace('’','<i>’</i>')}</h1></div><div class="ph"><img src="lib/${c.img}.webp"></div></div>`;
+Promise.all([document.fonts.load('800 80px Jakarta'),...[...document.images].map(i=>i.decode())]).then(()=>{window.__done=true});
+</script></body>

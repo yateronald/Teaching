@@ -36,6 +36,18 @@ const methods = {
     'Décidez avant la fin du chrono. Cherchez ensuite le détail qui invalide la proposition la plus proche.'),
 };
 
+/** What the real test looks like. */
+const test = {
+  listening: b('In the TCF Canada, the listening test has 39 questions in 35 minutes. Each recording is played only once.',
+    'Au TCF Canada, l’épreuve de compréhension orale compte 39 questions en 35 minutes. Chaque enregistrement passe une seule fois.'),
+  reading: b('In the TCF Canada, the reading test has 39 questions in 60 minutes, from everyday messages to long articles.',
+    'Au TCF Canada, l’épreuve de compréhension écrite compte 39 questions en 60 minutes, du message du quotidien au long article.'),
+  writing: b('In the TCF Canada, the writing test has three tasks in 60 minutes: a message, a text about an experience, then two opinions to compare before giving your own.',
+    'Au TCF Canada, l’épreuve d’expression écrite comprend trois tâches en 60 minutes : un message, un texte sur une expérience, puis deux opinions à comparer avant de donner la vôtre.'),
+  speaking: b('In the TCF Canada, the speaking test has three tasks in 12 minutes: an interview, a role play with questions to ask, then an opinion to defend.',
+    'Au TCF Canada, l’épreuve d’expression orale comprend trois tâches en 12 minutes : un entretien, un jeu de rôle où vous posez les questions, puis une opinion à défendre.'),
+};
+
 export function tcfLab(key: keyof typeof TCF_LABS, c: CaseStudy): { about: CourseAbout; lessons: Lesson[] } {
   const { meta, durations, skill } = TCF_LABS[key];
   const level = meta.levels[0];
@@ -75,9 +87,9 @@ export function tcfLab(key: keyof typeof TCF_LABS, c: CaseStudy): { about: Cours
   const first = readFirst ? reading : listening;
   first.unshift(card(meta.title, meta.subtitle, { variant: 'exam', points: [methods[skill]] }));
   const listenLesson = lesson(meta.id, readFirst ? 2 : 1, ['listening', 'ecoute'], lead, listenGoal,
-    [meta.subtitle, listenGoal], durations[readFirst ? 1 : 0], listening, [c.listening[5], c.phrase]);
+    [meta.subtitle, listenGoal], durations[readFirst ? 1 : 0], listening, [methods.listening, test.listening, c.listening[5], c.phrase]);
   const readLesson = lesson(meta.id, readFirst ? 1 : 2, ['reading', 'lecture'], read, readGoal,
-    [meta.subtitle, readGoal], durations[readFirst ? 0 : 1], reading, [c.reading[5], explain]);
+    [meta.subtitle, readGoal], durations[readFirst ? 0 : 1], reading, [methods.reading, test.reading, c.reading[5], explain]);
 
   const [[left, l1, l2], [right, r1, r2]] = c.contrast;
   const practice: Step[] = [
@@ -110,6 +122,6 @@ export function tcfLab(key: keyof typeof TCF_LABS, c: CaseStudy): { about: Cours
     b('Check the tone and verb forms.', 'Vérifier le ton et les formes verbales.'),
   ], c.model, { modelNote: methods[skill] }));
   const apply = lesson(meta.id, 3, ['response', 'production'], produce, meta.subtitle, [meta.subtitle, produce],
-    durations[2], practice, [methods[skill], c.extension[5]]);
+    durations[2], practice, [methods[skill], ...(oral ? [test.speaking] : skill === 'writing' ? [test.writing] : []), c.extension[5]]);
   return { about, lessons: readFirst ? [readLesson, listenLesson, apply] : [listenLesson, readLesson, apply] };
 }

@@ -2,6 +2,7 @@
 // one library per skill. Reading comes first: original texts written by our
 // teachers, read aloud by a woman and a man, with comprehension questions.
 import type { Gloss, Level, T } from '../types';
+import type { TextIntro } from './intro';
 
 export type SkillId = 'reading' | 'listening' | 'dictation' | 'grammar' | 'vocabulary';
 
@@ -58,6 +59,8 @@ export interface ReadingText {
   focus: Focus;
   /** Set on public build outlines when this text requires an account or Premium. */
   locked?: 'visitor' | 'free' | 'premium';
+  /** With `locked`: what its public page says about it, in place of the exercise. */
+  intro?: TextIntro;
 }
 
 /** What lists, addresses and search engines need, without the text itself. */

@@ -6,3 +6,5 @@
    The whole page, not only .lp: the exam room, drawers and windows open beside it. */
 :is(html:lang(hi), html:lang(pa)) body *:not(:lang(fr)) { letter-spacing: normal !important; }
 :is(html:lang(hi), html:lang(pa)) body :is(h1, h2, h3, h4):not(:lang(fr)) { line-height: 1.32 !important; word-spacing: .1em; }
+/* The sentence to finish on the home page: its dotted line passes above the next one. */
+:is(html:lang(hi), html:lang(pa)) .hp-gap { line-height: 1.6; }

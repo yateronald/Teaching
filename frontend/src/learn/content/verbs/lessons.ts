@@ -74,6 +74,19 @@ export function verbLessons(id: VerbId) {
     ];
   };
 
+  /** The rule of a tense for the summary, with the persons the exercise gives as examples (never the ones it asks for). */
+  const note = (key: FormId): T => {
+    const [title, rule] = TENSES[key];
+    const rows = forms[key];
+    if (!rows.length || rows[0][0] === '—') return rule;
+    const shown = (rows.length === 6 ? [0, 2, 3] : [0]).map(i => {
+      const [subject, value] = rows[i];
+      const who = subject.replace(/ ?\(.*\)$/, '').split(' / ')[0];
+      return who.endsWith('’') ? who + value : `${who} ${value}`.trim();
+    }).join(', ');
+    return b(`**${title.en}**: ${shown}. ${rule.en}`, `**${title.fr}** : ${shown}. ${rule.fr}`);
+  };
+
   const nonFinite: FormId[] = ['infinitive', 'infinitivePast', 'presentParticiple', 'pastParticiple', 'compoundParticiple', 'gerund', 'gerundPast'];
   const noImperative = trap(
     b('No imperative', 'Pas d’impératif'),
@@ -82,7 +95,7 @@ export function verbLessons(id: VerbId) {
   const set = (index: number, slug: [string, string], title: T, keys: FormId[], steps: Step[], notes: T[] = []) => lesson(
     `verb-${id}`, index + 1, slug, title,
     keys.map(key => TENSES[key][0]).reduce((a, label, i) => i === 0 ? label : b(`${a.en} · ${label.en}`, `${a.fr} · ${label.fr}`), b('', '')),
-    keys.map(key => TENSES[key][1]), VERB_LESSON_MINUTES[index], steps, notes.length ? notes : keys.map(key => TENSES[key][1]),
+    keys.map(key => TENSES[key][1]), VERB_LESSON_MINUTES[index], steps, notes.length ? notes : keys.map(note),
   );
 
   return [
@@ -91,13 +104,13 @@ export function verbLessons(id: VerbId) {
       ...table('present', [first, second]),
       trap(b('Form or construction to remember', 'Forme ou construction à retenir'), tip),
       inContext('present', first), inContext('present', second), reorder('present', second),
-    ], [use, tip]),
+    ], [use, tip, note('present')]),
     set(1, ['past-tenses', 'les-temps-du-passe'], b('Narrating past events', 'Raconter au passé'), ['perfect', 'imperfect', 'pluperfect', 'recent'], [
       card(b('Choosing the auxiliary', 'Choisir l’auxiliaire'), agreement),
       ...table('perfect', [past]), inContext('perfect', past),
       ...table('imperfect', [background]), chooseTense('perfect', past, ['pluperfect', 'imperfect']),
       ...table('pluperfect', [earlier]), inContext('pluperfect', earlier), ...table('recent'),
-    ], [agreement, TENSES.imperfect[1], TENSES.pluperfect[1], TENSES.recent[1]]),
+    ], [agreement, ...(['perfect', 'imperfect', 'pluperfect', 'recent'] as const).map(note)]),
     set(2, ['future-tenses', 'les-temps-du-futur'], b('Plans, forecasts and deadlines', 'Projets, prévisions et échéances'), ['near', 'future', 'futurePerfect'], [
       ...table('near'), ...table('future', [future]), inContext('future', future),
       ...table('futurePerfect', [deadline]), inContext('futurePerfect', deadline),

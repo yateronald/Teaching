@@ -31,7 +31,7 @@ export function GoogleButton({
 }) {
   const href = apiUrl(`/site-auth/google/start?lang=${lang}&mode=${mode}&next=${encodeURIComponent(next)}`);
   return (
-    <a className={className} href={href} onClick={onClick}>
+    <a className={className} href={href} rel="nofollow" onClick={onClick}>
       <GoogleMark />
       <span>{label}</span>
     </a>

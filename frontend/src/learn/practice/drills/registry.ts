@@ -8,6 +8,7 @@ const loaders = import.meta.glob<{ default: Drill }>('./content/*.ts');
 const cache = new Map<string, Drill>();
 const pending = new Map<string, Promise<Drill | null>>();
 
+export const getDrill = (id: string): Drill | undefined => cache.get(id);
 export const registerDrill = (d: Drill) => { cache.set(d.id, d); };
 
 export function loadDrill(id: string): Promise<Drill | null> {

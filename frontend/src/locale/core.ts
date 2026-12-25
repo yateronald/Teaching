@@ -73,6 +73,18 @@ export function addTranslations(entries: Record<string, string> | null | undefin
   version++;
 }
 
+/**
+ * Build time only (entry-prerender.tsx): each Hindi or Punjabi page is made with the
+ * dictionaries its reader's browser will have, and no text left by another page.
+ */
+export function forgetTranslations() {
+  interfaceTexts.clear();
+  lessonTexts.clear();
+  sources.clear();
+  memo.clear();
+  version++;
+}
+
 // ── Looking a text up ──────────────────────────────────────────────────────
 
 function find(text: string, fr: string | undefined): string | undefined {

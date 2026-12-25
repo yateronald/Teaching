@@ -18,14 +18,18 @@ import {
   SwapOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { chime, prefetchRecording, speak, stop } from '../../audio';
+import { itemTier } from '../../access';
 import { imageUrl } from '../../categories';
 import { absoluteMediaUrl } from '../../mediaUrl';
 import { LearnShell, LevelChip } from '../../shell';
+import { AboutDictation } from '../../account/ItemIntro';
+import { useAccount } from '../../account/store';
 import { LoginTrackReminder } from '../../account/LoginTrackReminder';
 import { recordPracticeActivity } from '../../progress';
 import { loc } from '../../../locale/core';
 import { tx, type Lang } from '../../types';
 import { trackLearning } from '../../../utils/siteAnalytics';
+import { itemSeo } from '../itemSeo';
 import { ScoreRing } from '../parts';
 import { ListeningPlayer } from '../listening/ListeningPlayer';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './catalog';
@@ -95,6 +99,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
   }, [course.id]);
 
   const targetWordCount = useMemo(() => countWords(course.text), [course.text]);
+  const { user } = useAccount();
 
   const guidedParts = useMemo(
     () => parseGuidedSentence(course.text, course.blanks),
@@ -428,8 +433,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
       lang={lang}
       alternates={{ en: dictationCoursePath(course, 'en'), fr: dictationCoursePath(course, 'fr') }}
       seo={{
-        title: c.courseMetaTitle(course.title, course.level),
-        description: c.courseMetaDesc(tx(course.subtitle, lang)),
+        ...itemSeo(`dictation:${course.id}`, lang)!,
         path: dictationCoursePath(course, lang),
         image: absoluteMediaUrl(imageUrl(course.image)),
       }}
@@ -840,6 +844,7 @@ function DictationCourseBody({ lang, course }: { lang: Lang; course: DictationCo
           )}
         </div>
       </div>
+      {!user && itemTier(`dictation:${course.id}`) === 'visitor' && <AboutDictation id={course.id} title={course.title} rules={course.rules.map(r => r.title)} lang={lang} />}
     </LearnShell>
   );
 }
@@ -854,8 +859,7 @@ export default function DictationCoursePage({ lang, course: stub }: { lang: Lang
       lang={lang}
       alternates={{ en: dictationCoursePath(stub, 'en'), fr: dictationCoursePath(stub, 'fr') }}
       seo={{
-        title: `${stub.title} | ${lang === 'fr' ? 'Dictée' : 'Dictation'}`,
-        description: tx(stub.subtitle, lang),
+        ...itemSeo(`dictation:${stub.id}`, lang)!,
         path: dictationCoursePath(stub, lang),
       }}
     >

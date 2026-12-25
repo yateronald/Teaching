@@ -108,7 +108,7 @@ export const documentSeries: TextMeta[] = [
     theme: b('Consumer rights', 'Les droits du consommateur'),
     focus: b('The formal register', 'Le registre soutenu'),
     image: 'text-holiday-complaint',
-    words: 207,
+    words: 205,
     questions: 8,
   },
   {

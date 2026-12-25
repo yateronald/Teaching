@@ -7,6 +7,7 @@ import { hubPath } from '../../paths';
 import { Crumbs, LearnShell, LevelChip } from '../../shell';
 import { tx, type Lang } from '../../types';
 import { UI } from '../../ui';
+import { itemSeo } from '../itemSeo';
 import { practicePath } from '../meta';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
 import { listeningCopy } from './copy';
@@ -95,7 +96,7 @@ function ExerciseBody({ exercise: e, lang }: { exercise: ListeningExercise; lang
   }
 
   return <LearnShell lang={lang} alternates={{ en: exercisePath(e, 'en'), fr: exercisePath(e, 'fr') }}
-    seo={{ title: `${e.title} · ${c.lab} ${e.level}`, description: tx(e.summary, lang), path: exercisePath(e, lang) }}>
+    seo={{ ...itemSeo(`doc:${e.id}`, lang)!, path: exercisePath(e, lang) }}>
     <div className="rxl-workspace">
       <div className="lp-wrap">
         <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)], [c.library, listeningPath(lang)], [e.title]]} />
@@ -257,7 +258,7 @@ export default function ListeningExercisePage({ exercise, lang }: { exercise: Li
   if (full) return <ExerciseBody key={full.id} exercise={full} lang={lang} />;
   const c = listeningCopy[lang];
   return <LearnShell lang={lang} alternates={{ en: exercisePath(exercise, 'en'), fr: exercisePath(exercise, 'fr') }}
-    seo={{ title: `${exercise.title} · ${c.lab} ${exercise.level}`, description: tx(exercise.summary, lang), path: exercisePath(exercise, lang) }}>
+    seo={{ ...itemSeo(`doc:${exercise.id}`, lang)!, path: exercisePath(exercise, lang) }}>
     <div className="rxl-workspace"><div className="rxl-shell lp-wrap"><p className="rxl-notes" role="status">{c.loadingDoc}</p></div></div>
   </LearnShell>;
 }

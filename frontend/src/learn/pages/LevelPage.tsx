@@ -33,6 +33,7 @@ import { buildStudyPlan, levelActivityStats } from '../studyPath/builder';
 import { GOALS, STUDY_COPY } from '../studyPath/copy';
 import type { StudyGoalId } from '../studyPath/types';
 import { levelJsonLd } from '../schema';
+import { levelSeo } from '../seoText';
 import { CourseCard, Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { LEVELS, tx, type CategoryMeta, type CourseMeta, type Lang, type Lesson, type Level } from '../types';
 import { UI } from '../ui';
@@ -232,7 +233,6 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
     : { en: levelPath(level, 'en'), fr: levelPath(level, 'fr') };
   const h1 = category ? t.h1Cat(catName, level) : t.h1(level, levelName);
   const count = category ? ladder.length + courses.length : stats.total;
-  const description = `${tx(copy.canDo, lang)} ${t.metaDescription(level, count)}`.slice(0, 300);
   const siblings: { level: Level; to: string }[] = category
     ? categoryLevels(category).map(l => ({ level: l, to: categoryLevelPath(category, l, lang) }))
     : LEVELS.map(l => ({ level: l, to: levelPath(l, lang) }));
@@ -247,6 +247,7 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
     ...courses.map(c => ({ name: tx(c.title, lang), path: coursePath(c, lang) })),
   ];
   const image = category?.image ?? (courses[0]?.image ?? 'hub-hero');
+  const words = levelSeo(level, levelName, category, [...ladder, ...courses].map(c => tx(c.title, lang)), count, lang);
 
   const isActiveSavedLevel = mounted && saved.picked && saved.level === level;
   const visibleDicts = showAllDicts ? levelDictations : levelDictations.slice(0, 8);
@@ -257,10 +258,9 @@ export default function LevelPage({ lang, level, category }: { lang: Lang; level
       lang={lang}
       alternates={alternates}
       seo={{
-        title: category ? t.metaTitleCat(catName, level) : t.metaTitle(level, levelName),
-        description,
+        ...words,
         path,
-        jsonLd: levelJsonLd({ lang, path, name: h1, description, items, trail }),
+        jsonLd: levelJsonLd({ lang, path, name: words.title, description: words.description, items, trail }),
         image: absoluteMediaUrl(imageUrl(image)),
       }}
     >

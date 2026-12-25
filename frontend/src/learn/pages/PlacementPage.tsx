@@ -11,14 +11,14 @@ import { COURSES } from '../catalog';
 import { getPlacement, loadPlacement } from '../content/registry';
 import { PLACEMENT_LEVELS, type PlacementQuestion } from '../content/placement';
 import { hubPath, placementPath } from '../paths';
-import { levelPath } from '../levels';
+import { LEVEL_COPY, levelPath } from '../levels';
 import { setStudyLevel } from '../studyPath/activityStore';
 import { recordPlacement, useProgress } from '../progress';
 import './placement.css';
 import { placementJsonLd } from '../schema';
 import { CourseCard, Crumbs, LearnShell, useDemo, useMounted } from '../shell';
 import { PageSkeleton } from '../workspace/Skeleton';
-import type { Lang, Level } from '../types';
+import { tx, type Lang, type Level } from '../types';
 import { UI } from '../ui';
 import { Mcq } from '../player/stepsBasic';
 import type { StepHandle } from '../player/stepTypes';
@@ -180,6 +180,40 @@ function Test({ lang, onDone, onExit }: { lang: Lang; onDone: (lvl: Level, score
   );
 }
 
+/** Under the test: what each level means, and what people ask about the test. */
+function LevelGuide({ lang }: { lang: Lang }) {
+  const pl = UI[lang].placement;
+  return (
+    <section className="lp-section" aria-labelledby="pt-guide-title">
+      <div className="lp-wrap">
+        <h2 id="pt-guide-title" className="lx-h2">{pl.guideTitle}</h2>
+        <p className="pt-guide-text">{pl.guideText}</p>
+        <ul className="pt-guide">
+          {PLACEMENT_LEVELS.map(l => (
+            <li key={l}>
+              <b className="lx-level-chip">{l}</b>
+              <div>
+                <h3>{tx(LEVEL_COPY[l].name, lang)}</h3>
+                <p>{tx(LEVEL_COPY[l].canDo, lang)}</p>
+              </div>
+              <p className="pt-guide-side"><span>{pl.clbText(l)}</span><Link to={levelPath(l, lang)} className="lx-link">{pl.levelCourses(l)} →</Link></p>
+            </li>
+          ))}
+        </ul>
+        <h2 className="lx-h2 pt-guide-faq">{pl.faqTitle}</h2>
+        <div className="lp-faq-list">
+          {pl.faq.map(([q, a], i) => (
+            <details key={q} className="lp-faq-item" open={i === 0 || undefined}>
+              <summary><h3>{q}</h3><span className="lp-faq-icon" aria-hidden /></summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PlacementPage({ lang }: { lang: Lang }) {
   const ui = UI[lang];
   const pl = ui.placement;
@@ -289,6 +323,8 @@ export default function PlacementPage({ lang }: { lang: Lang }) {
           </div>
         </section>
       )}
+
+      <LevelGuide lang={lang} />
 
       {test}
     </LearnShell>

@@ -7,18 +7,16 @@ import {
 import { BRAND_LOGO, LANDING, PATHS, type Lang } from './landingContent';
 import { EXAM_SIMULATOR_PATHS } from './sitePages';
 import { LanguageMenu, LanguageNotice, LanguageRow } from './LanguageMenu';
+import { publicAddress } from '../../locale/addresses';
 import { LEARN_HOME } from '../../learn/entry';
 import { launchExamPortalWithConfirm } from '../../learn/account/billingApi';
 import { UserMenu } from '../../learn/account/UserMenu';
 import { resolveUserBadge } from '../../learn/account/identity';
 import { accountPath } from '../../learn/account/paths';
-import { freeForAllCopy, loadAccount, signOut, startAccessWatcher, useAccount } from '../../learn/account/store';
-
-const LEARN_LABEL: Record<Lang, string> = { en: 'Free courses', fr: 'Cours gratuits' };
-const LEARN_ONLINE_LABEL: Record<Lang, string> = { en: 'Online courses', fr: 'Cours en ligne' };
+import { loadAccount, signOut, startAccessWatcher, useAccount } from '../../learn/account/store';
 
 // Sections of the home page, in the order of the navigation.
-export const SECTIONS = ['programs', 'simulator', 'pricing', 'platform', 'reviews', 'faq'] as const;
+export const SECTIONS = ['live', 'online', 'simulator', 'pricing', 'reviews', 'faq'] as const;
 
 interface Props {
   lang: Lang;
@@ -36,7 +34,6 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
   const c = LANDING[lang];
   const account = useAccount();
   const identity = resolveUserBadge(account, lang);
-  const learnLabel = freeForAllCopy(account) ? LEARN_LABEL[lang] : LEARN_ONLINE_LABEL[lang];
   const headerRef = useRef<HTMLElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -75,7 +72,9 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
 
   const demo = () => { setMenuOpen(false); onDemo(); };
   const learnActive = typeof alternates[lang] === 'string' && alternates[lang].startsWith(LEARN_HOME[lang]);
-  const navItems = SECTIONS.map(id => ({ id, label: c.nav[id], href: `${sectionBase}#${id}` }));
+  // The online courses and the simulator have their own space; the rest are sections of the home page.
+  const pages: Partial<Record<(typeof SECTIONS)[number], string>> = { online: LEARN_HOME[lang], simulator: EXAM_SIMULATOR_PATHS[lang] };
+  const navItems = SECTIONS.map(id => ({ id, label: c.nav[id], page: pages[id], href: publicAddress(`${sectionBase}#${id}`), on: active === id || (id === 'online' && learnActive) }));
 
   const mobileAccount = () => {
     if (!identity) {
@@ -157,20 +156,10 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
             <span><strong>Learn French</strong><em>with Natives</em></span>
           </Link>
           <nav className="lp-nav" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main menu'}>
-            {navItems.map(n => (
-              n.id === 'simulator'
-                ? (
-                    <Link
-                      key={n.id}
-                      to={EXAM_SIMULATOR_PATHS[lang]}
-                      className={active === 'simulator' ? 'is-active' : ''}
-                    >
-                      {n.label}
-                    </Link>
-                  )
-                : <a key={n.id} href={n.href} className={active === n.id ? 'is-active' : ''}>{n.label}</a>
+            {navItems.map(n => (n.page
+              ? <Link key={n.id} to={n.page} data-item={n.id} className={n.on ? 'is-active' : ''}>{n.label}</Link>
+              : <a key={n.id} href={n.href} data-item={n.id} className={n.on ? 'is-active' : ''}>{n.label}</a>
             ))}
-            <Link to={LEARN_HOME[lang]} className={`lp-nav-learn${learnActive ? ' is-active' : ''}`}>{learnLabel}</Link>
           </nav>
           <div className="lp-header-end">
             <LanguageMenu lang={lang} alternates={alternates} label={c.nav.language} />
@@ -189,16 +178,10 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
 
       <div id="lp-mobile-menu" className="lp-mobile" hidden={!menuOpen} style={{ '--lp-menu-top': `${menuTop}px` } as React.CSSProperties}>
         <nav aria-label={lang === 'fr' ? 'Menu mobile' : 'Mobile menu'}>
-          {navItems.map(n => (
-            n.id === 'simulator'
-              ? (
-                  <Link key={n.id} to={EXAM_SIMULATOR_PATHS[lang]} onClick={() => setMenuOpen(false)}>
-                    {n.label}<RightOutlined />
-                  </Link>
-                )
-              : <a key={n.id} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}<RightOutlined /></a>
+          {navItems.map(n => (n.page
+            ? <Link key={n.id} to={n.page} onClick={() => setMenuOpen(false)}>{n.label}<RightOutlined /></Link>
+            : <a key={n.id} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}<RightOutlined /></a>
           ))}
-          <Link to={LEARN_HOME[lang]} onClick={() => setMenuOpen(false)} className="lp-mobile-learn">{learnLabel}<RightOutlined /></Link>
         </nav>
         <div className="lp-mobile-foot">
           <LanguageRow lang={lang} alternates={alternates} label={c.nav.language} />

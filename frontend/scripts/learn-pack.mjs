@@ -14,6 +14,7 @@
 //   courses/<id>.json            full lessons + tiers + audio + examples
 //   practice/<kind>/<id>.json    full practice items (text, mission, dialogue, ear, doc, dictation, game)
 //   public/...                   stripped public outlines + filtered audio-manifest/text-audio
+//                                (a lesson: its summary points and words; a practice item: a short introduction)
 //   course-videos.json           which video each course plays (backend/routes/learnVideo.js)
 //   leak-samples.json            sentences of locked courses & practice items checked in dist/
 import fs from 'node:fs';
@@ -23,11 +24,22 @@ import { createServer } from 'vite';
 import { canadaExamQuestions } from './canada-exam-questions.mjs';
 import { createLocalePacks } from './locale/pack.mjs';
 
+/** Points that give the answer of an exercise in other words (found by reading them all, 2026-12-25). */
+const GIVEN_IN_OTHER_WORDS = {
+  'l-voicemails-2': /vendredi midi/,
+  'weather-seasons-3': /dix-huit degrés/,
+  'tef26-co-03-3': /porte 64|tapis 6/,
+  'tef26-ce-13-1': /15 février/,
+  'tef26-co-11-2': /60 %|monthly pass|abonnements/,
+  'r-short-articles-3': /200 000/,
+};
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'learn-private');
 const started = Date.now();
 
 if (process.argv.includes('--check')) {
+  checkOutlines(OUT);
   checkLeaks();
   process.exit(0);
 }
@@ -142,7 +154,7 @@ try {
   for (const kind of ['text', 'mission', 'dialogue', 'ear', 'doc', 'dictation', 'drill', 'game']) {
     fs.mkdirSync(path.join(TMP, 'practice', kind), { recursive: true });
   }
-  for (const dir of ['courses', 'practice/texts', 'practice/ear', 'practice/drills', 'practice/dialogues']) {
+  for (const dir of ['courses', 'practice/texts', 'practice/ear', 'practice/drills', 'practice/dialogues', 'practice/intros']) {
     fs.mkdirSync(path.join(TMP, 'public', dir), { recursive: true });
   }
 
@@ -153,33 +165,18 @@ try {
   const lockedTexts = [];
   const openTexts = [];
   const publishedTexts = [];
-  const samples = [];
+  const sampled = [];
   const counts = { visitor: 0, free: 0, premium: 0 };
   const practiceCounts = { visitor: 0, free: 0, premium: 0 };
+  const noteCounts = { lessons: 0, points: 0, kept: 0, none: [] };
   // Hindi and Punjabi, behind the same wall as the lessons (locale/pack.mjs).
   const locales = createLocalePacks();
 
-  const SAMPLE_RE = /[A-Za-z0-9 ,.;:!?()-]{32,}/g;
-  const allStrings = (v) => {
-    const out = [];
-    const walk = (x) => {
-      if (typeof x === 'string') out.push(x);
-      else if (Array.isArray(x)) x.forEach(walk);
-      else if (x && typeof x === 'object') Object.values(x).forEach(walk);
-    };
-    walk(v);
-    return out;
-  };
-  const addSamples = (courseLabel, itemLabel, bodyObj, excludeObj = null, max = 2) => {
+  // Everything of a locked item that could be looked for in the public files. Which
+  // sentences are kept is decided at the end (section 7), once all that is public is known.
+  const addSamples = (courseLabel, itemLabel, bodyObj, excludeObj = null, max = 6) => {
     const exclude = excludeObj ? JSON.stringify(excludeObj) : '';
-    const found = new Set();
-    for (const s of allStrings(bodyObj)) {
-      for (const m of s.match(SAMPLE_RE) || []) {
-        const t = m.trim();
-        if (t.length >= 32 && !exclude.includes(t)) found.add(t);
-      }
-    }
-    [...found].slice(0, max).forEach(text => samples.push({ course: courseLabel, lesson: itemLabel, text }));
+    sampled.push({ course: courseLabel, lesson: itemLabel, max, texts: sampleTexts(bodyObj).filter(t => !exclude.includes(t)) });
   };
 
   // ── 3. Pack every course ──
@@ -210,13 +207,25 @@ try {
       locales.course(id, { about: mod.about, lessons, tiers });
       continue;
     }
-    const outline = lessons.map(l => (tiers[l.id] === 'visitor' ? l : {
-      id: l.id, slug: l.slug, title: l.title, summary: l.summary, objectives: l.objectives, minutes: l.minutes,
-      ...(l.level ? { level: l.level } : {}),
-      steps: l.steps.map(s => ({ kind: s.kind })),
-      notes: { points: [] },
-      locked: tiers[l.id],
-    }));
+    // The outline of a locked lesson: what it teaches, its summary and its words. Of an
+    // exercise, only the kind; a summary point that gives one away stays with the lesson.
+    const outline = lessons.map(l => {
+      if (tiers[l.id] === 'visitor') return l;
+      const points = openPoints(l, lessons);
+      if (published.has(id)) {
+        noteCounts.lessons++;
+        noteCounts.points += points.length;
+        noteCounts.kept += l.notes.points.length - points.length;
+        if (!points.length) noteCounts.none.push(l.id);
+      }
+      return {
+        id: l.id, slug: l.slug, title: l.title, summary: l.summary, objectives: l.objectives, minutes: l.minutes,
+        ...(l.level ? { level: l.level } : {}),
+        steps: l.steps.map(s => ({ kind: s.kind })),
+        notes: { points, ...(l.notes.vocab?.length ? { vocab: l.notes.vocab } : {}) },
+        locked: tiers[l.id],
+      };
+    });
     fs.writeFileSync(path.join(TMP, 'public', 'courses', `${id}.json`), JSON.stringify({ about: mod.about ?? null, lessons: outline }));
     locales.course(id, { outline, about: mod.about, lessons, tiers, examples: courseExamples });
     publishedTexts.push(JSON.stringify(outline));
@@ -225,13 +234,27 @@ try {
       sealed: [...new Set(Object.values(audio).flat())].filter(k => sealed.has(k)),
       examples: courseExamples,
     }));
-    for (const l of lessons) {
-      if (tiers[l.id] === 'visitor') continue;
-      addSamples(id, l.id, l.steps, [l.title, l.summary, l.objectives], 2);
-    }
+    lessons.forEach((l, i) => {
+      if (tiers[l.id] === 'visitor') return;
+      const open = outline[i];
+      addSamples(id, l.id, [l.steps, l.notes.points.filter(p => !open.notes.points.includes(p))], [l.title, l.summary, l.objectives, open.notes]);
+    });
   }
 
   // ── 4. Pack ALL Practice Content (Texts, Missions, Dialogues, Ear, Listening, Dictations) ──
+  // What the page of a locked item may say about it: the introduction the exercise itself
+  // starts with (practiceIntro), never a sentence of the exercise. In Hindi and Punjabi too.
+  const introOf = (kind, id, item) => {
+    const cut = [];   // the texts shown without all their paragraphs: their translations lose the same ones
+    const intro = practiceIntro(kind, item, cut);
+    publishedTexts.push(JSON.stringify(intro));
+    locales.intro(kind, id, intro, cut);
+    return intro;
+  };
+  // Dictations and listening documents are listed in one file, read by every page of the
+  // learning space: their introductions have a file of their own, read when one is opened.
+  const intros = { dictation: {}, doc: {} };
+
   // 4a. Reading texts + text-audio.json
   const publicTextAudio = {};
   const textFiles = fs.readdirSync(path.join(root, 'src/learn/practice/texts')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
@@ -249,13 +272,13 @@ try {
     } else {
       keys.forEach(k => lockedKeys.add(k));
       lockedTexts.push(JSON.stringify(text));
-      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'texts', `${id}.json`), JSON.stringify({ id, locked: tier }));
+      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'texts', `${id}.json`), JSON.stringify({ id, locked: tier, intro: introOf('text', id, text) }));
       fs.writeFileSync(path.join(TMP, 'practice', 'text', `${id}.json`), JSON.stringify({
         id, tier, data: text,
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
         textAudio: textAudioAll[id] ?? null,
       }));
-      addSamples('practice/text', id, [text.paras, text.questions], { id }, 2);
+      addSamples('practice/text', id, [text.paras, text.questions, text.focus.body, text.focus.examples], { id }, 12);
     }
   }
   fs.writeFileSync(path.join(TMP, 'public', 'practice', 'text-audio.json'), JSON.stringify(publicTextAudio));
@@ -278,12 +301,12 @@ try {
     } else {
       keys.forEach(k => lockedKeys.add(k));
       lockedTexts.push(JSON.stringify(course));
-      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'ear', `${id}.json`), JSON.stringify({ id, locked: tier }));
+      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'ear', `${id}.json`), JSON.stringify({ id, locked: tier, intro: introOf('ear', id, course) }));
       fs.writeFileSync(path.join(TMP, 'practice', 'ear', `${id}.json`), JSON.stringify({
         id, tier, data: course,
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
       }));
-      addSamples('practice/ear', id, [course.items, course.rule], { id }, 2);
+      addSamples('practice/ear', id, [course.items, course.rule, course.examples], { id }, 10);
     }
   }
 
@@ -301,12 +324,12 @@ try {
       openTexts.push(JSON.stringify(drill));
     } else {
       lockedTexts.push(JSON.stringify(drill));
-      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'drills', `${id}.json`), JSON.stringify({ id, locked: tier }));
+      fs.writeFileSync(path.join(TMP, 'public', 'practice', 'drills', `${id}.json`), JSON.stringify({ id, locked: tier, intro: introOf('drill', id, drill) }));
       fs.writeFileSync(path.join(TMP, 'practice', 'drill', `${id}.json`), JSON.stringify({
         id, tier, data: drill,
         audio: { keys: [], sealed: [] },
       }));
-      addSamples('practice/drill', id, [drill.steps, drill.exam], { id }, 3);
+      addSamples('practice/drill', id, [drill.steps, drill.exam, drill.memo.examples, drill.memo.table], { id }, 12);
     }
   }
 
@@ -327,14 +350,14 @@ try {
         openTexts.push(JSON.stringify(dlg));
       } else {
         anyLocked = true;
-        pub[id] = { id, locked: tier };
+        pub[id] = { id, locked: tier, intro: introOf('dialogue', id, dlg) };
         keys.forEach(k => lockedKeys.add(k));
         lockedTexts.push(JSON.stringify(dlg));
         fs.writeFileSync(path.join(TMP, 'practice', 'dialogue', `${id}.json`), JSON.stringify({
           id, tier, data: dlg,
           audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
         }));
-        addSamples('practice/dialogue', id, [dlg.lines, dlg.questions], { id }, 2);
+        addSamples('practice/dialogue', id, [dlg.lines, dlg.questions], { id }, 10);
       }
     }
     if (anyLocked) {
@@ -366,7 +389,7 @@ try {
         id: m.id, tier, data: m,
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
       }));
-      addSamples('practice/mission', m.id, m.documents, [m.title, m.summary, m.brief], 2);
+      addSamples('practice/mission', m.id, [m.documents, m.tip], [m.title, m.summary, m.brief], 10);
     }
   }
   fs.writeFileSync(path.join(TMP, 'public', 'practice', 'missions.json'), JSON.stringify(pubMissions));
@@ -397,7 +420,8 @@ try {
         id: e.id, tier, data: e,
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
       }));
-      addSamples('practice/doc', e.id, [e.segments, e.questions], [e.title, e.summary, e.format], 2);
+      intros.doc[e.id] = introOf('doc', e.id, e);
+      addSamples('practice/doc', e.id, [e.segments, e.questions, e.outline, e.expressions], [e.title, e.summary, e.format], 10);
     }
   }
   const stubDoc = (e, tier) => ({
@@ -441,11 +465,14 @@ try {
         id: d.id, tier, data: d,
         audio: { keys, sealed: keys.filter(k => sealed.has(k)) },
       }));
-      addSamples('practice/dictation', d.id, [d.text, d.translation, d.rules], [d.title, d.subtitle, d.theme, d.focus], 2);
+      intros.dictation[d.id] = introOf('dictation', d.id, d);
+      addSamples('practice/dictation', d.id, [d.text, d.translation, d.rules, d.traps], [d.title, d.subtitle, d.theme, d.focus], 6);
     }
   }
   fs.writeFileSync(path.join(TMP, 'public', 'practice', 'dictations.json'), JSON.stringify(pubDictations));
   publishedTexts.push(JSON.stringify(pubDictations));
+  fs.writeFileSync(path.join(TMP, 'public', 'practice', 'intros', 'dictation.json'), JSON.stringify(intros.dictation));
+  fs.writeFileSync(path.join(TMP, 'public', 'practice', 'intros', 'listening.json'), JSON.stringify(intros.doc));
 
   // 4g. Games (server tier verification + game audio keys)
   const gamePairs = {
@@ -675,8 +702,19 @@ try {
 
   // ── 7. Leak samples: never a sentence that is also public somewhere ──
   const publicCorpus = [openTexts.join('\n'), publishedTexts.join('\n'), JSON.stringify(publicExamples), publicSourceText(visitor, root)].join('\n');
-  const finalSamples = samples.filter(s => !publicCorpus.includes(s.text));
+  // Also as a page shows it, without the marks of bold and highlighted words.
+  const publicShown = publicCorpus.replace(/\*\*|__/g, '');
+  const candidates = [...new Set(sampled.flatMap(s => s.texts))];
+  const findCandidates = createTextFinder(candidates);
+  const alsoPublic = new Set([publicCorpus, publicShown].flatMap(findCandidates).map(i => candidates[i]));
+  // From the beginning to the end of each item, not only its first sentences.
+  const finalSamples = sampled.flatMap(({ course, lesson, max, texts }) =>
+    spread(texts.filter(t => !alsoPublic.has(t)), max).map(text => ({ course, lesson, text })));
+  const without = sampled.length - new Set(finalSamples.map(s => `${s.course}/${s.lesson}`)).size;
   fs.writeFileSync(path.join(TMP, 'leak-samples.json'), JSON.stringify(finalSamples));
+
+  // ── 8. The public files hold what is allowed, and nothing else ──
+  checkOutlines(TMP);
 
   removeDir(`${OUT}.old`);
   if (fs.existsSync(OUT)) moveDir(OUT, `${OUT}.old`);
@@ -685,6 +723,7 @@ try {
 
   console.log(`✓ Learn access: ${counts.visitor} lessons open to visitors, ${counts.free} with a free account, ${counts.premium} Premium`);
   console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+  console.log(`  Summaries: ${noteCounts.points} points shown on ${noteCounts.lessons} locked lessons, ${noteCounts.kept} that give an exercise away kept with the lesson; ${noteCounts.none.length} lessons without a public point${without ? `; ${without} locked items without a sample` : ''}`);
   console.log(`  ${localeReport}`);
 } finally {
   await vite.close();
@@ -707,6 +746,182 @@ function removeDir(dir) {
   }
 }
 
+/** Every text inside a content. */
+function textsIn(v) {
+  const out = [];
+  const visit = (x) => {
+    if (typeof x === 'string') out.push(x);
+    else if (Array.isArray(x)) x.forEach(visit);
+    else if (x && typeof x === 'object') Object.values(x).forEach(visit);
+  };
+  visit(v);
+  return out;
+}
+
+/** A text without its marks, quotes, capitals and final stop: two ways of writing the same sentence become equal. */
+function plain(s) {
+  return s.replace(/\*\*|__/g, '').replace(/[«»"“”‹›{}~‿↗↘]/g, '').replace(/'/g, '’').replace(/\s+/g, ' ').replace(/\s+(?=[?!:;.,])/g, '')
+    .trim().toLowerCase().replace(/[.!?…\s]+$/, '');
+}
+
+/** Do these two texts have `n` characters in a row in common? */
+function shareRun(a, b, n) {
+  for (let i = 0; i + n <= a.length; i++) if (b.includes(a.slice(i, i + n))) return true;
+  return false;
+}
+
+/** What the learner has to find, write or understand by ear in an exercise. */
+function rightAnswers(s) {
+  switch (s.kind) {
+    case 'mcq': {
+      const right = textsIn(s.options[s.answer]);
+      return [...right, ...(s.fr ? right.map(o => s.fr.replace('___', () => o)) : []), ...(s.audio ? [s.audio] : [])];
+    }
+    case 'fill': { let i = 0; return [s.text.replace(/___/g, () => s.answers[i++]?.[0] ?? '')]; }
+    case 'order': return [s.words.join(' '), ...(s.alt ?? []).map(w => (Array.isArray(w) ? w.join(' ') : w))];
+    case 'dictation': case 'speak': return [s.text];
+    case 'write': return s.model ? [s.model] : [];
+    case 'dialogue': return s.lines.flatMap(l => textsIn('choose' in l ? l.choose.options[l.choose.answer] : l.fr));
+    default: return [];
+  }
+}
+
+/**
+ * The summary points of a locked lesson that everybody may read. Most of them say the rule
+ * again. A few lessons (the TCF labs above all) write their summary with the exercises
+ * themselves: the text of the dictation, the right answer, the correction of a question.
+ * Those points stay with the lesson. The exercises are those of the whole course: a lesson
+ * may sum up what another one asks. A sentence the course also gives while it explains
+ * the rule (its "concept" steps) is no secret of an exercise.
+ */
+function openPoints(lesson, lessons) {
+  const steps = lessons.flatMap(l => l.steps);
+  // The hour or the price to find in a document or a recording of this lesson: also given as an example, it is the answer.
+  const heard = new Set(lesson.steps.filter(s => s.kind === 'mcq' && (s.doc || s.audio)).flatMap(s => textsIn(s.options[s.answer])).flatMap(hoursAndPrices));
+  const named = GIVEN_IN_OTHER_WORDS[lesson.id];
+  if (named && !lesson.notes.points.some(p => textsIn(p).some(t => named.test(t)))) console.warn(`⚠ ${lesson.id}: the summary changed, check GIVEN_IN_OTHER_WORDS`);
+  const taught = steps.filter(s => s.kind === 'concept').flatMap(textsIn).map(plain).join('\n');
+  const exercises = steps.filter(s => s.kind !== 'concept').map(s => {
+    // Advice and titles are not what the learner is asked for.
+    const { explain, modelNote, hint, tip, title, prompt, kind, ...content } = s;
+    return {
+      kind, answers: rightAnswers(s).map(plain).filter(a => a.length >= 12),
+      // What is found in a document or a recording: even a few words of it are the answer.
+      found: kind === 'mcq' && (s.doc || s.audio) && lesson.steps.includes(s) ? textsIn(s.options[s.answer]).map(plain).filter(a => a.length >= 10 && !taught.includes(a)) : [],
+      corrections: textsIn(explain).map(plain).filter(e => e.length >= 12 && !taught.includes(e)),
+      content: textsIn(content).map(plain),
+    };
+  });
+  const givesAway = (text) => {
+    const point = plain(text);
+    const said = /^[^:]{1,45}:\s*(.+)$/.exec(point)?.[1] ?? point; // « Key detail: the answer »
+    const known = taught.includes(point);
+    return exercises.some(({ kind, answers, found, corrections, content }) =>
+      found.some(a => point.includes(a)) ||
+      answers.some(a => a === point || a === said || (a.length >= (kind === 'dictation' ? 20 : 40) && point.includes(a)))
+      || (!known && corrections.some(e => e.includes(point) || (e.length >= 40 && point.includes(e))))
+      || (!known && [...content, ...corrections].some(c => shareRun(point, c, 60))));
+  };
+  return lesson.notes.points.filter(p => !textsIn(p).some(t => givesAway(t) || named?.test(t) || hoursAndPrices(t).some(x => heard.has(x))));
+}
+
+/** « 19 h 45 », « 2,80 € », “€2.80”… written one way. Not the delays (24 h, 48 h). */
+function hoursAndPrices(text) {
+  const s = text.replace(/[\u00a0\u202f]/g, ' ');
+  const amount = n => Number(n.replace(/ /g, '').replace(',', '.'));
+  return [
+    ...[...s.matchAll(/(?<!\d)(\d{1,2}) ?h(?: ?(\d{2}))?(?![a-zà-ÿ\d])/g)].filter(m => Number(m[1]) < 24).map(m => `${Number(m[1])}h${m[2] ?? '00'}`),
+    ...[...s.matchAll(/(?<![\d.,])(\d+(?: \d{3})*(?:[.,]\d+)?) ?([€$])/g)].map(m => `${amount(m[1])}${m[2]}`),
+    ...[...s.matchAll(/([€$]) ?(\d+(?:\.\d+)?)/g)].map(m => `${amount(m[2])}${m[1]}`),
+  ];
+}
+
+/**
+ * What the public page of a locked practice item says about it: ONLY these fields. A text
+ * that repeats a whole sentence of the exercise, or a long part of what stays closed, is left out.
+ */
+function practiceIntro(kind, x, cut = []) {
+  const closed = {
+    text: [x.paras, x.questions], dialogue: [x.lines, x.questions], ear: [x.items, x.examples, x.rule],
+    dictation: [x.text, x.translation, x.traps, x.rules], doc: [x.segments, x.questions, x.outline, x.expressions], drill: [x.steps, x.exam],
+  }[kind];
+  // What is heard, read or answered; the notes beside it explain the rule, which may come back in the introduction.
+  const exercise = textsIn(withoutKeys(closed, ['learn', 'explain', 'explanation', 'why', 'note', ...(kind === 'dictation' ? ['title', 'body'] : [])]));
+  const sentences = exercise.flatMap(s => s.split(/(?<=[.!?…])\s+/)).filter(s => s.length >= 20 && /[.!?…]\s*»?$/.test(s.trim()) && s.trim().split(/\s+/).length >= 4).map(plain);
+  // The corrections of a drill say its rule again, and the rule is what its page explains.
+  const long = (kind === 'drill' ? exercise : textsIn(kind === 'dictation' ? withoutKeys(closed, ['title']) : closed)).map(plain).filter(s => s.length >= 60);
+  const safe = (value) => (textsIn(value).map(plain).some(t => sentences.some(s => t.includes(s)) || long.some(s => shareRun(t, s, 60))) ? undefined : value);
+  /** A longer text: only the paragraph that gives something away is left out. */
+  const paragraphs = (value) => {
+    if (safe(value)) return value;
+    const [en, fr] = [value.en, value.fr].map(s => s.split('\n\n'));
+    if (en.length !== fr.length) return undefined;
+    const kept = en.map((_, i) => i).filter(i => safe([en[i], fr[i]]));
+    if (!kept.length) return undefined;
+    const shown = { en: kept.map(i => en[i]).join('\n\n'), fr: kept.map(i => fr[i]).join('\n\n') };
+    cut.push({ whole: value, shown, kept, count: en.length });
+    return shown;
+  };
+  switch (kind) {
+    case 'text': return {
+      warmup: safe(x.warmup), focus: safe(x.focus.title),
+      words: x.glossary.slice(0, 6).map(g => ({ fr: g.fr, tr: g.tr })).filter(g => safe([g.fr, g.tr])),
+      questions: x.questions.length,
+    };
+    case 'dialogue': return { setting: safe(x.setting), speakers: x.speakers.map(s => s.name), tip: safe(x.tip), lines: x.lines.length, questions: x.questions.length };
+    case 'ear': return { goal: safe(x.goal), takeaway: safe(x.takeaway), items: x.items.length };
+    case 'dictation': return { rules: x.rules.map(r => r.title).filter(safe) };
+    case 'doc': return { goal: safe(x.goal), strategy: safe(x.strategy), questions: x.questions.length };
+    case 'drill': return { title: safe(x.memo.title), body: paragraphs(x.memo.body) };
+    default: throw new Error(`No public introduction for a ${kind}`);
+  }
+}
+
+/** The same content without some of its properties, at every depth. */
+function withoutKeys(v, keys) {
+  if (Array.isArray(v)) return v.map(x => withoutKeys(x, keys));
+  if (!v || typeof v !== 'object') return v;
+  return Object.fromEntries(Object.entries(v).filter(([k]) => !keys.includes(k)).map(([k, x]) => [k, withoutKeys(x, keys)]));
+}
+
+/**
+ * The sentences of a content that can be recognised in a file: 32 characters at least, 100
+ * at most, without the signs a script writes in another way (quotes, line breaks, bold).
+ */
+function sampleTexts(content) {
+  const found = new Set();
+  for (const text of textsIn(content)) {
+    for (const run of text.match(/[\p{L}\p{N} \u00a0\u202f,.;:!?()’«»…%€$/+=–—-]{32,}/gu) ?? []) {
+      let from = 0;
+      for (const stop of run.matchAll(/[.!?…]+\s+|$/g)) {
+        const end = stop.index + stop[0].length;
+        if (end - from < 32) continue; // too short alone: with the next sentence
+        const t = run.slice(from, end).trim().slice(0, 100).trim();
+        if (t.length >= 32) found.add(t);
+        from = end;
+      }
+    }
+  }
+  return [...found];
+}
+
+/** A script or a JSON file may write « é » as \u00e9: its text as the browser reads it. */
+function readEscapes(text) {
+  if (!/\\[ux]/.test(text)) return text;
+  return text.replace(/\\u([0-9a-f]{4})|\\x([0-9a-f]{2})/gi, (_, u, x) => String.fromCharCode(parseInt(u ?? x, 16)));
+}
+
+/** The words of a page: as written, then without its tags, so that a bold word or a link does not hide the sentence around it. */
+function readPage(html) {
+  const letters = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  return `${letters(html)}\n${letters(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ''))}`;
+}
+
+/** At most `max` of these, taken all along the list. */
+function spread(list, max) {
+  return list.length <= max ? list : Array.from({ length: max }, (_, i) => list[Math.floor((i * list.length) / max)]);
+}
+
 /** The text of every source file the website publishes, excluding locked course and practice modules. */
 function publicSourceText(visitorLists, rootDir) {
   const src = path.join(rootDir, 'src');
@@ -727,10 +942,12 @@ function publicSourceText(visitorLists, rootDir) {
       const pm = /^learn\/practice\/drills\/content\/(.+)\.ts$/.exec(rel);
       if (pm && !visitorLists.items.has(`drill:${pm[1]}`)) continue;
       if (/^learn\/practice\/dialogues\/content\/.+\.ts$/.test(rel)) continue;
-      if (/^learn\/practice\/(missions|missionSeries)\.ts$/.test(rel)) continue;
+      if (/^learn\/practice\/(missions|missionSeries[^/]*)\.ts$/.test(rel)) continue;
+      // The sentences of the verb courses, and the workings of the TCF labs and of the scenes: only locked courses use them.
+      if (/^learn\/content\/(verbs\/.+|tcfLab|situation)\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/dictation\/data.*\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/listening\/(a1|a2|b1|b2|series2|c1|c2)\.ts$/.test(rel)) continue;
-      parts.push(fs.readFileSync(p, 'utf8'));
+      parts.push(readEscapes(fs.readFileSync(p, 'utf8')));
     }
   };
   walk(src);
@@ -782,6 +999,105 @@ function createTextFinder(texts) {
   };
 }
 
+/**
+ * What the website publishes for a locked lesson or practice item, field by field: anything
+ * else in the public outlines, or a locked item that is not an outline at all, stops the build.
+ * Unlike the search for sentences, this does not depend on what the content says.
+ */
+function checkOutlines(dir) {
+  const problems = [];
+  const pub = path.join(dir, 'public');
+  const json = (rel) => JSON.parse(fs.readFileSync(path.join(pub, rel), 'utf8'));
+  const names = (...rel) => fs.readdirSync(path.join(root, 'src/learn', ...rel)).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
+  const { visitor } = json('access.json');
+  const say = (where, what) => problems.push(`${where}: ${what}`);
+  const only = (where, o, keys) => {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) { say(where, 'is not an object'); return; }
+    for (const k of Object.keys(o)) if (!keys.includes(k)) say(where, `has « ${k} »`);
+  };
+  const isText = (v) => typeof v === 'string' || (!!v && typeof v === 'object' && Object.keys(v).every(k => (k === 'en' || k === 'fr') && typeof v[k] === 'string'));
+  const text = (where, v) => { if (v !== undefined && !isText(v)) say(where, 'is not a text'); };
+  const count = (where, v) => { if (v !== undefined && !Number.isInteger(v)) say(where, 'is not a number'); };
+  const list = (where, v, each) => { if (!Array.isArray(v)) say(where, 'is not a list'); else v.forEach((x, i) => each(`${where}[${i}]`, x)); };
+  /** A field a stub keeps so the pages can read it, but with nothing in it. */
+  const nothing = (where, v) => { if (textsIn(v).some(Boolean) || (Array.isArray(v) && v.length)) say(where, 'is not empty'); };
+  const tierSaid = (where, x) => { if (x.locked !== 'free' && x.locked !== 'premium') say(where, 'does not say it is locked'); };
+
+  // Lessons: a course that is not open to everybody must have its outline, or the build would publish the course itself.
+  for (const id of names('content/courses')) {
+    if (visitor.courses.includes(id)) continue;
+    const file = `courses/${id}.json`;
+    if (!fs.existsSync(path.join(pub, file))) { say(file, 'is missing'); continue; }
+    const course = json(file);
+    only(file, course, ['about', 'lessons']);
+    if (course.about) only(`${file} about`, course.about, ['description', 'outcomes']);
+    for (const l of course.lessons) {
+      const at = `${file} ${l.id}`;
+      if (l.level && visitor.ladders[id]?.includes(l.level)) continue;
+      tierSaid(at, l);
+      only(at, l, ['id', 'slug', 'title', 'summary', 'objectives', 'minutes', 'level', 'steps', 'notes', 'locked']);
+      [l.title, l.summary, l.slug].forEach(v => text(at, v));
+      count(at, l.minutes);
+      list(`${at} objectives`, l.objectives, text);
+      list(`${at} steps`, l.steps, (w, s) => { only(w, s, ['kind']); if (typeof s?.kind !== 'string') say(w, 'has no kind'); });
+      only(`${at} notes`, l.notes, ['points', 'vocab']);
+      list(`${at} points`, l.notes?.points, text);
+      if (l.notes?.vocab) list(`${at} words`, l.notes.vocab, (w, row) => { if (!Array.isArray(row) || row.length !== 2 || !row.every(isText)) say(w, 'is not a word and its meaning'); });
+    }
+  }
+
+  // Practice items: the introduction of each kind, and what lists show.
+  const INTRO = {
+    text: (at, x) => { only(at, x, ['warmup', 'focus', 'words', 'questions']); text(at, x.warmup); text(at, x.focus); count(at, x.questions); list(at, x.words, (w, g) => { only(w, g, ['fr', 'tr']); text(w, g.fr); text(w, g.tr); }); if (x.words?.length > 6) say(at, 'has more than six words'); },
+    dialogue: (at, x) => { only(at, x, ['setting', 'speakers', 'tip', 'lines', 'questions']); text(at, x.setting); text(at, x.tip); count(at, x.lines); count(at, x.questions); list(at, x.speakers, (w, n) => { if (typeof n !== 'string') say(w, 'is not a name'); }); },
+    ear: (at, x) => { only(at, x, ['goal', 'takeaway', 'items']); text(at, x.goal); text(at, x.takeaway); count(at, x.items); },
+    drill: (at, x) => { only(at, x, ['title', 'body']); text(at, x.title); text(at, x.body); },
+    dictation: (at, x) => { only(at, x, ['rules']); list(at, x.rules, text); },
+    doc: (at, x) => { only(at, x, ['goal', 'strategy', 'questions']); text(at, x.goal); text(at, x.strategy); count(at, x.questions); },
+  };
+  const open = (kind, id) => visitor.items.includes(`${kind}:${id}`);
+  const stub = (at, kind, id, x) => {
+    if (open(kind, id)) return;
+    if (!x) { say(at, 'is missing'); return; }
+    only(at, x, ['id', 'locked', 'intro']);
+    tierSaid(at, x);
+    INTRO[kind](`${at} intro`, x.intro ?? {});
+  };
+  const read = (file) => (fs.existsSync(path.join(pub, file)) ? json(file) : undefined);
+  for (const [kind, sources, folder] of [['text', 'practice/texts', 'texts'], ['ear', 'practice/ear/courses', 'ear'], ['drill', 'practice/drills/content', 'drills']]) {
+    for (const id of names(sources)) { const file = `practice/${folder}/${id}.json`; stub(file, kind, id, read(file)); }
+  }
+  for (const theme of names('practice/dialogues/content')) {
+    const file = `practice/dialogues/${theme}.json`;
+    const items = read(file);
+    if (!items) { say(file, 'is missing'); continue; }
+    for (const [id, x] of Object.entries(items)) stub(`${file} ${id}`, 'dialogue', id, x);
+  }
+  const listed = (file, kind, keys, empty) => {
+    for (const x of json(file)) {
+      if (open(kind, x.id)) continue;
+      const at = `${file} ${x.id}`;
+      tierSaid(at, x);
+      only(at, x, [...keys, ...empty, 'locked']);
+      empty.forEach(k => nothing(`${at} ${k}`, x[k]));
+    }
+  };
+  listed('practice/missions.json', 'mission', ['id', 'level', 'minutes', 'title', 'summary', 'brief', 'recipient', 'documentCount'], ['documents', 'tip']);
+  listed('practice/dictations.json', 'dictation', ['id', 'slug', 'title', 'subtitle', 'level', 'method', 'theme', 'focus', 'image', 'minutes', 'wordCount'], ['text', 'translation', 'blanks', 'traps', 'rules']);
+  for (const file of ['listening-catalog', 'listening-c1', 'listening-c2']) {
+    listed(`practice/${file}.json`, 'doc', ['id', 'level', 'format', 'title', 'summary', 'voice', 'count', 'lazy'], ['goal', 'strategy', 'segments', 'questions']);
+  }
+  for (const [file, kind] of [['dictation', 'dictation'], ['listening', 'doc']]) {
+    for (const [id, x] of Object.entries(json(`practice/intros/${file}.json`))) INTRO[kind](`practice/intros/${file}.json ${id}`, x);
+  }
+
+  if (problems.length) {
+    console.error(`✗ The public outlines hold more than they may (${problems.length} problem(s) in ${path.relative(root, pub)}):`);
+    problems.slice(0, 40).forEach(p => console.error(`   ${p}`));
+    process.exit(1);
+  }
+}
+
 /** After the build: no sentence of a locked lesson or practice item may be in the published files. */
 function checkLeaks() {
   const dist = path.join(root, 'dist');
@@ -798,7 +1114,8 @@ function checkLeaks() {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) { if (!['audio', 'img', 'texts'].includes(e.name)) walk(p); continue; }
       if (!/\.(html|js|mjs|json|txt|xml|css)$/.test(e.name)) continue;
-      const text = fs.readFileSync(p, 'utf8');
+      const source = readEscapes(fs.readFileSync(p, 'utf8'));
+      const text = p.endsWith('.html') ? readPage(source) : source;
       for (const i of findSamples(text)) leaks.set(`${samples[i].course}/${samples[i].lesson}`, path.relative(dist, p));
     }
   };

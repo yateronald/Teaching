@@ -66,6 +66,18 @@ export function Stars({ n, max = 3, size = 'md' }: { n: number; max?: number; si
 
 /** The picture of a game card. The story uses a photograph; the others are drawn. */
 export function GameArt({ id }: { id: GameId }) {
+  if (id === 'story') {
+    // The boarding pass of the first scene, and the five episodes.
+    return (
+      <div className="gx-art is-story" aria-hidden>
+        <div className="gx-pass">
+          <span><small>Destination</small><b>Montréal</b></span>
+          <span className="gx-pass-stub"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" /></svg><b>YUL</b></span>
+        </div>
+        <div className="gx-pass-days">{[1, 2, 3, 4, 5].map(n => <i key={n} className={n === 1 ? 'is-on' : ''}>{n}</i>)}</div>
+      </div>
+    );
+  }
   if (id === 'gender') {
     return (
       <div className="gx-art is-gender" aria-hidden>

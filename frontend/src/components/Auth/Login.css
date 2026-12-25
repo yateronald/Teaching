@@ -245,12 +245,6 @@
   border-top: 1px solid var(--lg-line-dark);
   padding-top: 20px;
 }
-.login-side-rating {
-  display: inline-flex;
-  gap: 3px;
-  color: var(--lg-gold);
-  font-size: 13px;
-}
 
 /* ═══════════════════════════════════════════════════════
    RIGHT — paper panel with elevated form card

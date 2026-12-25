@@ -25,6 +25,7 @@ import { DRILL_COPY } from './copy';
 import { DrillCard } from './DrillCard';
 import { ExamRound } from './ExamRound';
 import { Memo } from './Memo';
+import { itemSeo } from '../itemSeo';
 import { drillPath, drillsOf, drillsPath, levelText } from './meta';
 import { useDrill } from './registry';
 import { Results } from './Results';
@@ -35,7 +36,6 @@ import type { Drill, DrillMeta } from './types';
 import '../practice.css';
 import './drills.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 
 /** What is being done: every exercise, or only what was missed. */
 interface Run { n: number; steps: number[]; questions: number[]; again: boolean; started: number }
@@ -135,23 +135,11 @@ export default function DrillPage({ lang, meta }: { lang: Lang; meta: DrillMeta 
   const quit = () => setPhase(result ? 'done' : 'page');
 
   const kinds = drill ? [...new Set(drill.steps.map(s => s.kind))] : [];
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    name: meta.title,
-    description: tx(meta.summary, lang),
-    url: `${SITE}${href}`,
-    image: absoluteMediaUrl(imageUrl(meta.image)),
-    inLanguage: 'fr',
-    learningResourceType: 'Practice exercise',
-    educationalLevel: levelText(meta),
-    timeRequired: `PT${meta.minutes}M`,
-  };
   const seed = `${meta.id}-${run?.n ?? 0}`;
 
   return (
     <LearnShell lang={lang} alternates={{ en: drillPath(meta, 'en'), fr: drillPath(meta, 'fr') }}
-      seo={{ title: `${meta.title} · ${sk.crumb} ${levelText(meta)} | Learn French with Natives`, description: tx(meta.summary, lang), path: href, image: absoluteMediaUrl(imageUrl(meta.image)), jsonLd }}>
+      seo={{ ...itemSeo(`drill:${meta.id}`, lang)!, path: href, image: absoluteMediaUrl(imageUrl(meta.image)) }}>
       <div className="dr-page">
         <div className="lp-wrap">
           <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [P[lang].crumb, practicePath(lang)], [sk.crumb, drillsPath(meta.skill, lang)], [meta.title]]} />

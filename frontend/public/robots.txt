@@ -1,10 +1,21 @@
 # Learn French with Natives: https://www.learnfrenchwithnatives.com
-# Public pages: the home page and the exam and course pages, in English and in
-# French (all listed in the sitemap). Everything else is the signed-in student
-# and teacher space, which has nothing to index.
+# Public pages: the home page, the exam pages and the online courses, in English,
+# in French (/fr/), in Hindi (/hi/) and in Punjabi (/pa/), all listed in the
+# sitemap. The rest is the signed-in space, which has nothing to index.
+#
+# Every search engine and AI assistant is welcome on the public pages: Googlebot,
+# bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot and the others.
+# They all follow the one group below. Do not give one of them a group of its
+# own: it would then follow that group only, without the Disallow lines here.
+#
+# Never close /assets/, /fonts/ or /i18n/ (the Hindi and Punjabi texts): search
+# engines need them to draw the pages. The account pages of the courses
+# (/learn/sign-in/, /learn/account/...) are not closed here on purpose: they ask not
+# to be indexed, and a search engine must be able to open them to read that.
 
 User-agent: *
 Allow: /
+Disallow: /app$
 Disallow: /app/
 Disallow: /login
 Disallow: /force-change-password

@@ -7,12 +7,12 @@ import { itemTier } from '../access';
 import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill, PremiumInfoWidget } from '../account/PremiumWidget';
 import { G } from '../games/copy';
-import { GameArt, Stars } from '../games/frame';
+import { GameArt } from '../games/frame';
 import { GAMES, gameById, gamePath, gamesPath, type GameMeta } from '../games/meta';
 import { EPISODES } from '../games/story';
 import { AUTOSTART, hubPath } from '../paths';
 import { useProgress } from '../progress';
-import { gameJsonLd } from '../schema';
+import { gamesJsonLd } from '../schema';
 import { Crumbs, LearnShell, useDemo, useMounted } from '../shell';
 import { tx, type Lang } from '../types';
 import { UI } from '../ui';
@@ -23,8 +23,10 @@ import { workspaceCopy } from '../workspace/copy';
 
 const WHY_ICONS = [<CustomerServiceOutlined />, <EditOutlined />, <SafetyCertificateOutlined />];
 
-/** A game card: the whole card opens the game page, “Play” starts the game (or opens Premium modal when locked). */
-export function GameCard({ game, lang, wide = false }: { game: GameMeta; lang: Lang; wide?: boolean }) {
+/** A game card: the whole card opens the game page, “Play” starts the game (or opens Premium modal when locked).
+ *  All the cards share one layout: the drawing, the level and the kind of game, the title, the line, then the
+ *  time and the action held at the bottom. */
+export function GameCard({ game, lang }: { game: GameMeta; lang: Lang }) {
   const g = G[lang];
   const p = useProgress();
   const mounted = useMounted();
@@ -41,27 +43,27 @@ export function GameCard({ game, lang, wide = false }: { game: GameMeta; lang: L
     openPremiumModal({ title, subtitle: tx(game.tagline, lang), tier, kind: 'game', level: game.level, to: href });
   };
   return (
-    <article className={`gx-gcard${wide ? ' is-wide' : ''}${locked ? ' ax-locked-card' : ''}`}>
+    <article className={`gx-gcard${locked ? ' ax-locked-card' : ''}`}>
       <div className={`gx-gcard-art${locked ? ' ax-locked-media' : ''}`}>
-        {game.id === 'story' ? <img src={imageUrl('story-airport', wide ? 1200 : 640)} alt="" loading="lazy" width="640" height="360" /> : <GameArt id={game.id} />}
-        <span className="gx-gcard-tag">{tx(game.tag, lang)}</span>
+        <GameArt id={game.id} />
       </div>
       <div className={`gx-gcard-body${locked ? ' ax-locked-copy' : ''}`}>
+        <div className="gx-gcard-meta">
+          <b>{game.level}</b>
+          <span>{tx(game.tag, lang)}</span>
+          {best !== undefined && <span className="gx-gcard-best"><TrophyOutlined /> {best}</span>}
+          {stars > 0 && <span className="gx-gcard-best"><StarOutlined /> {stars}/{EPISODES.length * 3}</span>}
+        </div>
         <h3><Link to={href} onClick={onOpenModal} className="lx-stretch">{title}</Link></h3>
         <p>{tx(game.tagline, lang)}</p>
-        <div className="gx-gcard-meta">
-          <span><b>{game.level}</b></span>
-          <span><ClockCircleOutlined /> {tx(game.duration, lang)}</span>
-          {best !== undefined && <span className="gx-gcard-best"><TrophyOutlined /> {best}</span>}
-          {stars > 0 && <span className="gx-gcard-best"><Stars n={Math.min(3, Math.round(stars / EPISODES.length))} size="sm" /> {stars}/{EPISODES.length * 3}</span>}
+        <div className="gx-gcard-foot">
+          <span className="gx-gcard-time"><ClockCircleOutlined aria-hidden /><span>{tx(game.duration, lang).replace(' ·', '\u00a0·')}</span></span>
+          {locked ? (
+            <button type="button" onClick={onOpenModal} className="gx-gcard-lock"><LockActionPill lang={lang} tier={tier} /></button>
+          ) : (
+            <Link to={href} state={AUTOSTART} className="gx-gcard-play"><PlayCircleFilled />{g.play}</Link>
+          )}
         </div>
-        {locked ? (
-          <button type="button" onClick={onOpenModal} style={{ border: 'none', background: 'transparent', padding: 0, position: 'relative', zIndex: 2 }}>
-            <LockActionPill lang={lang} tier={tier} compact />
-          </button>
-        ) : (
-          <Link to={href} state={AUTOSTART} className="gx-gcard-play"><PlayCircleFilled />{g.play}</Link>
-        )}
       </div>
     </article>
   );
@@ -104,7 +106,7 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
     title: g.hubMetaTitle,
     description: g.hubMetaDescription,
     path,
-    jsonLd: gameJsonLd({ lang, path, name: g.hubTitle.join(' '), description: g.hubMetaDescription, trail, items: GAMES.map(x => ({ name: tx(x.title, lang), path: gamePath(x, lang) })) }),
+    jsonLd: gamesJsonLd({ lang, path, name: g.hubTitle.join(' '), description: g.hubMetaDescription, trail, items: GAMES.map(x => ({ name: tx(x.title, lang), path: gamePath(x, lang) })) }),
     image: absoluteMediaUrl(imageUrl('games-hero')),
   };
 
@@ -119,7 +121,7 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
           <GameScores lang={lang} />
           <PremiumInfoWidget lang={lang} variant="banner" />
           <ul className="gx-gcards">
-            {GAMES.map((x, i) => <li key={x.id} className={i < 2 ? 'is-feature' : ''}><GameCard game={x} lang={lang} wide={i < 2} /></li>)}
+            {GAMES.map(x => <li key={x.id}><GameCard game={x} lang={lang} /></li>)}
           </ul>
         </div>
       </LearnShell>
@@ -175,8 +177,7 @@ export default function GamesHubPage({ lang }: { lang: Lang }) {
             <p>{g.hubAllSub}</p>
           </header>
           <ul className="gx-gcards">
-            {/* The story and La Tour lead, side by side; the four short games below. */}
-            {GAMES.map((x, i) => <li key={x.id} className={i < 2 ? 'is-feature' : ''}><GameCard game={x} lang={lang} wide={i < 2} /></li>)}
+            {GAMES.map(x => <li key={x.id}><GameCard game={x} lang={lang} /></li>)}
           </ul>
         </div>
       </section>

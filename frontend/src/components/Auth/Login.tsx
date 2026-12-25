@@ -8,7 +8,6 @@ import {
   CheckOutlined,
   ArrowLeftOutlined,
   ArrowRightOutlined,
-  StarFilled,
   ExclamationCircleOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../../contexts/AuthContext';
@@ -78,7 +77,7 @@ const Login: React.FC = () => {
   const [googleEnabled, setGoogleEnabled] = useState(false);
 
   const { t, i18n } = useTranslation();
-  const { tr } = useTr();
+  const { tr, lang } = useTr();
   const [langOpen, setLangOpen] = useState(false);
   const langSwitcherRef = useRef<HTMLDivElement | null>(null);
 
@@ -385,8 +384,8 @@ const Login: React.FC = () => {
             <div className="login-google-wrap">
               <div className="login-or"><span>{tr('or', 'ou')}</span></div>
               <GoogleButton
-                lang={i18n.language === 'fr' ? 'fr' : 'en'}
-                next={accountPath('account', i18n.language === 'fr' ? 'fr' : 'en')}
+                lang={lang}
+                next={accountPath('account', lang)}
                 mode="signin"
                 label={tr('Continue with Google', 'Continuer avec Google')}
                 className="login-google-btn"
@@ -456,7 +455,7 @@ const Login: React.FC = () => {
           company={company}
           audience={shown.audience}
           step={step}
-          lang={i18n.language === 'en' ? 'en' : 'fr'}
+          lang={lang}
           onSelectLang={handleSelectLang}
         >
           {formNode}
@@ -492,18 +491,15 @@ const Login: React.FC = () => {
               </div>
               {welcome.side.stats && (
                 <dl className="login-side-stats">
-                  <div><dd>98%</dd><dt>{t('login.stat_pass')}</dt></div>
                   <div><dd>15+</dd><dt>{t('login.stat_teachers')}</dt></div>
-                  <div><dd>1 000+</dd><dt>{t('login.stat_students')}</dt></div>
+                  <div><dd>{tr('3,000+', '3 000+')}</dd><dt>{t('login.stat_students')}</dt></div>
+                  <div><dd>A1–C2</dd><dt>{tr('Every level', 'Tous les niveaux')}</dt></div>
                 </dl>
               )}
             </div>
 
             <div className="login-side-foot">
-              <span className="login-side-rating">
-                {[...Array(5)].map((_, i) => <StarFilled key={i} aria-hidden="true" />)}
-              </span>
-              <span>4,9 / 5 · 500+ avis</span>
+              <span>{tr('Live classes and online courses', 'Cours en direct et cours en ligne')}</span>
             </div>
           </aside>
 
@@ -525,26 +521,26 @@ const Login: React.FC = () => {
                     aria-expanded={langOpen}
                   >
                     <GlobalOutlined />
-                    <span>{i18n.language === 'en' ? 'EN' : 'FR'}</span>
+                    <span>{lang === 'en' ? 'EN' : 'FR'}</span>
                     <DownOutlined className="login-lang-chevron" />
                   </button>
                   {langOpen && (
                     <div className="login-lang-dropdown">
                       <button
                         type="button"
-                        className={`login-lang-option${i18n.language === 'en' ? ' is-active' : ''}`}
+                        className={`login-lang-option${lang === 'en' ? ' is-active' : ''}`}
                         onMouseDown={(e) => { e.preventDefault(); handleSelectLang('en'); }}
                       >
                         English
-                        {i18n.language === 'en' && <CheckOutlined />}
+                        {lang === 'en' && <CheckOutlined />}
                       </button>
                       <button
                         type="button"
-                        className={`login-lang-option${i18n.language === 'fr' ? ' is-active' : ''}`}
+                        className={`login-lang-option${lang === 'fr' ? ' is-active' : ''}`}
                         onMouseDown={(e) => { e.preventDefault(); handleSelectLang('fr'); }}
                       >
                         Français
-                        {i18n.language === 'fr' && <CheckOutlined />}
+                        {lang === 'fr' && <CheckOutlined />}
                       </button>
                     </div>
                   )}

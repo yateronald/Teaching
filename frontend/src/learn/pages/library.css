@@ -422,10 +422,8 @@
   font-family: var(--display);
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .lib-dir-copy span {
   font-size: 13.5px;
@@ -639,6 +637,7 @@
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
 }
+.lib-col-photo.is-poster { aspect-ratio: 16 / 9; }
 .lib-col-photo img {
   width: 100%;
   height: 100%;

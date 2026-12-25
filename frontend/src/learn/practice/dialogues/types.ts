@@ -4,6 +4,7 @@
 // the line that proves each answer, the whole transcript, useful phrases and
 // a practical tip. Every line is a sealed recording in its speaker's voice.
 import type { Level, T, Voice } from '../../types';
+import type { DialogueIntro } from '../intro';
 
 export type DialogueVoice = Extract<Voice, 'f' | 'm'>;
 export type DialogueLevel = Extract<Level, 'A1' | 'A2' | 'B1' | 'B2' | 'C1'>;
@@ -24,6 +25,8 @@ export interface Dialogue {
   /** A practical tip about life in France. */
   tip: T;
   locked?: 'visitor' | 'free' | 'premium';
+  /** With `locked`: what its public page says about it, in place of the exercise. */
+  intro?: DialogueIntro;
 }
 
 export interface DialogueMeta {

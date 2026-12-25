@@ -1,0 +1,50 @@
+1|irn-which-test|Which level, which test, which proof|A2
+2|tcf-irn-a2|TCF IRN: reaching A2|A2
+3|tcf-irn-b1|TCF IRN: reaching B1|B1
+4|tcf-irn-b2|TCF IRN: reaching B2|B2
+5|civic-values|Civic exam: values and symbols|A2–B1
+6|civic-institutions|Civic exam: institutions and voting|A2–B1
+7|civic-rights|Civic exam: rights and duties|A2–B1
+8|civic-history|Civic exam: history, geography, culture|A2–B1
+9|civic-daily-life|Civic exam: living in France|A2–B1
+10|civic-situations|Civic exam: the situation questions|B1
+11|civic-mock-exams|Civic exam: three practice exams|A2–B2
+12|naturalisation-interview|The naturalisation interview|B2
+13|sle-oral-b|Canada public service: oral level B|B1–B2
+14|sle-oral-c|Canada public service: oral level C|B2–C1
+15|sle-reading-writing|Canada public service: reading, writing|B1–C1
+16|qc-work-warehouse|Québec work: shop, factory, warehouse|A2
+17|qc-work-care-kitchen|Québec work: care, kitchen, cleaning|A2
+18|qc-scale-levels|The Québec scale and your score|A2–B2
+19|francophone-mobility-nclc5|Francophone Mobility: NCLC 5|B1
+20|canada-citizenship|Canadian citizenship in French|A2–B1
+21|qc-values-test|The Québec values test|B1
+22|oqlf-nurses|OQLF exam for nurses|B2
+23|oqlf-engineers|OQLF exam for engineers|B2
+24|campus-france-file|Campus France: file and letter|B1–B2
+25|campus-france-interview|Campus France: the interview|B1–B2
+26|tcf-for-studies|TCF for studies, with writing|B2
+27|university-notes|University: lectures and notes|B2
+28|university-dissertation|Dissertation and text commentary|C1
+29|university-presentation|Exposé, mémoire, soutenance|C1
+30|student-life|Student life|A2–B1
+31|online-procedures|Online procedures|A2–B1
+32|finding-work-france|Finding work|B1
+33|dfp-business|DFP Business|B1–B2
+34|dfp-health|DFP Health|B1–B2
+35|dfp-tourism|DFP Tourism, hotels, restaurants|A2–B1
+36|dfp-international|DFP International relations|B2–C1
+37|nurse-foreign-diploma|Nurses with a foreign diploma|B2
+38|home-care|Home care and cleaning|A2
+39|kitchen-french|French in the kitchen|A1–A2
+40|driving-theory-french|French of the driving theory test|B1
+41|gcse-dictation-reading|GCSE: dictation and reading aloud|A2
+42|gcse-photo-roleplay|GCSE: photo card and role-play|A2
+43|gcse-translation-writing|GCSE: translation and writing|A2–B1
+44|delf-junior-b1-b2|DELF Junior B1 and B2|B1–B2
+45|delf-prim|DELF Prim for children|A1
+46|wassce-french|WASSCE French|A2–B1
+47|ap-french-2027|AP French 2027|B1–B2
+48|fide-a2|Swiss fide test: A2|A2
+49|fide-b1|Swiss fide test: B1|B1
+50|ngo-french|French for NGOs|B2

@@ -1,11 +1,13 @@
-// The languages of the site. English and French are two sets of pages, each with
-// its own addresses: plain links, followed by visitors and search engines.
-// Hindi and Punjabi are the English pages read in another language
-// (src/locale): the choice is kept in this browser and the page opens again.
+// The languages of the site: plain links, followed by visitors and search
+// engines. English and French are two sets of pages. Hindi and Punjabi are the
+// English pages read in another language (src/locale): the main ones have their
+// own address (/hi/…, /pa/…); for the others the choice is kept in this browser
+// and the page opens again.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckOutlined, CloseOutlined, DownOutlined, GlobalOutlined } from '@ant-design/icons';
-import { confirmLocale, currentChoice, pickLocale } from '../../locale/choice';
+import { isLocalized, publicAddress } from '../../locale/addresses';
+import { confirmLocale, currentChoice, pageOnScreen, pickLocale } from '../../locale/choice';
 import { locale, type Locale } from '../../locale/core';
 import { PATHS, type Lang } from './landingContent';
 
@@ -27,19 +29,34 @@ interface Props {
 
 const currentOf = (lang: Lang): Language => (lang === 'fr' ? 'fr' : locale());
 
+/** A click that opens a new tab or window is left to the browser. */
+const plainClick = (e: React.MouseEvent) => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button);
+/** The language is kept, then the page opens in it. Without JavaScript, or for a search engine, the link is enough. */
+const pickOnClick = (id: Language, to: () => string) => (e: React.MouseEvent) => {
+  if (!plainClick(e)) return;
+  e.preventDefault();
+  pickLocale(id, to());
+};
+
 function LanguageItem({ entry, lang, alternates, className, children }: Props & { entry: Entry; className?: string; children: React.ReactNode }) {
   const current = currentOf(lang) === entry.id;
   const cls = `${className ?? ''}${current ? ' is-current' : ''}`.trim() || undefined;
   const { id } = entry;
+  if ((id === 'hi' || id === 'pa') && isLocalized(alternates.en)) {
+    return (
+      <a href={publicAddress(alternates.en, id)} hrefLang={id} lang={id} className={cls} aria-current={current ? 'page' : undefined}
+        onClick={current ? undefined : pickOnClick(id, () => alternates.en)}>{children}</a>
+    );
+  }
   if (id === 'hi' || id === 'pa') {
     return <button type="button" lang={id} className={cls} aria-current={current || undefined} onClick={() => { if (!current) pickLocale(id, alternates.en); }}>{children}</button>;
   }
-  const onClick = (e: React.MouseEvent) => {
-    if (id !== 'en' || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-    // Already in English: an ordinary link. From Hindi or Punjabi, the page is drawn again.
-    if (locale() === 'en') confirmLocale('en');
-    else { e.preventDefault(); pickLocale('en', alternates.en); }
-  };
+  // From Hindi or Punjabi, the page is drawn again. Not a <Link>: it would show the address of the language on screen.
+  if (id === 'en' && locale() !== 'en') {
+    return <a href={alternates.en} hrefLang="en" lang="en" className={cls} onClick={pickOnClick('en', () => alternates.en)}>{children}</a>;
+  }
+  // Already in English: an ordinary link.
+  const onClick = (e: React.MouseEvent) => { if (id === 'en' && plainClick(e)) confirmLocale('en'); };
   return <Link to={alternates[id]} hrefLang={id} lang={id} className={cls} aria-current={current ? 'page' : undefined} onClick={onClick}>{children}</Link>;
 }
 
@@ -93,12 +110,15 @@ export function LanguageRow({ lang, alternates, label }: Props & { label: string
 
 /** The list of the footer. */
 export function LanguageLinks({ lang }: { lang: Lang }) {
-  const here = (): Record<Lang, string> => (lang === 'fr' || typeof window === 'undefined' ? PATHS : { ...PATHS, en: `${window.location.pathname}${window.location.search}` });
+  // From an English page the same page opens; from a French one, the home page.
+  const here = () => (lang === 'fr' ? PATHS.en : pageOnScreen());
   return (
     <ul className="lp-footer-langs">
-      <li><Link to={PATHS.en} hrefLang="en" lang="en" onClick={e => { if (locale() !== 'en') { e.preventDefault(); pickLocale('en', here().en); } }}>English</Link></li>
+      <li>{locale() === 'en'
+        ? <Link to={PATHS.en} hrefLang="en" lang="en">English</Link>
+        : <a href={PATHS.en} hrefLang="en" lang="en" onClick={pickOnClick('en', here)}>English</a>}</li>
       <li><Link to={PATHS.fr} hrefLang="fr" lang="fr">Français</Link></li>
-      {LANGUAGES.slice(2).map(x => <li key={x.id}><button type="button" lang={x.id} onClick={() => pickLocale(x.id, here().en)}>{x.name}</button></li>)}
+      {LANGUAGES.slice(2).map(x => <li key={x.id}><a href={publicAddress(PATHS.en, x.id === 'pa' ? 'pa' : 'hi')} hrefLang={x.id} lang={x.id} onClick={pickOnClick(x.id, here)}>{x.name}</a></li>)}
     </ul>
   );
 }
@@ -117,14 +137,13 @@ export function LanguageNotice({ lang }: { lang: Lang }) {
   }, [lang]);
   const now = locale();
   if (!shown || now === 'en') return null;
-  const here = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
   return (
     <div className="lp-suggest lp-lang-notice" role="note" lang={now}>
       <div>
         <p>{NOTICE[now].text}</p>
         <div className="lp-lang-notice-row">
           {LANGUAGES.filter(x => x.id === 'en' || ((x.id === 'hi' || x.id === 'pa') && x.id !== now)).map(x => (
-            <button key={x.id} type="button" lang={x.id} className="lp-lang-notice-pick" onClick={() => pickLocale(x.id, here())}>{x.name}</button>
+            <button key={x.id} type="button" lang={x.id} className="lp-lang-notice-pick" onClick={() => pickLocale(x.id, pageOnScreen())}>{x.name}</button>
           ))}
           {currentChoice().from === 'place' && <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" lang="en" className="lp-lang-credit">IP Geolocation by DB-IP</a>}
         </div>

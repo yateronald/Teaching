@@ -117,12 +117,12 @@ const COPY = {
   en: {
     pillFree: 'Free account',
     contextUnlock: 'Unlock access',
-    modalFreeTitle: 'Unlock all 24 Module 1 paths free',
+    modalFreeTitle: 'Open the first module of every path, free',
     modalPremiumTitle: 'Choose your learning plan',
     modalFreeDesc: 'Create your free account to open the first module of every guided path from A1 to C2 and keep your progress saved.',
     modalPremiumDesc: 'Pick a billing cycle and plan to unlock lessons, audio studios, exam practice, and certificates.',
     freePerks: [
-      'First module of all 24 guided study paths (A1 to C2)',
+      'First module of every guided study path (A1 to C2)',
       'Cloud sync so your scores, streak, and words stay saved',
       'Adaptive CEFR level placement test & sample labs',
     ],
@@ -152,7 +152,7 @@ const COPY = {
     previewSyllabus: 'Preview syllabus',
     bannerBadge: 'Premium access',
     bannerTitle: `Open all ${COURSE_COUNT}+ French courses, ${DICTATION_COUNT} dictations & TCF/TEF prep`,
-    bannerFreeSub: 'A1 Module 1 is open to everyone. Create a free account for all 24 Module 1 tracks, or choose a plan for full access.',
+    bannerFreeSub: 'A1 Module 1 is open to everyone. Create a free account for the first module of every path, or choose a plan for full access.',
     bannerAccountSub: 'Your free account opens every Module 1. Upgrade to continue seamlessly across all A1 to C2 tracks and exam prep.',
     bannerCta: 'Explore plans',
     fromPrice: (p: string) => `From ${p}/mo`,
@@ -178,12 +178,12 @@ const COPY = {
   fr: {
     pillFree: 'Compte gratuit',
     contextUnlock: 'Débloquer l’accès',
-    modalFreeTitle: 'Ouvrez les 24 modules 1 gratuitement',
+    modalFreeTitle: 'Ouvrez gratuitement le premier module de chaque parcours',
     modalPremiumTitle: 'Choisissez votre formule',
     modalFreeDesc: 'Créez votre compte gratuit pour ouvrir le premier module de chaque parcours A1 à C2 et sauvegarder votre progression.',
     modalPremiumDesc: 'Sélectionnez une durée et une formule pour débloquer tous les cours, ateliers d’écoute, examens et certificats.',
     freePerks: [
-      'Premier module des 24 parcours guidés (du niveau A1 au C2)',
+      'Premier module de chaque parcours guidé (du niveau A1 au C2)',
       'Synchronisation cloud pour garder vos scores et votre progression',
       'Test de niveau CECR adaptatif et ateliers d’essai',
     ],
@@ -213,7 +213,7 @@ const COPY = {
     previewSyllabus: 'Aperçu du programme',
     bannerBadge: 'Accès Premium',
     bannerTitle: `Accédez aux ${COURSE_COUNT}+ cours, ${DICTATION_COUNT} dictées studio et parcours TCF/TEF`,
-    bannerFreeSub: 'Le module 1 A1 est ouvert à tous. Créez un compte gratuit pour les 24 modules 1, ou choisissez une formule.',
+    bannerFreeSub: 'Le module 1 A1 est ouvert à tous. Créez un compte gratuit pour le premier module de chaque parcours, ou choisissez une formule.',
     bannerAccountSub: 'Votre compte gratuit ouvre chaque Module 1. Passez à la formule supérieure pour débloquer tout le programme A1 à C2.',
     bannerCta: 'Voir les formules',
     fromPrice: (p: string) => `Dès ${p}/mois`,
@@ -741,6 +741,8 @@ export function PremiumModalHost({ lang }: { lang: Lang }) {
           eeCredits={premEe}
           eoCredits={premEo}
           userEmail={account.user.email}
+          courseCount={COURSE_COUNT}
+          dictationCount={DICTATION_COUNT}
           availablePeriods={selectedView.tierData.periods}
           special={specialOfferOf(catalog, activeTier)}
           onSwitchPeriod={setPeriod}

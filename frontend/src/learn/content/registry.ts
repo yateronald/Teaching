@@ -3,7 +3,7 @@
 // opened; the build-time pre-render registers them all up front (ssr.ts).
 //
 // In the public website, a locked lesson's module holds its outline only
-// (title, objectives, `locked`: the tier it needs, no exercise). Once the
+// (title, objectives, summary, words, `locked`: the tier it needs, no exercise). Once the
 // visitor's account may open it, loadFullCourse() asks the API for the full
 // lessons, which replace the outlines here; the pages showing them re-render.
 import type { CourseAbout, Lesson } from '../types';
@@ -79,6 +79,8 @@ export function purgeLockedCourses(level: AccessLevel) {
     const next = lessons.map((l, i) => {
       const tier = baseOutlines?.[i]?.locked ?? lessonTier(courseId, l);
       if (tier === 'visitor' || canOpen(level, tier)) return l;
+      // The outline of the build, with the summary and the words everybody may read. Without it nothing of
+      // the summary is kept: some of its points may give an exercise away (scripts/learn-pack.mjs, openPoints).
       return baseOutlines?.[i] ?? { ...l, steps: l.steps.map(s => ({ kind: s.kind } as Lesson['steps'][number])), notes: { points: [] }, locked: tier };
     });
     cache.set(courseId, next);

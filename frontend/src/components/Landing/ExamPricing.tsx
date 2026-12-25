@@ -1,176 +1,181 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRightOutlined, CheckOutlined, CrownFilled, DownOutlined,
-  ExperimentOutlined, SafetyCertificateOutlined, TagFilled,
+  ArrowRightOutlined, CheckOutlined, DownOutlined, ExperimentOutlined, SafetyCertificateOutlined, TagFilled,
 } from '@ant-design/icons';
 import type { Lang } from './landingContent';
-import { EXAM_SIMULATOR_PATHS } from './sitePages';
+import { LEARN_HOME } from '../../learn/entry';
 import {
   EXAM_PLANS, formatPlanPrice, PRICING_COPY,
 } from './examPlanContent';
-import { COURSES } from '../../learn/catalog';
-import { DICTATIONS } from '../../learn/practice/dictation/catalog';
 import {
   DEFAULT_PLAN_CATALOG, PERIOD_MONTHS, formatPeriodMeta, formatPrice, specialOfferCopy, specialOfferOf,
   type BillingPeriod, type PaidPlanTier, type PlanCatalog, type PlanPeriodOffer,
 } from '../../learn/account/billingApi';
 import { accountPath } from '../../learn/account/paths';
 import { currentPlan, useAccount } from '../../learn/account/store';
-import study640 from '../../assets/landing/exam-study-v1-640.webp';
-import study1000 from '../../assets/landing/exam-study-v1-1000.webp';
+import { COURSE_COUNT, PRACTICE_COUNT } from './home/facts';
 
 interface Props {
   lang: Lang;
+  /** 'loading' until the plans have answered (also in the page made at build time), 'failed' when they cannot be read. */
+  status: 'loading' | 'ready' | 'failed';
   onRequest: (offer: string) => void;
   onDemo: () => void;
+  /** Books a live class. */
+  onClasses: () => void;
   isPremiumMode?: boolean;
   examSalesEnabled?: boolean;
   catalog?: PlanCatalog | null;
   paymentsEnabled?: boolean;
   onPurchase?: (tier: PaidPlanTier, period: BillingPeriod) => void;
   onOpenPortal?: () => void;
+  portalError?: string;
 }
 
 const ALL_PERIODS: BillingPeriod[] = ['monthly', 'quarterly', 'semiannual', 'yearly'];
-const COURSE_COUNT = COURSES.length;
-const DICTATION_COUNT = DICTATIONS.length;
+const PLANS: PaidPlanTier[] = ['standard', 'exam', 'premium'];
 
 const LIVE_COPY = {
   en: {
-    title: 'Choose your study & exam preparation plan',
-    sub: 'Pick the plan that matches your goal: full interactive courses, dedicated TCF Exam Simulator access, or everything combined with recurring monthly AI credits.',
-    periodLabel: 'Billing pass',
+    title: 'What it costs',
+    sub: 'Live classes and online plans, side by side.',
+    periodLabel: 'How long',
     perMonth: '/month',
-    freeBarTitle: 'Not ready to subscribe? Start free',
-    freeBarDesc: 'A1 Module 1 and Starter drills are free forever with an account.',
-    freeBarCta: 'Create free account',
-    accountSignedCta: 'My learning hub',
-    currentLabel: 'Current plan',
-    openPortalCta: 'Open Exam Portal',
+    seePrice: 'See the price',
+    freeBarTitle: 'You prefer to look first?',
+    freeBarDesc: 'With a free account, the first module of every path is open, for as long as you want.',
+    freeBarCta: 'Create a free account',
+    accountSignedCta: 'Open my courses',
+    currentLabel: 'Your plan',
+    openPortalCta: 'Open the simulator',
+    live: {
+      name: 'Live classes',
+      tagline: 'With a native teacher, one-to-one or in a small group.',
+      price: 'Free demo first',
+      after: 'Then a price for your format and your timetable.',
+      cta: 'Book a free demo',
+      bullets: ['A certified teacher who corrects you', 'Times that suit your time zone', 'Exercises and follow-up between classes'],
+    },
+    free: {
+      name: 'Online courses',
+      tagline: 'All the online courses.',
+      price: 'Free now',
+      after: 'You only need an account.',
+    },
     cards: {
       standard: {
         name: 'Standard',
-        tagline: 'All online French courses & certificates',
-        cta: 'Get Standard',
-        bullets: [
-          `All ${COURSE_COUNT}+ guided courses from A1 to C2`,
-          `400+ practice & listening labs and ${DICTATION_COUNT} studio dictations`,
-          'Verifiable completion certificates',
-          'Website courses & labs only (no Exam Simulator Portal)',
-        ],
+        tagline: 'All the online courses.',
+        cta: 'Choose Standard',
+        bullets: [`${COURSE_COUNT} courses, from A1 to C2`, `More than ${PRACTICE_COUNT} practice activities`, 'Certificates anyone can verify'],
       },
       exam: {
         name: 'Exam Simulator',
-        tagline: 'Standalone TCF Exam Portal access',
-        cta: 'Buy Exam Pass',
-        bullets: (ee: number, eo: number) => [
-          'Dedicated Exam Simulator Portal across CE, CO, EE and EO',
-          'Unlimited Comprehension series (CE & CO)',
-          `+${ee} Writing (EE) & +${eo} Speaking (EO) AI credits upfront`,
-          'Exam Portal access only (paid website courses not included)',
-        ],
+        tagline: 'The TCF simulator on its own.',
+        cta: 'Choose the simulator',
+        first: 'Listening and reading without limit',
+        last: ['A score out of 20 and a CLB level', 'Online courses not included'],
       },
       premium: {
-        badge: 'Most popular',
         name: 'Premium',
-        tagline: 'Complete Academy + Exam Simulator + monthly AI credits',
-        cta: 'Go Premium',
-        bullets: (ee: number, eo: number, months: number) => [
-          `All ${COURSE_COUNT}+ courses, labs, dictations and certificates`,
-          'Full TCF Exam Simulator Portal access',
-          months > 1
-            ? `+${ee} EE & +${eo} EO AI credits unlocked every 30 days`
-            : `+${ee} EE & +${eo} EO AI credits for Writing & Speaking scoring`,
-          'Full bilingual experience + priority support',
-        ],
+        tagline: 'The courses and the simulator together.',
+        cta: 'Choose Premium',
+        first: ['Everything in Standard', 'The full TCF simulator'],
       },
     },
-    compareToggle: 'Compare all 4 tiers in detail',
-    compareHeaders: ['Feature', 'Free', 'Standard', 'Exam Only', 'Premium'],
+    creditsWait: 'Credits for your writing and speaking',
+    credits: (ee: number, eo: number) => `${ee} writing and ${eo} speaking credits`,
+    creditsMonthly: (ee: number, eo: number) => `${ee} writing and ${eo} speaking credits every 30 days`,
+    compareToggle: 'Compare the online plans in detail',
+    compareHeaders: ['What you get', 'Free account', 'Standard', 'Simulator', 'Premium'],
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number) => [
-      ['Guided courses (A1 to C2)', 'A1 Module 1', `${COURSE_COUNT}+ courses`, 'Free starter', `${COURSE_COUNT}+ courses`],
-      ['Practice labs & studio dictations', 'Sample only', `${DICTATION_COUNT} dictations`, '-', `${DICTATION_COUNT} dictations`],
-      ['Exam Simulator Portal (TCF)', '-', '-', 'Included', 'Included'],
-      ['AI EE & EO correction credits', '-', '-', `${examEe} EE + ${examEo} EO`, `${premEe} EE + ${premEo} EO / mo`],
-      ['Verifiable path certificates', '-', 'Included', '-', 'Included'],
+      ['Courses, from A1 to C2', 'First module of every path', `All ${COURSE_COUNT}`, 'First module of every path', `All ${COURSE_COUNT}`],
+      ['Practice activities and dictations', 'A selection', `More than ${PRACTICE_COUNT}`, 'A selection', `More than ${PRACTICE_COUNT}`],
+      ['TCF simulator', '-', '-', 'Included', 'Included'],
+      ['Writing and speaking credits', '-', '-', `${examEe} + ${examEo}`, `${premEe} + ${premEo} a month`],
+      ['Certificates', '-', 'Included', '-', 'Included'],
     ],
-    footnote: 'Need live 1-on-1 or small-group lessons with a native teacher?',
-    footnoteCta: 'Book a free teacher demo',
   },
   fr: {
-    title: 'Choisissez votre formule d’apprentissage et d’examen',
-    sub: 'Sélectionnez l’accès adapté à votre objectif : cours interactifs complets, Simulateur d’examen TCF seul, ou l’ensemble avec crédits IA renouvelés chaque mois.',
-    periodLabel: 'Durée du pass',
+    title: 'Combien ça coûte',
+    sub: 'Les cours en direct et les formules en ligne, côte à côte.',
+    periodLabel: 'Durée',
     perMonth: '/mois',
-    freeBarTitle: 'Vous voulez d’abord découvrir ? Commencez gratuitement',
-    freeBarDesc: 'Le module 1 (A1) et des activités d’essai sont gratuits avec un compte.',
+    seePrice: 'Voir le prix',
+    freeBarTitle: 'Vous préférez regarder d’abord ?',
+    freeBarDesc: 'Avec un compte gratuit, le premier module de chaque parcours reste ouvert aussi longtemps que vous voulez.',
     freeBarCta: 'Créer un compte gratuit',
-    accountSignedCta: 'Mon espace',
-    currentLabel: 'Offre active',
+    accountSignedCta: 'Ouvrir mes cours',
+    currentLabel: 'Votre formule',
     openPortalCta: 'Ouvrir le simulateur',
+    live: {
+      name: 'Cours en direct',
+      tagline: 'Avec un professeur natif, en individuel ou en petit groupe.',
+      price: 'D’abord une démo gratuite',
+      after: 'Puis un prix selon votre formule et vos horaires.',
+      cta: 'Démo gratuite',
+      bullets: ['Un professeur certifié qui vous corrige', 'Des horaires adaptés à votre fuseau', 'Des exercices et un suivi entre les cours'],
+    },
+    free: {
+      name: 'Cours en ligne',
+      tagline: 'Tous les cours en ligne.',
+      price: 'Gratuit en ce moment',
+      after: 'Il vous faut seulement un compte.',
+    },
     cards: {
       standard: {
         name: 'Standard',
-        tagline: 'Tous les cours de français en ligne & certificats',
+        tagline: 'Tous les cours en ligne.',
         cta: 'Choisir Standard',
-        bullets: [
-          `Tous les ${COURSE_COUNT}+ cours guidés de A1 à C2`,
-          `400+ ateliers d’écoute & lecture et ${DICTATION_COUNT} dictées`,
-          'Certificats de réussite vérifiables',
-          'Cours en ligne uniquement (hors Simulateur d’examen)',
-        ],
+        bullets: [`${COURSE_COUNT} cours, du A1 au C2`, `Plus de ${PRACTICE_COUNT} exercices`, 'Des certificats vérifiables par tous'],
       },
       exam: {
         name: 'Simulateur d’examen',
-        tagline: 'Accès dédié au portail TCF',
-        cta: 'Acheter ce pass',
-        bullets: (ee: number, eo: number) => [
-          'Portail d’entraînement sur les 4 épreuves (CE, CO, EE, EO)',
-          'Séries illimitées en Compréhension écrite et orale',
-          `+${ee} crédits écrit (EE) et +${eo} crédits oral (EO) inclus`,
-          'Portail d’examen uniquement (cours payants non inclus)',
-        ],
+        tagline: 'Le simulateur du TCF, seul.',
+        cta: 'Choisir le simulateur',
+        first: 'Écoute et lecture sans limite',
+        last: ['Un score sur 20 et un niveau NCLC', 'Cours en ligne non compris'],
       },
       premium: {
-        badge: 'Le plus complet',
         name: 'Premium',
-        tagline: 'Académie complète + Simulateur + crédits IA mensuels',
-        cta: 'Passer à Premium',
-        bullets: (ee: number, eo: number, months: number) => [
-          `Tous les ${COURSE_COUNT}+ cours, ateliers, dictées et certificats`,
-          'Accès complet au Simulateur d’examen TCF',
-          months > 1
-            ? `+${ee} EE et +${eo} EO crédits IA débloqués tous les 30 jours`
-            : `+${ee} EE et +${eo} EO crédits IA pour vos corrections`,
-          'Support prioritaire inclus',
-        ],
+        tagline: 'Les cours et le simulateur ensemble.',
+        cta: 'Choisir Premium',
+        first: ['Tout le contenu de Standard', 'Le simulateur du TCF au complet'],
       },
     },
-    compareToggle: 'Comparer les 4 formules en détail',
-    compareHeaders: ['Inclus', 'Gratuit', 'Standard', 'Simulateur seul', 'Premium'],
+    creditsWait: 'Des crédits pour l’écrit et pour l’oral',
+    credits: (ee: number, eo: number) => `${ee} crédits pour l’écrit et ${eo} pour l’oral`,
+    creditsMonthly: (ee: number, eo: number) => `${ee} crédits pour l’écrit et ${eo} pour l’oral tous les 30 jours`,
+    compareToggle: 'Comparer les formules en ligne en détail',
+    compareHeaders: ['Ce que vous avez', 'Compte gratuit', 'Standard', 'Simulateur', 'Premium'],
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number) => [
-      ['Cours guidés (A1 à C2)', 'A1 Module 1', `${COURSE_COUNT}+ cours`, 'Découverte', `${COURSE_COUNT}+ cours`],
-      ['Ateliers & dictées corrigées', 'Extrait', `${DICTATION_COUNT} dictées`, '-', `${DICTATION_COUNT} dictées`],
-      ['Simulateur TCF', '-', '-', 'Inclus', 'Inclus'],
-      ['Crédits IA (EE & EO)', '-', '-', `${examEe} EE + ${examEo} EO`, `${premEe} EE + ${premEo} EO / mois`],
-      ['Certificats vérifiables', '-', 'Inclus', '-', 'Inclus'],
+      ['Cours, du A1 au C2', 'Premier module de chaque parcours', `Les ${COURSE_COUNT}`, 'Premier module de chaque parcours', `Les ${COURSE_COUNT}`],
+      ['Exercices et dictées', 'Une sélection', `Plus de ${PRACTICE_COUNT}`, 'Une sélection', `Plus de ${PRACTICE_COUNT}`],
+      ['Simulateur du TCF', '-', '-', 'Inclus', 'Inclus'],
+      ['Crédits pour l’écrit et l’oral', '-', '-', `${examEe} + ${examEo}`, `${premEe} + ${premEo} par mois`],
+      ['Certificats', '-', 'Inclus', '-', 'Inclus'],
     ],
-    footnote: 'Vous souhaitez aussi des cours en direct avec un professeur natif ?',
-    footnoteCta: 'Réserver une séance découverte',
   },
 } as const;
 
+const Bullets = ({ lines }: { lines: readonly string[] }) => (
+  <ul className="lp-live-list">{lines.map(line => <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>)}</ul>
+);
+
 export default function ExamPricing({
   lang,
+  status,
   onRequest,
   onDemo,
+  onClasses,
   isPremiumMode = false,
   examSalesEnabled = false,
   catalog,
   paymentsEnabled = true,
   onPurchase,
   onOpenPortal,
+  portalError,
 }: Props) {
   const c = PRICING_COPY[lang];
   const live = LIVE_COPY[lang];
@@ -219,386 +224,167 @@ export default function ExamPricing({
     v.specialText ? <p className="lp-offer-note">{v.specialText.until}</p> : null
   );
 
-  if (isPremiumMode && catalog) {
-    const stdView = computeCardView('standard', activePeriod);
-    const examView = computeCardView('exam', examEffectivePeriod);
-    const premView = computeCardView('premium', activePeriod);
+  const buy = (tier: PaidPlanTier, targetPeriod: BillingPeriod) => (onPurchase ? onPurchase(tier, targetPeriod) : onRequest(`${tier} (${targetPeriod})`));
+  const examOnSale = Boolean(examSalesEnabled && catalog?.tiers.exam?.active && ALL_PERIODS.some(p => catalog.tiers.exam?.periods[p]?.active));
+  /** The paid online plans: also shown, without a price, while the plans are being read or when they cannot be. */
+  const plansView = status !== 'ready' || isPremiumMode;
+
+  if (plansView || examOnSale) {
+    const known = status === 'ready' && Boolean(catalog);
+    const waiting = status === 'loading';
     const premEe = resolvedCatalog.premium_ee_credits ?? resolvedCatalog.premium_ai_credits ?? 30;
     const premEo = resolvedCatalog.premium_eo_credits ?? resolvedCatalog.premium_ai_credits ?? 30;
-    const examEe = examView.offer.ee_credits ?? 15;
-    const examEo = examView.offer.eo_credits ?? 15;
-    const periodMetaStd = formatPeriodMeta(activePeriod, lang);
-    const periodMetaExam = formatPeriodMeta(examEffectivePeriod, lang);
-    const examMetaShort = formatPeriodMeta(examEffectivePeriod, lang).label;
-    const compareRows = live.compareRows(premEe, premEo, examEe, examEo);
+    const examEe = computeCardView('exam', examEffectivePeriod).offer.ee_credits ?? 15;
+    const examEo = computeCardView('exam', examEffectivePeriod).offer.eo_credits ?? 15;
+    const periods = plansView ? availablePeriods : availablePeriods.filter(p => Boolean(resolvedCatalog.tiers.exam?.periods[p]?.active));
+    const saved = (p: BillingPeriod) => (p === 'monthly' ? 0 : Math.max(...(plansView ? PLANS : ['exam' as const]).map(tier => resolvedCatalog.tiers[tier]?.periods?.[p]?.discount_pct || 0)));
 
-    const maxSavedFor = (p: BillingPeriod) => Math.max(
-      resolvedCatalog.tiers.premium?.periods?.[p]?.discount_pct || 0,
-      resolvedCatalog.tiers.exam?.periods?.[p]?.discount_pct || 0,
-      resolvedCatalog.tiers.standard?.periods?.[p]?.discount_pct || 0,
-    );
-
-    const handleTierAction = (tier: PaidPlanTier, targetPeriod: BillingPeriod) => {
-      if (onPurchase) {
-        onPurchase(tier, targetPeriod);
-        return;
+    /** One online plan. The exam pass shows its total, the two others the price of a month. */
+    const planCard = (tier: PaidPlanTier, bullets: readonly string[]) => {
+      const targetPeriod = tier === 'exam' ? examEffectivePeriod : activePeriod;
+      const view = computeCardView(tier, targetPeriod);
+      if (known && !view.tData.active) return null;
+      const words = live.cards[tier];
+      const meta = formatPeriodMeta(targetPeriod, lang);
+      const total = tier === 'exam' && targetPeriod !== 'monthly';
+      const special = known ? view.specialText : null;
+      const main = tier === 'premium' ? 'lp-btn-primary' : 'lp-btn-ghost';
+      let action: ReactNode;
+      if (!known) {
+        action = <Link to={accountPath('subscription', lang)} className={`lp-btn ${main} lp-live-btn`}><span>{waiting ? words.cta : live.seePrice}</span><ArrowRightOutlined /></Link>;
+      } else if (tier === 'exam' && account.user && account.access.exam) {
+        action = <button type="button" className={`lp-btn ${main} lp-live-btn`} onClick={() => (onOpenPortal ? onOpenPortal() : buy('exam', targetPeriod))}><ExperimentOutlined /><span>{live.openPortalCta}</span></button>;
+      } else if (userPlan === tier) {
+        action = <Link to={accountPath('subscription', lang)} className={`lp-btn ${main} lp-live-btn`}><SafetyCertificateOutlined /> {live.currentLabel}</Link>;
+      } else {
+        action = <button type="button" className={`lp-btn ${main} lp-live-btn`} onClick={() => buy(tier, targetPeriod)} disabled={!paymentsEnabled && !onPurchase}><span>{words.cta}</span><ArrowRightOutlined /></button>;
       }
-      onRequest(`${tier} (${targetPeriod})`);
+      return (
+        <article className={`lp-live-card${special ? ' has-offer' : ''}`} aria-labelledby={`lp-live-${tier}`}>
+          {offerCorner({ specialText: special })}
+          <header>
+            <h3 id={`lp-live-${tier}`}>{words.name}</h3>
+            <p>{words.tagline}</p>
+          </header>
+          <div className="lp-live-price">
+            {known ? (
+              <>
+                <div className="lp-live-price-row">
+                  <strong>{total ? view.totalPrice : view.headlinePrice}</strong>
+                  <span>{total ? `/ ${meta.label}` : live.perMonth}</span>
+                  {view.savedPct > 0 && <em className="lp-live-save">-{view.savedPct}%</em>}
+                </div>
+                <small>{total ? `${view.headlinePrice}${live.perMonth}` : meta.billed(view.totalPrice)}</small>
+                {offerLine({ specialText: special })}
+              </>
+            ) : waiting && <span className="hp-plan-wait" aria-hidden />}
+          </div>
+          <Bullets lines={bullets} />
+          {action}
+        </article>
+      );
     };
+
+    const credits = known ? live.credits(examEe, examEo) : live.creditsWait;
+    const premiumCredits = !known ? live.creditsWait : PERIOD_MONTHS[activePeriod] > 1 ? live.creditsMonthly(premEe, premEo) : live.credits(premEe, premEo);
 
     return (
       <section id="pricing" className="lp-section lp-pricing lp-pricing-live" aria-labelledby="lp-pricing-title">
         <div className="lp-wrap">
-          <div className="lp-pricing-intro">
-            <header className="lp-head is-left" data-reveal>
-              <h2 id="lp-pricing-title">{live.title}</h2>
-              <p>{live.sub}</p>
+          <div className="hp-prices-head" data-reveal>
+            <header>
+              <h2 id="lp-pricing-title" className="hp-h2">{live.title}</h2>
+              <p className="hp-lead">{live.sub}</p>
             </header>
-            <figure className="lp-pricing-photo" data-reveal>
-              <img src={study1000} srcSet={`${study640} 640w, ${study1000} 1000w`} sizes="(max-width: 640px) 92vw, (max-width: 960px) 40vw, 400px" width="1000" height="750" alt={c.imageAlt} loading="lazy" decoding="async" />
-            </figure>
-          </div>
-
-          <div className="lp-live-toolbar" data-reveal>
-            <span className="lp-live-toolbar-k">{live.periodLabel}</span>
-            <div className="lp-period-switch" role="tablist" aria-label={live.periodLabel}>
-              {availablePeriods.map((pKey) => {
-                const pMeta = formatPeriodMeta(pKey, lang);
-                const disc = pKey === 'monthly' ? 0 : maxSavedFor(pKey);
-                const selected = pKey === activePeriod;
-                return (
-                  <button
-                    key={pKey}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    className={`lp-period-btn${selected ? ' is-active' : ''}`}
-                    onClick={() => setPeriod(pKey)}
-                  >
-                    <span>{pMeta.label}</span>
-                    {disc > 0 && <em>-{disc}%</em>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="lp-live-grid" data-reveal data-stagger>
-            {/* Standard */}
-            {stdView.tData.active && (
-              <article className={`lp-live-card is-standard${stdView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-standard">
-                {offerCorner(stdView)}
-                <header>
-                  <h3 id="lp-live-standard">{live.cards.standard.name}</h3>
-                  <p>{live.cards.standard.tagline}</p>
-                </header>
-                <div className="lp-live-price">
-                  <div className="lp-live-price-row">
-                    <strong>{stdView.headlinePrice}</strong>
-                    <span>{live.perMonth}</span>
-                    {stdView.savedPct > 0 && <em className="lp-live-save">-{stdView.savedPct}%</em>}
-                  </div>
-                  <small>{periodMetaStd.billed(stdView.totalPrice)} ({stdView.offer.days}d)</small>
-                  {offerLine(stdView)}
-                </div>
-                <ul className="lp-live-list">
-                  {live.cards.standard.bullets.map((line) => (
-                    <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>
-                  ))}
-                </ul>
-                {userPlan === 'standard' ? (
-                  <Link to={accountPath('subscription', lang)} className="lp-btn lp-btn-ghost lp-live-btn">
-                    <SafetyCertificateOutlined /> {live.currentLabel}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    className="lp-btn lp-btn-ghost lp-live-btn"
-                    onClick={() => handleTierAction('standard', activePeriod)}
-                    disabled={!paymentsEnabled && !onPurchase}
-                  >
-                    <span>{live.cards.standard.cta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                )}
-              </article>
-            )}
-
-            {/* Exam Simulator Only */}
-            {examView.tData.active && examSalesEnabled && (
-              <article className={`lp-live-card is-exam${examView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-exam">
-                {offerCorner(examView)}
-                <header>
-                  <div className="lp-live-card-title">
-                    <ExperimentOutlined className="lp-live-ico is-exam" aria-hidden />
-                    <h3 id="lp-live-exam">{live.cards.exam.name}</h3>
-                  </div>
-                  <p>{live.cards.exam.tagline}</p>
-                </header>
-                <div className="lp-live-price">
-                  <div className="lp-live-price-row">
-                    <strong>{examView.totalPrice}</strong>
-                    <span>/ {examMetaShort}</span>
-                    {examView.savedPct > 0 && <em className="lp-live-save">-{examView.savedPct}%</em>}
-                  </div>
-                  <small>
-                    {examEffectivePeriod !== 'monthly'
-                      ? `${examView.headlinePrice}${live.perMonth} · ${examView.offer.days}d pass`
-                      : periodMetaExam.billed(examView.totalPrice)}
-                  </small>
-                  {offerLine(examView)}
-                </div>
-                <ul className="lp-live-list">
-                  {live.cards.exam.bullets(examEe, examEo).map((line) => (
-                    <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>
-                  ))}
-                </ul>
-                {account.user && account.access.exam ? (
-                  <button
-                    type="button"
-                    className="lp-btn lp-live-btn is-teal"
-                    onClick={() => (onOpenPortal ? onOpenPortal() : handleTierAction('exam', examEffectivePeriod))}
-                  >
-                    <ExperimentOutlined />
-                    <span>{live.openPortalCta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="lp-btn lp-live-btn is-teal"
-                    onClick={() => handleTierAction('exam', examEffectivePeriod)}
-                  >
-                    <span>{live.cards.exam.cta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                )}
-              </article>
-            )}
-
-            {/* Premium */}
-            {premView.tData.active && (
-              <article className={`lp-live-card is-featured${premView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-premium">
-                {offerCorner(premView)}
-                <header>
-                  <div className="lp-live-card-top">
-                    <div className="lp-live-card-title">
-                      <CrownFilled className="lp-live-ico is-prem" aria-hidden />
-                      <h3 id="lp-live-premium">{live.cards.premium.name}</h3>
-                    </div>
-                    <span className="lp-live-rec">{live.cards.premium.badge}</span>
-                  </div>
-                  <p>{live.cards.premium.tagline}</p>
-                </header>
-                <div className="lp-live-price">
-                  <div className="lp-live-price-row">
-                    <strong>{premView.headlinePrice}</strong>
-                    <span>{live.perMonth}</span>
-                    {premView.savedPct > 0 && <em className="lp-live-save">-{premView.savedPct}%</em>}
-                  </div>
-                  <small>{periodMetaStd.billed(premView.totalPrice)} ({premView.offer.days}d)</small>
-                  {offerLine(premView)}
-                </div>
-                <ul className="lp-live-list">
-                  {live.cards.premium.bullets(premEe, premEo, premView.months).map((line) => (
-                    <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>
-                  ))}
-                </ul>
-                {userPlan === 'premium' ? (
-                  <Link to={accountPath('subscription', lang)} className="lp-btn lp-btn-primary lp-live-btn">
-                    <CrownFilled /> {live.currentLabel}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    className="lp-btn lp-btn-primary lp-live-btn"
-                    onClick={() => handleTierAction('premium', activePeriod)}
-                  >
-                    <span>{live.cards.premium.cta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                )}
-              </article>
-            )}
-          </div>
-
-          <div className="lp-free-strip" data-reveal>
-            <div>
-              <strong>{live.freeBarTitle}</strong>
-              <p>{live.freeBarDesc}</p>
-            </div>
-            <Link
-              to={account.user ? accountPath('account', lang) : accountPath('signUp', lang)}
-              className="lp-btn lp-btn-ghost"
-            >
-              {account.user ? live.accountSignedCta : live.freeBarCta}
-              <ArrowRightOutlined />
-            </Link>
-          </div>
-
-          <details className="lp-price-comparison lp-live-compare">
-            <summary>{live.compareToggle}</summary>
-            <div className="lp-price-table-scroll" role="region" aria-label={live.compareToggle} tabIndex={0}>
-              <table>
-                <caption className="lp-visually-hidden">{live.compareToggle}</caption>
-                <thead>
-                  <tr>
-                    {live.compareHeaders.map((h) => <th scope="col" key={h}>{h}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareRows.map(([feat, freeV, stdV, examV, premV]) => (
-                    <tr key={feat}>
-                      <th scope="row">{feat}</th>
-                      <td>{freeV}</td>
-                      <td>{stdV}</td>
-                      <td>{examV}</td>
-                      <td><strong>{premV}</strong></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
-
-          <div className="lp-pricing-note">
-            <p>{live.footnote}</p>
-            <button type="button" onClick={onDemo}>{live.footnoteCta}<ArrowRightOutlined /></button>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (!isPremiumMode && examSalesEnabled && catalog?.tiers?.exam?.active) {
-    const examTier = catalog.tiers.exam;
-    const examPeriods = ALL_PERIODS.filter(p => Boolean(examTier.periods[p]?.active));
-    if (examPeriods.length > 0) {
-      const selPeriod = examPeriods.includes(activePeriod) ? activePeriod : examPeriods[0];
-      const examView = computeCardView('exam', selPeriod);
-      const examEe = examView.offer.ee_credits ?? 15;
-      const examEo = examView.offer.eo_credits ?? 15;
-      const periodMetaExam = formatPeriodMeta(selPeriod, lang);
-
-      return (
-        <section id="pricing" className="lp-section lp-pricing lp-pricing-live" aria-labelledby="lp-pricing-title">
-          <div className="lp-wrap">
-            <div className="lp-pricing-intro">
-              <header className="lp-head is-left" data-reveal>
-                <h2 id="lp-pricing-title">
-                  {lang === 'fr' ? 'Pass Simulateur d’examen TCF' : 'TCF Exam Simulator Passes'}
-                </h2>
-                <p>
-                  {lang === 'fr'
-                    ? 'Tous les cours du site sont ouverts gratuitement. Choisissez la durée de votre pass Simulateur pour débloquer le portail et vos crédits IA.'
-                    : 'All website courses are open for free. Choose your standalone Exam Simulator pass to unlock the TCF portal and AI grading credits.'}
-                </p>
-              </header>
-              <figure className="lp-pricing-photo" data-reveal>
-                <img src={study1000} srcSet={`${study640} 640w, ${study1000} 1000w`} sizes="(max-width: 640px) 92vw, (max-width: 960px) 40vw, 400px" width="1000" height="750" alt={c.imageAlt} loading="lazy" decoding="async" />
-              </figure>
-            </div>
-
-            <div className="lp-live-toolbar" data-reveal>
-              <span className="lp-live-toolbar-k">{live.periodLabel}</span>
-              <div className="lp-period-switch" role="tablist" aria-label={live.periodLabel}>
-                {examPeriods.map((pKey) => {
-                  const pMeta = formatPeriodMeta(pKey, lang);
-                  const disc = pKey === 'monthly' ? 0 : (examTier.periods[pKey]?.discount_pct || 0);
-                  const selected = pKey === selPeriod;
+            {known && periods.length > 1 && (
+              <div className="lp-period-switch" role="group" aria-label={live.periodLabel}>
+                {periods.map((pKey) => {
+                  const disc = saved(pKey);
+                  const selected = pKey === (plansView ? activePeriod : examEffectivePeriod);
                   return (
-                    <button
-                      key={pKey}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      className={`lp-period-btn${selected ? ' is-active' : ''}`}
-                      onClick={() => setPeriod(pKey)}
-                    >
-                      <span>{pMeta.label}</span>
+                    <button key={pKey} type="button" aria-pressed={selected} className={`lp-period-btn${selected ? ' is-active' : ''}`} onClick={() => setPeriod(pKey)}>
+                      <span>{formatPeriodMeta(pKey, lang).label}</span>
                       {disc > 0 && <em>-{disc}%</em>}
                     </button>
                   );
                 })}
               </div>
-            </div>
+            )}
+          </div>
 
-            <div className="lp-exam-standalone-wrap">
-              <article className={`lp-live-card is-exam${examView.specialText ? ' has-offer' : ''}`} aria-labelledby="lp-live-exam-only">
-                {offerCorner(examView)}
+          <div className={`lp-live-grid hp-plans${plansView && (!known || examOnSale) ? '' : ' is-three'}`} data-reveal data-stagger>
+            <article className="lp-live-card hp-plan-live" aria-labelledby="lp-live-classes">
+              <header>
+                <h3 id="lp-live-classes">{live.live.name}</h3>
+                <p>{live.live.tagline}</p>
+              </header>
+              <div className="lp-live-price">
+                <div className="lp-live-price-row"><strong>{live.live.price}</strong></div>
+                <small>{live.live.after}</small>
+              </div>
+              <Bullets lines={live.live.bullets} />
+              <button type="button" className="lp-btn lp-btn-light lp-live-btn" onClick={onClasses}><span>{live.live.cta}</span><ArrowRightOutlined /></button>
+            </article>
+
+            {plansView ? planCard('standard', live.cards.standard.bullets) : (
+              <article className="lp-live-card" aria-labelledby="lp-live-free">
                 <header>
-                  <div className="lp-live-card-title">
-                    <ExperimentOutlined className="lp-live-ico is-exam" aria-hidden />
-                    <h3 id="lp-live-exam-only">{live.cards.exam.name}</h3>
-                  </div>
-                  <p>{live.cards.exam.tagline}</p>
+                  <h3 id="lp-live-free">{live.free.name}</h3>
+                  <p>{live.free.tagline}</p>
                 </header>
                 <div className="lp-live-price">
-                  <div className="lp-live-price-row">
-                    <strong>{examView.totalPrice}</strong>
-                    <span>/ {periodMetaExam.label}</span>
-                    {examView.savedPct > 0 && <em className="lp-live-save">-{examView.savedPct}%</em>}
-                  </div>
-                  <small>
-                    {selPeriod !== 'monthly'
-                      ? `${examView.headlinePrice}${live.perMonth} · ${examView.offer.days}d pass`
-                      : periodMetaExam.billed(examView.totalPrice)}
-                  </small>
-                  {offerLine(examView)}
+                  <div className="lp-live-price-row"><strong>{live.free.price}</strong></div>
+                  <small>{live.free.after}</small>
                 </div>
-                <ul className="lp-live-list">
-                  {live.cards.exam.bullets(examEe, examEo).map((line) => (
-                    <li key={line}><CheckOutlined aria-hidden /><span>{line}</span></li>
-                  ))}
-                </ul>
-                {account.user && account.access.exam ? (
-                  <button
-                    type="button"
-                    className="lp-btn lp-live-btn is-teal"
-                    onClick={() => (onOpenPortal ? onOpenPortal() : (onPurchase ? onPurchase('exam', selPeriod) : onRequest(`exam (${selPeriod})`)))}
-                  >
-                    <ExperimentOutlined />
-                    <span>{live.openPortalCta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="lp-btn lp-live-btn is-teal"
-                    onClick={() => (onPurchase ? onPurchase('exam', selPeriod) : onRequest(`exam (${selPeriod})`))}
-                  >
-                    <span>{live.cards.exam.cta}</span>
-                    <ArrowRightOutlined />
-                  </button>
-                )}
+                <Bullets lines={live.cards.standard.bullets} />
+                <Link to={account.user ? LEARN_HOME[lang] : accountPath('signUp', lang)} className="lp-btn lp-btn-ghost lp-live-btn"><span>{account.user ? live.accountSignedCta : live.freeBarCta}</span><ArrowRightOutlined /></Link>
               </article>
-
-              <aside className="lp-free-strip" style={{ marginTop: 0, alignItems: 'flex-start', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
-                  <strong>{lang === 'fr' ? 'Tous les détails du Simulateur TCF' : 'Explore every detail before purchasing'}</strong>
-                  <p style={{ marginTop: 6 }}>
-                    {lang === 'fr'
-                      ? 'Découvrez les 4 épreuves interactives (CO, CE, EE, EO), les barèmes NCLC et comparez les durées 1 à 12 mois sur la page dédiée.'
-                      : 'Inspect interactive previews across all 4 papers (CO, CE, EE, EO), official CLB targets, and all pass durations on our dedicated simulator page.'}
-                  </p>
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-btn lp-btn-primary">
-                    <span>{lang === 'fr' ? 'Voir la page Simulateur dédiée' : 'Visit Exam Simulator Page'}</span>
-                    <ArrowRightOutlined />
-                  </Link>
-                  <button type="button" className="lp-btn lp-btn-ghost" onClick={onDemo}>
-                    <span>{live.footnoteCta}</span>
-                  </button>
-                </div>
-              </aside>
-            </div>
+            )}
+            {(!known || examOnSale) && planCard('exam', [live.cards.exam.first, credits, ...live.cards.exam.last])}
+            {plansView && planCard('premium', [...live.cards.premium.first, premiumCredits])}
           </div>
-        </section>
-      );
-    }
+          {portalError && <p className="hp-plan-error" role="alert">{portalError}</p>}
+
+          {plansView && (
+            <div className="lp-free-strip" data-reveal>
+              <div>
+                <strong>{live.freeBarTitle}</strong>
+                <p>{live.freeBarDesc}</p>
+              </div>
+              <Link to={account.user ? LEARN_HOME[lang] : accountPath('signUp', lang)} className="lp-btn lp-btn-ghost">
+                {account.user ? live.accountSignedCta : live.freeBarCta}
+                <ArrowRightOutlined />
+              </Link>
+            </div>
+          )}
+
+          {plansView && known && (
+            <details className="lp-price-comparison lp-live-compare">
+              <summary>{live.compareToggle}</summary>
+              <div className="lp-price-table-scroll" role="region" aria-label={live.compareToggle} tabIndex={0}>
+                <table>
+                  <caption className="lp-visually-hidden">{live.compareToggle}</caption>
+                  <thead>
+                    <tr>{live.compareHeaders.map(h => <th scope="col" key={h}>{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {live.compareRows(premEe, premEo, examEe, examEo).map(([feature, ...values]) => (
+                      <tr key={feature}>
+                        <th scope="row">{feature}</th>
+                        {values.map((value, i) => <td key={live.compareHeaders[i + 1]}>{i === 3 ? <strong>{value}</strong> : value}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
+        </div>
+      </section>
+    );
   }
 
+  // Free courses and no exam pass on sale: the exam programmes, on request.
   return (
     <section id="pricing" className="lp-section lp-pricing" aria-labelledby="lp-pricing-title">
       <div className="lp-wrap">
@@ -608,34 +394,14 @@ export default function ExamPricing({
             <h2 id="lp-pricing-title">{c.title}</h2>
             <p>{c.sub}</p>
           </header>
-          <figure className="lp-pricing-photo" data-reveal>
-            <img src={study1000} srcSet={`${study640} 640w, ${study1000} 1000w`} sizes="(max-width: 640px) 92vw, (max-width: 960px) 40vw, 400px" width="1000" height="750" alt={c.imageAlt} loading="lazy" decoding="async" />
-          </figure>
         </div>
 
         <aside className="lp-exam-demo" aria-labelledby="lp-exam-demo-title" data-reveal>
           <div>
-            <h3 id="lp-exam-demo-title">
-              {examSalesEnabled
-                ? (lang === 'fr' ? 'Les pass Simulateur d’examen en ligne sont ouverts' : 'Self-serve Exam Simulator passes are now open')
-                : c.demoTitle}
-            </h3>
-            <p>
-              {examSalesEnabled
-                ? (lang === 'fr'
-                    ? 'Tous les cours du site sont gratuits. Activez un pass Simulateur seul (1, 3, 6 ou 12 mois) pour accéder aussitôt au portail TCF.'
-                    : 'All website courses are free right now. Pick a standalone Exam Simulator pass (1, 3, 6, or 12 months) to unlock the TCF portal immediately.')
-                : c.demoText}
-            </p>
+            <h3 id="lp-exam-demo-title">{c.demoTitle}</h3>
+            <p>{c.demoText}</p>
           </div>
-          {examSalesEnabled && catalog?.tiers?.exam?.active ? (
-            <Link to={EXAM_SIMULATOR_PATHS[lang]} className="lp-btn lp-btn-primary">
-              <span>{lang === 'fr' ? 'Voir le Simulateur et payer en ligne' : 'Explore Simulator & Buy Pass'}</span>
-              <ArrowRightOutlined />
-            </Link>
-          ) : (
-            <button type="button" className="lp-btn lp-btn-ghost" onClick={() => onRequest(c.demoRequestLabel)}>{c.demoCta}<ArrowRightOutlined /></button>
-          )}
+          <button type="button" className="lp-btn lp-btn-ghost" onClick={() => onRequest(c.demoRequestLabel)}>{c.demoCta}<ArrowRightOutlined /></button>
         </aside>
 
         <div className="lp-pricing-grid" data-reveal data-stagger>

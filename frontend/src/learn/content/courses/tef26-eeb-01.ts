@@ -426,7 +426,7 @@ const lessons: Lesson[] = [
         b('Sort each closing phrase into Accepted Formal TEF Close or Too Casual / Wrong Format.', 'Classez chaque clôture : formule formelle acceptée ou trop familière / erronée.'),
         [b('Formal TEF close', 'Clôture formelle TEF'), b('Too casual / wrong format', 'Trop familier / erroné')],
         [
-          ['Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.', 0],
+          ['Veuillez agréer, Madame, Monsieur, mes salutations distinguées.', 0],
           ['Je vous prie d’agréer, Madame, Monsieur, mes salutations respectueuses.', 0],
           ['Merci beaucoup et bonne journée à toute la rédaction !', 1],
           ['Cordialement, en espérant une réponse rapide par téléphone.', 1],
@@ -460,9 +460,9 @@ const lessons: Lesson[] = [
       mc(
         P.spelling,
         [
-          'Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.',
-          'Veillez agréer, Madame, Monsieur, l’expression de mes salutations distingués.',
-          'Veuillez agréez, Madame, Monsieur, l’expression de ma salutation distinguée.',
+          'Veuillez agréer, Madame, Monsieur, mes salutations distinguées.',
+          'Veillez agréer, Madame, Monsieur, mes salutations distingués.',
+          'Veuillez agréez, Madame, Monsieur, ma salutation distinguée.',
           'Veuillez agréer, Madame et Monsieur, mes sentiments amicaux.',
         ],
         {
@@ -474,7 +474,7 @@ const lessons: Lesson[] = [
     [
       b('Use Certes... toutefois... or Il est vrai que... cependant... to concede one specific point without sinking your thesis.', 'Utilisez Certes... toutefois... pour concéder un point précis sans ruiner votre propre thèse.'),
       b('Answer cost objections with a practical compromise (two central branches, voluntary shifts, shorter Sunday hours).', 'Répondez aux objections budgétaires par un compromis concret (horaires ciblés, volontariat).'),
-      b('Memorise one zero-error closing line: Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.', 'Mémorisez sans faute : Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.'),
+      b('Memorise one zero-error closing line: Veuillez agréer, Madame, Monsieur, mes salutations distinguées.', 'Mémorisez sans faute : Veuillez agréer, Madame, Monsieur, mes salutations distinguées.'),
     ],
     [
       ['certes', b('admittedly / certainly', 'reconnaît un fait avant de nuancer')],
@@ -611,7 +611,7 @@ const lessons: Lesson[] = [
           b('Three distinct concrete arguments (each with a specific place or group)', 'Trois arguments distincts appuyés d’un exemple précis'),
           b('One fair cost concession + rebuttal + realistic solution (205-260 words)', 'Une concession budgétaire loyale, réfutation, solution et 205-260 mots'),
         ],
-        'Madame, Monsieur,\n\nVotre récent article proposant de fermer les bibliothèques municipales le dimanche soulève la question légitime des budgets publics. Pourtant, renoncer à cette ouverture dominicale serait une erreur sociale et éducative majeure.\n\nTout d’abord, le dimanche reste le seul moment où de nombreuses familles et les salariés en horaires décalés peuvent lire ensemble. Dans mon quartier à Limoilou, par exemple, parents et enfants profitent des ateliers de lecture dominicaux, faute de temps en semaine entre l’école et les trajets.\n\nEnsuite, ces lieux offrent bien plus que des écrans personnels. De nombreux étudiants vivant dans de petits logements bruyants y trouvent le calme indispensable, des postes informatiques fiables et des manuels coûteux qu’ils ne peuvent pas acheter eux-mêmes.\n\nEnfin, la bibliothèque constitue un refuge civique gratuit face à l’isolement. Le dimanche après-midi, les personnes âgées y lisent la presse locale et échangent quelques mots avec les bibliothécaires au lieu de rester seules chez elles.\n\nCertes, rémunérer le personnel le dimanche représente une dépense réelle pour la municipalité. Toutefois, ce coût reste modeste si l’on ouvre uniquement les deux succursales centrales avec des équipes volontaires et mieux rémunérées.\n\nPlutôt que de supprimer ce service essentiel, il serait donc préférable de cibler quelques bibliothèques de quartier grâce à des horaires adaptés de midi à dix-sept heures.\n\nVeuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.\n\nCamille Gagnon',
+        'Madame, Monsieur,\n\nVotre récent article proposant de fermer les bibliothèques municipales le dimanche soulève la question légitime des budgets publics. Pourtant, renoncer à cette ouverture dominicale serait une erreur sociale et éducative majeure.\n\nTout d’abord, le dimanche reste le seul moment où de nombreuses familles et les salariés en horaires décalés peuvent lire ensemble. Dans mon quartier à Limoilou, par exemple, parents et enfants profitent des ateliers de lecture dominicaux, faute de temps en semaine entre l’école et les trajets.\n\nEnsuite, ces lieux offrent bien plus que des écrans personnels. De nombreux étudiants vivant dans de petits logements bruyants y trouvent le calme indispensable, des postes informatiques fiables et des manuels coûteux qu’ils ne peuvent pas acheter eux-mêmes.\n\nEnfin, la bibliothèque constitue un refuge civique gratuit face à l’isolement. Le dimanche après-midi, les personnes âgées y lisent la presse locale et échangent quelques mots avec les bibliothécaires au lieu de rester seules chez elles.\n\nCertes, rémunérer le personnel le dimanche représente une dépense réelle pour la municipalité. Toutefois, ce coût reste modeste si l’on ouvre uniquement les deux succursales centrales avec des équipes volontaires et mieux rémunérées.\n\nPlutôt que de supprimer ce service essentiel, il serait donc préférable de cibler quelques bibliothèques de quartier grâce à des horaires adaptés de midi à dix-sept heures.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nCamille Gagnon',
         {
           phrases: ['Votre récent article proposant de…', 'Tout d’abord, le dimanche reste…', 'Certes, rémunérer le personnel…', 'Plutôt que de supprimer ce service…'],
           modelNote: b('Notice zero filler: 225 whitespace words (231 apostrophe-split), 3 distinct human examples, bounded cost concession, and practical compromise.', 'Zéro remplissage : 225 mots (231 avec apostrophes), trois scènes concrètes distinctes, concession réaliste et compromis précis.'),
@@ -746,9 +746,9 @@ const lessons: Lesson[] = [
       mc(
         P.spelling,
         [
-          'Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.',
-          'Veuillez agréez, Madame, Monsieur, l’expression de mes salutations distingué.',
-          'Veillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.',
+          'Veuillez agréer, Madame, Monsieur, mes salutations distinguées.',
+          'Veuillez agréez, Madame, Monsieur, mes salutations distingué.',
+          'Veillez agréer, Madame, Monsieur, mes salutations distinguées.',
           'Merci beaucoup à toute l’équipe du journal, bien cordialement.',
         ],
         {
@@ -767,7 +767,7 @@ const lessons: Lesson[] = [
           b('Three distinct arguments (budget/network quality, social fairness, short-trip crowding)', 'Trois arguments distincts (financement du réseau, équité sociale, saturation des trajets courts)'),
           b('Fair concession + targeted alternative + formal close within 205-260 words', 'Concession loyale, proposition ciblée et politesse finale entre 205 et 260 mots'),
         ],
-        'Madame, Monsieur,\n\nVotre récent dossier proposant la gratuité totale des transports en commun pour tous les moins de vingt-six ans part d’une intention louable. Néanmoins, une gratuité sans aucune condition de revenu ne me semble ni juste ni durable financièrement.\n\nPremièrement, les ressources municipales ne sont pas illimitées. À Montréal comme à Lyon, le réseau d’autobus a d’abord besoin de lignes plus fréquentes en banlieue, et priver la régie de millions de recettes réduirait les investissements nécessaires.\n\nDeuxièmement, une mesure universelle profiterait autant aux jeunes issus de ménages aisés qu’à ceux qui travaillent déjà avec un salaire confortable, alors que les familles modestes de plus de vingt-six ans continueraient de payer plein tarif.\n\nTroisièmement, la gratuité absolue entraîne souvent une baisse du sentiment de valeur du service public, avec davantage de trajets très courts effectués en autobus plutôt qu’à pied ou à vélo aux heures de pointe.\n\nCertes, un abonnement mensuel pèse lourd sur le budget d’un étudiant ou d’un apprenti. Cependant, des tarifs réduits déjà efficaces pourraient devenir entièrement gratuits uniquement sous un plafond de revenu familial, ce qui aiderait vraiment les plus fragiles.\n\nEn conclusion, plutôt que de supprimer tous les billets selon l’âge, il conviendrait de créer un passe social ciblé tout en finançant la qualité du réseau.\n\nVeuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.\n\nThomas Tremblay',
+        'Madame, Monsieur,\n\nVotre récent dossier proposant la gratuité totale des transports en commun pour tous les moins de vingt-six ans part d’une intention louable. Néanmoins, une gratuité sans aucune condition de revenu ne me semble ni juste ni durable financièrement.\n\nPremièrement, les ressources municipales ne sont pas illimitées. À Montréal comme à Lyon, le réseau d’autobus a d’abord besoin de lignes plus fréquentes en banlieue, et priver la régie de millions de recettes réduirait les investissements nécessaires.\n\nDeuxièmement, une mesure universelle profiterait autant aux jeunes issus de ménages aisés qu’à ceux qui travaillent déjà avec un salaire confortable, alors que les familles modestes de plus de vingt-six ans continueraient de payer plein tarif.\n\nTroisièmement, la gratuité absolue entraîne souvent une baisse du sentiment de valeur du service public, avec davantage de trajets très courts effectués en autobus plutôt qu’à pied ou à vélo aux heures de pointe.\n\nCertes, un abonnement mensuel pèse lourd sur le budget d’un étudiant ou d’un apprenti. Cependant, des tarifs réduits déjà efficaces pourraient devenir entièrement gratuits uniquement sous un plafond de revenu familial, ce qui aiderait vraiment les plus fragiles.\n\nEn conclusion, plutôt que de supprimer tous les billets selon l’âge, il conviendrait de créer un passe social ciblé tout en finançant la qualité du réseau.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nThomas Tremblay',
         {
           phrases: ['Votre récent dossier proposant…', 'Premièrement, les ressources municipales…', 'Certes, un abonnement mensuel…', 'En conclusion, plutôt que de…'],
           modelNote: b('227 whitespace words (239 apostrophe-split): direct opening, three complementary arguments, fair income-based rebuttal, and clean formal close.', '227 mots (239 avec apostrophes) : ouverture directe, trois arguments complémentaires, réfutation ciblée sur le revenu et clôture impeccable.'),

@@ -5,6 +5,7 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useState } fro
 import { useLocation } from 'react-router-dom';
 import { leavePage, trackPageView, type PageMeta } from '../../utils/siteAnalytics';
 import type { BillingPeriod, PaidPlanTier, PlanCatalog } from '../../learn/account/billingApi';
+import { htmlLang } from '../../locale/core';
 import type { Lang } from './landingContent';
 
 // The booking form is only needed after a click: it stays out of the first
@@ -46,6 +47,12 @@ export function useDemoModal(options?: DemoModalOptions) {
     setInitialInterest(undefined);
     setOpen(true);
   }, []);
+  // « Book a free demo » beside the live classes: no need to ask what it is about.
+  const openClasses = useCallback(() => {
+    setOffer(undefined);
+    setInitialInterest('classes');
+    setOpen(true);
+  }, []);
   const openExamOffer = useCallback((label: string) => {
     setOffer(label);
     setInitialInterest('exam');
@@ -54,7 +61,7 @@ export function useDemoModal(options?: DemoModalOptions) {
   const modal = (open || mounted) ? (
     <Suspense fallback={null}>
       <DemoRequestModal
-        key={offer ?? 'demo'}
+        key={`${offer ?? 'demo'}|${initialInterest ?? ''}`}
         isOpen={open}
         onClose={() => setOpen(false)}
         initialInterest={initialInterest ?? (offer ? 'exam' : undefined)}
@@ -68,7 +75,7 @@ export function useDemoModal(options?: DemoModalOptions) {
       />
     </Suspense>
   ) : null;
-  return { openDemo, openExamOffer, modal };
+  return { openDemo, openClasses, openExamOffer, modal };
 }
 
 export function usePublicPage(lang: Lang, meta?: PageMeta) {
@@ -79,7 +86,8 @@ export function usePublicPage(lang: Lang, meta?: PageMeta) {
   // (see utils/siteAnalytics).
   const { area, kind, topic, title, category } = meta ?? {};
   useEffect(() => {
-    trackPageView(pathname, lang, { area, kind, topic, title, category });
+    // One page whatever its address (/learn/, /hi/learn/), with the language it is read in.
+    trackPageView(pathname, htmlLang(lang), { area, kind, topic, title, category });
     return () => leavePage();
   }, [pathname, lang, area, kind, topic, title, category]);
 

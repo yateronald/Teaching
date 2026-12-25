@@ -1,8 +1,8 @@
 // Frame shared by every page of the learning space: the site header and
 // footer, the demo form, the head tags, and small building blocks (course
 // cards, breadcrumbs, the teacher call to action).
-import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRightOutlined, CheckCircleFilled, ClockCircleOutlined, LockOutlined, PlayCircleFilled, RightOutlined } from '@ant-design/icons';
 import SEO from '../components/SEO/SEO';
 import SiteHeader from '../components/Landing/SiteHeader';
@@ -16,6 +16,7 @@ import { useProgress, courseDone } from './progress';
 import { htmlLang } from '../locale/core';
 import { tx, txSource, type CourseMeta, type Lang } from './types';
 import { UI } from './ui';
+import { useMounted } from './useMounted';
 import { PromoProvider } from '../promo/PromoProvider';
 import { PromoBar, PromoNudge } from '../promo/placements';
 import type { Audience } from '../promo/model';
@@ -24,28 +25,18 @@ import { loadAccount, isTierLocked, startAccessWatcher, useAccount } from './acc
 import { startProgressSync } from './account/progressSync';
 import { courseTier } from './access';
 import { PremiumFlag, TierBadge } from './account/AccessGate';
-import { openPremiumModal } from './account/premiumModal';
+import { closePremiumModal, getPremiumModalCtx, openPremiumModal, subscribePremiumModal, type PremiumModalContext } from './account/premiumModal';
 import { PremiumModalHost } from './account/PremiumWidget';
 import { VideoMark } from './video/VideoMark';
 import '../components/Landing/LandingPage.css';
 import './learn.css';
 import { LearnerFrame } from './workspace/LearnerFrame';
 
+export { useMounted };
+
 interface DemoApi { openDemo: () => void; openOffer: (offer: string) => void }
 const DemoCtx = createContext<DemoApi>({ openDemo: () => {}, openOffer: () => {} });
 export const useDemo = () => useContext(DemoCtx);
-
-const noSubscription = () => () => {};
-/**
- * True in the browser (progress, video, the signed-in frame), false in the
- * pre-rendered HTML and while React takes that HTML over (hydration), after
- * which React draws again with true. A page opened later by a link is true
- * from its first drawing: it must not show the public layout for a moment
- * (old site header, empty progress bars) before the right one.
- */
-export function useMounted() {
-  return useSyncExternalStore(noSubscription, () => true, () => false);
-}
 
 interface ShellProps {
   lang: Lang;
@@ -90,6 +81,27 @@ const EXERCISES = new Set<string>([
 /** For the element around an exercise: Google's class, and the HTML attribute for the other translators. */
 export const KEEP_FRENCH = { className: 'notranslate', translate: 'no' } as const;
 
+/**
+ * The Premium window. A locked card clicked before the account is known waits
+ * for the answer: a visitor then sees the window, and someone whose plan opens
+ * the page goes to it.
+ */
+function PremiumWindow({ lang }: { lang: Lang }) {
+  const ctx = useSyncExternalStore(subscribePremiumModal, getPremiumModalCtx, () => null);
+  const account = useAccount();
+  const navigate = useNavigate();
+  const early = useRef<PremiumModalContext | null>(null);
+  useEffect(() => {
+    if (account.status === 'unknown') { early.current = ctx; return; }
+    const asked = early.current;
+    early.current = null;
+    if (!asked || asked !== ctx || isTierLocked(account, asked.tier)) return;
+    closePremiumModal();
+    if (asked.to) navigate(asked.to);
+  }, [ctx, account, navigate]);
+  return account.status === 'unknown' ? null : <PremiumModalHost lang={lang} />;
+}
+
 export function LearnShell({ lang, alternates, seo, children, bare = false }: ShellProps) {
   const { openDemo, openExamOffer, modal } = useDemoModal();
   const mounted = useMounted();
@@ -123,7 +135,7 @@ export function LearnShell({ lang, alternates, seo, children, bare = false }: Sh
           {content}
           {!bare && <SiteFooter lang={lang} sectionBase={PATHS[lang]} onDemo={openDemo} />}
         </>}
-        <PremiumModalHost lang={lang} />
+        <PremiumWindow lang={lang} />
         {modal}
       </div>
     </DemoCtx.Provider>

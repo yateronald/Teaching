@@ -15,6 +15,7 @@ import { absoluteMediaUrl } from '../mediaUrl';
 import { AUTOSTART, hubPath, libraryCollectionPath, libraryPath } from '../paths';
 import { courseDone, useProgress } from '../progress';
 import { libraryCollectionJsonLd } from '../schema';
+import { collectionSeo } from '../seoText';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { setStudyGoal } from '../studyPath/activityStore';
 import { LEVELS, tx, type CategoryId, type CourseMeta, type Lang, type Level } from '../types';
@@ -268,8 +269,9 @@ export default function LibraryCollectionPage({ lang, collection }: { lang: Lang
       lang={lang}
       alternates={{ en: libraryCollectionPath(collection, 'en'), fr: libraryCollectionPath(collection, 'fr') }}
       seo={{
-        title: fr ? `${name} : ${courses.length} cours gratuits | Learn French with Natives` : `${name}: ${courses.length} French Courses | Learn French with Natives`,
-        description: tx(collection.description, lang).slice(0, 300),
+        ...collectionSeo(collection, lang),
+        // The old path of the two exams: kept for its links, replaced by the TCF and the TEF ones.
+        noindex: collection.goalId === 'exams',
         path: libraryCollectionPath(collection, lang),
         jsonLd: libraryCollectionJsonLd(collection, lang),
         image: absoluteMediaUrl(imageUrl(collection.image)),
@@ -343,7 +345,7 @@ export default function LibraryCollectionPage({ lang, collection }: { lang: Lang
                 </div>
               </div>
 
-              <figure className="lib-col-photo">
+              <figure className={`lib-col-photo${CATEGORIES.some(c => c.id === collection.id && c.poster) ? ' is-poster' : ''}`}>
                 <img src={imageUrl(collection.image, 1200)} alt="" width="1200" height="750" fetchPriority="high" />
               </figure>
             </div>

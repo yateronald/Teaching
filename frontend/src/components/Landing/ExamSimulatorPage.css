@@ -1099,6 +1099,9 @@
   color: var(--ink);
 }
 
+/* Before the prices are known: their place. */
+.es-plan-price .es-plan-wait { width: 118px; height: 1.08em; border-radius: 8px; background: var(--line-soft); }
+
 .es-plan-price span {
   font-size: var(--es-sm);
   color: var(--muted);
@@ -1247,8 +1250,8 @@
   content: '';
   position: absolute;
   top: 22px;
-  left: 16.5%;
-  right: 16.5%;
+  left: 20px;
+  right: calc(33.3% - 20px);
   height: 2px;
   background: linear-gradient(90deg, var(--blue), var(--red));
 }

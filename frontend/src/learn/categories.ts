@@ -178,6 +178,61 @@ export const CATEGORIES: CategoryMeta[] = [
     topic: 'delf-dalf',
   },
   {
+    id: 'france',
+    slug: { en: 'living-in-france', fr: 'vivre-en-france' },
+    name: b('Living in France', 'Vivre en France'),
+    tag: b('Residence & nationality', 'Séjour et nationalité'),
+    tagline: b('TCF IRN, civic exam and naturalisation interview: the steps since 2026.', 'TCF IRN, examen civique et entretien de naturalisation : les étapes depuis 2026.'),
+    description: b(
+      'Since January 2026, a multi-year residence card, a resident card and French nationality each ask for a level of French, and often for a civic exam. Find out which level you need, train for the TCF IRN, study the five themes of the civic exam with full practice exams, and prepare your interview at the prefecture.',
+      'Depuis janvier 2026, une carte de séjour pluriannuelle, une carte de résident et la nationalité française demandent chacune un niveau de français, et souvent un examen civique. Trouvez le niveau qu’il vous faut, entraînez-vous au TCF IRN, étudiez les cinq thèmes de l’examen civique avec des examens blancs complets, et préparez votre entretien à la préfecture.',
+    ),
+    image: 'course-civic-values',
+    poster: true,
+  },
+  {
+    id: 'canada',
+    slug: { en: 'work-and-citizenship-in-canada', fr: 'travail-et-citoyennete-au-canada' },
+    name: b('Work & Citizenship in Canada', 'Travail et citoyenneté au Canada'),
+    tag: b('Canada & Québec', 'Canada et Québec'),
+    tagline: b('Public service tests, work in Québec, OQLF exam and citizenship.', 'Fonction publique, travail au Québec, examen de l’OQLF et citoyenneté.'),
+    description: b(
+      'In Canada, French is useful for much more than immigration. Prepare the oral and written tests of the federal public service, learn the French of a warehouse, a kitchen or a care home in Québec, understand the Québec scale, and get ready for the OQLF exam, the values test or the citizenship test.',
+      'Au Canada, le français ne sert pas seulement à immigrer. Préparez les tests oraux et écrits de la fonction publique fédérale, apprenez le français d’un entrepôt, d’une cuisine ou d’une résidence au Québec, comprenez l’échelle québécoise, et préparez l’examen de l’OQLF, l’évaluation sur les valeurs ou l’examen de citoyenneté.',
+    ),
+    image: 'course-canada-citizenship',
+    poster: true,
+    topic: 'quebec',
+  },
+  {
+    id: 'france-work',
+    slug: { en: 'study-and-work-in-france', fr: 'etudier-et-travailler-en-france' },
+    name: b('Study & Work in France', 'Études et travail en France'),
+    tag: b('University & jobs', 'Université et emploi'),
+    tagline: b('Campus France, university methods, professional diplomas and first jobs.', 'Campus France, méthodes de l’université, diplômes professionnels et premiers emplois.'),
+    description: b(
+      'From the first letter to the first payslip: write your Campus France file and prepare the interview, follow a lecture, present your work, deal with the online offices, find a job, and train for the DFP diplomas or for work in a hospital, a hotel, a kitchen or a private home.',
+      'De la première lettre à la première fiche de paie : rédigez votre dossier Campus France et préparez l’entretien, suivez un cours magistral, présentez vos travaux, faites vos démarches en ligne, trouvez un emploi, et préparez les diplômes DFP ou un travail à l’hôpital, à l’hôtel, en cuisine ou au domicile des personnes.',
+    ),
+    image: 'course-campus-france-file',
+    poster: true,
+    topic: 'business',
+  },
+  {
+    id: 'schools',
+    slug: { en: 'school-and-international-exams', fr: 'examens-scolaires-et-internationaux' },
+    name: b('School & International Exams', 'Examens scolaires et internationaux'),
+    tag: b('GCSE, AP, WASSCE, fide', 'GCSE, AP, WASSCE, fide'),
+    tagline: b('GCSE, DELF Prim and Junior, WASSCE, AP French, fide and French for NGOs.', 'GCSE, DELF Prim et Junior, WASSCE, AP French, fide et français des ONG.'),
+    description: b(
+      'French exams for pupils and for people who live or work between several countries: the new GCSE papers, DELF Prim and DELF Junior, WASSCE in West Africa, the digital AP French exam, the Swiss fide test, and the French used by NGOs in the field. Each course trains the tasks you will really have to do.',
+      'Les examens de français des élèves et de celles et ceux qui vivent ou travaillent entre plusieurs pays : les nouvelles épreuves du GCSE, le DELF Prim et le DELF Junior, le WASSCE en Afrique de l’Ouest, l’examen AP French sur ordinateur, le test suisse fide, et le français des ONG sur le terrain. Chaque cours entraîne aux tâches que vous aurez vraiment à faire.',
+    ),
+    image: 'course-delf-junior-b1-b2',
+    poster: true,
+    topic: 'delf-dalf',
+  },
+  {
     id: 'business',
     slug: { en: 'business-french', fr: 'francais-professionnel' },
     name: b('Business French', 'Français professionnel'),
@@ -200,3 +255,5 @@ const VERSIONS = versions as Record<string, string>;
 /** Picture URL with a content version (?v=…): the server caches pictures for a year. */
 export const imageUrl = (key: string, width: 640 | 1200 = 1200) =>
   mediaUrl(`/learn/img/${key}${width === 640 ? '-640' : ''}.webp${VERSIONS[key] ? `?v=${VERSIONS[key]}` : ''}`);
+/** The covers of the TCF labs carry their level and their title on the left, over most of the picture. */
+export const hasOwnTitle = (key: string) => key.startsWith('course-tcf-lab-');

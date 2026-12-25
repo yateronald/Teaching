@@ -13,6 +13,7 @@ import { courseAbout, coursePath, coursesOf } from '../catalog';
 import { AUTOSTART, finalPath, hasAutostart, hubPath, lessonPath } from '../paths';
 import { ladderState, useFinishedLessons, useProgress, useVideoRecord } from '../progress';
 import { courseJsonLd } from '../schema';
+import { courseSeo } from '../seoText';
 import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { CourseRow } from '../components/CourseRow';
 import { PathDialog } from '../components/PathDialog';
@@ -172,7 +173,8 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
   const navigate = useNavigate();
   useEffect(() => {
     if ((!hasAutostart(location.state) && !pathLevel) || pathOpen || !mounted || !lessons.length) return;
-    if ((pathLevel || canChoose) && account.status === 'unknown') return;
+    // Which way to go depends on the account: nothing opens (a page, or the Premium window) before it is known.
+    if (account.status === 'unknown') return;
     const target = pathLevel ? pathLesson : course.ladder ? ladderNext : next;
     if (target) {
       const targetTier = lessonTier(course.id, target);
@@ -328,7 +330,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
     <LearnShell
       lang={lang}
       alternates={{ en: coursePath(course, 'en'), fr: coursePath(course, 'fr') }}
-      seo={{ title: c.metaTitle(title, course.level), description: `${tx(course.subtitle, lang)} ${tx(about.description, lang)}`.slice(0, 290), path: coursePath(course, lang), jsonLd: courseJsonLd(course, lessons, lang), image: absoluteMediaUrl(imageUrl(course.image)) }}
+      seo={{ ...courseSeo(course, lang), path: coursePath(course, lang), jsonLd: courseJsonLd(course, lessons, lang), image: absoluteMediaUrl(imageUrl(course.image)) }}
     >
       {member ? <CourseCover key={member.id + course.id} course={course} lang={lang} userId={member.id} onPath={openPath} /> : <>
       {/* ── Banner ── */}
@@ -377,7 +379,7 @@ export default function CoursePage({ lang, course }: { lang: Lang; course: Cours
               </div>
             )}
           </div>
-          <div className="cp-hero-media">
+          <div className={`cp-hero-media${cat.poster ? ' is-poster' : ''}`}>
             {startLesson && startLocked ? (
               <button type="button" onClick={openCourseModal} className="cp-preview ax-locked-card" style={{ border: 0, width: '100%', padding: 0, textAlign: 'left', cursor: 'pointer' }} aria-label={fr ? `Débloquer : ${title}` : `Unlock: ${title}`}>
                 <img src={imageUrl(course.image)} alt="" width="1200" height="675" fetchPriority="high" />

@@ -93,7 +93,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrowMany: 'Go further with a teacher',
       liked: 'Enjoying this course? Learn it live, with a native teacher.',
       likedMany: n => `Enjoying this course? ${n} groups and offers are open right now.`,
-      flashTitle: 'Enjoying the free courses?',
+      flashTitle: 'Enjoying the courses?',
     },
 
     form: {
@@ -116,19 +116,19 @@ export const COPY: Record<Lang, Copy> = {
       textAlready: 'We already have your registration for this offer. Our team will contact you by email.',
       next: 'What happens next',
       steps: ['A confirmation email is on its way to you.', 'A member of our team contacts you within one working day.', 'You confirm your seat and receive your access to the class.'],
-      freeCourses: 'Continue with the free courses', back: 'Back to the site',
+      freeCourses: 'Continue with the courses', back: 'Back to the site',
     },
 
     page: {
-      metaTitle: 'Current Offers and Upcoming French Groups | Learn French with Natives',
-      metaDescription: 'Upcoming small-group French classes, exam preparation groups for the TCF and TEF Canada, free events and current offers. Reserve your seat online in one minute.',
+      metaTitle: 'French Groups and Current Offers | Learn French with Natives',
+      metaDescription: 'Upcoming small-group French classes, TCF and TEF Canada preparation groups, free events and current offers. Reserve your seat online in one minute.',
       eyebrow: 'Offers and upcoming groups',
       title: 'Join a group that starts soon.',
       sub: 'Small groups led by native teachers, exam preparation with a start date, free events and limited-time offers. Reserve your seat in one minute: our team confirms it by email.',
       loading: 'Loading the current offers…',
       emptyTitle: 'No group is open for registration right now',
-      emptyText: 'New groups open every month. Book a free demo class and we will tell you about the next start dates, or begin today with the free courses.',
-      emptyDemo: 'Book a free demo class', emptyLearn: 'Explore the free courses',
+      emptyText: 'New groups open every month. Book a free demo class and we will tell you about the next start dates, or begin today with the online courses.',
+      emptyDemo: 'Book a free demo class', emptyLearn: 'Explore the online courses',
       gone: 'The offer you were looking for has ended. Here is what is open right now.',
       whyTitle: 'Why join a group?',
       why: [
@@ -175,7 +175,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrowMany: 'Allez plus loin avec un professeur',
       liked: 'Ce cours vous plaît ? Suivez-le en direct, avec un professeur natif.',
       likedMany: n => `Ce cours vous plaît ? ${n} groupes et offres sont ouverts en ce moment.`,
-      flashTitle: 'Les cours gratuits vous plaisent ?',
+      flashTitle: 'Les cours vous plaisent ?',
     },
 
     form: {
@@ -198,19 +198,19 @@ export const COPY: Record<Lang, Copy> = {
       textAlready: 'Nous avons déjà votre inscription à cette offre. Notre équipe vous contactera par e-mail.',
       next: 'La suite',
       steps: ['Un e-mail de confirmation vient de vous être envoyé.', 'Un membre de notre équipe vous contacte sous un jour ouvré.', 'Vous confirmez votre place et recevez votre accès au cours.'],
-      freeCourses: 'Continuer avec les cours gratuits', back: 'Retour au site',
+      freeCourses: 'Continuer avec les cours', back: 'Retour au site',
     },
 
     page: {
-      metaTitle: 'Offres en cours et prochains groupes de français | Learn French with Natives',
-      metaDescription: 'Prochains cours de français en petit groupe, groupes de préparation au TCF et au TEF Canada, événements gratuits et offres du moment. Réservez votre place en ligne en une minute.',
+      metaTitle: 'Offres et prochains groupes de français en ligne',
+      metaDescription: 'Prochains cours en petit groupe, préparation au TCF et au TEF Canada, événements gratuits et offres du moment. Réservez votre place en une minute.',
       eyebrow: 'Offres et prochains groupes',
       title: 'Rejoignez un groupe qui démarre bientôt.',
       sub: 'De petits groupes animés par des professeurs natifs, des préparations aux examens avec une date de début, des événements gratuits et des offres limitées dans le temps. Réservez votre place en une minute : notre équipe la confirme par e-mail.',
       loading: 'Chargement des offres en cours…',
       emptyTitle: 'Aucun groupe n’est ouvert aux inscriptions pour le moment',
-      emptyText: 'De nouveaux groupes ouvrent chaque mois. Réservez un cours d’essai gratuit et nous vous indiquerons les prochaines dates, ou commencez dès aujourd’hui avec les cours gratuits.',
-      emptyDemo: 'Réserver un cours d’essai gratuit', emptyLearn: 'Découvrir les cours gratuits',
+      emptyText: 'De nouveaux groupes ouvrent chaque mois. Réservez un cours d’essai gratuit et nous vous indiquerons les prochaines dates, ou commencez dès aujourd’hui avec les cours en ligne.',
+      emptyDemo: 'Réserver un cours d’essai gratuit', emptyLearn: 'Découvrir les cours en ligne',
       gone: 'L’offre que vous cherchiez est terminée. Voici ce qui est ouvert en ce moment.',
       whyTitle: 'Pourquoi rejoindre un groupe ?',
       why: [

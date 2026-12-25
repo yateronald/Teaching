@@ -1,6 +1,9 @@
 // Vite plugin: the public website receives ONLY outlines/metadata for locked
 // lessons and practice items — never the locked exercises, full texts,
 // dialogues, ear labs, missions, listening transcripts, or dictations.
+// An outline has what a page may say before the exercise is open: the summary and
+// the words of a lesson, a short introduction of a practice item. What goes in it is
+// decided in scripts/learn-pack.mjs alone, which also checks it field by field.
 //
 // Reads learn-private/public/, written by scripts/learn-pack.mjs.
 import fs from 'node:fs';
@@ -56,6 +59,9 @@ export default function learnAccess() {
         const stub = path.join(dir, 'practice', 'dialogues', `${dlgMod[1]}.json`);
         if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
       }
+
+      const intros = /\/src\/learn\/practice\/intros\/(dictation|listening)\.json$/.exec(file);
+      if (intros) return read(`practice/intros/${intros[1]}.json`);
 
       if (file.endsWith('/src/learn/practice/text-audio.json')) {
         return read('practice/text-audio.json');

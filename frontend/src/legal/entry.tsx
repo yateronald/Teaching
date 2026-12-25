@@ -4,12 +4,13 @@
 // build-time pre-render calls setLegalPage().
 import { lazy, Suspense, type ComponentType } from 'react';
 import type { Lang } from '../components/Landing/landingContent';
+import { pageFile } from '../utils/pageFile';
 import { LEGAL_PATHS, type LegalKind } from './paths';
 
 type PageComponent = ComponentType<{ kind: LegalKind; lang: Lang }>;
 let Loaded: PageComponent | null = null;
 const load = () => import('./LegalPage');
-const Lazy = lazy(load);
+const Lazy = lazy(() => pageFile(load));
 
 export const isLegalPath = (pathname: string) => {
   const p = pathname.replace(/\/?$/, '/');

@@ -4,8 +4,8 @@ import type { DictationMethod, DictationMode, DictationVoice } from './types';
 
 const en = {
   crumb: 'Dictation',
-  metaTitle: 'French Dictation Practice (A1–C2) with Native Voices | Learn French with Natives',
-  metaDescription: '186 free interactive French dictations from A1 to C2 read by native female and male voices. Four varied methods: classic story dictation, homophone duels, grammar & agreements, and timed exam challenges.',
+  metaTitle: 'French Dictation Practice (A1–C2) with Native Voices',
+  metaDescription: '186 interactive French dictations from A1 to C2, read aloud: stories, homophones, grammar and agreement, exam challenges, corrected word by word.',
   eyebrow: 'Dictation · A1–C2 · 4 methods',
   title: ['Write the French', 'you really hear'] as [string, string],
   intro: 'Train on 186 authentic French dictations from A1 to C2 with two native studio voices. Vary your workout across classic stories, live homophone duels, verb & agreement challenges, and timed exam conditions.',
@@ -55,8 +55,6 @@ const en = {
 
   // Unified Listen-While-Writing Studio copy
   back: 'All dictations',
-  courseMetaTitle: (title: string, level: string) => `${title} (${level}) — Free French Dictation with Audio | Learn French with Natives`,
-  courseMetaDesc: (sub: string) => `${sub} Interactive French dictation with native female and male voices, instant /20 word-by-word correction and spelling rules.`,
   audioTrackLabel: 'Dictation audio',
   speedLabel: 'Playback speed',
   chooseMode: 'Mode',
@@ -120,8 +118,8 @@ type DictationCopy = typeof en;
 
 const fr: DictationCopy = {
   crumb: 'Dictée',
-  metaTitle: 'Dictées de français gratuites (A1–C2) avec voix natives | Learn French with Natives',
-  metaDescription: '186 dictées interactives en français du A1 au C2 lues par une voix native féminine et masculine. Quatre méthodes variées : récit classique, duel d’homophones, verbes et accords, et défi examen.',
+  metaTitle: 'Dictées de français en ligne (A1–C2) avec voix natives',
+  metaDescription: '186 dictées de français interactives du A1 au C2, lues à voix haute : récits, homophones, verbes et accords, défis d’examen, corrigées mot par mot.',
   eyebrow: 'Dictée · A1–C2 · 4 méthodes',
   title: ['Écrivez le français', 'que vous entendez'] as [string, string],
   intro: 'Entraînez-vous sur 186 vraies dictées du A1 au C2 avec deux voix natives de studio. Variez les exercices : récits classiques, duels d’homophones en direct, dictées d’accords et défis en conditions d’examen.',
@@ -170,8 +168,6 @@ const fr: DictationCopy = {
   ],
 
   back: 'Toutes les dictées',
-  courseMetaTitle: (title, level) => `${title} (${level}) — Dictée de français gratuite avec audio | Learn French with Natives`,
-  courseMetaDesc: sub => `${sub} Dictée interactive avec voix natives femme et homme, correction mot par mot sur 20 et règles d’orthographe.`,
   audioTrackLabel: 'Audio de la dictée',
   speedLabel: 'Vitesse de lecture',
   chooseMode: 'Mode',

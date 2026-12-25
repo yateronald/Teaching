@@ -10,7 +10,7 @@ import {
   CrownFilled, CustomerServiceOutlined, EditOutlined,
   ExperimentOutlined, ExportOutlined, FileTextOutlined, LineChartOutlined, LoadingOutlined,
   LockOutlined, QuestionCircleOutlined, ReadOutlined, RobotOutlined,
-  SafetyCertificateOutlined, StarFilled, SyncOutlined, TagFilled, TeamOutlined,
+  SafetyCertificateOutlined, SyncOutlined, TagFilled, TeamOutlined,
 } from '@ant-design/icons';
 import { COURSES } from '../catalog';
 import { DICTATIONS } from '../practice/dictation/catalog';
@@ -232,7 +232,7 @@ const COPY = {
     colPremium: 'Premium',
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number): CompareRow[] => [
       { id: 'levels', label: 'Course levels', icon: 'levels', free: 'A1 (Starter)', standard: 'A1 to C2', exam: false, premium: 'A1 to C2' },
-      { id: 'courses', label: 'Guided courses & paths', icon: 'courses', free: '24 modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
+      { id: 'courses', label: 'Guided courses & paths', icon: 'courses', free: 'First modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
       { id: 'labs', label: 'Practice & listening labs', icon: 'labs', free: 'Sample', standard: true, exam: false, premium: true },
       { id: 'dictations', label: 'Studio dictations (graded /20)', icon: 'dictation', free: false, standard: `${DICTATION_COUNT}`, exam: false, premium: `${DICTATION_COUNT}` },
       { id: 'sim', label: 'Exam Simulator Portal (TCF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
@@ -254,7 +254,7 @@ const COPY = {
       { key: 'secure', title: 'Secure Paystack checkout', titlePolar: 'Secure checkout', sub: 'Encrypted payment processing' },
       { key: 'flexible', title: 'Flexible 1-12 month passes', sub: 'One-time or auto-renew' },
       { key: 'guarantee', title: 'Instant activation', sub: 'Portal & credits unlocked immediately' },
-      { key: 'trusted', title: 'Official PDF invoices', titlePolar: 'Receipt by email', sub: '4.8/5 learner rating', stars: true },
+      { key: 'trusted', title: 'Official PDF invoices', titlePolar: 'Receipt by email', sub: 'After every payment' },
     ],
     faqEyebrow: 'Billing & Access',
     faqTitle: 'Billing & access questions',
@@ -446,7 +446,7 @@ const COPY = {
     colPremium: 'Premium',
     compareRows: (premEe: number, premEo: number, examEe: number, examEo: number): CompareRow[] => [
       { id: 'levels', label: 'Niveaux de cours', icon: 'levels', free: 'A1 (Débutant)', standard: 'A1 à C2', exam: false, premium: 'A1 à C2' },
-      { id: 'courses', label: 'Cours guidés & parcours', icon: 'courses', free: '24 modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
+      { id: 'courses', label: 'Cours guidés & parcours', icon: 'courses', free: 'Premiers modules', standard: `${COURSE_COUNT}+`, exam: false, premium: `${COURSE_COUNT}+` },
       { id: 'labs', label: 'Ateliers pratiques & écoute', icon: 'labs', free: 'Essai', standard: true, exam: false, premium: true },
       { id: 'dictations', label: 'Dictées studio (notées /20)', icon: 'dictation', free: false, standard: `${DICTATION_COUNT}`, exam: false, premium: `${DICTATION_COUNT}` },
       { id: 'sim', label: 'Portail Simulateur (TCF)', icon: 'sim', free: false, standard: false, exam: true, premium: true },
@@ -468,7 +468,7 @@ const COPY = {
       { key: 'secure', title: 'Paiement sécurisé Paystack', titlePolar: 'Paiement sécurisé', sub: 'Transactions chiffrées' },
       { key: 'flexible', title: 'Passes de 1 à 12 mois', sub: 'Paiement unique ou récurrent' },
       { key: 'guarantee', title: 'Activation immédiate', sub: 'Portail et crédits débloqués aussitôt' },
-      { key: 'trusted', title: 'Factures PDF officielles', titlePolar: 'Reçu par e-mail', sub: 'Note moyenne 4,8/5', stars: true },
+      { key: 'trusted', title: 'Factures PDF officielles', titlePolar: 'Reçu par e-mail', sub: 'Après chaque paiement' },
     ],
     faqEyebrow: 'Facturation & Accès',
     faqTitle: 'Questions fréquentes',
@@ -1536,11 +1536,6 @@ function PlanDetails({ lang }: { lang: Lang }) {
                     </span>
                     <div>
                       <strong>{polarPay && 'titlePolar' in item ? item.titlePolar : item.title}</strong>
-                      {'stars' in item && item.stars && (
-                        <div className="ax-trust-stars" aria-hidden>
-                          <StarFilled /><StarFilled /><StarFilled /><StarFilled /><StarFilled />
-                        </div>
-                      )}
                       <span>{item.sub}</span>
                     </div>
                   </li>
@@ -1668,6 +1663,8 @@ function PlanDetails({ lang }: { lang: Lang }) {
           eeCredits={reviewEeCredits}
           eoCredits={reviewEoCredits}
           userEmail={user.email}
+          courseCount={COURSE_COUNT}
+          dictationCount={DICTATION_COUNT}
           isExtension={activeReviewData.isExtension}
           autoStart={Boolean(activeReviewData.auto)}
           availablePeriods={activeReviewData.tierObj.periods}

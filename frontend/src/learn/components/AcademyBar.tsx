@@ -336,7 +336,7 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
                 <span className={`ac-status-lvl ${levelBand(activeSummary.level)}`}>{activeSummary.level}</span>
                 <span className="ac-status-pct">{activeSummary.pct}%</span>
               </Link>
-            ) : mounted && account.status !== 'unknown' && !account.user ? (
+            ) : !account.user && account.mode !== null ? (
               <Link
                 to={accountPath('signIn', lang, pathname)}
                 className="ac-status-pill is-guest"

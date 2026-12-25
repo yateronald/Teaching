@@ -7,6 +7,7 @@
 //   public/i18n/<lang>/catalog.json       what lists show
 //   public/i18n/<lang>/c/<course>.json    the public part of a course (outline, open lessons)
 //   public/i18n/<lang>/practice.json      the open practice items
+//   public/i18n/<lang>/c/practice/<kind>/<id>.json   the introduction of a locked practice item
 //   i18n/<lang>/courses/<course>.json     { lessonId: { key: text } }
 //   i18n/<lang>/practice/<kind>/<id>.json { key: text }
 //   i18n/<lang>/words.json                meanings of the words of every lesson (word reviews)
@@ -30,6 +31,7 @@ export function createLocalePacks() {
   const lockedLessons = new Map();   // course → Map(lesson → keys)
   const openPractice = [];
   const lockedPractice = [];         // { kind, id, value }
+  const openIntros = [];             // { kind, id, value }: what the page of a locked item says about it
   const wordLists = [];
 
   return {
@@ -51,6 +53,8 @@ export function createLocalePacks() {
       if (tier === 'visitor') openPractice.push(value);
       else lockedPractice.push({ kind, id, value });
     },
+    /** `cut`: the texts of this introduction shown without all their paragraphs ({ whole, shown, kept, count }). */
+    intro(kind, id, value, cut = []) { openIntros.push({ kind, id, value, cut }); },
 
     write(out, { quiz, examples, publicExamples }) {
       const hash = crypto.createHash('sha1');
@@ -100,6 +104,14 @@ export function createLocalePacks() {
         }
 
         put(path.join(pub, 'practice.json'), take(keysOf(openPractice), listed));
+        // A text shown without all its paragraphs: the same paragraphs of its translation, and only when it has as many.
+        const shortened = ({ whole, shown, kept, count }) => {
+          const paras = (store.get(unitKey(whole.en, whole.fr)) ?? store.get(keyOf(whole.en.trim())))?.split('\n\n');
+          return paras?.length === count ? { [unitKey(shown.en, shown.fr)]: kept.map(i => paras[i]).join('\n\n') } : {};
+        };
+        for (const { kind, id, value, cut } of openIntros) {
+          if (put(path.join(pub, 'c', 'practice', kind, `${id}.json`), Object.assign(take(keysOf(value), listed), ...cut.map(shortened)))) files++;
+        }
         for (const { kind, id, value } of lockedPractice) put(path.join(own, 'practice', kind, `${id}.json`), take(keysOf(value), listed));
         put(path.join(own, 'words.json'), take(keysOf(wordLists)));
         put(path.join(own, 'quiz.json'), take(quizKeys(quiz)));

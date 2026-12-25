@@ -10,6 +10,7 @@ const loaders = import.meta.glob<ThemeModule>('./content/*.ts');
 const cache = new Map<string, Dialogue>();
 const pending = new Map<ThemeId, Promise<void>>();
 
+export const getDialogue = (id: string): Dialogue | undefined => cache.get(id);
 export const registerDialogue = (d: Dialogue) => { cache.set(d.id, d); };
 
 function loadTheme(theme: ThemeId): Promise<void> {

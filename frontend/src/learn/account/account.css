@@ -317,9 +317,32 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
   box-shadow: 0 6px 16px -6px rgba(11, 23, 51, 0.3);
 }
 .ax-item-gate-badge.is-premium .anticon { color: #b7791f; }
+/* An exercise with its introduction: the text on the left; the picture, then the lock card, on the right. */
+.ax-item-gate-grid.has-intro { grid-template-rows: auto 1fr; row-gap: 0; }
+.has-intro .ax-item-gate-copy { grid-row: 1 / span 2; }
+.has-intro .ax-item-gate-media { grid-area: 1 / 2; margin-bottom: 18px; }
+.has-intro .ax-item-gate-access { grid-column: 2; }
+.has-intro .ax-item-gate-access > :is(.ax-gate, .ax-opening) { margin-top: 0; }
+.ax-item-intro { max-width: 640px; margin-top: 14px; font-size: 16px; line-height: 1.6; color: var(--text); }
+.ax-item-intro p { margin: 0; }
+.ax-item-intro p + p { margin-top: 8px; }
+.ax-item-field { margin-top: 20px; }
+.ax-item-field h2 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.015em; color: var(--ink); }
+.ax-item-field :is(ul, ol) { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
+.ax-more-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
+.ax-others-title { margin-top: 40px; }
 @media (max-width: 860px) {
-  .ax-item-gate-grid { grid-template-columns: 1fr; }
+  .ax-item-gate-grid, .ax-item-gate-grid.has-intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .ax-item-gate-media { max-width: 520px; }
+  /* On a phone: the text, the lock card, then the picture. */
+  .has-intro > :is(.ax-item-gate-copy, .ax-item-gate-access, .ax-item-gate-media) { grid-area: auto; }
+  .has-intro .ax-item-gate-access { margin-top: 22px; }
+  .has-intro .ax-item-gate-media { margin: 22px 0 0; }
+}
+@media (max-width: 640px) {
+  .ax-item-intro { font-size: 15px; line-height: 1.55; }
+  .ax-item-field { margin-top: 16px; }
+  .ax-item-field h2 { font-size: 16px; }
 }
 
 /* Access labels & Header account pill */
@@ -473,7 +496,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 }
 .ax-pw-banner-copy p { margin: 0; color: rgba(219, 234, 254, 0.86); font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
 .ax-pw-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.ax-pw-ghost-dark { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #fff; }
+.ax-pw-ghost-dark { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .ax-pw-ghost-dark:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.16); color: #fff; }
 
 .ax-pw-card {
@@ -498,7 +521,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
 .ax-pw-metric {
-  display: grid; gap: 2px; padding: 12px 14px;
+  display: grid; align-content: start; gap: 2px; padding: 12px 14px;
   border: 1px solid var(--line, #e6e0d4); border-radius: 14px; background: var(--paper, #fbf9f5);
 }
 .ax-pw-metric b { font-family: var(--display); font-size: 20px; font-weight: 800; color: var(--blue, #183961); line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -845,7 +868,6 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
   font-family: inherit; font-size: 13px; font-weight: 650; color: #174fc8; cursor: pointer;
 }
 .ax-co-code-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
-.ax-co-code-link:focus-visible { outline: 2px solid #174fc8; outline-offset: 3px; border-radius: 4px; }
 .ax-co-code { display: grid; gap: 6px; }
 .ax-co-code > label { font-size: 12.5px; font-weight: 700; color: var(--ink, #0b1733); }
 .ax-co-code-row { display: flex; gap: 8px; }
@@ -956,7 +978,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 }
 
 @media (max-width: 640px) {
-  .ax-co-backdrop { display: flex; align-items: flex-end; justify-content: center; padding: 0; overflow: hidden; }
+  .ax-co-backdrop { display: flex; align-items: flex-end; justify-content: center; padding: 0; overflow-y: hidden; }
   .ax-co-sheet {
     width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; border-bottom: 0;
     animation: ax-sheet-up 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -2010,7 +2032,6 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
     linear-gradient(180deg, var(--paper, #fbf9f5) 0%, #f5f2eb 48%, #ffffff 100%);
 }
 .ax-plans-shell {
-  max-width: 1240px;
   display: grid;
   gap: 24px;
 }
@@ -2668,7 +2689,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 }
 .ax-trust-strip li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 16px 18px;
   border-right: 1px solid #f0ece3;
@@ -2687,8 +2708,6 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 }
 .ax-trust-strip strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink, #0b1733); line-height: 1.25; }
 .ax-trust-strip li > div > span { display: block; font-size: 12px; color: var(--muted, #5d687d); line-height: 1.35; }
-.ax-trust-stars { display: flex; gap: 2px; margin: 3px 0; color: #f59e0b; font-size: 12px; }
-.ax-trust-stars .anticon { color: #f59e0b; font-size: 12px; }
 
 /* 5. Billing & Access FAQ Accordion (Left-aligned Editorial Split) */
 .ax-faq-section {
@@ -2850,7 +2869,7 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
   transition: background-color 0.14s ease;
 }
 .ax-faq-trigger:hover { background: rgba(24, 57, 97, 0.03); }
-.ax-faq-trigger:focus-visible { outline: 2px solid var(--blue, #183961); outline-offset: -2px; }
+.lp .ax-faq-trigger:focus-visible { outline: 2px solid var(--blue, #183961); outline-offset: -2px; }
 .ax-faq-num {
   display: grid;
   place-items: center;
@@ -2990,6 +3009,8 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
   flex: 1 1 360px;
   min-width: 0;
 }
+/* In a column, the 360px would be a height. */
+.ax-track-rem.is-compact .ax-track-rem-main { flex: none; }
 .ax-track-rem-ico {
   display: grid;
   place-items: center;

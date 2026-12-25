@@ -1,26 +1,16 @@
 // The learning space, downloaded on demand: picks the page for the address.
-import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import NotFound from '../components/Landing/NotFound';
-import { hasCourseContent, loadLessons, loadPlacement } from './content/registry';
+import { loadLessons, loadPlacement } from './content/registry';
+import { coursesOnPage } from './content/onPage';
 import { resolveLearnPath } from './paths';
-import { pathCourses } from './catalog';
 import type { Lang } from './types';
 
-/**
- * The "page not found" screen has no learning frame (shell.tsx), which is what
- * shows a learning page again on a device where someone signed in (index.html
- * hides it until the account is known): it is shown at once.
- */
-function Missing({ lang }: { lang: Lang }) {
-  useLayoutEffect(() => { document.documentElement.classList.remove('member-wait'); }, []);
-  return <NotFound lang={lang} />;
-}
 import HubPage from './pages/HubPage';
+import MissingPage from './pages/MissingPage';
 import LibraryPage from './pages/LibraryPage';
 import LibraryCollectionPage from './pages/LibraryCollectionPage';
 import CategoryPage from './pages/CategoryPage';
-import LevelPage, { ladderCoursesFor } from './pages/LevelPage';
+import LevelPage from './pages/LevelPage';
 import CoursePage from './pages/CoursePage';
 import LessonPage from './pages/LessonPage';
 import FinalPage from './pages/FinalPage';
@@ -48,6 +38,7 @@ import { drillPath } from './practice/drills/meta';
 import { loadDrill } from './practice/drills/registry';
 import { loadAdvanced } from './practice/listening/advanced';
 import { loadText } from './practice/registry';
+import { loadIntro, type IntroKind } from './practice/intro';
 import { itemTier } from './access';
 import AccountRoute from './account/AccountPages';
 import { ItemGate } from './account/ItemGate';
@@ -121,7 +112,7 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
         case 'meetings': return <MeetingsPage lang={route.lang} />;
         case 'feedback': return <FeedbackPage lang={route.lang} />;
       }
-      return <Missing lang={lang} />;
+      return <MissingPage lang={lang} />;
     case 'games': return <GamesHubPage lang={route.lang} />;
     case 'game': return gate(`game:${route.game.id}`, tx(route.game.title, route.lang), both(route.game, gamePath), <GamePage key={route.game.id} lang={route.lang} game={route.game} />, route.game.id === 'story' ? 'story-airport' : 'games-hero');
     case 'category': return <CategoryPage lang={route.lang} category={route.category} />;
@@ -143,25 +134,23 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
     case 'dictation-course': return gate(`dictation:${route.dictation.id}`, route.dictation.title, both(route.dictation, dictationCoursePath), <DictationCoursePage key={route.dictation.id} lang={route.lang} course={route.dictation} />, route.dictation.image);
     case 'drills': return <DrillLibraryPage key={route.skill} lang={route.lang} skill={route.skill} />;
     case 'drill': return gate(`drill:${route.drill.id}`, route.drill.title, both(route.drill, drillPath), <DrillPage key={route.drill.id} lang={route.lang} meta={route.drill} />, route.drill.image);
-    default: return <Missing lang={lang} />;
+    default: return <MissingPage lang={lang} />;
   }
 }
 
 /** Whatever a page needs before it can be shown exactly as pre-rendered (hydration). */
 export async function prepareForPath(pathname: string) {
   const route = resolveLearnPath(pathname);
-  if ((route.type === 'course' || route.type === 'lesson' || route.type === 'final') && hasCourseContent(route.course.id)) await loadLessons(route.course.id);
-  if (route.type === 'placement') await loadPlacement();
-  // A path page features its first course, whose outcomes may live in that course's module.
-  if (route.type === 'category') {
-    const first = pathCourses(route.category.id)[0];
-    if (first && !first.outcomes && hasCourseContent(first.id)) await loadLessons(first.id);
+  await Promise.all(coursesOnPage(route).map(id => loadLessons(id)));
+  // A practice item: the exercise when it is open to everybody, else what its page says before it opens (ItemGate).
+  const item = (kind: IntroKind, id: string, open: () => Promise<unknown>) => (itemTier(`${kind}:${id}`) === 'visitor' ? open() : loadIntro(kind, id));
+  switch (route.type) {
+    case 'placement': await loadPlacement(); break;
+    case 'text': await item('text', route.text.id, () => loadText(route.text.id)); break;
+    case 'ear-course': await item('ear', route.ear.id, () => loadEar(route.ear.id)); break;
+    case 'drill': await item('drill', route.drill.id, () => loadDrill(route.drill.id)); break;
+    case 'dialogue': await item('dialogue', route.dialogue.id, () => loadDialogue(route.dialogue.id, route.dialogue.theme)); break;
+    case 'listening-exercise': await item('doc', route.exercise.id, async () => { if (route.exercise.lazy) await loadAdvanced(route.exercise.level); }); break;
+    case 'dictation-course': await item('dictation', route.dictation.id, async () => {}); break;
   }
-  if (route.type === 'text' && itemTier(`text:${route.text.id}`) === 'visitor') await loadText(route.text.id);
-  if (route.type === 'ear-course' && itemTier(`ear:${route.ear.id}`) === 'visitor') await loadEar(route.ear.id);
-  if (route.type === 'drill' && itemTier(`drill:${route.drill.id}`) === 'visitor') await loadDrill(route.drill.id);
-  if (route.type === 'dialogue' && itemTier(`dialogue:${route.dialogue.id}`) === 'visitor') await loadDialogue(route.dialogue.id, route.dialogue.theme);
-  if (route.type === 'listening-exercise' && route.exercise.lazy && itemTier(`doc:${route.exercise.id}`) === 'visitor') await loadAdvanced(route.exercise.level);
-  // Level pages list the lesson of each levelled course at that level.
-  if (route.type === 'level') await Promise.all(ladderCoursesFor(route.level, route.category).map(c => loadLessons(c.id)));
 }

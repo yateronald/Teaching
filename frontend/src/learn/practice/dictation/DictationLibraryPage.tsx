@@ -24,6 +24,7 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
+import { practiceListJsonLd } from '../schema';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './catalog';
 import { DICT_COPY } from './copy';
 import { countWords, formatGrade, readDictationBest } from './diff';
@@ -34,7 +35,6 @@ import { minutesText } from '../../minutes';
 import '../practice.css';
 import './dictation.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 const SAMPLE_PHRASE = DICTATIONS.find(d => !d.locked && d.text)?.text ?? DICTATIONS[0]?.text ?? '';
 const HOW_ICONS = [<CustomerServiceOutlined />, <EditOutlined />, <CheckOutlined />];
 const PAGE_GRID = 12;
@@ -115,15 +115,10 @@ export default function DictationLibraryPage({ lang }: { lang: Lang }) {
   const visibleCount = mounted ? Math.min(limit, filtered.length) : filtered.length;
   const remaining = Math.max(0, filtered.length - visibleCount);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: c.title.join(' '),
-    description: c.metaDescription,
-    url: `${SITE}${dictationPath(lang)}`,
-    inLanguage: lang,
-    isAccessibleForFree: true,
-  };
+  const jsonLd = practiceListJsonLd({
+    lang, path: dictationPath(lang), name: c.title.join(' '), description: c.metaDescription, items: DICTATIONS.map(d => ({ name: d.title, path: dictationCoursePath(d, lang) })),
+    trail: [[pc.crumb, practicePath(lang)], [c.crumb, dictationPath(lang)]],
+  });
 
   return (
     <LearnShell

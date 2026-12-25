@@ -9,15 +9,30 @@ const packsVersion = () => (typeof __LOCALE_PACKS__ === 'undefined' ? '' : __LOC
 
 /** A slow or missing dictionary never holds the page back: the text stays in English. */
 const PATIENCE_MS = 9000;
+/** On a page that is already readable in its language (/hi/…), nobody waits for the dictionary. */
+const READABLE_MS = 60_000;
+let patience = PATIENCE_MS;
+export const readableMeanwhile = (yes: boolean) => { patience = yes ? READABLE_MS : PATIENCE_MS; };
+
 const asked = new Map<string, Promise<void>>();
+/** The dictionaries still on their way, or lost: how to ask for each of them again. */
+const lost = new Map<string, () => Promise<void>>();
+export const allArrived = () => !lost.size;
+export const askLostAgain = () => Promise.all([...lost.values()].map(ask => ask()));
 
 async function download(lang: Locale, name: string, kind: 'interface' | 'lessons'): Promise<void> {
+  const id = `${lang}/${name}`;
   const stop = new AbortController();
-  const timer = window.setTimeout(() => stop.abort(), PATIENCE_MS);
+  const timer = window.setTimeout(() => stop.abort(), patience);
+  lost.set(id, () => load(name, kind));
   try {
-    const res = await fetch(`/i18n/${lang}/${name}.json?v=${packsVersion()}`, { signal: stop.signal });
-    if (res.ok && /json/.test(res.headers.get('content-type') ?? '')) addTranslations(await res.json(), kind);
-  } catch { asked.delete(`${lang}/${name}`); } finally {
+    const res = await fetch(`/i18n/${id}.json?v=${packsVersion()}`, { signal: stop.signal });
+    const json = res.ok && /json/.test(res.headers.get('content-type') ?? '');
+    if (json) addTranslations(await res.json(), kind);
+    // The server answered: a course without a dictionary is no accident.
+    if (json || (name !== 'interface' && res.status < 500)) lost.delete(id);
+    else asked.delete(id);
+  } catch { asked.delete(id); } finally {
     window.clearTimeout(timer);
   }
 }

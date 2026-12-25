@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeftOutlined, ArrowRightOutlined, CheckOutlined, ReadOutlined } from '@ant-design/icons';
 import { coursePath } from '../catalog';
-import { imageUrl } from '../categories';
+import { categoryById, hasOwnTitle, imageUrl } from '../categories';
 import { KIND_ICON } from '../pages/CoursePage';
 import { finalPath, lessonPath } from '../paths';
 import { tx, type CourseMeta, type Lang, type Lesson, type StepKind } from '../types';
@@ -40,7 +40,7 @@ export function LessonView({ lang, course, lesson, prev, next, place, start, sum
         <span>{courseTitle}</span>
       </div>
 
-      <section className="ws-cover" aria-labelledby="lx-lesson-title">
+      <section className={`ws-cover${hasOwnTitle(course.image) ? ' is-titled' : categoryById(course.category)?.poster ? ' is-poster' : ''}`} aria-labelledby="lx-lesson-title">
         <img src={imageUrl(course.image)} alt="" fetchPriority="high" />
         <div>
           <small>{!course.ladder && (lesson.level ?? course.level)} <ReadOutlined aria-hidden /> {place}</small>

@@ -555,6 +555,9 @@
 .ah-cat-copy small { color: rgba(255, 255, 255, 0.82); font-size: 12.5px; font-weight: 600; }
 .ah-cat-go { position: absolute; z-index: 1; right: 14px; bottom: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; backdrop-filter: blur(6px); transition: background 0.25s, color 0.25s, transform 0.25s; }
 .ah-cat:hover .ah-cat-go { background: #fff; color: var(--ink); transform: translateX(2px); }
+/* A poster carries its own French title on the left: only its drawing is shown, under the title of the tile. */
+.ah-cat.is-poster img { position: absolute; top: 0; right: 0; width: 185%; max-width: none; height: auto; min-height: 100%; }
+.ah-cat.is-poster::after { background: linear-gradient(180deg, rgba(11, 23, 51, 0.12) 15%, rgba(11, 23, 51, 0.88) 72%); }
 .ah-cat:focus-visible { outline: 3px solid rgba(61, 110, 227, 0.55); outline-offset: 3px; }
 
 /* ── Practice studios ──────────────────────────────────────────────── */

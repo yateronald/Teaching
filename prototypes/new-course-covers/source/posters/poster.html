@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Jakarta;src:url(../lib/plus-jakarta-sans-latin-v12.woff2);font-weight:200 800}
+*{margin:0}body{width:1200px;height:675px;overflow:hidden}svg{display:block}h1{position:absolute;font:800 var(--fs)/1.02 Jakarta;letter-spacing:-.034em;white-space:pre-line}h1 i{font-style:normal;margin-right:-.13em}</style><body><script type="module">
+import{mount}from'./lib.js';const id=new URLSearchParams(location.search).get('id');
+await Promise.all([document.fonts.load('800 80px Jakarta'),document.fonts.load('700 20px Jakarta')]);
+for(const f of ['g1','g2','g3','g4','g5']){let m;try{m=await import(`./${f}.js`)}catch(e){if(!String(e).includes('Failed to fetch'))console.log(f,String(e));continue}if(m.S[id]){mount(m.S[id]());break}}
+requestAnimationFrame(()=>{window.__done=true});
+</script></body>

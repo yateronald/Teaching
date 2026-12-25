@@ -215,8 +215,8 @@ function TryItStudio({ lang }: { lang: Lang }) {
           <h3>{score === steps.length ? (fr ? 'Sans faute ! Vous êtes prêt.' : 'Flawless! You’re ready.') : (fr ? 'Bien joué ! C’est comme ça qu’on progresse.' : 'Nice work! That’s how every lesson feels.')}</h3>
           <p>
             {fr
-              ? `Nos ${TOTAL_ACADEMY_ITEMS} activités gratuites suivent cette même approche : voix natives, action immédiate et correction claire.`
-              : `All ${TOTAL_ACADEMY_ITEMS} free activities work just like this: native voices, active practice and clear feedback.`}
+              ? `Nos ${TOTAL_ACADEMY_ITEMS} activités suivent cette même approche : voix natives, action immédiate et correction claire.`
+              : `All ${TOTAL_ACADEMY_ITEMS} activities work just like this: native voices, active practice and clear feedback.`}
           </p>
           <div className="hx-try-done-ctas">
             <Link to={placementPath(lang)} className="lp-btn lp-btn-primary lp-btn-sm">
@@ -632,7 +632,6 @@ function PublicHub({ lang }: { lang: Lang }) {
       {/* ── Hero: search, topics, arched photo & floating pillars ── */}
       <section className="ah-hero" aria-labelledby="lx-hub-title">
         <div className="ah-hero-glow" aria-hidden />
-        <div className="ah-hero-swoosh-bg" aria-hidden />
         <div className="lp-wrap ah-hero-grid">
           <div className="ah-hero-copy">
             <p className="ah-eyebrow">
@@ -795,11 +794,13 @@ function PublicHub({ lang }: { lang: Lang }) {
               </span>
               <span className="ah-stat-copy">
                 <b>{fr ? '3 000+' : '3,000+'}</b>
-                <span>{fr ? 'Apprenants actifs' : 'Active learners'}</span>
+                <span>{fr ? 'Apprenants' : 'Learners'}</span>
               </span>
             </li>
           </ul>
         </div>
+        {/* Last: hung from the bottom, it would move while the hero arrives. */}
+        <div className="ah-hero-swoosh-bg" aria-hidden />
       </section>
 
       <div className="lp-wrap">
@@ -859,7 +860,7 @@ function PublicHub({ lang }: { lang: Lang }) {
           <Reveal className="ah-head is-row">
             <div>
               <p className="lp-eyebrow">{fr ? 'Catalogue' : 'Catalogue'}</p>
-              <h2 id="ah-courses-title">{fr ? `Explorez ${COURSES.length} cours gratuits` : `Explore ${COURSES.length} free courses`}</h2>
+              <h2 id="ah-courses-title">{fr ? `Explorez les ${COURSES.length} cours` : `Explore all ${COURSES.length} courses`}</h2>
             </div>
             <button type="button" className="lp-btn lp-btn-ghost lp-btn-sm" onClick={openAcademySearch}><SearchOutlined /> {fr ? `Rechercher parmi ${TOTAL_ACADEMY_ITEMS} activités` : `Search ${TOTAL_ACADEMY_ITEMS} activities`}</button>
           </Reveal>
@@ -895,7 +896,7 @@ function PublicHub({ lang }: { lang: Lang }) {
               const n = COURSES.filter(x => x.category === c.id).length;
               return (
                 <Reveal as="li" key={c.id} delay={(i % 4) * 70}>
-                  <Link to={categoryPath(c, lang)} className="ah-cat">
+                  <Link to={categoryPath(c, lang)} className={`ah-cat${c.poster ? ' is-poster' : ''}`}>
                     <img src={imageUrl(c.image, 640)} alt="" loading="lazy" width="640" height="360" />
                     <span className="ah-cat-copy"><strong>{tx(c.name, lang)}</strong><small>{fr ? `${n} cours` : `${n} courses`}</small></span>
                     <span className="ah-cat-go" aria-hidden><ArrowRightOutlined /></span>
@@ -912,7 +913,7 @@ function PublicHub({ lang }: { lang: Lang }) {
         <div className="lp-wrap">
           <Reveal className="ah-head is-row">
             <div>
-              <p className="lp-eyebrow">{fr ? 'Pratique libre' : 'Free practice'}</p>
+              <p className="lp-eyebrow">{fr ? 'Pratique' : 'Practice'}</p>
               <h2 id="ah-studios-title">{fr ? `${practiceTotal} ateliers pour pratiquer` : `${practiceTotal} labs to practise`}</h2>
             </div>
             <Link to={practicePath(lang)} className="lp-btn lp-btn-ghost lp-btn-sm">{fr ? 'Tous les ateliers' : 'All practice labs'} <ArrowRightOutlined /></Link>
@@ -965,7 +966,7 @@ function PublicHub({ lang }: { lang: Lang }) {
             <Link to={gamesPath(lang)} className="lp-btn lp-btn-ghost lp-btn-sm">{G[lang].backToGames} <ArrowRightOutlined /></Link>
           </Reveal>
           <ul className="gx-gcards">
-            {GAMES.map((x, i) => <li key={x.id} className={i === 0 ? 'is-wide' : ''}><GameCard game={x} lang={lang} wide={i === 0} /></li>)}
+            {GAMES.map(x => <li key={x.id}><GameCard game={x} lang={lang} /></li>)}
           </ul>
         </div>
       </section>

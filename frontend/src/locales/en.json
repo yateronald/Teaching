@@ -43,7 +43,7 @@
     "f3": { "title": "Flexible Scheduling", "desc": "Individual or group classes adapted to your pace, time zone and schedule." },
     "f4": { "title": "Personalized Feedback", "desc": "Detailed corrections and progress tracking aligned with your goals." },
     "f5": { "title": "Structured Pathway", "desc": "A progressive journey from A1 to C2 with clear milestones." },
-    "f6": { "title": "Guaranteed Results", "desc": "98% of our students pass their target exam on the first attempt." }
+    "f6": { "title": "Mock Exams", "desc": "Practice tests in real conditions, so you know your level before exam day." }
   },
   "platform": {
     "label": "Our platform",
@@ -151,7 +151,7 @@
     "title_1": "The French that changes",
     "title_accent": "your future",
     "title_2": "starts today.",
-    "sub": "Join over 1,000 students who trusted native teachers to reach their goals.",
+    "sub": "Join over 3,000 learners who trusted native teachers to reach their goals.",
     "cta": "Book your free demo",
     "login": "I already have an account",
     "trust": "No commitment · 100% free demo"
@@ -188,10 +188,9 @@
     "error_invalid": "Invalid email or password.",
     "error_generic": "An error occurred. Please try again.",
     "brand_title": "Official preparation",
-    "brand_sub": "Join 1,000+ students who trusted us",
-    "stat_pass": "Pass rate",
+    "brand_sub": "Join 3,000+ learners who trusted us",
     "stat_teachers": "Native teachers",
-    "stat_students": "Students",
+    "stat_students": "Learners",
     "devices": {
       "title": "Too many devices",
       "body": "For exam security, this account can be signed in on {{limit}} devices at a time, and they are both in use right now.",

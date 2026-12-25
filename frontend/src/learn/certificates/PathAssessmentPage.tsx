@@ -90,7 +90,7 @@ export default function PathAssessmentPage({ lang, goal, level }: Props) {
 
         {account.user ? (
           <Assessment key={`${account.user.id}-${goal}-${level}`} lang={lang} goal={goal} level={level} />
-        ) : account.status === 'unknown' ? (
+        ) : account.status === 'unknown' && account.mode === null ? (
           <section className="lfc-panel"><p role="status">{fr ? 'Chargement de votre compte…' : 'Loading your account…'}</p></section>
         ) : (
           <section className="lfc-panel">

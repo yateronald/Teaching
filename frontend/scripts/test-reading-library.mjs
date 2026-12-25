@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
-const vite = await createServer({ logLevel: 'error', server: { middlewareMode: true, hmr: false } });
+// Without the site's own config: it keeps the locked texts out of what it serves.
+const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 try {
   const { TEXTS } = await vite.ssrLoadModule('/src/learn/practice/meta.ts');
   const { checkText, isSpokenTitle, narrationsOf, sentencesOf, spokenFrame } = await vite.ssrLoadModule('/src/learn/practice/model.ts');

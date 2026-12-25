@@ -157,7 +157,7 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
 
             <aside className="rxl-studio-panel" aria-label={lang === 'fr' ? 'Atelier de lecture' : 'Reading studio tracks'}>
               <p className="rxl-studio-k">
-                {lang === 'fr' ? `2 formats · ${totalAll} activités gratuites` : `2 formats · ${totalAll} free activities`}
+                {lang === 'fr' ? `2 formats · ${totalAll} activités` : `2 formats · ${totalAll} activities`}
               </p>
               <ul>
                 <li>

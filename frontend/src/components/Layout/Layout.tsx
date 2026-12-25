@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { ConfigProvider, Dropdown, Button, Tooltip, Drawer, notification } from 'antd';
 import frFR from 'antd/locale/fr_FR';
 import enGB from 'antd/locale/en_GB';
@@ -57,6 +57,7 @@ import OrgStateBanner from '../Org/OrgStateBanner';
 import { useTr } from '../../utils/useTr';
 import { apiAsset } from '../../utils/apiAsset';
 import { normalizePortalBranding, portalAntdTheme, shellAccentVars } from '../../utils/portalTheme';
+import useMenuFit, { PAGE_RATIO } from './useMenuFit';
 import './Layout.css';
 
 /* ══════════════════════════════════════════
@@ -79,11 +80,14 @@ interface NavItem {
     /** A folder: the entry opens a short list of pages instead of being a page itself. */
     children?: NavItem[];
 }
+/** `label` empty: the group has no name (the dashboard, alone at the top). */
 interface NavGroup { label: string; items: NavItem[]; }
 
 const SIDEBAR_W = 256;
 const SIDEBAR_W_COLLAPSED = 72;
 const COLLAPSE_PREF_KEY = 'lfn.sidebar.collapsed';
+/** Folders of the menu the user closed by hand. */
+const FOLDERS_PREF_KEY = 'lfn.sidebar.closed-folders';
 const BRAND = 'Learn French with Natives';
 
 const ROLE_META: Record<Role, { portal: string; roleName: string; home: string }> = {
@@ -104,11 +108,15 @@ const roleMetaFor = (role: Role, tr: Tr) => {
 const NAV: Record<Role, NavGroup[]> = {
     admin: [
         {
+            label: '',
+            items: [{ key: '/app/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' }],
+        },
+        {
             label: 'Management',
             items: [
-                { key: '/app/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
                 { key: '/app/users', icon: <UserOutlined />, label: 'Users' },
                 { key: '/app/companies', icon: <BankOutlined />, label: 'Companies' },
+                { key: '/app/batches', icon: <TeamOutlined />, label: 'Batches' },
                 {
                     key: 'folder:online-courses', icon: <CrownOutlined />, label: 'Online courses', children: [
                         { key: '/app/online-courses', icon: <TeamOutlined />, label: 'Learners' },
@@ -118,21 +126,30 @@ const NAV: Record<Role, NavGroup[]> = {
                         { key: '/app/online-courses/settings', icon: <SettingOutlined />, label: 'Configuration' },
                     ],
                 },
-                { key: '/app/batches', icon: <TeamOutlined />, label: 'Batches' },
-                { key: '/app/demo-requests', icon: <PhoneOutlined />, label: 'Demo Requests', counter: 'demoRequests' },
+            ],
+        },
+        {
+            label: 'Classes',
+            items: [
                 { key: '/app/meetings', icon: <VideoCameraOutlined />, label: 'Live meetings', counter: 'meetingRequests' },
                 { key: '/app/admin-calendar', icon: <ScheduleOutlined />, label: 'Admin calendar' },
+                { key: '/app/timetable', icon: <CalendarOutlined />, label: 'Teacher timetable' },
+                { key: '/app/attendance', icon: <BarChartOutlined />, label: 'Attendance' },
+            ],
+        },
+        {
+            label: 'Promotion',
+            items: [
+                { key: '/app/demo-requests', icon: <PhoneOutlined />, label: 'Demo requests', counter: 'demoRequests' },
                 { key: '/app/marketing', icon: <NotificationOutlined />, label: 'Marketing', counter: 'registrations' },
                 { key: '/app/emails', icon: <MailOutlined />, label: 'Email campaigns' },
-                { key: '/app/timetable', icon: <CalendarOutlined />, label: 'Teacher Timetable' },
-                { key: '/app/attendance', icon: <BarChartOutlined />, label: 'Attendance' },
             ],
         },
         {
             label: 'Content',
             items: [
                 { key: '/app/admin-resources', icon: <FolderOutlined />, label: 'Resources' },
-                { key: '/app/exam-preparation', icon: <ReadOutlined />, label: 'Exam Preparation' },
+                { key: '/app/exam-preparation', icon: <ReadOutlined />, label: 'Exam preparation' },
             ],
         },
         {
@@ -397,6 +414,13 @@ const Avatar: React.FC<{ user: any; token: string | null; size?: number }> = ({ 
 /* ══════════════════════════════
    SIDEBAR (desktop rail + mobile drawer content)
 ══════════════════════════════ */
+const readClosedFolders = (): string[] => {
+    try {
+        const v: unknown = JSON.parse(localStorage.getItem(FOLDERS_PREF_KEY) || '[]');
+        return Array.isArray(v) ? v.filter((k): k is string => typeof k === 'string') : [];
+    } catch { return []; }
+};
+
 interface SidebarProps {
     role: Role;
     collapsed: boolean;
@@ -422,6 +446,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
+    role,
     collapsed,
     groups,
     counters = {},
@@ -439,75 +464,148 @@ const Sidebar: React.FC<SidebarProps> = ({
     learning = null,
 }) => {
     const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Account';
-    // Folders the user opened or closed by hand; otherwise a folder is open while one of its pages is shown.
-    const [folders, setFolders] = useState<Record<string, boolean>>({});
+    const navigate = useNavigate();
+    const navRef = useRef<HTMLElement>(null);
+    const items = groups.flatMap(g => g.items);
+    const fit = useMenuFit(navRef, {
+        lines: items.length,
+        pages: items.reduce((n, i) => n + (i.children?.length ?? 0), 0),
+        folders: items.filter(i => i.children?.length).length,
+        groups: groups.length,
+        named: groups.filter(g => g.label).length,
+        collapsed,
+        touch: inDrawer,
+    });
+    // The folders closed by hand (remembered on this device). Its panel, when the pages open beside the menu.
+    const [closed, setClosed] = useState<string[]>(readClosedFolders);
+    const [panel, setPanel] = useState<string | null>(null);
+    useEffect(() => { setPanel(null); }, [activeKey, collapsed, fit.inline]);
+    // The keyboard goes into the panel as soon as it is on screen (arrows, Enter, Escape).
+    const panelRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!panel) return;
+        const timer = window.setTimeout(() => {
+            const box = panelRef.current;
+            const line = box?.querySelector<HTMLElement>('.ant-dropdown-menu-item-selected') ?? box?.querySelector<HTMLElement>('.ant-dropdown-menu-item');
+            line?.focus({ preventScroll: true });
+        }, 60);
+        return () => window.clearTimeout(timer);
+    }, [panel]);
+    const toggleFolder = (key: string) => setClosed(now => {
+        const next = now.includes(key) ? now.filter(k => k !== key) : [...now, key];
+        try { localStorage.setItem(FOLDERS_PREF_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+        return next;
+    });
+
+    /** What waits on a page of a folder: red for an answer to give, quiet for something to read. */
+    const pageCount = (item: NavItem) => {
+        const n = item.counter ? (counters[item.counter] || 0) : 0;
+        if (!n) return null;
+        const quiet = item.counter === 'feedback';
+        return (
+            <span className={`al-subcount${quiet ? ' is-quiet' : ''}`} aria-label={quiet ? `${n} to read` : `${n} unread`}>
+                {n > 99 ? '99+' : n}
+            </span>
+        );
+    };
 
     const folder = (item: NavItem, kids: NavItem[]) => {
-        const hasActive = kids.some(c => c.key === activeKey);
-        const open = folders[item.key] ?? hasActive;
+        const current = kids.find(c => c.key === activeKey);
         // Learners waiting for an answer in one of the folder's pages (support): shown on the folder while it is closed.
         const urgent = kids.reduce((n, c) => n + (c.counter && c.counter !== 'feedback' ? counters[c.counter] || 0 : 0), 0);
-        const tip = `${item.label}: ${kids.map(c => c.label).join(', ')}${urgent ? ` — ${urgent} unread` : ''}`;
-        if (collapsed) {
+        const urgentBadge = !!urgent && <span className="al-subcount" aria-label={`${urgent} unread`}>{urgent > 99 ? '99+' : urgent}</span>;
+
+        // No room under it (or only the icons): its pages open in a panel beside the menu.
+        if (!fit.inline) {
+            const opened = panel === item.key;
+            const line = (
+                <button
+                    type="button"
+                    className={`al-item al-folder${current ? ' is-active' : ''}${opened ? ' is-opened' : ''}`}
+                    aria-haspopup="menu"
+                    aria-expanded={opened}
+                    aria-label={collapsed ? `${item.label}${urgent ? ` — ${urgent} unread` : ''}` : undefined}
+                >
+                    <span className="al-item-icon">
+                        {item.icon}
+                        {collapsed && !!urgent && <span className="al-count-dot" aria-hidden="true">{urgent > 9 ? '9+' : urgent}</span>}
+                    </span>
+                    {!collapsed && <span className="al-item-label">{item.label}</span>}
+                    {!collapsed && urgentBadge}
+                    {!collapsed && <RightOutlined className="al-folder-caret" aria-hidden />}
+                </button>
+            );
+            const withPanel = (
+                <Dropdown
+                    trigger={['click']}
+                    placement={inDrawer ? 'bottom' : 'bottomRight'}
+                    align={inDrawer ? undefined : { points: ['tl', 'tr'], offset: [collapsed ? 14 : 18, -44], overflow: { adjustX: false, adjustY: true } }}
+                    autoFocus
+                    open={opened}
+                    onOpenChange={next => setPanel(next ? item.key : null)}
+                    menu={{
+                        selectedKeys: current ? [current.key] : [],
+                        // The mouse follows the link itself (so it can also be opened in a new tab); the keyboard comes here.
+                        onClick: ({ key, domEvent }) => {
+                            setPanel(null);
+                            if (domEvent.type === 'keydown') { navigate(key); onClose?.(); }
+                        },
+                        items: kids.map(c => ({
+                            key: c.key,
+                            icon: c.icon,
+                            label: <Link to={c.key} tabIndex={-1} onClick={onClose}>{c.label}</Link>,
+                            extra: pageCount(c),
+                        })),
+                    }}
+                    popupRender={menu => (
+                        <div ref={panelRef} className={`al-pop al-pop-pages al-role-${role}`}>
+                            <div className="al-pop-title">{item.label}</div>
+                            {menu}
+                        </div>
+                    )}
+                >
+                    {line}
+                </Dropdown>
+            );
             return (
                 <li key={item.key}>
-                    <Tooltip title={tip} placement="right">
-                        <Link
-                            to={kids[0].key}
-                            className={`al-item${hasActive ? ' is-active' : ''}`}
-                            aria-current={hasActive ? 'page' : undefined}
-                            aria-label={tip}
-                            onClick={onClose}
-                        >
-                            <span className="al-item-icon">
-                                {item.icon}
-                                {!!urgent && <span className="al-count-dot" aria-hidden="true">{urgent > 9 ? '9+' : urgent}</span>}
-                            </span>
-                        </Link>
-                    </Tooltip>
+                    {/* Same structure folded or not, so that folding the menu does not rebuild the button. */}
+                    <Tooltip title={collapsed && !opened ? item.label : undefined} placement="right"><div>{withPanel}</div></Tooltip>
                 </li>
             );
         }
+
+        const open = !closed.includes(item.key);
         const listId = `al-sub-${item.key.replace(/[^a-z0-9]+/gi, '-')}`;
         return (
             <li key={item.key}>
                 <button
                     type="button"
-                    className={`al-item al-folder${hasActive ? ' has-active' : ''}${open ? ' is-open' : ''}`}
+                    className={`al-item al-folder${current ? (open ? ' has-active' : ' is-active') : ''}${open ? ' is-open' : ''}`}
                     aria-expanded={open}
-                    aria-controls={listId}
-                    onClick={() => setFolders(f => ({ ...f, [item.key]: !open }))}
+                    aria-controls={open ? listId : undefined}
+                    onClick={() => toggleFolder(item.key)}
                 >
                     <span className="al-item-icon">{item.icon}</span>
                     <span className="al-item-label">{item.label}</span>
-                    {!open && !!urgent && <span className="al-subcount" aria-label={`${urgent} unread`}>{urgent > 99 ? '99+' : urgent}</span>}
+                    {!open && urgentBadge}
                     <DownOutlined className="al-folder-caret" aria-hidden />
                 </button>
                 {open && (
                     <ul className="al-sub" id={listId}>
-                        {kids.map(c => {
-                            const active = c.key === activeKey;
-                            const waiting = c.counter ? (counters[c.counter] || 0) : 0;
-                            return (
-                                <li key={c.key}>
-                                    <Link
-                                        to={c.key}
-                                        className={`al-subitem${active ? ' is-active' : ''}`}
-                                        aria-current={active ? 'page' : undefined}
-                                        onClick={onClose}
-                                    >
-                                        <span className="al-subitem-icon" aria-hidden>{c.icon}</span>
-                                        <span className="al-item-label">{c.label}</span>
-                                        {!!waiting && (
-                                            <span className={`al-subcount${c.counter === 'feedback' ? ' is-quiet' : ''}`}
-                                                aria-label={c.counter === 'feedback' ? `${waiting} to read` : `${waiting} unread`}>
-                                                {waiting > 99 ? '99+' : waiting}
-                                            </span>
-                                        )}
-                                    </Link>
-                                </li>
-                            );
-                        })}
+                        {kids.map(c => (
+                            <li key={c.key}>
+                                <Link
+                                    to={c.key}
+                                    className={`al-subitem${c === current ? ' is-active' : ''}`}
+                                    aria-current={c === current ? 'page' : undefined}
+                                    onClick={onClose}
+                                >
+                                    <span className="al-item-label">{c.label}</span>
+                                    {pageCount(c)}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 )}
             </li>
@@ -515,7 +613,11 @@ const Sidebar: React.FC<SidebarProps> = ({
     };
 
     return (
-        <aside className={`al-sidebar${collapsed ? ' is-collapsed' : ''}`} aria-label="Main navigation">
+        <aside
+            className={`al-sidebar${collapsed ? ' is-collapsed' : ''}`}
+            aria-label="Main navigation"
+            style={{ '--al-row': `${fit.row}px`, '--al-rule': `${fit.rule}px`, '--al-page-row': `${Math.floor(fit.row * PAGE_RATIO * 10) / 10}px` } as React.CSSProperties}
+        >
             <div className="al-brand">
                 <Link to={meta.home} className="al-brand-link" onClick={onClose} aria-label={`${brand?.name || BRAND} — home`}>
                     {brand ? (
@@ -540,16 +642,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                 )}
             </div>
 
-            {!collapsed && (
-                <div className="al-portal"><span className="al-portal-dot" />{meta.portal}</div>
-            )}
-
-            <nav className="al-nav">
+            <nav className="al-nav" ref={navRef} aria-label={meta.portal}>
                 {groups.map((group, gi) => (
-                    <div key={group.label} className="al-group">
-                        {collapsed
-                            ? gi > 0 && <div className="al-group-divider" role="separator" />
-                            : <div className="al-group-label">{group.label}</div>}
+                    <div key={group.label || 'top'} className="al-group" role="group" aria-label={group.label || undefined}>
+                        {fit.names
+                            ? !!group.label && <div className="al-group-label" aria-hidden>{group.label}</div>
+                            : gi > 0 && <div className="al-group-rule" aria-hidden />}
                         <ul>
                             {group.items.map(item => {
                                 if (item.children?.length) return folder(item, item.children);
@@ -645,6 +743,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                         )}
                     </Link>
                 </Tooltip>
+                {/* A very short screen: the way to the other platform is this small button instead of the card. */}
+                {!collapsed && learning && (
+                    <Tooltip title={learning.label}>
+                        <Button type="text" className="al-icon-btn al-switch-small" icon={<SwapOutlined />} href={learning.href} onClick={onClose} aria-label={learning.label} />
+                    </Tooltip>
+                )}
                 {!collapsed && (
                     <Tooltip title={logoutLabel}>
                         <Button type="text" className="al-icon-btn" icon={<LogoutOutlined />} onClick={onLogout} aria-label={logoutLabel} />

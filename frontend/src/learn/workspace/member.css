@@ -87,8 +87,6 @@
 .ws-empty strong { color: var(--ws-ink); font: 750 17px/1.35 var(--display); letter-spacing: -.02em; }
 .ws-frame .ws-empty p { max-width: 52ch; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ws-muted); }
 .ws-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-/* The dashboard takes the padding of its buttons away: this one keeps it. */
-.ws-frame .ws-dash .ws-empty-actions .ws-btn { padding: 0 16px; }
 
 /* ── A section title inside a page ── */
 .ws-sub { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin: 30px 0 14px; }
@@ -334,11 +332,7 @@
 .ws-frame .gx-gcards { gap: 18px; }
 .ws-frame .gx-gcard { border-color: var(--ws-line); border-radius: var(--ws-r-l); box-shadow: var(--ws-shadow); }
 .ws-frame .gx-gcard:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); }
-.ws-frame .gx-gcard-body h3 { font-size: 19px; }
-.ws-frame .gx-gcard.is-wide .gx-gcard-body h3 { font-size: clamp(20px, 1.8vw, 24px); }
-.ws-frame .gx-gcard.is-wide .gx-gcard-body p { font-size: 15px; }
 .ws-frame .gx-gcard-best { padding: 2px 9px; border-radius: 999px; background: var(--ws-gold-soft); color: var(--ws-gold) !important; }
-.ws-frame .gx-gcard-play { min-height: 40px; }
 .ws-frame .gx-gcard-play:hover { background: var(--ws-accent-2); }
 
 /* ── A grid of cards (courses, results) ── */

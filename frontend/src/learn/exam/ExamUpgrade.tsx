@@ -25,6 +25,7 @@ import { accountPath } from '../account/paths';
 import { buyStates, canBuyPlan } from '../account/planRules';
 import { useAccount } from '../account/store';
 import { COURSES } from '../catalog';
+import { DICTATIONS } from '../practice/dictation/catalog';
 import { planTicketPath } from '../support/planTicket';
 import type { Lang } from '../types';
 import { heroArt, type HeroTheme } from '../workspace/heroTheme';
@@ -328,6 +329,8 @@ export function ExamUpgradeModal({ lang, focus, tier: wanted, onClose }: {
           eeCredits={creditsOf(tier, selected.offer).ee}
           eoCredits={creditsOf(tier, selected.offer).eo}
           userEmail={account.user.email}
+          courseCount={COURSE_COUNT}
+          dictationCount={DICTATIONS.length}
           availablePeriods={selected.periods}
           special={specialOfferOf(catalog, tier)}
           onSwitchPeriod={setPeriod}

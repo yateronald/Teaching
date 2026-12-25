@@ -259,7 +259,8 @@ async function paragraph(sentences, voice) {
 }
 
 // ── The texts, through Vite (TypeScript) ──
-const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+// Without the site's own config: it keeps the locked texts out of what it serves.
+const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 const { TEXTS } = await vite.ssrLoadModule('/src/learn/practice/meta.ts');
 const { spokenFrame } = await vite.ssrLoadModule('/src/learn/practice/model.ts');
 const texts = [];

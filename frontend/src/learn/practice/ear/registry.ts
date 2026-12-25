@@ -10,6 +10,7 @@ const loaders = import.meta.glob<CourseModule>('./courses/*.ts');
 const cache = new Map<string, EarCourse>();
 const pending = new Map<string, Promise<EarCourse | null>>();
 
+export const getEar = (id: string): EarCourse | undefined => cache.get(id);
 export const registerEar = (c: EarCourse) => { cache.set(c.id, c); };
 
 export function loadEar(id: string): Promise<EarCourse | null> {

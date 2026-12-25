@@ -106,7 +106,7 @@ function CourseSearchCard({ course, lang }: { course: CourseMeta; lang: Lang }) 
   );
 }
 
-function ThemeCard({ col, lang, level, mounted }: { col: LibraryCollection; lang: Lang; level: Level | 'all'; mounted: boolean }) {
+function ThemeCard({ col, lang, level, mounted, place }: { col: LibraryCollection; lang: Lang; level: Level | 'all'; mounted: boolean; place: number }) {
   const fr = lang === 'fr';
   const ui = UI[lang];
   const p = useProgress();
@@ -123,7 +123,8 @@ function ThemeCard({ col, lang, level, mounted }: { col: LibraryCollection; lang
   return (
     <article className="lib-theme-card">
       <div className="lib-theme-media">
-        <img src={imageUrl(col.image, 640)} alt="" loading="lazy" decoding="async" width="640" height="360" />
+        {/* The first row is on screen at once: its pictures do not wait. */}
+        <img src={imageUrl(col.image, 640)} alt="" loading={place < 3 ? 'eager' : 'lazy'} fetchPriority={place ? 'auto' : 'high'} decoding="async" width="640" height="360" />
       </div>
       <div className="lib-theme-body">
         <h3>
@@ -243,10 +244,10 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
       alternates={{ en: libraryPath('en'), fr: libraryPath('fr') }}
       seo={{
         title: fr
-          ? `Bibliothèque de cours de français : ${COURSES.length} cours par thème, compétence et parcours | Learn French with Natives`
-          : `French Course Library: ${COURSES.length} Courses by Theme, Skill & Path | Learn French with Natives`,
+          ? `Bibliothèque de cours de français : ${COURSES.length} cours par thème`
+          : `French Course Library: ${COURSES.length} Courses by Theme and Skill`,
         description: fr
-          ? `Explorez ${COURSES.length} cours de français organisés par thème de vie réelle (voyage, cuisine, sport, santé, culture), compétence et parcours A1 à C2.`
+          ? `Explorez ${COURSES.length} cours de français du A1 au C2, classés par thème (voyage, cuisine, sport, santé, culture), par compétence et par parcours.`
           : `Browse ${COURSES.length} interactive French courses grouped by real-life topic (travel, food, sport, health, culture), language skill and A1 to C2 guided path.`,
         path: libraryPath(lang),
         jsonLd: libraryJsonLd(lang),
@@ -414,8 +415,8 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
                 <span className="lib-sec-count">{fr ? `${visibleThemes.length} thèmes` : `${visibleThemes.length} themes`}</span>
               </div>
               <ul className="lib-theme-grid">
-                {visibleThemes.map(col => (
-                  <li key={col.id}><ThemeCard col={col} lang={lang} level={level} mounted={mounted} /></li>
+                {visibleThemes.map((col, i) => (
+                  <li key={col.id}><ThemeCard col={col} lang={lang} level={level} mounted={mounted} place={i} /></li>
                 ))}
               </ul>
             </div>
@@ -486,7 +487,7 @@ export default function LibraryPage({ lang }: { lang: Lang }) {
                       <p>
                         {fr
                           ? 'Ouvrez tous les cours inclus dans chaque grand objectif de progression.'
-                          : 'Inspect every course organized into our four goal-based study paths.'}
+                          : 'Inspect every course organized into our goal-based study paths.'}
                       </p>
                     </div>
                   </div>

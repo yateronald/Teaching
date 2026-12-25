@@ -11,6 +11,7 @@ import { recordFinal, useProgress, type BadgeId } from '../progress';
 import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { tx, type CourseMeta, type Lang, type Lesson, type Step } from '../types';
 import { audienceOfCategory } from '../../promo/model';
+import { fitDescription } from '../seoText';
 import { UI } from '../ui';
 import { useLessons } from '../useLessons';
 import { seededShuffle } from '../player/common';
@@ -79,7 +80,7 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
 
   return (
     <LearnShell lang={lang} alternates={{ en: finalPath(course, 'en'), fr: finalPath(course, 'fr') }}
-      seo={{ title: f.metaTitle(title), description: `${f.intro} ${tx(course.subtitle, lang)}`, path: finalPath(course, lang), image: absoluteMediaUrl(imageUrl(course.image)) }}>
+      seo={{ title: f.metaTitle(title), description: fitDescription(tx(course.subtitle, lang), [f.intro]), path: finalPath(course, lang), image: absoluteMediaUrl(imageUrl(course.image)), noindex: true }}>
       <section className="lx-lesson-hero" aria-labelledby="lx-final-title">
         <div className="lp-wrap lx-final">
           <Crumbs lang={lang} items={[[ui.learnHome, hubPath(lang)], [tx(cat.name, lang), categoryPath(cat, lang)], [title, coursePath(course, lang)], [f.title]]} />
@@ -102,7 +103,7 @@ export default function FinalPage({ lang, course }: { lang: Lang; course: Course
                 </button>}
                 <Link to={coursePath(course, lang)} className="lp-btn lp-btn-ghost lp-btn-lg">{ui.lesson.backToCourse}</Link>
               </div>
-              <LoginTrackReminder lang={lang} context="course" variant="inline" />
+              {premium && <LoginTrackReminder lang={lang} context="course" variant="inline" />}
             </div>
           </div>
         </div>

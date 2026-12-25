@@ -1,5 +1,7 @@
 export const listeningCopy = {
   fr: {
+    metaTitle: 'Compréhension orale en français : exercices audio, A1 à C2',
+    metaDescription: 'Exercices d’écoute en français du A1 au C2 : dialogues du quotidien, sons du français, messages vocaux, radio et podcasts, avec questions corrigées.',
     library: 'Atelier d’écoute', heading: 'Écoutez le français en situation', intro: 'Un message vocal, une annonce, une chronique… Écoutez une première fois sans lire, puis entraînez votre oreille à repérer l’essentiel.',
     levels: 'Filtrer par niveau', all: 'Tous les niveaux', count: (n: number) => `${n} exercice${n === 1 ? '' : 's'}`,
     questions: (n: number) => `${n} questions`, start: 'Commencer', lab: 'Compréhension orale', back: 'Retour aux exercices',
@@ -21,6 +23,8 @@ export const listeningCopy = {
     expressions: 'Expressions à retenir', advanced: 'Document long · niveau avancé', loadingDoc: 'Chargement du document…',
   },
   en: {
+    metaTitle: 'French Listening Practice Online with Audio, A1 to C2',
+    metaDescription: 'French listening exercises from A1 to C2: everyday dialogues, ear training, voicemails, radio and podcasts, with questions corrected and explained.',
     library: 'Listening studio', heading: 'Listen to French in context', intro: 'A voicemail, an announcement, a radio report… Listen once without reading, then train your ear to catch the key information.',
     levels: 'Filter by level', all: 'All levels', count: (n: number) => `${n} exercise${n === 1 ? '' : 's'}`,
     questions: (n: number) => `${n} questions`, start: 'Start', lab: 'Listening comprehension', back: 'Back to the exercises',

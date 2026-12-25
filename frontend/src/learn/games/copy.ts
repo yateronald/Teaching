@@ -2,8 +2,8 @@
 import type { Lang } from '../types';
 
 const en = {
-  hubMetaTitle: 'French Games for Beginners: Learn French by Playing (Free) | Learn French with Natives',
-  hubMetaDescription: 'Six French games: an interactive story in Montréal, La Tour (a level climb from A1 to C2), a le / la challenge, number bingo, a sound memory game and a daily word puzzle. Native audio, with Premium.',
+  hubMetaTitle: 'French Learning Games Online: Learn French by Playing',
+  hubMetaDescription: 'Six French games: an interactive story in Montréal, a climb from A1 to C2, a le or la challenge, number bingo, sound pairs and a daily word puzzle.',
   hubEyebrow: 'French games',
   hubTitle: ['Learn French', 'by playing.'] as [string, string],
   hubSub: 'An interactive story, a level climb, quick challenges and a daily word: six games written by our teachers, with native voices. Included in Premium.',
@@ -19,8 +19,8 @@ const en = {
     ['Your scores stay with you', 'Stars, best scores and streaks are saved in your browser: nothing is sent anywhere.'],
   ] as [string, string][],
   hubToCourses: 'Prefer a structured course?',
-  hubToCoursesText: 'The free courses take you step by step, from your first words to the TCF and TEF Canada.',
-  hubToCoursesCta: 'See the free courses',
+  hubToCoursesText: 'The courses take you step by step, from your first words to the TCF and TEF Canada.',
+  hubToCoursesCta: 'See the courses',
   crumb: 'Games',
   play: 'Play',
   playAgain: 'Play again',
@@ -131,8 +131,8 @@ const en = {
 type Copy = typeof en;
 
 const fr: Copy = {
-  hubMetaTitle: 'Jeux pour apprendre le français : 6 jeux gratuits | Learn French with Natives',
-  hubMetaDescription: 'Six jeux pour apprendre le français : une histoire interactive à Montréal, La Tour (une ascension du A1 au C2), un défi le / la, un loto des nombres, un jeu de mémoire sonore et un mot du jour. Voix natives, avec Premium.',
+  hubMetaTitle: 'Jeux pour apprendre le français en ligne : 6 jeux',
+  hubMetaDescription: 'Six jeux pour apprendre le français : une histoire interactive à Montréal, une ascension du A1 au C2, le ou la, un loto, des paires et le mot du jour.',
   hubEyebrow: 'Jeux de français',
   hubTitle: ['Apprenez le français', 'en jouant.'],
   hubSub: 'Une histoire interactive, une ascension par niveaux, des défis rapides et un mot par jour : six jeux écrits par nos professeurs, avec des voix natives. Inclus dans Premium.',
@@ -148,8 +148,8 @@ const fr: Copy = {
     ['Vos scores restent chez vous', 'Étoiles, records et séries sont gardés dans votre navigateur : rien n’est envoyé.'],
   ],
   hubToCourses: 'Vous préférez un cours structuré ?',
-  hubToCoursesText: 'Les cours gratuits vous guident pas à pas, de vos premiers mots jusqu’au TCF et au TEF Canada.',
-  hubToCoursesCta: 'Voir les cours gratuits',
+  hubToCoursesText: 'Les cours vous guident pas à pas, de vos premiers mots jusqu’au TCF et au TEF Canada.',
+  hubToCoursesCta: 'Voir les cours',
   crumb: 'Jeux',
   play: 'Jouer',
   playAgain: 'Rejouer',

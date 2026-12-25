@@ -5,7 +5,7 @@ import {
   RightOutlined, SoundOutlined, PauseCircleFilled,
 } from '@ant-design/icons';
 import { hasRecording, speak, stop, usePlaying } from '../audio';
-import { imageUrl } from '../categories';
+import { categoryById, hasOwnTitle, imageUrl } from '../categories';
 import { hubPath } from '../paths';
 import { tx, type CourseMeta, type Lang, type Lesson } from '../types';
 import { UI } from '../ui';
@@ -32,7 +32,7 @@ export function CourseCover({ course, lang, userId, onPath }: {
       </button>
     </div>
     {error && <p role="alert">{lang === 'fr' ? 'Stockage local indisponible.' : 'Device storage unavailable.'}</p>}
-    <section className="ws-cover" aria-labelledby="lx-course-title">
+    <section className={`ws-cover${hasOwnTitle(course.image) ? ' is-titled' : categoryById(course.category)?.poster ? ' is-poster' : ''}`} aria-labelledby="lx-course-title">
       <img src={imageUrl(course.image)} alt="" fetchPriority="high" />
       <div>
         <small>{course.level} <ReadOutlined /> {ui.lessons(course.lessonCount)} <ClockCircleOutlined /> {ui.minutes(course.minutes)}</small>

@@ -43,7 +43,7 @@
     "f3": { "title": "Horaires flexibles", "desc": "Cours individuels ou en groupe adaptés à votre rythme, votre fuseau horaire et votre emploi du temps." },
     "f4": { "title": "Retours personnalisés", "desc": "Corrections détaillées et suivi de progression alignés sur vos objectifs." },
     "f5": { "title": "Parcours structuré", "desc": "Un cheminement progressif du niveau A1 jusqu'au niveau C2 avec des étapes claires." },
-    "f6": { "title": "Résultats garantis", "desc": "98 % de nos étudiants réussissent leur examen cible dès la première tentative." }
+    "f6": { "title": "Examens blancs", "desc": "Des entraînements en conditions réelles, pour connaître votre niveau avant le jour de l’examen." }
   },
   "platform": {
     "label": "Notre plateforme",
@@ -151,7 +151,7 @@
     "title_1": "Le français qui change",
     "title_accent": "votre avenir",
     "title_2": "commence aujourd'hui.",
-    "sub": "Rejoignez plus de 1 000 étudiants qui ont fait confiance à des professeurs natifs pour atteindre leurs objectifs.",
+    "sub": "Rejoignez plus de 3 000 apprenants qui ont fait confiance à des professeurs natifs pour atteindre leurs objectifs.",
     "cta": "Réservez votre démo gratuite",
     "login": "J'ai déjà un compte",
     "trust": "Sans engagement · Démo 100 % gratuite"
@@ -188,10 +188,9 @@
     "error_invalid": "Email ou mot de passe invalide.",
     "error_generic": "Une erreur est survenue. Veuillez réessayer.",
     "brand_title": "Préparation officielle",
-    "brand_sub": "Rejoignez 1 000+ étudiants qui nous ont fait confiance",
-    "stat_pass": "de réussite",
+    "brand_sub": "Rejoignez plus de 3 000 apprenants qui nous ont fait confiance",
     "stat_teachers": "Profs natifs",
-    "stat_students": "Étudiants",
+    "stat_students": "Apprenants",
     "devices": {
       "title": "Trop d’appareils",
       "body": "Pour la sécurité de l’examen, ce compte peut être connecté sur {{limit}} appareils à la fois, et les deux sont utilisés en ce moment.",

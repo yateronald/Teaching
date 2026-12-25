@@ -15,6 +15,7 @@ import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { loc } from '../../../locale/core';
 import { tx, type Lang } from '../../types';
 import { UI } from '../../ui';
+import { itemSeo } from '../itemSeo';
 import { trackLearning } from '../../../utils/siteAnalytics';
 import { practicePath } from '../meta';
 import { listeningPath } from '../listening/catalog';
@@ -32,7 +33,6 @@ import { recordPracticeActivity } from '../../progress';
 import '../ear/ear.css';
 import './dialogues.css';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const SLOWER = 0.8;
 const wait = (ms: number) => new Promise<void>(r => { setTimeout(r, ms); });
@@ -354,21 +354,10 @@ export default function DialoguePage({ lang, meta }: { lang: Lang; meta: Dialogu
   const best = mounted ? readBest()[meta.id] : undefined;
   const theme = themeOf(meta.theme);
   const ladder = DIALOGUES.filter(x => x.theme === meta.theme);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    name: meta.title,
-    description: tx(meta.summary, lang),
-    url: `${SITE}${dialoguePath(meta, lang)}`,
-    inLanguage: 'fr',
-    learningResourceType: 'Listening exercise',
-    educationalLevel: meta.level,
-    isAccessibleForFree: true,
-  };
 
   return (
     <LearnShell lang={lang} alternates={{ en: dialoguePath(meta, 'en'), fr: dialoguePath(meta, 'fr') }}
-      seo={{ title: `${meta.title} · ${c.track} ${meta.level}`, description: tx(meta.summary, lang), path: dialoguePath(meta, lang), jsonLd }}>
+      seo={{ ...itemSeo(`dialogue:${meta.id}`, lang)!, path: dialoguePath(meta, lang) }}>
       <div className="ear-page dlg-page">
         <div className="lp-wrap">
           <Crumbs lang={lang} items={[

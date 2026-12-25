@@ -5,6 +5,7 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { locale } from '../locale/core';
 import { loadCatalog } from '../locale/packs';
+import { pageFile } from '../utils/pageFile';
 import type { Lang } from './types';
 
 type AppComponent = ComponentType<{ lang: Lang }>;
@@ -12,7 +13,7 @@ let Loaded: AppComponent | null = null;
 const loadApp = () => import('./LearnApp');
 /** With its titles in Hindi or Punjabi, for those who read in one of them. */
 const load = () => (locale() === 'en' ? loadApp() : Promise.all([loadApp(), loadCatalog()]).then(([m]) => m));
-const Lazy = lazy(load);
+const Lazy = lazy(() => pageFile(load));
 
 /** Home of the free courses, in each language (the site header links to it). */
 export const LEARN_HOME: Record<Lang, string> = { en: '/learn/', fr: '/fr/apprendre/' };

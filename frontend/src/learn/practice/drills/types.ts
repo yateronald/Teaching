@@ -8,6 +8,7 @@
 // The French being taught is the same on both sides; instructions and explanations
 // come in English and French, like in the lessons.
 import type { CategorizeStep, Doc, Gloss, Level, MatchStep, McqStep, OrderStep, T } from '../../types';
+import type { DrillIntro } from '../intro';
 
 export type DrillSkill = 'grammar' | 'vocabulary';
 /** workshop: many exercises on one point · story: one story from start to end · hunt: mistakes in a real letter · exam: exam questions only. */
@@ -178,4 +179,6 @@ export interface Drill {
   steps: DrillStep[];
   exam: DrillExam;
   locked?: 'visitor' | 'free' | 'premium';
+  /** With `locked`: what its public page says about it, in place of the exercise. */
+  intro?: DrillIntro;
 }

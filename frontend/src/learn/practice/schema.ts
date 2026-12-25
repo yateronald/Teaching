@@ -1,65 +1,84 @@
 // Structured data (schema.org) for the practice space: the reading library
-// as a list of learning resources with its FAQ, each text as a
-// LearningResource with its recordings, breadcrumbs everywhere.
+// as a list of texts with its FAQ, each exercise as a LearningResource (free or
+// Premium, from access/), breadcrumbs everywhere.
+import { htmlLang } from '../../locale/core';
+import { LEVEL_TITLE, ORG_REF, absUrl, crumbs, graph, pageList } from '../absUrl';
+import { itemTier } from '../access';
 import { imageUrl } from '../categories';
+import { absoluteMediaUrl } from '../mediaUrl';
 import { hubPath } from '../paths';
-import { tx, type Lang } from '../types';
+import type { Lang, Level } from '../types';
 import { UI } from '../ui';
 import { P } from './copy';
-import { TEXTS, readingPath, textMinutes, textPath } from './meta';
-import type { TextMeta } from './types';
+import { TEXTS, practicePath, readingPath, textPath } from './meta';
 
-const SITE = 'https://www.learnfrenchwithnatives.com';
-const ORG = { '@type': 'EducationalOrganization', '@id': `${SITE}/#organization`, name: 'Learn French with Natives', url: `${SITE}/`, logo: `${SITE}/logo.png` };
-const abs = (p: string) => (/^https?:\/\//.test(p) ? p : `${SITE}${p}`);
-const ISO: Record<string, string> = { A1: 'Beginner (CEFR A1)', A2: 'Elementary (CEFR A2)', B1: 'Intermediate (CEFR B1)', B2: 'Upper intermediate (CEFR B2)', C1: 'Advanced (CEFR C1)', C2: 'Proficient (CEFR C2)' };
-
-const crumbs = (items: [string, string][]) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
-});
-
-export function libraryTrail(lang: Lang): [string, string][] {
-  const ui = UI[lang];
-  return [[ui.home, lang === 'fr' ? '/fr/' : '/'], [ui.learnHome, hubPath(lang)], [P[lang].text.eyebrow, readingPath(lang)]];
+/** One exercise of the practice space, or a game: what its page says of it, never its content. */
+export interface PracticeItem {
+  /** As in access/: "text:<id>", "dialogue:<id>"… */
+  itemKey: string;
+  /** The name shown on the page. */
+  title: string;
+  description: string;
+  path: string;
+  /** "Reading passage", "Dictation"… (schema.org values are in English). */
+  resourceType: string;
+  /** "A1", or the levels it goes through. */
+  levels: Level[];
+  /** What it works on, in a few words. */
+  teaches?: string;
+  minutes?: number;
+  /** Picture key. */
+  image?: string;
+  /** The list it belongs to. */
+  list: { name: string; path: string };
 }
 
 // The recordings are not listed: they are not offered as files (useNarration.ts).
-function textNode(t: TextMeta, lang: Lang) {
-  return {
-    '@type': 'LearningResource',
-    '@id': `${abs(textPath(t, lang))}#text`,
-    name: t.title,
-    description: tx(t.subtitle, lang),
-    url: abs(textPath(t, lang)),
-    image: abs(imageUrl(t.image)),
-    learningResourceType: 'Reading passage',
-    educationalLevel: ISO[t.level],
-    inLanguage: 'fr',
-    isAccessibleForFree: true,
-    timeRequired: `PT${textMinutes(t)}M`,
-    teaches: tx(t.focus, lang),
-    provider: { '@id': ORG['@id'] },
-  };
+export function itemJsonLd(o: PracticeItem, lang: Lang) {
+  const ui = UI[lang];
+  const game = o.itemKey.startsWith('game:');
+  return graph(
+    {
+      '@type': 'LearningResource',
+      '@id': `${absUrl(o.path)}#resource`,
+      name: o.title,
+      description: o.description,
+      url: absUrl(o.path),
+      ...(o.image ? { image: absoluteMediaUrl(imageUrl(o.image)) } : {}),
+      learningResourceType: o.resourceType,
+      interactivityType: 'active',
+      educationalLevel: o.levels.map(l => LEVEL_TITLE[l]).join(', '),
+      inLanguage: 'fr',
+      isAccessibleForFree: itemTier(o.itemKey) !== 'premium',
+      ...(o.minutes ? { timeRequired: `PT${o.minutes}M` } : {}),
+      ...(o.teaches ? { teaches: o.teaches } : {}),
+      isPartOf: { '@type': 'CollectionPage', name: o.list.name, url: absUrl(o.list.path) },
+      provider: ORG_REF,
+    },
+    crumbs([
+      [ui.home, lang === 'fr' ? '/fr/' : '/'], [ui.learnHome, hubPath(lang)],
+      ...(game ? [] : [[P[lang].crumb, practicePath(lang)] as [string, string]]),
+      [o.list.name, o.list.path], [o.title, o.path],
+    ]),
+  );
+}
+
+/** A list of exercises: the practice space, or one of its libraries. */
+export function practiceListJsonLd(o: { lang: Lang; path: string; name: string; description: string; items: { name: string; path: string }[]; trail: [string, string][]; faq?: [string, string][] }) {
+  const ui = UI[o.lang];
+  return graph(
+    { '@type': 'CollectionPage', url: absUrl(o.path), name: o.name, description: o.description, inLanguage: htmlLang(o.lang) },
+    pageList(o.items),
+    ...(o.faq ? [{ '@type': 'FAQPage', inLanguage: htmlLang(o.lang), mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+    crumbs([[ui.home, o.lang === 'fr' ? '/fr/' : '/'], [ui.learnHome, hubPath(o.lang)], ...o.trail]),
+  );
 }
 
 export function libraryJsonLd(lang: Lang) {
   const c = P[lang].library;
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      ORG,
-      { '@type': 'CollectionPage', url: abs(readingPath(lang)), name: c.metaTitle, description: c.metaDescription, inLanguage: lang },
-      { '@type': 'ItemList', itemListElement: TEXTS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: textNode(t, lang) })) },
-      { '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-      crumbs(libraryTrail(lang)),
-    ],
-  };
-}
-
-export function textJsonLd(t: TextMeta, lang: Lang) {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [ORG, textNode(t, lang), crumbs([...libraryTrail(lang), [t.title, textPath(t, lang)]])],
-  };
+  return practiceListJsonLd({
+    lang, path: readingPath(lang), name: c.metaTitle, description: c.metaDescription, faq: c.faq,
+    items: TEXTS.map(t => ({ name: t.title, path: textPath(t, lang) })),
+    trail: [[P[lang].crumb, practicePath(lang)], [P[lang].text.eyebrow, readingPath(lang)]],
+  });
 }

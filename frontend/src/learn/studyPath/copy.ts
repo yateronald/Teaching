@@ -21,7 +21,7 @@ export const GOALS: GoalMeta[] = [
       'Step-by-step progression combining courses, dialogues, reading texts & dictations.',
       'Progression pas à pas mêlant cours, dialogues, lectures audio et dictées.',
     ),
-    image: 'scene-greetings',
+    image: 'goal-complete',
     photo: 'scene-greetings',
   },
   {
@@ -33,7 +33,7 @@ export const GOALS: GoalMeta[] = [
       'Practise timed comprehension and the three TCF Canada tasks in writing and speaking.',
       'Travaillez la compréhension chronométrée et les trois tâches du TCF Canada à l’écrit et à l’oral.',
     ),
-    image: 'cat-tcf',
+    image: 'goal-tcf',
     photo: 'course-tcf2-b1-canada-themes',
   },
   {
@@ -45,7 +45,7 @@ export const GOALS: GoalMeta[] = [
       'Practise TEF Canada comprehension and the Section A and B tasks in writing and speaking.',
       'Travaillez la compréhension et les sections A et B du TEF Canada à l’écrit et à l’oral.',
     ),
-    image: 'cat-tef',
+    image: 'goal-tef',
     photo: 'course-settling-in-canada',
   },
   {
@@ -57,7 +57,7 @@ export const GOALS: GoalMeta[] = [
       'Master official exam structures, argumentation, grammar precision and spelling.',
       'Maîtrisez les épreuves officielles, l’argumentation, la grammaire et l’orthographe.',
     ),
-    image: 'cat-delf',
+    image: 'goal-diploma',
     photo: 'text-library',
   },
   {
@@ -69,7 +69,7 @@ export const GOALS: GoalMeta[] = [
       'Train your ear, follow native dialogues, read real stories and sharpen your spelling.',
       'Entraînez votre oreille, suivez des dialogues natifs, lisez et perfectionnez l’écrit.',
     ),
-    image: 'cat-listening',
+    image: 'goal-fluency',
     photo: 'cat-listening',
   },
 ];
@@ -80,7 +80,7 @@ export const LEGACY_EXAM_GOAL: GoalMeta = {
   title: b('TCF & TEF Canada', 'TCF et TEF Canada'),
   shortTitle: b('TCF & TEF', 'TCF et TEF'),
   subtitle: b('Combined exam study path.', 'Parcours commun de préparation aux examens.'),
-  image: 'cat-tcf',
+  image: 'goal-tcf',
   photo: 'course-tcf2-b1-canada-themes',
 };
 
@@ -117,8 +117,8 @@ export const COURSE_TRACKS: CourseTrackGroup[] = [
   {
     id: 'exams',
     title: b('Exams & Career French', 'Examens & Français pro'),
-    subtitle: b('TCF Canada, TEF Québec, DELF/DALF and workplace French.', 'TCF Canada, TEF Québec, DELF/DALF et français professionnel.'),
-    categories: ['tcf', 'tef-quebec', 'delf-dalf', 'business'],
+    subtitle: b('TCF, TEF, DELF/DALF, school exams, and French to live, study and work in France or Canada.', 'TCF, TEF, DELF/DALF, examens scolaires, et le français pour vivre, étudier et travailler en France ou au Canada.'),
+    categories: ['tcf', 'tef-quebec', 'delf-dalf', 'france', 'canada', 'france-work', 'schools', 'business'],
   },
 ];
 
@@ -175,7 +175,7 @@ export const STUDY_COPY = {
       eyebrow: 'Free French Study Academy · A1 to C2',
       freePill: 'Start free · First module of every path',
       title: ['Follow one clear French path,', 'not a maze of links.'],
-      sub: `Pick your goal and level in 15 seconds. We organize our ${N_ITEMS} free courses, dialogues, audio texts and dictations into a structured module-by-module roadmap.`,
+      sub: `Pick your goal and level in 15 seconds. We organize our ${N_ITEMS} courses, dialogues, audio texts and dictations into a structured module-by-module roadmap.`,
       step1: 'Step 1 · Choose your goal',
       step2: 'Step 2 · Pick your starting level',
       notSure: 'Not sure? Take the 10-min Level Test',
@@ -195,7 +195,7 @@ export const STUDY_COPY = {
     },
     library: {
       eyebrow: 'Optional Free Library',
-      title: `Browse all ${N_ITEMS} free activities anytime`,
+      title: `Browse all ${N_ITEMS} activities anytime`,
       sub: 'Everything in our academy is organized into four clean pillars—open any resource directly whenever you want extra practice.',
       searchBtn: 'Instant search',
       tabCourses: 'Courses',
@@ -213,7 +213,7 @@ export const STUDY_COPY = {
       setActive: (lv: Level) => `Set ${lv} as my active path`,
       isActive: (lv: Level) => `Active path · ${lv}`,
       goalSwitch: 'Study goal:',
-      totalActivities: (n: number) => `${n} free activities at this level`,
+      totalActivities: (n: number) => `${n} activities at this level`,
       subAll: 'Everything',
       subCourses: 'Courses',
       subDictations: 'Dictations',
@@ -288,7 +288,7 @@ export const STUDY_COPY = {
     },
     library: {
       eyebrow: 'Bibliothèque libre',
-      title: `Explorez nos ${N_ITEMS} activités gratuites à tout moment`,
+      title: `Explorez nos ${N_ITEMS} activités à tout moment`,
       sub: 'Toute l’académie est rangée en quatre pôles limpides : ouvrez directement n’importe quelle ressource pour vous entraîner librement.',
       searchBtn: 'Recherche instantanée',
       tabCourses: 'Cours',
@@ -306,7 +306,7 @@ export const STUDY_COPY = {
       setActive: (lv: Level) => `Choisir ${lv} comme parcours actif`,
       isActive: (lv: Level) => `Parcours actif · ${lv}`,
       goalSwitch: 'Objectif :',
-      totalActivities: (n: number) => `${n} activités gratuites à ce niveau`,
+      totalActivities: (n: number) => `${n} activités à ce niveau`,
       subAll: 'Tout voir',
       subCourses: 'Cours',
       subDictations: 'Dictées',

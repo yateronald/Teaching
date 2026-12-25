@@ -126,8 +126,8 @@ export const DRILL_COPY: Record<'en' | 'fr', DrillCopy> = {
   en: {
     skill: {
       grammar: {
-        metaTitle: 'French Grammar Practice: Interactive Exercises (A1 to C2) | Learn French with Natives',
-        metaDescription: 'Interactive French grammar practice from beginner to advanced: stories to complete, mistakes to hunt, sentences to rebuild, and timed questions in the TCF and TEF way.',
+        metaTitle: 'French Grammar Practice: Interactive Exercises, A1 to C2',
+        metaDescription: 'French grammar exercises from A1 to C2: stories to complete, mistakes to find, sentences to rebuild, and timed questions like those of the TCF and TEF.',
         eyebrow: 'Grammar · A1 to C2',
         title: ['French grammar', 'you can use'],
         intro: 'Complete a story, hunt the mistakes in an email, put each pronoun in its place. Every answer is explained, then a short exam round tells you whether you are ready.',
@@ -137,8 +137,8 @@ export const DRILL_COPY: Record<'en' | 'fr', DrillCopy> = {
         tryTitle: 'Try one question',
       },
       vocabulary: {
-        metaTitle: 'French Vocabulary Practice: Interactive Exercises (A1 to C2) | Learn French with Natives',
-        metaDescription: 'Interactive French vocabulary practice from beginner to advanced: real situations, shades of meaning, words that go together, and timed questions in the TCF and TEF way.',
+        metaTitle: 'French Vocabulary Practice: Interactive Exercises, A1 to C2',
+        metaDescription: 'French vocabulary exercises from A1 to C2: real situations, shades of meaning, words that go together, and timed questions like those of the TCF and TEF.',
         eyebrow: 'Vocabulary · A1 to C2',
         title: ['French words', 'that stay with you'],
         intro: 'Learn words where you need them: at home, at the doctor’s, at a job interview. Match them, rank them, use them in a conversation, then test yourself in exam time.',
@@ -271,8 +271,8 @@ export const DRILL_COPY: Record<'en' | 'fr', DrillCopy> = {
   fr: {
     skill: {
       grammar: {
-        metaTitle: 'Exercices de grammaire française interactifs (A1 à C2) | Learn French with Natives',
-        metaDescription: 'Pratiquez la grammaire française du niveau débutant au niveau avancé : histoires à compléter, chasses aux erreurs, phrases à reconstruire et questions chronométrées comme au TCF et au TEF.',
+        metaTitle: 'Exercices de grammaire française interactifs, A1 à C2',
+        metaDescription: 'Exercices de grammaire française du A1 au C2 : histoires à compléter, erreurs à trouver, phrases à reconstruire et questions chronométrées (TCF, TEF).',
         eyebrow: 'Grammaire · A1 à C2',
         title: ['La grammaire', 'par la pratique'],
         intro: 'Complétez une histoire, traquez les fautes d’un mail, mettez chaque pronom à sa place. Chaque réponse est expliquée, puis quelques questions d’examen vous disent si vous êtes prêt.',
@@ -282,8 +282,8 @@ export const DRILL_COPY: Record<'en' | 'fr', DrillCopy> = {
         tryTitle: 'Essayez une question',
       },
       vocabulary: {
-        metaTitle: 'Exercices de vocabulaire français interactifs (A1 à C2) | Learn French with Natives',
-        metaDescription: 'Pratiquez le vocabulaire français du niveau débutant au niveau avancé : situations réelles, nuances, mots qui vont ensemble et questions chronométrées comme au TCF et au TEF.',
+        metaTitle: 'Exercices de vocabulaire français interactifs, A1 à C2',
+        metaDescription: 'Exercices de vocabulaire français du A1 au C2 : situations réelles, nuances, mots qui vont ensemble et questions chronométrées comme au TCF et au TEF.',
         eyebrow: 'Vocabulaire · A1 à C2',
         title: ['Des mots', 'qui restent'],
         intro: 'Apprenez les mots là où vous en avez besoin : à la maison, chez le médecin, en entretien. Associez-les, classez-les, utilisez-les dans une conversation, puis testez-vous dans le temps de l’examen.',

@@ -11,6 +11,7 @@
 // ~x~ letters or words not pronounced, ‿ a liaison or a linking, ↗ ↘ the
 // melody; [x] is left as is (phonetics). The recordings read `say`, never `show`.
 import type { Level, T, Voice } from '../../types';
+import type { EarIntro } from '../intro';
 
 export type EarVoice = Extract<Voice, 'f' | 'm'>;
 export type EarStep = 'pick' | 'fill' | 'situation';
@@ -36,6 +37,8 @@ export interface EarCourse {
   items: EarItem[];
   takeaway: T;
   locked?: 'visitor' | 'free' | 'premium';
+  /** With `locked`: what its public page says about it, in place of the exercise. */
+  intro?: EarIntro;
 }
 
 /** What the library needs, without the content. */

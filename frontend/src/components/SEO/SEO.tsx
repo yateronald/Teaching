@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { SITE_URL, type Lang } from '../Landing/landingContent';
+import { isLocalized, PREFIXED, publicAddress } from '../../locale/addresses';
 import { htmlLang } from '../../locale/core';
 
 /**
@@ -24,34 +25,38 @@ interface SEOProps {
   imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
-  /** Same page in other languages (hreflang). The first entry is also x-default. */
+  /** Same page in other languages (hreflang). The first entry is also x-default. Hindi and Punjabi are added by themselves (locale/addresses.ts). */
   alternates?: Partial<Record<Lang, string>>;
   jsonLd?: object;
   /** LCP image to preload (responsive). */
   preloadImage?: { href: string; srcSet?: string; sizes?: string; type?: string };
 }
 
-const OG_IMAGE = `${SITE_URL}/assets/og-image.png`;
-const OG_LOCALE: Record<Lang, string> = { en: 'en_CA', fr: 'fr_CA' };
-const HREFLANGS: Record<Lang, string[]> = { en: ['en'], fr: ['fr'] };
+const OG_IMAGE = `${SITE_URL}/assets/og-image-v2.jpg`;
+const OG_LOCALE: Record<string, string> = { en: 'en_CA', fr: 'fr_CA', hi: 'hi_IN', pa: 'pa_IN' };
 
 const SEO: React.FC<SEOProps> = ({
   lang = 'en', title, description, path = '/', image = OG_IMAGE, imageAlt = 'Learn French with Natives',
   type = 'website', noindex = false, alternates, jsonLd, preloadImage,
 }) => {
-  const canonical = `${SITE_URL}${path}`;
+  // A page read in Hindi or Punjabi is itself (/hi/…) when it has an address in that language, the English page otherwise.
+  const shown = htmlLang(lang);
+  const canonical = `${SITE_URL}${publicAddress(path)}`;
   const resolvedImage = /^https?:\/\//.test(image) ? image : `${SITE_URL}${image}`;
   const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-  const alt = alternates ? (Object.entries(alternates) as [Lang, string][]) : [];
+  const alt: [string, string][] = Object.entries(alternates ?? {});
+  if (alternates?.en && isLocalized(alternates.en)) for (const code of PREFIXED) alt.push([code, publicAddress(alternates.en, code)]);
+  /** The language of the address: a page without a Hindi address is, for the others, the English page. */
+  const own = publicAddress(path) === path ? lang : shown;
   return (
     <Helmet>
-      <html lang={htmlLang(lang)} />
+      <html lang={shown} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />
       {/* A page kept out of the index has no preferred address to declare. */}
       {!noindex && <link rel="canonical" href={canonical} />}
-      {alt.flatMap(([l, p]) => HREFLANGS[l].map(code => <link key={code} rel="alternate" hrefLang={code} href={`${SITE_URL}${p}`} />))}
+      {alt.map(([code, p]) => <link key={code} rel="alternate" hrefLang={code} href={`${SITE_URL}${p}`} />)}
       {alt.length > 0 && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${alt[0][1]}`} />}
 
       <meta property="og:type" content={type} />
@@ -63,8 +68,8 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={imageAlt} />
-      <meta property="og:locale" content={OG_LOCALE[lang]} />
-      {alt.filter(([l]) => l !== lang).map(([l]) => <meta key={l} property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+      <meta property="og:locale" content={OG_LOCALE[own]} />
+      {alt.filter(([l]) => l !== own).map(([l]) => <meta key={l} property="og:locale:alternate" content={OG_LOCALE[l]} />)}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />

@@ -22,7 +22,7 @@ import { TowerFloors } from '../games/TowerFloors';
 import { dayStamp } from '../games/words';
 import { hasAutostart, hubPath } from '../paths';
 import { setStoryVoice, useProgress } from '../progress';
-import { gameJsonLd } from '../schema';
+import { itemSeo } from '../practice/itemSeo';
 import { Crumbs, LearnShell, TeacherCta, useMounted } from '../shell';
 import { tx, type Lang } from '../types';
 import { UI } from '../ui';
@@ -74,7 +74,6 @@ export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autostart, mounted]);
 
-  const trail: [string, string][] = [[ui.home, lang === 'fr' ? '/fr/' : '/'], [ui.learnHome, hubPath(lang)], [g.crumb, gamesPath(lang)], [title, path]];
   const image = isStory ? 'story-airport' : 'games-hero';
   const cta = isStory
     ? (Object.keys(story).length ? `${g.resume} : ${tx(EPISODES[nextEpisode].title, lang)}` : g.storyStart)
@@ -85,10 +84,8 @@ export default function GamePage({ lang, game }: { lang: Lang; game: GameMeta })
       lang={lang}
       alternates={{ en: gamePath(game, 'en'), fr: gamePath(game, 'fr') }}
       seo={{
-        title: `${title}${lang === 'fr' ? ' : ' : ': '}${tx(game.tag, lang)} | Learn French with Natives`,
-        description: tx(game.description, lang).slice(0, 300),
+        ...itemSeo(`game:${game.id}`, lang)!,
         path,
-        jsonLd: gameJsonLd({ lang, path, name: title, description: tx(game.description, lang), trail, level: game.level }),
         image: absoluteMediaUrl(imageUrl(image)),
       }}
     >

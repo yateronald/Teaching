@@ -29,33 +29,14 @@ import type { DrillMeta, DrillSkill } from './practice/drills/types';
 import type { TextMeta } from './practice/types';
 import type { CategoryMeta, CourseMeta, Lang, Lesson, Level } from './types';
 import { accountPageOf, type AccountPage } from './account/paths';
+import { HABIT_SLUG, PROGRESS_SLUG, habitPath, progressPath, type HabitPage } from './memberPaths';
 import { STUDY_GOALS, type StudyGoalId } from './studyPath/types';
 
 export { LEARN_BASE, categoryPath, coursePath };
+export { HABIT_SLUG, PROGRESS_SLUG, habitPath, progressPath, type HabitPage };
 
 export const PLACEMENT_SLUG: Record<Lang, string> = { en: 'french-level-test', fr: 'test-de-niveau' };
-export const PROGRESS_SLUG: Record<Lang, string> = { en: 'my-progress', fr: 'ma-progression' };
 export const LIBRARY_SLUG: Record<Lang, string> = { en: 'library', fr: 'bibliotheque' };
-/** The learner's own spaces (signed in): word review, mistakes, welcome flow, AI conversation, email choices. */
-export const HABIT_SLUG = {
-  words: { en: 'my-words', fr: 'mes-mots' },
-  mistakes: { en: 'my-mistakes', fr: 'mes-erreurs' },
-  welcome: { en: 'welcome', fr: 'bienvenue' },
-  conversation: { en: 'ai-conversation', fr: 'conversation-ia' },
-  emails: { en: 'email-preferences', fr: 'preferences-email' },
-  points: { en: 'my-points', fr: 'mes-points' },
-  // The Exam section: practice (the four TCF skills) and the learner's exam dashboard.
-  examPractice: { en: 'exam-practice', fr: 'entrainement-examen' },
-  examDashboard: { en: 'exam-dashboard', fr: 'tableau-de-bord-examen' },
-  // Help: the learner's tickets (a conversation with the team), and their feedback on the platform.
-  // The same addresses are written in the support emails (backend/services/learnSupportMail.js).
-  support: { en: 'support', fr: 'assistance' },
-  feedback: { en: 'feedback', fr: 'avis' },
-  // Online meetings with the team, and the learner's requests for one. Also written in the
-  // meeting emails (backend/services/learnMeetingsMail.js).
-  meetings: { en: 'meetings', fr: 'reunions' },
-} as const satisfies Record<string, Record<Lang, string>>;
-export type HabitPage = keyof typeof HABIT_SLUG;
 /**
  * The AI conversation partner is disabled on the website (owner's decision,
  * 2026-12-02): no page, no dashboard tile, the server refuses it too
@@ -72,9 +53,7 @@ export const hasAutostart = (state: unknown) => !!(state as { autostart?: boolea
 
 export const hubPath = (lang: Lang) => LEARN_BASE[lang];
 export const placementPath = (lang: Lang) => `${LEARN_BASE[lang]}${PLACEMENT_SLUG[lang]}/`;
-export const progressPath = (lang: Lang) => `${LEARN_BASE[lang]}${PROGRESS_SLUG[lang]}/`;
 export const libraryPath = (lang: Lang) => `${LEARN_BASE[lang]}${LIBRARY_SLUG[lang]}/`;
-export const habitPath = (page: HabitPage, lang: Lang) => `${LEARN_BASE[lang]}${HABIT_SLUG[page][lang]}/`;
 export const libraryCollectionPath = (col: Pick<LibraryCollection, 'slug'>, lang: Lang) => `${libraryPath(lang)}${col.slug[lang]}/`;
 export const lessonPath = (course: CourseMeta, lesson: Lesson, lang: Lang) => `${coursePath(course, lang)}${lesson.slug[lang]}/`;
 /** The final assessment of a course has its own address. */

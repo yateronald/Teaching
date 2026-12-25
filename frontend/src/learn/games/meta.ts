@@ -66,7 +66,7 @@ export const GAMES: GameMeta[] = [
     id: 'tower',
     slug: { en: 'la-tour', fr: 'la-tour' },
     title: b('La Tour', 'La Tour'),
-    tag: b('Level climb · A1 → C2', 'Ascension · A1 → C2'),
+    tag: b('Level climb', 'Ascension'),
     tagline: b('Six floors, one per level. How high can your French climb?', 'Six étages, un par niveau. Jusqu’où votre français peut-il monter ?'),
     description: b(
       'A climbing game that estimates your French level. Each floor of the tower is a level, from the ground floor (A1) to the summit (C2): six quick challenges (grammar, listening, vocabulary, reading, a twist and a mini-game: dictation, pairs, quick sort or a chat reply), then a gate that decides whether you take the lift. Three hearts, a timer, combos and three helps. At the end you see the level you reached, your skills, your mistakes explained and the courses to go further. A new tower of the day every day.',

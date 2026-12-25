@@ -117,10 +117,12 @@ export function LoginTrackReminder({ lang, context = 'roadmap', variant = 'banne
   const { pathname, search } = useLocation();
   const [dismissed, setDismissed] = useState(false);
 
-  if (!mounted || account.status === 'unknown' || account.user) return null;
+  // Drawn from the start for a visitor, so that nothing moves when the account answers. On a
+  // device where someone signed in (mode null until the answer) it waits: they must not see it.
+  if (account.user || account.mode === null) return null;
   if (variant === 'player' && dismissed) return null;
 
-  const returnTo = nextPath ?? `${pathname}${search}`;
+  const returnTo = nextPath ?? `${pathname}${mounted ? search : ''}`;
   const signInHref = accountPath('signIn', lang, returnTo);
   const signUpHref = accountPath('signUp', lang, returnTo);
   const c = COPY[lang][context];
@@ -128,7 +130,7 @@ export function LoginTrackReminder({ lang, context = 'roadmap', variant = 'banne
 
   if (variant === 'player') {
     return (
-      <div className={`ax-track-player${className ? ` ${className}` : ''}`} role="status">
+      <div className={`ax-track-player${className ? ` ${className}` : ''}`} role="status" data-nosnippet="">
         <span className="ax-track-player-msg">
           <ExclamationCircleFilled aria-hidden />
           <span>{c.player}</span>
@@ -154,6 +156,7 @@ export function LoginTrackReminder({ lang, context = 'roadmap', variant = 'banne
     <aside
       className={`ax-track-rem is-${variant}${className ? ` ${className}` : ''}`}
       aria-label={c.title}
+      data-nosnippet=""
     >
       <div className="ax-track-rem-main">
         <div className="ax-track-rem-ico" aria-hidden>

@@ -13,13 +13,14 @@ import { openPremiumModal } from '../account/premiumModal';
 import { LockActionPill } from '../account/PremiumWidget';
 import { freeForAllCopy, isTierLocked, useAccount } from '../account/store';
 import { TOPIC_PATHS } from '../../components/Landing/sitePages';
-import { CATEGORIES, categoryPath, imageUrl } from '../categories';
+import { CATEGORIES, categoryPath, hasOwnTitle, imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { COURSES, coursePath, pathCourses } from '../catalog';
 import { TEF_PILLARS, tefPillarOf, type TefPillarId } from '../catalogTef100';
 import { AUTOSTART, hubPath, placementPath } from '../paths';
 import { courseDone, useProgress } from '../progress';
 import { categoryJsonLd } from '../schema';
+import { categorySeo } from '../seoText';
 import { LEVEL_COPY, categoryLevelPath, categoryLevels } from '../levels';
 import { Crumbs, LearnShell, LevelChip, TeacherCta, useMounted } from '../shell';
 import { LEVELS, tx, type CategoryMeta, type CourseMeta, type Lang, type Level } from '../types';
@@ -108,7 +109,7 @@ function PathCourseCard({
     <article className={`lx-course-card is-path-card${locked ? ' ax-locked-card' : ''}`}>
       <div className={`lx-cc-img${locked ? ' ax-locked-media' : ''}`}>
         <img src={imageUrl(course.image, 640)} alt="" loading="lazy" width="640" height="360" />
-        <LevelChip level={course.level} size="sm" />
+        {!hasOwnTitle(course.image) && <LevelChip level={course.level} size="sm" />}
         <span className="lx-cc-step-badge">{ui.category.stepLabel(index + 1)}</span>
         {course.popular && !done && !locked && <span className="lx-cc-flag">{ui.popular}</span>}
         {passed && <span className="lx-cc-flag is-done"><CheckCircleFilled /> {ui.completed}</span>}
@@ -252,8 +253,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
       lang={lang}
       alternates={{ en: categoryPath(category, 'en'), fr: categoryPath(category, 'fr') }}
       seo={{
-        title: ui.category.metaTitle(name),
-        description: tx(category.description, lang).slice(0, 300),
+        ...categorySeo(category, lang),
         path: categoryPath(category, lang),
         jsonLd: categoryJsonLd(category, lang),
         image: absoluteMediaUrl(imageUrl(category.image)),
@@ -305,7 +305,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
             )}
           </div>
           <div className="lx-cat-media">
-            <figure className="lx-cat-img">
+            <figure className={`lx-cat-img${category.poster ? ' is-poster' : ''}`}>
               <img src={imageUrl(category.image)} alt="" width="1200" height="675" fetchPriority="high" />
             </figure>
             <div className="lx-cat-badge-card" aria-hidden>
@@ -324,7 +324,7 @@ export default function CategoryPage({ lang, category }: { lang: Lang; category:
         <section className="lx-cat-spotlight-sec" aria-label={ui.category.spotlightEyebrow}>
           <div className="lp-wrap">
             <div className={`lx-cat-spotlight${spotlightLocked ? ' ax-locked-card' : ''}`}>
-              <div className={`lx-cat-spot-media${spotlightLocked ? ' ax-locked-media' : ''}`}>
+              <div className={`lx-cat-spot-media${category.poster ? ' is-poster' : ''}${spotlightLocked ? ' ax-locked-media' : ''}`}>
                 <img src={imageUrl(spotlightCourse.image, 640)} alt="" width="640" height="360" />
                 <span className="lx-cat-spot-step">{ui.category.stepLabel(spotlightIdx + 1)}</span>
               </div>

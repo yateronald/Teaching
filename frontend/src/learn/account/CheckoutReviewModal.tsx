@@ -6,8 +6,6 @@ import {
   CheckOutlined, CloseOutlined, CrownFilled, ExperimentOutlined, LoadingOutlined,
   LockOutlined, SafetyCertificateOutlined, TagFilled,
 } from '@ant-design/icons';
-import { COURSES } from '../catalog';
-import { DICTATIONS } from '../practice/dictation/catalog';
 import type { Lang } from '../types';
 import type { ApiError } from './api';
 import {
@@ -29,6 +27,9 @@ export interface CheckoutReviewModalProps {
   eeCredits: number;
   eoCredits: number;
   userEmail: string;
+  /** How many courses and dictations a plan opens: given by the page, this window does not bring the catalogues. */
+  courseCount: number;
+  dictationCount: number;
   isExtension?: boolean;
   autoStart?: boolean;
   availablePeriods?: Record<BillingPeriod, PlanPeriodOffer>;
@@ -170,6 +171,8 @@ export function CheckoutReviewModal({
   eeCredits,
   eoCredits,
   userEmail,
+  courseCount,
+  dictationCount,
   isExtension = false,
   autoStart = false,
   availablePeriods,
@@ -321,10 +324,10 @@ export function CheckoutReviewModal({
   const formattedPay = priced ? formatPrice(priced.amount_after, priced.currency, lang) : formattedTotal;
   const formattedPerMo = formatPrice(Math.round(currentOffer.amount / months), currentOffer.currency, lang);
   const bullets = tier === 'premium'
-    ? t.premiumBullets(COURSES.length, offerEe, offerEo, months)
+    ? t.premiumBullets(courseCount, offerEe, offerEo, months)
     : tier === 'exam'
       ? t.examBullets(offerEe, offerEo)
-      : t.standardBullets(COURSES.length, DICTATIONS.length);
+      : t.standardBullets(courseCount, dictationCount);
 
   const activePeriodCount = availablePeriods
     ? PERIOD_KEYS.filter(k => availablePeriods[k]?.active).length

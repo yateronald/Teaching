@@ -5,6 +5,8 @@ import { COURSES } from './catalog';
 // Live totals, so the marketing copy follows the catalogue as courses are added.
 const N_COURSES = COURSES.length;
 const N_LESSONS = COURSES.reduce((n, c) => n + c.lessonCount, 0);
+/** The Canadian scale (CLB, in French NCLC) beside the European levels, roughly. */
+const CLB: Record<Exclude<Level, 'C2'>, string> = { A1: '1–2', A2: '3–4', B1: '5–6', B2: '7–8', C1: '9–10' };
 
 type Cta = [title: string, text: string, button: string];
 
@@ -33,11 +35,11 @@ const en = {
   popular: 'Popular',
 
   hub: {
-    metaTitle: `Free French Courses Online: ${N_COURSES} Interactive Courses from A1 to C2 | Learn French with Natives`,
-    metaDescription: `Learn French with ${N_COURSES} interactive courses: beginner French, grammar, spelling, listening, reading, pronunciation, conversation, expressions & idioms, TCF Canada, TEF, DELF and business French. Quizzes, native audio, speaking practice. Start free: the first module of every path is free.`,
-    eyebrow: 'Free French courses',
+    metaTitle: 'French Courses Online, A1 to C2 | Learn French with Natives',
+    metaDescription: `${N_COURSES} online French courses from A1 to C2: grammar, listening, speaking, TCF, TEF and DELF. Start free: the first module of every path is free.`,
+    eyebrow: 'Online French courses',
     title: ['Learn French by doing,', 'one lesson at a time.'],
-    sub: `${N_COURSES} interactive courses designed by our teaching team, from your very first words to C2 level in TCF and TEF Canada. You listen to French voices, speak, build sentences and get instant feedback. Free, with no account.`,
+    sub: `${N_COURSES} interactive courses designed by our teaching team, from your very first words to C2 level in TCF and TEF Canada. You listen to French voices, speak, build sentences and get instant feedback. The first module of every path is free.`,
     ctaTest: 'Find my level: free test',
     ctaBrowse: 'Browse the courses',
     stats: [[String(N_COURSES), 'courses'], [String(N_LESSONS), 'interactive lessons'], ['A1 → C2', 'every level'], ['0 $', 'to start']] as [string, string][],
@@ -45,7 +47,7 @@ const en = {
     continueCta: 'Resume',
     pathsEyebrow: 'Learning paths',
     pathsTitle: 'Fourteen paths, one goal: speaking French with confidence',
-    pathsSub: 'Choose a path, or filter by level below. Every course is short (about 40 minutes), interactive and free.',
+    pathsSub: 'Choose a path, or filter by level below. Every course is short (about 40 minutes) and interactive.',
     explore: 'Explore',
     tryEyebrow: 'Try it now',
     tryTitle: 'A lesson is something you do, not something you read',
@@ -75,11 +77,11 @@ const en = {
     search: 'Search a course: grammar, TCF, listening…',
     noResult: 'No course matches. Try another word or level.',
     teacherEyebrow: 'Go further',
-    teacherTitle: 'Free courses get you started. A teacher gets you there.',
+    teacherTitle: 'Online courses get you started. A teacher gets you there.',
     teacherSub: 'Our native teachers build on what you practise here: live classes, corrected writing and speaking, and full exam simulations scored like the real TCF Canada.',
     teacherPoints: ['A level assessment and a plan for your target CLB', 'Live classes online or in person', 'Your writing and speaking corrected by a certified teacher'],
     faqEyebrow: 'Questions',
-    faqTitle: 'About the free courses',
+    faqTitle: 'About the online courses',
     /** Answers that replace the access ones while the courses are free for everyone. */
     faqFree: {
       'What is free?': 'Right now, every lesson, practice activity and game is free. Sign in to track your progress, pass sequential module assessments, sit a path’s final exam and earn its certificate. The first module of every path stays free when Premium access is enabled.',
@@ -96,12 +98,11 @@ const en = {
   },
 
   category: {
-    metaTitle: (name: string) => `${name}: Free Online French Courses | Learn French with Natives`,
     coursesIn: 'Courses in this path',
     teacherAsk: 'Want a teacher for this?',
     relatedLink: 'See our classes',
     sideTitle: 'Learn faster with a native teacher',
-    sideText: 'Free courses are a great start. With a teacher you get a plan, live practice and personal correction.',
+    sideText: 'Online courses are a great start. With a teacher you get a plan, live practice and personal correction.',
     startPath: 'Start this path',
     continuePath: 'Continue path',
     browseCurriculum: 'Browse curriculum',
@@ -123,11 +124,8 @@ const en = {
   },
 
   levelPage: {
-    metaTitle: (lvl: string, name: string) => `Free French Courses, Level ${lvl} (${name}) | Learn French with Natives`,
-    metaTitleCat: (cat: string, lvl: string) => `${cat}, Level ${lvl}: Free Lessons | Learn French with Natives`,
-    metaDescription: (lvl: string, n: number) => `${n} interactive French courses and lessons at level ${lvl}: native audio, exercises with instant feedback, speaking practice. Start free with the first module of every path.`,
     eyebrow: 'French by level',
-    h1: (lvl: string, name: string) => `Free French courses, level ${lvl} (${name})`,
+    h1: (lvl: string, name: string) => `French courses, level ${lvl} (${name})`,
     h1Cat: (cat: string, lvl: string) => `${cat}, level ${lvl}`,
     canDo: (lvl: string) => `What you can do at ${lvl}`,
     lessonsTitle: (lvl: string) => `Exam lessons at level ${lvl}`,
@@ -143,7 +141,6 @@ const en = {
   },
 
   course: {
-    metaTitle: (title: string, level: string) => `${title}${title.includes(`(${level})`) ? '' : ` (${level})`}: Free Interactive French Course | Learn French with Natives`,
     outcomes: 'What you will be able to do',
     syllabus: 'Lessons',
     startCourse: 'Start the course',
@@ -203,8 +200,7 @@ const en = {
   },
 
   lesson: {
-    metaTitle: (lesson: string, course: string, premium = false) => `${lesson} | ${course} (${premium ? 'Premium French lesson' : 'free French lesson'})`,
-    objectives: 'In this lesson you will',
+    objectives: 'What this lesson covers',
     start: 'Start the lesson',
     restart: 'Do it again',
     notes: 'Lesson summary',
@@ -324,15 +320,15 @@ const en = {
     print: 'Print or save as PDF',
     certTitle: 'Certificate of completion',
     certIntro: 'This certifies that',
-    certBody: (course: string) => `has completed the free interactive course “${course}”`,
+    certBody: (course: string) => `has completed the interactive course “${course}”`,
     certScore: (pct: number) => `with a final score of ${pct}%`,
     certNote: 'Learn French with Natives · learnfrenchwithnatives.com · This certificate attests completion of an online course; it is not an official language diploma.',
     retry: 'Try again',
   },
 
   placement: {
-    metaTitle: 'Free French Level Test (A1 to C1) with Instant Result | Learn French with Natives',
-    metaDescription: 'Test your French level for free in about 10 minutes: listening, grammar, vocabulary and reading questions from A1 to C1. Instant CEFR estimate and course recommendations. No sign-up.',
+    metaTitle: 'Free French Level Test, A1 to C1 | Learn French with Natives',
+    metaDescription: 'Test your French level for free in about 10 minutes: listening, grammar, vocabulary and reading, A1 to C1. Instant CEFR estimate, no sign-up.',
     eyebrow: 'Free level test',
     title: 'What is your French level?',
     sub: 'About 10 minutes, 20 questions that adapt to your answers: listening, grammar, vocabulary and reading, from A1 to C1. You get an estimate of your CEFR level and the courses that suit you.',
@@ -344,9 +340,18 @@ const en = {
     resultNote: 'This estimate comes from a short online test. A teacher can assess your four skills precisely in a free demo.',
     recommended: 'Recommended courses for you',
     clb: 'For Canadian immigration',
-    clbText: (lvl: Level) => ({ A1: 'roughly CLB 1–2', A2: 'roughly CLB 3–4', B1: 'roughly CLB 5–6', B2: 'roughly CLB 7–8', C1: 'roughly CLB 9–10', C2: 'CLB 10 and above' })[lvl],
+    clbText: (lvl: Level) => (lvl === 'C2' ? 'CLB 10 and above' : `roughly CLB ${CLB[lvl]}`),
     retake: 'Retake the test',
     ctaTitle: 'Get your real level from a teacher',
+    guideTitle: 'What you can do at each level',
+    guideText: 'The test stops as soon as it has found your level. Here is what each one means, with the courses that go with it.',
+    levelCourses: (lvl: string) => `Level ${lvl} courses`,
+    faqTitle: 'Questions about the test',
+    faq: [
+      ['How does the test work?', 'You start with four questions at level A1: listening, reading, grammar and vocabulary. With at least three right answers, you go on to the next level. If not, the test stops and shows your level. There are 20 questions at most.'],
+      ['Does this test replace an official exam?', 'No. It gives an estimate that helps you choose your courses. For immigration, citizenship or studies, you need an official exam such as the TCF, the TEF or the DELF.'],
+      ['Can I take the test again?', 'Yes, as often as you like, and without an account. With a free account, your result is saved and your study path starts at your level.'],
+    ] as [string, string][],
     descriptions: {
       A1: 'You understand and use familiar everyday expressions and very simple phrases.',
       A2: 'You communicate in simple, routine tasks and describe your background in simple terms.',
@@ -358,7 +363,7 @@ const en = {
   },
 
   progress: {
-    metaTitle: 'My progress | Free French courses',
+    metaTitle: 'My progress | Learn French with Natives',
     title: 'My progress',
     sub: 'Tracked and synced automatically on your signed-in account.',
     xp: 'XP',
@@ -433,11 +438,11 @@ const fr: UiCopy = {
   popular: 'Populaire',
 
   hub: {
-    metaTitle: `Cours de français gratuits en ligne : ${N_COURSES} cours interactifs du A1 au C2 | Learn French with Natives`,
-    metaDescription: `Apprenez le français avec ${N_COURSES} cours interactifs : débutant, grammaire, orthographe, compréhension orale, compréhension écrite, prononciation, conversation, expressions françaises, TCF Canada, TEF, DELF et français professionnel. Quiz, audio natif, pratique de l’oral. Commencez gratuitement : le premier module de chaque parcours est gratuit.`,
-    eyebrow: 'Cours de français gratuits',
+    metaTitle: 'Cours de français en ligne, du niveau A1 au niveau C2',
+    metaDescription: `${N_COURSES} cours de français en ligne du A1 au C2 : grammaire, écoute, oral, TCF, TEF, DELF. Le premier module de chaque parcours est gratuit.`,
+    eyebrow: 'Cours de français en ligne',
     title: ['Apprenez le français en pratiquant,', 'une leçon à la fois.'],
-    sub: `${N_COURSES} cours interactifs conçus par notre équipe pédagogique, de vos tout premiers mots jusqu’au niveau C2 du TCF et du TEF Canada. Vous écoutez des voix françaises, parlez, construisez des phrases et recevez une correction immédiate. Gratuit, sans compte.`,
+    sub: `${N_COURSES} cours interactifs conçus par notre équipe pédagogique, de vos tout premiers mots jusqu’au niveau C2 du TCF et du TEF Canada. Vous écoutez des voix françaises, parlez, construisez des phrases et recevez une correction immédiate. Le premier module de chaque parcours est gratuit.`,
     ctaTest: 'Connaître mon niveau : test gratuit',
     ctaBrowse: 'Voir les cours',
     stats: [[String(N_COURSES), 'cours'], [String(N_LESSONS), 'leçons interactives'], ['A1 → C2', 'tous les niveaux'], ['0 €', 'pour commencer']],
@@ -445,7 +450,7 @@ const fr: UiCopy = {
     continueCta: 'Reprendre',
     pathsEyebrow: 'Parcours',
     pathsTitle: 'Quatorze parcours, un objectif : parler français avec assurance',
-    pathsSub: 'Choisissez un parcours, ou filtrez par niveau plus bas. Chaque cours est court (environ 40 minutes), interactif et gratuit.',
+    pathsSub: 'Choisissez un parcours, ou filtrez par niveau plus bas. Chaque cours est court (environ 40 minutes) et interactif.',
     explore: 'Explorer',
     tryEyebrow: 'Essayez maintenant',
     tryTitle: 'Une leçon, ça se fait, ça ne se lit pas',
@@ -475,11 +480,11 @@ const fr: UiCopy = {
     search: 'Chercher un cours : grammaire, TCF, écoute…',
     noResult: 'Aucun cours ne correspond. Essayez un autre mot ou un autre niveau.',
     teacherEyebrow: 'Aller plus loin',
-    teacherTitle: 'Les cours gratuits vous lancent. Un professeur vous fait arriver.',
+    teacherTitle: 'Les cours en ligne pour bien démarrer, un professeur pour aller plus loin.',
     teacherSub: 'Nos professeurs natifs prolongent ce que vous pratiquez ici : cours en direct, écrits et oraux corrigés, et simulations d’examen complètes notées comme le vrai TCF Canada.',
     teacherPoints: ['Une évaluation de niveau et un plan vers votre NCLC cible', 'Des cours en direct, en ligne ou en présentiel', 'Vos écrits et vos oraux corrigés par un professeur certifié'],
     faqEyebrow: 'Questions',
-    faqTitle: 'À propos des cours gratuits',
+    faqTitle: 'À propos des cours en ligne',
     faqFree: {
       'Qu’est-ce qui est gratuit ?': 'Pour le moment, toutes les leçons, activités et tous les jeux sont gratuits. Connectez-vous pour enregistrer votre progression, valider chaque module dans l’ordre, passer l’examen final du parcours et obtenir votre certificat. Le premier module de chaque parcours restera gratuit après l’activation de l’accès Premium.',
       'Faut-il créer un compte ?': 'Vous pouvez essayer les leçons ouvertes en tant qu’invité, mais la connexion est requise pour enregistrer vos résultats, débloquer les modules suivants et obtenir vos certificats officiels.',
@@ -495,12 +500,11 @@ const fr: UiCopy = {
   },
 
   category: {
-    metaTitle: name => `${name} : cours de français gratuits en ligne | Learn French with Natives`,
     coursesIn: 'Les cours de ce parcours',
     teacherAsk: 'Envie d’un professeur pour ça ?',
     relatedLink: 'Voir nos cours',
     sideTitle: 'Progressez plus vite avec un professeur natif',
-    sideText: 'Les cours gratuits sont un excellent départ. Avec un professeur, vous avez un plan, de la pratique en direct et une correction personnalisée.',
+    sideText: 'Les cours en ligne sont un excellent départ. Avec un professeur, vous avez un plan, de la pratique en direct et une correction personnalisée.',
     startPath: 'Commencer ce parcours',
     continuePath: 'Continuer ce parcours',
     browseCurriculum: 'Voir le programme',
@@ -522,11 +526,8 @@ const fr: UiCopy = {
   },
 
   levelPage: {
-    metaTitle: (lvl: string, name: string) => `Cours de français gratuits niveau ${lvl} (${name}) | Learn French with Natives`,
-    metaTitleCat: (cat: string, lvl: string) => `${cat}, niveau ${lvl} : leçons gratuites | Learn French with Natives`,
-    metaDescription: (lvl: string, n: number) => `${n} cours et leçons de français interactifs au niveau ${lvl} : audio natif, exercices corrigés immédiatement, pratique de l’oral. Commencez gratuitement avec le premier module de chaque parcours.`,
     eyebrow: 'Le français par niveau',
-    h1: (lvl: string, name: string) => `Cours de français gratuits, niveau ${lvl} (${name})`,
+    h1: (lvl: string, name: string) => `Cours de français, niveau ${lvl} (${name})`,
     h1Cat: (cat: string, lvl: string) => `${cat}, niveau ${lvl}`,
     canDo: (lvl: string) => `Ce que vous savez faire au niveau ${lvl}`,
     lessonsTitle: (lvl: string) => `Leçons d’examen au niveau ${lvl}`,
@@ -542,7 +543,6 @@ const fr: UiCopy = {
   },
 
   course: {
-    metaTitle: (title, level) => `${title}${title.includes(`(${level})`) ? '' : ` (${level})`} : cours de français interactif gratuit | Learn French with Natives`,
     outcomes: 'Ce que vous saurez faire',
     syllabus: 'Leçons',
     startCourse: 'Commencer le cours',
@@ -602,8 +602,7 @@ const fr: UiCopy = {
   },
 
   lesson: {
-    metaTitle: (lesson, course, premium = false) => `${lesson} | ${course} (${premium ? 'leçon de français Premium' : 'leçon de français gratuite'})`,
-    objectives: 'Dans cette leçon, vous allez',
+    objectives: 'Au programme de cette leçon',
     start: 'Commencer la leçon',
     restart: 'Refaire la leçon',
     notes: 'Résumé de la leçon',
@@ -723,15 +722,15 @@ const fr: UiCopy = {
     print: 'Imprimer ou enregistrer en PDF',
     certTitle: 'Certificat de réussite',
     certIntro: 'Nous certifions que',
-    certBody: course => `a terminé le cours interactif gratuit « ${course} »`,
+    certBody: course => `a terminé le cours interactif « ${course} »`,
     certScore: pct => `avec un score final de ${pct} %`,
     certNote: 'Learn French with Natives · learnfrenchwithnatives.com · Ce certificat atteste la réussite d’un cours en ligne ; ce n’est pas un diplôme de langue officiel.',
     retry: 'Réessayer',
   },
 
   placement: {
-    metaTitle: 'Test de niveau de français gratuit (A1 à C1) avec résultat immédiat | Learn French with Natives',
-    metaDescription: 'Testez gratuitement votre niveau de français en 10 minutes environ : compréhension orale, grammaire, vocabulaire et lecture du A1 au C1. Estimation immédiate de votre niveau CECR et cours recommandés. Sans inscription.',
+    metaTitle: 'Test de niveau de français en ligne gratuit, du A1 au C1',
+    metaDescription: 'Testez gratuitement votre français en une dizaine de minutes : écoute, grammaire, vocabulaire et lecture, du A1 au C1. Résultat immédiat, sans inscription.',
     eyebrow: 'Test de niveau gratuit',
     title: 'Quel est votre niveau de français ?',
     sub: 'Environ 10 minutes, 20 questions qui s’adaptent à vos réponses : écoute, grammaire, vocabulaire et lecture, du A1 au C1. Vous obtenez une estimation de votre niveau du CECR et les cours qui vous conviennent.',
@@ -743,9 +742,18 @@ const fr: UiCopy = {
     resultNote: 'Cette estimation vient d’un court test en ligne. Un professeur peut évaluer précisément vos quatre compétences lors d’une démo gratuite.',
     recommended: 'Les cours recommandés pour vous',
     clb: 'Pour l’immigration au Canada',
-    clbText: lvl => ({ A1: 'environ NCLC 1–2', A2: 'environ NCLC 3–4', B1: 'environ NCLC 5–6', B2: 'environ NCLC 7–8', C1: 'environ NCLC 9–10', C2: 'NCLC 10 et plus' })[lvl],
+    clbText: lvl => (lvl === 'C2' ? 'NCLC 10 et plus' : `environ NCLC ${CLB[lvl]}`),
     retake: 'Repasser le test',
     ctaTitle: 'Connaître votre vrai niveau avec un professeur',
+    guideTitle: 'Ce que vous savez faire à chaque niveau',
+    guideText: 'Le test s’arrête dès qu’il a trouvé votre niveau. Voici ce que chacun signifie, avec les cours qui lui correspondent.',
+    levelCourses: (lvl: string) => `Cours de niveau ${lvl}`,
+    faqTitle: 'Vos questions sur le test',
+    faq: [
+      ['Comment se passe le test ?', 'Vous commencez par quatre questions de niveau A1 : écoute, lecture, grammaire et vocabulaire. Avec au moins trois bonnes réponses, vous passez au niveau suivant. Sinon, le test s’arrête et affiche votre niveau. Il compte 20 questions au maximum.'],
+      ['Ce test remplace-t-il un examen officiel ?', 'Non. Il donne une estimation pour choisir vos cours. Pour l’immigration, la citoyenneté ou les études, il faut passer un examen officiel comme le TCF, le TEF ou le DELF.'],
+      ['Puis-je refaire le test ?', 'Oui, autant de fois que vous le souhaitez, et sans compte. Avec un compte gratuit, votre résultat est enregistré et votre parcours commence à votre niveau.'],
+    ] as [string, string][],
     descriptions: {
       A1: 'Vous comprenez et utilisez des expressions familières et des phrases très simples.',
       A2: 'Vous communiquez lors de tâches simples et habituelles et décrivez votre environnement avec des moyens simples.',
@@ -757,7 +765,7 @@ const fr: UiCopy = {
   },
 
   progress: {
-    metaTitle: 'Ma progression | Cours de français gratuits',
+    metaTitle: 'Ma progression | Learn French with Natives',
     title: 'Ma progression',
     sub: 'Suivie et enregistrée automatiquement sur votre compte connecté.',
     xp: 'XP',

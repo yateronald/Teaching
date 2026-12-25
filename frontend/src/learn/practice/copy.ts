@@ -13,8 +13,8 @@ const en = {
 
   /** The practice space home (/learn/practice/) and its block on the free-courses home. */
   practice: {
-    metaTitle: 'Free French Practice: Reading, Listening and More (A1 to C1) | Learn French with Natives',
-    metaDescription: 'Practise French for free on real documents: texts read aloud, listening exercises and reading missions from A1 to C1, with every answer corrected and explained.',
+    metaTitle: 'French Practice: Reading, Listening, Dictation and Grammar',
+    metaDescription: 'Practise French from A1 to C2: texts read aloud, listening, dictations, grammar and vocabulary exercises, with every answer corrected and explained.',
     eyebrow: 'Practice space',
     title: ['Practise your French,', 'skill by skill'] as [string, string],
     intro: 'The courses teach you French; here you use it. Choose a skill and your level, work on real documents (messages, articles, announcements, interviews) and check your answers: each one is corrected and explained, with the passage that proves it.',
@@ -68,8 +68,8 @@ const en = {
   },
 
   library: {
-    metaTitle: 'French Reading Practice: Texts with Audio and Questions (A1 to C1) | Learn French with Natives',
-    metaDescription: 'Free French reading practice from A1 to C1, with synchronized audio and comprehension questions that show the evidence for each answer.',
+    metaTitle: 'French Reading Practice with Audio and Questions, A1 to C1',
+    metaDescription: 'French reading practice from A1 to C1: short texts read aloud, with comprehension questions and corrections that show where the text gives the answer.',
     eyebrow: 'Reading · texts with audio',
     title: ['French texts', 'to read and to hear'] as [string, string],
     intro: 'From everyday messages at A1 to more demanding articles and stories at C1. Read along as each sentence lights up, tap a word for help, then check your understanding with answers linked to the text.',
@@ -108,8 +108,6 @@ const en = {
   },
 
   text: {
-    metaTitle: (title: string, level: string) => `${title}: French Reading Text (${level}) with Audio and Questions`,
-    metaDescription: (sub: string) => `${sub} Free French reading practice with audio and comprehension questions.`,
     eyebrow: 'Reading',
     back: 'All texts',
     before: 'Before you read',
@@ -205,8 +203,8 @@ const fr: Copy = {
   promoCta: 'Ouvrir la bibliothèque de lecture',
 
   practice: {
-    metaTitle: 'Pratique du français gratuite : lecture, écoute et plus (A1 à C1) | Learn French with Natives',
-    metaDescription: 'Pratiquez le français gratuitement sur de vrais documents : textes lus à voix haute, exercices d’écoute et missions de lecture du A1 au C1, avec des corrections expliquées.',
+    metaTitle: 'Pratique du français : lecture, écoute, dictée et grammaire',
+    metaDescription: 'Pratiquez le français du A1 au C2 : textes lus à voix haute, écoute, dictées, grammaire et vocabulaire, avec des corrections toujours expliquées.',
     eyebrow: 'Espace pratique',
     title: ['Pratiquez votre français,', 'compétence par compétence'],
     intro: 'Les cours vous apprennent le français ; ici, vous l’utilisez. Choisissez une compétence et votre niveau, travaillez sur de vrais documents (messages, articles, annonces, interviews) et vérifiez vos réponses : chacune est corrigée et expliquée, avec le passage qui la justifie.',
@@ -260,8 +258,8 @@ const fr: Copy = {
   },
 
   library: {
-    metaTitle: 'Compréhension écrite : textes en français avec audio et questions (A1 à C1) | Learn French with Natives',
-    metaDescription: 'Entraînement gratuit à la compréhension écrite du A1 au C1 : textes avec audio synchronisé, questions et corrections justifiées par le texte.',
+    metaTitle: 'Textes en français avec audio et questions, du A1 au C1',
+    metaDescription: 'Entraînez-vous à la compréhension écrite du A1 au C1 : de courts textes lus à voix haute, des questions et des corrections justifiées par le texte.',
     eyebrow: 'Lecture · textes avec audio',
     title: ['Des textes en français', 'à lire et à écouter'],
     intro: 'Des messages du quotidien au niveau A1, des articles et des récits plus exigeants au niveau C1. Suivez le texte pendant que chaque phrase s’illumine, touchez un mot pour le comprendre, puis retrouvez les passages qui justifient vos réponses.',
@@ -300,8 +298,6 @@ const fr: Copy = {
   },
 
   text: {
-    metaTitle: (title: string, level: string) => `${title} : texte en français (${level}) avec audio et questions`,
-    metaDescription: (sub: string) => `${sub} Compréhension écrite gratuite avec audio et questions de compréhension.`,
     eyebrow: 'Lecture',
     back: 'Tous les textes',
     before: 'Avant de lire',

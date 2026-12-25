@@ -3,7 +3,7 @@
 // "My points". Kept tiny: it ships with the landing page header.
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { habitPath } from '../paths';
+import { habitPath } from '../memberPaths';
 import type { Lang } from '../types';
 import { lastSeenBalance, markSeenBalance, usePoints } from './store';
 import './pill.css';

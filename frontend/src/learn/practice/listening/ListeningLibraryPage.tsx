@@ -14,13 +14,14 @@ import { Crumbs, LearnShell, LevelChip, useMounted } from '../../shell';
 import { tx, type Lang } from '../../types';
 import { UI } from '../../ui';
 import { practicePath } from '../meta';
+import { practiceListJsonLd } from '../schema';
 import { SkillTabs } from '../parts';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
 import { ListeningCover } from './ListeningCover';
 import { EarSection } from '../ear/EarSection';
-import { EAR } from '../ear/meta';
+import { EAR, earPath } from '../ear/meta';
 import { DialogueSection } from '../dialogues/DialogueSection';
-import { DIALOGUES } from '../dialogues/meta';
+import { DIALOGUES, dialoguePath } from '../dialogues/meta';
 import { listeningCopy } from './copy';
 import type { ListeningExercise } from './types';
 import './listening.css';
@@ -102,7 +103,13 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
     <LearnShell
       lang={lang}
       alternates={{ en: listeningPath('en'), fr: listeningPath('fr') }}
-      seo={{ title: `${c.heading} · ${c.library}`, description: c.intro, path: listeningPath(lang) }}
+      seo={{
+        title: c.metaTitle, description: c.metaDescription, path: listeningPath(lang),
+        jsonLd: practiceListJsonLd({
+          lang, path: listeningPath(lang), name: c.heading, description: c.metaDescription, trail: [[lang === 'fr' ? 'Pratique' : 'Practice', practicePath(lang)], [c.library, listeningPath(lang)]],
+          items: [...DIALOGUES.map(d => ({ name: d.title, path: dialoguePath(d, lang) })), ...EAR.map(e => ({ name: e.title, path: earPath(e, lang) })), ...LISTENING.map(e => ({ name: tx(e.title, lang), path: exercisePath(e, lang) }))],
+        }),
+      }}
     >
       {/* ── Compact 2-Column Studio Hero ── */}
       <section className="rx-lib-hero rxl-hero">
@@ -133,7 +140,7 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
 
             <aside className="rxl-studio-panel" aria-label={lang === 'fr' ? 'Les trois ateliers d’écoute' : 'The three listening tracks'}>
               <p className="rxl-studio-k">
-                {lang === 'fr' ? `3 ateliers · ${totalAll} activités gratuites` : `3 tracks · ${totalAll} free activities`}
+                {lang === 'fr' ? `3 ateliers · ${totalAll} activités` : `3 tracks · ${totalAll} activities`}
               </p>
               <ul>
                 {tracks.map(t => (

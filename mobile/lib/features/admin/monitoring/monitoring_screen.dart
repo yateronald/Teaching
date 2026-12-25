@@ -1304,6 +1304,10 @@ const _categoryNames = {
   'tcf': ('TCF Canada', 'TCF Canada'),
   'tef-quebec': ('TEF Canada et Québec', 'TEF Canada & Québec'),
   'delf-dalf': ('DELF et DALF', 'DELF & DALF'),
+  'france': ('Vivre en France', 'Living in France'),
+  'canada': ('Travail et citoyenneté au Canada', 'Work & Citizenship in Canada'),
+  'france-work': ('Études et travail en France', 'Study & Work in France'),
+  'schools': ('Examens scolaires et internationaux', 'School & International Exams'),
   'business': ('Français professionnel', 'Business French'),
   'other': ('Autres', 'Other'),
 };

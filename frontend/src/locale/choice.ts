@@ -1,7 +1,8 @@
 // Which language the English pages are read in: English, Hindi or Punjabi.
 //
-//   1. what the visitor chose in the language menu (kept in this browser);
-//   2. a link that says it (…?lang=hi);
+//   0. an address in the language (/hi/…, /pa/…: addresses.ts);
+//   1. a link that says it (…?lang=hi);
+//   2. what the visitor chose in the language menu (kept in this browser);
 //   3. their browser, when it is set in Hindi or Punjabi;
 //   4. where they are: in India, the server tells which of the two is spoken
 //      there (Delhi: Hindi; Punjab: Punjabi; Chennai: neither);
@@ -9,6 +10,7 @@
 //
 // Only a visitor whose clock is set to India waits for step 4, for a second at
 // most: for everyone else (and for search engines) nothing changes.
+import { pathOnScreen, publicAddress, readAddress } from './addresses';
 import { isLocale, setLocale, type Locale } from './core';
 
 const KEY = 'lfwn-locale';
@@ -61,15 +63,17 @@ async function fromPlace(): Promise<Locale | null> {
 /** A page that could not be shown in Hindi or Punjabi (a bug) is shown in English for this visit. */
 const OFF = 'lfwn-locale-off';
 const isOff = (pathname: string) => { try { return sessionStorage.getItem(OFF) === pathname; } catch { return false; } };
-export function showInEnglish() {
-  const { pathname } = window.location;
+export function showInEnglish(): boolean {
+  const { prefix, pathname } = readAddress(window.location.pathname);
   try {
-    if (isOff(pathname)) return;
+    if (isOff(pathname)) return false;
     sessionStorage.setItem(OFF, pathname);
     // Without storage, the page would open again and again.
-    if (!isOff(pathname)) return;
-  } catch { return; }
-  window.location.reload();
+    if (!isOff(pathname)) return false;
+  } catch { return false; }
+  if (prefix) window.location.replace(`${pathname}${window.location.search}${window.location.hash}`);
+  else window.location.reload();
+  return true;
 }
 
 export interface Choice { locale: Locale; from: Origin | 'default'; fresh: boolean }
@@ -79,9 +83,10 @@ export const currentChoice = () => current;
 
 /**
  * Before the page is shown. Returns null when it is English at once (nearly
- * everyone), or a promise to wait for.
+ * everyone), or a promise to wait for. `address` is the one the browser shows.
  */
-export function chooseLocale(pathname: string, search: string): Promise<Locale> | null {
+export function chooseLocale(address: string, search: string): Promise<Locale> | null {
+  const { prefix, pathname } = readAddress(address);
   // A French page is what it is; the language of the others is found when one is opened.
   if (!isPublicPath(pathname) || isFrenchPath(pathname) || isOff(pathname)) return null;
   const settle = (locale: Locale, from: Origin, fresh: boolean): Promise<Locale> | null => {
@@ -91,9 +96,11 @@ export function chooseLocale(pathname: string, search: string): Promise<Locale> 
     setLocale(locale);
     return Promise.resolve(locale);
   };
+  const saved = savedLocale();
+  // A page opened by its address is shown in that language; a language the visitor picked in the menu stays theirs.
+  if (prefix) return settle(prefix, 'link', saved?.from !== 'chosen' && saved?.locale !== prefix);
   const asked = new URLSearchParams(search).get('lang');
   if (isLocale(asked)) return settle(asked, 'link', true);
-  const saved = savedLocale();
   if (saved && !(saved.from === 'place' && Date.now() - saved.at > PLACE_DAYS * 86_400_000)) return settle(saved.locale, saved.from, false);
   const spoken = fromBrowser();
   if (spoken) return settle(spoken, 'browser', true);
@@ -104,11 +111,43 @@ export function chooseLocale(pathname: string, search: string): Promise<Locale> 
   });
 }
 
+/**
+ * The address bar shows the page's address in the language it is read in:
+ * "/learn/" becomes "/hi/learn/" for a Hindi reader, and "/hi/…" of a page
+ * without a Hindi address becomes the English one. Nothing is loaded again.
+ */
+export function showAddress(locale: Locale) {
+  const { pathname, search, hash } = window.location;
+  const right = publicAddress(readAddress(pathname).pathname, locale);
+  if (right === pathname) return;
+  const url = new URL(window.location.href);
+  url.searchParams.delete('lang'); // the address says it now
+  window.history.replaceState(window.history.state, '', `${right}${readAddress(right).prefix ? url.search : search}${hash}`);
+}
+
 /** The visitor keeps the language the page is in: it is now their choice. */
 export function confirmLocale(locale: Locale) {
   save(locale, 'chosen');
   current = { locale, from: 'chosen', fresh: false };
 }
+
+/**
+ * A click on a language keeps it, whatever the click: also one that opens a new
+ * tab, and one made before React has taken over the page (main.tsx).
+ */
+export function keepClickedLanguage() {
+  const keep = (e: MouseEvent) => {
+    if (e.button > 1) return; // the right button only opens a menu
+    const link = e.target instanceof Element ? e.target.closest('a[hreflang]') : null;
+    const picked = link?.getAttribute('hreflang');
+    if (isLocale(picked)) save(picked, 'chosen');
+  };
+  document.addEventListener('click', keep, true);
+  document.addEventListener('auxclick', keep, true);
+}
+
+/** The page on screen as the site knows it: its English address, for pickLocale. */
+export const pageOnScreen = () => `${pathOnScreen()}${window.location.search}${window.location.hash}`;
 
 /**
  * The visitor picks a language in the menu: it is kept, and the page opens
@@ -120,7 +159,9 @@ export function pickLocale(next: Locale | 'fr', to: string) {
   const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const url = new URL(to, window.location.origin);
   url.searchParams.delete('lang');
-  const there = `${url.pathname}${url.search}${url.hash}`;
+  // One slash only: an address that starts with two names another website.
+  const page = url.pathname.replace(/^\/+/, '/');
+  const there = `${publicAddress(page, next === 'fr' ? 'en' : next)}${url.search}${url.hash}`;
   if (there === here) window.location.reload();
   else window.location.assign(there);
 }

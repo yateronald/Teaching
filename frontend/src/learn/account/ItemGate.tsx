@@ -1,5 +1,6 @@
-// A practice exercise or a game the visitor may not open yet: its title,
-// lock gate, and persuasive Premium information widget when Premium mode is active.
+// A practice exercise or a game the visitor may not open yet: its title, what is in it
+// (ItemIntro.tsx: public parts only), the lock card, and the Premium information widget
+// when Premium mode is active.
 import type { ReactNode } from 'react';
 import { CrownFilled, LoadingOutlined, LockOutlined } from '@ant-design/icons';
 import { Crumbs, LearnShell } from '../shell';
@@ -7,11 +8,13 @@ import { canOpen, itemTier } from '../access';
 import { imageUrl } from '../categories';
 import { absoluteMediaUrl } from '../mediaUrl';
 import { hubPath } from '../paths';
+import { itemSeo } from '../practice/itemSeo';
 import { useUnlockedPractice } from '../practice/unlocked';
 import type { Lang } from '../types';
 import { UI } from '../ui';
 import { AccessGate, TierBadge } from './AccessGate';
 import { ACCOUNT_COPY } from './copy';
+import { ItemIntro, ItemKicker, MoreItems, itemView } from './ItemIntro';
 import { PremiumInfoWidget } from './PremiumWidget';
 import { effectiveLevel, useAccount } from './store';
 import { trialCopy } from './trialCopy';
@@ -35,7 +38,7 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
       <LearnShell
         lang={lang}
         alternates={alternates}
-        seo={{ title: `${title} | Learn French with Natives`, description: title, path: alternates[lang] }}
+        seo={{ title: `${title} | Learn French with Natives`, description: title, ...itemSeo(itemKey, lang), path: alternates[lang] }}
       >
         <section className="lx-lesson-hero">
           <div className="lp-wrap">
@@ -52,6 +55,9 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
   const badgeText = tier === 'premium'
     ? (lang === 'fr' ? 'Premium requis' : 'Premium')
     : (lang === 'fr' ? 'Compte gratuit' : 'Free account');
+  const view = itemView(itemKey, title, lang);
+  const badge = <TierBadge lang={lang} tier={tier} level={access.level} />;
+  const gate = <AccessGate lang={lang} tier={tier} kind="item" />;
 
   return (
     <LearnShell
@@ -60,13 +66,14 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
       seo={{
         title: `${title} | Learn French with Natives`,
         description: `${title}. ${tier === 'premium' ? c.lockItemPremium : c.lockItemFree}`,
+        ...itemSeo(itemKey, lang),
         path: alternates[lang],
         ...(seoImage ? { image: seoImage } : {}),
       }}
     >
       <section className="lx-lesson-hero">
         <div className="lp-wrap">
-          <Crumbs lang={lang} items={[[UI[lang].learnHome, hubPath(lang)], [title]]} />
+          <Crumbs lang={lang} items={view?.crumbs ?? [[UI[lang].learnHome, hubPath(lang)], [title]]} />
           {account.revokedNotice && (
             <p className="ax-revoked-banner" role="status">
               {account.revokedNotice.reason === 'trial' ? trialCopy(lang).justEnded : lang === 'fr'
@@ -74,12 +81,13 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
                 : 'Premium access was just enabled. Sign in or upgrade your account to continue this activity.'}
             </p>
           )}
-          <div className={image ? 'ax-item-gate-grid' : undefined}>
+          <div className={`ax-item-gate-grid${view ? ' has-intro' : ''}`}>
             <div className="ax-item-gate-copy">
-              {account.status !== 'unknown' && <p className="lx-lesson-k"><TierBadge lang={lang} tier={tier} level={access.level} /></p>}
+              {view ? <ItemKicker view={view}>{badge}</ItemKicker> : badge && <p className="lx-lesson-k">{badge}</p>}
               <h1 id="lx-lesson-title">{title}</h1>
-              <AccessGate lang={lang} tier={tier} kind="item" />
+              {view ? <ItemIntro itemKey={itemKey} view={view} lang={lang} /> : gate}
             </div>
+            {view && <div className="ax-item-gate-access">{gate}</div>}
             {image && (
               <figure className="ax-item-gate-media">
                 <img
@@ -105,6 +113,7 @@ export function ItemGate({ lang, itemKey, title, alternates, image, children }: 
           )}
         </div>
       </section>
+      {view && <MoreItems view={view} lang={lang} />}
     </LearnShell>
   );
 }

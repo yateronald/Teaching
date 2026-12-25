@@ -45,8 +45,8 @@ const lessons: Lesson[] = [
       exam(
         b('Why DELF B2 deducts register marks immediately on salutations', 'Pourquoi les formules d’encadrement comptent dès la lecture'),
         b(
-          'In DELF B2 Production Écrite (250 words minimum, ~230–270 target), examiners glance at **line 1 and the last line** first. Writing *« Cher Monsieur le Maire »* or signing off with *« Cordialement »* to a director drops your sociolinguistic mark instantly. Match **exact title at top** (*Madame la Directrice,*) with **exact title at bottom** (*…je vous prie d’agréer, Madame la Directrice, l’expression de mes salutations distinguées.*).',
-          'En production écrite DELF B2 (~250 mots), le correcteur regarde d’abord **la première et la dernière ligne**. Écrire *« Cher Monsieur le Maire »* ou terminer par *« Cordialement »* coûte des points de registre sociolinguistique. Accordez exactement **l’appel initial** (*Madame la Directrice,*) et **la formule finale** (*…je vous prie d’agréer, Madame la Directrice, l’expression de mes salutations distinguées.*).',
+          'In DELF B2 Production Écrite (250 words minimum, ~230–270 target), examiners glance at **line 1 and the last line** first. Writing *« Cher Monsieur le Maire »* or signing off with *« Cordialement »* to a director drops your sociolinguistic mark instantly. Match **exact title at top** (*Madame la Directrice,*) with **exact title at bottom** (*…je vous prie d’agréer, Madame la Directrice, mes salutations distinguées.*).',
+          'En production écrite DELF B2 (~250 mots), le correcteur regarde d’abord **la première et la dernière ligne**. Écrire *« Cher Monsieur le Maire »* ou terminer par *« Cordialement »* coûte des points de registre sociolinguistique. Accordez exactement **l’appel initial** (*Madame la Directrice,*) et **la formule finale** (*…je vous prie d’agréer, Madame la Directrice, mes salutations distinguées.*).',
         ),
       ),
       trap(
@@ -100,7 +100,7 @@ const lessons: Lesson[] = [
         b('Sort into Proper DELF B2 official register or Unacceptable / too casual.', 'Classez : registre officiel B2 exact ou familier / fautif.'),
         [b('Proper DELF B2 official', 'Registre officiel B2'), b('Unacceptable / casual', 'Inadapté / Fautif')],
         [
-          ['Je vous prie d’agréer, Monsieur le Maire, l’expression de mes salutations distinguées.', 0],
+          ['Je vous prie d’agréer, Monsieur le Maire, mes salutations distinguées.', 0],
           ['Merci beaucoup et à très bientôt, Cordialement.', 1],
           ['Bien que nous comprenions vos exigences d’organisation, cette suppression nous paraît brutale.', 0],
           ['Cher Monsieur le Directeur, votre idée est franchement mauvaise.', 1],
@@ -122,11 +122,11 @@ const lessons: Lesson[] = [
       ),
       ord(
         P.order,
-        'Je vous prie d’agréer, Madame la Directrice, l’expression de mes salutations distinguées.',
+        'Je vous prie d’agréer, Madame la Directrice, mes salutations distinguées.',
         {
-          tr: b('Please accept, Madam Director, the expression of my highest regards.', 'Je vous prie d’agréer, Madame la Directrice, l’expression de mes salutations distinguées.'),
-          extra: ['cordiales'],
-          explain: b('Je vous prie d’agréer, + Madame la Directrice, + l’expression de mes salutations distinguées.', 'Formule officielle sans faute reprenant exactement le titre d’appel.'),
+          tr: b('Please accept, Madam Director, my highest regards.', 'Je vous prie d’agréer, Madame la Directrice, mes salutations distinguées.'),
+          extra: ['bisous'],
+          explain: b('Je vous prie d’agréer, + Madame la Directrice, + mes salutations distinguées.', 'Formule officielle sans faute reprenant exactement le titre d’appel.'),
         },
       ),
       pairs(
@@ -383,7 +383,7 @@ const lessons: Lesson[] = [
           b('Diplomatic subjunctive/concession acknowledging team cohesion goal', 'Concession diplomate reconnaissant l’objectif de cohésion + subjonctif juste'),
           b('Concrete employee difficulties + realistic middle-ground compromise (230–270 words)', 'Difficultés concrètes et compromis chiffré entre 230 et 270 mots'),
         ],
-        'Madame la Directrice,\n\nEn qualité de représentant du personnel, je me permets d’attirer votre attention sur la note interne annonçant la suppression totale du télétravail dès le trimestre prochain.\n\nCertes, les élus du personnel partagent pleinement votre volonté de renforcer la cohésion des équipes, de fluidifier la transmission des savoirs et d’intégrer plus facilement les nouveaux collaborateurs. Toutefois, l’annulation sans préavis ni concertation des deux journées à distance suscite une vive inquiétude parmi l’ensemble des salariés. De nombreux collègues habitant en périphérie consacrent déjà plus de deux heures par jour aux transports en commun ; leur imposer cinq trajets hebdomadaires entraînerait une fatigue accrue, compliquerait leur équilibre familial et nuirait à la concentration qu’exigent nos dossiers techniques, souvent difficiles à traiter en bureau ouvert.\n\nBien que nous ayons conscience des difficultés d’organisation rencontrées lorsque les équipes se croisent peu, une interdiction totale risque d’affaiblir l’attractivité de notre entreprise face à des concurrents plus souples et mieux adaptés aux attentes actuelles.\n\nC’est pourquoi il serait souhaitable que nous puissions expérimenter une solution intermédiaire équilibrée : instaurer deux journées fixes de présence commune pour les réunions collectives et les projets transversaux, tout en conservant une journée hebdomadaire de télétravail soumise à un bilan objectif au bout de six mois.\n\nDans l’attente d’une réponse favorable et restant à votre entière disposition pour convenir d’un entretien, je vous prie d’agréer, Madame la Directrice, l’expression de mes salutations distinguées.\n\nJulien Moreau',
+        'Madame la Directrice,\n\nEn qualité de représentant du personnel, je me permets d’attirer votre attention sur la note interne annonçant la suppression totale du télétravail dès le trimestre prochain.\n\nCertes, les élus du personnel partagent pleinement votre volonté de renforcer la cohésion des équipes, de fluidifier la transmission des savoirs et d’intégrer plus facilement les nouveaux collaborateurs. Toutefois, l’annulation sans préavis ni concertation des deux journées à distance suscite une vive inquiétude parmi l’ensemble des salariés. De nombreux collègues habitant en périphérie consacrent déjà plus de deux heures par jour aux transports en commun ; leur imposer cinq trajets hebdomadaires entraînerait une fatigue accrue, compliquerait leur équilibre familial et nuirait à la concentration qu’exigent nos dossiers techniques, souvent difficiles à traiter en bureau ouvert.\n\nBien que nous ayons conscience des difficultés d’organisation rencontrées lorsque les équipes se croisent peu, une interdiction totale risque d’affaiblir l’attractivité de notre entreprise face à des concurrents plus souples et mieux adaptés aux attentes actuelles.\n\nC’est pourquoi il serait souhaitable que nous puissions expérimenter une solution intermédiaire équilibrée : instaurer deux journées fixes de présence commune pour les réunions collectives et les projets transversaux, tout en conservant une journée hebdomadaire de télétravail soumise à un bilan objectif au bout de six mois.\n\nDans l’attente d’une réponse favorable et restant à votre entière disposition pour convenir d’un entretien, je vous prie d’agréer, Madame la Directrice, mes salutations distinguées.\n\nJulien Moreau',
         {
           phrases: ['En qualité de représentant…', 'Certes… Toutefois…', 'Bien que nous ayons conscience…', 'il serait souhaitable que nous puissions…'],
         },
