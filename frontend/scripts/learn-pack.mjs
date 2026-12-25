@@ -911,6 +911,11 @@ function readEscapes(text) {
   return text.replace(/\\u([0-9a-f]{4})|\\x([0-9a-f]{2})/gi, (_, u, x) => String.fromCharCode(parseInt(u ?? x, 16)));
 }
 
+/** A script or a data file: as written, then with its quotation marks as they are read (\\" in a data text inside a script, vite-learn-access.mjs). */
+function withoutBackslashes(source) {
+  return source.includes('\\') ? `${source}\n${source.replace(/\\+(["'`\/])/g, '$1').replace(/\\+n/g, '\n')}` : source;
+}
+
 /** The words of a page: as written, then without its tags, so that a bold word or a link does not hide the sentence around it. */
 function readPage(html) {
   const letters = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -1115,7 +1120,7 @@ function checkLeaks() {
       if (e.isDirectory()) { if (!['audio', 'img', 'texts'].includes(e.name)) walk(p); continue; }
       if (!/\.(html|js|mjs|json|txt|xml|css)$/.test(e.name)) continue;
       const source = readEscapes(fs.readFileSync(p, 'utf8'));
-      const text = p.endsWith('.html') ? readPage(source) : source;
+      const text = p.endsWith('.html') ? readPage(source) : withoutBackslashes(source);
       for (const i of findSamples(text)) leaks.set(`${samples[i].course}/${samples[i].lesson}`, path.relative(dist, p));
     }
   };

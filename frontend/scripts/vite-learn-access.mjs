@@ -12,7 +12,18 @@ import path from 'node:path';
 export default function learnAccess() {
   let dir = '';
   let enabled = false;
+  let onServer = false;
   const read = (rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
+  /**
+   * The content of a file, as an expression. Written as code, the thousand of courses took more
+   * than 1 GB of memory to bundle (every word becomes an object of the bundler) and stopped the
+   * build on the server. As a text it costs nothing, and the browser reads it faster. The build
+   * of the pages (prerender.mjs) reads the file itself: it is not even in the bundle.
+   */
+  const data = (file) => (onServer
+    ? { before: `import { readFileSync } from 'node:fs';\n`, value: `JSON.parse(readFileSync(${JSON.stringify(file)}, 'utf8'))` }
+    : { before: '', value: `JSON.parse(${JSON.stringify(JSON.stringify(JSON.parse(fs.readFileSync(file, 'utf8'))))})` });
+  const asDefault = (file) => { const { before, value } = data(file); return `${before}export default ${value};\n`; };
 
   return {
     name: 'lfwn-learn-access',
@@ -20,6 +31,7 @@ export default function learnAccess() {
     configResolved(config) {
       dir = path.join(config.root, 'learn-private', 'public');
       enabled = fs.existsSync(path.join(dir, 'access.json'));
+      onServer = config.command === 'build' && Boolean(config.build.ssr);
       if (!enabled && config.command === 'build') {
         throw new Error('learn-private/ is missing: run `node scripts/learn-pack.mjs` before `vite build` (npm run build does it). Building without it would publish every locked lesson.');
       }
@@ -33,31 +45,32 @@ export default function learnAccess() {
       if (course) {
         const outline = path.join(dir, 'courses', `${course[1]}.json`);
         if (!fs.existsSync(outline)) return null;
-        return `const d = ${fs.readFileSync(outline, 'utf8')};\nexport const about = d.about ?? undefined;\nexport default d.lessons;\n`;
+        const { before, value } = data(outline);
+        return `${before}const d = ${value};\nexport const about = d.about ?? undefined;\nexport default d.lessons;\n`;
       }
 
       const textMod = /\/src\/learn\/practice\/texts\/([a-z0-9-]+)\.ts$/.exec(file);
       if (textMod) {
         const stub = path.join(dir, 'practice', 'texts', `${textMod[1]}.json`);
-        if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
+        if (fs.existsSync(stub)) return asDefault(stub);
       }
 
       const earMod = /\/src\/learn\/practice\/ear\/courses\/([a-z0-9-]+)\.ts$/.exec(file);
       if (earMod) {
         const stub = path.join(dir, 'practice', 'ear', `${earMod[1]}.json`);
-        if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
+        if (fs.existsSync(stub)) return asDefault(stub);
       }
 
       const drillMod = /\/src\/learn\/practice\/drills\/content\/([a-z0-9-]+)\.ts$/.exec(file);
       if (drillMod) {
         const stub = path.join(dir, 'practice', 'drills', `${drillMod[1]}.json`);
-        if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
+        if (fs.existsSync(stub)) return asDefault(stub);
       }
 
       const dlgMod = /\/src\/learn\/practice\/dialogues\/content\/([a-z0-9-]+)\.ts$/.exec(file);
       if (dlgMod) {
         const stub = path.join(dir, 'practice', 'dialogues', `${dlgMod[1]}.json`);
-        if (fs.existsSync(stub)) return `export default ${fs.readFileSync(stub, 'utf8')};\n`;
+        if (fs.existsSync(stub)) return asDefault(stub);
       }
 
       const intros = /\/src\/learn\/practice\/intros\/(dictation|listening)\.json$/.exec(file);

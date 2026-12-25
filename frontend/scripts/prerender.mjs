@@ -26,6 +26,7 @@
 // works on another build folder than dist/.
 import { build } from 'vite';
 import { existsSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -43,6 +44,7 @@ const only = (process.env.PRERENDER_ONLY || '').split(',').map(x => x.trim()).fi
 const isWanted = urlPath => !only.length || only.some(o => (o.alone ? urlPath === o.path : urlPath.startsWith(o.path)));
 const cache = path.join(root, 'node_modules', '.cache', only.length ? `prerender-test-${process.pid}` : 'prerender');
 const SITE = 'https://www.learnfrenchwithnatives.com';
+const BUNDLE_ONLY = '--bundle-only';
 
 /** '/' → index.html, '/fr/preparation-tcf-canada/' → fr/preparation-tcf-canada/index.html */
 const fileFor = urlPath => path.join(...urlPath.split('/').filter(Boolean), 'index.html');
@@ -308,18 +310,48 @@ function cssPool(options, jobCount) {
   };
 }
 
+/**
+ * Large tools of the signed-in screens (video, live classes, PDF, charts, calendar): no public
+ * page draws them. Left out of the bundle, they do not take their share of the memory.
+ */
+const NOT_DRAWN = ['hls.js', 'livekit-client', '@livekit/components-react', 'pdfjs-dist', 'recharts', '@mui/x-charts', '@fullcalendar/core', '@fullcalendar/react', '@fullcalendar/daygrid', '@fullcalendar/timegrid', '@fullcalendar/interaction'];
+
+/** The code that draws the pages, bundled in `outDir`. */
+const bundle = outDir => build({
+  root,
+  logLevel: 'error',
+  configFile: path.join(root, 'vite.config.ts'),
+  build: { ssr: 'src/entry-prerender.tsx', outDir, emptyOutDir: true, copyPublicDir: false },
+  ssr: { noExternal: true, external: NOT_DRAWN },
+});
+
+/**
+ * Bundled by a process of its own: the memory it takes is given back before the pages are
+ * drawn. A process stopped by the system (no memory left) stops the deployment: without this
+ * step, the website would go online without its 9,000 pages for search engines.
+ */
+async function bundleApart() {
+  const [code, signal] = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), BUNDLE_ONLY, cache], { stdio: 'inherit' });
+    child.on('error', reject);
+    child.on('exit', (...how) => resolve(how));
+  });
+  if (code === 0) return;
+  if (signal || code !== 1) {
+    console.error(`✗ Pre-rendering: the bundle was stopped (${signal ?? `code ${code}`}), probably for lack of memory.`);
+    process.exit(1);
+  }
+  throw new Error('the server bundle could not be built (its message is above)');
+}
+
 async function main() {
+  // React draws with its fast version (the build used to say it, when it ran in this process).
+  process.env.NODE_ENV ??= 'production';
   const started = Date.now();
   const template = await readTemplate();
 
   console.log('▸ Pre-rendering: building the server bundle…');
-  await build({
-    root,
-    logLevel: 'error',
-    configFile: path.join(root, 'vite.config.ts'),
-    build: { ssr: 'src/entry-prerender.tsx', outDir: cache, emptyOutDir: true, copyPublicDir: false },
-    ssr: { noExternal: true },
-  });
+  await bundleApart();
   const { render, renderIn, renderNotFound, PUBLIC_PAGES, prepare, LEARN_PAGES, LOCALIZED_PAGES, PREFIXED, publicAddress, sourcesOf } = await import(pathToFileURL(path.join(cache, 'entry-prerender.js')).href);
   for (const w of prepare()) console.warn(`  ⚠ learn: ${w}`);
   // Pre-render learning pages and assessment URLs. Other account routes use SPA fallback.
@@ -551,7 +583,9 @@ async function main() {
   console.log(`✓ Pre-rendered ${total} pages (${listed}${listed ? ', and ' : ''}${learn.length} learn pages)${only.length ? '' : ' and sitemap.xml'} in ${secondsSince(started)}s`);
 }
 
-main().catch(async err => {
+if (process.argv[2] === BUNDLE_ONLY) {
+  await bundle(process.argv[3]).catch(err => { console.error(err); process.exit(1); });
+} else await main().catch(async err => {
   // A half-finished run leaves nothing behind: the pages already in dist stay as they were.
   await fs.rm(staging, { recursive: true, force: true }).catch(() => {});
   console.warn(`⚠ Pre-rendering skipped: ${err && err.message ? err.message : err}`);
