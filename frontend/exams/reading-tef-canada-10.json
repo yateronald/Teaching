@@ -1,0 +1,1138 @@
+{
+ "id": "reading-tef-canada-10",
+ "skill": "reading",
+ "exam": "tef-canada",
+ "n": 10,
+ "seconds": 3600,
+ "theme": {
+  "en": "Holes in the garden fences, a left-handed apprentice, a road toll that works too well, a sad song played at weddings",
+  "fr": "Des trous dans les clôtures, une apprentie gauchère, un péage qui marche trop bien, une chanson triste jouée aux mariages"
+ },
+ "cover": "A 3D scene of matte geometric blocks and objects in navy, cobalt, coral, saffron and cream, on a deep navy background: a shoemaker's workbench made of stacked blocks, with a half-finished coral leather ankle boot standing on it, a big spool of cream thread with a curved needle, a small round-headed hammer with a pale wooden handle, a pair of wide saffron shears lying open, and a single cobalt work glove laid flat beside them. One short headline in big bold cream letters across the top of the picture, on the empty navy background, exactly: \"LA MAIN GAUCHE\". The lower left corner is plain navy, with nothing in it. The whole headline stays on empty navy, with a clear gap under it: every object is smaller and lower, and nothing touches or covers a letter. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 7",
+    "fr": "Questions 1 à 7"
+   },
+   "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "launderette",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Laverie du Bassin, Le Havre",
+      "meta": [
+       "Ouverte tous les jours, de 7 h à 22 h"
+      ],
+      "text": "• Dernier lavage : 20 h 30. Dernier séchage : 21 h 15.\n• Petite machine : 4,50 €. Grande machine : 9 €. Séchage : 1 € pour dix minutes.\n• Les machines prennent la carte et les pièces, mais pas les billets.\n• Votre lavage est fini ? Videz vite la machine : quelqu’un attend peut-être !\n• Ne lavez pas ici les couvertures de vos animaux.\n\nLa porte se ferme toute seule à 22 h. N’oubliez rien à l’intérieur."
+     },
+     "qs": [
+      {
+       "q": "Il est 21 h. Que pouvez-vous encore faire dans cette laverie ?",
+       "options": [
+        "Faire sécher vos vêtements",
+        "Commencer un petit lavage",
+        "Payer avec un billet de 5 €",
+        "Laver la couverture du chien"
+       ],
+       "why": {
+        "en": "The last drying is at « 21 h 15 », so you still have time. The last wash was at « 20 h 30 », and the machines do not take « les billets ».",
+        "fr": "Le dernier séchage est à « 21 h 15 » : vous avez encore le temps. Le dernier lavage était à « 20 h 30 », et les machines ne prennent pas « les billets »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "market",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Marché du samedi, Moncton : les kiosques",
+      "head": [
+       "Kiosque",
+       "Où ?",
+       "Heures",
+       "À savoir"
+      ],
+      "rows": [
+       [
+        "Soupes du monde",
+        "À l’intérieur",
+        "10 h – 14 h",
+        "Pas de carte bancaire"
+       ],
+       [
+        "Crêpes",
+        "Dehors",
+        "8 h – 12 h",
+        "Carte acceptée"
+       ],
+       [
+        "Poisson frais",
+        "Dehors",
+        "8 h – 13 h",
+        "Carte acceptée ; à cuisiner à la maison"
+       ],
+       [
+        "Sandwichs chauds",
+        "À l’intérieur",
+        "11 h – 14 h",
+        "Carte acceptée"
+       ],
+       [
+        "Légumes de la ferme",
+        "Dehors",
+        "7 h – 13 h",
+        "Pas de carte bancaire"
+       ]
+      ],
+      "note": "Il y a des tables et des chaises près de l’entrée. S’il pleut, tous les kiosques s’installent à l’intérieur."
+     },
+     "qs": [
+      {
+       "q": "Il est 12 h 30. Aminata a très faim et elle n’a que sa carte bancaire. Où peut-elle acheter son repas ?",
+       "options": [
+        "Au kiosque des sandwichs",
+        "Au kiosque des soupes",
+        "Au kiosque des crêpes",
+        "Au kiosque du poisson"
+       ],
+       "why": {
+        "en": "The hot sandwiches are sold from « 11 h » to « 14 h » and she can pay by card. The crêpes stop at « 12 h », the soups take no card, and the fish is « à cuisiner à la maison ».",
+        "fr": "Les sandwichs chauds sont vendus de « 11 h » à « 14 h » et la carte est acceptée. Les crêpes s’arrêtent à « 12 h », les soupes se paient sans carte et le poisson est « à cuisiner à la maison »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "office badge",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Sofiane, accueil",
+       "À : Tous les salariés",
+       "Objet : Votre nouveau badge"
+      ],
+      "text": "Bonjour à tous,\n\nLundi matin, votre badge blanc n’ouvrira plus la porte d’entrée. Vous aurez besoin du nouveau badge, le bleu.\n\nVenez le chercher à l’accueil jeudi ou vendredi, entre 8 h et 17 h. Apportez le blanc : je dois le garder. Pour la photo, ne faites rien : j’ai déjà la vôtre.\n\nVous êtes en vacances cette semaine ? Pas de problème. Lundi, sonnez à la porte : je serai là dès 7 h 30 pour vous ouvrir.\n\nPour le parking, rien ne change : votre carte verte marche encore.\n\nBonne journée,\nSofiane"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Sofiane demande à ses collègues ?",
+       "options": [
+        "D’échanger leur ancien badge",
+        "De rendre leur carte de parking",
+        "D’envoyer une photo récente",
+        "D’arriver lundi à 7 h 30"
+       ],
+       "why": {
+        "en": "They must fetch the blue badge and give back the white one: « je dois le garder ». Sofiane already has their photo, and « votre carte verte marche encore » for the car park.",
+        "fr": "Ils doivent venir chercher le badge bleu et rendre le blanc : « je dois le garder ». Sofiane a déjà leur photo, et pour le parking, « votre carte verte marche encore »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "prescription",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Les médicaments d’Adam, 7 ans",
+      "meta": [
+       "Pharmacie du Canal, Annecy",
+       "Ordonnance du docteur Sylla"
+      ],
+      "text": "**Sirop** : une cuillère le matin et une cuillère le soir, pendant six jours.\n\n**Comprimés** : seulement si Adam a plus de 38,5 °C. Attendez six heures avant d’en donner un autre.\n\n**Spray pour le nez** : trois fois par jour, avant les repas.\n\nAdam va mieux après deux ou trois jours ? C’est normal. Vous pouvez arrêter le spray, mais le sirop, jamais avant la fin !\n\nIl a encore de la fièvre le quatrième jour ? Retournez chez le médecin."
+     },
+     "qs": [
+      {
+       "q": "Le troisième jour, Adam n’a plus de fièvre et il respire bien. Que doivent faire ses parents ?",
+       "options": [
+        "Lui donner encore du sirop",
+        "Arrêter tous les médicaments",
+        "Retourner chez le médecin",
+        "Donner un dernier comprimé"
+       ],
+       "why": {
+        "en": "Even if Adam feels better, he takes the syrup for « six jours »: « jamais avant la fin ». The parents may only stop the spray, and the tablets are for a temperature above 38.5 °C.",
+        "fr": "Même si Adam va mieux, il prend le sirop pendant « six jours » : « jamais avant la fin ». Les parents peuvent seulement arrêter le spray, et les comprimés sont pour une fièvre de plus de 38,5 °C."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "roadworks",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Derrière les barrières, nous sommes là !",
+      "meta": [
+       "Les commerçants de la rue de la Corderie"
+      ],
+      "text": "Depuis le 2 mars, notre rue est en travaux. On élargit les trottoirs, on plante des arbres : en juin, ce sera superbe. En attendant, beaucoup de gens aperçoivent les barrières et font demi-tour. Quel dommage !\n\nNos douze boutiques sont ouvertes aux heures habituelles. À pied, passez par la petite rue des Voiles : un chemin en bois vous conduit jusqu’à nos portes. En voiture, laissez votre véhicule au parking du Port et montrez-nous votre ticket : la première heure est pour nous.\n\nQuelque chose de lourd à emporter ? Le vendredi, Bastien, de la quincaillerie, livre gratuitement dans tout le quartier, même si vous n’avez rien acheté chez lui."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi les commerçants distribuent-ils ce texte ?",
+       "options": [
+        "Pour éviter de perdre leurs clients",
+        "Pour se plaindre de la durée des travaux",
+        "Pour annoncer de nouveaux horaires",
+        "Pour faire connaître une nouvelle boutique"
+       ],
+       "why": {
+        "en": "People see the barriers and « font demi-tour »: the shopkeepers explain how to reach them and offer parking and delivery. They do not complain about the works (« ce sera superbe »), and they open « aux heures habituelles ».",
+        "fr": "Les gens voient les barrières et « font demi-tour » : les commerçants expliquent comment venir, offrent le parking et la livraison. Ils ne se plaignent pas du chantier (« ce sera superbe ») et ouvrent « aux heures habituelles »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "gift card",
+     "doc": {
+      "kind": "text",
+      "look": "ticket",
+      "title": "Carte cadeau : 50 €",
+      "meta": [
+       "Librairie-papeterie L’Encre bleue",
+       "Pour : Nadège",
+       "De la part de : toute l’équipe du 3e étage"
+      ],
+      "text": "Livres, jeux, carnets, stylos : avec cette carte, c’est vous qui choisissez !\n\n• Vous pouvez l’utiliser en une ou plusieurs fois, pendant un an, dans nos deux magasins. Notre site internet ne l’accepte pas encore.\n• Votre achat dépasse le montant de la carte ? Vous réglez simplement la différence.\n• Votre achat coûte moins cher ? Le reste ne vous est pas rendu en argent, mais il ne disparaît pas de la carte.\n• Gardez-la précieusement : en cas de perte, nous ne pouvons pas la remplacer."
+     },
+     "qs": [
+      {
+       "q": "Que peut faire Nadège avec cette carte ?",
+       "options": [
+        "Payer une partie d’un jeu à 62 €",
+        "Commander un livre sur internet",
+        "Récupérer en pièces l’argent restant",
+        "En obtenir une autre si elle la perd"
+       ],
+       "why": {
+        "en": "If the purchase « dépasse le montant de la carte », she pays « la différence »: here, 12 €. What is left on the card is not given back « en argent », and the website does not take the card.",
+        "fr": "Si l’achat « dépasse le montant de la carte », elle règle « la différence » : ici, 12 €. Ce qui reste n’est pas rendu « en argent », et le site internet n’accepte pas la carte."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dictation",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "La grande dictée du quartier",
+      "meta": [
+       "Centre communautaire de Caraquet",
+       "Dimanche 23 mars, à 14 h"
+      ],
+      "text": "Le pluriel des noms composés vous empêche de dormir ? Vous n’êtes pas seuls !\n\nCette année, le texte raconte l’amitié d’un phoque et d’un facteur. Réjean Doiron l’a écrit spécialement pour vous ; il a distribué le courrier ici pendant trente ans, et les phoques, il connaît. Il le lira lui-même, lentement, et deux fois.\n\nPas de panique : personne ne ramassera les copies. À la fin, le texte apparaîtra sur un grand écran, et chacun sortira son stylo rouge. Nous parlerons ensuite des pièges autour d’un chocolat chaud. C’est souvent le meilleur moment de l’après-midi.\n\nAdultes et enfants à partir de 10 ans. Entrée libre. Apportez de quoi écrire et, si vous le pouvez, un gâteau à partager."
+     },
+     "qs": [
+      {
+       "q": "Que peut-on dire de cette dictée ?",
+       "options": [
+        "Chacun y corrige son propre texte.",
+        "L’ancien facteur y note les copies.",
+        "Les meilleurs y gagnent un goûter.",
+        "On y lit le texte d’un auteur célèbre."
+       ],
+       "why": {
+        "en": "Nobody collects the papers: the text appears on a screen and « chacun sortira son stylo rouge ». Réjean, a former postman, only reads his own text, and the hot chocolate is for everyone.",
+        "fr": "Personne ne ramasse les copies : le texte apparaît à l’écran et « chacun sortira son stylo rouge ». Réjean, ancien facteur, lit seulement le texte qu’il a écrit, et le chocolat chaud est pour tout le monde."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 8 to 17",
+    "fr": "Questions 8 à 17"
+   },
+   "say": "Choisissez le mot ou l’expression qui complète la phrase ou le texte.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "missed train",
+     "qs": [
+      {
+       "q": "Quand je suis arrivée sur le quai, il n’y avait plus de train : il ____ partir.",
+       "options": [
+        "venait de",
+        "allait",
+        "tardait à",
+        "risquait de"
+       ],
+       "why": {
+        "en": "« Il n’y avait plus de train »: it had already left, a moment before. « Venir de » + infinitive says this. « Il allait partir » would mean that it was still there.",
+        "fr": "« Il n’y avait plus de train » : il était déjà parti, un instant plus tôt. C’est ce que dit « venir de » + infinitif. « Il allait partir » voudrait dire qu’il était encore là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "grandparents",
+     "qs": [
+      {
+       "q": "Le village ____ mes grands-parents ont passé leur enfance n’a plus d’école depuis longtemps.",
+       "options": [
+        "où",
+        "dont",
+        "que",
+        "lequel"
+       ],
+       "why": {
+        "en": "They spent their childhood in this village: for a place, the relative pronoun is « où ». « Que » would replace a direct object: « le village que j’aime ».",
+        "fr": "Ils ont passé leur enfance dans ce village : pour un lieu, le pronom relatif est « où ». « Que » remplacerait un complément direct : « le village que j’aime »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "planning a party",
+     "qs": [
+      {
+       "q": "En choisissant la date de la fête, nous avons ____ compte des vacances scolaires.",
+       "options": [
+        "tenu",
+        "pris",
+        "fait",
+        "mis"
+       ],
+       "why": {
+        "en": "The fixed expression is « tenir compte de quelque chose ». With « prendre », one needs « en »: « prendre les vacances en compte ».",
+        "fr": "L’expression est « tenir compte de quelque chose ». Avec « prendre », il faut « en » : « prendre les vacances en compte »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "swimming pool",
+     "qs": [
+      {
+       "q": "____ les travaux seraient terminés à temps, la piscine ne pourrait pas rouvrir avant l’automne : il manque deux maîtres-nageurs.",
+       "options": [
+        "Quand bien même",
+        "En attendant que",
+        "À condition que",
+        "De peur que"
+       ],
+       "why": {
+        "en": "« Quand bien même » means “even if” and goes with the conditional « seraient ». The three others need the subjunctive: « en attendant que les travaux soient terminés ».",
+        "fr": "« Quand bien même » a le sens de « même si » et se construit avec le conditionnel « seraient ». Les trois autres veulent le subjonctif : « en attendant que les travaux soient terminés »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "factory",
+     "qs": [
+      {
+       "q": "Le manque de pièces détachées a ____ l’usine à réduire sa production de moitié.",
+       "options": [
+        "contraint",
+        "imposé",
+        "exigé",
+        "causé"
+       ],
+       "why": {
+        "en": "Only « contraindre » is built like this: « contraindre quelqu’un à faire quelque chose ». One says « imposer une réduction à l’usine » and « exiger de l’usine qu’elle réduise ».",
+        "fr": "Seul « contraindre » se construit ainsi : « contraindre quelqu’un à faire quelque chose ». On dit « imposer une réduction à l’usine » et « exiger de l’usine qu’elle réduise »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "ferry fares",
+     "qs": [
+      {
+       "q": "Après avoir juré de ne pas toucher aux tarifs, la compagnie est revenue ____ sa parole : la traversée coûtera deux euros de plus.",
+       "options": [
+        "sur",
+        "à",
+        "dans",
+        "de"
+       ],
+       "why": {
+        "en": "« Revenir sur sa parole » means not to keep a promise: the price goes up in spite of what was sworn. « Revenir à » would mean to take something up again, as in « revenir à une idée ».",
+        "fr": "« Revenir sur sa parole », c’est ne pas tenir une promesse : le prix augmente malgré ce qui a été juré. « Revenir à » voudrait dire reprendre quelque chose, comme dans « revenir à une idée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "hedgehogs",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Un trou dans la clôture",
+      "text": "Dans ma rue, chaque clôture a maintenant un trou de la taille d’une assiette à dessert. L’idée vient d’Inès, onze ans. Les hérissons marchent beaucoup pour trouver à manger ; quand un mur les arrête, ils font le tour par la route, et les voitures ne les voient pas toujours.\n\nAu début, les voisins ont hésité. ____ (1) percer leur belle clôture, certains préféraient poser une assiette de croquettes devant la porte. Alors Inès a installé une petite caméra. En une semaine, elle a filmé quatre hérissons, deux chats et M. Perrot, en pyjama, qui cherchait ses lunettes. Ces images ont ____ (2) les derniers voisins : le dimanche suivant, tout le monde sortait sa scie."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Plutôt que de",
+        "Afin de",
+        "À force de",
+        "En plus de"
+       ],
+       "why": {
+        "en": "Some neighbours prefer one solution to the other: « plutôt que de » goes with « préféraient ». « Afin de » would give an aim: they do not want to make a hole.",
+        "fr": "Certains voisins préfèrent une solution à l’autre : « plutôt que de » va avec « préféraient ». « Afin de » indiquerait un but : or ils ne veulent pas faire de trou."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "convaincu",
+        "prouvé",
+        "démontré",
+        "accepté"
+       ],
+       "why": {
+        "en": "« Tout le monde sortait sa scie »: the neighbours changed their minds. « Convaincre quelqu’un » is right for people; one proves or demonstrates something, « prouver une idée ».",
+        "fr": "« Tout le monde sortait sa scie » : les voisins ont changé d’avis. On dit « convaincre quelqu’un » ; on prouve ou on démontre quelque chose, « prouver une idée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "electric cars",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Du bruit fait exprès",
+      "text": "On reprochait aux voitures de faire trop de bruit ; devenues électriques, elles n’en font plus assez. À petite vitesse, leur moteur est discret ____ (1) un piéton distrait, ou aveugle, ne les entend pas arriver. Les constructeurs ont donc dû leur rendre une voix : un son artificiel, qui s’efface dès que le frottement des pneus prend le relais.\n\nRestait à savoir lequel. Un ronflement à l’ancienne ? Un souffle de vaisseau spatial ? Des musiciens y travaillent, et leur mission a de quoi dérouter : inventer un son qui ____ (2) l’attention sans jamais devenir agaçant."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "au point qu’",
+        "à mesure qu’",
+        "pour peu qu’",
+        "en attendant qu’"
+       ],
+       "why": {
+        "en": "The engine is so quiet that nobody hears it: « au point que » introduces this consequence. « À mesure que » would speak of two things that change together.",
+        "fr": "Le moteur est si discret que personne ne l’entend : « au point que » introduit cette conséquence. « À mesure que » parlerait de deux choses qui évoluent ensemble."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "attire",
+        "prête",
+        "fait",
+        "porte"
+       ],
+       "why": {
+        "en": "A sound that people notice « attire l’attention ». It is the listener who « prête attention » or « fait attention » to it, and « porter » needs « sur »: « porter son attention sur un bruit ».",
+        "fr": "Un son que l’on remarque « attire l’attention ». C’est celui qui écoute qui « prête attention » ou « fait attention », et « porter » demande « sur » : « porter son attention sur un bruit »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 18 to 22",
+    "fr": "Questions 18 à 22"
+   },
+   "say": "Lisez les quatre textes ou observez les quatre graphiques, puis choisissez celui qui correspond à la demande.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "guided tours",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Visite 1",
+        "text": "Avec Marc, ancien pompier. « Le lac, ça se mérite ! » Vous monterez avec lui les 142 marches de la tour, et il vous racontera la grande inondation tout en haut, face à l’eau. Le dimanche, de 10 h à 11 h 15."
+       },
+       {
+        "title": "Visite 2",
+        "text": "Avec Odile, fromagère pendant trente ans. Les secrets du marché, d’un commerçant à l’autre, sans quitter la rue ni se presser. Le dimanche, départ à 11 h ; on se sépare une heure et demie plus tard, un morceau de fromage à la main."
+       },
+       {
+        "title": "Visite 3",
+        "text": "Avec Maëlle, étudiante en histoire. Une promenade le long du canal, sur un chemin plat où les bancs ne manquent pas. Tous les jours, départ à 15 h. Maëlle est bavarde : prévoyez deux bonnes heures."
+       },
+       {
+        "title": "Visite 4",
+        "text": "Avec Solange, jardinière de la ville. Elle connaît chaque arbre du parc et vous en présentera dix, assise à leur pied. Pas une seule marche sur le parcours. Le mercredi et le samedi, de 14 h à 15 h."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "À Annecy, des habitants font visiter leur ville gratuitement. Lucas y passe le dimanche avec son père, qui ne peut pas monter d’escaliers. Leur train repart à 16 h. Quelle visite leur convient ?",
+       "options": [
+        "Visite 1",
+        "Visite 2",
+        "Visite 3",
+        "Visite 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "The market tour is on Sunday, stays in the street and ends at about 12.30. The tower has « 142 marches », the walk by the canal would end after the train has left, and there is no visit of the park on Sundays.",
+        "fr": "La visite du marché a lieu le dimanche, « sans quitter la rue », et se termine vers 12 h 30. La tour a « 142 marches », la promenade au bord du canal finirait après le départ du train et il n’y a pas de visite du parc le dimanche."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cat sitting",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Annonce 1",
+        "text": "Ancienne assistante vétérinaire, je sais donner un médicament à un animal qui n’en veut pas ! J’accueille votre chat dans ma maison, avec jardin et coussin au soleil. Mon vieux chien est très gentil. Libre tout l’été."
+       },
+       {
+        "title": "Annonce 2",
+        "text": "Étudiant, je passe chez vous tous les matins avant mon travail : repas, eau fraîche, caresses, et une photo du jour sur votre téléphone. Pour les soins, en revanche, je préfère ne pas m’en charger. Libre en juillet et en août."
+       },
+       {
+        "title": "Annonce 3",
+        "text": "Je m’installe chez vous pendant votre absence. J’arrose les plantes, je tiens compagnie au chat et je lui donne ses comprimés s’il en prend. En août, je peux rester huit jours, dix au plus : après, je pars moi-même."
+       },
+       {
+        "title": "Annonce 4",
+        "text": "Je viens à votre domicile une fois par jour, à l’heure qui vous arrange, même après 20 h. Pendant six ans, j’ai soigné mon propre chat : les gouttes et les piqûres ne me font pas peur. Vous partez un mois ? Pas de souci, quelle que soit la saison."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Karim sera absent trois semaines en août. Sa chatte de seize ans ne supporte pas de changer de maison, et elle doit prendre un médicament chaque soir. Quelle annonce lui convient ?",
+       "options": [
+        "Annonce 1",
+        "Annonce 2",
+        "Annonce 3",
+        "Annonce 4"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "This person comes « à votre domicile », in the evening if needed, gives medicines and accepts « un mois ». The others keep the cat in their own house, do not give medicines, or can only stay for « huit jours, dix au plus ».",
+        "fr": "Cette personne vient « à votre domicile », le soir s’il le faut, donne des médicaments et accepte « un mois ». Les autres gardent le chat chez elles, ne donnent pas de soins ou ne restent pas plus de dix jours."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "recruitment",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Employeur 1",
+        "text": "J’ai longtemps accusé les horaires, la jeunesse, l’époque. Puis un cuisinier m’a laissé un mot en partant : « En un an, vous ne m’avez jamais dit que c’était bon. » Chez moi, on commence toujours à six heures. Mais on n’en repart plus au bout de trois mois."
+       },
+       {
+        "title": "Employeur 2",
+        "text": "On me répète que je devrais payer davantage. Soit ! J’ai augmenté les salaires de 12 % l’an dernier et je n’ai pas reçu une candidature de plus. Se lever à cinq heures pour conduire un car scolaire, plus personne n’en veut : voilà la vérité."
+       },
+       {
+        "title": "Employeur 3",
+        "text": "Un soudeur se forme en deux ans, et la seule école de la région a fermé sa section. Nous avons fait les salons, les affiches, les portes ouvertes ; nous n’allons tout de même pas donner les cours. Et l’on s’étonne que nos bateaux sortent en retard !"
+       },
+       {
+        "title": "Employeur 4",
+        "text": "Contrairement à ce que l’on croit, les infirmières ne manquent pas. Elles postulent, visitent la clinique, repartent enchantées. Ensuite, elles cherchent à se loger, dans une vallée où tout se loue à la semaine aux skieurs. Que voulez-vous que j’y fasse ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quatre employeurs parlent de leurs difficultés à recruter ou à garder leur personnel. Lequel admet que le problème venait en partie de lui ?",
+       "options": [
+        "Employeur 1",
+        "Employeur 2",
+        "Employeur 3",
+        "Employeur 4"
+       ],
+       "fixed": true,
+       "answer": 0,
+       "why": {
+        "en": "He used to accuse « les horaires, la jeunesse, l’époque »; the cook’s note showed him that he never praised anyone, and now people stay. The employer who raised salaries still blames others: « plus personne n’en veut ».",
+        "fr": "Il accusait « les horaires, la jeunesse, l’époque » ; le mot du cuisinier lui a montré qu’il ne félicitait jamais personne et, depuis, on reste. Celui qui a augmenté les salaires accuse encore les autres : « plus personne n’en veut »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "polite refusals",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Réponse 1",
+        "text": "Votre lettre m’a touché, et le programme est superbe. Mais j’ai décidé, après trente ans de conférences, de ne plus monter sur une estrade, et je m’y tiens, même les jours où l’envie me reprend. Gardez-moi une chaise : je viendrai écouter les autres."
+       },
+       {
+        "title": "Réponse 2",
+        "text": "Merci d’avoir pensé à moi ! À vrai dire, ce sujet n’est pas le mien et ne le sera jamais : je n’en sais que ce que j’en lis dans les journaux. Julien Astier, lui, en parle à merveille. Je vous envoie ses coordonnées et tous mes vœux de succès."
+       },
+       {
+        "title": "Réponse 3",
+        "text": "C’est non, et croyez bien qu’il m’en coûte. J’ai promis un livre pour le mois de juin, et mon éditrice m’a déjà beaucoup pardonné. À la rentrée, en revanche, il me faudrait trouver une bien meilleure excuse."
+       },
+       {
+        "title": "Réponse 4",
+        "text": "Je vous remercie de votre aimable proposition. Mes deux courriels sur les conditions d’accueil étant restés sans réponse, j’en conclus que ma présence n’est pas indispensable. Avec mes regrets les plus sincères et mes meilleurs sentiments."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Farida organise des conférences au mois d’avril. Quatre personnes déclinent son invitation. Laquelle laisse entendre qu’elle accepterait une autre fois ?",
+       "options": [
+        "Réponse 1",
+        "Réponse 2",
+        "Réponse 3",
+        "Réponse 4"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "« Il me faudrait trouver une bien meilleure excuse »: once the book is finished, nothing would stop this person. The one who asks for « une chaise » will only come to listen, and the last one is politely offended.",
+        "fr": "« Il me faudrait trouver une bien meilleure excuse » : une fois le livre terminé, rien n’empêcherait cette personne de venir. Celle qui demande « une chaise » viendra seulement écouter, et la dernière est vexée, mais polie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "library visitors",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Graphique 1",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "15–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65 et +"
+         ],
+         "values": [
+          31,
+          14,
+          19,
+          23,
+          27,
+          33
+         ]
+        }
+       },
+       {
+        "title": "Graphique 2",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "15–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65 et +"
+         ],
+         "values": [
+          31,
+          22,
+          14,
+          18,
+          25,
+          33
+         ]
+        }
+       },
+       {
+        "title": "Graphique 3",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "15–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65 et +"
+         ],
+         "values": [
+          33,
+          22,
+          14,
+          18,
+          25,
+          31
+         ]
+        }
+       },
+       {
+        "title": "Graphique 4",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "15–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65 et +"
+         ],
+         "values": [
+          21,
+          17,
+          14,
+          18,
+          27,
+          43
+         ]
+        }
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Ces graphiques montrent, pour quatre villes, la part des habitants inscrits à la bibliothèque, selon leur âge. Lequel correspond à cette phrase : « C’est autour de quarante ans que l’on en pousse le moins souvent la porte ; avant comme après, on y est plus assidu, les plus de 65 ans devançant même, mais de peu, les plus jeunes » ?",
+       "options": [
+        "Graphique 1",
+        "Graphique 2",
+        "Graphique 3",
+        "Graphique 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "« Autour de quarante ans »: the lowest bar is 35–44; « mais de peu »: 33% for the oldest, 31% for the youngest. Elsewhere, the lowest bar is 25–34, the youngest are ahead, or the gap is very wide.",
+        "fr": "« Autour de quarante ans » : la barre la plus basse est celle des 35–44 ans ; « mais de peu » : 33 % pour les plus âgés, 31 % pour les plus jeunes. Ailleurs, le creux se situe à 25–34 ans, les jeunes sont devant ou l’écart est très grand."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 23 to 32",
+    "fr": "Questions 23 à 32"
+   },
+   "say": "Lisez ces documents administratifs et professionnels, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "boarding school",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "L’internat : fiche de rentrée pour les familles",
+      "meta": [
+       "Lycée des Bassins, Dunkerque"
+      ],
+      "text": "**L’arrivée**\nLes internes s’installent le lundi 1er septembre, entre 8 h et 10 h. Les chambres sont prévues pour trois élèves. C’est notre équipe qui prépare la liste ; si l’entente n’est pas bonne, on peut demander à changer après les vacances d’automne.\n\n**Les soirées**\nLes élèves font leurs devoirs de 17 h 30 à 19 h, avec l’aide d’un surveillant, puis ils dînent. Le mercredi après-midi, ils sortent librement jusqu’à 18 h, sauf si leurs parents nous ont adressé un refus signé.\n\n**Le téléphone**\nPersonne ne le confisque. Chacun range lui-même le sien dans son casier à 21 h 30 et le retrouve au petit déjeuner. La nuit, en cas d’urgence, les familles peuvent joindre le surveillant : son numéro est au dos de cette fiche.\n\n**Le week-end**\nL’internat ferme le vendredi à 18 h et rouvre le lundi à 7 h 30.\n\n**À mettre dans la valise**\nDes draps, deux serviettes, des chaussons et un vrai réveil. Chaque année, on nous demande pourquoi. Relisez cette fiche : la réponse s’y trouve !"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi les élèves ont-ils besoin d’un réveil ?",
+       "options": [
+        "Ils n’ont pas leur téléphone la nuit.",
+        "Ils se lèvent à des heures différentes.",
+        "Ils doivent être prêts avant 7 h 30.",
+        "Ils n’ont pas de surveillant le matin."
+       ],
+       "why": {
+        "en": "The phone stays in the « casier » from 21 h 30 until breakfast: it cannot wake anybody up. « 7 h 30 » is only the time when the boarding house opens again on Mondays.",
+        "fr": "Le téléphone reste dans le « casier » de 21 h 30 au petit déjeuner : il ne peut donc réveiller personne. « 7 h 30 », c’est seulement l’heure de réouverture de l’internat, le lundi."
+       }
+      },
+      {
+       "q": "Dans quel cas les parents doivent-ils écrire au lycée ?",
+       "options": [
+        "S’ils ne veulent pas que leur enfant sorte seul le mercredi",
+        "S’ils veulent choisir les camarades de chambre de leur enfant",
+        "S’ils ont besoin de parler à leur enfant pendant la nuit",
+        "S’ils souhaitent que leur enfant rentre chez eux le vendredi"
+       ],
+       "why": {
+        "en": "On Wednesdays, the pupils go out freely « sauf si leurs parents nous ont adressé un refus signé ». The team makes the list of rooms, and everyone goes home on Fridays, since the boarding house closes.",
+        "fr": "Le mercredi, les élèves sortent librement « sauf si leurs parents nous ont adressé un refus signé ». C’est l’équipe qui fait la liste des chambres, et tout le monde rentre le vendredi, puisque l’internat ferme."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "student housing",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Service du logement étudiant, Moncton",
+       "À : Yasmine Naciri",
+       "Objet : votre demande de chambre"
+      ],
+      "text": "Bonjour Yasmine,\n\nBonne nouvelle : une chambre vous attend à la résidence des Marées, du 28 août au 30 avril ! C’était votre deuxième choix. La résidence du Parc, que vous aviez placée en premier, est malheureusement complète.\n\nIl s’agit d’une chambre individuelle meublée, à 640 $ par mois, électricité et internet compris. Vous partagerez la cuisine avec sept autres étudiants.\n\nPour la réserver, signez le contrat en ligne et versez un dépôt de 300 $ avant le 20 juin. Cette somme vous sera rendue à votre départ si tout est en bon état.\n\nVous rêvez encore de la résidence du Parc ? Cochez la dernière case du contrat : vous resterez sur la liste d’attente, et vous pourrez déménager sans frais si une place se libère. Nous vous déconseillons, en revanche, de refuser la chambre des Marées pour attendre : l’an dernier, deux personnes sur trente ont été appelées.\n\nEnfin, sachez que nos résidences ferment du 20 décembre au 3 janvier. Vous ne quittez pas Moncton pendant cette période ? Dites-le-nous avant novembre : plusieurs familles de la ville aiment recevoir des étudiants.\n\nÀ bientôt,\nLe service du logement étudiant"
+     },
+     "qs": [
+      {
+       "q": "Yasmine préfère toujours la résidence du Parc. Que lui conseille-t-on ?",
+       "options": [
+        "D’accepter cette chambre et de patienter",
+        "De refuser cette chambre et de patienter",
+        "De verser 300 $ pour passer la première",
+        "D’envoyer une nouvelle demande en avril"
+       ],
+       "why": {
+        "en": "She can sign for the room and tick « la dernière case »: she stays on the waiting list and may move later. The service advises against refusing, since only « deux personnes sur trente » were called.",
+        "fr": "Elle peut signer pour la chambre et cocher « la dernière case » : elle reste sur la liste et pourra déménager. Le service lui déconseille de refuser, car « deux personnes sur trente » seulement ont été appelées."
+       }
+      },
+      {
+       "q": "À quoi Yasmine doit-elle s’attendre si elle prend cette chambre ?",
+       "options": [
+        "À dormir ailleurs à la fin de décembre",
+        "À payer l’électricité en plus du loyer",
+        "À acheter elle-même quelques meubles",
+        "À partager sa chambre avec quelqu’un"
+       ],
+       "why": {
+        "en": "The residences « ferment du 20 décembre au 3 janvier »: she will have to stay with a family or leave the city. The room is « individuelle » and « meublée », and only the kitchen is shared.",
+        "fr": "Les résidences « ferment du 20 décembre au 3 janvier » : elle devra loger dans une famille ou quitter la ville. La chambre est « individuelle » et « meublée » ; seule la cuisine est partagée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "company nursery",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Crèche Les Petits Mousses : règlement (extrait)",
+      "meta": [
+       "Crèche financée par quatre entreprises du port",
+       "30 places"
+      ],
+      "text": "**Article 3. Qui peut obtenir une place ?**\nVingt-deux places sont réservées aux enfants des salariés des quatre entreprises. Les huit autres reviennent à des familles du quartier, que la mairie désigne.\n\n**Article 4. Comment les places des salariés sont-elles attribuées ?**\nUne commission, composée pour moitié de parents, se réunit en avril. Elle accorde des points à ceux qui commencent avant 7 heures ou finissent après 19 heures, à ceux qui élèvent seuls un enfant et aux familles nombreuses. Ni l’ancienneté ni le poste occupé n’entrent en ligne de compte. En cas d’égalité, c’est la date de la demande qui départage les candidats.\n\n**Article 7. Et si le parent quitte l’entreprise ?**\nQuel que soit le motif du départ, l’enfant garde sa place jusqu’à la fermeture d’été. La famille peut ensuite s’adresser à la mairie.\n\n**Article 9. Que se passe-t-il en cas de retard ?**\nUn retard, cela arrive, et les deux premiers de l’année ne donnent lieu à aucune remarque. À partir du troisième, 15 € s’ajoutent à la facture. Cette somme ne sert pas à remplir nos caisses, et elle n’achète pas une demi-heure de garde supplémentaire. Elle rappelle seulement que les éducatrices ont, elles aussi, quelqu’un qui les attend."
+     },
+     "qs": [
+      {
+       "q": "Deux salariés demandent la même place. Lequel des critères suivants peut faire la différence ?",
+       "options": [
+        "Travailler tard le soir",
+        "Habiter tout près du port",
+        "Diriger une grande équipe",
+        "Être arrivé il y a dix ans"
+       ],
+       "why": {
+        "en": "Points go to parents who « finissent après 19 heures ». The regulations rule out « l’ancienneté » and « le poste occupé », and the places for local families are given by the town hall, not by the committee.",
+        "fr": "Des points sont accordés à ceux qui « finissent après 19 heures ». Le règlement écarte « l’ancienneté » et « le poste occupé », et les places du quartier dépendent de la mairie, non de la commission."
+       }
+      },
+      {
+       "q": "Dans quel but la crèche fait-elle payer 15 € aux parents souvent en retard ?",
+       "options": [
+        "Les inciter à respecter le personnel",
+        "Couvrir le salaire des éducatrices du soir",
+        "Leur proposer une demi-heure de souplesse",
+        "Les encourager à chercher une autre crèche"
+       ],
+       "why": {
+        "en": "The sum reminds parents that the staff also have « quelqu’un qui les attend »: it is a matter of respect. The text rules out money (« remplir nos caisses ») and extra time (« elle n’achète pas une demi-heure »).",
+        "fr": "La somme rappelle que les éducatrices ont aussi « quelqu’un qui les attend » : c’est une question de respect. Le texte écarte l’argent (« remplir nos caisses ») et le temps en plus (« elle n’achète pas une demi-heure »)."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sign language",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Accueil des usagers sourds : note aux agents de guichet",
+      "meta": [
+       "Mairie, direction des services au public",
+       "Le 20 octobre"
+      ],
+      "text": "À compter du 3 novembre, vous pourrez faire appel, à toute heure d’ouverture, à un interprète en langue des signes. Il apparaîtra sur l’écran de votre guichet en moins de cinq minutes. Cette note ne porte pas sur l’appareil, que vous maîtriserez vite, mais sur les habitudes, qui résistent davantage.\n\n**À qui parle-t-on ?**\nÀ l’usager, et à lui seul. L’interprète n’est ni son accompagnateur ni son porte-parole. « Demandez-lui s’il a son justificatif » : entendue plus d’une fois durant la semaine d’essai, cette phrase revient à parler de quelqu’un en sa présence.\n\n**Peut-on écrire ?**\nPour une date ou une adresse, volontiers. N’en faites pas une solution pour le reste : le français est, pour beaucoup de personnes sourdes, une seconde langue.\n\n**Et si un voisin ou un ami propose de traduire ?**\nRemerciez-le, puis lancez tout de même l’appel. Aussi serviable soit-il, il n’a pas à connaître les dettes de la personne qu’il accompagne.\n\n**Et la file d’attente ?**\nUn entretien interprété dure environ un tiers de temps en plus. Le nombre de dossiers que l’on attend de vous chaque semaine a été revu en conséquence : prenez ce temps, il est compté."
+     },
+     "qs": [
+      {
+       "q": "Quelle maladresse a-t-on remarquée pendant la semaine d’essai ?",
+       "options": [
+        "Des agents s’adressaient à l’interprète.",
+        "Des agents écrivaient au lieu de parler.",
+        "Des agents faisaient traduire un proche.",
+        "Des agents ne savaient pas lancer l’appel."
+       ],
+       "why": {
+        "en": "« Demandez-lui s’il a son justificatif » is said to the interpreter, not to the deaf person. The note does speak of writing and of helpful neighbours, but it does not say that this happened during the trial.",
+        "fr": "« Demandez-lui s’il a son justificatif » est une phrase dite à l’interprète, et non à la personne sourde. La note parle bien de l’écrit et du voisin serviable, mais pas comme d’erreurs observées pendant l’essai."
+       }
+      },
+      {
+       "q": "Comment la direction tient-elle compte de la durée de ces entretiens ?",
+       "options": [
+        "Elle allège le travail exigé des agents.",
+        "Elle réserve l’interprète aux heures calmes.",
+        "Elle place un agent de plus au guichet.",
+        "Elle limite la durée de chaque entretien."
+       ],
+       "why": {
+        "en": "The number of files expected each week « a été revu en conséquence »: as each meeting takes longer, fewer are expected. The interpreter is available « à toute heure d’ouverture », and agents are told « prenez ce temps ».",
+        "fr": "Le nombre de dossiers attendus « a été revu en conséquence » : comme l’entretien est plus long, on en attend moins. L’interprète est joignable « à toute heure d’ouverture », et la note dit aux agents « prenez ce temps »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "public consultation",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Port-Kerlec, le 14 mai",
+       "Objet : atelier citoyen sur la digue nord"
+      ],
+      "text": "Madame l’Adjointe au maire,\n\nVous m’avez chargée de veiller au bon déroulement de l’atelier consacré au rehaussement de la digue nord. Vingt-quatre habitants tirés au sort y ont siégé quatre samedis durant ; douze ingénieurs et géographes sont venus les éclairer. Je vous en rends compte avec la liberté que vous avez bien voulu me reconnaître.\n\nL’information fournie était de grande qualité, et si abondante que, le troisième samedi, il est resté onze minutes pour les questions. Interrogé sur ce choix, le bureau d’études m’a répondu qu’il importait de « mettre d’abord les participants à niveau ». Or ceux-ci ne prétendaient nullement discuter la hauteur des vagues. Ils demandaient ce qu’il adviendrait, une fois la digue relevée d’un mètre quarante, de la vue, de la vente du poisson et de la promenade du soir, autant de matières où ils n’avaient de leçon à recevoir de personne.\n\nLeur avis, que vous trouverez ci-joint, est favorable au projet. Je me garderais toutefois d’y voir un blanc-seing. Il est assorti de neuf demandes, dont deux seulement figurent dans le communiqué que vos services ont adressé à la presse.\n\nRien ne vous oblige à satisfaire les sept autres. Il serait simplement regrettable que leurs auteurs découvrent dans le journal qu’ils ne les ont jamais formulées.\n\nJe vous prie d’agréer, Madame l’Adjointe au maire, l’expression de ma considération distinguée.\n\nClémence Abadie, garante de la concertation"
+     },
+     "qs": [
+      {
+       "q": "Que reproche Clémence Abadie au bureau d’études ?",
+       "options": [
+        "D’avoir voulu instruire au lieu d’écouter",
+        "D’avoir donné des informations peu fiables",
+        "D’avoir contesté les calculs des habitants",
+        "D’avoir fait venir trop peu de spécialistes"
+       ],
+       "why": {
+        "en": "Wishing to « mettre d’abord les participants à niveau », the engineers left « onze minutes » for questions, on subjects where the inhabitants had no « leçon à recevoir ». The information itself was « de grande qualité ».",
+        "fr": "En voulant « mettre d’abord les participants à niveau », les ingénieurs n’ont laissé que « onze minutes » aux questions, sur des sujets où les habitants n’avaient pas de « leçon à recevoir ». L’information, elle, était « de grande qualité »."
+       }
+      },
+      {
+       "q": "Quelle erreur invite-t-elle sa destinataire à éviter ?",
+       "options": [
+        "Donner pour total un accord soumis à conditions",
+        "Lancer les travaux contre la volonté de la majorité",
+        "Accepter les neuf demandes sans en mesurer le coût",
+        "Laisser la presse révéler les faiblesses du projet"
+       ],
+       "why": {
+        "en": "The opinion is favourable but « assorti de neuf demandes »: it is not « un blanc-seing », a blank cheque. The press release mentions only two of them, as if the others had never existed.",
+        "fr": "L’avis est favorable, mais « assorti de neuf demandes » : ce n’est pas « un blanc-seing », une autorisation sans limites. Le communiqué n’en cite que deux, comme si les autres n’avaient jamais existé."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 33 to 40",
+    "fr": "Questions 33 à 40"
+   },
+   "say": "Lisez ces articles de presse, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "apprenticeship",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La main gauche",
+      "text": "Chez Gilles Perrachon, bottier à Liège, un apprenti commence toujours par regarder. Pendant trente ans, la méthode a fait ses preuves : on s’assoit à côté du maître, on observe ses mains, on l’imite. Puis Zoé est arrivée. Dix-neuf ans, motivée, adroite. Et gauchère.\n\nLes premières semaines ont été un désastre. L’aiguille partait à l’envers, la lame dérapait, le fil s’emmêlait. « Je lui répétais : fais comme moi. C’était justement ce qu’elle ne pouvait pas faire », raconte l’artisan. Il a d’abord changé de place : installé en face d’elle, il lui servait de miroir. Il lui a ensuite préparé des outils, car une lame affûtée pour un droitier coupe mal dans l’autre main.\n\nCela n’a pas suffi. Il a fallu ralentir, nommer chaque mouvement, dire quand le poignet tourne et pourquoi le pouce se relève. Et là, surprise : l’expert n’en savait rien. « Elle me demandait pourquoi je mouille le fil avec deux doigts et pas avec trois. Trente ans que je fais ça, et pas la moindre idée ! » Certains gestes avaient une raison, qu’il a retrouvée en cherchant. D’autres n’étaient que des manies, héritées d’un patron qui les tenait lui-même du sien. Il en a abandonné quatre, et son épaule droite a cessé de le faire souffrir.\n\nEn septembre, un nouvel apprenti rejoindra l’atelier. Droitier, celui-là. Gilles Perrachon compte pourtant s’asseoir en face de lui et tout expliquer depuis le début. « Avec un droitier, ça a l’air de marcher tout seul, dit-il. C’est bien ce qui m’inquiète. »",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Gilles Perrachon a découvert en formant Zoé ?",
+       "options": [
+        "Il faisait certains gestes sans savoir pourquoi.",
+        "Il utilisait des outils abîmés depuis des années.",
+        "Il devait ses meilleurs gestes à son ancien patron.",
+        "Il travaillait moins vite qu’une jeune gauchère."
+       ],
+       "why": {
+        "en": "When Zoé asks why he wets the thread with two fingers, he has « pas la moindre idée »: some gestures were only « des manies ». What he had taken from his former boss was precisely these useless habits.",
+        "fr": "Quand Zoé lui demande pourquoi il mouille le fil avec deux doigts, il n’en a « pas la moindre idée » : certains gestes n’étaient que « des manies ». Ce qu’il tenait de son ancien patron, c’étaient justement ces habitudes inutiles."
+       }
+      },
+      {
+       "q": "Que veut-il dire à la fin de l’article ?",
+       "options": [
+        "Quand tout va de soi, on cesse de s’interroger.",
+        "Un élève trop sûr de lui finit par se tromper.",
+        "Un droitier aura du mal à le suivre de face.",
+        "Il hésite encore à former un nouvel apprenti."
+       ],
+       "why": {
+        "en": "With a right-handed pupil, « ça a l’air de marcher tout seul »: nobody asks questions, so nobody notices the useless habits. He is not worried about the pupil, and he is ready to « tout expliquer ».",
+        "fr": "Avec un droitier, « ça a l’air de marcher tout seul » : personne ne pose de questions et les manies passent inaperçues. Ce n’est pas l’élève qui l’inquiète, et il est prêt à « tout expliquer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "road toll",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le péage qui marchait trop bien",
+      "text": "Deux euros cinquante pour entrer en voiture dans le centre, de 7 h à 19 h. Quand la ville de Sauvray a instauré son péage, il y a deux ans, ses adversaires prédisaient des rues désertes et des vitrines vides. Ses défenseurs promettaient de l’air pur et un tramway tout neuf, payé par les automobilistes. Personne n’avait prévu que les ennuis viendraient du succès.\n\nCar les conducteurs ont vite compris. En dix-huit mois, une voiture sur trois a disparu du centre. Le bruit a diminué, les livreurs gagnent une demi-heure par tournée et les commerçants, qui menaçaient de baisser le rideau, ont découvert qu’un client venu à pied s’attarde plus longtemps qu’un client mal garé.\n\nÀ l’hôtel de ville, pourtant, on fait grise mine. Le budget du tramway avait été établi sur une baisse du trafic de 12 %. Avec un tiers de voitures en moins, il manque chaque année près de deux millions d’euros, et le chantier, commencé en mars, pourrait s’arrêter au milieu du pont.\n\n« On nous a demandé de faire fuir les voitures et de vivre de leur passage : il fallait choisir », résume Mehdi Allouane, ingénieur au service des transports. Lui souhaite que l’on finance le tramway autrement, quitte à ce que le péage ne rapporte un jour plus rien. D’autres proposent de ramener le tarif à un euro. « Si j’ai bien compris, s’amuse Camille Rey, libraire rue Haute, je suis priée de reprendre ma voiture pour sauver les transports en commun. »\n\nLe conseil municipal tranchera en juin. D’ici là, Sauvray offre un spectacle rare : des élus qui comptent les voitures en espérant, sans oser le dire, en voir passer davantage.",
+      "source": "Magazine Villes claires"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi la ville de Sauvray est-elle en difficulté ?",
+       "options": [
+        "Le péage a dissuadé plus de monde que prévu.",
+        "Le péage a fait fuir les clients des magasins.",
+        "Le tramway a coûté plus cher qu’annoncé.",
+        "Le tramway n’attire pas assez de voyageurs."
+       ],
+       "why": {
+        "en": "The budget counted on a fall of « 12 % », but a third of the cars are gone: fewer drivers pay, and « deux millions d’euros » are missing. It is the income that falls short; nothing says that the works cost more.",
+        "fr": "Le budget comptait sur une baisse de « 12 % », mais un tiers des voitures a disparu : moins de conducteurs paient et il manque « deux millions d’euros ». Ce sont les recettes qui font défaut ; rien ne dit que le chantier coûte plus cher."
+       }
+      },
+      {
+       "q": "De quoi se moque Camille Rey ?",
+       "options": [
+        "D’une solution contraire au but recherché",
+        "D’un projet de tramway jugé peu utile",
+        "D’un tarif trop élevé pour les habitants",
+        "D’une décision sans cesse remise à plus tard"
+       ],
+       "why": {
+        "en": "Lowering the toll to one euro would bring cars back, whereas it was made to keep them out: « reprendre ma voiture pour sauver les transports en commun » shows how absurd this is. She does not criticise the tramway itself.",
+        "fr": "Ramener le tarif à un euro ferait revenir les voitures, alors que le péage devait les éloigner : « reprendre ma voiture pour sauver les transports en commun » en montre l’absurdité. Elle ne critique pas le tramway lui-même."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cover version",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "On danse dessus",
+      "text": "Chaque samedi de juin, de jeunes mariés ouvrent le bal sur « Garde la clé ». Rémi Fabrègue, qui l’a écrite, en sourit encore. La chanson raconte une rupture : un homme descend un escalier, s’aperçoit qu’il a oublié son manteau et préfère avoir froid plutôt que de remonter.\n\nDans l’enregistrement d’origine, paru il y a trente ans et aussitôt oublié, un piano fatigué laissait entendre chaque marche. Puis un trio de Québec a doublé la vitesse, confié la mélodie à un accordéon et fait du dernier vers un refrain. « Garde la clé », murmuré à celle que l’on quittait, sonne désormais comme une promesse. Pas un mot n’a pourtant été changé.\n\nOn attendait de l’auteur qu’il crie à la trahison ou, à défaut, qu’il s’en console en comptant ses droits. Il déjoue l’une et l’autre attente. « Il y avait de la joie dans cette chanson, et je ne m’en étais pas aperçu. Que des gamins l’aient trouvée avant moi, c’est un peu vexant. » Il a réécouté son disque depuis. Il le trouve juste, mais un peu trop content d’être triste.\n\nLes puristes, qui se sont découvert sur le tard une passion pour la version originale, lui pardonnent mal cette souplesse. Ils exigent que l’on respecte l’œuvre. C’est oublier qu’une chanson à laquelle nul ne touche n’est pas respectée : elle est rangée. Et que, si personne n’avait dansé sur celle-ci, ils n’auraient aujourd’hui rien à défendre.\n\nRémi Fabrègue la chante toujours, lentement, à la fin de ses concerts. Il arrive que des couples se lèvent, cherchent le rythme, hésitent, puis se rassoient et écoutent, un peu gênés, la chanson de leur mariage.",
+      "source": "Magazine Refrains"
+     },
+     "qs": [
+      {
+       "q": "Comment Rémi Fabrègue juge-t-il la version du trio ?",
+       "options": [
+        "Elle a fait entendre un aspect qui lui avait échappé.",
+        "Elle trahit son texte, mais elle lui rapporte bien.",
+        "Elle l’a poussé à renoncer à sa propre version.",
+        "Elle doit son succès à des paroles plus joyeuses."
+       ],
+       "why": {
+        "en": "« Que des gamins l’aient trouvée avant moi »: there was joy in his song and he had not noticed it. He neither cries « à la trahison » nor thinks of the money, he still sings it slowly, and the words are the same.",
+        "fr": "« Que des gamins l’aient trouvée avant moi » : il y avait de la joie dans sa chanson et il ne l’avait pas remarquée. Il ne crie pas « à la trahison », ne pense pas à l’argent, la chante toujours lentement, et les paroles sont restées les mêmes."
+       }
+      },
+      {
+       "q": "Que laisse entendre l’auteur de l’article à propos des « puristes » ?",
+       "options": [
+        "Ils ne connaîtraient pas l’œuvre sans la reprise.",
+        "Ils ont soutenu le chanteur quand nul ne l’écoutait.",
+        "Ils reprochent au chanteur de vivre de la reprise.",
+        "Ils ont raison sur le fond, mais manquent de tact."
+       ],
+       "why": {
+        "en": "Their love of the original came « sur le tard », once the fast version was famous: if nobody had danced to it, « ils n’auraient aujourd’hui rien à défendre ». The first record had been « aussitôt oublié », by them as well.",
+        "fr": "Leur passion pour l’original est née « sur le tard », une fois la version rapide connue : si personne n’avait dansé, « ils n’auraient aujourd’hui rien à défendre ». Le premier disque avait été « aussitôt oublié », y compris par eux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "newcomers in a village",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Les nouveaux ont quinze ans",
+      "text": "À Combeserre, cent quatre-vingt-sept habitants, on saute encore par-dessus le feu de la Saint-Jean. On y chante même en occitan des couplets que les grands-parents avaient cessé d’apprendre à leurs petits-enfants. La fête, assure le dépliant de l’office de tourisme, s’y transmet « de génération en génération ». Elle s’est surtout transmise grâce à Thomas Desmet, informaticien né à Lille, à une sage-femme venue de Dakar et à un couple de potiers belges.\n\nCe sont eux qui, il y a quinze ans, ont interrogé les anciens, déchiffré les cahiers d’un instituteur et pris des leçons de langue. Les gens du pays n’avaient rien renié ; ils avaient simplement autre chose à faire. « Quand on est né dans une maison, on ne pense pas à en visiter le grenier », résume la sage-femme, Kadiatou Faye.\n\nLes natifs sont venus, bien sûr. Ils ont applaudi et, très vite, corrigé : le bûcher était plus haut, la ronde tournait dans l’autre sens. On les a écoutés, on a refait, et la fête y a gagné. Thomas préside aujourd’hui le comité, taille la vigne de deux voisins et reste « le Lillois ». Il ne s’en offusque pas. Un surnom, dit-il, c’est déjà une chaise autour de la table.\n\nIl y a trois ans, le vieil Émile a laissé tomber, l’air de rien, qu’il manquait un couplet. Lui le connaît : on l’a entendu le fredonner dans son potager. On l’a supplié de le dicter. Il a promis d’y réfléchir. Il y réfléchit toujours et, chaque 24 juin, au moment où le chant s’arrête, il compte du coin de l’œil ceux qui se retournent vers lui.",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Que laisse entendre l’auteur au sujet du dépliant touristique ?",
+       "options": [
+        "Il tait le rôle de ceux qui ont ranimé la fête.",
+        "Il présente comme ancienne une fête inventée.",
+        "Il promet une fête que les habitants boudent.",
+        "Il annonce des chants que nul ne connaît plus."
+       ],
+       "why": {
+        "en": "The leaflet says « de génération en génération », but the songs were no longer handed down: people from elsewhere brought them back. The celebration was not invented, as they found it in « les cahiers d’un instituteur ».",
+        "fr": "Le dépliant parle « de génération en génération », alors que les couplets ne s’apprenaient plus : ce sont des gens venus d’ailleurs qui les ont retrouvés. La fête n’est pas inventée : elle figurait dans « les cahiers d’un instituteur »."
+       }
+      },
+      {
+       "q": "Pourquoi Émile n’a-t-il toujours pas dicté le couplet ?",
+       "options": [
+        "Il savoure le fait qu’on ait besoin de lui.",
+        "Il n’ose pas avouer qu’il l’a oublié.",
+        "Il en veut à ceux qui ont changé la fête.",
+        "Il juge le comité indigne de le chanter."
+       ],
+       "why": {
+        "en": "Every year, « il compte du coin de l’œil ceux qui se retournent vers lui »: this silence makes him important. He has not forgotten the verse, since people heard him « le fredonner », and nothing shows any anger.",
+        "fr": "Chaque année, « il compte du coin de l’œil ceux qui se retournent vers lui » : ce silence lui donne de l’importance. Il n’a pas oublié le couplet, puisqu’on l’a entendu « le fredonner », et rien ne montre qu’il soit fâché."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

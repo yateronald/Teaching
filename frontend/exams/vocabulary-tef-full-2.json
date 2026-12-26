@@ -1,0 +1,998 @@
+{
+ "id": "vocabulary-tef-full-2",
+ "skill": "vocabulary",
+ "exam": "tef-full",
+ "n": 2,
+ "seconds": 1800,
+ "theme": {
+  "en": "Things left between the pages, a boat that never sails, a cheese mystery, a trapeze artist in the stands",
+  "fr": "Ce qu’on oublie entre les pages, un bateau qui ne part pas, un fromage disparu, un trapéziste dans les gradins"
+ },
+ "cover": "A large open cream book lying flat, seen from slightly above, with odd things used as bookmarks between its thick pages: a coral envelope, a saffron train ticket without any writing, a small cobalt key on a ribbon, a dried leaf made of paper. 3D matte geometric blocks and objects on a deep navy background, navy, cobalt, coral, saffron and cream, soft studio light. One short headline at the top in bold cream letters: \"MARQUE-PAGES\". No people, no logo, no exam name, no other text, the pages of the book are blank.",
+ "parts": [
+  {
+   "title": {
+    "en": "Vocabulary, questions 1 to 14: complete the sentence",
+    "fr": "Lexique, questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "airport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Monsieur, vous devez ___ cette valise : elle est trop grande pour la cabine.",
+       "options": [
+        "enregistrer",
+        "inscrire",
+        "réserver",
+        "annoncer"
+       ],
+       "point": {
+        "en": "Luggage at the airport",
+        "fr": "Les bagages à l’aéroport"
+       },
+       "why": {
+        "en": "At the airport, « enregistrer une valise » is to leave it at the desk, so that it travels in the hold. We « réserver » a seat or a room, not a suitcase.",
+        "fr": "À l’aéroport, « enregistrer une valise », c’est la laisser au comptoir : elle voyage alors dans la soute. On « réserve » une place ou une chambre, pas une valise."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour aller au cinéma, ___ la rue des Lilas jusqu’au feu : c’est juste après, à droite.",
+       "options": [
+        "suivez",
+        "tournez",
+        "allez",
+        "marchez"
+       ],
+       "point": {
+        "en": "Showing the way",
+        "fr": "Indiquer un itinéraire"
+       },
+       "why": {
+        "en": "« Suivre une rue »: the verb goes straight before the street. The others need a small word: « tournez dans la rue », « marchez dans la rue ».",
+        "fr": "On dit « suivre une rue », sans préposition. Les autres verbes en demandent une : « tournez dans la rue », « marchez dans la rue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "town",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Cette ville est trop chère ! — Je suis ___ avec toi, je pense même à déménager.",
+       "options": [
+        "d’accord",
+        "sûr",
+        "vrai",
+        "raison"
+       ],
+       "point": {
+        "en": "Sharing an opinion",
+        "fr": "Partager une opinion"
+       },
+       "why": {
+        "en": "« Être d’accord avec quelqu’un »: to think the same. « Raison » goes with « avoir »: « tu as raison ». « Vrai » is said of an idea: « c’est vrai ».",
+        "fr": "« Être d’accord avec quelqu’un », c’est avoir la même opinion. « Raison » va avec « avoir » : « tu as raison ». « Vrai » se dit d’une idée : « c’est vrai »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "running",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Amadou prépare un marathon : il s’___ quatre fois par semaine.",
+       "options": [
+        "entraîne",
+        "arrête",
+        "ennuie",
+        "installe"
+       ],
+       "point": {
+        "en": "Getting ready for a race",
+        "fr": "Se préparer pour une course"
+       },
+       "why": {
+        "en": "To prepare « un marathon », one runs often and regularly: « il s’entraîne ». « S’arrêter » is the opposite, to stop.",
+        "fr": "Pour préparer « un marathon », on court souvent et régulièrement : « il s’entraîne ». « S’arrêter », c’est le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "evening-out",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Entré en short dans ce restaurant très chic, Diego s’est senti si ___ qu’il ne savait plus où se mettre.",
+       "options": [
+        "gêné",
+        "déçu",
+        "jaloux",
+        "touché"
+       ],
+       "point": {
+        "en": "The shades of feelings",
+        "fr": "Les nuances des émotions"
+       },
+       "why": {
+        "en": "« Ne plus savoir où se mettre »: to wish one were not there, because one is « gêné », embarrassed. « Déçu » is for somebody who hoped for something better.",
+        "fr": "« Ne plus savoir où se mettre », c’est vouloir disparaître parce qu’on est « gêné ». On est « déçu » quand on espérait mieux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "winter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avec ces gros gants, Minh a du ___ à tourner la clé dans la serrure.",
+       "options": [
+        "mal",
+        "tort",
+        "retard",
+        "besoin"
+       ],
+       "point": {
+        "en": "An expression with avoir",
+        "fr": "Une expression avec avoir"
+       },
+       "why": {
+        "en": "« Avoir du mal à » + infinitive: to find something hard to do. « Avoir tort » is to be wrong, and it takes no « du ».",
+        "fr": "« Avoir du mal à » + infinitif, c’est faire une chose avec difficulté. « Avoir tort », sans « du », c’est se tromper."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "translation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai ___ terminé cette traduction : il ne me reste qu’une page.",
+       "options": [
+        "presque",
+        "entièrement",
+        "parfaitement",
+        "tellement"
+       ],
+       "point": {
+        "en": "Adverbs of degree",
+        "fr": "Les adverbes d’intensité"
+       },
+       "why": {
+        "en": "« Il ne me reste qu’une page »: the work is not quite over, so « presque ». « Entièrement » would mean that nothing is left.",
+        "fr": "« Il ne me reste qu’une page » : le travail n’est pas tout à fait fini, donc « presque ». « Entièrement » voudrait dire qu’il ne reste rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tramway",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Longtemps coupé du centre, ce quartier est enfin ___ grâce à la nouvelle ligne de tramway.",
+       "options": [
+        "désenclavé",
+        "désaffecté",
+        "dépeuplé",
+        "dépaysé"
+       ],
+       "point": {
+        "en": "The words of town planning",
+        "fr": "Les mots de l’urbanisme"
+       },
+       "why": {
+        "en": "« Désenclaver » a district: to link it to the rest of the town; it was « coupé du centre ». A place « désaffecté » is no longer used, like an old station.",
+        "fr": "« Désenclaver » un quartier, c’est le relier au reste de la ville ; il était « coupé du centre ». Un lieu « désaffecté » ne sert plus, comme une ancienne gare."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "referee",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "On soupçonne l’arbitre d’être ___ : le gardien de l’équipe gagnante est son neveu.",
+       "options": [
+        "partial",
+        "partiel",
+        "impartial",
+        "martial"
+       ],
+       "point": {
+        "en": "Words that look alike: partial, partiel",
+        "fr": "Des mots qui se ressemblent : partial, partiel"
+       },
+       "why": {
+        "en": "« Partial »: who favours one side, here that of his nephew. « Partiel » means incomplete, « un résultat partiel », and « impartial » is the opposite: fair to both sides.",
+        "fr": "« Partial » se dit de quelqu’un qui favorise un camp, ici celui de son neveu. « Partiel » veut dire « incomplet », et « impartial » est le contraire : juste envers les deux camps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "pay-rise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nadia a demandé une augmentation ; elle a ___ un refus poli, mais ferme.",
+       "options": [
+        "essuyé",
+        "épongé",
+        "balayé",
+        "effacé"
+       ],
+       "point": {
+        "en": "Words of refusal",
+        "fr": "Les mots du refus"
+       },
+       "why": {
+        "en": "« Essuyer un refus »: to be told no. The verb also means to wipe, like « éponger », but only « essuyer » is used for a refusal or a failure.",
+        "fr": "« Essuyer un refus », c’est le recevoir. Le verbe signifie aussi « sécher », comme « éponger », mais seul « essuyer » se dit d’un refus ou d’un échec."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "shopping-streets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "De Dakar à Genève, les mêmes enseignes vendent les mêmes baskets : la mondialisation ___ les goûts.",
+       "options": [
+        "uniformise",
+        "diversifie",
+        "officialise",
+        "singularise"
+       ],
+       "point": {
+        "en": "Describing globalisation",
+        "fr": "Décrire la mondialisation"
+       },
+       "why": {
+        "en": "« Les mêmes enseignes », « les mêmes baskets »: tastes become alike, they are « uniformisés ». « Diversifier » would make them more varied.",
+        "fr": "« Les mêmes enseignes », « les mêmes baskets » : les goûts finissent par se ressembler, ils sont « uniformisés ». « Diversifier » les rendrait plus variés."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "swimming-pool",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La mairie a ___ un revirement spectaculaire : la piscine qu’elle voulait fermer sera rénovée.",
+       "options": [
+        "opéré",
+        "exercé",
+        "dressé",
+        "perpétré"
+       ],
+       "point": {
+        "en": "A precise verb in place of faire",
+        "fr": "Un verbe précis à la place de faire"
+       },
+       "why": {
+        "en": "« Opérer un revirement »: to change one’s mind completely. The other verbs also stand for « faire », but one « exerce » a trade, « dresse » a list and « perpètre » a crime.",
+        "fr": "« Opérer un revirement », c’est changer complètement d’avis. Les autres verbes remplacent aussi « faire », mais on « exerce » un métier, on « dresse » une liste, on « perpètre » un crime."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "rental-file",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Joignez au dossier un justificatif de revenus et, le cas ___, l’accord écrit de votre garant.",
+       "options": [
+        "échéant",
+        "éventuel",
+        "précédent",
+        "courant"
+       ],
+       "point": {
+        "en": "The language of official letters",
+        "fr": "La langue administrative"
+       },
+       "why": {
+        "en": "« Le cas échéant »: if there is one, if the case arises. It is a set phrase of forms and contracts. « Éventuel » has a close meaning, but goes with a noun: « votre garant éventuel ».",
+        "fr": "« Le cas échéant » veut dire « si le cas se présente » : c’est une formule figée des dossiers et des contrats. « Éventuel » a un sens proche, mais s’emploie avec un nom : « votre garant éventuel »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "flat-hunting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Un sixième étage sans ascenseur, passe encore ; mais une chambre sans fenêtre, pour Clara, c’est ___.",
+       "options": [
+        "rédhibitoire",
+        "obligatoire",
+        "dérogatoire",
+        "compensatoire"
+       ],
+       "point": {
+        "en": "A useful adjective: rédhibitoire",
+        "fr": "Un adjectif utile : rédhibitoire"
+       },
+       "why": {
+        "en": "« Rédhibitoire »: a fault so serious that one says no. « Passe encore » shows that she accepts the stairs, but not this. « Obligatoire » would mean that she must have it.",
+        "fr": "« Rédhibitoire » se dit d’un défaut qui oblige à refuser. « Passe encore » montre qu’elle accepte l’étage, mais pas cela. « Obligatoire » voudrait dire qu’on l’exige."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vocabulary, questions 15 to 20: complete the text",
+    "fr": "Lexique, questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "marina",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Une nuit sans partir",
+      "text": "Vous adorez la mer, mais vous êtes malade en bateau ? Le port de plaisance propose un ____ (1) original : une nuit à bord d’un voilier… qui reste au port ! On vous remet les clés à 18 h et on vous explique tout. Le lendemain, vous prenez le petit déjeuner sur le pont, face aux mouettes : il est ____ (2) dans le prix. Un conseil : voyagez léger, car une grosse valise ne passe pas par la porte de la cabine."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "hébergement",
+        "embarquement",
+        "stationnement",
+        "abonnement"
+       ],
+       "point": {
+        "en": "A place to sleep on holiday",
+        "fr": "Un endroit où dormir en vacances"
+       },
+       "why": {
+        "en": "« Une nuit à bord », with breakfast: it is a place to sleep, « un hébergement ». « L’embarquement » is the moment when one gets on a boat to leave, and this one stays « au port ».",
+        "fr": "« Une nuit à bord », avec le petit déjeuner : c’est un endroit où dormir, « un hébergement ». « L’embarquement » est le moment où l’on monte pour partir ; or ce bateau « reste au port »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "compris",
+        "ajouté",
+        "payé",
+        "servi"
+       ],
+       "point": {
+        "en": "What the price covers",
+        "fr": "Ce que le prix comprend"
+       },
+       "why": {
+        "en": "« Compris dans le prix »: there is nothing more to pay for it. One can say « servi sur le pont », but not « servi dans le prix ».",
+        "fr": "« Compris dans le prix » : on ne paie rien de plus. On peut dire « servi sur le pont », mais pas « servi dans le prix »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "library",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Marque-pages",
+      "text": "Billets de train, listes de courses, radiographies : on oublie de tout dans les livres de la bibliothèque. Pendant neuf ans, Yasmine a gardé ces marque-pages improvisés ; elle les expose aujourd’hui dans le hall. Une lettre d’amour sans signature, découverte dans un manuel de plomberie, a ____ (1) la curiosité de tout le quartier, et chacun y va de son hypothèse. Un habitué, lui, rougit chaque fois qu’il passe devant. Yasmine l’a remarqué, bien sûr, mais elle a décidé de tenir sa ____ (2)."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "piqué",
+        "pincé",
+        "mordu",
+        "percé"
+       ],
+       "point": {
+        "en": "The verb that goes with curiosité",
+        "fr": "Le verbe qui va avec curiosité"
+       },
+       "why": {
+        "en": "« Piquer la curiosité »: to make people want to know, and here « chacun y va de son hypothèse ». « Percer » goes with « un mystère », once it is solved.",
+        "fr": "« Piquer la curiosité », c’est donner envie de savoir : « chacun y va de son hypothèse ». « Percer » va avec « un mystère », quand on le résout."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "langue",
+        "bouche",
+        "gorge",
+        "voix"
+       ],
+       "point": {
+        "en": "Keeping a secret",
+        "fr": "Garder un secret"
+       },
+       "why": {
+        "en": "« Tenir sa langue »: to keep a secret. She has seen who blushes, « mais » she will not tell. With « la bouche », one says « garder la bouche fermée ».",
+        "fr": "« Tenir sa langue », c’est garder un secret : elle a vu qui rougit, « mais » elle ne le dira pas. Avec « la bouche », on dit « garder la bouche fermée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "student-residence",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Un lieu de vie",
+      "text": "On nous avait promis un lieu de vie ; on nous livre un couloir. ____ (1), les chambres de la nouvelle résidence universitaire sont claires, et le loyer demeure ____ (2) ; mais où se rencontre-t-on ? La cuisine commune, réduite à deux plaques, ferme à vingt heures. Le seul banc du hall fait face aux boîtes aux lettres. L’architecte a voulu, paraît-il, « favoriser les échanges ». Ils ont lieu, en effet, chaque matin, devant l’unique ascenseur."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Certes",
+        "Dès lors",
+        "Au surplus",
+        "Sinon"
+       ],
+       "point": {
+        "en": "Granting a point: certes… mais",
+        "fr": "Concéder un point : certes… mais"
+       },
+       "why": {
+        "en": "« Certes… mais »: the writer first grants two good points, the rooms and the rent, then comes back to the criticism. « Au surplus » would add one more fault, and « claires » is not a fault.",
+        "fr": "« Certes… mais » : l’auteur reconnaît d’abord deux qualités, les chambres et le loyer, puis revient à sa critique. « Au surplus » ajouterait un défaut de plus ; or « claires » n’en est pas un."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "modique",
+        "exigu",
+        "succinct",
+        "chétif"
+       ],
+       "point": {
+        "en": "Four ways of being small",
+        "fr": "Quatre façons d’être petit"
+       },
+       "why": {
+        "en": "A small sum is « modique ». The other adjectives also speak of small things, but a room is « exigu », a text is « succinct » and a body is « chétif ».",
+        "fr": "Une petite somme est « modique ». Les autres adjectifs parlent aussi de petitesse, mais c’est un logement qui est « exigu », un texte « succinct » et un corps « chétif »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 21 to 34: complete the sentence",
+    "fr": "Structure, questions 21 à 34 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "phone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il y a dans le tram un téléphone ___ sonne sans arrêt !",
+       "options": [
+        "qui",
+        "que",
+        "dont",
+        "où"
+       ],
+       "point": {
+        "en": "Qui or que",
+        "fr": "Qui ou que"
+       },
+       "why": {
+        "en": "The phone is the subject of « sonne »: « qui ». « Que » stands for the object, before a subject and its verb: « le téléphone que j’ai trouvé ».",
+        "fr": "Le téléphone est le sujet de « sonne » : « qui ». « Que » remplace un complément, devant un sujet et un verbe : « le téléphone que j’ai trouvé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hairdresser",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Inès a enfin décidé ___ changer de coiffure.",
+       "options": [
+        "de",
+        "à",
+        "pour",
+        "par"
+       ],
+       "point": {
+        "en": "Verbs followed by à or de",
+        "fr": "Les verbes suivis de à ou de"
+       },
+       "why": {
+        "en": "« Décider de » + infinitive. « À » comes with other verbs: « commencer à », « apprendre à », « réussir à ».",
+        "fr": "On dit « décider de » + infinitif. « À » va avec d’autres verbes : « commencer à », « apprendre à », « réussir à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "recipe",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour cette salade, il faut ___ huile d’olive et un citron.",
+       "options": [
+        "de l’",
+        "du",
+        "de la",
+        "des"
+       ],
+       "point": {
+        "en": "The partitive article",
+        "fr": "L’article partitif"
+       },
+       "why": {
+        "en": "« Huile » begins with a silent h: « du » and « de la » become « de l’ » in front of it, as in « de l’eau ».",
+        "fr": "« Huile » commence par un h muet : « du » et « de la » deviennent « de l’ » devant ce mot, comme dans « de l’eau »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon oncle habite dans un très ___ immeuble du centre-ville.",
+       "options": [
+        "vieil",
+        "vieux",
+        "vieille",
+        "vieils"
+       ],
+       "point": {
+        "en": "Vieux, vieil, vieille",
+        "fr": "Vieux, vieil, vieille"
+       },
+       "why": {
+        "en": "« Immeuble » is masculine and begins with a vowel: « un vieil immeuble », like « un bel immeuble » or « un nouvel immeuble ». « Vieille » is feminine.",
+        "fr": "« Immeuble » est masculin et commence par une voyelle : « un vieil immeuble », comme « un bel immeuble » ou « un nouvel immeuble ». « Vieille » est féminin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "keys",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Tu as vu mes clés ? — Oui, je les ai ___ dans la poche de ton manteau.",
+       "options": [
+        "mises",
+        "mis",
+        "mise",
+        "mettre"
+       ],
+       "point": {
+        "en": "The past participle with avoir",
+        "fr": "Le participe passé avec avoir"
+       },
+       "why": {
+        "en": "With « avoir », the participle agrees with the object when it comes before the verb: « les » stands for « mes clés », feminine plural, so « mises ».",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément placé avant le verbe : « les » remplace « mes clés », féminin pluriel, donc « mises »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "fire",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand les pompiers sont arrivés, tout était fini : un voisin ___ le feu avec deux seaux d’eau.",
+       "options": [
+        "avait éteint",
+        "éteignait",
+        "éteindra",
+        "éteindrait"
+       ],
+       "point": {
+        "en": "Before another past event: plus-que-parfait",
+        "fr": "Avant un autre fait passé : le plus-que-parfait"
+       },
+       "why": {
+        "en": "« Tout était fini »: the neighbour had put out the fire before they came. What comes earlier in the past is in the plus-que-parfait. « Éteignait » would show him still at work.",
+        "fr": "« Tout était fini » : le voisin a agi avant l’arrivée des pompiers. Le fait le plus ancien se met au plus-que-parfait. « Éteignait » le montrerait encore au travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "prize",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Samedi prochain, le prix des jeunes lecteurs ___ par trente enfants du quartier.",
+       "options": [
+        "sera décerné",
+        "décernera",
+        "va décerner",
+        "aura décerné"
+       ],
+       "point": {
+        "en": "The passive voice",
+        "fr": "La voix passive"
+       },
+       "why": {
+        "en": "The prize does nothing: it is the children who give it, « par trente enfants ». So « être » + participle, in the future: « sera décerné ».",
+        "fr": "Le prix ne fait pas l’action : ce sont les enfants qui le donnent, « par trente enfants ». Il faut donc « être » + participe passé, au futur : « sera décerné »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "novel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ le film, Elena a voulu lire le roman.",
+       "options": [
+        "Après avoir vu",
+        "Après voir",
+        "Après vu",
+        "Après ayant vu"
+       ],
+       "point": {
+        "en": "Après + past infinitive",
+        "fr": "Après + infinitif passé"
+       },
+       "why": {
+        "en": "« Après » is followed by the past infinitive: « avoir » or « être » + participle. « Avant de », on the other hand, takes the simple infinitive: « avant de voir le film ».",
+        "fr": "« Après » est suivi de l’infinitif passé : « avoir » ou « être » + participe. « Avant de », au contraire, est suivi de l’infinitif simple : « avant de voir le film »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour ne pas réveiller son petit frère, Leïla marche ___ doucement dans le couloir.",
+       "options": [
+        "tout",
+        "toute",
+        "tous",
+        "toutes"
+       ],
+       "point": {
+        "en": "Tout in front of an adverb",
+        "fr": "Tout devant un adverbe"
+       },
+       "why": {
+        "en": "In front of an adverb, « tout » means « very » and never changes: « tout doucement ». It agrees only before a feminine adjective that begins with a consonant or an « h aspiré »: « toute pâle ».",
+        "fr": "Devant un adverbe, « tout » signifie « très » et reste invariable : « tout doucement ». Il ne s’accorde que devant un adjectif féminin qui commence par une consonne ou un h aspiré : « toute pâle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "soup",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette soupe ___ froide, avec quelques feuilles de menthe.",
+       "options": [
+        "se mange",
+        "mange",
+        "est mangé",
+        "se mangent"
+       ],
+       "point": {
+        "en": "A passive meaning with se",
+        "fr": "Le sens passif avec se"
+       },
+       "why": {
+        "en": "« Se manger » has a passive meaning: people eat this soup cold. The verb agrees with « cette soupe », singular. « Mange » alone would make the soup eat something.",
+        "fr": "« Se manger » a un sens passif : on mange cette soupe froide. Le verbe s’accorde avec « cette soupe », au singulier. Avec « mange », c’est la soupe qui mangerait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "landlord",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Youssef a écrit au propriétaire il y a un mois ; celui-ci n’a ___ répondu.",
+       "options": [
+        "toujours pas",
+        "pas toujours",
+        "toujours",
+        "pas déjà"
+       ],
+       "point": {
+        "en": "The place of the adverb changes the meaning",
+        "fr": "La place de l’adverbe change le sens"
+       },
+       "why": {
+        "en": "« Toujours pas »: still not; Youssef has been waiting for a month. « Pas toujours » means not every time, and here there is only one letter.",
+        "fr": "« Toujours pas » veut dire « pas encore » : Youssef attend depuis un mois. « Pas toujours » signifie « pas à chaque fois » ; or il n’y a eu qu’une lettre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "village-night",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À peine la nuit ___ que les villageois allumèrent leurs lanternes.",
+       "options": [
+        "fut-elle tombée",
+        "fût-elle tombée",
+        "est-elle tombée",
+        "eut-elle tombé"
+       ],
+       "point": {
+        "en": "The passé antérieur after à peine",
+        "fr": "Le passé antérieur après à peine"
+       },
+       "why": {
+        "en": "Just before an event in the passé simple (« allumèrent »), written French uses the passé antérieur: « fut tombée ». With an accent, « fût » is a subjunctive, and « tomber » takes « être », not « avoir ».",
+        "fr": "Pour un fait qui précède de peu un passé simple (« allumèrent »), on emploie le passé antérieur : « fut tombée ». Avec un accent, « fût » est un subjonctif ; et « tomber » se conjugue avec « être »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "snow",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Peut-être ___ mieux attendre que la neige cesse : on ne voit déjà plus la route.",
+       "options": [
+        "vaudrait-il",
+        "qu’il vaille",
+        "vaille-t-il",
+        "que vaudrait-il"
+       ],
+       "point": {
+        "en": "Peut-être at the head of the sentence",
+        "fr": "Peut-être en tête de phrase"
+       },
+       "why": {
+        "en": "In careful French, « peut-être » at the head of the sentence calls for the inversion: « peut-être vaudrait-il ». With « que », there is no inversion, and never a subjunctive: « peut-être qu’il vaudrait ».",
+        "fr": "Dans la langue soignée, « peut-être » en tête de phrase entraîne l’inversion : « peut-être vaudrait-il ». Avec « que », il n’y a pas d’inversion, et jamais de subjonctif : « peut-être qu’il vaudrait »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lullabies",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Kadiatou connaît encore toutes les berceuses qu’elle a ___ chanter par sa grand-mère.",
+       "options": [
+        "entendu",
+        "entendues",
+        "entendus",
+        "entendue"
+       ],
+       "point": {
+        "en": "The past participle before an infinitive",
+        "fr": "Le participe passé suivi d’un infinitif"
+       },
+       "why": {
+        "en": "The songs do not sing: they are sung « par sa grand-mère ». The participle then does not change. It agrees only when the noun does the action: « la chanteuse que j’ai entendue chanter ».",
+        "fr": "Les berceuses ne chantent pas : elles sont chantées « par sa grand-mère ». Le participe reste donc invariable. Il s’accorde seulement si le nom fait l’action : « la chanteuse que j’ai entendue chanter »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 35 to 40: complete the text",
+    "fr": "Structure, questions 35 à 40 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "shared-kitchen",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Le mystère du fromage",
+      "text": "Chers voisins du troisième étage,\n\nQuelqu’un a encore mangé mon fromage. ____ (1), j’avais écrit mon nom sur la boîte, en grand et en rouge, ____ (2) personne ne se trompe ! La boîte est toujours dans le réfrigérateur de la cuisine, mais elle est vide. Je ne cherche pas le coupable. Je propose plutôt un dîner, dimanche à 19 h : chacun apporte un plat, et moi, je m’occupe du fromage.\n\nMehdi, chambre 312"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Pourtant",
+        "En effet",
+        "Par conséquent",
+        "De cette façon"
+       ],
+       "point": {
+        "en": "An unexpected fact: pourtant",
+        "fr": "Un fait inattendu : pourtant"
+       },
+       "why": {
+        "en": "A box with a name on it should be left alone, but the cheese is gone: « pourtant » shows this contradiction. « En effet » would explain why it was eaten.",
+        "fr": "On ne devrait pas toucher à une boîte qui porte un nom ; or le fromage a disparu : « pourtant » souligne cette contradiction. « En effet » expliquerait pourquoi on l’a mangé."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "pour que",
+        "parce que",
+        "alors que",
+        "depuis que"
+       ],
+       "point": {
+        "en": "Showing the purpose: pour que",
+        "fr": "Exprimer le but : pour que"
+       },
+       "why": {
+        "en": "He wrote his name with a purpose, to avoid mistakes: « pour que » + subjunctive. « Parce que » would give a cause, as if nobody ever made a mistake.",
+        "fr": "Il a écrit son nom dans un but, éviter les erreurs : « pour que » + subjonctif. « Parce que » donnerait une cause, comme si personne ne se trompait jamais."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "boat-names",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Changer de nom",
+      "text": "Rebaptiser un bateau porte malheur, disent les vieux marins. À Fort-de-France, Rémi en a fait son métier : une heure lui suffit pour effacer l’ancien nom et peindre le nouveau, ____ (1) le temps soit sec. Ses clients, ____ (2) aient horreur de passer pour superstitieux, lui demandent presque tous la même chose : garder une lettre de l’ancien nom, bien cachée sous la coque. Rémi accepte sans sourire. Lui-même possède un canot qu’il n’a jamais osé renommer."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "pourvu que",
+        "afin que",
+        "de peur que",
+        "jusqu’à ce que"
+       ],
+       "point": {
+        "en": "A condition: pourvu que",
+        "fr": "Une condition : pourvu que"
+       },
+       "why": {
+        "en": "One hour is enough on one condition, dry weather: « pourvu que » + subjunctive. « Afin que » would give a purpose, but painting a name does not make the weather dry.",
+        "fr": "Une heure suffit à une condition, un temps sec : « pourvu que » + subjonctif. « Afin que » exprimerait un but ; or peindre un nom ne change pas le temps qu’il fait."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "quoiqu’ils",
+        "quoi qu’ils",
+        "même s’ils",
+        "puisqu’ils"
+       ],
+       "point": {
+        "en": "Quoique or quoi que",
+        "fr": "Quoique ou quoi que"
+       },
+       "why": {
+        "en": "« Quoique », in one word, means « bien que » and takes the subjunctive, « aient ». « Quoi que », in two words, means « whatever »: « quoi qu’ils disent ». « Même si » is followed by the indicative.",
+        "fr": "« Quoique », en un mot, a le sens de « bien que » et demande le subjonctif, « aient ». « Quoi que », en deux mots, veut dire « quelle que soit la chose que » : « quoi qu’ils disent ». « Même si » est suivi de l’indicatif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "trapeze",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Depuis les gradins",
+      "text": "Au bout de trente ans, Thomas a quitté la troupe. ____ (1) le trapèze lui fasse peur ou que ses épaules l’aient trahi ; mais il voulait assister au spectacle, une fois, depuis les gradins. Il a payé sa place, acheté un cornet de frites et choisi le dernier rang. Quand les lumières se sont éteintes, il a fermé les yeux et il a écouté : le souffle avant le saut, la corde qui grince, le silence. ____ (2) étrange que cela paraisse, jamais il n’avait si bien vu ses camarades."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Non que",
+        "Encore que",
+        "À moins que",
+        "De peur que"
+       ],
+       "point": {
+        "en": "Ruling out a false reason: non que… mais",
+        "fr": "Écarter une fausse raison : non que… mais"
+       },
+       "why": {
+        "en": "« Non que… mais »: it is not for this reason, but for that one. Neither fear nor his shoulders explain why he left; the true reason comes after « mais ». « Encore que » would admit that he is afraid.",
+        "fr": "« Non que… mais » écarte une fausse raison, puis donne la vraie, après « mais » : ni la peur ni ses épaules n’expliquent son départ. « Encore que » admettrait qu’il a peur."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Aussi",
+        "Autant",
+        "Tant",
+        "Combien"
+       ],
+       "point": {
+        "en": "Aussi + adjective + que",
+        "fr": "Aussi + adjectif + que"
+       },
+       "why": {
+        "en": "« Aussi étrange que cela paraisse »: it seems strange, and yet it is true. In front of an adjective, « aussi » is needed; « autant » and « tant » go with a verb.",
+        "fr": "« Aussi étrange que cela paraisse » : la chose semble étrange, et pourtant elle est vraie. Devant un adjectif, il faut « aussi » ; « autant » et « tant » accompagnent un verbe."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

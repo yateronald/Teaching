@@ -650,3 +650,18 @@
 @media (prefers-reduced-motion: reduce) {
   .px-flagship, .px-flagship:hover, .px-flagship-img img, .px-pick, .px-pick:hover, .px-hc-links a { transition: none; transform: none; }
 }
+
+/* From a library to its exam series (practice/exams/SeriesStrip.tsx) */
+.sx-strip-wrap { margin-top: 22px; }
+.sx-strip-wrap .sx-strip { margin-bottom: 0; }
+.sx-strip { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color 0.18s, box-shadow 0.18s; }
+.sx-strip:hover { border-color: var(--blue-line); box-shadow: var(--shadow-md); }
+.sx-strip > .anticon { flex: none; color: var(--blue); font-size: 22px; }
+.sx-strip > span:not(.anticon) { flex: 1; min-width: 0; }
+.sx-strip b { display: block; font: 700 16px/1.35 var(--display); letter-spacing: -0.012em; }
+.sx-strip b + span { display: block; margin-top: 1px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.sx-strip em { display: inline-flex; flex: none; align-items: center; gap: 6px; color: var(--blue); font-size: 14.5px; font-style: normal; font-weight: 700; white-space: nowrap; }
+@media (max-width: 639px) {
+  .sx-strip { flex-wrap: wrap; gap: 8px 12px; padding: 13px 14px; }
+  .sx-strip em { flex-basis: 100%; }
+}

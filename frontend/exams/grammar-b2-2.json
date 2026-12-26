@@ -1,0 +1,511 @@
+{
+ "id": "grammar-b2-2",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "B2",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A veranda to draw, salads to bring in before the storm, a rare poster, a very noisy restaurant",
+  "fr": "Une véranda à dessiner, des salades à rentrer avant l’orage, une affiche rare, un restaurant très bruyant"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream model of a house with a veranda of pale cobalt panes along its side, a saffron drawing compass and a plain coral set square beside it, two rolled blank plans on the right, soft studio light. One short headline in bold cream letters at the top: \"LA VÉRANDA\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "telework",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[L’accord signé en janvier]] [[permet les salariés]] [[de travailler chez eux]] [[deux jours par semaine]].",
+       "answer": 1,
+       "fix": "permet aux salariés",
+       "point": {
+        "en": "Permettre à quelqu’un de",
+        "fr": "Permettre à quelqu’un de"
+       },
+       "why": {
+        "en": "The verb has two complements: « permettre à » somebody « de » + infinitive. « Autoriser » is built in another way: « autorise les salariés à travailler ».",
+        "fr": "Le verbe a deux compléments : « permettre à » quelqu’un « de » + infinitif. « Autoriser » se construit autrement : « autorise les salariés à travailler »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "theatre",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À notre arrivée au théâtre,]] [[l’ouvreuse nous a annoncé]] [[que la pièce]] [[a commencé dix minutes plus tôt]].",
+       "answer": 3,
+       "fix": "avait commencé dix minutes plus tôt",
+       "point": {
+        "en": "The sequence of tenses in the past",
+        "fr": "La concordance des temps au passé"
+       },
+       "why": {
+        "en": "The usher spoke in the past, and the play had started « dix minutes plus tôt »: a past before the past, so the plus-que-parfait, « avait commencé ».",
+        "fr": "L’ouvreuse a parlé dans le passé, et la pièce avait débuté « dix minutes plus tôt » : un passé avant le passé, donc le plus-que-parfait, « avait commencé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "architecture",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[La maison pour lequel]] [[Théo dessine une véranda]] [[date de 1910]] [[et n’a jamais été isolée]].",
+       "answer": 0,
+       "fix": "La maison pour laquelle",
+       "point": {
+        "en": "Preposition + lequel, laquelle",
+        "fr": "Préposition + lequel, laquelle"
+       },
+       "why": {
+        "en": "« Lequel » agrees with the noun it stands for. Here it stands for « la maison », feminine singular: « pour laquelle ».",
+        "fr": "« Lequel » s’accorde avec le nom qu’il remplace. Ici, il remplace « la maison », féminin singulier : « pour laquelle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le restaurant était bruyant,]] [[au point que le serveur]] [[ait dû nous faire répéter]] [[notre commande]].",
+       "answer": 2,
+       "fix": "a dû nous faire répéter",
+       "point": {
+        "en": "Au point que + indicative",
+        "fr": "Au point que + indicatif"
+       },
+       "why": {
+        "en": "« Au point que » introduces a real result, so it takes the indicative: the noise forced the waiter to ask again, « il a dû ». The subjunctive goes with an aim: « il crie pour que nous l’entendions ».",
+        "fr": "« Au point que » introduit une conséquence réelle, donc l’indicatif : le bruit a obligé le serveur à nous reposer la question, « il a dû ». Le subjonctif va avec un but : « il crie pour que nous l’entendions »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "home-repairs",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Quiconque il a repeint un plafond]] [[sait que les gouttes]] [[tombent toujours]] [[au mauvais endroit]].",
+       "answer": 0,
+       "fix": "Quiconque a repeint un plafond",
+       "point": {
+        "en": "Quiconque",
+        "fr": "Quiconque"
+       },
+       "why": {
+        "en": "« Quiconque » means « toute personne qui »: it is already the subject of the verb, so no « il » is added.",
+        "fr": "« Quiconque » veut dire « toute personne qui » : il est déjà le sujet du verbe, on n’ajoute donc pas « il »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "market-garden",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Rentrez les cagettes de salades **avant que l’orage n’éclate**.",
+       "options": [
+        "tant que l’orage n’a pas éclaté",
+        "dès que l’orage aura éclaté",
+        "pour que l’orage n’éclate pas",
+        "puisque l’orage n’éclate pas"
+       ],
+       "point": {
+        "en": "Ne without a negative meaning",
+        "fr": "Le « ne » explétif"
+       },
+       "why": {
+        "en": "After « avant que », « ne » alone denies nothing and can be left out: the storm is coming. In « tant que l’orage n’a pas éclaté », « ne… pas » is a real negative: it has not started yet.",
+        "fr": "Après « avant que », « ne » seul ne nie rien et peut être supprimé : l’orage arrive. Dans « tant que l’orage n’a pas éclaté », « ne… pas » est une vraie négation : il n’a pas encore commencé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "negotiation",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Aïssata a l’air timide, mais en réunion, elle **ne se laisse pas faire**.",
+       "options": [
+        "sait se défendre",
+        "ne fait pas grand-chose",
+        "change vite d’avis",
+        "laisse parler les autres"
+       ],
+       "point": {
+        "en": "Se laisser + infinitive",
+        "fr": "Se laisser + infinitif"
+       },
+       "why": {
+        "en": "« Se laisser faire » means to accept everything without reacting. In the negative, Aïssata defends herself, and « mais » opposes this to her shy look.",
+        "fr": "« Se laisser faire », c’est tout accepter sans réagir. À la forme négative, Aïssata se défend, et « mais » oppose cette fermeté à son air timide."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "application",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**N’ayant reçu aucune réponse**, Olivier s’est présenté au service des ressources humaines.",
+       "options": [
+        "Comme on ne lui avait pas répondu",
+        "Bien qu’on ne lui ait pas répondu",
+        "Avant qu’on ne lui réponde",
+        "Dès qu’on lui a répondu"
+       ],
+       "point": {
+        "en": "The compound participle: a cause",
+        "fr": "Le participe composé : la cause"
+       },
+       "why": {
+        "en": "« N’ayant reçu » gives the cause, finished before the main action: no answer came, so he went there. For « although », we would need « bien que » before the participle.",
+        "fr": "« N’ayant reçu » donne la cause, antérieure à l’action principale : aucune réponse n’est venue, alors il s’est déplacé. Pour une concession, il faudrait « bien que » devant le participe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tramway",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Lucie défend ce projet de tramway **tout en reconnaissant** qu’il coûtera cher.",
+       "options": [
+        "même si elle reconnaît",
+        "parce qu’elle reconnaît",
+        "sans jamais reconnaître",
+        "dès qu’elle reconnaît"
+       ],
+       "point": {
+        "en": "The gerund with tout",
+        "fr": "Le gérondif avec « tout »"
+       },
+       "why": {
+        "en": "« Tout en reconnaissant » joins two attitudes that seem opposed: she defends the project and she admits its price. « Parce que » would make the high price her reason.",
+        "fr": "« Tout en reconnaissant » réunit deux attitudes qui semblent opposées : elle défend le projet et elle admet son prix. « Parce que » ferait de ce prix élevé sa raison."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "team-equipment",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Les maillots de l’équipe sont déjà là ; **quant aux** ballons, ils arriveront lundi.",
+       "options": [
+        "pour ce qui est des",
+        "en même temps que les",
+        "à la place des",
+        "en attendant les"
+       ],
+       "point": {
+        "en": "Quant à",
+        "fr": "Quant à"
+       },
+       "why": {
+        "en": "« Quant à » moves on to another subject: and now, the balls. « En même temps que » would give the same day to both, but the shirts « sont déjà là ».",
+        "fr": "« Quant à » fait passer à un autre sujet : et maintenant, les ballons. « En même temps que » donnerait la même date aux deux, mais les maillots « sont déjà là »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Une amie a annulé votre sortie sans vous le dire : vous l’avez attendue une heure devant le cinéma. Vous lui faites un reproche :",
+       "options": [
+        "Tu aurais pu me prévenir !",
+        "Tu avais pu me prévenir !",
+        "Tu as dû me prévenir !",
+        "Tu auras pu me prévenir !"
+       ],
+       "point": {
+        "en": "The past conditional: regret and reproach",
+        "fr": "Le conditionnel passé : regret et reproche"
+       },
+       "why": {
+        "en": "The past conditional of « pouvoir » expresses a reproach: it was possible, and she did not do it. « Tu as dû me prévenir » would mean « tu m’as sans doute prévenu ».",
+        "fr": "Le conditionnel passé de « pouvoir » exprime un reproche : c’était possible, et elle ne l’a pas fait. « Tu as dû me prévenir » voudrait dire « tu m’as sans doute prévenu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "farewell-party",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre cousine n’était pas à votre fête de départ, hier soir : elle travaillait. Vous lui écrivez :",
+       "options": [
+        "Dommage que tu n’aies pas pu venir hier !",
+        "Dommage que tu ne puisses pas venir hier !",
+        "Dommage que tu n’as pas pu venir hier !",
+        "Dommage que tu n’aurais pas pu venir hier !"
+       ],
+       "point": {
+        "en": "The past subjunctive",
+        "fr": "Le subjonctif passé"
+       },
+       "why": {
+        "en": "« Dommage que » takes the subjunctive, and « hier » is over: past subjunctive, « tu n’aies pas pu ». « Tu ne puisses pas » would speak of today or of the future.",
+        "fr": "« Dommage que » demande le subjonctif, et « hier » est fini : subjonctif passé, « tu n’aies pas pu ». « Tu ne puisses pas » parlerait d’aujourd’hui ou de l’avenir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "absence",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez été absente et un collègue a fait votre travail. À votre retour, vous lui écrivez :",
+       "options": [
+        "Je te remercie de m’avoir remplacée la semaine dernière.",
+        "Je te remercie de me remplacer la semaine dernière.",
+        "Je te remercie d’avoir me remplacée la semaine dernière.",
+        "Je te remercie que tu m’aies remplacée la semaine dernière."
+       ],
+       "point": {
+        "en": "Remercier de + past infinitive",
+        "fr": "Remercier de + infinitif passé"
+       },
+       "why": {
+        "en": "We say « remercier quelqu’un de » + infinitive. The help is over, so we use the past infinitive, with the pronoun before « avoir »: « de m’avoir remplacée ».",
+        "fr": "On dit « remercier quelqu’un de » + infinitif. L’aide est terminée : on emploie l’infinitif passé, avec le pronom devant « avoir » : « de m’avoir remplacée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "website",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Une agence s’est chargée du nouveau site de votre association. Vous l’expliquez à une adhérente :",
+       "options": [
+        "Nous avons fait créer le site par une agence.",
+        "Nous avons fait le site créer par une agence.",
+        "Nous avons fait créé le site par une agence.",
+        "Nous avons rendu créer le site par une agence."
+       ],
+       "point": {
+        "en": "Faire + infinitive: somebody else does it",
+        "fr": "Faire + infinitif : un autre agit"
+       },
+       "why": {
+        "en": "« Faire » + infinitive says that somebody else does the work, introduced by « par ». The two verbs stay together, and the second one is in the infinitive: « fait créer ».",
+        "fr": "« Faire » + infinitif dit que quelqu’un d’autre fait le travail, introduit par « par ». Les deux verbes restent ensemble, et le second est à l’infinitif : « fait créer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "auction",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une vente aux enchères, vous découvrez l’affiche que vous cherchez depuis des années. Peu importe ce qu’elle coûte. Vous dites :",
+       "options": [
+        "Quel que soit son prix, je la veux.",
+        "Quelle que soit son prix, je la veux.",
+        "Quelque soit son prix, je la veux.",
+        "Quoi que soit son prix, je la veux."
+       ],
+       "point": {
+        "en": "Quel que soit",
+        "fr": "Quel que soit"
+       },
+       "why": {
+        "en": "Before « soit », « quel que » is written in two words, and « quel » agrees with the noun that follows: « son prix », masculine, and not « l’affiche ».",
+        "fr": "Devant « soit », « quel que » s’écrit en deux mots, et « quel » s’accorde avec le nom qui suit : « son prix », masculin, et non « l’affiche »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "parking",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ prévenus à temps, plusieurs automobilistes ont retrouvé leur voiture à la fourrière.",
+       "options": [
+        "Faute d’avoir été",
+        "À force d’avoir été",
+        "Pour avoir été",
+        "Afin d’avoir été"
+       ],
+       "point": {
+        "en": "A cause: faute de or à force de",
+        "fr": "La cause : faute de ou à force de"
+       },
+       "why": {
+        "en": "« Faute de » gives as a cause something that was missing: nobody had warned them in time. « À force de » gives a cause that is repeated: they would have been warned many times.",
+        "fr": "« Faute de » donne pour cause quelque chose qui a manqué : personne ne les avait prévenus à temps. « À force de » donne une cause répétée : on les aurait prévenus maintes fois."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "lending",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je te prête volontiers ma perceuse, ___ tu me la rendes avant samedi.",
+       "options": [
+        "pourvu que",
+        "à moins que",
+        "bien que",
+        "de peur que"
+       ],
+       "point": {
+        "en": "Pourvu que: a condition",
+        "fr": "Pourvu que : la condition"
+       },
+       "why": {
+        "en": "« Pourvu que » + subjunctive means « à condition que »: I lend the drill only if it comes back in time. « À moins que » would introduce what makes me refuse.",
+        "fr": "« Pourvu que » + subjonctif veut dire « à condition que » : je prête la perceuse seulement si elle revient à temps. « À moins que » introduirait ce qui me ferait refuser."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hospital",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après l’opération, les patients restent à l’hôpital jusqu’à ce qu’ils ___ capables de marcher seuls.",
+       "options": [
+        "soient",
+        "sont",
+        "seront",
+        "seraient"
+       ],
+       "point": {
+        "en": "Jusqu’à ce que + subjunctive",
+        "fr": "Jusqu’à ce que + subjonctif"
+       },
+       "why": {
+        "en": "« Jusqu’à ce que » takes the subjunctive, even for the future: « jusqu’à ce qu’ils soient ». The future goes with « jusqu’au moment où »: « jusqu’au moment où ils seront capables de marcher ».",
+        "fr": "« Jusqu’à ce que » demande le subjonctif, même pour l’avenir : « jusqu’à ce qu’ils soient ». Le futur va avec « jusqu’au moment où » : « jusqu’au moment où ils seront capables de marcher »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "student-housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La résidence compte vingt logements, ___ quatre réservés à des étudiants.",
+       "options": [
+        "dont",
+        "parmi",
+        "auxquels",
+        "lesquels"
+       ],
+       "point": {
+        "en": "Dont + a number",
+        "fr": "Dont + un nombre"
+       },
+       "why": {
+        "en": "Before a number, « dont » means « among them »: four of the twenty flats. « Parmi » needs a noun or a pronoun after it: « parmi eux, quatre sont réservés ».",
+        "fr": "Devant un nombre, « dont » veut dire « parmi eux » : quatre des vingt logements. « Parmi » doit être suivi d’un nom ou d’un pronom : « parmi eux, quatre sont réservés »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "electric-car",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si Gaspard ___ la batterie hier soir, nous serions déjà en route.",
+       "options": [
+        "avait rechargé",
+        "aurait rechargé",
+        "a rechargé",
+        "rechargerait"
+       ],
+       "point": {
+        "en": "Si + plus-que-parfait, result today",
+        "fr": "Si + plus-que-parfait, effet aujourd’hui"
+       },
+       "why": {
+        "en": "Gaspard forgot, and we are still here: for an unreal past, « si » takes the plus-que-parfait, « avait rechargé ». The conditional belongs in the other half: « nous serions ».",
+        "fr": "Gaspard a oublié, et nous sommes encore là : pour un passé irréel, « si » demande le plus-que-parfait, « avait rechargé ». Le conditionnel va dans l’autre moitié : « nous serions »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

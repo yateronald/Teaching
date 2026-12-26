@@ -1,0 +1,81 @@
+{
+  "id": "dictation-brevet-2",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 2,
+  "seconds": 1200,
+  "theme": {
+    "en": "A childhood memory: summers in Grandfather’s boat",
+    "fr": "Un souvenir d’enfance : les étés dans la barque du grand-père"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cobalt rowing boat with two cream oars floating on a smooth, dark, mirror-like lake, tied to a short coral post, a small saffron fishing basket on its bench, tall rounded cream reeds on the right, one stylised willow branch hanging above, warm end-of-day light. One short headline in bold cream letters at the top: \"LA BARQUE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La barque du grand-père",
+  "text": "Chaque été, | Thomas retrouvait la barque | que son grand-père avait construite | bien avant sa naissance. | Elle l’attendait sous les saules, | attachée à un piquet moussu, | et sentait le goudron et la vase. | Le vieil homme maniait les rames | sans un bruit, | tandis que l’enfant, | penché au-dessus de l’eau, | guettait les carpes | cachées parmi les roseaux. | Tous deux parlaient peu. | Les histoires que Thomas préférait, | il les avait entendues cent fois, | mais il les réclamait encore. | Quand le soleil déclinait, | les pêcheurs regagnaient la rive, | les joues rougies par le grand air, | le panier presque vide. | « Les plus belles prises | sont celles qu’on a rendues au lac », | disait le grand-père.",
+  "given": ["Thomas"],
+  "traps": [
+    {
+      "word": "construite",
+      "why": {
+        "en": "With « avoir », the past participle agrees with a direct object placed before the verb. Here « que » stands for « la barque »: feminine singular. The grandfather, who is the subject, changes nothing.",
+        "fr": "Avec « avoir », le participe passé s’accorde avec le complément d’objet direct placé avant le verbe. Ici, « que » remplace « la barque » : féminin singulier. Le sujet, « son grand-père », ne change rien."
+      }
+    },
+    {
+      "word": "attachée",
+      "why": {
+        "en": "What is tied up? The boat, « elle ». A past participle used without a helping verb agrees like an adjective: feminine singular, with an e that you do not hear.",
+        "fr": "Qu’est-ce qui est attaché ? La barque, reprise par « elle ». Employé sans auxiliaire, le participe passé s’accorde comme un adjectif : féminin singulier, avec un e qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "maniait",
+      "why": {
+        "en": "This is the imparfait of « manier », for an action that was repeated every summer. Keep the i of the verb and add -ait: « il mani-ait ». There is no y.",
+        "fr": "C’est l’imparfait de « manier », pour une action répétée chaque été. On garde le i du verbe et on ajoute -ait : « il mani-ait ». Il n’y a pas de y."
+      }
+    },
+    {
+      "word": "cachées",
+      "why": {
+        "en": "It is the carp that are hidden: « des carpes cachées ». « Carpe » is a feminine noun, so we write -ées. Do not make the agreement with « les roseaux », which comes after.",
+        "fr": "Ce sont les carpes qui sont cachées. « Carpe » est un nom féminin : on écrit -ées. On n’accorde pas avec « les roseaux », qui vient après."
+      }
+    },
+    {
+      "word": "parlaient",
+      "why": {
+        "en": "« Tous deux » means “both of them”: the subject is plural, so the imparfait ends in -aient. You hear exactly the same thing as in « il parlait ».",
+        "fr": "« Tous deux » veut dire « l’un et l’autre » : le sujet est au pluriel et l’imparfait se termine par -aient. On entend exactement la même chose que dans « il parlait »."
+      }
+    },
+    {
+      "word": "entendues",
+      "why": {
+        "en": "The direct object « les » comes before « avait » and stands for « les histoires ». The participle is therefore feminine plural. The subject « il » plays no part.",
+        "fr": "Le complément d’objet direct « les » est placé avant « avait » et remplace « les histoires ». Le participe est donc au féminin pluriel. Le sujet « il » ne compte pas."
+      }
+    },
+    {
+      "word": "pêcheurs",
+      "why": {
+        "en": "A person who catches fish is « un pêcheur », with a circumflex accent, like « la pêche ». With an acute accent, « un pécheur » is someone who commits a sin, « un péché ».",
+        "fr": "Celui qui prend du poisson est « un pêcheur », avec un accent circonflexe, comme « la pêche ». Avec un accent aigu, « un pécheur » est quelqu’un qui commet un péché."
+      }
+    },
+    {
+      "word": "rougies",
+      "why": {
+        "en": "« Rougies » goes with « les joues »: feminine plural. It comes from « rougir », so the participle is « rougi », and you add -es.",
+        "fr": "« Rougies » se rapporte à « les joues » : féminin pluriel. Le verbe est « rougir », son participe est « rougi », et on ajoute -es."
+      }
+    },
+    {
+      "word": "rendues",
+      "why": {
+        "en": "« Qu’ », the direct object, comes before « a » and stands for « celles », that is, « les prises ». The participle is feminine plural, even though the subject is « on ».",
+        "fr": "« Qu’ », complément d’objet direct placé avant « a », remplace « celles », c’est-à-dire « les prises ». Le participe est au féminin pluriel, même si le sujet est « on »."
+      }
+    }
+  ]
+}

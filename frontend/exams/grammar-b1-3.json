@@ -1,0 +1,511 @@
+{
+ "id": "grammar-b1-3",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "B1",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "A music school on holiday, a lift out of order, an umbrella without an owner, a very old bread oven",
+  "fr": "Une école de musique en vacances, un ascenseur en panne, un parapluie sans propriétaire, un très vieux four à pain"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a row of thick cream piano keys with cobalt upper keys, one single coral key standing crooked above the others, a large saffron music note made of a ball and a block leaning against the keyboard, a small cream metronome, soft studio light. One short headline at the top in bold cream letters: \"FAUSSE NOTE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "free-time",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Si Kofi aurait plus de temps,]] [[il apprendrait]] [[à jouer de la guitare]] [[avec sa fille]].",
+       "answer": 0,
+       "fix": "Si Kofi avait plus de temps",
+       "point": {
+        "en": "Si + imperfect",
+        "fr": "Si + imparfait"
+       },
+       "why": {
+        "en": "To imagine a situation, we say « si » + imperfect, then the conditional: « si Kofi avait », « il apprendrait ». This « si » is never followed by the conditional.",
+        "fr": "Pour imaginer une situation, on dit « si » + imparfait, puis le conditionnel : « si Kofi avait », « il apprendrait ». Ce « si » n’est jamais suivi du conditionnel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "music-school",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[L’école de musique]] [[que Mariama prend des cours]] [[est fermée]] [[pendant les vacances d’été]].",
+       "answer": 1,
+       "fix": "où Mariama prend des cours",
+       "point": {
+        "en": "Où or que",
+        "fr": "Où ou que"
+       },
+       "why": {
+        "en": "Mariama takes lessons « dans cette école »: « où » replaces a place. « Que » replaces a direct object: « l’école que Mariama a choisie ».",
+        "fr": "Mariama prend des cours « dans cette école » : « où » remplace un lieu. « Que » remplace un complément direct : « l’école que Mariama a choisie »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "paperwork",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Merci, Adama :]] [[tu as retrouvé]] [[le papier que j’avais besoin]] [[pour mon dossier de bourse]].",
+       "answer": 2,
+       "fix": "le papier dont j’avais besoin",
+       "point": {
+        "en": "Dont with avoir besoin de",
+        "fr": "Dont avec avoir besoin de"
+       },
+       "why": {
+        "en": "We say « avoir besoin de quelque chose »: « dont » replaces « de » + noun, « le papier dont j’avais besoin ».",
+        "fr": "On dit « avoir besoin de quelque chose » : « dont » remplace « de » + nom, « le papier dont j’avais besoin »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "radio",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Depuis un mois,]] [[la radio associative]] [[cherche des animateurs]] [[et essaie à convaincre des jeunes]].",
+       "answer": 3,
+       "fix": "et essaie de convaincre des jeunes",
+       "point": {
+        "en": "Verb + à or de + infinitive",
+        "fr": "Verbe + à ou de + infinitif"
+       },
+       "why": {
+        "en": "« Essayer » is followed by « de » + infinitive: « elle essaie de convaincre ». « Chercher », with the same meaning, takes « à »: « elle cherche à convaincre ».",
+        "fr": "« Essayer » est suivi de « de » + infinitif : « elle essaie de convaincre ». « Chercher », dans le même sens, se construit avec « à » : « elle cherche à convaincre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "flat-hunting",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[J’ai visité cinq appartements,]] [[mais aucun ne me plaisent :]] [[ils sont tous]] [[trop sombres]].",
+       "answer": 1,
+       "fix": "mais aucun ne me plaît",
+       "point": {
+        "en": "Aucun + a singular verb",
+        "fr": "Aucun + verbe au singulier"
+       },
+       "why": {
+        "en": "« Aucun » means « not a single one »: the verb is singular, « aucun ne me plaît », even after « cinq appartements ».",
+        "fr": "« Aucun » veut dire « pas un seul » : le verbe est au singulier, « aucun ne me plaît », même après « cinq appartements »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "tram",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**En prenant le tram**, vous arriverez avant nous.",
+       "options": [
+        "Si vous prenez le tram",
+        "Même si vous prenez le tram",
+        "Avant de prendre le tram",
+        "Sans prendre le tram"
+       ],
+       "point": {
+        "en": "The gerund for a condition",
+        "fr": "Le gérondif : une condition"
+       },
+       "why": {
+        "en": "« En prenant » tells how to arrive first, and on what condition: « si vous prenez le tram ». « Même si » would mean that the tram changes nothing.",
+        "fr": "« En prenant » dit comment arriver les premiers, et à quelle condition : « si vous prenez le tram ». « Même si » voudrait dire que le tram ne change rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "lift",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Nous montons à pied, **car l’ascenseur est en panne**.",
+       "options": [
+        "à cause d’une panne d’ascenseur",
+        "malgré une panne d’ascenseur",
+        "en cas de panne d’ascenseur",
+        "jusqu’à la panne de l’ascenseur"
+       ],
+       "point": {
+        "en": "The cause: car, à cause de",
+        "fr": "La cause : car, à cause de"
+       },
+       "why": {
+        "en": "« Car » + sentence and « à cause de » + noun both give the cause. « En cas de » would mean « only if the lift breaks down ».",
+        "fr": "« Car » + phrase et « à cause de » + nom donnent tous les deux la cause. « En cas de » voudrait dire « seulement si l’ascenseur tombe en panne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "employment",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Hier, **Mariama m’a dit qu’elle avait trouvé un travail**.",
+       "options": [
+        "Mariama m’a dit : « J’ai trouvé un travail. »",
+        "Mariama m’a dit : « J’aurai bientôt un travail. »",
+        "Mariama m’a dit : « Je cherche un travail. »",
+        "Mariama m’a dit : « Je vais trouver un travail. »"
+       ],
+       "point": {
+        "en": "Reported speech in the past",
+        "fr": "Le discours rapporté au passé"
+       },
+       "why": {
+        "en": "After « m’a dit », the passé composé becomes a plus-que-parfait: « j’ai trouvé » becomes « elle avait trouvé ». « Je vais trouver » would give « elle allait trouver ».",
+        "fr": "Après « m’a dit », le passé composé devient un plus-que-parfait : « j’ai trouvé » devient « elle avait trouvé ». « Je vais trouver » donnerait « elle allait trouver »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "guests",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Quand les invités seront partis**, nous ferons la vaisselle.",
+       "options": [
+        "Après le départ des invités",
+        "Avant le départ des invités",
+        "Pendant la visite des invités",
+        "Dès l’arrivée des invités"
+       ],
+       "point": {
+        "en": "The future perfect",
+        "fr": "Le futur antérieur"
+       },
+       "why": {
+        "en": "« Quand » + future perfect tells what will be finished first: the guests leave, and the washing-up comes after. « Pendant la visite » would mean that they are still there.",
+        "fr": "« Quand » + futur antérieur indique ce qui sera terminé en premier : les invités partent, et la vaisselle vient après. « Pendant la visite » voudrait dire qu’ils sont encore là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Le film était si long que Priya s’est endormie.**",
+       "options": [
+        "Priya s’est endormie, car le film était très long.",
+        "Le film était très long, mais Priya n’a pas dormi.",
+        "Priya s’est endormie, même si le film était court.",
+        "Si le film est trop long, Priya va s’endormir."
+       ],
+       "point": {
+        "en": "Si + adjective + que",
+        "fr": "Si + adjectif + que"
+       },
+       "why": {
+        "en": "« Si long que » means « very long, with this result ». Here « si » gives no condition: the film is over, and Priya did sleep.",
+        "fr": "« Si long que » veut dire « très long, avec ce résultat ». Ici, « si » n’exprime pas de condition : le film est fini, et Priya a vraiment dormi."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "cafe",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au café, un courant d’air vous gêne. Vous parlez poliment à la personne assise près de la fenêtre :",
+       "options": [
+        "Cela vous dérangerait de fermer la fenêtre ?",
+        "Cela vous dérangeait de fermer la fenêtre ?",
+        "Cela vous a dérangé de fermer la fenêtre ?",
+        "Cela vous aurait dérangé de fermer la fenêtre ?"
+       ],
+       "point": {
+        "en": "The conditional to ask politely",
+        "fr": "Le conditionnel de politesse"
+       },
+       "why": {
+        "en": "The present conditional makes the request polite: « cela vous dérangerait de… ? ». The imperfect, « dérangeait », speaks of the past.",
+        "fr": "Le conditionnel présent rend la demande polie : « cela vous dérangerait de… ? ». L’imparfait, « dérangeait », parle du passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Adama tousse depuis trois semaines, mais il ne veut pas consulter. Vous lui donnez un conseil :",
+       "options": [
+        "Tu devrais voir un médecin.",
+        "Tu devais voir un médecin.",
+        "Tu as dû voir un médecin.",
+        "Tu avais dû voir un médecin."
+       ],
+       "point": {
+        "en": "The conditional to give advice",
+        "fr": "Le conditionnel pour conseiller"
+       },
+       "why": {
+        "en": "We give advice with « devoir » in the conditional: « tu devrais ». « Tu devais », without the « r », is an imperfect: it speaks of something planned in the past.",
+        "fr": "On donne un conseil avec « devoir » au conditionnel : « tu devrais ». « Tu devais », sans « r », est un imparfait : il parle d’une chose prévue dans le passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous travaillez dans un restaurant. Une cliente voudrait encore un peu de pain. Vous lui répondez :",
+       "options": [
+        "Je vous en apporte tout de suite.",
+        "J’en vous apporte tout de suite.",
+        "Je vous y apporte tout de suite.",
+        "Je vous apporte en tout de suite."
+       ],
+       "point": {
+        "en": "Two pronouns: vous en",
+        "fr": "Deux pronoms : vous en"
+       },
+       "why": {
+        "en": "« En » replaces « du pain ». With two pronouns before the verb, « en » is always the last one: « je vous en apporte ».",
+        "fr": "« En » remplace « du pain ». Avec deux pronoms devant le verbe, « en » est toujours le dernier : « je vous en apporte »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "lost-property",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au laboratoire d’analyses, vous trouvez un parapluie dans la salle d’attente. Vous demandez aux patients :",
+       "options": [
+        "Savez-vous à qui est ce parapluie ?",
+        "Savez-vous qui est ce parapluie ?",
+        "Savez-vous à quoi est ce parapluie ?",
+        "Savez-vous que ce parapluie est à qui ?"
+       ],
+       "point": {
+        "en": "The indirect question with à qui",
+        "fr": "L’interrogation indirecte avec à qui"
+       },
+       "why": {
+        "en": "We say « être à quelqu’un »: in the indirect question, « à » stays in front of « qui », and « à qui » comes just after « savez-vous ». « Quoi » is for things, not for owners.",
+        "fr": "On dit « être à quelqu’un » : dans la question indirecte, « à » reste devant « qui », et « à qui » vient juste après « savez-vous ». « Quoi » désigne une chose, pas un propriétaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "invitation",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Priya a accepté votre invitation pour samedi. Votre colocataire et vous, vous lui écrivez :",
+       "options": [
+        "Nous sommes ravis que tu viennes !",
+        "Nous sommes ravis que tu viens !",
+        "Nous sommes ravis que tu viendras !",
+        "Nous sommes ravis que tu viendrais !"
+       ],
+       "point": {
+        "en": "A feeling + que + subjunctive",
+        "fr": "Un sentiment + que + subjonctif"
+       },
+       "why": {
+        "en": "After a feeling, « être ravi que », « avoir peur que », the verb is in the subjunctive: « que tu viennes », even if the visit is certain.",
+        "fr": "Après un sentiment, « être ravi que », « avoir peur que », le verbe se met au subjonctif : « que tu viennes », même si la visite est certaine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier, j’ai croisé Kofi dans l’escalier : il ___ un énorme carton et ne voyait plus ses pieds.",
+       "options": [
+        "portait",
+        "a porté",
+        "portera",
+        "porterait"
+       ],
+       "point": {
+        "en": "Imperfect or passé composé",
+        "fr": "Imparfait ou passé composé"
+       },
+       "why": {
+        "en": "The box is part of the scene at the moment of the meeting: imperfect, « il portait », like « ne voyait plus ». Only the event is in the passé composé: « j’ai croisé ».",
+        "fr": "Le carton fait partie de la scène au moment de la rencontre : imparfait, « il portait », comme « ne voyait plus ». Seul l’événement est au passé composé : « j’ai croisé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "night",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Martin marche sur la pointe des pieds ___ réveiller sa fille.",
+       "options": [
+        "afin de ne pas",
+        "afin ne pas",
+        "pour que ne pas",
+        "pour ne"
+       ],
+       "point": {
+        "en": "A negative purpose: afin de ne pas",
+        "fr": "Le but négatif : afin de ne pas"
+       },
+       "why": {
+        "en": "The purpose is « afin de » or « pour » + infinitive, and « ne pas » stays together before this infinitive: « afin de ne pas réveiller ». « Pour que » would need a subject and a subjunctive.",
+        "fr": "Le but s’exprime avec « afin de » ou « pour » + infinitif, et « ne pas » reste groupé devant cet infinitif : « afin de ne pas réveiller ». « Pour que » demanderait un sujet et un subjonctif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Chez nous, c’est mon père et moi qui ___ la cuisine.",
+       "options": [
+        "faisons",
+        "font",
+        "fait",
+        "fais"
+       ],
+       "point": {
+        "en": "C’est… qui: the agreement of the verb",
+        "fr": "C’est… qui : l’accord du verbe"
+       },
+       "why": {
+        "en": "The verb agrees with the words before « qui »: « mon père et moi », that is « nous », so « faisons ». « Font » would go with « mon père et ma mère ».",
+        "fr": "Le verbe s’accorde avec les mots placés avant « qui » : « mon père et moi », c’est-à-dire « nous », donc « faisons ». « Font » irait avec « mon père et ma mère »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "meeting-point",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon frère m’écrit : « Je t’attends devant la gare. » Il me dit donc qu’il ___ devant la gare.",
+       "options": [
+        "m’attend",
+        "t’attend",
+        "s’attend",
+        "l’attend"
+       ],
+       "point": {
+        "en": "Reported speech: the pronouns",
+        "fr": "Le discours rapporté : les pronoms"
+       },
+       "why": {
+        "en": "My brother writes to me: his « t’ » is me. When I report his message, « je t’attends » becomes « il m’attend ».",
+        "fr": "Mon frère m’écrit : son « t’ », c’est moi. Quand je rapporte son message, « je t’attends » devient « il m’attend »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bakery",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la boulangerie, le four dans ___ Martin cuit son pain a plus de cent ans.",
+       "options": [
+        "lequel",
+        "laquelle",
+        "qui",
+        "quoi"
+       ],
+       "point": {
+        "en": "A preposition + lequel",
+        "fr": "Préposition + lequel"
+       },
+       "why": {
+        "en": "After « dans », we use « lequel » for a thing, and it agrees with the noun: « le four dans lequel ». After a preposition, « qui » is for people: « l’ami avec qui ».",
+        "fr": "Après « dans », on emploie « lequel » pour une chose, et il s’accorde avec le nom : « le four dans lequel ». Après une préposition, « qui » désigne une personne : « l’ami avec qui »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

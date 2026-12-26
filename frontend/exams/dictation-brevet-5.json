@@ -1,0 +1,81 @@
+{
+  "id": "dictation-brevet-5",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 5,
+  "seconds": 1200,
+  "theme": {
+    "en": "A story of wonder: seeing snow for the first time",
+    "fr": "Un récit d’émerveillement : voir la neige pour la première fois"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small courtyard with cobalt walls, a coral bicycle and rounded roofs under a thick smooth layer of cream snow, one single saffron glove lying on the snow, a line of small footprints going to a gate, three large geometric snowflakes in the air, quiet early light. One short headline in bold cream letters at the top: \"PREMIÈRE NEIGE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Première neige",
+  "text": "« Réveille-toi, | c’est tout blanc », | chuchota Soraya. | Tomás ouvrit les yeux. | Sa cousine avait déjà enfilé | ses bottes et son bonnet. | Par la fenêtre, | il ne reconnut pas la cour : | les toits, | les vélos | et même les poubelles | disparaissaient | sous une épaisse couverture. | Jamais il n’avait vu | ces flocons | dont parlaient ses grands-parents. | Dehors, | il tendit la main. | Une étoile minuscule | se posa sur ses doigts, | puis s’effaça. | « Ces étoiles-là ne durent pas, | c’est normal », | expliqua Soraya. | Ils marchèrent longtemps, | émerveillés par le craquement | de la neige neuve. | Derrière eux, | leurs empreintes | écrivaient de longues phrases. | Le soir, | tout avait fondu. | Seul restait un gant mouillé, | que Tomás refusa | de faire sécher.",
+  "given": ["Tomás", "Soraya"],
+  "traps": [
+    {
+      "word": "c’est tout blanc",
+      "why": {
+        "en": "« C’est » can be replaced by « cela est »: « cela est tout blanc ». « Ces » and « ses » come before a noun, and here there is only an adjective, « blanc ».",
+        "fr": "On peut remplacer « c’est » par « cela est » : « cela est tout blanc ». « Ces » et « ses » se placent devant un nom ; ici, il n’y a qu’un adjectif, « blanc »."
+      }
+    },
+    {
+      "word": "enfilé",
+      "why": {
+        "en": "With « avoir », the participle does not agree with the subject, « sa cousine ». The direct object, « ses bottes et son bonnet », comes after the verb: no agreement.",
+        "fr": "Avec « avoir », le participe ne s’accorde pas avec le sujet, « sa cousine ». Le complément d’objet direct, « ses bottes et son bonnet », est placé après le verbe : pas d’accord."
+      }
+    },
+    {
+      "word": "ses bottes",
+      "why": {
+        "en": "They are Soraya’s own boots: « ses » shows who owns them. The words « son bonnet », just after, help you: in the singular, you would say « sa botte ».",
+        "fr": "Ce sont les bottes de Soraya : « ses » indique à qui elles appartiennent. « Son bonnet », juste après, vous aide : au singulier, on dirait « sa botte »."
+      }
+    },
+    {
+      "word": "disparaissaient",
+      "why": {
+        "en": "The verb has three subjects: « les toits », « les vélos » and « les poubelles ». It is therefore plural, -aient. Note the single p, and the double s after « ai ».",
+        "fr": "Le verbe a trois sujets : « les toits », « les vélos » et « les poubelles ». Il est donc au pluriel, -aient. Attention : un seul p, et deux s après « ai »."
+      }
+    },
+    {
+      "word": "ces flocons",
+      "why": {
+        "en": "« Ces » points to the snowflakes that the grandparents used to talk about: in the singular, « ce flocon ». They do not belong to Tomás, so « ses » is not possible.",
+        "fr": "« Ces » désigne les flocons dont on lui parlait : au singulier, « ce flocon ». Ils n’appartiennent pas à Tomás, donc « ses » est impossible."
+      }
+    },
+    {
+      "word": "parlaient ses grands-parents",
+      "why": {
+        "en": "The subject comes after the verb: it is the grandparents who talked. The verb is plural, -aient. They are Tomás’s own family, so we write « ses ».",
+        "fr": "Le sujet est placé après le verbe : ce sont les grands-parents qui parlaient. Le verbe est donc au pluriel, -aient. Il s’agit de la famille de Tomás : on écrit « ses »."
+      }
+    },
+    {
+      "word": "Ces étoiles-là",
+      "why": {
+        "en": "The word « -là » after the noun tells you that Soraya is pointing at the stars: you need « ces », as in « cette étoile-là ». Do not forget the hyphen and the accent.",
+        "fr": "Le petit mot « -là », après le nom, montre que Soraya désigne ces étoiles : il faut « ces », comme dans « cette étoile-là ». N’oubliez ni le trait d’union ni l’accent."
+      }
+    },
+    {
+      "word": "émerveillés",
+      "why": {
+        "en": "The participle describes « ils », Tomás and his cousin Soraya. A boy and a girl together: masculine plural.",
+        "fr": "Le participe se rapporte à « ils », c’est-à-dire à Tomás et à sa cousine. Un garçon et une fille ensemble : masculin pluriel."
+      }
+    },
+    {
+      "word": "leurs empreintes",
+      "why": {
+        "en": "Two people have left many footprints: « leurs » takes an s, and you can hear it before the vowel. « Empreinte » is written with ein, like « peinture ».",
+        "fr": "Deux personnes ont laissé beaucoup de traces : « leurs » prend un s, qu’on entend devant la voyelle. « Empreinte » s’écrit avec ein, comme « peinture »."
+      }
+    }
+  ]
+}

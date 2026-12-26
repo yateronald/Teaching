@@ -1,0 +1,85 @@
+{
+  "id": "dictation-brevet-18",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 18,
+  "seconds": 1200,
+  "theme": {
+    "en": "A family story: three cousins on the last evening of the holidays",
+    "fr": "Un récit de famille : trois cousins au dernier soir des vacances"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a low cream stone wall in front of rounded rows of green-cobalt vines, a big saffron sun going down behind a hill, two coral travel bags and a rolled towel leaning against the wall, a small round stone pool, one single cream star high in the sky, soft evening light. One short headline in bold cream letters at the top: \"DERNIER SOIR\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le dernier soir",
+  "text": "Les sacs attendaient dans le couloir. | Assis sur le muret | encore tiède, | les trois cousins | regardaient le soleil | descendre derrière les vignes. | « Demain, | à cette heure-ci, | je serai dans le train », | soupira Margaux. | Julien lança un caillou | dans le bassin. | « Si je pouvais, | j’arrêterais toutes les pendules », | dit-il. | Bastien, | lui, | vivait là toute l’année. | Il savait bien | ce qui l’attendait : | la maison lui semblerait trop grande, | les soirées seraient longues | et personne ne courrait plus | dans l’escalier. | « Vous reviendrez ? » | demanda-t-il. | « Dès que nous le pourrons, | promit Margaux. | Et tu nous montreras | tes nouvelles cabanes. » | Une étoile s’alluma. | Aucun d’eux ne bougea : | tant qu’ils resteraient là, | l’été ne finirait pas.",
+  "given": [
+    "Margaux",
+    "Julien",
+    "Bastien"
+  ],
+  "traps": [
+    {
+      "word": "serai",
+      "why": {
+        "en": "Margaux speaks of a sure fact, « demain »: this is the future, « je serai », with no s. Check with « nous »: « demain, nous serons ».",
+        "fr": "Margaux parle d’un fait certain, « demain » : c’est le futur, « je serai », sans s. On vérifie avec « nous » : « demain, nous serons »."
+      }
+    },
+    {
+      "word": "j’arrêterais",
+      "why": {
+        "en": "After « si je pouvais », in the imparfait, the main verb is in the conditional: « -ais ». Julien only imagines it. With « nous », it would be « nous arrêterions ».",
+        "fr": "Après « si je pouvais », à l’imparfait, le verbe principal est au conditionnel : « -ais ». Julien ne fait qu’imaginer. Avec « nous », on dirait « nous arrêterions »."
+      }
+    },
+    {
+      "word": "semblerait",
+      "why": {
+        "en": "Bastien thinks, in the past, of what will come next: French then uses the conditional, « -ait ». The e of « sembler » stays before the r.",
+        "fr": "Bastien pense, dans le passé, à ce qui va suivre : on emploie le conditionnel, « -ait ». Le e de « sembler » se maintient devant le r."
+      }
+    },
+    {
+      "word": "seraient",
+      "why": {
+        "en": "The subject « les soirées » is plural, so the conditional ends in « -aient ». You hear no difference with « serait ».",
+        "fr": "Le sujet « les soirées » est au pluriel : le conditionnel se termine par « -aient ». À l’oreille, rien ne le distingue de « serait »."
+      }
+    },
+    {
+      "word": "courrait",
+      "why": {
+        "en": "« Courir » has two r in the future and in the conditional: « il courrait », he would run. With one r, « il courait » is the imparfait: he was running.",
+        "fr": "« Courir » prend deux r au futur et au conditionnel : « il courrait ». Avec un seul r, « il courait » est à l’imparfait."
+      }
+    },
+    {
+      "word": "pourrons",
+      "why": {
+        "en": "« Pouvoir » also has two r in the future: « nous pourrons ». After « dès que », French uses the future when the action is still to come.",
+        "fr": "« Pouvoir » prend lui aussi deux r au futur : « nous pourrons ». Après « dès que », on emploie le futur si l’action est à venir."
+      }
+    },
+    {
+      "word": "montreras",
+      "why": {
+        "en": "With « tu », the future always ends in « -ras », with a silent s. The e of « montrer » stays before the r.",
+        "fr": "Avec « tu », le futur se termine toujours par « -ras », avec un s muet. Le e de « montrer » se maintient devant le r."
+      }
+    },
+    {
+      "word": "resteraient",
+      "why": {
+        "en": "The subject is « ils »: the ending is « -aient ». The story is in the past, so what comes later is in the conditional. In the present, it would be « tant qu’ils resteront ».",
+        "fr": "Le sujet est « ils » : la terminaison est « -aient ». Le récit est au passé, donc l’avenir s’exprime au conditionnel. Au présent, on dirait « tant qu’ils resteront »."
+      }
+    },
+    {
+      "word": "finirait",
+      "why": {
+        "en": "This is again the future seen from the past. The subject « l’été » is singular: « -ait ». There is no e before the r, because the infinitive is « finir ».",
+        "fr": "C’est encore le futur vu depuis le passé. Le sujet « l’été » est au singulier : « -ait ». Il n’y a pas de e devant le r, car l’infinitif est « finir »."
+      }
+    }
+  ]
+}

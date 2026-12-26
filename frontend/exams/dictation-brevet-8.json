@@ -1,0 +1,91 @@
+{
+  "id": "dictation-brevet-8",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 8,
+  "seconds": 1200,
+  "theme": {
+    "en": "A scene in a workshop: the clockmaker and the watch that had stopped",
+    "fr": "Une scène d’atelier : l’horloger et la montre qui ne marchait plus"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cream workbench with a large open coral pocket watch, a few toothed saffron wheels and a small round magnifying glass on it, three simple geometric wall clocks in cobalt and cream hanging behind, their hands at different hours, blank dials without figures, warm lamp light. One short headline in bold cream letters at the top: \"L’HORLOGER\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’atelier de l’horloger",
+  "text": "Au fond de l’impasse, | l’atelier de Moussa | sentait l’huile et le cuivre. | Des horloges anciennes, | accrochées jusqu’au plafond, | sonnaient l’une après l’autre, | jamais ensemble. | Le vieil artisan s’en amusait. | Une loupe vissée à l’œil, | il assemblait des roues dentées, | pas plus grosses que des lentilles. | Un jeudi, | Noémie lui apporta une montre | enveloppée dans un mouchoir. | Les aiguilles s’étaient arrêtées | au retour des vacances. | Moussa souleva le couvercle, | souffla sur le mécanisme | et retira un minuscule grain de sable. | « Elle n’était pas cassée, | elle se reposait », | affirma-t-il. | Aussitôt, | un battement léger | se mêla à celui des pendules. | Rassurée, | la fillette colla sa montre | contre son oreille. | Cinq heures sonnèrent : | pour une fois, | tout le monde était d’accord.",
+  "given": [
+    "Moussa",
+    "Noémie"
+  ],
+  "traps": [
+    {
+      "word": "accrochées",
+      "why": {
+        "en": "Two c: the word is built on « crochet », with the prefix « ac- ». The participle agrees with « des horloges »: feminine plural.",
+        "fr": "Deux c : le mot est formé sur « crochet », avec le préfixe « ac- ». Le participe s’accorde avec « des horloges » : féminin pluriel."
+      }
+    },
+    {
+      "word": "vissée",
+      "why": {
+        "en": "It comes from « une vis » (a screw) and takes two s: with only one, you would hear a z, as in « visée ». It agrees with « une loupe ».",
+        "fr": "Le mot vient de « une vis » et prend deux s : avec un seul, on entendrait un z, comme dans « visée ». Il s’accorde avec « une loupe »."
+      }
+    },
+    {
+      "word": "grosses",
+      "why": {
+        "en": "The adjective « gros » doubles its s in the feminine. Here it describes « des roues dentées »: feminine plural, in spite of the words « pas plus » before it.",
+        "fr": "L’adjectif « gros » double son s au féminin. Il qualifie ici « des roues dentées » : féminin pluriel, même s’il en est séparé par « pas plus »."
+      }
+    },
+    {
+      "word": "enveloppée",
+      "why": {
+        "en": "One l, two p: « envelopper », like « une enveloppe ». What is wrapped up? « Une montre »: feminine singular.",
+        "fr": "Un seul l, mais deux p : « envelopper », comme « une enveloppe ». Qu’est-ce qui est enveloppé ? « Une montre » : féminin singulier."
+      }
+    },
+    {
+      "word": "arrêtées",
+      "why": {
+        "en": "Two r, but only one t. « S’arrêter » goes with « être »: the participle agrees here with the subject, « les aiguilles », feminine plural.",
+        "fr": "Deux r, mais un seul t. « S’arrêter » se conjugue avec « être » : le participe s’accorde ici avec le sujet, « les aiguilles », au féminin pluriel."
+      }
+    },
+    {
+      "word": "souffla",
+      "why": {
+        "en": "Two f, as in « le souffle » and « siffler ». The passé simple of verbs in -er ends in -a with « il », without a t or an accent.",
+        "fr": "Deux f, comme dans « le souffle » et « siffler ». Au passé simple, les verbes en -er se terminent par -a avec « il », sans t ni accent."
+      }
+    },
+    {
+      "word": "battement",
+      "why": {
+        "en": "Two t, as in « battre » and « un batteur ». Take care: not every word of the family has them, « une bataille » and « combatif » are written with only one.",
+        "fr": "Deux t, comme dans « battre » et « un batteur ». Attention : ce n’est pas le cas de toute la famille, « une bataille » et « combatif » s’écrivent avec un seul t."
+      }
+    },
+    {
+      "word": "Rassurée",
+      "why": {
+        "en": "The word is built on « sûr », with two s and no circumflex accent on the u. It comes before « la fillette », the noun it agrees with.",
+        "fr": "Le mot est formé sur « sûr », avec deux s et sans accent circonflexe sur le u. Il est placé avant « la fillette », le nom avec lequel il s’accorde."
+      }
+    },
+    {
+      "word": "Cinq heures sonnèrent",
+      "why": {
+        "en": "The subject is « cinq heures »: plural, so -èrent. « Sonner » takes two n, like « une sonnette », although « le son » and « sonore » have only one.",
+        "fr": "Le sujet est « cinq heures » : c’est un pluriel, d’où -èrent. « Sonner » prend deux n, comme « une sonnette », alors que « le son » et « sonore » n’en ont qu’un."
+      }
+    },
+    {
+      "word": "d’accord",
+      "why": {
+        "en": "Two c, and a silent d at the end: think of « accorder ». The expression never changes.",
+        "fr": "Deux c, et un d muet à la fin : pensez au verbe « accorder ». L’expression est invariable."
+      }
+    }
+  ]
+}

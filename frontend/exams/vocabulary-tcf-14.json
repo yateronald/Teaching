@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-14", "skill": "vocabulary", "exam": "tcf", "n": 14,
+  "seconds": 900,
+  "theme": { "en": "A traffic jam, a sewing machine nobody hears, festival tickets that cost too much, a treasurer who goes too far", "fr": "Un embouteillage, une machine à coudre qu’on n’entend pas, des billets de festival trop chers, un trésorier sans gêne" },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a curved cream road made of thick paper, with a tight line of six small rounded cars, cobalt, coral, saffron and cream, standing bumper to bumper, one small van with a round cream drum on its roof, and a saffron traffic cone at the side of the road, soft studio light. One short headline in bold cream letters, at the top right: \"EMBOUTEILLAGE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la réponse qui convient. Quand la phrase est coupée en quatre parties, trouvez celle où un mot ne va pas, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "seasons", "qs": [ { "task": "gap",
+          "fr": "J’aime le soleil et la plage : l’été est ma ___ préférée.",
+          "options": ["saison", "semaine", "journée", "année"],
+          "point": { "en": "The four seasons", "fr": "Les quatre saisons" },
+          "why": {
+            "en": "« L’été » is one of the four « saisons » of the year, with « l’automne », « l’hiver » and « le printemps ». « Une semaine » has only seven days.",
+            "fr": "« L’été » est une des quatre « saisons » de l’année, avec « l’automne », « l’hiver » et « le printemps ». « Une semaine » a seulement sept jours." } } ] },
+        { "level": "A1", "topic": "countries", "qs": [ { "task": "error",
+          "fr": "[[Mariama est Sénégal,]] [[mais elle travaille]] [[à Genève]] [[avec son mari]].",
+          "answer": 0, "fix": "Mariama est sénégalaise",
+          "point": { "en": "Country and nationality", "fr": "Le pays et la nationalité" },
+          "why": {
+            "en": "« Le Sénégal » is the country. For a person, say the nationality: « elle est sénégalaise ». You can also say « elle vient du Sénégal ».",
+            "fr": "« Le Sénégal » est le pays. Pour une personne, on dit la nationalité : « elle est sénégalaise ». On peut dire aussi « elle vient du Sénégal »." } } ] },
+        { "level": "A1", "topic": "weather", "qs": [ { "task": "situation",
+          "fr": "Kofi vous téléphone : « Quel temps fait-il chez toi ? » Dans la rue, tout le monde a un parapluie. Vous répondez :",
+          "options": ["Il pleut un peu.", "Il fait très beau.", "Il est midi dix.", "J’ai un peu de temps."],
+          "point": { "en": "Talking about the weather", "fr": "Parler du temps qu’il fait" },
+          "why": {
+            "en": "« Quel temps fait-il ? » is a question about the weather, and people have « un parapluie »: « il pleut ». « Il est midi dix » answers another question: « Quelle heure est-il ? ».",
+            "fr": "« Quel temps fait-il ? » est une question sur la météo, et les gens ont « un parapluie » : « il pleut ». « Il est midi dix » répond à une autre question : « Quelle heure est-il ? »." } } ] },
+
+        { "level": "A2", "topic": "administration", "qs": [ { "task": "same",
+          "fr": "Avant son rendez-vous à la mairie, Priya doit **remplir** un formulaire.",
+          "options": ["compléter", "envoyer", "imprimer", "demander"],
+          "point": { "en": "Filling in a form", "fr": "Remplir un formulaire" },
+          "why": {
+            "en": "« Remplir un formulaire »: you write your name, your address and your answers in the empty boxes. « Compléter » says the same. You « envoyez » the form later, when it is ready.",
+            "fr": "« Remplir un formulaire », c’est écrire son nom, son adresse et ses réponses dans les cases vides. « Compléter » dit la même chose. On « envoie » le formulaire après, quand il est prêt." } } ] },
+        { "level": "A2", "topic": "sewing", "qs": [ { "task": "gap",
+          "fr": "L’ancienne machine à coudre de l’atelier est bruyante ; la nouvelle est ___ : on l’entend à peine.",
+          "options": ["silencieuse", "rapide", "légère", "moderne"],
+          "point": { "en": "Opposites: bruyant, silencieux", "fr": "Les contraires : bruyant, silencieux" },
+          "why": {
+            "en": "« On l’entend à peine »: it makes almost no noise. The opposite of « bruyante » is « silencieuse ». The machine may also be « rapide » or « moderne », but this has nothing to do with noise.",
+            "fr": "« On l’entend à peine » : elle ne fait presque pas de bruit. Le contraire de « bruyante » est « silencieuse ». La machine est peut-être aussi « rapide » ou « moderne », mais cela ne parle pas du bruit." } } ] },
+        { "level": "A2", "topic": "family", "qs": [ { "task": "error",
+          "fr": "[[Kofi est grand et mince ;]] [[il rassemble beaucoup]] [[à son père :]] [[ils ont les mêmes yeux]].",
+          "answer": 1, "fix": "il ressemble beaucoup",
+          "point": { "en": "Ressembler or rassembler", "fr": "Ressembler ou rassembler" },
+          "why": {
+            "en": "« Ressembler à quelqu’un »: to look like somebody. « Rassembler » is to bring people or things together: « rassembler toute la famille ».",
+            "fr": "« Ressembler à quelqu’un », c’est avoir le même visage, le même air. « Rassembler », c’est mettre ensemble : « rassembler toute la famille »." } } ] },
+
+        { "level": "B1", "topic": "traffic", "qs": [ { "task": "situation",
+          "fr": "La directrice d’une usine de recyclage vous attend à 9 h. Vous êtes encore sur la route et vous lui écrivez :",
+          "options": [
+            "Il y a un gros embouteillage ; j’aurai une demi-heure de retard.",
+            "Il y a un gros embouteillage ; j’aurai une demi-heure d’avance.",
+            "Il y a un gros embouteillage ; je serai tard d’une demi-heure.",
+            "C’est bouché de partout ; désolé, je vais me pointer à la bourre."],
+          "point": { "en": "Saying that you will be late", "fr": "Annoncer un retard" },
+          "why": {
+            "en": "« Avoir du retard »: to arrive after the time agreed. « Tard » is not said of a person: « il est tard », but « je serai en retard d’une demi-heure ». « Se pointer » and « à la bourre » are familiar: fine with a friend, not with a director you are going to meet.",
+            "fr": "« Avoir du retard », c’est arriver après l’heure prévue. Une personne n’est pas « tard » : on dit « il est tard », mais « je serai en retard d’une demi-heure ». « Se pointer » et « à la bourre » sont familiers : cela va avec un ami, pas avec une directrice qui vous reçoit." } } ] },
+        { "level": "B1", "topic": "repairs", "qs": [ { "task": "same",
+          "fr": "Au garage solidaire, Adama a fait réparer sa voiture **pour trois fois rien**.",
+          "options": ["pour très peu d’argent", "en trois jours à peine", "sans aucun résultat", "en trois paiements égaux"],
+          "point": { "en": "Saying that it was cheap", "fr": "Dire que ce n’est pas cher" },
+          "why": {
+            "en": "« Trois fois rien » is almost nothing: the repair cost very little. The number « trois » does not count days or payments here.",
+            "fr": "« Trois fois rien », c’est presque rien : la réparation a coûté très peu. Le nombre « trois » ne compte ici ni des jours ni des paiements." } } ] },
+        { "level": "B1", "topic": "neighbours", "qs": [ { "task": "error",
+          "fr": "[[Depuis leur dispute]] [[au sujet d’une facture,]] [[Martin et son voisin]] [[ne se disent plus la parole]].",
+          "answer": 3, "fix": "ne s’adressent plus la parole",
+          "point": { "en": "Phrases with parole", "fr": "Les expressions avec parole" },
+          "why": {
+            "en": "The phrase is « adresser la parole à quelqu’un », to speak to somebody: « ils ne s’adressent plus la parole ». With « dire », name the words that are missing: « ils ne se disent plus bonjour ».",
+            "fr": "L’expression est « adresser la parole à quelqu’un » : « ils ne s’adressent plus la parole ». Avec « dire », on précise les mots qui manquent : « ils ne se disent plus bonjour »." } } ] },
+
+        { "level": "B2", "topic": "festival", "qs": [ { "task": "gap",
+          "fr": "Toutes les deux minutes, Kofi courait à la grille du festival : il ___ l’arrivée du camion des musiciens.",
+          "options": ["guettait", "constatait", "contemplait", "visionnait"],
+          "point": { "en": "Different ways of looking", "fr": "Les nuances de voir et regarder" },
+          "why": {
+            "en": "« Guetter »: to watch out for something that you are waiting for. The lorry is not there yet, so Kofi can neither « constater » nor « contempler » its arrival. « Visionner » is for a film or a video.",
+            "fr": "« Guetter », c’est surveiller pour ne pas manquer ce qu’on attend. Le camion n’est pas encore là : Kofi ne peut donc ni « constater » ni « contempler » son arrivée. On « visionne » un film ou une vidéo." } } ] },
+        { "level": "B2", "topic": "recycling", "qs": [ { "task": "same",
+          "fr": "**À l’instar de** plusieurs communes voisines, la nôtre confie ses vieux métaux à une usine de recyclage.",
+          "options": ["À l’exemple de", "À l’inverse de", "À la demande de", "À la place de"],
+          "point": { "en": "À l’instar de", "fr": "À l’instar de" },
+          "why": {
+            "en": "« À l’instar de » means « comme », « à l’exemple de »: our town does the same as its neighbours. « À l’inverse de » would say that the neighbours do the opposite.",
+            "fr": "« À l’instar de » veut dire « comme », « à l’exemple de » : notre commune fait la même chose que ses voisines. « À l’inverse de » dirait que les voisines font le contraire." } } ] },
+        { "level": "B2", "topic": "psychology", "qs": [ { "task": "situation",
+          "fr": "Mariama a oublié un détail dans le programme et se fait mille reproches. Vous la réconfortez :",
+          "options": [
+            "Ne sois pas si dure avec toi : tout le monde se trompe.",
+            "Ne sois pas si sûre de toi : tout le monde se trompe.",
+            "Ne sois pas si susceptible : tout le monde se trompe.",
+            "Ne sois pas si rancunière : tout le monde se trompe."],
+          "point": { "en": "Words for character", "fr": "Les mots du caractère" },
+          "why": {
+            "en": "Mariama « se fait des reproches »: she blames herself, so she is « dure » with herself. A « susceptible » person is easily offended by other people, and a « rancunière » person does not forgive them.",
+            "fr": "Mariama « se fait des reproches » : elle s’accuse elle-même, elle est donc « dure » avec elle-même. Une personne « susceptible » se vexe pour un rien, et une personne « rancunière » ne pardonne pas aux autres." } } ] },
+
+        { "level": "C1", "topic": "ticket prices", "qs": [ { "task": "error",
+          "fr": "[[L’annonce d’une hausse]] [[du prix des billets]] [[a mis le feu aux poutres]] [[chez les fidèles du festival]].",
+          "answer": 2, "fix": "a mis le feu aux poudres",
+          "point": { "en": "A picture dear to journalists", "fr": "Une image chère à la presse" },
+          "why": {
+            "en": "« Mettre le feu aux poudres »: to set off anger that was ready to explode, as when a flame touches gunpowder. « Les poutres » are the beams of a ceiling: they burn, but they do not explode.",
+            "fr": "« Mettre le feu aux poudres », c’est faire éclater une colère qui couvait, comme une flamme fait exploser la poudre à canon. « Les poutres » soutiennent un plafond : elles brûlent, mais n’explosent pas." } } ] },
+        { "level": "C1", "topic": "literature", "qs": [ { "task": "same",
+          "fr": "Vexée, Priya rangea ses ciseaux et **s’en fut** sans un mot.",
+          "options": ["partit", "pâlit", "obéit", "attendit"],
+          "point": { "en": "S’en fut, in a novel", "fr": "S’en fut, dans un roman" },
+          "why": {
+            "en": "In literary French, « elle s’en fut » means « elle s’en alla », she left. In everyday French, one says « elle est partie ». The phrase says nothing of her face or of what she was asked to do.",
+            "fr": "Dans la langue littéraire, « elle s’en fut » veut dire « elle s’en alla ». Dans la langue courante, on dit « elle est partie ». L’expression ne dit rien de son visage ni de ce qu’on lui demandait." } } ] },
+        { "level": "C1", "topic": "associations", "qs": [ { "task": "gap",
+          "fr": "Sans consulter le bureau de l’association, le trésorier s’est ___ le droit de signer seul les contrats.",
+          "options": ["arrogé", "abrogé", "prorogé", "subrogé"],
+          "point": { "en": "S’arroger un droit", "fr": "S’arroger un droit" },
+          "why": {
+            "en": "« S’arroger un droit »: to take for oneself a right that nobody has given. The other verbs belong to the law: « abroger une loi » is to cancel it, « proroger un délai » is to extend it.",
+            "fr": "« S’arroger un droit », c’est s’attribuer un droit que personne n’a donné. Les autres verbes sont ceux des juristes : « abroger une loi », c’est la supprimer ; « proroger un délai », c’est le prolonger." } } ] },
+
+        { "level": "C2", "topic": "stage", "qs": [ { "task": "same",
+          "fr": "Entre deux concerts, le présentateur n’a servi au public que des plaisanteries **éculées**.",
+          "options": ["cent fois entendues", "d’un goût douteux", "improvisées sur place", "incompréhensibles"],
+          "point": { "en": "Words for what is worn out", "fr": "Les mots de l’usure" },
+          "why": {
+            "en": "« Éculé » was first said of a shoe whose heel is worn down, then of a joke or an argument that has been used too much. The word does not blame the jokes for being vulgar, only for being old.",
+            "fr": "« Éculé » s’est d’abord dit d’une chaussure au talon usé, puis d’une plaisanterie ou d’un argument qui a trop servi. Le mot ne reproche pas aux plaisanteries d’être vulgaires, mais d’être usées." } } ] },
+        { "level": "C2", "topic": "tribute", "qs": [ { "task": "situation",
+          "fr": "Vous rendez hommage au fondateur du garage solidaire, qui n’a jamais baissé les bras. Votre éloge ne doit contenir aucune critique :",
+          "options": [
+            "Ce garage doit tout à son opiniâtreté.",
+            "Ce garage doit tout à son entêtement.",
+            "Ce garage doit tout à son outrecuidance.",
+            "Ce garage doit tout à sa pusillanimité."],
+          "point": { "en": "Praising or blaming a strong will", "fr": "Louer ou blâmer l’obstination" },
+          "why": {
+            "en": "« L’opiniâtreté » is the will of a person who never gives up: a quality. « L’entêtement » blames somebody who refuses to listen to reason. « L’outrecuidance » is arrogance, and « la pusillanimité » a lack of courage.",
+            "fr": "« L’opiniâtreté » est la volonté de celui qui ne renonce jamais : une qualité. « L’entêtement » vise celui qui refuse d’entendre raison. « L’outrecuidance » est de l’arrogance, « la pusillanimité » un manque de courage." } } ] },
+        { "level": "C2", "topic": "press conference", "qs": [ { "task": "same",
+          "fr": "Interrogée sur l’avenir de l’usine, la directrice s’est montrée **peu diserte**.",
+          "options": ["avare de paroles", "peu rassurante", "mal renseignée", "visiblement gênée"],
+          "point": { "en": "Words for those who talk a lot, or little", "fr": "Parler d’abondance, ou peu" },
+          "why": {
+            "en": "« Disert » is said of somebody who speaks easily and well; « peu disert », of somebody who says very little. We do not know why she says so little: the word does not say that she was embarrassed or badly informed.",
+            "fr": "« Disert » se dit de quelqu’un qui parle avec aisance et abondance ; « peu disert », de quelqu’un qui en dit très peu. On ignore pourquoi : le mot ne dit ni qu’elle était gênée ni qu’elle était mal informée." } } ] }
+      ]
+    }
+  ]
+}

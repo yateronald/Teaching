@@ -1,0 +1,345 @@
+{
+  "id": "listening-delf-b2-3",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B2",
+  "n": 3,
+  "seconds": 1500,
+  "theme": {
+    "en": "Hospital meals, craft workshops looking for hands, an old sailing ship, smells and memories, a playground without a slide",
+    "fr": "Les repas à l’hôpital, les ateliers d’art qui cherchent des bras, un vieux voilier, les odeurs et les souvenirs, une cour d’école sans toboggan"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large old sailing ship with cream sails and a coral hull resting on stylised cobalt waves, a small square stained-glass panel in saffron, coral and cobalt leaning beside it, and a tiny cream perfume bottle with a round saffron stopper, arranged like a tidy still life with soft studio light. One short headline at the top in bold cream letters: TOUTES VOILES DEHORS. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A radio report", "fr": "Exercice 1 – Un reportage à la radio" },
+      "say": "Vous écoutez un reportage à la radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "health",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A report in a hospital in Limoges, where the meals have been rethought", "fr": "Un reportage dans un hôpital de Limoges, où l’on a repensé les repas" },
+            "lines": [
+              { "v": "m4", "t": "Une purée tiède, un yaourt, un morceau de pain sous plastique : le plateau d’hôpital fait rire tout le monde, sauf ceux qui l’ont devant eux. À Limoges, un établissement a décidé de prendre la question au sérieux. Karim, vous y dirigez la cuisine. Tout est parti d’une poubelle, paraît-il ?" },
+              { "v": "m1", "t": "De quarante poubelles, plutôt ! Chaque soir, je voyais redescendre des plateaux à moitié pleins. J’avais tout essayé : d’autres épices, d’autres légumes, des sauces… Rien ne bougeait. Et puis je me suis rendu compte d’une chose un peu honteuse : en six ans, je n’avais jamais vu personne manger ma cuisine. Nous travaillons au sous-sol, les malades sont au cinquième. Alors, pendant une semaine, j’ai laissé mes casseroles et je suis monté." },
+              { "v": "m4", "t": "Et qu’avez-vous vu ?" },
+              { "v": "m1", "t": "Un monsieur, le bras dans le plâtre, qui se battait avec le couvercle de son yaourt. Il a fini par le repousser. En bas, on en aurait conclu qu’il n’aimait pas la fraise ! Sa voisine, elle, avait son plateau trop loin, et elle n’osait déranger personne. Mes recettes n’y étaient pour rien." },
+              { "v": "m4", "t": "Agathe, vous êtes médecin dans ce service. Vos collègues avaient-ils conscience du problème ?" },
+              { "v": "f1", "t": "Pas assez, et je m’inclus dans le lot. On pesait les patients à leur arrivée, et ensuite, on ne regardait plus. Et puis, il y avait les régimes. Quelqu’un arrivait, on notait « sans sel », par prudence, et trois semaines plus tard, il mangeait toujours aussi fade, alors que la raison avait disparu depuis longtemps. Nous avons relu toutes ces consignes : une sur deux n’avait plus lieu d’être." },
+              { "v": "m4", "t": "Colette, vous avez passé un mois ici, au printemps. Vous avez senti la différence ?" },
+              { "v": "f3", "t": "Et comment ! Au début, on soulevait le couvercle, et c’était la surprise… rarement la bonne ! Ensuite, une jeune femme est passée tous les matins avec deux menus. Vous allez rire : j’ai pris l’omelette presque chaque fois. Mais c’était moi qui l’avais décidé ! Quand on vous dit à quelle heure vous laver et à quelle heure dormir, ça compte, croyez-moi." },
+              { "v": "m4", "t": "Tout cela a un prix, Karim. Que répondez-vous à ceux qui vous parlent d’argent ?" },
+              { "v": "m1", "t": "Je leur montre mes poubelles ! L’assiette me revient un peu plus cher, c’est exact : j’achète mieux, et j’ai renoncé aux portions emballées. Seulement, je jette deux fois moins. À la fin de l’année, l’un paie l’autre. Je ne fais pas gagner un centime à l’hôpital, mais je ne lui en fais pas perdre non plus." },
+              { "v": "m4", "t": "Et les malades rentrent-ils plus tôt chez eux ?" },
+              { "v": "f1", "t": "On me pose la question chaque semaine, et je vois bien quelle réponse on attend ! Ils perdent moins de poids, ça, nous l’avons mesuré. Pour la durée des séjours, je ne peux rien vous dire : la même année, nous avons aussi changé les horaires des visites et ouvert une salle de sport. Allez savoir ce qui revient à la soupe !" },
+              { "v": "m4", "t": "Que reste-t-il à améliorer ?" },
+              { "v": "f1", "t": "Certains repas, il faut les couper, les approcher, rester à côté. Or, à midi, une infirmière s’occupe de douze chambres. Karim peut préparer le meilleur plat du monde : sans quelqu’un pour tenir la fourchette, il redescendra intact." },
+              { "v": "m4", "t": "Colette, le mot de la fin ?" },
+              { "v": "f3", "t": "Le soir de ma sortie, mon fils m’a invitée au restaurant. J’ai commandé une omelette. Eh bien, monsieur Karim, la vôtre était meilleure !" },
+              { "v": "m1", "t": "Ça, madame, je vais l’afficher au sous-sol !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui a décidé Karim à monter voir les malades ?",
+              "options": ["Ses nouvelles recettes n’avaient rien changé.", "Ses plats suscitaient de nombreuses plaintes.", "Ses responsables lui reprochaient le gaspillage."],
+              "points": 1,
+              "why": {
+                "en": "He had tried other spices, vegetables and sauces, but « Rien ne bougeait »; then he realised that he had never seen anyone eat his food. The waste struck him himself: he mentions neither complaints nor managers.",
+                "fr": "Il avait essayé d’autres épices, d’autres légumes, des sauces, mais « Rien ne bougeait » ; il s’est alors rendu compte qu’il n’avait jamais vu personne manger sa cuisine. Le gaspillage l’a frappé lui-même : il ne parle ni de plaintes ni de responsables."
+              }
+            },
+            {
+              "q": "Qu’a-t-il découvert dans les chambres ?",
+              "options": ["Des patients renonçaient à manger faute d’aide.", "Des patients n’aimaient pas les desserts proposés.", "Des patients trouvaient les plats trop épicés."],
+              "points": 1.5,
+              "why": {
+                "en": "One man could not open his yoghurt, and a woman with her tray « trop loin » « n’osait déranger personne ». The strawberry is the wrong conclusion that the kitchen would have drawn: « Mes recettes n’y étaient pour rien ».",
+                "fr": "Un homme n’arrivait pas à ouvrir son yaourt, et une femme, dont le plateau était « trop loin », « n’osait déranger personne ». La fraise, c’est la fausse conclusion que la cuisine aurait tirée : « Mes recettes n’y étaient pour rien »."
+              }
+            },
+            {
+              "q": "Que reconnaît Agathe au sujet des régimes sans sel ?",
+              "options": ["On oubliait de les arrêter.", "On les prescrivait trop tard.", "On les expliquait trop peu."],
+              "points": 1,
+              "why": {
+                "en": "Three weeks later, the patient still ate without salt, « alors que la raison avait disparu depuis longtemps ». The diet was ordered at once, « par prudence », so it did not come too late.",
+                "fr": "Trois semaines plus tard, le patient mangeait toujours sans sel, « alors que la raison avait disparu depuis longtemps ». Le régime était noté dès l’arrivée, « par prudence » : il n’était donc pas prescrit trop tard."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Colette a surtout apprécié ?",
+              "options": ["De garder une part de liberté.", "De goûter des plats variés.", "De recevoir une visite le matin."],
+              "points": 1.5,
+              "why": {
+                "en": "« C’était moi qui l’avais décidé ! »: in a place where others fix the time to wash and to sleep, « ça compte ». It is not the variety, since she took « l’omelette presque chaque fois ».",
+                "fr": "« C’était moi qui l’avais décidé ! » : là où d’autres fixent l’heure de la toilette et du coucher, « ça compte ». Ce n’est pas la variété, puisqu’elle prenait « l’omelette presque chaque fois »."
+              }
+            },
+            {
+              "q": "Comment Karim justifie-t-il le prix de ses repas ?",
+              "options": ["Le surcoût est compensé par la baisse des déchets.", "Le surcoût vient surtout des portions emballées.", "Le surcoût sera amorti dans quelques années."],
+              "points": 1,
+              "why": {
+                "en": "The plate costs « un peu plus cher », but he throws away « deux fois moins »: « l’un paie l’autre ». This happens within the year (« À la fin de l’année »), not in a few years, and he has given up the wrapped portions.",
+                "fr": "L’assiette revient « un peu plus cher », mais il jette « deux fois moins » : « l’un paie l’autre ». L’équilibre est atteint dès « la fin de l’année », pas dans quelques années, et il a renoncé aux portions emballées."
+              }
+            },
+            {
+              "q": "Pourquoi Agathe ne se prononce-t-elle pas sur la durée des séjours ?",
+              "options": ["D’autres nouveautés ont pu jouer un rôle.", "Les patients n’ont pas été suivis assez tôt.", "La direction n’a pas donné les chiffres."],
+              "points": 2,
+              "why": {
+                "en": "« La même année », the visiting hours changed and a gym opened, so nobody can tell « ce qui revient à la soupe ». She does say that the patients’ weight was measured, and she mentions no figures kept back by the management.",
+                "fr": "« La même année », les horaires des visites ont changé et une salle de sport a ouvert : impossible de savoir « ce qui revient à la soupe ». Le poids des patients, lui, a bien été mesuré, et elle ne parle pas de chiffres refusés par la direction."
+              }
+            },
+            {
+              "q": "Selon Agathe, qu’est-ce qui manque encore à l’hôpital ?",
+              "options": ["Du personnel au moment des repas.", "Des plats plus faciles à couper.", "Des horaires de repas plus souples."],
+              "points": 1,
+              "why": {
+                "en": "At noon, one nurse has « douze chambres », and a dish without « quelqu’un pour tenir la fourchette » comes back untouched. She does not criticise the dishes: Karim could cook « le meilleur plat du monde ».",
+                "fr": "À midi, une infirmière s’occupe de « douze chambres », et un plat, « sans quelqu’un pour tenir la fourchette », redescend intact. Elle ne critique pas les plats : Karim pourrait préparer « le meilleur plat du monde »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio programme", "fr": "Exercice 2 – Une émission de radio" },
+      "say": "Vous écoutez une émission de radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "work",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "Three guests talk about craft jobs: a stained-glass maker from Grenoble, his apprentice and the head of a training centre", "fr": "Trois invités parlent des métiers d’art : un maître verrier de Grenoble, son apprentie et la directrice d’un centre de formation" },
+            "lines": [
+              { "v": "f4", "t": "Les commandes affluent, les écoles refusent du monde, et pourtant, les ateliers d’art cherchent désespérément des bras. Où est l’erreur ? Avec moi, Idriss, qui restaure des vitraux à Grenoble, Louise, son apprentie, et Sarah, qui dirige un centre de formation. Idriss, votre métier est-il menacé ?" },
+              { "v": "m3", "t": "Ah, nous y voilà ! Chaque année, un photographe me demande de prendre un air grave devant ma fenêtre : « Le dernier des verriers »… J’ai quatorze mois de commandes, madame ! Je ne suis pas une espèce en voie de disparition, je suis un patron qui cherche deux employés." },
+              { "v": "f4", "t": "Alors, pourquoi ne pas en former ?" },
+              { "v": "m3", "t": "Parce que pendant deux ans, un débutant me coûte plus qu’il ne me rapporte. Et ce n’est pas son salaire qui pèse, c’est le mien ! Quand je lui montre un geste, moi, je ne produis rien. Dans une grande maison, ça passe inaperçu. Nous, nous sommes trois." },
+              { "v": "f1", "t": "C’est bien là que ça coince. On répète que les jeunes ne veulent plus travailler de leurs mains. J’ai reçu six cents dossiers pour quarante places ! Ce ne sont pas les vocations qui manquent, ce sont les maîtres disponibles." },
+              { "v": "f4", "t": "Louise, vous étiez informaticienne. Qu’est-ce qui vous a pris ?" },
+              { "v": "f2", "t": "C’est mot pour mot ce que m’a dit ma mère ! J’avais envie de fabriquer quelque chose qui se touche. Mais j’imaginais un atelier silencieux, baigné de lumière… J’ai passé trois mois debout, dans la poussière, à couper du verre qui finissait à la poubelle. En décembre, ma lettre de démission était prête." },
+              { "v": "f4", "t": "Vous ne l’avez pas envoyée ?" },
+              { "v": "f2", "t": "J’allais le faire. Et puis, on a posé une verrière dans le hall d’une gare. J’y avais fait un tout petit morceau, un angle bleu que personne ne remarquera jamais. Et là, une petite fille s’est arrêtée, et elle a mis sa main dans la tache bleue, par terre, pour voir si ça mouillait. Je suis rentrée, et j’ai déchiré la lettre." },
+              { "v": "f4", "t": "Sarah, tout le monde n’a pas cette chance ?" },
+              { "v": "f1", "t": "Non, un élève sur trois nous quitte la première année, surtout parmi ceux qui changent de métier. Ils ont fui un bureau, et ils découvrent qu’un atelier, c’est aussi des devis, des retards, des clients qui ne paient pas. Maintenant, je les envoie deux semaines sur le terrain avant l’inscription. Certains ne reviennent pas, et c’est très bien ainsi." },
+              { "v": "f4", "t": "Idriss, le bon candidat, c’est un passionné ?" },
+              { "v": "m3", "t": "Surtout pas ! Le passionné s’enflamme en septembre, et en février, il s’ennuie. Donnez-moi quelqu’un qui recommence dix fois le même angle sans soupirer. L’œil, le goût, ça vient après, avec la main." },
+              { "v": "f4", "t": "Et les machines, elles ne pourraient pas vous aider ?" },
+              { "v": "m3", "t": "Mais j’en ai une ! Elle découpe au laser, et je n’en rougis pas : les formes droites, elle les fait mieux que moi. Seulement, un verre de cent vingt ans, c’est bosselé, c’est capricieux… Elle m’en a cassé deux. Il n’y en a pas eu de troisième." },
+              { "v": "f4", "t": "Sarah, si vous pouviez changer une seule chose ?" },
+              { "v": "f1", "t": "Le regard du collège ! Un élève brillant veut travailler le bois ? On lui répond : « Avec tes notes ? Quel dommage ! » À nous, on envoie ceux dont on ne sait pas quoi faire. Or il faut de la géométrie, de la chimie, de l’histoire… Tant que l’atelier passera pour une punition, nous passerons à côté des meilleurs." },
+              { "v": "f4", "t": "Louise, que dit votre mère, aujourd’hui ?" },
+              { "v": "f2", "t": "Elle m’a commandé une lampe. Et elle s’étonne qu’il y ait quatorze mois d’attente !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que reproche Idriss aux photographes ?",
+              "options": ["De faire croire que son métier disparaît.", "De l’interrompre au milieu de son travail.", "De préférer les vitraux les plus anciens."],
+              "points": 1,
+              "why": {
+                "en": "They want him to look « grave » as « Le dernier des verriers », but he has « quatorze mois de commandes » and is looking for staff. The time that he loses with them is not his complaint.",
+                "fr": "Ils veulent un air « grave » pour montrer « Le dernier des verriers », alors qu’il a « quatorze mois de commandes » et qu’il cherche des employés. Il ne se plaint pas du temps perdu avec eux."
+              }
+            },
+            {
+              "q": "D’après Idriss, pourquoi les petits ateliers forment-ils peu de débutants ?",
+              "options": ["Le maître y perd un temps précieux.", "Le salaire du débutant y est trop lourd.", "Le débutant y casse trop de matériel."],
+              "points": 1.5,
+              "why": {
+                "en": "While he shows a movement, « moi, je ne produis rien », and there are only three of them. He says it clearly: « ce n’est pas son salaire qui pèse, c’est le mien ! »",
+                "fr": "Pendant qu’il montre un geste, « moi, je ne produis rien », et ils ne sont que trois. Il le dit clairement : « ce n’est pas son salaire qui pèse, c’est le mien ! »"
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a convaincu Louise de rester ?",
+              "options": ["La réaction d’une enfant.", "Les compliments du maître.", "Les conseils de sa mère."],
+              "points": 1.5,
+              "why": {
+                "en": "A little girl put her hand « dans la tache bleue » that Louise’s piece of glass threw on the ground; that evening, she tore up her resignation: « j’ai déchiré la lettre ». Her mother did not understand why she had changed jobs.",
+                "fr": "Une petite fille a mis sa main « dans la tache bleue » que le morceau de verre de Louise projetait par terre ; en rentrant, Louise a déchiré sa lettre de démission. Sa mère, elle, ne comprenait pas ce changement de métier."
+              }
+            },
+            {
+              "q": "Pourquoi Sarah envoie-t-elle les candidats sur le terrain avant l’inscription ?",
+              "options": ["Pour écarter ceux qui se font des illusions.", "Pour repérer les plus habiles de leurs mains.", "Pour les aider à trouver un futur employeur."],
+              "points": 1,
+              "why": {
+                "en": "Many leave because they discover the quotes, the delays, the clients « qui ne paient pas ». After the two weeks, « Certains ne reviennent pas, et c’est très bien ainsi »: she wants them to know before they enrol.",
+                "fr": "Beaucoup partent en découvrant les devis, les retards, les clients « qui ne paient pas ». Après les deux semaines, « Certains ne reviennent pas, et c’est très bien ainsi » : elle veut qu’ils sachent à quoi s’attendre avant de s’inscrire."
+              }
+            },
+            {
+              "q": "Quelle qualité Idriss recherche-t-il avant tout ?",
+              "options": ["La persévérance.", "L’enthousiasme.", "Le sens artistique."],
+              "points": 1,
+              "why": {
+                "en": "He wants someone who « recommence dix fois le même angle sans soupirer ». The enthusiast gets bored by February, and taste « vient après, avec la main ».",
+                "fr": "Il veut quelqu’un qui « recommence dix fois le même angle sans soupirer ». Le passionné s’ennuie dès février, et le goût « vient après, avec la main »."
+              }
+            },
+            {
+              "q": "Que pense Idriss de sa machine ?",
+              "options": ["Elle ne convient pas au verre ancien.", "Elle découpe mal les formes droites.", "Elle donne une mauvaise image de lui."],
+              "points": 1,
+              "why": {
+                "en": "Old glass is « bosselé » and « capricieux »: the machine broke two pieces, and « Il n’y en a pas eu de troisième ». For straight shapes, it works « mieux que moi », and he is not ashamed of it: « je n’en rougis pas ».",
+                "fr": "Le verre ancien est « bosselé » et « capricieux » : la machine en a cassé deux, et « Il n’y en a pas eu de troisième ». Pour les formes droites, elle travaille « mieux que moi », et il n’en a pas honte : « je n’en rougis pas »."
+              }
+            },
+            {
+              "q": "Que regrette Sarah ?",
+              "options": ["On détourne les bons élèves de ces métiers.", "On impose trop de théorie aux futurs artisans.", "On oriente les collégiens beaucoup trop tôt."],
+              "points": 2,
+              "why": {
+                "en": "A brilliant pupil who wants to work with wood is told « Quel dommage ! », and so « nous passerons à côté des meilleurs ». She does not find that there is too much theory: « il faut de la géométrie, de la chimie, de l’histoire ».",
+                "fr": "À un élève brillant qui veut travailler le bois, on répond « Quel dommage ! », et ainsi « nous passerons à côté des meilleurs ». Elle ne trouve pas qu’il y ait trop de théorie : « il faut de la géométrie, de la chimie, de l’histoire »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – Three radio extracts", "fr": "Exercice 3 – Trois extraits de radio" },
+      "say": "Vous écoutez trois extraits de radio. Vous entendrez chaque document une seule fois. Pour chacun, lisez les questions, écoutez, puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "heritage",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "An interview on board an old sailing ship", "fr": "Un entretien à bord d’un vieux voilier" },
+            "lines": [
+              { "v": "m4", "t": "Sous le pont, ça sent le bois et le goudron. Je suis à bord d’un vieux gréement, un voilier de mil neuf cent douze, avec Margaux, sa capitaine. Mil neuf cent douze, vraiment ?" },
+              { "v": "f1", "t": "Disons que la cloche est de mil neuf cent douze ! La coque, le mât, les voiles, tout a été remplacé au fil des années. Un visiteur m’a dit : « Alors, c’est une copie ! » Je lui ai demandé s’il avait encore sa peau de bébé… Ce que nous avons gardé, ce ne sont pas les planches, c’est la façon de les courber à la vapeur, de coudre une voile à la main. Si le bois d’origine était resté derrière une vitre, plus personne ne saurait le faire." },
+              { "v": "m4", "t": "Et vous sortez presque tous les jours. À son âge, n’est-ce pas imprudent ?" },
+              { "v": "f1", "t": "Ce serait imprudent de le laisser au port ! Un bateau en bois qui ne bouge plus, il sèche, il s’ouvre, il prend l’eau. Alors, oui, on embarque des touristes, mais ils ne viennent pas se faire promener : pour hisser la grand-voile, il faut huit personnes, et nous sommes trois. Au bout d’une heure, ils ont mal aux mains, et ils me demandent quand on recommence !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que répond Margaux à ceux qui parlent d’une copie ?",
+              "options": ["Les techniques comptent plus que le bois.", "La plupart des planches sont d’origine.", "Les vrais bateaux anciens sont dans les musées."],
+              "points": 1,
+              "why": {
+                "en": "What they have kept « ce ne sont pas les planches, c’est la façon de les courber », that is, the know-how. Everything but the bell has been replaced « au fil des années ».",
+                "fr": "Ce qu’ils ont gardé, « ce ne sont pas les planches, c’est la façon de les courber », donc un savoir-faire. Tout, sauf la cloche, a été remplacé « au fil des années »."
+              }
+            },
+            {
+              "q": "D’après Margaux, qu’est-ce qui abîmerait le voilier ?",
+              "options": ["De longues périodes d’immobilité.", "Des sorties trop fréquentes en mer.", "Des touristes trop maladroits à bord."],
+              "points": 1,
+              "why": {
+                "en": "A wooden ship « qui ne bouge plus » dries out and lets the water in: leaving it in the harbour « serait imprudent ». The journalist fears the daily trips, but she thinks the opposite.",
+                "fr": "Un bateau en bois « qui ne bouge plus » sèche et prend l’eau : « Ce serait imprudent de le laisser au port ! » C’est le journaliste qui s’inquiète des sorties ; elle pense le contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "science",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio column: smells and memories in a home for older people in Luxembourg", "fr": "Une chronique à la radio : odeurs et souvenirs dans une résidence de Luxembourg" },
+            "lines": [
+              { "v": "f2", "t": "Bonjour, c’est Leïla. À Luxembourg, dans une résidence pour personnes âgées, j’ai assisté à un drôle de jeu. Julien, qui fabrique des parfums, fait passer de petits flacons sans étiquette : la craie, la cire, le foin coupé. Et là, surprise : interdiction de deviner ! C’est que le nez est un curieux élève. Il reconnaît tout, mais les mots lui manquent, et plus on cherche le nom, plus le souvenir s’éloigne. Julien demande donc seulement : « Où êtes-vous ? » Et les portes s’ouvrent. Un monsieur qui parlait à peine nous a décrit la cuisine de sa tante, jusqu’au motif des rideaux ! Je m’attendais à un triomphe des fleurs. Eh bien, le flacon dont tout le monde a parlé, c’est celui qui sentait l’hôpital. Une dame, ancienne infirmière, fermait les yeux de plaisir : elle avait vingt ans, elle riait avec ses collègues. À côté d’elle, son voisin avait pâli : il se revoyait enfant, la veille d’une opération. Voilà qui devrait faire réfléchir ceux qui nous vendent la lavande comme un remède pour tous !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Julien interdit-il de deviner les odeurs ?",
+              "options": ["Chercher le mot gêne la mémoire.", "Trouver le mot serait trop facile.", "Parler fatigue certains résidents."],
+              "points": 1,
+              "why": {
+                "en": "« Plus on cherche le nom, plus le souvenir s’éloigne »: looking for the word gets in the way. The nose recognises everything, but « les mots lui manquent », so it is not easy.",
+                "fr": "« Plus on cherche le nom, plus le souvenir s’éloigne » : la recherche du mot est un obstacle. Le nez reconnaît tout, mais « les mots lui manquent » : ce n’est donc pas facile."
+              }
+            },
+            {
+              "q": "Que montrent les réactions au flacon qui sentait l’hôpital ?",
+              "options": ["L’effet d’une odeur dépend du vécu de chacun.", "L’odeur la plus forte laisse le plus de traces.", "L’odeur des fleurs rassure davantage les malades."],
+              "points": 1,
+              "why": {
+                "en": "The former nurse closed her eyes « de plaisir », while her neighbour « avait pâli » at the memory of an operation: the same smell, two lives, two effects. Leïla even doubts that lavender is « un remède pour tous ».",
+                "fr": "L’ancienne infirmière fermait les yeux « de plaisir », alors que son voisin « avait pâli » en repensant à une opération : une même odeur, deux vies, deux effets. Leïla doute même que la lavande soit « un remède pour tous »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "childhood",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A head teacher and a father talk about an unusual playground", "fr": "Un directeur d’école et un père parlent d’une cour de récréation pas comme les autres" },
+            "lines": [
+              { "v": "f4", "t": "Des planches, des pneus, des draps, de vieilles valises : ce n’est pas une décharge, c’est une cour d’école ! Désiré, vous en êtes le directeur. Où est passé le toboggan ?" },
+              { "v": "m3", "t": "Je l’ai fait enlever. Il était en parfait état, et personne ne s’y est jamais blessé. Mais un toboggan, on monte, on glisse, chacun son tour, et au bout de dix minutes, on s’ennuie. Avec trois planches et un drap, il faut imaginer, négocier, et surtout, on n’y arrive pas tout seul. Les grands ont besoin des petits pour tenir le toit !" },
+              { "v": "f4", "t": "Denis, votre fille a sept ans. Vous aviez signé une pétition contre cette cour." },
+              { "v": "m2", "t": "Oui, et je la signerais encore ! Au début, personne ne contrôlait rien, et ma fille est rentrée avec une écharde grosse comme ça. Nous demandions qu’un adulte vérifie tout chaque matin. C’est fait, le dossier est clos." },
+              { "v": "f4", "t": "Vous voilà donc réconciliés ?" },
+              { "v": "m2", "t": "Disons qu’avant, quand je lui demandais comment s’était passée la récréation, j’avais droit à « normal ». Hier, elle m’a parlé pendant vingt minutes d’un hôtel pour escargots !" },
+              { "v": "m3", "t": "Monsieur oublie de vous dire qu’il nous a donné ses pneus !" },
+              { "v": "m2", "t": "Il fallait bien que je vide mon garage…" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Désiré a-t-il fait enlever le toboggan ?",
+              "options": ["Il ne poussait pas à jouer ensemble.", "Il provoquait de nombreux accidents.", "Il était trop vieux pour être réparé."],
+              "points": 1.5,
+              "why": {
+                "en": "On a slide, it is « chacun son tour », while with planks and a sheet « on n’y arrive pas tout seul ». The slide was « en parfait état », and nobody had ever been hurt.",
+                "fr": "Au toboggan, c’est « chacun son tour », alors qu’avec des planches et un drap « on n’y arrive pas tout seul ». Il était « en parfait état », et personne ne s’y était jamais blessé."
+              }
+            },
+            {
+              "q": "Que pense aujourd’hui Denis de cette cour ?",
+              "options": ["Il l’apprécie, maintenant qu’elle est contrôlée.", "Il s’en méfie, malgré les nouveaux contrôles.", "Il la refuse, tant qu’il y aura des planches."],
+              "points": 1.5,
+              "why": {
+                "en": "He wanted an adult to check everything, and « C’est fait, le dossier est clos »; he enjoys his daughter’s long stories and has even given his tyres. He would sign the petition again, but it only asked for these checks.",
+                "fr": "Il voulait qu’un adulte vérifie tout, et « C’est fait, le dossier est clos » ; il aime les longs récits de sa fille et il a même donné ses pneus. Il signerait encore la pétition, mais elle demandait seulement ce contrôle."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

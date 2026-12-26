@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-14",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 14,
+ "seconds": 900,
+ "theme": {
+  "en": "Dangerous mushrooms, a clarinet at sixty-two, a bridge for squirrels, a cake against the rules",
+  "fr": "Des champignons dangereux, une clarinette à soixante-deux ans, un pont pour les écureuils, un gâteau interdit"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: two tall round trees made of cobalt and cream geometric blocks standing on either side of a small grey road, a thick saffron rope stretched between their tops, a coral squirrel built of simple smooth shapes walking on the rope with its big curled tail, three round hazelnuts at one end, soft studio light. One short headline at the top in bold cream letters: \"L’ÉCUREUIL\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "early-train",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le train part à six heures demain matin ; ce soir, nous ___ tôt.",
+       "options": [
+        "allons nous coucher",
+        "allons se coucher",
+        "nous allons coucher",
+        "allons nous couché"
+       ],
+       "point": {
+        "en": "The near future of a reflexive verb",
+        "fr": "Le futur proche d’un verbe pronominal"
+       },
+       "why": {
+        "en": "The near future is « aller » + infinitive. The pronoun of « se coucher » stands just before the infinitive and follows the subject: « nous allons nous coucher ».",
+        "fr": "Le futur proche, c’est « aller » + infinitif. Le pronom de « se coucher » se place juste devant l’infinitif et change avec le sujet : « nous allons nous coucher »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "mushrooms",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Attention, les enfants, ces champignons sont dangereux : ___ !",
+       "options": [
+        "ne les mangez pas",
+        "ne mangez-les pas",
+        "ne mangez pas les",
+        "ne leur mangez pas"
+       ],
+       "point": {
+        "en": "The pronoun in a negative order",
+        "fr": "Le pronom à l’impératif négatif"
+       },
+       "why": {
+        "en": "In a negative order, the pronoun comes before the verb: « ne les mangez pas ». It comes after the verb, with a hyphen, only when the order is positive: « mangez-les ».",
+        "fr": "Dans un ordre négatif, le pronom se place devant le verbe : « ne les mangez pas ». Il passe après le verbe, avec un trait d’union, seulement dans un ordre positif : « mangez-les »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "health-habits",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant chaque repas, Amina boit ___.",
+       "options": [
+        "un verre d’eau",
+        "un verre de l’eau",
+        "un verre à eau",
+        "un verre l’eau"
+       ],
+       "point": {
+        "en": "Quantities with de",
+        "fr": "Les quantités avec de"
+       },
+       "why": {
+        "en": "After a quantity, « de » comes alone, without an article: « un verre d’eau », « un kilo de riz ». « Un verre à eau » is the object, a glass made for water: nobody drinks it.",
+        "fr": "Après une quantité, on emploie « de » sans article : « un verre d’eau », « un kilo de riz ». « Un verre à eau », c’est l’objet, le verre fait pour l’eau : on ne le boit pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "leisure-centre",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au centre de loisirs, ___ choisit son activité après trois semaines d’essai.",
+       "options": [
+        "chacun",
+        "chaque",
+        "plusieurs",
+        "certains"
+       ],
+       "point": {
+        "en": "Chacun, chaque, plusieurs",
+        "fr": "Chacun, chaque, plusieurs"
+       },
+       "why": {
+        "en": "The verb « choisit » is singular and has no other subject: « chacun » stands alone and means every child. « Chaque » needs a noun after it: « chaque enfant ».",
+        "fr": "Le verbe « choisit » est au singulier et n’a pas d’autre sujet : « chacun » s’emploie seul et désigne tous les enfants, un par un. « Chaque » demande un nom : « chaque enfant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "radio-invitation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous ___ vous recevoir dans notre émission jeudi prochain, si vous êtes libre.",
+       "options": [
+        "aimerions",
+        "aimerons",
+        "aimions",
+        "aimons"
+       ],
+       "point": {
+        "en": "The conditional for a polite wish",
+        "fr": "Le conditionnel de politesse"
+       },
+       "why": {
+        "en": "To express a wish politely, French uses the conditional: « nous aimerions vous recevoir ». « Aimons » would speak of something we like in general, not of an invitation for « jeudi prochain ».",
+        "fr": "Pour exprimer un souhait avec politesse, on emploie le conditionnel : « nous aimerions vous recevoir ». « Aimons » parlerait d’un goût en général, et non d’une invitation pour « jeudi prochain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sleep",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Moussa ne s’est jamais habitué ___ dormir les volets fermés.",
+       "options": [
+        "à",
+        "de",
+        "pour",
+        "par"
+       ],
+       "point": {
+        "en": "Verbs and their prepositions",
+        "fr": "Les verbes et leurs prépositions"
+       },
+       "why": {
+        "en": "We say « s’habituer à » + noun or infinitive: « s’habituer à dormir », « s’habituer au bruit ». « De » goes with « avoir l’habitude »: « il a l’habitude de dormir ».",
+        "fr": "On dit « s’habituer à » + nom ou infinitif : « s’habituer à dormir », « s’habituer au bruit ». « De » va avec « avoir l’habitude » : « il a l’habitude de dormir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "doctor",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le médecin veut que vous lui ___ tout, même ce qui vous paraît sans importance.",
+       "options": [
+        "disiez",
+        "dites",
+        "direz",
+        "diriez"
+       ],
+       "point": {
+        "en": "The subjunctive after vouloir que",
+        "fr": "Le subjonctif après vouloir que"
+       },
+       "why": {
+        "en": "« Vouloir que » is always followed by the subjunctive: « que vous disiez ». « Dites » is the indicative: « vous lui dites tout ».",
+        "fr": "« Vouloir que » est toujours suivi du subjonctif : « que vous disiez ». « Dites » est l’indicatif : « vous lui dites tout »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "library",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ vos goûts, notre bibliothécaire trouvera le roman qu’il vous faut.",
+       "options": [
+        "Quels que soient",
+        "Quelque soient",
+        "Quels que seront",
+        "Quel que soit"
+       ],
+       "point": {
+        "en": "Quel que + être: agreement and mood",
+        "fr": "Quel que + être : accord et mode"
+       },
+       "why": {
+        "en": "« Quel que », in two words before « être », agrees with the subject that follows, « vos goûts », and takes the subjunctive: « quels que soient ». « Quelque », in one word, never comes before « être » like this.",
+        "fr": "« Quel que », en deux mots devant « être », s’accorde avec le sujet qui suit, « vos goûts », et demande le subjonctif : « quels que soient ». « Quelque », en un mot, ne s’emploie pas ainsi devant « être »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "lost-hikers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si nous avions lu le panneau, nous ___ ce sentier : il nous a fallu quatre heures pour en sortir.",
+       "options": [
+        "n’aurions jamais pris",
+        "n’avions jamais pris",
+        "n’aurons jamais pris",
+        "n’ayons jamais pris"
+       ],
+       "point": {
+        "en": "Regret: the past conditional",
+        "fr": "Le regret : le conditionnel passé"
+       },
+       "why": {
+        "en": "The walkers did take the path, and they are sorry. After « si » + plus-que-parfait (« avions lu »), what did not happen goes into the past conditional: « n’aurions jamais pris ». « Avions » cannot be used in both parts.",
+        "fr": "Les promeneurs ont bien pris ce sentier, et ils le regrettent. Après « si » + plus-que-parfait (« avions lu »), ce qui n’a pas eu lieu se met au conditionnel passé : « n’aurions jamais pris ». « Avions » ne peut pas servir dans les deux parties."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "car-repair",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le garage avait promis de nous appeler dès que la voiture ___ prête ; trois jours plus tard, c’est nous qui avons téléphoné.",
+       "options": [
+        "serait",
+        "sera",
+        "soit",
+        "aura été"
+       ],
+       "point": {
+        "en": "The future seen from the past",
+        "fr": "Le futur vu du passé"
+       },
+       "why": {
+        "en": "The promise was « nous vous appellerons dès que la voiture sera prête ». Told in the past (« avait promis »), « sera » becomes « serait ». « Dès que » does not take the subjunctive « soit ».",
+        "fr": "La promesse était : « Nous vous appellerons dès que la voiture sera prête. » Racontée au passé (« avait promis »), elle change de temps : « sera » devient « serait ». « Dès que » n’est pas suivi du subjonctif « soit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tramway",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les deux immeubles entre ___ passe le tramway viennent d’être repeints.",
+       "options": [
+        "lesquels",
+        "lesquelles",
+        "quels",
+        "eux"
+       ],
+       "point": {
+        "en": "A preposition + lequel",
+        "fr": "Préposition + lequel"
+       },
+       "why": {
+        "en": "After a preposition, « lequel » refers to things and agrees with them: « les immeubles », masculine plural, « entre lesquels ». « Eux » cannot join two clauses.",
+        "fr": "Après une préposition, « lequel » reprend des choses et s’accorde avec elles : « les immeubles », masculin pluriel, « entre lesquels ». « Eux » ne peut pas relier deux propositions."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "flea-market",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ les visiteurs qui repartent de cette brocante les mains vides.",
+       "options": [
+        "Rares sont",
+        "Rare est",
+        "Rares sont-ils",
+        "Rarement sont"
+       ],
+       "point": {
+        "en": "The subject after the verb",
+        "fr": "Le sujet placé après le verbe"
+       },
+       "why": {
+        "en": "When « rares » opens the sentence, the verb follows and the subject comes last: « rares sont les visiteurs qui… ». The subject is already there, « les visiteurs »: « ils » is one pronoun too many.",
+        "fr": "Quand « rares » ouvre la phrase, le verbe vient aussitôt et le sujet se place après lui : « rares sont les visiteurs qui… ». Ce sujet est déjà exprimé, « les visiteurs » : le pronom « ils » est de trop."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "end-of-the-party",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Lorsque le dernier invité ___, la maîtresse de maison ouvrit grand les fenêtres.",
+       "options": [
+        "fut parti",
+        "fût parti",
+        "soit parti",
+        "serait parti"
+       ],
+       "point": {
+        "en": "The passé antérieur",
+        "fr": "Le passé antérieur"
+       },
+       "why": {
+        "en": "The passé antérieur, « fut parti », tells what was finished just before an action in the passé simple, « ouvrit ». With its circumflex, « fût » is a subjunctive, which « lorsque » never takes.",
+        "fr": "Le passé antérieur, « fut parti », exprime ce qui était achevé juste avant une action au passé simple, « ouvrit ». Avec un accent circonflexe, « fût » est un subjonctif, impossible après « lorsque »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "house-hunting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous avons renoncé à cette maison, non que le prix nous ___ excessif, mais parce que le train passe au fond du jardin.",
+       "options": [
+        "ait paru",
+        "a paru",
+        "avait paru",
+        "aurait paru"
+       ],
+       "point": {
+        "en": "Non que + subjunctive",
+        "fr": "Non que + subjonctif"
+       },
+       "why": {
+        "en": "« Non que » rules out a first reason and takes the subjunctive: « ait paru ». The indicative comes back after « mais parce que », which gives the true reason: « le train passe ».",
+        "fr": "« Non que » écarte une première raison et demande le subjonctif : « ait paru ». L’indicatif revient après « mais parce que », qui donne la vraie raison : « le train passe »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "music-beginner",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Débutante à soixante-deux ans",
+      "text": "J’accompagnais ma petite-fille à l’école de musique et je lisais dans le couloir. C’est ____ (1) un adolescent répéter derrière la porte que j’ai eu envie d’apprendre la clarinette, moi aussi. Je n’avais jamais touché à un instrument de ma vie ! Six mois plus tard, mon professeur trouve que j’apprends ____ (2) vite que les enfants, mais que je pose beaucoup plus de questions. Ma petite-fille, elle, corrige mes fausses notes avec le plus grand sérieux.\n\nNoémie"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "en écoutant",
+        "écoutant",
+        "en écouter",
+        "après écouter"
+       ],
+       "point": {
+        "en": "The gérondif",
+        "fr": "Le gérondif"
+       },
+       "why": {
+        "en": "« En » + the form in « -ant » tells how or when something happens: the wish came while she was listening, « en écoutant ». « En » is never followed by an infinitive like « écouter ».",
+        "fr": "« En » + la forme en « -ant » dit comment ou à quel moment une chose arrive : l’envie est venue pendant qu’elle écoutait, « en écoutant ». « En » n’est jamais suivi d’un infinitif comme « écouter »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "aussi",
+        "autant",
+        "tant",
+        "tellement"
+       ],
+       "point": {
+        "en": "Equality: aussi… que",
+        "fr": "L’égalité : aussi… que"
+       },
+       "why": {
+        "en": "Before an adverb such as « vite », equality is « aussi… que »: « aussi vite que les enfants ». « Autant » goes with a verb or a noun: « elle travaille autant que les enfants ».",
+        "fr": "Devant un adverbe comme « vite », l’égalité s’exprime par « aussi… que » : « aussi vite que les enfants ». « Autant » va avec un verbe ou un nom : « elle travaille autant que les enfants »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "squirrel-bridge",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Au-dessus des voitures",
+      "text": "Au parc naturel, une corde épaisse relie désormais deux grands pins, à six mètres au-dessus de la route. Elle n’est pas là pour les sportifs, mais pour les écureuils, trop souvent victimes des voitures. ____ (1) relancer la mairie, lettre après lettre, Antoine, garde du parc depuis neuf ans, a fini par obtenir ce pont. Restait à le faire connaître aux intéressés. Or un écureuil ne lit pas les panneaux, ____ (2) les noisettes que des bénévoles accrochent chaque matin aux deux bouts de la corde."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "À force de",
+        "Faute de",
+        "De peur de",
+        "Afin de"
+       ],
+       "point": {
+        "en": "A repeated cause: à force de",
+        "fr": "Une cause répétée : à force de"
+       },
+       "why": {
+        "en": "He wrote « lettre après lettre », and « a fini par obtenir » shows that it worked: « à force de » gives this repeated cause. « Faute de » would mean that he did not write to the town hall.",
+        "fr": "Il a écrit « lettre après lettre », et « a fini par obtenir » montre que cela a marché : « à force de » exprime cette cause répétée. « Faute de » voudrait dire qu’il n’a pas relancé la mairie."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "d’où",
+        "si bien que",
+        "c’est pourquoi",
+        "car"
+       ],
+       "point": {
+        "en": "A consequence before a noun: d’où",
+        "fr": "La conséquence devant un nom : d’où"
+       },
+       "why": {
+        "en": "After the gap there is only a noun, « les noisettes », with its relative clause: « d’où » introduces a consequence without a verb. « Si bien que » and « c’est pourquoi » need a whole clause.",
+        "fr": "Après le blanc, il n’y a qu’un nom, « les noisettes », suivi d’une relative : « d’où » introduit une conséquence sans verbe. « Si bien que » et « c’est pourquoi » demandent une proposition complète."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "forbidden-cake",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Le gâteau du mardi",
+      "text": "Tous les mardis, Paulette arrive à l’hôpital de jour avec un gâteau aux noix, bien qu’on lui ait cent fois rappelé que le règlement l’interdisait. Les infirmières protestent, coupent douze parts égales et ferment la porte. Sans doute ____ (1) ce qu’aucun règlement ne précise : six heures de soins passent plus vite à douze autour d’une table. Le mois prochain, elle sera guérie. Elle reviendra tout de même, promet-elle, ____ (2) pour le plaisir de se faire gronder."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "a-t-elle compris",
+        "elle ait compris",
+        "est-elle comprise",
+        "ait-elle compris"
+       ],
+       "point": {
+        "en": "Sans doute at the head of a sentence",
+        "fr": "Sans doute en tête de phrase"
+       },
+       "why": {
+        "en": "At the head of a sentence, « sans doute » leads careful French to put the pronoun after the verb: « a-t-elle compris ». It means « probablement » and takes the indicative, not the subjunctive « ait ».",
+        "fr": "En tête de phrase, « sans doute » entraîne, dans la langue soignée, l’inversion du pronom : « a-t-elle compris ». Il signifie « probablement » et se construit avec l’indicatif, non avec le subjonctif « ait »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "ne serait-ce que",
+        "quand bien même",
+        "si tant est que",
+        "à moins que"
+       ],
+       "point": {
+        "en": "Even for one small reason: ne serait-ce que",
+        "fr": "Même pour une petite raison : ne serait-ce que"
+       },
+       "why": {
+        "en": "« Ne serait-ce que » means « même si c’est seulement »: being told off is reason enough to come back. « Quand bien même » must be followed by a subject and a verb, not by « pour le plaisir ».",
+        "fr": "« Ne serait-ce que » signifie « même si c’est seulement » : se faire gronder suffit comme raison de revenir. « Quand bien même » doit être suivi d’un sujet et d’un verbe, non de « pour le plaisir »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

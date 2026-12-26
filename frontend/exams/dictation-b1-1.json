@@ -1,0 +1,88 @@
+{
+  "id": "dictation-b1-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 1,
+  "seconds": 720,
+  "theme": {
+    "en": "A story in the past: a moving day full of surprises",
+    "fr": "Un récit au passé : un déménagement plein d’imprévus"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall pile of cream cardboard boxes tied with coral ribbon, a large cobalt sofa standing alone on a pavement, a small saffron moving van with its back door open, a green potted plant on top of one box, a simple staircase of blocks on the right, bright daylight. One short headline in bold cream letters at the top: \"LES CARTONS\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un déménagement compliqué",
+  "text": "Kadiatou avait tout organisé : | les cartons, | le camion | et même le déjeuner. | Pourtant, | samedi matin, | rien ne s’est passé comme prévu. | D’abord, | Rémi, | qui conduisait, | s’est trompé d’adresse. | Ensuite, | l’ascenseur est tombé en panne, | alors que le nouvel appartement | se trouvait au cinquième étage. | Heureusement, | des voisins sont descendus | pour donner un coup de main. | À midi, | toutes les affaires étaient montées, | sauf le canapé, | qui était trop large | pour l’escalier. | Le soir, | les amis ont mangé par terre, | fatigués mais contents. | « La prochaine fois, | je choisirai un rez-de-chaussée », | a promis Kadiatou.",
+  "given": ["Kadiatou", "Rémi"],
+  "traps": [
+    {
+      "word": "avait tout organisé",
+      "why": {
+        "en": "After « avait », you need the past participle, in -é, and not the infinitive « organiser ». Test it with « prendre »: « elle avait tout pris ».",
+        "fr": "Après « avait », il faut le participe passé, en -é, et non l’infinitif « organiser ». Essayez avec « prendre » : « elle avait tout pris »."
+      }
+    },
+    {
+      "word": "s’est trompé",
+      "why": {
+        "en": "The verb is « se tromper »: we write « s’est », with an s, as in « je me suis trompé ». « C’est » would mean « cela est ». Rémi is a man, so the participle has no e.",
+        "fr": "Le verbe est « se tromper » : on écrit « s’est », avec un s, comme dans « je me suis trompé ». « C’est » voudrait dire « cela est ». Rémi est un homme : le participe ne prend pas de e."
+      }
+    },
+    {
+      "word": "ascenseur",
+      "why": {
+        "en": "You hear the sound s twice, but it is written in two ways: sc, then s. Learn « ascenseur » with « descendre », which also has sc.",
+        "fr": "On entend deux fois le son s, mais il s’écrit de deux façons : sc, puis s. Retenez « ascenseur » avec « descendre », qui a aussi sc."
+      }
+    },
+    {
+      "word": "nouvel appartement",
+      "why": {
+        "en": "Before a masculine noun that begins with a vowel, « nouveau » becomes « nouvel ». It sounds like « nouvelle », but « appartement » is masculine. Note the two p.",
+        "fr": "Devant un nom masculin qui commence par une voyelle, « nouveau » devient « nouvel ». On croit entendre « nouvelle », mais « appartement » est masculin. Attention aux deux p."
+      }
+    },
+    {
+      "word": "sont descendus",
+      "why": {
+        "en": "With « être », the participle agrees with the subject. « Des voisins » is masculine plural, so we add an s that you do not hear.",
+        "fr": "Avec « être », le participe s’accorde avec le sujet. « Des voisins » est au masculin pluriel : on ajoute un s, qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "toutes les affaires",
+      "why": {
+        "en": "« Toutes » agrees with « les affaires », a feminine plural noun: it takes -es. In the masculine, we would write « tous les cartons ».",
+        "fr": "« Toutes » s’accorde avec « les affaires », un nom féminin pluriel : il prend -es. Au masculin, on écrirait « tous les cartons »."
+      }
+    },
+    {
+      "word": "étaient montées",
+      "why": {
+        "en": "The subject « toutes les affaires » is feminine plural. The verb ends in -aient, and the participle, used with « être », ends in -ées.",
+        "fr": "Le sujet « toutes les affaires » est au féminin pluriel. Le verbe se termine par -aient et le participe, employé avec « être », par -ées."
+      }
+    },
+    {
+      "word": "fatigués",
+      "why": {
+        "en": "This word describes « les amis », so it is masculine plural, like « contents ». The s is silent in both words.",
+        "fr": "Ce mot décrit « les amis » : il est au masculin pluriel, comme « contents ». Dans les deux mots, le s ne s’entend pas."
+      }
+    },
+    {
+      "word": "je choisirai",
+      "why": {
+        "en": "Kadiatou speaks of « la prochaine fois »: it is the future, -ai. With an s, « je choisirais » is the conditional. Test it with « nous »: « nous choisirons ».",
+        "fr": "Kadiatou parle de « la prochaine fois » : c’est le futur, en -ai. Avec un s, « je choisirais » est un conditionnel. Essayez avec « nous » : « nous choisirons »."
+      }
+    },
+    {
+      "word": "rez-de-chaussée",
+      "why": {
+        "en": "This is the floor at street level. The word has two hyphens, a silent z in « rez », and « chaussée » ends in -ée, like « une chaussée », a road.",
+        "fr": "C’est l’étage au niveau de la rue. Le mot a deux traits d’union, un z muet dans « rez », et se termine par -ée, comme « une chaussée », c’est-à-dire une route."
+      }
+    }
+  ]
+}

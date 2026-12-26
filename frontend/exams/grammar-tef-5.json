@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-5",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 5,
+ "seconds": 900,
+ "theme": {
+  "en": "A nature park, a day hospital, a regional bank and a sports club: tenses, moods and linking words",
+  "fr": "Un parc naturel, un hôpital de jour, une banque régionale et un club de sport : temps, modes et mots de liaison"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a huge old oak tree lying on its side with its cream roots in the air and saffron leaves, a coral wooden signpost with empty arms beside a winding cobalt path, two small cream mountains behind, soft studio light. One short headline in bold cream letters at the top: \"LE VIEUX CHÊNE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Regarde ces nuages noirs, Louise : il ___ dans cinq minutes ! Rentrons au refuge.",
+       "options": [
+        "va pleuvoir",
+        "va pleut",
+        "vient de pleuvoir",
+        "a plu"
+       ],
+       "point": {
+        "en": "The near future: aller + infinitive",
+        "fr": "Le futur proche : aller + infinitif"
+       },
+       "why": {
+        "en": "« Dans cinq minutes » speaks of the near future: « aller » + infinitive, « il va pleuvoir ». « Vient de pleuvoir » is for rain that has just stopped.",
+        "fr": "« Dans cinq minutes » annonce un futur proche : « aller » + infinitif, « il va pleuvoir ». « Vient de pleuvoir » parle d’une pluie déjà finie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "football match",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les parents de Karim attendent le résultat du match. ___ tout de suite !",
+       "options": [
+        "Téléphone-leur",
+        "Téléphone-les",
+        "Téléphone-eux",
+        "Leur téléphone"
+       ],
+       "point": {
+        "en": "The pronoun after an order",
+        "fr": "Le pronom après l’impératif"
+       },
+       "why": {
+        "en": "We say « téléphoner à quelqu’un »: for « les parents », the pronoun is « leur ». In a positive order it comes after the verb, with a hyphen.",
+        "fr": "On dit « téléphoner à quelqu’un » : pour « les parents », le pronom est « leur ». À l’impératif affirmatif, il se place après le verbe, avec un trait d’union."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bank",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il y a ___ clients à la banque ce matin, je reviendrai cet après-midi.",
+       "options": [
+        "trop de",
+        "trop des",
+        "très de",
+        "beaucoup"
+       ],
+       "point": {
+        "en": "Quantity: trop de",
+        "fr": "La quantité : trop de"
+       },
+       "why": {
+        "en": "A word of quantity is followed by « de » alone: « trop de clients », never « trop des ». « Beaucoup » needs « de » too: « beaucoup de clients ».",
+        "fr": "Un mot de quantité est suivi de « de » tout seul : « trop de clients », jamais « trop des ». « Beaucoup » demande aussi « de » : « beaucoup de clients »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "being late",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand Julien est enfin arrivé au stade, la finale ___ depuis un quart d’heure.",
+       "options": [
+        "avait commencé",
+        "a commencé",
+        "commençait",
+        "commencerait"
+       ],
+       "point": {
+        "en": "The plus-que-parfait",
+        "fr": "Le plus-que-parfait"
+       },
+       "why": {
+        "en": "The start of the final comes before Julien’s arrival (« est arrivé »): plus-que-parfait, « avait commencé ». « Commençait depuis un quart d’heure » is impossible: a start does not last.",
+        "fr": "Le début de la finale est antérieur à l’arrivée de Julien (« est arrivé ») : plus-que-parfait, « avait commencé ». « Commençait depuis un quart d’heure » est impossible : un début ne dure pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "day hospital",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’hôpital de jour, les patients ___ chaque matin par une infirmière qui leur explique le programme.",
+       "options": [
+        "sont accueillis",
+        "accueillent",
+        "ont accueilli",
+        "sont accueillies"
+       ],
+       "point": {
+        "en": "The passive",
+        "fr": "La voix passive"
+       },
+       "why": {
+        "en": "It is the nurse who welcomes the patients: « par une infirmière » shows a passive, « être » + participle. The participle agrees with « les patients », masculine plural.",
+        "fr": "C’est l’infirmière qui accueille les patients : « par une infirmière » signale un passif, « être » + participe. Le participe s’accorde avec « les patients », masculin pluriel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "paperwork",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ le formulaire, relisez bien chaque ligne : après la signature, vous ne pourrez plus rien modifier.",
+       "options": [
+        "Avant de signer",
+        "Avant signer",
+        "Après avoir signé",
+        "Avant que vous signez"
+       ],
+       "point": {
+        "en": "Avant de + infinitive",
+        "fr": "Avant de + infinitif"
+       },
+       "why": {
+        "en": "You must read first (« après la signature, vous ne pourrez plus rien modifier »): « avant de » + infinitive. « Avant que » would need the subjunctive: « avant que vous signiez ».",
+        "fr": "Il faut d’abord relire (« après la signature, vous ne pourrez plus rien modifier ») : « avant de » + infinitif. « Avant que » demanderait le subjonctif : « avant que vous signiez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "packing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il faut absolument qu’Idriss ___ ses valises ce soir : son train part à six heures.",
+       "options": [
+        "fasse",
+        "fait",
+        "fera",
+        "faire"
+       ],
+       "point": {
+        "en": "Il faut que + subjunctive",
+        "fr": "Il faut que + subjonctif"
+       },
+       "why": {
+        "en": "« Il faut que » is always followed by the subjunctive: « qu’il fasse ». The infinitive goes with « il faut » alone: « il faut faire ses valises ».",
+        "fr": "« Il faut que » est toujours suivi du subjonctif : « qu’il fasse ». L’infinitif s’emploie avec « il faut » tout seul : « il faut faire ses valises »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "volunteers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La présidente du club est ravie que tant de bénévoles ___ samedi dernier pour repeindre le gymnase.",
+       "options": [
+        "soient venus",
+        "viennent",
+        "sont venus",
+        "étaient venus"
+       ],
+       "point": {
+        "en": "The past subjunctive",
+        "fr": "Le subjonctif passé"
+       },
+       "why": {
+        "en": "« Être ravi que » takes the subjunctive, and « samedi dernier » places the fact in the past: « soient venus ». « Viennent » would speak of today or of a day to come.",
+        "fr": "« Être ravi que » demande le subjonctif, et « samedi dernier » place le fait dans le passé : « soient venus ». « Viennent » parlerait d’aujourd’hui ou d’un jour à venir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "nature reserve",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Un campeur a reçu une amende pour ___ un feu au milieu de la réserve naturelle.",
+       "options": [
+        "avoir allumé",
+        "allumer",
+        "ayant allumé",
+        "avoir allumer"
+       ],
+       "point": {
+        "en": "The past infinitive after pour",
+        "fr": "L’infinitif passé après pour"
+       },
+       "why": {
+        "en": "The fire comes before the fine and explains it: « pour » + past infinitive, « avoir allumé ». « Pour allumer » would give an aim: he would have been fined in order to light a fire.",
+        "fr": "Le feu précède l’amende et l’explique : « pour » + infinitif passé, « avoir allumé ». « Pour allumer » exprimerait un but : on lui aurait donné une amende afin qu’il allume un feu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "loan",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La banque vous donnera sa réponse avant la fin du mois, ___ ne manque une pièce à votre dossier.",
+       "options": [
+        "à moins qu’il",
+        "pourvu qu’il",
+        "bien qu’il",
+        "afin qu’il"
+       ],
+       "point": {
+        "en": "À moins que or pourvu que",
+        "fr": "À moins que ou pourvu que"
+       },
+       "why": {
+        "en": "A missing document is the only thing that could delay the answer: « à moins que » means « sauf si », often with a « ne » that denies nothing. With « pourvu que », we would say « pourvu qu’il ne manque rien ».",
+        "fr": "Une pièce manquante est la seule chose qui retarderait la réponse : « à moins que » veut dire « sauf si », souvent avec un « ne » qui ne nie rien. Avec « pourvu que », on dirait « pourvu qu’il ne manque rien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "repairs",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La fenêtre du salon ferme mal : nous ___ avant l’hiver.",
+       "options": [
+        "la ferons réparer",
+        "ferons la réparer",
+        "la ferons réparée",
+        "lui ferons réparer"
+       ],
+       "point": {
+        "en": "Faire + infinitive with a pronoun",
+        "fr": "Faire + infinitif avec un pronom"
+       },
+       "why": {
+        "en": "Someone else will do the job: « faire » + infinitive. Here, the pronoun goes before « faire », and not before the infinitive: « nous la ferons réparer ».",
+        "fr": "Quelqu’un d’autre fera le travail : « faire » + infinitif. Ici, le pronom se place devant « faire », et non devant l’infinitif : « nous la ferons réparer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "bank customers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ les clients, la lettre de la banque n’a fait qu’accroître leur inquiétude.",
+       "options": [
+        "Loin de rassurer",
+        "Afin de rassurer",
+        "Quitte à rassurer",
+        "À moins de rassurer"
+       ],
+       "point": {
+        "en": "Loin de + infinitive",
+        "fr": "Loin de + infinitif"
+       },
+       "why": {
+        "en": "« Loin de » + infinitive rejects one idea and prepares the opposite one: the letter did not reassure anybody, it « n’a fait qu’accroître leur inquiétude ». « Afin de » would give an aim, not this result.",
+        "fr": "« Loin de » + infinitif écarte une idée et annonce l’idée contraire : la lettre n’a rassuré personne, elle « n’a fait qu’accroître leur inquiétude ». « Afin de » donnerait un but, et non ce résultat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "forest",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au bord du sentier ___ un chêne centenaire, déraciné par la tempête.",
+       "options": [
+        "gît",
+        "gésit",
+        "gise",
+        "gisant"
+       ],
+       "point": {
+        "en": "A verb with few forms: gésir",
+        "fr": "Un verbe défectif : gésir"
+       },
+       "why": {
+        "en": "« Gésir » (to lie on the ground) keeps only a few forms: « il gît », « il gisait », « gisant ». « Gisant » is a participle: it cannot be the main verb of the sentence.",
+        "fr": "« Gésir » (être étendu à terre) n’a gardé que quelques formes : « il gît », « il gisait », « gisant ». « Gisant » est un participe : il ne peut pas être le verbe principal de la phrase."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "club budget",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ la subvention soit versée à temps, elle ne suffira pas à payer tous les entraîneurs.",
+       "options": [
+        "À supposer que",
+        "À condition que",
+        "De crainte que",
+        "Pour peu que"
+       ],
+       "point": {
+        "en": "À supposer que + subjunctive",
+        "fr": "À supposer que + subjonctif"
+       },
+       "why": {
+        "en": "« À supposer que » accepts a fact for a moment; here, it is to show that this fact changes nothing: « elle ne suffira pas ». After « à condition que » or « pour peu que », we would expect the opposite: the money would be enough.",
+        "fr": "« À supposer que » admet un fait un instant ; ici, c’est pour montrer qu’il ne change rien : « elle ne suffira pas ». Après « à condition que » ou « pour peu que », on attendrait l’inverse : l’argent suffirait."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "closed trail",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Sentier du lac : fermeture",
+      "text": "En février, la neige est tombée pendant trois semaines, ____ (1) plusieurs arbres ont cassé au bord du sentier du lac. Les gardes du parc nettoient le chemin tous les jours, mais il reste dangereux. Il rouvrira le 15 mai. ____ (2), nous vous conseillons le tour du marais : cette promenade dure une heure et convient aux enfants."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "si bien que",
+        "parce que",
+        "pour que",
+        "avant que"
+       ],
+       "point": {
+        "en": "Consequence: si bien que",
+        "fr": "La conséquence : si bien que"
+       },
+       "why": {
+        "en": "The broken trees are the result of the snow: « si bien que » introduces a consequence, with the indicative « ont cassé ». « Parce que » would make them the cause of the snow.",
+        "fr": "Les arbres cassés sont le résultat de la neige : « si bien que » introduit une conséquence, avec l’indicatif « ont cassé ». « Parce que » en ferait la cause de la neige."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "En attendant",
+        "En effet",
+        "Au contraire",
+        "Autrement dit"
+       ],
+       "point": {
+        "en": "A linking word of time",
+        "fr": "Un mot de liaison du temps"
+       },
+       "why": {
+        "en": "The trail « rouvrira le 15 mai »: until that day, there is another walk. « En attendant » covers this time; « en effet » would explain the sentence before.",
+        "fr": "Le sentier « rouvrira le 15 mai » : jusqu’à ce jour, il y a une autre promenade. « En attendant » désigne cette période ; « en effet » expliquerait la phrase précédente."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "care by day",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Soignée le jour, chez elle la nuit",
+      "text": "Depuis son opération, Colette passe trois jours par semaine à l’hôpital de jour. On l’y soigne comme dans un service classique, ____ (1) elle rentre chez elle chaque soir. Elle y tient beaucoup : retrouver son lit et son jardin, dit-elle, lui donne du courage.\n\n____ (2) infirmiers, ils apprécient eux aussi cette organisation : sans garde de nuit, leurs horaires sont enfin réguliers."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "à ceci près qu’",
+        "à tel point qu’",
+        "du fait qu’",
+        "de peur qu’"
+       ],
+       "point": {
+        "en": "À ceci près que: the only difference",
+        "fr": "À ceci près que : la seule différence"
+       },
+       "why": {
+        "en": "Everything is « comme dans un service classique », with one exception: she sleeps at home. « À ceci près que » introduces this exception; « du fait que » would give a cause.",
+        "fr": "Tout est « comme dans un service classique », sauf une chose : elle dort chez elle. « À ceci près que » introduit cette exception ; « du fait que » donnerait une cause."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Quant aux",
+        "Quand aux",
+        "Grâce aux",
+        "Face aux"
+       ],
+       "point": {
+        "en": "Quant à: moving to another person",
+        "fr": "Quant à : passer à une autre personne"
+       },
+       "why": {
+        "en": "After the patient, the text turns to the nurses: « quant à », with a t, means « en ce qui concerne ». « Quand », with a d, speaks of time.",
+        "fr": "Après la patiente, le texte passe aux infirmiers : « quant à », avec un t, veut dire « en ce qui concerne ». « Quand », avec un d, parle du temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "a late manager",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Le retard de M. Vasseur",
+      "text": "Monsieur Vasseur dirigeait l’agence bancaire depuis vingt ans, sans que quiconque lui ____ (1) le moindre retard. Ce matin-là, pourtant, les clients trouvèrent porte close. On patienta une heure, puis deux. Enfin il parut, les cheveux en désordre, un chaton dans les bras, et déclara d’un ton si solennel que nul n’osa rire : « ____ (2) de vous raconter au téléphone une histoire invraisemblable, j’ai pris le parti de vous en apporter la preuve. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "connût",
+        "connut",
+        "connaissait",
+        "connaîtrait"
+       ],
+       "point": {
+        "en": "Recognising the imperfect subjunctive",
+        "fr": "Reconnaître l’imparfait du subjonctif"
+       },
+       "why": {
+        "en": "« Sans que » takes the subjunctive. In a literary story in the past, this is the imperfect subjunctive, « connût », with a circumflex; « connut » is the passé simple.",
+        "fr": "« Sans que » demande le subjonctif. Dans un récit littéraire au passé, c’est l’imparfait du subjonctif, « connût », avec un accent circonflexe ; « connut » est un passé simple."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Plutôt que",
+        "À force",
+        "Sous prétexte",
+        "Au risque"
+       ],
+       "point": {
+        "en": "Plutôt que de + infinitive",
+        "fr": "Plutôt que de + infinitif"
+       },
+       "why": {
+        "en": "He chose between two ways: a story on the telephone, or the proof itself (« j’ai pris le parti de »). « Plutôt que de » sets aside the first one.",
+        "fr": "Il a choisi entre deux solutions : une histoire au téléphone ou la preuve elle-même (« j’ai pris le parti de »). « Plutôt que de » écarte la première."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

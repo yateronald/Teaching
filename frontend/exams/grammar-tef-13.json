@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-13",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 13,
+ "seconds": 900,
+ "theme": {
+  "en": "Keys lost for an hour, yesterday’s bread, testers paid to make mistakes, a tourist adviser who has never climbed to the viewpoint",
+  "fr": "Des clés égarées, du pain de la veille, des testeurs payés pour se tromper, une conseillère qui n’est jamais montée au belvédère"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cobalt cliff built of stacked blocks with a small round cream lookout platform and its coral railing at the top, a pair of saffron binoculars standing on the platform, a narrow cream waterfall of smooth ribbons falling beside it, a folded blank map at the foot of the cliff, soft studio light. One short headline at the top in bold cream letters: \"LE BELVÉDÈRE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "family-visit",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma tante et ma cousine ___ chez nous tout le week-end.",
+       "options": [
+        "sont restées",
+        "sont restés",
+        "ont resté",
+        "sont resté"
+       ],
+       "point": {
+        "en": "Agreement of the participle with être",
+        "fr": "L’accord du participe avec être"
+       },
+       "why": {
+        "en": "« Rester » takes « être » in the passé composé, and the participle agrees with the subject: « ma tante et ma cousine » are two women, so « restées ». « Restés » would need at least one man.",
+        "fr": "« Rester » se conjugue avec « être » au passé composé, et le participe s’accorde avec le sujet : « ma tante et ma cousine », deux femmes, donc « restées ». Pour « restés », il faudrait au moins un homme."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lost-keys",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier matin, Romain a cherché ses clés ___ une heure : elles étaient dans sa poche !",
+       "options": [
+        "pendant",
+        "depuis",
+        "il y a",
+        "dans"
+       ],
+       "point": {
+        "en": "Pendant, depuis or il y a",
+        "fr": "Pendant, depuis ou il y a"
+       },
+       "why": {
+        "en": "The search is over (« hier matin », « a cherché »): « pendant » gives its whole length. « Depuis » would mean that he is still looking for them now.",
+        "fr": "La recherche est finie (« hier matin », « a cherché ») : « pendant » indique toute sa durée. « Depuis » voudrait dire qu’il les cherche encore maintenant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "market",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai croisé ton frère au marché ___, mardi ou mercredi, je ne sais plus.",
+       "options": [
+        "la semaine dernière",
+        "la dernière semaine",
+        "la semaine dernier",
+        "dernière semaine"
+       ],
+       "point": {
+        "en": "The place of the adjective",
+        "fr": "La place de l’adjectif"
+       },
+       "why": {
+        "en": "« La semaine dernière » is the week just before this one. With the adjective first, « la dernière semaine » is the final week of a period: « la dernière semaine des vacances ».",
+        "fr": "« La semaine dernière », c’est la semaine juste avant celle-ci. Avec l’adjectif devant, « la dernière semaine » est la fin d’une période : « la dernière semaine des vacances »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "laboratory",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pardon, monsieur, savez-vous ___ ferme le laboratoire d’analyses ?",
+       "options": [
+        "à quelle heure",
+        "à quelle heure est-ce que",
+        "quelle heure",
+        "à quel heure"
+       ],
+       "point": {
+        "en": "The indirect question",
+        "fr": "L’interrogation indirecte"
+       },
+       "why": {
+        "en": "After « savez-vous », the question word stays, « à quelle heure », but « est-ce que » disappears: it belongs to direct questions only. « À » is needed: « il ferme à dix-huit heures ».",
+        "fr": "Après « savez-vous », on garde le mot interrogatif, « à quelle heure », mais « est-ce que » disparaît : il est réservé à la question directe. « À » est nécessaire : « il ferme à dix-huit heures »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "spare-parts",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Voici la liste des pièces ___ la mécanicienne a besoin pour réparer le moteur.",
+       "options": [
+        "dont",
+        "que",
+        "auxquelles",
+        "lesquelles"
+       ],
+       "point": {
+        "en": "The relative pronoun dont",
+        "fr": "Le pronom relatif dont"
+       },
+       "why": {
+        "en": "We say « avoir besoin de »: « dont » stands for « de ces pièces ». « Que » would replace a direct object: « les pièces que la mécanicienne commande ».",
+        "fr": "On dit « avoir besoin de » : « dont » remplace « de ces pièces ». « Que » remplacerait un complément direct : « les pièces que la mécanicienne commande »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "closing-the-office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est ton collègue et toi qui ___ fermer le bureau ce soir : n’oubliez pas l’alarme !",
+       "options": [
+        "devez",
+        "doivent",
+        "dois",
+        "doit"
+       ],
+       "point": {
+        "en": "Emphasis: the verb after c’est… qui",
+        "fr": "La mise en relief : le verbe après c’est… qui"
+       },
+       "why": {
+        "en": "After « c’est… qui », the verb agrees with the people named: « ton collègue et toi » means « vous », so « devez ». « Doivent » would suit « ton collègue et sa sœur ».",
+        "fr": "Après « c’est… qui », le verbe s’accorde avec les personnes nommées : « ton collègue et toi », c’est « vous », donc « devez ». « Doivent » irait avec « ton collègue et sa sœur »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "text-message",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai reçu un message de Nadia : « Je t’attends chez moi à midi. » Elle dit donc qu’elle ___ à midi.",
+       "options": [
+        "m’attend chez elle",
+        "t’attend chez elle",
+        "m’attend chez moi",
+        "t’attend chez moi"
+       ],
+       "point": {
+        "en": "Reported speech in the present",
+        "fr": "Le discours rapporté au présent"
+       },
+       "why": {
+        "en": "The person who received the message now reports it: « je t’attends » becomes « elle m’attend ». The meeting is at Nadia’s, so « chez moi » becomes « chez elle ».",
+        "fr": "C’est la personne qui a reçu le message qui le rapporte : « je t’attends » devient « elle m’attend ». Le rendez-vous est chez Nadia : « chez moi » devient donc « chez elle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "accounting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En dix ans, notre comptable ___ d’erreur dans les salaires.",
+       "options": [
+        "n’a presque jamais fait",
+        "n’a jamais presque fait",
+        "presque n’a jamais fait",
+        "n’a presque fait jamais"
+       ],
+       "point": {
+        "en": "The place of short adverbs",
+        "fr": "La place des adverbes courts"
+       },
+       "why": {
+        "en": "« Jamais » stands between « avoir » and the participle, and « presque » comes just before the word it softens: « presque jamais », that is to say « très rarement ».",
+        "fr": "« Jamais » se place entre « avoir » et le participe, et « presque » juste devant le mot qu’il nuance : « presque jamais », c’est-à-dire « très rarement »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "notary-letters",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le notaire voudrait relire les lettres ___ vous faites allusion dans votre message.",
+       "options": [
+        "auxquelles",
+        "desquelles",
+        "auxquels",
+        "lesquelles"
+       ],
+       "point": {
+        "en": "Auquel, duquel and their agreement",
+        "fr": "Auquel, duquel et leur accord"
+       },
+       "why": {
+        "en": "We say « faire allusion à »: « à » + « lesquelles » gives « auxquelles », feminine plural like « les lettres ». « Desquelles » would need an expression built with « de ».",
+        "fr": "On dit « faire allusion à » : « à » + « lesquelles » donne « auxquelles », féminin pluriel comme « les lettres ». « Desquelles » demanderait une expression construite avec « de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "backup",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les deux informaticiennes se sont ___ compte trop tard que la sauvegarde n’avait pas fonctionné.",
+       "options": [
+        "rendu",
+        "rendues",
+        "rendus",
+        "rendre"
+       ],
+       "point": {
+        "en": "Participle of a reflexive verb: se rendre compte",
+        "fr": "Le participe d’un verbe pronominal : se rendre compte"
+       },
+       "why": {
+        "en": "In « se rendre compte », the direct object is « compte », and it comes after the verb: the participle never agrees, even with two women. « Rendues » would be right in « elles se sont rendues à Lyon ».",
+        "fr": "Dans « se rendre compte », le complément direct est « compte », placé après le verbe : le participe ne s’accorde jamais, même avec deux femmes. « Rendues » serait juste dans « elles se sont rendues à Lyon »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "guided-tour",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Notre guide a avancé la visite à huit heures, de peur que la chaleur ___ trop forte l’après-midi.",
+       "options": [
+        "ne soit",
+        "ne soit pas",
+        "ne sera",
+        "ne serait"
+       ],
+       "point": {
+        "en": "Ne without a negative meaning, after de peur que",
+        "fr": "Le « ne » explétif après de peur que"
+       },
+       "why": {
+        "en": "After « de peur que », the verb is in the subjunctive and « ne » alone denies nothing: they fear great heat. « Ne soit pas » would mean that they fear it will not be hot enough.",
+        "fr": "Après « de peur que », le verbe est au subjonctif et « ne » tout seul ne nie rien : on craint la forte chaleur. « Ne soit pas » voudrait dire qu’on craint de ne pas avoir assez chaud."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "sourdough",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le vieux boulanger raconte ___ veut l’entendre que son levain a plus de cent ans.",
+       "options": [
+        "à qui",
+        "à celui",
+        "auquel",
+        "lequel"
+       ],
+       "point": {
+        "en": "Qui without an antecedent",
+        "fr": "Le relatif « qui » sans antécédent"
+       },
+       "why": {
+        "en": "Here « qui » refers to no noun: it means « toute personne qui ». « Raconter » calls for « à », hence « à qui veut l’entendre ». « À celui » would need « qui » after it: « à celui qui veut ».",
+        "fr": "Ici, « qui » ne reprend aucun nom : il signifie « toute personne qui ». « Raconter » demande « à », d’où « à qui veut l’entendre ». « À celui » devrait être suivi de « qui » : « à celui qui veut »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "hotel-rumour",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "D’après une rumeur que rien n’est venu confirmer, l’hôtel du port ___ le mois dernier par un chanteur célèbre.",
+       "options": [
+        "aurait été acheté",
+        "serait acheté",
+        "ait été acheté",
+        "soit acheté"
+       ],
+       "point": {
+        "en": "The conditional for unconfirmed news",
+        "fr": "Le conditionnel de l’information non confirmée"
+       },
+       "why": {
+        "en": "The conditional reports news that nobody guarantees (« une rumeur »). The sale belongs to the past (« le mois dernier »), so the past conditional is needed: « serait acheté » would not fit this date.",
+        "fr": "Le conditionnel rapporte une nouvelle que personne ne garantit (« une rumeur »). La vente appartient au passé (« le mois dernier ») : il faut le conditionnel passé. « Serait acheté » ne va pas avec cette date."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "bridge-repairs",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand bien même la mairie ___ les travaux dès demain, le pont ne rouvrirait pas avant l’été.",
+       "options": [
+        "commencerait",
+        "commencera",
+        "commençait",
+        "ait commencé"
+       ],
+       "point": {
+        "en": "Quand bien même + conditional",
+        "fr": "Quand bien même + conditionnel"
+       },
+       "why": {
+        "en": "« Quand bien même » means « même si », but it takes the conditional, like the main verb « rouvrirait ». « Commençait » would be right after « même si ».",
+        "fr": "« Quand bien même » a le sens de « même si », mais il se construit avec le conditionnel, comme le verbe principal « rouvrirait ». « Commençait » serait juste après « même si »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "day-old-bread",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Le pain d’hier",
+      "text": "Chez nous, le pain de la veille ne finit jamais à la poubelle. ____ (1) ne rien perdre, nous le transformons en biscuits, en chapelure ou en pudding. L’idée vient de ma grand-mère, qui gardait toujours une boîte de croûtes pour la soupe. Au début, vous faisiez la grimace : du vieux pain, vraiment ? ____ (2), vous commandez vos biscuits une semaine à l’avance, et le pudding du mardi disparaît avant midi. Merci à tous !\n\nOusmane, boulanger à Lille"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Afin de",
+        "Afin que",
+        "Pour que",
+        "Parce que"
+       ],
+       "point": {
+        "en": "Purpose with one subject: afin de",
+        "fr": "Le but avec un seul sujet : afin de"
+       },
+       "why": {
+        "en": "The same person does both things, so we use « afin de » + infinitive: « afin de ne rien perdre ». « Afin que » and « pour que » need a subject and a verb in the subjunctive.",
+        "fr": "La même personne fait les deux actions : on emploie « afin de » + infinitif, « afin de ne rien perdre ». « Afin que » et « pour que » demandent un sujet et un verbe au subjonctif."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Désormais",
+        "Auparavant",
+        "Jusqu’alors",
+        "Autrefois"
+       ],
+       "point": {
+        "en": "A new period: désormais",
+        "fr": "Une nouvelle période : désormais"
+       },
+       "why": {
+        "en": "The text sets « au début » against the present, « vous commandez »: « désormais » opens this new period. « Auparavant » and « autrefois » would take us back to the past.",
+        "fr": "Le texte oppose « au début » au présent, « vous commandez » : « désormais » ouvre cette nouvelle période. « Auparavant » et « autrefois » nous ramèneraient au passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "software-testing",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Payés pour se tromper",
+      "text": "Chaque vendredi, la société de logiciels que dirige Tomás paie cinq inconnus pour se tromper. On les installe devant un programme tout neuf, on se tait et on note chaque soupir. Personne, parmi eux, n’a étudié l’informatique : c’est même la condition. « ____ (1) un testeur s’y connaît, plus ses erreurs nous apprennent de choses », explique Tomás. La méthode est lente, et elle agace parfois les développeurs. Aucun d’eux, ____ (2), ne voudrait y renoncer : les appels à l’assistance ont baissé de moitié."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Moins",
+        "Plus",
+        "Autant",
+        "Aussi"
+       ],
+       "point": {
+        "en": "Two quantities that move together: moins… plus",
+        "fr": "Deux quantités liées : moins… plus"
+       },
+       "why": {
+        "en": "« Moins…, plus… » links two quantities that move in opposite directions. The company wants beginners (« c’est même la condition »), so « plus » would say the opposite of the text.",
+        "fr": "« Moins…, plus… » relie deux quantités qui varient en sens contraire. L’entreprise veut des débutants (« c’est même la condition ») : « plus » dirait l’inverse du texte."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "cependant",
+        "par conséquent",
+        "en effet",
+        "de même"
+       ],
+       "point": {
+        "en": "A contrast: cependant",
+        "fr": "L’opposition : cependant"
+       },
+       "why": {
+        "en": "The method « agace » the developers, and yet none of them would give it up: « cependant » marks this contrast. « Par conséquent » would make it a result of their annoyance.",
+        "fr": "La méthode « agace » les développeurs et, malgré cela, aucun n’y renoncerait : « cependant » marque cette opposition. « Par conséquent » en ferait un effet de leur agacement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "tourist-office",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "De très loin",
+      "text": "Depuis trente ans, à l’office de tourisme, Fatou envoie les visiteurs vers des merveilles où elle n’a jamais mis les pieds. Elle ne s’en cache ____ (1) : les grottes l’ennuient, la cascade mouille, le belvédère donne le vertige. ____ (2) ses conseils tombent toujours juste, c’est qu’elle interroge les promeneurs à leur retour et consigne tout dans un cahier : l’état des chemins, l’heure où la lumière est belle, l’humeur du gardien. « Je connais la région par cœur, dit-elle, et de très loin. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "guère",
+        "aucun",
+        "rien",
+        "nul"
+       ],
+       "point": {
+        "en": "Ne… guère",
+        "fr": "Ne… guère"
+       },
+       "why": {
+        "en": "In careful French, « ne… guère » means « pas beaucoup, presque pas »: she hardly hides it. « Rien » would be an object, and « s’en cacher » already has all it needs.",
+        "fr": "Dans la langue soignée, « ne… guère » signifie « pas beaucoup, presque pas » : elle ne le cache pas vraiment. « Rien » serait un complément, or « s’en cacher » n’en attend pas d’autre."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Si",
+        "Quoique",
+        "Tandis que",
+        "À moins que"
+       ],
+       "point": {
+        "en": "Explaining a fact: si… c’est que",
+        "fr": "Expliquer un fait : si… c’est que"
+       },
+       "why": {
+        "en": "Here « si » states no condition: it recalls a fact (her advice is good), and « c’est que » gives the reason. « Quoique » would announce an obstacle, not an explanation.",
+        "fr": "Ici, « si » n’exprime pas une condition : il rappelle un fait (ses conseils sont bons), et « c’est que » en donne la raison. « Quoique » annoncerait un obstacle, non une explication."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

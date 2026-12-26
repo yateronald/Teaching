@@ -1,0 +1,88 @@
+{
+  "id": "dictation-c2-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C2",
+  "n": 1,
+  "seconds": 1200,
+  "theme": {
+    "en": "A literary portrait: a proud man and what his pride conceals",
+    "fr": "Un portrait littéraire : un orgueilleux et ce que cache son orgueil"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: an empty museum room with tall cobalt walls, one large cream pedestal in the middle carrying a single polished saffron peacock feather under a glass dome, a coral rope barrier around it, one lonely empty cream chair facing it, a narrow beam of light from above. One short headline in bold cream letters at the top: \"L’ORGUEIL\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’orgueilleux",
+  "text": "Il n’entrait jamais dans un salon : | il y faisait son apparition. | Non qu’il eût l’élégance tapageuse ; | c’eût été avouer | qu’il quêtait les regards, | et il entendait | qu’on les lui offrît. | Quelque avis qu’on risquât devant lui, | il l’accueillait | d’un hochement de tête indulgent, | comme un prince pardonne | la maladresse d’un valet. | Les éloges, | qu’il feignait de trouver excessifs, | il les avait tant espérés | qu’il en comptait les adjectifs. | Se trompait-il ? | Les faits avaient manqué de tact. | Seule Colette, | sa sœur cadette, | savait quelles blessures anciennes | recouvrait cette cuirasse : | des railleries essuyées au collège, | un père que rien n’avait su satisfaire. | Elle le contredisait parfois, | et il lui en savait gré, | sans jamais en convenir. | Ainsi vieillissait-il, | reclus dans un musée | dont il était tout ensemble | le conservateur, | l’œuvre principale | et l’unique visiteur.",
+  "given": ["Colette"],
+  "traps": [
+    {
+      "word": "Non qu’il eût",
+      "why": {
+        "en": "« Non que » rejects a possible explanation and calls for the subjunctive. In the imperfect subjunctive, the third person takes a circumflex accent: « qu’il eût ». Without it, « il eut » is the passé simple.",
+        "fr": "« Non que » écarte une explication possible et demande le subjonctif. À l’imparfait du subjonctif, la troisième personne prend un accent circonflexe : « qu’il eût ». Sans accent, « il eut » est un passé simple."
+      }
+    },
+    {
+      "word": "c’eût été",
+      "why": {
+        "en": "This is the literary form of the past conditional: « c’eût été avouer » means « ç’aurait été avouer ». In this form, « eût » always has its circumflex accent.",
+        "fr": "C’est la forme littéraire du conditionnel passé : « c’eût été avouer » équivaut à « ç’aurait été avouer ». Dans cet emploi, « eût » porte toujours l’accent circonflexe."
+      }
+    },
+    {
+      "word": "offrît",
+      "why": {
+        "en": "« Il entendait que » means “he insisted that”: it expresses a will, so it takes the subjunctive. The accent separates « qu’on offrît » (subjunctive) from « on offrit » (passé simple).",
+        "fr": "« Il entendait que » signifie ici « il exigeait que » : ce verbe de volonté appelle le subjonctif. L’accent distingue « qu’on offrît » (subjonctif) de « on offrit » (passé simple)."
+      }
+    },
+    {
+      "word": "Quelque avis qu’on risquât",
+      "why": {
+        "en": "Before a noun, « quelque » is written as one word: « quelque avis que » means “whatever opinion”. « Quel que », in two words, comes before « être »: « quel que soit l’avis ». In both cases the verb is in the subjunctive, here « risquât ».",
+        "fr": "Devant un nom, « quelque » s’écrit en un seul mot : « quelque avis que ». On écrit « quel que », en deux mots, devant le verbe « être » : « quel que soit l’avis ». Dans les deux cas, le verbe est au subjonctif, ici « risquât »."
+      }
+    },
+    {
+      "word": "l’accueillait",
+      "why": {
+        "en": "In « accueillir », the u comes before the e, right after the double c: it keeps the hard sound of c. The word « orgueil » follows the same pattern after g.",
+        "fr": "Dans « accueillir », le u se place avant le e, juste après les deux c, dont il conserve le son dur. Le mot « orgueil » suit le même modèle après le g."
+      }
+    },
+    {
+      "word": "espérés",
+      "why": {
+        "en": "« Les », the direct object, stands for « les éloges » and comes before « avait ». « Éloge » is masculine, in spite of its ending: we write -és, not -ées.",
+        "fr": "« Les », complément d’objet direct placé avant « avait », reprend « les éloges ». « Éloge » est masculin, malgré sa terminaison : on écrit -és, et non -ées."
+      }
+    },
+    {
+      "word": "recouvrait",
+      "why": {
+        "en": "The subject comes after the verb: it is the armour that covers the wounds. « Cette cuirasse » is singular, so we write -ait, although « quelles blessures anciennes » stands just before.",
+        "fr": "Le sujet est inversé : c’est la cuirasse qui recouvre les blessures. « Cette cuirasse » est au singulier, d’où la terminaison -ait, bien que « quelles blessures anciennes » précède le verbe."
+      }
+    },
+    {
+      "word": "essuyées",
+      "why": {
+        "en": "« Essuyer des railleries » means to suffer mockery. The participle, used without a helping verb, agrees with « des railleries »: feminine plural. The y of « essuyer » stays.",
+        "fr": "« Essuyer des railleries », c’est les subir. Le participe, employé sans auxiliaire, s’accorde avec « des railleries » : féminin pluriel. Le y de « essuyer » se maintient."
+      }
+    },
+    {
+      "word": "il lui en savait gré",
+      "why": {
+        "en": "« Savoir gré à quelqu’un de quelque chose » means to be grateful. The verb is « savoir », not « être », and « gré » is a noun that never changes.",
+        "fr": "« Savoir gré à quelqu’un de quelque chose », c’est lui en être reconnaissant. Le verbe est « savoir », et non « être » ; « gré » est un nom, invariable dans cette expression."
+      }
+    },
+    {
+      "word": "tout ensemble",
+      "why": {
+        "en": "In this literary phrase, « tout ensemble » means “at the same time”. « Tout » is an adverb and does not change, even with three nouns after it.",
+        "fr": "Dans ce tour littéraire, « tout ensemble » signifie « à la fois ». « Tout » est adverbe et reste invariable, même si trois noms suivent."
+      }
+    }
+  ]
+}

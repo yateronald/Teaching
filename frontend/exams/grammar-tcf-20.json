@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-20",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 20,
+  "seconds": 900,
+  "theme": {
+    "en": "At the vegetable farm, at the office, at the publisher’s: prepositions, pronouns, mood, hypothesis",
+    "fr": "Aux champs, au bureau, chez l’éditeur : prépositions, pronoms, modes, hypothèse"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small rounded greenhouse made of cream arches and pale cobalt panels, inside it neat rows of saffron and coral vegetables shaped like simple geometric blocks, a small cobalt watering can and a cream wooden crate in front, soft studio light. One short headline in bold cream letters at the top: \"SOUS LA SERRE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "market",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le samedi, Ousmane va ___ marché pour vendre ses tomates.",
+              "options": [
+                "au",
+                "à",
+                "à la",
+                "aux"
+              ],
+              "point": {
+                "en": "Aller à, au, à la, aux",
+                "fr": "Aller à, au, à la, aux"
+              },
+              "why": {
+                "en": "We say « aller à » a place, and « à » + « le » becomes « au »: « le marché », so « au marché ». « À la » is for a feminine noun: « à la gare ».",
+                "fr": "On dit « aller à » un lieu, et « à » + « le » devient « au » : « le marché », donc « au marché ». « À la » va avec un nom féminin : « à la gare »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "travel",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous habitez à Bruxelles. Dans le train, une dame vous demande : « Vous venez d’où ? » Vous répondez :",
+              "options": [
+                "Je viens de Bruxelles.",
+                "Je viens à Bruxelles.",
+                "Je viens du Bruxelles.",
+                "Je viens en Bruxelles."
+              ],
+              "point": {
+                "en": "Venir de + town",
+                "fr": "Venir de + ville"
+              },
+              "why": {
+                "en": "For the place where you come from, we say « venir de », and « Bruxelles », like almost all towns, has no article: « je viens de Bruxelles ». « Je viens à Bruxelles » says where you are going.",
+                "fr": "Pour dire d’où l’on arrive, on emploie « venir de », et « Bruxelles », comme presque toutes les villes, n’a pas d’article : « je viens de Bruxelles ». « Je viens à Bruxelles » dit où vous allez."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "school",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les élèves de Fatou]] [[on un examen]] [[demain matin]] [[à neuf heures]].",
+              "answer": 1,
+              "fix": "ont un examen",
+              "point": {
+                "en": "Ont or on",
+                "fr": "Ont ou on"
+              },
+              "why": {
+                "en": "« Les élèves » = « ils »: the verb « avoir » is « ils ont », with « t ». « On », without « t », is a subject: « on a un examen ».",
+                "fr": "« Les élèves » = « ils » : le verbe « avoir » s’écrit « ils ont », avec « t ». « On », sans « t », est un sujet : « on a un examen »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "vegetable-boxes",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nos clients sont contents :]] [[chaque lundi,]] [[je leurs envoie]] [[la liste des légumes]].",
+              "answer": 2,
+              "fix": "je leur envoie",
+              "point": {
+                "en": "Lui, leur",
+                "fr": "Lui, leur"
+              },
+              "why": {
+                "en": "Before a verb, « leur » means « à eux » and never takes « -s »: « je leur envoie la liste ». « Leurs », with « -s », goes before a plural noun: « leurs légumes ».",
+                "fr": "Devant un verbe, « leur » veut dire « à eux » et ne prend jamais de « -s » : « je leur envoie la liste ». « Leurs », avec « -s », se place devant un nom pluriel : « leurs légumes »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "books",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le livre ___ Romain cherche est dans le bureau de la directrice.",
+              "options": [
+                "que",
+                "qui",
+                "où",
+                "dont"
+              ],
+              "point": {
+                "en": "Qui, que",
+                "fr": "Qui, que"
+              },
+              "why": {
+                "en": "Romain is looking for the book: « le livre » is the object of « cherche », so « que ». « Qui » would be the subject: « le livre qui est dans le bureau ».",
+                "fr": "Romain cherche le livre : « le livre » est le complément de « cherche », donc « que ». « Qui » serait le sujet : « le livre qui est dans le bureau »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "bike",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Tomás vous attend au restaurant, mais votre vélo est cassé. Au téléphone, vous lui dites :",
+              "options": [
+                "J’essaie de réparer mon vélo.",
+                "J’essaie à réparer mon vélo.",
+                "J’essaie réparer mon vélo.",
+                "J’essaie pour réparer mon vélo."
+              ],
+              "point": {
+                "en": "Verbs with à or de",
+                "fr": "Les verbes suivis de à ou de"
+              },
+              "why": {
+                "en": "We say « essayer de » + infinitive: « j’essaie de réparer ». « À » goes with other verbs: « je commence à », « j’apprends à ».",
+                "fr": "On dit « essayer de » + infinitif : « j’essaie de réparer ». « À » va avec d’autres verbes : « je commence à », « j’apprends à »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "internship",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le chef de culture veut]] [[que les stagiaires]] [[portent des gants]] [[et qu’ils sont à l’heure]].",
+              "answer": 3,
+              "fix": "et qu’ils soient à l’heure",
+              "point": {
+                "en": "Vouloir que + subjunctive",
+                "fr": "Vouloir que + subjonctif"
+              },
+              "why": {
+                "en": "« Veut que » governs both verbs, and it takes the subjunctive: « qu’ils soient à l’heure ». With « portent », the subjunctive cannot be seen: the form is the same.",
+                "fr": "« Veut que » commande les deux verbes et demande le subjonctif : « qu’ils soient à l’heure ». Avec « portent », le subjonctif ne se voit pas : la forme est la même."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "neighbourhood",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Malgré la pluie**, la fête du quartier a eu lieu dehors.",
+              "options": [
+                "Même s’il pleuvait",
+                "Comme il pleuvait",
+                "Avant qu’il pleuve",
+                "Grâce à la pluie"
+              ],
+              "point": {
+                "en": "Malgré, même si",
+                "fr": "Malgré, même si"
+              },
+              "why": {
+                "en": "« Malgré » + noun and « même si » + verb say the same thing: the rain did not prevent the party. « Comme il pleuvait » would make the rain the reason for staying outside.",
+                "fr": "« Malgré » + nom et « même si » + verbe disent la même chose : la pluie n’a pas empêché la fête. « Comme il pleuvait » ferait de la pluie la raison de rester dehors."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "human-resources",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Au service du personnel, Nadia répond toujours ___ aux questions des nouveaux.",
+              "options": [
+                "gentiment",
+                "gentillement",
+                "gentilment",
+                "gentille"
+              ],
+              "point": {
+                "en": "Adverbs in -ment",
+                "fr": "Les adverbes en -ment"
+              },
+              "why": {
+                "en": "The word describes the way she answers: we need an adverb. The adverb of « gentil » is irregular: « gentiment », and not « gentillement ».",
+                "fr": "Le mot décrit sa manière de répondre : il faut un adverbe. Celui de « gentil » est irrégulier : « gentiment », et non « gentillement »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "catalogue",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le catalogue de la rentrée,]] [[dans laquelle figurent]] [[nos trois nouveautés,]] [[part demain à l’imprimerie]].",
+              "answer": 1,
+              "fix": "dans lequel figurent",
+              "point": {
+                "en": "Preposition + lequel",
+                "fr": "Préposition + lequel"
+              },
+              "why": {
+                "en": "« Lequel » agrees with the noun it stands for. The new books appear in « le catalogue », masculine: « dans lequel ». « La rentrée », just before, only completes « catalogue ».",
+                "fr": "« Lequel » s’accorde avec le nom qu’il remplace. Les nouveautés figurent dans « le catalogue », masculin : « dans lequel ». « La rentrée », juste avant, ne fait que compléter « catalogue »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "theft",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Romain s’est fait voler son téléphone** dans le train.",
+              "options": [
+                "On a volé le téléphone de Romain",
+                "Romain a volé un téléphone",
+                "Romain a fait voler un téléphone",
+                "Romain a perdu son téléphone"
+              ],
+              "point": {
+                "en": "Se faire + infinitive",
+                "fr": "Se faire + infinitif"
+              },
+              "why": {
+                "en": "« Se faire voler » something: somebody else steals it, and the subject is the victim. Without « se », « il a fait voler un téléphone » would mean that he asked somebody to steal one.",
+                "fr": "« Se faire voler » quelque chose : c’est un autre qui vole, et le sujet est la victime. Sans « se », « il a fait voler un téléphone » voudrait dire qu’il a demandé ce vol à quelqu’un."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "disagreement",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un auteur est fâché contre son éditrice, qui a modifié le titre de son roman. Vous expliquez la situation à un collègue :",
+              "options": [
+                "Il reproche à son éditrice d’avoir changé le titre.",
+                "Il reproche son éditrice d’avoir changé le titre.",
+                "Il reproche à son éditrice pour avoir changé le titre.",
+                "Il reproche son éditrice pour avoir changé le titre."
+              ],
+              "point": {
+                "en": "Reprocher à quelqu’un de",
+                "fr": "Reprocher à quelqu’un de"
+              },
+              "why": {
+                "en": "The verb has two complements: « reprocher à » somebody « de » + infinitive: « il reproche à son éditrice d’avoir changé ». « Pour » goes with « critiquer »: « il critique son éditrice pour ce choix ».",
+                "fr": "Le verbe a deux compléments : « reprocher à » quelqu’un « de » + infinitif : « il reproche à son éditrice d’avoir changé ». « Pour » va avec « critiquer » : « il critique son éditrice pour ce choix »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "harvest",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Eût-il gelé** une nuit de plus, toute la récolte aurait été perdue.",
+              "options": [
+                "S’il avait gelé",
+                "Comme il avait gelé",
+                "Quand il eut gelé",
+                "Bien qu’il eût gelé"
+              ],
+              "point": {
+                "en": "Eût-il: a formal « if »",
+                "fr": "Eût-il : un « si » soutenu"
+              },
+              "why": {
+                "en": "« Eût-il gelé », with the subject after the verb, replaces « s’il avait gelé »: the frost stopped in time, and the harvest was saved. « Quand il eut gelé », without the circumflex, tells of a real frost.",
+                "fr": "« Eût-il gelé », avec le sujet inversé, remplace « s’il avait gelé » : le gel s’est arrêté à temps, et la récolte a été sauvée. « Quand il eut gelé », sans accent circonflexe, raconte un gel réel."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "publishing",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans un bilan, vous écrivez qu’une polémique a servi un roman au lieu de lui faire du tort :",
+              "options": [
+                "Loin de nuire au roman, la polémique a relancé les ventes.",
+                "Loin de nuire au roman, les ventes ont grimpé après la polémique.",
+                "Loin de nuire le roman, la polémique a relancé les ventes.",
+                "Loin que nuire au roman, la polémique a relancé les ventes."
+              ],
+              "point": {
+                "en": "Loin de + infinitive",
+                "fr": "Loin de + infinitif"
+              },
+              "why": {
+                "en": "After « loin de », the infinitive has the same subject as the main verb: it is « la polémique » that might have done harm, not « les ventes ». And we say « nuire à »: « nuire au roman ».",
+                "fr": "Après « loin de », l’infinitif a le même sujet que le verbe principal : c’est « la polémique » qui aurait pu nuire, et non « les ventes ». De plus, on dit « nuire à » : « nuire au roman »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "job-application",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le délai de réponse étant échoué,]] [[nos services ne peuvent plus]] [[examiner votre candidature,]] [[quelle qu’en soit la qualité]].",
+              "answer": 0,
+              "fix": "Le délai de réponse étant échu",
+              "point": {
+                "en": "Defective verbs: échoir, échu",
+                "fr": "Les verbes défectifs : échoir, échu"
+              },
+              "why": {
+                "en": "A time limit that has come to its end is « échu », the participle of « échoir », a verb with few forms. « Échoué » comes from « échouer », to fail.",
+                "fr": "Un délai arrivé à son terme est « échu », participe d’« échoir », verbe qui n’a que quelques formes. « Échoué » vient d’« échouer », ne pas réussir."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "land",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La maraîchère refuse]] [[de céder ses terres,]] [[pour modestes que sont]] [[les revenus qu’elle en tire]].",
+              "answer": 2,
+              "fix": "pour modestes que soient",
+              "point": {
+                "en": "Pour + adjective + que + subjunctive",
+                "fr": "Pour + adjectif + que + subjonctif"
+              },
+              "why": {
+                "en": "« Pour » + adjective + « que » expresses a concession, like « si modestes que », and takes the subjunctive: « pour modestes que soient les revenus ». The indicative goes with « tout… que ».",
+                "fr": "« Pour » + adjectif + « que » exprime une concession, comme « si modestes que », et demande le subjonctif : « pour modestes que soient les revenus ». L’indicatif va avec « tout… que »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "manuscript",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Une romancière a écrit à vingt éditeurs, sans recevoir une seule réponse. Dans un récit de style soigné, vous concluez :",
+              "options": [
+                "Elle en fut pour ses frais.",
+                "Elle y fut pour ses frais.",
+                "Elle s’en fut pour ses frais.",
+                "Elle en eut pour ses frais."
+              ],
+              "point": {
+                "en": "En être pour ses frais",
+                "fr": "En être pour ses frais"
+              },
+              "why": {
+                "en": "« En être pour ses frais » means to have gone to a lot of trouble for nothing. The verb is « être »: « elle en fut ». « Elle s’en fut » means that she went away.",
+                "fr": "« En être pour ses frais », c’est s’être donné du mal pour rien. Le verbe est « être » : « elle en fut ». « Elle s’en fut » veut dire qu’elle partit."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "contract",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "L’éditrice **n’a eu de cesse que** le contrat soit signé.",
+              "options": [
+                "n’a pas eu de repos avant que",
+                "n’a pas attendu que",
+                "n’a pas jugé utile que",
+                "n’a jamais accepté que"
+              ],
+              "point": {
+                "en": "N’avoir de cesse que",
+                "fr": "N’avoir de cesse que"
+              },
+              "why": {
+                "en": "« N’avoir de cesse que », with the subjunctive, means not to stop before getting something: she insisted to the end. « N’a pas attendu que » would mean that she acted before the signature.",
+                "fr": "« N’avoir de cesse que », suivi du subjonctif, veut dire ne pas s’arrêter avant d’obtenir une chose : elle a insisté jusqu’au bout. « N’a pas attendu que » dirait qu’elle a agi avant la signature."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

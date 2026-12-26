@@ -1,0 +1,333 @@
+{
+  "id": "reading-delf-b2-3",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B2",
+  "n": 3,
+  "seconds": 3600,
+  "theme": {
+    "en": "A village you can try for a year, homework marked in one night, a sofa paid for twice",
+    "fr": "Un village que l’on essaie pendant un an, des copies corrigées en une nuit, un canapé payé deux fois"
+  },
+  "cover": "A 3D scene of matte geometric blocks and objects on a deep navy background: three small village houses in cream, coral and saffron with cobalt roofs standing side by side on a gentle green-blue hill, a little round tree, a cream moving box with its flaps open in front of the middle house, and a big saffron door key lying next to the box. One short headline in big bold cream letters across the top of the picture, on the empty navy background: \"NOUVEAUX VOISINS\". The lower left corner is plain navy, with nothing in it. The box is blank. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A press article", "fr": "Exercice 1 – Un article de presse" },
+      "say": "Lisez cet article de presse, puis répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "village life",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Un an pour savoir si l’on reste",
+            "text": "À Vaubrune, quatre cent vingt habitants, à quarante minutes de Limoges, on ne brade pas les maisons. « Nous avons choisi une méthode moins courante : la franchise », sourit Margaux, la maire. Sur le site de la commune, la page destinée aux familles s’ouvre sur une liste de défauts : pas de médecin le vendredi, un téléphone qui capte mal près des bois, un hiver qui s’installe en novembre. L’offre ne vient qu’ensuite : un logement communal, loué à prix modéré pendant douze mois, le temps de découvrir si l’on est fait pour cette vie.\n\nL’idée est née d’un échec. Il y a huit ans, menacée de perdre une classe, la commune avait cédé des terrains pour presque rien. Cinq familles étaient venues ; quatre avaient plié bagage avant le deuxième hiver. « Elles avaient acheté un paysage, résume Margaux. Personne ne leur avait parlé du reste. » Depuis que l’on peut essayer avant de s’engager, onze foyers sont passés par l’un des trois logements communaux, et sept se sont installés pour de bon.\n\nBastien, menuisier, est de ceux-là. Ce qui l’a retenu, ce n’est ni le calme ni le loyer. « Moi, j’aurais trouvé des clients n’importe où. La vraie question, c’était ma femme, qui est comptable. » La mairie a transformé l’ancienne poste en bureau partagé, bien équipé, et l’employeur de sa femme, à Limoges, a accepté de ne la voir que le mardi. Le cas n’a rien d’isolé : l’arrivée d’un couple se joue presque toujours sur celui des deux qui aura le plus de mal à trouver un emploi. La plupart des communes continuent pourtant de tout miser sur le prix des maisons.\n\nLa cohabitation a aussi ses ratés. Louise, quatre-vingt-un ans, ancienne institutrice, se réjouit d’entendre de nouveau les cris de la récréation, mais elle avoue un léger vertige. « En trois ans, les nouveaux ont repris la fête du village, la bibliothèque et la chorale. Ils ont mille idées et ils ne comptent pas leurs heures, je n’ai rien à leur reprocher. Seulement, plus personne ne nous demande comment on faisait avant. » Pour y remédier, chaque association est désormais dirigée par deux personnes : l’une née ici, l’autre non.\n\nFaut-il imiter Vaubrune ? Julien, démographe, a étudié une trentaine de villages qui mènent une politique semblable, et il invite à la prudence. « Deux fois sur trois, la famille qui s’installe vient d’une commune située à moins de cinquante kilomètres. On fête la classe sauvée ici ; on parle moins de celle qui ferme là-bas. » Il se garde pourtant de condamner ces initiatives. Elles ont au moins un mérite, selon lui : elles obligent les élus à se demander ce que leur village offre à ceux qui y vivent déjà.\n\nÀ Vaubrune, on semble avoir entendu la remarque. La dernière dépense votée par la commune ne concerne d’ailleurs pas les nouveaux venus : c’est une navette qui, deux fois par semaine, conduira les plus âgés au marché et chez le médecin. « On ne donne pas envie de venir dans un endroit que ses propres habitants rêvent de quitter », conclut Margaux.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Comment la commune s’adresse-t-elle aux familles intéressées ?",
+              "options": [
+                "Elle les prévient des difficultés qui les attendent.",
+                "Elle leur vante les charmes de la vie à la campagne.",
+                "Elle leur propose des terrains à des prix très bas."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The web page begins with « une liste de défauts »: no doctor on Fridays, a bad phone signal, a long winter. The very cheap land was the old method, « il y a huit ans ».",
+                "fr": "La page du site s’ouvre sur « une liste de défauts » : pas de médecin le vendredi, un téléphone qui capte mal, un long hiver. Les terrains presque gratuits, c’était l’ancienne méthode, « il y a huit ans »."
+              }
+            },
+            {
+              "q": "Selon Margaux, pourquoi les premières familles sont-elles reparties ?",
+              "options": [
+                "Elles s’étaient fait une idée trop belle du village.",
+                "Elles avaient dépensé trop d’argent pour leur maison.",
+                "Elles avaient été mal accueillies par les habitants."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Elles avaient acheté un paysage », and nobody had told them « du reste »: they knew the pretty side only. The article does not mention money problems or a cold welcome.",
+                "fr": "« Elles avaient acheté un paysage », et personne ne leur avait parlé « du reste » : elles ne connaissaient que le beau côté. L’article ne parle ni de soucis d’argent ni de mauvais accueil."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a décidé Bastien à rester ?",
+              "options": [
+                "Sa femme a pu garder son emploi.",
+                "Son loyer était très raisonnable.",
+                "Ses clients étaient déjà nombreux."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« La vraie question, c’était ma femme »: she can work in the shared office, and her employer only wants to see her « le mardi ». Bastien says that it was « ni le calme ni le loyer ».",
+                "fr": "« La vraie question, c’était ma femme » : elle travaille dans le bureau partagé, et son employeur ne la voit que « le mardi ». Bastien précise que ce n’est « ni le calme ni le loyer »."
+              }
+            },
+            {
+              "q": "Que suggère l’article à propos de la plupart des communes ?",
+              "options": [
+                "Elles se trompent sur ce qui attire les familles.",
+                "Elles réservent leurs aides aux couples qui travaillent.",
+                "Elles manquent de maisons à proposer aux familles."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "What matters is the work of the second person in the couple, and yet most places « continuent pourtant de tout miser sur le prix des maisons ». The word « pourtant » shows the criticism.",
+                "fr": "Ce qui compte, c’est le travail du deuxième membre du couple ; or la plupart des communes « continuent pourtant de tout miser sur le prix des maisons ». Le mot « pourtant » exprime la critique."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui trouble Louise ?",
+              "options": [
+                "L’expérience des anciens semble oubliée.",
+                "L’école est devenue bien trop bruyante.",
+                "Les nouveaux s’investissent trop peu."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Plus personne ne nous demande comment on faisait avant »: she feels that older people no longer count. She is happy to hear the children, and the newcomers « ne comptent pas leurs heures ».",
+                "fr": "« Plus personne ne nous demande comment on faisait avant » : elle a l’impression que les anciens ne comptent plus. Elle aime entendre les enfants, et les nouveaux « ne comptent pas leurs heures »."
+              }
+            },
+            {
+              "q": "Quelle réserve Julien exprime-t-il ?",
+              "options": [
+                "Ce qu’un village gagne, un autre le perd souvent.",
+                "Les familles finissent souvent par repartir en ville.",
+                "Une classe sauvée ne l’est jamais pour longtemps."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Two families out of three come from a place « à moins de cinquante kilomètres »: a class is saved here, and another one « ferme là-bas ». Julien does not say that the families leave again.",
+                "fr": "Deux familles sur trois viennent d’une commune « à moins de cinquante kilomètres » : une classe est sauvée ici, une autre « ferme là-bas ». Julien ne dit pas que les familles repartent."
+              }
+            },
+            {
+              "q": "Que montre la dernière dépense votée par la commune ?",
+              "options": [
+                "Elle tient à bien traiter ceux qui sont déjà là.",
+                "Elle espère faire venir de nouveaux retraités.",
+                "Elle veut rapprocher les anciens et les nouveaux."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The shuttle « ne concerne d’ailleurs pas les nouveaux venus »: it is for the older people of the village. For Margaux, a place must first please « ses propres habitants ».",
+                "fr": "La navette « ne concerne d’ailleurs pas les nouveaux venus » : elle est destinée aux plus âgés du village. Pour Margaux, un lieu doit d’abord plaire à « ses propres habitants »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – An opinion article", "fr": "Exercice 2 – Un article d’opinion" },
+      "say": "Lisez cet article, dans lequel l’auteur défend un point de vue, puis répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "technology",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Mon lecteur est une machine",
+            "text": "Chaque automne, Karim, professeur de français dans un lycée de Luxembourg, rapportait chez lui cent dix copies, et il lui fallait trois semaines pour les rendre. Cette année, un logiciel les a annotées en une nuit : accords, répétitions, paragraphes trop longs, tout y était, y compris une note. Karim a passé son week-end en forêt. Le lundi, raconte-t-il, « j’ai eu l’impression de distribuer des lettres que je n’avais pas ouvertes ».\n\nFaut-il s’en indigner ? Les défenseurs de ces outils ont de bons arguments, et on aurait tort de les balayer. Un correcteur humain se fatigue : lue à dix-huit heures ou à minuit, la même copie n’obtient pas la même note. Colette, qui a corrigé des examens pendant trente-cinq ans, ne s’en cache pas : « Après un texte brillant, j’étais sévère avec le suivant. La machine n’a pas ces faiblesses. » Elle n’en tire pourtant pas la conclusion que l’on attend. « Quand deux d’entre nous n’étaient pas d’accord, nous en parlions pendant une heure. C’est là que j’ai appris mon métier. La machine, avec qui discute-t-elle ? »\n\nLes élèves, eux, ont vite compris les règles du jeu. Sarah, seize ans, a remarqué que le logiciel appréciait les « cependant » et les phrases de vingt mots ; elle lui en fournit. « Avant, je me demandais si mon idée était claire. Maintenant, je me demande si elle va rapporter des points. » On nous met en garde contre les erreurs de ces programmes. Ils en font, ils en feront moins. Mais un outil qui ne se tromperait jamais poserait exactement le même problème : il apprendrait aux jeunes à écrire pour quelqu’un qui ne les lit pas.\n\nIdriss, qui conçoit ce genre de logiciels, m’a surpris en me donnant à moitié raison. « Nous avons toujours parlé d’un assistant. C’est dans les établissements que l’on en a fait un juge. » Son outil, rappelle-t-il, était destiné aux brouillons : l’élève écrit, reçoit des remarques dans la minute, recommence, et c’est sa troisième version qu’il remet au professeur. Utilisé ainsi, reconnaissons-le, le logiciel rend un service qu’aucun enseignant ne peut offrir à vingt-huit adolescents à la fois. Ceux qui n’osaient montrer à personne un texte raté sont même les premiers à en profiter.\n\nQue faire, alors, du temps gagné ? Denis, qui dirige un établissement voisin, me l’a dit sans détour : libérés de leurs copies, les professeurs pourraient prendre une classe de plus. Ce serait remplacer une fatigue par une autre. Ces heures n’ont de sens que si elles reviennent aux élèves, sous la forme la plus simple qui soit : dix minutes en tête à tête, une copie posée entre les deux.\n\nC’est ce que Karim a fini par faire. Il laisse les accords au logiciel et reçoit ses élèves un par un. « Sarah m’a expliqué ce qu’elle avait voulu dire. C’était bien plus fort que ce qu’elle avait écrit ! » Le soir même, elle a repris son texte. Il ne contient plus un seul « cependant ».",
+            "source": "Magazine Horizons, page Débats"
+          },
+          "qs": [
+            {
+              "q": "Qu’a ressenti Karim au moment de rendre les copies ?",
+              "options": [
+                "De la gêne, comme s’il avait négligé son rôle.",
+                "Du soulagement, après trois semaines d’efforts.",
+                "De la déception, devant le niveau de ses élèves."
+              ],
+              "points": 1,
+              "why": {
+                "en": "He felt that he was giving out « des lettres que je n’avais pas ouvertes »: he had not read the pupils’ work himself. The « trois semaines » of marking were in the years before.",
+                "fr": "Il a eu l’impression de distribuer « des lettres que je n’avais pas ouvertes » : il n’avait pas lu lui-même le travail des élèves. Les « trois semaines » de correction, c’était les années précédentes."
+              }
+            },
+            {
+              "q": "Que reconnaît Colette à propos de ses propres notes ?",
+              "options": [
+                "Elles dépendaient en partie des circonstances.",
+                "Elles étaient plus généreuses en fin de journée.",
+                "Elles provoquaient la colère de ses collègues."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Après un texte brillant, j’étais sévère avec le suivant »: the mark depended on the order of the papers. She did discuss marks with her colleagues, but as a way to learn.",
+                "fr": "« Après un texte brillant, j’étais sévère avec le suivant » : la note dépendait de l’ordre des copies. Elle discutait bien des notes avec ses collègues, mais c’est ainsi qu’elle a appris son métier."
+              }
+            },
+            {
+              "q": "Pour l’auteur, quel est le principal danger de ces logiciels ?",
+              "options": [
+                "Les élèves n’écrivent plus pour être compris.",
+                "Les élèves reçoivent des notes peu fiables.",
+                "Les élèves ne font plus d’efforts de grammaire."
+              ],
+              "points": 2,
+              "why": {
+                "en": "The software teaches young people « à écrire pour quelqu’un qui ne les lit pas »: Sarah thinks of points, no longer of a clear idea. The mistakes of the programs are not the main point: a perfect tool would raise « exactement le même problème ».",
+                "fr": "Le logiciel apprend aux jeunes « à écrire pour quelqu’un qui ne les lit pas » : Sarah pense aux points, et non plus à la clarté de son idée. Les erreurs des programmes ne sont pas l’essentiel : un outil parfait poserait « exactement le même problème »."
+              }
+            },
+            {
+              "q": "Que dit Idriss de l’outil qu’il a conçu ?",
+              "options": [
+                "On lui fait jouer un rôle qui n’était pas le sien.",
+                "On le présente depuis toujours comme un vrai juge.",
+                "On lui reproche surtout sa lenteur et ses erreurs."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He always spoke « d’un assistant », meant for rough drafts; it is « dans les établissements » that it became « un juge ». So this idea does not come from him.",
+                "fr": "Il a toujours parlé « d’un assistant », destiné aux brouillons ; c’est « dans les établissements » que l’outil est devenu « un juge ». Cette idée ne vient donc pas de lui."
+              }
+            },
+            {
+              "q": "Pour les brouillons, quel mérite l’auteur reconnaît-il au logiciel ?",
+              "options": [
+                "Il aide ceux qui ont peur de montrer leurs échecs.",
+                "Il évite aux élèves d’écrire plusieurs versions.",
+                "Il permet aux élèves de se passer de professeur."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Those who « n’osaient montrer à personne un texte raté » are the first to benefit. The pupils do write several versions, and the third one goes « au professeur ».",
+                "fr": "Ceux qui « n’osaient montrer à personne un texte raté » sont les premiers à en profiter. Les élèves écrivent bien plusieurs versions, et la troisième est remise « au professeur »."
+              }
+            },
+            {
+              "q": "Que pense l’auteur de la proposition de Denis ?",
+              "options": [
+                "Elle annulerait le bénéfice obtenu.",
+                "Elle reposerait enfin les professeurs.",
+                "Elle conviendrait à de petites classes."
+              ],
+              "points": 1,
+              "why": {
+                "en": "One more class would « remplacer une fatigue par une autre »: the teachers would gain nothing. For the author, these hours only make sense « si elles reviennent aux élèves », in ten-minute talks with each of them.",
+                "fr": "Une classe de plus, ce serait « remplacer une fatigue par une autre » : les professeurs n’y gagneraient rien. Pour l’auteur, ces heures n’ont de sens que « si elles reviennent aux élèves », dix minutes « en tête à tête »."
+              }
+            },
+            {
+              "q": "Que laisse entendre la dernière phrase de l’article ?",
+              "options": [
+                "Sarah ne cherche plus à plaire au logiciel.",
+                "Sarah a du mal à relier ses idées entre elles.",
+                "Sarah a obéi à une nouvelle règle de Karim."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "She used « cependant » because the software liked it. After talking with Karim, she writes what she really « avait voulu dire », and the word has gone. The article does not speak of any rule given by Karim.",
+                "fr": "Elle employait « cependant » parce que le logiciel l’appréciait. Après sa discussion avec Karim, elle écrit ce qu’elle « avait voulu dire », et le mot a disparu. L’article ne parle d’aucune règle donnée par Karim."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A forum", "fr": "Exercice 3 – Un forum" },
+      "say": "Sur un forum, trois personnes répondent à la question : « Peut-on vivre sans rien posséder ? » Lisez leurs messages. Pour chaque question, choisissez la personne qui exprime ce point de vue.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "consumption",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Agathe",
+                "text": "Dans mon immeuble, à Grenoble, il y a un seul appareil à raclette pour onze appartements, une seule échelle et deux vélos-cargos. J’ai vendu ma voiture, je loue mon logement et je ne rêve pas d’acheter. Posséder, c’est aussi ranger, assurer, réparer, et j’ai mieux à faire de mes samedis ! Ce que je n’avais pas prévu, c’est que, pour emprunter une échelle, il faut sonner chez quelqu’un. Dans mon ancien quartier, en cinq ans, je n’avais jamais vu l’intérieur d’un autre appartement. Ici, on me garde une part de gâteau. Bien sûr, il y a eu des objets rendus cassés et quelques portes claquées. Un cahier et trois règles ont suffi à ramener la paix."
+              },
+              {
+                "title": "Désiré",
+                "text": "Perceuse, voiture, livres : prenez tout, je n’y tiens pas. Mais un toit, c’est autre chose. Quand j’étais enfant, nous avons déménagé deux fois en plein hiver, non par envie, mais parce que le propriétaire voulait récupérer son appartement. Je revois ma mère emballer les assiettes sans dire un mot. Alors, j’ai conduit des bus de nuit pendant vingt-deux ans pour payer mon trois-pièces, et le soir de la dernière mensualité, j’ai dormi comme un bébé. On me répète que cet argent aurait rapporté davantage ailleurs. Peut-être. Je n’ai pas acheté pour m’enrichir, j’ai acheté pour que plus personne ne puisse me demander de partir."
+              },
+              {
+                "title": "Leïla",
+                "text": "Dans les magazines, vivre sans rien à soi, c’est de la sagesse. À vingt-six ans, avec des contrats de six mois, c’est surtout ma seule possibilité : aucune banque ne me prêterait de quoi acheter un garage ! Alors, je loue. L’appartement, évidemment, mais aussi le canapé, l’ordinateur, la machine à laver. Par mois, ça paraît peu. L’autre soir, j’ai fait l’addition : en trois ans, j’ai payé mon canapé presque deux fois, et si j’arrête de verser de l’argent, un camion vient le reprendre. Au printemps, l’entreprise a augmenté ses tarifs par un simple courriel. J’avais le choix entre accepter et m’asseoir par terre. Louer une tente pour un week-end, très bien. Mais une vie entière en abonnement, non merci."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qui pense que la location peut revenir plus cher que l’achat ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "Leïla did the sum: « en trois ans, j’ai payé mon canapé presque deux fois ». Désiré speaks of money too, but of what his savings could have earned.",
+                "fr": "Leïla a fait le calcul : « en trois ans, j’ai payé mon canapé presque deux fois ». Désiré parle aussi d’argent, mais de ce que ses économies auraient pu rapporter."
+              }
+            },
+            {
+              "q": "Qui pense qu’un locataire n’est jamais à l’abri d’un départ forcé ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "As a child, Désiré had to move twice « parce que le propriétaire voulait récupérer son appartement ». He bought his flat so that nobody can ask him to leave.",
+                "fr": "Enfant, Désiré a dû déménager deux fois « parce que le propriétaire voulait récupérer son appartement ». Il a acheté pour que personne ne puisse lui « demander de partir »."
+              }
+            },
+            {
+              "q": "Qui pense que partager des objets crée des liens entre les gens ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "To borrow a ladder, Agathe has to ring at a neighbour’s door, and now « on me garde une part de gâteau ». Désiré would give away his things, but he does not speak of his neighbours.",
+                "fr": "Pour emprunter une échelle, Agathe doit sonner chez un voisin, et maintenant « on me garde une part de gâteau ». Désiré donnerait ses objets, mais il ne parle pas de ses voisins."
+              }
+            },
+            {
+              "q": "Qui pense que les entreprises de location ont trop de pouvoir sur leurs clients ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "The firm raised its prices « par un simple courriel », and Leïla had no real choice: « accepter », or sit « par terre ». The person who worried Désiré’s family was the owner of a flat, not a firm.",
+                "fr": "L’entreprise a augmenté ses tarifs « par un simple courriel », et Leïla n’avait pas de vrai choix : « accepter », ou s’asseoir « par terre ». Chez Désiré, il s’agit du propriétaire d’un appartement, pas d’une entreprise."
+              }
+            },
+            {
+              "q": "Qui pense que seul le logement mérite vraiment d’être acheté ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "Désiré does not care about his drill, his car or his books (« je n’y tiens pas »), « mais un toit, c’est autre chose ». Agathe, for her part, has no wish to buy her flat.",
+                "fr": "Désiré ne tient ni à sa perceuse, ni à sa voiture, ni à ses livres (« je n’y tiens pas »), « mais un toit, c’est autre chose ». Agathe, elle, ne rêve pas d’acheter son logement."
+              }
+            },
+            {
+              "q": "Qui pense que l’on présente comme un idéal ce qui est parfois une contrainte ?",
+              "options": ["Agathe", "Désiré", "Leïla"],
+              "fixed": true,
+              "answer": 2,
+              "points": 1.5,
+              "why": {
+                "en": "Magazines call it « de la sagesse »; for Leïla, it is « ma seule possibilité », because no bank would lend her money. Agathe, on the contrary, has chosen to live this way.",
+                "fr": "Les magazines y voient « de la sagesse » ; pour Leïla, c’est « ma seule possibilité », car aucune banque ne lui prêterait d’argent. Agathe, au contraire, a choisi de vivre ainsi."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

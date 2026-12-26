@@ -1,0 +1,510 @@
+{
+ "id": "grammar-tef-9",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 9,
+ "seconds": 900,
+ "theme": {
+  "en": "A rowing club, an estate agency, a village cinema and a nursery: manner, cause, concession and tenses of the past",
+  "fr": "Un club d’aviron, une agence immobilière, un cinéma de village et une crèche : manière, cause, concession et temps du passé"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a big old film projector made of cobalt and cream blocks, its beam of light a clean saffron cone, two round film reels in coral, three small rows of cream cinema seats seen from behind, soft studio light. One short headline in bold cream letters at the top: \"SÉANCE DU SOIR\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "nursery",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la crèche, Lucie parle toujours ___ aux enfants, même quand ils crient.",
+       "options": [
+        "gentiment",
+        "gentillement",
+        "gentille",
+        "gentil"
+       ],
+       "point": {
+        "en": "Adverbs in -ment",
+        "fr": "Les adverbes en -ment"
+       },
+       "why": {
+        "en": "The adverb says how Lucie speaks, and it never changes. The adjective « gentil » gives « gentiment », not « gentillement ».",
+        "fr": "L’adverbe dit comment Lucie parle, et il ne change jamais. L’adjectif « gentil » donne « gentiment », et non « gentillement »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "party",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Je ne connais personne à cette fête. — Moi ___ ! Viens, on va se présenter.",
+       "options": [
+        "non plus",
+        "aussi",
+        "également",
+        "autant"
+       ],
+       "point": {
+        "en": "Aussi or non plus",
+        "fr": "Aussi ou non plus"
+       },
+       "why": {
+        "en": "« Je ne connais personne » is a negative sentence: the reply is « moi non plus ». « Moi aussi » follows a positive one: « J’adore cette chanson. — Moi aussi ! »",
+        "fr": "« Je ne connais personne » est une phrase négative : on répond « moi non plus ». « Moi aussi » suit une phrase affirmative : « J’adore cette chanson. — Moi aussi ! »"
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "house search",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Combien de chambres cherchez-vous ? — Nous ___ voulons trois, et un petit jardin.",
+       "options": [
+        "en",
+        "les",
+        "y",
+        "leur"
+       ],
+       "point": {
+        "en": "The pronoun en with a number",
+        "fr": "Le pronom en avec un nombre"
+       },
+       "why": {
+        "en": "« En » replaces « de chambres », and the number stays after the verb: « nous en voulons trois ». « Les » never goes with a number like this.",
+        "fr": "« En » remplace « de chambres », et le nombre reste après le verbe : « nous en voulons trois ». « Les » ne s’emploie pas ainsi avec un nombre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "back pain",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Théo s’est fait mal au dos ___ un canapé beaucoup trop lourd.",
+       "options": [
+        "en soulevant",
+        "par soulever",
+        "de soulever",
+        "avec soulever"
+       ],
+       "point": {
+        "en": "En + present participle: how it happened",
+        "fr": "Le gérondif : comment c’est arrivé"
+       },
+       "why": {
+        "en": "« En » + present participle says how it happened: « en soulevant un canapé ». Before an infinitive, « par » is only used after a few verbs: « commencer par », « finir par ».",
+        "fr": "« En » + participe présent dit comment c’est arrivé : « en soulevant un canapé ». Devant un infinitif, « par » ne s’emploie qu’après quelques verbes : « commencer par », « finir par »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "train travel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Olivier a renoncé ___ prendre l’avion : il ira à Lisbonne en train.",
+       "options": [
+        "à",
+        "de",
+        "pour",
+        "par"
+       ],
+       "point": {
+        "en": "Verbs followed by à or de",
+        "fr": "Les verbes et leurs prépositions"
+       },
+       "why": {
+        "en": "We say « renoncer à » + infinitive, like « réussir à » or « hésiter à ». « De » follows other verbs: « refuser de », « éviter de ».",
+        "fr": "On dit « renoncer à » + infinitif, comme « réussir à » ou « hésiter à ». « De » suit d’autres verbes : « refuser de », « éviter de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "rowing club",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le club d’aviron veut que tous les rameurs ___ nager avant de monter dans un bateau.",
+       "options": [
+        "sachent",
+        "savent",
+        "sauront",
+        "sachant"
+       ],
+       "point": {
+        "en": "Vouloir que + subjunctive",
+        "fr": "Vouloir que + subjonctif"
+       },
+       "why": {
+        "en": "« Vouloir que » takes the subjunctive: the club wants something, and other people must do it, « que les rameurs sachent ». « Savent » is the indicative, for a fact.",
+        "fr": "« Vouloir que » demande le subjonctif : le club veut, d’autres doivent faire, « que les rameurs sachent ». « Savent » est l’indicatif, pour un fait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bicycles",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ces deux vélos nous ont coûté ___, mais ils dureront des années.",
+       "options": [
+        "cher",
+        "chers",
+        "chères",
+        "chère"
+       ],
+       "point": {
+        "en": "An adjective used as an adverb",
+        "fr": "Un adjectif employé comme adverbe"
+       },
+       "why": {
+        "en": "After « coûter », « cher » is used as an adverb: it does not agree. We write « des vélos chers », but « ils coûtent cher ».",
+        "fr": "Après « coûter », « cher » est employé comme adverbe : il ne s’accorde pas. On écrit « des vélos chers », mais « ils coûtent cher »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous pensions que Lucie ___ déjà réservé la table ; une fois au restaurant, on nous a annoncé que tout était complet.",
+       "options": [
+        "avait",
+        "a",
+        "aura",
+        "ait"
+       ],
+       "point": {
+        "en": "Tenses after a verb in the past",
+        "fr": "La concordance des temps au passé"
+       },
+       "why": {
+        "en": "« Nous pensions » is in the past, and the booking had to come even earlier: plus-que-parfait, « avait déjà réservé ». In a positive sentence, « penser que » does not take the subjunctive « ait ».",
+        "fr": "« Nous pensions » est au passé, et la réservation devait être plus ancienne encore : plus-que-parfait, « avait déjà réservé ». Dans une phrase affirmative, « penser que » ne demande pas le subjonctif « ait »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "rental application",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il manque encore deux documents ___ l’agence ne peut pas étudier votre demande de location.",
+       "options": [
+        "sans lesquels",
+        "sans lesquelles",
+        "sans qui",
+        "sans dont"
+       ],
+       "point": {
+        "en": "Lequel after a preposition",
+        "fr": "Lequel après une préposition"
+       },
+       "why": {
+        "en": "After « sans », the pronoun « lequel » agrees with « deux documents », masculine plural: « sans lesquels ». « Qui » after a preposition is for people, and « dont » never follows a preposition.",
+        "fr": "Après « sans », le pronom « lequel » s’accorde avec « deux documents », masculin pluriel : « sans lesquels ». « Qui » après une préposition désigne des personnes, et « dont » ne suit jamais une préposition."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "pets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Aïssata ne voulait pas de chien, mais elle s’est ___ par ses enfants.",
+       "options": [
+        "laissé convaincre",
+        "laissé convaincu",
+        "laissée convaincue",
+        "laisser convaincre"
+       ],
+       "point": {
+        "en": "Se laisser + infinitive",
+        "fr": "Se laisser + infinitif"
+       },
+       "why": {
+        "en": "« Se laisser » + infinitive has a passive meaning: the children convinced her, and she did not resist. So the second verb stays in the infinitive, « convaincre », and « laisser » becomes a participle after « s’est ».",
+        "fr": "« Se laisser » + infinitif a un sens passif : ses enfants l’ont convaincue, elle n’a pas résisté. Le second verbe reste donc à l’infinitif, « convaincre », et « laisser » devient un participe après « s’est »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family likeness",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Gaspard tient ___ son grand-père : même sourire, même patience, même mauvaise foi aux cartes.",
+       "options": [
+        "de",
+        "à",
+        "par",
+        "avec"
+       ],
+       "point": {
+        "en": "One verb, two constructions: tenir de, tenir à",
+        "fr": "Un verbe, deux constructions : tenir de, tenir à"
+       },
+       "why": {
+        "en": "« Tenir de quelqu’un » means to take after them, and the sentence goes on with what they share: « même sourire, même patience ». « Tenir à quelqu’un » means to be fond of them.",
+        "fr": "« Tenir de quelqu’un », c’est lui ressembler, et la suite énumère les ressemblances : « même sourire, même patience ». « Tenir à quelqu’un », c’est l’aimer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "film festival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le scénario est prévisible ; ce film ___ l’un des plus émouvants du festival.",
+       "options": [
+        "n’en reste pas moins",
+        "n’en reste pas plus",
+        "n’en reste que plus",
+        "n’en reste plus"
+       ],
+       "point": {
+        "en": "N’en… pas moins: all the same",
+        "fr": "N’en… pas moins : malgré cela"
+       },
+       "why": {
+        "en": "« N’en rester pas moins » sets two facts against each other: the story holds no surprise, and yet the film is moving. « N’en reste plus » would mean that it has lost its place among the best.",
+        "fr": "« N’en rester pas moins » oppose deux faits : l’histoire ne surprend pas, et pourtant le film émeut. « N’en reste plus » dirait qu’il a perdu sa place parmi les meilleurs."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "house sale",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Passé ce délai, l’acheteur ne peut plus renoncer à la vente, ___ verser une lourde indemnité.",
+       "options": [
+        "sauf à",
+        "afin de",
+        "à force de",
+        "au point de"
+       ],
+       "point": {
+        "en": "Sauf à + infinitive",
+        "fr": "Sauf à + infinitif"
+       },
+       "why": {
+        "en": "Here, « sauf à » + infinitive means « à moins de »: paying is the only way left to give up the sale. « Afin de » would turn the payment into an aim.",
+        "fr": "Ici, « sauf à » + infinitif veut dire « à moins de » : payer est la seule façon de renoncer encore à la vente. « Afin de » ferait de cette indemnité un but."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "childcare places",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il s’en faut de beaucoup que toutes les familles ___ une place à la crèche : sur cent demandes, trente ont été acceptées.",
+       "options": [
+        "aient obtenu",
+        "ont obtenu",
+        "auront obtenu",
+        "auraient obtenu"
+       ],
+       "point": {
+        "en": "Il s’en faut que + subjunctive",
+        "fr": "Il s’en faut que + subjonctif"
+       },
+       "why": {
+        "en": "« Il s’en faut de beaucoup que » means « on est très loin de », and it takes the subjunctive: « aient obtenu ». The figures confirm it: seventy families out of a hundred have no place.",
+        "fr": "« Il s’en faut de beaucoup que » veut dire « on est très loin de » et demande le subjonctif : « aient obtenu ». Les chiffres le confirment : soixante-dix familles sur cent n’ont pas de place."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "cinema breakdown",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Une fin inattendue",
+      "text": "Samedi dernier, le cinéma du village a connu une drôle de soirée. Au milieu du film, le projecteur s’est arrêté. ____ (1) la panne, personne n’est parti : Théo, le projectionniste, a raconté la fin de l’histoire en jouant tous les rôles. Les spectateurs ont tellement ri ____ (2) la direction pense déjà à recommencer. Prochaine séance vendredi, à 20 h 30, avec un projecteur réparé… ou sans !"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Malgré",
+        "Même si",
+        "Bien que",
+        "Pourtant"
+       ],
+       "point": {
+        "en": "Concession: malgré or même si",
+        "fr": "La concession : malgré ou même si"
+       },
+       "why": {
+        "en": "« Malgré » is followed by a noun: « malgré la panne ». « Même si » and « bien que » need a verb: « même si le projecteur est en panne ».",
+        "fr": "« Malgré » est suivi d’un nom : « malgré la panne ». « Même si » et « bien que » demandent un verbe : « même si le projecteur est en panne »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "que",
+        "pour que",
+        "comme",
+        "donc"
+       ],
+       "point": {
+        "en": "Tellement… que: the result",
+        "fr": "Tellement… que : la conséquence"
+       },
+       "why": {
+        "en": "« Tellement » prepares a result, which begins with « que »: they laughed so much « que la direction pense déjà à recommencer ». « Pour que » would express an aim.",
+        "fr": "« Tellement » annonce une conséquence, introduite par « que » : ils ont tant ri « que la direction pense déjà à recommencer ». « Pour que » exprimerait un but."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cancelled race",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "À : Tous les adhérents",
+       "Objet : Régate de dimanche"
+      ],
+      "text": "Chers amis rameurs,\n\n____ (1) arbitres, la régate de dimanche ne pourra pas avoir lieu : sur les cinq personnes prévues, trois sont malades et aucun remplaçant ne s’est présenté. Croyez bien que nous le regrettons autant que vous.\n\n____ (2), le repas du soir est maintenu, et Aïssata compte sur vous pour les desserts. La coupe, elle, passera quelques semaines de plus dans la vitrine du club : nous vous communiquerons la nouvelle date dès que possible."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Faute d’",
+        "À force d’",
+        "Au lieu d’",
+        "Au moyen d’"
+       ],
+       "point": {
+        "en": "Faute de: the cause is something missing",
+        "fr": "Faute de : une absence pour cause"
+       },
+       "why": {
+        "en": "The referees are missing (« aucun remplaçant ne s’est présenté »): « faute de » + noun gives a lack as the cause. « À force de » would speak of something repeated or in great quantity.",
+        "fr": "Les arbitres manquent (« aucun remplaçant ne s’est présenté ») : « faute de » + nom donne pour cause un manque. « À force de » parlerait d’une chose répétée ou très abondante."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "En revanche",
+        "Par conséquent",
+        "En effet",
+        "De même"
+       ],
+       "point": {
+        "en": "A linking word for a contrast",
+        "fr": "Un mot de liaison pour opposer"
+       },
+       "why": {
+        "en": "The race is cancelled, but the meal is « maintenu »: « en revanche » sets the two pieces of news against each other. « De même » would put them side by side, as if the meal were cancelled too.",
+        "fr": "La régate est annulée, mais le repas est « maintenu » : « en revanche » oppose les deux nouvelles. « De même » les rapprocherait, comme si le repas était annulé lui aussi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "a visit to an old house",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La troisième marche",
+      "text": "L’agent immobilier avait préparé son discours : la lumière, le calme, le verger. Mais la visiteuse lui prit la clef des mains, fit jouer la serrure du premier coup et traversa le salon jusqu’à la troisième marche de l’escalier, celle qui grince. Alors il ____ (1) et la laissa monter seule. En redescendant, elle ne demanda même pas le prix : elle était venue ____ (2) pour acheter que pour revoir la maison de son enfance."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "se tut",
+        "se tût",
+        "se taisait",
+        "se taira"
+       ],
+       "point": {
+        "en": "The passé simple of se taire",
+        "fr": "Le passé simple de se taire"
+       },
+       "why": {
+        "en": "In the passé simple, « se taire » gives « il se tut »: one more action of the story, like « prit », « fit » and « traversa ». « Se tût », with a circumflex, is an imperfect subjunctive.",
+        "fr": "Au passé simple, « se taire » donne « il se tut » : une action de plus dans le récit, comme « prit », « fit » et « traversa ». « Se tût », avec un accent circonflexe, est un imparfait du subjonctif."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "moins",
+        "plus",
+        "aussi",
+        "si peu"
+       ],
+       "point": {
+        "en": "Moins… que: comparing two aims",
+        "fr": "Moins… que : comparer deux buts"
+       },
+       "why": {
+        "en": "She « ne demanda même pas le prix »: buying was not her real reason. « Moins pour… que pour » puts the second aim above the first; « plus » would say the opposite.",
+        "fr": "Elle « ne demanda même pas le prix » : l’achat n’était pas sa vraie raison. « Moins pour… que pour » place le second but au-dessus du premier ; « plus » dirait l’inverse."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

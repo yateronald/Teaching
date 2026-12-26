@@ -23,6 +23,7 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { TEXTS, practicePath, readingPath } from '../meta';
 import { SkillTabs, TextCard } from '../parts';
+import { SeriesStrip } from '../exams/SeriesStrip';
 import { libraryJsonLd } from '../schema';
 import { textStatus } from '../stats';
 import { MISSIONS, missionCoverKey, missionPath } from '../missions';
@@ -225,6 +226,8 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
           </button>
         </div>
       </nav>
+
+      <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="reading" /></div>
 
       {/* ── Section 1: Reading Missions (4-column sleek cards + pagination) ── */}
       <section id="missions" className="lp-wrap rxm-feature" aria-labelledby="rxm-feature-title" hidden={missionsHidden || undefined}>

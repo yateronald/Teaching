@@ -1,0 +1,81 @@
+{
+  "id": "dictation-c1-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C1",
+  "n": 1,
+  "seconds": 1080,
+  "theme": {
+    "en": "A sleepless night at the window, listening to a big city before dawn",
+    "fr": "Une nuit sans sommeil à la fenêtre, à écouter une grande ville avant l’aube"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a dense city of cobalt and cream building blocks seen from a high open window, a few small saffron lit windows, large smooth coral rings of sound rising from the streets like ripples, a tiny truck on an empty avenue, a half raised metal shop shutter, first pale light on the horizon. One short headline in bold cream letters at the top: \"LA RUMEUR\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La rumeur de la ville",
+  "text": "Tiré du sommeil par la chaleur, | Salim s’accouda à la fenêtre, | persuadé que la ville dormait. | Il n’en était rien. | Quiconque prête l’oreille avant l’aube | perçoit d’abord un souffle continu, | où se confondent les climatiseurs, | les ventilateurs | et les camions attardés sur les boulevards. | Puis les sons se détachent : | un rideau de fer qu’on relève, | des talons pressés, | les plaintes de deux chats | qui se sont querellés. | Cette rumeur, | les citadins l’ont si souvent entendue | qu’ils ne l’écoutent plus. | Chloé, | qui enregistre des ambiances pour le cinéma, | le lui avait pourtant dit : | aucune ville ne se tait tout à fait. | Les ports grondent, | les capitales vrombissent | et les bourgades, | tout endormies qu’elles paraissent, | chuchotent encore. | Au petit jour, | Salim referma la fenêtre à regret, | comme on quitte la chambre | de quelqu’un qui parle en dormant.",
+  "given": ["Salim", "Chloé"],
+  "traps": [
+    {
+      "word": "s’accouda",
+      "why": {
+        "en": "« S’accouder », to lean on one’s elbows, comes from « coude ». The prefix doubles the c, as in « accourir » or « accompagner ».",
+        "fr": "« S’accouder » vient de « coude ». Le préfixe double le c, comme dans « accourir » ou « accompagner »."
+      }
+    },
+    {
+      "word": "Quiconque",
+      "why": {
+        "en": "This pronoun means “anyone who” and is written as one word. It is the subject of « prête » and of « perçoit », both in the third person singular.",
+        "fr": "Ce pronom signifie « toute personne qui » et s’écrit en un seul mot. Il est le sujet de « prête » et de « perçoit », tous deux à la troisième personne du singulier."
+      }
+    },
+    {
+      "word": "se confondent",
+      "why": {
+        "en": "The subject comes after the verb: « les climatiseurs, les ventilateurs et les camions ». It is plural, so we write -ent, although « un souffle » stands just before.",
+        "fr": "Le sujet est placé après le verbe : « les climatiseurs, les ventilateurs et les camions ». Il est au pluriel, d’où la terminaison -ent, bien que « un souffle » précède le verbe."
+      }
+    },
+    {
+      "word": "querellés",
+      "why": {
+        "en": "The two cats have quarrelled with each other: the participle of « se quereller » agrees with « deux chats », masculine plural. The l is doubled, as in « querelle ».",
+        "fr": "Les deux chats se sont disputés : le participe de « se quereller » s’accorde avec « deux chats », masculin pluriel. Le l est double, comme dans « querelle »."
+      }
+    },
+    {
+      "word": "entendue",
+      "why": {
+        "en": "The object « l’ » stands for « cette rumeur » and comes before « ont ». « Rumeur » is feminine, like « chaleur »: we write « entendue », with an e.",
+        "fr": "Le complément « l’ » reprend « cette rumeur » et précède « ont ». « Rumeur » est féminin, comme « chaleur » : on écrit « entendue », avec un e."
+      }
+    },
+    {
+      "word": "ne se tait",
+      "why": {
+        "en": "« Se taire » gives « il se tait », with a t and no circumflex accent. Do not follow the model of « il plaît » or « il connaît ».",
+        "fr": "« Se taire » donne « il se tait », avec un t et sans accent circonflexe. Il ne suit pas le modèle de « il plaît » ou de « il connaît »."
+      }
+    },
+    {
+      "word": "tout à fait",
+      "why": {
+        "en": "This adverb phrase means “completely”. It never changes and takes no hyphens.",
+        "fr": "Cette locution signifie « complètement ». Elle est invariable et s’écrit sans traits d’union."
+      }
+    },
+    {
+      "word": "vrombissent",
+      "why": {
+        "en": "Before b, the sound « on » is written « om »: « vrombir », like « tomber ». This verb is conjugated like « finir », so the plural ends in -issent.",
+        "fr": "Devant un b, le son « on » s’écrit « om » : « vrombir », comme « tomber ». Ce verbe se conjugue comme « finir », d’où le pluriel en -issent."
+      }
+    },
+    {
+      "word": "tout endormies",
+      "why": {
+        "en": "« Tout … que » expresses a concession: however sleepy they look. « Tout » is an adverb and does not change before a feminine word that begins with a vowel; « endormies » agrees with « les bourgades ».",
+        "fr": "« Tout … que » exprime la concession : même si elles paraissent endormies. « Tout » est adverbe et reste invariable devant un féminin qui commence par une voyelle ; « endormies » s’accorde avec « les bourgades »."
+      }
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-9",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 9,
+ "seconds": 900,
+ "theme": {
+  "en": "Old shop signs, a milk machine open at night, a new team leader full of doubts, a nap put to the test",
+  "fr": "De vieilles enseignes, du lait à toute heure, une cheffe d’équipe qui doute, la sieste à l’épreuve"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: four old-fashioned shop signs hanging side by side from thin cream iron brackets, each one a simple object without any writing: a big coral boot, a saffron key, a pair of cobalt scissors and a cream teapot; below them, a thick closed register with a cobalt cover, soft studio light. One short headline at the top in bold cream letters: \"VIEILLES ENSEIGNES\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "theatre-evening",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mireille a adoré cette pièce de théâtre. Moi, j’ai trouvé le spectacle ___ : j’ai regardé ma montre dix fois.",
+       "options": [
+        "ennuyeux",
+        "ennuyé",
+        "fatigué",
+        "occupé"
+       ],
+       "point": {
+        "en": "Ennuyeux or ennuyé",
+        "fr": "Ennuyeux ou ennuyé"
+       },
+       "why": {
+        "en": "A show that makes people bored is « ennuyeux ». « Ennuyé », « fatigué » and « occupé » are said of a person, not of a show.",
+        "fr": "Un spectacle qui provoque l’ennui est « ennuyeux ». « Ennuyé », « fatigué » et « occupé » se disent d’une personne, pas d’un spectacle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "football-match",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dimanche, notre équipe a ___ le match trois à un : quelle belle victoire !",
+       "options": [
+        "gagné",
+        "battu",
+        "réussi",
+        "marqué"
+       ],
+       "point": {
+        "en": "Winning a match, beating a team",
+        "fr": "Gagner un match, battre une équipe"
+       },
+       "why": {
+        "en": "You win a match: « gagner un match ». You beat a team: « battre une équipe ». And you score a goal: « marquer un but ».",
+        "fr": "On « gagne » un match, mais on « bat » une équipe. Et on « marque » un but, pas un match."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "diy-shelf",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour ___ cette étagère au mur, il faut quatre vis et une perceuse.",
+       "options": [
+        "fixer",
+        "planter",
+        "coller",
+        "ranger"
+       ],
+       "point": {
+        "en": "The verbs of DIY",
+        "fr": "Les verbes du bricolage"
+       },
+       "why": {
+        "en": "« Fixer »: to attach something so that it does not move, here with « quatre vis ». « Planter » is for a nail, « planter un clou », and for « coller » you need glue, not screws.",
+        "fr": "« Fixer », c’est attacher solidement, ici avec « quatre vis ». On « plante » un clou, et pour « coller », il faut de la colle, pas des vis."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "night-out",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je voulais rester chez moi, mais Hugo a tellement ___ pour que je vienne que j’ai fini par dire oui.",
+       "options": [
+        "insisté",
+        "proposé",
+        "invité",
+        "répété"
+       ],
+       "point": {
+        "en": "Asking again and again: insister",
+        "fr": "Demander encore et encore : insister"
+       },
+       "why": {
+        "en": "« Insister pour que »: to ask again and again until the other person says yes. « Proposer », « inviter » and « répéter » need an object: « il m’a invité », « il me l’a proposé ».",
+        "fr": "« Insister pour que », c’est demander plusieurs fois, avec force. « Proposer », « inviter » et « répéter » ont besoin d’un complément : « il m’a invité », « il me l’a proposé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "newspaper",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Chaque matin, Chloé ouvre le journal à la ___ « Cinéma » et ne lit presque rien d’autre.",
+       "options": [
+        "rubrique",
+        "chaîne",
+        "matière",
+        "brochure"
+       ],
+       "point": {
+        "en": "The parts of a newspaper",
+        "fr": "Les parties d’un journal"
+       },
+       "why": {
+        "en": "A section of a newspaper on one subject is « une rubrique ». « Une chaîne » belongs to television, « une matière » to school, and « une brochure » is a small booklet on its own.",
+        "fr": "La partie d’un journal consacrée à un sujet s’appelle « une rubrique ». « Une chaîne » se regarde à la télévision, « une matière » s’étudie à l’école."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "late-train",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Parti avec dix minutes de retard, le train les a ___ en route : nous sommes arrivés à l’heure.",
+       "options": [
+        "rattrapées",
+        "retrouvées",
+        "retenues",
+        "remplacées"
+       ],
+       "point": {
+        "en": "Making up for lost time",
+        "fr": "Rattraper un retard"
+       },
+       "why": {
+        "en": "« Rattraper » a delay or lost time: to go faster and arrive on time after all. « Retrouver » is to find something again, a key for example.",
+        "fr": "« Rattraper » un retard, c’est aller plus vite pour arriver à l’heure prévue. « Retrouver », c’est trouver ce qu’on avait perdu, une clé par exemple."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family-quarrel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est une histoire entre ton frère et son voisin : ne t’en ___ pas !",
+       "options": [
+        "mêle",
+        "mélange",
+        "prends",
+        "mets"
+       ],
+       "point": {
+        "en": "Staying out of a quarrel: se mêler de",
+        "fr": "Rester en dehors d’une dispute : se mêler de"
+       },
+       "why": {
+        "en": "« Se mêler de quelque chose »: to get involved in what is not your business. « Mélanger » is for things that one mixes, « mélanger les œufs et le sucre », and « s’en prendre » needs « à »: « il s’en prend à son voisin ».",
+        "fr": "« Se mêler de quelque chose », c’est intervenir dans ce qui ne vous regarde pas. On « mélange » des choses, « les œufs et le sucre », et « s’en prendre » demande « à » : « il s’en prend à son voisin »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "software-meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Loin d’être hors sujet, la remarque de Farid était ___ : elle a révélé une faille que personne n’avait vue.",
+       "options": [
+        "pertinente",
+        "impertinente",
+        "persistante",
+        "prétentieuse"
+       ],
+       "point": {
+        "en": "Judging a remark: pertinent",
+        "fr": "Juger une remarque : pertinent"
+       },
+       "why": {
+        "en": "« Pertinent »: exactly to the point, the opposite of « hors sujet ». Be careful: « impertinent » does not mean « beside the point » but « insolent ».",
+        "fr": "« Pertinent » : qui touche juste, le contraire de « hors sujet ». Attention, « impertinent » ne signifie pas « hors sujet », mais « insolent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "nap-study",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour une étude sur la sieste, on a suivi deux cents volontaires : un ___ assez varié pour représenter la ville entière.",
+       "options": [
+        "échantillon",
+        "exemplaire",
+        "spécimen",
+        "extrait"
+       ],
+       "point": {
+        "en": "The words of a scientific study",
+        "fr": "Les mots d’une étude scientifique"
+       },
+       "why": {
+        "en": "« Un échantillon »: a small group chosen to « représenter » a large one. « Un spécimen » is a single animal, plant or object, and « un exemplaire » is one copy of a book.",
+        "fr": "« Un échantillon » est un petit groupe choisi pour en « représenter » un grand. « Un spécimen » est un seul animal, une seule plante ou un seul objet, et « un exemplaire », un livre parmi d’autres identiques."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hotel-entrance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le portier m’a ___ de haut en bas avec dédain, avant de m’indiquer l’entrée de service.",
+       "options": [
+        "toisé",
+        "entrevu",
+        "contemplé",
+        "guetté"
+       ],
+       "point": {
+        "en": "Ways of looking: toiser",
+        "fr": "Des façons de regarder : toiser"
+       },
+       "why": {
+        "en": "« Toiser »: to look somebody up and down with contempt; « de haut en bas » and « avec dédain » say it. « Contempler » is to look for a long time, with admiration.",
+        "fr": "« Toiser », c’est regarder quelqu’un « de haut en bas » et « avec dédain ». « Contempler », c’est regarder longuement, avec admiration."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tourist-office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’office de tourisme adapte ses horaires au ___ des saisons : dix heures par jour en août, trois en novembre.",
+       "options": [
+        "gré",
+        "sein",
+        "profit",
+        "détriment"
+       ],
+       "point": {
+        "en": "Set phrases with au… de",
+        "fr": "Les locutions en au… de"
+       },
+       "why": {
+        "en": "« Au gré de »: following the changes of something. « Au profit de » means « to the advantage of » and « au détriment de » the opposite: the seasons gain and lose nothing here.",
+        "fr": "« Au gré de » : en suivant les variations de quelque chose. « Au profit de » veut dire « à l’avantage de », « au détriment de » le contraire : ici, les saisons n’ont rien à gagner ni à perdre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "market-checks",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sur ce marché, les contrôles d’hygiène restent ___ : un en mars, deux en août, puis plus rien pendant un an.",
+       "options": [
+        "sporadiques",
+        "périodiques",
+        "méthodiques",
+        "systématiques"
+       ],
+       "point": {
+        "en": "Rare and irregular: sporadique",
+        "fr": "Rare et irrégulier : sporadique"
+       },
+       "why": {
+        "en": "« Sporadique »: that happens now and then, without any regularity, as the dates show. « Périodique » is not a synonym: it is said of what comes back at regular intervals.",
+        "fr": "« Sporadique » : qui se produit de temps en temps, sans régularité, comme le montrent les dates. « Périodique » n’est pas un synonyme : il se dit de ce qui revient à intervalles réguliers."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "knitting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Boudé pendant vingt ans, le tricot a de nouveau le vent en ___ : les ateliers affichent complet.",
+       "options": [
+        "poupe",
+        "proue",
+        "berne",
+        "rade"
+       ],
+       "point": {
+        "en": "An expression from the sea: le vent en poupe",
+        "fr": "Une expression de marin : le vent en poupe"
+       },
+       "why": {
+        "en": "« La poupe » is the back of a ship: wind from there pushes it forward, hence « avoir le vent en poupe », to be very successful. « La proue » is the front, and « être en rade » is to be stuck.",
+        "fr": "« La poupe » est l’arrière du bateau : le vent qui en vient le fait avancer, d’où « avoir le vent en poupe », être en plein succès. « La proue » est l’avant, et « être en rade », c’est être en panne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "proofreading",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans ce compte rendu, la correctrice a barré trois pléonasmes. Seule cette phrase n’a rien de redondant : « La direction ___. »",
+       "options": [
+        "a reporté la visite au 3 mai",
+        "a reporté la visite à plus tard",
+        "a prévu la visite d’avance",
+        "a ajouté en plus une visite"
+       ],
+       "point": {
+        "en": "Words that say the same thing twice",
+        "fr": "Les pléonasmes à éviter"
+       },
+       "why": {
+        "en": "« Reporter au 3 mai » gives a new piece of information, the date. « Reporter », « prévoir » and « ajouter » already contain the idea of « plus tard », « d’avance » and « en plus ».",
+        "fr": "« Reporter au 3 mai » apporte une information, la date. « Reporter », « prévoir » et « ajouter » contiennent déjà l’idée de « plus tard », « d’avance » et « en plus »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "milk-machine",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Du lait frais, même le dimanche",
+      "text": "Depuis lundi, un distributeur de lait vous attend jour et nuit devant la coopérative. C’est très simple : placez votre bouteille sous le robinet, choisissez la quantité, puis payez par carte ou en ____ (1). Attention, la machine ne rend pas la monnaie ! Le litre coûte trente centimes de moins qu’au supermarché. « Tout le monde y gagne, explique Salim, l’un des éleveurs : nos clients font des ____ (2), et nous, nous vendons notre lait à un prix correct. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "espèces",
+        "nature",
+        "facture",
+        "dépôt"
+       ],
+       "point": {
+        "en": "Ways of paying",
+        "fr": "Les moyens de paiement"
+       },
+       "why": {
+        "en": "« Payer en espèces »: with coins and notes; the clue is « la machine ne rend pas la monnaie ». « Payer en nature » is to pay with goods or a service, not with money.",
+        "fr": "« Payer en espèces », c’est payer avec des pièces et des billets ; l’indice est « la machine ne rend pas la monnaie ». « Payer en nature », c’est donner un objet ou un service à la place de l’argent."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "économies",
+        "bénéfices",
+        "réductions",
+        "paiements"
+       ],
+       "point": {
+        "en": "Spending less: faire des économies",
+        "fr": "Dépenser moins : faire des économies"
+       },
+       "why": {
+        "en": "The customers pay « trente centimes de moins »: they « font des économies ». It is the seller who « fait des bénéfices » or « fait des réductions ».",
+        "fr": "Les clients paient « trente centimes de moins » : ils « font des économies ». C’est le vendeur qui « fait des bénéfices » ou « fait des réductions »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "team-leader",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La cheffe qui doutait",
+      "text": "Quand la société de logiciels qui l’emploie lui a confié une équipe de neuf personnes, Fanta a cru à une erreur. Persuadée de ne pas être à la ____ (1), elle relisait dix fois le moindre message avant de l’envoyer. C’est une ancienne collègue qui l’a aidée à prendre du ____ (2) : vus de l’extérieur, ses résultats parlaient pour elle. Fanta n’a pas cessé de douter pour autant. « Mais je n’y passe plus mes nuits », dit-elle en riant."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "hauteur",
+        "mesure",
+        "portée",
+        "taille"
+       ],
+       "point": {
+        "en": "Being up to the job",
+        "fr": "Être à la hauteur"
+       },
+       "why": {
+        "en": "« Être à la hauteur »: to be able to do what is asked of you. « À la portée » and « à la mesure » need « de »: « un travail à la portée de tous ».",
+        "fr": "« Être à la hauteur », c’est être capable de faire ce qu’on attend de vous. « À la portée » et « à la mesure » demandent « de » : « un travail à la portée de tous »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "recul",
+        "retard",
+        "relief",
+        "volume"
+       ],
+       "point": {
+        "en": "Stepping back: prendre du recul",
+        "fr": "Voir les choses de plus loin : prendre du recul"
+       },
+       "why": {
+        "en": "« Prendre du recul »: to look at a situation calmly, as if from a distance; « vus de l’extérieur » says it again. « Prendre du retard » is to fall behind with one’s work.",
+        "fr": "« Prendre du recul », c’est regarder une situation calmement, comme de loin ; « vus de l’extérieur » le confirme. « Prendre du retard », c’est ne plus être à jour dans son travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "shop-sign-thesis",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Sept ans de boutiques",
+      "text": "Sa thèse portait sur les enseignes des boutiques : un sujet que sa famille jugeait cocasse et son directeur, prometteur. Sept années durant, elle a photographié, daté, comparé ; à la fin, son ____ (1) comptait quatre mille images, de la botte du cordonnier à la clé du serrurier. Le jour de la ____ (2), le jury a salué l’ampleur du travail, puis s’est acharné deux heures sur une note de bas de page. Elle en est sortie docteure, et convaincue que l’estime n’exclut pas la cruauté."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "corpus",
+        "cursus",
+        "opus",
+        "campus"
+       ],
+       "point": {
+        "en": "Latin words at university",
+        "fr": "Les mots latins de l’université"
+       },
+       "why": {
+        "en": "« Un corpus » is the body of documents that a researcher studies, here « quatre mille images ». « Un cursus » is the course of studies from one year to the next.",
+        "fr": "« Un corpus » est l’ensemble des documents qu’étudie un chercheur, ici « quatre mille images ». « Un cursus » est la suite des études, d’une année à l’autre."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "soutenance",
+        "plaidoirie",
+        "consultation",
+        "prédication"
+       ],
+       "point": {
+        "en": "The day of the thesis",
+        "fr": "La soutenance de thèse"
+       },
+       "why": {
+        "en": "A student presents a thesis to « le jury » on the day of « la soutenance ». « Une plaidoirie » is the speech of a lawyer in court.",
+        "fr": "On présente sa thèse devant « le jury » le jour de « la soutenance ». « Une plaidoirie » est le discours d’un avocat au tribunal."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

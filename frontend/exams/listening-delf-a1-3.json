@@ -1,0 +1,295 @@
+{
+  "id": "listening-delf-a1-3",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A1",
+  "n": 3,
+  "seconds": 900,
+  "theme": {
+    "en": "A new time at the hairdresser’s, offers at the supermarket, flowers to deliver, five places in town",
+    "fr": "Un nouveau rendez-vous chez le coiffeur, des promotions au supermarché, des fleurs à livrer, cinq lieux de la ville"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a big round bouquet of coral, saffron and cream paper flowers in a cobalt vase, a small cream delivery van beside it, a pair of cobalt scissors with rounded handles lying on a cream block, and a saffron bag with three coral apples, soft studio light. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"LE BOUQUET\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A message from the hairdresser’s", "fr": "Exercice 1 – Le message du salon de coiffure" },
+      "say": "Vous habitez à Québec. Vous écoutez ce message sur votre téléphone. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 4,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "services",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "A hairdresser’s calls a customer to change an appointment", "fr": "Un salon de coiffure appelle un client pour changer un rendez-vous" },
+            "lines": [
+              { "v": "f2", "t": "Bonjour, ici Linh, du salon de coiffure Les Ciseaux bleus. Vous avez rendez-vous mercredi, à dix heures, avec Cédric. Mais Cédric est en vacances cette semaine. Est-ce que vous pouvez venir jeudi, à quatorze heures, avec Chloé ? Et attention, nous avons un nouveau salon ! Il n’est pas à côté de la gare, il est en face de la poste. Rappelez-moi aujourd’hui, s’il vous plaît. Merci, et bonne journée !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que Linh change votre rendez-vous ?",
+              "options": ["Cédric n’est pas là.", "Chloé est malade.", "Le salon est fermé."],
+              "points": 1,
+              "why": {
+                "en": "« Cédric est en vacances cette semaine »: he does not work on Wednesday. Chloé is not ill: she can see you on Thursday.",
+                "fr": "« Cédric est en vacances cette semaine » : il ne travaille pas mercredi. Chloé n’est pas malade : elle travaille jeudi."
+              }
+            },
+            {
+              "q": "Quand est le nouveau rendez-vous ?",
+              "options": ["Jeudi à 14 h.", "Jeudi à 10 h.", "Mercredi à 10 h."],
+              "points": 1,
+              "why": {
+                "en": "Linh asks if you can come « jeudi, à quatorze heures ». « Mercredi, à dix heures » is the first appointment, the one with Cédric.",
+                "fr": "Linh demande si vous pouvez venir « jeudi, à quatorze heures ». « Mercredi, à dix heures », c’est le premier rendez-vous, avec Cédric."
+              }
+            },
+            {
+              "q": "Où est le nouveau salon ?",
+              "options": ["En face de la poste.", "En face de la gare.", "À côté de la gare."],
+              "points": 1,
+              "why": {
+                "en": "The new salon « est en face de la poste ». It is not near the station: « Il n’est pas à côté de la gare ».",
+                "fr": "Le nouveau salon « est en face de la poste ». Ce n’est pas près de la gare : « Il n’est pas à côté de la gare »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez faire aujourd’hui ?",
+              "options": ["Téléphoner à Linh.", "Écrire à Cédric.", "Passer à la poste."],
+              "points": 1,
+              "why": {
+                "en": "Linh says « Rappelez-moi aujourd’hui »: you must call her back. The post office only helps you find the salon.",
+                "fr": "Linh dit : « Rappelez-moi aujourd’hui ». Il faut donc téléphoner. La poste aide seulement à trouver le salon."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – An announcement at the supermarket", "fr": "Exercice 2 – Une annonce au supermarché" },
+      "say": "Vous faites vos courses dans un supermarché, à Tours. Vous écoutez cette annonce. Lisez les questions, écoutez l’annonce, puis répondez.",
+      "points": 5,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "shopping",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "An announcement about special offers, in a supermarket", "fr": "Une annonce pour des promotions, dans un supermarché" },
+            "lines": [
+              { "v": "m1", "t": "Chers clients, bonjour ! Aujourd’hui, le sac de pommes est à trois euros, et pas à cinq ! Mais attention, c’est seulement jusqu’à midi. Et pour le pain, vous achetez deux baguettes et la troisième est gratuite ! Cet après-midi, à seize heures, notre ami Rachid prépare une soupe de poisson devant vous, à côté des caisses. Et n’oubliez pas : demain, le magasin est fermé. Bonnes courses !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Aujourd’hui, combien coûte le sac de pommes ?",
+              "options": ["2 euros.", "3 euros.", "5 euros."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Today the bag is « à trois euros, et pas à cinq »: five euros is the usual price. « Deux » is for the baguettes.",
+                "fr": "Aujourd’hui, le sac est « à trois euros, et pas à cinq » : cinq euros, c’est le prix normal. « Deux », c’est pour les baguettes."
+              }
+            },
+            {
+              "q": "Quand est la promotion sur les pommes ?",
+              "options": ["Ce matin.", "Cet après-midi.", "Demain."],
+              "points": 1,
+              "why": {
+                "en": "The offer is « seulement jusqu’à midi »: it stops at noon, so it is this morning. In the afternoon, there is a cooking show, and tomorrow the shop is closed.",
+                "fr": "La promotion est « seulement jusqu’à midi » : c’est donc ce matin. L’après-midi, il y a la soupe de Rachid, et demain, le magasin est fermé."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui est gratuit ?",
+              "options": ["Une baguette.", "Un sac de pommes.", "Un poisson."],
+              "points": 1,
+              "why": {
+                "en": "« Vous achetez deux baguettes et la troisième est gratuite »: you pay for two, and the third one is free. The apples are cheaper, but you must pay for them.",
+                "fr": "« Vous achetez deux baguettes et la troisième est gratuite ». Les pommes sont moins chères, mais il faut payer."
+              }
+            },
+            {
+              "q": "Que fait Rachid à seize heures ?",
+              "options": ["Il fait la cuisine.", "Il vend du poisson.", "Il travaille à la caisse."],
+              "points": 2,
+              "why": {
+                "en": "Rachid « prépare une soupe de poisson » in front of the customers: he is cooking. He is « à côté des caisses », but he does not work at the checkout.",
+                "fr": "Rachid « prépare une soupe de poisson » devant les clients : il fait la cuisine. Il est « à côté des caisses », mais il ne travaille pas à la caisse."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A message at work", "fr": "Exercice 3 – Un message au travail" },
+      "say": "Vous travaillez pour un magasin de fleurs, à Fribourg, en Suisse. Votre responsable vous laisse ce message. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "work",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "Hélène, who runs a flower shop, explains the deliveries of the morning", "fr": "Hélène, responsable d’un magasin de fleurs, explique les livraisons du matin" },
+            "lines": [
+              { "v": "f3", "t": "Bonjour, c’est Hélène. Vous avez deux livraisons ce matin. D’abord, allez à l’hôtel des Tilleuls avec les roses rouges. C’est pour un mariage. Après, apportez les fleurs jaunes à madame Rey, rue des Écoles. Elle habite au troisième étage. Montez à pied, l’ascenseur ne marche pas. Les fleurs blanches, c’est pour demain. Attention, il pleut : ne prenez pas le vélo, prenez la voiture. Et quand c’est fini, appelez-moi. Je suis au marché jusqu’à midi. Merci !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Où allez-vous d’abord ?",
+              "options": ["À l’hôtel.", "À l’école.", "Au marché."],
+              "points": 1,
+              "why": {
+                "en": "« D’abord, allez à l’hôtel des Tilleuls. » « Rue des Écoles » is only the address of madame Rey, and it is Hélène who is at the market.",
+                "fr": "« D’abord, allez à l’hôtel des Tilleuls. » « Rue des Écoles », c’est seulement l’adresse de madame Rey, et c’est Hélène qui est au marché."
+              }
+            },
+            {
+              "q": "Quelles fleurs sont pour madame Rey ?",
+              "options": ["Les fleurs jaunes.", "Les fleurs rouges.", "Les fleurs blanches."],
+              "points": 1,
+              "why": {
+                "en": "« Apportez les fleurs jaunes à madame Rey. » The red roses are for the wedding, at the hotel, and the white flowers are for tomorrow.",
+                "fr": "« Apportez les fleurs jaunes à madame Rey. » Les roses rouges sont pour le mariage, à l’hôtel, et les fleurs blanches, c’est pour demain."
+              }
+            },
+            {
+              "q": "Comment allez-vous rue des Écoles ?",
+              "options": ["En voiture.", "À vélo.", "À pied."],
+              "points": 2,
+              "why": {
+                "en": "It is raining: « ne prenez pas le vélo, prenez la voiture ». « Montez à pied » is only for the stairs in madame Rey’s building, because the lift does not work.",
+                "fr": "Il pleut : « ne prenez pas le vélo, prenez la voiture ». « Montez à pied », c’est seulement pour l’escalier, chez madame Rey, parce que l’ascenseur ne marche pas."
+              }
+            },
+            {
+              "q": "Après les livraisons, qu’est-ce que vous faites ?",
+              "options": ["Vous téléphonez à Hélène.", "Vous retrouvez Hélène au marché.", "Vous préparez les fleurs blanches."],
+              "points": 2,
+              "why": {
+                "en": "« Quand c’est fini, appelez-moi »: you call Hélène. She is at the market, but she does not ask you to come. The white flowers are for tomorrow.",
+                "fr": "« Quand c’est fini, appelez-moi » : vous téléphonez à Hélène. Elle est au marché, mais elle ne vous demande pas de venir. Les fleurs blanches, c’est pour demain."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Five little dialogues", "fr": "Exercice 4 – Cinq petits dialogues" },
+      "say": "Vous écoutez cinq petits dialogues. Regardez les six images, écoutez les dialogues, puis choisissez l’image de chaque dialogue. Attention, il y a une image en plus.",
+      "points": 10,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "town life",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "layout": "match",
+          "choices": ["Image A", "Image B", "Image C", "Image D", "Image E", "Image F"],
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "At a hotel, at a garage, in a garden, at the library, in a shoe shop", "fr": "À l’hôtel, au garage, dans un jardin, à la bibliothèque, dans un magasin de chaussures" },
+            "picture": "A panel of six separate drawings in two rows of three, with thin white space between them, each with its letter in a small white circle in its top left corner: A, B, C on the top row, D, E, F on the bottom row. Same warm realistic illustration style. A: a vegetable garden, an older woman showing green tomatoes on a plant to a young man in white trainers, a watering can beside them. B: a hotel reception desk, a young woman with a suitcase in front of a male receptionist who is holding out a key. C: a sports stadium, runners on a red track and people sitting in the stands. D: a shoe shop, a young woman sitting and trying on a pair of trainers, a male shop assistant holding a shoe box, shelves of shoes behind them. E: a library, an older man in front of a woman librarian at her desk, people reading at tables and tall bookshelves behind them. F: a garage, a man standing beside his car with its bonnet open, a woman mechanic in blue overalls looking at the engine. No other text.",
+            "dialogues": [
+              [
+                { "v": "m4", "t": "Bonsoir, madame. Vous avez une réservation ?" },
+                { "v": "f2", "t": "Oui, pour deux nuits, au nom de Rokia Camara." },
+                { "v": "m4", "t": "Voilà votre clé, chambre vingt et un." },
+                { "v": "f2", "t": "Merci. Et le petit-déjeuner, c’est où ?" },
+                { "v": "m4", "t": "Dans le jardin, à partir de sept heures." }
+              ],
+              [
+                { "v": "m1", "t": "Bonjour. Ma voiture fait un bruit bizarre." },
+                { "v": "f1", "t": "Ah oui, je vois le problème." },
+                { "v": "m1", "t": "C’est long ? Ma femme m’attend à l’hôtel !" },
+                { "v": "f1", "t": "Désolée, monsieur. Revenez ce soir." }
+              ],
+              [
+                { "v": "f3", "t": "Hugo, viens voir mes tomates !" },
+                { "v": "m2", "t": "Mais elles sont vertes, mamie !" },
+                { "v": "f3", "t": "Oui, et elles ont soif. Tu m’aides ? L’eau est là." },
+                { "v": "m2", "t": "D’accord, mais pas avec mes chaussures blanches !" }
+              ],
+              [
+                { "v": "m3", "t": "Vous avez un livre sur les vieilles voitures ?" },
+                { "v": "f4", "t": "Oui, là-bas, à gauche. Vous pouvez le garder trois semaines." },
+                { "v": "m3", "t": "Trois semaines ? C’est super !" },
+                { "v": "f4", "t": "Moins fort, monsieur ! Les gens lisent." }
+              ],
+              [
+                { "v": "f2", "t": "Aïe ! Non, elles sont trop petites." },
+                { "v": "m1", "t": "Je vous donne le quarante ?" },
+                { "v": "f2", "t": "Oui, en bleu, s’il vous plaît." },
+                { "v": "m1", "t": "C’est pour marcher en ville ?" },
+                { "v": "f2", "t": "Non, pour courir au stade, avec mon club." }
+              ]
+            ]
+          },
+          "qs": [
+            {
+              "answer": 1,
+              "points": 2,
+              "why": {
+                "en": "« Une réservation », « pour deux nuits », « Voilà votre clé »: the woman is arriving at a hotel. The garden is only the place for breakfast.",
+                "fr": "« Une réservation », « pour deux nuits », « Voilà votre clé » : la femme arrive à l’hôtel. Le jardin, c’est seulement pour le petit-déjeuner."
+              }
+            },
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "« Ma voiture fait un bruit bizarre »: the man is at the garage with his car. His wife is at the hotel, and she is waiting for him.",
+                "fr": "« Ma voiture fait un bruit bizarre » : l’homme est au garage avec sa voiture. À l’hôtel, il y a sa femme."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 2,
+              "why": {
+                "en": "The tomatoes are still green and need water: « elles ont soif ». Hugo and his grandmother are in the garden. The white shoes are Hugo’s own shoes, not shoes in a shop.",
+                "fr": "Les tomates sont vertes et « elles ont soif » : Hugo et sa grand-mère sont dans le jardin. Les chaussures blanches sont à Hugo, elles ne sont pas dans un magasin."
+              }
+            },
+            {
+              "answer": 4,
+              "points": 2,
+              "why": {
+                "en": "You can keep the book « trois semaines », and « Les gens lisent »: they are at the library. The man speaks of cars, but he is looking for a book.",
+                "fr": "On peut garder le livre « trois semaines », et « Les gens lisent » : ils sont à la bibliothèque. L’homme parle de voitures, mais il cherche un livre."
+              }
+            },
+            {
+              "answer": 3,
+              "points": 2,
+              "why": {
+                "en": "« Elles sont trop petites », « le quarante », « pour courir »: the woman is trying on shoes in a shop. She will go to the stadium later, with her club.",
+                "fr": "« Elles sont trop petites », « le quarante », « pour courir » : la femme essaie des chaussures dans un magasin. Le stade, c’est pour plus tard, avec son club."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

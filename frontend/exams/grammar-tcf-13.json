@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-13",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 13,
+  "seconds": 900,
+  "theme": {
+    "en": "A lost parrot, a village cinema with a fresh coat of paint, young rowers, a she-wolf in the forest",
+    "fr": "Un perroquet perdu, un cinéma de village repeint à neuf, de jeunes rameurs, une louve dans la forêt"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large parrot built of smooth coral, saffron and cobalt geometric shapes, perched on the open door of an empty round cream birdcage, one single coral feather floating in the air, a small stack of cobalt cubes beside the cage, soft studio light. One short headline in bold cream letters at the top: \"LE PERROQUET\". Lower left corner left empty. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "invitation",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Denis et moi, nous ___ à la maison ce soir : venez dîner !",
+              "options": [
+                "sommes",
+                "êtes",
+                "sont",
+                "avons"
+              ],
+              "point": {
+                "en": "Être in the present",
+                "fr": "Être au présent"
+              },
+              "why": {
+                "en": "« Denis et moi » = « nous »: « nous sommes à la maison ». « Nous avons » comes from « avoir »: « nous avons une maison ».",
+                "fr": "« Denis et moi » = « nous » : « nous sommes à la maison ». « Nous avons » vient de « avoir » : « nous avons une maison »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "town",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un touriste a soif et cherche un café. Vous lui dites :",
+              "options": [
+                "Il y a deux cafés dans cette rue.",
+                "Il y ont deux cafés dans cette rue.",
+                "Ils sont deux cafés dans cette rue.",
+                "Il a deux cafés dans cette rue."
+              ],
+              "point": {
+                "en": "Il y a",
+                "fr": "Il y a"
+              },
+              "why": {
+                "en": "To say that something is somewhere, we use « il y a ». It does not change before a plural noun: « il y a deux cafés ».",
+                "fr": "Pour dire qu’une chose existe quelque part, on emploie « il y a ». Cette expression ne change pas devant un pluriel : « il y a deux cafés »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "pets",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ma sœur a un chat et un chien :]] [[un chat est noir]] [[et le chien]] [[est blanc]].",
+              "answer": 1,
+              "fix": "le chat est noir",
+              "point": {
+                "en": "Un, then le",
+                "fr": "Un, puis le"
+              },
+              "why": {
+                "en": "The first time, we say « un chat ». After that, we know which cat it is: « le chat est noir », like « le chien est blanc ».",
+                "fr": "La première fois, on dit « un chat ». Ensuite, on sait de quel chat on parle : « le chat est noir », comme « le chien est blanc »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous travaillez dans une agence immobilière. Vous montrez un logement à un client et vous lui dites :",
+              "options": [
+                "C’est l’appartement le plus clair de l’immeuble.",
+                "C’est l’appartement plus clair de l’immeuble.",
+                "C’est l’appartement le plus clair que l’immeuble.",
+                "C’est l’appartement la plus claire de l’immeuble."
+              ],
+              "point": {
+                "en": "The superlative",
+                "fr": "Le superlatif"
+              },
+              "why": {
+                "en": "The superlative is « le plus » + adjective + « de »: « le plus clair de l’immeuble ». « Plus… que » compares two things: « plus clair que l’autre ».",
+                "fr": "Le superlatif se forme avec « le plus » + adjectif + « de » : « le plus clair de l’immeuble ». « Plus… que » compare deux choses : « plus clair que l’autre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "library",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La bibliothèque est ouverte]] [[tous les soirs,]] [[mais elle est fermée]] [[tout la matinée]].",
+              "answer": 3,
+              "fix": "toute la matinée",
+              "point": {
+                "en": "Tout, toute, tous, toutes",
+                "fr": "Tout, toute, tous, toutes"
+              },
+              "why": {
+                "en": "« Matinée » is feminine singular: « toute la matinée ». « Soirs » is masculine plural: « tous les soirs ».",
+                "fr": "« Matinée » est féminin singulier : « toute la matinée ». « Soirs » est masculin pluriel : « tous les soirs »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "keys",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre amie Leïla cherche ses clés. Elles sont sur l’étagère, en face de vous. Vous lui dites :",
+              "options": [
+                "Tes clés ? Je les vois d’ici !",
+                "Tes clés ? Je leur vois d’ici !",
+                "Tes clés ? Je la vois d’ici !",
+                "Tes clés ? Je vois les d’ici !"
+              ],
+              "point": {
+                "en": "Le, la, les before the verb",
+                "fr": "Le, la, les devant le verbe"
+              },
+              "why": {
+                "en": "We say « voir quelque chose »: the pronoun is « le », « la » or « les », before the verb. « Tes clés » is plural: « je les vois ». « Leur » replaces « à » + people.",
+                "fr": "On dit « voir quelque chose » : le pronom est « le », « la » ou « les », devant le verbe. « Tes clés » est au pluriel : « je les vois ». « Leur » remplace « à » + des personnes."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "cinema",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Le cinéma du village a été repeint par les habitants.**",
+              "options": [
+                "Les habitants ont repeint le cinéma du village.",
+                "Les habitants ont fait repeindre le cinéma du village.",
+                "Les habitants vont repeindre le cinéma du village.",
+                "Les habitants ont voulu repeindre le cinéma du village."
+              ],
+              "point": {
+                "en": "The passive",
+                "fr": "La voix passive"
+              },
+              "why": {
+                "en": "In the passive, « par » introduces the people who do the action: the villagers repainted it themselves. « Ils ont fait repeindre » would mean that someone else did the work.",
+                "fr": "À la voix passive, « par » introduit ceux qui font l’action : les habitants l’ont repeint eux-mêmes. « Ils ont fait repeindre » voudrait dire que d’autres ont fait le travail."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "rowing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Après ranger les bateaux,]] [[les jeunes du club d’aviron]] [[boivent un chocolat chaud]] [[avant de rentrer chez eux]].",
+              "answer": 0,
+              "fix": "Après avoir rangé les bateaux",
+              "point": {
+                "en": "Après avoir, avant de",
+                "fr": "Après avoir, avant de"
+              },
+              "why": {
+                "en": "« Après » takes the past infinitive, because the action is over: « après avoir rangé ». « Avant de » takes the simple infinitive: « avant de rentrer ».",
+                "fr": "« Après » est suivi de l’infinitif passé, car l’action est terminée : « après avoir rangé ». « Avant de » est suivi de l’infinitif simple : « avant de rentrer »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "childcare",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Je travaille tard : il faut que mon frère ___ chercher Sarah à la crèche.",
+              "options": [
+                "aille",
+                "va",
+                "ira",
+                "aller"
+              ],
+              "point": {
+                "en": "Il faut que + subjunctive",
+                "fr": "Il faut que + subjonctif"
+              },
+              "why": {
+                "en": "« Il faut que » takes the subjunctive, and the one of « aller » is irregular: « qu’il aille ». The infinitive is only used without « que »: « il faut aller ».",
+                "fr": "« Il faut que » est suivi du subjonctif, et celui de « aller » est irrégulier : « qu’il aille ». L’infinitif s’emploie seulement sans « que » : « il faut aller »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "friendship",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Agathe m’en veut encore **de ne pas l’avoir prévenue**.",
+              "options": [
+                "parce que je ne l’ai pas prévenue",
+                "parce que je l’avais déjà prévenue",
+                "parce qu’elle a oublié de me prévenir",
+                "pour que je la prévienne à temps"
+              ],
+              "point": {
+                "en": "The past infinitive",
+                "fr": "L’infinitif passé"
+              },
+              "why": {
+                "en": "« De ne pas l’avoir prévenue » gives the reason for her anger, something I did not do. « L’ » is Agathe, as the -e of « prévenue » shows.",
+                "fr": "« De ne pas l’avoir prévenue » donne la raison de sa colère, une chose que je n’ai pas faite. « L’ » désigne Agathe, comme le montre le -e de « prévenue »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "choir",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La chorale paie le voyage]] [[et les deux nuits d’hôtel ;]] [[quand aux repas,]] [[chacun les règle sur place]].",
+              "answer": 2,
+              "fix": "quant aux repas",
+              "point": {
+                "en": "Quant à or quand",
+                "fr": "Quant à ou quand"
+              },
+              "why": {
+                "en": "« Quant à », with a -t, means « en ce qui concerne »: « quant aux repas ». « Quand », with a -d, is about time.",
+                "fr": "« Quant à », avec un -t, signifie « en ce qui concerne » : « quant aux repas ». « Quand », avec un -d, parle du temps."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "neighbourhood",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous préparez un repas de quartier en plein air ; seule la pluie pourrait vous faire changer d’avis. Vous écrivez aux voisins :",
+              "options": [
+                "Nous mangerons dehors, à moins qu’il ne pleuve.",
+                "Nous mangerons dehors, pourvu qu’il pleuve.",
+                "Nous mangerons dehors, à moins qu’il ne pleuvra.",
+                "Nous mangerons dehors, même s’il pleut."
+              ],
+              "point": {
+                "en": "À moins que, pourvu que",
+                "fr": "À moins que, pourvu que"
+              },
+              "why": {
+                "en": "« À moins que » + subjunctive introduces the one thing that can change the plan; this « ne » is not a negative. « Pourvu qu’il pleuve » would make rain necessary.",
+                "fr": "« À moins que » + subjonctif introduit la seule chose qui peut changer le projet ; ce « ne » n’est pas une négation. « Pourvu qu’il pleuve » rendrait la pluie nécessaire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "lost-bird",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Une récompense sera remise à ___ retrouvera le perroquet de Désiré.",
+              "options": [
+                "qui",
+                "celui",
+                "lequel",
+                "quel"
+              ],
+              "point": {
+                "en": "Qui without an antecedent",
+                "fr": "Qui sans antécédent"
+              },
+              "why": {
+                "en": "Used alone, « qui » can mean « the person who »: « à qui retrouvera le perroquet ». « Celui » would need a relative after it: « à celui qui retrouvera ».",
+                "fr": "Employé seul, « qui » peut signifier « la personne qui » : « à qui retrouvera le perroquet ». « Celui » demanderait un relatif après lui : « à celui qui retrouvera »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "nature",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Une louve **se serait installée** dans la forêt communale.",
+              "options": [
+                "s’est, dit-on, installée",
+                "s’est bel et bien installée",
+                "finira par s’installer",
+                "aurait voulu s’installer"
+              ],
+              "point": {
+                "en": "The conditional of unconfirmed news",
+                "fr": "Le conditionnel de l’information non confirmée"
+              },
+              "why": {
+                "en": "In the news, the past conditional reports a fact that nobody has confirmed: « on dit qu’elle s’est installée ». « Bel et bien » would present it as certain.",
+                "fr": "Dans la presse, le conditionnel passé rapporte un fait que personne n’a confirmé : « on dit qu’elle s’est installée ». « Bel et bien » le présenterait comme certain."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "argument",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quand bien même tu aies raison,]] [[ce n’était ni le lieu]] [[ni le moment]] [[de le lui dire]].",
+              "answer": 0,
+              "fix": "Quand bien même tu aurais raison",
+              "point": {
+                "en": "Quand bien même + conditional",
+                "fr": "Quand bien même + conditionnel"
+              },
+              "why": {
+                "en": "« Quand bien même » means « even if » and takes the conditional: « tu aurais raison ». The subjunctive follows « bien que »: « bien que tu aies raison ».",
+                "fr": "« Quand bien même » signifie « même si » et se construit avec le conditionnel : « tu aurais raison ». Le subjonctif suit « bien que » : « bien que tu aies raison »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "festival",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Organisé par des bénévoles,]] [[ce festival de contes]] [[attire chaque été]] [[quelques trois mille curieux]].",
+              "answer": 3,
+              "fix": "quelque trois mille curieux",
+              "point": {
+                "en": "Quelque before a number",
+                "fr": "Quelque devant un nombre"
+              },
+              "why": {
+                "en": "Before a number, « quelque » means « environ »; it is an adverb and never changes: « quelque trois mille curieux ». It takes an -s when it means « plusieurs »: « quelques curieux ».",
+                "fr": "Devant un nombre, « quelque » signifie « environ » ; c’est un adverbe invariable : « quelque trois mille curieux ». Il prend un -s quand il signifie « plusieurs » : « quelques curieux »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "family-news",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "C’est à la plus jeune des sœurs **qu’échut** la tâche d’annoncer la nouvelle.",
+              "options": [
+                "que revint",
+                "qu’échappa",
+                "que déplut",
+                "que fut épargnée"
+              ],
+              "point": {
+                "en": "The verb échoir",
+                "fr": "Le verbe échoir"
+              },
+              "why": {
+                "en": "« Échut » is the past historic of « échoir »: something falls to someone, by chance or by sharing, « lui revient ». The verb « échapper » would give « échappa ».",
+                "fr": "« Échut » est le passé simple de « échoir » : une chose échoit à quelqu’un quand elle lui revient, par le sort ou par un partage. Le verbe « échapper » donnerait « échappa »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "debate",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Avoir de bonnes idées ne suffit pas ; ___ savoir les défendre.",
+              "options": [
+                "encore faut-il",
+                "encore il faut",
+                "encore qu’il faille",
+                "encore faille-t-il"
+              ],
+              "point": {
+                "en": "Encore + inversion",
+                "fr": "Encore + inversion"
+              },
+              "why": {
+                "en": "At the head of a clause, « encore » adds one more condition and puts the subject after the verb: « encore faut-il ». « Encore que » + subjunctive means « although », which does not follow from « ne suffit pas ».",
+                "fr": "En tête de proposition, « encore » ajoute une condition et entraîne l’inversion du sujet : « encore faut-il ». « Encore que » + subjonctif signifie « bien que », ce qui ne s’enchaîne pas avec « ne suffit pas »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

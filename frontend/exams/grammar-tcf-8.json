@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-8",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 8,
+  "seconds": 900,
+  "theme": {
+    "en": "A bakery, a medical laboratory, a community radio, a music school: time, questions, purpose, formal turns of phrase",
+    "fr": "Une boulangerie, un laboratoire d’analyses, une radio associative, une école de musique : heure, questions, but, tournures soutenues"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a round saffron loaf with a cross cut on top, three cream baguettes standing in a coral basket, a cobalt oven block with a small open door, a cream rolling pin lying in front, soft studio light. One short headline at the top in bold cream letters: \"LE FOURNIL\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Si la phrase est coupée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "library",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "La bibliothèque ferme à 19 h 30. Un ami vous demande à quelle heure elle ferme. Vous répondez :",
+              "options": [
+                "Elle ferme à sept heures et demie.",
+                "Elle ferme à sept heures et quart.",
+                "Elle ferme sept heures et demie.",
+                "Elle ferme à sept et demie."
+              ],
+              "point": {
+                "en": "Telling the time",
+                "fr": "Dire l’heure"
+              },
+              "why": {
+                "en": "19 h 30 is « sept heures et demie ». To say when, we need « à » and the word « heures »: « à sept heures et demie ». « Sept heures et quart » is 19 h 15.",
+                "fr": "19 h 30, c’est « sept heures et demie ». Pour dire quand, il faut « à » et le mot « heures » : « à sept heures et demie ». « Sept heures et quart », c’est 19 h 15."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "introductions",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Voici ma amie Rokia.]] [[Elle est professeure]] [[dans mon école]] [[de musique]].",
+              "answer": 0,
+              "fix": "Voici mon amie Rokia",
+              "point": {
+                "en": "Mon, ma, mes",
+                "fr": "Mon, ma, mes"
+              },
+              "why": {
+                "en": "« Amie » is feminine, but it begins with a vowel: we say « mon amie », like « mon école ». « Ma » comes before a consonant: « ma sœur ».",
+                "fr": "« Amie » est féminin, mais commence par une voyelle : on dit « mon amie », comme « mon école ». « Ma » se place devant une consonne : « ma sœur »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "bakery",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "À la boulangerie : « Mes filles ___ deux pains au chocolat, s’il vous plaît. »",
+              "options": [
+                "veulent",
+                "veut",
+                "voulent",
+                "veux"
+              ],
+              "point": {
+                "en": "Vouloir in the present",
+                "fr": "Vouloir au présent"
+              },
+              "why": {
+                "en": "For « mes filles », the form is the one of « elles »: « elles veulent ». « Veut » is for one person: « ma fille veut ». « Voulent » does not exist.",
+                "fr": "Pour « mes filles », on prend la forme de « elles » : « elles veulent ». « Veut » va avec une seule personne : « ma fille veut ». « Voulent » n’existe pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "medical-tests",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le matin de la prise de sang, **il ne faut pas** boire de café.",
+              "options": [
+                "vous ne devez pas",
+                "vous n’avez pas besoin de",
+                "vous n’avez pas envie de",
+                "vous n’aimez pas"
+              ],
+              "point": {
+                "en": "Il faut and devoir",
+                "fr": "Il faut et devoir"
+              },
+              "why": {
+                "en": "« Il ne faut pas » forbids something, like « vous ne devez pas ». « Vous n’avez pas besoin de » leaves the choice: you can have some if you like.",
+                "fr": "« Il ne faut pas » interdit quelque chose, comme « vous ne devez pas ». « Vous n’avez pas besoin de » laisse le choix : on peut en boire si on le souhaite."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "swimming-pool",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "— Vous allez à la piscine ce soir ? — Non, nous ___ allons demain matin.",
+              "options": [
+                "y",
+                "en",
+                "la",
+                "leur"
+              ],
+              "point": {
+                "en": "Y for a place",
+                "fr": "Y pour un lieu"
+              },
+              "why": {
+                "en": "« Y » replaces « à » + a place: « nous allons à la piscine », « nous y allons ». « En » replaces « de » + a place: « nous en venons ».",
+                "fr": "« Y » remplace « à » + un lieu : « nous allons à la piscine », « nous y allons ». « En » remplace « de » + un lieu : « nous en venons »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "radio",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Demain matin, Samir]] [[viendra à la radio]] [[et il répondera]] [[à vos questions]].",
+              "answer": 2,
+              "fix": "et il répondra",
+              "point": {
+                "en": "Simple future",
+                "fr": "Le futur simple"
+              },
+              "why": {
+                "en": "For almost all verbs in -re, the infinitive loses its final « e » in the future: « répondre », « il répondra ». « Viendra » is right: it is the irregular future of « venir ».",
+                "fr": "Pour presque tous les verbes en -re, l’infinitif perd son « e » final au futur : « répondre », « il répondra ». « Viendra » est juste : c’est le futur irrégulier de « venir »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "music-lessons",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous voulez inscrire votre fils Arthur à l’école de musique. Vous téléphonez et vous demandez :",
+              "options": [
+                "Pouvez-vous me dire quand les cours commencent ?",
+                "Pouvez-vous me dire quand les cours commencent-ils ?",
+                "Pouvez-vous me dire quand commencent-ils, les cours ?",
+                "Pouvez-vous me dire que les cours commencent quand ?"
+              ],
+              "point": {
+                "en": "Indirect question",
+                "fr": "L’interrogation indirecte"
+              },
+              "why": {
+                "en": "After « pouvez-vous me dire », the question is inside the sentence, so we do not add « -ils » after the verb: « quand les cours commencent ». « Commencent-ils » belongs to a direct question: « Quand les cours commencent-ils ? ».",
+                "fr": "Après « pouvez-vous me dire », la question est à l’intérieur de la phrase, on n’ajoute donc pas « -ils » après le verbe : « quand les cours commencent ». « Commencent-ils » va dans une question directe : « Quand les cours commencent-ils ? »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "neighbourhood",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "C’est la nouvelle boulangerie ___ tout le quartier parle : on y fait la queue dès sept heures.",
+              "options": [
+                "dont",
+                "que",
+                "qui",
+                "à laquelle"
+              ],
+              "point": {
+                "en": "Dont",
+                "fr": "Dont"
+              },
+              "why": {
+                "en": "We say « parler de » something, and « dont » replaces « de » + noun: « la boulangerie dont tout le quartier parle ». « Que » goes with a verb without « de »: « la boulangerie que tout le quartier adore ».",
+                "fr": "On dit « parler de » quelque chose, et « dont » remplace « de » + nom : « la boulangerie dont tout le quartier parle ». « Que » va avec un verbe sans « de » : « la boulangerie que tout le quartier adore »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "opening-hours",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le laboratoire ouvre à six heures et demie]] [[pour que les patients]] [[peuvent passer]] [[avant d’aller au travail]].",
+              "answer": 2,
+              "fix": "puissent passer",
+              "point": {
+                "en": "Pour que + subjunctive",
+                "fr": "Pour que + subjonctif"
+              },
+              "why": {
+                "en": "« Pour que » expresses a purpose and takes the subjunctive: « pour que les patients puissent passer ». With one subject for both verbs, we use « pour » or « afin de » + infinitive: « ils viennent tôt afin de ne pas attendre ».",
+                "fr": "« Pour que » exprime un but et demande le subjonctif : « pour que les patients puissent passer ». Si les deux verbes ont le même sujet, on emploie « pour » ou « afin de » + infinitif : « ils viennent tôt afin de ne pas attendre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "results",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre prise de sang date de dix jours et vous attendez encore. Vous écrivez au laboratoire :",
+              "options": [
+                "Je n’ai toujours pas reçu mes résultats.",
+                "Je n’ai pas toujours reçu mes résultats.",
+                "Je n’ai reçu toujours pas mes résultats.",
+                "Je n’ai pas reçu toujours mes résultats."
+              ],
+              "point": {
+                "en": "Place of the adverb: toujours pas",
+                "fr": "La place de l’adverbe : toujours pas"
+              },
+              "why": {
+                "en": "« Toujours pas », right after the auxiliary, says that the wait is not over. « Pas toujours » has another meaning: the results came some of the time, but not every time.",
+                "fr": "« Toujours pas », juste après l’auxiliaire, indique que l’attente continue. « Pas toujours » a un autre sens : les résultats sont arrivés certaines fois, mais pas à chaque fois."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "radio-show",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Raymond est un fidèle auditeur ___ la radio doit l’idée de cette émission.",
+              "options": [
+                "auquel",
+                "duquel",
+                "dont",
+                "lequel"
+              ],
+              "point": {
+                "en": "Auquel, duquel",
+                "fr": "Auquel, duquel"
+              },
+              "why": {
+                "en": "We say « devoir quelque chose à quelqu’un »: « à » + « lequel » gives « auquel » (for a person, « à qui » is right too). « Dont » and « duquel » need a verb with « de »: « un auditeur dont on parle souvent ».",
+                "fr": "On dit « devoir quelque chose à quelqu’un » : « à » + « lequel » donne « auquel » (pour une personne, « à qui » est juste aussi). « Dont » et « duquel » demandent un verbe construit avec « de » : « un auditeur dont on parle souvent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Élodie et son frère]] [[se sont téléphonés]] [[plusieurs fois]] [[pour préparer l’anniversaire de leur mère]].",
+              "answer": 1,
+              "fix": "se sont téléphoné",
+              "point": {
+                "en": "Participle of pronominal verbs",
+                "fr": "Le participe des verbes pronominaux"
+              },
+              "why": {
+                "en": "We say « téléphoner à quelqu’un »: « se » is an indirect object, so the participle does not change, « se sont téléphoné ». With « appeler quelqu’un », it agrees: « ils se sont appelés ».",
+                "fr": "On dit « téléphoner à quelqu’un » : « se » est un complément indirect, donc le participe reste invariable, « se sont téléphoné ». Avec « appeler quelqu’un », il s’accorde : « ils se sont appelés »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "premises",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Sauf à trouver** un autre local, la radio associative cessera d’émettre en juin.",
+              "options": [
+                "À moins de trouver",
+                "Avant de trouver",
+                "Afin de trouver",
+                "Au lieu de trouver"
+              ],
+              "point": {
+                "en": "Sauf à + infinitive",
+                "fr": "Sauf à + infinitif"
+              },
+              "why": {
+                "en": "« Sauf à » + infinitive names here the only thing that could change the outcome, like « à moins de »: with other premises, the radio would go on. « Avant de » would only give the order of the events.",
+                "fr": "« Sauf à » + infinitif indique ici la seule chose qui pourrait changer l’issue, comme « à moins de » : avec un autre local, la radio continuerait d’émettre. « Avant de » donnerait seulement l’ordre des faits."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "concert",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Dès que le concert fût terminé,]] [[les élèves rangèrent leurs instruments]] [[et coururent]] [[rejoindre leurs parents]].",
+              "answer": 0,
+              "fix": "Dès que le concert fut terminé",
+              "point": {
+                "en": "Passé simple: fut or fût",
+                "fr": "Le passé simple : fut ou fût"
+              },
+              "why": {
+                "en": "« Dès que » takes the indicative: here « fut », the passé simple of « être », without a circumflex. « Fût » is a subjunctive: « avant que le concert ne fût terminé ».",
+                "fr": "« Dès que » est suivi de l’indicatif : ici « fut », le passé simple de « être », sans accent circonflexe. « Fût » est un subjonctif : « avant que le concert ne fût terminé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "public-funding",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Il s’en faut de beaucoup que la subvention suffise** à réparer le toit du gymnase.",
+              "options": [
+                "La subvention est loin de suffire",
+                "La subvention suffit largement",
+                "Il faut que la subvention suffise",
+                "La subvention a bien failli suffire"
+              ],
+              "point": {
+                "en": "Il s’en faut de beaucoup que",
+                "fr": "Il s’en faut de beaucoup que"
+              },
+              "why": {
+                "en": "« Il s’en faut de beaucoup que » + subjunctive measures what is missing: the grant falls far short. It has nothing to do with the obligation of « il faut que ».",
+                "fr": "« Il s’en faut de beaucoup que » + subjonctif mesure ce qui manque : la subvention est très insuffisante. Rien à voir avec l’obligation de « il faut que »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "family-business",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Cédric a repris la boulangerie de son père, mais **force nous est d’admettre** que le pain a perdu de son goût.",
+              "options": [
+                "nous sommes bien obligés d’admettre",
+                "nous avons beaucoup de mal à admettre",
+                "nous refusons encore d’admettre",
+                "nous nous efforçons d’admettre"
+              ],
+              "point": {
+                "en": "Force est de + infinitive",
+                "fr": "Force est de + infinitif"
+              },
+              "why": {
+                "en": "« Force est de » + infinitive means that one cannot do otherwise, and « nous » says who has to admit it. « Force » is not an effort here: that would be « nous nous efforçons de ».",
+                "fr": "« Force est de » + infinitif signifie qu’on ne peut pas faire autrement, et « nous » indique qui doit l’admettre. « Force » n’est pas ici un effort : on dirait alors « nous nous efforçons de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "school-management",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La nouvelle directrice]] [[a bouleversé le répertoire de l’école,]] [[trop vite peut-être,]] [[comme d’aucuns le lui reproche]].",
+              "answer": 3,
+              "fix": "comme d’aucuns le lui reprochent",
+              "point": {
+                "en": "D’aucuns + plural",
+                "fr": "D’aucuns + pluriel"
+              },
+              "why": {
+                "en": "« D’aucuns » means « certain people » and takes a plural verb: « d’aucuns le lui reprochent ». It is not « aucun », which is nearly always singular and goes with « ne ».",
+                "fr": "« D’aucuns » veut dire « certaines personnes » et demande un verbe au pluriel : « d’aucuns le lui reprochent ». Ce n’est pas « aucun », qui est presque toujours au singulier et s’emploie avec « ne »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "formal-letter",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans une lettre de style soutenu, vous promettez de finir un travail, même si vous y perdez vos vacances. Vous écrivez :",
+              "options": [
+                "J’achèverai ce travail, fût-ce au prix de mes vacances.",
+                "J’achèverai ce travail, fut-ce au prix de mes vacances.",
+                "J’achèverai ce travail, soit-ce au prix de mes vacances.",
+                "J’achèverai ce travail, fusse au prix de mes vacances."
+              ],
+              "point": {
+                "en": "Fût-ce",
+                "fr": "Fût-ce"
+              },
+              "why": {
+                "en": "« Fût-ce » is an imperfect subjunctive with the subject after it, and it means « même si c’était ». It keeps its circumflex: « fut », without one, is a passé simple.",
+                "fr": "« Fût-ce » est un subjonctif imparfait avec le sujet inversé, et veut dire « même si c’était ». Il garde son accent circonflexe : « fut », sans accent, est un passé simple."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

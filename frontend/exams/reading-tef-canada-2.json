@@ -1,0 +1,1141 @@
+{
+ "id": "reading-tef-canada-2",
+ "skill": "reading",
+ "exam": "tef-canada",
+ "n": 2,
+ "seconds": 3600,
+ "theme": {
+  "en": "A later start at school, houses made of straw, ancient Carthage in a video game, a biscuit and its secret",
+  "fr": "Des cours qui commencent plus tard, des maisons en paille, Carthage en jeu vidéo, un biscuit et son secret"
+ },
+ "cover": "Still life of 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream: a big soft folded quilt in cobalt and cream, a round alarm clock with two bells half hidden under it, its dial without any number, a plump pillow, a pair of snowshoes leaning against a tall block, a small bale of straw, a round biscuit tin with a plain lid. One short headline in bold cream letters at the top, exactly: SOUS LA COUETTE. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 7",
+    "fr": "Questions 1 à 7"
+   },
+   "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "friends",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De : Mathis",
+       "Aujourd’hui, 8 h 52"
+      ],
+      "text": "Lucie, catastrophe ! J’ai réglé mon réveil sur 19 h au lieu de 7 h et je viens de me lever. Je ne serai pas à la brocante avant 10 h.\n\nVas-y sans moi ! Tu as la clé du garage : prends la table et les deux chaises. Laisse les cartons de livres, ils sont trop lourds, je les mettrai dans ma voiture.\n\nPour me faire pardonner, j’apporte le café et les croissants !"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Lucie ?",
+       "options": [
+        "Partir la première avec les meubles",
+        "Porter les cartons jusqu’à la voiture",
+        "Attendre Mathis devant le garage",
+        "Acheter le petit déjeuner pour deux"
+       ],
+       "why": {
+        "en": "Mathis writes « Vas-y sans moi ! » and « prends la table et les deux chaises ». The boxes and the breakfast are his job: « je les mettrai dans ma voiture », « j’apporte le café ».",
+        "fr": "Mathis écrit « Vas-y sans moi ! » et « prends la table et les deux chaises ». Il s’occupe lui-même des cartons et du petit déjeuner : « je les mettrai dans ma voiture », « j’apporte le café »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "crafts",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "Atelier de poterie « Le Bol bleu », Namur",
+      "text": "Venez fabriquer un bol ou une tasse !\n\n• Le samedi, de 14 h à 17 h\n• À partir de 12 ans, débutants bienvenus\n• 45 € par personne, terre et cuisson comprises\n• Huit places seulement\n\nNous prêtons les outils et les tabliers. Mettez de vieilles chaussures !\n\nVotre bol doit sécher, puis cuire deux fois : il sera prêt trois semaines après l’atelier."
+     },
+     "qs": [
+      {
+       "q": "Que doivent faire les participants ?",
+       "options": [
+        "Revenir chercher leur objet",
+        "Apporter un tablier",
+        "Payer la cuisson en plus",
+        "Savoir déjà faire un bol"
+       ],
+       "why": {
+        "en": "The bowl is ready only « trois semaines après l’atelier »: they must come back for it. The aprons are lent, the firing is included in the price and beginners are welcome.",
+        "fr": "Le bol est prêt seulement « trois semaines après l’atelier » : il faut donc revenir. Les tabliers sont prêtés, la cuisson est comprise dans le prix et les débutants sont « bienvenus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "colleagues",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Repas de l’équipe, vendredi à 12 h 30 : qui apporte quoi ?",
+      "head": [
+       "Qui ?",
+       "Quoi ?",
+       "Dans la recette"
+      ],
+      "rows": [
+       [
+        "Kofi",
+        "Riz aux épices",
+        "Poulet, tomates, oignons"
+       ],
+       [
+        "Colette",
+        "Tarte salée",
+        "Saumon, poireaux, crème"
+       ],
+       [
+        "Adama",
+        "Soupe",
+        "Lentilles, carottes, lait de coco"
+       ],
+       [
+        "Samira",
+        "Salade de pâtes",
+        "Courgettes, olives, fromage"
+       ],
+       [
+        "Bastien",
+        "Gâteau",
+        "Chocolat, œufs, noisettes"
+       ]
+      ],
+      "note": "Il manque encore du pain et des boissons. N’oubliez pas votre assiette !"
+     },
+     "qs": [
+      {
+       "q": "Inès ne mange ni viande, ni poisson, ni fromage. Quel plat peut-elle prendre ?",
+       "options": [
+        "Le plat d’Adama",
+        "Le plat de Kofi",
+        "Le plat de Colette",
+        "Le plat de Samira"
+       ],
+       "why": {
+        "en": "Adama’s soup holds only « lentilles, carottes, lait de coco ». There is « poulet » in Kofi’s rice, « saumon » in Colette’s tart and « fromage » in Samira’s salad.",
+        "fr": "Dans la soupe d’Adama, il y a seulement « lentilles, carottes, lait de coco ». Il y a du « poulet » dans le riz de Kofi, du « saumon » dans la tarte de Colette et du « fromage » dans la salade de Samira."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "transport",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Arrêt Place du Marché : travaux sur la ligne B",
+      "text": "Du lundi 6 au vendredi 10 juillet, il n’y a pas de tram après 21 h.\n\nUn bus gratuit remplace le tram jusqu’à minuit et demi :\n• il passe toutes les quinze minutes ;\n• il part devant la pharmacie, de l’autre côté de la place ;\n• il s’arrête partout, sauf à « Musée ». Pour le musée, descendez à « Théâtre » et marchez cinq minutes.\n\nLes vélos sont interdits dans le bus.\n\nLe samedi 11 juillet, les trams circuleront normalement."
+     },
+     "qs": [
+      {
+       "q": "Mardi 7 juillet, à 22 h, Nadia attend le tram Place du Marché. Que doit-il faire ?",
+       "options": [
+        "Traverser la place pour prendre le bus",
+        "Rester sur le quai encore un quart d’heure",
+        "Aller à pied jusqu’à l’arrêt Théâtre",
+        "Acheter un ticket de bus à la pharmacie"
+       ],
+       "why": {
+        "en": "After 21 h there is no tram; the bus leaves « de l’autre côté de la place ». It is « gratuit », so no ticket is needed, and « Théâtre » is only for people going to the museum.",
+        "fr": "Après 21 h, il n’y a pas de tram ; le bus part « de l’autre côté de la place ». Il est « gratuit » : pas besoin de ticket. Et « Théâtre » concerne seulement ceux qui vont au musée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sport",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "En raquettes au clair de lune",
+      "meta": [
+       "Club de plein air de Trois-Rivières",
+       "Samedi 24 janvier, de 17 h 30 à 22 h 30"
+      ],
+      "text": "Venez marcher deux heures en forêt, à la lumière de la lune et de votre lampe frontale. Le sentier ne présente aucune montée importante et le guide avance au pas des moins rapides. Au retour, une soupe vous attend dans un chalet bien chauffé.\n\n• 35 $ par personne : autobus, raquettes et repas compris\n• À partir de 14 ans\n• À apporter : lampe frontale, bottes chaudes, bouteille d’eau\n\nS’il neige, nous partons quand même : c’est encore plus beau ! Au-dessous de –25 °C, en revanche, la sortie est reportée au samedi suivant.\n\nVous changez d’avis ? Jusqu’au 20 janvier, nous vous rendons la moitié du prix."
+     },
+     "qs": [
+      {
+       "q": "Que peut-on dire de cette sortie ?",
+       "options": [
+        "Elle convient aux personnes peu entraînées.",
+        "Elle n’aura pas lieu s’il tombe de la neige.",
+        "Elle commence par un repas dans un chalet.",
+        "Elle est entièrement remboursée jusqu’au 20 janvier."
+       ],
+       "why": {
+        "en": "The path has « aucune montée importante » and the guide walks « au pas des moins rapides »: no need to be fit. If it snows, « nous partons quand même », and only « la moitié du prix » is paid back.",
+        "fr": "Il n’y a « aucune montée importante » et le guide avance « au pas des moins rapides » : pas besoin d’être sportif. S’il neige, « nous partons quand même », et on ne rend que « la moitié du prix »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town life",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "Le marché de la place Carnot et vous",
+      "meta": [
+       "Questionnaire de la mairie, à remplir en trois minutes"
+      ],
+      "text": "Depuis toujours, notre marché a lieu le mercredi matin. Or, de plus en plus d’habitants nous disent qu’ils travaillent à ce moment-là. Avant de décider quoi que ce soit, nous aimerions vous entendre.\n\n1. Faites-vous vos courses au marché ?\nchaque semaine / de temps en temps / jamais\n\n2. Si vous n’y allez pas, pour quelle raison ?\nl’heure / les prix / la distance / une autre raison\n\n3. S’il se tenait le vendredi, de 16 h à 20 h, viendriez-vous ?\noui / non / peut-être\n\nDéposez cette feuille à l’accueil de la mairie avant le 30 avril. Les commerçants du marché ont reçu un autre questionnaire. Nous présenterons toutes les réponses lors de la réunion publique du 12 mai."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi la mairie fait-elle cette enquête ?",
+       "options": [
+        "Elle envisage de changer le jour du marché.",
+        "Elle cherche de nouveaux commerçants pour le marché.",
+        "Elle voudrait faire baisser les prix du marché.",
+        "Elle prépare l’ouverture d’un deuxième marché."
+       ],
+       "why": {
+        "en": "Many people work on Wednesday morning, and the third question tests another time: « S’il se tenait le vendredi ». It is the same market, moved, not a second one; the prices are only one possible reason for not going.",
+        "fr": "Beaucoup d’habitants travaillent le mercredi matin et la troisième question teste un autre moment : « S’il se tenait le vendredi ». C’est le même marché, déplacé, et non un deuxième ; les prix ne sont qu’une raison possible de ne pas y aller."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Vos semelles sur mesure : comment bien commencer ?",
+      "meta": [
+       "Cabinet de podologie des Halles"
+      ],
+      "text": "Le premier jour, portez vos semelles une heure, pas davantage. Ajoutez ensuite une heure par jour. Au bout de deux semaines, vous pourrez les garder du matin au soir.\n\nUne légère gêne dans les pieds ou dans les jambes est normale : votre corps apprend à se tenir autrement. En revanche, si une vraie douleur dure plus de trois jours, retirez vos semelles et appelez-nous.\n\n• Pour courir ou jouer au tennis avec vos semelles, attendez la troisième semaine.\n• Faites-les sécher à l’air libre, jamais sur un radiateur.\n\nNous vous reverrons dans six semaines, gratuitement. Apportez ce jour-là vos chaussures les plus usées : elles nous apprennent beaucoup !"
+     },
+     "qs": [
+      {
+       "q": "Quel est le conseil principal de ce document ?",
+       "options": [
+        "S’habituer aux semelles petit à petit",
+        "Porter les semelles surtout pour le sport",
+        "Enlever les semelles à la moindre gêne",
+        "Revenir au cabinet toutes les semaines"
+       ],
+       "why": {
+        "en": "One hour on the first day, then « une heure par jour » more: the body gets used to them slowly. A slight « gêne » is « normale »; only a real pain that lasts is a reason to stop.",
+        "fr": "Une heure le premier jour, puis « une heure par jour » de plus : le corps s’y fait lentement. Une légère « gêne » est « normale » ; seule une vraie douleur qui dure doit faire arrêter."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 8 to 17",
+    "fr": "Questions 8 à 17"
+   },
+   "say": "Choisissez le mot ou l’expression qui complète la phrase ou le texte.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "volunteering",
+     "qs": [
+      {
+       "q": "____ l’aide d’une vingtaine de bénévoles, la bibliothèque a rouvert deux semaines plus tôt que prévu.",
+       "options": [
+        "Grâce à",
+        "À cause de",
+        "Au lieu de",
+        "À défaut de"
+       ],
+       "why": {
+        "en": "The help had a happy result, so one says « grâce à ». « À cause de » is for a cause that is neutral or unpleasant: « fermée à cause de la grève ».",
+        "fr": "L’aide a eu un résultat heureux : on dit « grâce à ». « À cause de » s’emploie pour une cause neutre ou désagréable : « fermée à cause de la grève »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "childcare",
+     "qs": [
+      {
+       "q": "Pour obtenir une place en crèche, les parents doivent ____ une demande avant le 31 mars.",
+       "options": [
+        "déposer",
+        "poser",
+        "passer",
+        "prendre"
+       ],
+       "why": {
+        "en": "One says « déposer une demande » when one hands it in to an office. « Poser » goes with « une question » and « passer » with « une commande ».",
+        "fr": "On dit « déposer une demande » auprès d’un service. « Poser » s’emploie avec « une question » et « passer » avec « une commande »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "exams",
+     "qs": [
+      {
+       "q": "Vous trouverez ci-dessous la liste des documents ____ vous aurez besoin le jour de l’examen.",
+       "options": [
+        "dont",
+        "que",
+        "auxquels",
+        "où"
+       ],
+       "why": {
+        "en": "One says « avoir besoin de quelque chose »: the preposition « de » calls for « dont ». « Que » would fit a verb without a preposition: « les documents que vous apporterez ».",
+        "fr": "On dit « avoir besoin de quelque chose » : la préposition « de » donne « dont ». « Que » irait avec un verbe sans préposition : « les documents que vous apporterez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mistakes",
+     "qs": [
+      {
+       "q": "Cet oubli est ____ regrettable qu’il aurait suffi d’un simple appel pour l’éviter.",
+       "options": [
+        "d’autant plus",
+        "tellement",
+        "aussi",
+        "de plus en plus"
+       ],
+       "why": {
+        "en": "« D’autant plus… que » adds a reason: it could so easily have been avoided. « Tellement… que » would bring in a result: « tellement regrettable que nous nous excusons ».",
+        "fr": "« D’autant plus… que » ajoute une raison : il était si facile de l’éviter. « Tellement… que » annoncerait une conséquence : « tellement regrettable que nous nous excusons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "school",
+     "qs": [
+      {
+       "q": "En confirmant que l’école du village resterait ouverte, la maire a ____ l’inquiétude des parents.",
+       "options": [
+        "apaisé",
+        "détendu",
+        "réparé",
+        "résolu"
+       ],
+       "why": {
+        "en": "One says « apaiser une inquiétude », to make a worry smaller. « Détendre » goes with « l’atmosphère », « réparer » with « une erreur » and « résoudre » with « un problème ».",
+        "fr": "On dit « apaiser une inquiétude ». « Détendre » s’emploie avec « l’atmosphère », « réparer » avec « une erreur » et « résoudre » avec « un problème »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "competition",
+     "qs": [
+      {
+       "q": "Le jour du concours, les candidats devront se ____ d’une pièce d’identité en cours de validité.",
+       "options": [
+        "munir",
+        "procurer",
+        "porter",
+        "présenter"
+       ],
+       "why": {
+        "en": "« Se munir de » means to bring something useful with you. « Se procurer » has no « de »: « se procurer une pièce d’identité »; « se présenter » would need « avec ».",
+        "fr": "« Se munir de » veut dire prendre avec soi une chose utile. « Se procurer » se construit sans « de » : « se procurer une pièce d’identité » ; « se présenter » demanderait « avec »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "the way back",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Plus court au retour",
+      "text": "Même route, même voiture, même durée. ____ (1), le retour nous paraît presque toujours plus court que l’aller. Est-ce parce que l’on reconnaît le chemin ? Non : l’impression est la même quand on rentre par une autre route.\n\nL’explication est ailleurs. À l’aller, nous sommes trop optimistes, et le voyage dure plus que prévu. Au retour, nous nous ____ (2) à un trajet interminable… et c’est une bonne surprise ! La prochaine fois, annoncez donc une heure de plus aux enfants."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Pourtant",
+        "Par exemple",
+        "C’est pourquoi",
+        "En effet"
+       ],
+       "why": {
+        "en": "Everything is « même », and yet one way feels shorter: « pourtant » marks this contradiction. « C’est pourquoi » would mean that it feels shorter because it lasts the same time.",
+        "fr": "Tout est « même », et un trajet semble plus court que l’autre : « pourtant » marque cette contradiction. « C’est pourquoi » voudrait dire qu’il semble plus court parce qu’il dure autant."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "attendons",
+        "souvenons",
+        "plaignons",
+        "méfions"
+       ],
+       "why": {
+        "en": "« S’attendre à » means to expect: we expect a very long journey, hence the « bonne surprise ». « Se souvenir », « se plaindre » and « se méfier » are followed by « de », not « à ».",
+        "fr": "« S’attendre à », c’est prévoir : on imagine un trajet très long, d’où la « bonne surprise ». « Se souvenir », « se plaindre » et « se méfier » sont suivis de « de », pas de « à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "construction",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Bâtir en paille",
+      "text": "Dans le conte, il suffit au loup de souffler pour renverser la maison de paille, et la réputation de ce matériau ne s’en est jamais remise. ____ (1), les constructions de ce type sont étonnamment solides : certaines, bâties il y a plus d’un siècle, sont encore habitées.\n\nSerrées dans une ossature en bois, puis recouvertes d’enduit, les bottes de paille contiennent si peu d’air qu’elles brûlent difficilement. Elles gardent la chaleur en hiver et la fraîcheur en été, pour un prix modéré. Leur véritable ennemie est l’eau, ____ (2) l’importance de soigner le toit et les fondations."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "En réalité",
+        "Par conséquent",
+        "À ce titre",
+        "En outre"
+       ],
+       "why": {
+        "en": "The tale says the straw house is weak, the facts say it is « étonnamment » solid: « en réalité » corrects the false idea. « Par conséquent » would make the solidity a result of the bad reputation.",
+        "fr": "Le conte dit que la maison est fragile, les faits disent qu’elle est « étonnamment » solide : « en réalité » corrige l’idée fausse. « Par conséquent » ferait de cette solidité un effet de la mauvaise réputation."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "d’où",
+        "dont",
+        "or",
+        "puisque"
+       ],
+       "why": {
+        "en": "« D’où » brings in a result and can stand before a noun without a verb: « d’où l’importance de… ». « Puisque » gives a cause and needs a verb: « puisqu’il faut soigner le toit ».",
+        "fr": "« D’où » introduit une conséquence et peut précéder un nom sans verbe : « d’où l’importance de… ». « Puisque » donne une cause et demande un verbe : « puisqu’il faut soigner le toit »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 18 to 22",
+    "fr": "Questions 18 à 22"
+   },
+   "say": "Lisez les quatre textes ou observez les quatre graphiques, puis choisissez celui qui correspond à la demande.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "party",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Salle 1",
+        "text": "Ancien atelier plein de charme, au bord du canal. Soixante places assises. Four, plaques, frigo et vaisselle à votre disposition. On y monte par un bel escalier de pierre. Location le week-end, toute l’année, jusqu’à minuit. 280 € la soirée."
+       },
+       {
+        "title": "Salle 2",
+        "text": "Salle de plain-pied, ouverte sur un petit jardin. Tables et chaises pour cinquante personnes, cuisine équipée. Location tous les jours, y compris le week-end ; la musique doit s’arrêter à 23 h. 350 € la soirée."
+       },
+       {
+        "title": "Salle 3",
+        "text": "Grande salle moderne au rez-de-chaussée, jusqu’à quatre-vingts invités. Vous n’avez rien à préparer : le repas est obligatoirement fourni par notre traiteur. Libre le vendredi et le samedi, toute l’année. 320 € la soirée."
+       },
+       {
+        "title": "Salle 4",
+        "text": "À la campagne, belle grange pour cent personnes. Entrée large et sans marche, cuisine de restaurant, vaisselle comprise. La grange n’est pas chauffée : nous la louons d’avril à octobre, le week-end seulement. 300 € la soirée."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Nora organise une fête pour les 60 ans de sa mère : quarante invités, un samedi soir de mars. Elle veut cuisiner sur place, et sa tante se déplace en fauteuil roulant. Quelle salle lui convient ?",
+       "options": [
+        "Salle 1",
+        "Salle 2",
+        "Salle 3",
+        "Salle 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "« De plain-pied » means without any step, there is a « cuisine équipée » and the hall is let at the weekend. The others fail on one point: the « escalier de pierre », the meal « fourni par notre traiteur », the barn let only « d’avril à octobre ».",
+        "fr": "« De plain-pied » veut dire sans marche, il y a une « cuisine équipée » et la salle se loue le week-end. Les autres ont chacune un défaut : l’« escalier de pierre », le repas « fourni par notre traiteur », la grange louée « d’avril à octobre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "music",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Cours 1",
+        "text": "Guitare pour grands débutants, le mardi de 19 h à 20 h 30. On joue ensemble dès la première séance, dans un groupe de six personnes. Une guitare vous est prêtée pour l’année et vous pouvez l’emporter chez vous."
+       },
+       {
+        "title": "Cours 2",
+        "text": "Violon, tous niveaux, adultes et enfants. Leçons individuelles du lundi au jeudi, entre 17 h et 21 h. Le professeur ne loue pas d’instruments, mais il vous conseillera volontiers avant votre achat."
+       },
+       {
+        "title": "Cours 3",
+        "text": "Batterie : un élève, un professeur. Débutants acceptés. Tout le matériel est sur place, vous venez les mains vides. À cause des voisins, les leçons ont lieu en semaine, de 13 h à 17 h."
+       },
+       {
+        "title": "Cours 4",
+        "text": "Piano, leçons particulières pour adultes, le samedi matin ou le jeudi soir. On peut commencer sans connaître une seule note. Nos trois pianos sont à la disposition des élèves tous les jours, jusqu’à 21 h."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Félix, 45 ans, n’a jamais fait de musique et ne veut pas acheter d’instrument pour le moment. Il travaille jusqu’à 18 h en semaine et préfère être seul avec son professeur. Quel cours lui convient ?",
+       "options": [
+        "Cours 1",
+        "Cours 2",
+        "Cours 3",
+        "Cours 4"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "« Leçons particulières » means alone with the teacher, on Saturday or Thursday evening, and the school’s pianos are « à la disposition des élèves ». The guitar is taught « dans un groupe », the violin has to be bought and the drums end at 17 h.",
+        "fr": "« Leçons particulières » : on est seul avec le professeur, le samedi ou le jeudi soir, et les pianos de l’école sont « à la disposition des élèves ». La guitare s’apprend « dans un groupe », le violon est à acheter et la batterie s’arrête à 17 h."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "job offers",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Offre 1",
+        "text": "Lycée professionnel. Aux côtés d’une enseignante, vous guidez à l’atelier des élèves de 16 à 18 ans qui fabriquent leurs premiers meubles. Le bois arrive déjà découpé et un agent se charge de la manutention. Dix ans de métier exigés, aucun diplôme d’enseignement demandé."
+       },
+       {
+        "title": "Offre 2",
+        "text": "Fabricant de cuisines sur mesure. À la tête d’une équipe de trois jeunes recrues, que vous initiez au métier, vous assurez la livraison et la pose de nos meubles chez les particuliers. Bonne condition physique indispensable."
+       },
+       {
+        "title": "Offre 3",
+        "text": "Magasin de bricolage, rayon bois. Votre connaissance des matériaux vous permet d’orienter les clients vers le produit adapté à leur projet. La mise en rayon et les livraisons sont confiées à une autre équipe. Un samedi sur deux."
+       },
+       {
+        "title": "Offre 4",
+        "text": "Centre de formation pour adultes. Vous apprenez à des personnes en reconversion à peindre et à décorer un intérieur. Matériel léger, petits groupes, horaires de bureau. Une première carrière dans le bâtiment serait un atout."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Driss, menuisier depuis quinze ans, a le dos fragile et ne peut plus porter de charges. Il souhaite continuer à travailler dans le bois et transmettre son savoir à des débutants. Quelle offre lui correspond le mieux ?",
+       "options": [
+        "Offre 1",
+        "Offre 2",
+        "Offre 3",
+        "Offre 4"
+       ],
+       "fixed": true,
+       "answer": 0,
+       "why": {
+        "en": "He would teach pupils who build « leurs premiers meubles », and somebody else does the lifting: « un agent se charge de la manutention ». The kitchen maker also has beginners to train, but one must deliver and fit the furniture: « bonne condition physique indispensable ».",
+        "fr": "Il formerait des élèves qui fabriquent « leurs premiers meubles », et n’aurait rien à porter : « un agent se charge de la manutention ». Le fabricant de cuisines a aussi des débutants à former, mais il faut livrer et poser les meubles : « bonne condition physique indispensable »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "work",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Mei, contrôleuse d’ascenseurs",
+        "text": "Quand j’ai bien travaillé, il ne se passe rien : les portes s’ouvrent, les gens montent, et aucun d’eux ne pense à moi. On ne m’a jamais envoyé de fleurs pour un ascenseur qui marche ! Cela m’amuse plutôt. Ce rien, c’est moi qui le fabrique."
+       },
+       {
+        "title": "Martin, horloger",
+        "text": "Dans mon ancien bureau, je remplissais des tableaux dont nul ne savait à quoi ils servaient. On m’en félicitait, d’ailleurs. Aujourd’hui, je gagne moins, mais je peux poser sur la table, le soir, une montre qui ne marchait pas le matin."
+       },
+       {
+        "title": "Théo, graphiste",
+        "text": "Je me croyais au-dessus de cela : une belle affiche me suffisait, pensais-je. Puis une cliente a reçu la sienne, fruit de trois semaines d’efforts, et l’a réglée sans un commentaire. L’affiche était réussie. J’ai pourtant failli changer de métier."
+       },
+       {
+        "title": "Priya, comptable",
+        "text": "On me répète qu’il faut aimer ce que l’on fait. Mes comptes sont justes, mes collègues charmants, et à dix-sept heures j’éteins l’ordinateur. L’essentiel commence après : ma chorale, mes amis. Je ne vois pas ce que cela aurait de triste."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quatre personnes expliquent ce qui donne du sens à leur travail. Pour laquelle l’appréciation des autres est-elle indispensable ?",
+       "options": [
+        "Mei",
+        "Martin",
+        "Théo",
+        "Priya"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "Théo’s poster was good and paid for, but it was received « sans un commentaire » and he almost gave up the job (« failli changer de métier »): the silence hurt him. Mei laughs about being forgotten, and Martin left a job where people praised him.",
+        "fr": "L’affiche de Théo était réussie et payée, mais « sans un commentaire », et il a « failli changer de métier » : ce silence l’a blessé. Mei s’amuse d’être oubliée, et Martin a quitté un poste où on le félicitait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "energy",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Graphique 1",
+        "chart": {
+         "type": "line",
+         "unit": "MWh",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          30,
+          34,
+          38,
+          42,
+          28,
+          31,
+          34,
+          37
+         ]
+        }
+       },
+       {
+        "title": "Graphique 2",
+        "chart": {
+         "type": "line",
+         "unit": "MWh",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          42,
+          42,
+          42,
+          42,
+          28,
+          31,
+          34,
+          37
+         ]
+        }
+       },
+       {
+        "title": "Graphique 3",
+        "chart": {
+         "type": "line",
+         "unit": "MWh",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          42,
+          42,
+          42,
+          42,
+          28,
+          34,
+          41,
+          47
+         ]
+        }
+       },
+       {
+        "title": "Graphique 4",
+        "chart": {
+         "type": "line",
+         "unit": "MWh",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          42,
+          42,
+          42,
+          42,
+          37,
+          34,
+          31,
+          28
+         ]
+        }
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Ces graphiques montrent la consommation annuelle d’électricité de quatre immeubles. Lequel correspond à cette phrase : « Stable jusqu’à la pose de nouveaux compteurs, fin 2021, la consommation a chuté l’année suivante, puis elle est repartie à la hausse, sans retrouver toutefois son niveau de départ » ?",
+       "options": [
+        "Graphique 1",
+        "Graphique 2",
+        "Graphique 3",
+        "Graphique 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "The line must be flat until 2021 (« stable »), drop at once, then climb « sans retrouver » the first level. One curve rises before 2021, another ends higher than it began, and the last one never climbs again.",
+        "fr": "La courbe doit être plate jusqu’en 2021 (« stable »), tomber d’un coup, puis remonter « sans retrouver » le premier niveau. Une courbe monte avant 2021, une autre finit plus haut qu’au départ, la dernière ne remonte jamais."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 23 to 32",
+    "fr": "Questions 23 à 32"
+   },
+   "say": "Lisez ces documents administratifs et professionnels, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "school",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Mme Lejeune, école des Quatre-Vents, Liège",
+       "À : Les familles de 3e primaire",
+       "Objet : La classe dehors, tous les mardis matin"
+      ],
+      "text": "Chers parents,\n\nÀ partir du 6 octobre, vos enfants passeront tous les mardis matin dans le bois de la Chapelle, à dix minutes de l’école à pied. Ce n’est pas une longue récréation : nous y ferons des mathématiques, du français et des sciences, avec ce que la forêt nous offre. On compte très bien avec des marrons !\n\nNous sortirons aussi sous la pluie et dans le froid ; seul un vent fort nous obligera à rester en classe. Prévoyez donc des bottes et une veste imperméable. Si vous n’en avez pas, dites-le-moi : l’école en prête.\n\nLes enfants prendront leur collation sur place et seront rentrés pour le repas de midi.\n\nEnfin, je cherche chaque semaine deux adultes pour marcher avec nous et garder un œil sur les groupes. Vous n’avez rien à préparer, et même un seul mardi dans l’année nous aiderait beaucoup. Une feuille d’inscription est affichée à l’entrée.\n\nBien à vous,\n\nMme Lejeune"
+     },
+     "qs": [
+      {
+       "q": "Que feront les élèves le mardi matin ?",
+       "options": [
+        "Ils suivront leurs cours habituels dans un autre lieu.",
+        "Ils auront plus de temps pour jouer ensemble.",
+        "Ils apprendront seulement à connaître la nature.",
+        "Ils prendront le repas de midi dans le bois."
+       ],
+       "why": {
+        "en": "They will do « des mathématiques, du français et des sciences », but in the wood: « Ce n’est pas une longue récréation ». They only have a snack there, and are back « pour le repas de midi ».",
+        "fr": "Ils feront « des mathématiques, du français et des sciences », mais dans le bois : « Ce n’est pas une longue récréation ». Ils n’y prennent qu’une collation et rentrent « pour le repas de midi »."
+       }
+      },
+      {
+       "q": "Qu’est-ce que l’institutrice espère des parents ?",
+       "options": [
+        "Que certains accompagnent parfois la classe",
+        "Que chacun prépare une activité pour l’un des mardis",
+        "Que tous achètent des bottes et une veste à leur enfant",
+        "Que certains gardent leur enfant à la maison s’il pleut"
+       ],
+       "why": {
+        "en": "She is looking for « deux adultes » each week, and « même un seul mardi dans l’année » would help. There is « rien à préparer », and the school lends boots and jackets.",
+        "fr": "Elle cherche « deux adultes » par semaine, et « même un seul mardi dans l’année » l’aiderait. Il n’y a « rien à préparer », et l’école prête des bottes et des vestes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "frozen water meter",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Grand froid : protégez votre compteur d’eau",
+      "meta": [
+       "Service des eaux des Deux Vallées",
+       "Maisons individuelles"
+      ],
+      "text": "**Avant l’hiver**\nUn compteur placé dehors ou dans un garage peut geler dès – 5 °C. Entourez-le de mousse ou de morceaux de polystyrène. Pas de laine ni de journaux : ils gardent l’humidité, et l’humidité gèle.\n\n**Vous partez ?**\nFermez l’arrivée d’eau, puis ouvrez les robinets pour vider les tuyaux.\n\n**L’eau ne coule plus ?**\n• Vous pouvez réchauffer le tuyau avec un sèche-cheveux, jamais avec une flamme.\n• Ne touchez pas au compteur lui-même. Appelez-nous : nos équipes se déplacent jour et nuit.\n\n**Qui paie ?**\nLe compteur est à nous, mais c’est à vous d’en prendre soin. S’il a gelé alors qu’il était bien protégé, nous le remplaçons gratuitement. S’il n’avait aucune protection, cela vous coûtera 140 €. Quant aux tuyaux situés après le compteur, leur réparation reste toujours à votre charge."
+     },
+     "qs": [
+      {
+       "q": "Que peut faire l’habitant lui-même en cas de gel ?",
+       "options": [
+        "Dégeler un tuyau à l’air chaud",
+        "Chauffer le compteur à la flamme",
+        "Remplacer le compteur abîmé",
+        "Entourer le tuyau de journaux"
+       ],
+       "why": {
+        "en": "He can warm the pipe « avec un sèche-cheveux », that is with hot air. A flame is forbidden, he must not touch « au compteur lui-même », and newspapers « gardent l’humidité ».",
+        "fr": "Il peut réchauffer le tuyau « avec un sèche-cheveux », donc à l’air chaud. La flamme est interdite, il ne doit pas toucher « au compteur lui-même », et les journaux « gardent l’humidité »."
+       }
+      },
+      {
+       "q": "Dans quel cas l’habitant n’aura-t-il rien à payer ?",
+       "options": [
+        "Son compteur a gelé malgré une mousse épaisse.",
+        "Son compteur, au garage, n’était pas couvert.",
+        "Un tuyau a éclaté entre le compteur et la cuisine.",
+        "Un tuyau du jardin a gelé pendant ses vacances."
+       ],
+       "why": {
+        "en": "A meter that froze « alors qu’il était bien protégé » is replaced « gratuitement », and foam is the advised protection. With no protection, it costs 140 €, and the pipes after the meter are « toujours à votre charge ».",
+        "fr": "Un compteur qui a gelé « alors qu’il était bien protégé » est remplacé « gratuitement », et la mousse est la protection conseillée. Sans protection, il faut payer 140 €, et les tuyaux après le compteur restent « toujours à votre charge »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "retirement",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Retraite progressive : vos questions, nos réponses",
+      "meta": [
+       "Ateliers Montclair, Sherbrooke",
+       "Service des ressources humaines"
+      ],
+      "text": "**De quoi s’agit-il ?**\nLes employés âgés d’au moins 60 ans, présents depuis dix ans ou plus, peuvent réduire leurs heures avant leur départ définitif. Ils touchent alors un salaire proportionnel au temps travaillé, complété par une partie de leur rente.\n\n**Puis-je choisir mon rythme ?**\nOui, entre 40 % et 80 % d’un temps plein. Vous convenez des jours avec votre gestionnaire. Celui-ci peut reporter le début de la mesure, de six mois au maximum, si votre absence désorganise le service. Il ne peut pas s’y opposer.\n\n**Ma rente finale sera-t-elle plus faible ?**\nPas nécessairement. Vous pouvez continuer à cotiser comme si vous travailliez à temps plein ; l’entreprise fait alors de même. Ce choix se fait au moment de la demande et ne peut plus être modifié.\n\n**Et si je change d’avis ?**\nUn retour à temps plein est possible au cours de la première année. Passé ce délai, l’horaire réduit est conservé jusqu’au départ.\n\n**Qu’attendez-vous de moi en échange ?**\nQue vous consacriez deux heures par semaine à la personne qui reprendra vos dossiers. C’est la raison d’être de cette mesure : personne n’en est dispensé."
+     },
+     "qs": [
+      {
+       "q": "Que peut faire un gestionnaire quand un employé dépose sa demande ?",
+       "options": [
+        "La retarder, mais non la bloquer",
+        "La refuser pour protéger le service",
+        "Décider seul des jours travaillés",
+        "Exiger ensuite un retour à temps plein"
+       ],
+       "why": {
+        "en": "He may « reporter le début » by six months at most, but « il ne peut pas s’y opposer », even if the department suffers. The days are agreed by both: « Vous convenez des jours avec votre gestionnaire ».",
+        "fr": "Il peut « reporter le début » de six mois au maximum, mais « il ne peut pas s’y opposer », même si le service en souffre. Les jours se décident à deux : « Vous convenez des jours avec votre gestionnaire »."
+       }
+      },
+      {
+       "q": "Qu’est-ce qui est exigé de tous les bénéficiaires ?",
+       "options": [
+        "Préparer leur successeur",
+        "Cotiser sur un temps plein",
+        "Travailler à 80 % la première année",
+        "Partir au bout de dix ans"
+       ],
+       "why": {
+        "en": "Everybody must give « deux heures par semaine » to the person who will take over: « personne n’en est dispensé ». Paying contributions as for a full-time job is only a possibility: « Vous pouvez continuer à cotiser ».",
+        "fr": "Chacun doit consacrer « deux heures par semaine » à la personne qui prendra la suite : « personne n’en est dispensé ». Cotiser comme à temps plein n’est qu’une possibilité : « Vous pouvez continuer à cotiser »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cooperative",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Coopérative de taxis La Lanterne : compte rendu de l’assemblée générale",
+      "meta": [
+       "Clermont-Ferrand, le 16 mars",
+       "Présents : 41 associés sur 52",
+       "Secrétaire de séance : Mariama Dufour"
+      ],
+      "text": "**1. Bilan de l’année**\nLa coopérative dégage un bénéfice de 58 000 €, le premier depuis sa création, il y a quatre ans. L’application lancée à l’automne représente déjà un tiers des réservations. Les autres se font toujours par téléphone, un service que l’on conservera : les hôpitaux et la clientèle âgée y tiennent.\n\n**2. Emploi du bénéfice**\nLa direction proposait d’en répartir la moitié entre les associés. Plusieurs chauffeurs ont fait valoir que six véhicules arrivaient en fin de vie. Au terme d’un long débat, l’assemblée a préféré consacrer la totalité de la somme à l’achat de deux voitures électriques (33 voix pour, 5 contre, 3 abstentions).\n\n**3. Nouveaux associés**\nNeuf chauffeurs demandent à nous rejoindre. L’assemblée les accueillera tous, mais par étapes : si le nombre de taxis augmentait plus vite que celui des clients, chacun y perdrait. Quatre d’entre eux commenceront en mai.\n\n**4. Courses de nuit**\nFaute de volontaires en semaine, Lamine Kouassi propose un tour de rôle : une semaine sur huit pour chacun, direction comprise. L’idée, jugée équitable, sera mise à l’essai jusqu’en juin, puis soumise au vote."
+     },
+     "qs": [
+      {
+       "q": "Que nous apprend ce compte rendu ?",
+       "options": [
+        "Les associés n’ont pas suivi l’avis de la direction sur le bénéfice.",
+        "Les associés ont décidé d’abandonner les réservations par téléphone.",
+        "Les associés ont adopté définitivement le tour de rôle pour la nuit.",
+        "Les associés ont écarté cinq des neuf chauffeurs candidats."
+       ],
+       "why": {
+        "en": "The management wanted to share out half of the profit, but « la totalité de la somme » will buy cars. The phone stays, the night rota is only « à l’essai », and the nine drivers will all be accepted, « par étapes ».",
+        "fr": "La direction voulait partager la moitié du bénéfice, mais « la totalité de la somme » servira à acheter des voitures. Le téléphone reste, le tour de rôle est « à l’essai », et les neuf chauffeurs seront tous acceptés, « par étapes »."
+       }
+      },
+      {
+       "q": "Pourquoi les nouveaux chauffeurs n’arrivent-ils pas tous en même temps ?",
+       "options": [
+        "Pour que chacun garde assez de clients",
+        "Parce que les voitures sont en mauvais état",
+        "Pour qu’ils se forment au travail de nuit",
+        "Parce que la coopérative manque d’argent"
+       ],
+       "why": {
+        "en": "If there were more taxis but not more customers, « chacun y perdrait »: each driver would have less work. The worn-out cars belong to another point of the meeting, and the cooperative has just made a profit.",
+        "fr": "S’il y avait plus de taxis sans plus de clients, « chacun y perdrait » : chaque chauffeur aurait moins de travail. Les voitures usées relèvent d’un autre point, et la coopérative vient de faire un bénéfice."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "recommendation",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Institut supérieur des Tilleuls, direction des études",
+       "À l’attention du corps enseignant",
+       "Objet : les lettres de recommandation"
+      ],
+      "text": "Chères et chers collègues,\n\nChaque printemps, nos étudiants vous demandent d’appuyer leur candidature à un master, à un stage ou à une bourse. Les établissements qui reçoivent vos lettres nous ont fait part d’une certaine lassitude : à nous lire, nous ne formerions que des esprits brillants, rigoureux et dotés d’un sens rare du collectif. Un éloge qui conviendrait à n’importe qui ne sert plus personne.\n\nNul ne vous demande pour autant d’être sévères. Un compliment convainc dès lors qu’il s’appuie sur un fait : un mémoire repris de fond en comble après une critique en dit plus long que trois adjectifs. Reconnaître une limite, pourvu qu’elle soit sans conséquence pour le poste visé, donne même du crédit à tout le reste.\n\nVous restez libres de refuser. Si la candidature ne vous convainc pas, mieux vaut décliner d’emblée, sans avoir à vous en expliquer, que rédiger une lettre tiède. Un lecteur averti entend fort bien ce que l’on tait ; l’étudiant, lui, vous aura remerciés.\n\nJe rappelle enfin que la lettre s’adresse au destinataire et lui est envoyée directement. Quant à signer un texte que l’étudiant aurait lui-même préparé, pratique plus répandue qu’on ne l’avoue, cela engage votre nom et celui de l’Institut. J’entends qu’il y soit mis fin.\n\nJe vous remercie de votre concours.\n\nLa directrice des études"
+     },
+     "qs": [
+      {
+       "q": "Quel défaut les établissements trouvent-ils à ces lettres ?",
+       "options": [
+        "Elles se ressemblent trop pour être utiles.",
+        "Elles s’attardent trop sur les points faibles.",
+        "Elles sont trop souvent écrites par les étudiants.",
+        "Elles passent sous silence le travail en groupe."
+       ],
+       "why": {
+        "en": "All the students are described in the same words, and « un éloge qui conviendrait à n’importe qui ne sert plus personne ». It is the director, not the schools, who complains about texts prepared by the students; and the « sens rare du collectif » is in every letter.",
+        "fr": "Tous les étudiants sont décrits avec les mêmes mots, et « un éloge qui conviendrait à n’importe qui ne sert plus personne ». C’est la directrice, et non les établissements, qui se plaint des textes préparés par les étudiants ; quant au « sens rare du collectif », il figure partout."
+       }
+      },
+      {
+       "q": "Pourquoi la directrice déconseille-t-elle d’écrire une « lettre tiède » ?",
+       "options": [
+        "Elle nuit à l’étudiant sans qu’il s’en doute.",
+        "Elle oblige l’enseignant à justifier son avis.",
+        "Elle passe inaperçue auprès du destinataire.",
+        "Elle compromet la réputation de l’Institut."
+       ],
+       "why": {
+        "en": "The reader « entend fort bien ce que l’on tait », while the student « vous aura remerciés »: he is harmed and does not know it. The good name of the Institute is at stake in another case, that of letters written by the students themselves.",
+        "fr": "Le lecteur « entend fort bien ce que l’on tait », alors que l’étudiant « vous aura remerciés » : la lettre le dessert et il l’ignore. Le nom de l’Institut est en jeu dans un autre cas, celui des lettres écrites par les étudiants."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 33 to 40",
+    "fr": "Questions 33 à 40"
+   },
+   "say": "Lisez ces articles de presse, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "sleep",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Une heure de plus sous la couette",
+      "text": "Au lycée des Falaises, à Brest, la première sonnerie ne retentit plus à huit heures, mais à neuf. L’idée vient de l’infirmière, Annick Kervella, lasse de voir défiler des élèves dont le seul mal était le manque de sommeil. « Un adolescent ne se couche pas tard par caprice, explique-t-elle. À cet âge, l’horloge du corps se décale. Lui demander de dormir à vingt-deux heures, c’est comme envoyer un adulte au lit juste après le dîner. »\n\nLes sceptiques ne manquaient pas. Ils prédisaient que les élèves profiteraient de l’aubaine pour veiller davantage. Un an plus tard, les carnets de sommeil remplis par trois cents volontaires leur donnent tort : l’heure du coucher n’a pas bougé et les nuits se sont allongées de trente-cinq minutes en moyenne. Les retards ont diminué de moitié. Les notes, elles, n’ont guère progressé, ce dont l’infirmière ne fait pas un drame : « J’avais promis des élèves réveillés, pas des génies. »\n\nIl a fallu négocier avec les clubs de sport, dont les entraînements finissent plus tard, et rassurer les parents qui partent travailler tôt. Depuis janvier, une salle d’étude ouvre donc à sept heures et demie. Une soixantaine de lycéens s’y retrouvent chaque matin. La plupart habitent loin et dépendent d’un car dont l’horaire, lui, n’a pas changé.\n\nLoïc, en première, fait partie des chanceux. On s’attendait à ce qu’il nous parle de son oreiller. « Le mieux, dit-il, c’est que je croise mon père. Il travaille de nuit et rentre à huit heures. Avant, on se laissait des mots sur le frigo. »",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "En quoi les résultats ont-ils démenti les sceptiques ?",
+       "options": [
+        "Les élèves ne se sont pas mis à veiller plus longtemps.",
+        "Les élèves ont obtenu de bien meilleures notes qu’avant.",
+        "Les clubs de sport ont accepté de changer leurs horaires.",
+        "Les parents se sont réjouis de commencer plus tard."
+       ],
+       "why": {
+        "en": "The sceptics thought the pupils would « veiller davantage », but « l’heure du coucher n’a pas bougé ». The marks « n’ont guère progressé », and the sceptics had said nothing about them.",
+        "fr": "Les sceptiques pensaient que les élèves allaient « veiller davantage », or « l’heure du coucher n’a pas bougé ». Quant aux notes, elles « n’ont guère progressé »."
+       }
+      },
+      {
+       "q": "Quelle limite de cette mesure l’article fait-il apparaître ?",
+       "options": [
+        "Une partie des élèves se lève toujours aussi tôt.",
+        "Une partie des parents y reste fermement opposée.",
+        "Une partie des élèves a dû renoncer au sport.",
+        "Une partie des élèves en profite pour veiller."
+       ],
+       "why": {
+        "en": "Some sixty pupils are still at school by 7.30, most of them because the timetable of their coach « n’a pas changé »: they do not sleep any longer. The article does not say that anyone gave up sport; the training only ends later.",
+        "fr": "Une soixantaine de lycéens sont là dès sept heures et demie, la plupart parce que l’horaire de leur car « n’a pas changé » : ils ne dorment pas plus. L’article ne dit pas que certains ont arrêté le sport ; les entraînements finissent seulement plus tard."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "video games",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Carthage, avec ses trous",
+      "text": "Dans le nouveau jeu du studio tunisois Sable Bleu, on incarne une marchande de tissus qui cherche son frère dans la Carthage d’il y a vingt-deux siècles. Le port est là, rond comme une assiette, avec ses abris pour les navires. Mais au détour d’une rue, certaines maisons semblent dessinées à la craie : des murs blancs, sans portes ni couleurs. Ce n’est pas un défaut d’affichage. C’est l’endroit où l’historienne a dit : « Je ne sais pas. »\n\nMaya Zouari, spécialiste du commerce antique, avait jusque-là décliné les offres des studios. « On m’appelait pour vérifier les sandales quand tout était déjà écrit », raconte-t-elle. Cette fois, elle a siégé à la table dès la première réunion et posé une condition : que les lacunes se voient. Plutôt que d’inventer en silence les quartiers sur lesquels on ignore tout, le jeu l’avoue.\n\nLes graphistes ont crié au scandale : qui paierait pour une ville inachevée ? Or ces maisons blanches passionnent les joueurs. Sur les forums, ils échangent des hypothèses, citent des fouilles, réclament des lectures.\n\nMaya Zouari n’est pas dupe pour autant. Il faut au jeu des poursuites et des complots, et la vie d’une marchande de tissus devait en compter assez peu. « L’essentiel du passé, ce sont des comptes, des repas, du temps qui passe. Personne n’y jouerait. » Elle a donc laissé entrer le frère disparu, et même les pirates. Mais il est une bataille qu’elle se vante d’avoir gagnée : entre deux aventures, l’héroïne doit faire la queue au puits.",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a décidé Maya Zouari à participer à ce jeu ?",
+       "options": [
+        "On l’a associée au projet avant l’écriture de l’histoire.",
+        "On lui a promis une ville reconstituée dans ses moindres détails.",
+        "On lui a laissé le choix de l’intrigue et de l’héroïne.",
+        "On lui a confié la vérification des costumes et des objets."
+       ],
+       "why": {
+        "en": "Until then, she was called « quand tout était déjà écrit »; this time, she was there « dès la première réunion ». Checking the « sandales » is just what she used to refuse, and the city still has gaps, at her own request.",
+        "fr": "Jusque-là, on l’appelait « quand tout était déjà écrit » ; cette fois, elle était là « dès la première réunion ». Vérifier les « sandales », c’est justement ce qu’elle refusait, et la ville garde des trous, à sa demande."
+       }
+      },
+      {
+       "q": "Quelle est son attitude face aux libertés que le jeu prend avec l’histoire ?",
+       "options": [
+        "Elle s’y résigne, tout en défendant un peu de vie ordinaire.",
+        "Elle les regrette, car elles détournent les joueurs du passé.",
+        "Elle les encourage, car le passé lui paraît sans intérêt.",
+        "Elle les ignorait et les a découvertes en jouant."
+       ],
+       "why": {
+        "en": "She knows that nobody would play real life and « a donc laissé entrer » the pirates, but she is proud of one everyday scene: « faire la queue au puits ». The players, far from turning away from the past, « réclament des lectures ».",
+        "fr": "Elle sait que personne ne jouerait à la vraie vie et « a donc laissé entrer » les pirates, mais elle est fière d’une scène banale : « faire la queue au puits ». Quant aux joueurs, loin de se détourner du passé, ils « réclament des lectures »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "sport",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "L’autre article",
+      "text": "On connaît la scène. Une cycliste franchit la ligne en tête et, avant même qu’elle ait repris son souffle, son histoire est déjà écrite : le village au bout de la route, le vélo trop grand prêté par une tante, la chute de l’an dernier, dont elle s’est « relevée plus forte ». Tout y conduisait, assure-t-on. Il suffisait de savoir lire les signes.\n\nJ’ai passé vingt ans à écrire ces histoires-là, et je dois un aveu à mes lecteurs. La veille des grandes arrivées, j’avais deux articles prêts. Dans le premier, la chute de l’an dernier avait forgé un caractère ; dans le second, elle avait laissé une peur dont on ne guérit pas. Le lendemain, il ne me restait qu’à jeter l’un des deux. Personne ne m’a jamais demandé ce que contenait la corbeille.\n\nJe ne crie pas pour autant au mensonge. La tante existe, le vélo aussi. Mais neuf secondes d’écart, au bout de cent quarante kilomètres, tiennent à un virage, à une gourde mal attrapée, au vent qui tourne. Cela ne fait pas une histoire, cela fait un résultat. Or nul ne se lève la nuit pour un résultat. Nous voulons que la victoire récompense quelque chose, faute de quoi il faudrait admettre qu’elle aurait aussi bien pu revenir à la deuxième, dont on n’a pas noté le nom et qui, elle aussi, avait sans doute une tante.\n\nDepuis que je suis à la retraite, je regarde les courses sans le son. On y perd les destins. On y voit des gens qui pédalent, qui calculent, qui doutent, et, de temps à autre, quelqu’un qui gagne. C’est beaucoup moins beau. Le dernier kilomètre venu, je l’avoue, il m’arrive de remettre le son.",
+      "source": "Journal des Hauts Plateaux, chronique d’un ancien journaliste sportif"
+     },
+     "qs": [
+      {
+       "q": "Que révèle l’aveu des deux articles ?",
+       "options": [
+        "Un même fait pouvait expliquer le succès comme l’échec.",
+        "L’auteur inventait des détails pour émouvoir ses lecteurs.",
+        "L’auteur savait souvent d’avance qui allait l’emporter.",
+        "Les lecteurs se lassaient de lire toujours la même histoire."
+       ],
+       "why": {
+        "en": "The same fall « avait forgé un caractère » in one article and « laissé une peur » in the other: the result alone decided its meaning. He made nothing up: « La tante existe, le vélo aussi ».",
+        "fr": "La même chute « avait forgé un caractère » dans un article et « laissé une peur » dans l’autre : seul le résultat décidait de son sens. Il n’inventait rien : « La tante existe, le vélo aussi »."
+       }
+      },
+      {
+       "q": "Quel rapport l’auteur entretient-il aujourd’hui avec ces récits ?",
+       "options": [
+        "Il en connaît les ficelles, mais il y cède encore.",
+        "Il s’en est lassé et ne suit plus aucune course.",
+        "Il les tient pour des mensonges et les dénonce.",
+        "Il leur préfère désormais la vérité des images."
+       ],
+       "why": {
+        "en": "He knows how these stories are made, yet for the last kilometre « il m’arrive de remettre le son ». The silent pictures are truer but « beaucoup moins beau », and he refuses to call it a lie: « Je ne crie pas pour autant au mensonge ».",
+        "fr": "Il sait comment ces récits se fabriquent, et pourtant, au dernier kilomètre, « il m’arrive de remettre le son ». Les images muettes sont plus vraies, mais c’est « beaucoup moins beau », et il refuse de parler de mensonge : « Je ne crie pas pour autant au mensonge »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "secrets",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Page 47",
+      "text": "La recette du croquant de Valbrune n’est connue que de trois personnes. C’est du moins ce qu’affirme la boîte. On y lit aussi que ces trois-là ne voyagent jamais ensemble, de crainte qu’un accident n’emporte le mystère avec elles. Le biscuit, soyons honnêtes, est bon sans être inoubliable. Sa légende, elle, se vend admirablement.\n\nIl y a deux ans, Joséphine Carlier, qui classe les archives du bourg, est tombée sur un almanach de 1908. Page 47, entre un remède contre la toux et des horaires de trains, figurait la recette complète, jusqu’au temps de repos de la pâte. Elle l’a essayée un dimanche. Le doute n’était pas permis. L’ouvrage, précisons-le, est en libre accès depuis un siècle.\n\nPersuadée de provoquer un petit séisme, elle s’en est ouverte au doyen des trois gardiens. Il a fermé la porte, lui a servi un café et a dit : « Page 47, oui. Mon grand-père riait déjà de cette histoire. » Puis il l’a priée de n’en parler à personne. Elle aurait pu s’en offusquer ; elle s’est sentie, avoue-t-elle, étrangement flattée.\n\nC’est que l’on se trompe sur les secrets. Nous les croyons précieux en raison de ce qu’ils cachent, alors qu’ils valent surtout par le cercle qu’ils tracent : ceux qui savent, ceux qui savent que d’autres savent, et tous ceux qui achètent la boîte. Ouvrez-les : il n’y a rien dedans, ou presque. Cela n’ôte rien au plaisir de se tenir autour.\n\nJoséphine Carlier m’a raconté tout cela de bonne grâce. Quand je lui ai demandé où trouver l’almanach, elle s’est levée pour fermer la porte et m’a proposé un café.",
+      "source": "Journal des Trois Rivages"
+     },
+     "qs": [
+      {
+       "q": "D’après l’auteur, qu’est-ce qui fait la valeur d’un secret ?",
+       "options": [
+        "Le lien qu’il crée entre ceux qui le partagent",
+        "L’importance de ce qu’il permet de dissimuler",
+        "Le bénéfice que ses gardiens peuvent en tirer",
+        "Le risque qu’il disparaisse avec ses gardiens"
+       ],
+       "why": {
+        "en": "Secrets are worth something « par le cercle qu’ils tracent », not « en raison de ce qu’ils cachent »: inside, there is almost nothing. The accident and the good sales belong to the legend printed on the box, not to the author’s idea.",
+        "fr": "Les secrets valent « par le cercle qu’ils tracent », et non « en raison de ce qu’ils cachent » : dedans, il n’y a presque rien. L’accident et les bonnes ventes relèvent de la légende du biscuit, pas de l’idée de l’auteur."
+       }
+      },
+      {
+       "q": "Que laisse entendre la fin de l’article ?",
+       "options": [
+        "Joséphine Carlier joue à son tour les gardiennes.",
+        "Joséphine Carlier regrette de s’être confiée.",
+        "Joséphine Carlier garde rancune au vieux gardien.",
+        "Joséphine Carlier souhaite rendre la recette publique."
+       ],
+       "why": {
+        "en": "She does what the old man did with her: she closes the door and offers a coffee, without answering. She has told everything « de bonne grâce », so she regrets nothing, and she holds nothing against him: she was « flattée ».",
+        "fr": "Elle refait les gestes du doyen : elle ferme la porte et propose un café, sans répondre. Elle a tout raconté « de bonne grâce », elle ne regrette donc rien, et elle n’en veut pas au doyen : elle s’est sentie « flattée »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

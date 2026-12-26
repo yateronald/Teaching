@@ -1,0 +1,511 @@
+{
+ "id": "grammar-b1-2",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "B1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "Postcards, an old mill that changes hands, a picnic with colleagues, a lawnmower to borrow",
+  "fr": "Des cartes postales, un vieux moulin vendu, un pique-nique entre collègues, une tondeuse à emprunter"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a cobalt revolving rack holding rows of blank postcards that show only simple shapes, a saffron sun, a coral mountain and cream waves, two more cards leaning against a cream block, a small coral cube with a round hat like a tourist kiosk, soft studio light. One short headline at the top in bold cream letters: \"CARTES POSTALES\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "tourism",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Sarah et Leïla]] [[ont achetées]] [[des cartes postales]] [[à l’office de tourisme]].",
+       "answer": 1,
+       "fix": "ont acheté",
+       "point": {
+        "en": "Past participle with avoir",
+        "fr": "Le participe passé avec avoir"
+       },
+       "why": {
+        "en": "With « avoir », the participle never agrees with the subject: « elles ont acheté ». It agrees with a direct object only when this object comes before: « les cartes qu’elles ont achetées ».",
+        "fr": "Avec « avoir », le participe ne s’accorde jamais avec le sujet : « elles ont acheté ». Il s’accorde avec le complément direct seulement si ce complément est placé avant : « les cartes qu’elles ont achetées »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "shopping",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dimanche matin,]] [[Agathe a perdu ses clés]] [[au marché couvert]] [[en faire ses courses]].",
+       "answer": 3,
+       "fix": "en faisant ses courses",
+       "point": {
+        "en": "The gerund",
+        "fr": "Le gérondif"
+       },
+       "why": {
+        "en": "For two actions at the same time, we use « en » + the form in « -ant »: « en faisant ». It is made from « nous faisons »; the preposition « en » is never followed by an infinitive.",
+        "fr": "Pour deux actions en même temps, on emploie « en » + la forme en « -ant » : « en faisant ». Elle se forme sur « nous faisons » ; la préposition « en » n’est jamais suivie d’un infinitif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town-hall",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À la mairie d’arrondissement,]] [[un agent nous a aidés]] [[de remplir le formulaire]] [[d’inscription à la crèche]].",
+       "answer": 2,
+       "fix": "à remplir le formulaire",
+       "point": {
+        "en": "Verb + à or de + infinitive",
+        "fr": "Verbe + à ou de + infinitif"
+       },
+       "why": {
+        "en": "We say « aider quelqu’un à faire quelque chose »: « il nous a aidés à remplir ».",
+        "fr": "On dit « aider quelqu’un à faire quelque chose » : « il nous a aidés à remplir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "career-choice",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Mes parents veulent que je vais]] [[à l’université,]] [[mais je préfère]] [[apprendre un métier manuel]].",
+       "answer": 0,
+       "fix": "Mes parents veulent que j’aille",
+       "point": {
+        "en": "Vouloir que + subjunctive",
+        "fr": "Vouloir que + subjonctif"
+       },
+       "why": {
+        "en": "« Vouloir que » takes the subjunctive. « Aller » is irregular: « je vais » becomes « que j’aille ».",
+        "fr": "« Vouloir que » demande le subjonctif. « Aller » est irrégulier : « je vais » devient « que j’aille »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dairy",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Cette année, la coopérative laitière]] [[a vendu autant fromages]] [[que l’an dernier,]] [[mais moins de beurre]].",
+       "answer": 1,
+       "fix": "a vendu autant de fromages",
+       "point": {
+        "en": "Comparing quantities: autant de… que",
+        "fr": "Comparer des quantités : autant de… que"
+       },
+       "why": {
+        "en": "For two equal quantities, « autant » needs « de » before the noun, as « moins de beurre » does: « autant de fromages que l’an dernier ».",
+        "fr": "Pour deux quantités égales, « autant » demande « de » devant le nom, comme « moins de beurre » : « autant de fromages que l’an dernier »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "rehearsal",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Même s’il est fatigué**, Denis ira à la répétition.",
+       "options": [
+        "Malgré sa fatigue",
+        "À cause de sa fatigue",
+        "S’il n’est pas fatigué",
+        "Comme il est fatigué"
+       ],
+       "point": {
+        "en": "Même si, malgré",
+        "fr": "Même si, malgré"
+       },
+       "why": {
+        "en": "« Même si » + sentence and « malgré » + noun say the same thing: his tiredness will not stop Denis. « À cause de » would make it the reason for going.",
+        "fr": "« Même si » + phrase et « malgré » + nom disent la même chose : la fatigue n’arrêtera pas Denis. « À cause de » en ferait la raison de sa venue."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "heritage",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Le vieux moulin a été vendu par la commune** l’an dernier.",
+       "options": [
+        "La commune a vendu le vieux moulin",
+        "La commune a acheté le vieux moulin",
+        "Le vieux moulin a été vendu à la commune",
+        "La commune a voulu vendre le vieux moulin"
+       ],
+       "point": {
+        "en": "The passive: par + the one who acts",
+        "fr": "La voix passive : par + celui qui agit"
+       },
+       "why": {
+        "en": "In a passive sentence, « par » introduces the one who acts: the town is the seller. « Vendu à la commune » would make it the buyer.",
+        "fr": "Dans une phrase passive, « par » introduit celui qui agit : la commune est le vendeur. « Vendu à la commune » en ferait l’acheteur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "flat-hunting",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Leïla a visité l’appartement avant de voir les photos.**",
+       "options": [
+        "Leïla a visité l’appartement, puis elle a vu les photos.",
+        "Leïla a vu les photos, puis elle a visité l’appartement.",
+        "Leïla a visité l’appartement après avoir vu les photos.",
+        "Leïla a visité l’appartement, mais n’a pas vu les photos."
+       ],
+       "point": {
+        "en": "Avant de + infinitive",
+        "fr": "Avant de + infinitif"
+       },
+       "why": {
+        "en": "« Avant de voir » tells what comes second: first the visit, then the photos. « Après avoir vu » would give the opposite order.",
+        "fr": "« Avant de voir » indique ce qui vient en second : d’abord la visite, ensuite les photos. « Après avoir vu » donnerait l’ordre contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "pets",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Sarah me demande si je peux garder son chat.**",
+       "options": [
+        "Sarah me demande : « Peux-tu garder mon chat ? »",
+        "Sarah me demande : « Peux-tu garder ton chat ? »",
+        "Sarah me demande : « Puis-je garder ton chat ? »",
+        "Sarah me demande : « Peut-elle garder mon chat ? »"
+       ],
+       "point": {
+        "en": "Reported speech in the present",
+        "fr": "Le discours rapporté au présent"
+       },
+       "why": {
+        "en": "Sarah speaks to me about her own cat. In her words, « je » becomes « tu » and « son chat » becomes « mon chat ».",
+        "fr": "Sarah me parle de son chat à elle. Dans ses paroles, « je » devient « tu » et « son chat » devient « mon chat »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "life-change",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**À la naissance de sa fille**, Désiré a changé de travail.",
+       "options": [
+        "Quand sa fille est née",
+        "Quand sa fille a grandi",
+        "Avant que sa fille naisse",
+        "Comme sa fille allait naître"
+       ],
+       "point": {
+        "en": "From noun to verb: la naissance, naître",
+        "fr": "Du nom au verbe : la naissance, naître"
+       },
+       "why": {
+        "en": "The noun « naissance » comes from the verb « naître »: « à la naissance » means « quand elle est née ». « Allait naître » would place the change before the birth.",
+        "fr": "Le nom « naissance » vient du verbe « naître » : « à la naissance » veut dire « quand elle est née ». « Allait naître » placerait le changement avant la naissance."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "train",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans le train, votre fils de six ans est assis loin de vous. Vous demandez poliment à la personne placée à côté de lui :",
+       "options": [
+        "Est-ce que vous accepteriez d’échanger nos places ?",
+        "Est-ce que vous acceptiez d’échanger nos places ?",
+        "Est-ce que vous avez accepté d’échanger nos places ?",
+        "Est-ce que vous aviez accepté d’échanger nos places ?"
+       ],
+       "point": {
+        "en": "The conditional to ask politely",
+        "fr": "Le conditionnel de politesse"
+       },
+       "why": {
+        "en": "To ask a favour politely, we use the conditional: « vous accepteriez ». « Vous acceptiez » is an imperfect and speaks of the past.",
+        "fr": "Pour demander un service poliment, on emploie le conditionnel : « vous accepteriez ». « Vous acceptiez » est un imparfait et parle du passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "picnic",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous organisez un pique-nique entre collègues, mais vous n’achetez pas les boissons. Vous écrivez à tous :",
+       "options": [
+        "Chacun apporte sa boisson.",
+        "Chaque apporte sa boisson.",
+        "Chacun apportent sa boisson.",
+        "Chacuns apportent leur boisson."
+       ],
+       "point": {
+        "en": "Chacun or chaque",
+        "fr": "Chacun ou chaque"
+       },
+       "why": {
+        "en": "« Chacun » is a pronoun, always singular: « chacun apporte ». « Chaque » needs a noun after it: « chaque collègue apporte ».",
+        "fr": "« Chacun » est un pronom, toujours singulier : « chacun apporte ». « Chaque » a besoin d’un nom : « chaque collègue apporte »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "decoration",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une boutique, on vous montre une lampe parfaite pour votre salon. Vous dites :",
+       "options": [
+        "C’est exactement ce que je cherchais !",
+        "C’est exactement ce qui je cherchais !",
+        "C’est exactement que je cherchais !",
+        "C’est exactement ce dont je cherchais !"
+       ],
+       "point": {
+        "en": "Ce que, ce qui, ce dont",
+        "fr": "Ce que, ce qui, ce dont"
+       },
+       "why": {
+        "en": "« Je cherchais quelque chose »: the pronoun is a direct object, so « ce que ». « Ce qui » is a subject: « ce qui me plaît ». « Ce dont » goes with « de »: « ce dont j’ai besoin ».",
+        "fr": "« Je cherchais quelque chose » : le pronom est complément direct, donc « ce que ». « Ce qui » est sujet : « ce qui me plaît ». « Ce dont » va avec « de » : « ce dont j’ai besoin »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Hier soir, au restaurant, vous avez seulement commandé un café. Ce matin, un ami vous demande pourquoi. Vous répondez :",
+       "options": [
+        "J’avais déjà dîné chez ma mère.",
+        "J’ai déjà dîné chez ma mère.",
+        "J’aurai déjà dîné chez ma mère.",
+        "J’aurais déjà dîné chez ma mère."
+       ],
+       "point": {
+        "en": "The plus-que-parfait",
+        "fr": "Le plus-que-parfait"
+       },
+       "why": {
+        "en": "The dinner at your mother’s came before the evening at the restaurant, which is already past: we use « j’avais dîné ». « J’ai déjà dîné » was the right thing to say last night, in the restaurant.",
+        "fr": "Le dîner chez votre mère a eu lieu avant la soirée au restaurant, déjà passée : on emploie « j’avais dîné ». « J’ai déjà dîné » convenait hier soir, sur place, mais plus ce matin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "gardening",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous dites à vos voisins que votre tondeuse est en panne. Vous ajoutez :",
+       "options": [
+        "Vous pouvez nous prêter la vôtre ?",
+        "Vous pouvez nous prêter le vôtre ?",
+        "Vous pouvez nous prêter la leur ?",
+        "Vous pouvez nous prêter votre ?"
+       ],
+       "point": {
+        "en": "Le vôtre, la vôtre, le leur",
+        "fr": "Le vôtre, la vôtre, le leur"
+       },
+       "why": {
+        "en": "« La vôtre » means « votre tondeuse », feminine. « Votre » needs a noun after it, and « la leur » would be the mower of other people.",
+        "fr": "« La vôtre » veut dire « votre tondeuse », féminin. « Votre » a besoin d’un nom, et « la leur » serait la tondeuse d’autres personnes."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "software",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant de corriger une erreur, la société de logiciels demande au client de décrire ___ le problème.",
+       "options": [
+        "précisément",
+        "précisement",
+        "précise",
+        "précis"
+       ],
+       "point": {
+        "en": "Adverbs in -ément",
+        "fr": "Les adverbes en -ément"
+       },
+       "why": {
+        "en": "« Décrire » is a verb: we need an adverb. A few adverbs take « -ément », with an accent: « précisément », « énormément », « profondément ».",
+        "fr": "« Décrire » est un verbe : il faut un adverbe. Quelques adverbes se terminent par « -ément », avec un accent : « précisément », « énormément », « profondément »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "building",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il n’y a plus d’eau chaude dans l’immeuble : il faut qu’un plombier ___ aujourd’hui.",
+       "options": [
+        "vienne",
+        "vient",
+        "viendra",
+        "viendrait"
+       ],
+       "point": {
+        "en": "Il faut que + subjunctive",
+        "fr": "Il faut que + subjonctif"
+       },
+       "why": {
+        "en": "« Il faut que » takes the subjunctive, even for something still to come: « qu’il vienne », not « qu’il viendra ».",
+        "fr": "« Il faut que » demande le subjonctif, même pour une action à venir : « qu’il vienne », et non « qu’il viendra »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "ferry",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le dernier ferry pour le continent est annulé ; ___, nous dormirons sur l’île.",
+       "options": [
+        "par conséquent",
+        "au contraire",
+        "en effet",
+        "pourtant"
+       ],
+       "point": {
+        "en": "The result: par conséquent",
+        "fr": "La conséquence : par conséquent"
+       },
+       "why": {
+        "en": "The night on the island is the result of the cancelled ferry: « par conséquent » means « donc ». « En effet » would introduce an explanation, and « pourtant » a contrast.",
+        "fr": "La nuit sur l’île est la conséquence du ferry annulé : « par conséquent » veut dire « donc ». « En effet » introduirait une explication, et « pourtant » une opposition."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "moving-house",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Vous pensez déjà à votre déménagement ? — Oui, nous ___ pensons tous les jours !",
+       "options": [
+        "y",
+        "en",
+        "le",
+        "lui"
+       ],
+       "point": {
+        "en": "The pronoun y with penser à",
+        "fr": "Le pronom y avec penser à"
+       },
+       "why": {
+        "en": "We say « penser à quelque chose »: « y » replaces « à » + a thing. « En » would replace « de » + a thing: « nous en parlons ».",
+        "fr": "On dit « penser à quelque chose » : « y » remplace « à » + une chose. « En » remplacerait « de » + une chose : « nous en parlons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "canteen",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la cantine, depuis qu’ils choisissent leur plat, les élèves jettent ___ nourriture.",
+       "options": [
+        "de moins en moins de",
+        "de moins en moins de la",
+        "le moins en moins de",
+        "de moins en moins"
+       ],
+       "point": {
+        "en": "De plus en plus, de moins en moins",
+        "fr": "De plus en plus, de moins en moins"
+       },
+       "why": {
+        "en": "« De moins en moins » shows a quantity that goes down little by little. Before a noun, we add « de » alone: « de moins en moins de nourriture ».",
+        "fr": "« De moins en moins » montre une quantité qui baisse peu à peu. Devant un nom, on ajoute « de » seul : « de moins en moins de nourriture »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

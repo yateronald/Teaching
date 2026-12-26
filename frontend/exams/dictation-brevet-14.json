@@ -1,0 +1,91 @@
+{
+  "id": "dictation-brevet-14",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 14,
+  "seconds": 1200,
+  "theme": {
+    "en": "An adventure story: crossing the desert by the stars",
+    "fr": "Un récit d’aventure : traverser le désert en suivant les étoiles"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: large smooth saffron and coral sand dunes with sharp geometric ridges, a line of three simple cream dromedaries with small packs walking along a crest, one large bright cream star in the dark sky on the right, a round stone well far away, cool night light. One short headline in bold cream letters at the top: \"LE DÉSERT\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La traversée du désert",
+  "text": "Avant de partir, | Rachid avait vérifié chaque gourde. | Il fallait marcher dès l’aube, | se reposer à midi, | puis avancer jusqu’au soir. | Épuisée, | les lèvres gercées par l’air sec, | Awa suivait son oncle sans protester. | Derrière eux, | le vent venait effacer les traces | que les dromadaires avaient laissées. | « Regarde les dunes, | écoute le sable chanter », | lui avait souvent répété Rachid. | Le troisième jour, | une tempête les força à s’arrêter. | Quand le ciel se fut dégagé, | la piste avait disparu. | Alors, | Rachid laissa sa nièce décider. | Elle hésita, | puis montra une étoile | qui commençait à briller. | Ils marchèrent toute la nuit. | Au petit matin, | les bêtes se mirent à trotter : | elles avaient senti l’eau.",
+  "given": [
+    "Rachid",
+    "Awa"
+  ],
+  "traps": [
+    {
+      "word": "vérifié",
+      "why": {
+        "en": "After « avait », we need the past participle, not the infinitive. Test with another verb: « avait pris », not « avait prendre ».",
+        "fr": "Après « avait », il faut le participe passé, et non l’infinitif. Essayez avec un autre verbe : « avait pris », et non « avait prendre »."
+      }
+    },
+    {
+      "word": "marcher",
+      "why": {
+        "en": "« Il fallait » is followed by the infinitive: « il fallait prendre ». It is the same for « se reposer » and « avancer », which depend on it too.",
+        "fr": "« Il fallait » est suivi de l’infinitif : « il fallait prendre ». C’est la même chose pour « se reposer » et « avancer », qui en dépendent aussi."
+      }
+    },
+    {
+      "word": "gercées",
+      "why": {
+        "en": "It means cracked by the cold or the dry air. This participle used as an adjective agrees with « les lèvres »: feminine plural.",
+        "fr": "Le mot veut dire fendillées par le froid ou l’air sec. Ce participe employé comme adjectif s’accorde avec « les lèvres » : féminin pluriel."
+      }
+    },
+    {
+      "word": "effacer",
+      "why": {
+        "en": "When two verbs follow each other and the first is neither « avoir » nor « être », the second one is in the infinitive: « le vent venait effacer », like « venait prendre ».",
+        "fr": "Quand deux verbes se suivent et que le premier n’est ni « avoir » ni « être », le second est à l’infinitif : « le vent venait effacer », comme « venait prendre »."
+      }
+    },
+    {
+      "word": "laissées",
+      "why": {
+        "en": "Past participle after « avaient ». « Que » stands for « les traces » and comes before the verb: feminine plural.",
+        "fr": "C’est un participe passé, après « avaient ». « Que » remplace « les traces » et se trouve avant le verbe : féminin pluriel."
+      }
+    },
+    {
+      "word": "chanter",
+      "why": {
+        "en": "After « écouter », « regarder », « voir » or « entendre », the verb that tells what the other one is doing is in the infinitive: « écoute le sable chanter », like « écoute les enfants rire ».",
+        "fr": "Après « écouter », « regarder », « voir » ou « entendre », le verbe qui dit ce que fait l’autre est à l’infinitif : « écoute le sable chanter », comme « écoute les enfants rire »."
+      }
+    },
+    {
+      "word": "répété",
+      "why": {
+        "en": "« Souvent » stands between the two words, but « avait » is the auxiliary of « répété »: we need the participle. « Lui » is an indirect object, so there is no agreement.",
+        "fr": "« Souvent » sépare les deux mots, mais « avait » est bien l’auxiliaire de « répété » : il faut le participe. « Lui » est un complément indirect : pas d’accord."
+      }
+    },
+    {
+      "word": "se fut dégagé",
+      "why": {
+        "en": "This is the passé antérieur: « fut », passé simple of « être », without a circumflex accent, then the past participle « dégagé ».",
+        "fr": "C’est le passé antérieur : « fut », passé simple de « être », sans accent circonflexe, puis le participe passé « dégagé »."
+      }
+    },
+    {
+      "word": "décider",
+      "why": {
+        "en": "« Laissa » is neither « avoir » nor « être »: the verb that follows is in the infinitive. You would say « il laissa sa nièce prendre une décision », not « pris ».",
+        "fr": "« Laissa » n’est ni « avoir » ni « être » : le verbe qui suit est à l’infinitif. On dirait « il laissa sa nièce prendre une décision », et non « pris »."
+      }
+    },
+    {
+      "word": "briller",
+      "why": {
+        "en": "After a preposition such as « à », « de » or « pour », the verb is in the infinitive: « commençait à briller ».",
+        "fr": "Après une préposition comme « à », « de » ou « pour », le verbe est à l’infinitif : « commençait à briller »."
+      }
+    }
+  ]
+}

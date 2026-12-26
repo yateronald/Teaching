@@ -1,0 +1,333 @@
+{
+  "id": "reading-delf-b2-2",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B2",
+  "n": 2,
+  "seconds": 3600,
+  "theme": {
+    "en": "A quarter closed to cars, schoolchildren who describe a raw turnip, holidays an hour from home",
+    "fr": "Un quartier fermé aux voitures, des écoliers qui décrivent un navet cru, des vacances à une heure de chez soi"
+  },
+  "cover": "A 3D scene of matte geometric blocks and objects on a deep navy background: a small cream paved street seen from above at a gentle angle, closed by three round coral bollards, with a saffron bench, a cobalt street lamp, a little round tree and, standing alone in the middle of the street, a pair of coral walking shoes. No car anywhere. One short headline in big bold cream letters across the top of the picture, on the empty navy background: \"PLACE AUX PIÉTONS\". The lower left corner is plain navy, with nothing in it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A press article", "fr": "Exercice 1 – Un article de presse" },
+      "say": "Lisez cet article de presse, puis répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "town life",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Le quartier où l’on entend les pas",
+            "text": "À Toulouse, dans le quartier du Vieux-Puits, on entend de nouveau le bruit des pas. Depuis un an et demi, les voitures n’entrent plus dans ces rues où vivent six mille personnes, à l’exception de celles des secours et des résidents, qui rejoignent leur garage au ralenti. Les livraisons s’arrêtent à onze heures. Ensuite, des bornes sortent du sol, et chacun finit à pied.\n\nRachid, qui vend des lampes et des meubles rue de la Lune, avait signé la pétition contre le projet. « J’étais convaincu que mes clients venaient en voiture, raconte-t-il. Quand la mairie les a interrogés à la sortie du magasin, huit sur dix étaient arrivés à pied ou en bus. Moi, je ne leur avais jamais posé la question ! » L’erreur n’a rien d’exceptionnel. Selon Hélène, géographe à l’université, elle revient dans toutes les enquêtes de ce type : « Le commerçant qui se gare devant sa vitrine imagine que tout le monde fait comme lui. »\n\nLes chiffres ont rassuré les plus inquiets. Après un premier semestre difficile, surtout à cause des travaux, les boutiques ont retrouvé leur niveau de ventes, puis l’ont légèrement dépassé. Cette moyenne cache toutefois de grands écarts : les cafés et les librairies y gagnent nettement, tandis que les vendeurs d’objets lourds ont vu partir une partie de leurs acheteurs. Rachid a fini par s’adapter. Les lampes sont restées rue de la Lune ; les meubles ont déménagé dans un entrepôt, à dix minutes de là.\n\nDans les rues voisines, on redoutait de récupérer tous les embouteillages. Les capteurs posés sur les boulevards ont pourtant surpris jusqu’aux ingénieurs de la ville. La première semaine, la circulation y a bien augmenté. Puis, peu à peu, une voiture sur quatre a disparu des comptages : elle n’était ni dans le quartier, ni autour. « Beaucoup de trajets n’étaient pas indispensables, explique Hélène. Quand un déplacement devient compliqué, on le regroupe avec un autre, on prend le métro ou on y renonce. Le phénomène est bien connu, mais les élus n’osent pas l’annoncer : personne ne les croirait. »\n\nLe point faible du projet, c’est Awa qui le décrit le mieux. Aide à domicile, elle se rend chaque jour chez sept personnes âgées du quartier. Un badge lui permet de faire descendre les bornes, mais il lui a fallu quatre mois pour l’obtenir. « On avait pensé aux pompiers, aux éboueurs, aux déménageurs. Nous, on nous avait oubliées. Et pourtant, je défends cette zone : les personnes dont je m’occupe osent enfin sortir marcher ! » Depuis, la mairie a ouvert un guichet réservé aux professionnels qui travaillent chez les habitants.\n\nReste une conséquence que personne n’avait prévue. Les moteurs se sont tus, et l’on entend désormais tout le reste : les valises à roulettes à l’aube, les tables que l’on traîne, les rires sous les fenêtres à minuit. Bilal, qui préside l’association des habitants, reçoit plus de plaintes qu’à l’époque des embouteillages. Il refuse d’y voir un échec. « Avant, personne ne se plaignait, parce que personne ne dormait la fenêtre ouverte, sourit-il. Le calme rend exigeant. »\n\nAu printemps, la ville dira si elle étend la zone aux rues du marché. Elle a déjà annoncé que, dans ce cas, les horaires des terrasses seraient discutés avec les habitants avant la pose de la première borne.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce que l’enquête de la mairie a révélé à Rachid ?",
+              "options": [
+                "La plupart de ses clients se passaient déjà de voiture.",
+                "La plupart de ses clients étaient favorables au projet.",
+                "La plupart de ses clients habitaient hors du quartier."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Huit sur dix étaient arrivés à pied ou en bus »: they did not need a car to come to his shop. The survey was about how they travelled, not about their opinion or their address.",
+                "fr": "« Huit sur dix étaient arrivés à pied ou en bus » : ils n’avaient pas besoin de voiture pour venir chez lui. L’enquête portait sur le trajet, pas sur leur avis ni sur leur adresse."
+              }
+            },
+            {
+              "q": "Selon Hélène, d’où vient l’erreur de commerçants comme Rachid ?",
+              "options": [
+                "De leur propre façon de se déplacer.",
+                "Des plaintes de quelques automobilistes.",
+                "De la baisse des ventes pendant les travaux."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The shopkeeper « qui se gare devant sa vitrine » thinks that « tout le monde fait comme lui »: he judges by his own habits. The drop in sales came later, and Hélène does not link it to this mistake.",
+                "fr": "Le commerçant « qui se gare devant sa vitrine » croit que « tout le monde fait comme lui » : il juge d’après ses propres habitudes. La baisse des ventes est venue plus tard, et Hélène ne la relie pas à cette erreur."
+              }
+            },
+            {
+              "q": "Comment les ventes des boutiques ont-elles évolué ?",
+              "options": [
+                "Elles progressent, mais certains magasins y perdent.",
+                "Elles progressent partout depuis la fin des travaux.",
+                "Elles restent un peu plus faibles qu’avant le projet."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Sales are now a little above their old level (« l’ont légèrement dépassé »), but this average hides « de grands écarts »: shops that sell « objets lourds » have lost customers. So the rise is not the same everywhere.",
+                "fr": "Les ventes sont un peu au-dessus de leur ancien niveau (« l’ont légèrement dépassé »), mais cette moyenne cache « de grands écarts » : ceux qui vendent des « objets lourds » ont perdu des clients. La hausse n’est donc pas générale."
+              }
+            },
+            {
+              "q": "Qu’a-t-on observé autour du quartier au bout de quelque temps ?",
+              "options": [
+                "Des conducteurs avaient changé d’habitudes.",
+                "Des embouteillages s’étaient installés pour de bon.",
+                "Des capteurs avaient donné des chiffres peu fiables."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "One car in four « a disparu des comptages », because people group their trips, take « le métro » or give up. The traffic did go up on the boulevards, but only « la première semaine ».",
+                "fr": "Une voiture sur quatre « a disparu des comptages », parce qu’on regroupe ses trajets, qu’on prend « le métro » ou qu’on renonce. La circulation a bien augmenté sur les boulevards, mais seulement « la première semaine »."
+              }
+            },
+            {
+              "q": "Que regrette Awa ?",
+              "options": [
+                "Que son métier n’ait pas été pris en compte à temps.",
+                "Que les personnes âgées sortent moins qu’auparavant.",
+                "Que les secours aient du mal à entrer dans la zone."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Nous, on nous avait oubliées »: nobody had thought of home helpers, and she waited four months for her badge. But she supports the car-free zone, because old people « osent enfin sortir marcher ».",
+                "fr": "« Nous, on nous avait oubliées » : personne n’avait pensé aux aides à domicile, et elle a attendu son badge quatre mois. Mais elle défend la zone, car les personnes âgées « osent enfin sortir marcher »."
+              }
+            },
+            {
+              "q": "Que veut dire Bilal par « Le calme rend exigeant » ?",
+              "options": [
+                "Quand la rue s’apaise, on supporte mal le moindre bruit.",
+                "Quand la rue s’apaise, on regrette vite son animation.",
+                "Quand la rue s’apaise, on surveille davantage ses voisins."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Without engines, « on entend désormais tout le reste », and there are more complaints than before. People now sleep with « la fenêtre ouverte » and accept noise less easily; they do not miss the old days.",
+                "fr": "Sans les moteurs, « on entend désormais tout le reste », et les plaintes sont plus nombreuses qu’avant. Les habitants dorment « la fenêtre ouverte » et acceptent moins bien le bruit ; ils ne regrettent pas l’époque des voitures."
+              }
+            },
+            {
+              "q": "Que montre l’annonce faite par la ville, à la fin de l’article ?",
+              "options": [
+                "Elle a tiré les leçons de la première expérience.",
+                "Elle a déjà pris la décision d’agrandir la zone.",
+                "Elle a l’intention de réduire le nombre de terrasses."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Night noise was a surprise the first time; next time, the opening hours of the terraces will be discussed « avant la pose de la première borne ». Nothing is decided yet: the city « dira si elle étend la zone ».",
+                "fr": "Le bruit du soir avait surpris tout le monde ; cette fois, on discutera des horaires des terrasses « avant la pose de la première borne ». Rien n’est encore décidé : la ville « dira si elle étend la zone »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – An opinion article", "fr": "Exercice 2 – Un article d’opinion" },
+      "say": "Lisez cet article, dans lequel l’auteur défend un point de vue, puis répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "school",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Apprendre à goûter n’est pas apprendre à bien manger",
+            "text": "« Tu aimes ? » La question paraît innocente. Chloé, qui anime des ateliers de goût dans les écoles primaires de Gatineau, l’a pourtant bannie. « Dès qu’on la pose, l’enfant choisit son camp, et la conversation est finie », dit-elle. À la place, elle demande ce que l’on entend quand on croque, si l’odeur rappelle un lieu, à quel moment l’amertume arrive. Un lundi de novembre, j’ai vu vingt-deux élèves de huit ans discuter pendant un quart d’heure d’un morceau de navet cru. Trois d’entre eux l’ont recraché. Aucun n’a dit « beurk » : ils ont dit « piquant », « froid », « comme de la terre après la pluie ».\n\nOn me répondra que l’école a mieux à faire. C’est l’avis d’Hugo, père de deux élèves et enseignant lui-même, qui ne mâche pas ses mots : « La route, l’argent, les écrans… À chaque problème de société, on ajoute une heure de cours, et on en retire une de lecture. » L’argument est sérieux, et je le reprendrais à mon compte si ces ateliers étaient ce qu’il croit : une leçon de nutrition déguisée. Or c’est justement quand ils le deviennent qu’ils échouent.\n\nFarid, psychologue, a suivi pendant trois ans les élèves de douze écoles. Dans les unes, on leur présentait les légumes comme bons pour la santé ; dans les autres, on les leur faisait sentir, toucher, comparer, sans obligation d’avaler quoi que ce soit. À la fin, les premiers n’en mangeaient pas davantage. Les seconds, si. « Dites à un enfant qu’un aliment est bon pour lui : il en déduit qu’il n’est pas bon », résume le chercheur. Il précise aussitôt que l’effet reste modeste et qu’il s’efface quand la famille n’a ni le temps ni les moyens de varier les repas. Ceux qui vendent l’éducation au goût comme un remède miracle lui rendent donc un mauvais service.\n\nSon intérêt est ailleurs. Nommer ce que l’on sent, écouter un voisin qui sent autre chose, admettre que l’on peut avoir raison tous les deux : où apprend-on cela, sinon là ? En mathématiques, le bon résultat existe. Devant un navet, vingt-deux enfants découvrent que l’on peut être précis sans être d’accord.\n\nEncore faut-il bien choisir ce que l’on pose sur la table. À Abidjan, Fanta forme des maîtres à ce type d’atelier. Les premiers cahiers qu’on lui a fournis, conçus en Europe, parlaient de fraises et de pain d’épices. « Nos élèves apprenaient à décrire des aliments qu’ils ne voyaient jamais, se souvient-elle. Et, sans le vouloir, on leur disait que l’attiéké de leur mère n’était pas un sujet d’étude. » Elle a tout réécrit à partir du marché voisin. La leçon vaut aussi chez nous. À Gatineau, Salim, neuf ans, cachait sa boîte à lunch à midi ; le jour où Chloé a apporté des citrons confits, comme ceux de sa grand-mère, c’est lui qui a mené la discussion.\n\nJe ne réclame pas une matière de plus, avec son manuel et ses notes. Quelques séances par an suffiraient, confiées à des personnes formées, à une condition : on a le droit de ne pas aimer, jamais celui de ne rien dire.",
+            "source": "Magazine Horizons, page Débats"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Chloé ne demande-t-elle jamais aux élèves s’ils aiment un aliment ?",
+              "options": [
+                "La réponse mettrait fin à l’échange.",
+                "La réponse influencerait les hésitants.",
+                "La réponse dépendrait de leur famille."
+              ],
+              "points": 1,
+              "why": {
+                "en": "As soon as the question is asked, « la conversation est finie »: the child says yes or no and stops looking for words. Chloé does not say that pupils copy each other.",
+                "fr": "Dès que l’on pose la question, « la conversation est finie » : l’enfant dit oui ou non et ne cherche plus ses mots. Chloé ne dit pas que les élèves s’imitent."
+              }
+            },
+            {
+              "q": "Que montre la scène du navet ?",
+              "options": [
+                "Un élève peut décrire avec précision ce qui lui déplaît.",
+                "Un élève finit par apprécier ce qu’il apprend à décrire.",
+                "Un élève goûte plus volontiers au milieu de ses camarades."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Three children « l’ont recraché », but nobody said « beurk »: they all found exact words, such as « piquant » or « froid ». The scene does not say that they liked it in the end.",
+                "fr": "Trois enfants « l’ont recraché », mais personne n’a dit « beurk » : tous ont trouvé des mots exacts, comme « piquant » ou « froid ». Rien ne dit qu’ils ont fini par aimer le navet."
+              }
+            },
+            {
+              "q": "Comment l’auteur réagit-il à la critique d’Hugo ?",
+              "options": [
+                "Il la trouve sensée, mais pas pour ce type d’ateliers.",
+                "Il la trouve sensée, surtout à propos de la lecture.",
+                "Il la trouve exagérée et peu digne d’un enseignant."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« L’argument est sérieux », and the author would agree « si ces ateliers étaient ce qu’il croit »: a lesson on healthy food. They are not, so the criticism misses its target.",
+                "fr": "« L’argument est sérieux », et il serait d’accord « si ces ateliers étaient ce qu’il croit », une leçon de nutrition. Ils ne le sont pas : la critique vise donc autre chose."
+              }
+            },
+            {
+              "q": "Qu’a constaté Farid au cours de son étude ?",
+              "options": [
+                "L’argument de la santé ne convainc pas les élèves.",
+                "L’obligation de goûter donne de meilleurs résultats.",
+                "L’effet des ateliers est le même dans tous les foyers."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The pupils who were told that vegetables are « bons pour la santé » « n’en mangeaient pas davantage ». The others were free not to swallow anything, and the effect « s’efface » in families that cannot vary their meals.",
+                "fr": "Les élèves à qui l’on disait que les légumes sont « bons pour la santé » « n’en mangeaient pas davantage ». Les autres n’avaient aucune « obligation d’avaler », et l’effet « s’efface » dans les familles qui ne peuvent pas varier les repas."
+              }
+            },
+            {
+              "q": "Pour l’auteur, quel est le véritable intérêt de ces ateliers ?",
+              "options": [
+                "On y apprend à accepter des perceptions différentes.",
+                "On y apprend à trouver ensemble la bonne réponse.",
+                "On y apprend à varier peu à peu son alimentation."
+              ],
+              "points": 2,
+              "why": {
+                "en": "The children learn « que l’on peut être précis sans être d’accord », and that two people can be right at the same time. A single good answer is for « mathématiques », and eating better is only a small effect.",
+                "fr": "Les enfants découvrent « que l’on peut être précis sans être d’accord » et que deux personnes peuvent avoir raison. Le bon résultat unique, c’est en « mathématiques » ; quant à l’effet sur les repas, il « reste modeste »."
+              }
+            },
+            {
+              "q": "Que montrent, ensemble, les exemples de Fanta et de Salim ?",
+              "options": [
+                "La cuisine de la maison mérite sa place en classe.",
+                "Les produits venus d’ailleurs éveillent la curiosité.",
+                "Les élèves connaissent mal les aliments de leur région."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Fanta did not want pupils to think that « l’attiéké de leur mère n’était pas un sujet d’étude », and Salim spoke up when he saw lemons « comme ceux de sa grand-mère ». The foreign strawberries of the first books were the problem, not the solution.",
+                "fr": "Fanta ne voulait pas laisser croire que « l’attiéké de leur mère n’était pas un sujet d’étude », et Salim a pris la parole devant des citrons « comme ceux de sa grand-mère ». Les fraises des premiers cahiers étaient le problème, pas la solution."
+              }
+            },
+            {
+              "q": "Que souhaite l’auteur, en conclusion ?",
+              "options": [
+                "Des séances peu nombreuses, où chacun s’exprime.",
+                "Des séances évaluées, comme les autres matières.",
+                "Des séances libres, où l’on a le droit de se taire."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Quelques séances par an suffiraient », and every child must say something: the right « de ne rien dire » does not exist. Nobody is asking for « une matière de plus », with marks.",
+                "fr": "« Quelques séances par an suffiraient », et chaque enfant doit parler : le droit « de ne rien dire » n’existe pas. L’auteur refuse « une matière de plus », avec des notes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A forum", "fr": "Exercice 3 – Un forum" },
+      "say": "Sur un forum, trois personnes répondent à la question : « Faut-il voyager moins loin ? » Lisez leurs messages. Pour chaque question, choisissez la personne qui exprime ce point de vue.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "travel",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Brigitte",
+                "text": "J’ai pris l’avion deux fois par an pendant trente ans. Depuis ma retraite, je m’en passe, et j’explore ma région, autour de Liège. J’ai honte d’avoir attendu si longtemps : à une heure de train, il y a des villages dont j’ignorais jusqu’au nom. Cela dit, soyons honnêtes. Se perdre dans une ville dont on ne lit pas l’alphabet, demander son chemin avec les mains, se sentir un peu ridicule… ça, je ne l’ai jamais retrouvé à cinquante kilomètres de chez moi, et ça me manque. À vingt ans, je suis partie seule à Tunis avec un sac à dos, et ce voyage m’a construite. Alors, quand ma petite-fille me parle de tour du monde, je lui prête mes cartes. De quel droit lui ferais-je la leçon ?"
+              },
+              {
+                "title": "Simon",
+                "text": "Tout a commencé par un vol annulé. En catastrophe, nous avons loué un chalet à une heure de Québec, où nous habitons. Les enfants en parlent encore : ils ont pêché, ils ont construit une cabane, et personne n’a mis deux jours à se remettre du voyage ! Depuis, on y retourne chaque été. Par contre, qu’on ne me dise pas que c’est pour le portefeuille : au prix où sont les chalets en juillet, une semaine à la mer nous reviendrait à peu près au même. Et puis, nous ne sommes plus les seuls à avoir eu l’idée. L’été dernier, il fallait arriver avant neuf heures pour poser sa serviette, et le sentier du lac est dans un triste état. À force d’aimer ce coin, on va finir par l’user."
+              },
+              {
+                "title": "Wassila",
+                "text": "« Voyagez moins loin » : la formule m’agace. Elle suppose que partir est toujours un loisir. Ma mère, mes oncles et la moitié de mes amis d’enfance vivent de l’autre côté de la mer ; renoncer à l’avion, pour moi, ce serait renoncer à eux. Je ne ferme pas les yeux pour autant : un vol pollue, que l’on aille à l’hôtel ou chez sa mère. J’ai donc changé de rythme. Avant, je partais dix jours chaque été, et je rentrais épuisée. Maintenant, je pars une année sur deux, mais six semaines, en travaillant à distance une partie du temps. Je vois mieux les miens, et je pollue deux fois moins. On ferait mieux de compter les départs que les kilomètres."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qui pense qu’un long trajet n’est pas forcément un voyage d’agrément ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "Wassila does not like the idea that « partir est toujours un loisir »: she flies to see her mother and her uncles. Brigitte and Simon only speak of trips for pleasure.",
+                "fr": "Wassila n’aime pas l’idée que « partir est toujours un loisir » : elle prend l’avion pour voir sa mère et ses oncles. Brigitte et Simon ne parlent que de voyages pour le plaisir."
+              }
+            },
+            {
+              "q": "Qui pense que rester près de chez soi ne permet pas toujours de faire des économies ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Simon says that it is not « pour le portefeuille »: a week at the seaside would cost « à peu près » the same as the cabin near his home.",
+                "fr": "Simon dit que ce n’est pas « pour le portefeuille » : une semaine à la mer lui coûterait « à peu près » le même prix que le chalet près de chez lui."
+              }
+            },
+            {
+              "q": "Qui pense que le succès d’un lieu peut finir par l’abîmer ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Simon sees too many people by the lake and a path « dans un triste état »: « À force d’aimer ce coin, on va finir par l’user. »",
+                "fr": "Simon voit trop de monde au bord du lac et un sentier « dans un triste état » : « À force d’aimer ce coin, on va finir par l’user. »"
+              }
+            },
+            {
+              "q": "Qui pense ne pas avoir à décourager les plus jeunes de partir loin ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "Brigitte lends her maps to her granddaughter, who dreams of a trip round the world: « De quel droit lui ferais-je la leçon ? » Simon’s children only appear in a memory of the cabin.",
+                "fr": "Brigitte prête ses cartes à sa petite-fille, qui rêve d’un tour du monde : « De quel droit lui ferais-je la leçon ? » Les enfants de Simon n’apparaissent que dans ses souvenirs du chalet."
+              }
+            },
+            {
+              "q": "Qui pense qu’il vaut mieux partir moins souvent, mais plus longtemps ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 2,
+              "points": 1.5,
+              "why": {
+                "en": "Wassila now leaves « une année sur deux, mais six semaines », and she would rather count « les départs que les kilomètres ». Simon goes back to his cabin « chaque été ».",
+                "fr": "Wassila part maintenant « une année sur deux, mais six semaines », et elle préfère compter « les départs que les kilomètres ». Simon, lui, retourne au chalet « chaque été »."
+              }
+            },
+            {
+              "q": "Qui pense que les destinations proches ne procurent pas toutes les émotions du voyage ?",
+              "options": ["Brigitte", "Simon", "Wassila"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "Brigitte loves the villages of her region, but she never found there the feeling of being lost in a foreign city: « ça me manque ». Simon’s family, on the contrary, still talks about the cabin with joy.",
+                "fr": "Brigitte aime les villages de sa région, mais elle n’y a jamais retrouvé le plaisir de se perdre dans une ville étrangère : « ça me manque ». Chez Simon, au contraire, les enfants parlent encore du chalet avec joie."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

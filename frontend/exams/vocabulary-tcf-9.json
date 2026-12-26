@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-9", "skill": "vocabulary", "exam": "tcf", "n": 9,
+  "seconds": 900,
+  "theme": { "en": "Trainers to exchange, a cottage in the mountains, a meeting at the bank, a tournament to organise", "fr": "Des baskets à échanger, un gîte à la montagne, une réunion à la banque, un tournoi à organiser" },
+  "cover": "A long low wooden barrier in cobalt and cream, as in a knights’ tournament, crossing a coral running track; three small plain flags in saffron, cream and coral standing behind it, a round cobalt shield leaning on it and a saffron trophy cup in front. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"LE TOURNOI\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Choisissez la réponse qui convient à chaque question. Si la phrase est découpée en quatre parties, indiquez celle où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "furniture", "qs": [ { "task": "gap",
+          "fr": "Bilal range ses chemises et ses pantalons dans ___.",
+          "options": ["l’armoire", "le canapé", "le frigo", "la chaise"],
+          "point": { "en": "Furniture", "fr": "Les meubles" },
+          "why": {
+            "en": "« Une armoire » is a tall piece of furniture with doors, for clothes. « Un canapé » is for sitting.",
+            "fr": "« Une armoire » est un grand meuble avec des portes, pour les vêtements. « Un canapé » sert à s’asseoir." } } ] },
+        { "level": "A1", "topic": "town", "qs": [ { "task": "error",
+          "fr": "[[Hélène est vendeuse :]] [[elle vend des livres]] [[dans une bibliothèque]] [[du centre-ville]].",
+          "answer": 2, "fix": "dans une librairie",
+          "point": { "en": "Librairie or bibliothèque", "fr": "Librairie ou bibliothèque" },
+          "why": {
+            "en": "Books are sold in « une librairie ». In « une bibliothèque », you read them or you borrow them.",
+            "fr": "On vend des livres dans « une librairie ». Dans « une bibliothèque », on les lit ou on les emprunte." } } ] },
+        { "level": "A1", "topic": "home", "qs": [ { "task": "same",
+          "fr": "Linh fait ses devoirs dans **la pièce où elle dort**.",
+          "options": ["sa chambre", "sa cuisine", "son salon", "son jardin"],
+          "point": { "en": "The rooms of a home", "fr": "Les pièces de la maison" },
+          "why": {
+            "en": "You sleep in « la chambre ». « Le salon » is the room with the sofa, for the whole family.",
+            "fr": "On dort dans « la chambre ». « Le salon » est la pièce avec le canapé, pour toute la famille." } } ] },
+
+        { "level": "A2", "topic": "health", "qs": [ { "task": "situation",
+          "fr": "À l’hôpital, vous trouvez le stylo d’une infirmière. Vous ne la connaissez pas. Vous lui dites :",
+          "options": ["Madame, vous avez perdu votre stylo.", "Tiens, tu as perdu ton stylo.", "Madame, vous avez perdu ton stylo.", "S’il te plaît, madame, voilà votre stylo."],
+          "point": { "en": "Tu or vous", "fr": "Tu ou vous" },
+          "why": {
+            "en": "You do not know her: say « vous », and keep it to the end: « vous avez perdu votre stylo ». « Ton » and « s’il te plaît » go with « tu ».",
+            "fr": "Vous ne la connaissez pas : dites « vous » jusqu’à la fin de la phrase, « vous avez perdu votre stylo ». « Ton » et « s’il te plaît » vont avec « tu »." } } ] },
+        { "level": "A2", "topic": "cooking", "qs": [ { "task": "gap",
+          "fr": "Avant de couper les carottes, ___-les avec un petit couteau.",
+          "options": ["épluchez", "mélangez", "remuez", "versez"],
+          "point": { "en": "Recipe verbs", "fr": "Les verbes de la recette" },
+          "why": {
+            "en": "« Éplucher »: to take the skin off a vegetable, « avec un petit couteau ». « Mélanger » and « remuer » are done with a spoon.",
+            "fr": "« Éplucher », c’est enlever la peau d’un légume « avec un petit couteau ». On « mélange » et on « remue » avec une cuillère." } } ] },
+        { "level": "A2", "topic": "clothes", "qs": [ { "task": "same",
+          "fr": "Je vais échanger ces baskets : elles **me serrent**.",
+          "options": ["sont trop petites", "sont trop chères", "sont trop lourdes", "sont trop hautes"],
+          "point": { "en": "Clothes and shoe sizes", "fr": "Les tailles et les pointures" },
+          "why": {
+            "en": "« Elles me serrent »: there is no room for my feet, I need a bigger size. For shoes, the size is « la pointure »; for clothes, it is « la taille ».",
+            "fr": "« Elles me serrent » : mes pieds n’ont pas de place, il me faut plus grand. Pour les chaussures, on parle de « pointure » ; pour les vêtements, de « taille »." } } ] },
+
+        { "level": "B1", "topic": "meals", "qs": [ { "task": "same",
+          "fr": "Depuis son opération, Rachid **mange à peine**.",
+          "options": ["ne mange presque rien", "souffre quand il mange", "recommence à manger", "mange très lentement"],
+          "point": { "en": "Words of intensity", "fr": "Les adverbes d’intensité" },
+          "why": {
+            "en": "« À peine » = « presque pas ». Here « peine » does not mean pain, so the sentence does not say that he « souffre ».",
+            "fr": "« À peine » = « presque pas ». Ici, « peine » ne veut pas dire douleur : la phrase ne dit pas qu’il « souffre »." } } ] },
+        { "level": "B1", "topic": "tourism", "qs": [ { "task": "error",
+          "fr": "[[Depuis la terrasse du gîte,]] [[nous avions une belle vision]] [[sur les montagnes]] [[du parc naturel]].",
+          "answer": 1, "fix": "nous avions une belle vue",
+          "point": { "en": "Vue or vision", "fr": "Vue ou vision" },
+          "why": {
+            "en": "What you see from a place is « une vue »: « une belle vue sur la mer ». « La vision » is the ability to see, or the way a person imagines the future.",
+            "fr": "Ce qu’on voit d’un endroit, c’est « une vue » : « une belle vue sur la mer ». « La vision » est la capacité de voir, ou la façon d’imaginer l’avenir." } } ] },
+        { "level": "B1", "topic": "sport", "qs": [ { "task": "gap",
+          "fr": "Avant de nettoyer le tapis de course, pensez à le ___ : il suffit de retirer la fiche de la prise.",
+          "options": ["débrancher", "déverrouiller", "démonter", "déplier"],
+          "point": { "en": "Opposites with dé-", "fr": "Les contraires en dé-" },
+          "why": {
+            "en": "« Brancher » is to plug in and « débrancher » is to unplug: the clue is « la prise ». « Démonter » is to take the machine to pieces.",
+            "fr": "« Débrancher » est le contraire de « brancher » : l’indice est « la prise ». « Démonter », c’est séparer les pièces de l’appareil." } } ] },
+
+        { "level": "B2", "topic": "meetings", "qs": [ { "task": "situation",
+          "fr": "À la banque, la solution choisie par vos collègues ne vous plaît qu’à moitié. Vous le dites en réunion, mais vous ne la bloquerez pas :",
+          "options": [
+            "J’ai des réserves, mais je me rangerai à l’avis de la majorité.",
+            "J’ai des réserves, et j’opposerai mon veto à cette solution.",
+            "Je n’ai aucune réserve : je me rallie sans hésiter à cette solution.",
+            "Votre truc ne m’emballe pas, mais bon, faites comme vous voulez."],
+          "point": { "en": "Agreeing and refusing", "fr": "L’accord et le refus" },
+          "why": {
+            "en": "« Se ranger à l’avis de quelqu’un »: to accept it in the end, even with doubts. « Opposer son veto » is to block the decision. « Votre truc ne m’emballe pas » is familiar, out of place in this meeting.",
+            "fr": "« Se ranger à l’avis de quelqu’un », c’est finir par l’accepter, même avec des doutes. « Opposer son veto », c’est bloquer la décision. « Votre truc ne m’emballe pas » est familier, déplacé dans cette réunion." } } ] },
+        { "level": "B2", "topic": "economy", "qs": [ { "task": "gap",
+          "fr": "L’usine de Roubaix a fermé : pour payer moins de salaires, la marque de maillots a ___ sa production à l’étranger.",
+          "options": ["délocalisé", "exporté", "écoulé", "commercialisé"],
+          "point": { "en": "Globalisation", "fr": "La mondialisation" },
+          "why": {
+            "en": "« Délocaliser »: to move the work to a country where it costs less; the clue is « l’usine a fermé ». « Exporter » is to sell abroad what is made here.",
+            "fr": "« Délocaliser », c’est déplacer la fabrication là où elle coûte moins cher ; l’indice est « l’usine a fermé ». « Exporter », c’est vendre à l’étranger ce qu’on fabrique ici." } } ] },
+        { "level": "B2", "topic": "administration", "qs": [ { "task": "error",
+          "fr": "[[Nous vous saurions gré]] [[de bien vouloir nous adresser]] [[les statuts de votre association sportive]] [[sans traîner]].",
+          "answer": 3, "fix": "dans les meilleurs délais",
+          "point": { "en": "Formal or everyday words", "fr": "Le registre soutenu ou courant" },
+          "why": {
+            "en": "« Nous vous saurions gré de » is very formal. « Sans traîner » is what a parent says to a child: a letter says « dans les meilleurs délais ».",
+            "fr": "« Nous vous saurions gré de » est très soutenu. « Sans traîner » se dit à un enfant ou à un ami : une lettre demande une réponse « dans les meilleurs délais »." } } ] },
+
+        { "level": "C1", "topic": "language", "qs": [ { "task": "situation",
+          "fr": "Votre banque bannit les anglicismes de ses comptes rendus, même les mieux cachés. Vous écrivez :",
+          "options": [
+            "La direction soutient le projet et en examinera le coût en mai.",
+            "La direction supporte le projet et en discutera le coût en mai.",
+            "La direction soutient le projet et en adressera les risques en mai.",
+            "La direction approuve le projet et en fixera la deadline en mai."],
+          "point": { "en": "Hidden English", "fr": "Les anglicismes cachés" },
+          "why": {
+            "en": "« Supporter » and « adresser » look French, but here they copy « to support » and « to address »: French says « soutenir » a project and « examiner » or « traiter » its risks. « Une deadline » is « une date limite ».",
+            "fr": "« Supporter » et « adresser » ont l’air français, mais ils calquent ici « to support » et « to address » : on « soutient » un projet, on en « examine » ou on en « traite » les risques. « Une deadline », c’est « une date limite »." } } ] },
+        { "level": "C1", "topic": "associations", "qs": [ { "task": "gap",
+          "fr": "La réunion du comité est reportée ___, autrement dit sans qu’aucune nouvelle date soit fixée.",
+          "options": ["sine die", "in extremis", "in extenso", "grosso modo"],
+          "point": { "en": "Latin in everyday French", "fr": "Le latin courant" },
+          "why": {
+            "en": "« Sine die », word for word « without a day »: no new date is known. « In extremis » means at the very last moment, and « in extenso » in full.",
+            "fr": "« Sine die », mot à mot « sans jour » : aucune date n’est connue. « In extremis » signifie au tout dernier moment, et « in extenso », en entier." } } ] },
+        { "level": "C1", "topic": "contracts", "qs": [ { "task": "same",
+          "fr": "Au dernier moment, le club **a mis** une clause de confidentialité dans le contrat de l’entraîneuse.",
+          "options": ["a inséré", "a déposé", "a endossé", "a infligé"],
+          "point": { "en": "Precise verbs for mettre", "fr": "Des verbes précis pour mettre" },
+          "why": {
+            "en": "« Insérer » is to put something inside a text. The other verbs can replace « mettre » too, but elsewhere: « déposer de l’argent à la banque », « endosser une veste », « infliger une amende ».",
+            "fr": "« Insérer », c’est placer quelque chose dans un texte. Les autres verbes remplacent aussi « mettre », mais ailleurs : « déposer de l’argent à la banque », « endosser une veste », « infliger une amende »." } } ] },
+
+        { "level": "C2", "topic": "nature", "qs": [ { "task": "situation",
+          "fr": "Au conseil du parc naturel, vous approuvez l’analyse d’Awa, sauf sur un détail que vous rectifiez :",
+          "options": [
+            "J’y souscris, à ceci près que la zone humide est déjà protégée.",
+            "J’y souscris, d’autant plus que la zone humide est déjà protégée.",
+            "J’y souscris, si tant est que la zone humide soit déjà protégée.",
+            "J’y souscrirais, pour peu que la zone humide soit déjà protégée."],
+          "point": { "en": "Adding a nuance", "fr": "Apporter une nuance" },
+          "why": {
+            "en": "« À ceci près que »: apart from one detail. « D’autant plus que » adds a reason to agree, « si tant est que » casts doubt, and « pour peu que » sets a condition.",
+            "fr": "« À ceci près que » : sauf sur un détail. « D’autant plus que » ajoute une raison d’approuver, « si tant est que » jette un doute, et « pour peu que » pose une condition." } } ] },
+        { "level": "C2", "topic": "events", "qs": [ { "task": "error",
+          "fr": "[[Toujours en liste]] [[après deux tours de scrutin,]] [[trois villes se disputent]] [[l’organisation du tournoi]].",
+          "answer": 0, "fix": "Toujours en lice",
+          "point": { "en": "A phrase from the Middle Ages", "fr": "Une expression du Moyen Âge" },
+          "why": {
+            "en": "« La lice » was the fenced ground where knights fought: « être en lice » is to be still in the competition. « Une liste » only gives names: « être sur la liste ».",
+            "fr": "« La lice » était le terrain clos où les chevaliers s’affrontaient : « être en lice », c’est être encore dans la compétition. « Une liste » donne seulement des noms : « être sur la liste »." } } ] },
+        { "level": "C2", "topic": "science", "qs": [ { "task": "same",
+          "fr": "Hélène n’admet cette hypothèse que **sous bénéfice d’inventaire**.",
+          "options": ["sous réserve de vérification", "contre un avantage personnel", "faute d’une explication meilleure", "par égard pour son auteur"],
+          "point": { "en": "Legal phrases in common use", "fr": "Le droit passé dans l’usage" },
+          "why": {
+            "en": "An heir may accept « sous bénéfice d’inventaire »: first, one counts what there is. In common use, it means yes, but only after checking. Here « bénéfice » is not a profit.",
+            "fr": "Un héritier peut accepter « sous bénéfice d’inventaire » : on compte d’abord ce qu’il y a. Dans l’usage : oui, mais après vérification. Ici, « bénéfice » ne désigne pas un gain." } } ] }
+      ]
+    }
+  ]
+}

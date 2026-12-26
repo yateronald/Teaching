@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-19",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 19,
+  "seconds": 900,
+  "theme": {
+    "en": "At the theatre, at the bank, at the sports club: polite requests, regret, cause, concession",
+    "fr": "Au théâtre, à la banque, au club de sport : politesse, regret, cause, concession"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small theatre stage built of cream blocks with a thick coral curtain half open in rounded folds, a saffron spotlight on a cobalt stand, two cobalt theatre seats and a cream ticket stub in front, soft studio light. One short headline in bold cream letters at the top: \"LEVER DE RIDEAU\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "town",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Regardez ce grand bâtiment : ___ le théâtre municipal.",
+              "options": [
+                "c’est",
+                "il est",
+                "elle est",
+                "il a"
+              ],
+              "point": {
+                "en": "C’est + le, la, un, une",
+                "fr": "C’est + le, la, un, une"
+              },
+              "why": {
+                "en": "Before a noun with « le, la, un, une », we say « c’est »: « c’est le théâtre ». « Il est » goes with an adjective: « il est grand ».",
+                "fr": "Devant un nom avec « le, la, un, une », on dit « c’est » : « c’est le théâtre ». « Il est » va avec un adjectif : « il est grand »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "sport",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le samedi matin,]] [[Inès et Naïm]] [[joue au basket]] [[avec leurs amis]].",
+              "answer": 2,
+              "fix": "jouent au basket",
+              "point": {
+                "en": "Verbs in -er: ils, elles",
+                "fr": "Les verbes en -er : ils, elles"
+              },
+              "why": {
+                "en": "« Inès et Naïm » are two people: the verb is as with « ils », with « -ent »: « ils jouent ». The sound does not change, but the spelling does.",
+                "fr": "« Inès et Naïm » sont deux personnes : le verbe est comme avec « ils », avec « -ent » : « ils jouent ». On n’entend pas la différence, mais on l’écrit."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "leisure",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous prenez des cours de danse. Un collègue vous demande : « Qu’est-ce que vous faites le soir ? » Vous répondez :",
+              "options": [
+                "Je fais de la danse.",
+                "Je fais du danse.",
+                "Je fais la danse.",
+                "Je fais à la danse."
+              ],
+              "point": {
+                "en": "Faire du, faire de la",
+                "fr": "Faire du, faire de la"
+              },
+              "why": {
+                "en": "For an activity, we say « faire de » + article. « Danse » is feminine: « faire de la danse ». « Du » is for a masculine noun: « faire du judo ».",
+                "fr": "Pour une activité, on dit « faire de » + article. « Danse » est féminin : « faire de la danse ». « Du » va avec un nom masculin : « faire du judo »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "bank",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le guichet va fermé]] [[dans dix minutes,]] [[mais le distributeur]] [[marche toute la nuit]].",
+              "answer": 0,
+              "fix": "Le guichet va fermer",
+              "point": {
+                "en": "Aller + infinitive",
+                "fr": "Aller + infinitif"
+              },
+              "why": {
+                "en": "After « aller » in the near future, the verb is in the infinitive: « il va fermer », as « il va partir ». « Fermé » is a participle: « le guichet est fermé ».",
+                "fr": "Après « aller » au futur proche, le verbe est à l’infinitif : « il va fermer », comme « il va partir ». « Fermé » est un participe : « le guichet est fermé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cinema",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Naïm est déjà devant le cinéma, mais votre bus est en retard. Au téléphone, vous lui conseillez d’entrer sans vous :",
+              "options": [
+                "Ne m’attends pas, entre !",
+                "N’attends-moi pas, entre !",
+                "N’attends pas moi, entre !",
+                "Ne moi attends pas, entre !"
+              ],
+              "point": {
+                "en": "Imperative with a pronoun",
+                "fr": "L’impératif avec un pronom"
+              },
+              "why": {
+                "en": "In a negative order, the pronoun comes before the verb and « moi » becomes « me » or « m’ »: « ne m’attends pas ». In a positive order, it comes after: « attends-moi ».",
+                "fr": "À l’impératif négatif, le pronom se place avant le verbe et « moi » devient « me » ou « m’ » : « ne m’attends pas ». À l’impératif affirmatif, il se place après : « attends-moi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "outing",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour la promenade de dimanche, prenez une bouteille ___ eau par personne.",
+              "options": [
+                "d’",
+                "de l’",
+                "de",
+                "des"
+              ],
+              "point": {
+                "en": "Quantity + de",
+                "fr": "Quantité + de"
+              },
+              "why": {
+                "en": "After a quantity (« une bouteille », « un kilo », « beaucoup »), we use « de » without an article, and « d’ » before a vowel: « une bouteille d’eau ». Without a quantity, we say « de l’eau ».",
+                "fr": "Après une quantité (« une bouteille », « un kilo », « beaucoup »), on met « de » sans article, et « d’ » devant une voyelle : « une bouteille d’eau ». Sans quantité, on dit « de l’eau »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "appointment",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous écrivez à votre conseillère bancaire pour changer la date d’un rendez-vous. Vous commencez ainsi :",
+              "options": [
+                "J’aimerais déplacer notre rendez-vous de mardi.",
+                "J’aimerai déplacer notre rendez-vous de mardi.",
+                "J’aimerais de déplacer notre rendez-vous de mardi.",
+                "J’aimerais que déplacer notre rendez-vous de mardi."
+              ],
+              "point": {
+                "en": "Polite conditional",
+                "fr": "Le conditionnel de politesse"
+              },
+              "why": {
+                "en": "A polite request is in the conditional, with « -ais »: « j’aimerais », followed directly by the infinitive. « J’aimerai » is the future: you will like it later, it is not a request.",
+                "fr": "Une demande polie se fait au conditionnel, avec « -ais » : « j’aimerais », suivi directement de l’infinitif. « J’aimerai » est un futur : cela vous plaira plus tard, ce n’est pas une demande."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "architecture",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Gilles écoute des podcasts **en dessinant** ses plans.",
+              "options": [
+                "quand il dessine",
+                "après avoir dessiné",
+                "au lieu de dessiner",
+                "avant de dessiner"
+              ],
+              "point": {
+                "en": "Gerund: at the same time",
+                "fr": "Le gérondif : en même temps"
+              },
+              "why": {
+                "en": "« En dessinant » shows two actions at the same time: he draws and he listens. « Après avoir dessiné » would put one after the other.",
+                "fr": "« En dessinant » montre deux actions en même temps : il dessine et il écoute. « Après avoir dessiné » placerait l’une après l’autre."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "club",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[L’entraîneuse a choisi]] [[de reporter le match,]] [[mais elle a oublié]] [[à prévenir l’autre équipe]].",
+              "answer": 3,
+              "fix": "de prévenir l’autre équipe",
+              "point": {
+                "en": "Verbs with à or de",
+                "fr": "Les verbes suivis de à ou de"
+              },
+              "why": {
+                "en": "We say « oublier de faire » something, just as « choisir de faire ». « À » goes with other verbs, such as « penser à »: « elle n’a pas pensé à prévenir l’autre équipe ».",
+                "fr": "On dit « oublier de faire » quelque chose, comme « choisir de faire ». « À » va avec d’autres verbes, comme « penser à » : « elle n’a pas pensé à prévenir l’autre équipe »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "show",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Le spectacle affiche complet et vous n’avez pas de billet. Vous regrettez d’avoir trop attendu. Vous dites :",
+              "options": [
+                "J’aurais dû réserver plus tôt.",
+                "J’aurai dû réserver plus tôt.",
+                "J’avais dû réserver plus tôt.",
+                "Je devrais réserver plus tôt."
+              ],
+              "point": {
+                "en": "Past conditional: regret",
+                "fr": "Le conditionnel passé : le regret"
+              },
+              "why": {
+                "en": "To regret what was not done, we use the past conditional: « j’aurais dû ». « J’avais dû réserver » says that you did book; « je devrais » gives advice for now or later.",
+                "fr": "Pour regretter ce qu’on n’a pas fait, on emploie le conditionnel passé : « j’aurais dû ». « J’avais dû réserver » dit que vous avez réservé ; « je devrais » est un conseil pour maintenant ou plus tard."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "building-project",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le cabinet nous avait promis]] [[que les plans seront prêts]] [[avant les vacances,]] [[mais nous n’avons rien reçu]].",
+              "answer": 1,
+              "fix": "que les plans seraient prêts",
+              "point": {
+                "en": "Future seen from the past",
+                "fr": "Le futur vu du passé"
+              },
+              "why": {
+                "en": "After a verb in the past, « avait promis », what was still to come goes in the conditional: « que les plans seraient prêts ». The future « seront » would go with « nous promet ».",
+                "fr": "Après un verbe au passé, « avait promis », ce qui était encore à venir se met au conditionnel : « que les plans seraient prêts ». Le futur « seront » irait avec « nous promet »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "quote",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**À force de relire** le devis, Camille a fini par trouver l’erreur.",
+              "options": [
+                "En relisant encore et encore",
+                "Parce qu’on l’obligeait à relire",
+                "Sans prendre le temps de relire",
+                "Juste avant de commencer à relire"
+              ],
+              "point": {
+                "en": "À force de",
+                "fr": "À force de"
+              },
+              "why": {
+                "en": "« À force de » + infinitive: an action done again and again ends up having an effect, « a fini par trouver ». Nobody forces Camille: « force » is about repetition here, not obligation.",
+                "fr": "« À force de » + infinitif : une action répétée finit par produire un effet, « a fini par trouver ». Personne n’oblige Camille : « force » parle ici de répétition, et non d’obligation."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "loans",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Si prudents que soient les banquiers**, aucun prêt n’est sans risque.",
+              "options": [
+                "Même si les banquiers sont très prudents",
+                "Tant que les banquiers restent prudents",
+                "Puisque les banquiers sont si prudents",
+                "À condition que les banquiers soient prudents"
+              ],
+              "point": {
+                "en": "Si + adjective + que: concession",
+                "fr": "Si + adjectif + que : la concession"
+              },
+              "why": {
+                "en": "« Si » + adjective + « que » + subjunctive expresses a concession: they may be as careful as you like, the risk remains. This « si » is neither a condition nor a cause.",
+                "fr": "« Si » + adjectif + « que » + subjonctif exprime une concession : ils ont beau être prudents, le risque demeure. Ce « si » n’indique ni une condition ni une cause."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "rules",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "C’est ___ l’article 4 du règlement que le club a refusé cette inscription tardive : sa décision est donc parfaitement fondée.",
+              "options": [
+                "en vertu de",
+                "en dépit de",
+                "en vue de",
+                "en guise de"
+              ],
+              "point": {
+                "en": "En vertu de",
+                "fr": "En vertu de"
+              },
+              "why": {
+                "en": "« En vertu de » introduces the rule that gives the right to act, hence « parfaitement fondée ». « En dépit de » would mean that the club had gone against article 4.",
+                "fr": "« En vertu de » introduit la règle qui donne le droit d’agir, d’où « parfaitement fondée ». « En dépit de » voudrait dire que le club a agi contre l’article 4."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "heritage",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[L’architecte conseille]] [[de remplacer les fenêtres,]] [[mais de laisser les façades]] [[tel quel]].",
+              "answer": 3,
+              "fix": "telles quelles",
+              "point": {
+                "en": "Tel quel",
+                "fr": "Tel quel"
+              },
+              "why": {
+                "en": "« Tel quel » (unchanged) agrees with the noun it describes. « Les façades » is feminine plural: « laisser les façades telles quelles ».",
+                "fr": "« Tel quel » (sans rien changer) s’accorde avec le nom qu’il décrit. « Les façades » est féminin pluriel : « laisser les façades telles quelles »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "funding",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quand bien même la région]] [[eut accordé la subvention,]] [[la salle n’aurait pas pu]] [[rouvrir avant l’automne]].",
+              "answer": 1,
+              "fix": "eût accordé la subvention",
+              "point": {
+                "en": "Pluperfect subjunctive: eût accordé",
+                "fr": "Le plus-que-parfait du subjonctif : eût accordé"
+              },
+              "why": {
+                "en": "The grant was not given: this is an unreal past, « aurait accordé » or, in formal French, « eût accordé », with a circumflex. « Eut accordé » is a past anterior, for a real fact: « quand la région eut accordé… ».",
+                "fr": "La subvention n’a pas été accordée : c’est un irréel du passé, « aurait accordé » ou, en langue soutenue, « eût accordé », avec un accent circonflexe. « Eut accordé » est un passé antérieur, pour un fait réel : « quand la région eut accordé… »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "health",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Tout médecin qu’elle est**, Soraya néglige sa propre santé.",
+              "options": [
+                "Bien qu’elle soit médecin",
+                "Comme tout médecin",
+                "Parce qu’elle est médecin",
+                "Dès lors qu’elle est médecin"
+              ],
+              "point": {
+                "en": "Tout… que: concession",
+                "fr": "Tout… que : la concession"
+              },
+              "why": {
+                "en": "« Tout » + noun + « que » + verb expresses a concession: she is a doctor, and yet she neglects her health. « Comme tout médecin » would say that all doctors do the same.",
+                "fr": "« Tout » + nom + « que » + verbe exprime une concession : elle est médecin, et pourtant elle néglige sa santé. « Comme tout médecin » dirait que tous les médecins font de même."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "circus",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans la critique d’un spectacle de cirque, vous écrivez que l’acrobate réussit sans effort les figures les plus dures :",
+              "options": [
+                "Elle se joue des difficultés.",
+                "Elle joue des difficultés.",
+                "Elle se joue aux difficultés.",
+                "Elle se joue les difficultés."
+              ],
+              "point": {
+                "en": "Se jouer de",
+                "fr": "Se jouer de"
+              },
+              "why": {
+                "en": "« Se jouer de » a difficulty means to overcome it with ease, as if it were a game. Without « se », « jouer de » is used for an instrument, « jouer du violon », or for something one takes advantage of.",
+                "fr": "« Se jouer d’une difficulté », c’est la vaincre avec aisance, comme par jeu. Sans « se », « jouer de » s’emploie pour un instrument, « jouer du violon », ou pour une chose dont on tire parti."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

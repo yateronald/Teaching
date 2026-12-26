@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-9",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 9,
+  "seconds": 900,
+  "theme": {
+    "en": "A nature park, a day hospital, a bank, a sports club: agreement, places, reported speech, literary French",
+    "fr": "Un parc naturel, un hôpital de jour, une banque, un club de sport : accords, lieux, paroles rapportées, langue littéraire"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a winding cream path climbing between stepped cobalt hill blocks, two small saffron pine trees made of stacked cones, a coral wooden signpost with blank arrows, a cream pair of walking boots at the foot of the path, soft studio light. One short headline at the top in bold cream letters: \"SUR LE SENTIER\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Si la phrase est coupée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "sports-club",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Notre nouvelle salle de sport est très ___.",
+              "options": [
+                "grande",
+                "grand",
+                "grandes",
+                "grands"
+              ],
+              "point": {
+                "en": "Agreement of the adjective",
+                "fr": "L’accord de l’adjectif"
+              },
+              "why": {
+                "en": "« Salle » is feminine and singular: « la salle est grande ». « Grand » goes with a masculine noun: « le terrain est grand ».",
+                "fr": "« Salle » est féminin singulier : « la salle est grande ». « Grand » va avec un nom masculin : « le terrain est grand »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "meeting-point",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au téléphone, Awa vous cherche. Vous êtes tout près de la banque. Vous dites :",
+              "options": [
+                "Je suis à côté de la banque.",
+                "Je suis à côté la banque.",
+                "Je suis en côté de la banque.",
+                "Je suis à côté à la banque."
+              ],
+              "point": {
+                "en": "À côté de",
+                "fr": "À côté de"
+              },
+              "why": {
+                "en": "The complete expression is « à côté de »: « à côté de la banque ». « Devant » and « derrière » do not take « de »: « devant la banque ».",
+                "fr": "L’expression complète est « à côté de » : « à côté de la banque ». « Devant » et « derrière » ne prennent pas « de » : « devant la banque »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "nature",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Dans ce parc naturel,]] [[il y a un lac,]] [[des chevals]] [[et beaucoup d’oiseaux]].",
+              "answer": 2,
+              "fix": "des chevaux",
+              "point": {
+                "en": "Plural of nouns",
+                "fr": "Le pluriel des noms"
+              },
+              "why": {
+                "en": "Most nouns in -al have a plural in -aux: « un cheval, des chevaux ». « Oiseaux » is right: « oiseau » takes an « x » in the plural.",
+                "fr": "La plupart des noms en -al ont un pluriel en -aux : « un cheval, des chevaux ». « Oiseaux » est juste : « oiseau » prend un « x » au pluriel."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "hospital",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les deux infirmières]] [[sont arrivé]] [[à l’hôpital de jour]] [[avant sept heures]].",
+              "answer": 1,
+              "fix": "sont arrivées",
+              "point": {
+                "en": "Agreement with être",
+                "fr": "L’accord avec être"
+              },
+              "why": {
+                "en": "With « être », the participle agrees with the subject, « les infirmières », feminine plural: « sont arrivées ». With « avoir », it does not: « les infirmières ont travaillé ».",
+                "fr": "Avec « être », le participe s’accorde avec le sujet, « les infirmières », féminin pluriel : « sont arrivées ». Avec « avoir », non : « les infirmières ont travaillé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "career",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Linh est arrivée à la banque en 2020. Nous sommes en 2023. Vous la présentez à un client :",
+              "options": [
+                "Linh travaille ici depuis trois ans.",
+                "Linh travaille ici pendant trois ans.",
+                "Linh travaille ici il y a trois ans.",
+                "Linh travaille ici dans trois ans."
+              ],
+              "point": {
+                "en": "Depuis, pendant, il y a",
+                "fr": "Depuis, pendant, il y a"
+              },
+              "why": {
+                "en": "The work began in the past and goes on today: present + « depuis ». « Il y a » goes with a past tense: « Linh est arrivée il y a trois ans ».",
+                "fr": "Le travail a commencé dans le passé et continue aujourd’hui : présent + « depuis ». « Il y a » va avec un temps du passé : « Linh est arrivée il y a trois ans »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "town",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Ce café **est une ancienne gare**.",
+              "options": [
+                "était une gare avant",
+                "est une très vieille gare",
+                "est à côté d’une vieille gare",
+                "va devenir une gare"
+              ],
+              "point": {
+                "en": "Place of the adjective: ancien",
+                "fr": "La place de l’adjectif : ancien"
+              },
+              "why": {
+                "en": "Before the noun, « ancien » says that this is no longer true: it was a station, and now it is a café. After the noun, it means « very old »: « une gare ancienne ».",
+                "fr": "Devant le nom, « ancien » indique que ce n’est plus vrai : c’était une gare, et maintenant c’est un café. Après le nom, il veut dire « très vieux » : « une gare ancienne »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "booking",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ne cherchez plus :]] [[ce n’est pas Bilal,]] [[c’est moi qui a réservé]] [[le terrain pour samedi]].",
+              "answer": 2,
+              "fix": "c’est moi qui ai réservé",
+              "point": {
+                "en": "C’est moi qui + verb",
+                "fr": "C’est moi qui + verbe"
+              },
+              "why": {
+                "en": "After « c’est moi qui », the verb agrees with « moi », that is « je »: « c’est moi qui ai réservé ». « Qui a » goes with a third person: « c’est Bilal qui a réservé ».",
+                "fr": "Après « c’est moi qui », le verbe s’accorde avec « moi », c’est-à-dire « je » : « c’est moi qui ai réservé ». « Qui a » va avec une troisième personne : « c’est Bilal qui a réservé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "messages",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Hélène vous appelle : « Ne m’attendez pas pour dîner. » Vous répétez son message à vos amis :",
+              "options": [
+                "Elle nous dit de ne pas l’attendre.",
+                "Elle nous dit de ne pas m’attendre.",
+                "Elle nous dit de ne l’attendre pas.",
+                "Elle nous dit que ne pas l’attendre."
+              ],
+              "point": {
+                "en": "Reporting an order",
+                "fr": "Rapporter un ordre"
+              },
+              "why": {
+                "en": "An order that we report becomes « de » + infinitive, and « ne pas » stays together before the pronoun: « de ne pas l’attendre ». « Me », said by Hélène, becomes « l’ », because we speak about her.",
+                "fr": "Un ordre qu’on rapporte devient « de » + infinitif, et « ne pas » reste ensemble devant le pronom : « de ne pas l’attendre ». « Me », dit par Hélène, devient « l’ », parce qu’on parle d’elle."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "appointments",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "L’hôpital a proposé trois dates à mon père, mais ___ ne lui convient.",
+              "options": [
+                "aucune",
+                "aucun",
+                "chacune",
+                "plusieurs"
+              ],
+              "point": {
+                "en": "Aucun, chacun, plusieurs",
+                "fr": "Aucun, chacun, plusieurs"
+              },
+              "why": {
+                "en": "« Aucune… ne » means « pas une seule »: no date suits him. « Date » is feminine, so « aucun » is not possible; « plusieurs » would need a plural verb.",
+                "fr": "« Aucune… ne » veut dire « pas une seule » : il n’est libre à aucune de ces dates. « Date » est féminin, « aucun » est donc impossible ; « plusieurs » demanderait un verbe au pluriel."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "gym",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le matin, la salle de musculation est presque vide ; **en revanche**, il faut faire la queue dès dix-huit heures.",
+              "options": [
+                "à l’inverse",
+                "en conséquence",
+                "en effet",
+                "en d’autres termes"
+              ],
+              "point": {
+                "en": "En revanche: contrast",
+                "fr": "En revanche : l’opposition"
+              },
+              "why": {
+                "en": "« En revanche » sets two facts against each other: an empty room in the morning, a queue in the evening. « En effet » would confirm or explain the first fact.",
+                "fr": "« En revanche » oppose deux faits : une salle vide le matin, une file d’attente le soir. « En effet » confirmerait ou expliquerait le premier."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "hiking",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Rachid **craint que le sentier ne soit fermé**.",
+              "options": [
+                "a peur que le sentier soit fermé",
+                "a peur que le sentier soit ouvert",
+                "ne croit pas que le sentier soit fermé",
+                "sait que le sentier n’est pas fermé"
+              ],
+              "point": {
+                "en": "Ne without a negative meaning",
+                "fr": "Le ne explétif"
+              },
+              "why": {
+                "en": "After « craindre que », « ne » alone is not a negation, and it can be left out. To deny, we need « ne… pas »: « il craint que le sentier ne soit pas ouvert ».",
+                "fr": "Après « craindre que », « ne » seul n’est pas une négation, et on peut le supprimer. Pour nier, il faut « ne… pas » : « il craint que le sentier ne soit pas ouvert »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "bank-rules",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quelque soit le montant,]] [[la banque vous demandera]] [[une pièce d’identité]] [[pour tout retrait au guichet]].",
+              "answer": 0,
+              "fix": "Quel que soit le montant",
+              "point": {
+                "en": "Quel que soit",
+                "fr": "Quel que soit"
+              },
+              "why": {
+                "en": "Before « soit », we write « quel que » in two words, and « quel » agrees with the noun: « quel que soit le montant », « quelle que soit la somme ». « Quelque », in one word, comes before a noun: « quelque temps ».",
+                "fr": "Devant « soit », on écrit « quel que » en deux mots, et « quel » s’accorde avec le nom : « quel que soit le montant », « quelle que soit la somme ». « Quelque », en un mot, se place devant un nom : « quelque temps »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "newsletter",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans le bulletin du parc, vous racontez la mésaventure d’un randonneur. Vous écrivez :",
+              "options": [
+                "En cherchant son chemin, il a perdu ses lunettes.",
+                "En cherchant son chemin, ses lunettes sont tombées.",
+                "En cherchant son chemin, l’orage l’a surpris.",
+                "En cherchant son chemin, son téléphone s’est éteint."
+              ],
+              "point": {
+                "en": "Gerund and its subject",
+                "fr": "Le gérondif et son sujet"
+              },
+              "why": {
+                "en": "The gerund has the same subject as the main verb: « il » was looking for his way, and « il » lost his glasses. Neither the glasses, nor the storm, nor the phone were looking for the way.",
+                "fr": "Le gérondif a le même sujet que le verbe principal : « il » cherchait son chemin, et « il » a perdu ses lunettes. Ni les lunettes, ni l’orage, ni le téléphone ne cherchaient leur chemin."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "mountain-hut",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Depuis la réouverture du refuge,]] [[un grand nombre de randonneurs]] [[y passent la nuit,]] [[et la plupart revient chaque été]].",
+              "answer": 3,
+              "fix": "et la plupart reviennent chaque été",
+              "point": {
+                "en": "La plupart + plural",
+                "fr": "La plupart + pluriel"
+              },
+              "why": {
+                "en": "« La plupart » stands here for « la plupart des randonneurs »: the verb is in the plural, « reviennent ». After « un grand nombre de » + a plural noun, « passent » is right too.",
+                "fr": "« La plupart » remplace ici « la plupart des randonneurs » : le verbe est au pluriel, « reviennent ». Après « un grand nombre de » + un nom pluriel, « passent » est juste aussi."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "facilities",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "L’hôpital de jour a ouvert une salle de repos pour les familles, ___ tout le monde se félicite.",
+              "options": [
+                "ce dont",
+                "ce que",
+                "ce à quoi",
+                "ce qui"
+              ],
+              "point": {
+                "en": "Ce dont, ce à quoi",
+                "fr": "Ce dont, ce à quoi"
+              },
+              "why": {
+                "en": "« Ce » sums up the whole first part of the sentence, and the verb is « se féliciter de »: « ce dont ». « Ce à quoi » would need a verb with « à »: « ce à quoi les familles tenaient ».",
+                "fr": "« Ce » résume toute la première partie de la phrase, et le verbe est « se féliciter de » : « ce dont ». « Ce à quoi » demanderait un verbe construit avec « à » : « ce à quoi les familles tenaient »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "story",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le vieux notaire exigea qu’on lui ___ les clés avant midi.",
+              "options": [
+                "remît",
+                "remit",
+                "remettait",
+                "remettrait"
+              ],
+              "point": {
+                "en": "Strict sequence of tenses: imperfect subjunctive",
+                "fr": "La concordance stricte : le subjonctif imparfait"
+              },
+              "why": {
+                "en": "« Exiger que » takes the subjunctive; after the passé simple « exigea », a literary text puts it in the imperfect: « qu’on lui remît ». « Remit », without a circumflex, is a passé simple.",
+                "fr": "« Exiger que » demande le subjonctif ; après le passé simple « exigea », un texte littéraire le met à l’imparfait : « qu’on lui remît ». « Remit », sans accent circonflexe, est un passé simple."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "general-meeting",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Devant l’assemblée, la trésorière avait]] [[l’air embarrassée]] [[d’une élève]] [[qui n’a pas appris sa leçon]].",
+              "answer": 1,
+              "fix": "l’air embarrassé",
+              "point": {
+                "en": "Agreement with avoir l’air",
+                "fr": "L’accord avec avoir l’air"
+              },
+              "why": {
+                "en": "When « air » has a complement, « d’une élève », it is a true noun, and the adjective agrees with it, in the masculine: « l’air embarrassé d’une élève ». Without a complement, one may write « elle avait l’air embarrassée ».",
+                "fr": "Quand « air » a un complément, « d’une élève », c’est un vrai nom, et l’adjectif s’accorde avec lui, au masculin : « l’air embarrassé d’une élève ». Sans complément, on peut écrire « elle avait l’air embarrassée »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "school-trip",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le guide annonça la fin de la visite, et les enfants **de protester** aussitôt.",
+              "options": [
+                "se mirent à protester",
+                "cessèrent de protester",
+                "menacèrent de protester",
+                "faillirent protester"
+              ],
+              "point": {
+                "en": "Narrative infinitive",
+                "fr": "L’infinitif de narration"
+              },
+              "why": {
+                "en": "In a story, « et » + subject + « de » + infinitive shows an action that starts all at once. It is worth a passé simple: « les enfants se mirent à protester ».",
+                "fr": "Dans un récit, « et » + sujet + « de » + infinitif montre une action qui éclate d’un coup. Il équivaut à un passé simple : « les enfants se mirent à protester »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

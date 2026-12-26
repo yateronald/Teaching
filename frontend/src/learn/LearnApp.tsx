@@ -34,6 +34,7 @@ import DictationLibraryPage from './practice/dictation/DictationLibraryPage';
 import DictationCoursePage from './practice/dictation/DictationCoursePage';
 import DrillLibraryPage from './practice/drills/DrillLibraryPage';
 import DrillPage from './practice/drills/DrillPage';
+import SeriesListPage from './practice/exams/SeriesListPage';
 import { drillPath } from './practice/drills/meta';
 import { loadDrill } from './practice/drills/registry';
 import { loadAdvanced } from './practice/listening/advanced';
@@ -134,6 +135,7 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
     case 'dictation-course': return gate(`dictation:${route.dictation.id}`, route.dictation.title, both(route.dictation, dictationCoursePath), <DictationCoursePage key={route.dictation.id} lang={route.lang} course={route.dictation} />, route.dictation.image);
     case 'drills': return <DrillLibraryPage key={route.skill} lang={route.lang} skill={route.skill} />;
     case 'drill': return gate(`drill:${route.drill.id}`, route.drill.title, both(route.drill, drillPath), <DrillPage key={route.drill.id} lang={route.lang} meta={route.drill} />, route.drill.image);
+    case 'exam-series': return <SeriesListPage key={route.skill} lang={route.lang} skill={route.skill} />;
     default: return <MissingPage lang={lang} />;
   }
 }

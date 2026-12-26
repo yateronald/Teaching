@@ -1,0 +1,314 @@
+{
+  "id": "listening-delf-b1-2",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B1",
+  "n": 2,
+  "seconds": 1200,
+  "theme": {
+    "en": "A friend who dreams of opening an inn, cooking lessons at school, a night train brought back by local people",
+    "fr": "Une amie qui rêve d’ouvrir une auberge, des cours de cuisine au collège, un train de nuit de retour grâce aux habitants"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream country inn with a coral roof and two glowing saffron windows, a large cobalt door key with a round coral tag, a cream mixing bowl with a saffron whisk, and a small coral bicycle leaning on a cobalt cube, arranged like a tidy still life with soft studio light. One short headline at the top in bold cream letters: LA PETITE AUBERGE. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A conversation", "fr": "Exercice 1 – Une conversation" },
+      "say": "Vous écoutez une conversation. Lisez les questions, écoutez le document puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "work",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Thomas meets his friend Kadiatou, who has news for him", "fr": "Thomas retrouve son amie Kadiatou, qui a une nouvelle à lui annoncer" },
+            "lines": [
+              { "v": "m1", "t": "Kadiatou, ton message m’a fait peur ! « Il faut que je te parle, c’est sérieux. » Tu es malade ?" },
+              { "v": "f1", "t": "Mais non, Thomas ! Je vais peut-être quitter mon travail." },
+              { "v": "m1", "t": "Ah bon ? Tu t’es disputée avec ton chef ?" },
+              { "v": "f1", "t": "Au contraire ! Lundi, il m’a proposé de diriger toute l’équipe. Mes collègues m’ont félicitée, et moi, je suis rentrée complètement déprimée. Je me voyais dans dix ans, assise au même bureau…" },
+              { "v": "m1", "t": "Et tu ferais quoi, à la place ?" },
+              { "v": "f1", "t": "J’ouvrirais une auberge." },
+              { "v": "m1", "t": "Une auberge ! Toi qui es fatiguée dès que tes cousins restent deux jours !" },
+              { "v": "f1", "t": "Mes cousins, c’est différent ! Écoute. Le mois dernier, j’étais chez ma grand-mère, près d’Amiens. Il pleuvait, et trois cyclistes ont sonné : ils ne trouvaient aucune chambre dans la région. On leur a fait une soupe, et ils nous ont raconté leur route jusqu’à minuit. Je n’avais pas passé une aussi bonne soirée depuis des années." },
+              { "v": "m1", "t": "D’accord, mais une soupe, ce n’est pas un métier ! Et tu l’installerais où, ton auberge ?" },
+              { "v": "f1", "t": "Dans l’ancienne école du village. Elle est assez chère, et la rivière est à vingt minutes à pied, mais la mairie vient de refaire le toit et le chauffage. Il resterait juste un peu de peinture." },
+              { "v": "m1", "t": "Et la banque te suivrait ?" },
+              { "v": "f1", "t": "Oui, elle est d’accord. Non, ce qui m’empêche de dormir, c’est la période de novembre à mars. Qui se promène à vélo sous la neige ?" },
+              { "v": "m1", "t": "C’est vrai… Attends ! Quand ma sœur a ouvert son magasin, elle n’a pas démissionné. Elle a demandé un congé d’un an à son entreprise. Si ça n’avait pas marché, elle retrouvait son poste. Tu devrais faire pareil !" },
+              { "v": "f1", "t": "Un an… Je n’y avais pas pensé. Comme ça, je verrais au moins un hiver !" },
+              { "v": "m1", "t": "Voilà !" },
+              { "v": "f1", "t": "Et puis, j’aurai besoin de toi." },
+              { "v": "m1", "t": "Aïe ! Si c’est pour l’argent, je n’ai pas grand-chose…" },
+              { "v": "f1", "t": "Garde tes économies ! Mais toi, pour ton travail, tu dors à l’hôtel cent nuits par an. Alors, avant l’ouverture, tu viendras passer une nuit, et tu me diras tout ce qui ne va pas : le lit, le bruit, le café…" },
+              { "v": "m1", "t": "Tout ? Tu risques de le regretter !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui a poussé Kadiatou à vouloir changer de travail ?",
+              "options": ["Une offre de promotion.", "Une dispute avec son chef.", "Un problème de santé."],
+              "points": 1.5,
+              "why": {
+                "en": "Her boss offered her « de diriger toute l’équipe », and she went home « complètement déprimée »: she saw herself at the same desk in ten years. The quarrel and the illness are only Thomas’s guesses.",
+                "fr": "Son chef lui a proposé « de diriger toute l’équipe », et elle est rentrée « complètement déprimée » : elle se voyait au même bureau dans dix ans. La dispute et la maladie sont seulement des suppositions de Thomas."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui lui a donné envie d’ouvrir une auberge ?",
+              "options": ["Une rencontre avec des voyageurs.", "Une promenade à vélo avec des amis.", "Un séjour de ses cousins chez elle."],
+              "points": 1,
+              "why": {
+                "en": "« Trois cyclistes ont sonné » at her grandmother’s house, and she had not spent « une aussi bonne soirée depuis des années ». She was not on a bike herself, and her cousins’ visits tire her.",
+                "fr": "« Trois cyclistes ont sonné » chez sa grand-mère, et elle n’avait pas passé « une aussi bonne soirée depuis des années ». Elle n’était pas à vélo elle-même, et les visites de ses cousins la fatiguent."
+              }
+            },
+            {
+              "q": "Quel est l’avantage de l’ancienne école ?",
+              "options": ["Elle demande peu de travaux.", "Elle est au bord de la rivière.", "Elle ne coûte pas très cher."],
+              "points": 1,
+              "why": {
+                "en": "The town « vient de refaire le toit et le chauffage », so there is only « un peu de peinture » left. The school is « assez chère », and the river is twenty minutes away on foot.",
+                "fr": "La mairie « vient de refaire le toit et le chauffage » : il reste seulement « un peu de peinture ». L’école est « assez chère », et la rivière est à vingt minutes à pied."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui inquiète le plus Kadiatou ?",
+              "options": ["Le manque de clients en hiver.", "La réponse de la banque.", "Les longues journées de travail."],
+              "points": 1,
+              "why": {
+                "en": "« Ce qui m’empêche de dormir, c’est la période de novembre à mars »: nobody cycles in the snow. As for the bank, « elle est d’accord ».",
+                "fr": "« Ce qui m’empêche de dormir, c’est la période de novembre à mars » : personne ne fait de vélo sous la neige. Quant à la banque, « elle est d’accord »."
+              }
+            },
+            {
+              "q": "Que lui conseille Thomas ?",
+              "options": ["De garder sa place dans son entreprise.", "De s’associer avec quelqu’un de sa famille.", "De fermer pendant la mauvaise saison."],
+              "points": 1.5,
+              "why": {
+                "en": "His sister asked for « un congé d’un an »; if the shop had failed, « elle retrouvait son poste ». « Tu devrais faire pareil » means: do the same. His sister is only an example, not a future partner.",
+                "fr": "Sa sœur a demandé « un congé d’un an » ; en cas d’échec, « elle retrouvait son poste ». « Tu devrais faire pareil » : Kadiatou devrait faire comme elle. Sa sœur est seulement un exemple, pas une future associée."
+              }
+            },
+            {
+              "q": "Quel service Kadiatou demande-t-elle à Thomas ?",
+              "options": ["De tester l’auberge avant les clients.", "De participer aux travaux de peinture.", "De lui prêter une partie de ses économies."],
+              "points": 1,
+              "why": {
+                "en": "He will spend a night there « avant l’ouverture » and tell her « tout ce qui ne va pas ». She does not want his money: « Garde tes économies ! »",
+                "fr": "Il passera une nuit sur place « avant l’ouverture » et lui dira « tout ce qui ne va pas ». Elle ne veut pas de son argent : « Garde tes économies ! »"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio programme", "fr": "Exercice 2 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "studies",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme about school: cooking lessons in Fort-de-France", "fr": "Une émission sur l’école : des cours de cuisine à Fort-de-France" },
+            "lines": [
+              { "v": "m4", "t": "Au collège, on apprend les maths, l’histoire, l’anglais… et pourquoi pas la cuisine ? À Fort-de-France, un établissement a osé. Soraya, ces cours, c’est votre idée. Vous étiez cuisinière ?" },
+              { "v": "f3", "t": "Pas du tout ! J’enseigne la physique et la chimie. Il y a trois ans, pour expliquer les mélanges, j’ai préparé une vinaigrette devant la classe. D’habitude, la moitié des élèves regardent par la fenêtre. Ce jour-là, ils se levaient tous pour voir le bol ! Alors, j’ai continué." },
+              { "v": "m4", "t": "Et qui suit ces cours ? Les volontaires ?" },
+              { "v": "f3", "t": "Au début, oui, c’était un club, le mercredi. La salle était pleine, mais je voyais toujours les mêmes : ceux qui préparaient déjà le dîner chez eux. Les autres n’osaient pas venir. Maintenant, c’est une heure par semaine, pour tout le monde." },
+              { "v": "m4", "t": "Les parents étaient contents ?" },
+              { "v": "f3", "t": "Certains, oui. D’autres m’ont écrit : « Mon fils est là pour étudier, pas pour faire la vaisselle ! » Je n’ai pas répondu à ces lettres : j’ai invité leurs auteurs. Ils ont vu les enfants prendre une recette pour quatre personnes et tout recalculer pour vingt-huit. Depuis, plus une seule lettre !" },
+              { "v": "m4", "t": "Naïm, tu as treize ans. Ce que tu préfères, c’est manger, j’imagine ?" },
+              { "v": "m2", "t": "Un peu ! Mais surtout, ici, on a le droit de rater. Une fois, j’ai mis du sel à la place du sucre dans le gâteau à la banane. Tout le monde a goûté, même la prof ! On a ri, et on a recommencé. En maths, quand j’ai faux, je n’ai pas envie de recommencer." },
+              { "v": "m4", "t": "Et tu cuisines aussi à la maison ?" },
+              { "v": "m2", "t": "Ma mère est infirmière, elle rentre à neuf heures du soir. Avant, je mangeais des céréales devant la télé. Un soir, j’ai fait une soupe de poisson. Elle a cru que la voisine était passée !" },
+              { "v": "m4", "t": "Soraya, tout va bien, alors ?" },
+              { "v": "f3", "t": "Presque ! Un agriculteur nous offre les légumes, et mes collègues me donnent un coup de main. Seulement, j’ai quatre plaques de cuisson pour vingt-huit élèves. Pendant que les uns cuisinent, les autres attendent… et à cet âge-là, attendre, c’est dangereux !" },
+              { "v": "m4", "t": "Et pour la fin de l’année, vous avez un projet ?" },
+              { "v": "f3", "t": "On nous a proposé un concours à la télévision. J’ai dit non, je ne veux pas de perdants. En juin, nous irons plutôt dans une maison de retraite. Et ce ne sont pas mes élèves qui feront le cours : les résidents leur montreront les plats de leur enfance !" },
+              { "v": "m4", "t": "Merci à vous deux !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Comment l’idée de ces cours est-elle née ?",
+              "options": ["Grâce à une leçon de sciences réussie.", "Grâce à l’ancien métier de Soraya.", "Grâce à la demande de quelques élèves."],
+              "points": 1,
+              "why": {
+                "en": "Soraya teaches « la physique et la chimie ». She made a vinaigrette « pour expliquer les mélanges », and all the pupils wanted to see it. She has never been a cook: « Pas du tout ! »",
+                "fr": "Soraya enseigne « la physique et la chimie ». Elle a fait une vinaigrette « pour expliquer les mélanges », et tous les élèves voulaient voir. Elle n’a jamais été cuisinière : « Pas du tout ! »"
+              }
+            },
+            {
+              "q": "Pourquoi Soraya a-t-elle remplacé le club du mercredi ?",
+              "options": ["Il n’attirait pas les élèves débutants.", "Il n’attirait pas assez d’élèves.", "Il ne plaisait pas aux parents."],
+              "points": 1.5,
+              "why": {
+                "en": "She saw « toujours les mêmes : ceux qui préparaient déjà le dîner chez eux », and the others did not dare to come. The number was not the problem: « La salle était pleine ».",
+                "fr": "Elle voyait « toujours les mêmes : ceux qui préparaient déjà le dîner chez eux », et les autres n’osaient pas venir. Le nombre d’élèves n’était pas un problème : « La salle était pleine »."
+              }
+            },
+            {
+              "q": "Comment Soraya a-t-elle fait changer d’avis les parents mécontents ?",
+              "options": ["En les faisant assister à un cours.", "En leur envoyant une longue lettre.", "En leur servant un repas de fête."],
+              "points": 1.5,
+              "why": {
+                "en": "« J’ai invité leurs auteurs »: the parents who had complained saw their children doing calculations with a recipe. She did not write to them: « Je n’ai pas répondu à ces lettres ».",
+                "fr": "« J’ai invité leurs auteurs » : les parents qui se plaignaient ont vu les enfants faire des calculs avec une recette. Elle ne leur a pas écrit : « Je n’ai pas répondu à ces lettres »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Naïm aime le plus dans ce cours ?",
+              "options": ["Les erreurs n’y sont pas graves.", "Les gâteaux y sont délicieux.", "Les maths y sont plus faciles."],
+              "points": 1.5,
+              "why": {
+                "en": "« Mais surtout, ici, on a le droit de rater »: after the cake with salt, they laughed and started again. Eating comes second (« Un peu ! »), and he speaks of maths only to compare.",
+                "fr": "« Mais surtout, ici, on a le droit de rater » : après le gâteau salé, ils ont ri et ils ont recommencé. Manger lui plaît seulement « un peu », et il parle des maths pour comparer."
+              }
+            },
+            {
+              "q": "Comment la mère de Naïm a-t-elle réagi à la soupe ?",
+              "options": ["Elle n’a pas deviné qui l’avait faite.", "Elle a remercié sa voisine.", "Elle a trouvé qu’elle manquait de sel."],
+              "points": 1,
+              "why": {
+                "en": "« Elle a cru que la voisine était passée »: she did not think that her son had cooked. She only imagined the neighbour’s visit; nobody says that she thanked her.",
+                "fr": "« Elle a cru que la voisine était passée » : elle ne pensait pas que son fils avait cuisiné. Elle a seulement imaginé cette visite ; on ne dit pas qu’elle a remercié la voisine."
+              }
+            },
+            {
+              "q": "Quelle difficulté Soraya rencontre-t-elle encore ?",
+              "options": ["Elle manque de matériel.", "Elle manque de légumes frais.", "Elle manque d’aide au collège."],
+              "points": 1,
+              "why": {
+                "en": "She has only « quatre plaques de cuisson pour vingt-huit élèves », so some of them have to wait. A farmer gives the vegetables, and her colleagues « donnent un coup de main ».",
+                "fr": "Elle a seulement « quatre plaques de cuisson pour vingt-huit élèves », et une partie de la classe attend. Un agriculteur offre les légumes, et ses collègues « donnent un coup de main »."
+              }
+            },
+            {
+              "q": "Que se passera-t-il au mois de juin ?",
+              "options": ["Des personnes âgées donneront un cours aux élèves.", "Les élèves donneront un cours à des personnes âgées.", "Les élèves participeront à un concours de cuisine."],
+              "points": 1.5,
+              "why": {
+                "en": "In the retirement home, « les résidents leur montreront les plats de leur enfance »: the older people will be the teachers. Soraya refused the television contest: « J’ai dit non ».",
+                "fr": "Dans la maison de retraite, « les résidents leur montreront les plats de leur enfance » : ce sont eux, les professeurs. Quant au concours télévisé, Soraya l’a refusé : « J’ai dit non »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A radio programme", "fr": "Exercice 3 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "transport",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme in Perpignan: how the night train came back", "fr": "Une émission à Perpignan : comment le train de nuit est revenu" },
+            "lines": [
+              { "v": "f4", "t": "Perpignan avait perdu son train de nuit, et le voilà de retour ! Avec moi, Tomás, qui s’est battu pour lui, et Yasmine, qui dessine l’intérieur des wagons. Tomás, comment fait-on revenir un train ?" },
+              { "v": "m3", "t": "En pyjama ! Des lettres, on en avait envoyé des dizaines : aucune réponse. Alors, un vendredi soir, on est venus à douze sur le quai, en pyjama, avec nos oreillers. Les gens riaient, ils nous prenaient en photo… Un mois après, on était deux cents, et les journalistes nous appelaient." },
+              { "v": "f4", "t": "Vous tenez le café de la gare. Vous vouliez retrouver des clients ?" },
+              { "v": "m3", "t": "Même pas, je ferme à dix-neuf heures ! Non, à l’époque, ma femme était soignée à Paris. Elle voyait son médecin le matin, alors, chaque fois, on partait la veille et on payait l’hôtel." },
+              { "v": "f4", "t": "Yasmine, vous avez interrogé beaucoup de passagers. Ils rêvaient d’un grand lit ?" },
+              { "v": "f2", "t": "C’est ce que j’imaginais ! Mais leur première demande, c’était une porte qui ferme à clé. Dormir à côté d’inconnus, avec son sac sous la tête, ils n’en voulaient plus. Nous avons donc créé de toutes petites cabines." },
+              { "v": "f4", "t": "Et on y dort bien ?" },
+              { "v": "f2", "t": "Je les ai essayées pendant trente nuits ! Le bruit, on s’y habitue vite. Moi, ce qui me réveillait, c’était la lumière à chaque arrêt. On a changé tous les rideaux !" },
+              { "v": "m3", "t": "Elles sont bien, ces cabines… Mais vous avez vu ce qu’on nous demande pour une nuit ? Mon petit-fils est étudiant, il ne pourra jamais se les offrir !" },
+              { "v": "f2", "t": "C’est pour ça qu’on a gardé des compartiments à quatre lits. On est moins tranquille, mais on paie deux fois moins." },
+              { "v": "f4", "t": "Un conseil, pour une première nuit ?" },
+              { "v": "f2", "t": "Dînez avant ! Il n’y a pas de restaurant, et à deux heures du matin, on a très faim !" },
+              { "v": "f4", "t": "Et vous, Tomás, votre plus beau souvenir à bord ?" },
+              { "v": "m3", "t": "À bord ? Je vais vous décevoir : je n’ai pas encore acheté un seul billet ! Ma femme est guérie, on ne va plus à Paris. Mais chaque vendredi soir, je viens sur le quai et je le regarde partir." },
+              { "v": "f4", "t": "En pyjama ?" },
+              { "v": "m3", "t": "Ah non ! Ça, je le garde pour l’anniversaire du train !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Comment les habitants ont-ils réussi à se faire entendre ?",
+              "options": ["En organisant une action amusante.", "En envoyant des dizaines de lettres.", "En publiant leurs photos dans un journal."],
+              "points": 1.5,
+              "why": {
+                "en": "They came to the platform « en pyjama, avec nos oreillers », people laughed, and the journalists called them. The letters got « aucune réponse », and it was the passers-by who took the photos.",
+                "fr": "Ils sont venus sur le quai « en pyjama, avec nos oreillers », les gens ont ri, et les journalistes les ont appelés. Les lettres n’ont eu « aucune réponse », et ce sont les passants qui prenaient les photos."
+              }
+            },
+            {
+              "q": "Pourquoi Tomás tenait-il à ce train ?",
+              "options": ["Pour des raisons de santé.", "Pour des raisons professionnelles.", "Pour des raisons écologiques."],
+              "points": 1.5,
+              "why": {
+                "en": "« Ma femme était soignée à Paris », and they had to leave the day before and pay for a hotel. His café gains nothing from the train, since he closes « à dix-neuf heures ».",
+                "fr": "« Ma femme était soignée à Paris », et il fallait partir la veille et payer un hôtel. Son café n’y gagne rien, puisqu’il ferme « à dix-neuf heures »."
+              }
+            },
+            {
+              "q": "Que voulaient surtout les passagers interrogés par Yasmine ?",
+              "options": ["Se sentir en sécurité.", "Dormir dans un grand lit.", "Voyager avec plus de bagages."],
+              "points": 1.5,
+              "why": {
+                "en": "Their first request was « une porte qui ferme à clé »: they no longer wanted to sleep beside strangers with their bag under their head. The big bed is only what Yasmine expected.",
+                "fr": "Leur première demande, c’était « une porte qui ferme à clé » : ils ne voulaient plus dormir à côté d’inconnus, avec leur sac sous la tête. Le grand lit, c’est seulement ce que Yasmine imaginait."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui empêchait Yasmine de bien dormir ?",
+              "options": ["L’éclairage des gares.", "Le bruit des wagons.", "Le manque de place."],
+              "points": 1,
+              "why": {
+                "en": "« Ce qui me réveillait, c’était la lumière à chaque arrêt »: the train stops in stations, and these are lit. As for the noise, « on s’y habitue vite ».",
+                "fr": "« Ce qui me réveillait, c’était la lumière à chaque arrêt » : le train s’arrête dans des gares éclairées. Quant au bruit, « on s’y habitue vite »."
+              }
+            },
+            {
+              "q": "Que critique Tomás dans les nouvelles cabines ?",
+              "options": ["Leur prix.", "Leur taille.", "Leur décoration."],
+              "points": 1,
+              "why": {
+                "en": "« Vous avez vu ce qu’on nous demande pour une nuit ? »: his grandson, a student, « ne pourra jamais se les offrir ». It is Yasmine who says that they are very small, and she does not complain about it.",
+                "fr": "« Vous avez vu ce qu’on nous demande pour une nuit ? » : son petit-fils étudiant « ne pourra jamais se les offrir ». C’est Yasmine qui dit qu’elles sont très petites, et ce n’est pas une critique."
+              }
+            },
+            {
+              "q": "Que conseille Yasmine aux voyageurs ?",
+              "options": ["De manger avant de partir.", "D’emporter leur oreiller.", "De réserver une cabine à quatre."],
+              "points": 1,
+              "why": {
+                "en": "« Dînez avant ! »: there is no restaurant on the train, and people get hungry in the night. The pillows belong to Tomás’s story, and the four-bed compartments are a cheaper choice, not her advice.",
+                "fr": "« Dînez avant ! » : il n’y a pas de restaurant dans le train, et on a faim pendant la nuit. Les oreillers font partie du récit de Tomás, et les compartiments à quatre lits sont un choix moins cher, pas son conseil."
+              }
+            },
+            {
+              "q": "Qu’apprend-on sur Tomás à la fin ?",
+              "options": ["Il n’utilise pas le train qu’il a défendu.", "Il retourne à Paris chaque vendredi soir.", "Il continue à se battre contre les prix."],
+              "points": 1.5,
+              "why": {
+                "en": "« Je n’ai pas encore acheté un seul billet ! »: he has not travelled on this train since it came back. On Fridays, he only watches it leave from the platform.",
+                "fr": "« Je n’ai pas encore acheté un seul billet ! » : il n’a pas pris ce train depuis son retour. Le vendredi, il vient seulement sur le quai pour le regarder partir."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

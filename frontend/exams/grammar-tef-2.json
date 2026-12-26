@@ -1,0 +1,510 @@
+{
+ "id": "grammar-tef-2",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A noise in the night, a bike for sale, a marina, a circus in the wind",
+  "fr": "Un bruit dans la nuit, un vélo à vendre, un port de plaisance, un cirque dans le vent"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small coral and cream striped circus tent leaning in the wind, its canvas lifted on one side, a tall saffron mast with a taut rope, three rounded cobalt clouds rolling past, soft studio light. One short headline at the top in bold cream letters: \"COUP DE VENT\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "habits",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon père a arrêté le café en janvier. Depuis, il ___.",
+       "options": [
+        "n’en boit plus",
+        "n’en plus boit",
+        "ne boit plus en",
+        "en ne boit plus"
+       ],
+       "point": {
+        "en": "No longer: ne… plus",
+        "fr": "La négation ne… plus"
+       },
+       "why": {
+        "en": "He used to drink coffee and he has stopped: « ne… plus ». The two words go round the verb, and « en » (some coffee) comes just before it: « il n’en boit plus ».",
+        "fr": "Il buvait du café et il a arrêté : « ne… plus ». Les deux mots encadrent le verbe, et « en » (du café) se place juste devant lui : « il n’en boit plus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "childhood",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand ma mère était petite, son grand-père lui ___ une histoire tous les soirs.",
+       "options": [
+        "racontait",
+        "a raconté",
+        "racontera",
+        "raconte"
+       ],
+       "point": {
+        "en": "The imparfait for a habit",
+        "fr": "L’imparfait d’habitude"
+       },
+       "why": {
+        "en": "« Tous les soirs » shows a habit in the past: imparfait, « il racontait ». « A raconté » would suit a single evening: « hier soir, il lui a raconté une histoire ».",
+        "fr": "« Tous les soirs » montre une habitude dans le passé : imparfait, « il racontait ». « A raconté » conviendrait à une seule soirée : « hier soir, il lui a raconté une histoire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "holidays",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En vacances, nous ___ rarement avant dix heures.",
+       "options": [
+        "nous levons",
+        "se levons",
+        "levons",
+        "nous lever"
+       ],
+       "point": {
+        "en": "Reflexive verbs",
+        "fr": "Les verbes pronominaux"
+       },
+       "why": {
+        "en": "The verb is « se lever », and its pronoun changes with the subject: « je me lève », « nous nous levons ». Both « nous » are needed: the first is the subject, the second belongs to the verb.",
+        "fr": "Le verbe est « se lever », et son pronom change avec le sujet : « je me lève », « nous nous levons ». Les deux « nous » sont nécessaires : le premier est le sujet, le second fait partie du verbe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tout l’immeuble aimerait savoir ___ fait tous ces bruits au milieu de la nuit.",
+       "options": [
+        "ce qui",
+        "qu’est-ce qui",
+        "ce que",
+        "quoi"
+       ],
+       "point": {
+        "en": "The indirect question",
+        "fr": "L’interrogation indirecte"
+       },
+       "why": {
+        "en": "The direct question is « Qu’est-ce qui fait tous ces bruits ? ». After « savoir », it becomes « ce qui », the subject of « fait ». « Ce que » would be the object of a verb that has its own subject.",
+        "fr": "La question directe est « Qu’est-ce qui fait tous ces bruits ? ». Après « savoir », elle devient « ce qui », sujet de « fait ». « Ce que » serait le complément d’un verbe qui a déjà un sujet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le médecin m’a prêté un petit appareil ___ je me sers matin et soir pour mesurer ma tension.",
+       "options": [
+        "dont",
+        "que",
+        "auquel",
+        "lequel"
+       ],
+       "point": {
+        "en": "The relative pronoun dont",
+        "fr": "Le pronom relatif dont"
+       },
+       "why": {
+        "en": "We say « se servir de quelque chose »: « dont » replaces « de cet appareil ». « Que » would go with a verb that has no « de », such as « utiliser »: « un appareil que j’utilise ».",
+        "fr": "On dit « se servir de quelque chose » : « dont » remplace « de cet appareil ». « Que » irait avec un verbe sans « de », comme « utiliser » : « un appareil que j’utilise »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au musée, la guide parle lentement ___ les enfants puissent prendre des notes.",
+       "options": [
+        "pour que",
+        "afin de",
+        "parce que",
+        "pour"
+       ],
+       "point": {
+        "en": "Purpose with two subjects: pour que",
+        "fr": "Le but avec deux sujets : pour que"
+       },
+       "why": {
+        "en": "The guide speaks, the children take notes: with two different subjects, purpose is expressed by « pour que » + subjunctive, « puissent ». « Pour » and « afin de » are followed by an infinitive.",
+        "fr": "La guide parle, les enfants prennent des notes : avec deux sujets différents, le but s’exprime par « pour que » + subjonctif, « puissent ». « Pour » et « afin de » sont suivis d’un infinitif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "phone-call",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bonjour, c’est moi qui vous ___ hier pour le vélo à vendre.",
+       "options": [
+        "ai appelé",
+        "a appelé",
+        "avez appelé",
+        "est appelé"
+       ],
+       "point": {
+        "en": "Emphasis: c’est… qui",
+        "fr": "La mise en relief : c’est… qui"
+       },
+       "why": {
+        "en": "« Qui » stands for « moi », so the verb is in the first person: « c’est moi qui ai appelé ». « Vous », just before the verb, is the object, not the subject.",
+        "fr": "« Qui » représente « moi », donc le verbe est à la première personne : « c’est moi qui ai appelé ». « Vous », juste devant le verbe, est le complément, non le sujet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tickets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les places pour la finale ___ en moins d’une heure : le guichet a fermé aussitôt.",
+       "options": [
+        "se sont vendues",
+        "se sont vendus",
+        "ont vendu",
+        "ont vendues"
+       ],
+       "point": {
+        "en": "A reflexive verb with a passive meaning",
+        "fr": "Le passif pronominal"
+       },
+       "why": {
+        "en": "The seats did not sell anything, they were sold: « se vendre » has a passive meaning here. The participle agrees with the subject, « les places », feminine plural: « se sont vendues ».",
+        "fr": "Les places n’ont rien vendu, elles ont été vendues : « se vendre » a ici un sens passif. Le participe s’accorde avec le sujet, « les places », féminin pluriel : « se sont vendues »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "appliances",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En quinze ans, notre lave-linge ___ ; c’est sa première panne.",
+       "options": [
+        "a toujours bien fonctionné",
+        "toujours bien a fonctionné",
+        "toujours a bien fonctionné",
+        "a fonctionné toujours bien"
+       ],
+       "point": {
+        "en": "The place of adverbs",
+        "fr": "La place des adverbes"
+       },
+       "why": {
+        "en": "In a compound tense, short adverbs such as « toujours » and « bien » go between « avoir » and the participle: not before « avoir », and not together after the participle. « Toujours » comes first, since it applies to the whole of « bien fonctionner ».",
+        "fr": "Avec un temps composé, les adverbes courts comme « toujours » et « bien » se placent entre « avoir » et le participe : ni devant « avoir », ni ensemble après le participe. « Toujours » vient en premier : il porte sur l’ensemble « bien fonctionner »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "competition",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le concours ___ Bilal s’est inscrit aura lieu à Genève, début mars.",
+       "options": [
+        "auquel",
+        "duquel",
+        "lequel",
+        "dont"
+       ],
+       "point": {
+        "en": "Auquel or duquel",
+        "fr": "Auquel ou duquel"
+       },
+       "why": {
+        "en": "We say « s’inscrire à un concours »: « à » + « lequel » gives « auquel ». « Dont » and « duquel » contain « de »: « le concours dont il parle ».",
+        "fr": "On dit « s’inscrire à un concours » : « à » + « lequel » donne « auquel ». « Dont » et « duquel » contiennent « de » : « le concours dont il parle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hospital",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En dix ans, trois directrices se sont ___ à la tête de l’hôpital.",
+       "options": [
+        "succédé",
+        "succédées",
+        "succédés",
+        "succéder"
+       ],
+       "point": {
+        "en": "Participle of a reflexive verb",
+        "fr": "Le participe d’un verbe pronominal"
+       },
+       "why": {
+        "en": "We say « succéder à quelqu’un »: « se » means « l’une à l’autre », an indirect object, so the participle never agrees: « elles se sont succédé ».",
+        "fr": "On dit « succéder à quelqu’un » : « se » veut dire « l’une à l’autre », complément indirect, donc le participe ne s’accorde jamais : « elles se sont succédé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "ski-resort",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ la visibilité soit mauvaise, on ferme les télésièges du sommet : la sécurité passe avant tout.",
+       "options": [
+        "Pour peu que",
+        "Dès que",
+        "Bien que",
+        "À moins que"
+       ],
+       "point": {
+        "en": "A small condition is enough: pour peu que",
+        "fr": "Une condition minimale : pour peu que"
+       },
+       "why": {
+        "en": "« Pour peu que » + subjunctive means « il suffit que »: poor visibility is enough to close the lifts. « Dès que » is close in meaning but takes the indicative: « dès que la visibilité est mauvaise ».",
+        "fr": "« Pour peu que » + subjonctif veut dire « il suffit que » : une mauvaise visibilité suffit pour fermer. « Dès que » a un sens voisin, mais demande l’indicatif : « dès que la visibilité est mauvaise »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "film-festival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tous les membres du jury ont voté pour ce film, ___ la présidente, qui lui préférait un documentaire.",
+       "options": [
+        "hormis",
+        "outre",
+        "y compris",
+        "à l’instar de"
+       ],
+       "point": {
+        "en": "Making an exception: hormis",
+        "fr": "Exprimer une exception : hormis"
+       },
+       "why": {
+        "en": "The president preferred another film, so she did not vote like the others: « hormis » means « sauf ». « Outre » (in addition to) and « y compris » (including) would add her vote to theirs.",
+        "fr": "La présidente préférait un autre film, elle n’a donc pas voté comme les autres : « hormis » veut dire « sauf ». « Outre » et « y compris » ajouteraient au contraire sa voix aux autres."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "gardening",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette tondeuse a quarante ans. Elle ___ d’une efficacité redoutable.",
+       "options": [
+        "n’en est pas moins",
+        "n’est pas moins",
+        "n’en est pas plus",
+        "n’y est pas moins"
+       ],
+       "point": {
+        "en": "All the same: n’en… pas moins",
+        "fr": "Malgré cela : n’en… pas moins"
+       },
+       "why": {
+        "en": "« N’en être pas moins » means « être malgré cela »: old, but still efficient. « En » is essential: it recalls what has just been said, the age of the machine.",
+        "fr": "« N’en être pas moins » veut dire « être malgré cela » : vieille, mais toujours efficace. « En » est indispensable : il rappelle ce qui vient d’être dit, l’âge de la machine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "call-centre",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "text": "Bonjour à toutes et à tous,\n\n____ (1) les appels sont deux fois plus nombreux en décembre, nous cherchons des volontaires pour le samedi matin. Ces heures seront mieux payées, et personne ne travaillera plus de deux samedis. ____ (2) d’entre vous qui ont de jeunes enfants choisiront leurs dates en premier. Répondez-moi avant vendredi midi : je préparerai le planning dans l’après-midi.\n\nMerci d’avance,\nLinh",
+      "meta": [
+       "De : Linh, responsable d’équipe",
+       "Objet : Samedis de décembre"
+      ]
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Comme",
+        "Car",
+        "Donc",
+        "À cause de"
+       ],
+       "point": {
+        "en": "A cause at the head of the sentence: comme",
+        "fr": "La cause en tête de phrase : comme"
+       },
+       "why": {
+        "en": "The reason comes first, and the request after it: at the head of the sentence, we use « comme ». « Car » gives a reason too, but it never opens a sentence of this kind, and « à cause de » is followed by a noun.",
+        "fr": "La raison vient d’abord, la demande ensuite : en tête de phrase, on emploie « comme ». « Car » donne aussi une raison, mais jamais au début d’une telle phrase, et « à cause de » est suivi d’un nom."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Ceux",
+        "Eux",
+        "Les",
+        "Lesquels"
+       ],
+       "point": {
+        "en": "Ceux d’entre vous qui",
+        "fr": "Ceux d’entre vous qui"
+       },
+       "why": {
+        "en": "Before « d’entre vous » and « qui », a demonstrative pronoun is needed: « ceux d’entre vous qui » means the people of the group who have young children. « Eux » cannot be completed in this way.",
+        "fr": "Devant « d’entre vous » et « qui », il faut un pronom démonstratif : « ceux d’entre vous qui » désigne les personnes du groupe qui ont de jeunes enfants. « Eux » ne peut pas être complété ainsi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "marina",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le quai des mécontents",
+      "text": "Le port de plaisance rénové fait des heureux : douches neuves, accueil jusqu’à vingt heures, première nuit offerte aux bateaux de passage. Les habitués, ____ (1), grincent des dents. Rachid, qui loue le même emplacement depuis quinze ans, sort d’un tiroir la lettre où la direction promettait des tarifs stables pendant trois ans. ____ (2), sa facture a augmenté de douze pour cent au bout de dix mois. « L’accueil est parfait, soupire-t-il, mais c’est nous qui l’offrons. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "en revanche",
+        "par conséquent",
+        "en effet",
+        "de même"
+       ],
+       "point": {
+        "en": "Contrast between two groups: en revanche",
+        "fr": "L’opposition entre deux groupes : en revanche"
+       },
+       "why": {
+        "en": "Two groups are set side by side: the visitors are happy, the regulars « grincent des dents » (they are annoyed). « En revanche » marks this contrast; « de même » would say that they feel the same.",
+        "fr": "Deux groupes sont comparés : les visiteurs sont heureux, les habitués « grincent des dents ». « En revanche » marque cette opposition ; « de même » dirait qu’ils réagissent pareillement."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Or",
+        "Donc",
+        "En effet",
+        "Autrement dit"
+       ],
+       "point": {
+        "en": "A fact that upsets the reasoning: or",
+        "fr": "Un fait qui contredit l’attente : or"
+       },
+       "why": {
+        "en": "The letter promised stable prices; « or » brings in the fact that goes against this promise. « En effet » would confirm it, and « donc » would make the rise a logical result.",
+        "fr": "La lettre promettait des tarifs stables ; « or » introduit le fait qui contredit cette promesse. « En effet » la confirmerait, et « donc » ferait de la hausse une suite logique."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "circus",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La nuit du chapiteau",
+      "text": "Le vent se leva vers deux heures. Quand la toile du chapiteau commença à claquer, toute la troupe dormait encore dans les caravanes. Awa, la plus jeune des acrobates, sortit pieds nus, courut jusqu’au grand mât, ____ (1) la corde qui fouettait l’air et s’y suspendit en appelant les autres. Au matin, il fallut compter : trois costumes noyés, un projecteur en morceaux, la moitié des bancs renversés. Personne ne songea ____ (2) à annuler la représentation. À quinze heures, les enfants du village étaient assis dans l’herbe, et ils applaudissaient."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "saisit",
+        "saisît",
+        "saisissait",
+        "saisisse"
+       ],
+       "point": {
+        "en": "The passé simple in a story",
+        "fr": "Le passé simple dans un récit"
+       },
+       "why": {
+        "en": "Awa’s actions follow one another: « sortit », « courut », « saisit », « se suspendit », all in the passé simple. With a circumflex, « saisît » is an imperfect subjunctive; the imparfait « saisissait » would break the chain.",
+        "fr": "Les actions d’Awa s’enchaînent : « sortit », « courut », « saisit », « se suspendit », toutes au passé simple. Avec un accent circonflexe, « saisît » est un subjonctif imparfait ; l’imparfait « saisissait » romprait la chaîne."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "pour autant",
+        "pour peu",
+        "d’autant plus",
+        "tout autant"
+       ],
+       "point": {
+        "en": "In spite of that: pour autant",
+        "fr": "Malgré cela : pour autant"
+       },
+       "why": {
+        "en": "After a negative, « pour autant » means « malgré cela »: the damage was real, yet nobody thought of cancelling. « Pour peu » announces a condition and must be followed by « que ».",
+        "fr": "Après une négation, « pour autant » veut dire « malgré cela » : les dégâts étaient réels, mais nul ne pensa à annuler. « Pour peu » annonce une condition et doit être suivi de « que »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

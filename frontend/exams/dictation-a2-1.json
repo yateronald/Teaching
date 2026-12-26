@@ -1,0 +1,74 @@
+{
+  "id": "dictation-a2-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 1,
+  "seconds": 600,
+  "theme": {
+    "en": "A little story in the past: a rainy day",
+    "fr": "Une petite histoire au passé : un jour de pluie"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large open cobalt umbrella, a small rounded coral bus with cream windows, a saffron bus-stop post, a few smooth cream raindrops hanging in the air, soft studio light. One short headline in bold cream letters: \"JOUR DE PLUIE\". No people, no logo, no exam name, no other text.",
+  "title": "Un jour de pluie",
+  "text": "Mardi matin, | il pleuvait beaucoup. | Nadia a oublié son parapluie | dans le bus | et elle est arrivée au travail | toute mouillée. | Heureusement, | ses collègues étaient gentils : | ils lui ont apporté une serviette | et un thé bien chaud. | Le soir, | elle est retournée à l’arrêt. | Le même chauffeur était là. | Il a reconnu Nadia | et il a sorti | un grand parapluie bleu. | Quelle chance !",
+  "given": ["Nadia"],
+  "traps": [
+    {
+      "word": "pleuvait",
+      "why": {
+        "en": "This is the imparfait: it describes the weather in the past. In this tense, the ending with « il » is always -ait, and you do not hear the t.",
+        "fr": "C’est l’imparfait : on décrit le temps qu’il faisait. À ce temps, la terminaison avec « il » est toujours -ait, et on n’entend pas le t."
+      }
+    },
+    {
+      "word": "a oublié",
+      "why": {
+        "en": "After « a », you need the past participle. For an -er verb such as « oublier », it ends in -é, never in -er. With « avoir », it does not agree with the subject: « Nadia a oublié », with no extra e.",
+        "fr": "Après « a », il faut le participe passé. Pour un verbe en -er comme « oublier », il se termine par -é, jamais par -er. Avec « avoir », il ne s’accorde pas avec le sujet : « Nadia a oublié », sans e à la fin."
+      }
+    },
+    {
+      "word": "est arrivée",
+      "why": {
+        "en": "With « être », the past participle agrees with the subject. « Elle » is feminine, so you add an e that you do not hear. It is the same in « elle est retournée ».",
+        "fr": "Avec « être », le participe passé s’accorde avec le sujet. « Elle » est féminin : on ajoute un e, qu’on n’entend pas. C’est pareil dans « elle est retournée »."
+      }
+    },
+    {
+      "word": "toute mouillée",
+      "why": {
+        "en": "« Mouillée » describes Nadia, a woman, so it is feminine. « Toute » means “completely” here, and it also takes an e before this word. For a man, we write « tout mouillé ».",
+        "fr": "« Mouillée » décrit Nadia, une femme : on met le féminin. « Toute » veut dire ici « complètement » et prend aussi un e devant ce mot. Pour un homme, on écrit « tout mouillé »."
+      }
+    },
+    {
+      "word": "ses collègues",
+      "why": {
+        "en": "These are Nadia’s colleagues, so we write « ses », like « son » and « sa ». « Ces », with a c, is used to point at things or people: « ces collègues-là ».",
+        "fr": "Ce sont les collègues de Nadia : on écrit « ses », comme « son » et « sa ». « Ces », avec un c, sert à montrer : « ces collègues-là »."
+      }
+    },
+    {
+      "word": "gentils",
+      "why": {
+        "en": "The l is silent, but it announces the feminine, « gentille ». The s is there because there are several colleagues.",
+        "fr": "Le l ne s’entend pas, mais il annonce le féminin « gentille ». Le s est là parce qu’il y a plusieurs collègues."
+      }
+    },
+    {
+      "word": "était là",
+      "why": {
+        "en": "« Là » shows a place, so it takes an accent. Without an accent, « la » is an article (« la porte ») or a pronoun (« je la vois »).",
+        "fr": "« Là » indique un lieu : il prend un accent. Sans accent, « la » est un article (« la porte ») ou un pronom (« je la vois »)."
+      }
+    },
+    {
+      "word": "Quelle chance",
+      "why": {
+        "en": "« Chance » is a feminine noun, so we write « quelle ». You hear the same sound in « quel », « quelle » and « qu’elle »: look at the noun that follows.",
+        "fr": "« Chance » est un nom féminin : on écrit « quelle ». On entend la même chose dans « quel », « quelle » et « qu’elle » : il faut regarder le nom qui suit."
+      }
+    }
+  ]
+}

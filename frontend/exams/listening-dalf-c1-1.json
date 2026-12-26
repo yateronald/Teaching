@@ -1,0 +1,265 @@
+{
+  "id": "listening-dalf-c1-1",
+  "skill": "listening",
+  "exam": "dalf",
+  "level": "C1",
+  "n": 1,
+  "seconds": 1800,
+  "theme": {
+    "en": "How holidays were invented, the return of the lynx, the way small children invent spelling",
+    "fr": "L’invention des vacances, le retour du lynx, l’écriture inventée par les enfants"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small cobalt tandem bicycle leaning against a coral beach cabin with cream stripes, a rounded cream suitcase, a large saffron sun resting on a flat cobalt sea made of smooth blocks, and, at the edge, a little cream lynx figure with pointed ears sitting beside two simple cobalt fir trees, soft studio light. One short headline at the top in bold cream letters: \"GRANDES VACANCES\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A long interview", "fr": "Exercice 1 – Un long entretien" },
+      "say": "Vous allez entendre deux fois un entretien d’environ six minutes. Vous avez d’abord trois minutes pour lire les questions. Après la première écoute, vous aurez trois minutes pour commencer à répondre. Après la seconde écoute, vous aurez cinq minutes pour compléter vos réponses.",
+      "points": 18,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "history",
+          "plays": 2,
+          "before": 180,
+          "gap": 180,
+          "after": 300,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio interview with Joséphine Vauclair, a historian who writes about holidays", "fr": "Un entretien à la radio avec Joséphine Vauclair, historienne des vacances" },
+            "lines": [
+              { "v": "m4", "t": "Vous écoutez « Le temps long ». Mon invitée s’attaque ce matin à un monument : nos vacances. Joséphine Vauclair, vous enseignez l’histoire à Angers, vous publiez « Quinze jours devant soi » et, dès la première page, vous prévenez le lecteur que vous allez abîmer son album de famille. Curieuse façon de vendre un livre !" },
+              { "v": "f3", "t": "Mon éditeur a eu exactement la même réaction ! Vous connaissez l’image : l’été mille neuf cent trente-six, la loi toute neuve, deux semaines payées, et ces couples en tandem qui découvrent la mer en riant. Elle est superbe, cette image, je l’ai au-dessus de mon bureau. Elle triche un peu, voilà tout. Pas sur la joie : sur la foule." },
+              { "v": "m4", "t": "Les gens ne sont pas partis ?" },
+              { "v": "f3", "t": "Quelques centaines de milliers, si, et c’est déjà considérable. Mais les autres, l’immense majorité, sont restés chez eux. J’ai dépouillé les lettres d’ouvriers qui travaillaient dans une carrière d’ardoise, aux portes d’Angers. À quoi passent-ils leurs quinze jours ? Ils repeignent la cuisine, ils arrachent les pommes de terre d’un cousin. Et l’un d’eux écrit à son frère : « Lundi, je me suis levé à cinq heures, et j’ai marché jusqu’à la carrière, pour voir. » Il n’y avait rien à voir, elle était fermée ! On peut en sourire. Moi, j’y vois un homme à qui l’on vient d’offrir du temps, et qui cherche le mode d’emploi." },
+              { "v": "m4", "t": "Avant trente-six, pourtant, il y avait bien des gens en vacances ?" },
+              { "v": "f3", "t": "Des gens, non : des tribunaux ! Le mot vient de là. Vacant, vide, comme on le dit d’un logement. À la fin de l’été, la justice fermait ses portes, et messieurs les juges filaient sur leurs terres. Pas pour faire la sieste, notez bien : pour surveiller les vendanges. Autrement dit, les premières vacances, on les passait à s’occuper de ses affaires." },
+              { "v": "m4", "t": "Pour les écoliers, au moins, on tient une explication solide : il fallait des bras pour la moisson." },
+              { "v": "f3", "t": "Ah, celle-là est increvable, on me la sert à tous les dîners ! Ouvrez les registres d’école : dès le mois de mai, les petits paysans ne venaient plus. Ils n’attendaient la permission de personne. Non, si l’on a fini par avancer le congé à la mi-juillet, c’est que d’autres parents se plaignaient, en ville : ils avaient loué une villa au bord de la mer, et le calendrier les retenait jusqu’en août. La moisson, on l’a invoquée après coup. C’était tout de même plus présentable que la baignade." },
+              { "v": "m4", "t": "Justement, la baignade aussi passe un mauvais quart d’heure, dans votre livre." },
+              { "v": "f3", "t": "Elle l’a mérité ! On nous raconte que l’être humain a toujours rêvé de s’allonger sur du sable chaud. Mais au dix-neuvième siècle, on allait à la mer comme on va chez le dentiste ! Le médecin vous l’avait ordonnée ; on vous plongeait trois fois dans une eau glacée, et on vous rhabillait. Quant au soleil, les gens bien nés le fuyaient : une peau brune, c’était une peau de paysan." },
+              { "v": "m4", "t": "Et comment le bronzage est-il devenu élégant ?" },
+              { "v": "f3", "t": "Ce n’est pas le soleil qui a changé, c’est le travail. Du jour où l’ouvrier a passé ses journées enfermé à l’usine, c’est lui qui est devenu pâle. Être doré en septembre, dès lors, cela voulait dire que l’on avait du temps, et de quoi se l’offrir. Le bronzage, c’était une montre en or, mais que l’on portait sur toute la peau." },
+              { "v": "m4", "t": "Un auditeur nous a laissé un message. Il s’appelle Mathis." },
+              { "v": "m2", "t": "Bonjour. J’ai lu le livre, et j’en suis sorti un peu triste, je l’avoue. Mon arrière-grand-mère, Lucie, était couturière. En trente-six, elle a vu la mer pour la première fois, à quarante-trois ans. Elle en a parlé jusqu’à la fin de sa vie. Alors, quand on m’explique que la photo triche, j’ai l’impression qu’on vient lui reprendre quelque chose." },
+              { "v": "f3", "t": "Il fait bien de me bousculer. À Lucie, je ne reprends rien, au contraire : si tout le monde était parti, elle n’aurait pas eu grand-chose à raconter ! Mais je garde la remarque. À force de corriger la légende, nous autres, historiens, nous finissons par avoir l’air de reprocher aux gens d’avoir été heureux." },
+              { "v": "m4", "t": "Ces quinze jours, à l’époque, est-ce qu’ils en ont inquiété certains ?" },
+              { "v": "f3", "t": "Oh oui, et des gens très bien ! On ne disait pas : « Ils ne les méritent pas. » On disait : « Les malheureux, que vont-ils en faire ? » Alors on a monté des comités, on a prévu des causeries, de la gymnastique, des excursions au sifflet. Tout cela partait d’un bon sentiment. Seulement, je n’ai jamais trouvé, dans aucune archive, un comité qui s’inquiète de l’emploi du temps des rentiers." },
+              { "v": "m4", "t": "Et nous, aujourd’hui ? Vous n’êtes pas tendre." },
+              { "v": "f3", "t": "Je me mets dans le lot, rassurez-vous. Le mot, je vous l’ai dit, c’est le vide. Or ce vide, nous n’avons eu de cesse de le remplir. Écoutez les conversations de rentrée : on a « fait » la Grèce, on a « fait » le volcan et trois musées. On dirait un chef de chantier qui coche sa liste ! Et celui qui n’a pas bougé se croit tenu de fournir une excuse : le toit à refaire, un genou capricieux…" },
+              { "v": "m4", "t": "On vous répondra que c’est un souci de privilégiés. Beaucoup de gens ne partent pas, faute d’argent." },
+              { "v": "f3", "t": "Et l’on aura raison ! C’est bien pour cela que je me méfie de la mode du « rien », vous savez, la cabane sans réseau, l’ennui retrouvé… Ne rien faire, c’est exquis quand on l’a choisi. Quand on regarde, de sa fenêtre, les voisins charger leur voiture, ce n’est plus de la sagesse, c’est une privation." },
+              { "v": "m4", "t": "Alors, de trente-six, que faut-il garder ?" },
+              { "v": "f3", "t": "Ni la plage ni le tandem. Un détail dont personne ne parle : ces quinze jours, on vous les payait, et on ne vous demandait pas ce que vous comptiez en faire. Le voilà, le trésor. Mon ouvrier, d’ailleurs, a fini par le comprendre. Sa dernière lettre dit ceci : « Aujourd’hui, je n’ai rien fait, et je ne suis pas allé voir la carrière. » Je ne connais pas de plus belle carte postale." },
+              { "v": "m4", "t": "Et vous, Joséphine Vauclair, que faites-vous, cet été ?" },
+              { "v": "f3", "t": "Cher monsieur, vous venez de l’entendre : je n’ai pas de comptes à vous rendre !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que reproche Joséphine Vauclair à l’image célèbre de l’été 1936 ?",
+              "options": ["Elle fait passer une minorité pour tout un pays.", "Elle exagère le bonheur des premiers vacanciers.", "Elle a été mise en scène bien après cet été-là."],
+              "points": 1.5,
+              "why": {
+                "en": "The picture cheats « sur la foule »: a few hundred thousand people left, but « l’immense majorité » stayed at home. The happiness was real, since it does not cheat « sur la joie ».",
+                "fr": "L’image triche « sur la foule » : quelques centaines de milliers de gens sont partis, mais « l’immense majorité » est restée chez elle. Le bonheur, lui, était réel : elle ne triche pas « sur la joie »."
+              }
+            },
+            {
+              "q": "Comment l’historienne comprend-elle la promenade de l’ouvrier jusqu’à la carrière ?",
+              "options": ["Il est désemparé face à une liberté nouvelle.", "Il s’inquiète de l’avenir de son entreprise.", "Il est attaché à un métier qui lui manque déjà."],
+              "points": 2,
+              "why": {
+                "en": "She sees a man who has just been given time « et qui cherche le mode d’emploi »: he does not know what to do with it. She speaks neither of love for the job nor of fear for the company.",
+                "fr": "Elle voit un homme à qui l’on vient d’offrir du temps « et qui cherche le mode d’emploi » : il ne sait pas quoi en faire. Elle ne parle ni d’amour du métier ni de crainte pour l’entreprise."
+              }
+            },
+            {
+              "q": "Que nous apprend l’origine du mot « vacances » ?",
+              "options": ["Il décrivait une institution fermée, non des gens au repos.", "Il s’appliquait aux logements que les juges quittaient l’été.", "Il désignait le repos accordé aux juges après les procès."],
+              "points": 1.5,
+              "why": {
+                "en": "The courts were on holiday, not the people: « Des gens, non : des tribunaux ! » The judges did not rest, they went « surveiller les vendanges ». The empty home is only a comparison.",
+                "fr": "C’étaient les tribunaux qui étaient en vacances : « Des gens, non : des tribunaux ! » Les juges ne se reposaient pas, ils allaient « surveiller les vendanges ». Le logement vide n’est qu’une comparaison."
+              }
+            },
+            {
+              "q": "Selon l’historienne, pourquoi a-t-on avancé le début des vacances scolaires d’été ?",
+              "options": ["Pour contenter des familles aisées.", "Pour libérer les enfants pendant les récoltes.", "Pour mettre fin aux absences des petits paysans."],
+              "points": 2,
+              "why": {
+                "en": "Parents in town who « avaient loué une villa au bord de la mer » were complaining. The harvest was only an excuse, « invoquée après coup », and the country children stayed away from school without asking anyone.",
+                "fr": "Des parents de la ville, qui « avaient loué une villa au bord de la mer », se plaignaient. La moisson n’est qu’un prétexte, « invoquée après coup », et les petits paysans manquaient l’école sans rien demander."
+              }
+            },
+            {
+              "q": "Pourquoi l’historienne compare-t-elle le bronzage à une montre en or ?",
+              "options": ["Il permettait d’afficher un privilège.", "Il prouvait que l’on suivait l’avis du médecin.", "Il faisait oublier une origine paysanne."],
+              "points": 2,
+              "why": {
+                "en": "A tan showed « que l’on avait du temps, et de quoi se l’offrir »: like a gold watch, it was a sign of wealth. The doctor ordered cold sea baths, not the sun.",
+                "fr": "Être bronzé montrait « que l’on avait du temps, et de quoi se l’offrir » : comme une montre en or, c’était un signe de richesse. Le médecin, lui, ordonnait les bains froids, pas le soleil."
+              }
+            },
+            {
+              "q": "Que reconnaît Joséphine Vauclair après le message de Mathis ?",
+              "options": ["Les mises au point des historiens peuvent sembler blessantes.", "Les souvenirs de famille sont plus sûrs que les archives.", "Les départs de 1936 ont été plus nombreux qu’elle ne l’a écrit."],
+              "points": 2,
+              "why": {
+                "en": "She admits that historians end up looking as if they blame people « d’avoir été heureux ». But she keeps her figures: Lucie had so much to tell because few people had left.",
+                "fr": "Elle admet que les historiens, « à force de corriger la légende », ont l’air « de reprocher aux gens d’avoir été heureux ». Mais elle maintient ses chiffres : si Lucie avait tant à raconter, c’est que peu de gens étaient partis."
+              }
+            },
+            {
+              "q": "Que sous-entend l’historienne au sujet des comités créés à l’époque ?",
+              "options": ["Ils jugeaient les ouvriers incapables de s’occuper seuls.", "Ils déploraient que les ouvriers aient obtenu ce congé.", "Ils réservaient leurs meilleures activités aux gens riches."],
+              "points": 1.5,
+              "why": {
+                "en": "« Que vont-ils en faire ? »: people thought that the workers could not fill their time alone. No committee ever worried about what rich people did with theirs: that is her criticism. Nobody said that the workers did not deserve their leave.",
+                "fr": "« Que vont-ils en faire ? » : on croyait les ouvriers incapables d’occuper seuls leur temps. Aucun comité ne s’est jamais inquiété « de l’emploi du temps des rentiers » : voilà la critique. Personne ne disait que les ouvriers ne méritaient pas leur congé."
+              }
+            },
+            {
+              "q": "Que critique-t-elle à travers l’expression « faire la Grèce » ?",
+              "options": ["Une vision du congé comme une série de tâches.", "Une manière trop superficielle de visiter un pays.", "Une façon trop familière de parler de ses voyages."],
+              "points": 2,
+              "why": {
+                "en": "She hears « un chef de chantier qui coche sa liste »: we work at our holidays, and we fill a time that should stay empty. She says nothing about how well people visit a country, and the problem is not the style of the word.",
+                "fr": "Elle croit entendre « un chef de chantier qui coche sa liste » : on travaille à ses vacances, et on remplit un temps qui devrait rester vide. Elle ne juge ni la qualité des visites ni le niveau de langue."
+              }
+            },
+            {
+              "q": "Pourquoi se méfie-t-elle de la mode du « rien » ?",
+              "options": ["Cette mode oublie ceux à qui l’inaction est imposée.", "Cette mode sert à vendre des séjours très coûteux.", "Cette mode fait honte à ceux qui aiment voyager."],
+              "points": 1.5,
+              "why": {
+                "en": "Doing nothing is lovely « quand on l’a choisi », but for people who cannot leave « c’est une privation ». She speaks neither of business nor of people who love travelling.",
+                "fr": "Ne rien faire est exquis « quand on l’a choisi », mais pour ceux qui ne peuvent pas partir, « c’est une privation ». Elle ne parle ni de commerce ni des amateurs de voyages."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui, pour elle, fait la vraie valeur du congé de 1936 ?",
+              "options": ["Il laissait chacun libre de l’usage de son temps.", "Il a permis à des gens modestes de voir la mer.", "Il a remis à l’honneur des plaisirs peu coûteux."],
+              "points": 2,
+              "why": {
+                "en": "The treasure is that « on ne vous demandait pas ce que vous comptiez en faire ». She clearly puts aside the seaside: « Ni la plage ni le tandem ».",
+                "fr": "Le trésor, c’est qu’« on ne vous demandait pas ce que vous comptiez en faire ». Elle écarte clairement le bord de mer : « Ni la plage ni le tandem »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – Two short radio extracts", "fr": "Exercice 2 – Deux courts extraits de radio" },
+      "say": "Vous allez entendre une seule fois deux courts extraits d’émissions de radio. Avant chaque extrait, vous avez cinquante secondes pour lire les questions. Après chaque extrait, vous avez cinquante secondes pour répondre.",
+      "points": 7,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "wildlife",
+          "plays": 1,
+          "before": 50,
+          "after": 50,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A biologist from Lausanne talks about the lynx on the radio", "fr": "Un biologiste de Lausanne parle du lynx à la radio" },
+            "lines": [
+              { "v": "f4", "t": "Un demi-siècle après y avoir été relâché, le lynx a l’air de se plaire dans le Jura. Kofi Mercier, vous êtes biologiste à Lausanne, et le mot « réussite » vous fait pourtant grimacer." },
+              { "v": "m1", "t": "Parce que le nombre rassure à tort. Oui, nos appareils en photographient davantage chaque hiver. Mais tous descendent de la même poignée d’animaux. Ils se reproduisent entre cousins, si vous préférez, et le cœur de certains petits s’en ressent. Pour que du sang neuf arrive des Alpes, il faudrait franchir toute une plaine de villes et d’autoroutes. Une forêt pleine de lynx, cela peut très bien être une impasse." },
+              { "v": "f4", "t": "Les chasseurs, eux, trouvent qu’il y en a déjà trop : ils ne voient plus de chevreuils." },
+              { "v": "m1", "t": "Et je les crois sur parole ! Ils n’en voient plus. De là à dire qu’il n’y en a plus… Tant que rien ne le menace, un chevreuil broute tous les soirs dans la même clairière. Dès qu’un lynx rôde, il se déplace, il se fait discret. Il n’a pas disparu, il est redevenu sauvage. Les forestiers l’ont d’ailleurs remarqué avant nous : les jeunes sapins, qui se faisaient dévorer, repoussent." },
+              { "v": "f4", "t": "Mais voilà l’argument qui mettrait tout le monde d’accord !" },
+              { "v": "m1", "t": "On me le souffle souvent : le lynx jardinier, le lynx utile… Je comprends la tactique, mais je n’en veux pas. Supposez qu’une étude montre, dans dix ans, que les sapins s’en sortent très bien sans lui. On fait quoi ? On le renvoie ? Un animal n’a pas à nous présenter son CV." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi le biologiste hésite-t-il à parler de réussite ?",
+              "options": ["La population vit coupée des autres lynx.", "Les photographies ne permettent pas de compter les lynx.", "Beaucoup de lynx sont tués en traversant les routes."],
+              "points": 1,
+              "why": {
+                "en": "All the animals come from « la même poignée », and no new blood can arrive from the Alps. The motorways are quoted as a barrier: he does not say that lynx are killed there.",
+                "fr": "Tous descendent de « la même poignée d’animaux », et aucun « sang neuf » ne peut arriver des Alpes. Les autoroutes sont citées comme un obstacle : il ne dit pas que des lynx y sont tués."
+              }
+            },
+            {
+              "q": "Que pense-t-il de ce que disent les chasseurs ?",
+              "options": ["Leur observation est juste, mais ils l’interprètent mal.", "Leur inquiétude est feinte, car ils connaissent la vérité.", "Leur constat est exact, et l’avenir du chevreuil l’inquiète."],
+              "points": 1,
+              "why": {
+                "en": "He believes them « sur parole »: they really see no deer. But the deer has not gone, it hides better: « De là à dire qu’il n’y en a plus… »",
+                "fr": "Il les croit « sur parole » : ils ne voient vraiment plus de chevreuils. Mais l’animal n’a pas disparu, il se cache mieux : « De là à dire qu’il n’y en a plus… »"
+              }
+            },
+            {
+              "q": "Pour quelle raison refuse-t-il l’argument du « lynx utile » ?",
+              "options": ["Il ferait dépendre la présence du lynx des services qu’il rend.", "Il repose sur une étude dont les résultats sont contestés.", "Il dresserait les forestiers contre les chasseurs de la région."],
+              "points": 1,
+              "why": {
+                "en": "If a study shows one day that the trees do not need the lynx, « On le renvoie ? » An animal does not have to prove that it is useful. This study does not exist, he only imagines it: « Supposez ».",
+                "fr": "Si une étude montre un jour que les sapins se passent du lynx, « On le renvoie ? » Un animal n’a pas à prouver qu’il est utile. Cette étude n’existe pas, il l’imagine seulement : « Supposez »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "childhood",
+          "plays": 1,
+          "before": 50,
+          "after": 50,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio column about the spelling that small children invent", "fr": "Une chronique de radio sur l’écriture inventée par les jeunes enfants" },
+            "lines": [
+              { "v": "f1", "t": "Dimanche, à Montréal, ma nièce Maya, cinq ans, me tend un dessin. En dessous, elle a tracé quatre lettres : L, F, A, N. « Tu vois bien que c’est un éléphant ! » Autour de la table, il y a eu aussitôt deux camps : les attendris, qui voulaient encadrer la feuille, et les inquiets, qui cherchaient une gomme. Les uns et les autres, je crois, passaient à côté de l’événement. Un an plus tôt, Maya donnait au mot « ours » bien plus de lettres qu’au mot « coccinelle ». C’était logique : un ours, c’est plus gros. Ce dimanche-là, elle avait compris que l’écriture ne dessine pas les choses, mais qu’elle note ce que dit la bouche. L’humanité y a mis quelques millénaires." },
+              { "v": "f1", "t": "« Oui, mais l’erreur va s’installer ! » Il faudrait pour cela que Maya y tienne. En une semaine, j’ai vu son éléphant perdre une lettre, puis en gagner deux. On ne prend pas l’habitude de ce que l’on réinvente chaque matin. Non, moi, celui qui m’inquiète, c’est l’enfant à qui l’on a tout repris, et qui, devenu prudent, n’écrit plus que « papa », « vélo » et « chat ». Sa page est impeccable. Elle ne raconte rien." },
+              { "v": "f1", "t": "Que l’on ne me fasse pas dire que l’orthographe est un détail : l’heure des règles viendra, et je tiendrai volontiers le stylo rouge. Mais avouez que vous le connaissez, cet adulte qui, au moment d’écrire à son directeur, renonce à « acquiescer » et se rabat sur « dire oui ». Moi, je le croise tous les matins, dans la glace." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que reproche la chroniqueuse à l’ensemble de sa famille ?",
+              "options": ["De ne pas avoir vu le progrès accompli par Maya.", "D’avoir voulu corriger une enfant de cinq ans.", "D’avoir accordé trop d’importance à un dessin."],
+              "points": 1,
+              "why": {
+                "en": "Both sides « passaient à côté de l’événement »: Maya had just understood what writing is. Only « les inquiets » wanted to correct her; the others wanted to frame the sheet.",
+                "fr": "Les deux camps « passaient à côté de l’événement » : Maya venait de comprendre ce qu’est l’écriture. Seuls « les inquiets » voulaient corriger ; les autres voulaient encadrer la feuille."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Maya a découvert ?",
+              "options": ["Les lettres correspondent à des sons.", "La longueur d’un mot dépend de ce qu’il désigne.", "Un même mot s’écrit toujours de la même façon."],
+              "points": 1,
+              "why": {
+                "en": "She has understood that writing « note ce que dit la bouche »: say the names of her four letters, and you almost hear « éléphant ». Long words for big animals was her idea a year earlier.",
+                "fr": "Elle a compris que l’écriture « note ce que dit la bouche » : dites le nom de ses quatre lettres, et vous entendez presque « éléphant ». Un mot long pour un gros animal, c’était son idée un an plus tôt."
+              }
+            },
+            {
+              "q": "Quel est, d’après la chroniqueuse, le véritable danger ?",
+              "options": ["Une correction excessive qui appauvrit l’expression.", "Une erreur répétée qui se change en habitude.", "Un apprentissage des règles qui commence trop tard."],
+              "points": 1,
+              "why": {
+                "en": "She worries about the child « à qui l’on a tout repris »: the page has no mistake, but « Elle ne raconte rien ». Mistakes do not become habits, because Maya changes her spelling all the time.",
+                "fr": "Elle s’inquiète pour l’enfant « à qui l’on a tout repris » : sa page est sans faute, mais « Elle ne raconte rien ». L’erreur ne s’installe pas, puisque Maya change sans cesse d’orthographe."
+              }
+            },
+            {
+              "q": "Que laisse-t-elle entendre à la fin de sa chronique ?",
+              "options": ["Il lui arrive d’éviter un mot par peur de la faute.", "Elle a gardé de l’école une orthographe irréprochable.", "Elle préfère un style simple aux mots trop savants."],
+              "points": 1,
+              "why": {
+                "en": "The adult who gives up « acquiescer » and writes « dire oui » is herself: she meets this person « dans la glace ». It is not a choice of style: « renonce » and « se rabat » show that she does not dare.",
+                "fr": "L’adulte qui renonce à « acquiescer » pour écrire « dire oui », c’est elle : elle le croise « dans la glace ». Ce n’est pas un choix de style : « renonce » et « se rabat » montrent qu’elle n’ose pas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

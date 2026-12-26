@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-18",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 18,
+  "seconds": 900,
+  "theme": {
+    "en": "On the radio, in the hills, at the day hospital: plurals, word order, contrast, literary turns",
+    "fr": "À la radio, en montagne, à l’hôpital de jour : pluriels, place des mots, opposition, tournures littéraires"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large rounded coral studio microphone on a cream block, a pair of cobalt headphones resting beside it, a small mixing desk made of cream and saffron cubes with round sliders, three thin saffron arcs like sound waves rising behind, soft studio light. One short headline in bold cream letters at the top: \"À L’ANTENNE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "music-school",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[À l’école de musique,]] [[il y a deux pianos,]] [[beaucoup de livres]] [[et quatre tableau]].",
+              "answer": 3,
+              "fix": "et quatre tableaux",
+              "point": {
+                "en": "Plural of nouns in -eau",
+                "fr": "Le pluriel des noms en -eau"
+              },
+              "why": {
+                "en": "After « quatre », the noun is plural, and nouns in « -eau » take « -x »: « un tableau, quatre tableaux ». « Pianos » and « livres » simply take « -s ».",
+                "fr": "Après « quatre », le nom est au pluriel, et les noms en « -eau » prennent un « -x » : « un tableau, quatre tableaux ». « Pianos » et « livres » prennent simplement un « -s »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "radio",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Kadiatou parle à la radio ___ mardi soir, toutes les semaines.",
+              "options": [
+                "le",
+                "en",
+                "au",
+                "à"
+              ],
+              "point": {
+                "en": "Le + day: every week",
+                "fr": "Le + jour : chaque semaine"
+              },
+              "why": {
+                "en": "« Le mardi » means every Tuesday, as « toutes les semaines » says. To say when, we do not put « en » or « à » before a day (« à mardi ! » is for saying goodbye). « Au » goes with « du » for a period: « du lundi au mardi ».",
+                "fr": "« Le mardi » veut dire chaque mardi, comme le dit « toutes les semaines ». Pour dire quand, on ne met pas « en » ou « à » devant un jour (« à mardi ! » sert à dire au revoir). « Au » va avec « du » pour une durée : « du lundi au mardi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "invitation",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Mehdi vous invite au cinéma ce soir, mais vous travaillez. Vous répondez :",
+              "options": [
+                "Merci, mais je ne suis pas libre.",
+                "Merci, mais je ne pas suis libre.",
+                "Merci, mais je suis ne pas libre.",
+                "Merci, mais je ne suis libre pas."
+              ],
+              "point": {
+                "en": "Ne + verb + pas",
+                "fr": "Ne + verbe + pas"
+              },
+              "why": {
+                "en": "The two words of the negative go around the verb: « ne » before « suis », « pas » just after it: « je ne suis pas libre ».",
+                "fr": "Les deux mots de la négation entourent le verbe : « ne » avant « suis », « pas » juste après : « je ne suis pas libre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "health",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Yasmine et sa sœur]] [[sont arrivé en avance]] [[à l’hôpital de jour,]] [[comme d’habitude]].",
+              "answer": 1,
+              "fix": "sont arrivées en avance",
+              "point": {
+                "en": "Participle with être",
+                "fr": "Le participe passé avec être"
+              },
+              "why": {
+                "en": "With « être », the participle agrees with the subject. « Yasmine et sa sœur » are two women: « elles sont arrivées », with « -es ».",
+                "fr": "Avec « être », le participe s’accorde avec le sujet. « Yasmine et sa sœur » sont deux femmes : « elles sont arrivées », avec « -es »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "sport",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Thomas a commencé le judo en septembre. Nous sommes en mars et il continue. Vous dites :",
+              "options": [
+                "Thomas fait du judo depuis six mois.",
+                "Thomas a fait du judo pendant six mois.",
+                "Thomas a fait du judo il y a six mois.",
+                "Thomas va faire du judo dans six mois."
+              ],
+              "point": {
+                "en": "Depuis, pendant, il y a",
+                "fr": "Depuis, pendant, il y a"
+              },
+              "why": {
+                "en": "He still does it: present + « depuis six mois ». « Il a fait du judo pendant six mois » would mean that he has stopped.",
+                "fr": "Il continue : on emploie le présent + « depuis six mois ». « Il a fait du judo pendant six mois » voudrait dire qu’il a arrêté."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "restaurant",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Rémi nous a invités dans ___, juste à côté de la gare.",
+              "options": [
+                "un petit restaurant italien",
+                "un restaurant petit italien",
+                "un petit italien restaurant",
+                "un italien petit restaurant"
+              ],
+              "point": {
+                "en": "Place of the adjective",
+                "fr": "La place de l’adjectif"
+              },
+              "why": {
+                "en": "Short, common adjectives such as « petit » come before the noun; adjectives of nationality such as « italien » come after it: « un petit restaurant italien ».",
+                "fr": "Les adjectifs courts et courants comme « petit » se placent avant le nom ; les adjectifs de nationalité comme « italien », après : « un petit restaurant italien »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "recording",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[C’est moi qui a fermé]] [[la fenêtre du studio,]] [[parce que le bruit de la rue]] [[gênait l’enregistrement]].",
+              "answer": 0,
+              "fix": "C’est moi qui ai fermé",
+              "point": {
+                "en": "C’est moi qui + verb",
+                "fr": "C’est moi qui + verbe"
+              },
+              "why": {
+                "en": "After « c’est moi qui », the verb agrees with « moi », that is with « je »: « j’ai fermé », so « c’est moi qui ai fermé ». « A » would go with « lui » or « elle ».",
+                "fr": "Après « c’est moi qui », le verbe s’accorde avec « moi », donc avec « je » : « j’ai fermé », « c’est moi qui ai fermé ». « A » irait avec « lui » ou « elle »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "volunteers",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Aucun bénévole n’a manqué** la réunion de jeudi.",
+              "options": [
+                "Tous les bénévoles étaient à",
+                "Plusieurs bénévoles ont manqué",
+                "Un seul bénévole a manqué",
+                "Chaque bénévole a manqué"
+              ],
+              "point": {
+                "en": "Aucun, plusieurs, chaque",
+                "fr": "Aucun, plusieurs, chaque"
+              },
+              "why": {
+                "en": "« Aucun… ne » means not a single one: nobody was missing, so everybody was there. « Chaque bénévole a manqué » says exactly the opposite.",
+                "fr": "« Aucun… ne » veut dire pas un seul : personne n’était absent, donc tout le monde était là. « Chaque bénévole a manqué » dit exactement le contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre grand-père entend mal. L’infirmière lui demande : « Qu’est-ce que vous avez mangé ce matin ? » Vous lui répétez la question :",
+              "options": [
+                "Elle te demande ce que tu as mangé ce matin.",
+                "Elle te demande qu’est-ce que tu as mangé ce matin.",
+                "Elle te demande que tu as mangé ce matin.",
+                "Elle te demande si tu as mangé ce matin."
+              ],
+              "point": {
+                "en": "Reported question: ce que",
+                "fr": "La question rapportée : ce que"
+              },
+              "why": {
+                "en": "In a reported question, « qu’est-ce que » becomes « ce que ». « Si » reports another question, one answered by yes or no: « Est-ce que vous avez mangé ? »",
+                "fr": "Dans une question rapportée, « qu’est-ce que » devient « ce que ». « Si » rapporte une autre question, à laquelle on répond par oui ou par non : « Est-ce que vous avez mangé ? »"
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "hiking",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le sentier du lac convient aux enfants ; **en revanche, celui de la crête** s’adresse aux marcheurs confirmés.",
+              "options": [
+                "celui de la crête, lui,",
+                "celui de la crête, lui aussi,",
+                "celui de la crête, de ce fait,",
+                "celui de la crête, par exemple,"
+              ],
+              "point": {
+                "en": "Contrast: en revanche",
+                "fr": "L’opposition : en revanche"
+              },
+              "why": {
+                "en": "« En revanche » sets two different things side by side. « Lui », placed after the subject, marks the same contrast; « lui aussi » would say that the two paths are alike.",
+                "fr": "« En revanche » oppose deux réalités différentes. « Lui », placé après le sujet, marque le même contraste ; « lui aussi » dirait que les deux sentiers se ressemblent."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "care",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ce service accueille]] [[les patients du quartier,]] [[quelque soit leur âge,]] [[et leur propose des ateliers]].",
+              "answer": 2,
+              "fix": "quel que soit leur âge",
+              "point": {
+                "en": "Quel que soit",
+                "fr": "Quel que soit"
+              },
+              "why": {
+                "en": "Before « être », we write « quel que » in two words, and « quel » agrees with the noun: « quel que soit leur âge », « quelle que soit leur maladie ». « Quelque », in one word, goes with a noun: « quelque temps ».",
+                "fr": "Devant « être », on écrit « quel que » en deux mots, et « quel » s’accorde avec le nom : « quel que soit leur âge », « quelle que soit leur maladie ». « Quelque », en un mot, accompagne un nom : « quelque temps »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "open-air-party",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Nous craignons que l’orage ne gâche** la soirée en plein air.",
+              "options": [
+                "Nous avons peur que l’orage gâche",
+                "Nous avons peur que l’orage ne gâche pas",
+                "Nous ne pensons pas que l’orage gâche",
+                "Nous doutons fort que l’orage gâche"
+              ],
+              "point": {
+                "en": "Ne without a negative meaning",
+                "fr": "Le ne explétif"
+              },
+              "why": {
+                "en": "After « craindre que », this « ne » alone is not a negative: it is optional and changes nothing in the meaning. The real negative would be « ne… pas »: « que l’orage ne gâche pas ».",
+                "fr": "Après « craindre que », ce « ne » employé seul n’est pas une négation : il est facultatif et ne change rien au sens. La vraie négation serait « ne… pas » : « que l’orage ne gâche pas »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "memories",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous racontez que vous avez fait une découverte pendant que vous mettiez de l’ordre dans le grenier. Vous écrivez :",
+              "options": [
+                "En rangeant le grenier, j’ai retrouvé une vieille partition de valse.",
+                "En rangeant le grenier, une vieille partition est tombée à mes pieds.",
+                "En rangeant le grenier, une vieille partition a attiré mon attention.",
+                "En rangeant le grenier, il y avait une vieille partition dans un carton."
+              ],
+              "point": {
+                "en": "Gerund and subject",
+                "fr": "Le gérondif et le sujet"
+              },
+              "why": {
+                "en": "The gerund must have the same subject as the main verb: « en rangeant… j’ai retrouvé », I was tidying. In « une vieille partition est tombée », the sheet music would be tidying the attic.",
+                "fr": "Le gérondif doit avoir le même sujet que le verbe principal : « en rangeant… j’ai retrouvé », c’est moi qui rangeais. Dans « une vieille partition est tombée », ce serait la partition qui rangerait le grenier."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "audience",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La plupart des auditeurs]] [[qui écrivent à la station]] [[réclame davantage de débats]] [[et moins de musique]].",
+              "answer": 2,
+              "fix": "réclament davantage de débats",
+              "point": {
+                "en": "Agreement with la plupart",
+                "fr": "L’accord avec la plupart"
+              },
+              "why": {
+                "en": "After « la plupart des » + plural noun, the verb is plural: « la plupart des auditeurs réclament ». The verb « écrivent », just before, already shows it.",
+                "fr": "Après « la plupart des » + nom pluriel, le verbe se met au pluriel : « la plupart des auditeurs réclament ». Le verbe « écrivent », juste avant, le montre déjà."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "nature",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le silence de la forêt avant l’aube, voilà ___ les randonneurs disent se souvenir le mieux.",
+              "options": [
+                "ce dont",
+                "ce que",
+                "ce à quoi",
+                "ce qui"
+              ],
+              "point": {
+                "en": "Ce dont, ce que, ce à quoi",
+                "fr": "Ce dont, ce que, ce à quoi"
+              },
+              "why": {
+                "en": "The verb comes far away: « se souvenir de » something, so « ce dont ». « Ce que » would suit « se rappeler », which is built without « de ».",
+                "fr": "Le verbe arrive loin après : on dit « se souvenir de » quelque chose, donc « ce dont ». « Ce que » conviendrait à « se rappeler », qui se construit sans « de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "mountain-rescue",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Les sauveteurs attendirent que le brouillard se ___ pour reprendre les recherches.",
+              "options": [
+                "dissipât",
+                "dissipa",
+                "dissipait",
+                "dissiperait"
+              ],
+              "point": {
+                "en": "Imperfect subjunctive after a past verb",
+                "fr": "Le subjonctif imparfait après un verbe au passé"
+              },
+              "why": {
+                "en": "« Attendre que » takes the subjunctive, and after « attendirent » literary French uses the imperfect subjunctive: « dissipât ». « Dissipa », without the circumflex, is the passé simple.",
+                "fr": "« Attendre que » demande le subjonctif et, après « attendirent », la langue littéraire emploie l’imparfait du subjonctif : « dissipât ». « Dissipa », sans accent circonflexe, est un passé simple."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "audition",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La jeune violoniste avait l’air concentrée]] [[de ceux qui savent]] [[que la moindre hésitation]] [[sera remarquée par le jury]].",
+              "answer": 0,
+              "fix": "La jeune violoniste avait l’air concentré",
+              "point": {
+                "en": "Avoir l’air + complement",
+                "fr": "Avoir l’air suivi d’un complément"
+              },
+              "why": {
+                "en": "Here « air » is a full noun, completed by « de ceux qui savent »: the adjective agrees with it, « l’air concentré de ceux qui savent ». Without this complement, « elle avait l’air concentrée » is right.",
+                "fr": "Ici, « air » est un vrai nom, complété par « de ceux qui savent » : l’adjectif s’accorde avec lui, « l’air concentré de ceux qui savent ». Sans ce complément, « elle avait l’air concentrée » est juste."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "school-photo",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le plus petit fit une grimace au photographe, **et toute la classe de rire**.",
+              "options": [
+                "et toute la classe se mit à rire",
+                "et toute la classe se retint de rire",
+                "et toute la classe cessa de rire",
+                "et toute la classe faillit rire"
+              ],
+              "point": {
+                "en": "Narrative infinitive: et… de + infinitive",
+                "fr": "L’infinitif de narration : et… de + infinitif"
+              },
+              "why": {
+                "en": "In a story, « et » + subject + « de » + infinitive shows an action that follows at once: the class burst out laughing. Nobody holds back, unlike in « se retint de rire ».",
+                "fr": "Dans un récit, « et » + sujet + « de » + infinitif présente une action qui suit aussitôt : la classe éclate de rire. Personne ne se retient, contrairement à « se retint de rire »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

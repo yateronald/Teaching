@@ -1,0 +1,347 @@
+{
+  "id": "listening-dalf-c1-2",
+  "skill": "listening",
+  "exam": "dalf",
+  "level": "C1",
+  "n": 2,
+  "seconds": 1800,
+  "theme": {
+    "en": "Repairing objects, an island that never existed on old sea charts, the voice that speaks in stations",
+    "fr": "La réparation des objets, une île imaginaire sur de vieilles cartes marines, la voix des gares"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded saffron toaster with its side panel taken off, showing a few simple cobalt and cream blocks inside, a coral screwdriver lying next to it, and, alone in the foreground, one large cream screw standing upright like a small monument; further back, a folded cream sea chart with one small coral island shape and no writing on it, and a round cobalt station loudspeaker on a short post, soft studio light. One short headline in big bold cream letters across the top of the picture, on the empty navy background: \"LA PETITE VIS\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A long interview", "fr": "Exercice 1 – Un long entretien" },
+      "say": "Vous allez entendre deux fois un entretien radiophonique d’environ six minutes. Lisez d’abord les questions : vous avez trois minutes. Après la première écoute, vous disposerez de trois minutes pour commencer à répondre. Après la seconde écoute, vous aurez encore cinq minutes pour compléter vos réponses.",
+      "points": 18,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "technology",
+          "plays": 2,
+          "before": 180,
+          "gap": 180,
+          "after": 300,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": {
+              "en": "A radio interview with Olivier Mahévas, a philosopher, and Aïssata Soumaré, who repairs washing machines",
+              "fr": "Un entretien à la radio avec Olivier Mahévas, philosophe, et Aïssata Soumaré, réparatrice de lave-linge"
+            },
+            "lines": [
+              { "v": "f4", "t": "Un matin de janvier, votre bouilloire rend l’âme. La mienne a fini à la poubelle, et j’ai eu honte jusqu’au soir. J’ai donc convié deux personnes, pour m’absoudre ou pour m’achever. Olivier Mahévas, vous êtes philosophe des techniques à Rennes, et vous publiez « Une vis de trop ». Aïssata Soumaré, vous réparez des lave-linge à Liège. Olivier, de quelle vis parle-t-on ?" },
+              { "v": "m1", "t": "De celle qui m’est restée sur les bras ! J’avais démonté mon grille-pain, je l’avais remonté, il chauffait. Et là, sur la table, une vis. Elle m’en a appris bien plus que la notice. Quelqu’un, un jour, l’avait jugée indispensable, et moi, qui me sers de cet appareil tous les matins depuis dix ans, j’étais incapable de dire ce qu’elle faisait là." },
+              { "v": "f4", "t": "On connaît la formule : tant qu’un objet fonctionne, on ne le voit pas." },
+              { "v": "m1", "t": "Elle n’est pas de moi, et je la trouve un peu courte. Quand l’ascenseur de mon immeuble s’est arrêté, je n’ai pas découvert un ascenseur, figurez-vous ! J’ai découvert Thomas, qui le révise depuis quinze ans et que personne n’avait jamais salué, et Kadiatou, qui passe ses journées à traquer des pièces dans un entrepôt. Une machine qui marche, c’est une foule qui se tait." },
+              { "v": "f4", "t": "Aïssata Soumaré, vous souriez. La foule, c’est vous ?" },
+              { "v": "f1", "t": "C’est moi, et je confirme : on me salue peu ! Non, ce qui me fait sourire, c’est la phrase à laquelle j’ai droit avant même d’avoir posé ma sacoche : « Ah, madame, autrefois, on faisait du solide ! » Et on me montre la machine de la grand-mère, qui tourne encore. Évidemment qu’elle tourne ! Toutes celles qui ont lâché au bout de trois ans, elles sont à la décharge depuis un demi-siècle. Celles-là, personne ne me les montre." },
+              { "v": "f4", "t": "Olivier, vous aussi, vous contrariez vos lecteurs. Ils attendaient un coupable : l’industriel qui programme la mort de nos appareils." },
+              { "v": "m1", "t": "Ah, j’aurais adoré tenir un méchant, un livre s’en porte toujours mieux ! Des tricheurs, il y en a, je ne suis pas naïf. Mais la plupart du temps, c’est autrement plus banal. Un jour, en réunion, on remplace quatre vis par un point de colle, parce que l’on gagne huit secondes par appareil. Et l’on passe au sujet suivant. Personne n’a décidé qu’on ne pourrait plus l’ouvrir : personne n’y a songé. Allez donc vous indigner contre une distraction !" },
+              { "v": "f4", "t": "Tout de même, on répare de nouveau. Dans les ateliers de quartier, le samedi, on fait la queue." },
+              { "v": "m1", "t": "J’y donne un coup de main. Enfin, j’y tiens la lampe. Un jour, un certain Marc nous apporte la radio de sa mère. On s’y met à trois, on y passe l’après-midi : rien à faire. Je préparais déjà nos excuses. Et lui range la radio dans son sac, nous serre la main et nous dit : « Bon. Maintenant, je vais pouvoir m’en séparer. » Cela faisait neuf ans qu’elle était sur une étagère, à lui faire des reproches. Ce qu’il était venu chercher chez nous, ce n’était pas du son." },
+              { "v": "f1", "t": "C’est une belle histoire, et je ne me moque pas. Seulement, le lundi, c’est moi qu’on appelle. Et depuis qu’on répare pour rien le samedi, on me demande, le lundi, pourquoi je prends soixante euros. Parce que j’ai un loyer, une camionnette et dix-huit ans de métier ! À force d’entendre que réparer est un geste d’amour, les gens finissent par trouver vulgaire qu’on leur présente la note." },
+              { "v": "m1", "t": "J’encaisse, et c’est mérité. C’est la page qui manque à mon livre : j’ai célébré un geste, et j’ai oublié un salaire. Il faut croire que l’on admire plus volontiers les mains quand elles ne tendent pas de facture." },
+              { "v": "f4", "t": "Autre débat : une réparation doit-elle se voir ?" },
+              { "v": "m1", "t": "Ma grand-mère reprisait des draps, et son triomphe, c’était qu’on ne trouve pas l’endroit. Une reprise visible, c’était un aveu. Aujourd’hui, on vend des vestes déjà rapiécées, avec de gros points orange, et plus cher que les vestes intactes ! Je ne crie pas au scandale, certaines sont ravissantes. Je note seulement que l’on a gardé la cicatrice et supprimé la blessure." },
+              { "v": "f4", "t": "Et réparer les gens, les couples, la société ? On a dû vous le réclamer, ce chapitre…" },
+              { "v": "m1", "t": "Clémence, mon éditrice, l’a réclamé trois fois, et j’ai tenu bon ! Le mot console, je comprends qu’on l’emploie. Mais quand je répare un grille-pain, je sais ce qu’il doit redevenir : un grille-pain. Quelqu’un qui a traversé une épreuve, de quel droit irais-je fixer l’état dans lequel il faudrait le remettre ? Et puis un grille-pain ne m’a jamais prié de le laisser tranquille." },
+              { "v": "f4", "t": "Au fond, qu’apprend-on en réparant que l’on n’apprend pas en fabriquant ?" },
+              { "v": "m1", "t": "Celui qui fabrique suit un plan. Celui qui répare n’a qu’un symptôme, et il doit remonter, pièce par pièce, jusqu’à l’intention de quelqu’un d’autre. Cela tient de la lecture bien plus que du bricolage." },
+              { "v": "f1", "t": "Moi, je lis surtout le collègue qui est passé avant ! Une vis forcée, un fil coincé : celui-là était pressé de rentrer. C’est pour ça que j’écris toujours la date au crayon, à l’intérieur, avec ce que j’ai changé. Le client n’en sait rien." },
+              { "v": "f4", "t": "Pour qui l’écrivez-vous, alors ?" },
+              { "v": "f1", "t": "Pour le suivant. Ce sera peut-être moi, peut-être un gamin qui débute, et qui se sentira un peu moins seul, la tête dans le tambour." },
+              { "v": "m1", "t": "Et dire qu’il m’a fallu trois cents pages… Une date au crayon, là où personne ne regarde, pour quelqu’un que l’on ne rencontrera sans doute jamais. Si l’on me demande désormais ce que c’est que réparer, je répondrai cela." },
+              { "v": "f4", "t": "Une dernière chose, Olivier. Ce grille-pain, il marche toujours ?" },
+              { "v": "m1", "t": "Ah, pour marcher, il marche ! L’ennui, c’est qu’il ne s’arrête plus. Je l’ai d’ailleurs apporté, dans un sac, et je me disais qu’après l’émission, peut-être, Aïssata…" },
+              { "v": "f1", "t": "Soixante euros !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce que la vis oubliée a fait comprendre à Olivier ?",
+              "options": [
+                "Un objet qu’il utilisait chaque jour lui échappait.",
+                "La notice de l’appareil comportait une erreur.",
+                "Certaines pièces de l’appareil étaient inutiles."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He had used the toaster every morning for ten years, and yet « j’étais incapable de dire ce qu’elle faisait là ». The screw is not useless: without it, we learn at the end, the toaster « ne s’arrête plus ».",
+                "fr": "Il se sert de ce grille-pain depuis dix ans, et pourtant « j’étais incapable de dire ce qu’elle faisait là ». La vis n’est pas inutile : sans elle, on l’apprend à la fin, l’appareil « ne s’arrête plus »."
+              }
+            },
+            {
+              "q": "Selon Olivier, que fait surtout apparaître une panne ?",
+              "options": [
+                "L’existence de gens que l’on avait toujours ignorés.",
+                "La présence d’objets que l’on avait cessé de voir.",
+                "La fragilité de machines que l’on croyait robustes."
+              ],
+              "points": 2,
+              "why": {
+                "en": "He did not discover a lift, he discovered Thomas and Kadiatou: « Une machine qui marche, c’est une foule qui se tait. » The idea of the object that we no longer see is the well-known one, and he finds it « un peu courte ».",
+                "fr": "Il n’a pas découvert un ascenseur, mais Thomas et Kadiatou : « Une machine qui marche, c’est une foule qui se tait. » L’objet que l’on ne voit plus, c’est la formule connue, qu’il trouve « un peu courte »."
+              }
+            },
+            {
+              "q": "Que pense Aïssata de l’idée selon laquelle « autrefois, on faisait du solide » ?",
+              "options": [
+                "Elle repose sur un échantillon trompeur.",
+                "Elle est exacte, mais lassante à entendre.",
+                "Elle sert à contester le prix de ses services."
+              ],
+              "points": 2,
+              "why": {
+                "en": "People only show her the machines that have lasted. The ones that broke after three years « sont à la décharge »: « Celles-là, personne ne me les montre. » The grandmother’s machine is an exception, not a proof. So for her the idea is wrong, not only tiring to hear.",
+                "fr": "On ne lui montre que les machines qui ont duré. Celles qui ont lâché au bout de trois ans « sont à la décharge » : « Celles-là, personne ne me les montre. » La machine de la grand-mère est une exception, pas une preuve. Pour elle, l’idée est donc fausse, et pas seulement lassante."
+              }
+            },
+            {
+              "q": "Comment Olivier explique-t-il que beaucoup d’appareils ne puissent plus être réparés ?",
+              "options": [
+                "C’est l’effet imprévu d’une petite économie.",
+                "C’est le résultat d’une stratégie commerciale.",
+                "C’est le prix d’une fabrication plus robuste."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Glue replaced four screws to save eight seconds, and nobody thought about what came next: « personne n’y a songé ». The guilty manufacturer is what his readers expected; for him, « la plupart du temps », it is only « une distraction ».",
+                "fr": "On a mis de la colle pour gagner huit secondes, sans penser à la suite : « personne n’y a songé ». L’industriel coupable, c’est ce qu’attendaient ses lecteurs ; pour lui, « la plupart du temps », c’est « une distraction »."
+              }
+            },
+            {
+              "q": "Que montre, pour Olivier, la visite de Marc à l’atelier ?",
+              "options": [
+                "Même manquée, une réparation peut délivrer d’un poids.",
+                "Un objet hérité mérite d’être gardé, même en panne.",
+                "Une équipe de bénévoles atteint vite ses limites."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The radio is still broken, but Marc leaves at peace: « Maintenant, je vais pouvoir m’en séparer. » For nine years it had seemed to blame him. So he will not keep it.",
+                "fr": "La radio reste muette, mais Marc repart en paix : « Maintenant, je vais pouvoir m’en séparer. » Depuis neuf ans, elle semblait « lui faire des reproches ». Il ne va donc pas la garder."
+              }
+            },
+            {
+              "q": "Que reproche Aïssata à l’éloge de la réparation ?",
+              "options": [
+                "Il rend suspecte l’idée d’en faire un gagne-pain.",
+                "Il attire ses clients vers les ateliers gratuits.",
+                "Il laisse croire que le métier s’apprend en un jour."
+              ],
+              "points": 2,
+              "why": {
+                "en": "If repairing is « un geste d’amour », people find it « vulgaire qu’on leur présente la note ». She does not say that she is losing customers: « le lundi, c’est moi qu’on appelle ».",
+                "fr": "Si réparer est « un geste d’amour », les gens trouvent « vulgaire qu’on leur présente la note ». Elle ne dit pas qu’elle perd des clients : « le lundi, c’est moi qu’on appelle »."
+              }
+            },
+            {
+              "q": "Que veut dire Olivier quand il parle de « cicatrice » à propos des vestes ?",
+              "options": [
+                "Elles affichent un passé qu’elles n’ont pas eu.",
+                "Elles sont vendues à un prix qui le scandalise.",
+                "Elles sont cousues avec moins de soin qu’autrefois."
+              ],
+              "points": 2,
+              "why": {
+                "en": "These jackets are sold « déjà rapiécées »: they have the mark of a repair, but nothing was ever torn. We have « supprimé la blessure ». The price surprises him, but « Je ne crie pas au scandale ».",
+                "fr": "Ces vestes sont vendues « déjà rapiécées » : elles portent la marque d’une réparation, mais rien n’a jamais été déchiré. On a « supprimé la blessure ». Le prix l’étonne, mais il précise : « Je ne crie pas au scandale »."
+              }
+            },
+            {
+              "q": "Pourquoi Olivier refuse-t-il de parler de « réparer les gens » ?",
+              "options": [
+                "Ce serait leur dicter ce qu’ils ont à devenir.",
+                "Ce serait minimiser l’épreuve qu’ils ont traversée.",
+                "Ce serait leur donner de faux espoirs."
+              ],
+              "points": 2,
+              "why": {
+                "en": "We know what a toaster must become again, but for a person, « de quel droit irais-je fixer l’état dans lequel il faudrait le remettre ? » He accepts that « le mot console » (the word brings comfort), and he does not speak of false hopes.",
+                "fr": "On sait ce qu’un grille-pain doit redevenir, mais pour une personne, « de quel droit irais-je fixer l’état dans lequel il faudrait le remettre ? » Il admet que « le mot console », et il ne parle pas de faux espoirs."
+              }
+            },
+            {
+              "q": "Quelle idée Olivier se fait-il du travail de réparation ?",
+              "options": [
+                "Il s’agit de retrouver le raisonnement d’un autre.",
+                "Il s’agit de suivre un plan avec rigueur et patience.",
+                "Il s’agit d’améliorer ce qu’un autre a mal conçu."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The repairer goes back « jusqu’à l’intention de quelqu’un d’autre »: it is a kind of reading. Following a plan is the work of the person who makes the object.",
+                "fr": "Celui qui répare remonte « jusqu’à l’intention de quelqu’un d’autre » : c’est une forme de lecture. Suivre un plan, c’est le travail de celui qui fabrique."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui touche Olivier dans l’habitude d’Aïssata ?",
+              "options": [
+                "C’est une attention destinée à un parfait inconnu.",
+                "C’est une façon discrète de signer son travail.",
+                "C’est un gage de sérieux donné au client."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "She writes the date for the next repairer, « pour quelqu’un que l’on ne rencontrera sans doute jamais ». It is not for the customer, who « n’en sait rien », and she does not speak of leaving her name.",
+                "fr": "Elle écrit la date pour le réparateur suivant, « pour quelqu’un que l’on ne rencontrera sans doute jamais ». Ce n’est pas pour le client, qui « n’en sait rien », et elle ne parle pas de laisser son nom."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – Two short radio extracts", "fr": "Exercice 2 – Deux courts extraits de radio" },
+      "say": "Vous allez entendre deux courts extraits d’émissions de radio, une seule fois chacun. Avant chaque extrait, vous avez cinquante secondes pour lire les questions. Après chaque extrait, vous avez cinquante secondes pour choisir vos réponses.",
+      "points": 7,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "history",
+          "plays": 1,
+          "before": 50,
+          "after": 50,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": {
+              "en": "Solène Bérubé, who looks after old sea charts in Rimouski, on the radio",
+              "fr": "Solène Bérubé, qui veille sur des cartes marines anciennes à Rimouski, à la radio"
+            },
+            "lines": [
+              { "v": "m4", "t": "Solène Bérubé, à Rimouski, vous veillez sur une collection de cartes marines. L’une d’elles, vieille de trois siècles, montre au milieu du golfe une île magnifique, avec ses baies et ses falaises. Petit détail : cette île n’a jamais existé." },
+              { "v": "f3", "t": "Et de carte en carte, elle a tenu plus de cent ans ! On en sourit, on se dit que ces gens gobaient n’importe quoi. Mettez-vous plutôt à la place du dessinateur. Un capitaine a cru voir une terre, un soir de brume. Vous avez des doutes, bien sûr. Mais si vous recopiez l’île pour rien, un navire fera un détour. Si vous l’effacez à tort, il ira se briser dessus. Alors on recopiait." },
+              { "v": "m4", "t": "L’intérieur des terres, en revanche, est laissé en blanc. C’est plutôt honnête, non ?" },
+              { "v": "f3", "t": "Si l’on veut… Les visiteurs y voient un pays désert. Or il y avait du monde, et depuis des millénaires ! Ce blanc ne dit rien du territoire, mais il en dit long sur l’auteur : voilà tout ce qu’il n’a pas pris la peine de demander. L’honnêteté, ç’aurait été de l’écrire." },
+              { "v": "m4", "t": "Des océanographes travaillent encore sur ces cartes. Elles sont pourtant pleines d’erreurs !" },
+              { "v": "f3", "t": "Tout dépend de l’endroit où vous posez le doigt. Les collines, au fond, on les a inventées, pour faire joli. Mais le long du rivage, chaque profondeur, chaque écueil a été relevé par un pilote qui y jouait son bateau et sa peau. Grâce à lui, on sait aujourd’hui de combien la côte a reculé. J’ai fini par en faire une règle : une carte ancienne est exacte là où quelqu’un a eu peur." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi l’île est-elle restée si longtemps sur les cartes ?",
+              "options": [
+                "On jugeait moins grave de la laisser que de l’ôter.",
+                "On accordait une confiance aveugle aux capitaines.",
+                "On ne parvenait pas à l’approcher à cause de la brume."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Copied for nothing, the island only costs « un détour »; removed by mistake, it could sink a ship: « il ira se briser dessus ». The map makers did not believe everything: « Vous avez des doutes, bien sûr. »",
+                "fr": "Recopiée pour rien, l’île ne coûte qu’« un détour » ; effacée à tort, elle peut causer un naufrage : « il ira se briser dessus ». Les dessinateurs n’étaient pas crédules : « Vous avez des doutes, bien sûr. »"
+              }
+            },
+            {
+              "q": "Que voit Solène dans les parties blanches de la carte ?",
+              "options": [
+                "Le peu de curiosité dont l’auteur a fait preuve.",
+                "La franchise d’un auteur qui avoue son ignorance.",
+                "La preuve que la région était inhabitée."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The white shows all that the author « n’a pas pris la peine de demander », although people had lived there for thousands of years. It is the presenter who finds this honest; she answers « Si l’on veut… » and does not agree.",
+                "fr": "Le blanc montre tout ce que l’auteur « n’a pas pris la peine de demander », alors que des gens vivaient là depuis des millénaires. C’est le présentateur qui y voit de l’honnêteté ; elle répond « Si l’on veut… » et le contredit."
+              }
+            },
+            {
+              "q": "Selon Solène, à quelles parties d’une carte ancienne peut-on le mieux se fier ?",
+              "options": [
+                "Celles où une erreur pouvait être fatale.",
+                "Celles dont le dessin est le plus soigné.",
+                "Celles que l’on a recopiées le plus souvent."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Along the shore, the pilot « jouait son bateau et sa peau », so his work had to be exact: this is the place « où quelqu’un a eu peur ». The hills were invented « pour faire joli », and the island, copied « de carte en carte », never existed.",
+                "fr": "Le long du rivage, le pilote « jouait son bateau et sa peau » : il n’avait pas droit à l’erreur. C’est là que « quelqu’un a eu peur ». Les collines, elles, ont été inventées « pour faire joli », et l’île, recopiée « de carte en carte », n’a jamais existé."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "transport",
+          "plays": 1,
+          "before": 50,
+          "after": 50,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": {
+              "en": "A radio report at Brest station about the voice of the announcements",
+              "fr": "Un reportage à la gare de Brest sur la voix des annonces"
+            },
+            "lines": [
+              { "v": "m2", "t": "Gare de Brest, dix-huit heures. Vous connaissez la voix de Yasmine Ferhat : depuis sept ans, c’est elle qui vous prie de vous éloigner de la bordure du quai." },
+              { "v": "f2", "t": "J’ai annoncé des milliers de retards, et je n’en ai jamais prononcé un seul ! En studio, on enregistre des miettes : « huit », « heures », « voie », « Rennes »… Chaque mot deux fois, la voix en l’air, puis la voix posée, selon qu’il tombe au milieu ou à la fin. L’ordinateur colle les morceaux. Moi, la phrase, je la découvre sur le quai, comme tout le monde." },
+              { "v": "m2", "t": "Émile Kerjean, vous dirigez ces enregistrements, et vous avez dû rappeler Yasmine." },
+              { "v": "m3", "t": "Pour les retards seulement. On avait voulu une voix chaleureuse, qui sourit. Pour souhaiter la bienvenue, c’était parfait. Mais essayez d’annoncer quarante minutes d’attente avec ce sourire-là, un vendredi soir ! Les gens avaient le sentiment qu’on se payait leur tête. On a tout refait sans le sourire. C’est plus froid, et c’est beaucoup plus poli." },
+              { "v": "m2", "t": "Pendant un mois, vous avez aussi supprimé une annonce sur deux." },
+              { "v": "m3", "t": "Toutes celles que plus personne n’écoute, oui. J’attendais presque des remerciements ! Eh bien, au guichet, on a vu défiler des voyageurs soucieux : « Il y a une panne ? La gare va fermer ? » Nous en avons rétabli une partie. Elles n’apprennent rien à personne, j’en conviens. Elles signalent qu’il y a quelqu’un." },
+              { "v": "m2", "t": "Et vous, Yasmine, vous le prenez, le train ?" },
+              { "v": "f2", "t": "Avec mon fils, qui a six ans. Sur le quai, une voix lui demande de reculer, et il recule, tout de suite, très digne. Le soir, la même voix lui demande de ranger ses chaussures… Je songe sérieusement à faire installer un haut-parleur dans le couloir." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’y a-t-il de paradoxal dans le travail de Yasmine ?",
+              "options": [
+                "Ses annonces sont composées en son absence.",
+                "Ses phrases sont enregistrées deux fois de suite.",
+                "Ses textes lui sont remis au dernier moment."
+              ],
+              "points": 1,
+              "why": {
+                "en": "She only records separate words, then « l’ordinateur colle les morceaux »: she hears the sentence for the first time on the platform. It is each word, not each sentence, that she says twice.",
+                "fr": "Elle n’enregistre que des mots isolés, puis « l’ordinateur colle les morceaux » : elle entend la phrase pour la première fois sur le quai. C’est chaque mot, et non chaque phrase, qu’elle dit deux fois."
+              }
+            },
+            {
+              "q": "Pourquoi a-t-il fallu réenregistrer les annonces de retard ?",
+              "options": [
+                "Le ton trop aimable paraissait moqueur.",
+                "La voix trop froide déplaisait au public.",
+                "Le message trop vague agaçait les voyageurs."
+              ],
+              "points": 1,
+              "why": {
+                "en": "With a smile in the voice, people felt « qu’on se payait leur tête », which means that someone was laughing at them. The new version is colder, and Émile finds it « beaucoup plus poli ».",
+                "fr": "Avec ce sourire dans la voix, les gens croyaient « qu’on se payait leur tête », c’est-à-dire qu’on se moquait d’eux. C’est la nouvelle version qui est froide, et « c’est beaucoup plus poli », dit Émile."
+              }
+            },
+            {
+              "q": "Qu’a compris Émile en supprimant une annonce sur deux ?",
+              "options": [
+                "Des messages sans utilité peuvent rassurer.",
+                "Des messages plus rares sont mieux écoutés.",
+                "Des messages plus clairs évitent les pannes."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The silence worried the travellers: « La gare va fermer ? » These announcements give no information, but « elles signalent qu’il y a quelqu’un ». He does not say that people listened better, and the breakdown is only a fear of the travellers.",
+                "fr": "Le silence a inquiété les voyageurs : « La gare va fermer ? » Ces annonces n’apprennent rien, mais « elles signalent qu’il y a quelqu’un ». Il ne dit pas que l’on a mieux écouté, et la panne n’est qu’une crainte des voyageurs."
+              }
+            },
+            {
+              "q": "Que laisse entendre Yasmine dans sa dernière réponse ?",
+              "options": [
+                "Son fils lui obéit mieux à la gare que chez eux.",
+                "Son fils est fier de reconnaître sa voix.",
+                "Son fils supporte mal d’entendre sa voix partout."
+              ],
+              "points": 1,
+              "why": {
+                "en": "On the platform he steps back « tout de suite », but at home the same voice asks him to put his shoes away… and she dreams of a loudspeaker « dans le couloir ». She is joking: she says nothing about pride or annoyance.",
+                "fr": "Sur le quai, il recule « tout de suite » ; à la maison, la même voix lui demande de ranger ses chaussures… et elle rêve d’un haut-parleur « dans le couloir ». Elle plaisante : elle ne parle ni de fierté ni d’agacement."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

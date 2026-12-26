@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b2-3",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B2",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "Ibex in the snow, a new bike with a scratch, a poster for the street party, an uncle who takes everything badly",
+  "fr": "Des bouquetins en hiver, un vélo neuf mais rayé, une affiche pour la fête du quartier, un oncle qui prend tout mal"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a stylised ibex made of cream and saffron blocks, with two long curved ridged cobalt horns, standing on a coral stepped rock on the right; a small cream mountain peak and two rounded cream snow mounds behind, soft studio light. One short headline in bold cream letters at the top: \"LES BOUQUETINS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Trouvez la partie où un mot est mal choisi, par son sens, sa construction ou son registre.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "nature park",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le plan affiché à l’entrée du parc naturel]] [[porte à confusion :]] [[deux sentiers différents]] [[y sont tracés en rouge]].",
+       "answer": 1,
+       "fix": "prête à confusion :",
+       "point": {
+        "en": "Porter à or prêter à",
+        "fr": "Porter à ou prêter à"
+       },
+       "why": {
+        "en": "One says « prêter à confusion », like « prêter à rire »: to cause a mix-up, a laugh. « Porter à » is kept for a few verbs: « tout porte à croire que… ».",
+        "fr": "On dit « prêter à confusion », donner lieu à une erreur, comme « prêter à rire ». « Porter à » s’emploie avec quelques verbes : « tout porte à croire que… »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "court",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le tribunal a affligé une amende]] [[à un entrepreneur]] [[qui avait jeté ses gravats]] [[en pleine forêt]].",
+       "answer": 0,
+       "fix": "Le tribunal a infligé une amende",
+       "point": {
+        "en": "Words that look alike: infliger, affliger",
+        "fr": "Des mots qui se ressemblent : infliger, affliger"
+       },
+       "why": {
+        "en": "« Infliger » a fine or a punishment to somebody: to make them bear it. « Affliger »: to make very sad, « cette nouvelle l’a affligé ».",
+        "fr": "« Infliger » une amende ou une peine à quelqu’un, c’est la lui faire subir. « Affliger », c’est attrister profondément : « cette nouvelle l’a affligé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "building site",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À cause de la pluie,]] [[le chantier du gymnase]] [[n’avance presque plus :]] [[il a gagné trois semaines de retard]].",
+       "answer": 3,
+       "fix": "il a pris trois semaines de retard",
+       "point": {
+        "en": "Expressions with retard",
+        "fr": "Les expressions avec retard"
+       },
+       "why": {
+        "en": "One « gagne » time, but one « prend du retard ». The opposite is « prendre de l’avance », and to make up for it, « rattraper son retard ».",
+        "fr": "On « gagne » du temps, mais on « prend du retard ». Le contraire est « prendre de l’avance », et pour revenir à l’heure, on « rattrape son retard »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "day hospital",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Après son opération du genou,]] [[Maya a été suivie à l’hôpital de jour,]] [[en raison de trois séances par semaine,]] [[pendant deux mois]].",
+       "answer": 2,
+       "fix": "à raison de trois séances par semaine",
+       "point": {
+        "en": "À raison de or en raison de",
+        "fr": "À raison de ou en raison de"
+       },
+       "why": {
+        "en": "« À raison de » gives a rate or a pace: « à raison de deux heures par jour ». « En raison de » gives a cause: « fermé en raison des travaux ».",
+        "fr": "« À raison de » indique un rythme ou une quantité : « à raison de deux heures par jour ». « En raison de » indique une cause : « fermé en raison des travaux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "bank",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Votre conseillère vous propose]] [[un rendez-vous à l’agence]] [[pour faire le point sur votre épargne]] [[et causer un peu de vos projets]].",
+       "answer": 3,
+       "fix": "et évoquer vos projets",
+       "point": {
+        "en": "The two uses of causer",
+        "fr": "Les deux emplois de causer"
+       },
+       "why": {
+        "en": "« Causer de », for talking, is familiar: a bank writes « parler de » or « évoquer » your plans. In careful French, « causer » means to be the cause of: « causer des dégâts ».",
+        "fr": "« Causer de », pour parler, est familier : une banque écrit « parler de » ou « évoquer » vos projets. En langue soignée, « causer » veut dire être la cause de : « causer des dégâts »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "sports club",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La couleur des maillots ? À deux jours du tournoi, la présidente du club **a d’autres chats à fouetter**.",
+       "options": [
+        "a des affaires plus urgentes",
+        "a encore des joueurs à punir",
+        "a changé d’avis plusieurs fois",
+        "a une autre idée en tête"
+       ],
+       "point": {
+        "en": "An animal expression: d’autres chats",
+        "fr": "Une expression animalière : d’autres chats"
+       },
+       "why": {
+        "en": "« Avoir d’autres chats à fouetter »: to have more important things to do. With the tournament two days away, the colour of the shirts can wait. Nobody is punished.",
+        "fr": "« Avoir d’autres chats à fouetter », c’est avoir plus important à faire. À deux jours du tournoi, la couleur des maillots peut attendre. Personne n’est puni."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "negotiation",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Dans cette négociation, c’est le fournisseur qui **mène la danse**.",
+       "options": [
+        "impose ses règles",
+        "fait le premier pas",
+        "multiplie les efforts",
+        "change souvent d’avis"
+       ],
+       "point": {
+        "en": "Leading a discussion",
+        "fr": "Diriger une discussion"
+       },
+       "why": {
+        "en": "« Mener la danse »: to be the one who decides, while the others follow. « Faire le premier pas » is only to start, often by giving something up.",
+        "fr": "« Mener la danse », c’est être celui qui décide pendant que les autres suivent. « Faire le premier pas », c’est seulement commencer, souvent en cédant quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "motorbike",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Félix a vendu sa moto trop vite ; aujourd’hui, il **s’en mord les doigts**.",
+       "options": [
+        "le regrette amèrement",
+        "s’en félicite encore",
+        "le cache à ses proches",
+        "en plaisante volontiers"
+       ],
+       "point": {
+        "en": "Regret, with the fingers",
+        "fr": "Le regret, avec les doigts"
+       },
+       "why": {
+        "en": "« S’en mordre les doigts »: to be very sorry about a decision. « Trop vite » shows the way: Félix would like to go back.",
+        "fr": "« S’en mordre les doigts », c’est regretter vivement une décision. « Trop vite » met sur la voie : Félix voudrait revenir en arrière."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "customers",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Après cette panne, regagner la confiance des clients sera **un travail de longue haleine**.",
+       "options": [
+        "une tâche longue et exigeante",
+        "une tâche réservée aux experts",
+        "une tâche ennuyeuse et inutile",
+        "une tâche pénible mais rapide"
+       ],
+       "point": {
+        "en": "Work that takes a long time",
+        "fr": "Un travail qui prend du temps"
+       },
+       "why": {
+        "en": "« L’haleine » is the breath. « Un travail de longue haleine » needs effort over a long time, like a long race: it cannot be « rapide ».",
+        "fr": "« L’haleine », c’est le souffle. « Un travail de longue haleine » demande des efforts pendant longtemps, comme une course de fond : il ne peut pas être « rapide »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La franchise de Mei **lui a valu** quelques ennuis au bureau.",
+       "options": [
+        "lui a attiré",
+        "lui a évité",
+        "lui a rappelé",
+        "lui a signalé"
+       ],
+       "point": {
+        "en": "A cause and its result: valoir à",
+        "fr": "Une cause et son résultat : valoir à"
+       },
+       "why": {
+        "en": "« Valoir quelque chose à quelqu’un »: to bring it to them, good or bad. Mei was too frank, and trouble came. With « lui a évité », her frankness would have protected her.",
+        "fr": "« Valoir quelque chose à quelqu’un », c’est le lui apporter, en bien ou en mal. Mei a été trop franche, et les ennuis sont venus. Avec « lui a évité », sa franchise l’aurait protégée."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient par son sens et par son ton.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "debate",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "En réunion, vous êtes favorable au projet, mais vous voulez présenter les objections de ses adversaires pour le mettre à l’épreuve :",
+       "options": [
+        "Je vais me faire l’avocat du diable.",
+        "Je vais prêcher pour ma paroisse, moi.",
+        "Je vais retourner ma veste.",
+        "Je vais vendre la mèche."
+       ],
+       "point": {
+        "en": "Defending the opposite view",
+        "fr": "Défendre l’avis contraire"
+       },
+       "why": {
+        "en": "« Se faire l’avocat du diable »: to argue against an idea, only to test it. « Retourner sa veste » is to change sides for good, « prêcher pour sa paroisse », to defend your own interests, « vendre la mèche », to give a secret away.",
+        "fr": "« Se faire l’avocat du diable », c’est défendre l’avis contraire, juste pour mettre une idée à l’épreuve. « Retourner sa veste », c’est changer de camp ; « prêcher pour sa paroisse », défendre ses intérêts ; « vendre la mèche », révéler un secret."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "dentist",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez un empêchement mardi. Vous téléphonez au cabinet dentaire pour choisir une autre date :",
+       "options": [
+        "Serait-il possible de décaler mon rendez-vous ?",
+        "Serait-il possible de dévier mon rendez-vous ?",
+        "Serait-il possible d’honorer mon rendez-vous ?",
+        "Mardi, je vous pose un lapin, ça vous embête ?"
+       ],
+       "point": {
+        "en": "Changing the date of an appointment",
+        "fr": "Changer la date d’un rendez-vous"
+       },
+       "why": {
+        "en": "« Décaler » an appointment: to move it to another time. « Dévier » is for traffic or a ball. « Honorer un rendez-vous » is to go to it, and « poser un lapin », familiar, is not to come without a word.",
+        "fr": "« Décaler » un rendez-vous, c’est le déplacer dans le temps. « Dévier » se dit de la circulation ou d’un ballon. « Honorer un rendez-vous », c’est y aller, et « poser un lapin », familier, c’est ne pas venir, sans avoir prévenu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "new bike",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le vélo que vous venez d’acheter est arrivé rayé. Avec courtoisie, vous demandez une réduction au vendeur :",
+       "options": [
+        "Pourriez-vous faire un geste sur le prix ?",
+        "Pourriez-vous faire une croix sur le prix ?",
+        "Pourriez-vous y mettre le prix, cette fois ?",
+        "Cassez-moi ce prix, ou je fais un scandale !"
+       ],
+       "point": {
+        "en": "Asking for a discount",
+        "fr": "Demander une réduction"
+       },
+       "why": {
+        "en": "« Faire un geste », in business: to give a small advantage, such as a lower price. « Faire une croix sur » is to give something up, and « y mettre le prix » is to accept paying a lot.",
+        "fr": "« Faire un geste », dans le commerce, c’est accorder un avantage, par exemple une réduction. « Faire une croix sur », c’est renoncer à quelque chose, et « y mettre le prix », c’est accepter de payer cher."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "street party",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Mathis vous montre son affiche pour la fête du quartier. L’idée vous plaît, mais le dessin a été fait trop vite. Vous le lui dites sans le blesser :",
+       "options": [
+        "L’idée est bonne ; le dessin gagnerait à être plus soigné.",
+        "L’idée est bonne, et le dessin est tout à fait irréprochable.",
+        "L’idée est médiocre, mais le dessin est vraiment abouti.",
+        "Ton dessin est bâclé, ça saute aux yeux."
+       ],
+       "point": {
+        "en": "Judging a piece of work with tact",
+        "fr": "Juger un travail avec tact"
+       },
+       "why": {
+        "en": "« Gagnerait à être plus soigné »: the conditional says gently that the drawing needs more work. « Irréprochable » and « abouti » would mean that nothing is missing, and « bâclé », done too fast and badly, would hurt him.",
+        "fr": "« Gagnerait à être plus soigné » : le conditionnel dit avec douceur que le dessin est à retravailler. « Irréprochable » et « abouti » voudraient dire qu’il n’y manque rien, et « bâclé », fait trop vite et mal, le blesserait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "car accident",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez tout vu d’un accrochage entre deux voitures. Vous proposez votre aide au conducteur qui n’y est pour rien :",
+       "options": [
+        "Je peux témoigner en votre faveur, si vous le souhaitez.",
+        "Je peux porter plainte contre vous, si vous le souhaitez.",
+        "Je peux plaider coupable, si vous le souhaitez.",
+        "Je peux balancer l’autre chauffard, si ça vous dit."
+       ],
+       "point": {
+        "en": "The words of a witness",
+        "fr": "Les mots du témoin"
+       },
+       "why": {
+        "en": "« Témoigner en faveur de quelqu’un »: to say what you saw, and so to help him. « Porter plainte contre » him would be to accuse him, and « plaider coupable », to say that it is your own fault. « Balancer » is slang.",
+        "fr": "« Témoigner en faveur de quelqu’un », c’est raconter ce que l’on a vu pour l’aider. « Porter plainte contre » lui, ce serait l’accuser ; « plaider coupable », dire que l’on est soi-même en faute. « Balancer » est très familier."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "ibex",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cet hiver, les gardes du parc ont ___ 214 bouquetins, soit douze de plus que l’an dernier.",
+       "options": [
+        "recensé",
+        "chiffré",
+        "calculé",
+        "récolté"
+       ],
+       "point": {
+        "en": "Counting a population: recenser",
+        "fr": "Compter une population : recenser"
+       },
+       "why": {
+        "en": "« Recenser » people or animals: to count them one by one; « le recensement » is the noun. One « calcule » a total, and one « chiffre » a cost or damage by giving the amount.",
+        "fr": "« Recenser » des habitants ou des animaux, c’est les compter un par un ; le nom est « le recensement ». On « calcule » un total, et on « chiffre » un coût ou des dégâts en donnant leur montant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "contract",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Joséphine n’a fait que ___ le contrat : elle a manqué la clause la plus importante.",
+       "options": [
+        "survoler",
+        "éplucher",
+        "contempler",
+        "surveiller"
+       ],
+       "point": {
+        "en": "Ways of reading",
+        "fr": "Les façons de lire"
+       },
+       "why": {
+        "en": "« Survoler » a text: to read it quickly, from above. « Éplucher » it is the opposite, to read every line: she would have seen the clause.",
+        "fr": "« Survoler » un texte, c’est le lire très vite, sans entrer dans le détail. L’« éplucher », au contraire, c’est en lire chaque ligne : elle aurait vu la clause."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "public meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès la première question, la réunion publique a ___ à la dispute.",
+       "options": [
+        "viré",
+        "changé",
+        "évolué",
+        "transformé"
+       ],
+       "point": {
+        "en": "Changing for the worse: virer à",
+        "fr": "Changer en mal : virer à"
+       },
+       "why": {
+        "en": "« Virer à »: to turn into, often for the worse, « le temps vire à l’orage ». The word « à » decides: one says « se changer en », « se transformer en », « évoluer vers ».",
+        "fr": "« Virer à », c’est devenir, souvent en mal : « le temps vire à l’orage ». Le mot « à » décide : on dit « se changer en », « se transformer en », « évoluer vers »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "online comments",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La commune cherche quelqu’un pour ___ les commentaires de sa page et supprimer les insultes.",
+       "options": [
+        "modérer",
+        "atténuer",
+        "freiner",
+        "apaiser"
+       ],
+       "point": {
+        "en": "A word of social media: modérer",
+        "fr": "Un mot des réseaux : modérer"
+       },
+       "why": {
+        "en": "« Modérer » a page or a forum: to read the messages and take away those that break the rules; the person is « un modérateur » or « une modératrice ». One « atténue » a pain or a noise and « apaise » a person or a quarrel.",
+        "fr": "« Modérer » une page ou un forum, c’est lire les messages et retirer ceux qui enfreignent les règles ; la personne est « un modérateur » ou « une modératrice ». On « atténue » une douleur ou un bruit, on « apaise » une personne ou une querelle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon oncle est si ___ que la moindre remarque le vexe pour trois jours.",
+       "options": [
+        "susceptible",
+        "conciliant",
+        "réceptif",
+        "sensé"
+       ],
+       "point": {
+        "en": "A character that takes offence",
+        "fr": "Un caractère qui se vexe"
+       },
+       "why": {
+        "en": "« Susceptible »: easily offended, which « le vexe » shows. « Réceptif » is for a person who is open to advice, and « conciliant », for one who looks for agreement.",
+        "fr": "« Susceptible » : qui se vexe facilement, comme le montre « le vexe ». « Réceptif » se dit d’une personne ouverte aux conseils, et « conciliant », de celle qui cherche l’accord."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

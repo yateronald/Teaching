@@ -1,0 +1,85 @@
+{
+  "id": "dictation-brevet-16",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 16,
+  "seconds": 1200,
+  "theme": {
+    "en": "A description that comes alive: a garden at the end of winter",
+    "fr": "Une description qui s’anime : un jardin au sortir de l’hiver"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a half-open rusty coral garden gate between two cream walls, a bare rounded rose bush, three small saffron primroses and a few violet crocuses growing beside a smooth cobalt stone, a last patch of cream snow melting on the ground, a small blue bird on a watering can, fresh late-winter light. One short headline in bold cream letters at the top: \"APRÈS L’HIVER\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le jardin après l’hiver",
+  "text": "La neige avait enfin fondu. | Fanta et Hugo | poussèrent la grille rouillée. | Le jardin semblait mort : | des feuilles marron | pourrissaient dans l’allée | et des herbes jaune paille | couvraient le sol. | « Il ne reste rien », | soupira Fanta. | Farid, | le vieux jardinier, | ne répondit pas. | De l’ongle, | il gratta l’écorce d’un rosier : | dessous, | le bois était vert tendre. | Alors, | les deux enfants | regardèrent mieux. | Au pied du mur, | Hugo aperçut des crocus violets, | puis trois primevères orange | blotties contre une pierre. | Sur le pêcher, | des bourgeons rose pâle | commençaient à gonfler. | Une mésange aux ailes bleues | se posa sur l’arrosoir. | « L’hiver ne vole pas les couleurs, | murmura Farid. | Il les range. »",
+  "given": [
+    "Fanta",
+    "Hugo",
+    "Farid"
+  ],
+  "traps": [
+    {
+      "word": "rouillée",
+      "why": {
+        "en": "This adjective comes from the verb « rouiller » and describes « la grille »: feminine singular, with an e that you do not hear.",
+        "fr": "Cet adjectif vient du verbe « rouiller » et qualifie « la grille » : féminin singulier, avec un e qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "marron",
+      "why": {
+        "en": "« Marron » is first the name of a fruit, the chestnut. A noun used as a colour does not normally change: « des feuilles marron », with no s.",
+        "fr": "« Marron » est d’abord le nom d’un fruit. Un nom employé comme adjectif de couleur reste en principe invariable : « des feuilles marron », sans s."
+      }
+    },
+    {
+      "word": "jaune paille",
+      "why": {
+        "en": "This colour is made of two words: « jaune » and « paille ». A colour adjective in two words never changes, even with a plural noun such as « des herbes ».",
+        "fr": "Cette couleur est formée de deux mots : « jaune » et « paille ». Un adjectif de couleur composé est invariable, même avec un nom pluriel comme « des herbes »."
+      }
+    },
+    {
+      "word": "violets",
+      "why": {
+        "en": "« Violet » is an ordinary colour adjective, so it agrees with « des crocus »: masculine plural. « Crocus » already ends in s in the singular.",
+        "fr": "« Violet » est un adjectif de couleur ordinaire : il s’accorde avec « des crocus », au masculin pluriel. « Crocus », lui, a déjà un s au singulier."
+      }
+    },
+    {
+      "word": "orange",
+      "why": {
+        "en": "« Orange » is the name of a fruit used as a colour, like « marron ». It never changes: « trois primevères orange », with no s.",
+        "fr": "« Orange » est le nom d’un fruit employé comme couleur, tout comme « marron ». Il reste invariable : « trois primevères orange », sans s."
+      }
+    },
+    {
+      "word": "blotties",
+      "why": {
+        "en": "This past participle without a helping verb agrees with « primevères »: feminine plural. « Blotti » has two t.",
+        "fr": "Ce participe passé sans auxiliaire s’accorde avec « primevères » : féminin pluriel. « Blotti » prend deux t."
+      }
+    },
+    {
+      "word": "pêcher",
+      "why": {
+        "en": "With a circumflex, « le pêcher » is the tree that gives peaches, « les pêches ». With an acute accent, « pécher » means to commit a sin.",
+        "fr": "Avec un accent circonflexe, « le pêcher » est l’arbre qui donne des pêches. Avec un accent aigu, « pécher » signifie commettre un péché."
+      }
+    },
+    {
+      "word": "rose pâle",
+      "why": {
+        "en": "« Rose » is an exception among the nouns used as colours: alone, it takes an s, « des bourgeons roses ». But « rose pâle » is a colour in two words, so neither word changes.",
+        "fr": "« Rose » est une exception parmi les noms employés comme couleurs : seul, il prend un s, « des bourgeons roses ». Mais « rose pâle » est une couleur en deux mots : aucun des deux ne varie."
+      }
+    },
+    {
+      "word": "bleues",
+      "why": {
+        "en": "What is blue? The wings, « aux ailes », and not « une mésange ». « Bleu » is an ordinary adjective: feminine plural here.",
+        "fr": "Qu’est-ce qui est bleu ? « Les ailes », et non « une mésange ». « Bleu » est un adjectif ordinaire : il se met ici au féminin pluriel."
+      }
+    }
+  ]
+}

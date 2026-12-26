@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-5", "skill": "vocabulary", "exam": "tcf", "n": 5,
+  "seconds": 900,
+  "theme": { "en": "The price of tomatoes, a cancelled train, a quarrel to forget, a worn jacket: choosing your words with care", "fr": "Le prix des tomates, un train supprimé, une dispute à oublier, une veste usée : choisir ses mots avec soin" },
+  "cover": "A navy jacket on a wooden tailor’s stand, its elbows worn thin and showing a saffron lining; beside it, a small cobalt sewing machine, three spools of coral and cream thread and a large needle standing upright. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline at the top in bold cream letters: \"LA VIEILLE VESTE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez la partie où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "prices", "qs": [ { "task": "situation",
+          "fr": "Au marché, vous voulez savoir le prix des tomates. Vous demandez :",
+          "options": ["Elles coûtent combien ?", "Elles pèsent combien ?", "Elles viennent d’où ?", "Elles arrivent demain ?"],
+          "point": { "en": "Asking the price", "fr": "Demander le prix" },
+          "why": {
+            "en": "« Coûter » is for the price: « elles coûtent 3 euros le kilo ». « Peser » is for the weight: « elles pèsent un kilo ».",
+            "fr": "« Coûter », c’est pour le prix : « elles coûtent 3 euros le kilo ». « Peser », c’est pour le poids : « elles pèsent un kilo »." } } ] },
+        { "level": "A1", "topic": "family", "qs": [ { "task": "same",
+          "fr": "Paulette est **la mère de mon père**.",
+          "options": ["ma grand-mère", "ma belle-mère", "ma tante", "ma cousine"],
+          "point": { "en": "Members of the family", "fr": "Les membres de la famille" },
+          "why": {
+            "en": "Your father’s mother is your « grand-mère ». Your « belle-mère » is the mother of your husband or wife, or your father’s new wife.",
+            "fr": "La mère de votre père, c’est votre « grand-mère ». Votre « belle-mère », c’est la mère de votre mari ou de votre femme, ou la nouvelle femme de votre père." } } ] },
+        { "level": "A1", "topic": "seasons", "qs": [ { "task": "gap",
+          "fr": "À Lille, le 20 avril, c’est ___ : il y a des fleurs sur les arbres.",
+          "options": ["le printemps", "l’été", "l’automne", "l’hiver"],
+          "point": { "en": "Months and seasons", "fr": "Les mois et les saisons" },
+          "why": {
+            "en": "In France, April is in « le printemps », and the trees have flowers. « L’été » begins in June.",
+            "fr": "En France, avril est un mois de « printemps », et les arbres ont des fleurs. « L’été » commence en juin." } } ] },
+
+        { "level": "A2", "topic": "library", "qs": [ { "task": "gap",
+          "fr": "Pour vous inscrire à la bibliothèque, apportez une pièce d’___ et une photo.",
+          "options": ["identité", "adresse", "inscription", "accueil"],
+          "point": { "en": "Papers for the office", "fr": "Les papiers à présenter" },
+          "why": {
+            "en": "« Une pièce d’identité » is an official paper that says who you are: a passport, an identity card. For your address, one asks for « un justificatif de domicile ».",
+            "fr": "« Une pièce d’identité » est un papier officiel qui dit qui vous êtes : un passeport, une carte d’identité. Pour l’adresse, on demande « un justificatif de domicile »." } } ] },
+        { "level": "A2", "topic": "choir", "qs": [ { "task": "same",
+          "fr": "Ce soir, à la chorale, **personne n’est absent**.",
+          "options": ["tout le monde est là", "il n’y a personne", "tout le monde est parti", "il manque quelqu’un"],
+          "point": { "en": "Opposites: absent, présent", "fr": "Les contraires : absent, présent" },
+          "why": {
+            "en": "« Absent » is the opposite of « présent ». If « personne n’est absent », everybody has come. « Il n’y a personne » says the contrary: the room is empty.",
+            "fr": "« Absent » est le contraire de « présent ». Si « personne n’est absent », tout le monde est venu. « Il n’y a personne » dit le contraire : la salle est vide." } } ] },
+        { "level": "A2", "topic": "people", "qs": [ { "task": "error",
+          "fr": "[[Mon frère Antoine a trente ans :]] [[il est très haut,]] [[il a les cheveux bruns]] [[et il porte des lunettes]].",
+          "answer": 1, "fix": "il est très grand",
+          "point": { "en": "Describing a person", "fr": "Décrire une personne" },
+          "why": {
+            "en": "A person is « grand » or « petit ». « Haut » is for things: « une montagne haute, un mur haut ».",
+            "fr": "Une personne est « grande » ou « petite ». « Haut » s’emploie pour les choses : « une montagne haute, un mur haut »." } } ] },
+
+        { "level": "B1", "topic": "transport", "qs": [ { "task": "same",
+          "fr": "À cause de la neige, le train de 18 h 40 **a été supprimé**.",
+          "options": ["n’a pas circulé", "a roulé lentement", "est parti en retard", "a changé de quai"],
+          "point": { "en": "Trouble on the line", "fr": "Les problèmes de train" },
+          "why": {
+            "en": "« Un train supprimé » does not run at all: you must take another one. « Un train retardé » leaves later, but it leaves.",
+            "fr": "« Un train supprimé » ne roule pas du tout : il faut en prendre un autre. « Un train retardé » part plus tard, mais il part." } } ] },
+        { "level": "B1", "topic": "student-housing", "qs": [ { "task": "error",
+          "fr": "[[Noémie loue une chambre]] [[à la résidence universitaire :]] [[chaque mois, elle paie]] [[une rente de 380 euros]].",
+          "answer": 3, "fix": "un loyer de 380 euros",
+          "point": { "en": "Loyer or rente", "fr": "Loyer ou rente" },
+          "why": {
+            "en": "The rent of a room is « le loyer ». « Une rente » is money that a person receives regularly, for example from an investment: it is a false friend.",
+            "fr": "La somme qu’on paie pour une chambre s’appelle « le loyer ». « Une rente » est une somme qu’on reçoit régulièrement, par exemple grâce à un placement." } } ] },
+        { "level": "B1", "topic": "friends", "qs": [ { "task": "situation",
+          "fr": "Un ami et vous, vous ne vous parlez plus depuis une dispute. Vous voulez faire la paix. Vous lui écrivez :",
+          "options": [
+            "C’est trop bête, je voudrais qu’on se réconcilie.",
+            "C’est trop bête, je voudrais qu’on se perde de vue.",
+            "C’est trop bête, je voudrais qu’on se fasse la tête.",
+            "C’est trop bête, je voudrais qu’on règle nos comptes."],
+          "point": { "en": "Quarrels and peace", "fr": "La dispute et la paix" },
+          "why": {
+            "en": "« Se réconcilier »: to be friends again after a quarrel. « Se faire la tête » is not speaking because one is angry, and « régler ses comptes » is having it out with somebody: that is the opposite of peace.",
+            "fr": "« Se réconcilier », c’est redevenir amis après une dispute. « Se faire la tête », c’est ne plus se parler par colère, et « régler ses comptes », c’est s’expliquer durement : le contraire de la paix." } } ] },
+
+        { "level": "B2", "topic": "hiking", "qs": [ { "task": "error",
+          "fr": "[[Malgré le brouillard,]] [[les randonneurs ont fini]] [[par dévisager]] [[le toit du refuge]].",
+          "answer": 2, "fix": "par distinguer",
+          "point": { "en": "Shades of voir", "fr": "Les nuances de voir" },
+          "why": {
+            "en": "In « dévisager » there is « visage »: to stare at a person’s face. A roof in the fog, you « distinguez » it or « apercevez » it: you see it with difficulty.",
+            "fr": "Dans « dévisager », il y a « visage » : c’est regarder quelqu’un avec insistance. Un toit dans le brouillard, on le « distingue », on l’« aperçoit » : on le voit avec peine." } } ] },
+        { "level": "B2", "topic": "colleagues", "qs": [ { "task": "gap",
+          "fr": "Les collègues du laboratoire ont préparé une fête ___ d’Amina, qui n’en a pas cru ses yeux.",
+          "options": ["à l’insu", "à l’aide", "à l’égard", "à l’initiative"],
+          "point": { "en": "À l’insu de", "fr": "À l’insu de" },
+          "why": {
+            "en": "« À l’insu d’Amina »: without her knowing it, and that is why she « n’en a pas cru ses yeux ». « À l’initiative d’Amina » would mean that the idea was hers: no surprise, then.",
+            "fr": "« À l’insu d’Amina » : sans qu’elle le sache ; voilà pourquoi elle « n’en a pas cru ses yeux ». « À l’initiative d’Amina » voudrait dire que l’idée venait d’elle : adieu la surprise." } } ] },
+        { "level": "B2", "topic": "psychology", "qs": [ { "task": "same",
+          "fr": "Depuis son échec au concours, Moussa **rumine**.",
+          "options": ["n’arrête pas d’y penser", "mange à toute heure du jour", "prépare déjà sa revanche", "en parle à tout le monde"],
+          "point": { "en": "Ruminer", "fr": "Ruminer" },
+          "why": {
+            "en": "A cow « rumine » when it chews its grass again and again. A person who « rumine » goes over the same sad thoughts, most often alone and in silence.",
+            "fr": "La vache « rumine » quand elle mâche plusieurs fois son herbe. Une personne qui « rumine » repasse sans cesse les mêmes idées noires, le plus souvent seule et en silence." } } ] },
+
+        { "level": "C1", "topic": "press", "qs": [ { "task": "same",
+          "fr": "En publiant ces chiffres, la médiatrice **a jeté un pavé dans la mare**.",
+          "options": ["a provoqué de vifs remous", "a commis une lourde maladresse", "a clos une longue polémique", "a accusé sans la moindre preuve"],
+          "point": { "en": "Images of the press", "fr": "Les images de la presse" },
+          "why": {
+            "en": "The stone falls in the pond and the calm water moves: « jeter un pavé dans la mare » is to disturb everybody’s peace with a sudden revelation. It may be deliberate, and even useful: it is not « une maladresse ».",
+            "fr": "La pierre tombe et l’eau calme s’agite : « jeter un pavé dans la mare », c’est troubler la tranquillité générale par une révélation brutale. Le geste peut être voulu, et même utile : ce n’est pas « une maladresse »." } } ] },
+        { "level": "C1", "topic": "writing", "qs": [ { "task": "situation",
+          "fr": "Vous écrivez une nouvelle dans une langue littéraire. Vous y décrivez la tombée du soir :",
+          "options": [
+            "Le jour déclinait ; l’ombre gagnait un à un les toits.",
+            "Le jour déclinait ; l’ombre impactait un à un les toits.",
+            "Le jour déclinait ; du coup, l’ombre gagnait les toits.",
+            "Le jour baissait pas mal ; l’ombre gagnait les toits."],
+          "point": { "en": "The tone of a story", "fr": "Le ton d’un récit" },
+          "why": {
+            "en": "« Décliner » and « gagner », for the shadow that spreads, belong to the literary language. One word is enough to break the tone: « impacter » comes from business talk, « du coup » and « pas mal » from everyday speech.",
+            "fr": "« Décliner » et « gagner », pour l’ombre qui s’étend, appartiennent à la langue littéraire. Un mot suffit à rompre le ton : « impacter » vient du jargon de l’entreprise, « du coup » et « pas mal » de la conversation." } } ] },
+        { "level": "C1", "topic": "community-garage", "qs": [ { "task": "error",
+          "fr": "[[Par son ascension sur les bénévoles,]] [[la fondatrice du garage solidaire]] [[obtient sans élever la voix]] [[ce que d’autres exigent en vain]].",
+          "answer": 0, "fix": "Par son ascendant sur les bénévoles",
+          "point": { "en": "Ascendant or ascension", "fr": "Ascendant ou ascension" },
+          "why": {
+            "en": "« L’ascendant » is the moral influence that a person has over others: « exercer un ascendant sur quelqu’un ». « L’ascension » is a climb, on a mountain or in a career.",
+            "fr": "« L’ascendant » est l’influence morale qu’on exerce sur les autres : « avoir de l’ascendant sur quelqu’un ». « L’ascension » est une montée, vers un sommet ou dans une carrière." } } ] },
+
+        { "level": "C2", "topic": "clothes", "qs": [ { "task": "gap",
+          "fr": "La couturière examine une veste si ___ aux coudes que la doublure transparaît.",
+          "options": ["élimée", "émoussée", "ébréchée", "érodée"],
+          "point": { "en": "Words of wear", "fr": "Les mots de l’usure" },
+          "why": {
+            "en": "Each thing wears out with its own word. Cloth is « élimée » when rubbing has made it thin; a blade is « émoussée », a plate « ébréchée », a rock « érodée ».",
+            "fr": "À chaque matière son usure. Une étoffe amincie par le frottement est « élimée » ; une lame est « émoussée », une assiette « ébréchée », une roche « érodée »." } } ] },
+        { "level": "C2", "topic": "delivery", "qs": [ { "task": "same",
+          "fr": "Le livreur soutient **mordicus** qu’il a sonné deux fois.",
+          "options": ["sans en démordre", "non sans ironie", "preuves à l’appui", "du bout des lèvres"],
+          "point": { "en": "Mordicus", "fr": "Mordicus" },
+          "why": {
+            "en": "« Mordicus » comes from Latin, with one’s teeth: he holds on to what he says and will not let go. That does not mean that he can prove it.",
+            "fr": "« Mordicus » vient du latin, en mordant : il s’accroche à ce qu’il dit et ne lâche pas prise. Cela ne veut pas dire qu’il en apporte la preuve." } } ] },
+        { "level": "C2", "topic": "lecture", "qs": [ { "task": "situation",
+          "fr": "Dans un compte rendu sévère, vous déplorez qu’un conférencier ait parlé deux heures pour ne rien dire. Vous écrivez :",
+          "options": [
+            "Son exposé s’est réduit à un long verbiage.",
+            "Son exposé témoignait d’une belle faconde.",
+            "Son exposé péchait par un excès de laconisme.",
+            "Son exposé souffrait d’une densité excessive."],
+          "point": { "en": "Speaking too much", "fr": "Parler trop" },
+          "why": {
+            "en": "« Le verbiage »: many words and few ideas. « Une belle faconde » praises somebody who speaks easily, « le laconisme » is speaking too little, and « densité » would mean too many ideas.",
+            "fr": "« Le verbiage » : beaucoup de mots, peu d’idées. « Une belle faconde » salue une parole abondante et facile, « le laconisme » est l’art d’en dire peu, et « la densité » supposerait trop d’idées." } } ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "dictation-brevet-11",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 11,
+  "seconds": 1200,
+  "theme": {
+    "en": "A story of the city at night: the window that is never dark",
+    "fr": "Un récit de la ville la nuit : la fenêtre qui ne s’éteint jamais"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: the tall cobalt front of an old apartment building at night with rows of dark geometric windows, only one window glowing saffron on the top floor, two small stylised cream cats sitting on the coral doorstep, a round street lamp on the right. One short headline in bold cream letters at the top: \"LA FENÊTRE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Une fenêtre allumée",
+  "text": "Quand Paul quittait l’hôpital, | vers deux heures du matin, | une seule fenêtre | brillait encore dans la rue. | Il ignorait qui veillait là-haut, | mais cette lumière, | que les passants ne remarquaient guère, | lui tenait compagnie. | Était-ce un étudiant | que les examens inquiétaient ? | Une mère | que réveillaient les pleurs d’un bébé ? | Les histoires qu’il inventait | raccourcissaient le chemin. | Une nuit de janvier, | la façade resta noire. | Paul, | que cette absence troublait | plus qu’il ne l’aurait cru, | ralentit le pas. | Une dame | que suivaient deux chats | sortit alors de l’immeuble. | « C’est donc vous | qui passez si tard ! | s’écria-t-elle. | Mon ampoule a grillé. | D’habitude, | je n’éteins jamais | avant que vous soyez passé. »",
+  "given": [
+    "Paul"
+  ],
+  "traps": [
+    {
+      "word": "remarquaient",
+      "why": {
+        "en": "In « que les passants ne remarquaient guère », the subject is « les passants », not « cette lumière ». The verb is plural: -aient.",
+        "fr": "Dans « que les passants ne remarquaient guère », le sujet est « les passants », et non « cette lumière ». Le verbe est au pluriel : -aient."
+      }
+    },
+    {
+      "word": "tenait",
+      "why": {
+        "en": "Who kept him company? « Cette lumière ». The subordinate clause between the commas puts « les passants » nearer, but the main verb stays singular.",
+        "fr": "Qu’est-ce qui lui tenait compagnie ? « Cette lumière ». La subordonnée placée entre virgules rapproche « les passants », mais le verbe principal reste au singulier."
+      }
+    },
+    {
+      "word": "Était-ce",
+      "why": {
+        "en": "This is « c’était » in the form of a question: the pronoun « ce » follows the verb, with a hyphen. Do not write « se ».",
+        "fr": "C’est « c’était » à la forme interrogative : le pronom « ce » suit le verbe, avec un trait d’union. Il ne faut pas écrire « se »."
+      }
+    },
+    {
+      "word": "que réveillaient les pleurs",
+      "why": {
+        "en": "The subject comes after the verb: it is the cries, « les pleurs », that wake the mother. Hence the plural -aient.",
+        "fr": "Le sujet est placé après le verbe : ce sont « les pleurs » qui réveillent la mère. D’où le pluriel -aient."
+      }
+    },
+    {
+      "word": "raccourcissaient",
+      "why": {
+        "en": "The subject is « les histoires », not « il », which belongs to the clause « qu’il inventait ». Two c at the beginning, and two s: « raccourcir », « nous raccourcissons ».",
+        "fr": "Le sujet est « les histoires », et non « il », qui appartient à la subordonnée « qu’il inventait ». Le mot prend deux c au début, puis deux s : « raccourcir », « nous raccourcissons »."
+      }
+    },
+    {
+      "word": "troublait",
+      "why": {
+        "en": "Here, the subject of the clause is « cette absence »: singular. It is not Paul who disturbs, he is disturbed.",
+        "fr": "Dans cette subordonnée, le sujet est « cette absence » : singulier. Ce n’est pas Paul qui trouble, c’est lui qui est troublé."
+      }
+    },
+    {
+      "word": "que suivaient deux chats",
+      "why": {
+        "en": "Turn the clause round: « deux chats suivaient la dame ». The subject after the verb is plural.",
+        "fr": "Remettez la phrase à l’endroit : « deux chats suivaient la dame ». Le sujet, placé après le verbe, est au pluriel."
+      }
+    },
+    {
+      "word": "vous qui passez",
+      "why": {
+        "en": "« Qui » takes the person of the word it stands for. Here it stands for « vous »: the verb ends in -ez, as in « vous passez ».",
+        "fr": "« Qui » prend la personne du mot qu’il remplace. Ici, il remplace « vous » : le verbe se termine par -ez, comme dans « vous passez »."
+      }
+    },
+    {
+      "word": "soyez passé",
+      "why": {
+        "en": "« Avant que » is followed by the subjunctive: « vous soyez », without an i after the y. This polite « vous » is one man, Paul: « passé » stays singular.",
+        "fr": "« Avant que » est suivi du subjonctif : « vous soyez », sans i après le y. Ce « vous » de politesse désigne un seul homme, Paul : « passé » reste au singulier."
+      }
+    }
+  ]
+}

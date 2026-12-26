@@ -1,0 +1,511 @@
+{
+ "id": "grammar-a1-1",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "A1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "Tomatoes at the market, a trip to Tokyo, a bike at the door, a call from human resources",
+  "fr": "Des tomates au marché, un voyage à Tokyo, un vélo devant la porte, un appel des ressources humaines"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a cream wooden crate made of simple slats, full of round coral tomatoes with small green leaves, a saffron watering can beside it, a small cobalt kitchen scale with one tomato on it, soft studio light. One short headline in bold cream letters, at the top right: \"LES TOMATES\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le dimanche,]] [[tu prépare une soupe]] [[avec les légumes]] [[de ton jardin]].",
+       "answer": 1,
+       "fix": "tu prépares une soupe",
+       "point": {
+        "en": "Verbs in -er with tu",
+        "fr": "Les verbes en -er avec tu"
+       },
+       "why": {
+        "en": "With « tu », regular verbs in -er end in -es in the present: « tu prépares ». « Prépare » goes with « je », « il » or « elle »; the two forms sound the same.",
+        "fr": "Avec « tu », les verbes réguliers en -er se terminent par -es au présent : « tu prépares ». « Prépare » va avec « je », « il » ou « elle » ; à l’oral, on entend la même chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "school",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dans ce lycée,]] [[les murs sont verts]] [[et les portes]] [[sont blancs]].",
+       "answer": 3,
+       "fix": "sont blanches",
+       "point": {
+        "en": "Agreement of the adjective",
+        "fr": "L’accord de l’adjectif"
+       },
+       "why": {
+        "en": "« Une porte » is feminine, and here there are several: « les portes sont blanches ». « Blancs » is right for a masculine noun: « les murs sont blancs ».",
+        "fr": "« Une porte » est féminin, et ici il y en a plusieurs : « les portes sont blanches ». « Blancs » va avec un nom masculin : « les murs sont blancs »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Mes parents a une voiture,]] [[mais ils vont]] [[au travail]] [[en train]].",
+       "answer": 0,
+       "fix": "Mes parents ont une voiture",
+       "point": {
+        "en": "Avoir in the present",
+        "fr": "Avoir au présent"
+       },
+       "why": {
+        "en": "« Mes parents » = « ils »: we say « ils ont ». « A » goes with one person: « mon père a une voiture ».",
+        "fr": "« Mes parents » = « ils » : on dit « ils ont ». « A » va avec une seule personne : « mon père a une voiture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "travel",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour le voyage,]] [[Manon achète un livre,]] [[deux journals]] [[et une bouteille d’eau]].",
+       "answer": 2,
+       "fix": "deux journaux",
+       "point": {
+        "en": "The plural of nouns in -al",
+        "fr": "Le pluriel des noms en -al"
+       },
+       "why": {
+        "en": "Many nouns in -al end in -aux in the plural: « un journal, deux journaux ». Most other nouns only take an -s: « un livre, deux livres ».",
+        "fr": "Beaucoup de noms en -al font leur pluriel en -aux : « un journal, deux journaux ». La plupart des autres noms prennent seulement un -s : « un livre, deux livres »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Paul a mal au bras :]] [[il va au hôpital]] [[en taxi]] [[avec sa mère]].",
+       "answer": 1,
+       "fix": "il va à l’hôpital",
+       "point": {
+        "en": "Aller + à, au, à la, à l’",
+        "fr": "Aller + à, au, à la, à l’"
+       },
+       "why": {
+        "en": "We do not hear the h of « l’hôpital »: before a vowel sound, we say « à l’hôpital ». « Au » goes before a masculine noun that begins with a consonant: « il va au bureau ».",
+        "fr": "On n’entend pas le h de « l’hôpital » : devant un son de voyelle, on dit « à l’hôpital ». « Au » va devant un nom masculin qui commence par une consonne : « il va au bureau »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "appointment",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Luis a rendez-vous cet après-midi **à deux heures et quart**.",
+       "options": [
+        "à 14 h 15",
+        "à 14 h 45",
+        "à 13 h 45",
+        "à 12 h 15"
+       ],
+       "point": {
+        "en": "Telling the time",
+        "fr": "Dire l’heure"
+       },
+       "why": {
+        "en": "In the afternoon, « deux heures » is 14 h, and « et quart » adds fifteen minutes: 14 h 15. For 13 h 45, we say « deux heures moins le quart ».",
+        "fr": "L’après-midi, « deux heures », c’est 14 h, et « et quart » ajoute quinze minutes : 14 h 15. Pour 13 h 45, on dit « deux heures moins le quart »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "colleagues",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Paul et moi, **on mange** ensemble tous les vendredis.",
+       "options": [
+        "nous mangeons",
+        "vous mangez",
+        "ils mangent",
+        "je mange"
+       ],
+       "point": {
+        "en": "On = nous",
+        "fr": "On = nous"
+       },
+       "why": {
+        "en": "In everyday French, « on » often means « nous »: here, « Paul et moi ». The verb changes: « on mange », but « nous mangeons ».",
+        "fr": "Dans la conversation, « on » veut souvent dire « nous » : ici, « Paul et moi ». Le verbe change : « on mange », mais « nous mangeons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "market",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Ndeye vend ses légumes au marché **le samedi**.",
+       "options": [
+        "chaque samedi",
+        "ce samedi",
+        "samedi prochain",
+        "samedi dernier"
+       ],
+       "point": {
+        "en": "Le + day of the week",
+        "fr": "Le + jour de la semaine"
+       },
+       "why": {
+        "en": "« Le » + a day means every week: « le samedi » = « chaque samedi ». « Ce samedi » and « samedi prochain » speak of one day only.",
+        "fr": "« Le » + un jour veut dire toutes les semaines : « le samedi » = « chaque samedi ». « Ce samedi » et « samedi prochain » parlent d’un seul jour."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "belongings",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Le vélo d’Anaïs** est devant la porte.",
+       "options": [
+        "Son vélo",
+        "Sa vélo",
+        "Leur vélo",
+        "Mon vélo"
+       ],
+       "point": {
+        "en": "Son, sa, ses",
+        "fr": "Son, sa, ses"
+       },
+       "why": {
+        "en": "« Son » and « sa » agree with the thing, not with the person: « un vélo » is masculine, so « son vélo », even for a woman. « Leur vélo » is for two people or more.",
+        "fr": "« Son » et « sa » s’accordent avec la chose, pas avec la personne : « un vélo » est masculin, donc « son vélo », même pour une femme. « Leur vélo », c’est le vélo de deux personnes ou plus."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "desk",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**La lettre est sous le livre.**",
+       "options": [
+        "Le livre est sur la lettre.",
+        "Le livre est sous la lettre.",
+        "Le livre est dans la lettre.",
+        "Le livre est devant la lettre."
+       ],
+       "point": {
+        "en": "Sur, sous, dans, devant",
+        "fr": "Sur, sous, dans, devant"
+       },
+       "why": {
+        "en": "« Sous » and « sur » are opposites. The letter is below and the book is on top: « le livre est sur la lettre ».",
+        "fr": "« Sous » et « sur » sont des contraires. La lettre est en bas et le livre est en haut : « le livre est sur la lettre »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "classroom",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "En classe, vous avez très chaud. Vous demandez à la professeure :",
+       "options": [
+        "Est-ce que je peux ouvrir la fenêtre ?",
+        "Est-ce que je peut ouvrir la fenêtre ?",
+        "Est-ce que je peux ouvre la fenêtre ?",
+        "Est-ce que je peux d’ouvrir la fenêtre ?"
+       ],
+       "point": {
+        "en": "Pouvoir + infinitive",
+        "fr": "Pouvoir + infinitif"
+       },
+       "why": {
+        "en": "We write « je peux », with an x, but « il peut », with a t. The next verb stays in the infinitive, without « de »: « je peux ouvrir ».",
+        "fr": "On écrit « je peux », avec un x, mais « il peut », avec un t. Le verbe qui suit reste à l’infinitif, sans « de » : « je peux ouvrir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "countries",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Luis est en voyage à Tokyo. Une collègue vous demande : « Il est dans quel pays ? » Vous répondez :",
+       "options": [
+        "Il est au Japon.",
+        "Il est en Japon.",
+        "Il est à Japon.",
+        "Il est à la Japon."
+       ],
+       "point": {
+        "en": "Au or en + country",
+        "fr": "Au ou en + pays"
+       },
+       "why": {
+        "en": "We say « le Japon », a masculine country, so « au Japon ». « En » goes with feminine countries, « en Italie », and « à » with towns, « à Tokyo ».",
+        "fr": "On dit « le Japon », un pays masculin, donc « au Japon ». « En » va avec les pays féminins, « en Italie », et « à » avec les villes, « à Tokyo »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "shops",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un magasin, un client pense que vous êtes un employé. Vous lui dites :",
+       "options": [
+        "Excusez-moi, je ne travaille pas ici.",
+        "Excusez-moi, je ne pas travaille ici.",
+        "Excusez-moi, je ne travaille ici pas.",
+        "Excusez-moi, je travaille ne pas ici."
+       ],
+       "point": {
+        "en": "Ne… pas around the verb",
+        "fr": "Ne… pas autour du verbe"
+       },
+       "why": {
+        "en": "« Ne » goes before the verb and « pas » just after it: « je ne travaille pas ». The place comes at the end: « ici ».",
+        "fr": "« Ne » se place avant le verbe et « pas » juste après : « je ne travaille pas ». Le lieu vient à la fin : « ici »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "clothes",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une boutique, vous voulez connaître le prix d’une paire de bottes. Vous demandez :",
+       "options": [
+        "Elles coûtent combien, ces bottes ?",
+        "Elles viennent de quel pays, ces bottes ?",
+        "Elles sont à qui, ces bottes ?",
+        "Elles sont comment, ces bottes ?"
+       ],
+       "point": {
+        "en": "Question words",
+        "fr": "Les mots pour interroger"
+       },
+       "why": {
+        "en": "« Combien » asks for a price or a number: « elles coûtent combien ? ». « Comment » asks what something is like, « à qui » asks for the owner.",
+        "fr": "« Combien » demande un prix ou un nombre : « elles coûtent combien ? ». « Comment » demande une description, « à qui » demande le nom du propriétaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Un visiteur cherche la salle de réunion. Vous lui montrez le chemin :",
+       "options": [
+        "Montez au deuxième étage et tournez à gauche.",
+        "Montez au deuxième étage et tourner à gauche.",
+        "Monter au deuxième étage et tournez à gauche.",
+        "Montes au deuxième étage et tournes à gauche."
+       ],
+       "point": {
+        "en": "The imperative with vous",
+        "fr": "L’impératif avec vous"
+       },
+       "why": {
+        "en": "To give directions to a person you do not know, use the « vous » form without « vous »: « montez », « tournez ». « Monter » and « tourner » sound the same, but they are infinitives.",
+        "fr": "Pour montrer le chemin à une personne que vous ne connaissez pas, prenez la forme de « vous » sans « vous » : « montez », « tournez ». « Monter » et « tourner » se prononcent pareil, mais ce sont des infinitifs."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "books",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour la couverture du livre, j’aime beaucoup ___ photo.",
+       "options": [
+        "cette",
+        "ce",
+        "cet",
+        "ces"
+       ],
+       "point": {
+        "en": "Ce, cet, cette, ces",
+        "fr": "Ce, cet, cette, ces"
+       },
+       "why": {
+        "en": "« Photo » is feminine, even with an o at the end: « une photo », so « cette photo ». « Cet » goes before a masculine noun that begins with a vowel: « cet arbre ».",
+        "fr": "« Photo » est féminin, même avec un o à la fin : « une photo », donc « cette photo ». « Cet » va devant un nom masculin qui commence par une voyelle : « cet arbre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "phone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Allô ? — Bonjour Manon, ___ Paul, du service des ressources humaines.",
+       "options": [
+        "c’est",
+        "il est",
+        "elle est",
+        "ce sont"
+       ],
+       "point": {
+        "en": "C’est or il est",
+        "fr": "C’est ou il est"
+       },
+       "why": {
+        "en": "On the phone, we give our name with « c’est »: « c’est Paul ». « Il est » goes with a job or a quality: « il est cuisinier », « il est grand ».",
+        "fr": "Au téléphone, on donne son nom avec « c’est » : « c’est Paul ». « Il est » va avec un métier ou une qualité : « il est cuisinier », « il est grand »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "farm",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Vos tomates sont très belles ! — Merci, elles viennent ___ Avignon.",
+       "options": [
+        "d’",
+        "de",
+        "du",
+        "des"
+       ],
+       "point": {
+        "en": "Venir de + town",
+        "fr": "Venir de + ville"
+       },
+       "why": {
+        "en": "We say « venir de » + a town: « elles viennent de Lyon ». Before a vowel, « de » becomes « d’ »: « d’Avignon ». « Du » goes with a masculine country: « du Maroc ».",
+        "fr": "On dit « venir de » + une ville : « elles viennent de Lyon ». Devant une voyelle, « de » devient « d’ » : « d’Avignon ». « Du » va avec un pays masculin : « du Maroc »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le jeudi soir, Anaïs fait ___ escalade avec une amie.",
+       "options": [
+        "de l’",
+        "du",
+        "de la",
+        "à l’"
+       ],
+       "point": {
+        "en": "Faire du, de la, de l’",
+        "fr": "Faire du, de la, de l’"
+       },
+       "why": {
+        "en": "« Faire » + a sport takes « du », « de la » or, before a vowel, « de l’ »: « faire de l’escalade ». « De la » goes before a feminine noun that begins with a consonant: « faire de la danse ».",
+        "fr": "« Faire » + un sport demande « du », « de la » ou, devant une voyelle, « de l’ » : « faire de l’escalade ». « De la » va devant un nom féminin qui commence par une consonne : « faire de la danse »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "absence",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Pourquoi est-ce que Luis reste à la maison ? — ___ il est malade.",
+       "options": [
+        "Parce qu’",
+        "Pourquoi",
+        "Pour",
+        "Quand"
+       ],
+       "point": {
+        "en": "Pourquoi and parce que",
+        "fr": "Pourquoi et parce que"
+       },
+       "why": {
+        "en": "« Pourquoi » asks the question, « parce que » gives the reason. Before « il », « que » becomes « qu’ »: « parce qu’il est malade ».",
+        "fr": "« Pourquoi » pose la question, « parce que » donne la raison. Devant « il », « que » devient « qu’ » : « parce qu’il est malade »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "id": "vocabulary-tef-6",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 6,
+ "seconds": 900,
+ "theme": {
+  "en": "A projectionist aged 78, a festival that asks too much, a night in a recycling plant, a basket of mushrooms",
+  "fr": "Un projectionniste de 78 ans, un festival trop gourmand, une nuit à l’usine de recyclage, un panier de champignons"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small round hedgehog made of saffron and coral wedges walking out of a pile of flat cream cardboard blocks and cobalt bottles, a tall torch lying on the ground with a clean saffron cone of light on the hedgehog, soft studio light. One short headline at the top in bold cream letters: \"RONDE DE NUIT\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "nursery papers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour l’inscription à la crèche, gardez l’original du livret de famille et envoyez-nous une ___.",
+       "options": [
+        "copie",
+        "lettre",
+        "carte",
+        "signature"
+       ],
+       "point": {
+        "en": "Papers for the office",
+        "fr": "Les papiers à fournir"
+       },
+       "why": {
+        "en": "You keep « l’original », so you send « une copie » of the same paper. « Une signature » is your name written by hand at the bottom of a page.",
+        "fr": "On garde « l’original », donc on envoie « une copie » du même papier. « Une signature », c’est votre nom écrit à la main au bas d’une page."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "delivery truck",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette rue est trop ___ pour votre camion : prenez l’avenue, elle est plus large.",
+       "options": [
+        "étroite",
+        "courte",
+        "mince",
+        "légère"
+       ],
+       "point": {
+        "en": "Everyday opposites",
+        "fr": "Les contraires de tous les jours"
+       },
+       "why": {
+        "en": "The avenue is « plus large »: the opposite, for a street, is « étroite ». « Mince » is said of a person or a thin object, and « courte » is the opposite of « longue ».",
+        "fr": "L’avenue est « plus large » : le contraire, pour une rue, est « étroite ». « Mince » se dit d’une personne ou d’un objet fin, et « courte » est le contraire de « longue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "two brothers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Impossible de savoir qui est Paul et qui est Marc ! Ils sont nés le même jour : ils sont ___.",
+       "options": [
+        "jumeaux",
+        "cousins",
+        "voisins",
+        "mariés"
+       ],
+       "point": {
+        "en": "Describing people",
+        "fr": "Décrire des personnes"
+       },
+       "why": {
+        "en": "Two brothers « nés le même jour » who look exactly the same are « jumeaux ». « Des cousins » have different parents: they are not born on the same day, except by chance.",
+        "fr": "Deux frères « nés le même jour » et qui se ressemblent en tout sont « jumeaux ». « Des cousins » ont des parents différents : ils ne naissent pas le même jour, sauf par hasard."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "childhood photos",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Devant les photos du quartier de son enfance, mon père a soupiré : « C’était le bon temps ! » Il se sentait ___.",
+       "options": [
+        "nostalgique",
+        "méfiant",
+        "jaloux",
+        "coupable"
+       ],
+       "point": {
+        "en": "Shades of feeling",
+        "fr": "Les nuances des émotions"
+       },
+       "why": {
+        "en": "« C’était le bon temps ! »: he misses happy days that are gone, he is « nostalgique ». « Jaloux » would mean that he wants what another person has.",
+        "fr": "« C’était le bon temps ! » : il regrette des jours heureux qui sont passés, il est « nostalgique ». « Jaloux », il voudrait ce qu’une autre personne possède."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cruise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Manon rêve d’une croisière, mais elle n’a pas les ___ : le voyage coûte trois mois de salaire.",
+       "options": [
+        "moyens",
+        "frais",
+        "prix",
+        "comptes"
+       ],
+       "point": {
+        "en": "Phrases with avoir",
+        "fr": "Les expressions avec avoir"
+       },
+       "why": {
+        "en": "« Avoir les moyens »: to have enough money for a thing; here, it costs « trois mois de salaire ». « Les frais » are the money that you have to spend, not the money that you have.",
+        "fr": "« Avoir les moyens », c’est avoir assez d’argent pour quelque chose ; ici, il faut « trois mois de salaire ». « Les frais », c’est l’argent que l’on doit dépenser, pas celui que l’on a."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "spicy sauce",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette sauce est ___ piquante : j’ai bu trois verres d’eau et je pleure encore !",
+       "options": [
+        "terriblement",
+        "légèrement",
+        "moyennement",
+        "vaguement"
+       ],
+       "point": {
+        "en": "Adverbs of intensity",
+        "fr": "Les adverbes d’intensité"
+       },
+       "why": {
+        "en": "Three glasses of water and « je pleure encore »: the sauce is very, very hot, « terriblement piquante ». The three other adverbs make the adjective weaker.",
+        "fr": "Trois verres d’eau et « je pleure encore » : la sauce est très, très forte, « terriblement piquante ». Les trois autres adverbes affaiblissent l’adjectif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "foreign holiday",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Une langue inconnue, des plats jamais goûtés, des rues sans voitures : à trois heures d’avion, le ___ est total.",
+       "options": [
+        "dépaysement",
+        "déplacement",
+        "dérangement",
+        "déménagement"
+       ],
+       "point": {
+        "en": "Words of travel",
+        "fr": "Les mots du voyage"
+       },
+       "why": {
+        "en": "« Une langue inconnue », « des plats jamais goûtés »: everything is different from home, that is « le dépaysement » (from « pays »). « Un déplacement » is only a journey, often for work.",
+        "fr": "« Une langue inconnue », « des plats jamais goûtés » : rien n’est comme chez soi, c’est « le dépaysement » (de « pays »). « Un déplacement » est un simple trajet, souvent pour le travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "edge of town",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À force de construire toujours plus loin du centre, on a laissé l’___ urbain dévorer les champs.",
+       "options": [
+        "étalement",
+        "étalage",
+        "écartement",
+        "éclairage"
+       ],
+       "point": {
+        "en": "Words of the town",
+        "fr": "Les mots de la ville"
+       },
+       "why": {
+        "en": "A town that spreads « toujours plus loin du centre »: this is « l’étalement urbain ». « L’étalage » comes from the same verb, « étaler », but it is what a shop puts on show.",
+        "fr": "Une ville qui s’étend « toujours plus loin du centre », c’est « l’étalement urbain ». « L’étalage » vient du même verbe, « étaler », mais ce sont les marchandises qu’un magasin expose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mushrooms",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Certains champignons ___ ressemblent aux girolles à s’y méprendre : montrez votre panier à une pharmacienne.",
+       "options": [
+        "vénéneux",
+        "venimeux",
+        "véniels",
+        "vénérables"
+       ],
+       "point": {
+        "en": "Words that look alike",
+        "fr": "Des mots qui se ressemblent"
+       },
+       "why": {
+        "en": "A plant or a mushroom that contains poison is « vénéneux ». « Venimeux » is said of an animal that bites or stings: « un serpent venimeux ».",
+        "fr": "Une plante ou un champignon qui contient du poison est « vénéneux ». « Venimeux » se dit d’un animal qui mord ou qui pique : « un serpent venimeux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "clothing brand",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après dix ans de fabrication à l’autre bout du monde, la marque ___ sa production chez elle, en Bretagne : soixante emplois à la clé.",
+       "options": [
+        "relocalise",
+        "délocalise",
+        "externalise",
+        "mondialise"
+       ],
+       "point": {
+        "en": "Words of globalisation",
+        "fr": "Les mots de la mondialisation"
+       },
+       "why": {
+        "en": "The work comes back from « l’autre bout du monde » to the brand’s own region, « chez elle, en Bretagne »: « relocaliser ». « Délocaliser » is the opposite journey, to a country where work costs less.",
+        "fr": "Le travail revient de « l’autre bout du monde » dans la région de la marque, « chez elle, en Bretagne » : c’est « relocaliser ». « Délocaliser » est le chemin inverse, vers un pays où le travail coûte moins cher."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "at the notary’s",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À ses amis, Ndeye dit qu’elle a acheté un appartement ; dans l’acte du notaire, on lit qu’elle « a ___ un bien ».",
+       "options": [
+        "acquis",
+        "requis",
+        "conquis",
+        "enquis"
+       ],
+       "point": {
+        "en": "The formal word for acheter",
+        "fr": "Le mot soutenu pour acheter"
+       },
+       "why": {
+        "en": "« Acquérir un bien » is the formal way to say « acheter »; its participle is « acquis ». « Conquis » comes from « conquérir », to win by force or by charm, and « requis » from « requérir », to require.",
+        "fr": "« Acquérir un bien » est la façon soutenue de dire « acheter » ; son participe est « acquis ». « Conquis » vient de « conquérir », gagner par la force ou le charme, et « requis » de « requérir », exiger."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "wool merchant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour le remercier de ses prêts, le roi avait ___ ce marchand de laine, devenu baron du jour au lendemain.",
+       "options": [
+        "anobli",
+        "ennobli",
+        "assoupli",
+        "affaibli"
+       ],
+       "point": {
+        "en": "Learned words that look alike",
+        "fr": "Les paronymes savants"
+       },
+       "why": {
+        "en": "« Anoblir » is to give a title: the merchant is now « baron ». « Ennoblir » is to make a person or a thing greater by its moral worth: « le courage ennoblit ».",
+        "fr": "« Anoblir », c’est donner un titre de noblesse : le marchand est maintenant « baron ». « Ennoblir », c’est grandir moralement : « le courage ennoblit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "undated letters",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Devant ces lettres sans date ni signature, l’historienne se montre ___ : elle attendra l’analyse de l’encre pour se prononcer.",
+       "options": [
+        "circonspecte",
+        "péremptoire",
+        "catégorique",
+        "complaisante"
+       ],
+       "point": {
+        "en": "Words of doubt",
+        "fr": "Les mots du doute"
+       },
+       "why": {
+        "en": "She will wait « pour se prononcer »: she is careful and gives no opinion yet, « circonspecte ». A « péremptoire » or « catégorique » historian would already have decided.",
+        "fr": "Elle attend « pour se prononcer » : prudente, elle ne donne pas encore son avis, elle est « circonspecte ». « Péremptoire » ou « catégorique », elle aurait déjà tranché."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "public speech",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Je ne dirai rien de ses retards, ni de ses oublis, ni de ses factures » : feignant de se taire, l’oratrice accable son rival par une ___.",
+       "options": [
+        "prétérition",
+        "périphrase",
+        "métonymie",
+        "hyperbole"
+       ],
+       "point": {
+        "en": "Figures of speech",
+        "fr": "Les figures de style"
+       },
+       "why": {
+        "en": "To say a thing while claiming not to say it (« feignant de se taire ») is « une prétérition ». « Une périphrase » replaces one word by several: « la ville lumière » for Paris.",
+        "fr": "Dire une chose en prétendant ne pas la dire (« feignant de se taire »), c’est « une prétérition ». « Une périphrase » remplace un mot par plusieurs : « la ville lumière » pour Paris."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "village cinema",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Vendredi soir, 20 h 30",
+      "text": "Au cinéma du village, il y a une salle, soixante fauteuils et un seul projectionniste : Luis, soixante-dix-huit ans. ____ (1), il assure trois séances par semaine, vend les billets et fait encore le ménage le dimanche.\n\nQuand le vieux projecteur tombe en panne, il n’appelle personne : il le ____ (2) lui-même, nettoie chaque pièce, puis le remonte avant l’arrivée du public. « Le jour où je m’arrêterai, dit-il, c’est qu’on m’aura caché mes outils. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Infatigable",
+        "Insupportable",
+        "Imprévisible",
+        "Irresponsable"
+       ],
+       "point": {
+        "en": "Opposites with in-, im-, ir-",
+        "fr": "Les contraires en in-, im-, ir-"
+       },
+       "why": {
+        "en": "« Trois séances », the tickets and even « le ménage » at seventy-eight: Luis never gets tired, he is « infatigable ». « Imprévisible » is a person whose actions surprise you; Luis is always there.",
+        "fr": "« Trois séances », les billets et même « le ménage » à soixante-dix-huit ans : Luis ne se fatigue jamais, il est « infatigable ». Une personne « imprévisible » surprend par ses actes ; Luis, lui, est toujours là."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "démonte",
+        "débranche",
+        "déplace",
+        "dérange"
+       ],
+       "point": {
+        "en": "The prefix dé-",
+        "fr": "Le préfixe dé-"
+       },
+       "why": {
+        "en": "He cleans « chaque pièce », « puis le remonte »: first, he had to take it apart, « démonter », the opposite of « remonter ». « Débrancher » is only to pull out the plug.",
+        "fr": "Il nettoie « chaque pièce », « puis le remonte » : il a d’abord dû le « démonter », le contraire de « remonter ». « Débrancher », c’est seulement retirer la prise."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "music festival",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "text": "Madame la Présidente,\n\nJ’ai bien reçu votre dossier sur le festival de musique des 4 et 5 juillet. La commune donne son ____ (1) à l’installation de deux scènes dans le parc et vous prêtera les barrières demandées.\n\nJe me vois en revanche contraint d’____ (2) une fin de non-recevoir à votre seconde demande : prolonger les concerts jusqu’à trois heures du matin. Les riverains se souviennent encore des tambours de l’an dernier.\n\nRecevez, Madame la Présidente, mes salutations les meilleures.",
+      "source": "L’adjoint à la culture"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "aval",
+        "avis",
+        "aveu",
+        "avoir"
+       ],
+       "point": {
+        "en": "Giving permission",
+        "fr": "Donner son accord"
+       },
+       "why": {
+        "en": "« Donner son aval à » a plan is to allow it, and the town even lends « les barrières ». « Donner son avis » is to say what you think, « sur » a subject.",
+        "fr": "« Donner son aval à » un projet, c’est l’autoriser, et la commune prête même « les barrières ». « Donner son avis », c’est dire ce que l’on pense, « sur » un sujet."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "opposer",
+        "apposer",
+        "exposer",
+        "imposer"
+       ],
+       "point": {
+        "en": "Refusing in a formal letter",
+        "fr": "Refuser dans une lettre officielle"
+       },
+       "why": {
+        "en": "« Opposer une fin de non-recevoir à » a request is to refuse it clearly; « en revanche » announces this no. « Apposer » is said of a signature or a stamp.",
+        "fr": "« Opposer une fin de non-recevoir à » une demande, c’est la refuser nettement ; « en revanche » annonce ce non. « Apposer » se dit d’une signature ou d’un cachet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "recycling plant at night",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Première ronde",
+      "text": "On ne l’avait pas prévenue : la nuit, une usine de recyclage n’est jamais tranquille. Le carton craque, les bouteilles glissent, un tuyau claque. Anaïs n’éprouva d’abord qu’une vague ____ (1), de celles que l’on fait taire en sifflotant. Puis un sac se mit à marcher. Elle resta clouée au sol, la lampe braquée, le souffle coupé, ____ (2). Un hérisson sortit du plastique, la considéra sans indulgence et reprit sa route."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "appréhension",
+        "épouvante",
+        "terreur",
+        "panique"
+       ],
+       "point": {
+        "en": "Fear, from weak to strong",
+        "fr": "La peur, de la plus faible à la plus forte"
+       },
+       "why": {
+        "en": "« Vague », and gone when you whistle (« en sifflotant »): a slight worry, « une appréhension ». « L’épouvante », « la terreur » and « la panique » are violent fears.",
+        "fr": "« Vague », et elle se tait quand on sifflote : c’est une légère inquiétude, « une appréhension ». « L’épouvante », « la terreur » et « la panique » sont des peurs violentes."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "pétrifiée",
+        "effarouchée",
+        "intimidée",
+        "ombrageuse"
+       ],
+       "point": {
+        "en": "The effects of fear",
+        "fr": "Les effets de la peur"
+       },
+       "why": {
+        "en": "« Clouée au sol », « le souffle coupé »: she cannot move, as if turned to stone, « pétrifiée ». An animal that is « effarouché » runs away.",
+        "fr": "« Clouée au sol », « le souffle coupé » : elle ne peut plus bouger, comme changée en pierre, « pétrifiée ». Un animal « effarouché », lui, prend la fuite."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

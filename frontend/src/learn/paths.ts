@@ -14,7 +14,7 @@ import { COURSES, coursePath } from './catalog';
 import { collectionBySlug, type LibraryCollection } from './libraryCatalog';
 import { categoryLevels, LEVEL_SLUG, levelFromSlug } from './levels';
 import { GAMES, GAMES_SLUG, type GameMeta } from './games/meta';
-import { PRACTICE_SLUG, TEXTS, skillById } from './practice/meta';
+import { PRACTICE_SLUG, SKILLS, TEXTS, skillById } from './practice/meta';
 import { MISSIONS, type ReadingMission } from './practice/missions';
 import { LISTENING } from './practice/listening/catalog';
 import type { ListeningExercise } from './practice/listening/types';
@@ -26,7 +26,8 @@ import { DICTATIONS } from './practice/dictation/catalog';
 import type { DictationCourse } from './practice/dictation/types';
 import { DRILLS } from './practice/drills/meta';
 import type { DrillMeta, DrillSkill } from './practice/drills/types';
-import type { TextMeta } from './practice/types';
+import { SERIES_SLUG } from './practice/exams/meta';
+import type { SkillId, TextMeta } from './practice/types';
 import type { CategoryMeta, CourseMeta, Lang, Lesson, Level } from './types';
 import { accountPageOf, type AccountPage } from './account/paths';
 import { HABIT_SLUG, PROGRESS_SLUG, habitPath, progressPath, type HabitPage } from './memberPaths';
@@ -94,6 +95,7 @@ export type LearnRoute =
   | { type: 'dictation-course'; lang: Lang; dictation: DictationCourse }
   | { type: 'drills'; lang: Lang; skill: DrillSkill }
   | { type: 'drill'; lang: Lang; drill: DrillMeta }
+  | { type: 'exam-series'; lang: Lang; skill: SkillId }
   | { type: 'account'; lang: Lang; page: AccountPage }
   | { type: 'none'; lang: Lang };
 
@@ -136,6 +138,11 @@ export function resolveLearnPath(pathname: string): LearnRoute {
   // Each practice library has its own routes and exercise format.
   if (rest[0] === PRACTICE_SLUG[lang]) {
     if (rest.length === 1) return { type: 'practice', lang };
+    // Exam series: /learn/practice/<skill>/exams/ (the series itself is ?series=<id>)
+    if (rest.length === 3 && rest[2] === SERIES_SLUG[lang]) {
+      const area = SKILLS.find(s => s.slug[lang] === rest[1]);
+      return area ? { type: 'exam-series', lang, skill: area.id } : { type: 'none', lang };
+    }
     if (rest[1] === skillById('listening').slug[lang]) {
       if (rest.length === 2) return { type: 'listening', lang };
       // Ear training: /learn/practice/listening/ear-training/<id>/

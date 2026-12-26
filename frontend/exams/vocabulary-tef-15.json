@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-15",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 15,
+ "seconds": 900,
+ "theme": {
+  "en": "An argument soon forgotten, a new start in a day nursery, a cinema saved by its audience, the peace and quiet of property ads",
+  "fr": "Une dispute vite oubliée, un nouveau départ dans une crèche, un cinéma sauvé par ses spectateurs, le calme des petites annonces"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream house resting on a thick soft saffron cushion, its two windows tightly closed with coral shutters, wearing large cobalt headphones over its roof; around it, three little toy cars stopped on a pale road, soft studio light. One short headline at the top in bold cream letters: \"AU CALME\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "identity card",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La carte d’identité d’Olivier n’est plus ___ depuis mardi : il doit en demander une nouvelle.",
+       "options": [
+        "valable",
+        "payable",
+        "capable",
+        "possible"
+       ],
+       "point": {
+        "en": "An official paper: valable",
+        "fr": "Un papier officiel : valable"
+       },
+       "why": {
+        "en": "« Valable »: that can still be used, for a card, a ticket or a passport. Its date has passed, so Olivier needs « une nouvelle ». « Capable » is said of a person who can do something.",
+        "fr": "« Valable » : que l’on peut encore utiliser, pour une carte, un billet ou un passeport. La date est passée, alors Olivier doit en demander « une nouvelle ». « Capable » se dit d’une personne qui sait faire quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bus",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le bus est plein à huit heures, mais il est presque ___ à dix heures.",
+       "options": [
+        "vide",
+        "libre",
+        "seul",
+        "petit"
+       ],
+       "point": {
+        "en": "Opposites: plein, vide",
+        "fr": "Les contraires : plein, vide"
+       },
+       "why": {
+        "en": "The opposite of « plein » is « vide »: there is almost nobody in the bus. « Libre » is said of one seat: « cette place est libre ». « Seul » is said of the person who has nobody with them.",
+        "fr": "Le contraire de « plein » est « vide » : il n’y a presque personne dans le bus. « Libre » se dit d’une place : « cette place est libre ». « Seul » se dit de la personne qui n’a personne avec elle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Théo ___ beaucoup à son père : ils ont le même nez et le même sourire.",
+       "options": [
+        "ressemble",
+        "rassemble",
+        "semble",
+        "compare"
+       ],
+       "point": {
+        "en": "Describing a person: ressembler à",
+        "fr": "Décrire une personne : ressembler à"
+       },
+       "why": {
+        "en": "« Ressembler à quelqu’un »: to look like somebody, « le même nez et le même sourire ». « Rassembler » looks nearly the same on paper, but means to bring people or things together.",
+        "fr": "« Ressembler à quelqu’un », c’est avoir le même visage ou le même air : « le même nez et le même sourire ». « Rassembler » s’écrit presque pareil, mais veut dire réunir des personnes ou des choses."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "end of the month",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avec un loyer de 900 euros et un seul salaire, Lucie a du mal à ___ les deux bouts à la fin du mois.",
+       "options": [
+        "joindre",
+        "toucher",
+        "serrer",
+        "couper"
+       ],
+       "point": {
+        "en": "Everyday money: joindre les deux bouts",
+        "fr": "L’argent du quotidien : joindre les deux bouts"
+       },
+       "why": {
+        "en": "« Joindre les deux bouts »: to have just enough money to live until the end of the month. The expression is fixed: the other verbs do not go with « les deux bouts ». « Toucher » goes with the pay itself: « toucher son salaire ».",
+        "fr": "« Joindre les deux bouts », c’est avoir tout juste assez d’argent pour finir le mois. L’expression est figée : les autres verbes ne vont pas avec « les deux bouts ». « Toucher » va avec la paie elle-même : « toucher son salaire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "quarrel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Aïssata n’est pas ___ : une heure après notre dispute, elle m’a invité à dîner comme si de rien n’était.",
+       "options": [
+        "rancunière",
+        "jalouse",
+        "bavarde",
+        "généreuse"
+       ],
+       "point": {
+        "en": "Character and quarrels: rancunier",
+        "fr": "Le caractère et les disputes : rancunier"
+       },
+       "why": {
+        "en": "« Rancunière »: who stays angry for a long time after a quarrel. Aïssata forgets at once: « comme si de rien n’était », as if nothing had happened. As she invites people, she is not lacking in kindness: « généreuse » does not fit after « n’est pas ».",
+        "fr": "« Rancunière » : qui reste longtemps fâchée après une dispute. Aïssata oublie aussitôt : « comme si de rien n’était ». Puisqu’elle invite à dîner, « généreuse » ne convient pas après « n’est pas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "café",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pardon ! Je n’ai pas fait ___ de renverser ton café : quelqu’un m’a poussé.",
+       "options": [
+        "exprès",
+        "semblant",
+        "attention",
+        "confiance"
+       ],
+       "point": {
+        "en": "With the verb faire: faire exprès",
+        "fr": "Avec le verbe faire : faire exprès"
+       },
+       "why": {
+        "en": "« Faire exprès de »: to do something because you want to. Here it was an accident: « quelqu’un m’a poussé ». « Faire semblant de » is to pretend: « je n’ai pas fait semblant » would mean “I really did it”, which is no excuse.",
+        "fr": "« Faire exprès de », c’est agir volontairement. Ici, c’est un accident : « quelqu’un m’a poussé ». « Faire semblant de », c’est jouer la comédie : « je n’ai pas fait semblant » voudrait dire « je l’ai fait pour de vrai », ce qui n’excuse rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "exam",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Gaspard a raté l’épreuve d’anglais en juin, mais il pourra la repasser en septembre, à la session de ___.",
+       "options": [
+        "rattrapage",
+        "redoublement",
+        "réparation",
+        "renouvellement"
+       ],
+       "point": {
+        "en": "A second chance at an exam: le rattrapage",
+        "fr": "Une seconde chance à l’examen : le rattrapage"
+       },
+       "why": {
+        "en": "« La session de rattrapage » is for those who failed the first time: they can « repasser » the exam. « Le redoublement » is repeating a whole school year, not one exam.",
+        "fr": "« La session de rattrapage » est prévue pour ceux qui ont échoué la première fois : ils peuvent « repasser » l’épreuve. « Le redoublement », c’est refaire toute une année d’école, pas une seule épreuve."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "invitation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour les vingt ans du club d’aviron, chacun a reçu une petite rame en bois ___ carton d’invitation.",
+       "options": [
+        "en guise de",
+        "en dépit de",
+        "en vue de",
+        "en cas de"
+       ],
+       "point": {
+        "en": "A prepositional phrase: en guise de",
+        "fr": "Une locution prépositive : en guise de"
+       },
+       "why": {
+        "en": "« En guise de »: in place of, used as. There was no card: the little oar did its job. « En vue de » gives an aim: « s’entraîner en vue d’une course ».",
+        "fr": "« En guise de » : à la place de, pour servir de. Il n’y avait pas de carton : la petite rame en tenait lieu. « En vue de » annonce un but : « s’entraîner en vue d’une course »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "anger",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Plutôt que d’exprimer sa colère, mon père l’a ___ pendant des années ; un soir, elle a éclaté.",
+       "options": [
+        "refoulée",
+        "relâchée",
+        "réclamée",
+        "ranimée"
+       ],
+       "point": {
+        "en": "Feelings held back: refouler",
+        "fr": "Les sentiments retenus : refouler"
+       },
+       "why": {
+        "en": "« Refouler » a feeling: to push it back inside and not show it. The clues are « plutôt que d’exprimer » and « elle a éclaté ». « Relâcher » would mean letting it go, the opposite of what he did.",
+        "fr": "« Refouler » un sentiment, c’est le repousser au fond de soi sans le montrer. Les indices sont « plutôt que d’exprimer » et « elle a éclaté ». « Relâcher », ce serait le laisser partir, le contraire de ce qu’il a fait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "brass band",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la fanfare municipale, les idées ne manquent pas ; mais l’argent reste le ___ de la guerre : sans lui, pas de nouveaux instruments.",
+       "options": [
+        "nerf",
+        "cœur",
+        "sang",
+        "muscle"
+       ],
+       "point": {
+        "en": "The body in a figurative sense: le nerf de la guerre",
+        "fr": "Le corps au sens figuré : le nerf de la guerre"
+       },
+       "why": {
+        "en": "« Le nerf de la guerre » is money, without which nothing can be done: « sans lui, pas de nouveaux instruments ». « Le cœur » is often used for the main point, « le cœur du problème », but not in this expression.",
+        "fr": "« Le nerf de la guerre », c’est l’argent, sans lequel on ne peut rien faire : « sans lui, pas de nouveaux instruments ». « Le cœur » désigne souvent l’essentiel, « le cœur du problème », mais pas dans cette expression."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "lease",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le nouveau bail prendra ___ le 1er septembre ; jusque-là, c’est l’ancien loyer qui s’applique.",
+       "options": [
+        "effet",
+        "acte",
+        "parti",
+        "place"
+       ],
+       "point": {
+        "en": "With the verb prendre: prendre effet",
+        "fr": "Avec le verbe prendre : prendre effet"
+       },
+       "why": {
+        "en": "« Prendre effet »: to begin to apply, for a contract, a lease or a law. The other phrases exist, but they need a person: « prendre acte d’une décision » (to take note), « prendre parti » (to take sides), « prendre place » (to sit down).",
+        "fr": "« Prendre effet », c’est commencer à s’appliquer, pour un contrat, un bail ou une loi. Les autres expressions existent, mais demandent une personne : « prendre acte d’une décision » (la noter), « prendre parti » (choisir un camp), « prendre place » (s’asseoir)."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "portrait",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Jugé trop sombre, le portrait du fondateur a été ___ au fond d’un couloir, derrière une plante verte.",
+       "options": [
+        "relégué",
+        "délégué",
+        "légué",
+        "allégué"
+       ],
+       "point": {
+        "en": "An exact verb for mettre: reléguer",
+        "fr": "Un verbe précis pour mettre : reléguer"
+       },
+       "why": {
+        "en": "« Reléguer »: to put something or somebody in a less good place, out of sight. The other verbs only look like it: « déléguer » a task to somebody, « léguer » one’s house in a will, « alléguer » an excuse.",
+        "fr": "« Reléguer », c’est mettre à l’écart, dans un endroit moins en vue. Les autres verbes lui ressemblent seulement : on « délègue » une tâche, on « lègue » une maison par testament, on « allègue » une excuse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "contract",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sauf avis contraire reçu deux mois avant l’échéance, le contrat se renouvelle par tacite ___.",
+       "options": [
+        "reconduction",
+        "reconversion",
+        "redondance",
+        "récurrence"
+       ],
+       "point": {
+        "en": "Everyday law: la tacite reconduction",
+        "fr": "Le droit au quotidien : la tacite reconduction"
+       },
+       "why": {
+        "en": "« La tacite reconduction »: the contract goes on by itself if nobody says no. « Tacite » means agreed without being put into words. « Une reconversion » is a change of job, « une récurrence » the fact of coming back again and again.",
+        "fr": "« La tacite reconduction » : le contrat continue de lui-même si personne ne s’y oppose. « Tacite » veut dire admis sans être exprimé. « Une reconversion » est un changement de métier, « une récurrence » le fait de revenir régulièrement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "surprise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Lui d’ordinaire si bavard, Gaspard en est resté ___ : pas un mot n’est sorti de sa bouche.",
+       "options": [
+        "coi",
+        "clos",
+        "creux",
+        "sourd"
+       ],
+       "point": {
+        "en": "Shades of silence: rester coi",
+        "fr": "Les nuances du silence : rester coi"
+       },
+       "why": {
+        "en": "« Rester coi » (« coite » in the feminine): to be so surprised or embarrassed that one says nothing: « pas un mot n’est sorti de sa bouche ». « Clos » is said of a place, or of a matter that is closed: « le débat est clos ».",
+        "fr": "« Rester coi » (au féminin, « coite »), c’est se taire de surprise ou d’embarras : « pas un mot n’est sorti de sa bouche ». « Clos » se dit d’un lieu fermé, ou d’une affaire terminée : « le débat est clos »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "new career",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Une nouvelle vie à cinquante-deux ans",
+      "text": "Cuisinier pendant trente ans, Olivier en avait assez de travailler le soir. L’an dernier, il a suivi une formation, puis il a ____ (1) sa candidature dans une crèche de son quartier. Le jour de l’____ (2), la directrice l’a interrogé pendant dix minutes, puis elle l’a emmené dans la salle de jeux. Une petite fille lui a apporté un livre ; un garçon s’est assis sur ses genoux. « Je crois qu’ils ont déjà choisi », a dit la directrice. Il commence lundi."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "posé",
+        "passé",
+        "signé",
+        "réglé"
+       ],
+       "point": {
+        "en": "Applying for a job: poser sa candidature",
+        "fr": "Demander un emploi : poser sa candidature"
+       },
+       "why": {
+        "en": "« Poser sa candidature »: to apply for a job, by sending a CV and a letter. « Passer » goes with the next step, « passer un entretien », and « signer » with the last one, « signer un contrat ».",
+        "fr": "« Poser sa candidature », c’est demander un emploi en envoyant son CV et une lettre. « Passer » va avec l’étape suivante, « passer un entretien », et « signer » avec la dernière, « signer un contrat »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "entretien",
+        "entraînement",
+        "enregistrement",
+        "embarquement"
+       ],
+       "point": {
+        "en": "A job interview: l’entretien",
+        "fr": "L’entretien d’embauche"
+       },
+       "why": {
+        "en": "« Un entretien » is the meeting where the employer asks questions: « la directrice l’a interrogé pendant dix minutes ». « Un entraînement » is what sports people do to prepare for a match.",
+        "fr": "« Un entretien » est la rencontre où l’employeur pose ses questions : « la directrice l’a interrogé pendant dix minutes ». « Un entraînement » est ce que fait un sportif pour préparer un match."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "village cinema",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Deux cents patrons pour un écran",
+      "text": "Faute de ____ (1), le cinéma du village allait fermer : à soixante-dix ans, sa propriétaire cherchait en vain quelqu’un à qui céder l’affaire. Deux cents habitants se sont alors cotisés pour la racheter. Chacun dispose d’une voix, qu’il ait versé cinquante euros ou mille. Trois ans plus tard, l’entreprise est à l’____ (2) : elle ne gagne rien, mais elle ne perd plus un centime. « Nous ne cherchions pas la fortune, sourit Lucie, la projectionniste. Nous voulions seulement continuer à éteindre la lumière. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "repreneur",
+        "fournisseur",
+        "employeur",
+        "créancier"
+       ],
+       "point": {
+        "en": "Taking over a business: un repreneur",
+        "fr": "La reprise d’une entreprise : un repreneur"
+       },
+       "why": {
+        "en": "« Un repreneur » is the person who buys a business to keep it going: the owner was looking for « quelqu’un à qui céder l’affaire ». « Un créancier » is somebody to whom money is owed.",
+        "fr": "« Un repreneur » est celui qui rachète une entreprise pour la faire vivre : la propriétaire cherchait « quelqu’un à qui céder l’affaire ». « Un créancier » est quelqu’un à qui l’on doit de l’argent."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "équilibre",
+        "abandon",
+        "arrêt",
+        "essai"
+       ],
+       "point": {
+        "en": "Neither profit nor loss: à l’équilibre",
+        "fr": "Ni bénéfice ni perte : à l’équilibre"
+       },
+       "why": {
+        "en": "A company « à l’équilibre » spends as much as it earns: « elle ne gagne rien, mais elle ne perd plus un centime ». It is running well, so it is neither « à l’arrêt » nor « à l’abandon ».",
+        "fr": "Une entreprise « à l’équilibre » dépense autant qu’elle gagne : « elle ne gagne rien, mais elle ne perd plus un centime ». Elle fonctionne : elle n’est donc ni « à l’arrêt » ni « à l’abandon »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "property ads",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le prix du calme",
+      "text": "Dans nos villes, le silence est devenu une ____ (1) rare ; aussi les agences immobilières le vendent-elles au mètre carré. « Au calme », promet une annonce sur deux. L’expression, hélas, est ____ (2) : à force de la lire partout, y compris au-dessus d’un carrefour, plus personne n’y croit. Un agent de ma connaissance, que le mensonge fatigue, a trouvé la parade : « Calme le dimanche, vivant le reste du temps. » L’appartement s’est loué en deux jours."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "denrée",
+        "pitance",
+        "ration",
+        "récolte"
+       ],
+       "point": {
+        "en": "What is hard to find: une denrée rare",
+        "fr": "Ce qui se trouve difficilement : une denrée rare"
+       },
+       "why": {
+        "en": "« Une denrée » is first a food that is bought and sold; « une denrée rare » is, figuratively, anything precious and hard to find. « Une pitance » is a poor meal and « une ration » a measured share: neither goes with « rare ».",
+        "fr": "« Une denrée » est d’abord un aliment qui se vend ; « une denrée rare » est, au figuré, toute chose précieuse et difficile à trouver. « Une pitance » est un maigre repas, « une ration » une part mesurée : ni l’une ni l’autre ne va avec « rare »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "galvaudée",
+        "inusitée",
+        "surannée",
+        "ésotérique"
+       ],
+       "point": {
+        "en": "Worn out by use: galvaudé",
+        "fr": "Usé par l’abus : galvaudé"
+       },
+       "why": {
+        "en": "« Galvaudée »: used so much, and so badly, that it has lost its value: it is « partout » and « plus personne n’y croit ». « Inusitée » is the opposite, never used, and « surannée » means old-fashioned.",
+        "fr": "« Galvaudée » : employée si souvent, et si mal, qu’elle a perdu sa valeur : on la lit « partout » et « plus personne n’y croit ». « Inusitée » est le contraire, que l’on n’emploie pas, et « surannée » veut dire démodée."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

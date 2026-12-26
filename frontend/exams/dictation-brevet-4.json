@@ -1,0 +1,88 @@
+{
+  "id": "dictation-brevet-4",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 4,
+  "seconds": 1200,
+  "theme": {
+    "en": "A description in motion: a summer storm over the plain",
+    "fr": "Une description en mouvement : un orage d’été sur la plaine"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: rows of thick saffron wheat ears bending in the wind, a small cream farmhouse with a coral roof on the right, heavy rounded cobalt clouds piled up above it, one bold geometric cream lightning bolt, a few large smooth raindrops, dramatic side light. One short headline in bold cream letters at the top: \"L’ORAGE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’orage",
+  "text": "Vers midi, | la chaleur écrasait la plaine. | Les blés ne bougeaient plus, | les oiseaux se taisaient | et tous les chiens du hameau | cherchaient l’ombre. | Sur le seuil de la ferme, | Gilles surveillait l’horizon, | où des nuages noirs s’amassaient. | Soudain, | un éclair déchira le ciel, | le tonnerre gronda | et toutes les vitres tremblèrent. | Inès et Naïm, | tout essoufflés, | traversaient la cour à toutes jambes | quand les premières gouttes tombèrent, | lourdes et tièdes. | Pendant une heure, | des rafales de pluie | couchèrent les épis. | Puis tout s’apaisa. | Des ruisseaux boueux | serpentaient encore sur les chemins, | mais une odeur de terre mouillée | montait déjà des champs. | Trempés jusqu’aux os, | ils riaient tous les trois : | la plaine respirait enfin.",
+  "given": ["Gilles", "Inès", "Naïm"],
+  "traps": [
+    {
+      "word": "se taisaient",
+      "why": {
+        "en": "This is the imparfait of « se taire »: « nous nous taisons », so « ils se taisaient », with a single s that sounds like z. The subject « les oiseaux » is plural: -aient.",
+        "fr": "C’est l’imparfait de « se taire » : « nous nous taisons », donc « ils se taisaient », avec un seul s qui se prononce z. Le sujet, « les oiseaux », est au pluriel : -aient."
+      }
+    },
+    {
+      "word": "tous les chiens",
+      "why": {
+        "en": "Before « les » and a masculine plural noun, you write « tous ». The s is not heard here, so it sounds just like « tout ».",
+        "fr": "Devant « les » et un nom masculin pluriel, on écrit « tous ». Le s ne s’entend pas ici : on croit entendre « tout »."
+      }
+    },
+    {
+      "word": "cherchaient",
+      "why": {
+        "en": "The subject is « tous les chiens », not « le hameau », the noun just before the verb. So the ending is -aient.",
+        "fr": "Le sujet est « tous les chiens », et non « le hameau », le nom qui précède le verbe. La terminaison est donc -aient."
+      }
+    },
+    {
+      "word": "où",
+      "why": {
+        "en": "« Où » refers to a place, « l’horizon », so it takes a grave accent. Without an accent, « ou » means “or”: you could say « ou bien ».",
+        "fr": "« Où » renvoie à un lieu, « l’horizon » : il prend un accent grave. Sans accent, « ou » exprime un choix et peut se remplacer par « ou bien »."
+      }
+    },
+    {
+      "word": "tout essoufflés",
+      "why": {
+        "en": "Here « tout » means “completely”. It is an adverb, and it does not change before a masculine adjective. You hear a t; with « tous », you would hear an s. Note also the double s and the double f.",
+        "fr": "Ici, « tout » veut dire « complètement ». C’est un adverbe : il ne change pas devant un adjectif masculin. On entend un t ; avec « tous », on entendrait un s. Attention aussi aux deux s et aux deux f."
+      }
+    },
+    {
+      "word": "à toutes jambes",
+      "why": {
+        "en": "This set phrase means “as fast as possible”. It is always written in the feminine plural, « toutes », even though the s is silent.",
+        "fr": "Cette expression figée veut dire « le plus vite possible ». Elle s’écrit toujours au féminin pluriel, « toutes », même si le s ne s’entend pas."
+      }
+    },
+    {
+      "word": "lourdes et tièdes",
+      "why": {
+        "en": "These two adjectives come after the verb, but they describe « les premières gouttes ». Both are feminine plural.",
+        "fr": "Ces deux adjectifs sont placés après le verbe, mais ils qualifient « les premières gouttes ». Tous deux sont au féminin pluriel."
+      }
+    },
+    {
+      "word": "tout s’apaisa",
+      "why": {
+        "en": "« Tout » is a pronoun here and means “everything”. It is singular, and it is the subject of the verb: « tout s’apaisa ».",
+        "fr": "Ici, « tout » est un pronom : il signifie « toutes les choses ». Il est au singulier et sert de sujet au verbe « s’apaisa »."
+      }
+    },
+    {
+      "word": "serpentaient",
+      "why": {
+        "en": "It is the streams that wind along the paths: « des ruisseaux boueux » is plural, so the imparfait ends in -aient. Compare « une odeur montait », in the singular.",
+        "fr": "Ce sont les ruisseaux qui serpentent : « des ruisseaux boueux » est au pluriel, et l’imparfait se termine par -aient. Comparez avec « une odeur montait », au singulier."
+      }
+    },
+    {
+      "word": "ils riaient tous les trois",
+      "why": {
+        "en": "« Tous les trois » shows that several people are laughing: « ils riaient » is plural. As one of them is a man, « tous » is masculine.",
+        "fr": "« Tous les trois » montre que plusieurs personnes rient : « ils riaient » est au pluriel. Il y a au moins un homme dans le groupe, donc « tous » est au masculin."
+      }
+    }
+  ]
+}

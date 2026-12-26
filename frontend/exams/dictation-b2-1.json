@@ -1,0 +1,92 @@
+{
+  "id": "dictation-b2-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 1,
+  "seconds": 900,
+  "theme": {
+    "en": "A local chronicle: a neighbourhood café closes for good",
+    "fr": "Une chronique locale : un café de quartier ferme pour toujours"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: the rounded front of a small café with a cobalt metal shutter pulled halfway down, a saffron awning, a cream coffee cup and saucer alone on a little round table, three coral chairs stacked one on another, a smooth old wooden counter seen through the window on the right, warm evening light. One short headline in bold cream letters at the top: \"DERNIER CAFÉ\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le café qui ferme",
+  "text": "Samedi soir, | Irène baissera le rideau de son café | pour la dernière fois. | Rien ne laissait présager cette fermeture : | la salle ne désemplissait pas, | surtout les jours de marché. | Mais la propriétaire, | bien qu’elle s’en défende, | est fatiguée, | et personne ne s’est proposé | pour lui succéder. | Les habitués, | eux, | se sentent un peu abandonnés. | Victor, | qui occupe la même table | depuis vingt ans, | prétend qu’il boira désormais | son café chez lui. | « Ce n’était pas pour le café | qu’on venait, | mais pour les conversations », | corrige son voisin Étienne. | Les chaises seront vendues aux enchères ; | quant au vieux comptoir, | il a déjà été promis | au musée de la ville. | Reste à savoir | où l’on se retrouvera | dimanche matin.",
+  "given": [
+    "Irène",
+    "Victor",
+    "Étienne"
+  ],
+  "traps": [
+    {
+      "word": "présager",
+      "why": {
+        "en": "After « laisser », the second verb is in the infinitive: -er. « Laisser présager » means to be a sign of something to come.",
+        "fr": "Après « laisser », le second verbe est à l’infinitif : -er. « Laisser présager » veut dire annoncer, permettre de prévoir."
+      }
+    },
+    {
+      "word": "désemplissait",
+      "why": {
+        "en": "The word is made of « dés- » and « emplir »: one s between two vowels, read z, then two s in the ending, as in « finissait ». « Ne pas désemplir » means to be always full.",
+        "fr": "Le mot est formé de « dés- » et de « emplir » : un seul s entre deux voyelles, qui se lit z, puis deux s à la fin, comme dans « finissait ». « Ne pas désemplir », c’est être toujours plein."
+      }
+    },
+    {
+      "word": "bien qu’elle s’en défende",
+      "why": {
+        "en": "After « bien que », we use the subjunctive: « défende », where you hear the d. The indicative is « elle s’en défend ». Here, « s’en défendre » means to deny it.",
+        "fr": "Après « bien que », on emploie le subjonctif : « défende », où l’on entend le d. L’indicatif est « elle s’en défend ». Ici, « s’en défendre » veut dire le nier."
+      }
+    },
+    {
+      "word": "ne s’est proposé",
+      "why": {
+        "en": "With « ne », « personne » is a pronoun and it is masculine singular: no e. We would write « une personne s’est proposée », because there it is a feminine noun.",
+        "fr": "Avec « ne », « personne » est un pronom, au masculin singulier : pas de e. On écrirait « une personne s’est proposée », car c’est alors un nom féminin."
+      }
+    },
+    {
+      "word": "abandonnés",
+      "why": {
+        "en": "After « se sentir », the word agrees with the subject, « les habitués »: masculine plural. Note the two n and the single b.",
+        "fr": "Après « se sentir », le mot s’accorde avec le sujet, « les habitués » : masculin pluriel. Attention : deux n, mais un seul b."
+      }
+    },
+    {
+      "word": "prétend",
+      "why": {
+        "en": "The verb is « prétendre »: with « il », it keeps the d and takes no t. In French, « prétendre » means to claim, not to pretend.",
+        "fr": "Le verbe est « prétendre » : avec « il », il garde le d et ne prend pas de t. Il signifie ici affirmer une chose que les autres ne croient pas tout à fait."
+      }
+    },
+    {
+      "word": "vendues aux enchères",
+      "why": {
+        "en": "In « seront vendues », « être » makes the participle agree with « les chaises »: -es. « Enchères », in this expression, is always plural.",
+        "fr": "Dans « seront vendues », « être » impose l’accord avec « les chaises » : -es. Dans cette expression, « enchères » est toujours au pluriel."
+      }
+    },
+    {
+      "word": "quant au",
+      "why": {
+        "en": "« Quant », with a t, is always followed by « à », « au » or « aux »: together, they mean « en ce qui concerne ». « Quand », with a d, speaks of time.",
+        "fr": "« Quant », avec un t, est toujours suivi de « à », « au » ou « aux » : l’ensemble veut dire « en ce qui concerne ». « Quand », avec un d, parle du temps."
+      }
+    },
+    {
+      "word": "promis",
+      "why": {
+        "en": "The participle of « promettre » ends in a silent s, even in the singular. The feminine lets you hear it: « une table promise ».",
+        "fr": "Le participe de « promettre » se termine par un s muet, même au singulier. Le féminin permet de l’entendre : « une table promise »."
+      }
+    },
+    {
+      "word": "où l’on",
+      "why": {
+        "en": "« Où », with an accent, shows a place; « ou » means « ou bien ». The « l’ » has no meaning: it only makes the sentence sound better.",
+        "fr": "« Où », avec un accent, indique un lieu ; « ou » veut dire « ou bien ». Le « l’ » n’a pas de sens : il rend seulement la phrase plus agréable à l’oreille."
+      }
+    }
+  ]
+}

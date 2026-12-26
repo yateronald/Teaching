@@ -1,0 +1,1194 @@
+{
+ "id": "reading-tcf-canada-1",
+ "skill": "reading",
+ "exam": "tcf-canada",
+ "n": 1,
+ "seconds": 3600,
+ "theme": {
+  "en": "A grocer who typed one zero too many, a baker and her bread machine, a square with nowhere to sit, a house-sitter who feels at home",
+  "fr": "Un zéro de trop à l’épicerie, une boulangère et son distributeur de pain, une place où l’on ne peut plus s’asseoir, un gardien qui prend ses aises"
+ },
+ "cover": "A 3D scene of matte geometric blocks and objects on a deep navy background: a big cheerful heap of stylised pineapples made of saffron faceted blocks with short cobalt and cream leaves, spilling out of a coral wooden crate; one pineapple has rolled away and stands alone on a cream cube, next to a small cobalt set of shop scales. One short headline in big bold cream letters across the top of the picture, on the empty navy background: \"SIX CENTS ANANAS\". The lower left corner is plain navy, with nothing in it. The crate and the scales are blank. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 4",
+    "fr": "Questions 1 à 4"
+   },
+   "say": "Lisez ces petits documents de tous les jours. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "swimming pool",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Piscine du Vieux Moulin",
+      "text": "FERMÉE POUR TRAVAUX\ndu 3 au 28 mars\n\nRéouverture : le 29 mars, à 9 h\n\nPendant les travaux, la piscine des Ormes est ouverte tous les jours."
+     },
+     "qs": [
+      {
+       "q": "Quel jour peut-on nager de nouveau à la piscine du Vieux Moulin ?",
+       "options": [
+        "Le 3 mars",
+        "Le 9 mars",
+        "Le 28 mars",
+        "Le 29 mars"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "« Réouverture : le 29 mars »: the pool opens again on that day. On 28 March, it is still closed: « du 3 au 28 mars ». The 9 is the time, « 9 h ».",
+        "fr": "« Réouverture : le 29 mars » : la piscine ouvre de nouveau ce jour-là. Le 28 mars, elle est encore fermée : « du 3 au 28 mars ». Le 9, c’est l’heure : « 9 h »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "school",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "École des Érables, Moncton",
+       "Lundi, 6 h 15"
+      ],
+      "text": "Bonjour,\n\nIl y a beaucoup de neige ce matin. L’école est fermée aujourd’hui et les autobus ne roulent pas. Demain, les cours commencent à l’heure habituelle.\n\nBonne journée au chaud !"
+     },
+     "qs": [
+      {
+       "q": "Que doivent faire les élèves aujourd’hui ?",
+       "options": [
+        "Rester à la maison",
+        "Prendre l’autobus",
+        "Aller à l’école à pied",
+        "Arriver plus tard à l’école"
+       ],
+       "why": {
+        "en": "« L’école est fermée aujourd’hui »: the pupils stay at home. The buses « ne roulent pas », and lessons start again « demain ».",
+        "fr": "« L’école est fermée aujourd’hui » : les élèves restent chez eux. Les autobus « ne roulent pas » et les cours recommencent « demain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "park",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Jardin public des Tilleuls : les horaires",
+      "head": [
+       "",
+       "Ouverture",
+       "Fermeture"
+      ],
+      "rows": [
+       [
+        "De novembre à mars",
+        "8 h",
+        "17 h 30"
+       ],
+       [
+        "Avril, mai, septembre, octobre",
+        "8 h",
+        "19 h"
+       ],
+       [
+        "Juin, juillet, août",
+        "7 h",
+        "21 h"
+       ]
+      ],
+      "note": "Les vélos restent à l’entrée."
+     },
+     "qs": [
+      {
+       "q": "Il est 20 h. Le jardin est encore ouvert. Nous sommes en quel mois ?",
+       "options": [
+        "En janvier",
+        "En mai",
+        "En juillet",
+        "En octobre"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "In July, the garden closes at « 21 h ». In May and in October, it closes at « 19 h », and in January at « 17 h 30 ».",
+        "fr": "En juillet, le jardin ferme à « 21 h ». En mai et en octobre, il ferme à « 19 h », et en janvier à « 17 h 30 »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "identity photo",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Photos d’identité : 8 €",
+      "text": "1. Asseyez-vous et fermez le rideau.\n\n2. Enlevez votre chapeau et vos lunettes.\n\n3. Regardez l’écran. Ne souriez pas.\n\n4. Payez par carte.\n\n5. Attendez vos photos dehors, à gauche."
+     },
+     "qs": [
+      {
+       "q": "Que faut-il faire pour la photo ?",
+       "options": [
+        "Enlever ses lunettes",
+        "Regarder le rideau",
+        "Sourire à l’écran",
+        "Rester debout"
+       ],
+       "why": {
+        "en": "The machine says « Enlevez votre chapeau et vos lunettes ». You must look at the screen, « Ne souriez pas », and you sit down: « Asseyez-vous ».",
+        "fr": "La machine dit : « Enlevez votre chapeau et vos lunettes ». On regarde l’écran sans sourire (« Ne souriez pas ») et on est assis : « Asseyez-vous »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 5 to 10",
+    "fr": "Questions 5 à 10"
+   },
+   "say": "Lisez ces messages, ces annonces et ces informations pratiques. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "computer",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Rémi",
+       "À : Yasmine",
+       "Objet : Catastrophe au petit déjeuner"
+      ],
+      "text": "Salut Yasmine,\n\nCe matin, j’ai renversé un grand verre de jus d’orange sur mon ordinateur. Résultat : l’écran reste noir ! Le réparateur va essayer de le sauver, mais il a besoin de trois jours.\n\nHeureusement, j’ai une copie de nos photos de voyage. Par contre, je dois envoyer mon CV avant ce soir, minuit. Est-ce que je peux passer chez toi vers 18 h pour utiliser ton ordinateur ? J’en ai pour une petite demi-heure.\n\nJ’apporte le dessert, mais pas de jus d’orange, promis !\n\nRémi"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Rémi écrit-il à Yasmine ?",
+       "options": [
+        "Pour lui emprunter son ordinateur",
+        "Pour lui envoyer des photos de voyage",
+        "Pour l’inviter à dîner chez lui",
+        "Pour avoir l’adresse d’un réparateur"
+       ],
+       "why": {
+        "en": "He asks « Est-ce que je peux passer chez toi vers 18 h pour utiliser ton ordinateur ? », because he must send his CV tonight. He already has a repairer, and he only says that he has « une copie » of the photos.",
+        "fr": "Il demande : « Est-ce que je peux passer chez toi vers 18 h pour utiliser ton ordinateur ? », car il doit envoyer son CV ce soir. Il a déjà un réparateur et il dit seulement qu’il a « une copie » des photos."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "parents’ meeting",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Collège des Marronniers, Dijon",
+       "Aux parents des élèves de 6e"
+      ],
+      "text": "Chers parents,\n\nLa réunion de rentrée a lieu le 2 octobre, à 18 h, à la cantine : cette année, nous avons une classe de plus et la salle 12 est trop petite.\n\nLa directrice va d’abord présenter le collège. Ensuite, vous allez rencontrer le professeur principal de votre enfant.\n\nLes élèves ne participent pas à cette réunion. Vous avez des enfants plus jeunes ? Une surveillante peut les garder à la bibliothèque. Dans ce cas, merci de nous écrire avant le 30 septembre.\n\nÀ bientôt !\n\nLe secrétariat"
+     },
+     "qs": [
+      {
+       "q": "Quels parents doivent écrire au collège ?",
+       "options": [
+        "Ceux qui veulent faire garder un enfant",
+        "Ceux qui ne peuvent pas venir le 2 octobre",
+        "Ceux qui veulent parler à la directrice",
+        "Ceux qui viennent avec leur enfant de 6e"
+       ],
+       "why": {
+        "en": "« Une surveillante peut les garder […] Dans ce cas, merci de nous écrire »: the school must know how many young children will come. The pupils of 6e « ne participent pas ».",
+        "fr": "« Une surveillante peut les garder […] Dans ce cas, merci de nous écrire » : le collège veut savoir combien de jeunes enfants viennent. Les élèves de 6e « ne participent pas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "town hall",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Mairie : moins d’attente, c’est possible !",
+      "text": "• Vous n’avez pas de rendez-vous ? Prenez un ticket à la machine, à droite de l’entrée. Votre numéro va apparaître sur l’écran.\n\n• Vous avez rendez-vous ? Ne prenez pas de ticket. Présentez-vous directement au guichet 5.\n\n• Vous venez chercher un passeport ou une carte d’identité ? Allez au guichet 2, sans ticket, entre 14 h et 16 h.\n\nIl y a moins de monde le mardi et le jeudi matin.\n\nMerci de votre patience !"
+     },
+     "qs": [
+      {
+       "q": "Il est 10 h. Vous venez déclarer la naissance de votre fils et vous n’avez pas de rendez-vous. Que devez-vous faire ?",
+       "options": [
+        "Prendre un ticket à la machine",
+        "Aller directement au guichet 5",
+        "Attendre l’ouverture du guichet 2",
+        "Revenir un mardi ou un jeudi matin"
+       ],
+       "why": {
+        "en": "Without an appointment, « Prenez un ticket à la machine ». The « guichet 5 » is for people with an appointment, and the « guichet 2 » is for passports and identity cards.",
+        "fr": "Sans rendez-vous, « Prenez un ticket à la machine ». Le « guichet 5 » est pour les personnes qui ont rendez-vous, et le « guichet 2 » pour les passeports et les cartes d’identité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hall for rent",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Salle des fêtes de Vaubrun : prix de la location",
+      "head": [
+       "",
+       "Habitants de Vaubrun",
+       "Autres personnes"
+      ],
+      "rows": [
+       [
+        "Une journée, du lundi au jeudi",
+        "90 €",
+        "150 €"
+       ],
+       [
+        "Une soirée, de 18 h à 1 h",
+        "120 €",
+        "190 €"
+       ],
+       [
+        "Un week-end (samedi et dimanche)",
+        "240 €",
+        "380 €"
+       ],
+       [
+        "Cuisine",
+        "+ 40 €",
+        "+ 40 €"
+       ],
+       [
+        "Ménage fait par la mairie",
+        "+ 60 €",
+        "+ 60 €"
+       ]
+      ],
+      "note": "Tables et chaises pour 80 personnes comprises dans le prix. Vous pouvez faire le ménage vous-même."
+     },
+     "qs": [
+      {
+       "q": "Vous habitez à Vaubrun. Vous louez la salle un week-end, avec la cuisine, et vous faites le ménage vous-même. Combien payez-vous ?",
+       "options": [
+        "240 €",
+        "280 €",
+        "340 €",
+        "420 €"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "The weekend costs « 240 € » for the « Habitants de Vaubrun », and the kitchen « + 40 € »: 280 €. You do not pay the « 60 € » for the cleaning. « 380 € » is the price for people from other towns.",
+        "fr": "Le week-end coûte « 240 € » pour les « Habitants de Vaubrun », et la cuisine « + 40 € » : 280 €. Vous ne payez pas les « 60 € » du ménage. « 380 € », c’est le prix pour les autres personnes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "small ad",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "À donner : piano droit",
+      "meta": [
+       "Annonce de la famille Morel"
+      ],
+      "text": "Nous donnons le piano de notre grand-mère. Il a soixante ans, mais il marche bien. Il faut seulement le faire accorder par un professionnel (environ 100 €).\n\nNous habitons au troisième étage, sans ascenseur, et le piano pèse 200 kilos : venez avec trois ou quatre amis et une camionnette !\n\nIl doit partir avant le 15 juin, parce que nous déménageons dans un appartement plus petit.\n\nNous serions très heureux de le donner à une école ou à une famille avec des enfants."
+     },
+     "qs": [
+      {
+       "q": "Que doit faire la personne qui veut ce piano ?",
+       "options": [
+        "S’occuper elle-même du transport",
+        "Donner 100 € à la famille Morel",
+        "Le réparer avant le 15 juin",
+        "Avoir des enfants qui jouent bien"
+       ],
+       "why": {
+        "en": "« Venez avec trois ou quatre amis et une camionnette »: the family gives the piano but does not carry it. The « 100 € » are for the professional who tunes it. A school may also take it.",
+        "fr": "« Venez avec trois ou quatre amis et une camionnette » : la famille donne le piano, mais ne le transporte pas. Les « 100 € » sont pour le professionnel qui va l’accorder. Une école peut aussi le prendre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bus card",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Vous avez perdu votre carte de bus ?",
+      "text": "Appelez tout de suite notre service clients. Nous bloquons votre carte et personne ne peut plus l’utiliser.\n\nEnsuite, allez à l’agence de la gare avec une pièce d’identité. Pour 10 €, vous repartez dix minutes plus tard avec une nouvelle carte. Votre abonnement continue : vous n’avez rien d’autre à payer.\n\nVous avez retrouvé l’ancienne carte sous le canapé ? C’est trop tard, elle ne marche plus ! Vous pouvez la jeter.",
+      "source": "Dépliant des transports de la ville"
+     },
+     "qs": [
+      {
+       "q": "Que dit ce document sur la nouvelle carte ?",
+       "options": [
+        "On l’obtient tout de suite à l’agence.",
+        "On la commande par téléphone.",
+        "On la reçoit gratuitement.",
+        "On doit prendre un nouvel abonnement."
+       ],
+       "why": {
+        "en": "At the office, « vous repartez dix minutes plus tard avec une nouvelle carte ». You phone only to block the old card, the new one costs « 10 € », and « Votre abonnement continue ».",
+        "fr": "À l’agence, « vous repartez dix minutes plus tard avec une nouvelle carte ». On téléphone seulement pour bloquer l’ancienne, la nouvelle coûte « 10 € » et « Votre abonnement continue »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 19",
+    "fr": "Questions 11 à 19"
+   },
+   "say": "Lisez chaque document en entier. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "work",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Camille, service des expéditions",
+       "À : Équipe des ventes",
+       "Objet : Un petit mot sur le mot « urgent »"
+      ],
+      "text": "Bonjour à tous,\n\nLa semaine dernière, vous m’avez envoyé 42 demandes de colis. J’ai compté : 35 étaient marquées « urgent ». Vous devinez le problème. Quand tout est urgent, je ne sais plus par quoi commencer, et le client qui attendait vraiment son colis passe après les autres.\n\nJ’ai d’abord pensé créer une étiquette « très urgent », mais nous aurions vite le même souci…\n\nÀ partir de lundi, je vous propose donc autre chose : oubliez ce mot et écrivez simplement quel jour le client doit recevoir sa commande. Je mettrai moi-même les demandes dans le bon ordre.\n\nBien sûr, si un camion attend déjà dans la cour, pas de message : appelez-moi !\n\nMerci de votre aide,\n\nCamille"
+     },
+     "qs": [
+      {
+       "q": "Que demande Camille à ses collègues ?",
+       "options": [
+        "De préciser la date de livraison",
+        "De lui téléphoner pour chaque commande",
+        "De classer eux-mêmes les demandes",
+        "D’envoyer leurs demandes plus tôt"
+       ],
+       "why": {
+        "en": "They must write « quel jour le client doit recevoir sa commande »: a delivery date, instead of the word « urgent ». They only phone « si un camion attend déjà », and Camille puts the requests in order herself.",
+        "fr": "Ils doivent écrire « quel jour le client doit recevoir sa commande » : une date de livraison, au lieu du mot « urgent ». Ils n’appellent que « si un camion attend déjà », et Camille classe elle-même les demandes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "volunteer firefighters",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Boulanger le matin, pompier la nuit",
+      "text": "À cinq heures, Thomas sort ses premières baguettes du four. À cinq heures dix, son téléphone sonne : un accident sur la route du col. Il prévient son apprentie, attrape sa veste et court jusqu’à la caserne, à deux cents mètres de la boulangerie.\n\nDepuis six ans, cet habitant d’un village des Hautes-Alpes est pompier volontaire. « Les gens imaginent des incendies, sourit-il. En réalité, huit fois sur dix, nous aidons une personne âgée qui est tombée ou quelqu’un qui se sent mal. »\n\nIl a pourtant failli arrêter l’an dernier, à la naissance de sa fille : trop de nuits courtes, trop de repas interrompus. Puis, un soir d’hiver, l’équipe est partie sans lui, et c’est à la porte de son père qu’elle a sonné. « Cette fois, j’étais de l’autre côté, raconte-t-il. J’ai compris ce que nous représentons pour ceux qui attendent. » Le lendemain, il reprenait son tour de garde.",
+      "source": "Magazine Ma vallée"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a décidé Thomas à continuer ?",
+       "options": [
+        "Son père a été secouru par ses collègues.",
+        "Sa fille est née pendant une intervention.",
+        "Son apprentie peut tenir seule la boulangerie.",
+        "Les interventions de nuit sont devenues plus rares."
+       ],
+       "why": {
+        "en": "The team rang « à la porte de son père »: Thomas saw what firefighters mean « pour ceux qui attendent ». The birth of his daughter was, on the contrary, the reason why he had « failli arrêter ».",
+        "fr": "L’équipe a sonné « à la porte de son père » : Thomas a vu ce que les pompiers représentent « pour ceux qui attendent ». La naissance de sa fille, au contraire, est la raison pour laquelle il avait « failli arrêter »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "gap year",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Une année pour quoi faire ?",
+      "meta": [
+       "Forum « Étudier autrement »",
+       "Publié par Inès, 20 ans"
+      ],
+      "text": "Après deux ans de biologie, j’ai demandé une année de césure. Mes parents ont cru que j’abandonnais mes études ; il m’a fallu des semaines pour leur expliquer que ma place à l’université m’attendait.\n\nDe septembre à janvier, j’ai travaillé dans une jardinerie. C’était fatigant, mais j’ai pu mettre de l’argent de côté. Depuis février, je suis à Cotonou, où j’aide une association qui plante des arbres dans les cours d’école. J’étais partie avec mes cahiers, prête à tout expliquer. En fait, c’est M. Dossou, le jardinier, qui me donne des leçons tous les jours : il reconnaît une plante malade avant même que je voie une tache sur la feuille !\n\nJe ne dirai pas qu’une année de césure convient à tout le monde. Sans projet, on risque de perdre son temps. Moi, je rentrerai avec plus de questions qu’au départ, et c’est très bien comme ça."
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qu’Inès a compris à Cotonou ?",
+       "options": [
+        "Elle avait beaucoup à apprendre sur place.",
+        "Elle voulait devenir professeure de biologie.",
+        "Elle avait eu tort d’interrompre ses études.",
+        "Elle aurait dû partir avec plus d’argent."
+       ],
+       "why": {
+        "en": "She came « prête à tout expliquer », but the gardener « me donne des leçons tous les jours »: she is the one who learns. She does not regret her year: « c’est très bien comme ça ».",
+        "fr": "Elle arrivait « prête à tout expliquer », mais le jardinier « me donne des leçons tous les jours » : c’est elle qui apprend. Elle ne regrette pas son année : « c’est très bien comme ça »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "new windows",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "À M. Lambert, propriétaire",
+       "Objet : les fenêtres de l’appartement"
+      ],
+      "text": "Monsieur,\n\nJe vous remercie pour votre lettre. De nouvelles fenêtres, quelle bonne nouvelle ! Cet hiver, j’ai dormi avec un bonnet, et je ne plaisante pas.\n\nLa date, en revanche, me pose un problème. Les ouvriers doivent venir du 12 au 16 janvier. Or je travaille à la maison, et cinq jours sans fenêtres en plein hiver, avec le bruit en plus, ce serait vraiment difficile.\n\nDu 4 au 25 avril, je serai chez mes parents, à Tunis. L’appartement sera vide et les ouvriers ne gêneront personne. Je pousserai les meubles au milieu des pièces, et Mme Barry, ma voisine du deuxième, veut bien garder les clés.\n\nSi l’entreprise ne peut pas venir à ce moment-là, dites-le-moi et nous chercherons une autre solution.\n\nBien cordialement,\n\nNadia Benali"
+     },
+     "qs": [
+      {
+       "q": "Que propose Nadia à son propriétaire ?",
+       "options": [
+        "De faire les travaux en son absence",
+        "De renoncer aux nouvelles fenêtres",
+        "De partir à l’hôtel en janvier",
+        "De confier les travaux à sa voisine"
+       ],
+       "why": {
+        "en": "In April she will be with her parents: « l’appartement sera vide et les ouvriers ne gêneront personne ». She is delighted with the new windows, and the neighbour would only « garder les clés ».",
+        "fr": "En avril, elle sera chez ses parents : « l’appartement sera vide et les ouvriers ne gêneront personne ». Les nouvelles fenêtres lui font plaisir, et la voisine doit seulement « garder les clés »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "household robot",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "Aspirateur robot Filou 3",
+      "meta": [
+       "Avis de Gilles, après trois mois d’utilisation",
+       "3 étoiles sur 5"
+      ],
+      "text": "Dans le salon et le couloir, rien à dire : Filou travaille très bien et ne fait pas plus de bruit qu’un ventilateur. Je le lance le matin, je pars au bureau, et le soir tout est propre.\n\nLes choses se compliquent dans la chambre de mes enfants. Filou avale les chaussettes, pousse les petites voitures sous le lit, puis s’arrête et m’appelle à l’aide sur mon téléphone, de préférence pendant mes réunions. Avant de le mettre en marche, je dois donc tout ramasser. Autrement dit, depuis que j’ai un robot, je range deux fois plus qu’avant !\n\nFaut-il l’acheter ? Si vous vivez seul, ou avec des gens ordonnés, sans hésiter. Sinon, attendez que vos enfants grandissent. C’est ce que j’aurais dû faire."
+     },
+     "qs": [
+      {
+       "q": "D’après Gilles, à qui cet appareil convient-il ?",
+       "options": [
+        "Aux gens qui ne laissent rien par terre",
+        "Aux gens qui n’aiment pas ranger",
+        "Aux familles avec de très jeunes enfants",
+        "Aux gens qui travaillent chez eux"
+       ],
+       "why": {
+        "en": "He recommends it to people who live alone or « avec des gens ordonnés »: the robot needs an empty floor. Because of the socks and the toys, he has to « tout ramasser » first.",
+        "fr": "Il le conseille à ceux qui vivent seuls ou « avec des gens ordonnés » : le robot a besoin d’un sol vide. À cause des chaussettes et des jouets, il faut d’abord « tout ramasser »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "twin towns",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Jumelage : et si l’on recommençait autrement ?",
+      "text": "Il y a vingt-cinq ans, Rochebelle et la ville portugaise de Vila Serena signaient leur jumelage. Pendant longtemps, on a échangé des chorales, des recettes et des équipes de football. Puis les voyages se sont faits plus rares. Le dernier date d’il y a six ans, et les membres du comité ont aujourd’hui plus de soixante-dix ans.\n\n« Les jeunes ne sont pas contre l’idée, constate Tomás, le nouveau président. Mais un banquet et trois discours, ça ne les fait pas rêver. »\n\nLe comité a donc imaginé une autre formule. Chaque été, dix apprentis de Rochebelle iront travailler trois semaines chez un artisan ou un commerçant de Vila Serena, pendant que dix jeunes Portugais viendront ici. Les deux villes paieront le voyage.\n\nVous pouvez loger un apprenti en juillet ? Venez à la réunion d’information du 14 mars, à 19 h, à la mairie.",
+      "source": "Bulletin municipal de Rochebelle"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi le comité change-t-il de formule ?",
+       "options": [
+        "Pour attirer une nouvelle génération",
+        "Pour dépenser moins en voyages",
+        "Pour trouver une autre ville partenaire",
+        "Pour relancer les échanges sportifs"
+       ],
+       "why": {
+        "en": "The members are over seventy and the old meetings do not make young people dream: « ça ne les fait pas rêver ». The new exchange is for « dix apprentis ». The partner town stays the same.",
+        "fr": "Les membres ont plus de soixante-dix ans et les anciennes rencontres n’attirent pas les jeunes : « ça ne les fait pas rêver ». Le nouvel échange s’adresse à « dix apprentis ». La ville partenaire reste la même."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "grocer’s shop",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un zéro de trop",
+      "meta": [
+       "Les Sablons"
+      ],
+      "text": "Naïm Haddad voulait commander 60 ananas pour les fêtes. Mardi matin, un camion en a déposé 600 devant son épicerie des Sablons, un village de 900 habitants. « J’avais tapé un zéro de trop, reconnaît le commerçant. Le fournisseur refusait de les reprendre. J’ai cru que j’allais tout jeter. »\n\nIl ne connaissait pas encore bien ses clients. Une voisine a raconté l’histoire sur la page du village et, dès le lendemain, on faisait la queue devant le magasin. Certains repartaient avec quatre fruits sous le bras. La cantine de l’école en a commandé quarante et le boulanger a inventé une tarte pour l’occasion. Samedi soir, il en restait trois.\n\nNaïm les a gardés pour lui. « On me demande si je recommencerai l’an prochain, dit-il. Exprès, cette fois ! »",
+      "source": "Journal L’Écho de la côte"
+     },
+     "qs": [
+      {
+       "q": "Comment Naïm a-t-il évité de jeter ses ananas ?",
+       "options": [
+        "Les gens du village les ont achetés.",
+        "Son fournisseur en a repris une partie.",
+        "Le boulanger les a tous transformés en tartes.",
+        "Il les a offerts à l’école et à ses voisins."
+       ],
+       "why": {
+        "en": "A neighbour told the story and « on faisait la queue devant le magasin »: the village saved the fruit. The supplier « refusait de les reprendre », and the school « en a commandé quarante »: it was not a gift.",
+        "fr": "Une voisine a raconté l’histoire et « on faisait la queue devant le magasin » : le village a sauvé les fruits. Le fournisseur « refusait de les reprendre », et l’école « en a commandé quarante » : ce n’était pas un cadeau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "En voiture sans mal au cœur",
+      "text": "Vos oreilles sentent que la voiture bouge, mais vos yeux, fixés sur une page, disent au cerveau que rien ne bouge. C’est ce désaccord qui provoque le mal des transports. Quelques habitudes simples permettent souvent de l’éviter.\n\n• Installez-vous à l’avant et regardez loin devant vous.\n• Prenez un repas léger : l’estomac vide n’est pas une solution.\n• Ouvrez un peu la fenêtre et arrêtez-vous toutes les deux heures.\n• Avec des enfants, remplacez la tablette par des devinettes ou des chansons.\n\nVous avez déjà essayé tout cela ? Proposez de prendre le volant. Le conducteur n’est presque jamais malade, parce qu’il prévoit les mouvements de la voiture.\n\nIl existe aussi des médicaments, mais certains donnent sommeil : demandez conseil à un pharmacien avant le départ.",
+      "source": "Magazine Santé au quotidien"
+     },
+     "qs": [
+      {
+       "q": "D’après cet article, que vaut-il mieux éviter en voiture ?",
+       "options": [
+        "De suivre un film ou de lire",
+        "De s’asseoir à côté du conducteur",
+        "De manger avant le voyage",
+        "De conduire soi-même"
+       ],
+       "why": {
+        "en": "The trouble starts when the eyes are « fixés sur une page »; children should leave « la tablette ». The article advises the front seat, « un repas léger » and even « prendre le volant ».",
+        "fr": "Le problème commence quand les yeux sont « fixés sur une page » ; les enfants doivent laisser « la tablette ». L’article conseille la place avant, « un repas léger » et même de « prendre le volant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "a mock trial",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Avocat d’un jour",
+      "meta": [
+       "Par Mehdi, élève de première"
+      ],
+      "text": "« Maître, vous avez la parole. » Il m’a fallu trois secondes pour comprendre que Lina, ma voisine de maths, s’adressait à moi. Elle était juge. Moi, j’étais l’avocat.\n\nAvec la classe, nous avons joué un procès dans la vraie salle du tribunal. L’affaire était inventée : un vélo volé, un voisin accusé. On avait tiré les rôles au sort. J’ai dû défendre le voisin… et j’étais sûr qu’il était coupable !\n\nJ’ai cherché des arguments pendant deux semaines, sans y croire. Et puis, en relisant le dossier, j’ai remarqué une chose bizarre : personne n’avait vu ce voisin prendre le vélo. Tout le monde le croyait coupable, c’est tout. Moi aussi.\n\nLe jour du procès, la robe noire était trop longue et j’ai parlé trop vite. Nous avons perdu, d’ailleurs. Mais depuis, quand on me raconte une histoire au lycée, je demande toujours : et lui, qu’est-ce qu’il en dit ?",
+      "source": "Journal du lycée"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a le plus marqué Mehdi dans cette expérience ?",
+       "options": [
+        "Se mettre du côté d’un accusé",
+        "Parler devant une vraie juge",
+        "Gagner un procès difficile",
+        "Porter la robe d’un avocat"
+       ],
+       "why": {
+        "en": "Defending the neighbour showed him that « personne n’avait vu ce voisin prendre le vélo », and since then he always asks « et lui, qu’est-ce qu’il en dit ? ». The judge was a girl of his class, and his side lost.",
+        "fr": "En défendant le voisin, il a découvert que « personne n’avait vu ce voisin prendre le vélo », et depuis il demande toujours « et lui, qu’est-ce qu’il en dit ? ». La juge était une élève de sa classe, et son camp a perdu."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 20 to 29",
+    "fr": "Questions 20 à 29"
+   },
+   "say": "Lisez attentivement ces lettres, ces rapports et ces articles. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "towed car",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Ville de Pont-aux-Saules, service du stationnement",
+       "À Mme Roussel, 8, rue des Acacias",
+       "Objet : enlèvement de votre véhicule"
+      ],
+      "text": "Madame,\n\nPar courrier du 4 février, vous contestez l’enlèvement de votre voiture, rue du Moulin, le matin du marathon. Vous demandez le remboursement de l’amende (135 €) et des frais de fourrière (126 €).\n\nVous faites valoir qu’aucun panneau n’interdisait de stationner lorsque vous avez garé votre véhicule, le jeudi soir. Nos agents n’ont en effet posé les panneaux que le lendemain après-midi, alors que notre règlement leur impose de le faire quarante-huit heures à l’avance. Nous ne pouvions donc pas vous faire supporter le coût de ce déplacement, et la somme correspondante vous sera rendue.\n\nLes photographies prises sur place montrent toutefois que votre voiture occupait la moitié d’un passage pour piétons. Cette infraction est sans rapport avec la course : elle aurait été sanctionnée de la même façon un jour ordinaire. L’amende reste donc due.\n\nPour recevoir votre virement, il vous suffit de nous adresser, avant le 30 avril, un relevé d’identité bancaire et le reçu que vous a remis la fourrière. Le délai de paiement est d’environ trois semaines.\n\nVeuillez agréer, Madame, nos salutations distinguées."
+     },
+     "qs": [
+      {
+       "q": "Que décide le service du stationnement ?",
+       "options": [
+        "De rendre une partie de l’argent",
+        "D’annuler l’amende et les frais",
+        "De rejeter la demande en bloc",
+        "De réduire le montant de l’amende"
+       ],
+       "why": {
+        "en": "The signs came too late, so the towing money « vous sera rendue »; but the car was on a pedestrian crossing, and « l’amende reste donc due ». The fine is neither cancelled nor lowered.",
+        "fr": "Les panneaux ont été posés trop tard : les frais de fourrière lui seront rendus. Mais la voiture était sur un passage pour piétons, et « l’amende reste donc due » : elle n’est ni annulée ni réduite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "health centre",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Rendez-vous manqués : bilan de six mois d’essai",
+      "meta": [
+       "Maison de santé des Quais",
+       "Rapport remis à l’équipe"
+      ],
+      "text": "L’an dernier, 9 % de nos patients ne se sont pas présentés à leur rendez-vous, sans prévenir. Cela représente 2 300 consultations perdues, alors que le délai pour voir un médecin atteignait douze jours. Deux mesures ont été testées.\n\n**Le rappel par message.** Un texto est envoyé deux jours avant la consultation. Les absences ont nettement reculé chez les moins de cinquante ans ; l’effet est resté faible chez les patients plus âgés.\n\n**L’appel téléphonique.** Une secrétaire a joint les personnes qui avaient manqué au moins deux rendez-vous. Ces échanges ont révélé ce que nos chiffres ne montraient pas : la plupart n’avaient rien oublié. L’une n’avait trouvé personne pour la conduire, l’autre ne pouvait pas quitter son poste, une troisième redoutait le résultat d’un examen.\n\nL’idée d’une pénalité de 15 €, défendue par une partie de l’équipe, nous paraît dès lors peu adaptée : elle toucherait d’abord ceux qui rencontrent le plus de difficultés. Nous recommandons plutôt d’ouvrir des consultations en soirée et d’étudier, avec la ville, un service de transport à la demande."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi ce rapport déconseille-t-il de faire payer les absents ?",
+       "options": [
+        "Ils ont souvent une raison sérieuse de ne pas venir.",
+        "Ils viennent presque tous depuis l’envoi des messages.",
+        "Ils trouveraient la somme trop faible pour s’en soucier.",
+        "Ils ont le soutien de l’ensemble de l’équipe."
+       ],
+       "why": {
+        "en": "« La plupart n’avaient rien oublié »: no transport, no time off work, fear of a result. A fine would hit « ceux qui rencontrent le plus de difficultés ». The team is divided: « une partie » wants the fine.",
+        "fr": "« La plupart n’avaient rien oublié » : personne pour les conduire, un poste impossible à quitter, la peur d’un résultat. Une pénalité toucherait « ceux qui rencontrent le plus de difficultés ». L’équipe est divisée : « une partie » défend cette idée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "airport",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le silence commence à minuit",
+      "meta": [
+       "Aéroport de Saint-Aubin"
+      ],
+      "text": "Depuis le mois d’avril, plus aucun avion ne décolle de Saint-Aubin entre minuit et cinq heures. Pour les 14 000 habitants des communes voisines, la décision avait des airs de victoire : ils la réclamaient depuis quinze ans.\n\nSix mois plus tard, pourtant, l’association des riverains ne fête rien. Les compagnies n’ont pas renoncé à leurs vols de nuit, elles les ont déplacés. On compte désormais dix-neuf décollages entre cinq et six heures, contre sept auparavant. « Avant, on était réveillés deux ou trois fois et on se rendormait, raconte Mme Pagès, qui vit à huit cents mètres des pistes. Maintenant, la journée commence à cinq heures, pour tout le quartier. »\n\nLa direction fait valoir que le nombre total de vols est resté le même et que l’horaire est respecté à la minute près. Nul ne prétend le contraire. Les élus, quant à eux, rappellent que 1 800 emplois dépendent de l’aéroport et que des aides ont été votées pour mieux isoler les logements ; quatre cents foyers en ont déjà bénéficié.\n\nL’association ne demande pas la fermeture du site. Elle voudrait qu’à l’avenir on ne compte plus seulement les avions, mais aussi les heures de sommeil.",
+      "source": "Journal Le Courrier des Plaines"
+     },
+     "qs": [
+      {
+       "q": "Quel est, selon cet article, l’effet réel de l’interdiction ?",
+       "options": [
+        "Le bruit se concentre désormais en début de matinée.",
+        "Les compagnies ont supprimé une partie de leurs vols.",
+        "Les riverains se rendorment désormais plus facilement.",
+        "L’aéroport ne respecte pas toujours l’heure autorisée."
+       ],
+       "why": {
+        "en": "The night flights have been « déplacés »: there are « dix-neuf décollages entre cinq et six heures, contre sept auparavant ». The number of flights is the same, and the timetable is respected « à la minute près ».",
+        "fr": "Les vols de nuit ont été « déplacés » : on compte « dix-neuf décollages entre cinq et six heures, contre sept auparavant ». Le nombre de vols n’a pas changé et l’horaire est respecté « à la minute près »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "theatre",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« À la répétition, c’est moi qu’on attend »",
+      "text": "Deux fois par semaine, la salle de sport de la prison devient un théâtre. Neuf détenus y répètent une comédie de Molière, qu’ils joueront en juin devant leurs familles et une soixantaine d’invités.\n\nÀ l’origine du projet, il y a Maud Vauquelin, metteuse en scène, qui franchit ces portes depuis huit ans. On lui demande souvent si le théâtre répare les gens, s’il les empêche de recommencer. La question l’agace un peu. « Je n’en sais rien, et je ne viens pas pour cela. Je viens monter un spectacle avec des comédiens qui apprennent leur texte, discutent mes idées et ont le trac comme tout le monde. »\n\nL’administration, elle, avance des arguments plus mesurables : moins de disputes dans les couloirs les jours de répétition, davantage d’inscriptions aux cours de français. C’est d’ailleurs ce qui la décide, chaque année, à financer l’atelier.\n\nL’un des acteurs, qui joue le valet, y voit encore autre chose. « Ici, on attend tout le temps : un courrier, un avocat, une date. À la répétition, c’est moi qu’on attend. Si je ne viens pas, la scène n’existe pas. »\n\nLa représentation ne sera pas filmée. Les comédiens l’ont voulu ainsi : pour une fois, disent-ils, il faudra venir.",
+      "source": "Magazine Côté scène"
+     },
+     "qs": [
+      {
+       "q": "Comment Maud Vauquelin considère-t-elle son travail à la prison ?",
+       "options": [
+        "Comme une création artistique ordinaire",
+        "Comme une aide au retour à la vie normale",
+        "Comme une façon d’enseigner le français",
+        "Comme un remède contre les disputes"
+       ],
+       "why": {
+        "en": "She comes to « monter un spectacle » with actors who are like « tout le monde ». Whether the theatre keeps them from offending again, « je ne viens pas pour cela ». Fewer arguments and more French lessons are what the prison administration likes.",
+        "fr": "Elle vient « monter un spectacle » avec des comédiens semblables à « tout le monde ». Quant à savoir si le théâtre les empêche de recommencer, « je ne viens pas pour cela ». Les disputes et les cours de français sont les arguments de l’administration."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "bread vending machine",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« La machine ne dit pas bonjour »",
+      "meta": [
+       "Entretien avec Soraya, boulangère"
+      ],
+      "text": "Soraya tient la dernière boulangerie de Saint-Aubrac, 640 habitants. Depuis l’été, une machine rouge vend du pain jour et nuit, à deux pas de sa vitrine.\n\n– La concurrence est rude ?\n– C’est moi qui l’ai achetée ! On me l’a assez reproché. « Vous sciez la branche sur laquelle vous êtes assise », m’a dit une cliente.\n\n– Alors, pourquoi l’avoir fait ?\n– Parce que j’ai deux enfants et que je n’avais pas pris un lundi depuis six ans. Et puis, il y a l’infirmière qui rentre à vingt-deux heures, les camionneurs qui passent à cinq. Ces gens-là achetaient du pain sous plastique à la station-service. Maintenant, ils mangent le mien.\n\n– Le fabricant vous propose d’en installer trois autres dans la vallée…\n– … et de fermer la boutique, oui. J’ai fait les comptes : je gagnerais davantage.\n\n– Et cela ne vous tente pas ?\n– Une machine ne remarque pas que M. Courtois n’est pas venu depuis trois jours. Moi, je téléphone. Elle ne fait pas crédit en fin de mois, elle ne garde pas les clés du voisin. Elle me rend mes lundis, et je lui en suis très reconnaissante. Mais elle reste dehors, et moi derrière le comptoir.",
+      "source": "Magazine Villages"
+     },
+     "qs": [
+      {
+       "q": "Quelle est la position de Soraya face à cette machine ?",
+       "options": [
+        "Elle s’en félicite, sans vouloir lui céder la place.",
+        "Elle la juge responsable de la baisse de ses ventes.",
+        "Elle compte sur elle pour fermer un jour sa boutique.",
+        "Elle regrette de l’avoir achetée malgré les critiques."
+       ],
+       "why": {
+        "en": "The machine gives her back her Mondays and she is « très reconnaissante », but « elle reste dehors, et moi derrière le comptoir ». Closing the shop is the maker’s idea, which she refuses although she would earn more.",
+        "fr": "La machine lui rend ses lundis, elle en est « très reconnaissante », mais « elle reste dehors, et moi derrière le comptoir ». Fermer la boutique, c’est l’idée du fabricant ; elle refuse, alors qu’elle gagnerait davantage."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "chatty packaging",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Mon yaourt me tutoie",
+      "text": "Ce matin, mon jus d’orange m’a souhaité une belle journée. Mon yaourt m’a appelée « copine ». Quant au paquet de biscottes, il m’a confié qu’il était né « dans une petite cuisine, avec plein d’amour dedans ».\n\nJe vis seule ; je devrais être ravie de toute cette compagnie. Seulement, j’ai voulu poser au yaourt une question simple : combien de sucre ? Il a fallu le retourner, chercher mes lunettes, puis une lampe, et déchiffrer, dans un pli, une ligne grise sur fond gris. Quatre morceaux par pot. Là, plus de « copine », plus de point d’exclamation. Quant à la petite cuisine, elle occupe douze hectares et livre dix-sept pays.\n\nJe n’ai rien contre l’humour, et j’admets qu’une brique de soupe qui raconte des blagues est plus gaie qu’une brique de soupe. Il m’est même arrivé de rire. Mais j’ai remarqué que, dans la vie, les gens qui vous tapent sur l’épaule avant de vous dire leur nom ont souvent quelque chose à vous faire signer.\n\nUn paquet n’est pas obligé d’être mon ami. Il lui suffit d’être lisible. Et puis, un ami, je préfère qu’il ne se périme pas le 12.",
+      "source": "Magazine Horizons, « Le billet du vendredi »"
+     },
+     "qs": [
+      {
+       "q": "Que reproche l’auteure à ces emballages bavards ?",
+       "options": [
+        "De cacher l’essentiel sous un ton complice",
+        "De manquer d’humour malgré leurs efforts",
+        "De rendre plus chers des produits ordinaires",
+        "De déranger ceux qui préfèrent manger seuls"
+       ],
+       "why": {
+        "en": "The yoghurt calls her « copine », but its sugar is « une ligne grise sur fond gris »: a package only has to be « lisible ». She has nothing against humour, she even laughed, and she says nothing about prices.",
+        "fr": "Le yaourt l’appelle « copine », mais le sucre tient dans « une ligne grise sur fond gris » : il suffit à un paquet « d’être lisible ». Elle n’a rien contre l’humour, elle a même ri, et ne parle pas des prix."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "adoption",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Vingt-sept ans, et deux parents de plus",
+      "text": "Au tribunal, la juge a relu deux fois la date de naissance. Kadiatou a vingt-sept ans, un métier, un appartement. Et, depuis le 12 mai, deux parents de plus.\n\nElle avait neuf ans quand elle est arrivée chez Monique et Alain Morin, qui accueillaient des enfants confiés par les services sociaux. Elle devait y rester six mois ; elle y a passé neuf ans. À sa majorité, l’aide publique s’est arrêtée, pas les dimanches autour de la table. « Sur le papier, nous n’étions plus rien les uns pour les autres, résume-t-elle. Dans les faits, j’avais toujours ma clé. »\n\nL’adoption d’un adulte, possible dans plusieurs pays, ne ressemble pas à celle d’un enfant. Nul besoin de prouver que l’on saura l’élever : c’est déjà fait. Kadiatou garde son nom, auquel s’ajoute celui des Morin, et n’a rompu avec personne : sa mère, qu’elle voit régulièrement, a été la première prévenue.\n\nPourquoi cette démarche, si rien ne change au quotidien ? Monique pense à l’héritage, à la maison. Kadiatou, elle, raconte l’hiver où Alain a été opéré. À l’accueil de l’hôpital, on lui avait demandé : « Vous êtes de la famille ? » Elle avait hésité. « Je ne veux plus avoir à réfléchir avant de répondre. »",
+      "source": "Magazine Liens"
+     },
+     "qs": [
+      {
+       "q": "Que cherchait surtout Kadiatou en se faisant adopter ?",
+       "options": [
+        "À faire reconnaître un lien ancien",
+        "À recevoir un jour la maison des Morin",
+        "À prendre ses distances avec sa mère",
+        "À retrouver une aide des services sociaux"
+       ],
+       "why": {
+        "en": "At the hospital, she did not know if she was « de la famille »: she wants the law to say what is already true. It is Monique who thinks of « l’héritage », and Kadiatou sees her mother « régulièrement ».",
+        "fr": "À l’hôpital, elle ne savait pas si elle était « de la famille » : elle veut que la loi dise ce qui est déjà vrai. C’est Monique qui pense « à l’héritage », et Kadiatou voit sa mère « régulièrement »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plastic in lakes",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le lac où personne ne va",
+      "text": "L’eau est si claire que l’on distingue les cailloux à six mètres de fond. Aucun village, aucune route, aucune barque : à 2 100 mètres d’altitude, ce petit lac alpin devait servir de point de comparaison. En bas, dans la vallée, une équipe de recherche mesurait la pollution ; en haut, elle s’attendait à ne presque rien trouver.\n\nC’est le contraire qui s’est produit. L’eau prélevée là-haut contenait presque autant de fragments de plastique que celle des deux grands lacs touristiques étudiés plus bas. Leur nature, en revanche, différait. Dans la vallée dominaient les débris d’emballages. En altitude, il s’agissait surtout de fibres synthétiques, plus fines qu’un cheveu.\n\n« Personne n’est monté laver son pull dans ce lac », observe la géologue Hélène Dufresne, qui a coordonné l’étude. Ces fibres s’échappent de nos vêtements quand nous les portons ou les lavons. Le vent les emporte, la pluie et la neige les déposent, parfois à des centaines de kilomètres.\n\nLes ramassages de déchets organisés chaque printemps sur les rives restent utiles, souligne l’équipe, ne serait-ce que pour les oiseaux. Mais il serait illusoire d’en attendre davantage. Le plastique des sommets ne se ramasse pas : il faudrait l’empêcher de partir, c’est-à-dire revoir la fabrication des tissus.",
+      "source": "Magazine Sciences et rivages"
+     },
+     "qs": [
+      {
+       "q": "Quelle conclusion peut-on tirer de cette étude ?",
+       "options": [
+        "La pollution d’un lac peut venir de très loin.",
+        "Les promeneurs salissent les lacs de montagne.",
+        "Le nettoyage des rives ne sert plus à rien.",
+        "Les lacs d’altitude échappent encore au plastique."
+       ],
+       "why": {
+        "en": "The wind carries the fibres « parfois à des centaines de kilomètres », to a lake with « aucune route, aucune barque ». Walkers are not the cause, and cleaning the shores is still useful: the events « restent utiles ».",
+        "fr": "Le vent transporte les fibres « parfois à des centaines de kilomètres », jusqu’à un lac sans « aucune route, aucune barque ». Les promeneurs n’y sont pour rien, et les ramassages « restent utiles »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "instruction manuals",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Elle écrit ce que personne ne lit",
+      "text": "« Placez la pièce C dans l’encoche D. » Cette phrase a forcément un auteur. C’est peut-être Judith Kerbrat. Depuis dix-huit ans, elle rédige des modes d’emploi : étagères, poussettes, machines à café. Trois clients sur quatre, elle le sait, ne les ouvriront qu’après avoir échoué.\n\nAu début, elle cherchait le mot juste. Puis elle a demandé à observer des gens ordinaires en train de monter un lit. « J’en ai vu douze se tromper au même endroit. J’aurais pu ajouter une phrase en gras. Mais si douze personnes se trompent, c’est que deux planches se ressemblent trop. » Elle l’a écrit aux ingénieurs, qui l’ont d’abord poliment ignorée, puis invitée.\n\nAujourd’hui, elle passe autant de temps à l’atelier qu’à son clavier. On lui soumet les prototypes ; elle signale ce qui demanderait trop d’explications. La pièce est alors modifiée : un bord arrondi, une couleur, une vis qui n’entre que d’un côté. La notice de la dernière poussette tient sur une page, contre onze auparavant.\n\nNe supprime-t-elle pas peu à peu son propre emploi ? La question la fait rire. « Une phrase en moins, c’est souvent deux jours de travail en plus. Simplement, cela ne se voit pas. »",
+      "source": "Magazine Métiers et gens"
+     },
+     "qs": [
+      {
+       "q": "Comment le travail de Judith Kerbrat a-t-il évolué ?",
+       "options": [
+        "Elle participe désormais à la conception des objets.",
+        "Elle rédige désormais des avertissements plus visibles.",
+        "Elle apprend désormais aux clients à monter leurs meubles.",
+        "Elle confie désormais ses textes aux ingénieurs."
+       ],
+       "why": {
+        "en": "« On lui soumet les prototypes », and the part « est alors modifiée » after her remarks. She chose not to add « une phrase en gras »: she prefers to change the object rather than the text.",
+        "fr": "« On lui soumet les prototypes » et la pièce « est alors modifiée » après ses remarques. Elle a renoncé à « ajouter une phrase en gras » : elle préfère faire changer l’objet plutôt que le texte."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "girls in sport",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "À quatorze ans, elles raccrochent les baskets",
+      "text": "Entre douze et seize ans, les filles sont bien plus nombreuses que les garçons à quitter leur club de sport. Les dirigeants ont longtemps accusé les devoirs, les écrans ou un simple manque de motivation. Personne, semble-t-il, n’avait songé à poser la question aux intéressées.\n\nC’est ce qu’a fait une équipe de sociologues auprès de six cents anciennes joueuses. Le manque de temps arrive loin derrière. Ce qu’elles décrivent d’abord, c’est un moment précis : vers treize ans, on cesse de s’entraîner entre amies pour former la meilleure équipe possible. Celles qui passent leurs samedis sur le banc comprennent vite le message. S’y ajoutent des tenues choisies sans elles et des vestiaires où l’on se sent observée.\n\nÀ Gatineau, un club de soccer a pris ces réponses au sérieux. À côté de l’équipe de compétition, il en a créé une autre, sans classement, où chacune joue le même nombre de minutes. Vingt-trois adolescentes sont revenues la première année. « On craignait que tout le monde choisisse la facilité, reconnaît l’entraîneur. En réalité, l’équipe de compétition n’a perdu personne. On y court même un peu plus, depuis que celles qui y sont l’ont vraiment voulu. »",
+      "source": "Magazine Terrain libre"
+     },
+     "qs": [
+      {
+       "q": "D’après l’enquête, qu’est-ce qui pousse surtout ces adolescentes à partir ?",
+       "options": [
+        "Une sélection qui les décourage",
+        "Un emploi du temps trop chargé",
+        "Des entraînements trop faciles",
+        "Une passion nouvelle pour les écrans"
+       ],
+       "why": {
+        "en": "They leave when the club wants « la meilleure équipe possible » and they stay « sur le banc ». Lack of time comes « loin derrière », and the screens are only what the managers used to blame.",
+        "fr": "Elles partent quand le club veut « la meilleure équipe possible » et qu’elles restent « sur le banc ». Le manque de temps arrive « loin derrière », et les écrans sont seulement ce que les dirigeants accusaient."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 30 to 35",
+    "fr": "Questions 30 à 35"
+   },
+   "say": "Lisez ces textes d’opinion et d’analyse. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "the last slice",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La dernière part",
+      "text": "Il reste une part de tarte. Nous sommes huit, nous l’avons tous vue, et la conversation vient de perdre un peu de son naturel. Quelqu’un déclare qu’il n’en peut plus. Un autre propose de la couper en deux ; on la coupe ; il en reste deux, dont personne ne veut davantage.\n\nOn se moque volontiers de ce cérémonial. Les esprits pratiques n’y voient qu’une hypocrisie de plus, et les arguments ne leur manquent pas : la part finira au réfrigérateur, puis à la poubelle, alors que trois convives au moins en mouraient d’envie. Mes neveux, eux, ont réglé la question. Ils ouvrent une application, une roue tourne, un nom s’affiche. C’est juste, c’est rapide, et le dessert y a perdu ce qu’il avait de meilleur.\n\nCar enfin, que se passe-t-il autour de ce plat ? Pendant quelques minutes, huit personnes se demandent ce que désirent les sept autres. On se souvient que Claire n’a presque rien pris, que Samuel reprend la route, que la cuisinière n’a pas eu le temps de s’asseoir. Je connais peu de réunions où l’on fasse autant de cas de son voisin.\n\nIl existe, bien sûr, des tables où la dernière part disparaît sans un mot, dans l’assiette du plus rapide. J’y ai dîné. On y mange très chaud.\n\nJe ne prétends pas qu’il faille laisser sécher les tartes par délicatesse. Que quelqu’un finisse par céder, c’est même la règle ; encore faut-il qu’on l’ait prié deux fois, et qu’il ait protesté un peu. Hier soir, c’est tombé sur moi. Je me suis sacrifié. Elle était aux poires.",
+      "source": "Magazine Horizons, page « Débats »"
+     },
+     "qs": [
+      {
+       "q": "Pour l’auteur, qu’est-ce qui fait la valeur de ces hésitations ?",
+       "options": [
+        "Chacun y prête attention aux envies des autres.",
+        "Chacun y apprend à se passer de ce qu’il aime.",
+        "Le dessert finit par être partagé équitablement.",
+        "Elles évitent de vexer celle qui a fait la cuisine."
+       ],
+       "why": {
+        "en": "For a few minutes, « huit personnes se demandent ce que désirent les sept autres »: that is what the dessert « avait de meilleur ». The fair way is the nephews’ wheel, which spoils this moment, and the author does not praise going without: in the end, he eats the slice.",
+        "fr": "Pendant quelques minutes, « huit personnes se demandent ce que désirent les sept autres » : voilà ce que le dessert « avait de meilleur ». Le partage juste, c’est la roue des neveux, qui gâche ce moment ; et l’auteur ne vante pas la privation, puisqu’il finit par manger la part."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "town planning",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Asseyez-vous, si vous pouvez",
+      "text": "La place de la Fontaine a été entièrement rénovée au printemps. Elle est superbe en photo : pierre claire, jeunes arbres, éclairage discret. Il faut y passer un peu de temps pour remarquer ce qui manque, et c’est justement là la difficulté, puisqu’on ne sait plus où s’y asseoir.\n\nLes onze bancs de bois ont cédé la place à quatre « assises individuelles », des cubes de granit légèrement inclinés. Ce mobilier, indique la mairie, a été pensé pour « favoriser la fluidité des parcours ». Traduisons : on peut s’y poser quatre minutes, pas cinq.\n\nLes services municipaux se défendent d’avoir voulu écarter qui que ce soit. Il y avait eu des plaintes, concèdent-ils : des groupes qui s’attardaient, un homme qui dormait là certains soirs. Depuis les travaux, les plaintes ont cessé. Le problème a donc été réglé : l’homme dort maintenant sous le porche de la poste, dont la municipalité étudie la rénovation.\n\nOn n’avait pas pensé aux autres. Les retraités qui se reposaient là en revenant du marché font désormais le trajet d’une traite, ou ne le font plus. À la sortie de l’école, les parents échangent trois mots debout, puis rentrent. Les terrasses des cafés, elles, ne désemplissent pas : on y est fort bien assis, pourvu que l’on consomme.\n\nLa ville a reçu pour cette place un prix d’aménagement. Le jury, venu un matin de mai, a salué « un espace ouvert à tous ». Il paraît qu’il a visité les lieux debout.",
+      "source": "Journal La Gazette des deux rives"
+     },
+     "qs": [
+      {
+       "q": "Que dénonce l’auteur de cet article ?",
+       "options": [
+        "Un aménagement qui fait fuir une partie des habitants",
+        "Un aménagement décidé contre l’avis des services de la ville",
+        "Un aménagement trop cher pour une place aussi petite",
+        "Un aménagement réclamé par les patrons de café"
+       ],
+       "why": {
+        "en": "Without benches, the pensioners do the journey in one go « ou ne le font plus », the parents go home and the man who slept there had to move: the jury’s « espace ouvert à tous » is ironic here. Nothing is said about the cost, and the cafés asked for nothing.",
+        "fr": "Sans bancs, les retraités font le trajet d’une traite « ou ne le font plus », les parents rentrent, l’homme qui dormait là a dû partir : « un espace ouvert à tous » est donc cité avec ironie. Il n’est question ni du coût ni d’une demande des cafés."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "recruitment",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Vivement intéressé",
+      "text": "Il est un genre littéraire que des millions de gens pratiquent sans espoir d’être publiés : la lettre de motivation. Ses règles sont aussi strictes que celles du sonnet. On y est « vivement intéressé », on y possède « un réel sens du contact », on y rêve depuis l’enfance de rejoindre une entreprise de robinetterie dont on ignorait l’existence la veille au soir.\n\nPersonne n’est dupe. Le candidat sait qu’il enjolive ; le recruteur sait que le candidat le sait. J’ai longtemps été ce recruteur, et j’avoue que je lisais ces pages comme on écoute les consignes de sécurité en avion : d’un air concerné, en pensant à autre chose. Un logiciel les rédige à présent en huit secondes, un autre les trie en deux. Bientôt, des machines échangeront entre elles des politesses.\n\nFallait-il donc supprimer l’exercice ? Nous l’avons fait, et nous en étions assez fiers. Au bout d’un an, nous nous sommes aperçus que défilaient dans nos bureaux les mêmes profils, issus des mêmes écoles : privés de tout le reste, nous avions retenu ce qu’un CV sait montrer, c’est-à-dire des noms connus. Or quelques-unes de mes meilleures recrues, autrefois, je les devais à une phrase maladroite, une seule, qui ne venait d’aucun modèle : quelqu’un y expliquait un trou de trois ans, ou pourquoi il quittait un métier qu’il aimait.\n\nJ’ai donc rétabli la lettre, en la limitant à cinq lignes et en y interdisant la motivation. « Racontez-nous ce que votre CV ne dit pas. » Les réponses sont inégales. Du moins, je les lis.",
+      "source": "Revue Le Travail en questions"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi l’auteur a-t-il rétabli la lettre ?",
+       "options": [
+        "Le CV seul favorisait toujours les mêmes candidats.",
+        "Les logiciels écartaient trop de bons candidats.",
+        "Les candidats se plaignaient de ne plus pouvoir s’expliquer.",
+        "Les lettres reçues étaient devenues plus sincères."
+       ],
+       "why": {
+        "en": "With the CV only, the firm saw « les mêmes profils, issus des mêmes écoles ». The software writes and sorts letters, but he never says that it rejected good people, and the candidates did not complain.",
+        "fr": "Avec le seul CV, l’entreprise voyait défiler « les mêmes profils, issus des mêmes écoles ». Les logiciels rédigent et trient les lettres, mais l’auteur ne dit pas qu’ils écartaient de bons candidats, et personne ne s’est plaint."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "research",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Ce qui reste dans les tiroirs",
+      "text": "Une équipe cherche pendant trois ans si une plante réduit la fatigue. Réponse : non. Que devient ce « non » ? Dans la plupart des cas, rien. Il rejoint un tiroir. Les revues préfèrent les découvertes ; les chercheurs, qui le savent, ne prennent souvent même plus la peine de soumettre le reste.\n\nOn aurait tort de n’y voir qu’une injustice faite à des gens consciencieux. Supposons que vingt laboratoires testent la même plante sans se concerter. Par le seul jeu du hasard, il se peut que l’un d’eux observe un effet. Lui publiera ; les dix-neuf autres se tairont. Le lecteur, de bonne foi, conclura que la plante agit, preuve à l’appui, sans que personne ait triché. C’est là le plus troublant : l’erreur ne se trouve dans aucun article, elle réside dans ceux qui manquent.\n\nDes remèdes existent. Certaines revues examinent désormais un projet sur sa seule méthode, avant que les résultats soient connus, et s’engagent à les publier quels qu’ils soient. Les premières comparaisons sont instructives : dans ces conditions, les hypothèses confirmées deviennent nettement plus rares. Les chercheurs n’ont pas perdu la main ; on voit simplement ce que l’on ne montrait pas.\n\nReste à convaincre ceux qui financent. Payer une découverte, ils y consentent volontiers ; payer pour apprendre qu’il n’y avait rien à découvrir leur paraît un gaspillage. Ils oublient ce que coûte, chaque année, la recherche de ce que d’autres savent déjà introuvable.",
+      "source": "Revue Méthode"
+     },
+     "qs": [
+      {
+       "q": "Quel danger l’auteur juge-t-il le plus inquiétant ?",
+       "options": [
+        "Des études honnêtes peuvent conduire à une erreur.",
+        "Des chercheurs arrangent leurs résultats pour être publiés.",
+        "Des revues acceptent des projets sans regarder leur méthode.",
+        "Des laboratoires rivaux se volent leurs découvertes."
+       ],
+       "why": {
+        "en": "« Le plus troublant » is that the reader is wrong « sans que personne ait triché »: the only study published is the one that found something by chance. The journals, on the contrary, look at a project « sur sa seule méthode ».",
+        "fr": "« Le plus troublant », c’est que le lecteur se trompe « sans que personne ait triché » : on ne publie que l’étude qui a observé un effet par hasard. Les revues citées, au contraire, jugent un projet « sur sa seule méthode »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cooking",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La grammaire des plats",
+      "meta": [
+       "Extrait d’un essai"
+      ],
+      "text": "On répète que la cuisine est un langage, et l’on pense d’ordinaire au vocabulaire : ici le mil, là le beurre, ailleurs le piment. C’est confondre une langue avec son dictionnaire. Ce qui fait qu’un repas « parle », ce n’est pas la liste de ses ingrédients, mais l’ordre dans lequel on les sert, ce que l’on met ensemble et, plus encore, ce que l’on ne mettrait jamais ensemble. Une cuisine a sa grammaire et, comme toute grammaire, elle ne se remarque guère que lorsqu’on l’enfreint.\n\nJ’en ai fait l’expérience à Bamako, le jour où j’ai voulu cuisiner pour mes hôtes. J’avais acheté les bons produits, au bon marché, sur les conseils de la bonne vendeuse. On mangea, on me félicita. Puis la grand-mère demanda, avec beaucoup de douceur, quand viendrait le repas. J’avais aligné des mots ; il manquait la phrase.\n\nDe là vient que les recettes voyagent si bien et les repas si mal. N’importe qui peut emporter une recette, comme on emporte un mot dans ses bagages ; on le glisse dans sa propre syntaxe, où il fait son petit effet. Les cartes des restaurants à la mode sont pleines de ces mots étrangers, prononcés avec assurance par des gens qui n’ont jamais eu à demander leur chemin.\n\nJe ne plaide pas pour la pureté : les langues vivantes empruntent, et la plupart des plats que l’on croit éternels ont commencé par être des fautes. Je remarque seulement que ceux qui les ont fait entrer dans l’usage étaient rarement des touristes. C’étaient des gens obligés de vivre dans les deux langues."
+     },
+     "qs": [
+      {
+       "q": "Que pense l’auteur des mélanges entre les cuisines ?",
+       "options": [
+        "Ils s’imposent grâce à ceux qui vivent entre deux cultures.",
+        "Ils menacent des traditions qu’il serait temps de protéger.",
+        "Ils exigent que l’on respecte à la lettre la recette d’origine.",
+        "Ils sont l’œuvre des restaurants à la mode, et d’eux seuls."
+       ],
+       "why": {
+        "en": "The mixtures that lasted came from « des gens obligés de vivre dans les deux langues ». He does not defend « la pureté », and he laughs at the fashionable restaurants, which only borrow a word here and there.",
+        "fr": "Les mélanges qui ont duré viennent de « gens obligés de vivre dans les deux langues ». L’auteur ne « plaide pas pour la pureté » et se moque des restaurants à la mode, qui se contentent d’emprunter un mot ici ou là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "progress",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La clé de l’ancienne porte",
+      "meta": [
+       "Éditorial"
+      ],
+      "text": "Il y a deux manières de ne pas réfléchir devant une nouveauté : applaudir et s’indigner. La première a pour elle l’enthousiasme ; la seconde se pare volontiers du beau nom de prudence. C’est lui faire trop d’honneur.\n\nL’indigné a raison à peu de frais. Il a prédit que le train rendrait malades ses voyageurs et que le téléphone tuerait la conversation ; s’est-il trompé, nul ne lui en tient rigueur, puisqu’il voulait notre bien. Refuser ne l’oblige à rien, pas même à regarder ce que coûte le refus. Car ce que l’on n’a pas fait a aussi ses victimes ; elles ont seulement la discrétion d’ignorer qu’on aurait pu les aider.\n\nLa vraie prudence est plus exigeante, et moins photogénique. Elle ne demande pas : « Est-ce dangereux ? », car tout l’est, à commencer par l’escalier. Elle demande : « Si nous nous trompons, d’où pourrons-nous repartir ? » À ce compte, bien des innovations qui effraient mériteraient d’être essayées dès demain, à petite échelle, quitte à être abandonnées en juin. D’autres, que l’on adopte sans débat parce qu’elles sont commodes, devraient nous arrêter longtemps : ce sont celles après lesquelles on démonte l’ancien système, on se sépare de ceux qui savaient s’en servir, et l’on découvre un matin que le choix n’en est plus un.\n\nOn reconnaît donc le prudent à ce qu’il dit rarement non. Il dit : pas comme cela, pas partout à la fois, et gardez la clé de l’ancienne porte. C’est une réponse qui déçoit tout le monde. Elle a le mérite de laisser la question ouverte.",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Pour l’auteur, en quoi consiste la vraie prudence ?",
+       "options": [
+        "À préserver la possibilité de changer d’avis",
+        "À écarter ce dont on ignore les dangers",
+        "À attendre que d’autres fassent l’essai avant nous",
+        "À se méfier d’abord des inventions qui font peur"
+       ],
+       "why": {
+        "en": "To keep « la clé de l’ancienne porte » is to be able to turn back. The author would try frightening inventions « dès demain, à petite échelle »; what worries him is the convenient ones, after which « le choix n’en est plus un ».",
+        "fr": "Garder « la clé de l’ancienne porte », c’est pouvoir revenir en arrière. L’auteur essaierait « dès demain, à petite échelle » les innovations qui effraient ; il redoute plutôt les plus commodes, après lesquelles « le choix n’en est plus un »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 36 to 39",
+    "fr": "Questions 36 à 39"
+   },
+   "say": "Lisez ces textes littéraires et ces extraits d’essais. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "C2",
+     "topic": "family home",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La visite",
+      "meta": [
+       "Extrait d’un récit"
+      ],
+      "text": "C’est moi qui ai proposé de faire visiter la maison. L’agence s’en chargeait fort bien, mais j’ai prétendu que personne ne connaissait mieux que moi l’emplacement du compteur.\n\nIls étaient jeunes, polis, disposés à tout aimer. Je leur ai montré d’abord la fissure du salon. Elle ne figurait pas dans l’annonce ; il m’a paru honnête de la signaler. Elle n’a pas bougé depuis quarante ans, mais j’ai dit « pour le moment », et j’ai laissé un silence. J’ai parlé de l’humidité du cellier, de l’école du village, qui allait sans doute perdre une classe, du voisin, un homme charmant, et de son coq. Devant la chaudière, je me suis surpris à soupirer. Mon frère, qui a besoin de sa part, m’aurait étranglé.\n\nLa jeune femme hochait la tête avec gravité et caressait du bout des doigts tout ce que je dénigrais. À l’étage, elle s’est arrêtée devant le chambranle où notre mère nous mesurait chaque premier janvier. J’ai expliqué qu’un coup de ponceuse, une couche de peinture, et il n’y paraîtrait plus. J’avais la voix de quelqu’un qui rend service.\n\n— On ne touchera pas à ça, a-t-elle dit.\n\nJ’ai trouvé la remarque indiscrète.\n\nDans le jardin, son mari a voulu savoir pourquoi nous vendions. J’ai répondu que la maison était trop grande, ce qui est la vérité, et qu’il fallait bien tourner la page, ce qui est une expression. Puis j’ai oublié de leur montrer la source, au fond, derrière les noisetiers : la seule chose, à la réflexion, dont je n’aurais su dire aucun mal. Je ne m’en suis avisé qu’après leur départ, en refermant le portail à double tour, comme si l’on pouvait encore nous prendre quelque chose.\n\nIls ont téléphoné le soir même. Ils la prenaient, sans discuter le prix. J’ai dit à mon frère que j’étais soulagé."
+     },
+     "qs": [
+      {
+       "q": "Comment comprendre l’attitude du narrateur pendant la visite ?",
+       "options": [
+        "Il essaie, sans se l’avouer, de décourager les acheteurs.",
+        "Il tient, par souci d’honnêteté, à ne rien cacher aux acheteurs.",
+        "Il espère, en se montrant franc, vendre un peu plus vite.",
+        "Il cherche, par rancune, à priver son frère de sa part."
+       ],
+       "why": {
+        "en": "He insists on every fault, adds « pour le moment » about a crack forty years old, and has « oublié » to show the spring, the only thing he could not criticise: that is not honesty. He tells himself that he « rend service ». His brother would be furious, but there is no sign of resentment.",
+        "fr": "Il insiste sur chaque défaut, ajoute « pour le moment » à propos d’une fissure vieille de quarante ans et a « oublié » de montrer la source, la seule chose sans défaut : ce n’est pas de l’honnêteté. Il se donne l’air de « quelqu’un qui rend service ». Son frère serait furieux, mais rien n’indique une rancune."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C2",
+     "topic": "hospitality",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La porte et le seuil",
+      "meta": [
+       "Extrait d’un essai"
+      ],
+      "text": "On voudrait que l’hospitalité fût sans règles, comme on voudrait que l’amour fût sans calcul, et c’est à cela qu’on reconnaît ceux qui n’ont jamais reçu personne plus de trois jours. Toutes les sociétés qui en ont fait une vertu en ont fait d’abord un protocole : on y sait qui offre l’eau, où s’assied l’étranger, combien de temps il est malséant de lui demander son nom, et à partir de quel matin il lui reviendra de porter le bois. Ces prescriptions ne refroidissent pas l’accueil ; elles le mettent à la portée des gens ordinaires, c’est-à-dire de gens qui, certains soirs, n’en ont pas envie.\n\nSupprimons-les, au nom de la spontanéité : il ne reste que l’humeur du maître de maison. L’étranger n’est plus un hôte, il est un chanceux. Il lui faudra plaire, remercier un peu trop, guetter sur les visages l’instant où il commence à peser. Rien n’est moins hospitalier qu’une porte ouverte par pure bonté : elle rappelle à chaque instant qu’elle pourrait se fermer.\n\nJe n’ignore pas ce que l’on peut m’opposer. La règle, on ne le sait que trop, sert aussi à tenir dehors : elle compte, elle trie, elle réclame des papiers, et celui qui l’applique dort d’autant mieux qu’il n’a rien décidé. Il est des formulaires qui ne sont que des portes claquées à voix basse. J’en conviens, et je n’y vois pas une raison de les remplacer par des sourires.\n\nCar la question n’est pas de savoir s’il faut une règle, mais qui elle oblige. Celle des anciens liait d’abord celui qui possède le toit. Les nôtres, pour la plupart, n’obligent plus que celui qui frappe. Nous n’avons pas trop de règles ; nous les avons retournées."
+     },
+     "qs": [
+      {
+       "q": "Que l’auteur concède-t-il à ceux qui se méfient de la règle ?",
+       "options": [
+        "Elle permet d’exclure en toute bonne conscience.",
+        "Elle finit par refroidir l’accueil le plus sincère.",
+        "Elle pesait autrefois sur le seul étranger.",
+        "Elle remplace mal la bonté du maître de maison."
+       ],
+       "why": {
+        "en": "« J’en conviens »: he admits that the rule « sert aussi à tenir dehors » and that the person who applies it « dort d’autant mieux ». But he denies that rules « refroidissent » the welcome, and says that the old rule bound first « celui qui possède le toit ».",
+        "fr": "« J’en conviens » : il admet que la règle « sert aussi à tenir dehors » et que celui qui l’applique « dort d’autant mieux ». En revanche, il nie que les règles « refroidissent » l’accueil et rappelle que l’ancienne liait d’abord « celui qui possède le toit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C2",
+     "topic": "house-sitting",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Comme chez moi",
+      "meta": [
+       "Extrait d’une nouvelle"
+      ],
+      "text": "M. Delcourt partait trois mois et cherchait quelqu’un de sérieux. Je le suis. Il m’a remis les clés de la villa, la liste des plantes, le numéro du plombier, et m’a prié de faire comme chez moi, formule que j’ai toujours tenue pour une manière polie de demander le contraire.\n\nLa première semaine, j’ai donc dormi sur un lit de camp, dans le bureau, et mangé mes conserves debout. Je ne touchais à rien ; j’arrosais. Mais on ne garde bien que ce que l’on connaît. Un soir d’orage, il a fallu surveiller les volets de la grande chambre et, tant qu’à surveiller, autant que ce fût allongé. Le fauteuil du salon grinçait : je m’y suis assis chaque jour, afin de m’assurer que cela n’empirait pas. Par scrupule, j’ai mangé dans l’argenterie, qui s’abîme à ne pas servir.\n\nIl y avait aussi des négligences, que je relève sans malveillance. Les livres étaient rangés par taille. Un paysage affreux assombrissait l’escalier ; je l’ai mis à l’abri, à la cave. Le rosier du perron bouchait la vue, et le facteur, à qui je m’en étais ouvert, était de mon avis. Il me saluait déjà par mon nom. Quant aux voisins, que M. Delcourt m’avait dépeints comme des ours, ils ont pris l’habitude de venir le jeudi.\n\nJ’avais noté dans un cahier, jour après jour, tout ce que je faisais pour lui. Je comptais le lui remettre. À la relecture, il m’a semblé qu’il y manquait un mot de remerciement, et que ce n’était pas à moi de l’écrire.\n\nIl est rentré le 30 septembre, bronzé, un peu perdu, sa valise à la main. Il regardait l’escalier, le perron, les livres. Je l’ai fait asseoir ; il ne faut pas brusquer les gens qui arrivent. Puis je lui ai demandé, de mon ton le plus aimable, combien de temps il pensait rester."
+     },
+     "qs": [
+      {
+       "q": "Que laisse entendre la dernière phrase du texte ?",
+       "options": [
+        "Le narrateur se prend pour le maître des lieux.",
+        "Le narrateur craint d’avoir mal rempli sa tâche.",
+        "M. Delcourt s’apprête à repartir en voyage.",
+        "M. Delcourt songe à renvoyer son gardien."
+       ],
+       "why": {
+        "en": "One asks a guest « combien de temps il pensait rester », not the owner of the house. After the big bedroom, the silverware and the neighbours’ Thursdays, the narrator has settled in; he even expects « un mot de remerciement », so he fears nothing.",
+        "fr": "On demande à un invité, non au propriétaire, « combien de temps il pensait rester ». Après la grande chambre, l’argenterie et les jeudis des voisins, le narrateur s’est installé ; il attend même « un mot de remerciement », il ne craint donc rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C2",
+     "topic": "maps",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Le pays qui ressemble à sa carte",
+      "meta": [
+       "Extrait d’un essai"
+      ],
+      "text": "Il est entendu que la carte n’est pas le territoire ; on le répète avec l’air d’avoir échappé à un piège. La formule est juste, et parfaitement inoffensive : qui a jamais tenté de planter sa tente sur une feuille de papier ? Le danger n’est pas que nous prenions la carte pour le pays. Il est que le pays, à la longue, se mette à lui ressembler.\n\nVoyez cette petite route que nos appareils de guidage ont décrétée plus courte de quatre minutes. Elle traversait un hameau dont personne ne parlait ; elle y déverse à présent deux mille voitures par jour. La commune a posé des ralentisseurs, les enfants ne jouent plus dehors, l’auberge a fermé ; une autre a ouvert, pour automobilistes. La carte n’avait pas menti. Elle avait fait mieux : elle s’était rendue vraie.\n\nIl en va de même de toute description qui jouit de quelque autorité. Un quartier que l’on classe « difficile » le devient, ne serait-ce que dans l’œil de celui qui hésite à y louer. Une frontière tracée à la règle, un après-midi, dans un bureau, par des gens pressés d’aller dîner, finit par avoir ses douaniers, ses chansons et ses nostalgiques. Le géographe scrupuleux corrigera les contours ; il ne songera pas toujours à se demander ce que son trait est en train de faire.\n\nJe me garde d’en conclure qu’il faudrait ranger les cartes. On ne marche pas longtemps sans elles, et ceux qui se vantent de n’en avoir pas besoin suivent d’ordinaire celle d’un autre. Mais j’aimerais qu’à côté de l’échelle et de la légende figurât, dans un angle, une troisième mention : l’usage que l’on compte en faire, et par qui. Elle tiendrait en une ligne. Elle serait, je le crains, la seule que personne ne voudrait signer."
+     },
+     "qs": [
+      {
+       "q": "Quelle idée l’auteur défend-il dans ce texte ?",
+       "options": [
+        "Décrire un lieu, c’est déjà agir sur lui.",
+        "On confond trop souvent l’image et la réalité.",
+        "Une carte doit être corrigée sans relâche.",
+        "Mieux vaut découvrir un pays sans carte."
+       ],
+       "why": {
+        "en": "The map « s’était rendue vraie »: the road, the « difficile » district and the frontier changed because somebody described them. To take the map for the country is the danger he puts aside at once (« Le danger n’est pas… »), and he does not want to « ranger les cartes ».",
+        "fr": "La carte « s’était rendue vraie » : la route, le quartier dit « difficile », la frontière ont changé parce qu’on les a décrits. Prendre la carte pour le pays est justement le danger qu’il écarte (« Le danger n’est pas… »), et il ne veut pas « ranger les cartes »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

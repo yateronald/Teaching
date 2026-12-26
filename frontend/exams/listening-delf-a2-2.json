@@ -1,0 +1,465 @@
+{
+  "id": "listening-delf-a2-2",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A2",
+  "n": 2,
+  "seconds": 1200,
+  "theme": {
+    "en": "A train in two parts, a grandmother who runs, a photo competition, badminton between colleagues",
+    "fr": "Un train en deux parties, une grand-mère qui court, un concours de photos, du badminton entre collègues"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: two crossed badminton rackets, one cobalt and one saffron, with a large cream shuttlecock standing between them, a small coral camera, a closed cobalt umbrella and a tiny cream train with two carriages on a curved rail. One short headline in bold cream letters, at the top: \"TOUS AU BADMINTON\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – Public announcements", "fr": "Exercice 1 – Des annonces publiques" },
+      "say": "Vous allez entendre six annonces dans des lieux publics. Pour chaque annonce, lisez la question, écoutez, puis choisissez la bonne réponse.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "transport",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the station: a change of platform", "fr": "À la gare : un changement de voie" },
+            "lines": [
+              { "v": "f1", "t": "Votre attention, s’il vous plaît. Le train de neuf heures douze pour Nantes change de voie. Il ne part plus de la voie deux, mais de la voie six. Vous avez huit minutes ! L’ascenseur est en panne : prenez l’escalier, en face de la boulangerie." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que doivent faire les voyageurs pour Nantes ?",
+              "options": ["Changer de voie par l’escalier.", "Attendre le train à la voie deux.", "Prendre l’ascenseur jusqu’au train."],
+              "points": 1,
+              "why": {
+                "en": "The train leaves from « la voie six », not from « la voie deux », and you must take the stairs: « prenez l’escalier ». The lift « est en panne ».",
+                "fr": "Le train part de « la voie six », pas de « la voie deux », et il faut prendre « l’escalier ». L’ascenseur « est en panne »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "lost property",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the ferry terminal: a bag has been found", "fr": "À la gare maritime : on a trouvé un sac" },
+            "lines": [
+              { "v": "m3", "t": "Un voyageur a trouvé un sac à dos rouge dans la salle d’attente. Ce sac est à vous ? Venez le chercher au bureau d’accueil, avant vingt heures. N’oubliez pas votre carte d’identité ou votre passeport. Merci." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pour reprendre ce sac, il faut…",
+              "options": ["montrer un papier d’identité.", "aller dans la salle d’attente.", "revenir après vingt heures."],
+              "points": 1,
+              "why": {
+                "en": "You must have « votre carte d’identité ou votre passeport » with you. The bag was found in the waiting room, but it is now at the « bureau d’accueil », and you must come « avant vingt heures ».",
+                "fr": "Il faut avoir « votre carte d’identité ou votre passeport ». On a trouvé le sac dans la salle d’attente, mais il est maintenant à l’accueil, et il faut venir « avant vingt heures »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "travel",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "On the platform: one train, two destinations", "fr": "Sur le quai : un train, deux destinations" },
+            "lines": [
+              { "v": "m2", "t": "Attention, ce train a deux parties, et elles vont se séparer à Lyon. Vous allez à Genève ? Montez à l’avant du train. Vous allez à Nîmes ? Montez à l’arrière. Les voyageurs avec un vélo trouvent des places au milieu. Bon voyage !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Vous allez à Nîmes, sans vélo. Où devez-vous monter ?",
+              "options": ["À l’arrière du train.", "Au milieu du train.", "À l’avant du train."],
+              "points": 1,
+              "why": {
+                "en": "« Vous allez à Nîmes ? Montez à l’arrière. » The front goes to Geneva, and the middle is for « les voyageurs avec un vélo ».",
+                "fr": "« Vous allez à Nîmes ? Montez à l’arrière. » L’avant du train va à Genève, et le milieu est pour « les voyageurs avec un vélo »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "shopping",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the supermarket: today’s offers", "fr": "Au supermarché : les offres du jour" },
+            "lines": [
+              { "v": "f2", "t": "Il est dix-sept heures, c’est le moment des bonnes affaires ! Au rayon boulangerie, toutes nos tartes sont à moitié prix jusqu’à ce soir. Et si vous aimez le fromage, venez voir Agathe : elle vous fait goûter ses produits et elle vous donne des idées de recettes !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que propose la boulangerie ce soir ?",
+              "options": ["Des desserts moins chers.", "Des produits à goûter.", "Des recettes de tartes."],
+              "points": 1,
+              "why": {
+                "en": "At the bakery, the tarts are « à moitié prix »: they cost less. You can taste things and get recipes with Agathe, but she sells cheese.",
+                "fr": "À la boulangerie, les tartes sont « à moitié prix » : elles coûtent moins cher. Pour goûter et avoir des recettes, il faut aller voir Agathe, au fromage."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "opening hours",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "In a DIY shop: closing time", "fr": "Dans un magasin de bricolage : l’heure de la fermeture" },
+            "lines": [
+              { "v": "m1", "t": "Chers clients, comme tous les mercredis, nous fermons à vingt heures. Il vous reste dix minutes pour passer à la caisse. Demain, c’est un jour férié : le magasin est fermé toute la journée. Nous vous attendons après-demain, dès huit heures et demie. Bonne soirée !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quand pouvez-vous revenir au magasin ?",
+              "options": ["Mercredi soir.", "Jeudi matin.", "Vendredi matin."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "Today is Wednesday (« comme tous les mercredis »). Tomorrow, Thursday, the shop « est fermé toute la journée ». It opens again « après-demain », the day after tomorrow: on Friday.",
+                "fr": "Aujourd’hui, c’est mercredi (« comme tous les mercredis »). Demain, jeudi, le magasin « est fermé toute la journée ». Il ouvre « après-demain » : vendredi."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "food safety",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the supermarket: a problem with a product", "fr": "Au supermarché : un problème avec un produit" },
+            "lines": [
+              { "v": "f3", "t": "Cette semaine, vous avez acheté des yaourts à la fraise dans notre magasin ? Ne les mangez pas, il y a un problème avec les fruits. Et ne les mettez pas à la poubelle ! Rapportez-les à l’accueil, nous vous rendons votre argent. Votre ticket n’est pas nécessaire." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que devez-vous faire avec ces yaourts ?",
+              "options": ["Les rendre au magasin.", "Les jeter à la poubelle.", "Les manger cette semaine."],
+              "points": 1,
+              "why": {
+                "en": "« Rapportez-les à l’accueil »: you take them back and you get your money. You must not eat them, and « ne les mettez pas à la poubelle ».",
+                "fr": "« Rapportez-les à l’accueil » : on les rend, et on récupère son argent. Il ne faut pas les manger, et « ne les mettez pas à la poubelle »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – On the radio", "fr": "Exercice 2 – À la radio" },
+      "say": "Vous écoutez la radio. Pour chaque extrait, lisez les deux questions, écoutez, puis choisissez les bonnes réponses.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "weather",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: the weekend weather", "fr": "À la radio : la météo du week-end" },
+            "lines": [
+              { "v": "m4", "t": "Bonjour à tous ! Demain, samedi, à Nantes, prenez un parapluie pour aller au marché : il va pleuvoir toute la matinée. Mais après le déjeuner, le soleil revient ! Dimanche, il y aura beaucoup de vent, alors laissez votre vélo au garage. À Nîmes, c’est déjà l’été, avec trente-cinq degrés samedi et dimanche ! Buvez beaucoup d’eau, et ne sortez pas entre midi et seize heures." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quel temps va-t-il faire à Nantes samedi après-midi ?",
+              "options": ["Il va faire beau.", "Il va pleuvoir.", "Il va y avoir du vent."],
+              "points": 1,
+              "why": {
+                "en": "« Après le déjeuner, le soleil revient ! » The rain is for Saturday morning (« toute la matinée ») and the wind is for Sunday.",
+                "fr": "« Après le déjeuner, le soleil revient ! » La pluie, c’est samedi matin (« toute la matinée »), et le vent, c’est dimanche."
+              }
+            },
+            {
+              "q": "Quel conseil le journaliste donne-t-il aux habitants de Nîmes ?",
+              "options": ["De ne pas sortir au moment le plus chaud.", "De ne pas prendre leur vélo le dimanche.", "De ne pas oublier leur parapluie au marché."],
+              "points": 1,
+              "why": {
+                "en": "It is very hot in Nîmes, so « ne sortez pas entre midi et seize heures ». The umbrella and the bicycle are pieces of advice for Nantes.",
+                "fr": "Il fait très chaud à Nîmes, donc « ne sortez pas entre midi et seize heures ». Le parapluie et le vélo, ce sont des conseils pour Nantes."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "sport",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: Joséphine after her race in Geneva", "fr": "À la radio : Joséphine après sa course, à Genève" },
+            "lines": [
+              { "v": "f4", "t": "Joséphine, soixante-sept ans, vient de finir la Course du lac, à Genève. Bravo ! Vous courez depuis longtemps ?" },
+              { "v": "f3", "t": "Pas du tout, j’ai commencé l’année dernière ! Mon petit-fils Félix voulait courir, mais pas tout seul. Alors j’ai dit oui." },
+              { "v": "f4", "t": "Et aujourd’hui, vous êtes arrivés ensemble ?" },
+              { "v": "f3", "t": "Ah non ! Il a eu mal au pied. Je l’ai attendu dix minutes à l’arrivée, le pauvre !" },
+              { "v": "f4", "t": "Et maintenant, quel est votre projet ?" },
+              { "v": "f3", "t": "Dormir ! Et puis, cet été, on va traverser la Suisse à vélo, tous les deux." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Joséphine a-t-elle commencé à courir ?",
+              "options": ["Pour accompagner Félix.", "Pour gagner une course.", "Pour préparer un voyage."],
+              "points": 1,
+              "why": {
+                "en": "Félix wanted to run, « mais pas tout seul », and she said yes. The trip across Switzerland is a new plan, for this summer.",
+                "fr": "Félix voulait courir, « mais pas tout seul », et elle a dit oui. La traversée de la Suisse est un nouveau projet, pour cet été."
+              }
+            },
+            {
+              "q": "Que s’est-il passé pendant la course ?",
+              "options": ["Félix est arrivé après sa grand-mère.", "Félix n’a pas fini la course.", "Joséphine a eu mal au pied."],
+              "points": 1,
+              "why": {
+                "en": "Joséphine says « Je l’ai attendu dix minutes à l’arrivée »: she was there first, then he came, so he did finish. It was Félix, not Joséphine, who « a eu mal au pied ».",
+                "fr": "Joséphine dit « Je l’ai attendu dix minutes à l’arrivée » : elle est arrivée la première, puis il a fini, lui aussi. C’est Félix, et pas elle, qui « a eu mal au pied »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "competition",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: a photo competition in Nantes", "fr": "À la radio : un concours de photos à Nantes" },
+            "lines": [
+              { "v": "f1", "t": "Vous avez entre douze et dix-sept ans et vous habitez à Nantes ? Participez à notre concours de photos ! Le sujet, cette année, c’est « Les gens du marché ». Pas besoin d’un appareil cher, votre téléphone suffit. Mais attention, demandez toujours aux personnes si elles sont d’accord. Envoyez-nous une seule photo, avant le trente mars. Le gagnant va passer deux jours à la montagne, avec la personne de son choix !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qui peut participer au concours ?",
+              "options": ["Les adolescents de la ville.", "Les vendeurs du marché.", "Tous les habitants de Nantes."],
+              "points": 1,
+              "why": {
+                "en": "You must be « entre douze et dix-sept ans » and live in Nantes: the competition is only for teenagers. The people at the market are the subject of the photos.",
+                "fr": "Il faut avoir « entre douze et dix-sept ans » et habiter à Nantes : c’est seulement pour les adolescents. Les gens du marché sont le sujet des photos."
+              }
+            },
+            {
+              "q": "Qu’est-ce qu’on peut gagner ?",
+              "options": ["Un petit voyage.", "Un nouveau téléphone.", "Un bon appareil photo."],
+              "points": 1,
+              "why": {
+                "en": "The winner « va passer deux jours à la montagne »: it is a short trip. The phone and the camera are only what you can use to take the photo.",
+                "fr": "Le gagnant « va passer deux jours à la montagne » : c’est un petit voyage. Le téléphone et l’appareil servent seulement à prendre la photo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A voicemail", "fr": "Exercice 3 – Un message sur répondeur" },
+      "say": "Vous travaillez à l’accueil d’un club de sport, à Nîmes. Vous écoutez ce message sur le répondeur. Lisez les questions, écoutez, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "sports club",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "A sports club’s voicemail: Désiré wants to register a group", "fr": "Le répondeur d’un club de sport : Désiré veut inscrire un groupe" },
+            "lines": [
+              { "v": "m1", "t": "Bonjour, je m’appelle Désiré Lopez et je travaille à l’hôpital. Avec huit collègues, on voudrait faire du sport chez vous à partir d’octobre. On aime bien le tennis, mais c’est trop cher, alors on a choisi le badminton. Il y a juste un petit problème : votre cours du lundi commence à dix-huit heures, et à cette heure-là, on travaille encore ! Est-ce que vous avez un cours plus tard ? Tous les jours sont possibles, sauf le jeudi. Ah oui, ma collègue Priya a eu un problème au genou, cet été. Est-ce qu’elle doit vous donner un papier du médecin ? Pour les raquettes, c’est bon, on a tout. Je passe samedi matin avec les fiches d’inscription et l’argent. Mais rappelez-moi avant, s’il vous plaît, pour l’horaire. Merci !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi le groupe ne va-t-il pas faire de tennis ?",
+              "options": ["Le prix est trop élevé.", "Les cours sont complets.", "Une collègue est blessée."],
+              "points": 1,
+              "why": {
+                "en": "They like tennis, « mais c’est trop cher ». Priya’s knee is another subject, later in the message.",
+                "fr": "Ils aiment bien le tennis, « mais c’est trop cher ». Le genou de Priya, c’est un autre sujet, plus loin dans le message."
+              }
+            },
+            {
+              "q": "Quel est le problème avec le cours du lundi ?",
+              "options": ["Il commence trop tôt.", "Il finit trop tard.", "Il commence en octobre."],
+              "points": 1,
+              "why": {
+                "en": "At six o’clock, « on travaille encore »: Désiré wants a lesson « plus tard ». Starting in October is not a problem, it is what the group wants.",
+                "fr": "À dix-huit heures, « on travaille encore » : Désiré veut un cours « plus tard ». Commencer en octobre n’est pas un problème, c’est le souhait du groupe."
+              }
+            },
+            {
+              "q": "Quel jour n’est pas possible pour le groupe ?",
+              "options": ["Le lundi.", "Le jeudi.", "Le samedi."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "« Tous les jours sont possibles, sauf le jeudi »: every day except Thursday. On Monday, only the time is a problem.",
+                "fr": "« Tous les jours sont possibles, sauf le jeudi. » Le lundi, c’est seulement l’heure qui ne va pas."
+              }
+            },
+            {
+              "q": "Que veut savoir Désiré pour Priya ?",
+              "options": ["Si elle doit apporter un document.", "Si elle peut voir un médecin au club.", "Si elle peut choisir un autre sport."],
+              "points": 1,
+              "why": {
+                "en": "He asks if she must give « un papier du médecin »: it is a document. He does not ask for a doctor or for another sport.",
+                "fr": "Il demande si elle doit donner « un papier du médecin » : c’est un document. Il ne demande pas de médecin ni d’autre sport."
+              }
+            },
+            {
+              "q": "Que va faire Désiré samedi matin ?",
+              "options": ["Payer les inscriptions.", "Essayer un premier cours.", "Louer neuf raquettes."],
+              "points": 1,
+              "why": {
+                "en": "He is coming « avec les fiches d’inscription et l’argent », so he will pay. The group does not need rackets: « c’est bon, on a tout ».",
+                "fr": "Il vient « avec les fiches d’inscription et l’argent » : il va donc payer. Le groupe n’a pas besoin de raquettes : « c’est bon, on a tout »."
+              }
+            },
+            {
+              "q": "Que devez-vous faire avant samedi ?",
+              "options": ["Téléphoner à Désiré.", "Remplir les fiches d’inscription.", "Écrire au médecin de Priya."],
+              "points": 1,
+              "why": {
+                "en": "Désiré says « rappelez-moi avant », to talk about the time of the lesson. He is the one who brings the forms.",
+                "fr": "Désiré dit « rappelez-moi avant », pour parler de l’horaire. Les fiches d’inscription, c’est lui qui les apporte."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Four dialogues", "fr": "Exercice 4 – Quatre dialogues" },
+      "say": "Vous allez entendre quatre dialogues. Pour chaque dialogue, choisissez la situation qui correspond. Attention : il y a six situations, mais seulement quatre dialogues.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "everyday life",
+          "layout": "match",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Four short conversations", "fr": "Quatre petites conversations" },
+            "dialogues": [
+              [
+                { "v": "f1", "t": "Adama, j’ai très mal dormi. Et si je rate mon entretien, demain ?" },
+                { "v": "m1", "t": "Mais non, Leïla ! Tu connais ce métier depuis dix ans !" },
+                { "v": "f1", "t": "Oui, mais je suis tellement stressée…" },
+                { "v": "m1", "t": "Ne t’inquiète pas, ça va très bien se passer." }
+              ],
+              [
+                { "v": "f3", "t": "Regardez mes tomates, Denis ! Elles ne poussent pas du tout." },
+                { "v": "m3", "t": "Ah oui… Vous les avez mises où ?" },
+                { "v": "f3", "t": "Dans la cuisine, à côté du frigo." },
+                { "v": "m3", "t": "Il leur faut du soleil ! Mettez-les plutôt sur votre balcon, et donnez-leur un peu moins d’eau." }
+              ],
+              [
+                { "v": "m2", "t": "Mei ! Je suis vraiment désolé, le bus n’est pas passé !" },
+                { "v": "f2", "t": "Kofi, je t’attends depuis une demi-heure ! Le film a déjà commencé." },
+                { "v": "m2", "t": "Je sais, c’est ma faute. Je suis parti trop tard." },
+                { "v": "f2", "t": "Bon… Il y a une autre séance à neuf heures. Mais tu paies les places !" }
+              ],
+              [
+                { "v": "f4", "t": "Martin, tu fais quelque chose samedi soir ?" },
+                { "v": "m4", "t": "Non, rien de spécial. Pourquoi ?" },
+                { "v": "f4", "t": "Viens dîner à la maison ! Tu vas enfin voir mon nouvel appartement." },
+                { "v": "m4", "t": "Avec plaisir, Mariama ! C’est près de la gare, c’est ça ?" }
+              ]
+            ]
+          },
+          "choices": [
+            "S’excuser",
+            "Demander son chemin",
+            "Rassurer quelqu’un",
+            "Inviter quelqu’un",
+            "Féliciter quelqu’un",
+            "Donner un conseil"
+          ],
+          "qs": [
+            {
+              "answer": 2,
+              "points": 2,
+              "why": {
+                "en": "Leïla is worried about her interview, and Adama calms her down: « Ne t’inquiète pas, ça va très bien se passer. » He does not congratulate her: the interview is only tomorrow.",
+                "fr": "Leïla est stressée avant son entretien, et Adama la calme : « Ne t’inquiète pas, ça va très bien se passer. » Il ne la félicite pas : l’entretien est demain."
+              }
+            },
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "Denis explains what to do to help the tomatoes grow: « Mettez-les plutôt sur votre balcon », with « un peu moins d’eau ».",
+                "fr": "Denis explique quoi faire pour avoir de belles tomates : « Mettez-les plutôt sur votre balcon », avec « un peu moins d’eau »."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "Kofi is late, and he says « Je suis vraiment désolé » and « c’est ma faute ».",
+                "fr": "Kofi est en retard, et il dit « Je suis vraiment désolé » et « c’est ma faute »."
+              }
+            },
+            {
+              "answer": 3,
+              "points": 1.5,
+              "why": {
+                "en": "Mariama says « Viens dîner à la maison ! »: it is an invitation. Martin talks about the station, but he is not lost and he is not asking for the way.",
+                "fr": "Mariama dit « Viens dîner à la maison ! » : c’est une invitation. Martin parle de la gare, mais il n’est pas perdu et il ne demande pas son chemin."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "id": "reading-delf-a2-1",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A2",
+  "n": 1,
+  "seconds": 1800,
+  "theme": {
+    "en": "Weekend outings, news from a friend, a day at a youth hostel, a very unusual cinema",
+    "fr": "Sorties du week-end, nouvelles d’une amie, une journée à l’auberge de jeunesse, un cinéma pas comme les autres"
+  },
+  "cover": "An empty tiled swimming pool with a small metal ladder; inside the pool, three neat rows of small cinema seats facing a big blank white screen; on the edge of the pool, a pair of winter boots, a room key with a round tag and a small telescope. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"AU PROGRAMME\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: short ads", "fr": "Exercice 1 : petites annonces" },
+      "say": "Vous cherchez une idée de sortie pour chaque personne. Lisez les six annonces et associez chaque annonce à la personne qui correspond. Attention : il y a huit personnes, mais seulement six annonces.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "weekend",
+          "layout": "match",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Cuisines du monde sur les quais",
+                "text": "Samedi, de 19 h à minuit, trente cuisiniers préparent leurs plats devant vous. De 4 à 8 € l’assiette. Musique et grandes tables pour tous. Apportez votre verre, nous n’en avons pas !"
+              },
+              {
+                "title": "La rivière autrement",
+                "text": "Huit kilomètres en canoë, avec un guide. Départ dimanche à 9 h, retour en bus à 17 h. Pique-nique compris. Attention, il faut savoir nager. À partir de 12 ans. 28 €."
+              },
+              {
+                "title": "Ne le jetez pas !",
+                "text": "Votre radio ne marche plus ? Votre lampe est cassée ? Dimanche, de 10 h à 13 h, Malik et son équipe trouvent la solution avec vous. Vous payez seulement le café : 2 €."
+              },
+              {
+                "title": "La ferme des Trois Chênes",
+                "text": "Dimanche après-midi, les petits donnent à manger aux chèvres et montent sur un âne. À 16 h, goûter pour tout le monde. 5 € par enfant, gratuit pour les parents."
+              },
+              {
+                "title": "La tête dans les étoiles",
+                "text": "Vendredi, à 22 h 30, un professeur de sciences installe son télescope au parc de la Colline. Regardez, puis posez vos questions ! Prenez un pull. Gratuit. S’il pleut, rendez-vous la semaine suivante."
+              },
+              {
+                "title": "Chez Soledad",
+                "text": "Fabriquez un bol ou une tasse dans mon atelier, samedi, de 10 h à midi. Six personnes maximum. 35 €. Vous choisissez la couleur et vous revenez chercher votre objet dix jours plus tard."
+              }
+            ]
+          },
+          "choices": [
+            "Nadia cherche une sortie pour ses jumeaux de quatre ans, qui adorent les animaux.",
+            "Karim est sportif et veut passer toute la journée dans la nature.",
+            "Lucie a peur de l’eau et voudrait apprendre à nager.",
+            "Thomas veut dîner dehors avec ses amis, mais il a un petit budget.",
+            "Le sèche-cheveux de Fatou est en panne et elle ne veut pas en acheter un autre.",
+            "Hugo veut vendre ses vieux meubles avant de changer d’appartement.",
+            "Agnès rêve de voir la Lune de plus près.",
+            "Paul veut faire lui-même un cadeau pour sa sœur, qui a trente ans le mois prochain."
+          ],
+          "qs": [
+            {
+              "answer": 3,
+              "points": 1,
+              "why": {
+                "en": "It is an evening meal by the water (« de 19 h à minuit », « leurs plats ») and it is cheap (« De 4 à 8 € l’assiette »): right for Thomas, who wants to have dinner outside with a small budget.",
+                "fr": "C’est un repas du soir au bord de l’eau (« de 19 h à minuit », « leurs plats ») et ce n’est pas cher (« De 4 à 8 € l’assiette ») : c’est bien pour Thomas, qui veut dîner dehors avec un petit budget."
+              }
+            },
+            {
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Eight kilometres « en canoë », from « 9 h » to « 17 h »: this is sport in nature for a whole day, as Karim wants. It is not for Lucie: « il faut savoir nager », and she cannot swim yet.",
+                "fr": "Huit kilomètres « en canoë », de « 9 h » à « 17 h » : c’est du sport dans la nature toute la journée, comme Karim le veut. Ce n’est pas pour Lucie : « il faut savoir nager », et elle ne sait pas encore."
+              }
+            },
+            {
+              "answer": 4,
+              "points": 1,
+              "why": {
+                "en": "Malik’s team helps with things that no longer work (« ne marche plus », « cassée »), so Fatou can keep her hairdryer. It is not for Hugo: nobody sells or buys anything there.",
+                "fr": "L’équipe de Malik aide à réparer les objets (« ne marche plus », « cassée ») : Fatou peut garder son sèche-cheveux. Ce n’est pas pour Hugo : là-bas, on ne vend pas d’objets."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "« Les petits » feed the « chèvres » and ride « un âne »: perfect for Nadia’s four-year-old twins, who love animals. The canoe trip is only for children « à partir de 12 ans ».",
+                "fr": "« Les petits » donnent à manger aux « chèvres » et montent sur « un âne » : c’est parfait pour les jumeaux de Nadia, qui adorent les animaux. Le canoë est possible seulement « à partir de 12 ans »."
+              }
+            },
+            {
+              "answer": 6,
+              "points": 1,
+              "why": {
+                "en": "At night, with a « télescope », you can look at the sky: that is how Agnès can see the Moon from closer.",
+                "fr": "La nuit, avec un « télescope », on peut regarder le ciel : Agnès peut donc voir la Lune de plus près."
+              }
+            },
+            {
+              "answer": 7,
+              "points": 1,
+              "why": {
+                "en": "« Fabriquez un bol ou une tasse »: Paul can make his present himself. The object is ready « dix jours plus tard », so in time for a birthday next month.",
+                "fr": "« Fabriquez un bol ou une tasse » : Paul peut faire son cadeau lui-même. L’objet est prêt « dix jours plus tard », donc avant l’anniversaire du mois prochain."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a message", "fr": "Exercice 2 : un message" },
+      "say": "Vous recevez ce message d’une amie. Lisez le message, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "friends",
+          "doc": {
+            "kind": "text",
+            "look": "email",
+            "title": "",
+            "meta": ["De : Awa", "Objet : Bien arrivée !"],
+            "text": "Salut !\n\nÇa y est, j’habite à Québec ! Je suis arrivée il y a trois semaines. Mon appartement est petit, mais l’hôpital où je travaille est à dix minutes à pied.\n\nLe premier jour, je me suis perdue dans les couloirs. Je suis entrée dans la salle de réunion avec une demi-heure de retard. Ma directrice a ri : elle a fait la même chose l’année dernière !\n\nIci, il fait déjà moins 15. Et j’ai oublié mes bottes chez toi, dans l’entrée ! Est-ce que tu peux les mettre dans ta valise, en février ? Mais n’achète pas de guide : je connais déjà les meilleurs endroits et je vais tout te montrer.\n\nBises,\nAwa"
+          },
+          "qs": [
+            {
+              "q": "Awa vous écrit pour…",
+              "options": [
+                "donner des nouvelles et demander un service.",
+                "raconter ses vacances et envoyer des photos.",
+                "annoncer son retour et chercher un travail."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Awa talks about her new life, then asks for something: « Est-ce que tu peux les mettre dans ta valise ». She is not coming back and she already has a job, at « l’hôpital où je travaille ».",
+                "fr": "Awa parle de sa nouvelle vie, puis elle demande quelque chose : « Est-ce que tu peux les mettre dans ta valise ». Elle ne rentre pas et elle a déjà un travail, à « l’hôpital où je travaille »."
+              }
+            },
+            {
+              "q": "Que dit Awa de son appartement ?",
+              "options": [
+                "Il est près de son travail.",
+                "Il est grand, mais très froid.",
+                "Il est petit, mais pas cher."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The hospital where she works « est à dix minutes à pied », so it is near. The flat is « petit », but Awa says nothing about the price; and the cold is outside, in the city.",
+                "fr": "L’hôpital où elle travaille « est à dix minutes à pied » : c’est donc près. L’appartement est « petit », mais Awa ne parle pas du prix ; et c’est dehors, dans la ville, qu’il fait froid."
+              }
+            },
+            {
+              "q": "Le premier jour, qu’est-ce qui s’est passé ?",
+              "options": [
+                "Awa est arrivée en retard à une réunion.",
+                "Awa a attendu sa directrice une demi-heure.",
+                "Awa s’est trompée de chemin dans la ville."
+              ],
+              "points": 1,
+              "why": {
+                "en": "She came into the « salle de réunion » « avec une demi-heure de retard ». She lost her way inside the hospital, « dans les couloirs », not in the city.",
+                "fr": "Elle est entrée dans la « salle de réunion » « avec une demi-heure de retard ». Elle s’est perdue dans l’hôpital, « dans les couloirs », et pas dans la ville."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que la directrice a ri ?",
+              "options": [
+                "Elle a déjà eu le même problème.",
+                "Awa a raconté une histoire drôle.",
+                "Elle était en retard, elle aussi, ce jour-là."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Elle a fait la même chose l’année dernière »: the same thing happened to her. But it was last year, not on the same day as Awa.",
+                "fr": "« Elle a fait la même chose l’année dernière » : elle a donc eu le même problème. Mais c’était l’année dernière, et pas le même jour qu’Awa."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez apporter à Awa ?",
+              "options": [
+                "Ses chaussures d’hiver.",
+                "Un guide de la ville.",
+                "Une grande valise."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Awa left her « bottes » at your place: they are winter shoes. She does not want a guidebook: « n’achète pas de guide ». The « valise » is yours, for the trip.",
+                "fr": "Awa a oublié ses « bottes » chez vous : ce sont des chaussures d’hiver. Elle ne veut pas de guide : « n’achète pas de guide ». La « valise », c’est la vôtre, pour le voyage."
+              }
+            },
+            {
+              "q": "En février, Awa va…",
+              "options": [
+                "vous faire visiter la ville.",
+                "passer quelques jours chez vous.",
+                "chercher un autre appartement."
+              ],
+              "points": 1,
+              "why": {
+                "en": "You are going to Québec and Awa says: « je vais tout te montrer ». So you travel to her place; she does not come to yours.",
+                "fr": "Vous allez à Québec et Awa dit : « je vais tout te montrer ». C’est donc vous qui voyagez ; elle ne vient pas chez vous."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: at work", "fr": "Exercice 3 : au travail" },
+      "say": "Vous travaillez à l’accueil d’une auberge de jeunesse, à Liège. Lisez les trois documents, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "rules",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "La cuisine des voyageurs",
+            "text": "Ouverte de 7 h à 22 h 30\n\n• Dans le frigo, écrivez votre nom sur vos aliments.\n• Après le repas, lavez et rangez vos assiettes.\n• Pas de nourriture dans les chambres : nous avons déjà eu des souris !\n• Le thé et le café de l’étagère bleue sont pour tout le monde.\n• Avant votre départ, reprenez vos aliments dans le frigo. Le dimanche, à midi, nous jetons les produits oubliés.\n\nMerci et bon appétit !"
+          },
+          "qs": [
+            {
+              "q": "Une cliente veut emporter ses biscuits dans sa chambre. Que lui dites-vous ?",
+              "options": [
+                "« Non, laissez-les dans la cuisine. »",
+                "« Oui, mais écrivez votre nom dessus. »",
+                "« Oui, mais seulement avant 22 h 30. »"
+              ],
+              "points": 1,
+              "why": {
+                "en": "The notice says « Pas de nourriture dans les chambres », because of the mice. The name goes on food « dans le frigo », and « 22 h 30 » is the time when the kitchen closes.",
+                "fr": "L’affiche dit : « Pas de nourriture dans les chambres », à cause des souris. On écrit son nom sur les aliments « dans le frigo », et « 22 h 30 », c’est l’heure où la cuisine ferme."
+              }
+            },
+            {
+              "q": "Dans la cuisine, qu’est-ce que tous les clients peuvent prendre ?",
+              "options": [
+                "Une boisson chaude.",
+                "Un produit du frigo.",
+                "Un gâteau de l’étagère."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The tea and the coffee « sont pour tout le monde »: these are hot drinks. The food in the fridge belongs to the person whose name is on it, and there are no cakes on the shelf.",
+                "fr": "Le thé et le café « sont pour tout le monde » : ce sont des boissons chaudes. Dans le frigo, chaque produit est à la personne qui a écrit son nom, et l’affiche ne parle pas de gâteaux."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "work",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Un mot de votre collègue",
+            "text": "Bonjour !\n\nJe pars à 14 h aujourd’hui, j’ai rendez-vous chez le dentiste. Voici les nouvelles :\n\n• Les Peeters arrivent vers 17 h, et pas à 15 h. Donne-leur la chambre 12 : dans la 8, la douche est encore en panne. J’ai appelé le plombier, il passe demain matin.\n\n• M. Costa a perdu son téléphone hier. Je l’ai trouvé sous le canapé ! Il est dans le tiroir du bureau. M. Costa va venir le chercher ce soir, après 19 h.\n\nBon courage et à demain !\n\nBilal"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que les Peeters ne vont pas dormir dans la chambre 8 ?",
+              "options": [
+                "Il y a un problème dans la salle de bains.",
+                "Elle est trop petite pour toute la famille.",
+                "M. Costa est encore dans cette chambre."
+              ],
+              "points": 1,
+              "why": {
+                "en": "In room 8, « la douche est encore en panne »: the problem is in the bathroom. Bilal says nothing about the size of the room, and M. Costa only comes to get his phone.",
+                "fr": "Dans la chambre 8, « la douche est encore en panne » : le problème est dans la salle de bains. Bilal ne parle pas de la taille de la chambre, et M. Costa vient seulement chercher son téléphone."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez faire ce soir ?",
+              "options": [
+                "Rendre un objet à un client.",
+                "Téléphoner au plombier.",
+                "Chercher sous le canapé."
+              ],
+              "points": 1,
+              "why": {
+                "en": "M. Costa is coming « ce soir » for his phone, so you give it back to him. Bilal has already done the rest: « J’ai appelé le plombier » and « Je l’ai trouvé sous le canapé ».",
+                "fr": "M. Costa vient « ce soir » pour son téléphone : vous devez donc le lui rendre. Bilal a déjà fait le reste : « J’ai appelé le plombier » et « Je l’ai trouvé sous le canapé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "machine",
+          "doc": {
+            "kind": "text",
+            "look": "instructions",
+            "title": "Machine à laver : comment faire ?",
+            "text": "1. Mettez votre linge dans la machine : 7 kilos maximum.\n2. Fermez bien la porte.\n3. Mettez 4 € (pièces seulement). La lessive est comprise dans le prix.\n4. Choisissez votre programme : 30 ou 60 minutes.\n5. À la fin, la porte reste fermée pendant trois minutes. C’est normal !\n\nDes clients dorment juste à côté : ne commencez pas de lavage après 20 h.\n\nUn autre problème ? Ne touchez à rien et appelez l’accueil : faites le 9."
+          },
+          "qs": [
+            {
+              "q": "La machine vient de s’arrêter, mais un client ne peut pas ouvrir la porte. Que lui dites-vous ?",
+              "options": [
+                "« Attendez encore un peu. »",
+                "« Mettez une autre pièce. »",
+                "« Changez de programme. »"
+              ],
+              "points": 1,
+              "why": {
+                "en": "At the end, « la porte reste fermée pendant trois minutes »: he only has to wait. You put in the coins and choose the programme before the wash, not after.",
+                "fr": "À la fin, « la porte reste fermée pendant trois minutes » : il faut seulement attendre. On met les pièces et on choisit le programme avant le lavage, pas après."
+              }
+            },
+            {
+              "q": "Il est 20 h 30. Une cliente veut laver ses vêtements. Que lui dites-vous ?",
+              "options": [
+                "« C’est trop tard pour ce soir. »",
+                "« Prenez le programme de 30 minutes. »",
+                "« Il faut d’abord appeler le 9. »"
+              ],
+              "points": 1,
+              "why": {
+                "en": "The instructions say « ne commencez pas de lavage après 20 h », because other guests are sleeping. Even the short programme is not possible at 20 h 30.",
+                "fr": "Le document dit : « ne commencez pas de lavage après 20 h », parce que des clients dorment à côté. À 20 h 30, même le programme court n’est pas possible."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: a press article", "fr": "Exercice 4 : un article de presse" },
+      "say": "Lisez cet article, puis répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "culture",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Un film au fond de la piscine",
+            "text": "À Valbrune, petite ville de 3 000 habitants, la piscine était fermée depuis neuf ans. Samedi dernier, elle a rouvert ses portes, mais sans eau : c’est maintenant un cinéma !\n\nL’idée vient de Rosalie Tran, coiffeuse. « Ici, le cinéma le plus proche est à quarante kilomètres. Un jour, une cliente m’a dit : “Je n’ai pas vu de film depuis cinq ans.” Et j’ai pensé à la piscine. »\n\nPendant huit mois, soixante habitants ont travaillé le week-end. Ils ont peint les murs. Ils ont acheté cent vingt fauteuils à un vieux théâtre.\n\nLe premier soir, le film s’est arrêté après dix minutes : plus d’électricité ! Mais les spectateurs sont restés. Ils ont chanté dans le noir pendant vingt minutes, puis ils ont vu la suite du film.\n\nIl y a une séance le vendredi et deux le samedi. La place coûte 5 €. Et si vous venez en maillot de bain, c’est gratuit !",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui est nouveau à Valbrune ?",
+              "options": [
+                "On regarde des films dans l’ancienne piscine.",
+                "On peut de nouveau nager dans la piscine.",
+                "On a transformé le vieux théâtre en cinéma."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The swimming pool has opened again, « mais sans eau : c’est maintenant un cinéma ». So nobody swims there. The « vieux théâtre » only sold the seats.",
+                "fr": "La piscine a rouvert ses portes, « mais sans eau : c’est maintenant un cinéma ». On ne peut donc pas y nager. Le « vieux théâtre » a seulement vendu les fauteuils."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que Rosalie Tran a eu cette idée ?",
+              "options": [
+                "Il n’y avait pas de cinéma près de la ville.",
+                "Le cinéma de la ville était fermé depuis neuf ans.",
+                "Une cliente cherchait une piscine pour l’hiver."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Le cinéma le plus proche est à quarante kilomètres »: that is far for the people of Valbrune. It is the swimming pool, not a cinema, that was closed for nine years.",
+                "fr": "« Le cinéma le plus proche est à quarante kilomètres » : c’est loin pour les habitants de Valbrune. C’est la piscine, et pas un cinéma, qui était fermée depuis neuf ans."
+              }
+            },
+            {
+              "q": "Qui a fait les travaux ?",
+              "options": [
+                "Des gens de la ville, pendant leur temps libre.",
+                "Des ouvriers du théâtre, pendant huit mois.",
+                "Des clientes de Rosalie, pendant leurs vacances."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Soixante habitants ont travaillé le week-end »: they are people from the town, on their days off. The work did last « huit mois », but the theatre only sold the seats.",
+                "fr": "« Soixante habitants ont travaillé le week-end » : ce sont des gens de la ville, pendant leur temps libre. Les travaux ont duré « huit mois », mais le théâtre a seulement vendu les fauteuils."
+              }
+            },
+            {
+              "q": "Quand le film s’est arrêté, le public a quitté la salle.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "False: « les spectateurs sont restés ». They sang in the dark, then « ils ont vu la fin du film ».",
+                "fr": "C’est faux : « les spectateurs sont restés ». Ils ont chanté dans le noir, puis « ils ont vu la fin du film »."
+              }
+            },
+            {
+              "q": "Qu’est-ce qu’il faut faire pour ne pas payer ?",
+              "options": [
+                "S’habiller comme à la piscine.",
+                "Venir à la séance du vendredi.",
+                "Chanter avant le début du film."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Si vous venez en maillot de bain, c’est gratuit »: a « maillot de bain » is what you wear at the swimming pool. On Friday, the ticket costs 5 €, as on Saturday.",
+                "fr": "« Si vous venez en maillot de bain, c’est gratuit » : le « maillot de bain », on le porte à la piscine. Le vendredi, la place coûte 5 €, comme le samedi."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

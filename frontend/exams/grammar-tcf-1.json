@@ -1,0 +1,339 @@
+{
+  "id": "grammar-tcf-1",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 1,
+  "seconds": 900,
+  "theme": {
+    "en": "From everyday sentences to formal French: agreement, pronouns, negation, concession",
+    "fr": "De la phrase de tous les jours à la langue soutenue : accords, pronoms, négation, concession"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large saffron magnifying glass standing over a row of rounded cream and cobalt blocks, one single coral block slightly out of line, a small cobalt bunch of keys and a cream coffee cup beside it, soft studio light. One short headline in bold cream letters: \"CHERCHEZ L’ERREUR\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "shops",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "La pharmacie est ouverte ___ lundi au samedi.",
+              "options": ["du", "de", "le", "au"],
+              "point": { "en": "Du… au… with days", "fr": "Du… au… avec les jours" },
+              "why": {
+                "en": "The end is « au samedi » (à + le), so the beginning is « du lundi » (de + le). Without articles, the pair is « de lundi à samedi ».",
+                "fr": "La fin est « au samedi » (à + le), donc le début est « du lundi » (de + le). Sans article, on dit « de lundi à samedi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "work",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ma nouvelle collègue]] [[parle trois langues]] [[et elle est toujours]] [[très gentil avec moi]].",
+              "answer": 3,
+              "fix": "très gentille avec moi",
+              "point": { "en": "Agreement of the adjective", "fr": "L’accord de l’adjectif" },
+              "why": {
+                "en": "The adjective describes « elle », ma collègue: feminine, « gentille », with -lle.",
+                "fr": "L’adjectif décrit « elle », ma collègue : au féminin, on écrit « gentille », avec -lle."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "food",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "On vous propose un café, mais vous n’aimez pas cette boisson. Vous répondez :",
+              "options": [
+                "Non merci, je n’aime pas le café.",
+                "Non merci, je n’aime pas de café.",
+                "Non merci, je n’aime pas du café.",
+                "Non merci, je n’aime pas un café."
+              ],
+              "point": { "en": "Aimer + le, la, les", "fr": "Aimer + le, la, les" },
+              "why": {
+                "en": "To talk about tastes, « aimer » takes « le, la, les », and the negative changes nothing: « je n’aime pas le café ». « Pas de » replaces « du » after a verb such as « boire »: « je ne bois pas de café ».",
+                "fr": "Pour parler de ses goûts, on dit « aimer » + « le, la, les », et la négation n’y change rien : « je n’aime pas le café ». « Pas de » remplace « du » après un verbe comme « boire » : « je ne bois pas de café »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "town",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Dans mon nouveau quartier,]] [[le pain est plus bon]] [[et les magasins]] [[ferment plus tard]].",
+              "answer": 1,
+              "fix": "le pain est meilleur",
+              "point": { "en": "Bon, meilleur", "fr": "Bon, meilleur" },
+              "why": {
+                "en": "To say that something is more « bon » than another, we use « meilleur », not « plus bon ». The other comparison is right: « plus tard ».",
+                "fr": "Pour dire qu’une chose est plus agréable au goût qu’une autre, on emploie « meilleur », et non « plus bon ». L’autre comparaison est juste : « plus tard »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Il n’y a que** deux chambres dans cet appartement.",
+              "options": ["Il y a seulement", "Il n’y a pas", "Il y a encore", "Il n’y a plus"],
+              "point": { "en": "Ne… que", "fr": "Ne… que" },
+              "why": {
+                "en": "« Ne… que » means « seulement »: there are two bedrooms, no more. It is not a negative like « ne… pas » or « ne… plus ».",
+                "fr": "« Ne… que » veut dire « seulement » : il y a deux chambres, pas davantage. Ce n’est pas une négation comme « ne… pas » ou « ne… plus »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "office",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous avez besoin d’aide au bureau. Vous demandez poliment à une personne que vous ne connaissez pas :",
+              "options": [
+                "Pourriez-vous m’aider, s’il vous plaît ?",
+                "Pourriez-vous m’aidez, s’il vous plaît ?",
+                "Pourriez-vous aider moi, s’il vous plaît ?",
+                "Pourrais-vous m’aider, s’il vous plaît ?"
+              ],
+              "point": { "en": "Pouvoir + infinitive, with a pronoun", "fr": "Pouvoir + infinitif, avec un pronom" },
+              "why": {
+                "en": "After « pouvoir », the verb is in the infinitive, « aider », and the pronoun comes just before it: « m’aider ». With « vous », the polite form is « pourriez ».",
+                "fr": "Après « pouvoir », le verbe est à l’infinitif, « aider », et le pronom se place juste avant : « m’aider ». Avec « vous », la forme polie est « pourriez »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "administration",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Nous avons bien reçu votre dossier. Nous nous ___ occuperons dès lundi.",
+              "options": ["en", "y", "le", "lui"],
+              "point": { "en": "En with a verb + de", "fr": "En avec un verbe + de" },
+              "why": {
+                "en": "We say « s’occuper de » something, and « en » replaces « de » + a thing: « nous nous en occuperons ». « Y » would replace « à » + a thing.",
+                "fr": "On dit « s’occuper de » quelque chose, et « en » remplace « de » + une chose : « nous nous en occuperons ». « Y » remplacerait « à » + une chose."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "building",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les clés que le gardien]] [[m’a donné hier]] [[n’ouvrent pas la porte]] [[du local à vélos]].",
+              "answer": 1,
+              "fix": "m’a données hier",
+              "point": { "en": "Participle with avoir: object before the verb", "fr": "Participe avec avoir : le complément avant le verbe" },
+              "why": {
+                "en": "With « avoir », the participle agrees with a direct object placed before it. Here « que » stands for « les clés », feminine plural: « données ».",
+                "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant lui. Ici, « que » remplace « les clés », féminin pluriel : « données »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Une amie vous invite à son mariage, mais vous serez en voyage ce jour-là. Vous lui écrivez :",
+              "options": [
+                "Je regrette de ne pas pouvoir venir.",
+                "Je regrette pour ne pas pouvoir venir.",
+                "Je regrette que je ne peux pas venir.",
+                "Je regrette à ne pas pouvoir venir."
+              ],
+              "point": { "en": "Negative infinitive: ne pas + verb", "fr": "L’infinitif négatif : ne pas + verbe" },
+              "why": {
+                "en": "The same person regrets and cannot come: « regretter de » + infinitive. Before this infinitive, « ne » and « pas » stay together: « de ne pas pouvoir ».",
+                "fr": "C’est la même personne qui regrette et qui ne peut pas venir : « regretter de » + infinitif. Devant cet infinitif, « ne » et « pas » restent ensemble : « de ne pas pouvoir »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "training",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Faute de** candidats, la formation a été annulée.",
+              "options": ["Par manque de", "Par la faute de", "À la demande de", "En présence de"],
+              "point": { "en": "Faute de", "fr": "Faute de" },
+              "why": {
+                "en": "« Faute de » + noun without an article means that something is missing: there were not enough candidates. Nobody is to blame, unlike with « par la faute de ».",
+                "fr": "« Faute de » + nom sans article indique un manque : il n’y avait pas assez de candidats. Personne n’est coupable, contrairement à « par la faute de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "culture",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Si vous avez une heure,]] [[visitez ce petit musée]] [[dont j’ai oublié son nom,]] [[juste derrière la gare]].",
+              "answer": 2,
+              "fix": "dont j’ai oublié le nom",
+              "point": { "en": "Dont without a possessive", "fr": "Dont sans possessif" },
+              "why": {
+                "en": "« Dont » already contains « de ce musée ». The possessive « son » would say it twice, so we use the article: « dont j’ai oublié le nom ».",
+                "fr": "« Dont » contient déjà « de ce musée ». Le possessif « son » le répéterait : on emploie donc l’article, « dont j’ai oublié le nom »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "supplies",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous n’avez plus de badges pour vos visiteurs. Vous écrivez à votre fournisseur :",
+              "options": [
+                "Il nous en faudrait une centaine avant lundi.",
+                "Il nous les faudrait une centaine avant lundi.",
+                "Il en nous faudrait une centaine avant lundi.",
+                "Nous en faudrions une centaine avant lundi."
+              ],
+              "point": { "en": "Il faut with two pronouns", "fr": "Il faut avec deux pronoms" },
+              "why": {
+                "en": "« Falloir » is only used with « il »: « il nous faudrait ». With a quantity, « en » replaces « des badges » and comes after « nous »: « il nous en faudrait une centaine ».",
+                "fr": "« Falloir » ne s’emploie qu’avec « il » : « il nous faudrait ». Avec une quantité, « en » remplace « des badges » et se place après « nous » : « il nous en faudrait une centaine »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "leisure",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le prix des billets a baissé de moitié, ___ personne ne s’attendait.",
+              "options": ["ce à quoi", "ce dont", "ce que", "ce qui"],
+              "point": { "en": "Ce à quoi: a relative for a whole idea", "fr": "Ce à quoi : reprendre toute une idée" },
+              "why": {
+                "en": "« Ce » sums up the whole first clause, and the verb is « s’attendre à »: « ce à quoi ». « Ce dont » would need a verb with « de »: « ce dont tout le monde parle ».",
+                "fr": "« Ce » reprend toute la première proposition, et le verbe est « s’attendre à » : « ce à quoi ». « Ce dont » demanderait un verbe construit avec « de » : « ce dont tout le monde parle »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "meeting",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[C’est du budget dont nous parlerons]] [[lors de la prochaine réunion,]] [[et non des horaires,]] [[qui sont déjà fixés]].",
+              "answer": 0,
+              "fix": "C’est du budget que nous parlerons",
+              "point": { "en": "C’est de… que", "fr": "C’est de… que" },
+              "why": {
+                "en": "« De » is already in « du budget »; « dont » would say it a second time. We write « c’est du budget que nous parlerons » or « c’est le budget dont nous parlerons ».",
+                "fr": "« De » est déjà dans « du budget » ; « dont » le dirait une seconde fois. On écrit « c’est du budget que nous parlerons » ou « c’est le budget dont nous parlerons »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "working-time",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Il veut travailler à mi-temps, **quitte à gagner** moins.",
+              "options": ["même s’il doit gagner", "de peur de gagner", "à condition de gagner", "au lieu de gagner"],
+              "point": { "en": "Quitte à + infinitive", "fr": "Quitte à + infinitif" },
+              "why": {
+                "en": "« Quitte à » + infinitive: he accepts this drawback in advance. He does not want to earn less, but the risk does not stop him.",
+                "fr": "« Quitte à » + infinitif : on accepte d’avance un inconvénient. Il ne cherche pas à gagner moins, mais ce risque ne l’arrête pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "society",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Pour être** discrète, son influence n’en est pas moins réelle.",
+              "options": ["Bien qu’elle soit", "Parce qu’elle est", "À force d’être", "Afin d’être"],
+              "point": { "en": "Pour + infinitive: concession", "fr": "Pour + infinitif : la concession" },
+              "why": {
+                "en": "Followed by « n’en est pas moins », « pour être » expresses neither purpose nor cause, but a concession: the influence is discreet, and yet it is real.",
+                "fr": "Suivi de « n’en est pas moins », « pour être » n’exprime ni le but ni la cause, mais une concession : l’influence est discrète, et pourtant elle est réelle."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "association",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La trésorière s’est arrogée]] [[le droit de fixer]] [[le montant des cotisations]] [[sans consulter personne]].",
+              "answer": 0,
+              "fix": "La trésorière s’est arrogé",
+              "point": { "en": "Participle of s’arroger", "fr": "Le participe de s’arroger" },
+              "why": {
+                "en": "The participle of « s’arroger » agrees with its direct object, only if it comes before: « elle s’est arrogé le droit », but « les droits qu’elle s’est arrogés ». It does not agree with the subject.",
+                "fr": "Le participe de « s’arroger » s’accorde avec son complément direct, seulement s’il est placé avant : « elle s’est arrogé le droit », mais « les droits qu’elle s’est arrogés ». Il ne s’accorde pas avec le sujet."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "ethics",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans une lettre au style soutenu, vous annoncez que vous direz la vérité, même si vous risquez d’y perdre votre poste. Vous écrivez :",
+              "options": [
+                "Dussé-je y perdre mon poste, je dirai la vérité.",
+                "Dus-je y perdre mon poste, je dirai la vérité.",
+                "Dût-je y perdre mon poste, je dirai la vérité.",
+                "Devant y perdre mon poste, je dirai la vérité."
+              ],
+              "point": { "en": "Dussé-je: a formal « even if »", "fr": "Dussé-je : un « même si » soutenu" },
+              "why": {
+                "en": "« Dussé-je » is the imperfect subjunctive of « devoir » with the subject after it: « even if I had to » (« dût » is the form for « il » and « elle »). « Devant y perdre mon poste » would present the loss as a planned fact, not as a risk.",
+                "fr": "« Dussé-je » est le subjonctif imparfait de « devoir » avec le sujet inversé : « même si je devais » (« dût » est la forme de « il » et « elle »). « Devant y perdre mon poste » présenterait cette perte comme un fait prévu, et non comme un risque."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

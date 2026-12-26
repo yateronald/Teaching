@@ -1,0 +1,92 @@
+{
+  "id": "dictation-b2-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 2,
+  "seconds": 900,
+  "theme": {
+    "en": "A magazine-style report: a mountain village without a phone signal",
+    "fr": "Un reportage : un village de montagne privé de réseau"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tiny mountain village of cream houses with coral roofs at the end of a winding road, tall cobalt mountains around it, a large saffron mobile phone with a blank dark screen lying in the foreground like a forgotten stone, a plain cream postcard leaning against it, calm clear light. One short headline in bold cream letters at the top: \"SANS RÉSEAU\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un village sans réseau",
+  "text": "Dans ce village de montagne, | les téléphones portables | ne servent qu’à donner l’heure. | Le réseau s’arrête au dernier virage, | et les visiteurs, | le bras tendu vers le ciel, | finissent tous par renoncer. | Louis, | le maire, | a longtemps réclamé une antenne ; | aujourd’hui, | il hésite. | Certes, | les urgences l’inquiètent toujours, | mais depuis qu’un magazine | a décrit ce silence comme un luxe, | les chambres que loue Anaïs, | vides autrefois, | sont réservées | des mois à l’avance. | « Les gens se parlent de nouveau, | ne serait-ce que pour se plaindre », | s’amuse-t-elle. | Manon, | venue pour deux jours, | est restée trois semaines. | Ses amis, | qui la croyaient perdue, | ont reçu une carte postale.",
+  "given": [
+    "Louis",
+    "Anaïs",
+    "Manon"
+  ],
+  "traps": [
+    {
+      "word": "ne servent qu’à",
+      "why": {
+        "en": "« Ne… que » means « seulement »: « qu’à » is « que » + « à », with an accent. The subject « les téléphones portables » is plural: -ent.",
+        "fr": "« Ne… que » veut dire « seulement » : « qu’à », c’est « que » + « à », avec un accent. Le sujet « les téléphones portables » est au pluriel : -ent."
+      }
+    },
+    {
+      "word": "finissent tous",
+      "why": {
+        "en": "« Tous », whose s is heard here, stands for all the visitors. « Tout », in the singular, would not fit a plural subject.",
+        "fr": "« Tous », dont on entend ici le s, désigne l’ensemble des visiteurs. « Tout », au singulier, ne conviendrait pas à un sujet pluriel."
+      }
+    },
+    {
+      "word": "l’inquiètent",
+      "why": {
+        "en": "« L’ » is Louis, the mayor; the subject is « les urgences », so the verb is plural. « Inquiéter » takes a grave accent before the silent ending: « inquiètent ».",
+        "fr": "« L’ » remplace Louis, le maire ; le sujet est « les urgences » : le verbe est au pluriel. « Inquiéter » prend un accent grave devant la terminaison muette : « inquiètent »."
+      }
+    },
+    {
+      "word": "a décrit",
+      "why": {
+        "en": "The participle of « décrire » ends in a silent t, which you hear in the feminine: « une vallée décrite dans un magazine ».",
+        "fr": "Le participe de « décrire » se termine par un t muet, qu’on entend au féminin : « une vallée décrite dans un magazine »."
+      }
+    },
+    {
+      "word": "ce silence",
+      "why": {
+        "en": "Before a noun, we write « ce », to point at something: « ce silence-là ». Before a verb, we write « se »: « les gens se parlent », « pour se plaindre ».",
+        "fr": "Devant un nom, on écrit « ce », pour montrer : « ce silence-là ». Devant un verbe, on écrit « se » : « les gens se parlent », « pour se plaindre »."
+      }
+    },
+    {
+      "word": "réservées",
+      "why": {
+        "en": "The subject is far away, but it decides: « les chambres » is feminine plural. « Vides » agrees with it too, and « Anaïs » plays no part.",
+        "fr": "Le sujet est loin, mais c’est lui qui commande : « les chambres » est au féminin pluriel. « Vides » s’accorde aussi avec lui ; « Anaïs » n’y est pour rien."
+      }
+    },
+    {
+      "word": "ne serait-ce que",
+      "why": {
+        "en": "This fixed phrase means “if only”. It is the conditional of « être », in -ait, followed by « ce », with a c, because it means « cela », and a hyphen.",
+        "fr": "Cette expression figée veut dire « au moins », « même si c’est seulement ». C’est le conditionnel de « être », en -ait, suivi de « ce », avec un c et un trait d’union."
+      }
+    },
+    {
+      "word": "s’amuse-t-elle",
+      "why": {
+        "en": "The verb ends with a vowel and « elle » begins with one: we put a t between two hyphens, only for the sound. There is no apostrophe after this t.",
+        "fr": "Le verbe finit par une voyelle et « elle » commence par une voyelle : on place un t entre deux traits d’union, seulement pour l’oreille. Ce t n’est pas suivi d’une apostrophe."
+      }
+    },
+    {
+      "word": "venue",
+      "why": {
+        "en": "The participle is used without « être », but the rule is the same: it agrees with the person who came, Manon, a woman.",
+        "fr": "Le participe est employé sans « être », mais la règle est la même : il s’accorde avec la personne qui est venue, Manon, une femme."
+      }
+    },
+    {
+      "word": "qui la croyaient perdue",
+      "why": {
+        "en": "Two agreements in four words. « Qui » stands for « ses amis »: « croyaient » is plural. « La » stands for Manon: « perdue » is feminine.",
+        "fr": "Deux accords en quatre mots. « Qui » remplace « ses amis » : « croyaient » est au pluriel. « La » remplace Manon : « perdue » est au féminin."
+      }
+    }
+  ]
+}

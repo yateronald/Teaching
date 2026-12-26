@@ -1,0 +1,77 @@
+{
+  "id": "dictation-a1-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A1",
+  "n": 3,
+  "seconds": 480,
+  "theme": {
+    "en": "A little portrait: my friend and her big black dog",
+    "fr": "Un petit portrait : mon amie et son grand chien noir"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a big rounded black dog figure sitting in front of a cream door, a coral lead and a round cobalt bowl on the doorstep, a very small saffron cat figure sitting on a low wall on the right, three simple rounded trees behind, soft evening light. One short headline in bold cream letters at the top: \"LE CHIEN NOIR\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le chien de Leïla",
+  "text": "Mon amie Leïla | a un chien noir. | Il s’appelle Filou. | Il est grand, | mais il a peur des chats ! | Le soir, | Leïla et Filou | marchent dans la forêt. | La nuit, | Filou dort devant la porte.",
+  "given": [
+    "Leïla",
+    "Filou"
+  ],
+  "traps": [
+    {
+      "word": "Mon amie",
+      "why": {
+        "en": "Leïla is a woman, so « amie » takes an e. You say « mon », not « ma », because « amie » begins with a vowel.",
+        "fr": "Leïla est une femme : « amie » prend un e. On dit « mon », et non « ma », parce que « amie » commence par une voyelle."
+      }
+    },
+    {
+      "word": "a un chien",
+      "why": {
+        "en": "Here « a » is the verb « avoir »: Leïla has a dog. It has no accent. You can say « elle avait un chien ».",
+        "fr": "Ici, « a » est le verbe « avoir » : elle a un chien. Il n’a pas d’accent. On peut dire « elle avait un chien »."
+      }
+    },
+    {
+      "word": "Il s’appelle",
+      "why": {
+        "en": "The verb is « s’appeler ». Write two p and, with « il », two l. Do not forget the apostrophe.",
+        "fr": "Le verbe est « s’appeler ». Il y a deux p et, avec « il », deux l. Il ne faut pas oublier l’apostrophe."
+      }
+    },
+    {
+      "word": "grand",
+      "why": {
+        "en": "« Grand » ends in d, but you do not hear it. In the feminine, « grande », you hear it.",
+        "fr": "« Grand » se termine par un d qu’on n’entend pas. Au féminin, « grande », on l’entend."
+      }
+    },
+    {
+      "word": "mais",
+      "why": {
+        "en": "« Mais » shows a contrast: he is big, but he is afraid. Do not mix it up with « mes », as in « mes chats ».",
+        "fr": "« Mais » montre une opposition : il est grand, mais il a peur. Il ne faut pas l’écrire comme « mes » dans « mes chats »."
+      }
+    },
+    {
+      "word": "des chats",
+      "why": {
+        "en": "« Des » shows that there are several cats: « chats » takes an s. You do not hear the t or the s.",
+        "fr": "« Des » montre qu’il y a plusieurs chats : on met un s. On n’entend ni le t ni le s."
+      }
+    },
+    {
+      "word": "marchent",
+      "why": {
+        "en": "There are two of them: Leïla and Filou. With « ils », « marcher » ends in -ent, but you do not hear these letters.",
+        "fr": "Ils sont deux : Leïla et Filou. Avec « ils », « marcher » se termine par -ent, mais on n’entend pas ces lettres."
+      }
+    },
+    {
+      "word": "dort",
+      "why": {
+        "en": "This is the verb « dormir ». With « il », or a name like « Filou », it ends in a t that you do not hear: « il dort ».",
+        "fr": "C’est le verbe « dormir ». Avec « il », ou avec un nom comme « Filou », il se termine par un t qu’on n’entend pas : « il dort »."
+      }
+    }
+  ]
+}

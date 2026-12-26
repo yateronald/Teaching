@@ -1,0 +1,186 @@
+{
+  "id": "reading-dalf-c1-3",
+  "skill": "reading",
+  "exam": "dalf",
+  "level": "C1",
+  "n": 3,
+  "seconds": 3000,
+  "theme": {
+    "en": "Leaks that are found by ear at night, a lock in Namur, four mysterious minutes in a program, a bridge patched up eleven times",
+    "fr": "Des fuites que l’on cherche la nuit, à l’oreille, une écluse à Namur, quatre minutes mystérieuses dans un logiciel, un pont rapiécé onze fois"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cutaway block of cream street paving with a thick cobalt water pipe running below it, one round coral joint on the pipe and a single large saffron drop hanging from it; on the paving, a small bell-shaped coral microphone linked by a cable to a pair of cream headphones, soft studio light. One short headline at the top in bold cream letters: \"GOUTTE À GOUTTE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Reading a text of ideas", "fr": "Lecture d’un texte d’idées" },
+      "say": "Lisez cet article, puis répondez aux questions. Pour les affirmations, dites si elles sont vraies ou fausses d’après le texte.",
+      "points": 25,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "repair and maintenance",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "L’oreille contre la rue",
+            "meta": ["Reportage", "Par Inès Valbrun"],
+            "text": "Il est trois heures dix, à Lille, et Fatou Marsaudon me fait signe de me taire. Elle a posé sur le trottoir un micro en forme de cloche, elle a fermé les yeux, elle écoute passer l’eau sous nos pieds. Une conduite saine chuchote ; une conduite percée siffle, ou crépite comme une poêle, un bruit que Fatou imite à la perfection. On cherche les fuites la nuit parce que la ville, le jour, parle trop fort. Dans certains quartiers, des capteurs écoutent désormais avec elle ; il leur arrive encore de prendre le réfrigérateur d’un boucher pour une catastrophe. Fatou exerce ce métier depuis dix-neuf ans. Quand on lui demande en quoi il consiste, elle répond qu’elle empêche des choses d’arriver, et que c’est bien difficile à raconter à ses enfants.\n\nC’est pour cette phrase que je suis venue. Notre époque a des mots somptueux pour ceux qui créent, qui conçoivent, qui bousculent. Pour ceux qui font tenir, elle a « maintenance », un mot qui sent l’huile et le sous-sol. Je voulais savoir si les gens qui passent leur vie à réparer en avaient tiré une pensée. Tous m’ont assuré que non, avant de me l’exposer en détail.\n\n**Personne n’applaudit un joint**\n\nCette philosophie s’ouvre sur une bizarrerie : ici, la réussite ne laisse pas de trace. Un pont neuf a son ruban, ses discours, sa photographie. Un pont entretenu n’a que des voitures, qui passent dessus en pensant à autre chose. Fatou ne pourra jamais montrer à personne la rue qui ne s’est pas effondrée. En dix-neuf ans, son service n’a eu qu’une fois les honneurs du journal : le matin où, une conduite leur ayant échappé, tout un quartier s’est réveillé les pieds dans l’eau. Pire : mieux elle travaille, plus elle paraît superflue, et il se trouve chaque automne quelqu’un, à l’heure des budgets, pour observer que le réseau se porte à merveille et que l’on pourrait donc s’en occuper un peu moins.\n\nSoraya Lemercier, qui forme de futurs ingénieurs, leur pose chaque année les deux mêmes questions. Qui veut concevoir ? Toutes les mains se lèvent. Qui veut entretenir ? On rit. « Dans dix ans, la plupart feront tourner ce que d’autres auront dessiné, dit-elle. Je n’essaie pas de les dégoûter d’inventer, ce serait dommage. Je leur rappelle seulement que l’invention, c’est le premier jour, et qu’après il y a tous les autres. »\n\n**Demandez aux péniches**\n\nÀ Namur, Ousmane Thiry veille sur une écluse dont les portes ont été remplacées en 1988, les moteurs deux fois, et une partie des murs après un hiver où la Meuse s’était fâchée. Les philosophes ont là-dessus une très vieille histoire de bateau : si l’on en change une à une toutes les planches, est-ce encore le même bateau ? Je la lui raconte, assez contente de moi. Il réfléchit, par politesse. « Demandez aux péniches. Elles passent. »\n\nJ’ai cru à une boutade ; c’était une doctrine. Celui qui restaure un monument travaille pour un passé dont il possède des gravures : il veut retrouver quelque chose. Ousmane ne court après rien. De l’écluse d’origine, il sait surtout qu’elle fuyait, et il n’en a pas la moindre nostalgie. Quand des amoureux du patrimoine lui ont réclamé les anciennes portes, il les a cédées sans un soupir. « Eux, ils voulaient les regarder. Moi, je voulais qu’elles ferment. » À son écluse, il ne demande pas d’être restée la même ; il demande d’être encore là mardi, quand descendront les premiers chargements de gravier. Ce qui fait durer une chose, vu d’ici, ce n’est pas sa matière : c’est que des gens en ont besoin et que d’autres s’en occupent.\n\n**Les quatre minutes du jeudi**\n\nAmina Costel, elle, répare des lignes de texte. Elle entretient, à Montpellier, un logiciel né en 1991, qui organise les tournées des cars scolaires et que trois entreprises ont déjà promis de remplacer. À ses débuts, elle y découvrait une absurdité par jour, et maudissait chaque soir un inconnu. « Il y avait une instruction qui ajoutait quatre minutes à tous les trajets du jeudi. Idiot, non ? Je l’ai effacée. Le jeudi suivant, plus un seul car n’était à l’heure. » Le jeudi, vérification faite, était jour de marché dans six des villages desservis. Elle a rétabli l’instruction, en y joignant l’explication que son prédécesseur avait jugée superflue. Depuis, devant une solution stupide, elle s’accorde une matinée pour chercher à quelle question elle répondait. « Il arrive qu’elle soit vraiment stupide, précise-t-elle. C’est seulement plus rare que je ne pensais. »\n\nVoilà une politesse que je n’ai vu enseigner nulle part. Qui construit du neuf peut se croire le premier ; qui répare arrive toujours après quelqu’un, et gagne à lui supposer des raisons.\n\n**Une habitude avec un casque**\n\nJe tenais mon éloge, et j’allais conclure, quand j’ai rencontré Gilles Rocheval. Il a inspecté des ponts pendant trente-cinq ans, et l’attendrissement des gens de mon espèce le fatigue. « Vous cherchez de la modestie ? J’ai connu un ouvrage que l’on avait rapiécé onze fois. À la douzième, j’ai fait l’addition : on aurait pu en bâtir deux. Personne n’avait été sage, là-dedans. On réparait pour ne pas avoir à décider. »\n\nL’objection est rude, et je ne l’avais pas vue venir. Faire durer peut être une vertu ; ce peut être aussi une façon élégante de remettre à plus tard. On rafistole une chaudière parce qu’elle a encore de beaux hivers devant elle, ou parce que personne n’ose dire qu’il faudrait apprendre à s’en passer. De l’extérieur, le geste est le même. C’est pourtant Gilles qui m’a soufflé la réponse, en parlant de ceux de ses collègues qu’il estimait : « Ils posaient toujours la question bête. À quoi sert-il, ce pont, aujourd’hui ? » La réparation n’est une philosophie qu’à ce prix. Elle suppose que l’on ait choisi ce qui mérite de durer ; faute de quoi, elle n’est plus qu’une habitude avec un casque sur la tête.\n\n**Tenir ensemble**\n\nLe dictionnaire m’avait mise sur la voie, et je n’y avais pas pris garde. Avant de s’appliquer aux routes et aux chaudières, « entretenir » a signifié « tenir ensemble ». On entretient un feu, une amitié, un jardin ; on s’entretient avec quelqu’un. Rien de tout cela ne se fait une fois pour toutes, et nul n’y voit un échec. Tomás, qui nettoie des bureaux à l’heure où Fatou rentre se coucher, me l’avait dit plus simplement. On lui demande parfois s’il n’est pas décourageant de laver le lundi un sol qu’il faudra relaver le mardi. « Et manger, alors ? On remet bien le couvert tous les soirs. »\n\nÀ quatre heures quarante, Fatou s’immobilise devant une boulangerie encore éteinte, déplace son micro d’une largeur de main, puis trace sur le bitume une croix bleue. Demain, une équipe ouvrira la chaussée, changera deux mètres de tuyau et refermera. Il en restera un rectangle un peu plus sombre, que les passants mettront sur le compte de la négligence. Émue, je commence une phrase sur tout ce que la ville lui doit. Elle a déjà refermé les yeux ; elle lève la main.\n\n« Attendez. J’en entends une autre. »",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Fatou peine-t-elle à expliquer son métier à ses enfants ?",
+              "options": [
+                "Son résultat, c’est ce qui n’a pas lieu.",
+                "Son travail se fait pendant qu’ils dorment.",
+                "Son savoir-faire tient à son oreille."
+              ],
+              "points": 2,
+              "why": {
+                "en": "She « empêche des choses d’arriver »: she can never show « la rue qui ne s’est pas effondrée ». She does work at night and with her ears, but that is not what makes the job hard to tell.",
+                "fr": "Elle « empêche des choses d’arriver » : elle ne pourra jamais montrer « la rue qui ne s’est pas effondrée ». Elle travaille bien la nuit et à l’oreille, mais ce n’est pas cela qui rend son métier difficile à raconter."
+              }
+            },
+            {
+              "q": "Les professionnels interrogés ont d’abord refusé qu’on leur prête une philosophie.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "Had they drawn any thought from their work? « Tous m’ont assuré que non, avant de me l’exposer en détail »: they say no first, and then they explain it, which amuses the journalist.",
+                "fr": "Avaient-ils tiré une pensée de leur travail ? « Tous m’ont assuré que non, avant de me l’exposer en détail » : ils commencent par nier, puis ils l’expliquent, ce qui amuse la journaliste."
+              }
+            },
+            {
+              "q": "Quel paradoxe la journaliste relève-t-elle au moment des budgets ?",
+              "options": [
+                "Un travail réussi finit par sembler inutile.",
+                "Un réseau surveillé finit par coûter cher.",
+                "Un ouvrage neuf finit par être négligé."
+              ],
+              "points": 2,
+              "why": {
+                "en": "« Mieux elle travaille, plus elle paraît superflue »: as the network « se porte à merveille », somebody suggests looking after it « un peu moins ». The text does not compare costs, and the new bridge only illustrates the honours given to new things.",
+                "fr": "« Mieux elle travaille, plus elle paraît superflue » : puisque le réseau « se porte à merveille », on propose de s’en occuper « un peu moins ». Le texte ne compare pas les coûts, et le pont neuf illustre seulement les honneurs que l’on rend au neuf."
+              }
+            },
+            {
+              "q": "Que cherche à faire Soraya Lemercier avec ses étudiants ?",
+              "options": [
+                "À replacer l’invention dans une plus longue durée.",
+                "À leur faire préférer l’entretien à la conception.",
+                "À les avertir que les emplois créatifs se raréfient."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Invention is « le premier jour », and « après il y a tous les autres ». She does not want to put them off: « Je n’essaie pas de les dégoûter d’inventer ». And she does not say that jobs are disappearing.",
+                "fr": "L’invention, « c’est le premier jour », et « après il y a tous les autres ». Elle ne veut pas les en détourner : « Je n’essaie pas de les dégoûter d’inventer ». Et elle ne dit pas que des emplois disparaissent."
+              }
+            },
+            {
+              "q": "La journaliste s’est d’abord méprise sur la portée de la réponse d’Ousmane.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "« J’ai cru à une boutade ; c’était une doctrine »: she took it for a joke, and it was a serious position on what makes a thing last.",
+                "fr": "« J’ai cru à une boutade ; c’était une doctrine » : elle a pris pour une plaisanterie ce qui était une vraie position sur ce qui fait durer les choses."
+              }
+            },
+            {
+              "q": "En quoi Ousmane diffère-t-il de celui qui restaure un monument ?",
+              "options": [
+                "Il se soucie de l’usage, et non de l’état premier.",
+                "Il regrette de ne posséder aucun document ancien.",
+                "Il aime mieux remplacer les pièces que les réparer."
+              ],
+              "points": 3,
+              "why": {
+                "en": "The restorer « veut retrouver quelque chose »; Ousmane only wants the lock « d’être encore là mardi », for the barges. He has no « nostalgie », so he does not miss old documents. Parts were replaced, but the text does not make this a preference.",
+                "fr": "Le restaurateur « veut retrouver quelque chose » ; Ousmane demande seulement à l’écluse « d’être encore là mardi », pour les péniches. Il n’a pas « la moindre nostalgie » : les gravures ne lui manquent pas. Des pièces ont été changées, mais le texte n’en fait pas une préférence."
+              }
+            },
+            {
+              "q": "Que comprend Amina après avoir effacé l’instruction du jeudi ?",
+              "options": [
+                "Ce qui lui semblait absurde avait son utilité.",
+                "Ce qui date de 1991 ne supporte plus de changement.",
+                "Ce que l’on supprime est perdu pour de bon."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Thursday was « jour de marché » in six villages: the four minutes made up for it. Nothing was lost: « Elle a rétabli l’instruction », and the program accepted this change.",
+                "fr": "Le jeudi était « jour de marché » dans six villages : les quatre minutes servaient à en tenir compte. Rien n’a été perdu : « Elle a rétabli l’instruction », et le logiciel a bien accepté ce changement."
+              }
+            },
+            {
+              "q": "Depuis cet épisode, Amina donne toujours raison à ceux qui l’ont précédée.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "She takes a morning to look for their reasons, but a solution can still be « vraiment stupide »: « C’est seulement plus rare que je ne pensais ».",
+                "fr": "Elle s’accorde une matinée pour chercher leurs raisons, mais il arrive qu’une solution soit « vraiment stupide » : « C’est seulement plus rare que je ne pensais »."
+              }
+            },
+            {
+              "q": "Que dénonce Gilles Rocheval à travers l’exemple du pont ?",
+              "options": [
+                "Une suite de travaux qui évitait de trancher.",
+                "Une économie qui menaçait les usagers.",
+                "Une négligence des équipes du chantier."
+              ],
+              "points": 2,
+              "why": {
+                "en": "« On réparait pour ne pas avoir à décider »: the eleven repairs hid a refusal to choose. They were no saving, since the money would have paid for two bridges, and he blames neither the workers nor a lack of safety.",
+                "fr": "« On réparait pour ne pas avoir à décider » : les onze réparations masquaient un refus de choisir. Ce n’était pas une économie, puisqu’« on aurait pu en bâtir deux », et il n’accuse ni les équipes ni un manque de sécurité."
+              }
+            },
+            {
+              "q": "À quelle condition la réparation mérite-t-elle, pour la journaliste, le nom de philosophie ?",
+              "options": [
+                "Si l’on s’interroge d’abord sur ce qu’il faut garder.",
+                "Si l’on y renonce dès que le neuf revient moins cher.",
+                "Si l’on s’interdit de remplacer ce qui marche encore."
+              ],
+              "points": 3,
+              "why": {
+                "en": "It « suppose que l’on ait choisi ce qui mérite de durer »: one must first ask « À quoi sert-il, ce pont, aujourd’hui ? ». Otherwise it is only « une habitude ». The price is Gilles’s example, not her rule.",
+                "fr": "Elle « suppose que l’on ait choisi ce qui mérite de durer » : il faut d’abord demander « À quoi sert-il, ce pont, aujourd’hui ? ». Sinon, elle n’est qu’« une habitude ». Le coût vient de l’exemple de Gilles, ce n’est pas la règle qu’elle retient."
+              }
+            },
+            {
+              "q": "Que veut dire Tomás par sa question ?",
+              "options": [
+                "Recommencer sans cesse n’a rien d’absurde.",
+                "Son salaire suffit à peine à le nourrir.",
+                "Un travail pénible vaut mieux que rien."
+              ],
+              "points": 2,
+              "why": {
+                "en": "We also eat again every day (« On remet bien le couvert tous les soirs »), and nobody finds it « décourageant »: washing a floor again is not a failure. He is not talking about what he earns.",
+                "fr": "On mange aussi chaque jour (« On remet bien le couvert tous les soirs »), et personne ne trouve cela « décourageant » : relaver un sol n’est donc pas un échec. Il ne parle pas de ce qu’il gagne."
+              }
+            },
+            {
+              "q": "Que laisse entendre la dernière réplique de Fatou ?",
+              "options": [
+                "La tâche continue, et les compliments peuvent attendre.",
+                "La gratitude de la journaliste lui paraît tardive.",
+                "La première fuite avait été signalée au mauvais endroit."
+              ],
+              "points": 2.5,
+              "why": {
+                "en": "The journalist starts to thank her in the name of the city, and Fatou stops her: « Attendez. J’en entends une autre ». This is another leak, so the blue cross was not a mistake, and nothing shows any bitterness.",
+                "fr": "La journaliste commence à la remercier au nom de la ville, et Fatou l’interrompt : « Attendez. J’en entends une autre ». C’est une autre fuite : la croix bleue n’était donc pas une erreur, et rien ne trahit la moindre amertume."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

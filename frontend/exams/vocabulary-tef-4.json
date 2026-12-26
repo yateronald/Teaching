@@ -1,0 +1,509 @@
+{
+ "id": "vocabulary-tef-4",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 4,
+ "seconds": 900,
+ "theme": {
+  "en": "A shipyard bought by its workers, a missed connection, a summer job at the museum, the worn-out images of the press",
+  "fr": "Un chantier naval repris par ses ouvriers, une correspondance manquée, un été au musée, les images usées de la presse"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a large faceted iceberg of cream blocks floating on a flat cobalt sea, its much bigger part visible under the water line in paler blue blocks, a small coral paper boat beside it and a closed saffron notebook with a pencil in the foreground, soft studio light. One short headline at the top in bold cream letters: \"L’ICEBERG\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "birthday",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Voilà ton gâteau, mamie ! Tu ___ tes bougies, et après, on le coupe.",
+       "options": [
+        "souffles",
+        "ouvres",
+        "chantes",
+        "casses"
+       ],
+       "point": {
+        "en": "A birthday party",
+        "fr": "La fête d’anniversaire"
+       },
+       "why": {
+        "en": "On a birthday, one « souffle » the candles of the cake, then one cuts it. What one « ouvre » is the presents.",
+        "fr": "Le jour de son anniversaire, on « souffle » les bougies du gâteau, puis on le coupe. Ce que l’on « ouvre », ce sont les cadeaux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand nous partons en vacances, notre voisine vient ___ nos plantes.",
+       "options": [
+        "arroser",
+        "verser",
+        "laver",
+        "remplir"
+       ],
+       "point": {
+        "en": "Helping a neighbour",
+        "fr": "Les services entre voisins"
+       },
+       "why": {
+        "en": "« Arroser » is to give water to plants. « Verser » goes with the water, not with the plant: « verser de l’eau dans un verre ».",
+        "fr": "« Arroser », c’est donner de l’eau aux plantes. « Verser » va avec l’eau, pas avec la plante : « verser de l’eau dans un verre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "pharmacy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Contre la toux, prenez une cuillère de ce ___ après chaque repas.",
+       "options": [
+        "sirop",
+        "comprimé",
+        "pansement",
+        "savon"
+       ],
+       "point": {
+        "en": "At the chemist’s",
+        "fr": "À la pharmacie"
+       },
+       "why": {
+        "en": "« Une cuillère »: the medicine is a liquid, so it is « un sirop ». « Un comprimé » is solid, you take it with a glass of water.",
+        "fr": "« Une cuillère » : le médicament est liquide, c’est donc « un sirop ». « Un comprimé » est solide, on le prend avec un verre d’eau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "train",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Notre train est arrivé avec une heure de retard et nous avons ___ la correspondance pour Genève.",
+       "options": [
+        "manqué",
+        "perdu",
+        "quitté",
+        "oublié"
+       ],
+       "point": {
+        "en": "Late trains",
+        "fr": "Les trains en retard"
+       },
+       "why": {
+        "en": "When one arrives too late, one « manque » a train, a bus or « la correspondance ». « Perdre » is for a thing you cannot find any more: « j’ai perdu mon billet ».",
+        "fr": "Quand on arrive trop tard, on « manque » un train, un bus, « la correspondance ». « Perdre » se dit d’une chose que l’on ne retrouve plus : « j’ai perdu mon billet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bank account",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon frère a trop dépensé pendant son voyage : son compte est à ___, et la banque lui fait payer des frais.",
+       "options": [
+        "découvert",
+        "crédit",
+        "perte",
+        "part"
+       ],
+       "point": {
+        "en": "Money every day",
+        "fr": "L’argent du quotidien"
+       },
+       "why": {
+        "en": "« Être à découvert »: there is less than zero euros on the account, and the bank charges fees. « À crédit » is a way of buying: you pay little by little.",
+        "fr": "« Être à découvert » : il y a moins de zéro euro sur le compte, et la banque demande des frais. « À crédit » est une façon d’acheter : on paie petit à petit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family quarrel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma tante en ___ encore à mon père d’avoir vendu la maison sans la prévenir.",
+       "options": [
+        "veut",
+        "tient",
+        "parle",
+        "prend"
+       ],
+       "point": {
+        "en": "Still being angry: en vouloir à",
+        "fr": "Rester fâché : en vouloir à"
+       },
+       "why": {
+        "en": "« En vouloir à quelqu’un de » is to stay angry with this person for something. It is the only verb here that is built this way: « en… à mon père d’avoir vendu ».",
+        "fr": "« En vouloir à quelqu’un de », c’est rester fâché contre lui à cause de quelque chose. C’est le seul de ces verbes qui se construit ainsi : « en… à mon père d’avoir vendu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "at home",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Parle moins fort : ta sœur ne dort pas, elle fait ___ de dormir pour nous écouter !",
+       "options": [
+        "semblant",
+        "partie",
+        "attention",
+        "part"
+       ],
+       "point": {
+        "en": "Expressions with faire",
+        "fr": "Les expressions avec faire"
+       },
+       "why": {
+        "en": "« Faire semblant de dormir » is to look asleep when one is not: « ta sœur ne dort pas ». « Faire partie de » is to belong to a group, « faire part de » is to announce.",
+        "fr": "« Faire semblant de dormir », c’est avoir l’air de dormir quand on ne dort pas : « ta sœur ne dort pas ». « Faire partie de », c’est appartenir à un groupe ; « faire part de », c’est annoncer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’expert de la compagnie d’assurances est venu ___ les dégâts avant de rédiger son rapport.",
+       "options": [
+        "constater",
+        "contempler",
+        "guetter",
+        "entrevoir"
+       ],
+       "point": {
+        "en": "Different ways of seeing",
+        "fr": "Les nuances de voir"
+       },
+       "why": {
+        "en": "« Constater les dégâts » is to see for oneself that something is true, in order to report it. One « contemple » a landscape with pleasure, « guette » what is about to come, « entrevoit » what passes quickly.",
+        "fr": "« Constater les dégâts », c’est vérifier soi-même un fait pour en rendre compte. On « contemple » un paysage avec plaisir, on « guette » ce qui va venir, on « entrevoit » ce qui passe vite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "travel agency",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’agence de voyages a baissé ses prix, mais au ___ de la qualité : les hôtels sont à une heure du centre.",
+       "options": [
+        "détriment",
+        "profit",
+        "sujet",
+        "gré"
+       ],
+       "point": {
+        "en": "Prepositional phrases",
+        "fr": "Les locutions prépositives"
+       },
+       "why": {
+        "en": "« Mais » and the hotels far from the centre show that quality has gone down: « au détriment de ». « Au profit de » would say the opposite, that quality has gained.",
+        "fr": "« Mais » et les hôtels loin du centre montrent que la qualité a baissé : « au détriment de ». « Au profit de » dirait l’inverse, que la qualité y a gagné."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mediation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Noémie sait se mettre à la place des autres : c’est cette ___ qui fait d’elle une excellente médiatrice.",
+       "options": [
+        "empathie",
+        "sympathie",
+        "apathie",
+        "antipathie"
+       ],
+       "point": {
+        "en": "Words of psychology: -pathie",
+        "fr": "Les mots de la psychologie : -pathie"
+       },
+       "why": {
+        "en": "« Se mettre à la place des autres », to feel what they feel, is « l’empathie ». « La sympathie » is only liking somebody, and « l’apathie » is a lack of energy or interest.",
+        "fr": "« Se mettre à la place des autres », sentir ce qu’ils sentent, c’est « l’empathie ». « La sympathie », c’est seulement bien aimer quelqu’un, et « l’apathie » est un manque d’énergie ou d’intérêt."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "connections",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Demandez à Antoine de vous aider : il connaît tout le monde à la mairie, il a le bras ___.",
+       "options": [
+        "long",
+        "droit",
+        "large",
+        "lourd"
+       ],
+       "point": {
+        "en": "The body in a figurative sense",
+        "fr": "Le corps au sens figuré"
+       },
+       "why": {
+        "en": "« Avoir le bras long » is to have influence, because one knows the right people. « Être le bras droit de quelqu’un » is another expression: to be this person’s main helper.",
+        "fr": "« Avoir le bras long », c’est avoir de l’influence, parce que l’on connaît du monde. « Être le bras droit de quelqu’un » est une autre expression : être son principal adjoint."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "archives",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Recopier un à un les numéros de neuf mille fiches fut une tâche ___, dont deux stagiaires s’acquittèrent sans un soupir.",
+       "options": [
+        "fastidieuse",
+        "fastueuse",
+        "facétieuse",
+        "fallacieuse"
+       ],
+       "point": {
+        "en": "Look-alike adjectives",
+        "fr": "Des adjectifs qui se ressemblent"
+       },
+       "why": {
+        "en": "A long, boring and repetitive task is « fastidieuse ». « Fastueuse » is said of a rich, splendid party, « facétieuse » of somebody who likes jokes, « fallacieuse » of an argument made to deceive.",
+        "fr": "Une tâche longue, ennuyeuse et répétitive est « fastidieuse ». « Fastueuse » se dit d’une réception somptueuse, « facétieuse » d’une personne qui aime plaisanter, « fallacieuse » d’un argument trompeur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "safety",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ l’avis défavorable de la commission de sécurité, la salle de concert a ouvert ses portes au public.",
+       "options": [
+        "Nonobstant",
+        "Moyennant",
+        "Suivant",
+        "Concernant"
+       ],
+       "point": {
+        "en": "Concession in formal French",
+        "fr": "La concession en langue soutenue"
+       },
+       "why": {
+        "en": "The opinion was « défavorable », and yet the hall opened: « nonobstant » means « malgré », in legal language. « Suivant l’avis » would mean that the opinion was followed, and « moyennant » means in exchange for.",
+        "fr": "L’avis était « défavorable », et pourtant la salle a ouvert : « nonobstant » signifie « malgré », dans la langue juridique. « Suivant l’avis » voudrait dire qu’on l’a respecté, et « moyennant », en échange de."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "city taxes",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Plutôt que de relever le taux de la taxe de séjour, la ville entend en élargir l’___ : les locations entre particuliers y seront désormais soumises.",
+       "options": [
+        "assiette",
+        "enveloppe",
+        "échéance",
+        "étiquette"
+       ],
+       "point": {
+        "en": "The words of public finance",
+        "fr": "Les mots des finances publiques"
+       },
+       "why": {
+        "en": "« L’assiette » of a tax is all that the tax is calculated on: to widen it is to tax more people or things without raising « le taux ». « Une enveloppe » is a sum of money set aside for spending.",
+        "fr": "« L’assiette » d’un impôt, c’est tout ce qui sert à le calculer : l’élargir, c’est taxer davantage de personnes ou de biens sans relever « le taux ». « Une enveloppe » est une somme réservée à une dépense."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "job application",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "Objet : Candidature au poste de guide"
+      ],
+      "text": "Madame, Monsieur,\n\nJ’ai lu sur votre site que le musée des sciences ____ (1) des guides pour l’été. Étudiante en biologie, je parle français, arabe et anglais, et j’ai déjà animé des ateliers pour enfants dans un centre de loisirs. Je suis ____ (2) à partir du 15 juin, tous les jours sauf le mardi. Vous trouverez mon CV en pièce jointe. Je serais heureuse de vous rencontrer pour un entretien.\n\nCordialement,\nAmina Belkadi"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "recrute",
+        "recueille",
+        "récolte",
+        "récupère"
+       ],
+       "point": {
+        "en": "Looking for staff",
+        "fr": "Chercher du personnel"
+       },
+       "why": {
+        "en": "A museum that looks for new staff « recrute ». « Récolter » is for fruit and vegetables, and « recueillir » is for information or for a lost animal.",
+        "fr": "Un musée qui cherche du personnel « recrute ». « Récolter » se dit des fruits et des légumes, et « recueillir », d’informations ou d’un animal perdu."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "disponible",
+        "responsable",
+        "valable",
+        "capable"
+       ],
+       "point": {
+        "en": "Adjectives in -able and -ible",
+        "fr": "Les adjectifs en -able et -ible"
+       },
+       "why": {
+        "en": "Amina gives the days when she can work: she is « disponible ». « Valable » is said of a ticket or an offer, not of a person’s free time.",
+        "fr": "Amina donne les jours où elle peut travailler : elle est « disponible ». « Valable » se dit d’un billet ou d’une offre, pas du temps libre d’une personne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "shipyard",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Des ouvriers à la barre",
+      "text": "Il y a cinq ans, le chantier naval était au bord de la ____ (1) : plus une seule commande, quarante salariés sans perspective. Moussa, alors chef d’atelier, a convaincu ses collègues de racheter l’entreprise et d’en faire une coopérative. Ils ont abandonné les yachts de luxe pour les petits bateaux électriques, un ____ (2) que les grands constructeurs négligeaient. Le carnet de commandes est aujourd’hui plein pour dix-huit mois. Il ne manque plus qu’un hangar assez grand."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "faillite",
+        "fusion",
+        "relance",
+        "franchise"
+       ],
+       "point": {
+        "en": "A company in trouble",
+        "fr": "Une entreprise en difficulté"
+       },
+       "why": {
+        "en": "« Plus une seule commande »: without work, the company could no longer pay, it was close to « la faillite ». « Une fusion » is when two companies become one.",
+        "fr": "« Plus une seule commande » : sans travail, l’entreprise ne pouvait plus payer, elle frôlait « la faillite ». « Une fusion », c’est quand deux entreprises n’en font plus qu’une."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "créneau",
+        "budget",
+        "brevet",
+        "bénéfice"
+       ],
+       "point": {
+        "en": "Finding a place on the market",
+        "fr": "Trouver sa place sur le marché"
+       },
+       "why": {
+        "en": "In business, « un créneau » is a part of the market where there is room for a new company: here, small electric boats, neglected by the big builders. « Un brevet » protects an invention.",
+        "fr": "En économie, « un créneau » est une part du marché où il y a une place à prendre : ici, les petits bateaux électriques, négligés par les grands constructeurs. « Un brevet » protège une invention."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "press",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le carnet de Paulette",
+      "text": "Dans certains journaux, les prix ne montent pas, ils « flambent » ; une réforme ne déplaît pas, elle « provoque une levée de ____ (1) ». Quant à ce que l’on nous révèle, ce n’est jamais que la partie ____ (2) de l’iceberg, le reste demeurant, comme il se doit, sous l’eau. À force de servir, ces images ne montrent plus rien. Paulette, correctrice à la retraite, en tient la liste. Elle en est à neuf cent quatre-vingts et ne désespère pas, dit-elle, de « franchir la barre symbolique » des mille."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "boucliers",
+        "fonds",
+        "drapeaux",
+        "remparts"
+       ],
+       "point": {
+        "en": "Worn-out images of the press",
+        "fr": "Les images usées de la presse"
+       },
+       "why": {
+        "en": "« Une levée de boucliers » is a strong protest by many people: this is the inflated way to say « déplaît ». « Une levée de fonds » is a collection of money for a project.",
+        "fr": "« Une levée de boucliers » est une vive protestation collective : c’est la façon enflée de dire « déplaît ». « Une levée de fonds », c’est réunir de l’argent pour un projet."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "émergée",
+        "immergée",
+        "submergée",
+        "engloutie"
+       ],
+       "point": {
+        "en": "Émergé or immergé",
+        "fr": "Émergé ou immergé"
+       },
+       "why": {
+        "en": "What we are told is the part that can be seen, above the water: « la partie émergée ». The rest is « sous l’eau »: that part is « immergée ». The two words are often mixed up.",
+        "fr": "Ce que l’on nous révèle, c’est la partie visible, au-dessus de l’eau : « la partie émergée ». Le reste est « sous l’eau » : c’est lui qui est « immergé ». On confond souvent les deux mots."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

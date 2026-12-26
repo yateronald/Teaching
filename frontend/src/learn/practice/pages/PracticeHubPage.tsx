@@ -32,9 +32,11 @@ import { EAR, earPath } from '../ear/meta';
 import { LISTENING, exercisePath, listeningPath } from '../listening/catalog';
 import { DICTATIONS, dictationCoursePath, dictationPath } from '../dictation/catalog';
 import { DRILLS, drillPath, drillsOf, drillsPath } from '../drills/meta';
+import { seriesListPath, seriesOf } from '../exams/meta';
 import { skillOverview } from '../overview';
 import { SkillTabs } from '../parts';
 import { minutesText } from '../../minutes';
+import type { SkillId } from '../types';
 import '../practice.css';
 
 const HOW_ICONS = [<ClockCircleOutlined />, <SoundOutlined />, <CheckOutlined />];
@@ -219,43 +221,46 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
     </ul>
   );
 
-  // ── The signed-in learner's page: the three studios, a quick start at the learner's
+  // ── The signed-in learner's page: the five skills on one row, a quick start at the learner's
   // level, then the courses that train one skill. No presentation of the product:
   // the learner already uses it.
   if (account.user) {
     const w = workspaceCopy(lang);
     const fr = lang === 'fr';
+    const series = (id: SkillId, more = 0) => ({ label: fr ? 'Séries d’examen' : 'Exam series', count: seriesOf(id).length + more, to: seriesListPath(id, lang) });
     const studios = openSkills.map(s => {
       const isReading = s.id === 'reading';
       const isListening = s.id === 'listening';
       if (s.id === 'grammar' || s.id === 'vocabulary') {
-        const series = drillsOf(s.id).filter(d => d.format === 'exam').length;
+        const timed = drillsOf(s.id).filter(d => d.format === 'exam').length;
         return {
           s,
-          total: drillsOf(s.id).length,
+          total: drillsOf(s.id).length + seriesOf(s.id).length,
           span: 'A1–C2',
           parts: [
-            { label: fr ? 'Exercices interactifs' : 'Interactive exercises', count: drillsOf(s.id).length - series, to: drillsPath(s.id, lang) },
-            { label: fr ? 'Séries d’examen' : 'Exam series', count: series, to: `${drillsPath(s.id, lang)}#exam` },
+            { label: fr ? 'Exercices interactifs' : 'Interactive exercises', count: drillsOf(s.id).length - timed, to: drillsPath(s.id, lang) },
+            series(s.id, timed),
           ],
         };
       }
       return {
         s,
-        total: isReading ? readingTotal : isListening ? listeningTotal : dictationTotal,
-        span: isReading ? 'A1–C1' : 'A1–C2',
+        total: (isReading ? readingTotal : isListening ? listeningTotal : dictationTotal) + seriesOf(s.id).length,
+        span: 'A1–C2',
         parts: isReading
           ? [
               { label: fr ? 'Textes avec audio' : 'Texts with audio', count: TEXTS.length, to: `${readingPath(lang)}#texts` },
               { label: fr ? 'Missions de lecture' : 'Reading missions', count: MISSIONS.length, to: `${readingPath(lang)}#missions` },
+              series(s.id),
             ]
           : isListening
             ? [
                 { label: fr ? 'Dialogues' : 'Dialogues', count: DIALOGUES.length, to: `${listeningPath(lang)}#dialogues` },
                 { label: fr ? 'Entraîner son oreille' : 'Ear training', count: EAR.length, to: `${listeningPath(lang)}#ear` },
                 { label: fr ? 'Documents réels' : 'Real documents', count: LISTENING.length, to: `${listeningPath(lang)}#documents` },
+                series(s.id),
               ]
-            : [{ label: fr ? 'Dictées guidées' : 'Guided dictations', count: DICTATIONS.length, to: dictationPath(lang) }],
+            : [{ label: fr ? 'Dictées guidées' : 'Guided dictations', count: DICTATIONS.length, to: dictationPath(lang) }, series(s.id)],
       };
     });
     return (
@@ -266,27 +271,23 @@ export default function PracticeHubPage({ lang }: { lang: Lang }) {
       >
         <div className="lp-wrap ws-section ws-practicepage">
           <PageHead title={w.practice} sub={w.practiceSub} />
-          <ul className="ws-studios">
-            {studios.map(({ s, total, span, parts }) => (
-              <li key={s.id}>
-                <article className="ws-studio">
-                  <div className="ws-studio-img">
-                    <img src={imageUrl(s.image, 640)} alt="" width="640" height="360" loading="lazy" decoding="async" />
-                    <span className="ws-studio-ico" aria-hidden>{s.icon}</span>
-                  </div>
-                  <div className="ws-studio-body">
+          <div className="ws-skills">
+            <ul>
+              {studios.map(({ s, total, span, parts }) => (
+                <li key={s.id} className="ws-skill">
+                  <img src={imageUrl(s.image, 640)} alt="" width="640" height="360" decoding="async" />
+                  <div className="ws-skill-name">
                     <h2><Link to={s.path!} className="lx-stretch">{s.name}</Link></h2>
-                    <p className="ws-studio-meta">{w.activitiesCount(total)} · {span}</p>
-                    <p>{s.desc}</p>
-                    <div className="ws-studio-parts">
-                      {parts.map(part => <Link key={part.label} to={part.to}>{part.label} <b>{part.count}</b></Link>)}
-                    </div>
-                    <span className="ws-studio-go" aria-hidden>{w.open} <ArrowRightOutlined /></span>
+                    <p>{w.activitiesCount(total)} · {span}</p>
                   </div>
-                </article>
-              </li>
-            ))}
-          </ul>
+                  <div className="ws-skill-parts">
+                    {parts.map(part => <Link key={part.label} to={part.to}><span>{part.label}</span> <b>{part.count}</b></Link>)}
+                  </div>
+                  <ArrowRightOutlined className="ws-skill-go" aria-hidden />
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="ws-sub">
             <h2 id="px-picks-title">{w.quickStart}</h2>

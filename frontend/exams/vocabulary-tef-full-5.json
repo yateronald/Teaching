@@ -1,0 +1,1002 @@
+{
+ "id": "vocabulary-tef-full-5",
+ "skill": "vocabulary",
+ "exam": "tef-full",
+ "n": 5,
+ "seconds": 1800,
+ "theme": {
+  "en": "A tuba in a block of flats, eight hundred runners facing a flock, a tune that comes back, a programme nobody heard",
+  "fr": "Un tuba dans l’immeuble, huit cents coureurs face à un troupeau, un refrain qui revient, une émission que personne n’a entendue"
+ },
+ "cover": "A big saffron tuba built of smooth rounded blocks, standing upright with its wide bell turned to the light, a small coral cake with one slice cut out on a cream plate at its foot, two cobalt apartment doors standing ajar behind it. 3D matte geometric blocks and objects on a deep navy background, navy, cobalt, coral, saffron and cream, soft studio light. One short headline at the top in bold cream letters: \"LE TUBA\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Vocabulary, questions 1 to 14: complete the sentence",
+    "fr": "Lexique, questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "night sky",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pas un nuage ce soir : Moussa sort son télescope pour regarder les ___.",
+       "options": [
+        "étoiles",
+        "feuilles",
+        "vagues",
+        "fleurs"
+       ],
+       "point": {
+        "en": "Nature: the sky at night",
+        "fr": "La nature : le ciel, la nuit"
+       },
+       "why": {
+        "en": "In the evening, with « un télescope » and « pas un nuage », people look at the sky: « les étoiles ». « Les feuilles » are on the trees, « les vagues » on the sea.",
+        "fr": "Le soir, avec « un télescope » et « pas un nuage », on regarde le ciel : « les étoiles ». « Les feuilles » sont sur les arbres, « les vagues » sur la mer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "heavy bag",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce sac est trop lourd pour moi : peux-tu le ___ jusqu’à la voiture ?",
+       "options": [
+        "porter",
+        "prendre",
+        "mettre",
+        "poser"
+       ],
+       "point": {
+        "en": "Porter, mettre, prendre",
+        "fr": "Porter, mettre, prendre"
+       },
+       "why": {
+        "en": "« Porter » a bag is to hold it while you walk: « jusqu’à la voiture » shows the way to go. « Prendre » is only to pick it up: « prends ton sac, on part ». « Mettre » only says where it goes: « mets-le dans la voiture ».",
+        "fr": "« Porter » un sac, c’est le tenir en marchant : « jusqu’à la voiture » montre le trajet. « Prendre », c’est seulement le saisir : « prends ton sac, on part ». « Mettre » dit seulement où il va : « mets-le dans la voiture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "new year",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le 31 décembre, Paulette invite vingt personnes pour le ___ : à minuit, tout le monde s’embrasse.",
+       "options": [
+        "réveillon",
+        "carnaval",
+        "déjeuner",
+        "goûter"
+       ],
+       "point": {
+        "en": "The holidays of the year",
+        "fr": "Les fêtes de l’année"
+       },
+       "why": {
+        "en": "« Le réveillon » is the long dinner of 24 or 31 December, which goes on after « minuit ». « Le déjeuner » is at midday, « le goûter » in the afternoon, « le carnaval » in February or March.",
+        "fr": "« Le réveillon », c’est le long dîner du 24 ou du 31 décembre, qui se prolonge après « minuit ». « Le déjeuner » est à midi, « le goûter » l’après-midi, « le carnaval » en février ou en mars."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Antoine habite juste ___ de chez moi : quand il danse, mon plafond tremble.",
+       "options": [
+        "au-dessus",
+        "au-dessous",
+        "à côté",
+        "en face"
+       ],
+       "point": {
+        "en": "Where a neighbour lives",
+        "fr": "Où habite un voisin"
+       },
+       "why": {
+        "en": "« Le plafond » is the top of a room: if it shakes, Antoine lives on the floor above, « au-dessus ». « Au-dessous » is the floor below: then his ceiling would shake, not mine.",
+        "fr": "« Le plafond » est en haut de la pièce : s’il tremble, Antoine habite à l’étage supérieur, « au-dessus ». « Au-dessous », c’est l’étage inférieur : là, c’est son plafond qui tremblerait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "novel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans ce roman, mon ___ préféré est un vieux marin qui parle à ses chaussettes.",
+       "options": [
+        "personnage",
+        "caractère",
+        "comédien",
+        "spectateur"
+       ],
+       "point": {
+        "en": "A false friend: caractère",
+        "fr": "Un faux ami : caractère"
+       },
+       "why": {
+        "en": "A character in a story is « un personnage ». « Le caractère » is the way a person is: « il a bon caractère ». « Un comédien » plays a part on a stage, not in « ce roman ».",
+        "fr": "Quelqu’un qui vit dans une histoire est « un personnage ». « Le caractère », c’est la façon d’être : « il a bon caractère ». « Un comédien » joue sur une scène, pas dans « ce roman »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "computer",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon collègue a perdu deux mois de travail dans une panne d’ordinateur : il n’avait jamais ___ ses fichiers.",
+       "options": [
+        "sauvegardé",
+        "supprimé",
+        "renommé",
+        "affiché"
+       ],
+       "point": {
+        "en": "Computer verbs: sauvegarder",
+        "fr": "Les verbes de l’ordinateur : sauvegarder"
+       },
+       "why": {
+        "en": "« Sauvegarder » files is to keep a copy in a safe place: with one, he would not have « perdu deux mois de travail ». « Supprimer » does the opposite: it deletes them.",
+        "fr": "« Sauvegarder » des fichiers, c’est en garder une copie en lieu sûr : avec elle, il n’aurait pas « perdu deux mois de travail ». « Supprimer » fait le contraire : c’est effacer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "chess",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon oncle se ___ d’avoir battu un champion aux échecs ; il oublie de dire que ce champion a sept ans.",
+       "options": [
+        "vante",
+        "plaint",
+        "moque",
+        "méfie"
+       ],
+       "point": {
+        "en": "Ways of speaking: se vanter",
+        "fr": "Les verbes de parole : se vanter"
+       },
+       "why": {
+        "en": "« Se vanter de »: to speak of what you have done as if it were a great thing; he hides the detail that spoils his victory. « Se plaindre de » is to say that you are not happy with something.",
+        "fr": "« Se vanter de », c’est parler de ce qu’on a fait comme d’un exploit ; il cache le détail qui gâche sa victoire. « Se plaindre de », c’est dire qu’on n’est pas content de quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bird watching",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Amina espérait photographier un aigle. À sa grande ___, elle n’a vu que des pigeons.",
+       "options": [
+        "déception",
+        "tromperie",
+        "satisfaction",
+        "patience"
+       ],
+       "point": {
+        "en": "A false friend: déception",
+        "fr": "Un faux ami : déception"
+       },
+       "why": {
+        "en": "Amina « espérait » an eagle and « n’a vu que » pigeons: she is sad about it, it is « une déception ». The English word “deception” is « une tromperie » in French: somebody lies to you.",
+        "fr": "Amina « espérait » un aigle et « n’a vu que » des pigeons : elle est déçue, c’est « une déception ». « Une tromperie », c’est autre chose : quelqu’un vous ment pour vous faire croire une chose fausse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "dance school",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les parents réclament des cours le soir, les professeurs n’en veulent pas : pour ne fâcher personne, la directrice de l’école de danse ___ la chèvre et le chou.",
+       "options": [
+        "ménage",
+        "mélange",
+        "aménage",
+        "partage"
+       ],
+       "point": {
+        "en": "An idiom with an animal: la chèvre et le chou",
+        "fr": "Une expression avec un animal : la chèvre et le chou"
+       },
+       "why": {
+        "en": "« Ménager la chèvre et le chou »: to avoid upsetting either of two sides that want opposite things, « pour ne fâcher personne ». Here « ménager » is to treat gently; « aménager » is to fit out a place.",
+        "fr": "« Ménager la chèvre et le chou », c’est éviter de mécontenter deux camps opposés, « pour ne fâcher personne ». « Ménager » veut dire ici traiter avec douceur ; on « aménage » un lieu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Du haut de ses trois ans, Lina mène toute la famille par le bout du ___ : on dîne à l’heure qu’elle a choisie.",
+       "options": [
+        "nez",
+        "doigt",
+        "bras",
+        "pied"
+       ],
+       "point": {
+        "en": "Phrases with mener",
+        "fr": "Les expressions avec mener"
+       },
+       "why": {
+        "en": "« Mener quelqu’un par le bout du nez »: to make somebody do whatever you want. Here a little girl decides the time of dinner. « Le bout du doigt » exists, but not in this phrase.",
+        "fr": "« Mener quelqu’un par le bout du nez », c’est lui faire faire tout ce qu’on veut : ici, une petite fille décide de l’heure du dîner. On parle du « bout du doigt », mais pas dans cette expression."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "friends",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Réclamer trente centimes à une amie qui vient de vous offrir le restaurant, c’est franchement ___.",
+       "options": [
+        "mesquin",
+        "hautain",
+        "candide",
+        "téméraire"
+       ],
+       "point": {
+        "en": "Judging what people do",
+        "fr": "Juger une façon d’agir"
+       },
+       "why": {
+        "en": "« Mesquin » is said of someone who counts every little thing and has no generosity: « trente centimes » after a whole meal. « Hautain » is said of people who look down on others.",
+        "fr": "« Mesquin » se dit de quelqu’un qui compte tout et manque de générosité : « trente centimes » après un repas entier. « Hautain » se dit de celui qui regarde les autres de haut."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "literary critic",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Une modestie tapageuse » : en mariant deux mots que tout oppose, le critique a trouvé un ___ que l’on citera longtemps.",
+       "options": [
+        "oxymore",
+        "pléonasme",
+        "euphémisme",
+        "solécisme"
+       ],
+       "point": {
+        "en": "Figures of speech: the oxymoron",
+        "fr": "Les figures de style : l’oxymore"
+       },
+       "why": {
+        "en": "« Un oxymore » joins two words that contradict each other: modesty is quiet, « tapageuse » means noisy. « Un pléonasme » does the reverse, it says the same thing twice: « monter en haut ».",
+        "fr": "« Un oxymore » unit deux mots qui se contredisent : la modestie est discrète, « tapageuse » veut dire bruyante. « Un pléonasme » fait l’inverse, il dit deux fois la même chose : « monter en haut »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "camping",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En découvrant au matin la grosse branche tombée là où il avait failli planter sa tente, le campeur a éprouvé une frayeur ___.",
+       "options": [
+        "rétrospective",
+        "prémonitoire",
+        "contagieuse",
+        "préventive"
+       ],
+       "point": {
+        "en": "Shades of fear",
+        "fr": "Les nuances de la peur"
+       },
+       "why": {
+        "en": "The danger is over when he understands it, « au matin »: a fear felt afterwards is « rétrospective ». A « prémonitoire » fear would have come before the branch fell, as a warning.",
+        "fr": "Le danger est passé quand il le comprend, « au matin » : une peur ressentie après coup est « rétrospective ». Une peur « prémonitoire » serait venue avant la chute de la branche, comme un avertissement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "essay",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tant qu’il raconte, l’essayiste convainc ; dès qu’il aligne des chiffres, presque tous inexacts, il ___ le flanc à la critique.",
+       "options": [
+        "prête",
+        "porte",
+        "tourne",
+        "tient"
+       ],
+       "point": {
+        "en": "Discussing an essay: prêter le flanc à",
+        "fr": "Commenter un essai : prêter le flanc à"
+       },
+       "why": {
+        "en": "« Prêter le flanc à la critique »: to give others an easy reason to attack you, here figures « presque tous inexacts ». The image is that of a fighter who leaves his side unprotected.",
+        "fr": "« Prêter le flanc à la critique », c’est donner aux autres une bonne raison de vous attaquer, ici des chiffres « presque tous inexacts ». L’image est celle du combattant qui laisse son côté sans défense."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vocabulary, questions 15 to 20: complete the text",
+    "fr": "Lexique, questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "salary",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Direction de l’école de musique",
+       "Objet : Votre salaire à la rentrée"
+      ],
+      "text": "Chère Amina,\n\nÀ partir de septembre, vous donnerez quinze heures de cours par semaine, au lieu de dix. Votre salaire ____ (1) passera donc de 1 150 à 1 725 euros par mois : c’est la somme qui arrivera sur votre compte, une fois les cotisations retirées.\n\nLa rentrée coûte cher, nous le savons. Si vous le souhaitez, demandez une ____ (2) de 300 euros : vous la recevrez dès le 10 septembre, et le reste de votre paie le 28."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "net",
+        "brut",
+        "horaire",
+        "annuel"
+       ],
+       "point": {
+        "en": "Salary: net or brut",
+        "fr": "Le salaire : net ou brut"
+       },
+       "why": {
+        "en": "« Le salaire net » is what really reaches the bank account, « une fois les cotisations retirées ». « Le salaire brut » is the figure before that money is taken off: it is higher.",
+        "fr": "« Le salaire net », c’est ce qui arrive vraiment sur le compte, « une fois les cotisations retirées ». « Le salaire brut » est le montant d’avant : il est plus élevé."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "avance",
+        "prime",
+        "retenue",
+        "amende"
+       ],
+       "point": {
+        "en": "Being paid early: une avance",
+        "fr": "Être payé plus tôt : une avance"
+       },
+       "why": {
+        "en": "Amina gets a part of her pay early, on the 10th, then « le reste de votre paie » on the 28th: it is « une avance ». « Une prime » is extra money, on top of the salary.",
+        "fr": "Amina touche une partie de sa paie plus tôt, le 10, puis « le reste de votre paie » le 28 : c’est « une avance ». « Une prime » est une somme en plus du salaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "negotiation",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Huit cents coureurs, un troupeau",
+      "text": "Huit cents coureurs devaient traverser l’alpage le 12 juin. Moussa, berger dans le parc naturel, s’y opposait : ses agneaux auraient à peine trois semaines. Les organisateurs, eux, avaient déjà vendu tous les dossards. Le bras de ____ (1) a duré six semaines, jusqu’au soir où quelqu’un a étalé une carte sur un capot. La course contournera le pâturage, soit deux kilomètres de plus ; en ____ (2), Moussa prête sa grange pour le ravitaillement. On y servira, bien entendu, son fromage."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "fer",
+        "force",
+        "guerre",
+        "pierre"
+       ],
+       "point": {
+        "en": "When nobody gives way: un bras de fer",
+        "fr": "Quand personne ne cède : un bras de fer"
+       },
+       "why": {
+        "en": "« Un bras de fer » is first a game, two people arm-wrestling, then a dispute where neither side gives way, here for « six semaines ». The idea is indeed one of « force », but the phrase is fixed: nobody says « un bras de force ».",
+        "fr": "« Un bras de fer », c’est d’abord un jeu où deux personnes se mesurent, puis un conflit où aucun camp ne cède, ici pendant « six semaines ». L’idée est bien celle de la « force », mais l’expression est figée : on ne dit pas « un bras de force »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "contrepartie",
+        "contrebande",
+        "contresens",
+        "contretemps"
+       ],
+       "point": {
+        "en": "Giving something in return: en contrepartie",
+        "fr": "Donner en échange : en contrepartie"
+       },
+       "why": {
+        "en": "Each side gives something: the race takes a longer way, and in return, « en contrepartie », Moussa « prête sa grange ». « Un contretemps » is an unexpected event that delays a plan.",
+        "fr": "Chacun donne quelque chose : la course fait un détour et, en échange, « en contrepartie », Moussa « prête sa grange ». « Un contretemps » est un événement imprévu qui retarde un projet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "memory",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le refrain d’abord",
+      "text": "À la résidence des Tilleuls, le jeudi, on chante. Paulette, quatre-vingt-quatre ans, ne sait plus ce qu’elle a mangé à midi ; mais que l’accordéon entame une valse de sa jeunesse, et trois couplets lui reviennent sans une faute. L’animatrice n’y voit aucun miracle : selon elle, la musique ne guérit rien ; tout juste sait-elle ____ (1), le temps d’une chanson, ce que l’on croyait effacé. Puis la dernière note s’éteint, et le souvenir ____ (2), contour après contour, comme un dessin à la craie sous la pluie."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "raviver",
+        "commémorer",
+        "mémoriser",
+        "immortaliser"
+       ],
+       "point": {
+        "en": "Bringing a memory back to life",
+        "fr": "Redonner vie à un souvenir"
+       },
+       "why": {
+        "en": "« Raviver » is to give life back to something weak, a fire, a colour, a memory « que l’on croyait effacé ». « Commémorer » is to mark an event with a ceremony, « mémoriser » to learn by heart.",
+        "fr": "« Raviver », c’est redonner de la vie à ce qui faiblit : un feu, une couleur, un souvenir « que l’on croyait effacé ». « Commémorer », c’est rappeler un événement par une cérémonie ; « mémoriser », c’est apprendre par cœur."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "s’estompe",
+        "s’éternise",
+        "se précise",
+        "s’enracine"
+       ],
+       "point": {
+        "en": "A memory that fades: s’estomper",
+        "fr": "Un souvenir qui pâlit : s’estomper"
+       },
+       "why": {
+        "en": "Like chalk « sous la pluie », the memory slowly loses its outline: it « s’estompe ». If it « se précise », its outline would become clearer; if it « s’éternise », it would last too long.",
+        "fr": "Comme la craie « sous la pluie », le souvenir perd peu à peu ses contours : il « s’estompe ». S’il « se précisait », ses contours deviendraient plus nets ; s’il « s’éternisait », il durerait trop longtemps."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 21 to 34: complete the sentence",
+    "fr": "Structure, questions 21 à 34 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "going to a concert",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dimanche, Antoine et Paulette ___ au concert à pied : il faisait si beau !",
+       "options": [
+        "sont venus",
+        "ont venu",
+        "sont venues",
+        "ont venus"
+       ],
+       "point": {
+        "en": "The past with être",
+        "fr": "Le passé composé avec être"
+       },
+       "why": {
+        "en": "« Venir » makes its past with « être », and the participle agrees with the subject. « Antoine et Paulette », a man and a woman: masculine plural, « sont venus ».",
+        "fr": "« Venir » forme son passé composé avec « être », et le participe s’accorde avec le sujet. « Antoine et Paulette », un homme et une femme : masculin pluriel, « sont venus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "swimming",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À soixante-dix ans, ma grand-mère nage ___ que moi : je n’arrive pas à la suivre !",
+       "options": [
+        "mieux",
+        "meilleure",
+        "plus bien",
+        "plus bonne"
+       ],
+       "point": {
+        "en": "Comparing: mieux or meilleur",
+        "fr": "Comparer : mieux ou meilleur"
+       },
+       "why": {
+        "en": "« Mieux » is the comparative of « bien » and goes with a verb: « elle nage mieux ». « Meilleure » goes with a noun: « elle est meilleure nageuse ». « Plus bien » and « plus bonne » are not used here.",
+        "fr": "« Mieux » est le comparatif de « bien » et accompagne un verbe : « elle nage mieux ». « Meilleure » accompagne un nom : « elle est meilleure nageuse ». On ne dit ni « plus bien » ni « plus bonne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shopping",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Amina est sortie du magasin les mains vides : elle n’a ___ acheté.",
+       "options": [
+        "rien",
+        "jamais",
+        "plus",
+        "personne"
+       ],
+       "point": {
+        "en": "The negative: ne… rien",
+        "fr": "La négation : ne… rien"
+       },
+       "why": {
+        "en": "« Les mains vides »: she bought nothing at all, « elle n’a rien acheté ». In the past, « rien » stands before the participle. « Personne » is for people: « elle n’a vu personne ».",
+        "fr": "« Les mains vides » : elle n’a acheté aucune chose, « elle n’a rien acheté ». Au passé composé, « rien » se place avant le participe. « Personne » parle des gens : « elle n’a vu personne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "old jobs",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon grand-père était facteur à la campagne : chaque matin, il ___ vingt kilomètres à vélo.",
+       "options": [
+        "faisait",
+        "a fait",
+        "fait",
+        "va faire"
+       ],
+       "point": {
+        "en": "The imperfect for a habit",
+        "fr": "L’imparfait pour une habitude"
+       },
+       "why": {
+        "en": "« Chaque matin », at the time when he « était facteur »: a habit in the past takes the imperfect, « il faisait ». « Il a fait » would suit one particular day: « hier, il a fait vingt kilomètres ».",
+        "fr": "« Chaque matin », à l’époque où il « était facteur » : une habitude du passé se dit à l’imparfait, « il faisait ». « Il a fait » irait pour un jour précis : « hier, il a fait vingt kilomètres »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dental practice",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le cabinet dentaire est fermé le samedi. S’il ouvrait ce jour-là, les patients ___ moins de jours de congé.",
+       "options": [
+        "prendraient",
+        "prenaient",
+        "prendront",
+        "prennent"
+       ],
+       "point": {
+        "en": "Si + imperfect, then the conditional",
+        "fr": "Si + imparfait, puis le conditionnel"
+       },
+       "why": {
+        "en": "The practice « est fermé le samedi »: « si » + imperfect, « s’il ouvrait », imagines the opposite, and the result is in the conditional, « prendraient ». The future goes with the present: « s’il ouvre, ils prendront… ».",
+        "fr": "Le cabinet « est fermé le samedi » : « si » + imparfait, « s’il ouvrait », imagine le contraire, et le résultat est au conditionnel, « prendraient ». Le futur va avec le présent : « s’il ouvre, ils prendront… »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Un touriste perdu voulait savoir ___ il pouvait aller au zoo sans prendre le métro.",
+       "options": [
+        "comment",
+        "comme",
+        "comment est-ce qu’",
+        "combien"
+       ],
+       "point": {
+        "en": "The indirect question",
+        "fr": "L’interrogation indirecte"
+       },
+       "why": {
+        "en": "After « il voulait savoir », the question word stays, « comment », but « est-ce que » disappears: that is for a direct question. « Comme » compares: « il marche comme un canard ».",
+        "fr": "Après « il voulait savoir », on garde le mot de la question, « comment », mais « est-ce que » disparaît : il sert à la question directe. « Comme » compare : « il marche comme un canard »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "second-hand sale",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au vide-grenier, Paulette a acheté un objet ___ personne ne connaît l’utilité.",
+       "options": [
+        "dont",
+        "que",
+        "lequel",
+        "où"
+       ],
+       "point": {
+        "en": "The relative pronoun dont",
+        "fr": "Le pronom relatif dont"
+       },
+       "why": {
+        "en": "Nobody knows « l’utilité de cet objet »: « dont » stands for the words with « de ». « Que » cannot be right, because the verb already has its object, « l’utilité ».",
+        "fr": "Personne ne connaît « l’utilité de cet objet » : « dont » remplace le groupe avec « de ». « Que » est impossible, car le verbe a déjà son complément, « l’utilité »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "climbing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La sécurité des grimpeurs est un sujet avec ___ les guides de montagne ne plaisantent pas.",
+       "options": [
+        "lequel",
+        "laquelle",
+        "lesquels",
+        "quoi"
+       ],
+       "point": {
+        "en": "A preposition + lequel",
+        "fr": "Une préposition + lequel"
+       },
+       "why": {
+        "en": "The guides do not joke « avec ce sujet »: the pronoun stands for « un sujet », masculine singular, so « avec lequel ». It agrees neither with « la sécurité » nor with « les grimpeurs ».",
+        "fr": "Les guides ne plaisantent pas « avec ce sujet » : le pronom remplace « un sujet », masculin singulier, d’où « avec lequel ». Il ne s’accorde ni avec « la sécurité » ni avec « les grimpeurs »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "choir",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Moussa chante si bien sous la douche qu’il s’est ___ par son voisin, qui est chef de chœur.",
+       "options": [
+        "fait remarquer",
+        "fait remarqué",
+        "laissé remarqué",
+        "rendu remarquer"
+       ],
+       "point": {
+        "en": "Se faire + infinitive",
+        "fr": "Se faire + infinitif"
+       },
+       "why": {
+        "en": "« Se faire » + infinitive has a passive meaning here: his neighbour noticed him. The second verb stays in the infinitive, « remarquer », even in the past: « il s’est fait remarquer ».",
+        "fr": "« Se faire » + infinitif a ici un sens passif : son voisin l’a remarqué. Le deuxième verbe reste à l’infinitif, « remarquer », même au passé : « il s’est fait remarquer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "former pupils",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis que Carmen a changé d’école, ses anciens élèves ___ : elle regarde souvent leurs dessins.",
+       "options": [
+        "lui manquent",
+        "la manquent",
+        "lui manque",
+        "en manquent"
+       ],
+       "point": {
+        "en": "Manquer, manquer à, manquer de",
+        "fr": "Manquer, manquer à, manquer de"
+       },
+       "why": {
+        "en": "Carmen is sad without them: in French, the absent people are the subject, « ses élèves manquent à Carmen », « ils lui manquent ». « Manquer de » is to have too little of something: « ils manquent de temps ».",
+        "fr": "Carmen est triste sans eux : ce sont les absents qui sont le sujet, « ses élèves manquent à Carmen », « ils lui manquent ». « Manquer de », c’est ne pas avoir assez de quelque chose : « ils manquent de temps »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "harp lesson",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ de salle, Antoine a assisté à tout un cours de harpe sans oser sortir.",
+       "options": [
+        "S’étant trompé",
+        "S’ayant trompé",
+        "Étant trompé",
+        "Ayant trompé"
+       ],
+       "point": {
+        "en": "The past participle phrase: s’étant trompé",
+        "fr": "Le participe passé composé : s’étant trompé"
+       },
+       "why": {
+        "en": "The verb is « se tromper de salle »: it keeps « se » and takes « être », like all verbs with « se ». « Ayant trompé », without « se », would come from « tromper quelqu’un », to deceive somebody.",
+        "fr": "Le verbe est « se tromper de salle » : il garde « se » et prend « être », comme tous les verbes avec « se ». « Ayant trompé », sans « se », viendrait de « tromper quelqu’un », lui mentir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "silence",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ Noémie aspire, après deux cents concerts en un an, c’est le silence.",
+       "options": [
+        "Ce à quoi",
+        "Ce dont",
+        "Ce que",
+        "Ce en quoi"
+       ],
+       "point": {
+        "en": "Ce à quoi, ce dont, ce que",
+        "fr": "Ce à quoi, ce dont, ce que"
+       },
+       "why": {
+        "en": "To long for something is « aspirer à » quelque chose, so « ce à quoi ». « Ce dont » goes with verbs built with « de »: « ce dont elle rêve ». Without « à », « aspirer » means to breathe in.",
+        "fr": "Quand on désire fortement une chose, on « aspire à » cette chose : d’où « ce à quoi ». « Ce dont » va avec un verbe suivi de « de » : « ce dont elle rêve ». Sans « à », « aspirer » veut dire inspirer de l’air."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "forest walk",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ précautions que l’on prenne en forêt, les chevreuils nous entendent venir de loin.",
+       "options": [
+        "Quelques",
+        "Quelque",
+        "Quelles",
+        "Toutes"
+       ],
+       "point": {
+        "en": "Quelque + noun + que: a concession",
+        "fr": "Quelque + nom + que : la concession"
+       },
+       "why": {
+        "en": "« Quelques précautions que l’on prenne »: whatever care we take. Before a noun, « quelque » agrees: « quelques précautions ». « Quelles » would need the verb « être »: « quelles que soient les précautions ».",
+        "fr": "« Quelques précautions que l’on prenne » : même si l’on prend toutes les précautions. Devant un nom, « quelque » s’accorde. « Quelles » demanderait le verbe « être » : « quelles que soient les précautions »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "campsite rules",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le règlement du camping, ___ est rédigé, n’interdit nulle part de jouer du tambour à l’aube.",
+       "options": [
+        "tel qu’il",
+        "tel quel",
+        "telle qu’elle",
+        "tel que"
+       ],
+       "point": {
+        "en": "Tel que or tel quel",
+        "fr": "Tel que ou tel quel"
+       },
+       "why": {
+        "en": "« Tel qu’il est rédigé »: in the form it has now. « Tel que » opens a clause with its own subject, here « il », for « le règlement ». « Tel quel » stands alone, without a verb: « je l’ai laissé tel quel ».",
+        "fr": "« Tel qu’il est rédigé » : dans sa forme actuelle. « Tel que » ouvre une proposition avec un sujet, ici « il », pour « le règlement ». « Tel quel » s’emploie seul, sans verbe : « je l’ai laissé tel quel »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 35 to 40: complete the text",
+    "fr": "Structure, questions 35 à 40 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "radio",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Une émission très secrète",
+      "text": "Mardi soir, Antoine a présenté son émission comme d’habitude : des disques rares, deux histoires drôles, un billet de concert à gagner. Le téléphone n’a pas sonné une seule fois, ____ (1) l’émetteur de notre radio associative était en panne. Dans toute la ville, personne n’a entendu un mot. Quand la technicienne lui a annoncé la nouvelle, Antoine a éclaté de rire. « ____ (2) c’était une émission secrète, je la recommence mardi prochain. Et le billet est toujours à gagner ! »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "car",
+        "si bien que",
+        "pourtant",
+        "malgré"
+       ],
+       "point": {
+        "en": "Giving the reason: car",
+        "fr": "Donner la raison : car"
+       },
+       "why": {
+        "en": "The breakdown is the reason why the phone « n’a pas sonné »: « car » gives a cause. « Si bien que » gives a result: « l’émetteur était en panne, si bien que le téléphone n’a pas sonné ».",
+        "fr": "La panne est la raison pour laquelle le téléphone « n’a pas sonné » : « car » donne une cause. « Si bien que » donne une conséquence : « l’émetteur était en panne, si bien que le téléphone n’a pas sonné »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Puisque",
+        "Car",
+        "C’est pourquoi",
+        "Afin que"
+       ],
+       "point": {
+        "en": "A cause that everybody knows: puisque",
+        "fr": "Une cause déjà connue : puisque"
+       },
+       "why": {
+        "en": "The technician has just told him the news: « puisque » starts from a fact that both people know, and draws a decision from it. « Car » also gives a cause, but never at the beginning, before the result.",
+        "fr": "La technicienne vient de lui apprendre la nouvelle : « puisque » part d’un fait connu des deux personnes pour en tirer une décision. « Car » donne aussi une cause, mais jamais en tête, avant le résultat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "apartment building",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le tuba du troisième",
+      "text": "À quarante et un ans, Noémie s’est mise au tuba. Elle répète dès qu’elle rentre du travail, ce qui n’enchante guère l’immeuble. L’école de musique lui prête bien une salle insonorisée, mais seulement le mardi. ____ (1), un débutant doit souffler un peu chaque jour. ____ (2) renoncer, elle a frappé à toutes les portes pour proposer un marché : vingt minutes à dix-huit heures, jamais davantage, et un gâteau pour tous le dimanche. Personne n’a refusé. Le monsieur du quatrième a même demandé si le trombone donnait droit à une tarte."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Or",
+        "Ainsi",
+        "De même",
+        "Par conséquent"
+       ],
+       "point": {
+        "en": "The link word or",
+        "fr": "Le mot de liaison or"
+       },
+       "why": {
+        "en": "The room is free « seulement le mardi », and a beginner must play « chaque jour »: « or » brings in the fact that creates the problem. « Par conséquent » would make this rule a result of the loan of the room.",
+        "fr": "La salle est libre « seulement le mardi », et un débutant doit jouer « chaque jour » : « or » introduit le fait qui crée le problème. « Par conséquent » ferait de cette règle une conséquence du prêt de la salle."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Plutôt que de",
+        "Au point de",
+        "À force de",
+        "À moins de"
+       ],
+       "point": {
+        "en": "Choosing something else: plutôt que de",
+        "fr": "Choisir une autre solution : plutôt que de"
+       },
+       "why": {
+        "en": "Noémie does not give up: she chooses to go and see her neighbours, « plutôt que de renoncer ». « À force de » would mean that she gave up again and again, and « personne n’a refusé » shows that she plays on.",
+        "fr": "Noémie ne renonce pas : elle préfère aller voir ses voisins, « plutôt que de renoncer ». « À force de » voudrait dire qu’elle a renoncé sans cesse, alors que « personne n’a refusé » : elle continue."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "garden",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Trente mètres carrés",
+      "text": "Derrière l’hôpital de jour s’étend, si l’on ose dire, un potager de trente mètres carrés. Il a coûté deux cents euros, une misère ____ (1) ce qu’il apporte : des tomates, certes, mais surtout des conversations qu’aucun bureau n’aurait vues naître. Autant les groupes de parole peinent à se remplir, ____ (2) ce carré de terre attire jusqu’aux plus taciturnes. L’équipe s’est longtemps interrogée sur ce succès. Un patient a fini par le lui expliquer, sans lever les yeux de son arrosoir : une tomate ne pose pas de questions."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "au regard de",
+        "en vertu de",
+        "à l’insu de",
+        "au détriment de"
+       ],
+       "point": {
+        "en": "Au regard de or en vertu de",
+        "fr": "Au regard de ou en vertu de"
+       },
+       "why": {
+        "en": "« Au regard de » compares: two hundred euros are « une misère » next to « ce qu’il apporte ». « En vertu de » names the rule or the right on which a decision rests: « en vertu de l’article 3 ».",
+        "fr": "« Au regard de » compare : deux cents euros sont « une misère » à côté de « ce qu’il apporte ». « En vertu de » nomme la règle ou le droit sur lequel repose une décision : « en vertu de l’article 3 »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "autant",
+        "tant",
+        "aussi",
+        "plutôt"
+       ],
+       "point": {
+        "en": "A contrast in two halves: autant…, autant…",
+        "fr": "Une opposition en deux temps : autant…, autant…"
+       },
+       "why": {
+        "en": "The sentence opens with « Autant les groupes de parole… »: the same word comes back to open the other half, « autant ce carré de terre… ». The two halves are set against each other: one struggles to fill up, the other draws people in.",
+        "fr": "La phrase s’ouvre sur « Autant les groupes de parole… » : le même mot revient en tête de la seconde partie, « autant ce carré de terre… ». Les deux moitiés s’opposent : d’un côté on vient peu, de l’autre on accourt."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,460 @@
+{
+  "id": "reading-delf-b1-1",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B1",
+  "n": 1,
+  "seconds": 2700,
+  "theme": {
+    "en": "A summer camp for two teenagers, a farm where pupils do maths, restaurants and their stars",
+    "fr": "Un camp d’été pour deux adolescents, une ferme où l’on fait des maths, les restaurants et leurs étoiles"
+  },
+  "cover": "A proud geometric rooster in coral and saffron standing on the bow of a cobalt canoe, wearing two tiny cream rubber boots; behind it, a small tent, a paddle, a kitchen scale with green lettuces, and a white dinner plate with five small saffron stars around it. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"CHANT DU COQ\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: choosing a summer camp", "fr": "Exercice 1 : choisir un camp d’été" },
+      "say": "Vous habitez à Liège et vous n’avez pas de voiture. Vous cherchez un camp d’été pour votre fils Mathis, 13 ans, et votre nièce Maya, 16 ans. Ils veulent être dans le même groupe et pratiquer un sport sur l’eau. Maya ne mange ni viande ni poisson. Vous pouvez dépenser 450 € par personne, voyage compris. Lisez les quatre annonces. Pour chaque camp, dites si chaque critère est respecté : cochez « Oui » ou « Non ».",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "camp-sailing",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "L’Escale du lac",
+            "text": "Une semaine pour apprendre à diriger un petit voilier, du 6 au 12 juillet ! Trois heures de cours chaque matin et, le dernier jour, une course entre tous les équipages. Les 10-14 ans dorment dans la maison bleue, les 15-17 ans dans l’ancienne grange : chaque tranche d’âge a ses moniteurs, son programme et ses horaires. À table, notre cuisinière propose toujours deux plats, dont un à base de légumes, d’œufs ou de fromage. Le séjour coûte 410 €. Ajoutez 55 € pour le car, aller et retour, au départ de la gare de Liège."
+          },
+          "qs": [
+            {
+              "q": "Mathis et Maya sont dans le même groupe.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 1,
+              "points": 0.5,
+              "why": {
+                "en": "No: at 13, Mathis is with « les 10-14 ans »; at 16, Maya is with « les 15-17 ans », and each group has « son programme ».",
+                "fr": "Non : à 13 ans, Mathis est avec « les 10-14 ans » ; à 16 ans, Maya est avec « les 15-17 ans », et chaque groupe a « son programme »."
+              }
+            },
+            {
+              "q": "On y pratique un sport sur l’eau.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: they learn to « diriger un petit voilier », with three hours of lessons a day. A « voilier » is a sailing boat.",
+                "fr": "Oui : on apprend à « diriger un petit voilier », avec trois heures de cours par jour. Un « voilier » est un bateau à voile."
+              }
+            },
+            {
+              "q": "Les repas conviennent à Maya.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: there are always two dishes, « dont un à base de légumes, d’œufs ou de fromage », so without meat or fish.",
+                "fr": "Oui : il y a toujours deux plats, « dont un à base de légumes, d’œufs ou de fromage », donc sans viande ni poisson."
+              }
+            },
+            {
+              "q": "Le prix total respecte votre budget.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 1,
+              "points": 0.5,
+              "why": {
+                "en": "No: the stay costs « 410 € », but you have to add « 55 € pour le car ». The total is 465 €, more than your 450 €.",
+                "fr": "Non : le séjour coûte « 410 € », mais il faut ajouter « 55 € pour le car ». Le total est de 465 €, donc plus que vos 450 €."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "camp-forest",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Cabanes et compagnie",
+            "text": "Construire une cabane, reconnaître les traces des animaux, marcher la nuit sans lampe : du 3 au 14 juillet, la forêt devient votre maison. Les jeunes de 12 à 17 ans vivent et travaillent tous ensemble, car on apprend aussi des plus grands. Une rivière passe près du camp, mais elle est si peu profonde qu’elle sert surtout à laver la vaisselle ! Le soir, on se retrouve autour du feu pour griller des saucisses ou du poulet ; le menu est le même pour tous. 380 € tout compris, avec le train depuis Liège."
+          },
+          "qs": [
+            {
+              "q": "Mathis et Maya sont dans le même groupe.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: young people « de 12 à 17 ans » live and work « tous ensemble ».",
+                "fr": "Oui : les jeunes « de 12 à 17 ans » vivent et travaillent « tous ensemble »."
+              }
+            },
+            {
+              "q": "On y pratique un sport sur l’eau.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 1,
+              "points": 0.5,
+              "why": {
+                "en": "No: there is a river, but it is « si peu profonde » that they mostly use it « à laver la vaisselle ». The activities are in the forest.",
+                "fr": "Non : il y a une rivière, mais elle est « si peu profonde » qu’elle sert surtout « à laver la vaisselle ». Les activités ont lieu dans la forêt."
+              }
+            },
+            {
+              "q": "Les repas conviennent à Maya.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 1,
+              "points": 0.5,
+              "why": {
+                "en": "No: they grill « des saucisses ou du poulet », and « le menu est le même pour tous ». Maya does not eat meat.",
+                "fr": "Non : on grille « des saucisses ou du poulet », et « le menu est le même pour tous ». Or Maya ne mange pas de viande."
+              }
+            },
+            {
+              "q": "Le prix total respecte votre budget.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: « 380 € tout compris, avec le train depuis Liège » is less than 450 €.",
+                "fr": "Oui : « 380 € tout compris, avec le train depuis Liège », c’est moins que 450 €."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "camp-canoe",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Les Pagayeurs de l’Ourthe",
+            "text": "Du 8 au 17 juillet, descendez l’Ourthe en canoë et montez votre tente chaque soir dans un nouveau village. Il faut savoir nager, mais aucune expérience n’est demandée. De 12 à 17 ans, tout le monde suit le même parcours : dans chaque bateau, un grand rame avec un plus jeune. Les participants font eux-mêmes les courses et la cuisine ; on prépare toujours une marmite sans produits animaux, que tout le monde finit par préférer ! Prix du séjour : 435 €. Le rendez-vous est fixé à la gare de Liège, et les billets de train sont déjà payés."
+          },
+          "qs": [
+            {
+              "q": "Mathis et Maya sont dans le même groupe.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: « De 12 à 17 ans, tout le monde suit le même parcours », and older and younger ones even share the boats.",
+                "fr": "Oui : « De 12 à 17 ans, tout le monde suit le même parcours », et les grands partagent même leur bateau avec les plus jeunes."
+              }
+            },
+            {
+              "q": "On y pratique un sport sur l’eau.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: they go down the river « en canoë » for ten days. They have to know how to swim, but beginners are accepted.",
+                "fr": "Oui : on descend la rivière « en canoë » pendant dix jours. Il faut savoir nager, mais les débutants sont acceptés."
+              }
+            },
+            {
+              "q": "Les repas conviennent à Maya.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: there is always « une marmite sans produits animaux », so without meat or fish.",
+                "fr": "Oui : il y a toujours « une marmite sans produits animaux », donc sans viande ni poisson."
+              }
+            },
+            {
+              "q": "Le prix total respecte votre budget.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: you pay « 435 € » and nothing more, because « les billets de train sont déjà payés ».",
+                "fr": "Oui : vous payez « 435 € » et rien de plus, car « les billets de train sont déjà payés »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "camp-surf",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Vent du large",
+            "text": "Envie de vagues ? Du 12 au 19 juillet, sur une grande plage de la mer du Nord, nos moniteurs vous apprennent à tenir debout sur une planche de surf. Nous n’acceptons que quatorze participants, de 13 à 16 ans, qui restent ensemble du premier au dernier jour. Midi et soir, un restaurant du port nous reçoit ; il sert du poisson frais ou des boulettes, mais il ne peut pas adapter ses menus. Vous ne payez que le séjour, soit 445 € : le car est gratuit au départ de Liège, de Namur et de Bruxelles."
+          },
+          "qs": [
+            {
+              "q": "Mathis et Maya sont dans le même groupe.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: the fourteen young people are « de 13 à 16 ans » and « restent ensemble ». Mathis is 13 and Maya is 16.",
+                "fr": "Oui : les quatorze jeunes ont « de 13 à 16 ans » et « restent ensemble ». Mathis a 13 ans et Maya en a 16."
+              }
+            },
+            {
+              "q": "On y pratique un sport sur l’eau.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: they learn to stand « sur une planche de surf », in the waves of the North Sea.",
+                "fr": "Oui : on apprend à tenir debout « sur une planche de surf », dans les vagues de la mer du Nord."
+              }
+            },
+            {
+              "q": "Les repas conviennent à Maya.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 1,
+              "points": 0.5,
+              "why": {
+                "en": "No: the restaurant serves « du poisson frais ou des boulettes » (meatballs) and « ne peut pas adapter ses menus ». Maya eats neither fish nor meat.",
+                "fr": "Non : le restaurant sert « du poisson frais ou des boulettes » (de la viande) et « ne peut pas adapter ses menus ». Maya ne mange ni poisson ni viande."
+              }
+            },
+            {
+              "q": "Le prix total respecte votre budget.",
+              "options": ["Oui", "Non"],
+              "fixed": true,
+              "answer": 0,
+              "points": 0.5,
+              "why": {
+                "en": "Yes: the stay costs « 445 € » and « le car est gratuit » from Liège, so you stay under 450 €.",
+                "fr": "Oui : le séjour coûte « 445 € » et « le car est gratuit » au départ de Liège : vous restez sous les 450 €."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: an article to find information", "fr": "Exercice 2 : un article pour s’informer" },
+      "say": "Vous lisez cet article dans un magazine. Répondez aux questions.",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "educational-farms",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "La leçon sent bon le foin",
+            "text": "À quarante minutes de Nouméa, une cloche sonne, mais ce n’est pas celle de l’école. Devant la barrière, vingt-six élèves entourent Solène, qui leur distribue des bottes. Depuis six ans, cette agricultrice partage son temps entre ses légumes, ses chèvres et les classes qu’elle reçoit : sa ferme est devenue « pédagogique ».\n\nLe mot fait parfois sourire, mais il cache un vrai travail. « Au début, je montrais mes animaux, et c’était tout, raconte-t-elle. Les enfants étaient ravis, ils prenaient des photos et, le lendemain, ils avaient tout oublié. » Elle a donc suivi une formation et changé de méthode. Aujourd’hui, on ne se promène plus chez elle : les élèves pèsent la nourriture des chèvres, calculent l’eau nécessaire aux salades et notent leurs résultats dans un cahier.\n\nOlivier, instituteur, vient trois fois par an avec la même classe. « Une visite, c’est une sortie. Trois visites, c’est un apprentissage : les enfants voient ce qui a poussé, et aussi ce qui est mort. » Il a remarqué autre chose : ceux qu’on n’entend jamais en classe sont souvent les premiers à poser des questions devant un animal.\n\nPour Solène, l’intérêt est aussi financier. Après deux années de sécheresse, ses légumes ne suffisaient plus à la faire vivre. Les visites représentent maintenant un tiers de ce qu’elle gagne. « Sans les écoles, j’aurais sans doute vendu », reconnaît-elle.\n\nTout n’est pas simple pour autant. Il a fallu installer des lavabos et de nouvelles barrières. Et comme les chèvres se fatiguent vite, Solène ne reçoit jamais plus de deux groupes par jour, même si les demandes sont nombreuses. Quant aux écoles éloignées, elles renoncent souvent à cause du prix du bus.\n\nPour ces classes, Solène prépare une surprise : l’an prochain, c’est elle qui prendra la route, avec des graines, de la terre et deux poules, « les plus patientes ». Le coq, lui, restera à la ferme. Un jour, un petit garçon de la ville a demandé à Solène, très sérieusement, où était le bouton pour l’éteindre.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Selon Solène, quel était le défaut des premières visites ?",
+              "options": [
+                "Les enfants n’en retenaient presque rien.",
+                "Les enfants fatiguaient trop ses animaux.",
+                "Les enfants s’y ennuyaient rapidement."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The children were happy (« ravis »), but « le lendemain, ils avaient tout oublié »: they had learnt nothing that lasted. The tired goats are a problem of today, not the reason for her new method.",
+                "fr": "Les enfants étaient « ravis », mais « le lendemain, ils avaient tout oublié » : ils n’apprenaient donc rien de durable. La fatigue des chèvres est un problème d’aujourd’hui, pas la raison de sa nouvelle méthode."
+              }
+            },
+            {
+              "q": "Aujourd’hui, les élèves viennent surtout à la ferme pour regarder les animaux.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "False: that was « au début ». Now the pupils « pèsent », « calculent » and « notent leurs résultats »: they work.",
+                "fr": "C’est faux : c’était « au début ». Maintenant, les élèves « pèsent », « calculent » et « notent leurs résultats » : ils travaillent."
+              }
+            },
+            {
+              "q": "Pourquoi Olivier revient-il plusieurs fois avec la même classe ?",
+              "options": [
+                "Pour que ses élèves observent les changements.",
+                "Pour que ses élèves terminent leurs calculs.",
+                "Pour que ses élèves s’habituent aux animaux."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Over the year, the children see « ce qui a poussé, et aussi ce qui est mort »: they follow how the farm changes. He does talk about animals, but only to say that quiet pupils ask questions in front of them.",
+                "fr": "Au fil de l’année, les enfants voient « ce qui a poussé, et aussi ce qui est mort » : ils suivent donc l’évolution de la ferme. Olivier parle des animaux seulement pour dire que les élèves discrets posent des questions devant eux."
+              }
+            },
+            {
+              "q": "D’après Olivier, des élèves timides se comportent autrement à la ferme.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "True: those « qu’on n’entend jamais en classe » are often « les premiers à poser des questions » at the farm.",
+                "fr": "C’est vrai : ceux « qu’on n’entend jamais en classe » sont souvent « les premiers à poser des questions » à la ferme."
+              }
+            },
+            {
+              "q": "Qu’est-ce que les visites ont permis à Solène ?",
+              "options": [
+                "De conserver son exploitation.",
+                "D’abandonner la vente de légumes.",
+                "D’acheter de nouvelles terres."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Sans les écoles, j’aurais sans doute vendu »: thanks to the visits, she kept her farm. They bring in only « un tiers de ce qu’elle gagne », so she still sells her vegetables.",
+                "fr": "« Sans les écoles, j’aurais sans doute vendu » : grâce aux visites, elle a gardé sa ferme. Elles représentent seulement « un tiers de ce qu’elle gagne » : elle vend donc toujours ses légumes."
+              }
+            },
+            {
+              "q": "Pourquoi Solène refuse-t-elle certains groupes ?",
+              "options": [
+                "Elle protège ses animaux.",
+                "Elle manque de lavabos.",
+                "Elle travaille dans ses champs."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Comme les chèvres se fatiguent vite », she takes two groups a day at most: she takes care of her animals. The « lavabos » have already been installed.",
+                "fr": "« Comme les chèvres se fatiguent vite », elle reçoit deux groupes par jour au maximum : elle prend soin de ses animaux. Les « lavabos », eux, sont déjà installés."
+              }
+            },
+            {
+              "q": "Quel est le projet de Solène pour l’an prochain ?",
+              "options": [
+                "Se déplacer dans les écoles.",
+                "Payer le bus aux classes.",
+                "Ouvrir une seconde ferme."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« C’est elle qui prendra la route »: she will go to the schools that are too far away, with seeds and two hens. The price of the bus is their problem, but she does not offer to pay it.",
+                "fr": "« C’est elle qui prendra la route » : elle ira voir les écoles trop éloignées, avec des graines et deux poules. Le prix du bus est leur problème, mais elle ne propose pas de le payer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: an article with opinions", "fr": "Exercice 3 : un article d’opinions" },
+      "say": "Vous lisez cet article dans un magazine en ligne. Répondez aux questions.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "online-ratings",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Cinq étoiles et un cheveu dans la soupe",
+            "text": "Avant de réserver une table, beaucoup de clients regardent d’abord les notes en ligne. Réflexe utile ou habitude injuste ? À Lyon, ville où l’on parle de cuisine à toute heure, la question divise.\n\nClémence, cheffe d’un petit restaurant, est encore en colère. « Un soir, un client nous a mis une étoile sur cinq parce qu’il avait cherché une place de parking pendant une demi-heure. Pourtant, il avait adoré son repas ! » La semaine suivante, elle a eu deux fois moins de réservations. Depuis, elle ne lit plus les commentaires. « Si quelque chose ne va pas, je préfère qu’on me le dise à table. À ce moment-là, je peux encore agir. »\n\nMarc, qui tient une brasserie près de la gare, voit les choses autrement. « Quand j’ai ouvert, je n’avais pas un euro pour la publicité. Ce sont les voyageurs qui m’ont fait connaître, avec leurs avis. » Il répond à tous les messages, même aux plus sévères. « Trois personnes se sont plaintes du bruit. Elles avaient raison : j’ai fait poser de gros rideaux. »\n\nLes clients non plus ne sont pas d’accord entre eux. Zoé, étudiante, ne sort qu’une fois par mois et n’a pas envie de se tromper. Mais elle a sa méthode : elle ne lit ni les avis à une étoile, ni ceux à cinq étoiles. « Les autres expliquent mieux. » Émile, retraité, s’en amuse. « Mes meilleurs souvenirs, je les dois au hasard : une porte ouverte, une bonne odeur, et j’entrais. Samedi, mon petit-fils a comparé des restaurants pendant une heure. Résultat : tout était complet, et nous avons mangé des pâtes à la maison ! »\n\nReste une question : qui écrit ? Selon Gaspard, qui étudie le sujet pour une association de consommateurs, ce sont surtout des personnes qui ont passé une soirée magnifique ou catastrophique. « Ceux qui ont simplement bien mangé ne disent rien. »\n\nFaut-il alors supprimer les étoiles ? Gaspard ne va pas jusque-là. Il conseille de lire plusieurs commentaires récents et, surtout, d’en écrire un quand tout s’est bien passé. « Vous avez aimé ? Dites-le : c’est ainsi que les notes deviendront plus justes. »",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Clémence trouve-t-elle injuste la note de ce client ?",
+              "options": [
+                "Elle ne concernait pas sa cuisine.",
+                "Elle a été donnée avant le repas.",
+                "Elle a fait fuir tous ses clients."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The client gave one star because of « une place de parking », but « il avait adoré son repas ». She did lose bookings, but only half of them (« deux fois moins »), not all her customers.",
+                "fr": "Le client a mis une étoile à cause d’« une place de parking », mais « il avait adoré son repas ». Elle a perdu la moitié de ses réservations (« deux fois moins »), pas tous ses clients."
+              }
+            },
+            {
+              "q": "Clémence ne veut plus entendre aucune critique de ses clients.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "False: she no longer reads the comments, but she wants people to tell her « à table », when it is not too late: « je peux encore agir ».",
+                "fr": "C’est faux : elle ne lit plus les commentaires, mais elle veut bien qu’on lui parle « à table », quand il n’est pas trop tard : « je peux encore agir »."
+              }
+            },
+            {
+              "q": "Au début, qu’est-ce que les avis en ligne ont apporté à Marc ?",
+              "options": [
+                "De la publicité, sans rien dépenser.",
+                "De l’argent, pour ouvrir sa brasserie.",
+                "Des conseils, pour refaire sa carte."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He had « pas un euro pour la publicité », but travellers made his restaurant known « avec leurs avis »: it was free. Some customers complained about the noise, but nobody gave him advice about the menu.",
+                "fr": "Il n’avait « pas un euro pour la publicité », mais les voyageurs l’ont fait connaître « avec leurs avis » : c’était donc gratuit. Des clients se sont plaints du bruit, mais personne ne lui a donné de conseils sur la carte."
+              }
+            },
+            {
+              "q": "Des critiques ont poussé Marc à améliorer son restaurant.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "True: three people « se sont plaintes du bruit », and he had thick curtains put up: « j’ai fait poser de gros rideaux ».",
+                "fr": "C’est vrai : trois personnes « se sont plaintes du bruit », et il a réagi : « j’ai fait poser de gros rideaux »."
+              }
+            },
+            {
+              "q": "Comment Zoé utilise-t-elle les avis en ligne ?",
+              "options": [
+                "Elle ignore les notes extrêmes.",
+                "Elle suit la meilleure note.",
+                "Elle lit ceux des étudiants."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "She reads « ni les avis à une étoile, ni ceux à cinq étoiles »: so neither the worst nor the best ones. She is a student herself, but she does not look for other students’ reviews.",
+                "fr": "Elle ne lit « ni les avis à une étoile, ni ceux à cinq étoiles » : donc ni les pires, ni les meilleurs. Elle est étudiante, mais elle ne cherche pas les avis d’autres étudiants."
+              }
+            },
+            {
+              "q": "Avec l’histoire de son petit-fils, que veut montrer Émile ?",
+              "options": [
+                "À trop chercher, on peut gâcher sa soirée.",
+                "À la maison, on mange mieux qu’au restaurant.",
+                "Avec les avis, on choisit plus facilement."
+              ],
+              "points": 1,
+              "why": {
+                "en": "His grandson compared places « pendant une heure » and, in the end, « tout était complet ». So the reviews did not make the choice easier. And the pasta at home is the sad end of the evening, not a better meal.",
+                "fr": "Son petit-fils a comparé « pendant une heure » et, à la fin, « tout était complet ». Les avis n’ont donc pas rendu le choix plus facile. Et les pâtes à la maison sont la triste fin de la soirée, pas un meilleur repas."
+              }
+            },
+            {
+              "q": "D’après Gaspard, quel est le défaut des notes en ligne ?",
+              "options": [
+                "Elles oublient les soirées ordinaires.",
+                "Elles restent trop longtemps sur les sites.",
+                "Elles viennent surtout de voyageurs."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "People write after « une soirée magnifique ou catastrophique »; the others « ne disent rien ». It is Marc, not Gaspard, who talks about « voyageurs ». Gaspard prefers « récents » comments, but he does not say that the others stay too long.",
+                "fr": "On écrit après « une soirée magnifique ou catastrophique » ; les autres « ne disent rien ». C’est Marc, et non Gaspard, qui parle des « voyageurs ». Gaspard préfère les commentaires « récents », mais il ne dit pas que les autres restent trop longtemps."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

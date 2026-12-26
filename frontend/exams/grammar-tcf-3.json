@@ -1,0 +1,339 @@
+{
+  "id": "grammar-tcf-3",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 3,
+  "seconds": 900,
+  "theme": {
+    "en": "Crêpes to make, a house for sale, a mare to look after, footprints in the snow",
+    "fr": "Des crêpes à préparer, une maison à vendre, une jument à soigner, des traces de pas dans la neige"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a wide slope of smooth cream snow made of rounded blocks, a line of small cobalt footprints going up it towards a coral cabin with a saffron lit window, two simple cobalt fir trees on the right, a round cream moon, soft studio light. One short headline in bold cream letters at the top: \"TRACES DE PAS\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation et choisissez la bonne réponse. Si la phrase est divisée en quatre parties, une seule contient une erreur : trouvez-la.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "market",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le samedi matin,]] [[Inès va à le marché]] [[avec son grand-père]] [[et son petit chien]].",
+              "answer": 1,
+              "fix": "Inès va au marché",
+              "point": { "en": "Aller à, au, aux", "fr": "Aller à, au, aux" },
+              "why": {
+                "en": "« À » + the article « le » always becomes « au »: « elle va au marché ». With a feminine noun, nothing changes: « elle va à la gare ».",
+                "fr": "« À » + l’article « le » devient toujours « au » : « elle va au marché ». Avec un nom féminin, rien ne change : « elle va à la gare »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "sport",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Une collègue vous demande : « Vous faites du sport ? » Vous répondez :",
+              "options": [
+                "Oui, je fais de la natation.",
+                "Oui, je fais du natation.",
+                "Oui, je fais la natation.",
+                "Oui, je joue à la natation."
+              ],
+              "point": { "en": "Faire du, faire de la", "fr": "Faire du, faire de la" },
+              "why": {
+                "en": "We say « faire de » + a sport, and « natation » is feminine: « faire de la natation ». « Du » goes with a masculine sport: « faire du judo ».",
+                "fr": "On dit « faire de » + un sport, et « natation » est un nom féminin : « faire de la natation ». « Du » va avec un sport masculin : « faire du judo »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Ce train vient ___ Marseille et va à Lille.",
+              "options": ["de", "du", "des", "en"],
+              "point": { "en": "Venir de + city", "fr": "Venir de + ville" },
+              "why": {
+                "en": "The place where a journey starts comes after « venir de ». The name of a city usually has no article: « de Marseille », not « du ».",
+                "fr": "Le lieu de départ se dit avec « venir de ». Le nom d’une ville s’emploie en général sans article : « de Marseille », et non « du »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cooking",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour les crêpes, il faut ___ farine, des œufs et du lait.",
+              "options": ["de la", "du", "de", "des"],
+              "point": { "en": "Du, de la, des: some", "fr": "Du, de la, des : une quantité non précisée" },
+              "why": {
+                "en": "The quantity is not given, and « farine » is feminine: « de la farine ». « De » alone comes after a quantity: « 250 grammes de farine ».",
+                "fr": "On ne dit pas la quantité, et « farine » est féminin : « de la farine ». « De » seul suit une quantité : « 250 grammes de farine »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[L’agence immobilière propose]] [[une belle maison]] [[avec un nouveau garage]] [[et un vieux arbre]].",
+              "answer": 3,
+              "fix": "et un vieil arbre",
+              "point": { "en": "Beau, nouveau, vieux before a vowel", "fr": "Beau, nouveau, vieux devant une voyelle" },
+              "why": {
+                "en": "Before a masculine noun that begins with a vowel, « vieux » becomes « vieil »: « un vieil arbre ». « Garage » begins with a consonant, so « nouveau » is right.",
+                "fr": "Devant un nom masculin qui commence par une voyelle, « vieux » devient « vieil » : « un vieil arbre ». « Garage » commence par une consonne : « nouveau » est donc juste."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "evening out",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au bureau, on vous demande comment vous êtes rentrés du cinéma hier soir, Camille et vous. Vous répondez :",
+              "options": [
+                "Nous avons pris le dernier bus.",
+                "Nous avons prendu le dernier bus.",
+                "Nous sommes pris le dernier bus.",
+                "Nous avons prendre le dernier bus."
+              ],
+              "point": { "en": "Passé composé with avoir", "fr": "Passé composé avec avoir" },
+              "why": {
+                "en": "« Prendre » makes its passé composé with « avoir », and its participle is « pris »: « nous avons pris ». It does not follow « vendre », « vendu ».",
+                "fr": "« Prendre » forme son passé composé avec « avoir », et son participe est « pris » : « nous avons pris ». Il ne suit pas le modèle « vendre », « vendu »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "rowing club",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les nouvelles rames]] [[sont dans le hangar :]] [[Solène les a rangé]] [[après l’entraînement]].",
+              "answer": 2,
+              "fix": "Solène les a rangées",
+              "point": { "en": "Participle with avoir, after les", "fr": "Participe avec avoir, après les" },
+              "why": {
+                "en": "With « avoir », the participle agrees with a direct object placed before it. « Les » stands for « les nouvelles rames », feminine plural: « rangées ».",
+                "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant lui. « Les » remplace « les nouvelles rames », féminin pluriel : « rangées »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "neighbours",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "En rentrant chez vous, vous voyez les pompiers devant l’immeuble. Vous demandez à un voisin :",
+              "options": [
+                "Vous savez ce qui s’est passé ?",
+                "Vous savez ce que s’est passé ?",
+                "Vous savez quoi s’est passé ?",
+                "Vous savez que s’est passé ?"
+              ],
+              "point": { "en": "Ce qui, ce que", "fr": "Ce qui, ce que" },
+              "why": {
+                "en": "The missing word is the subject of « s’est passé »: « ce qui ». « Ce que » is an object, and another subject follows: « vous savez ce que les pompiers ont dit ? ».",
+                "fr": "Le mot qui manque est le sujet de « s’est passé » : « ce qui ». « Ce que » est un complément, suivi d’un autre sujet : « vous savez ce que les pompiers ont dit ? »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "travel",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Quand Naïm est arrivé au port, **le dernier ferry était parti**.",
+              "options": [
+                "le dernier ferry n’était plus là",
+                "le dernier ferry allait partir",
+                "le dernier ferry est alors parti",
+                "le dernier ferry l’attendait encore"
+              ],
+              "point": { "en": "The pluperfect: before another past action", "fr": "Le plus-que-parfait : avant une autre action passée" },
+              "why": {
+                "en": "The pluperfect « était parti » tells what was over before Naïm arrived: no ferry was left. « Est alors parti » would mean that it left when he got there.",
+                "fr": "Le plus-que-parfait « était parti » dit ce qui était terminé avant l’arrivée de Naïm : il n’y avait plus de ferry. « Est alors parti » voudrait dire que le ferry est parti à ce moment-là."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "hiking",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Ayant déjà parcouru** ce sentier deux fois, Gilles nous a guidés sans hésiter.",
+              "options": ["Comme il avait déjà parcouru", "Bien qu’il ait déjà parcouru", "Avant d’avoir parcouru", "S’il avait déjà parcouru"],
+              "point": { "en": "Ayant + participle: an earlier cause", "fr": "Ayant + participe : une cause antérieure" },
+              "why": {
+                "en": "« Ayant parcouru » shows an action finished before the walk with us, and explains why he did not hesitate: he knew the path. « Bien que » would introduce an obstacle, while the first two walks helped him.",
+                "fr": "« Ayant parcouru » marque une action achevée avant notre promenade, et explique l’absence d’hésitation : il connaissait le chemin. « Bien que » annoncerait un obstacle, alors que les deux premières marches l’ont aidé."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "deliveries",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Un accident a bloqué l’autoroute,]] [[de sorte que nos camions soient arrivés]] [[à l’entrepôt]] [[avec quatre heures de retard]].",
+              "answer": 1,
+              "fix": "de sorte que nos camions sont arrivés",
+              "point": { "en": "De sorte que: result or aim", "fr": "De sorte que : conséquence ou but" },
+              "why": {
+                "en": "The delay is a real result: « de sorte que » takes the indicative, « sont arrivés ». The subjunctive expresses an aim: « partez tôt, de sorte que tout soit livré à midi ».",
+                "fr": "Le retard est une conséquence réelle : « de sorte que » est suivi de l’indicatif, « sont arrivés ». Le subjonctif exprime un but : « partez tôt, de sorte que tout soit livré à midi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "studies",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un ami vous annonce qu’il a obtenu une bourse très convoitée. Vous lui écrivez :",
+              "options": [
+                "Cela ne m’étonne pas que tu l’aies obtenue !",
+                "Cela ne m’étonne pas que tu l’as obtenue !",
+                "Cela ne m’étonne pas que tu l’ait obtenue !",
+                "Cela ne m’étonne pas que tu l’auras obtenue !"
+              ],
+              "point": { "en": "The past subjunctive", "fr": "Le subjonctif passé" },
+              "why": {
+                "en": "« Cela ne m’étonne pas que » gives a reaction and takes the subjunctive; the success is already past: « que tu l’aies obtenue ». With « tu », the form is « aies », and not « ait ».",
+                "fr": "« Cela ne m’étonne pas que » exprime une réaction et demande le subjonctif ; la réussite est déjà passée : « que tu l’aies obtenue ». Avec « tu », on écrit « aies », et non « ait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "veterinary clinic",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le vétérinaire exigea que l’on **tînt** la jument au chaud.",
+              "options": ["tienne", "tende", "tenait", "tiendrait"],
+              "point": { "en": "Recognising the imperfect subjunctive", "fr": "Reconnaître l’imparfait du subjonctif" },
+              "why": {
+                "en": "« Tînt », with its circumflex, is the imperfect subjunctive of « tenir ». Today we use the present subjunctive after « exiger que »: « tienne »; « tende » comes from « tendre ».",
+                "fr": "« Tînt », avec son accent circonflexe, est l’imparfait du subjonctif de « tenir ». Aujourd’hui, on emploie le subjonctif présent après « exiger que » : « tienne » ; « tende » vient de « tendre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "investigation",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "___ que le témoin dise vrai, comment expliquer ces traces de pas dans la neige ?",
+              "options": ["À supposer", "Étant donné", "Dès lors", "Attendu"],
+              "point": { "en": "À supposer que + subjunctive", "fr": "À supposer que + subjonctif" },
+              "why": {
+                "en": "« Dise » is a subjunctive: the witness may be lying, and « à supposer que » makes a hypothesis. « Étant donné que », « dès lors que » and « attendu que » state a fact, with « dit ».",
+                "fr": "« Dise » est un subjonctif : le témoin ment peut-être, et « à supposer que » pose une hypothèse. « Étant donné que », « dès lors que » et « attendu que » présentent un fait, avec « dit »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "competition",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[C’est sans conteste]] [[la plus belle finale]] [[que notre club a jamais disputée]] [[dans ce stade]].",
+              "answer": 2,
+              "fix": "que notre club ait jamais disputée",
+              "point": { "en": "Subjunctive after a superlative", "fr": "Le subjonctif après un superlatif" },
+              "why": {
+                "en": "After a superlative that gives an opinion, « la plus belle… que », and with « jamais », the verb is in the subjunctive: « ait jamais disputée ». The participle is right: it agrees with « la finale ».",
+                "fr": "Après un superlatif qui exprime un jugement, « la plus belle… que », et avec « jamais », le verbe est au subjonctif : « ait jamais disputée ». Le participe est juste : il s’accorde avec « la finale »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "hotel",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le gérant de l’hôtel nous raccompagna avec **force courbettes**.",
+              "options": ["de nombreuses courbettes", "des courbettes forcées", "une courbette énergique", "des courbettes discrètes"],
+              "point": { "en": "Force + noun: many", "fr": "Force + nom : beaucoup de" },
+              "why": {
+                "en": "Before a noun with no article, « force » is an old word for « beaucoup de », and it never changes. It says nothing about strength, or about a forced politeness.",
+                "fr": "Devant un nom sans article, « force » est un mot ancien pour « beaucoup de », et il est invariable. Il ne parle ni d’énergie, ni d’une politesse forcée."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "formal letter",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Vous avez vous-mêmes signé,]] [[Madame la Présidente,]] [[cette convention]] [[que je vous saurais gré de relire]].",
+              "answer": 0,
+              "fix": "Vous avez vous-même signé",
+              "point": { "en": "Agreement of même", "fr": "L’accord de même" },
+              "why": {
+                "en": "Here « vous » is one person, « Madame la Présidente »: we write « vous-même », in the singular. « Vous-mêmes », with an -s, speaks to several people.",
+                "fr": "Ici, « vous » désigne une seule personne, « Madame la Présidente » : on écrit « vous-même », au singulier. « Vous-mêmes », avec un -s, s’adresse à plusieurs personnes."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "music",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**On ne saurait reprocher** à une si jeune pianiste d’avoir eu le trac.",
+              "options": ["On ne peut pas reprocher", "On n’a pas su reprocher", "On pourrait bien reprocher", "On ignore s’il faut reprocher"],
+              "point": { "en": "Ne alone with savoir", "fr": "Ne seul avec savoir" },
+              "why": {
+                "en": "In formal French, « on ne saurait », with « ne » alone, means « on ne peut pas »: the reproach would be unfair. It is not about knowing or not knowing something.",
+                "fr": "En langue soutenue, « on ne saurait », avec « ne » seul, veut dire « on ne peut pas » : le reproche serait injuste. Il ne s’agit pas de savoir ou d’ignorer quelque chose."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-11",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 11,
+ "seconds": 900,
+ "theme": {
+  "en": "A schoolmaster and his hat, hungry goats, a deer at a meeting, a square that loses its tar",
+  "fr": "Un instituteur et son chapeau, des chèvres gourmandes, un chevreuil en réunion, une place sans goudron"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: an old-fashioned round felt hat in coral with a cream ribbon, resting on a small cobalt bench made of simple blocks, a tall saffron street lamp with a round lit globe standing beside it, a few cream cobblestones on the ground, soft studio light. One short headline at the top in bold cream letters: \"LE CHAPEAU\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "rent",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour payer moins de loyer, Colette cherche une ___ : son appartement a deux chambres.",
+       "options": [
+        "colocataire",
+        "propriétaire",
+        "gardienne",
+        "voisine"
+       ],
+       "point": {
+        "en": "Sharing a flat",
+        "fr": "Partager un appartement"
+       },
+       "why": {
+        "en": "« Une colocataire » lives in the same flat and pays a part of the rent. « La propriétaire » owns the flat: she receives the rent.",
+        "fr": "« Une colocataire » habite dans le même appartement et paie une partie du loyer. « La propriétaire » possède l’appartement : elle reçoit le loyer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "concert-tonight",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Trop tard pour les billets ! Le concert de ce soir est ___ : il n’y a plus une seule place.",
+       "options": [
+        "complet",
+        "plein",
+        "occupé",
+        "fermé"
+       ],
+       "point": {
+        "en": "No seats left: complet",
+        "fr": "Plus de place : complet"
+       },
+       "why": {
+        "en": "A concert, a hotel or a train with no place left is « complet ». « Plein » is for the room itself: « la salle est pleine ». And « occupé » is for one seat: « cette place est occupée ».",
+        "fr": "Un concert, un hôtel ou un train sans place libre est « complet ». « Plein » se dit de la salle : « la salle est pleine ». Et « occupé » se dit d’un siège : « cette place est occupée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "colleague",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Louise est très ___ : elle offre toujours le café à ses collègues.",
+       "options": [
+        "généreuse",
+        "curieuse",
+        "sérieuse",
+        "nerveuse"
+       ],
+       "point": {
+        "en": "Words of character",
+        "fr": "Les mots du caractère"
+       },
+       "why": {
+        "en": "A person who likes to give is « généreuse »: Louise « offre toujours le café ». A « curieuse » person asks many questions, and a « sérieuse » one works well.",
+        "fr": "Une personne qui aime donner est « généreuse » : Louise « offre toujours le café ». Une personne « curieuse » pose beaucoup de questions, une personne « sérieuse » travaille bien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "biscuits",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sur le paquet de biscuits, on lit : « À ___ de préférence avant le 10 mai. »",
+       "options": [
+        "consommer",
+        "consumer",
+        "conserver",
+        "consigner"
+       ],
+       "point": {
+        "en": "Reading a food label",
+        "fr": "Lire une étiquette"
+       },
+       "why": {
+        "en": "« Consommer » is to eat or drink; after this date the biscuits may taste less good. « Consumer » is to burn, and « conserver » is to keep: « à conserver au frais ».",
+        "fr": "« Consommer », c’est manger ou boire ; après cette date, les biscuits peuvent perdre leur goût. « Consumer », c’est brûler, et « conserver », garder : « à conserver au frais »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "speaking-first",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma tante n’est pas timide, ___ : elle a pris la parole la première devant deux cents personnes.",
+       "options": [
+        "au contraire",
+        "en revanche",
+        "par ailleurs",
+        "par conséquent"
+       ],
+       "point": {
+        "en": "Saying the opposite is true: au contraire",
+        "fr": "Dire que l’inverse est vrai : au contraire"
+       },
+       "why": {
+        "en": "« Au contraire » goes further after a « ne… pas »: not only is she not shy, she is very bold. « En revanche » compares two different facts: « il est timide ; en revanche, sa sœur parle à tout le monde ».",
+        "fr": "Après une négation, « au contraire » renforce l’idée : elle n’est pas timide, elle est même très à l’aise. « En revanche » oppose deux faits différents : « il est timide ; en revanche, sa sœur parle à tout le monde »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "signed-shirt",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le jour de son départ, Julien a reçu un maillot signé par toute l’équipe. Il était si ___ qu’il ne pouvait plus parler.",
+       "options": [
+        "ému",
+        "déçu",
+        "vexé",
+        "agacé"
+       ],
+       "point": {
+        "en": "Shades of feeling: ému",
+        "fr": "Les nuances des émotions : ému"
+       },
+       "why": {
+        "en": "« Ému »: touched, with tears close to the eyes; that is why « il ne pouvait plus parler ». The three other words speak of a bad surprise, and this present is a good one.",
+        "fr": "« Ému » : touché, les larmes aux yeux ; c’est pourquoi « il ne pouvait plus parler ». Les trois autres mots parlent d’une mauvaise surprise, et ce cadeau en est une bonne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "before-the-match",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant chaque match, ma fille a le ___ : ses mains tremblent et elle ne peut rien avaler.",
+       "options": [
+        "trac",
+        "cafard",
+        "droit",
+        "choix"
+       ],
+       "point": {
+        "en": "Expressions with avoir",
+        "fr": "Les expressions avec avoir"
+       },
+       "why": {
+        "en": "« Avoir le trac »: to be nervous before a match, an exam or a show; « ses mains tremblent ». « Avoir le cafard » is to feel sad and low, often for no clear reason.",
+        "fr": "« Avoir le trac », c’est avoir peur avant un match, un examen ou un spectacle : « ses mains tremblent ». « Avoir le cafard », c’est se sentir triste, souvent sans raison précise."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "useless-meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Encore une réunion pour rien… », a ___ le comptable entre ses dents.",
+       "options": [
+        "marmonné",
+        "proclamé",
+        "scandé",
+        "déclamé"
+       ],
+       "point": {
+        "en": "More precise than dire: marmonner",
+        "fr": "Plus précis que dire : marmonner"
+       },
+       "why": {
+        "en": "« Marmonner »: to speak low and not clearly, often in a bad mood; « entre ses dents » says so. The three other verbs need a strong voice: a crowd « scande » a slogan.",
+        "fr": "« Marmonner », c’est parler bas et peu clairement, souvent de mauvaise humeur : « entre ses dents ». Les trois autres verbes demandent une voix forte : une foule « scande » un slogan."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "waiting-time",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’hôpital de jour, le délai pour obtenir un premier rendez-vous ___ entre trois et neuf semaines selon la saison.",
+       "options": [
+        "oscille",
+        "avoisine",
+        "excède",
+        "culmine"
+       ],
+       "point": {
+        "en": "Verbs for figures: osciller",
+        "fr": "Commenter des chiffres : osciller"
+       },
+       "why": {
+        "en": "« Osciller entre… et… »: to go up and down between two figures. « Avoisiner » and « excéder » take one figure and no preposition: « le délai avoisine neuf semaines ».",
+        "fr": "« Osciller entre… et… », c’est varier entre deux valeurs. « Avoisiner » et « excéder » se construisent avec un seul chiffre, sans préposition : « le délai avoisine neuf semaines »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "deer",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En pleine assemblée générale du club, un chevreuil a fait ___ dans la salle : la porte était restée ouverte.",
+       "options": [
+        "irruption",
+        "éruption",
+        "effraction",
+        "interruption"
+       ],
+       "point": {
+        "en": "Words that look alike: irruption, éruption",
+        "fr": "Des mots qui se ressemblent : irruption, éruption"
+       },
+       "why": {
+        "en": "« Faire irruption »: to come in suddenly, without warning. « Une éruption » is for a volcano or for spots on the skin, and « une effraction » means that a door or a lock was broken.",
+        "fr": "« Faire irruption », c’est entrer brusquement, sans prévenir. « Une éruption » se dit d’un volcan ou de boutons sur la peau, et « une effraction » suppose une porte ou une serrure forcée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "loan",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après deux heures de discussion, la banque régionale a ___ à baisser d’un demi-point le taux du prêt.",
+       "options": [
+        "consenti",
+        "accepté",
+        "approuvé",
+        "toléré"
+       ],
+       "point": {
+        "en": "Agreeing in the end: consentir à",
+        "fr": "Finir par dire oui : consentir à"
+       },
+       "why": {
+        "en": "« Consentir à faire quelque chose »: to agree, often after hesitating. The preposition decides: we say « accepter de baisser », never « accepter à baisser ».",
+        "fr": "« Consentir à faire quelque chose », c’est dire oui, souvent après une hésitation. La préposition décide : on dit « accepter de baisser », jamais « accepter à baisser »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "reluctant-praise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je n’ai jamais aimé ce projet ; ___ est pourtant de reconnaître qu’il fonctionne.",
+       "options": [
+        "force",
+        "raison",
+        "justice",
+        "preuve"
+       ],
+       "point": {
+        "en": "Conceding a point: force est de",
+        "fr": "Concéder un point : force est de"
+       },
+       "why": {
+        "en": "« Force est de » + infinitive: one has no choice but to admit it. The phrase is fixed: « raison » is used in « avoir raison de », and « justice » in « rendre justice à ».",
+        "fr": "« Force est de » + infinitif : on est bien obligé de l’admettre. La formule est figée : « raison » s’emploie dans « avoir raison de », et « justice » dans « rendre justice à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "press-cliche",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Le club ___ en tête du championnat » : la formule est usée, mais Idriss la ressort chaque lundi dans sa chronique.",
+       "options": [
+        "caracole",
+        "chevauche",
+        "cavalcade",
+        "trottine"
+       ],
+       "point": {
+        "en": "A worn-out image of the press: caracoler en tête",
+        "fr": "Un cliché de la presse : caracoler en tête"
+       },
+       "why": {
+        "en": "« Caracoler en tête »: to be far ahead of the others, like a horse that prances at the front. Journalists love this set phrase. « Trottiner » is to walk with quick little steps.",
+        "fr": "« Caracoler en tête », c’est devancer largement les autres, comme un cheval qui parade à l’avant. C’est une expression figée, chère aux journalistes. « Trottiner », c’est marcher à petits pas rapides."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "young-doctors",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour attirer de jeunes médecins, la commune les ___ de taxe foncière pendant cinq ans.",
+       "options": [
+        "exonère",
+        "exhorte",
+        "exproprie",
+        "excuse"
+       ],
+       "point": {
+        "en": "Public money: exonérer d’une taxe",
+        "fr": "Les finances publiques : exonérer d’une taxe"
+       },
+       "why": {
+        "en": "« Exonérer quelqu’un d’une taxe »: to free somebody from paying it. « Exproprier » is almost the opposite of a present: to take somebody’s land or house for a public project.",
+        "fr": "« Exonérer quelqu’un d’une taxe », c’est le dispenser de la payer. « Exproprier », c’est tout le contraire d’un cadeau : prendre à quelqu’un son terrain ou sa maison pour un projet public."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "hungry-goats",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "Vue superbe, chèvres gourmandes",
+      "text": "Nous avons fait le sentier des crêtes avec nos deux enfants. Il est ____ (1) raide que mon mari voulait redescendre au bout de dix minutes ! Mais la vue, là-haut, vaut vraiment la ____ (2) : par temps clair, on voit jusqu’à la mer. Un conseil : ne laissez pas votre sac par terre. Des chèvres à moitié sauvages ont mangé nos sandwichs, et même la carte du parc naturel. Karim, le garde, a bien ri. Nous aussi, mais plus tard."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "tellement",
+        "beaucoup",
+        "presque",
+        "assez"
+       ],
+       "point": {
+        "en": "How strong? tellement… que",
+        "fr": "L’intensité : tellement… que"
+       },
+       "why": {
+        "en": "« Tellement » + adjective + « que » gives the result: the path is so steep that he « voulait redescendre ». « Beaucoup » does not go with « raide » (one says « très raide »), and « assez » needs « pour que ».",
+        "fr": "« Tellement » + adjectif + « que » annonce le résultat : le mari « voulait redescendre ». « Beaucoup » ne va pas avec « raide » (on dit « très raide »), et « assez » demande « pour que »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "peine",
+        "chance",
+        "force",
+        "joie"
+       ],
+       "point": {
+        "en": "Worth the effort: valoir la peine",
+        "fr": "Mériter un effort : valoir la peine"
+       },
+       "why": {
+        "en": "« Valoir la peine »: to be worth the effort. The climb is hard, « mais la vue » makes up for it. « Chance » goes with another verb: « tenter sa chance ».",
+        "fr": "« Valoir la peine », c’est mériter un effort. La montée est dure, « mais la vue » récompense les marcheurs. « Chance » va avec un autre verbe : « tenter sa chance »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "market-square",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "De l’ombre, place du Marché",
+      "text": "L’été dernier, le goudron de la place du Marché est monté à 52 degrés. La ville a donc décidé de la ____ (1) : à la place d’un parking de huit cents mètres carrés, on trouvera une fontaine, des tilleuls et de la pelouse. La rue voisine, bientôt interdite aux voitures, deviendra ____ (2). « On a longtemps dessiné les places pour les moteurs, reconnaît l’urbaniste ; on les redessine pour les gens. » Quelques commerçants s’inquiètent toutefois pour leurs livraisons."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "végétaliser",
+        "viabiliser",
+        "fertiliser",
+        "vulgariser"
+       ],
+       "point": {
+        "en": "Bringing plants into town: végétaliser",
+        "fr": "Des plantes en ville : végétaliser"
+       },
+       "why": {
+        "en": "« Végétaliser » a square or a roof: to put plants there, here « des tilleuls et de la pelouse ». « Fertiliser » is to feed the soil of a field, and « viabiliser » is to bring water and electricity to a piece of land.",
+        "fr": "« Végétaliser » une place ou un toit, c’est y installer des plantes, ici « des tilleuls et de la pelouse ». « Fertiliser », c’est nourrir la terre d’un champ, et « viabiliser » un terrain, y amener l’eau et l’électricité."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "piétonne",
+        "pédestre",
+        "ambulante",
+        "itinérante"
+       ],
+       "point": {
+        "en": "A street for walkers: piétonne",
+        "fr": "Une rue pour les marcheurs : piétonne"
+       },
+       "why": {
+        "en": "A street « interdite aux voitures » is « une rue piétonne ». « Pédestre » means « on foot », but it is said of a walk or a hike: « une randonnée pédestre ».",
+        "fr": "Une rue « interdite aux voitures » est « une rue piétonne ». « Pédestre » veut dire « à pied », mais se dit d’une promenade : « une randonnée pédestre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "the-hat",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Le chapeau",
+      "text": "Chaque soir, à l’heure où les lampes s’allumaient, le vieil instituteur descendait la rue des Tanneurs. Devant chaque voisine, il ____ (1) son chapeau, s’enquérait de sa santé, puis reprenait sa route du même pas égal. Un soir de novembre, on ne le vit point. D’____ (2) le crurent souffrant ; d’autres, parti chez sa fille. Il reparut au printemps, amaigri, un chapeau neuf à la main, et salua chacun comme si de rien n’était."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "ôtait",
+        "retranchait",
+        "soustrayait",
+        "évinçait"
+       ],
+       "point": {
+        "en": "Enlever in literary French: ôter",
+        "fr": "Enlever dans la langue littéraire : ôter"
+       },
+       "why": {
+        "en": "« Ôter » is the literary word for « enlever », for a hat, a coat or gloves. « Retrancher » and « soustraire » take a part away from a whole, and « évincer » pushes a person out of a place.",
+        "fr": "« Ôter » est le mot littéraire pour « enlever » un chapeau, un manteau ou des gants. « Retrancher » et « soustraire » enlèvent une partie d’un tout, et « évincer » écarte une personne."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "aucuns",
+        "autrui",
+        "uns",
+        "entre eux"
+       ],
+       "point": {
+        "en": "Some people, in literary French: d’aucuns",
+        "fr": "Certains, dans la langue littéraire : d’aucuns"
+       },
+       "why": {
+        "en": "« D’aucuns » is a literary way to say « certains », and here it answers « d’autres ». In everyday French, one would say « les uns… les autres »: « uns » needs its article.",
+        "fr": "« D’aucuns » est une façon littéraire de dire « certains » ; il répond ici à « d’autres ». Dans la langue courante, on dirait « les uns… les autres » : « uns » demande son article."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

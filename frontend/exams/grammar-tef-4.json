@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-4",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 4,
+ "seconds": 900,
+ "theme": {
+  "en": "New chairs, a haircut, a baker up at two in the morning, a local radio station",
+  "fr": "Des chaises livrées, une coupe de cheveux, un boulanger levé à deux heures, une radio de quartier"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: three round golden saffron loaves with scored crusts on a cream wooden baker’s peel, a coral brick oven mouth glowing softly behind them, a small cobalt flour scoop, soft studio light. One short headline at the top in bold cream letters: \"PREMIÈRE FOURNÉE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "delivery",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vos nouvelles chaises ___ ce matin : elles sont dans l’entrée.",
+       "options": [
+        "sont arrivées",
+        "sont arrivés",
+        "sont arrivé",
+        "ont arrivé"
+       ],
+       "point": {
+        "en": "Agreement of the participle with être",
+        "fr": "L’accord du participe avec être"
+       },
+       "why": {
+        "en": "« Arriver » takes « être », and the participle agrees with the subject: « les chaises » is feminine plural, so « arrivées », with -es. « Arrivés » would go with a masculine noun, such as « les fauteuils ».",
+        "fr": "« Arriver » se conjugue avec « être », et le participe s’accorde avec le sujet : « les chaises », féminin pluriel, donc « arrivées », avec -es. « Arrivés » irait avec un nom masculin, comme « les fauteuils »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "post-office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Brigitte travaille à la poste ___ douze ans : elle connaît tout le quartier.",
+       "options": [
+        "depuis",
+        "pendant",
+        "il y a",
+        "dans"
+       ],
+       "point": {
+        "en": "Depuis, pendant or il y a",
+        "fr": "Depuis, pendant ou il y a"
+       },
+       "why": {
+        "en": "She still works there: with a verb in the present, « depuis » gives the time that has passed since the beginning. « Il y a » goes with a finished event: « elle a commencé il y a douze ans ».",
+        "fr": "Elle y travaille encore : avec un verbe au présent, « depuis » donne la durée écoulée depuis le début. « Il y a » va avec un fait terminé : « elle a commencé il y a douze ans »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous cherchons un appartement avec ___.",
+       "options": [
+        "une grande cuisine claire",
+        "une claire grande cuisine",
+        "une cuisine claire grande",
+        "une claire cuisine grande"
+       ],
+       "point": {
+        "en": "The place of the adjective",
+        "fr": "La place de l’adjectif"
+       },
+       "why": {
+        "en": "Short common adjectives such as « grand, petit, beau, bon » go before the noun; most others, such as « clair », go after it: « une grande cuisine claire ».",
+        "fr": "Les adjectifs courts et fréquents comme « grand, petit, beau, bon » se placent devant le nom ; la plupart des autres, comme « clair », se placent après : « une grande cuisine claire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dentist",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le dentiste veut que Margaux ___ son appareil toutes les nuits.",
+       "options": [
+        "mette",
+        "met",
+        "mettra",
+        "mettrait"
+       ],
+       "point": {
+        "en": "The subjunctive after vouloir que",
+        "fr": "Le subjonctif après vouloir que"
+       },
+       "why": {
+        "en": "« Vouloir que » expresses a wish about somebody else and takes the subjunctive: « qu’elle mette ». The wish is about the future, but « mettra » is not possible after « vouloir que ».",
+        "fr": "« Vouloir que » exprime une volonté envers une autre personne et demande le subjonctif : « qu’elle mette ». L’action est à venir, mais « mettra » est impossible après « vouloir que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "driving",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis son accident, Bastien conduit beaucoup plus ___.",
+       "options": [
+        "prudemment",
+        "prudent",
+        "prudence",
+        "prudentement"
+       ],
+       "point": {
+        "en": "Adverbs of manner",
+        "fr": "Les adverbes de manière"
+       },
+       "why": {
+        "en": "An adverb is needed to say how he drives. Most adjectives in -ent give adverbs in -emment: « prudent », « prudemment ». « Prudent » would describe a person: « il est plus prudent ».",
+        "fr": "Il faut un adverbe pour dire comment il conduit. La plupart des adjectifs en -ent donnent des adverbes en -emment : « prudent », « prudemment ». « Prudent » décrirait la personne : « il est plus prudent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "food",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Goûtez cette soupe et dites-moi ___ vous en pensez.",
+       "options": [
+        "ce que",
+        "ce qui",
+        "que",
+        "quoi"
+       ],
+       "point": {
+        "en": "Ce que or ce qui",
+        "fr": "Ce que ou ce qui"
+       },
+       "why": {
+        "en": "« Penser » already has a subject, « vous »: we need the object, « ce que ». « Ce qui » would be the subject of the verb: « dites-moi ce qui vous plaît ».",
+        "fr": "« Penser » a déjà un sujet, « vous » : il faut le complément, « ce que ». « Ce qui » serait le sujet du verbe : « dites-moi ce qui vous plaît »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Qui a refermé les fenêtres que j’avais ___ pour aérer la salle ?",
+       "options": [
+        "ouvertes",
+        "ouvert",
+        "ouverts",
+        "ouverte"
+       ],
+       "point": {
+        "en": "Agreement of the participle with avoir",
+        "fr": "L’accord du participe avec avoir"
+       },
+       "why": {
+        "en": "With « avoir », the participle agrees with a direct object placed before it. « Que » stands for « les fenêtres », feminine plural: « ouvertes ». Compare: « j’avais ouvert les fenêtres ».",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant lui. « Que » représente « les fenêtres », féminin pluriel : « ouvertes ». Comparez : « j’avais ouvert les fenêtres »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "airport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La raison ___ le vol a été annulé n’a pas été communiquée aux passagers.",
+       "options": [
+        "pour laquelle",
+        "pour lequel",
+        "pourquoi",
+        "de laquelle"
+       ],
+       "point": {
+        "en": "Preposition + lequel",
+        "fr": "Préposition + lequel"
+       },
+       "why": {
+        "en": "The flight was cancelled « pour cette raison »: the relative keeps « pour » and agrees with « la raison », feminine: « pour laquelle ». « Pourquoi » cannot follow the noun « raison » in this way.",
+        "fr": "Le vol a été annulé « pour cette raison » : le relatif garde « pour » et s’accorde avec « la raison », féminin : « pour laquelle ». « Pourquoi » ne peut pas compléter ainsi le nom « raison »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hairdresser",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant son mariage, ma cousine ___ couper les cheveux très court.",
+       "options": [
+        "s’est fait",
+        "s’est faite",
+        "s’est faits",
+        "s’est faire"
+       ],
+       "point": {
+        "en": "Se faire + infinitive",
+        "fr": "Se faire + infinitif"
+       },
+       "why": {
+        "en": "The hairdresser cuts, my cousin has it done: « se faire » + infinitive. Before an infinitive, the participle « fait » never agrees, whatever the subject: « elle s’est fait couper les cheveux ».",
+        "fr": "Le coiffeur coupe, ma cousine le lui demande : « se faire » + infinitif. Devant un infinitif, le participe « fait » ne s’accorde jamais, quel que soit le sujet : « elle s’est fait couper les cheveux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "moving-house",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le voisin ___ nos cartons au quatrième étage, puis il est redescendu chercher le tapis.",
+       "options": [
+        "a monté",
+        "est monté",
+        "a montés",
+        "s’est monté"
+       ],
+       "point": {
+        "en": "Verbs with être or avoir",
+        "fr": "Verbes conjugués avec être ou avoir"
+       },
+       "why": {
+        "en": "« Monter » has a direct object here, « nos cartons »: it takes « avoir ». When a person goes up, with no object, it takes « être », like « redescendre »: « il est monté ». The object comes after the verb, so there is no agreement.",
+        "fr": "« Monter » a ici un complément direct, « nos cartons » : il se conjugue avec « avoir ». Sans complément direct, pour une personne qui se déplace, il prend « être », comme « redescendre » : « il est monté ». Le complément suit le verbe, donc pas d’accord."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "locked-out",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ ses clés à l’intérieur, la gardienne a dû appeler un serrurier.",
+       "options": [
+        "Ayant laissé",
+        "Ayant laissées",
+        "Étant laissée",
+        "Avoir laissé"
+       ],
+       "point": {
+        "en": "The compound participle: ayant fait",
+        "fr": "Le participe composé : ayant fait"
+       },
+       "why": {
+        "en": "She left her keys inside first, then she called: « ayant laissé » gives the cause and shows that it came before. The object « ses clés » follows the participle, so « laissé » does not agree.",
+        "fr": "Elle a d’abord laissé ses clés à l’intérieur, puis elle a appelé : « ayant laissé » donne la cause et marque l’antériorité. Le complément « ses clés » suit le participe, donc « laissé » ne s’accorde pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "music-school",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’école de musique, on le répète aux débutants : ___ doué que soit un élève, rien ne remplace le travail.",
+       "options": [
+        "si",
+        "tant",
+        "tel",
+        "quel"
+       ],
+       "point": {
+        "en": "Concession: si + adjective + que",
+        "fr": "La concession : si + adjectif + que"
+       },
+       "why": {
+        "en": "« Si doué que soit un élève » means « même s’il est très doué »: « si » + adjective + « que » + subjunctive. « Quel que soit » has no adjective between « quel » and « que »: « quel que soit son talent ».",
+        "fr": "« Si doué que soit un élève » veut dire « même s’il est très doué » : « si » + adjectif + « que » + subjonctif. « Quel que soit » n’admet pas d’adjectif entre « quel » et « que » : « quel que soit son talent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "publishing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Votre traduction est excellente : nous la publierons ___, sans y changer une virgule.",
+       "options": [
+        "telle quelle",
+        "tel quel",
+        "telle que",
+        "tel que"
+       ],
+       "point": {
+        "en": "Tel quel or tel que",
+        "fr": "Tel quel ou tel que"
+       },
+       "why": {
+        "en": "« Telle quelle » means « without any change », and both words agree with « la traduction ». « Telle que » must be followed by something: « telle que vous l’avez écrite ».",
+        "fr": "« Telle quelle » veut dire « sans rien changer », et les deux mots s’accordent avec « la traduction ». « Telle que » doit être suivi d’un complément : « telle que vous l’avez écrite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "mountain-rescue",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ prévenue à temps, l’équipe de secours aurait pu intervenir avant la nuit.",
+       "options": [
+        "Eût-elle été",
+        "Eut-elle été",
+        "Ait-elle été",
+        "Fût-elle été"
+       ],
+       "point": {
+        "en": "A literary condition without si",
+        "fr": "L’hypothèse littéraire sans si"
+       },
+       "why": {
+        "en": "« Eût-elle été prévenue » is a literary way of saying « si elle avait été prévenue ». It is a subjunctive, with a circumflex: without the accent, « eut » is a passé simple and expresses no condition.",
+        "fr": "« Eût-elle été prévenue » est une tournure littéraire pour « si elle avait été prévenue ». C’est un subjonctif, avec un accent circonflexe : sans accent, « eut » est un passé simple et n’exprime aucune hypothèse."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "bakery",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Debout avant tout le monde",
+      "text": "Simon se lève à deux heures du matin, six jours sur sept. ____ (1) la fatigue, il ne changerait de métier pour rien au monde. « L’odeur de la première fournée, ça ne s’achète pas », sourit-il. Son pain coûte un peu plus cher ____ (2) du supermarché, mais il se garde quatre jours. Les voisins l’ont bien compris : le samedi, dès sept heures, la queue arrive jusqu’à la pharmacie."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Malgré",
+        "Même si",
+        "Bien que",
+        "Pourtant"
+       ],
+       "point": {
+        "en": "Concession: malgré + noun",
+        "fr": "La concession : malgré + nom"
+       },
+       "why": {
+        "en": "« Malgré » is followed by a noun: « malgré la fatigue ». « Même si » and « bien que » say something similar, but they need a verb: « même s’il est fatigué ».",
+        "fr": "« Malgré » est suivi d’un nom : « malgré la fatigue ». « Même si » et « bien que » ont un sens proche, mais demandent un verbe : « même s’il est fatigué »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "que celui",
+        "que lui",
+        "de celui",
+        "comme celui"
+       ],
+       "point": {
+        "en": "Comparing with a pronoun: que celui de",
+        "fr": "Comparer avec un pronom : que celui de"
+       },
+       "why": {
+        "en": "After « plus cher », the comparison is introduced by « que ». « Celui » replaces « le pain » before « du supermarché »; « lui » cannot be followed by « de ».",
+        "fr": "Après « plus cher », la comparaison est introduite par « que ». « Celui » remplace « le pain » devant « du supermarché » ; « lui » ne peut pas être suivi de « de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "local-radio",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Dix ans d’antenne",
+      "text": "Née dans une cave, Radio Passerelle fête ses dix ans. Son émission du matin a conquis le quartier, ____ (1) plusieurs commerçants ont fini par la diffuser dans leur boutique. ____ (2), le micro des invités grésille encore et l’horloge du studio avance de trois minutes. Mais les auditeurs y sont attachés. Quand Wassila, qui coordonne l’équipe, a proposé de changer l’horloge, quarante personnes ont téléphoné pour protester."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "au point que",
+        "de peur que",
+        "à moins que",
+        "à condition que"
+       ],
+       "point": {
+        "en": "A strong result: au point que",
+        "fr": "Une conséquence forte : au point que"
+       },
+       "why": {
+        "en": "The shops that broadcast the programme show how popular it is: « au point que » introduces this result, with the indicative, « ont fini ». The three others would need the subjunctive.",
+        "fr": "Les boutiques qui diffusent l’émission montrent l’ampleur du succès : « au point que » introduit ce résultat, à l’indicatif, « ont fini ». Les trois autres demanderaient le subjonctif."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Certes",
+        "En effet",
+        "Par conséquent",
+        "Autrement dit"
+       ],
+       "point": {
+        "en": "Conceding, then objecting: certes… mais",
+        "fr": "Admettre, puis nuancer : certes… mais"
+       },
+       "why": {
+        "en": "The writer admits a few faults, then turns the idea round with « mais »: « certes… mais ». « En effet » would present the bad microphone as a proof of the success.",
+        "fr": "L’auteur reconnaît quelques défauts, puis renverse l’idée avec « mais » : « certes… mais ». « En effet » ferait du mauvais micro une preuve du succès."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "laboratory",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "text": "Madame, Monsieur,\n\n____ (1) notre charte de confidentialité, aucun résultat d’analyse n’est plus communiqué par téléphone, pas même au patient. Nous mesurons la gêne qui peut en découler, mais une voix ne suffit pas à prouver une identité. Vos résultats vous attendent donc sur notre site, ou à l’accueil du laboratoire. Pensez, dans ce dernier cas, à vous munir d’une pièce d’identité, ____ (2) l’enveloppe ne pourra vous être remise.\n\nLa direction"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "En vertu de",
+        "En dépit de",
+        "À l’insu de",
+        "En guise de"
+       ],
+       "point": {
+        "en": "Naming the rule that applies: en vertu de",
+        "fr": "Citer la règle appliquée : en vertu de"
+       },
+       "why": {
+        "en": "The charter is the rule on which the decision rests: « en vertu de » means « by virtue of ». « En dépit de » means « malgré »: the laboratory would be breaking its own charter.",
+        "fr": "La charte est la règle sur laquelle repose la décision : « en vertu de » veut dire « en application de ». « En dépit de » veut dire « malgré » : le laboratoire violerait sa propre charte."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "faute de quoi",
+        "moyennant quoi",
+        "grâce à quoi",
+        "en échange de quoi"
+       ],
+       "point": {
+        "en": "If not: faute de quoi",
+        "fr": "Sinon : faute de quoi"
+       },
+       "why": {
+        "en": "Without an identity document, no envelope: « faute de quoi » means « sinon ». « Moyennant quoi » means « in return for which » and would announce the opposite, that the envelope is handed over.",
+        "fr": "Sans pièce d’identité, pas d’enveloppe : « faute de quoi » veut dire « sinon ». « Moyennant quoi » veut dire « en échange de cela » et annoncerait l’inverse, la remise de l’enveloppe."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

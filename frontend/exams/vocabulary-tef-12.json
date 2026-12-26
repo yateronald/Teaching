@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-12",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 12,
+ "seconds": 900,
+ "theme": {
+  "en": "Rafts that sink on a staff outing, a telephone at the theatre, a lift under repair, young growers in search of land",
+  "fr": "Des radeaux qui coulent entre collègues, un téléphone au théâtre, un ascenseur en travaux, de jeunes maraîchers en quête d’un terrain"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: three small wooden rafts made of cream logs tied with saffron rope, floating on a cobalt lake of smooth flat blocks; one raft is tilted and half under water with a coral office folder sliding off it, small round clouds above, soft studio light. One short headline at the top in bold cream letters: \"LES RADEAUX\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "phone-call",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Allô, Leïla ? Je suis en réunion, je ne peux pas parler. Je te ___ dans une heure ! »",
+       "options": [
+        "rappelle",
+        "répète",
+        "raconte",
+        "remercie"
+       ],
+       "point": {
+        "en": "On the telephone",
+        "fr": "Au téléphone"
+       },
+       "why": {
+        "en": "« Rappeler »: to telephone again, here « dans une heure ». « Répéter » is to say the same thing again: « tu peux répéter ? ».",
+        "fr": "« Rappeler », c’est téléphoner de nouveau, ici « dans une heure ». « Répéter », c’est dire encore une fois la même chose : « tu peux répéter ? »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cold-water",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’eau de la ___ est glacée, même en août : elle descend de la montagne.",
+       "options": [
+        "rivière",
+        "mer",
+        "plage",
+        "piscine"
+       ],
+       "point": {
+        "en": "Water in nature",
+        "fr": "L’eau dans la nature"
+       },
+       "why": {
+        "en": "Water that « descend de la montagne » runs in « une rivière ». « La mer » does not come down from anywhere: rivers go into it.",
+        "fr": "L’eau qui « descend de la montagne » coule dans « une rivière ». « La mer » ne descend pas : ce sont les rivières qui vont vers elle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "no-coat",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tu es sorti sans manteau et tu as ___ froid : voilà pourquoi tu tousses !",
+       "options": [
+        "pris",
+        "mis",
+        "porté",
+        "tenu"
+       ],
+       "point": {
+        "en": "Prendre, mettre, porter",
+        "fr": "Prendre, mettre, porter"
+       },
+       "why": {
+        "en": "« Prendre froid »: to catch a chill. « Mettre » and « porter » go with clothes: « mettre un manteau », « porter un manteau ».",
+        "fr": "« Prendre froid », c’est tomber un peu malade à cause du froid. « Mettre » et « porter » vont avec les vêtements : « mettre un manteau », « porter un manteau »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "castle-visit",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour visiter le château sans la foule, venez hors ___ : en août, il y a deux heures d’attente.",
+       "options": [
+        "saison",
+        "période",
+        "horaire",
+        "séjour"
+       ],
+       "point": {
+        "en": "When tourists are few: hors saison",
+        "fr": "Quand il y a peu de touristes : hors saison"
+       },
+       "why": {
+        "en": "« Hors saison »: outside the months when the tourists come. « Période » needs more words: « en dehors de la période des vacances ».",
+        "fr": "« Hors saison » : en dehors des mois où les touristes viennent. « Période » demande une précision : « en dehors de la période des vacances »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "broken-glasses",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Désiré est si ___ qu’il casse un verre à chaque repas.",
+       "options": [
+        "maladroit",
+        "malhonnête",
+        "malheureux",
+        "malpoli"
+       ],
+       "point": {
+        "en": "Opposites with mal-",
+        "fr": "Les contraires avec mal-"
+       },
+       "why": {
+        "en": "« Maladroit » is the opposite of « adroit »: things fall from his hands. « Malhonnête » is the opposite of « honnête » and « malpoli », of « poli ».",
+        "fr": "« Maladroit » est le contraire d’« adroit » : les objets lui tombent des mains. « Malhonnête » est le contraire d’« honnête », et « malpoli », de « poli »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "stolen-bike",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’assurance de Sarah ne ___ pas les vols dans le jardin : elle a dû payer son nouveau vélo elle-même.",
+       "options": [
+        "couvre",
+        "protège",
+        "garde",
+        "cache"
+       ],
+       "point": {
+        "en": "What an insurance pays for",
+        "fr": "Ce que paie une assurance"
+       },
+       "why": {
+        "en": "An insurance policy « couvre » a risk: it pays if the thing happens. « Protéger » is used for the person or the object, not for the danger: « ce cadenas protège mon vélo ».",
+        "fr": "Une assurance « couvre » un risque : elle paie si la chose arrive. « Protéger » se dit pour la personne ou l’objet, pas pour le danger : « ce cadenas protège mon vélo »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "angry-email",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Ces retards me gonflent ! » Dans son courriel à la direction, Agathe écrit plutôt : « Je suis ___ par ces retards. »",
+       "options": [
+        "agacée",
+        "saoulée",
+        "gavée",
+        "barbée"
+       ],
+       "point": {
+        "en": "Familiar or standard French",
+        "fr": "Familier ou courant"
+       },
+       "why": {
+        "en": "« Agacé » is standard French and can be written to anybody. « Saoulé », « gavé » and « barbé » say the same thing, but only between friends, like « ça me gonfle ».",
+        "fr": "« Agacé » est un mot courant, que l’on peut écrire à tout le monde. « Saoulé », « gavé » et « barbé » disent la même chose, mais entre amis, comme « ça me gonfle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "closed-port",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il suffit qu’un grand port ferme pour que toute la chaîne d’___ mondiale ralentisse.",
+       "options": [
+        "approvisionnement",
+        "assortiment",
+        "encaissement",
+        "équipement"
+       ],
+       "point": {
+        "en": "World trade: the supply chain",
+        "fr": "Le commerce mondial : la chaîne d’approvisionnement"
+       },
+       "why": {
+        "en": "« La chaîne d’approvisionnement »: all the steps that bring goods to factories and shops. « Un assortiment » is a choice of products put together, for example cheeses.",
+        "fr": "« La chaîne d’approvisionnement » : toutes les étapes qui amènent les marchandises jusqu’aux usines et aux magasins. « Un assortiment » est un choix de produits réunis, des fromages par exemple."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "opening-party",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le cabinet d’architectes a le plaisir de vous ___ à l’inauguration de ses nouveaux bureaux.",
+       "options": [
+        "convier",
+        "convoquer",
+        "consulter",
+        "solliciter"
+       ],
+       "point": {
+        "en": "A formal invitation: convier",
+        "fr": "Une invitation soutenue : convier"
+       },
+       "why": {
+        "en": "« Convier » is the formal word for « inviter ». « Convoquer » is an order to come, from a judge or a manager, and nobody does it with « plaisir ».",
+        "fr": "« Convier » est le mot soutenu pour « inviter ». « Convoquer », c’est ordonner de venir, comme le fait un juge ou un supérieur : cela ne va pas avec « le plaisir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tenant-in-court",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après deux ans de procédure, la locataire a obtenu ___ de cause : la propriétaire lui rendra tout le dépôt de garantie.",
+       "options": [
+        "gain",
+        "raison",
+        "droit",
+        "profit"
+       ],
+       "point": {
+        "en": "Winning a case: gain de cause",
+        "fr": "Gagner un procès : gain de cause"
+       },
+       "why": {
+        "en": "« Obtenir gain de cause »: to win a case or an argument. « Raison » is used in another phrase, with « donner »: « le juge lui a donné raison ».",
+        "fr": "« Obtenir gain de cause », c’est gagner un procès ou un désaccord. « Raison » s’emploie dans une autre expression : « le juge lui a donné raison »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "market-garden",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après avoir visité six terrains, les jeunes maraîchers ont ___ leur choix sur le plus petit, mais le mieux exposé.",
+       "options": [
+        "porté",
+        "mis",
+        "jeté",
+        "tiré"
+       ],
+       "point": {
+        "en": "Expressions with porter",
+        "fr": "Les expressions avec porter"
+       },
+       "why": {
+        "en": "« Porter son choix sur »: to choose one thing among several. « Jeter » is used in another set phrase with the same meaning, but a different noun: « jeter son dévolu sur ».",
+        "fr": "« Porter son choix sur », c’est choisir une chose parmi plusieurs. « Jeter » s’emploie dans une expression de même sens, mais avec un autre nom : « jeter son dévolu sur »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "dance-company",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La compagnie s’est reconstruite sous la ___ d’une chorégraphe patiente, qui la guide sans jamais élever la voix.",
+       "options": [
+        "houlette",
+        "férule",
+        "coupe",
+        "botte"
+       ],
+       "point": {
+        "en": "Shades of power: sous la houlette de",
+        "fr": "Les nuances du pouvoir : sous la houlette de"
+       },
+       "why": {
+        "en": "« La houlette » is the stick of a shepherd: « sous la houlette de » speaks of a kind guide. « Sous la férule », « sous la coupe » and « sous la botte » all speak of a hard power, which « patiente » rules out.",
+        "fr": "« La houlette » est le bâton du berger : « sous la houlette de » évoque un guide bienveillant. « Sous la férule », « sous la coupe » et « sous la botte » disent une autorité dure, ce qu’exclut « patiente »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "expert-reasoning",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le raisonnement de l’experte est impeccable ; ce sont ses ___ qui sont fausses, et la conclusion s’effondre avec elles.",
+       "options": [
+        "prémisses",
+        "prémices",
+        "prémonitions",
+        "primeurs"
+       ],
+       "point": {
+        "en": "Learned words that look alike: prémisses, prémices",
+        "fr": "Des paronymes savants : prémisses, prémices"
+       },
+       "why": {
+        "en": "« Les prémisses » are the statements on which « un raisonnement » is built. « Les prémices », pronounced the same way, are the first signs of something: « les prémices du printemps ».",
+        "fr": "« Les prémisses » sont les affirmations dont part « un raisonnement ». « Les prémices », qui se prononcent de la même façon, sont les premiers signes de quelque chose : « les prémices du printemps »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "picky-critics",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le public applaudit debout ; la critique, elle, fait la fine ___ et déplore quelques longueurs.",
+       "options": [
+        "bouche",
+        "mouche",
+        "lame",
+        "oreille"
+       ],
+       "point": {
+        "en": "Being hard to please: faire la fine bouche",
+        "fr": "Se montrer difficile : faire la fine bouche"
+       },
+       "why": {
+        "en": "« Faire la fine bouche »: to be hard to please, like somebody who turns away from a good dish. « Une fine mouche » is a clever person, and « une fine lame », a good swordsman.",
+        "fr": "« Faire la fine bouche », c’est se montrer difficile, comme devant un bon plat que l’on repousse. « Une fine mouche » est une personne rusée, et « une fine lame », une personne habile à l’épée."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "lift-repairs",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Travaux dans l’escalier B",
+      "text": "Chers voisins,\n\nL’ascenseur sera ____ (1) du 3 au 14 mars, le temps de remplacer le moteur. Les personnes âgées ou malades peuvent appeler la gardienne : un étudiant de l’immeuble montera leurs courses. Le coût des travaux, votés le mois dernier en ____ (2) générale, sera partagé entre tous les propriétaires, même ceux qui ne prennent jamais l’ascenseur. Merci de ne rien laisser dans l’escalier, pas même un vélo.\n\nLe syndic"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "indisponible",
+        "impraticable",
+        "inoccupé",
+        "impossible"
+       ],
+       "point": {
+        "en": "Adjectives with in-, im-",
+        "fr": "Les adjectifs en in-, im-"
+       },
+       "why": {
+        "en": "« Indisponible »: that one cannot use for now, because of the « moteur ». « Impraticable » is said of a road or a path, and « inoccupé » of a flat where nobody lives.",
+        "fr": "« Indisponible » : qu’on ne peut pas utiliser pour le moment, ici à cause du « moteur ». « Impraticable » se dit d’une route ou d’un chemin, et « inoccupé », d’un logement vide."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "assemblée",
+        "audience",
+        "rencontre",
+        "équipe"
+       ],
+       "point": {
+        "en": "The owners’ meeting",
+        "fr": "La réunion des copropriétaires"
+       },
+       "why": {
+        "en": "« L’assemblée générale » is the official meeting where the owners of a building vote. « Une audience » takes place in court or with an important person.",
+        "fr": "« L’assemblée générale » est la réunion officielle où les propriétaires d’un immeuble votent. « Une audience » a lieu au tribunal ou avec une personne importante."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "phone-at-theatre",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Allô ? C’est pour vous",
+      "text": "Mardi soir, au théâtre municipal, un téléphone a sonné pendant la grande scène du deuxième acte. La comédienne s’est interrompue, l’a pris des mains du spectateur et a répondu à sa place. Le geste a ____ (1) un fou rire général, puis un débat animé sur les réseaux sociaux. Denis, le régisseur, n’y voit pas d’insolence : il ____ (2) l’incident à une mauvaise habitude. « Les gens n’éteignent plus leur téléphone, ils le mettent en silencieux… ou ils croient le faire. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "déclenché",
+        "enclenché",
+        "débranché",
+        "rattaché"
+       ],
+       "point": {
+        "en": "Verbs of cause: déclencher",
+        "fr": "Les verbes de cause : déclencher"
+       },
+       "why": {
+        "en": "« Déclencher » a laugh, an alarm or a crisis: to make it start suddenly. « Enclencher » is to put a mechanism into action: « enclencher la première vitesse ».",
+        "fr": "« Déclencher » un rire, une alarme ou une crise, c’est les faire commencer d’un coup. « Enclencher », c’est mettre en marche un mécanisme : « enclencher la première vitesse »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "attribue",
+        "contribue",
+        "distribue",
+        "rétribue"
+       ],
+       "point": {
+        "en": "Naming a cause: attribuer à",
+        "fr": "Désigner une cause : attribuer à"
+       },
+       "why": {
+        "en": "« Attribuer un incident à » something: to say that this is its cause, here « une mauvaise habitude ». « Contribuer à » is to help something happen: « le bruit contribue à la fatigue ».",
+        "fr": "« Attribuer un incident à » quelque chose, c’est dire que c’en est la cause, ici « une mauvaise habitude ». « Contribuer à », c’est aider à produire un résultat : « le bruit contribue à la fatigue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "rafts",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Radeaux",
+      "text": "Afin de souder les équipes, le service des ressources humaines nous a conduits au bord d’un lac, sous une pluie battante, pour y construire des radeaux. Notre directrice n’était pas peu ____ (1) de sa trouvaille : elle nous la vantait depuis l’automne. Le radeau de la comptabilité a coulé en quatre minutes. L’animateur a parlé d’« expérience formatrice » ; on admirera l’____ (2). Reste que l’objectif est atteint : depuis ce jour, tout le monde se parle. Il faut bien se plaindre à quelqu’un."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "fière",
+        "honteuse",
+        "lasse",
+        "avide"
+       ],
+       "point": {
+        "en": "Saying less to say more: n’être pas peu fier",
+        "fr": "Dire moins pour dire plus : n’être pas peu fier"
+       },
+       "why": {
+        "en": "« Elle n’était pas peu fière » means that she was very proud: this understatement is called « une litote ». The proof: she « vantait » her idea « depuis l’automne », which nobody does when they are « honteuse ».",
+        "fr": "« Elle n’était pas peu fière » veut dire qu’elle était très fière : c’est une litote. La preuve : elle « vantait » son idée « depuis l’automne », ce qu’on ne fait pas quand on est « honteuse »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "euphémisme",
+        "hyperbole",
+        "invective",
+        "allégorie"
+       ],
+       "point": {
+        "en": "Naming an ironic turn of phrase",
+        "fr": "Nommer un procédé ironique"
+       },
+       "why": {
+        "en": "To call a raft that sinks « expérience formatrice » is to soften a failure: « un euphémisme ». « Une hyperbole » would do the opposite and make it bigger: « un naufrage historique ».",
+        "fr": "Appeler « expérience formatrice » un radeau qui coule, c’est adoucir un échec : « un euphémisme ». « Une hyperbole » ferait l’inverse et l’exagérerait : « un naufrage historique »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

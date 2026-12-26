@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-3",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "A water leak, a guitar sold too soon, a dairy cooperative, a town hall counter",
+  "fr": "Une fuite d’eau, une guitare vendue trop vite, une coopérative laitière, un guichet de mairie"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a cream service counter with a small saffron desk bell on it, a neat stack of cobalt and cream folders beside the bell, a coral wooden stool in front of the counter, soft studio light. One short headline at the top in bold cream letters: \"LE BON GUICHET\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "swimming-pool",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour vous inscrire à la piscine, vous ___ apporter une photo d’identité.",
+       "options": [
+        "devez",
+        "faut",
+        "devoir",
+        "avez"
+       ],
+       "point": {
+        "en": "An obligation: devoir or il faut",
+        "fr": "L’obligation : devoir ou il faut"
+       },
+       "why": {
+        "en": "After « vous », the verb is « devoir »: « vous devez apporter ». « Falloir » only exists with « il »: « il faut apporter une photo ».",
+        "fr": "Après « vous », on emploie « devoir » : « vous devez apporter ». « Falloir » n’existe qu’avec « il » : « il faut apporter une photo »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma tante adore ce petit cinéma : elle ___ va presque tous les vendredis.",
+       "options": [
+        "y",
+        "en",
+        "le",
+        "lui"
+       ],
+       "point": {
+        "en": "The pronoun y for a place",
+        "fr": "Le pronom y pour un lieu"
+       },
+       "why": {
+        "en": "We say « aller au cinéma »: « y » replaces a place introduced by « à ». « En » would mean that she is coming from there: « elle en vient ».",
+        "fr": "On dit « aller au cinéma » : « y » remplace un lieu introduit par « à ». « En » indiquerait le lieu d’où elle vient : « elle en vient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "arrival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ne vous inquiétez pas : demain soir, mon frère et moi, nous ___ à la gare pour vous accueillir.",
+       "options": [
+        "serons",
+        "seront",
+        "serez",
+        "étions"
+       ],
+       "point": {
+        "en": "The simple future",
+        "fr": "Le futur simple"
+       },
+       "why": {
+        "en": "« Demain soir » calls for the future, and « mon frère et moi » is « nous »: « nous serons ». « Seront », with a t, goes with « ils » or « elles ».",
+        "fr": "« Demain soir » demande le futur, et « mon frère et moi », c’est « nous » : « nous serons ». « Seront », avec un t, va avec « ils » ou « elles »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le médecin dit toujours à Salim ___ plus d’eau et moins de café.",
+       "options": [
+        "de boire",
+        "à boire",
+        "boire",
+        "pour boire"
+       ],
+       "point": {
+        "en": "Reporting an order: dire de",
+        "fr": "Rapporter un conseil : dire de"
+       },
+       "why": {
+        "en": "The doctor says: « Buvez plus d’eau ! ». To report an order or a piece of advice, we use « dire à quelqu’un de » + infinitive: « il dit à Salim de boire ».",
+        "fr": "Le médecin dit : « Buvez plus d’eau ! ». Pour rapporter un ordre ou un conseil, on emploie « dire à quelqu’un de » + infinitif : « il dit à Salim de boire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bonjour, ___ réserver une table pour six personnes, samedi soir.",
+       "options": [
+        "j’aimerais",
+        "j’aimerai",
+        "j’aimais",
+        "j’ai aimé"
+       ],
+       "point": {
+        "en": "The conditional for a polite request",
+        "fr": "Le conditionnel de politesse"
+       },
+       "why": {
+        "en": "The conditional makes a request polite: « j’aimerais », like « je voudrais ». « J’aimerai », without s, is the future: it would say what I am going to like.",
+        "fr": "Le conditionnel rend la demande polie : « j’aimerais », comme « je voudrais ». « J’aimerai », sans s, est un futur : il annoncerait un goût à venir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "accident",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon collègue s’est fait mal au dos ___ une armoire.",
+       "options": [
+        "en déplaçant",
+        "en déplacer",
+        "par déplacer",
+        "après déplacer"
+       ],
+       "point": {
+        "en": "The gérondif",
+        "fr": "Le gérondif"
+       },
+       "why": {
+        "en": "« En » + the form in -ant tells how or when something happened, with the same subject: he was moving the wardrobe, and he hurt his back. After « après », we would need « avoir déplacé ».",
+        "fr": "« En » + la forme en -ant dit comment ou à quel moment le fait est arrivé, avec le même sujet : il déplaçait l’armoire et il s’est blessé. Après « après », il faudrait « avoir déplacé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cycling",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hugo a renoncé ___ sa voiture : il fait maintenant tous ses trajets à vélo.",
+       "options": [
+        "à",
+        "de",
+        "pour",
+        "sur"
+       ],
+       "point": {
+        "en": "Verbs and their prepositions",
+        "fr": "Les verbes et leurs prépositions"
+       },
+       "why": {
+        "en": "We say « renoncer à quelque chose »: to give it up. « De » goes with other verbs of similar meaning, such as « se passer de » (to do without): « il se passe de sa voiture ».",
+        "fr": "On dit « renoncer à quelque chose ». « De » va avec d’autres verbes de sens voisin, comme « se passer de » : « il se passe de sa voiture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plumbing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Coupez l’eau avant que la fuite ___ tout l’immeuble !",
+       "options": [
+        "n’inonde",
+        "n’inonde pas",
+        "inondera",
+        "inonderait"
+       ],
+       "point": {
+        "en": "Ne without a negative meaning",
+        "fr": "Le « ne » explétif"
+       },
+       "why": {
+        "en": "« Avant que » takes the subjunctive, often with a « ne » that denies nothing and can be left out: « avant que la fuite n’inonde ». « Pas » would turn it into a real negative, against the meaning.",
+        "fr": "« Avant que » demande le subjonctif, souvent avec un « ne » qui ne nie rien et peut être supprimé : « avant que la fuite n’inonde ». « Pas » en ferait une vraie négation, contraire au sens."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tourist-office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’office de tourisme organise une visite guidée chaque matin, ___ le temps.",
+       "options": [
+        "quel que soit",
+        "quelque soit",
+        "quelle que soit",
+        "quoi que soit"
+       ],
+       "point": {
+        "en": "Quel que soit",
+        "fr": "Quel que soit"
+       },
+       "why": {
+        "en": "« Quel que soit » is written in three words before the verb « être », and « quel » agrees with the noun that follows: « le temps », masculine. « Quelque » in one word goes before a noun: « quelque temps ».",
+        "fr": "« Quel que soit » s’écrit en trois mots devant le verbe « être », et « quel » s’accorde avec le nom qui suit : « le temps », masculin. « Quelque », en un mot, se place devant un nom : « quelque temps »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "regret",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai vendu ma guitare l’an dernier et je le regrette : ___ la garder.",
+       "options": [
+        "j’aurais dû",
+        "je devrais",
+        "j’avais dû",
+        "je devrai"
+       ],
+       "point": {
+        "en": "Regret: the past conditional",
+        "fr": "Le regret : le conditionnel passé"
+       },
+       "why": {
+        "en": "The guitar is gone: a regret about the past is expressed with the past conditional, « j’aurais dû ». « Je devrais » would be advice for now, when there is still time.",
+        "fr": "La guitare est partie : un regret sur le passé s’exprime au conditionnel passé, « j’aurais dû ». « Je devrais » serait un conseil pour aujourd’hui, quand il est encore temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Personne n’est venu : tout le monde croyait que la réunion ___ la veille.",
+       "options": [
+        "avait eu lieu",
+        "a eu lieu",
+        "aura lieu",
+        "ait eu lieu"
+       ],
+       "point": {
+        "en": "Tenses in the past: what came before",
+        "fr": "La concordance des temps : l’antériorité"
+       },
+       "why": {
+        "en": "« Croyait » is in the past, and « la veille » (the day before) goes back further still: plus-que-parfait, « avait eu lieu ». « A eu lieu » would go with « je crois » and « hier ».",
+        "fr": "« Croyait » est au passé, et « la veille » remonte encore plus loin : plus-que-parfait, « avait eu lieu ». « A eu lieu » irait avec « je crois » et « hier »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "internet",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il s’en faut de beaucoup que tous les villages de la région ___ raccordés à la fibre.",
+       "options": [
+        "soient",
+        "sont",
+        "seront",
+        "seraient"
+       ],
+       "point": {
+        "en": "Il s’en faut de beaucoup que",
+        "fr": "Il s’en faut de beaucoup que"
+       },
+       "why": {
+        "en": "« Il s’en faut de beaucoup que » means that something is far from being true, and it takes the subjunctive: « soient ». In other words, many villages are still waiting.",
+        "fr": "« Il s’en faut de beaucoup que » veut dire qu’on est loin du compte et demande le subjonctif : « soient ». Autrement dit, beaucoup de villages attendent encore."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "contract",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En relisant le contrat, ___.",
+       "options": [
+        "Chloé a remarqué une erreur",
+        "une erreur a surpris Chloé",
+        "une erreur est apparue à Chloé",
+        "le regard de Chloé s’est arrêté sur une erreur"
+       ],
+       "point": {
+        "en": "The subject of the gérondif",
+        "fr": "Le sujet du gérondif"
+       },
+       "why": {
+        "en": "The gérondif « en relisant » must have the same subject as the main verb. The one who reads the contract again is Chloé, not « une erreur » or « le regard ».",
+        "fr": "Le gérondif « en relisant » doit avoir le même sujet que le verbe principal. Celle qui relit le contrat, c’est Chloé, et non « une erreur » ou « le regard »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "concert",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sur les trois cents spectateurs du concert, la plupart ___ debout jusqu’à la fin.",
+       "options": [
+        "sont restés",
+        "est restée",
+        "est resté",
+        "sont restées"
+       ],
+       "point": {
+        "en": "Agreement with la plupart",
+        "fr": "L’accord avec la plupart"
+       },
+       "why": {
+        "en": "« La plupart » takes the plural, even when its noun is not repeated: here, « la plupart des spectateurs », masculine plural, « sont restés ». The article « la » has no effect on the verb.",
+        "fr": "« La plupart » demande le pluriel, même quand le nom n’est pas répété : ici, « la plupart des spectateurs », masculin pluriel, « sont restés ». L’article « la » n’a pas d’effet sur le verbe."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "dairy",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "La coopérative vous ouvre ses portes",
+      "text": "Chaque matin, trente-deux familles de la vallée apportent leur lait à la coopérative. ____ (1) reçoit le même prix au litre, qu’elle possède huit vaches ou quatre-vingts. Le lait frais ne se garde pas longtemps. ____ (2) la moitié devient du fromage le jour même, dans la grande cuve en cuivre. Vous pouvez assister à la fabrication tous les jeudis, à partir de neuf heures. À la fin, tout le monde goûte, même les plus timides !"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Chacune",
+        "Plusieurs",
+        "Certaines",
+        "Aucune"
+       ],
+       "point": {
+        "en": "Indefinite pronouns: chacun, chacune",
+        "fr": "Les indéfinis : chacun, chacune"
+       },
+       "why": {
+        "en": "« Reçoit » and « elle possède » are singular: « chacune » speaks of the families one by one. « Plusieurs » and « certaines » need a plural verb, and « aucune » needs « ne »: « aucune ne reçoit ».",
+        "fr": "« Reçoit » et « elle possède » sont au singulier : « chacune » parle des familles une par une. « Plusieurs » et « certaines » demandent le pluriel, et « aucune » demande « ne » : « aucune ne reçoit »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "C’est pourquoi",
+        "Parce que",
+        "Pourtant",
+        "Même si"
+       ],
+       "point": {
+        "en": "The consequence: c’est pourquoi",
+        "fr": "La conséquence : c’est pourquoi"
+       },
+       "why": {
+        "en": "The milk goes off quickly: this is the cause. Making cheese the same day is the result, introduced by « c’est pourquoi ». « Pourtant » would present it as a surprise.",
+        "fr": "Le lait s’abîme vite : c’est la cause. En faire du fromage le jour même est la conséquence, introduite par « c’est pourquoi ». « Pourtant » en ferait un fait inattendu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "software",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Toujours le même numéro",
+      "text": "Quand Kadiatou a lancé son logiciel de gestion pour les artisans, elle n’avait ni bureau ni associé. ____ (1) budget, elle a renoncé à la publicité et distribué ses cartes sur les marchés. Les premiers clients l’appelaient à toute heure, parfois pour une imprimante mal branchée. Elle ne s’en plaint pas : ____ (2) noter leurs questions dans un carnet, elle a fini par savoir exactement ce qu’il fallait simplifier. L’entreprise compte aujourd’hui onze salariés, et le même numéro de téléphone."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Faute de",
+        "En plus de",
+        "En guise de",
+        "À force de"
+       ],
+       "point": {
+        "en": "A cause that is missing: faute de",
+        "fr": "Une cause négative : faute de"
+       },
+       "why": {
+        "en": "« Ni bureau ni associé »: she had no money either. « Faute de » + noun gives this lack as the cause. « En guise de » means « in the place of, as »: it does not explain anything.",
+        "fr": "« Ni bureau ni associé » : l’argent manquait aussi. « Faute de » + nom présente ce manque comme la cause. « En guise de » veut dire « à la place de, comme » : il n’explique rien."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "à force de",
+        "au lieu de",
+        "de peur de",
+        "au point de"
+       ],
+       "point": {
+        "en": "A repeated cause: à force de",
+        "fr": "Une cause répétée : à force de"
+       },
+       "why": {
+        "en": "She noted the questions again and again, and « elle a fini par savoir »: « à force de » + infinitive shows that repeating an action brings a result. « Au lieu de » would say that she did not note them.",
+        "fr": "Elle a noté les questions encore et encore, et « elle a fini par savoir » : « à force de » + infinitif montre qu’une action répétée produit un résultat. « Au lieu de » dirait qu’elle ne les notait pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "town-hall",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Guichet 4",
+      "text": "On entre à la mairie d’arrondissement pour un papier ; on en ressort parfois avec une conversation. En vingt ans de guichet, Farid a entendu bien des histoires : mariages repoussés, héritages embrouillés, naissances annoncées à voix basse. ____ (1) ces gens ont besoin, selon lui, c’est moins d’un formulaire que d’un visage. Il prend donc le temps qu’il faut, ____ (2) fermer son guichet bien après l’heure. Sa responsable lève les yeux au ciel, mais c’est à lui qu’elle envoie les cas difficiles."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Ce dont",
+        "Ce que",
+        "Ce à quoi",
+        "Dont"
+       ],
+       "point": {
+        "en": "Ce dont, ce que, ce à quoi",
+        "fr": "Ce dont, ce que, ce à quoi"
+       },
+       "why": {
+        "en": "We say « avoir besoin de »: « ce dont » contains this « de », which comes back in « d’un formulaire » and « d’un visage ». « Ce à quoi » goes with « à »: « ce à quoi ils s’attendent ».",
+        "fr": "On dit « avoir besoin de » : « ce dont » contient ce « de », que l’on retrouve dans « d’un formulaire » et « d’un visage ». « Ce à quoi » va avec « à » : « ce à quoi ils s’attendent »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "quitte à",
+        "de peur de",
+        "faute de",
+        "au lieu de"
+       ],
+       "point": {
+        "en": "Accepting a drawback: quitte à",
+        "fr": "Un inconvénient accepté : quitte à"
+       },
+       "why": {
+        "en": "Farid takes his time and accepts the price of it, closing late: « quitte à » + infinitive. « De peur de » would say the opposite: he would hurry in order not to close late.",
+        "fr": "Farid prend son temps et en accepte le prix, fermer tard : « quitte à » + infinitif. « De peur de » dirait l’inverse : il se presserait pour ne pas fermer tard."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

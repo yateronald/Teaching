@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b1-1",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A missed train, a driving test to take again, a shelf that is too long, three alarm clocks for nothing",
+  "fr": "Un train raté, un permis à repasser, une étagère trop longue, trois réveils pour rien"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: three round alarm clocks of different sizes standing on three blocks like steps, one coral, one saffron, one cobalt, each with two little bells and plain cream dials without numbers, a cream pillow slipping off the lowest block, a small cobalt pair of slippers in front, soft studio light. One short headline at the top in bold cream letters: \"TROIS RÉVEILS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "books",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Bastien n’achète plus de romans :]] [[il les emprunte gratuitement]] [[à la librairie]] [[de son quartier]].",
+       "answer": 2,
+       "fix": "à la bibliothèque",
+       "point": {
+        "en": "A false friend: librairie",
+        "fr": "Un faux ami : librairie"
+       },
+       "why": {
+        "en": "You borrow books from « une bibliothèque ». « Une librairie » is a shop: the books there are for sale. The English word “library” is the trap.",
+        "fr": "On emprunte des livres dans « une bibliothèque ». « Une librairie » est un magasin : les livres y sont à vendre. Le piège vient de l’anglais."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "job search",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Wassila a mis sa plus belle veste :]] [[elle passe une interview]] [[pour un poste de vendeuse]] [[dans un magasin de tissus]].",
+       "answer": 1,
+       "fix": "elle passe un entretien",
+       "point": {
+        "en": "Looking for a job: entretien",
+        "fr": "La recherche d’emploi : entretien"
+       },
+       "why": {
+        "en": "To get a job, you « passez un entretien ». « Une interview » is given to a journalist, for the radio or a newspaper.",
+        "fr": "Pour obtenir un poste, on « passe un entretien ». « Une interview » se donne à un journaliste, pour la radio ou pour un journal."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Simon a perdu son train]] [[à deux minutes près :]] [[il a dû attendre le suivant]] [[pendant une heure]].",
+       "answer": 0,
+       "fix": "Simon a raté son train",
+       "point": {
+        "en": "Rater, manquer or perdre",
+        "fr": "Rater, manquer ou perdre"
+       },
+       "why": {
+        "en": "When a train leaves without you, you have « raté » it, or « manqué » it. « Perdre » is for an object that you can no longer find: « perdre son billet ».",
+        "fr": "Quand un train part sans vous, vous l’avez « raté », ou « manqué ». « Perdre » s’emploie pour un objet qu’on ne retrouve plus : « perdre son billet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À l’atelier de couture,]] [[Brigitte s’est blessée au doigt :]] [[le médecin lui a fait]] [[quatre points de couture]].",
+       "answer": 3,
+       "fix": "quatre points de suture",
+       "point": {
+        "en": "Words that look alike: couture, suture",
+        "fr": "Des mots qui se ressemblent : couture, suture"
+       },
+       "why": {
+        "en": "A doctor closes a cut with « des points de suture ». « La couture » is Brigitte’s work, on clothes. A needle and thread in both cases: that is why people mix up the two words.",
+        "fr": "Un médecin referme une blessure avec « des points de suture ». « La couture », c’est le travail de Brigitte, sur les vêtements. Du fil et une aiguille dans les deux cas : voilà pourquoi on confond ces mots."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "car repairs",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Au garage solidaire,]] [[les prix sont très bas,]] [[et les clients incontents]] [[sont plutôt rares]].",
+       "answer": 2,
+       "fix": "et les clients mécontents",
+       "point": {
+        "en": "Opposites with a prefix",
+        "fr": "Les contraires avec un préfixe"
+       },
+       "why": {
+        "en": "The opposite of « content » is « mécontent ». Each adjective has its own prefix: « malheureux », « impatient », « irrégulier ». Learn the two words together.",
+        "fr": "Le contraire de « content » est « mécontent ». Chaque adjectif a son préfixe : « malheureux », « impatient », « irrégulier ». Apprenez les deux mots ensemble."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "television",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Samedi, la chaîne locale diffusera la finale **en direct**.",
+       "options": [
+        "au moment où elle a lieu",
+        "quelques heures plus tard",
+        "sous la forme d’un résumé",
+        "sans coupure publicitaire"
+       ],
+       "point": {
+        "en": "Words of radio and television",
+        "fr": "Les mots de la radio et de la télévision"
+       },
+       "why": {
+        "en": "« En direct »: you see the match while it is being played. If it is shown « quelques heures plus tard », it is « en différé », the opposite.",
+        "fr": "« En direct » : on voit le match pendant qu’il se joue. S’il est diffusé « quelques heures plus tard », il est « en différé », le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sleep",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Depuis que nous habitons près de la gare, mon fils **a du mal à dormir**.",
+       "options": [
+        "trouve difficilement le sommeil",
+        "souffre de douleurs pendant la nuit",
+        "n’a plus envie d’aller se coucher",
+        "dort beaucoup plus longtemps"
+       ],
+       "point": {
+        "en": "Avoir du mal à, avoir mal à",
+        "fr": "Avoir du mal à, avoir mal à"
+       },
+       "why": {
+        "en": "« Avoir du mal à » + verb: to find something difficult. Nothing hurts. For a pain, one says « avoir mal à » + a part of the body: « avoir mal au dos ».",
+        "fr": "« Avoir du mal à » + verbe : trouver une chose difficile. On ne souffre de rien. Pour une douleur, on dit « avoir mal à » + une partie du corps : « avoir mal au dos »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "motorway",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Avant de prendre l’autoroute, mon père **fait le plein**.",
+       "options": [
+        "remplit le réservoir",
+        "charge toutes les valises",
+        "vérifie les quatre pneus",
+        "dort une nuit complète"
+       ],
+       "point": {
+        "en": "Expressions with faire: faire le plein",
+        "fr": "Expressions avec faire : faire le plein"
+       },
+       "why": {
+        "en": "« Faire le plein » (d’essence): to fill the tank. The expression is about the fuel, not about the luggage: for that, one says « charger la voiture ».",
+        "fr": "« Faire le plein » (d’essence), c’est remplir le réservoir. L’expression parle du carburant, pas des bagages : pour eux, on dit « charger la voiture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Depuis la vente de la maison de leurs parents, Wassila et son frère **sont en froid**.",
+       "options": [
+        "ne se parlent presque plus",
+        "ont attrapé un gros rhume",
+        "vivent loin l’un de l’autre",
+        "sont tristes d’avoir vendu"
+       ],
+       "point": {
+        "en": "When people fall out",
+        "fr": "Quand on est fâché"
+       },
+       "why": {
+        "en": "« Être en froid avec quelqu’un »: there was a quarrel, and each keeps their distance. It has nothing to do with the weather or with an illness: « prendre froid » is what gives you « un rhume ».",
+        "fr": "« Être en froid avec quelqu’un » : on s’est disputé et on garde ses distances. Rien à voir avec la météo ni avec une maladie : c’est « prendre froid » qui donne « un rhume »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "food labels",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Cette cantine ne sert que des légumes **de saison**.",
+       "options": [
+        "récoltés à cette période de l’année",
+        "achetés directement au producteur",
+        "cultivés sans produits chimiques",
+        "conservés depuis l’année dernière"
+       ],
+       "point": {
+        "en": "Reading the labels at the market",
+        "fr": "Lire les étiquettes du marché"
+       },
+       "why": {
+        "en": "« De saison »: picked at this time of year, leeks in winter, tomatoes in summer. Grown « sans produits chimiques », they are « bio »: that is another label.",
+        "fr": "« De saison » : qu’on récolte en ce moment, le poireau en hiver, la tomate en été. Des légumes cultivés « sans produits chimiques » sont « bio » : c’est une autre étiquette."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "hotel",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous devez quitter votre chambre d’hôtel demain, mais vous aimeriez rester une nuit de plus. Vous dites à la réception :",
+       "options": [
+        "Je voudrais prolonger mon séjour.",
+        "Je voudrais reporter mon séjour.",
+        "Je voudrais raccourcir mon séjour.",
+        "Je voudrais régler mon séjour."
+       ],
+       "point": {
+        "en": "Changing a stay at a hotel",
+        "fr": "Modifier un séjour à l’hôtel"
+       },
+       "why": {
+        "en": "« Prolonger »: to make something last longer. « Reporter » the stay is to choose another date, and « régler » is to pay.",
+        "fr": "« Prolonger », c’est faire durer plus longtemps. « Reporter » le séjour, c’est choisir une autre date, et le « régler », c’est le payer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "work",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez rendez-vous chez le dentiste vendredi matin. Vous demandez à votre responsable la permission de ne pas venir au bureau :",
+       "options": [
+        "Pourrais-je m’absenter vendredi matin ?",
+        "Pourrais-je m’évader vendredi matin ?",
+        "Pourrais-je vous renvoyer vendredi matin ?",
+        "Je peux sécher vendredi matin, ou quoi ?"
+       ],
+       "point": {
+        "en": "Asking for time off",
+        "fr": "Demander une absence"
+       },
+       "why": {
+        "en": "« S’absenter »: to be away for a time. It is the usual word at work, with a manager. One « s’évade » from a prison. « Sécher » is a familiar word of pupils who miss a lesson without permission.",
+        "fr": "« S’absenter », c’est ne pas être là pendant un moment : c’est le mot qui convient avec un responsable. On « s’évade » d’une prison. « Sécher » est un mot familier d’élève qui manque un cours sans permission."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "online meetings",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Pendant une réunion en ligne, vous voyez Simon parler, mais personne ne l’entend. Vous lui écrivez :",
+       "options": [
+        "Ton micro est coupé.",
+        "Ton casque est coupé.",
+        "Ta caméra est coupée.",
+        "Ton micro est branché."
+       ],
+       "point": {
+        "en": "The equipment for a video call",
+        "fr": "Le matériel d’une visioconférence"
+       },
+       "why": {
+        "en": "You see him: « la caméra » works. Nobody hears him: « le micro est coupé ». « Le casque » is what he uses to hear the others.",
+        "fr": "Vous le voyez : « la caméra » marche. Personne ne l’entend : « le micro est coupé ». « Le casque » lui sert à entendre les autres."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "driving test",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre amie Margaux vient de rater son permis de conduire. Vous voulez la consoler :",
+       "options": [
+        "Ne te décourage pas, tu l’auras la prochaine fois !",
+        "Ne te vante pas, tu l’auras la prochaine fois !",
+        "Ne te gêne pas, tu l’auras la prochaine fois !",
+        "Tant pis pour toi, tu n’avais qu’à mieux conduire !"
+       ],
+       "point": {
+        "en": "Comforting a friend",
+        "fr": "Consoler une amie"
+       },
+       "why": {
+        "en": "« Se décourager »: to lose hope. « Se vanter » is to say how good you are. « Tant pis pour toi » does not comfort: it says that it is her own fault.",
+        "fr": "« Se décourager », c’est perdre espoir. « Se vanter », c’est dire partout qu’on est le meilleur. « Tant pis pour toi » ne console pas : cela veut dire que c’est sa faute."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bakery",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vos deux pains coûtent cinq euros. Vous payez avec un billet de vingt, et le boulanger vous rend cinq euros. Vous lui dites :",
+       "options": [
+        "Pardon, il manque dix euros.",
+        "Pardon, il reste dix euros.",
+        "Pardon, vous m’avez trop rendu.",
+        "C’est bon, gardez la monnaie."
+       ],
+       "point": {
+        "en": "Checking your change",
+        "fr": "Vérifier sa monnaie"
+       },
+       "why": {
+        "en": "He should give you fifteen euros: « il manque dix euros ». With « gardez la monnaie », you would leave him the ten euros.",
+        "fr": "Il devait vous rendre quinze euros : « il manque dix euros ». Avec « gardez la monnaie », vous lui laisseriez ces dix euros."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "student life",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Grâce à une ___ de 450 euros par mois, cette étudiante peut payer sa chambre à la résidence universitaire.",
+       "options": [
+        "bourse",
+        "caution",
+        "amende",
+        "facture"
+       ],
+       "point": {
+        "en": "Money for studies",
+        "fr": "L’argent des études"
+       },
+       "why": {
+        "en": "« Une bourse » is money given to a student to pay for their studies. The three others are money that you pay: « une caution » goes to the owner when you move in.",
+        "fr": "« Une bourse » est une aide versée à un étudiant pour ses études. Les trois autres, on les paie : « la caution » se donne au propriétaire quand on entre dans un logement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "building",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La ___ de l’ascenseur prendra trois jours : en attendant, prenez l’escalier.",
+       "options": [
+        "réparation",
+        "préparation",
+        "répartition",
+        "séparation"
+       ],
+       "point": {
+        "en": "The noun of the verb réparer",
+        "fr": "Le nom du verbe réparer"
+       },
+       "why": {
+        "en": "« Réparer » gives « la réparation ». Watch the look-alikes: « la préparation » comes from « préparer » and « la répartition » from « répartir », to share out.",
+        "fr": "« Réparer » donne « la réparation ». Attention aux mots qui se ressemblent : « la préparation » vient de « préparer », et « la répartition » de « répartir », partager."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "mornings",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bastien avait mis trois réveils ; ___, il est arrivé en retard à son cours de 8 heures.",
+       "options": [
+        "pourtant",
+        "ainsi",
+        "en effet",
+        "d’ailleurs"
+       ],
+       "point": {
+        "en": "Linking two facts that do not fit",
+        "fr": "Relier deux faits qui s’opposent"
+       },
+       "why": {
+        "en": "After three alarm clocks, nobody expects him to be late: « pourtant » shows this contrast. « Ainsi » and « en effet » would say that one fact explains the other.",
+        "fr": "Avec trois réveils, on ne s’attend pas à un retard : « pourtant » marque cette opposition. « Ainsi » et « en effet » diraient qu’un fait explique l’autre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "furniture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’étagère est ___ trop longue pour ce mur : cinq millimètres de moins et elle rentrait !",
+       "options": [
+        "légèrement",
+        "largement",
+        "nettement",
+        "beaucoup"
+       ],
+       "point": {
+        "en": "A little or a lot",
+        "fr": "Un peu ou beaucoup"
+       },
+       "why": {
+        "en": "« Cinq millimètres » is almost nothing: the shelf is « légèrement », a little, too long. « Largement » and « nettement » say the opposite, like « beaucoup ».",
+        "fr": "« Cinq millimètres », ce n’est presque rien : l’étagère est « légèrement », un peu, trop longue. « Largement » et « nettement » disent le contraire, comme « beaucoup »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "waste",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ne jette pas ces pots en verre : on peut les ___ pour ranger les boutons et les épingles.",
+       "options": [
+        "réutiliser",
+        "remplacer",
+        "renouveler",
+        "reproduire"
+       ],
+       "point": {
+        "en": "Giving objects a second life",
+        "fr": "Donner une seconde vie aux objets"
+       },
+       "why": {
+        "en": "« Réutiliser »: to use the same object again, often for something else. « Remplacer » is to put another one in its place, so you would throw the jars away.",
+        "fr": "« Réutiliser », c’est se servir encore du même objet, souvent pour autre chose. « Remplacer », c’est en mettre un autre à la place : on jetterait donc les pots."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

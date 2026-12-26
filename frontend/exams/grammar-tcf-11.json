@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-11",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 11,
+  "seconds": 900,
+  "theme": {
+    "en": "A manuscript looking for a publisher, a science museum, a phone stolen on the tram, a refund refused",
+    "fr": "Un manuscrit en quête d’éditeur, un musée des sciences, un téléphone volé dans le tramway, un remboursement refusé"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep cobalt background: a thick stack of blank cream sheets tied with a coral ribbon, standing upright like a small tower, a saffron fountain pen leaning against it, and behind them a row of seven small navy letterboxes, all closed except one, which glows saffron inside, soft studio light. One short headline in bold cream letters at the top: \"LE MANUSCRIT\". Lower left corner left empty. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "evening",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le soir,]] [[mes cousins regarde un film]] [[ou jouent aux cartes]] [[avec leurs parents]].",
+              "answer": 1,
+              "fix": "mes cousins regardent un film",
+              "point": {
+                "en": "Verbs in -er: the plural",
+                "fr": "Les verbes en -er : le pluriel"
+              },
+              "why": {
+                "en": "« Mes cousins » is plural, so the verb ends in -ent: « ils regardent », like « ils jouent ». We write this ending but we do not hear it.",
+                "fr": "« Mes cousins » est au pluriel, donc le verbe finit par -ent : « ils regardent », comme « ils jouent ». On écrit cette terminaison, mais on ne l’entend pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "music",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le mercredi, Bastien fait ___ guitare avec son oncle.",
+              "options": [
+                "de la",
+                "du",
+                "la",
+                "à la"
+              ],
+              "point": {
+                "en": "Faire du, faire de la",
+                "fr": "Faire du, faire de la"
+              },
+              "why": {
+                "en": "For an activity, we say « faire du » or « faire de la ». « Guitare » is feminine: « il fait de la guitare ». « Du » goes with a masculine noun: « du piano ».",
+                "fr": "Pour une activité, on dit « faire du » ou « faire de la ». « Guitare » est féminin : « il fait de la guitare ». « Du » va avec un nom masculin : « du piano »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "market",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Une amie vous demande votre programme pour samedi matin. Vous répondez :",
+              "options": [
+                "Je vais au marché avec mon père.",
+                "Je vais à le marché avec mon père.",
+                "Je vais à la marché avec mon père.",
+                "Je vais aux marché avec mon père."
+              ],
+              "point": {
+                "en": "Aller au, à la, aux",
+                "fr": "Aller au, à la, aux"
+              },
+              "why": {
+                "en": "« Marché » is masculine, and « à » + « le » becomes « au »: « je vais au marché ». « Aux » is for the plural: « aux toilettes ».",
+                "fr": "« Marché » est masculin, et « à » + « le » devient « au » : « je vais au marché ». « Aux » est pour le pluriel : « aux toilettes »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "neighbours",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Brigitte aime bien ses voisins :]] [[elle les invite souvent]] [[et elle les téléphone]] [[quand ils sont en voyage]].",
+              "answer": 2,
+              "fix": "et elle leur téléphone",
+              "point": {
+                "en": "Les or leur",
+                "fr": "Les ou leur"
+              },
+              "why": {
+                "en": "We say « inviter quelqu’un »: « elle les invite ». But we say « téléphoner à quelqu’un »: « elle leur téléphone ».",
+                "fr": "On dit « inviter quelqu’un » : « elle les invite ». Mais on dit « téléphoner à quelqu’un » : « elle leur téléphone »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "reading",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le livre ___ Margaux lit en ce moment est très drôle.",
+              "options": [
+                "que",
+                "qui",
+                "dont",
+                "où"
+              ],
+              "point": {
+                "en": "Qui or que",
+                "fr": "Qui ou que"
+              },
+              "why": {
+                "en": "Margaux reads the book: « le livre » is the object of « lit », so we use « que ». « Qui » is the subject: « le livre qui est sur la table ».",
+                "fr": "Margaux lit le livre : « le livre » est le complément de « lit », donc on emploie « que ». « Qui » est un sujet : « le livre qui est sur la table »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "home",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre sœur veut savoir si la cuisine est enfin propre. Oui, tout est en ordre ! Vous lui répondez :",
+              "options": [
+                "J’ai fini de ranger la cuisine.",
+                "J’ai fini à ranger la cuisine.",
+                "J’ai fini pour ranger la cuisine.",
+                "J’ai fini ranger la cuisine."
+              ],
+              "point": {
+                "en": "Verb + de + infinitive",
+                "fr": "Verbe + de + infinitif"
+              },
+              "why": {
+                "en": "« Finir » takes « de » before an infinitive: « j’ai fini de ranger ». Other verbs take « à »: « j’ai commencé à ranger ».",
+                "fr": "« Finir » est suivi de « de » devant un infinitif : « j’ai fini de ranger ». D’autres verbes demandent « à » : « j’ai commencé à ranger »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "school",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous enseignez dans un lycée professionnel. Demain, vos élèves visitent une usine et le car part à 8 heures. Vous leur dites :",
+              "options": [
+                "Je veux que vous soyez à l’heure.",
+                "Je veux que vous êtes à l’heure.",
+                "Je veux que vous serez à l’heure.",
+                "Je vous veux être à l’heure."
+              ],
+              "point": {
+                "en": "Vouloir que + subjunctive",
+                "fr": "Vouloir que + subjonctif"
+              },
+              "why": {
+                "en": "« Vouloir que » takes the subjunctive: « que vous soyez ». The infinitive is only for one and the same subject: « je veux être à l’heure ».",
+                "fr": "« Vouloir que » est suivi du subjonctif : « que vous soyez ». L’infinitif s’emploie seulement avec un même sujet : « je veux être à l’heure »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "moving",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Malgré son mal de dos**, Simon a porté tous les cartons.",
+              "options": [
+                "Même s’il avait mal au dos",
+                "Comme il avait mal au dos",
+                "Avant d’avoir mal au dos",
+                "Jusqu’à ce qu’il ait mal au dos"
+              ],
+              "point": {
+                "en": "Malgré, même si",
+                "fr": "Malgré, même si"
+              },
+              "why": {
+                "en": "« Malgré » + noun and « même si » + verb say that something did not stop the action: his back hurt, and yet he carried the boxes. « Comme » would give a cause.",
+                "fr": "« Malgré » + nom et « même si » + verbe disent qu’un obstacle n’a pas empêché l’action : il avait mal, et pourtant il a porté les cartons. « Comme » donnerait une cause."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "museum",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Au musée des sciences,]] [[une guide répond]] [[aux questions des enfants]] [[clairement et patientement]].",
+              "answer": 3,
+              "fix": "clairement et patiemment",
+              "point": {
+                "en": "Adverbs in -emment",
+                "fr": "Les adverbes en -emment"
+              },
+              "why": {
+                "en": "An adjective in -ent nearly always gives an adverb in -emment: « patient », « patiemment » (but « lent », « lentement »). « Clairement » follows the usual rule: « claire » + -ment.",
+                "fr": "Un adjectif en -ent donne presque toujours un adverbe en -emment : « patient », « patiemment » (mais « lent », « lentement »). « Clairement » suit la règle générale : « claire » + -ment."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "insurance",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre compagnie d’assurances refuse de vous rembourser. Vous relisez votre contrat, puis vous lui écrivez :",
+              "options": [
+                "Je ne trouve pas la clause sur laquelle repose votre refus.",
+                "Je ne trouve pas la clause sur lequel repose votre refus.",
+                "Je ne trouve pas la clause sur quelle repose votre refus.",
+                "Je ne trouve pas la clause dont repose votre refus."
+              ],
+              "point": {
+                "en": "Preposition + laquelle",
+                "fr": "Préposition + laquelle"
+              },
+              "why": {
+                "en": "The verb is « reposer sur », and « clause » is feminine: « la clause sur laquelle repose votre refus ». « Dont » replaces « de », not « sur ».",
+                "fr": "Le verbe est « reposer sur », et « clause » est féminin : « la clause sur laquelle repose votre refus ». « Dont » remplace « de », et non « sur »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "theft",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ma tante s’est faite voler]] [[son téléphone dans le tramway]] [[alors qu’elle rentrait]] [[de son cours de chant]].",
+              "answer": 0,
+              "fix": "Ma tante s’est fait voler",
+              "point": {
+                "en": "Se faire + infinitive",
+                "fr": "Se faire + infinitif"
+              },
+              "why": {
+                "en": "Before an infinitive, the participle « fait » never changes, even with a feminine subject: « elle s’est fait voler son téléphone ».",
+                "fr": "Devant un infinitif, le participe « fait » reste invariable, même avec un sujet féminin : « elle s’est fait voler son téléphone »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Toute la famille le dit : Wassila **tient de** sa grand-mère.",
+              "options": [
+                "ressemble beaucoup à",
+                "est très attachée à",
+                "s’occupe souvent de",
+                "se méfie toujours de"
+              ],
+              "point": {
+                "en": "Tenir de, tenir à",
+                "fr": "Tenir de, tenir à"
+              },
+              "why": {
+                "en": "« Tenir de » someone in the family means to be like them. « Tenir à quelqu’un » means to be fond of them: only the preposition changes.",
+                "fr": "« Tenir de » quelqu’un de sa famille, c’est lui ressembler. « Tenir à quelqu’un », c’est lui être attaché : seule la préposition change."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "publishing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Son manuscrit eût-il été refusé** par toutes les maisons d’édition, l’autrice aurait continué à écrire.",
+              "options": [
+                "Même si son manuscrit avait été refusé",
+                "Bien que son manuscrit ait été refusé",
+                "Comme son manuscrit avait été refusé",
+                "Depuis que son manuscrit avait été refusé"
+              ],
+              "point": {
+                "en": "Eût-il + participle: a literary hypothesis",
+                "fr": "Eût-il + participe : l’hypothèse littéraire"
+              },
+              "why": {
+                "en": "« Eût-il été refusé », with the subject after the verb, is an unreal hypothesis: « même s’il avait été refusé ». « Bien que » would present the refusals as a fact.",
+                "fr": "« Eût-il été refusé », avec le sujet inversé, exprime une hypothèse irréelle : « même s’il avait été refusé ». « Bien que » présenterait ces refus comme un fait."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "software",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un nouveau logiciel devait vous faire gagner du temps ; c’est tout le contraire qui se produit. Vous écrivez dans votre rapport :",
+              "options": [
+                "Loin de nous aider, ce logiciel nous ralentit.",
+                "À force de nous aider, ce logiciel nous ralentit.",
+                "Quitte à nous aider, ce logiciel nous ralentit.",
+                "À moins de nous aider, ce logiciel nous ralentit."
+              ],
+              "point": {
+                "en": "Loin de + infinitive",
+                "fr": "Loin de + infinitif"
+              },
+              "why": {
+                "en": "« Loin de » + infinitive rejects one idea and puts the opposite in its place: it does not help us, it slows us down. « À force de nous aider » would make its help the cause of the delay.",
+                "fr": "« Loin de » + infinitif écarte une idée et affirme le contraire : il ne nous aide pas, il nous ralentit. « À force de nous aider » ferait de cette aide la cause du retard."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "cooking",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Pour cette recette,]] [[nous frisons les légumes]] [[deux minutes à peine,]] [[afin qu’ils restent croquants]].",
+              "answer": 1,
+              "fix": "nous faisons frire les légumes",
+              "point": {
+                "en": "A defective verb: frire",
+                "fr": "Un verbe défectif : frire"
+              },
+              "why": {
+                "en": "« Frire » has no plural in the present; we say « nous faisons frire ». « Nous frisons » is a form of « friser », to curl (hair).",
+                "fr": "« Frire » n’a pas de pluriel au présent ; on dit « nous faisons frire ». « Nous frisons » est une forme de « friser », qui se dit des cheveux."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "research",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Pour surprenantes qu’elles sont,]] [[ces conclusions reposent]] [[sur des mesures]] [[maintes fois vérifiées]].",
+              "answer": 0,
+              "fix": "Pour surprenantes qu’elles soient",
+              "point": {
+                "en": "Pour… que + subjunctive",
+                "fr": "Pour… que + subjonctif"
+              },
+              "why": {
+                "en": "« Pour » + adjective + « que » is a formal concession, « however surprising they are », and takes the subjunctive: « qu’elles soient ».",
+                "fr": "« Pour » + adjectif + « que » est une concession de style soutenu, proche de « bien qu’elles soient surprenantes » ; le verbe est au subjonctif : « qu’elles soient »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Personne, **que je sache**, n’a encore visité l’appartement du troisième étage.",
+              "options": [
+                "à ma connaissance",
+                "à mon insu",
+                "à ma demande",
+                "à mon grand regret"
+              ],
+              "point": {
+                "en": "Que je sache",
+                "fr": "Que je sache"
+              },
+              "why": {
+                "en": "« Que je sache », in the subjunctive, limits a statement to what the speaker knows: « à ma connaissance ». « À mon insu » says nearly the opposite: without my knowing it.",
+                "fr": "« Que je sache », au subjonctif, limite une affirmation à ce que sait la personne qui parle : « à ma connaissance ». « À mon insu » dit presque le contraire : sans que je le sache."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "celebrity",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Venus guetter l’acteur à la sortie de l’hôtel, les curieux **en furent pour leurs frais**.",
+              "options": [
+                "se dérangèrent pour rien",
+                "payèrent leur place très cher",
+                "obtinrent ce qu’ils voulaient",
+                "repartirent sans rien payer"
+              ],
+              "point": {
+                "en": "En être pour ses frais",
+                "fr": "En être pour ses frais"
+              },
+              "why": {
+                "en": "« En être pour ses frais » means to have taken trouble for nothing: they did not see the actor. In spite of the word « frais », nobody had to pay.",
+                "fr": "« En être pour ses frais », c’est s’être donné du mal pour rien : ils n’ont pas vu l’acteur. Malgré le mot « frais », il n’est pas question de payer."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

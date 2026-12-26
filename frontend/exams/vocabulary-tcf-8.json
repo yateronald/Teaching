@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-8", "skill": "vocabulary", "exam": "tcf", "n": 8,
+  "seconds": 900,
+  "theme": { "en": "A bakery, a music school, a community radio, blood test results: from the bread on the table to the review of a recital", "fr": "Une boulangerie, une école de musique, une radio associative, des analyses : du pain sur la table à la critique d’un récital" },
+  "cover": "A round cobalt and cream drum with two saffron drumsticks lying across it; next to it, two long golden loaves of French bread standing in a coral basket, and a small navy metronome. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"LES BAGUETTES\". The headline is spelled exactly B-A-G-U-E-T-T-E-S, with only two letters T in a row. No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Choisissez la réponse qui convient à chaque question. Si la phrase est découpée en quatre parties, indiquez celle où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "feelings", "qs": [ { "task": "same",
+          "fr": "C’est l’anniversaire d’Élodie : elle est **très contente**.",
+          "options": ["très heureuse", "très gentille", "très fatiguée", "très jolie"],
+          "point": { "en": "Simple feelings", "fr": "Les sentiments simples" },
+          "why": {
+            "en": "« Contente » and « heureuse »: Élodie feels good and she smiles. « Gentille » is for a person who is kind to other people.",
+            "fr": "« Contente » et « heureuse » : Élodie se sent bien, elle sourit. « Gentille » se dit d’une personne agréable avec les autres." } } ] },
+        { "level": "A1", "topic": "transport", "qs": [ { "task": "error",
+          "fr": "[[Cédric travaille à Lyon :]] [[le matin,]] [[il prend]] [[la gare de 8 heures]].",
+          "answer": 3, "fix": "le train de 8 heures",
+          "point": { "en": "The train and the station", "fr": "Le train et la gare" },
+          "why": {
+            "en": "You take « le train ». « La gare » is the place where you wait for it.",
+            "fr": "On prend « le train ». « La gare » est le lieu où on l’attend." } } ] },
+        { "level": "A1", "topic": "food", "qs": [ { "task": "situation",
+          "fr": "Vous déjeunez chez une amie. Le pain est loin de vous. Vous dites :",
+          "options": ["Tu me passes le pain, s’il te plaît ?", "Tu veux encore un peu de pain ?", "Tu achètes ton pain dans quel magasin ?", "Tu manges beaucoup de pain, toi ?"],
+          "point": { "en": "At the table", "fr": "À table" },
+          "why": {
+            "en": "« Tu me passes le pain ? »: your friend takes the bread and gives it to you. « Tu veux encore un peu de pain ? » is the opposite: you offer her some.",
+            "fr": "« Tu me passes le pain ? » : votre amie prend le pain et vous le donne. « Tu veux encore un peu de pain ? », c’est le contraire : vous lui en proposez." } } ] },
+
+        { "level": "A2", "topic": "music", "qs": [ { "task": "same",
+          "fr": "**À mon avis,** cette école de musique est trop chère.",
+          "options": ["Je trouve que", "On m’a dit que", "J’ai lu que", "J’ai oublié que"],
+          "point": { "en": "Giving your opinion", "fr": "Donner son avis" },
+          "why": {
+            "en": "« À mon avis » and « je trouve que » give what you think yourself. With « on m’a dit que », the idea comes from another person.",
+            "fr": "« À mon avis » et « je trouve que » donnent ce que vous pensez, vous. Avec « on m’a dit que », l’idée vient d’une autre personne." } } ] },
+        { "level": "A2", "topic": "sport", "qs": [ { "task": "error",
+          "fr": "[[Samir joue de la natation]] [[deux fois par semaine]] [[à la piscine]] [[de son quartier]].",
+          "answer": 0, "fix": "Samir fait de la natation",
+          "point": { "en": "Jouer or faire", "fr": "Jouer ou faire" },
+          "why": {
+            "en": "Swimming is not a game: use « faire », as in « faire de la natation, du vélo, du judo ». « Jouer » goes with games, « jouer au football, au tennis », and with instruments, « jouer du piano ».",
+            "fr": "La natation n’est pas un jeu : on dit « faire », comme dans « faire de la natation, du vélo, du judo ». « Jouer » va avec les jeux, « jouer au football, au tennis », et avec les instruments, « jouer du piano »." } } ] },
+        { "level": "A2", "topic": "repairs", "qs": [ { "task": "gap",
+          "fr": "Pour accrocher l’horloge au mur de la boulangerie, Arthur a besoin d’un clou et d’un ___.",
+          "options": ["marteau", "tournevis", "pinceau", "tuyau"],
+          "point": { "en": "Tools", "fr": "Les outils" },
+          "why": {
+            "en": "« Un marteau » is the tool that hits « un clou ». « Un tournevis » is for « une vis », which you have to turn.",
+            "fr": "« Un marteau » sert à taper sur « un clou ». « Un tournevis » sert à tourner « une vis »." } } ] },
+
+        { "level": "B1", "topic": "services", "qs": [ { "task": "same",
+          "fr": "Le laboratoire est fermé le samedi. **En revanche**, il ouvre dès 7 heures en semaine.",
+          "options": ["Par contre", "Par conséquent", "En effet", "De plus"],
+          "point": { "en": "Linking words", "fr": "Les mots de liaison" },
+          "why": {
+            "en": "« En revanche » and « par contre » show a contrast: closed on Saturday, but open early on the other days. « Par conséquent » would give a result.",
+            "fr": "« En revanche » et « par contre » marquent une opposition : fermé le samedi, mais ouvert tôt les autres jours. « Par conséquent » annonce un résultat." } } ] },
+        { "level": "B1", "topic": "health", "qs": [ { "task": "gap",
+          "fr": "En découvrant ses résultats d’analyses, tous normaux, Élodie s’est sentie ___ : elle n’avait pas dormi de la nuit.",
+          "options": ["soulagée", "découragée", "vexée", "gênée"],
+          "point": { "en": "Shades of emotion", "fr": "Les nuances de l’émotion" },
+          "why": {
+            "en": "« Soulagée »: she was worried, « elle n’avait pas dormi », and now all is well. « Vexée » is said of a person whose pride is hurt.",
+            "fr": "« Soulagée » : elle était inquiète, « elle n’avait pas dormi », et maintenant tout va bien. « Vexée » se dit d’une personne blessée dans son amour-propre." } } ] },
+        { "level": "B1", "topic": "concert", "qs": [ { "task": "error",
+          "fr": "[[Cette année,]] [[le concert des élèves aura place]] [[le 18 juin,]] [[dans la cour de l’école]].",
+          "answer": 1, "fix": "le concert des élèves aura lieu",
+          "point": { "en": "Phrases with avoir", "fr": "Les expressions avec avoir" },
+          "why": {
+            "en": "An event « a lieu »: it happens on a date, in a place. « Place » is about room: « il y a de la place dans la cour ».",
+            "fr": "Un événement « a lieu » à une date, dans un endroit. « Place » parle de l’espace libre : « il y a de la place dans la cour »." } } ] },
+
+        { "level": "B2", "topic": "business", "qs": [ { "task": "same",
+          "fr": "Malgré la publicité, les ventes de la boulangerie **plafonnent à** deux cents baguettes par jour.",
+          "options": ["ne dépassent pas", "ont bondi jusqu’à", "ne tombent jamais sous", "ont chuté à"],
+          "point": { "en": "Verbs for figures", "fr": "Les verbes des chiffres" },
+          "why": {
+            "en": "« Plafonner »: to reach a top figure and stay there, as if under « un plafond », a ceiling. « Ne tombent jamais sous » speaks of the lowest figure, not of the highest.",
+            "fr": "« Plafonner », c’est atteindre un maximum et y rester, comme arrêté par « un plafond ». « Ne tombent jamais sous » parle du chiffre le plus bas, pas du plus haut." } } ] },
+        { "level": "B2", "topic": "town", "qs": [ { "task": "situation",
+          "fr": "Réunion publique : la ville veut rendre piétonne la rue de votre boulangerie. L’idée vous plaît, mais vous pensez aux livraisons. Vous dites :",
+          "options": [
+            "J’y suis favorable, sous réserve que les livraisons restent possibles.",
+            "J’y suis favorable, quitte à ce que les livraisons soient supprimées.",
+            "Je m’y oppose, bien que les livraisons restent possibles.",
+            "Votre rue piétonne, c’est bien joli, mais mes livraisons, vous vous en fichez ?"],
+          "point": { "en": "Agreeing on one condition", "fr": "Approuver sous condition" },
+          "why": {
+            "en": "« Sous réserve que » sets a condition: yes, if the deliveries can go on. « Quitte à ce que » accepts that they stop. « Vous vous en fichez » is familiar and rude in a public meeting.",
+            "fr": "« Sous réserve que » pose une condition : oui, si les livraisons continuent. « Quitte à ce que » accepte de les perdre. « Vous vous en fichez » est familier et impoli dans une réunion publique." } } ] },
+        { "level": "B2", "topic": "radio", "qs": [ { "task": "error",
+          "fr": "[[Ce matin, à l’antenne,]] [[la présidente de la radio]] [[a prononcé une brève élocution]] [[pour remercier les donateurs]].",
+          "answer": 2, "fix": "a prononcé une brève allocution",
+          "point": { "en": "Allocution or élocution", "fr": "Allocution ou élocution" },
+          "why": {
+            "en": "« Une allocution » is a short speech. « L’élocution » is the way a person pronounces words: « une élocution claire ».",
+            "fr": "« Une allocution » est un petit discours. « L’élocution » est la manière d’articuler : « une élocution claire »." } } ] },
+
+        { "level": "C1", "topic": "history", "qs": [ { "task": "gap",
+          "fr": "L’historienne ___ sa thèse par des dizaines de lettres retrouvées dans les archives d’une radio locale.",
+          "options": ["étaye", "élude", "effleure", "émousse"],
+          "point": { "en": "The words of an essay", "fr": "Les collocations de l’essai" },
+          "why": {
+            "en": "« Étayer une thèse »: to support it with proof, as « un étai » holds up a wall. « Éluder » a question is to avoid it, and « effleurer » a subject is hardly to touch it.",
+            "fr": "« Étayer une thèse », c’est la soutenir par des preuves, comme « un étai » soutient un mur. « Éluder » une question, c’est l’éviter, et « effleurer » un sujet, c’est à peine y toucher." } } ] },
+        { "level": "C1", "topic": "memory", "qs": [ { "task": "situation",
+          "fr": "En réunion, vous citez de tête la date d’ouverture du laboratoire, sans certitude absolue :",
+          "options": [
+            "Si ma mémoire est bonne, nous avons ouvert en 1998.",
+            "Pour mémoire, nous avons ouvert en 1998.",
+            "De mémoire d’homme, nous avons ouvert en 1998.",
+            "Je n’ai pas la mémoire courte : nous avons ouvert en 1998."],
+          "point": { "en": "Phrases with mémoire", "fr": "Les expressions avec mémoire" },
+          "why": {
+            "en": "« Si ma mémoire est bonne » leaves room for a mistake. « Pour mémoire » does the opposite: it reminds people of a fact that is certain.",
+            "fr": "« Si ma mémoire est bonne » laisse une place à l’erreur. « Pour mémoire », au contraire, rappelle un fait établi." } } ] },
+        { "level": "C1", "topic": "associations", "qs": [ { "task": "same",
+          "fr": "Au conseil de l’école de musique, Cédric en a assez de **jouer les utilités**.",
+          "options": ["n’avoir qu’un rôle mineur", "rendre service à tout le monde", "répéter toujours la même chose", "défendre seul le budget"],
+          "point": { "en": "Phrases from the theatre", "fr": "Les expressions du théâtre" },
+          "why": {
+            "en": "At the theatre, « une utilité » is a tiny part with a few lines. « Jouer les utilités »: to be there without counting for much. It is not « se rendre utile », to be helpful.",
+            "fr": "Au théâtre, « une utilité » est un tout petit rôle de quelques répliques. « Jouer les utilités », c’est être là sans vraiment compter. Ce n’est pas « se rendre utile »." } } ] },
+
+        { "level": "C2", "topic": "arts", "qs": [ { "task": "error",
+          "fr": "[[L’affiche du récital]] [[fige la pianiste dans une pose erratique,]] [[aussi raide et solennelle]] [[que celle d’une statue antique]].",
+          "answer": 1, "fix": "fige la pianiste dans une pose hiératique",
+          "point": { "en": "Hiératique or erratique", "fr": "Hiératique ou erratique" },
+          "why": {
+            "en": "« Hiératique »: stiff and solemn, as in the sacred art of old. « Erratique » says almost the opposite: that changes all the time and follows no rule, « un vol erratique ».",
+            "fr": "« Hiératique » : raide et solennel, comme dans l’art sacré ancien. « Erratique » dit presque le contraire : qui change sans cesse et sans règle, « un vol erratique »." } } ] },
+        { "level": "C2", "topic": "media", "qs": [ { "task": "same",
+          "fr": "Le succès de l’émission **a duré ce que durent les roses**.",
+          "options": ["a été des plus brefs", "a embelli avec le temps", "est revenu chaque printemps", "a laissé un parfum de regret"],
+          "point": { "en": "What does not last", "fr": "Les mots de l’éphémère" },
+          "why": {
+            "en": "A rose opens and soon fades: the success was over almost at once. The phrase recalls an old poem in which a rose lives « l’espace d’un matin ».",
+            "fr": "Une rose s’ouvre et se fane aussitôt : le succès s’est éteint presque tout de suite. La formule rappelle un vieux poème où la rose vit « l’espace d’un matin »." } } ] },
+        { "level": "C2", "topic": "reviews", "qs": [ { "task": "situation",
+          "fr": "Vous signez la critique d’un récital décevant. Vous laissez deviner votre ennui par une litote :",
+          "options": [
+            "Ce récital ne nous a pas précisément transportés.",
+            "Ce récital n’a pas manqué de nous transporter.",
+            "Ce récital nous a accablés d’ennui d’un bout à l’autre.",
+            "Ce récital nous a transportés plus qu’on n’osait l’espérer."],
+          "point": { "en": "Understatement", "fr": "La litote" },
+          "why": {
+            "en": "« Ne… pas précisément » is a polite way to say « pas du tout ». « N’a pas manqué de nous transporter » is praise, in spite of its negative form, and « accablés d’ennui » says things plainly.",
+            "fr": "« Ne… pas précisément » est une façon courtoise de dire « pas du tout ». « N’a pas manqué de nous transporter » est un éloge, malgré sa forme négative, et « accablés d’ennui » dit les choses crûment." } } ] }
+      ]
+    }
+  ]
+}

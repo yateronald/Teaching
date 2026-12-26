@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-1",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "Wet paint, a door code, a community garage, a library saved from closing",
+  "fr": "Une peinture encore fraîche, un code de porte, un garage solidaire, une bibliothèque sauvée"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a freshly painted coral garden bench, an open saffron paint pot with thick glossy paint, a wide cream paintbrush resting on its rim, two small cobalt drops on the ground, soft studio light. One short headline at the top in bold cream letters: \"PEINTURE FRAÎCHE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "garden",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Attention, la peinture est encore fraîche : Arthur ___ le banc du jardin.",
+       "options": [
+        "vient de repeindre",
+        "va bientôt repeindre",
+        "voudrait repeindre",
+        "pense repeindre"
+       ],
+       "point": {
+        "en": "The very recent past: venir de",
+        "fr": "Le passé récent : venir de"
+       },
+       "why": {
+        "en": "« Encore fraîche » (still wet) shows that the work has only just been done: « venir de » + infinitive speaks of a very recent past. « Va bientôt repeindre » would speak of the future.",
+        "fr": "« Encore fraîche » montre que le travail est à peine terminé : « venir de » + infinitif exprime un passé très récent. « Va bientôt repeindre » parlerait de l’avenir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "home",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier soir, ma voisine ___ de l’échelle, mais elle ne s’est rien cassé.",
+       "options": [
+        "est tombée",
+        "a tombé",
+        "est tombé",
+        "a tombée"
+       ],
+       "point": {
+        "en": "The passé composé with être",
+        "fr": "Le passé composé avec être"
+       },
+       "why": {
+        "en": "« Tomber » takes « être » in the passé composé, and the participle then agrees with the subject: « ma voisine est tombée ». « Avoir » is not possible here.",
+        "fr": "« Tomber » se conjugue avec « être » au passé composé, et le participe s’accorde alors avec le sujet : « ma voisine est tombée ». « Avoir » est impossible ici."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "energy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’hiver a été doux : nous avons consommé ___ gaz que l’an dernier.",
+       "options": [
+        "moins de",
+        "moins",
+        "moins que",
+        "moins du"
+       ],
+       "point": {
+        "en": "Comparing quantities: moins de… que",
+        "fr": "Comparer des quantités : moins de… que"
+       },
+       "why": {
+        "en": "Before a noun, « moins » is followed by « de » alone, with no article: « moins de gaz ». « Que » comes only before the thing you compare with: « que l’an dernier ».",
+        "fr": "Devant un nom, « moins » est suivi de « de » seul, sans article : « moins de gaz ». « Que » vient seulement devant l’élément de comparaison : « que l’an dernier »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "security",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si un inconnu vous demande le code de l’immeuble, ne ___ donnez pas.",
+       "options": [
+        "le lui",
+        "lui le",
+        "la lui",
+        "le leur"
+       ],
+       "point": {
+        "en": "Two pronouns before the verb",
+        "fr": "Deux pronoms devant le verbe"
+       },
+       "why": {
+        "en": "« Le » replaces « le code » and « lui » replaces « à un inconnu ». Before the verb, « le, la, les » come before « lui, leur »: « ne le lui donnez pas ». « Leur » would mean several people.",
+        "fr": "« Le » remplace « le code » et « lui » remplace « à un inconnu ». Devant le verbe, « le, la, les » précèdent « lui, leur » : « ne le lui donnez pas ». « Leur » désignerait plusieurs personnes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "repairs",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vendredi, le plombier nous a promis qu’il ___ le lendemain matin, mais nous l’attendons encore.",
+       "options": [
+        "passerait",
+        "passera",
+        "passe",
+        "est passé"
+       ],
+       "point": {
+        "en": "Reported speech in the past",
+        "fr": "Le discours rapporté au passé"
+       },
+       "why": {
+        "en": "He said: « je passerai demain ». After a verb in the past (« a promis »), the future becomes the conditional, « il passerait », and « demain » becomes « le lendemain ».",
+        "fr": "Il a dit : « je passerai demain ». Après un verbe au passé (« a promis »), le futur devient un conditionnel, « il passerait », et « demain » devient « le lendemain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "student-housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la résidence universitaire, on vous remettra la clé de votre chambre dès que vous ___ l’état des lieux.",
+       "options": [
+        "aurez signé",
+        "auriez signé",
+        "ayez signé",
+        "aviez signé"
+       ],
+       "point": {
+        "en": "The future perfect after dès que",
+        "fr": "Le futur antérieur après dès que"
+       },
+       "why": {
+        "en": "Both actions are in the future, and the signature comes first: future perfect, « vous aurez signé ». « Dès que » does not take the subjunctive (« ayez signé »).",
+        "fr": "Les deux actions sont à venir, et la signature précède la remise de la clé : futur antérieur, « vous aurez signé ». « Dès que » ne demande pas le subjonctif (« ayez signé »)."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si nous ___ plus près de la gare, je n’aurais plus besoin de la voiture.",
+       "options": [
+        "habitions",
+        "habiterions",
+        "habitons",
+        "habiterons"
+       ],
+       "point": {
+        "en": "Imagining: si + imparfait",
+        "fr": "Imaginer : si + imparfait"
+       },
+       "why": {
+        "en": "The result is in the conditional, « je n’aurais plus besoin »: after « si », the verb goes into the imparfait, « nous habitions ». The conditional never comes right after this « si ».",
+        "fr": "La conséquence est au conditionnel, « je n’aurais plus besoin » : après « si », le verbe se met à l’imparfait, « nous habitions ». Ce « si » n’est jamais suivi du conditionnel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "internship",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cédric trouve injuste que les stagiaires ___ payés après tout le monde.",
+       "options": [
+        "soient",
+        "sont",
+        "seront",
+        "étaient"
+       ],
+       "point": {
+        "en": "Opinion verbs: indicative or subjunctive",
+        "fr": "Verbes d’opinion : indicatif ou subjonctif"
+       },
+       "why": {
+        "en": "« Trouver que » alone gives an opinion and takes the indicative: « il trouve que c’est injuste ». With an adjective that judges, « trouver injuste que », the subjunctive is needed: « soient ».",
+        "fr": "« Trouver que » seul donne un avis et demande l’indicatif : « il trouve que c’est injuste ». Avec un adjectif qui juge, « trouver injuste que », il faut le subjonctif : « soient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ni la pluie ni le froid ___ découragé les quatre cents coureurs du semi-marathon.",
+       "options": [
+        "n’ont",
+        "n’ont pas",
+        "ont",
+        "ont pas"
+       ],
+       "point": {
+        "en": "Neither… nor: ni… ni… ne",
+        "fr": "La négation ni… ni… ne"
+       },
+       "why": {
+        "en": "« Ni… ni… » already does the work of « pas »: the verb keeps only « ne ». With « n’ont pas », the negative would be said twice; with « ont » alone, « ne » is missing.",
+        "fr": "« Ni… ni… » joue déjà le rôle de « pas » : le verbe garde seulement « ne ». Avec « n’ont pas », la négation serait dite deux fois ; avec « ont » seul, il manque « ne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "kitchen",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les assiettes sortent du lave-vaisselle : elles sont encore ___ chaudes.",
+       "options": [
+        "toutes",
+        "tout",
+        "tous",
+        "toute"
+       ],
+       "point": {
+        "en": "Tout as an adverb",
+        "fr": "Tout employé comme adverbe"
+       },
+       "why": {
+        "en": "Here « tout » is an adverb, close to « très ». It usually stays the same (« ils sont tout contents »), but it agrees before a feminine adjective that begins with a consonant or an aspirated h: « toutes chaudes ».",
+        "fr": "Ici, « tout » est un adverbe, proche de « très ». Il est en général invariable (« ils sont tout contents »), mais il s’accorde devant un adjectif féminin qui commence par une consonne ou un h aspiré : « toutes chaudes »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "salary",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma cousine a accepté le poste, ___ le salaire soit plus bas que prévu.",
+       "options": [
+        "bien que",
+        "même si",
+        "alors que",
+        "puisque"
+       ],
+       "point": {
+        "en": "Concession: bien que or même si",
+        "fr": "La concession : bien que ou même si"
+       },
+       "why": {
+        "en": "« Soit » is a subjunctive, and « bien que » asks for it. « Même si » has nearly the same meaning, but it takes the indicative: « même si le salaire est plus bas ».",
+        "fr": "« Soit » est un subjonctif, demandé par « bien que ». « Même si » a presque le même sens, mais se construit avec l’indicatif : « même si le salaire est plus bas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "town",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Peut-être la mairie ___ sur sa décision si les habitants se mobilisent.",
+       "options": [
+        "reviendra-t-elle",
+        "reviendra-t-il",
+        "revienne-t-elle",
+        "qu’elle reviendra"
+       ],
+       "point": {
+        "en": "Inversion after peut-être",
+        "fr": "L’inversion après peut-être"
+       },
+       "why": {
+        "en": "When « peut-être » opens the sentence, careful French keeps the noun in its place and adds after the verb a pronoun that agrees with it: « la mairie reviendra-t-elle ». « Peut-être » does not take the subjunctive.",
+        "fr": "Quand « peut-être » ouvre la phrase, la langue soignée laisse le nom à sa place et ajoute après le verbe un pronom qui s’accorde avec lui : « la mairie reviendra-t-elle ». « Peut-être » ne demande pas le subjonctif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "memories",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les tilleuls que j’ai ___ planter quand j’étais enfant dépassent aujourd’hui le toit de l’école.",
+       "options": [
+        "vu",
+        "vus",
+        "vue",
+        "vues"
+       ],
+       "point": {
+        "en": "Participle followed by an infinitive",
+        "fr": "Le participe suivi d’un infinitif"
+       },
+       "why": {
+        "en": "The lime trees did not plant anything: « que » is the object of « planter », not of « voir », so « vu » does not change. Compare « les jardiniers que j’ai vus planter »: they are the ones who plant.",
+        "fr": "Les tilleuls n’ont rien planté : « que » est le complément de « planter », non de « voir », donc « vu » reste invariable. Comparez : « les jardiniers que j’ai vus planter », car ce sont eux qui plantent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "application",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ après la date limite, le dossier de ma sœur n’a pas été examiné.",
+       "options": [
+        "Déposé",
+        "Ayant déposé",
+        "En déposant",
+        "Déposant"
+       ],
+       "point": {
+        "en": "A participle at the head of the sentence",
+        "fr": "Le participe détaché en tête de phrase"
+       },
+       "why": {
+        "en": "The participle at the head of the sentence describes the subject, here « le dossier »: it was handed in late, « déposé ». « Ayant déposé » would mean that the file itself had handed something in.",
+        "fr": "Le participe placé en tête décrit le sujet, ici « le dossier » : il a été remis trop tard, « déposé ». « Ayant déposé » voudrait dire que le dossier lui-même a remis quelque chose."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "community-garage",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Trois samedis pour une voiture",
+      "text": "Quand sa vieille voiture est tombée en panne, l’hiver dernier, Samir ____ (1) depuis dix ans trente kilomètres par jour pour aller travailler. Un garage lui demandait neuf cents euros. « Impossible ! » Un voisin l’a alors envoyé au garage solidaire de la rue des Forges. Là, on ne répare pas votre voiture : on vous apprend à le faire. ____ (2) des pièces d’occasion et aux conseils d’une mécanicienne, il a réparé la sienne en trois samedis et dépensé trois fois moins. Depuis, il y donne un coup de main chaque semaine."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "faisait",
+        "a fait",
+        "fera",
+        "ferait"
+       ],
+       "point": {
+        "en": "Imparfait or passé composé",
+        "fr": "Imparfait ou passé composé"
+       },
+       "why": {
+        "en": "« Depuis dix ans » shows that the habit was still going on when the car broke down: imparfait, « il faisait ». The passé composé is for the event that interrupts it: « est tombée en panne ».",
+        "fr": "« Depuis dix ans » montre que l’habitude durait encore au moment de la panne : imparfait, « il faisait ». Le passé composé raconte l’événement qui survient : « est tombée en panne »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Grâce à",
+        "À cause de",
+        "Quant à",
+        "Par rapport à"
+       ],
+       "point": {
+        "en": "A cause that helps: grâce à",
+        "fr": "Une cause favorable : grâce à"
+       },
+       "why": {
+        "en": "The parts and the advice helped him to spend less: « grâce à » gives a cause with a good result. « À cause de » is used rather for a bad result, and « aux conseils » needs a phrase that ends in « à ».",
+        "fr": "Les pièces et les conseils l’ont aidé à dépenser moins : « grâce à » présente une cause au résultat heureux. « À cause de » annonce plutôt un ennui, et « aux conseils » demande une expression en « à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "library",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Ici, on parle",
+      "text": "Il y a deux ans, la bibliothèque des Moulins allait fermer, faute de visiteurs. Elle en accueille aujourd’hui deux cents par jour. Toute l’équipe en est fière, ____ (1) son budget, lui, n’a pas augmenté d’un euro. La recette ? Ouvrir le soir, prêter des outils et des jeux, et surtout changer les habitudes : ____ (2) réclamer le silence, Élodie et ses collègues encouragent les conversations. Les lecteurs qui cherchent le calme disposent d’une salle à l’étage."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "d’autant plus que",
+        "si bien que",
+        "à condition que",
+        "pour peu que"
+       ],
+       "point": {
+        "en": "One reason more: d’autant plus que",
+        "fr": "Une raison de plus : d’autant plus que"
+       },
+       "why": {
+        "en": "The success is a reason to be proud, and the unchanged budget makes it stronger: « d’autant plus que » adds this reason. « Si bien que » would make the budget a result of their pride.",
+        "fr": "Le succès rend l’équipe fière, et le budget inchangé renforce cette fierté : « d’autant plus que » ajoute cette raison. « Si bien que » ferait du budget une conséquence de la fierté."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "au lieu de",
+        "à force de",
+        "afin de",
+        "faute de"
+       ],
+       "point": {
+        "en": "One thing in place of another: au lieu de",
+        "fr": "Une chose à la place d’une autre : au lieu de"
+       },
+       "why": {
+        "en": "Silence and conversation are opposites: the team has replaced the first with the second, « au lieu de ». « Afin de » would make silence their aim, against the rest of the text.",
+        "fr": "Silence et conversations s’opposent : l’équipe a remplacé l’un par les autres, « au lieu de ». « Afin de » ferait du silence le but recherché, contre tout le reste du texte."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "sewing-workshop",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La couturière de la cour",
+      "text": "Dans l’atelier de Rokia, au fond d’une cour de Liège, rien ne se jette, ____ (1) la couturière soit avare, mais parce qu’une chute de soie trouve tôt ou tard son emploi. Les clients arrivent souvent avec un vêtement dont personne ne voudrait et une histoire que personne ne leur a demandée. Rokia écoute, retourne la doublure, se tait un moment. Elle ne ment ni sur les prix ni sur les délais. ____ (2) lui confie-t-on sans crainte un manteau de famille."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "non que",
+        "bien que",
+        "pour que",
+        "à moins que"
+       ],
+       "point": {
+        "en": "Ruling out a cause: non que… mais",
+        "fr": "Écarter une cause : non que… mais"
+       },
+       "why": {
+        "en": "« Non que » + subjunctive rules out a first explanation (she is mean), and « mais parce que » gives the true one. « Bien que » also takes the subjunctive, but « mais parce que » could not follow it.",
+        "fr": "« Non que » + subjonctif écarte une première explication (l’avarice), puis « mais parce que » donne la vraie. « Bien que » demande aussi le subjonctif, mais « mais parce que » ne pourrait pas le suivre."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Aussi",
+        "Donc",
+        "Par conséquent",
+        "C’est pourquoi"
+       ],
+       "point": {
+        "en": "Aussi + inversion: a consequence",
+        "fr": "Aussi + inversion : la conséquence"
+       },
+       "why": {
+        "en": "The four choices all announce a consequence, but only « aussi », at the head of a sentence, goes with the inversion « confie-t-on ». After « c’est pourquoi », the order is the usual one: « on lui confie ».",
+        "fr": "Les quatre choix annoncent une conséquence, mais seul « aussi », en tête de phrase, entraîne l’inversion « confie-t-on ». Après « c’est pourquoi », l’ordre est habituel : « on lui confie »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-16", "skill": "vocabulary", "exam": "tcf", "n": 16,
+  "seconds": 900,
+  "theme": { "en": "A missing suitcase, an old sofa to get rid of, an apple purée and its label, a tense debate at the town hall", "fr": "Une valise qui manque, un vieux canapé encombrant, une compote et son étiquette, un débat tendu à la mairie" },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a curved cobalt conveyor belt like the ones in an airport, completely empty except for one small cream paper label with nothing written on it, and far away behind it, standing alone on a round cream cloud, a plump coral suitcase with saffron straps, soft studio light. One short headline in bold cream letters, at the top right: \"LA VALISE PERDUE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la réponse qui convient. Quand la phrase est coupée en quatre parties, trouvez celle où un mot ne va pas, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "jobs", "qs": [ { "task": "gap",
+          "fr": "Lucie est ___ : elle lave et elle coupe les cheveux de ses clients.",
+          "options": ["coiffeuse", "vendeuse", "serveuse", "danseuse"],
+          "point": { "en": "Jobs", "fr": "Les métiers" },
+          "why": {
+            "en": "« Une coiffeuse » works on people’s hair: « elle coupe les cheveux ». « Une vendeuse » also has « des clients », but she works in a shop.",
+            "fr": "« Une coiffeuse » s’occupe des « cheveux ». « Une vendeuse » a aussi « des clients », mais elle travaille dans un magasin." } } ] },
+        { "level": "A1", "topic": "feelings", "qs": [ { "task": "situation",
+          "fr": "Aïssata pleure : son chat est très malade. Vous dites à Théo :",
+          "options": ["Elle est triste.", "Elle est drôle.", "Elle est timide.", "Elle est jalouse."],
+          "point": { "en": "Simple feelings", "fr": "Les sentiments simples" },
+          "why": {
+            "en": "Aïssata « pleure » because her cat is ill: she is « triste ». A « drôle » person makes other people laugh.",
+            "fr": "Aïssata « pleure » parce que son chat est malade : elle est « triste ». Une personne « drôle » fait rire les autres." } } ] },
+        { "level": "A1", "topic": "bus", "qs": [ { "task": "error",
+          "fr": "[[Le matin,]] [[Théo attend le bus]] [[à l’aéroport]] [[de la rue des Lilas]].",
+          "answer": 2, "fix": "à l’arrêt",
+          "point": { "en": "Where to take the bus", "fr": "Où prendre le bus" },
+          "why": {
+            "en": "In a street, you wait for the bus at « l’arrêt ». « L’aéroport » is for planes, and it is not in a street.",
+            "fr": "Dans une rue, on attend le bus à « l’arrêt ». « L’aéroport », c’est pour les avions, et il n’est pas dans une rue." } } ] },
+
+        { "level": "A2", "topic": "university", "qs": [ { "task": "same",
+          "fr": "À la rentrée, Lucie **entre en première année de** médecine.",
+          "options": ["commence ses études de", "termine ses études de", "abandonne ses études de", "rêve de faire des études de"],
+          "point": { "en": "Years of study", "fr": "Les années d’études" },
+          "why": {
+            "en": "« La première année » is the beginning: Lucie starts her studies. She will « terminer » them after « la dernière année », many years later.",
+            "fr": "« La première année », c’est le début : Lucie commence ses études. Elle va les « terminer » après « la dernière année », bien plus tard." } } ] },
+        { "level": "A2", "topic": "luggage", "qs": [ { "task": "situation",
+          "fr": "À l’aéroport, vous attendez devant le tapis à bagages, mais votre valise n’est pas là. Vous dites à l’employée :",
+          "options": [
+            "Ma valise n’est pas arrivée.",
+            "Ma valise n’est pas fermée.",
+            "Ma valise n’est pas encore faite.",
+            "Ma valise n’est pas trop lourde."],
+          "point": { "en": "A problem at the airport", "fr": "Un problème à l’aéroport" },
+          "why": {
+            "en": "You are waiting for a suitcase that is not on the belt: it « n’est pas arrivée ». « Faire sa valise » is to put your clothes in it, at home, before the journey.",
+            "fr": "Vous attendez une valise qui n’est pas sur le tapis : elle « n’est pas arrivée ». « Faire sa valise », c’est mettre ses vêtements dedans, à la maison, avant le voyage." } } ] },
+        { "level": "A2", "topic": "directions", "qs": [ { "task": "error",
+          "fr": "[[Sortez du métro,]] [[prenez la deuxième rue à gauche,]] [[passez devant la mairie]] [[et traversez l’escalier]].",
+          "answer": 3, "fix": "et montez l’escalier",
+          "point": { "en": "Showing the way", "fr": "Indiquer le chemin" },
+          "why": {
+            "en": "You « montez » or « descendez » stairs; you can also « prendre l’escalier ». « Traverser » is to go from one side to the other: « traverser la rue, le pont, la place ».",
+            "fr": "On « monte » ou on « descend » un escalier ; on peut aussi « prendre l’escalier ». « Traverser », c’est aller d’un côté à l’autre : « traverser la rue, le pont, la place »." } } ] },
+
+        { "level": "B1", "topic": "ski resort", "qs": [ { "task": "gap",
+          "fr": "Deux pistes sont fermées à cause du vent ; leur ___ est prévue samedi matin.",
+          "options": ["réouverture", "ouvreuse", "ouvrière", "découverte"],
+          "point": { "en": "The family of ouvrir", "fr": "La famille du mot ouvrir" },
+          "why": {
+            "en": "« Ouvrir », « ouverture », then « réouverture »: the runs will open again. « Une ouvreuse » is from the same family, but it is a person who shows you to your seat in a theatre. « Une ouvrière » works in a factory.",
+            "fr": "« Ouvrir », « ouverture », puis « réouverture » : les pistes vont ouvrir de nouveau. « Une ouvreuse » est de la même famille, mais c’est une personne qui vous place au théâtre. « Une ouvrière » travaille à l’usine." } } ] },
+        { "level": "B1", "topic": "waste", "qs": [ { "task": "situation",
+          "fr": "Vous voulez vous débarrasser d’un canapé cassé. Vous téléphonez au service de la propreté de la mairie :",
+          "options": [
+            "Je voudrais faire enlever un vieux canapé.",
+            "Je voudrais faire livrer un vieux canapé.",
+            "Je voudrais faire relever un vieux canapé.",
+            "Je veux bazarder un vieux canapé pourri."],
+          "point": { "en": "Getting rid of large objects", "fr": "Se débarrasser d’un objet encombrant" },
+          "why": {
+            "en": "« Faire enlever » a piece of furniture: somebody comes and takes it away. « Livrer » is to bring it to your home, and « relever » is to pick up what has fallen. « Bazarder » is familiar: fine between friends, not with the town hall.",
+            "fr": "« Faire enlever » un meuble : quelqu’un vient le prendre et l’emporte. « Livrer », c’est l’apporter chez vous, et « relever », c’est remettre debout. « Bazarder » est familier : cela va entre amis, pas avec la mairie." } } ] },
+        { "level": "B1", "topic": "food labels", "qs": [ { "task": "same",
+          "fr": "Cette compote de pommes est fabriquée **sans sucres ajoutés**.",
+          "options": ["avec le seul sucre des fruits", "sans la moindre trace de sucre", "avec deux fois moins de sucre", "avec du miel à la place du sucre"],
+          "point": { "en": "Reading a food label", "fr": "Lire une étiquette" },
+          "why": {
+            "en": "Apples already contain sugar. « Sans sucres ajoutés » only says that the maker has put no more in: the purée is not « sans sucre ». And honey counts as added sugar.",
+            "fr": "Les pommes contiennent déjà du sucre. « Sans sucres ajoutés » dit seulement que le fabricant n’en a pas mis en plus : la compote n’est pas « sans sucre ». Et le miel compte comme un sucre ajouté." } } ] },
+
+        { "level": "B2", "topic": "call centre", "qs": [ { "task": "same",
+          "fr": "Avec un grand sourire, la responsable du centre d’appels a jugé notre travail **perfectible**.",
+          "options": ["encore à améliorer", "en tout point parfait", "bien trop long", "digne d’une prime"],
+          "point": { "en": "Polite words for bad news", "fr": "Les euphémismes du travail" },
+          "why": {
+            "en": "What is « perfectible » can be made better: so it is not good enough yet. The word looks like « parfait » and sounds kind, but it is a polite way to criticise.",
+            "fr": "Ce qui est « perfectible » peut être amélioré : ce n’est donc pas encore assez bon. Le mot ressemble à « parfait » et paraît aimable, mais c’est une façon polie de critiquer." } } ] },
+        { "level": "B2", "topic": "local politics", "qs": [ { "task": "gap",
+          "fr": "Avant de rendre la rue piétonne, la mairie d’arrondissement a lancé une ___ : les habitants ont un mois pour donner leur avis.",
+          "options": ["concertation", "délibération", "subvention", "convocation"],
+          "point": { "en": "How a town decides", "fr": "Comment une mairie décide" },
+          "why": {
+            "en": "In « une concertation », the town asks people for « leur avis » before it decides. « Une délibération » is the decision that the elected members discuss and vote among themselves. « Une subvention » is money.",
+            "fr": "Dans « une concertation », la mairie demande « leur avis » aux habitants avant de décider. « Une délibération » est la décision que les élus discutent et votent entre eux. « Une subvention » est une aide en argent." } } ] },
+        { "level": "B2", "topic": "colleagues", "qs": [ { "task": "same",
+          "fr": "Lucie **a laissé entendre** qu’elle quitterait la coopérative laitière au printemps.",
+          "options": ["a dit à demi-mot", "a entendu dire", "a juré à tout le monde", "a nié avec force"],
+          "point": { "en": "Saying without saying", "fr": "Dire sans dire" },
+          "why": {
+            "en": "« Laisser entendre »: to let people understand something without saying it clearly. Here Lucie is the one who speaks; with « entendre dire », she would be the one who listens.",
+            "fr": "« Laisser entendre », c’est faire comprendre une chose sans la dire clairement. Ici, c’est Lucie qui parle ; avec « entendre dire », ce serait elle qui écoute." } } ] },
+
+        { "level": "C1", "topic": "testimony", "qs": [ { "task": "error",
+          "fr": "[[Personne, à la coopérative,]] [[ne songe à évoquer en doute]] [[la sincérité]] [[de ces témoignages]].",
+          "answer": 1, "fix": "ne songe à révoquer en doute",
+          "point": { "en": "Révoquer en doute", "fr": "Révoquer en doute" },
+          "why": {
+            "en": "In formal French, one « révoque en doute » a fact or a story: one questions it. In everyday French, it is « mettre en doute ». « Évoquer » is to mention something: « évoquer un souvenir ».",
+            "fr": "Dans la langue soutenue, on « révoque en doute » un fait ou un récit ; dans la langue courante, on le « met en doute ». « Évoquer », c’est mentionner ou rappeler : « évoquer un souvenir »." } } ] },
+        { "level": "C1", "topic": "debate", "qs": [ { "task": "situation",
+          "fr": "Au conseil d’arrondissement, une élue vous prête des arrière-pensées que vous n’avez pas. Vous lui répondez :",
+          "options": [
+            "Vous me faites un procès d’intention.",
+            "Vous me faites une déclaration d’intention.",
+            "Vous m’opposez un argument d’autorité.",
+            "Vous m’opposez une fin de non-recevoir."],
+          "point": { "en": "Answering in a debate", "fr": "Répliquer dans un débat" },
+          "why": {
+            "en": "« Faire un procès d’intention à quelqu’un »: to judge him on the hidden aims one lends him, not on what he says. « Une déclaration d’intention » announces one’s own plans, and « une fin de non-recevoir » is a flat refusal.",
+            "fr": "« Faire un procès d’intention à quelqu’un », c’est le juger sur les buts cachés qu’on lui prête, et non sur ce qu’il dit. « Une déclaration d’intention » annonce ses propres projets, et « une fin de non-recevoir » est un refus net." } } ] },
+        { "level": "C1", "topic": "skiing", "qs": [ { "task": "same",
+          "fr": "Seul au sommet de la piste noire, Théo **n’en menait pas large**.",
+          "options": ["était fort inquiet", "manquait d’espace", "faisait le fanfaron", "avançait prudemment"],
+          "point": { "en": "Degrees of fear", "fr": "Les nuances de la peur" },
+          "why": {
+            "en": "« Ne pas en mener large »: to be worried, not to feel brave at all. « Large » does not speak of the space on the slope, and the phrase tells what Théo feels, not how he moves.",
+            "fr": "« Ne pas en mener large », c’est être inquiet, ne pas se sentir courageux du tout. « Large » ne parle pas de la place sur la piste, et l’expression dit ce que Théo ressent, pas la façon dont il avance." } } ] },
+
+        { "level": "C2", "topic": "responsibilities", "qs": [ { "task": "same",
+          "fr": "On lui offrait la présidence de la coopérative : Aïssata accepta **sans barguigner**.",
+          "options": ["sans hésiter un instant", "sans consulter sa famille", "sans cacher sa surprise", "sans grand enthousiasme"],
+          "point": { "en": "Words for hesitation", "fr": "Les mots de l’hésitation" },
+          "why": {
+            "en": "« Barguigner », an old verb that survives in « sans barguigner », means to hesitate, to take a long time to decide. Aïssata says yes at once; the sentence does not tell whether she asked her family or felt pleased.",
+            "fr": "« Barguigner », vieux verbe qui survit dans « sans barguigner », veut dire hésiter, avoir du mal à se décider. Aïssata dit oui aussitôt ; la phrase ne dit pas si elle a consulté sa famille ni si elle s’en réjouit." } } ] },
+        { "level": "C2", "topic": "cheese", "qs": [ { "task": "gap",
+          "fr": "Au moindre compliment sur son fromage, Gaspard se ___, menton levé et sourire satisfait.",
+          "options": ["rengorge", "renfrogne", "rembrunit", "rebiffe"],
+          "point": { "en": "Degrees of pride", "fr": "Les nuances de l’orgueil" },
+          "why": {
+            "en": "« Se rengorger » is to put on proud airs, as a bird pushes out its chest: « menton levé et sourire satisfait ». « Se renfrogner » and « se rembrunir » are said of a face that turns gloomy, « se rebiffer » of a person who refuses to obey.",
+            "fr": "« Se rengorger », c’est prendre un air avantageux, comme un oiseau qui gonfle la gorge : « menton levé et sourire satisfait ». « Se renfrogner » et « se rembrunir » disent un visage qui s’assombrit, « se rebiffer » un refus d’obéir." } } ] },
+        { "level": "C2", "topic": "dawn", "qs": [ { "task": "error",
+          "fr": "[[L’aube peignait à peine]] [[lorsque les conducteurs de dameuses]] [[achevèrent leur travail]] [[sur les pistes]].",
+          "answer": 0, "fix": "L’aube poignait à peine",
+          "point": { "en": "Poindre, the first light", "fr": "Poindre, la première lueur" },
+          "why": {
+            "en": "« Poindre » is said of the day that begins to appear: « le jour point », « l’aube poignait ». « Peignait » comes from « peindre » or « peigner », to paint or to comb, and would need an object. One may also say « l’aube pointait ».",
+            "fr": "« Poindre » se dit du jour qui commence à paraître : « le jour point », « l’aube poignait ». « Peignait » vient de « peindre » ou de « peigner » et demanderait un complément. On peut dire aussi « l’aube pointait »." } } ] }
+      ]
+    }
+  ]
+}

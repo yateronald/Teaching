@@ -1,0 +1,435 @@
+{
+  "id": "grammar-tcf-21",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 21,
+  "seconds": 900,
+  "theme": {
+    "en": "At the museum, at the travel agency, at the shipyard: agreement, past tenses, consequence, careful French",
+    "fr": "Au musée, à l’agence de voyages, au chantier naval : accords, temps du passé, conséquence, langue soutenue"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large ship hull in cream and coral blocks standing on cobalt supports in a dry dock, a tall saffron crane with a simple hook above it, a few stacked cobalt cubes and a coral buoy at its foot, soft studio light. One short headline in bold cream letters at the top: \"CAP AU LARGE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "museum",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Amina et Paulette]] [[est au musée]] [[avec un groupe]] [[de l’école]].",
+              "answer": 1,
+              "fix": "sont au musée",
+              "point": {
+                "en": "Être: il est, ils sont",
+                "fr": "Être : il est, ils sont"
+              },
+              "why": {
+                "en": "« Amina et Paulette » = « elles », two people: « elles sont au musée ». « Est » goes with one person: « Amina est au musée ».",
+                "fr": "« Amina et Paulette » = « elles », deux personnes : « elles sont au musée ». « Est » va avec une seule personne : « Amina est au musée »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Moussa n’a pas ___ frères, mais il a deux sœurs.",
+              "options": [
+                "de",
+                "des",
+                "les",
+                "du"
+              ],
+              "point": {
+                "en": "Pas de",
+                "fr": "Pas de"
+              },
+              "why": {
+                "en": "For a quantity of zero, « des » becomes « de » after « pas »: « il a des frères », but « il n’a pas de frères ».",
+                "fr": "Pour une quantité zéro, « des » devient « de » après « pas » : « il a des frères », mais « il n’a pas de frères »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "directions",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans la rue, une touriste cherche une pharmacie. Vous lui dites :",
+              "options": [
+                "Il y a une pharmacie près de la gare.",
+                "Il y est une pharmacie près de la gare.",
+                "Il a une pharmacie près de la gare.",
+                "Ils ont une pharmacie près de la gare."
+              ],
+              "point": {
+                "en": "Il y a",
+                "fr": "Il y a"
+              },
+              "why": {
+                "en": "To say that a place exists somewhere, we use « il y a », the same for one or for several: « il y a une pharmacie », « il y a deux pharmacies ». « Il a une pharmacie », without « y », would mean that a man owns a pharmacy.",
+                "fr": "Pour dire qu’un lieu existe quelque part, on emploie « il y a », au singulier comme au pluriel : « il y a une pharmacie », « il y a deux pharmacies ». « Il a une pharmacie », sans « y », voudrait dire qu’un homme possède une pharmacie."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cooking",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour cette soupe, il faut ___ eau, du sel et trois carottes.",
+              "options": [
+                "de l’",
+                "du",
+                "d’",
+                "des"
+              ],
+              "point": {
+                "en": "Du, de la, de l’",
+                "fr": "Du, de la, de l’"
+              },
+              "why": {
+                "en": "For a quantity that is not counted, we use « du », « de la », and « de l’ » before a vowel: « de l’eau ». « D’ » alone comes after a quantity: « un litre d’eau ».",
+                "fr": "Pour une quantité qu’on ne compte pas, on emploie « du », « de la », et « de l’ » devant une voyelle : « de l’eau ». « D’ » seul vient après une quantité : « un litre d’eau »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "holidays",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Pour les vacances,]] [[Noémie a trouvé]] [[un beau hôtel]] [[avec une grande terrasse]].",
+              "answer": 2,
+              "fix": "un bel hôtel",
+              "point": {
+                "en": "Beau, bel, belle",
+                "fr": "Beau, bel, belle"
+              },
+              "why": {
+                "en": "Before a masculine noun that begins with a vowel or a silent « h », « beau » becomes « bel »: « un bel hôtel ». In the same way: « un nouvel appartement », « un vieil homme ».",
+                "fr": "Devant un nom masculin qui commence par une voyelle ou un « h » muet, « beau » devient « bel » : « un bel hôtel ». De même : « un nouvel appartement », « un vieil homme »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "bank-card",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous appelez votre banque : votre carte n’est plus dans votre sac. Vous expliquez :",
+              "options": [
+                "J’ai perdu ma carte ce matin.",
+                "J’ai perdé ma carte ce matin.",
+                "Je suis perdu ma carte ce matin.",
+                "J’ai perdre ma carte ce matin."
+              ],
+              "point": {
+                "en": "Passé composé with avoir",
+                "fr": "Le passé composé avec avoir"
+              },
+              "why": {
+                "en": "« Perdre » makes its passé composé with « avoir » and the participle « perdu »: « j’ai perdu ma carte ». « Je suis perdu », with « être », means that you cannot find your way.",
+                "fr": "« Perdre » forme son passé composé avec « avoir » et le participe « perdu » : « j’ai perdu ma carte ». « Je suis perdu », avec « être », veut dire qu’on ne trouve plus son chemin."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "storm",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Paulette m’a raconté ___ s’était passé dans le port pendant la tempête.",
+              "options": [
+                "ce qui",
+                "ce que",
+                "qui",
+                "qu’est-ce qui"
+              ],
+              "point": {
+                "en": "Ce qui, ce que",
+                "fr": "Ce qui, ce que"
+              },
+              "why": {
+                "en": "The missing word is the subject of « s’était passé »: « ce qui ». « Ce que » would be an object, followed by a subject: « ce que tu as vu ». « Qu’est-ce qui » is for a direct question.",
+                "fr": "Le mot qui manque est le sujet de « s’était passé » : « ce qui ». « Ce que » serait un complément, suivi d’un sujet : « ce que tu as vu ». « Qu’est-ce qui » s’emploie dans une question directe."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "insurance",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Vos attestations d’assurance]] [[sont enfin prêtes :]] [[c’est la directrice]] [[qui les a signé]].",
+              "answer": 3,
+              "fix": "qui les a signées",
+              "point": {
+                "en": "Participle with avoir: les placed before",
+                "fr": "Le participe avec avoir : les placé avant"
+              },
+              "why": {
+                "en": "With « avoir », the participle agrees with the direct object when it comes before. « Les » stands for « vos attestations », feminine plural: « signées ». The subject, « la directrice », plays no part.",
+                "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant. « Les » remplace « vos attestations », féminin pluriel : « signées ». Le sujet, « la directrice », ne compte pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "travel-agency",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Hier, l’agence de voyages a fermé à 18 heures et vous étiez devant la porte à 18 h 10. Vous racontez :",
+              "options": [
+                "Hier, à mon arrivée, l’agence avait déjà fermé.",
+                "Hier, à mon arrivée, l’agence a déjà fermé.",
+                "Hier, à mon arrivée, l’agence fermait déjà.",
+                "Hier, à mon arrivée, l’agence aura déjà fermé."
+              ],
+              "point": {
+                "en": "Pluperfect: before another past event",
+                "fr": "Le plus-que-parfait : avant un autre fait passé"
+              },
+              "why": {
+                "en": "The agency closed first, you arrived afterwards: the earlier event goes in the pluperfect, « avait déjà fermé ». « Fermait déjà » would mean that it was just closing when you came.",
+                "fr": "L’agence a fermé avant votre arrivée : le fait le plus ancien se met au plus-que-parfait, « avait déjà fermé ». « Fermait déjà » voudrait dire qu’elle était en train de fermer à ce moment-là."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "claim",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Ayant déclaré** l’accident trop tard, Antoine n’a pas été remboursé.",
+              "options": [
+                "Comme il avait déclaré",
+                "Bien qu’il ait déclaré",
+                "Avant d’avoir déclaré",
+                "Au moment de déclarer"
+              ],
+              "point": {
+                "en": "Ayant + participle: cause",
+                "fr": "Ayant + participe : la cause"
+              },
+              "why": {
+                "en": "« Ayant déclaré » shows an earlier action, which here is the reason for the refusal: « comme il avait déclaré ». « Bien qu’il ait déclaré » would make the late report a reason to be paid.",
+                "fr": "« Ayant déclaré » présente une action antérieure, qui explique ici le refus : « comme il avait déclaré ». « Bien qu’il ait déclaré » laisserait croire que ce retard aurait dû l’aider."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "dance class",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La professeure de danse a placé un miroir **de sorte que** chacun voie ses gestes.",
+              "options": [
+                "pour que",
+                "si bien que",
+                "parce que",
+                "bien que"
+              ],
+              "point": {
+                "en": "De sorte que: purpose or result",
+                "fr": "De sorte que : but ou conséquence"
+              },
+              "why": {
+                "en": "The subjunctive « voie » shows a purpose: the mirror is there « pour que » everyone can see their own movements. « Si bien que » gives a result, and the verb would be in the indicative: « si bien que chacun voit ses gestes ».",
+                "fr": "Le subjonctif « voie » indique un but : le miroir est là « pour que » chacun regarde ses gestes. « Si bien que » donne un résultat, et le verbe serait à l’indicatif : « si bien que chacun voit ses gestes »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "luggage",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nous regrettons sincèrement]] [[que votre valise n’est pas arrivée]] [[en même temps que vous]] [[à l’aéroport de Genève]].",
+              "answer": 1,
+              "fix": "que votre valise ne soit pas arrivée",
+              "point": {
+                "en": "Past subjunctive",
+                "fr": "Le subjonctif passé"
+              },
+              "why": {
+                "en": "« Regretter que » takes the subjunctive; for something already past, it is « soit » + participle: « que votre valise ne soit pas arrivée ». The indicative « n’est pas arrivée » just states the fact.",
+                "fr": "« Regretter que » demande le subjonctif ; pour un fait déjà passé, c’est « soit » + participe : « que votre valise ne soit pas arrivée ». L’indicatif « n’est pas arrivée » ne ferait que constater le fait."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "regulations",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le règlement exigeait que le gardien **tînt** un registre des visites.",
+              "options": [
+                "tienne",
+                "tint",
+                "tenait",
+                "tiendra"
+              ],
+              "point": {
+                "en": "Recognising the imperfect subjunctive",
+                "fr": "Reconnaître l’imparfait du subjonctif"
+              },
+              "why": {
+                "en": "« Tînt », with a circumflex, is the imperfect subjunctive of « tenir », called for by « exigeait que ». Today we use the present subjunctive, « tienne ». « Tint » is the passé simple.",
+                "fr": "« Tînt », avec un accent circonflexe, est l’imparfait du subjonctif de « tenir », appelé par « exigeait que ». Aujourd’hui, on emploie le subjonctif présent, « tienne ». « Tint » est un passé simple."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "shipyard",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un client veut son bateau pour juin. Vous n’y croyez guère, mais vous examinez cette hypothèse avec lui. Vous écrivez :",
+              "options": [
+                "À supposer que la coque soit prête en mai, il restera les essais.",
+                "À supposer que la coque est prête en mai, il restera les essais.",
+                "À supposer que la coque sera prête en mai, il restera les essais.",
+                "À supposer que la coque serait prête en mai, il restera les essais."
+              ],
+              "point": {
+                "en": "À supposer que + subjunctive",
+                "fr": "À supposer que + subjonctif"
+              },
+              "why": {
+                "en": "« À supposer que » presents an idea accepted for a moment, without believing in it much: it takes the subjunctive, « soit prête », as « en admettant que » does. The date to come does not call for the future.",
+                "fr": "« À supposer que » présente une idée qu’on admet un instant, sans trop y croire : il demande le subjonctif, « soit prête », comme « en admettant que ». La date à venir n’entraîne pas le futur."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "itinerary",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour cette traversée, c’est l’itinéraire le plus sûr qui ___, même en hiver.",
+              "options": [
+                "soit",
+                "est",
+                "sera",
+                "serait"
+              ],
+              "point": {
+                "en": "Superlative + qui soit",
+                "fr": "Superlatif + qui soit"
+              },
+              "why": {
+                "en": "After a superlative, « qui soit » means « of all those that exist »: « l’itinéraire le plus sûr qui soit ». The subjunctive is fixed here; « qui est » would need something after it: « qui est ouvert ».",
+                "fr": "Après un superlatif, « qui soit » veut dire « de tous ceux qui existent » : « l’itinéraire le plus sûr qui soit ». Le subjonctif est obligatoire dans cette tournure ; « qui est » demanderait une suite : « qui est ouvert »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "exhibition",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Force visiteurs** ont signalé l’erreur sur le panneau.",
+              "options": [
+                "Bien des visiteurs",
+                "De robustes visiteurs",
+                "Quelques visiteurs",
+                "Des visiteurs influents"
+              ],
+              "point": {
+                "en": "Force + noun",
+                "fr": "Force + nom"
+              },
+              "why": {
+                "en": "« Force » + noun without an article is a literary way to say « beaucoup de », like « bien des ». Used this way it never changes, and it says nothing about strength, unlike « de robustes visiteurs ».",
+                "fr": "« Force » + nom sans article est une tournure littéraire pour « beaucoup de », comme « bien des ». Dans cet emploi, le mot est invariable et n’a rien à voir avec la vigueur, contrairement à « de robustes visiteurs »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "complaint",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Vous l’avez reconnu vous-mêmes,]] [[Madame la Directrice :]] [[même vos clients les plus fidèles]] [[n’ont pas été avertis]].",
+              "answer": 0,
+              "fix": "Vous l’avez reconnu vous-même",
+              "point": {
+                "en": "Agreement of même",
+                "fr": "L’accord de même"
+              },
+              "why": {
+                "en": "The letter is to one person, « Madame la Directrice »: this polite « vous » is singular, so « vous-même » has no « -s ». In « même vos clients », « même » is an adverb and never changes.",
+                "fr": "La lettre s’adresse à une seule personne, « Madame la Directrice » : ce « vous » de politesse est un singulier, donc « vous-même » sans « -s ». Dans « même vos clients », « même » est un adverbe, invariable."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "formal-letter",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans une lettre très soutenue, vous avouez que vous n’avez pas l’audace de demander encore du temps. Vous écrivez :",
+              "options": [
+                "Je n’ose solliciter un nouveau délai.",
+                "Je n’ose que solliciter un nouveau délai.",
+                "Je n’ose de solliciter un nouveau délai.",
+                "J’ose ne solliciter un nouveau délai."
+              ],
+              "point": {
+                "en": "Ne alone with oser, cesser, savoir",
+                "fr": "Ne seul avec oser, cesser, savoir"
+              },
+              "why": {
+                "en": "In formal French, « oser », « cesser » and « savoir » can be negative with « ne » alone: « je n’ose solliciter » = « je n’ose pas solliciter ». « Je n’ose que » means « j’ose seulement », which is something else.",
+                "fr": "En langue soutenue, « oser », « cesser » et « savoir » peuvent être négatifs avec « ne » seul : « je n’ose solliciter » = « je n’ose pas solliciter ». « Je n’ose que » veut dire « j’ose seulement », ce qui est tout autre chose."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "dictation-c1-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C1",
+  "n": 4,
+  "seconds": 1080,
+  "theme": {
+    "en": "A short essay with a smile on the art of saying nothing",
+    "fr": "Un petit essai souriant sur l’art de ne rien dire"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: two large empty speech bubbles, one coral and one cream, resting on the floor like sculptures, a cobalt microphone on its stand turned away from them, two simple saffron chairs facing each other, a clear glass of water on a small round table between them, calm soft light. One short headline in bold cream letters at the top: \"SE TAIRE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’art de se taire",
+  "text": "On enseigne à parler en public, | jamais à se taire. | C’est dommage, | car le silence a sa grammaire. | Il y a celui des timides, | qui est une excuse, | celui des puissants, | qui est une menace, | et celui des vieux amis, | que nul n’éprouve le besoin de rompre. | Julien, | avocat redouté, | soutient que ses arguments | les plus décisifs | sont ceux qu’il a tus. | Quant à Louise, | infirmière aux urgences, | elle s’est longtemps demandé | ce qu’attendaient d’elle les familles. | Les phrases qu’elle s’était préparées, | personne ne les a jamais réclamées. | Aussi se contente-t-elle désormais | de tendre un verre d’eau | et de rester là. | Rien n’est plus malaisé, | tant nos lèvres ont horreur du vide. | Il y aurait là | matière à tout un traité ; | le plus sage, | assurément, | serait de ne pas l’écrire.",
+  "given": ["Julien", "Louise"],
+  "traps": [
+    {
+      "word": "qu’il a tus",
+      "why": {
+        "en": "« Tu » is the past participle of « taire », here to leave unsaid. It agrees with « ceux que », the arguments, a direct object placed before the verb: « tus ».",
+        "fr": "« Tu » est le participe passé de « taire », ici « ne pas dire ». Il s’accorde avec « ceux que », c’est-à-dire les arguments, complément direct placé avant le verbe : « tus »."
+      }
+    },
+    {
+      "word": "Quant à",
+      "why": {
+        "en": "« Quant à » means “as for” and is written with a t, which you hear before « à ». « Quand », with a d, speaks of time.",
+        "fr": "« Quant à » signifie « pour ce qui est de » et s’écrit avec un t, qu’on entend devant « à ». « Quand », avec un d, exprime le temps."
+      }
+    },
+    {
+      "word": "demandé",
+      "why": {
+        "en": "One asks something « à quelqu’un »: in « elle s’est demandé », « s’ » is an indirect object. The participle does not agree, even though Louise is a woman.",
+        "fr": "On demande quelque chose « à quelqu’un » : dans « elle s’est demandé », « s’ » est un complément indirect. Le participe ne s’accorde pas, même si Louise est une femme."
+      }
+    },
+    {
+      "word": "attendaient",
+      "why": {
+        "en": "Who expected something from her? « Les familles », the subject placed after the verb. It is plural, so we write -aient; « elle », just before, is not the subject.",
+        "fr": "Qui attendait quelque chose d’elle ? « Les familles », sujet placé après le verbe. Il est au pluriel, d’où la terminaison -aient ; « elle » n’est pas le sujet."
+      }
+    },
+    {
+      "word": "s’était préparées",
+      "why": {
+        "en": "She had prepared what? « Les phrases », taken up by « qu’ » before the verb. This time there is a direct object placed before, so the participle agrees, unlike « demandé ».",
+        "fr": "Elle s’était préparé quoi ? « Les phrases », reprises par « qu’ » avant le verbe. Cette fois, un complément direct précède le verbe : le participe s’accorde, à la différence de « demandé »."
+      }
+    },
+    {
+      "word": "réclamées",
+      "why": {
+        "en": "The subject is « personne », but with « avoir » the participle looks at the direct object placed before: « les », that is « les phrases », feminine plural.",
+        "fr": "Le sujet est « personne », mais avec « avoir » le participe s’accorde avec le complément direct placé avant : « les », c’est-à-dire « les phrases », féminin pluriel."
+      }
+    },
+    {
+      "word": "se contente-t-elle",
+      "why": {
+        "en": "At the head of a sentence, « aussi » means “that is why” and often puts the subject after the verb. As « contente » ends in e, we add a t between two hyphens.",
+        "fr": "En tête de phrase, « aussi » signifie « c’est pourquoi » et entraîne souvent l’inversion du sujet. Comme « contente » se termine par un e, on ajoute un t entre deux traits d’union."
+      }
+    },
+    {
+      "word": "malaisé",
+      "why": {
+        "en": "« Malaisé », difficult, is one word, made from « mal » and « aisé ». It is masculine because it goes with « rien ».",
+        "fr": "« Malaisé », c’est-à-dire difficile, s’écrit en un seul mot, formé de « mal » et de « aisé ». Il est au masculin parce qu’il se rapporte à « rien »."
+      }
+    },
+    {
+      "word": "assurément",
+      "why": {
+        "en": "This adverb comes from « assuré », an adjective that ends in é: we simply add -ment. It has two s’s and only one m.",
+        "fr": "Cet adverbe vient de « assuré », adjectif terminé par é : on ajoute simplement -ment. Il prend deux s et un seul m."
+      }
+    }
+  ]
+}

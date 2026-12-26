@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b1-3",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B1",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "A yoghurt with less sugar, a telephone to insure, a market not to be missed, a leaving party",
+  "fr": "Un yaourt moins sucré, un téléphone à assurer, un marché à ne pas manquer, une fête de départ"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a big plain cream yoghurt pot with its cobalt lid half open and a coral spoon standing in it, a pair of saffron kitchen scales beside it, one single small sugar cube on one pan and a pile of sugar cubes on the other, a cobalt milk churn behind, soft studio light. One short headline at the top in bold cream letters: \"MOINS DE SUCRE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "family support",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Sarah veut ouvrir une crêperie :]] [[ses parents la supportent,]] [[ils lui prêtent même]] [[un petit local]].",
+       "answer": 1,
+       "fix": "ses parents la soutiennent",
+       "point": {
+        "en": "A false friend: supporter",
+        "fr": "Un faux ami : supporter"
+       },
+       "why": {
+        "en": "« Soutenir quelqu’un »: to help and encourage. In French, « supporter » a person mostly means to put up with them: « je ne supporte plus mon voisin ». The English word “support” is the trap.",
+        "fr": "« Soutenir quelqu’un », c’est l’aider et l’encourager. « Supporter » une personne, c’est surtout accepter sa présence avec peine : « je ne supporte plus mon voisin ». Le piège vient de l’anglais."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Depuis trois semaines,]] [[un kinésithérapeute]] [[guérit le dos de Denis,]] [[qui souffre toujours autant]].",
+       "answer": 2,
+       "fix": "soigne le dos de Denis",
+       "point": {
+        "en": "Soigner or guérir",
+        "fr": "Soigner ou guérir"
+       },
+       "why": {
+        "en": "« Soigner »: to give care. « Guérir »: the illness or the pain is over. Denis « souffre toujours autant »: he is being treated, but he is not cured.",
+        "fr": "« Soigner », c’est donner des soins. « Guérir », c’est faire disparaître la maladie ou la douleur. Denis « souffre toujours autant » : on le soigne, mais il n’est pas guéri."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "power cut",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Grâce à une panne de courant,]] [[la société de logiciels]] [[a perdu]] [[une journée entière de travail]].",
+       "answer": 0,
+       "fix": "À cause d’une panne de courant",
+       "point": {
+        "en": "Grâce à or à cause de",
+        "fr": "Grâce à ou à cause de"
+       },
+       "why": {
+        "en": "« Grâce à » gives a happy cause: « grâce à ton aide, j’ai fini ». For a bad result, such as a day lost, say « à cause de ».",
+        "fr": "« Grâce à » annonce une cause heureuse : « grâce à ton aide, j’ai fini ». Pour un mauvais résultat, comme une journée perdue, on dit « à cause de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Agathe a visité]] [[un deux-pièces lumineux,]] [[mais il n’y a pas de balcon]] [[ni de lieu de parking]].",
+       "answer": 3,
+       "fix": "ni de place de parking",
+       "point": {
+        "en": "Place, lieu or endroit",
+        "fr": "Place, lieu ou endroit"
+       },
+       "why": {
+        "en": "The space for one car is « une place de parking », like « une place de cinéma » for one person. « Un lieu » is a place in general: « un lieu public », « un lieu de rendez-vous ».",
+        "fr": "L’espace prévu pour une voiture est « une place de parking », comme « une place de cinéma » pour une personne. « Un lieu » est un endroit en général : « un lieu public », « un lieu de rendez-vous »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town hall",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[La mairie d’arrondissement]] [[annonce la fermation]] [[du guichet des passeports]] [[pour travaux]].",
+       "answer": 1,
+       "fix": "annonce la fermeture",
+       "point": {
+        "en": "The noun of the verb fermer",
+        "fr": "Le nom du verbe fermer"
+       },
+       "why": {
+        "en": "« Fermer » gives « la fermeture », just as « ouvrir » gives « l’ouverture ». Many nouns end in « -ation », like « réparation », but not this one.",
+        "fr": "« Fermer » donne « la fermeture », comme « ouvrir » donne « l’ouverture ». Beaucoup de noms finissent en « -ation », comme « réparation », mais pas celui-ci."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "exams",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Après deux essais, Désiré **a été reçu à** son examen de comptabilité.",
+       "options": [
+        "a réussi",
+        "s’est présenté à",
+        "s’est inscrit à",
+        "a repassé"
+       ],
+       "point": {
+        "en": "Success in an exam",
+        "fr": "La réussite à un examen"
+       },
+       "why": {
+        "en": "« Être reçu à un examen » = « le réussir ». « Se présenter à » an exam, or « repasser » it, is only to take it: the result comes later.",
+        "fr": "« Être reçu à un examen » = « le réussir ». « Se présenter à » un examen, ou le « repasser », c’est seulement le faire : le résultat vient après."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "food labels",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le nouveau yaourt de la coopérative laitière est **allégé en sucre**.",
+       "options": [
+        "moins sucré que les autres",
+        "fabriqué sans aucun sucre",
+        "vendu dans un pot plus léger",
+        "sucré avec du miel local"
+       ],
+       "point": {
+        "en": "What the labels promise",
+        "fr": "Ce que promettent les étiquettes"
+       },
+       "why": {
+        "en": "« Allégé en sucre »: there is less sugar, but there is still some. With no sugar at all, the label would say « sans sucre ».",
+        "fr": "« Allégé en sucre » : il y a moins de sucre, mais il y en a encore. Sans aucun sucre, l’étiquette dirait « sans sucre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "hiking",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Mon vieux sac à dos est **drôlement** solide : quinze ans de randonnée, et pas une déchirure !",
+       "options": [
+        "vraiment",
+        "bizarrement",
+        "suffisamment",
+        "faussement"
+       ],
+       "point": {
+        "en": "Familiar words for très",
+        "fr": "Dire « très » en langue familière"
+       },
+       "why": {
+        "en": "In everyday speech, « drôlement » + adjective = « vraiment », « très »: the person admires the bag. « Drôle » can mean funny or strange, but « drôlement » no longer says that here.",
+        "fr": "À l’oral, « drôlement » + adjectif = « vraiment », « très » : la personne admire son sac. « Drôle » peut vouloir dire amusant ou bizarre, mais « drôlement » n’a plus ce sens ici."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sightseeing",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« Si vous n’avez qu’une matinée, le grand marché est **incontournable** », dit l’employée de l’office de tourisme.",
+       "options": [
+        "à voir absolument",
+        "très simple à trouver",
+        "difficile à traverser",
+        "un peu trop éloigné"
+       ],
+       "point": {
+        "en": "Recommending a visit",
+        "fr": "Recommander une visite"
+       },
+       "why": {
+        "en": "« Incontournable » is said of something that you must see. The word comes from « contourner », to go round, but it does not speak here of the way to walk: the market is not « difficile à traverser ».",
+        "fr": "« Incontournable » se dit d’une chose qu’il faut voir. Le mot vient de « contourner », passer autour, mais il ne parle pas ici du chemin : le marché n’est pas « difficile à traverser »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "summer jobs",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le camping municipal **embauche** trois personnes pour l’été.",
+       "options": [
+        "recrute",
+        "licencie",
+        "forme",
+        "héberge"
+       ],
+       "point": {
+        "en": "Hiring staff",
+        "fr": "Engager du personnel"
+       },
+       "why": {
+        "en": "« Embaucher » = « recruter »: to give somebody a job. « Licencier » is the opposite: the employer ends the contract. « Former » is to teach the job.",
+        "fr": "« Embaucher » = « recruter » : donner un emploi à quelqu’un. « Licencier » est le contraire : l’employeur met fin au contrat. « Former », c’est apprendre le métier à quelqu’un."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "leaving party",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vos collègues vous ont préparé une fête surprise pour votre départ. Vous avez les larmes aux yeux et vous leur dites :",
+       "options": [
+        "Merci, ça me touche beaucoup !",
+        "Merci, ça me vexe beaucoup !",
+        "Merci, ça me choque beaucoup !",
+        "Merci, ça me coûte beaucoup !"
+       ],
+       "point": {
+        "en": "Saying that you are moved",
+        "fr": "Dire son émotion"
+       },
+       "why": {
+        "en": "« Ça me touche »: your kindness moves me. « Ça me vexe » would say that you are hurt by an unkind word, and « ça me coûte », that it is hard for you.",
+        "fr": "« Ça me touche » : votre gentillesse m’émeut. « Ça me vexe » dirait qu’un mot vous a blessé, et « ça me coûte », que c’est difficile pour vous."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "official papers",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "À la mairie, un employé vous explique quels papiers il faut fournir. Vous n’avez pas tout compris. Vous lui dites :",
+       "options": [
+        "Excusez-moi, je n’ai pas bien compris. Pouvez-vous répéter ?",
+        "Excusez-moi, vous n’avez pas bien compris. Je vais répéter.",
+        "Attendez, j’ai rien pigé à votre truc. Vous pouvez la refaire ?",
+        "Excuse-moi, je n’ai pas bien compris. Tu peux répéter ?"
+       ],
+       "point": {
+        "en": "The tone for a public office",
+        "fr": "Le ton qui convient au guichet"
+       },
+       "why": {
+        "en": "With an employee you do not know, use « vous » and neutral words. « Piger » and « truc » are familiar. « Vous n’avez pas bien compris » would mean that the mistake is his.",
+        "fr": "Avec un employé qu’on ne connaît pas, on dit « vous » et on emploie des mots neutres. « Piger » et « truc » sont familiers. « Vous n’avez pas bien compris » voudrait dire que l’erreur vient de lui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous assurez votre nouveau téléphone. Vous avez surtout peur qu’on vous le prenne dans le métro. Vous demandez à la conseillère :",
+       "options": [
+        "Est-il couvert en cas de vol ?",
+        "Est-il couvert en cas de perte ?",
+        "Est-il couvert en cas de casse ?",
+        "Est-il couvert en cas de panne ?"
+       ],
+       "point": {
+        "en": "Risks and insurance",
+        "fr": "Les risques et l’assurance"
+       },
+       "why": {
+        "en": "When somebody takes your telephone, it is « un vol ». « Une perte »: you left it somewhere yourself. A contract may cover one and not the other.",
+        "fr": "Quand quelqu’un vous prend votre téléphone, c’est « un vol ». « Une perte » : vous l’avez oublié quelque part vous-même. Un contrat peut couvrir l’un et pas l’autre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "disagreeing",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "En réunion, une collègue que vous vouvoyez propose de changer les horaires. Vous n’êtes pas d’accord et vous le dites poliment :",
+       "options": [
+        "Je ne suis pas tout à fait de votre avis.",
+        "Je ne suis pas tout à fait à votre place.",
+        "Vous dites vraiment n’importe quoi.",
+        "Vous avez tout à fait raison."
+       ],
+       "point": {
+        "en": "Disagreeing politely",
+        "fr": "Exprimer poliment son désaccord"
+       },
+       "why": {
+        "en": "« Être de l’avis de quelqu’un »: to think the same. « Pas tout à fait » makes the disagreement softer. « N’importe quoi » is rude: it says that her idea is silly.",
+        "fr": "« Être de l’avis de quelqu’un », c’est penser comme lui. « Pas tout à fait » rend le désaccord plus doux. « N’importe quoi » est impoli : cela veut dire que son idée est stupide."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "deadlines",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous devez rendre un rapport demain, mais il vous faut trois jours de plus pour le finir. Vous écrivez à votre cheffe :",
+       "options": [
+        "Pourriez-vous m’accorder un délai ?",
+        "Pourriez-vous m’accorder un retard ?",
+        "Pourriez-vous m’accorder un congé ?",
+        "Pourriez-vous m’accorder un horaire ?"
+       ],
+       "point": {
+        "en": "Asking for more time",
+        "fr": "Demander plus de temps"
+       },
+       "why": {
+        "en": "« Accorder un délai »: to give more time. « Un retard » is not something you ask for: it happens. During « un congé », you would not work on the report.",
+        "fr": "« Accorder un délai », c’est donner plus de temps. « Un retard » ne se demande pas : il arrive. Pendant « un congé », vous ne travailleriez pas au rapport."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "canteen",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la cantine, on pèse chaque midi les restes des assiettes pour lutter contre le ___ alimentaire.",
+       "options": [
+        "gaspillage",
+        "commerce",
+        "régime",
+        "rayon"
+       ],
+       "point": {
+        "en": "Food that is thrown away",
+        "fr": "La nourriture qu’on jette"
+       },
+       "why": {
+        "en": "« Le gaspillage »: throwing away food that could be eaten. « Un régime alimentaire » is what a person usually eats, and « le rayon alimentaire » is a part of a shop.",
+        "fr": "« Le gaspillage », c’est jeter ce qu’on pouvait manger. « Un régime alimentaire », c’est ce qu’une personne mange d’habitude, et « le rayon alimentaire » est une partie d’un magasin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "early mornings",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au début, se lever à quatre heures était très dur pour Leïla ; aujourd’hui, elle en a l’___ et se réveille toute seule.",
+       "options": [
+        "habitude",
+        "occasion",
+        "intention",
+        "obligation"
+       ],
+       "point": {
+        "en": "Expressions with avoir: avoir l’habitude",
+        "fr": "Expressions avec avoir : avoir l’habitude"
+       },
+       "why": {
+        "en": "« Avoir l’habitude de »: you have done it so often that it is no longer hard. « Avoir l’occasion de » is to have the chance to do something: it does not say that you are used to it.",
+        "fr": "« Avoir l’habitude de » : on l’a fait si souvent que ce n’est plus difficile. « Avoir l’occasion de », c’est avoir la possibilité de faire une chose : cela ne dit pas qu’on y est habitué."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "renting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Votre dossier de location est ___ : il manque vos trois derniers bulletins de salaire.",
+       "options": [
+        "incomplet",
+        "inexact",
+        "imprévu",
+        "illégal"
+       ],
+       "point": {
+        "en": "Opposites with in-, im-, il-",
+        "fr": "Les contraires en in-, im-, il-"
+       },
+       "why": {
+        "en": "« Il manque » some papers: the file is not complete, it is « incomplet ». « Inexact » would mean that there are mistakes in it. « Im- » and « il- » are other forms of « in- ».",
+        "fr": "« Il manque » des papiers : le dossier n’est pas complet, il est « incomplet ». « Inexact » voudrait dire qu’il contient des erreurs. « Im- » et « il- » sont d’autres formes de « in- »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "theatre",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À dix jours de la première, les comédiens ___ chaque soir jusqu’à minuit.",
+       "options": [
+        "répètent",
+        "récitent",
+        "révisent",
+        "exercent"
+       ],
+       "point": {
+        "en": "Preparing a show",
+        "fr": "Préparer un spectacle"
+       },
+       "why": {
+        "en": "Before a show, actors, dancers and musicians « répètent ». Pupils « révisent » before an exam, and they « récitent » a poem to the teacher.",
+        "fr": "Avant un spectacle, les comédiens, les danseurs et les musiciens « répètent ». Les élèves « révisent » avant un examen et « récitent » un poème à leur professeur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "technical problems",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La gardienne a ___ la panne au service technique, qui a envoyé quelqu’un dans l’heure.",
+       "options": [
+        "signalé",
+        "signé",
+        "désigné",
+        "soigné"
+       ],
+       "point": {
+        "en": "Words that look alike: signaler, signer",
+        "fr": "Des mots qui se ressemblent : signaler, signer"
+       },
+       "why": {
+        "en": "« Signaler » a problem: to tell the person who can do something about it. « Signer » is to write your name, « signer un contrat », and « désigner » is to choose or to point at.",
+        "fr": "« Signaler » un problème, c’est prévenir la personne qui peut agir. « Signer », c’est écrire son nom : « signer un contrat ». « Désigner », c’est choisir ou montrer du doigt."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

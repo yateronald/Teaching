@@ -47,10 +47,11 @@ export function PremiumRequest({ lang, label, plan, period, onGo }: {
 }
 
 /** The lock card: a visitor is invited to sign up, a free account to ask for Premium. */
-export function AccessGate({ lang, tier, kind = 'lesson' }: { lang: Lang; tier: Tier; kind?: 'lesson' | 'item' }) {
+export function AccessGate({ lang, tier, kind = 'lesson', next }: { lang: Lang; tier: Tier; kind?: 'lesson' | 'item'; /** Where to come back, when the address alone does not say it. */ next?: string }) {
   const c = ACCOUNT_COPY[lang];
   const account = useAccount();
   const { pathname } = useLocation();
+  const back = next ?? pathname;
   // Someone signed in on this device and the answer is on its way: their plan may open it.
   // Anyone else sees the gate at once, as in the pre-rendered page (store.ts, INITIAL).
   if (account.status === 'unknown' && account.mode === null) return <p className="ax-opening" role="status"><LoadingOutlined /> {c.checking}</p>;
@@ -73,10 +74,10 @@ export function AccessGate({ lang, tier, kind = 'lesson' }: { lang: Lang; tier: 
       ) : (
         <div className="ax-gate-actions">
           <div className="lp-hero-ctas">
-            <Link to={accountPath('signUp', lang, pathname)} className="lp-btn lp-btn-primary"><UnlockOutlined />{c.signUp}</Link>
-            <Link to={accountPath('signIn', lang, pathname)} className="lp-btn lp-btn-ghost">{c.signIn}</Link>
+            <Link to={accountPath('signUp', lang, back)} className="lp-btn lp-btn-primary"><UnlockOutlined />{c.signUp}</Link>
+            <Link to={accountPath('signIn', lang, back)} className="lp-btn lp-btn-ghost">{c.signIn}</Link>
           </div>
-          {account.google && <GoogleButton lang={lang} next={pathname} label={c.google} />}
+          {account.google && <GoogleButton lang={lang} next={back} label={c.google} />}
         </div>
       )}
     </div>

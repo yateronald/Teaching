@@ -26,6 +26,8 @@ export const LOCALIZED_PAGES: readonly string[] = [
   '/learn/', '/learn/library/', '/learn/french-level-test/', '/learn/games/',
   '/learn/practice/', '/learn/practice/reading/', '/learn/practice/listening/', '/learn/practice/dictation/',
   '/learn/practice/grammar/', '/learn/practice/vocabulary/',
+  // The exam series of each skill.
+  ...['reading', 'listening', 'dictation', 'grammar', 'vocabulary'].map(skill => `/learn/practice/${skill}/exams/`),
   ...['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map(level => `/learn/level/${level}/`),
   ...[
     // The learning paths.

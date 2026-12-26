@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b2-2",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B2",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "An old piano, lost drivers, a coffee between neighbours, a kite festival",
+  "fr": "Un vieux piano, des automobilistes perdus, un café entre voisins, un festival de cerfs-volants"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: three diamond-shaped kites of thick matte paper, one cobalt, one coral, one saffron, with long cream ribbon tails that curl down towards a small wooden reel of string on the right; two rounded cream clouds behind, soft studio light. One short headline in bold cream letters at the top: \"CERFS-VOLANTS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Trouvez la partie où un mot est mal choisi, par son sens, sa construction ou son registre.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "tram",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dans le tram,]] [[une inconnue m’a envisagé]] [[pendant tout le trajet,]] [[sans dire un mot]].",
+       "answer": 1,
+       "fix": "une inconnue m’a dévisagé",
+       "point": {
+        "en": "Ways of looking: dévisager",
+        "fr": "Les façons de regarder : dévisager"
+       },
+       "why": {
+        "en": "« Dévisager » a person: to stare at their face. One « envisage » a plan or a possibility: « envisager un voyage ».",
+        "fr": "« Dévisager » quelqu’un, c’est regarder son visage avec insistance. On « envisage » un projet ou une possibilité : « envisager un voyage »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "rent",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le loyer du studio a augmenté par un tiers]] [[en deux ans,]] [[et Martin se demande]] [[s’il ne va pas déménager]].",
+       "answer": 0,
+       "fix": "Le loyer du studio a augmenté d’un tiers",
+       "point": {
+        "en": "The size of a rise: augmenter de",
+        "fr": "Mesurer une hausse : augmenter de"
+       },
+       "why": {
+        "en": "The size of a rise or a fall is given with « de »: « augmenter de 10 % », « baisser d’un tiers ». « Par » goes with « multiplier » and « diviser »: « le prix a été multiplié par deux ».",
+        "fr": "On mesure une hausse ou une baisse avec « de » : « augmenter de 10 % », « baisser d’un tiers ». « Par » va avec « multiplier » et « diviser » : « le prix a été multiplié par deux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "music school",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[L’école de musique]] [[sollicite une subvention]] [[afin de remplacer son piano,]] [[qui est complètement fichu]].",
+       "answer": 3,
+       "fix": "qui est hors d’usage",
+       "point": {
+        "en": "The register of an official request",
+        "fr": "Le registre d’une demande officielle"
+       },
+       "why": {
+        "en": "« Fichu », for a broken object, is familiar: fine between friends, not after « solliciter une subvention ». Write « hors d’usage » or « irréparable ».",
+        "fr": "« Fichu », pour un objet abîmé, est familier : il passe entre amis, pas après « solliciter une subvention ». On écrit « hors d’usage » ou « irréparable »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "ticket office",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Un usager mécontent]] [[s’est montré agressif]] [[à l’écart d’une guichetière,]] [[qui a gardé son calme]].",
+       "answer": 2,
+       "fix": "à l’égard d’une guichetière",
+       "point": {
+        "en": "À l’égard de or à l’écart de",
+        "fr": "À l’égard de ou à l’écart de"
+       },
+       "why": {
+        "en": "« À l’égard de » quelqu’un: towards that person, in the way one treats them. « À l’écart de »: away from, « une maison à l’écart du village ».",
+        "fr": "« À l’égard de » quelqu’un : envers cette personne, dans la façon de la traiter. « À l’écart de » veut dire loin de : « une maison à l’écart du village »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "road sign",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Un panneau mal placé]] [[a enduit en erreur]] [[plusieurs automobilistes,]] [[qui se sont retrouvés dans un champ]].",
+       "answer": 1,
+       "fix": "a induit en erreur",
+       "point": {
+        "en": "Words that look alike: induire, enduire",
+        "fr": "Des mots qui se ressemblent : induire, enduire"
+       },
+       "why": {
+        "en": "« Induire quelqu’un en erreur »: to make somebody believe something wrong. « Enduire »: to coat a surface, « enduire un mur de plâtre ».",
+        "fr": "« Induire quelqu’un en erreur », c’est lui faire croire une chose fausse. « Enduire », c’est couvrir une surface : « enduire un mur de plâtre »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "laboratory",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le laboratoire avait-il bien reçu son échantillon ? Adama a rappelé **pour en avoir le cœur net**.",
+       "options": [
+        "pour en être certain",
+        "pour s’excuser du retard",
+        "pour confier son inquiétude",
+        "pour faire une réclamation"
+       ],
+       "point": {
+        "en": "Expressions with cœur",
+        "fr": "Les expressions avec cœur"
+       },
+       "why": {
+        "en": "« En avoir le cœur net »: to check something so that no doubt is left. The first sentence is that doubt. Adama has nothing to complain about, he only wants to know.",
+        "fr": "« En avoir le cœur net », c’est vérifier pour ne plus avoir de doute. Ce doute, la première phrase le formule. Adama ne se plaint de rien : il veut seulement savoir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "factory",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "L’usine annonce **un plan de sauvegarde de l’emploi** : quatre-vingts salariés quitteront l’entreprise d’ici juin.",
+       "options": [
+        "une série de licenciements",
+        "une vague d’embauches",
+        "une réduction des horaires",
+        "un programme de formation"
+       ],
+       "point": {
+        "en": "A reassuring name for bad news",
+        "fr": "Un nom rassurant pour une mauvaise nouvelle"
+       },
+       "why": {
+        "en": "In France, « plan de sauvegarde de l’emploi » is the official name of what everyone calls « un plan social »: the company lays people off. « Sauvegarde » sounds good, but « quitteront l’entreprise » tells the truth.",
+        "fr": "En France, « plan de sauvegarde de l’emploi » est le nom officiel de ce que tout le monde appelle « un plan social » : l’entreprise licencie. « Sauvegarde » rassure, mais « quitteront l’entreprise » dit la vérité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "garage",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le garagiste **a reconnu du bout des lèvres** que la facture était trop élevée.",
+       "options": [
+        "a admis à contrecœur",
+        "a avoué à voix basse",
+        "a admis en souriant",
+        "a nié avec énergie"
+       ],
+       "point": {
+        "en": "Admitting something without enthusiasm",
+        "fr": "Admettre sans enthousiasme"
+       },
+       "why": {
+        "en": "« Du bout des lèvres »: because one has to, without really wanting to. It is not a question of volume: one can speak loudly and still admit something « du bout des lèvres ».",
+        "fr": "« Du bout des lèvres » : parce qu’il le faut, sans en avoir envie. Ce n’est pas une question de volume : on peut parler fort et reconnaître une chose « du bout des lèvres »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "speaking in public",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Dès qu’on lui tend un micro, Mariama **perd ses moyens**.",
+       "options": [
+        "se trouble complètement",
+        "se met vite en colère",
+        "dépense sans compter",
+        "ne peut plus s’arrêter de parler"
+       ],
+       "point": {
+        "en": "When emotion takes over",
+        "fr": "Quand l’émotion prend le dessus"
+       },
+       "why": {
+        "en": "Here « les moyens » are not money but abilities: with the emotion, Mariama can no longer do what she usually does well.",
+        "fr": "Ici, « les moyens » ne sont pas l’argent, mais les capacités : sous l’effet de l’émotion, Mariama ne sait plus faire ce qu’elle fait bien d’habitude."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "salesman",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Méfie-toi, Kofi : tu **prends pour argent comptant** tout ce que promet ce vendeur.",
+       "options": [
+        "crois naïvement",
+        "paies d’avance",
+        "répètes partout",
+        "comprends de travers"
+       ],
+       "point": {
+        "en": "Believing too easily",
+        "fr": "Croire trop facilement"
+       },
+       "why": {
+        "en": "« Prendre pour argent comptant » what somebody says: to believe it without checking, as if it were cash in the hand. Kofi has not paid for anything yet: « méfie-toi » warns him.",
+        "fr": "« Prendre pour argent comptant » ce que dit quelqu’un, c’est le croire sans vérifier, comme si l’on avait déjà l’argent en main. Kofi n’a encore rien payé : « méfie-toi » le met en garde."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient par son sens et par son ton.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Il fait froid, et votre voisine Priya vous propose un café. Vous acceptez avec plaisir, sur un ton amical :",
+       "options": [
+        "Ce n’est pas de refus !",
+        "Sans façon, merci !",
+        "Je n’y vois pas d’inconvénient.",
+        "J’ai l’honneur d’accepter."
+       ],
+       "point": {
+        "en": "Accepting an offer",
+        "fr": "Accepter une proposition"
+       },
+       "why": {
+        "en": "« Ce n’est pas de refus » is a friendly way to say yes. « Sans façon » is a polite no. « Je n’y vois pas d’inconvénient » gives permission, and « j’ai l’honneur de » belongs in an official letter.",
+        "fr": "« Ce n’est pas de refus » est une façon amicale de dire oui. « Sans façon » est un refus poli. « Je n’y vois pas d’inconvénient » donne une permission, et « j’ai l’honneur de » appartient aux lettres officielles."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "town council",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous êtes élue au conseil municipal. Le dossier reçu est incomplet, et vous voulez que l’on vote plus tard :",
+       "options": [
+        "Je demande le report du vote à la prochaine séance.",
+        "Je demande le rapport du vote à la prochaine séance.",
+        "Je demande le dépouillement du vote à la prochaine séance.",
+        "On n’a qu’à zapper le vote jusqu’à la prochaine séance."
+       ],
+       "point": {
+        "en": "Words of the town council: le report",
+        "fr": "Les mots du conseil municipal : le report"
+       },
+       "why": {
+        "en": "« Le report », from « reporter »: moving something to a later date. « Un rapport » is a written account, and « le dépouillement » is the counting of votes already cast. « Zapper » is familiar.",
+        "fr": "« Le report », du verbe « reporter » : on remet le vote à plus tard. « Un rapport » est un compte rendu, et « le dépouillement » consiste à compter les voix, donc après le vote. « Zapper » est familier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "bakery",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre boulangerie se fournit au même moulin depuis dix ans, mais la farine devient trop chère. Vous laissez entendre, poliment, que vous pourriez en acheter ailleurs :",
+       "options": [
+        "À ces tarifs, je devrai faire jouer la concurrence.",
+        "À ces tarifs, je serai obligée de vous faire concurrence.",
+        "À ces tarifs, je devrai réduire mes propres prix.",
+        "À ces tarifs, ciao, je me fournis ailleurs !"
+       ],
+       "point": {
+        "en": "Expressions with concurrence",
+        "fr": "Les expressions avec concurrence"
+       },
+       "why": {
+        "en": "« Faire jouer la concurrence »: to compare several suppliers and choose the best offer. « Faire concurrence à » the mill would mean selling flour yourself. « Ciao » is not polite here.",
+        "fr": "« Faire jouer la concurrence », c’est comparer plusieurs fournisseurs pour obtenir la meilleure offre. « Faire concurrence » au moulin, ce serait vendre de la farine à sa place. « Ciao » n’est pas poli ici."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "community radio",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "À la radio associative, votre invitée emploie des mots de spécialiste. Vous lui demandez de se mettre à la portée de tous :",
+       "options": [
+        "Pourriez-vous le dire en termes plus simples ?",
+        "Pourriez-vous le dire en termes plus vulgaires ?",
+        "Pourriez-vous le dire en termes plus savants ?",
+        "Stop, on n’y pige rien : vous pouvez la refaire ?"
+       ],
+       "point": {
+        "en": "Vulgariser is not being vulgaire",
+        "fr": "Vulgariser, ce n’est pas être vulgaire"
+       },
+       "why": {
+        "en": "« Se mettre à la portée de tous »: to speak so that everyone understands. « Vulgariser » a subject means just that, but « des termes vulgaires » are rude words. « Piger » is too familiar with a guest.",
+        "fr": "« Se mettre à la portée de tous », c’est parler pour être compris de chacun. « Vulgariser » un sujet, c’est cela, mais « des termes vulgaires » sont des mots grossiers. « Piger » est trop familier avec une invitée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "secondary school",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Par courrier, vous demandez un rendez-vous à la proviseure du lycée pour parler des absences de votre fils :",
+       "options": [
+        "Je souhaiterais m’entretenir avec vous des absences de mon fils.",
+        "Je souhaiterais entretenir avec vous les absences de mon fils.",
+        "Je souhaiterais vous convoquer au sujet des absences de mon fils.",
+        "J’aimerais bien papoter avec vous des absences de mon fils."
+       ],
+       "point": {
+        "en": "Asking for a meeting: s’entretenir",
+        "fr": "Demander un rendez-vous : s’entretenir"
+       },
+       "why": {
+        "en": "« S’entretenir avec quelqu’un de » something: to have a serious talk about it. « Entretenir » a garden or a car is to look after it. « Convoquer » is an order to come, and « papoter » is chatting.",
+        "fr": "« S’entretenir avec quelqu’un de » quelque chose, c’est en parler sérieusement. « Entretenir » un jardin ou une voiture, c’est en prendre soin. « Convoquer » donne l’ordre de venir, et « papoter » se dit d’un bavardage."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "sleep study",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour cette étude sur le sommeil, l’équipe a ___ les témoignages de trois cents familles.",
+       "options": [
+        "recueilli",
+        "accueilli",
+        "cueilli",
+        "ramassé"
+       ],
+       "point": {
+        "en": "Recueillir, accueillir, cueillir",
+        "fr": "Recueillir, accueillir, cueillir"
+       },
+       "why": {
+        "en": "One « recueille » information, opinions, « des témoignages ». One « accueille » people, « cueille » flowers or fruit, and « ramasse » what is on the ground.",
+        "fr": "On « recueille » des informations, des avis, des témoignages. On « accueille » des personnes, on « cueille » des fleurs ou des fruits, on « ramasse » ce qui est par terre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "town planning",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sans commerces ni bureaux, la commune est devenue une ville-___ : ses habitants en partent à l’aube et n’y reviennent qu’à la nuit.",
+       "options": [
+        "dortoir",
+        "étape",
+        "musée",
+        "frontière"
+       ],
+       "point": {
+        "en": "Kinds of towns",
+        "fr": "Les sortes de villes"
+       },
+       "why": {
+        "en": "« Une ville-dortoir »: people work elsewhere and only come home to sleep. In « une ville-étape », travellers stop for one night; « une ville-musée » lives on its old buildings.",
+        "fr": "« Une ville-dortoir » : on travaille ailleurs et l’on n’y rentre que pour dormir. Dans « une ville-étape », des voyageurs s’arrêtent une nuit ; « une ville-musée » vit de ses monuments."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "solar panels",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les panneaux solaires de la piscine ont coûté cher, mais la ville les a ___ en six ans grâce aux économies d’électricité.",
+       "options": [
+        "amortis",
+        "encaissés",
+        "écoulés",
+        "épargnés"
+       ],
+       "point": {
+        "en": "Recovering the cost: amortir",
+        "fr": "Rentrer dans ses frais : amortir"
+       },
+       "why": {
+        "en": "« Amortir » a purchase: to get back, little by little, what it cost. One « encaisse » money, « écoule » goods by selling them, and « épargne » a part of one’s income.",
+        "fr": "« Amortir » un achat, c’est récupérer peu à peu ce qu’il a coûté. On « encaisse » de l’argent, on « écoule » des marchandises en les vendant, on « épargne » une partie de ses revenus."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "toy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le jouet est dessiné à Lyon, mais sa fabrication est ___ à une usine installée sur un autre continent.",
+       "options": [
+        "sous-traitée",
+        "sous-louée",
+        "soustraite",
+        "surtaxée"
+       ],
+       "point": {
+        "en": "Having the work done elsewhere",
+        "fr": "Faire faire le travail ailleurs"
+       },
+       "why": {
+        "en": "« Sous-traiter » a job: to pay another company to do it. « Soustraire » looks like it, but means to take away: « soustraire 3 de 10 ». One « sous-loue » a flat.",
+        "fr": "« Sous-traiter » un travail, c’est payer une autre entreprise pour le faire. « Soustraire » lui ressemble, mais veut dire enlever : « soustraire 3 de 10 ». On « sous-loue » un appartement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "kite festival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "De 300 curieux la première année, le festival de cerfs-volants est passé à 3 000 : son public a ___.",
+       "options": [
+        "décuplé",
+        "doublé",
+        "triplé",
+        "centuplé"
+       ],
+       "point": {
+        "en": "Verbs that multiply",
+        "fr": "Les verbes qui multiplient"
+       },
+       "why": {
+        "en": "From 300 to 3,000, the number is ten times bigger: it « a décuplé ». « Tripler » would give 900, and « centupler », a hundred times more, 30,000.",
+        "fr": "De 300 à 3 000, le nombre est dix fois plus grand : il « a décuplé ». « Tripler » donnerait 900, et « centupler », cent fois plus, 30 000."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

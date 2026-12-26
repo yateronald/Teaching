@@ -1,0 +1,511 @@
+{
+ "id": "grammar-b1-1",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "B1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A freshly painted lighthouse, closed ski runs, a missed plane, a circus act",
+  "fr": "Un phare repeint, des pistes de ski fermées, un avion raté, un numéro de cirque"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a round circus ring built from coral and cream curved blocks, a saffron unicycle standing in its centre, three cobalt juggling pins and a cream ball beside it, two small striped cones at the back, soft studio light. One short headline at the top in bold cream letters: \"EN PISTE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "lighthouse",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le vieux phare de l’île]] [[a repeint en blanc]] [[par des bénévoles]] [[au printemps dernier]].",
+       "answer": 1,
+       "fix": "a été repeint en blanc",
+       "point": {
+        "en": "The passive",
+        "fr": "La voix passive"
+       },
+       "why": {
+        "en": "The lighthouse does nothing: the volunteers do the work, « par des bénévoles ». This is a passive in the past: « a été » + participle, « a été repeint ».",
+        "fr": "Le phare ne fait rien : ce sont les bénévoles qui travaillent, « par des bénévoles ». C’est un passif au passé : « a été » + participe, « a été repeint »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sailing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour louer un voilier]] [[au port de plaisance,]] [[il faut que le client sait]] [[manœuvrer un bateau]].",
+       "answer": 2,
+       "fix": "il faut que le client sache",
+       "point": {
+        "en": "Il faut que + subjunctive",
+        "fr": "Il faut que + subjonctif"
+       },
+       "why": {
+        "en": "« Il faut que » takes the subjunctive. « Savoir » is irregular: « il sait » becomes « qu’il sache ».",
+        "fr": "« Il faut que » demande le subjonctif. « Savoir » est irrégulier : « il sait » devient « qu’il sache »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "skiing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le fermeture des pistes]] [[a déçu les skieurs]] [[qui venaient d’arriver]] [[à la station]].",
+       "answer": 0,
+       "fix": "La fermeture des pistes",
+       "point": {
+        "en": "From verb to noun: la fermeture",
+        "fr": "Du verbe au nom : la fermeture"
+       },
+       "why": {
+        "en": "The noun made from « fermer » is feminine: « la fermeture », like « l’ouverture » and « la signature ».",
+        "fr": "Le nom formé sur « fermer » est féminin : « la fermeture », comme « l’ouverture » et « la signature »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "customer-service",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Hier, une conseillère]] [[du centre d’appels]] [[m’a promis que ma ligne]] [[sera rétablie le lendemain]].",
+       "answer": 3,
+       "fix": "serait rétablie le lendemain",
+       "point": {
+        "en": "Reported speech in the past",
+        "fr": "Le discours rapporté au passé"
+       },
+       "why": {
+        "en": "The promise was made yesterday: « m’a promis ». After a verb in the past, the future becomes the conditional: « sera » becomes « serait », as « demain » becomes « le lendemain ».",
+        "fr": "La promesse a été faite hier : « m’a promis ». Après un verbe au passé, le futur devient un conditionnel : « sera » devient « serait », comme « demain » devient « le lendemain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Excusez-moi,]] [[je voudrais savoir]] [[est-ce que le musée]] [[est ouvert le lundi]].",
+       "answer": 2,
+       "fix": "si le musée",
+       "point": {
+        "en": "The indirect question",
+        "fr": "L’interrogation indirecte"
+       },
+       "why": {
+        "en": "After « je voudrais savoir », the question becomes indirect: « est-ce que » is replaced by « si ». « Est-ce que » is only for a direct question: « Est-ce que le musée est ouvert ? »",
+        "fr": "Après « je voudrais savoir », la question devient indirecte : « si » remplace « est-ce que ». « Est-ce que » s’emploie seulement dans une question directe : « Est-ce que le musée est ouvert ? »"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "contract",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Après avoir relu son contrat, Louise l’a signé.**",
+       "options": [
+        "Louise a d’abord relu son contrat, puis elle l’a signé.",
+        "Louise a d’abord signé son contrat, puis elle l’a relu.",
+        "Louise a relu son contrat, mais elle ne l’a pas signé.",
+        "Louise a signé son contrat, mais elle ne l’a pas relu."
+       ],
+       "point": {
+        "en": "Après avoir + participle",
+        "fr": "Après avoir + participe"
+       },
+       "why": {
+        "en": "« Après avoir relu » tells what was done first: Louise read the contract again, and signed it only then.",
+        "fr": "« Après avoir relu » dit ce qui a été fait en premier : Louise a relu le contrat, et elle l’a signé seulement ensuite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "metro",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Comme le dernier métro était parti**, Julien est rentré à pied.",
+       "options": [
+        "Parce que le dernier métro était parti",
+        "Au moment où le dernier métro est parti",
+        "Bien que le dernier métro soit parti",
+        "Avant que le dernier métro parte"
+       ],
+       "point": {
+        "en": "Comme: the cause",
+        "fr": "Comme : la cause"
+       },
+       "why": {
+        "en": "At the beginning of a sentence, « comme » gives the cause: there was no metro left, so Julien walked. « Au moment où » would only give the time.",
+        "fr": "En tête de phrase, « comme » donne la cause : il n’y avait plus de métro, donc Julien a marché. « Au moment où » indiquerait seulement le moment."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "memory",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "J’ai noté l’adresse sur ma main **pour ne pas l’oublier**.",
+       "options": [
+        "afin de m’en souvenir",
+        "parce que je l’avais oubliée",
+        "sans réussir à la retenir",
+        "après l’avoir oubliée"
+       ],
+       "point": {
+        "en": "Purpose: pour, afin de",
+        "fr": "Le but : pour, afin de"
+       },
+       "why": {
+        "en": "« Pour » + infinitive gives a purpose, and « afin de » means the same. « Ne pas oublier » is the same as « se souvenir ».",
+        "fr": "« Pour » + infinitif exprime un but, et « afin de » a le même sens. « Ne pas oublier », c’est « se souvenir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "airport",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Si j’avais une voiture, je vous emmènerais à l’aéroport.**",
+       "options": [
+        "Je n’ai pas de voiture, donc je ne peux pas vous emmener à l’aéroport.",
+        "J’avais une voiture à l’époque et je vous emmenais souvent à l’aéroport.",
+        "Quand j’aurai une voiture, je vous emmènerai à l’aéroport.",
+        "J’ai une voiture, donc je vais vous emmener à l’aéroport."
+       ],
+       "point": {
+        "en": "Si + imperfect, conditional",
+        "fr": "Si + imparfait, conditionnel"
+       },
+       "why": {
+        "en": "« Si » + imperfect, with the conditional, imagines something that is not true today: the person has no car. Here « j’avais » does not speak of the past.",
+        "fr": "« Si » + imparfait, avec le conditionnel, imagine une situation qui n’est pas vraie aujourd’hui : la personne n’a pas de voiture. Ici, « j’avais » ne parle pas du passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "drinks",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Colette **ne boit ni thé ni café**.",
+       "options": [
+        "ne boit pas de thé, et pas de café non plus",
+        "boit du café, mais ne boit jamais de thé",
+        "ne boit plus de thé, mais boit encore du café",
+        "boit du thé ou du café, selon les jours"
+       ],
+       "point": {
+        "en": "Ni… ni",
+        "fr": "Ni… ni"
+       },
+       "why": {
+        "en": "« Ne… ni… ni » says no to both things: no tea, no coffee. The article « du » disappears: « ni thé ni café ». But « le » stays: « je n’aime ni le thé ni le café ».",
+        "fr": "« Ne… ni… ni » refuse les deux choses : pas de thé, pas de café. L’article « du » disparaît : « ni thé ni café ». Mais « le » reste : « je n’aime ni le thé ni le café »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "do-it-yourself",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Idriss possède une perceuse, et vous en avez besoin samedi. Vous lui demandez :",
+       "options": [
+        "Tu peux me la prêter ?",
+        "Tu peux la me prêter ?",
+        "Tu me peux la prêter ?",
+        "Tu peux me lui prêter ?"
+       ],
+       "point": {
+        "en": "Two pronouns: me la",
+        "fr": "Deux pronoms : me la"
+       },
+       "why": {
+        "en": "« Me » and « te » come before « le, la, les », and both pronouns stand before the infinitive: « me la prêter ». « Lui » cannot replace the drill, which is a direct object.",
+        "fr": "« Me » et « te » se placent avant « le, la, les », et les deux pronoms précèdent l’infinitif : « me la prêter ». « Lui » ne peut pas remplacer la perceuse, qui est un complément direct."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "party",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Un voisin félicite Julien pour le buffet de la fête. En fait, tout le travail a été fait par Louise et vous. Vous dites :",
+       "options": [
+        "C’est nous qui avons tout préparé.",
+        "C’est nous qui ont tout préparé.",
+        "C’est nous qui a tout préparé.",
+        "C’est nous qu’avons tout préparé."
+       ],
+       "point": {
+        "en": "C’est nous qui + verb",
+        "fr": "C’est nous qui + verbe"
+       },
+       "why": {
+        "en": "After « c’est… qui », the verb agrees with the person before « qui »: « nous », so « avons ». « Qui » never becomes « qu’ ».",
+        "fr": "Après « c’est… qui », le verbe s’accorde avec la personne placée avant « qui » : « nous », donc « avons ». « Qui » ne devient jamais « qu’ »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "accident",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Ce matin, un cycliste a eu un accident devant votre arrêt de bus. Vous racontez la scène à la police :",
+       "options": [
+        "J’attendais le bus quand un cycliste est tombé.",
+        "J’attendais le bus quand un cycliste tombait.",
+        "J’ai attendu le bus quand un cycliste est tombé.",
+        "J’ai attendu le bus quand un cycliste tombait."
+       ],
+       "point": {
+        "en": "Imperfect or passé composé",
+        "fr": "Imparfait ou passé composé"
+       },
+       "why": {
+        "en": "The imperfect paints the scene that was already going on, « j’attendais ». The passé composé tells the sudden event that interrupts it, « est tombé ».",
+        "fr": "L’imparfait décrit la scène déjà en cours, « j’attendais ». Le passé composé raconte l’événement soudain qui l’interrompt, « est tombé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "evening",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Karim veut voir un film avec vous, mais vous devez d’abord terminer un rapport. Vous lui dites :",
+       "options": [
+        "On regardera le film quand j’aurai fini mon rapport.",
+        "On regardera le film quand j’ai fini mon rapport.",
+        "On regardera le film quand j’aurais fini mon rapport.",
+        "On regardera le film quand j’avais fini mon rapport."
+       ],
+       "point": {
+        "en": "The future perfect",
+        "fr": "Le futur antérieur"
+       },
+       "why": {
+        "en": "Both facts are in the future, and the report comes first: « quand » + future perfect, « j’aurai fini ». « J’aurais fini », with an « s », is a conditional.",
+        "fr": "Les deux faits sont dans l’avenir, et le rapport passe en premier : « quand » + futur antérieur, « j’aurai fini ». « J’aurais fini », avec un « s », est un conditionnel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "luggage",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une boutique, on vous montre trois valises, mais la plus jolie est en vitrine. Vous dites :",
+       "options": [
+        "Je préfère celle qui est en vitrine.",
+        "Je préfère celui qui est en vitrine.",
+        "Je préfère cette qui est en vitrine.",
+        "Je préfère la qui est en vitrine."
+       ],
+       "point": {
+        "en": "Celui, celle",
+        "fr": "Celui, celle"
+       },
+       "why": {
+        "en": "« Celle » stands for « la valise », feminine, and can be followed by « qui ». « Cette » needs a noun after it: « cette valise ».",
+        "fr": "« Celle » remplace « la valise », féminin, et peut être suivi de « qui ». « Cette » a besoin d’un nom : « cette valise »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "travel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le réveil n’a pas sonné, ___ Karim a raté son avion.",
+       "options": [
+        "si bien que",
+        "parce que",
+        "pour que",
+        "même si"
+       ],
+       "point": {
+        "en": "The result: si bien que",
+        "fr": "La conséquence : si bien que"
+       },
+       "why": {
+        "en": "The missed plane is the result of the silent alarm clock: « si bien que ». « Parce que » would introduce the cause.",
+        "fr": "L’avion raté est la conséquence du réveil qui n’a pas sonné : « si bien que ». « Parce que » introduirait la cause."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "home",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Colette ne vendra jamais la maison ___ ses enfants sont nés.",
+       "options": [
+        "où",
+        "que",
+        "dont",
+        "qui"
+       ],
+       "point": {
+        "en": "Où for a place",
+        "fr": "Où pour un lieu"
+       },
+       "why": {
+        "en": "Her children were born « dans cette maison »: « où » replaces a place. « Que » would need a verb with a direct object: « la maison que j’aime ».",
+        "fr": "Ses enfants sont nés « dans cette maison » : « où » remplace un lieu. « Que » demanderait un verbe avec un complément direct : « la maison que j’aime »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "circus",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le numéro ___ toute la troupe de cirque est si fière dure à peine trois minutes.",
+       "options": [
+        "dont",
+        "que",
+        "où",
+        "lequel"
+       ],
+       "point": {
+        "en": "Dont with an adjective + de",
+        "fr": "Dont avec un adjectif + de"
+       },
+       "why": {
+        "en": "We say « être fier de quelque chose »: « dont » replaces « de » + noun, « le numéro dont elle est fière ».",
+        "fr": "On dit « être fier de quelque chose » : « dont » remplace « de » + nom, « le numéro dont elle est fière »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "eyesight",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis qu’elle porte des lunettes, ma nièce voit beaucoup ___.",
+       "options": [
+        "mieux",
+        "meilleure",
+        "meilleur",
+        "bien"
+       ],
+       "point": {
+        "en": "Mieux or meilleur",
+        "fr": "Mieux ou meilleur"
+       },
+       "why": {
+        "en": "With a verb, « bien » becomes « mieux »: « elle voit mieux ». « Meilleur » goes with a noun: « une meilleure vue ».",
+        "fr": "Avec un verbe, « bien » devient « mieux » : « elle voit mieux ». « Meilleur » accompagne un nom : « une meilleure vue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "roads",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Grâce au nouveau tunnel, on traverse la montagne ___ douze minutes au lieu de quarante.",
+       "options": [
+        "en",
+        "dans",
+        "depuis",
+        "dès"
+       ],
+       "point": {
+        "en": "En or dans + a length of time",
+        "fr": "En ou dans + une durée"
+       },
+       "why": {
+        "en": "« En douze minutes » tells how long the crossing takes. « Dans douze minutes » would tell when it will begin.",
+        "fr": "« En douze minutes » indique le temps nécessaire pour traverser. « Dans douze minutes » indiquerait le moment du départ."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+  "id": "grammar-tcf-4",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 4,
+  "seconds": 900,
+  "theme": {
+    "en": "Lunchtime at the nursery, bottles to sort, a whale in the estuary, an old bread oven",
+    "fr": "Midi à la crèche, des bouteilles à trier, une baleine dans l’estuaire, un vieux four à pain"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large rounded cobalt whale with a cream belly rising between two low banks made of stepped coral and saffron blocks, a small cream fishing boat beside it, a short fountain of cream spheres above its back, soft studio light. One short headline in bold cream letters at the top: \"LA BALEINE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation et choisissez la bonne réponse. Si la phrase est divisée en quatre parties, une seule contient une erreur : trouvez-la.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "home",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Les clés de la maison ___ dans mon sac.",
+              "options": ["sont", "son", "ont", "est"],
+              "point": { "en": "Être in the present", "fr": "Être au présent" },
+              "why": {
+                "en": "The subject is « les clés », plural: « elles sont ». « Est » is for one thing only, and « son » is a possessive: « son sac ».",
+                "fr": "Le sujet est « les clés », au pluriel : « elles sont ». « Est » va avec une seule chose, et « son » est un possessif : « son sac »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "nursery",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Il est midi :]] [[à la crèche,]] [[tous les enfants]] [[sont très faim]].",
+              "answer": 3,
+              "fix": "ont très faim",
+              "point": { "en": "Avoir faim", "fr": "Avoir faim" },
+              "why": {
+                "en": "In French, we say « avoir faim », not « être faim »: « les enfants ont faim ». It is the same with « avoir soif » and « avoir froid ».",
+                "fr": "En français, on dit « avoir faim », et non « être faim » : « les enfants ont faim ». C’est la même chose pour « avoir soif » et « avoir froid »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "pets",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous vivez sans chat et sans chien. Une voisine vous demande : « Vous avez des animaux ? » Vous répondez :",
+              "options": [
+                "Non, je n’ai pas d’animaux.",
+                "Non, je n’ai pas des animaux.",
+                "Non, je n’ai pas animaux.",
+                "Non, je n’ai d’animaux pas."
+              ],
+              "point": { "en": "Pas de, pas d’", "fr": "Pas de, pas d’" },
+              "why": {
+                "en": "After « je n’ai pas », « un », « une » and « des » become « de », or « d’ » before a vowel: « j’ai des animaux », « je n’ai pas d’animaux ».",
+                "fr": "Après « je n’ai pas », « un », « une » et « des » deviennent « de », ou « d’ » devant une voyelle : « j’ai des animaux », « je n’ai pas d’animaux »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "restaurant",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Dans cette rue, **ce restaurant est le moins cher**.",
+              "options": [
+                "les autres restaurants sont plus chers",
+                "les autres restaurants sont moins chers",
+                "tous les restaurants sont très chers",
+                "ce restaurant est aussi cher que les autres"
+              ],
+              "point": { "en": "The superlative: le moins", "fr": "Le superlatif : le moins" },
+              "why": {
+                "en": "« Le moins cher » means that this restaurant has the lowest prices of all. So the others are « plus chers ».",
+                "fr": "« Le moins cher » veut dire que ce restaurant a les prix les plus bas de tous. Les autres sont donc « plus chers »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "festival",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pendant le festival, il y a un concert gratuit ___ les soirs.",
+              "options": ["tous", "tout", "toutes", "toute"],
+              "point": { "en": "Tout, toute, tous, toutes", "fr": "Tout, toute, tous, toutes" },
+              "why": {
+                "en": "« Les soirs » is masculine plural: « tous les soirs », every evening. « Toutes » goes with a feminine noun: « toutes les semaines ».",
+                "fr": "« Les soirs » est au masculin pluriel : « tous les soirs », c’est-à-dire chaque soir. « Toutes » va avec un nom féminin : « toutes les semaines »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "health",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Mes lunettes sont cassées :]] [[je vais leur porter]] [[chez l’opticien]] [[samedi matin]].",
+              "answer": 1,
+              "fix": "je vais les porter",
+              "point": { "en": "Le, la, les: direct object", "fr": "Le, la, les : le complément direct" },
+              "why": {
+                "en": "We say « porter quelque chose », without « à »: « les » replaces « mes lunettes ». « Leur » replaces « à » + people: « je leur parle ».",
+                "fr": "On dit « porter quelque chose », sans « à » : « les » remplace « mes lunettes ». « Leur » remplace « à » + des personnes : « je leur parle »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "recycling",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "À l’usine, **une machine trie les bouteilles** selon leur couleur.",
+              "options": [
+                "les bouteilles sont triées par une machine",
+                "les bouteilles ont été triées par une machine",
+                "les bouteilles seront triées par une machine",
+                "les bouteilles étaient triées par une machine"
+              ],
+              "point": { "en": "The passive in the present", "fr": "La voix passive au présent" },
+              "why": {
+                "en": "The bottles do nothing: the machine sorts them. « Trie » is in the present, so the passive uses « être » in the present: « sont triées ».",
+                "fr": "Les bouteilles ne font rien : c’est la machine qui trie. « Trie » est au présent, donc le passif se forme avec « être » au présent : « sont triées »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Après terminer son travail,]] [[Ousmane passe]] [[chercher sa fille]] [[au cours de danse]].",
+              "answer": 0,
+              "fix": "Après avoir terminé son travail",
+              "point": { "en": "Avant de + infinitive, après avoir + participle", "fr": "Avant de + infinitif, après avoir + participe" },
+              "why": {
+                "en": "After « après », we use the past infinitive: « après avoir terminé ». The simple infinitive goes with « avant de »: « avant de terminer ».",
+                "fr": "Avec « après », on emploie l’infinitif passé : « après avoir terminé ». L’infinitif simple va avec « avant de » : « avant de terminer »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "village cinema",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Tomás arrive toujours après le début du film. Vous l’invitez ce soir au cinéma du village et vous lui écrivez :",
+              "options": [
+                "Cette fois, il faut que tu sois à l’heure !",
+                "Cette fois, il faut que tu soit à l’heure !",
+                "Cette fois, il faut que tu es à l’heure !",
+                "Cette fois, il faut que tu seras à l’heure !"
+              ],
+              "point": { "en": "Il faut que + subjunctive", "fr": "Il faut que + subjonctif" },
+              "why": {
+                "en": "« Il faut que » takes the subjunctive: « que tu sois », with an -s for « tu ». Even for the future, we do not say « que tu seras ».",
+                "fr": "« Il faut que » est suivi du subjonctif : « que tu sois », avec un -s pour « tu ». Même pour parler du futur, on ne dit pas « que tu seras »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "friends",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Hier, c’était l’anniversaire d’une amie et vous n’y avez pas pensé. Vous lui écrivez :",
+              "options": [
+                "Je m’en veux d’avoir oublié ton anniversaire.",
+                "Je m’en veux d’oublier ton anniversaire.",
+                "Je m’en veux d’être oublié ton anniversaire.",
+                "Je m’en veux que j’aie oublié ton anniversaire."
+              ],
+              "point": { "en": "The past infinitive", "fr": "L’infinitif passé" },
+              "why": {
+                "en": "The regret is felt now, but the mistake was made yesterday: we need the past infinitive, « d’avoir oublié ». The same person forgot and is sorry, so « que » + subjunctive is impossible.",
+                "fr": "Le regret est présent, mais l’oubli date d’hier : il faut l’infinitif passé, « d’avoir oublié ». C’est la même personne qui oublie et qui regrette : « que » + subjonctif est donc impossible."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "public garden",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Au jardin botanique, les habitants entrent gratuitement. ___ visiteurs de passage, ils paient trois euros.",
+              "options": ["Quant aux", "Quand aux", "Pour ce qui est", "En ce qui concerne"],
+              "point": { "en": "Quant à, en ce qui concerne", "fr": "Quant à, en ce qui concerne" },
+              "why": {
+                "en": "« Quant à » moves on to another subject, and « à » + « les » gives « aux ». The others need an article: « en ce qui concerne les visiteurs », « pour ce qui est des visiteurs »; « quand » speaks of time.",
+                "fr": "« Quant à » permet de passer à un autre sujet, et « à » + « les » donne « aux ». Les autres demandent un article : « en ce qui concerne les visiteurs », « pour ce qui est des visiteurs » ; « quand » parle du temps."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "dinner",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Nadia nous rejoindra pour le dîner, **à moins que son train n’ait** du retard.",
+              "options": ["sauf si son train a", "même si son train a", "puisque son train a", "bien que son train ait"],
+              "point": { "en": "À moins que + subjunctive", "fr": "À moins que + subjonctif" },
+              "why": {
+                "en": "« À moins que » introduces the only case in which she will not come, like « sauf si ». This « n’ » is not a negative: it can be left out.",
+                "fr": "« À moins que » introduit le seul cas où elle ne viendra pas, comme « sauf si ». Ce « n’ » n’est pas une négation : on peut le supprimer."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "wildlife",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Des pêcheurs affirment avoir vu une baleine dans l’estuaire, mais rien n’est confirmé. Dans un journal, vous l’annoncez avec prudence :",
+              "options": [
+                "Une baleine aurait remonté l’estuaire dans la nuit.",
+                "Une baleine a remonté l’estuaire dans la nuit.",
+                "Une baleine avait remonté l’estuaire dans la nuit.",
+                "Une baleine remontera l’estuaire dans la nuit."
+              ],
+              "point": { "en": "The conditional for unconfirmed news", "fr": "Le conditionnel de l’information non confirmée" },
+              "why": {
+                "en": "In the news, the conditional reports a fact that has not been checked: « aurait remonté ». With « a remonté », the journalist would present it as certain.",
+                "fr": "Dans la presse, le conditionnel rapporte un fait qui n’est pas vérifié : « aurait remonté ». Avec « a remonté », le journaliste le présenterait comme certain."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "concert hall",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[À l’opéra, la règle est simple :]] [[qui arrive en retard]] [[il attend l’entracte]] [[pour gagner sa place]].",
+              "answer": 2,
+              "fix": "attend l’entracte",
+              "point": { "en": "Qui without a noun before it", "fr": "Qui sans antécédent" },
+              "why": {
+                "en": "With no noun before it, « qui » means « la personne qui ». « Qui arrive en retard » is already the subject of « attend »: « il » would say it twice.",
+                "fr": "Sans nom devant lui, « qui » veut dire « la personne qui ». « Qui arrive en retard » est déjà le sujet de « attend » : « il » le répéterait."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "cars",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Quand bien même on la lui offrirait**, Romain ne voudrait pas de cette voiture.",
+              "options": ["Même si on la lui offrait", "Le jour où on la lui offrirait", "Puisqu’on la lui offrirait", "Pourvu qu’on la lui offre"],
+              "point": { "en": "Quand bien même + conditional", "fr": "Quand bien même + conditionnel" },
+              "why": {
+                "en": "« Quand bien même » + conditional is a stronger « même si » + imparfait: a gift would change nothing. « Quand » does not speak of time here, unlike « le jour où ».",
+                "fr": "« Quand bien même » + conditionnel est un « même si » + imparfait plus fort : un cadeau n’y changerait rien. « Quand » ne parle pas du temps ici, contrairement à « le jour où »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "art",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quelques habiles que soient]] [[les faussaires,]] [[la restauratrice du musée]] [[ne s’y laisse jamais prendre]].",
+              "answer": 0,
+              "fix": "Quelque habiles que soient",
+              "point": { "en": "Quelque as an adverb", "fr": "Quelque, adverbe invariable" },
+              "why": {
+                "en": "Before an adjective, « quelque… que » means « si… que »: it is an adverb, with no -s. It takes an -s before a plural noun: « quelques efforts qu’ils fassent ».",
+                "fr": "Devant un adjectif, « quelque… que » équivaut à « si… que » : c’est un adverbe, sans -s. Il prend un -s devant un nom pluriel : « quelques efforts qu’ils fassent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "inheritance",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "À la mort de son oncle, la petite librairie de la place lui est ___ en héritage.",
+              "options": ["échue", "échouée", "échu", "déchue"],
+              "point": { "en": "Échoir", "fr": "Échoir" },
+              "why": {
+                "en": "« Échoir à » someone means to come to them by chance or by law; its participle agrees with « la librairie »: « échue ». « Échouée » comes from « échouer », « déchue » from « déchoir ».",
+                "fr": "« Échoir à » quelqu’un, c’est lui revenir par le sort ou par la loi ; son participe s’accorde avec « la librairie » : « échue ». « Échouée » vient de « échouer », « déchue » de « déchoir »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "heritage",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Ce vieux four à pain peut reprendre du service ; **encore faut-il** savoir l’allumer.",
+              "options": ["mais il faut pour cela", "mais il faut à nouveau", "même s’il faut parfois", "car il faut désormais"],
+              "point": { "en": "Encore + inversion: a condition", "fr": "Encore + inversion : une condition" },
+              "why": {
+                "en": "At the head of a clause, with the verb before its subject, « encore » limits what comes before: the oven can work, on one condition. It does not mean « again », as in « à nouveau ».",
+                "fr": "En tête de proposition, avec l’inversion du sujet, « encore » limite ce qui précède : le four peut servir, à une condition. Il n’a pas le sens de « à nouveau »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

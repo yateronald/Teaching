@@ -1,0 +1,511 @@
+{
+ "id": "grammar-c1-1",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "C1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "Fine points of careful French: agreement, tenses, inversion, pronouns, concession",
+  "fr": "Les finesses de la langue soignée : accords, temps, inversion, pronoms, concession"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a tall precise tower of cobalt, cream and saffron blocks fitted into each other like a puzzle, a coral fountain pen leaning against it, a small cream set of balance scales in perfect balance, soft studio light. One short headline in bold cream letters: \"LA NUANCE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[L’été dernier, le laboratoire nous avait assuré]] [[que, dès qu’il aura reçu nos échantillons,]] [[il nous préviendrait]] [[le jour même]].",
+       "answer": 1,
+       "fix": "que, dès qu’il aurait reçu nos échantillons,",
+       "point": {
+        "en": "The future perfect seen from the past",
+        "fr": "Le futur antérieur vu du passé"
+       },
+       "why": {
+        "en": "The promise belongs to the past (« avait assuré »), so « il nous préviendra » becomes « il nous préviendrait ». What had to be finished before that follows: « il aura reçu » becomes the past conditional « il aurait reçu ».",
+        "fr": "La promesse appartient au passé (« avait assuré ») : « il nous préviendra » devient « il nous préviendrait ». Ce qui devait être accompli avant suit le même chemin : « il aura reçu » devient le conditionnel passé « il aurait reçu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "work",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[En l’absence du directeur,]] [[la comptable s’est permise]] [[de signer le contrat]] [[sans en parler à personne]].",
+       "answer": 1,
+       "fix": "la comptable s’est permis",
+       "point": {
+        "en": "Participle of a reflexive verb",
+        "fr": "Le participe d’un verbe pronominal"
+       },
+       "why": {
+        "en": "We say « permettre à quelqu’un de »: « s’ » means « à elle-même », an indirect object, so the participle does not agree: « elle s’est permis de signer ».",
+        "fr": "On dit « permettre à quelqu’un de » : « s’ » veut dire « à elle-même », complément indirect, donc le participe ne s’accorde pas : « elle s’est permis de signer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "resignation",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Quel que soient vos raisons,]] [[vous ne pouvez pas]] [[quitter votre poste]] [[sans respecter le préavis]].",
+       "answer": 0,
+       "fix": "Quelles que soient vos raisons",
+       "point": {
+        "en": "Quel que + être: agreement",
+        "fr": "Quel que + être : l’accord"
+       },
+       "why": {
+        "en": "Before « que » + « être », « quel » is an adjective: it agrees with the subject that follows, « vos raisons », feminine plural: « quelles que soient ».",
+        "fr": "Devant « que » + « être », « quel » est un adjectif : il s’accorde avec le sujet qui suit, « vos raisons », féminin pluriel : « quelles que soient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Malgré leur longueur,]] [[les explications de l’assureur]] [[ne nous ont pas semblé]] [[très convainquantes]].",
+       "answer": 3,
+       "fix": "très convaincantes",
+       "point": {
+        "en": "Adjective or present participle",
+        "fr": "Adjectif verbal ou participe présent"
+       },
+       "why": {
+        "en": "The adjective is spelt with c, « convaincant », and it agrees. The present participle is spelt with qu and does not change: « des explications convainquant tout le monde ».",
+        "fr": "L’adjectif s’écrit avec c, « convaincant », et il s’accorde. Le participe présent s’écrit avec qu et reste invariable : « des explications convainquant tout le monde »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "environment",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dans les grandes villes,]] [[certaines maladies chroniques,]] [[tel que l’asthme,]] [[touchent de plus en plus d’enfants]].",
+       "answer": 2,
+       "fix": "telles que l’asthme",
+       "point": {
+        "en": "Agreement of tel que",
+        "fr": "L’accord de tel que"
+       },
+       "why": {
+        "en": "« Tel que » introduces examples and agrees with the noun before it, not with the example: « certaines maladies, telles que l’asthme ».",
+        "fr": "« Tel que » introduit des exemples et s’accorde avec le nom qui précède, non avec l’exemple : « certaines maladies, telles que l’asthme »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "post",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Sans doute le facteur est-il** déjà passé.",
+       "options": [
+        "Le facteur est probablement",
+        "Je doute que le facteur soit",
+        "Il est certain que le facteur est",
+        "Heureusement, le facteur est"
+       ],
+       "point": {
+        "en": "Sans doute at the head of a sentence",
+        "fr": "Sans doute en tête de phrase"
+       },
+       "why": {
+        "en": "Despite its look, « sans doute » means « probablement »; for certainty, we say « sans aucun doute ». When it opens the sentence, careful French adds a pronoun after the verb: « le facteur est-il ».",
+        "fr": "Malgré les apparences, « sans doute » veut dire « probablement » ; pour une certitude, on dit « sans aucun doute ». Quand il ouvre la phrase, la langue soignée ajoute un pronom après le verbe : « le facteur est-il »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "food",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Cette recette est **plus simple qu’il n’y paraît**.",
+       "options": [
+        "moins compliquée qu’on pourrait le croire",
+        "plus compliquée qu’on pourrait le croire",
+        "aussi compliquée qu’elle en a l’air",
+        "trop simple, à ce qu’il paraît"
+       ],
+       "point": {
+        "en": "Ne without a negative meaning in a comparison",
+        "fr": "Le « ne » explétif dans une comparaison"
+       },
+       "why": {
+        "en": "After « plus… que » or « moins… que », this « ne » denies nothing and can be left out. The recipe looks difficult, but it is simple.",
+        "fr": "Après « plus… que » ou « moins… que », ce « ne » ne nie rien et peut être supprimé. La recette a l’air difficile, mais elle est simple."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Aurions-nous connu** le prix des travaux, nous n’aurions jamais acheté cette maison.",
+       "options": [
+        "Si nous avions connu",
+        "Bien que nous ayons connu",
+        "Sans avoir connu",
+        "Avant d’avoir connu"
+       ],
+       "point": {
+        "en": "A condition without si",
+        "fr": "L’hypothèse sans si"
+       },
+       "why": {
+        "en": "Two past conditionals side by side, the first with its subject after the verb: this is a condition. With « si », the first verb goes into the plus-que-parfait: « si nous avions connu ».",
+        "fr": "Deux conditionnels passés côte à côte, le premier avec le sujet inversé : c’est une hypothèse. Avec « si », le premier verbe passe au plus-que-parfait : « si nous avions connu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Elle s’est vu refuser** l’entrée du stade.",
+       "options": [
+        "On lui a refusé",
+        "Elle a refusé",
+        "Elle a fait refuser",
+        "Elle a failli refuser"
+       ],
+       "point": {
+        "en": "Se voir + infinitive: a passive",
+        "fr": "Se voir + infinitif : un passif"
+       },
+       "why": {
+        "en": "Here « se voir » + infinitive has a passive meaning: she did not refuse anything, somebody else refused to let her in.",
+        "fr": "Ici, « se voir » + infinitif a un sens passif : elle n’a rien refusé, c’est quelqu’un d’autre qui ne l’a pas laissée entrer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "local-life",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Pendant dix ans, elle **n’a cessé de** défendre ce projet.",
+       "options": [
+        "a continué sans relâche à",
+        "a peu à peu renoncé à",
+        "n’a pas eu le courage de",
+        "a plusieurs fois refusé de"
+       ],
+       "point": {
+        "en": "Ne without pas",
+        "fr": "« Ne » employé sans « pas »"
+       },
+       "why": {
+        "en": "With « cesser de », careful French can leave out « pas »: « elle n’a cessé de » is a real negative, she never stopped. « Oser », « pouvoir » and « savoir » allow this too.",
+        "fr": "Avec « cesser de », la langue soignée peut omettre « pas » : « elle n’a cessé de » est une vraie négation, elle n’a jamais arrêté. « Oser », « pouvoir » et « savoir » le permettent aussi."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "job-application",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une lettre de candidature soignée, vous expliquez pourquoi vous maîtrisez l’anglais. Vous écrivez :",
+       "options": [
+        "Ayant vécu dix ans à Toronto, je parle anglais couramment.",
+        "Ayant vécu dix ans à Toronto, l’anglais m’est très familier.",
+        "Ayant vécu dix ans à Toronto, mon anglais est excellent.",
+        "Ayant vécu dix ans à Toronto, l’anglais n’a aucun secret pour moi."
+       ],
+       "point": {
+        "en": "The subject of a participle at the head of a sentence",
+        "fr": "Le sujet du participe en tête de phrase"
+       },
+       "why": {
+        "en": "In careful French, the participle at the head of the sentence refers to the subject of the main verb. The person who lived in Toronto is « je », not « l’anglais » or « mon anglais ».",
+        "fr": "Dans la langue soignée, le participe placé en tête se rapporte au sujet du verbe principal. Celui qui a vécu à Toronto, c’est « je », et non « l’anglais » ou « mon anglais »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "retirement",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous écrivez à votre caisse de retraite et vous attendez une réponse rapide. Vous terminez votre demande ainsi :",
+       "options": [
+        "Je vous saurais gré de me répondre rapidement.",
+        "Je vous serais gré de me répondre rapidement.",
+        "Je vous aurais gré de me répondre rapidement.",
+        "Je vous saurais gré pour me répondre rapidement."
+       ],
+       "point": {
+        "en": "Savoir gré de",
+        "fr": "Savoir gré de"
+       },
+       "why": {
+        "en": "The phrase is « savoir gré à quelqu’un de », to be grateful: « je vous saurais gré de ». « Je vous serais » goes with an adjective: « je vous serais reconnaissant de ».",
+        "fr": "L’expression est « savoir gré à quelqu’un de », être reconnaissant : « je vous saurais gré de ». « Je vous serais » demande un adjectif : « je vous serais reconnaissant de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "town",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous signalez à la mairie un danger dans un parc. Vous écrivez :",
+       "options": [
+        "L’arbre au pied duquel jouent les enfants menace de tomber.",
+        "L’arbre au pied dont jouent les enfants menace de tomber.",
+        "L’arbre dont au pied jouent les enfants menace de tomber.",
+        "L’arbre au pied lequel jouent les enfants menace de tomber."
+       ],
+       "point": {
+        "en": "Dont or duquel",
+        "fr": "Dont ou duquel"
+       },
+       "why": {
+        "en": "The children play « au pied de l’arbre ». After a noun introduced by a preposition, such as « au pied de », « de » + « lequel » gives « duquel »; « dont » is not possible there.",
+        "fr": "Les enfants jouent « au pied de l’arbre ». Après un nom introduit par une préposition, comme « au pied de », « de » + « lequel » donne « duquel » ; « dont » y est impossible."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "customers",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Un client difficile va appeler. Par écrit, vous conseillez à une collègue de rester calme dans tous les cas :",
+       "options": [
+        "Quoi qu’il dise, garde ton calme.",
+        "Quoiqu’il dise, garde ton calme.",
+        "Quoi qu’il dit, garde ton calme.",
+        "Quel qu’il dise, garde ton calme."
+       ],
+       "point": {
+        "en": "Quoi que or quoique",
+        "fr": "Quoi que ou quoique"
+       },
+       "why": {
+        "en": "« Quoi que », in two words, means « whatever » and is the object of « dise », in the subjunctive. « Quoique », in one word, means « bien que »: « dise » would then have no object.",
+        "fr": "« Quoi que », en deux mots, veut dire « peu importe ce que » et complète « dise », au subjonctif. « Quoique », en un mot, veut dire « bien que » : « dise » n’aurait alors pas de complément."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre directrice attend le rapport annuel. Vous demandez à un assistant de s’en occuper :",
+       "options": [
+        "Faites-le-lui parvenir avant midi.",
+        "Faites-lui-le parvenir avant midi.",
+        "Faites parvenir-le-lui avant midi.",
+        "Faites-la-lui parvenir avant midi."
+       ],
+       "point": {
+        "en": "Two pronouns with faire + infinitive",
+        "fr": "Deux pronoms avec faire + infinitif"
+       },
+       "why": {
+        "en": "With « faire » + infinitive, the pronouns go with « faire ». In a positive order, the direct object comes before « lui »: « faites-le-lui parvenir ». « Le » replaces « le rapport », masculine.",
+        "fr": "Avec « faire » + infinitif, les pronoms accompagnent « faire ». À l’impératif affirmatif, le complément direct précède « lui » : « faites-le-lui parvenir ». « Le » remplace « le rapport », masculin."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il est regrettable que personne ne vous ___ hier du changement d’horaire.",
+       "options": [
+        "ait prévenu",
+        "prévienne",
+        "a prévenu",
+        "aurait prévenu"
+       ],
+       "point": {
+        "en": "The past subjunctive",
+        "fr": "Le subjonctif passé"
+       },
+       "why": {
+        "en": "« Il est regrettable que » takes the subjunctive, and « hier » places the fact before the regret: past subjunctive, « ait prévenu ». « Prévienne » would speak of the present or the future.",
+        "fr": "« Il est regrettable que » demande le subjonctif, et « hier » place le fait avant le regret : subjonctif passé, « ait prévenu ». « Prévienne » parlerait du présent ou de l’avenir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "invoice",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette facture est ___ contestable que le devis n’a jamais été signé.",
+       "options": [
+        "d’autant plus",
+        "beaucoup plus",
+        "encore plus",
+        "bien plus"
+       ],
+       "point": {
+        "en": "D’autant plus… que",
+        "fr": "D’autant plus… que"
+       },
+       "why": {
+        "en": "The sentence does not compare the bill with the quote: « que » introduces one more reason to dispute it. Only « d’autant plus… que » expresses this cause.",
+        "fr": "La phrase ne compare pas la facture au devis : « que » introduit une raison de plus de la contester. Seul « d’autant plus… que » exprime cette cause."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "negotiation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les négociations ___ plus tôt que prévu, les deux équipes ont pu prendre le dernier train.",
+       "options": [
+        "s’étant achevées",
+        "s’étant achevé",
+        "s’ayant achevées",
+        "s’être achevées"
+       ],
+       "point": {
+        "en": "A participle clause with its own subject",
+        "fr": "La proposition participiale"
+       },
+       "why": {
+        "en": "This clause has its own subject, « les négociations », and a compound participle. A reflexive verb takes « être », and here the participle agrees with the subject: « s’étant achevées ».",
+        "fr": "Cette proposition a son propre sujet, « les négociations », et un participe composé. Un verbe pronominal se conjugue avec « être », et le participe s’accorde ici avec le sujet : « s’étant achevées »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "building",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il incombe au propriétaire ___ faire réparer la toiture de l’immeuble.",
+       "options": [
+        "de",
+        "à",
+        "pour",
+        "par"
+       ],
+       "point": {
+        "en": "Il incombe à quelqu’un de",
+        "fr": "Il incombe à quelqu’un de"
+       },
+       "why": {
+        "en": "This formal impersonal verb means that a duty falls to someone: « il incombe à » + the person + « de » + infinitive. « À » is already there, before the person: « au propriétaire ».",
+        "fr": "Ce verbe impersonnel soutenu désigne la personne qui a un devoir : « il incombe à » + la personne + « de » + infinitif. « À » est déjà là, devant la personne : « au propriétaire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il n’est pas de conflit de voisinage qui ne ___ se régler par la discussion.",
+       "options": [
+        "puisse",
+        "peut",
+        "pourra",
+        "pouvait"
+       ],
+       "point": {
+        "en": "The subjunctive after a negative",
+        "fr": "Le subjonctif dans une relative après une négation"
+       },
+       "why": {
+        "en": "« Il n’est pas de… qui ne » + subjunctive is a formal way to say that there is no exception: every conflict between neighbours can be settled by talking.",
+        "fr": "« Il n’est pas de… qui ne » + subjonctif est une tournure soutenue qui exclut toute exception : tous les conflits de voisinage peuvent se régler par la discussion."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

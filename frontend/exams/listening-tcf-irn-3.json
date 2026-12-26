@@ -1,0 +1,1105 @@
+{
+ "id": "listening-tcf-irn-3",
+ "skill": "listening",
+ "exam": "tcf-irn",
+ "n": 3,
+ "seconds": 1200,
+ "theme": {
+  "en": "An ice rink open in July, a boarder’s first week at school, a lighthouse keeper’s memories, a library that empties its shelves",
+  "fr": "Une patinoire ouverte en juillet, une première semaine à l’internat, les souvenirs d’un gardien de phare, une médiathèque qui vide ses étagères"
+ },
+ "cover": "A pair of coral ice skates with cream laces and saffron blades standing on a round, pale cream sheet of ice cut like a disc; behind them, a large matte saffron sun and a small cobalt parasol; a few cobalt and cream ice cubes around the disc. 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream. One short headline in big bold cream letters at the top of the picture, on the empty navy background: SUR LA GLACE. The lower left corner is plain navy, with no letters near it. No people, no feet, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 4",
+    "fr": "Questions 1 à 4"
+   },
+   "say": "Regardez l’image, puis écoutez les quatre phrases. Choisissez la phrase qui va avec l’image.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "cooking",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In the kitchen, on a Sunday",
+       "fr": "Dans la cuisine, un dimanche"
+      },
+      "picture": "Realistic warm illustration of a family kitchen. A grandfather with a white beard and a checked apron tosses a thin golden crêpe in a frying pan above the stove; the crêpe is in the air. Next to him, a little girl of about six with curly hair, standing on a small stool, laughs and claps her hands. On the worktop: a stack of crêpes on a plate, eggs, a bowl of batter. No sink with dishes, no pizza, no shopping bags, nobody else, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Il fait des crêpes avec sa petite-fille.",
+        "Il fait la vaisselle avec sa petite-fille.",
+        "Il fait les courses avec sa petite-fille.",
+        "Il mange une pizza avec sa petite-fille."
+       ],
+       "why": {
+        "en": "There is a frying pan, eggs and a plate of crêpes: « il fait des crêpes ». They are not eating yet, so « il mange une pizza » is wrong, and there is no shop, « il fait les courses ».",
+        "fr": "Il y a une poêle, des œufs et une assiette de crêpes : « il fait des crêpes ». Ils ne mangent pas encore, donc « il mange une pizza » est faux, et ils ne sont pas dans un magasin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "leisure",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "On the river bank",
+       "fr": "Au bord de l’eau"
+      },
+      "picture": "Realistic warm illustration of an autumn morning in the countryside. A walking group of five retired people of different origins, two men and three women, in rain jackets and walking shoes, with small backpacks, walks along a path beside a calm river. The woman in front points at the path. Golden trees. No boat, no swimmers, no picnic, no bicycle, no houses, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Ils marchent au bord de la rivière.",
+        "Ils nagent dans la rivière.",
+        "Ils marchent dans les rues de la ville.",
+        "Ils déjeunent au bord de la rivière."
+       ],
+       "why": {
+        "en": "The five people are walking on a path next to the water: « au bord de la rivière ». They walk, but not « dans les rues de la ville »: there are only trees around them.",
+        "fr": "Les cinq personnes marchent sur un chemin, à côté de l’eau : « au bord de la rivière ». Elles marchent, mais pas « dans les rues de la ville » : il y a seulement des arbres."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "environment",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In the courtyard of the building",
+       "fr": "Dans la cour de l’immeuble"
+      },
+      "picture": "Realistic warm illustration of the courtyard of a French block of flats. A woman of about forty in a long mustard cardigan drops an empty green glass bottle into the round opening of a large bin with a green lid; at her feet, a basket with two other empty bottles. Two more bins, one with a yellow lid and one with a blue lid, stand along the wall. Daylight. No shop, no table, no glass to drink from, no tap, nobody else, no readable text or symbols anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Elle jette une bouteille.",
+        "Elle achète une bouteille.",
+        "Elle ouvre une bouteille.",
+        "Elle remplit une bouteille."
+       ],
+       "why": {
+        "en": "She is putting an empty bottle in the bin: « elle jette une bouteille ». She is not in a shop, so « elle achète une bouteille » is wrong.",
+        "fr": "Elle met une bouteille vide dans la poubelle : « elle jette une bouteille ». Elle n’est pas dans un magasin : « elle achète une bouteille » est faux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "moving house",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "On the stairs, on moving day",
+       "fr": "Dans l’escalier, un jour de déménagement"
+      },
+      "picture": "Realistic warm illustration of the staircase of an old building. Two young men, one with glasses and a red T-shirt, the other with short black hair and a grey T-shirt, carry a heavy blue sofa up the stairs, one at each end; they are sweating and smiling. Two cardboard boxes stand on the landing. Nobody is sitting, no television, no shop, no bucket, no broom, nobody else, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Ils portent un canapé dans l’escalier.",
+        "Ils regardent un film sur un canapé.",
+        "Ils choisissent un canapé au magasin.",
+        "Ils lavent l’escalier de l’immeuble."
+       ],
+       "why": {
+        "en": "Each man holds one end of the sofa and they go up the stairs: « ils portent un canapé dans l’escalier ». Nobody is sitting on it, so « ils regardent un film » is wrong.",
+        "fr": "Chaque homme tient un côté du canapé et ils montent les marches : « ils portent un canapé dans l’escalier ». Personne n’est assis dessus : « ils regardent un film » est faux."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 5 to 10",
+    "fr": "Questions 5 à 10"
+   },
+   "say": "Écoutez une phrase ou un petit dialogue, puis quatre réponses. Quelle réponse convient ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "sport",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In a ski hire shop",
+       "fr": "Dans un magasin de location de skis"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Bonjour ! Je voudrais louer des chaussures de ski, s’il vous plaît."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond l’employé ?",
+       "options": [
+        "Bien sûr. Quelle est votre pointure ?",
+        "Désolé, je ne sais pas skier.",
+        "Oui, il fait très froid aujourd’hui.",
+        "Merci, j’ai déjà acheté un vélo."
+       ],
+       "why": {
+        "en": "She wants to hire ski boots, « louer des chaussures de ski »: the employee needs the size of her feet, « votre pointure ». « Je ne sais pas skier » is an answer to a friend who invites you.",
+        "fr": "Elle veut « louer des chaussures de ski » : l’employé demande la taille de ses pieds, « votre pointure ». « Je ne sais pas skier », on le dit à un ami qui propose une sortie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "home",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In the morning, at home",
+       "fr": "Le matin, à la maison"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Maman, où sont les clés de mon vélo ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond la mère ?",
+       "options": [
+        "Regarde, elles sont sur la table !",
+        "À huit heures, devant l’école.",
+        "Il est rouge et noir, avec un panier.",
+        "Oui, je vais au travail à vélo."
+       ],
+       "why": {
+        "en": "The boy asks « où sont les clés »: his mother names a place, « sur la table ». « Il est rouge et noir » describes the bicycle, it does not say where the keys are.",
+        "fr": "Le garçon demande « où sont les clés » : sa mère indique un endroit, « sur la table ». « Il est rouge et noir » décrit le vélo et ne dit pas où sont les clés."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "family",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two neighbours meet on the landing",
+       "fr": "Deux voisines sur le palier"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Dis, tu es libre vendredi soir ? Mon mari et moi, on va au théâtre, et on cherche quelqu’un pour garder les enfants."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond la jeune fille ?",
+       "options": [
+        "Oui, je viens à quelle heure ?",
+        "Oui, la pièce était très drôle.",
+        "Merci, mais je n’aime pas le théâtre.",
+        "Non, ils ne dorment pas encore."
+       ],
+       "why": {
+        "en": "The neighbour needs someone « pour garder les enfants »: the girl says yes and asks for the time. She is not invited to the play, so « je n’aime pas le théâtre » does not answer.",
+        "fr": "La voisine cherche quelqu’un « pour garder les enfants » : la jeune fille accepte et demande l’heure. On ne l’invite pas au spectacle : « je n’aime pas le théâtre » ne répond pas à la demande."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lost property",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the lost property desk of a station",
+       "fr": "Au bureau des objets trouvés d’une gare"
+      },
+      "lines": [
+       {
+        "v": "m3",
+        "t": "Bonjour, madame. Ce matin, j’ai oublié mon parapluie dans le train de Metz."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond l’employée ?",
+       "options": [
+        "Il est de quelle couleur, monsieur ?",
+        "Il part à midi vingt, voie quatre.",
+        "Oui, il pleut depuis ce matin.",
+        "Désolée, nous ne vendons pas de parapluies."
+       ],
+       "why": {
+        "en": "He has lost his umbrella, « j’ai oublié mon parapluie »: she asks what it looks like so that she can look for it. « Il part à midi vingt » would give the time of a train.",
+        "fr": "Il a perdu son parapluie, « j’ai oublié mon parapluie » : elle demande comment il est pour le chercher. « Il part à midi vingt » donne l’heure d’un train."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shopping",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the optician’s",
+       "fr": "Chez l’opticien"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Bonjour, monsieur. Je me suis assise sur mes lunettes ! Vous pouvez les réparer ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond l’opticien ?",
+       "options": [
+        "Montrez-moi… Oui, c’est facile.",
+        "Merci, elles sont très jolies.",
+        "Désolé, j’ai oublié mes lunettes.",
+        "Oui, je lis un peu tous les soirs."
+       ],
+       "why": {
+        "en": "She asks for a repair, « vous pouvez les réparer ? »: he looks at the glasses and says it is « facile ». « Elles sont très jolies » would be the answer to « elles vous plaisent ? ».",
+        "fr": "Elle demande une réparation, « vous pouvez les réparer ? » : il regarde les lunettes et dit que c’est « facile ». « Elles sont très jolies » répond plutôt à « elles vous plaisent ? »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "parcels",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In a shop that keeps parcels",
+       "fr": "Dans un point relais"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Bonsoir, madame. Il y a un colis pour moi, je crois. Au nom de Diop."
+       },
+       {
+        "v": "f3",
+        "t": "Ah, oui, le grand carton ! Attention, il est très lourd. Vous êtes venu en voiture ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond le client ?",
+       "options": [
+        "Oui, je suis garé juste devant.",
+        "Oui, je l’ai vendue le mois dernier.",
+        "Non, il est arrivé hier après-midi.",
+        "Non, je ne l’ai pas encore ouvert."
+       ],
+       "why": {
+        "en": "The box is heavy, so she asks how he will take it home, « vous êtes venu en voiture ? »: his car is « juste devant ». « Il est arrivé hier après-midi » speaks of the parcel, not of the way he came.",
+        "fr": "Le carton est lourd, et elle demande comment il va le porter, « vous êtes venu en voiture ? » : la sienne est « juste devant ». « Il est arrivé hier après-midi » parle du colis, pas de son trajet."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 14",
+    "fr": "Questions 11 à 14"
+   },
+   "say": "Vous allez entendre des conversations, une annonce et un message, une seule fois. Après chaque document, écoutez la question et choisissez la bonne réponse parmi les quatre qui sont écrites.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "parking",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A call about a parking space",
+       "fr": "Un appel au sujet d’une place de parking"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Bonjour, madame. Votre place de parking est toujours à louer ?"
+       },
+       {
+        "v": "f3",
+        "t": "Oui, elle est libre tout de suite. C’est soixante euros par mois, au sous-sol de l’immeuble."
+       },
+       {
+        "v": "m1",
+        "t": "Très bien ! J’ai une camionnette. Elle fait deux mètres de haut."
+       },
+       {
+        "v": "f3",
+        "t": "Ah, alors, ça ne va pas ! La porte du garage fait un mètre quatre-vingt-dix."
+       },
+       {
+        "v": "m1",
+        "t": "Tant pis. Merci, madame."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi l’homme ne prend-il pas la place ?",
+       "options": [
+        "Son véhicule est trop haut.",
+        "Le loyer est trop cher.",
+        "La place est déjà louée.",
+        "La porte est en panne."
+       ],
+       "why": {
+        "en": "His van is « deux mètres de haut » and the door only « un mètre quatre-vingt-dix »: it cannot go in. The space is not taken, « elle est libre tout de suite ».",
+        "fr": "Sa camionnette fait « deux mètres de haut » et la porte « un mètre quatre-vingt-dix » : elle ne passe pas. La place n’est pas prise, « elle est libre tout de suite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "public transport",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "station",
+      "scene": {
+       "en": "At a tram stop in Grenoble, late at night",
+       "fr": "À une station de tram de Grenoble, tard le soir"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Voyageurs, bonsoir. Le dernier tramway part à minuit trente. Après, le bus de nuit vous ramène chez vous, toutes les heures, jusqu’à cinq heures du matin. Il part devant le théâtre, avec le même ticket. Et si vous habitez loin d’un arrêt, parlez au conducteur : il peut s’arrêter plus près de votre rue."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que peut-on demander au conducteur du bus de nuit ?",
+       "options": [
+        "De descendre entre deux arrêts",
+        "D’acheter un ticket moins cher",
+        "De partir avant minuit trente",
+        "D’attendre le dernier tramway"
+       ],
+       "why": {
+        "en": "The driver « peut s’arrêter plus près de votre rue »: people do not have to get off at a normal stop. For the price, nothing changes: it is « le même ticket ».",
+        "fr": "Le conducteur « peut s’arrêter plus près de votre rue » : on n’est pas obligé de descendre à un arrêt. Pour le prix, rien ne change : c’est « le même ticket »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hospital visit",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the front desk of a hospital",
+       "fr": "À l’accueil d’un hôpital"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Bonjour, je viens voir ma grand-mère, Odile Fabre."
+       },
+       {
+        "v": "f1",
+        "t": "Chambre deux cent quatre, au deuxième étage. Mais… vous ne pouvez pas monter avec ces fleurs. C’est interdit dans les chambres."
+       },
+       {
+        "v": "m2",
+        "t": "Oh, je ne savais pas. Et les chocolats ?"
+       },
+       {
+        "v": "f1",
+        "t": "Les chocolats, oui, bien sûr !"
+       },
+       {
+        "v": "m2",
+        "t": "Bon, alors, tenez, les fleurs, elles sont pour vous."
+       },
+       {
+        "v": "f1",
+        "t": "Oh, comme c’est gentil !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que fait l’homme de ses fleurs ?",
+       "options": [
+        "Il les offre à l’employée.",
+        "Il les donne à sa grand-mère.",
+        "Il les laisse dans la chambre.",
+        "Il les rapporte au magasin."
+       ],
+       "why": {
+        "en": "Flowers are not allowed upstairs, so he gives them to the woman at the desk: « elles sont pour vous ». His grandmother will only get « les chocolats ».",
+        "fr": "Les fleurs sont interdites en haut, alors il les donne à la dame de l’accueil : « elles sont pour vous ». Sa grand-mère, elle, aura seulement « les chocolats »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "work",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message from a colleague",
+       "fr": "Un message d’un collègue"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Salut, Romain, c’est Moussa. Demain matin, je suis chez le dentiste, et le camion de légumes arrive à six heures et demie, pas à huit heures. Tu peux venir ouvrir la porte ? La clé est chez la gardienne. Moi, je serai là vers dix heures, et tu pourras partir plus tôt. Merci beaucoup !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Moussa demande à Romain ?",
+       "options": [
+        "De commencer plus tôt demain",
+        "De l’accompagner chez le dentiste",
+        "De rendre la clé à la gardienne",
+        "D’aller acheter des légumes"
+       ],
+       "why": {
+        "en": "The lorry comes « à six heures et demie, pas à huit heures », and Romain must « ouvrir la porte »: his day begins earlier. Moussa goes to the dentist alone.",
+        "fr": "Le camion arrive « à six heures et demie, pas à huit heures », et Romain doit « ouvrir la porte » : sa journée commence plus tôt. Chez le dentiste, Moussa va tout seul."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Vous allez entendre sept documents : des conversations, le début d’une visite, un message, une annonce et des émissions de radio. Écoutez chaque document une seule fois, puis la question, et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "boarding school",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A mother and her son, on a Friday evening",
+       "fr": "Une mère et son fils, un vendredi soir"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Alors, Étienne, cette première semaine à l’internat ?"
+       },
+       {
+        "v": "m2",
+        "t": "Franchement, ça va. On est trois dans la chambre, et il y a un gars de Nancy qui joue de la guitare."
+       },
+       {
+        "v": "f1",
+        "t": "Et le travail ?"
+       },
+       {
+        "v": "m2",
+        "t": "Justement ! Ici, je mettais deux heures à faire mes devoirs, avec la télé et mon téléphone à côté. Là-bas, à dix-huit heures, on nous met tous dans une salle, les téléphones dans une boîte, et à dix-neuf heures, j’ai fini."
+       },
+       {
+        "v": "f1",
+        "t": "Moi qui croyais que tu te plaindrais des repas…"
+       },
+       {
+        "v": "m2",
+        "t": "Ah, les repas, j’allais y venir ! Tu me fais un gratin, dimanche ?"
+       },
+       {
+        "v": "f1",
+        "t": "D’accord. Donc, tu y retournes ?"
+       },
+       {
+        "v": "m2",
+        "t": "Oui. Mais ne dis pas à papa qu’il avait raison !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qu’Étienne apprécie à l’internat ?",
+       "options": [
+        "Il travaille plus vite qu’à la maison.",
+        "Il mange mieux que chez ses parents.",
+        "Il a une chambre pour lui tout seul.",
+        "Il peut enfin apprendre la guitare."
+       ],
+       "why": {
+        "en": "At home his homework took « deux heures »; there he begins at six and « à dix-neuf heures, j’ai fini ». The meals are the thing he does not like, since he asks his mother for « un gratin ».",
+        "fr": "À la maison, il mettait « deux heures » ; là-bas, il commence à dix-huit heures et « à dix-neuf heures, j’ai fini ». Les repas, eux, ne lui plaisent pas : il demande « un gratin » à sa mère."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "leisure and energy",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A report from an ice rink in Geneva, in July",
+       "fr": "Un reportage dans une patinoire de Genève, en juillet"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Il fait trente-trois degrés à Genève, et pourtant, devant la patinoire des Marronniers, on fait la queue avec des gants et un bonnet. Autrefois, elle fermait de mai à septembre, parce que garder de la glace en été coûtait trop cher. Mais depuis deux ans, la chaleur que rejettent ses machines n’est plus perdue : elle passe sous la rue et chauffe l’eau de la piscine d’en face. Les deux bâtiments partagent donc la facture. Et les clients ? « Beaucoup ne savent pas patiner, sourit Antoine, le moniteur. Ils viennent s’asseoir au frais, avec un livre. Au bout d’une semaine, je finis par leur prêter des patins. »"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui permet à la patinoire de rester ouverte en été ?",
+       "options": [
+        "Un échange d’énergie avec un autre lieu",
+        "Un prix d’entrée plus élevé qu’avant",
+        "De nouvelles machines plus économes",
+        "Un plus grand nombre de bons patineurs"
+       ],
+       "why": {
+        "en": "The heat of the machines « chauffe l’eau de la piscine d’en face », and the two places « partagent donc la facture ». The machines are not said to be new, and many visitors « ne savent pas patiner ».",
+        "fr": "La chaleur des machines « chauffe l’eau de la piscine d’en face », et les deux lieux « partagent donc la facture ». On ne dit pas que les machines sont neuves, et beaucoup de clients « ne savent pas patiner »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "tourism",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "The start of a walk through Nantes",
+       "fr": "Le début d’une promenade dans Nantes"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Bonjour ! Moi, c’est Irène. Je préfère vous le dire tout de suite : je suis bénévole, et je ne suis pas historienne. J’ai conduit le tramway à Nantes pendant trente-quatre ans. Alors, si vous voulez des dates et des rois, le château est ouvert jusqu’à dix-huit heures, et les guides y sont excellents. Avec moi, vous verrez plutôt la cour où l’on fabriquait des biscuits, le café où les ouvriers attendaient leur paie, et un banc où il s’est passé des choses… mais ça, je vous le raconterai sur place ! Ça dure deux heures, et on s’arrête quand on a mal aux pieds. Allez, en route !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que propose Irène aux visiteurs ?",
+       "options": [
+        "De découvrir la vie des gens d’ici",
+        "D’apprendre les grandes dates de la ville",
+        "De visiter le château avec un professionnel",
+        "De faire le tour de la ville en tramway"
+       ],
+       "why": {
+        "en": "She shows a yard, a café « où les ouvriers attendaient leur paie », a bench: places of ordinary people. For « des dates et des rois », she sends the visitors to the castle.",
+        "fr": "Elle montre une cour, un café « où les ouvriers attendaient leur paie », un banc : des lieux de tous les jours. Pour « des dates et des rois », elle envoie les visiteurs au château."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "renting",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A former tenant leaves a message for his landlady",
+       "fr": "Un ancien locataire laisse un message à la propriétaire"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Bonjour, madame, c’est Ousmane Barry, votre ancien locataire de la rue des Tanneurs. Je vous appelle au sujet du dépôt de garantie. J’ai bien reçu votre virement, mais il manque deux cents euros. Dans votre lettre, vous parlez d’une tache sur la moquette de la chambre. Or, cette tache était déjà là quand je suis arrivé ! Elle est notée dans l’état des lieux d’entrée, page deux, et nous l’avons signé ensemble. Vous avez peut-être confondu avec l’appartement du dessus. Je vous envoie une photo du document dès ce soir. Rappelez-moi quand vous l’aurez reçue. Merci, et bonne fin de journée !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Ousmane laisse-t-il ce message ?",
+       "options": [
+        "Il veut récupérer le reste de son argent.",
+        "Il veut s’excuser d’avoir taché la moquette.",
+        "Il voudrait louer l’appartement du dessus.",
+        "Il a perdu l’état des lieux d’entrée."
+       ],
+       "why": {
+        "en": "He got his deposit back, « mais il manque deux cents euros », and he wants them back. He does not say sorry for the stain: it « était déjà là » when he moved in.",
+        "fr": "On lui a rendu son dépôt, « mais il manque deux cents euros », et il les réclame. Il ne s’excuse pas pour la tache : elle « était déjà là » à son arrivée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "job hunting",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the job centre",
+       "fr": "Dans une agence pour l’emploi"
+      },
+      "lines": [
+       {
+        "v": "m3",
+        "t": "Bon, Fatou, votre CV est clair. Mais il y a un trou de trois ans, après la boulangerie. Que s’est-il passé ?"
+       },
+       {
+        "v": "f2",
+        "t": "Rien de spécial… J’élevais mes enfants."
+       },
+       {
+        "v": "m3",
+        "t": "Et c’est tout ?"
+       },
+       {
+        "v": "f2",
+        "t": "Je m’occupais aussi des repas d’une association. Cinquante assiettes, tous les samedis. Mais ce n’était pas payé !"
+       },
+       {
+        "v": "m3",
+        "t": "Et qui faisait les achats, qui appelait les fournisseurs, qui répartissait le travail ?"
+       },
+       {
+        "v": "f2",
+        "t": "Ben… moi."
+       },
+       {
+        "v": "m3",
+        "t": "Eh bien, l’annonce demande justement quelqu’un qui sait gérer un stock et une équipe. Vous voyez où je veux en venir ?"
+       },
+       {
+        "v": "f2",
+        "t": "Vous voulez que je mette ça dans mon CV ? Même sans fiche de paie ?"
+       },
+       {
+        "v": "m3",
+        "t": "Tout en haut, même !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quel conseil Fatou reçoit-elle ?",
+       "options": [
+        "Mettre en avant son travail bénévole",
+        "Expliquer qu’elle a arrêté pour ses enfants",
+        "Retourner travailler dans une boulangerie",
+        "Chercher un emploi mieux payé que l’ancien"
+       ],
+       "why": {
+        "en": "She ran the meals of an association for free, « ce n’était pas payé », and the adviser wants it « tout en haut » of her CV. She mentions her children herself; he does not ask her to write it.",
+        "fr": "Elle gérait les repas d’une association, « ce n’était pas payé », et le conseiller veut voir cela « tout en haut » du CV. Ses enfants, c’est elle qui en parle ; il ne lui demande pas de l’écrire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "library",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "station",
+      "scene": {
+       "en": "An announcement in a public library",
+       "fr": "Une annonce dans une médiathèque"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Chers lecteurs, votre attention, s’il vous plaît. Samedi soir, votre médiathèque ferme pour six semaines, avant de rouvrir dans un bâtiment tout neuf, place du Marché. D’ici là, nous avons un service à vous demander. D’habitude, vous pouvez prendre dix livres à la fois. Cette semaine, il n’y a plus de limite : prenez-en vingt, trente, remplissez vos valises ! Vous les rendrez directement à la nouvelle adresse, à partir du quatre mai. Nous avons soixante mille livres sur nos étagères, et chaque roman qui dort chez vous est un roman que nous n’aurons pas à mettre en carton. Merci, et bonne lecture !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi peut-on prendre plus de livres cette semaine ?",
+       "options": [
+        "Pour alléger le déménagement",
+        "Pour attirer de nouveaux lecteurs",
+        "Pour se débarrasser de vieux romans",
+        "Pour essayer un nouveau règlement"
+       ],
+       "why": {
+        "en": "The library is moving, and each book at a reader’s home is a book « que nous n’aurons pas à mettre en carton ». It does not want to get rid of old novels: people bring them back « à la nouvelle adresse ».",
+        "fr": "La médiathèque change de bâtiment, et chaque livre chez un lecteur est un livre « que nous n’aurons pas à mettre en carton ». Elle ne se débarrasse pas des vieux romans : on les rend « à la nouvelle adresse »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town and nature",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "The local news on the radio",
+       "fr": "Les nouvelles locales à la radio"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Des tomates devant un garage, du jasmin autour d’un poteau : à Angers, les habitants ont désormais le droit de planter devant chez eux. La demande tient sur une page, et c’est la ville qui vient ouvrir le trottoir et apporter la terre. En échange, il faut arroser, ne pas employer de produits chimiques et laisser passer les poussettes. Paulette, soixante-quinze ans, a choisi des roses. « J’avais peur des chiens, dit-elle, mais c’est mon voisin qui m’a causé le plus de soucis : il coupait mes fleurs pour sa femme ! Je lui ai montré le formulaire. Maintenant, il a son propre jardin, un mètre plus loin. »"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "À quoi les habitants s’engagent-ils ?",
+       "options": [
+        "À entretenir les plantes sans polluer",
+        "À enlever eux-mêmes une partie du trottoir",
+        "À partager leurs fleurs avec les voisins",
+        "À planter des fleurs plutôt que des légumes"
+       ],
+       "why": {
+        "en": "« Il faut arroser » and « ne pas employer de produits chimiques »: they look after the plants without polluting. Opening the pavement is not their job: « c’est la ville qui vient ouvrir le trottoir ».",
+        "fr": "« Il faut arroser » et « ne pas employer de produits chimiques » : ils s’occupent des plantes sans polluer. Le trottoir, ce n’est pas leur travail : « c’est la ville qui vient ouvrir le trottoir »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Pour finir, voici quatre documents plus longs, où tout n’est pas dit directement. Écoutez chacun une seule fois, puis la question, et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "clothes",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "An interview with a woman who rents out clothes",
+       "fr": "Une interview sur la location de vêtements"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Noémie, vous louez des robes, des vestes, des manteaux. C’est une façon de s’habiller sans polluer ?"
+       },
+       {
+        "v": "f1",
+        "t": "C’est ce que disait ma vitrine, au début. J’ai effacé la phrase."
+       },
+       {
+        "v": "m4",
+        "t": "Pourquoi donc ?"
+       },
+       {
+        "v": "f1",
+        "t": "Parce qu’un soir, j’ai regardé le compte de ma meilleure cliente. Quatre tenues par semaine, livrées, lavées, repassées, reprises, et elle en achetait toujours autant ! Je l’aime beaucoup, mais ensemble, nous ne sauvons rien du tout."
+       },
+       {
+        "v": "m4",
+        "t": "Alors, à quoi bon ?"
+       },
+       {
+        "v": "f1",
+        "t": "Il y a les autres ! Le monsieur qui va au mariage de son frère, et qui aurait acheté un costume pour le laisser vingt ans au fond d’un placard. Celui-là, quand il me rapporte sa veste, je me dis que j’ai servi à quelque chose."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "D’après Noémie, quand la location est-elle vraiment utile ?",
+       "options": [
+        "Quand elle évite un achat qui servirait peu",
+        "Quand les vêtements sont livrés à domicile",
+        "Quand les clients reviennent chaque semaine",
+        "Quand la tenue est lavée sans polluer"
+       ],
+       "why": {
+        "en": "She is proud of the man who would have bought a suit « pour le laisser vingt ans au fond d’un placard ». Her best customer comes every week but buys « toujours autant »: with her, « nous ne sauvons rien ».",
+        "fr": "Elle est fière du monsieur qui aurait acheté un costume « pour le laisser vingt ans au fond d’un placard ». Sa meilleure cliente loue chaque semaine, mais achète « toujours autant » : avec elle, « nous ne sauvons rien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "childcare at work",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two colleagues talk about a nursery place",
+       "fr": "Deux collègues parlent d’une place en crèche"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Félicitations, Amina ! Il paraît que tu as une place à la crèche de l’entreprise."
+       },
+       {
+        "v": "f2",
+        "t": "Oui, ils m’ont appelée hier. À trois minutes de mon bureau, ouverte jusqu’à dix-neuf heures, et moitié moins chère que ma nourrice."
+       },
+       {
+        "v": "m2",
+        "t": "Et tu fais cette tête-là ?"
+       },
+       {
+        "v": "f2",
+        "t": "J’ai demandé à réfléchir. Tu te souviens de Chloé, au troisième ? L’an dernier, elle avait trouvé un poste ailleurs, bien mieux payé. Et puis elle a compté : plus de crèche, et deux ans d’attente à la mairie. Elle est toujours au troisième."
+       },
+       {
+        "v": "m2",
+        "t": "Elle s’y plaît peut-être…"
+       },
+       {
+        "v": "f2",
+        "t": "Demande-lui ! Non, c’est un beau cadeau, je ne dis pas le contraire. J’aimerais seulement pouvoir changer de bureau un jour sans que ma fille change de lit."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui fait hésiter Amina ?",
+       "options": [
+        "Elle craint d’avoir du mal à quitter l’entreprise.",
+        "Elle trouve les horaires de la crèche trop courts.",
+        "Elle devrait payer davantage qu’aujourd’hui.",
+        "Elle préfère attendre une place à la mairie."
+       ],
+       "why": {
+        "en": "Chloé stayed because she would have lost the nursery, and Amina wants to « changer de bureau un jour sans que ma fille change de lit ». The price is good: « moitié moins chère que ma nourrice ».",
+        "fr": "Chloé est restée pour ne pas perdre la crèche, et Amina veut « changer de bureau un jour sans que ma fille change de lit ». Le prix est intéressant : « moitié moins chère que ma nourrice »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "unusual jobs",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A former lighthouse keeper on the radio",
+       "fr": "Un ancien gardien de phare à la radio"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Yann, vous avez été l’un des derniers gardiens de phare. Toutes ces cartes postales, avec la tempête et le gardien à sa porte, ça vous agace ?"
+       },
+       {
+        "v": "m3",
+        "t": "Elles m’amusent. On me demande toujours si j’avais peur des vagues. Les vagues, on ferme les volets, et on va se coucher. Ce qu’on oublie sur les cartes postales, c’est le collègue."
+       },
+       {
+        "v": "f4",
+        "t": "Le collègue ?"
+       },
+       {
+        "v": "m3",
+        "t": "On était deux, pendant deux semaines, dans une tour large comme un petit salon. S’il sifflait en épluchant les pommes de terre, eh bien, il sifflait pendant deux semaines ! J’en ai connu qui s’écrivaient sur une ardoise pour ne plus se parler. Et quand la mer empêchait la relève, on repartait pour huit jours. On dit que c’était un métier de solitaire… J’aurais bien voulu !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui était le plus dur, selon Yann ?",
+       "options": [
+        "Vivre si longtemps avec quelqu’un d’autre",
+        "Passer des semaines entières tout seul",
+        "Entendre le bruit des tempêtes la nuit",
+        "Manquer de provisions par gros temps"
+       ],
+       "why": {
+        "en": "What people forget is « le collègue »: two men in a tiny tower, who sometimes « s’écrivaient » so as not to talk. He would have liked to be alone, « j’aurais bien voulu », and the waves did not stop him sleeping.",
+        "fr": "Ce qu’on oublie, c’est « le collègue » : deux hommes dans une tour minuscule, qui parfois « s’écrivaient » pour ne plus se parler. Être seul, « j’aurais bien voulu », dit-il ; et les vagues ne l’empêchaient pas de dormir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family history",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "An archivist welcomes visitors",
+       "fr": "Une archiviste accueille des visiteurs"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Bienvenue aux archives ! Autant vous prévenir : si vous espérez un duc ou une princesse, vous risquez d’être déçus. Les familles nous arrivent avec une belle histoire, un château perdu aux cartes, un ancêtre pirate, et elles repartent avec cinq générations de paysans qui signaient d’une croix. Il y en a qui referment le registre. Ils ont tort. Regardez ce maçon : un matin de mille huit cent quarante-sept, il vient déclarer sa fille, et, pour la première fois dans sa famille, quelqu’un écrit son nom en entier. L’écriture tremble, il y a une tache. Je connais des descendants de marquis qui n’ont rien d’aussi beau dans leurs papiers. Alors, ne vous demandez pas si vos ancêtres ont été importants. Demandez-vous ce qui, un jour, a été important pour eux."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quel conseil l’archiviste donne-t-elle à ses visiteurs ?",
+       "options": [
+        "S’intéresser aussi aux vies modestes",
+        "Remonter le plus loin possible dans le temps",
+        "Chercher d’abord un ancêtre célèbre",
+        "Se méfier des signatures peu lisibles"
+       ],
+       "why": {
+        "en": "The most beautiful page for her is that of a mason who writes « son nom en entier » for the first time: a humble life deserves attention. Those who hope for « un duc ou une princesse » may well be disappointed.",
+        "fr": "Pour elle, la plus belle page est celle d’un maçon qui écrit pour la première fois « son nom en entier » : une vie simple mérite l’attention. Ceux qui espèrent « un duc ou une princesse » risquent d’être déçus."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

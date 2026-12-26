@@ -1,0 +1,67 @@
+{
+  "id": "dictation-a1-1",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A1",
+  "n": 1,
+  "seconds": 480,
+  "theme": {
+    "en": "A short description: my street and my friend across the road",
+    "fr": "Une petite description : ma rue et mon amie d’en face"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a short, quiet street with three small rounded houses in cream, cobalt and coral, a bakery with a saffron awning and two round loaves in the window, two tall smooth trees, a small bench, clear morning light. One short headline in bold cream letters at the top: \"MA RUE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Ma rue",
+  "text": "J’habite dans une petite rue calme. | Il y a une boulangerie, | une école | et deux grands arbres. | Mon amie Louise | habite en face. | Le samedi, | nous allons ensemble au parc. | J’aime ma rue !",
+  "given": ["Louise"],
+  "traps": [
+    {
+      "word": "J’habite",
+      "why": {
+        "en": "« Je » becomes « j’ » before a vowel or a silent h. You do not hear the h of « habiter », but you must write it.",
+        "fr": "« Je » devient « j’ » devant une voyelle ou un h muet. On n’entend pas le h de « habiter », mais il faut l’écrire."
+      }
+    },
+    {
+      "word": "petite rue",
+      "why": {
+        "en": "« Rue » is a feminine noun: « une rue ». So the adjective takes an e: « petite ». You hear the last t.",
+        "fr": "« Rue » est un nom féminin : « une rue ». L’adjectif prend donc un e : « petite ». On entend le dernier t."
+      }
+    },
+    {
+      "word": "Il y a",
+      "why": {
+        "en": "These are three small words: « il », « y », « a ». Here « a » is the verb « avoir », so it has no accent.",
+        "fr": "Ce sont trois petits mots : « il », « y », « a ». Ici, « a » est le verbe « avoir » : il n’a pas d’accent."
+      }
+    },
+    {
+      "word": "école",
+      "why": {
+        "en": "« École » begins with é, with an acute accent. There is only one l, and an e at the end that you do not hear.",
+        "fr": "« École » commence par é, avec un accent aigu. Il y a un seul l, et un e à la fin qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "deux grands arbres",
+      "why": {
+        "en": "There are two trees, so we add an s to « grand » and to « arbre ». You hear the s of « grands » before « arbres »: it sounds like z.",
+        "fr": "Il y a deux arbres : on met un s à « grand » et à « arbre ». On entend le s de « grands » devant « arbres » : il se prononce z."
+      }
+    },
+    {
+      "word": "Mon amie",
+      "why": {
+        "en": "Louise is a woman: « amie » takes an e. But before a vowel we say « mon », not « ma »: « mon amie ».",
+        "fr": "Louise est une femme : « amie » prend un e. Mais devant une voyelle, on dit « mon », et non « ma » : « mon amie »."
+      }
+    },
+    {
+      "word": "nous allons",
+      "why": {
+        "en": "With « nous », the verb ends in -ons: « nous allons ». Write two l, and do not forget the s at the end.",
+        "fr": "Avec « nous », le verbe se termine par -ons : « nous allons ». Il y a deux l, et un s à la fin qu’on n’entend pas."
+      }
+    }
+  ]
+}

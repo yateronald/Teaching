@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-10",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 10,
+ "seconds": 900,
+ "theme": {
+  "en": "A recycling plant, a music festival, a sewing workshop and a community garage: agreement, the past, result and concession",
+  "fr": "Une usine de recyclage, un festival de musique, un atelier de couture et un garage solidaire : accords, passé, conséquence et concession"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small rounded cobalt car with its front hood wide open, a neat round nest with three cream eggs resting inside where the engine should be, a coral toolbox and a saffron spanner beside it, soft studio light. One short headline in bold cream letters on the right: \"SOUS LE CAPOT\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "missed bus",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Trop tard, Marc : le bus ___ partir. Le prochain passe à 18 heures.",
+       "options": [
+        "vient de",
+        "va",
+        "est venu",
+        "vient"
+       ],
+       "point": {
+        "en": "The recent past: venir de + infinitive",
+        "fr": "Le passé récent : venir de + infinitif"
+       },
+       "why": {
+        "en": "« Venir de » + infinitive is for something that has just happened: the bus left a moment ago (« trop tard »). « Va partir » would mean that it is still there.",
+        "fr": "« Venir de » + infinitif exprime un passé tout proche : le bus est parti il y a un instant (« trop tard »). « Va partir » dirait qu’il est encore là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "weekend trip",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Zoé et sa mère ___ de Bruxelles dimanche soir, très fatiguées.",
+       "options": [
+        "sont rentrées",
+        "ont rentré",
+        "sont rentrés",
+        "ont rentrées"
+       ],
+       "point": {
+        "en": "The passé composé with être",
+        "fr": "Le passé composé avec être"
+       },
+       "why": {
+        "en": "« Rentrer de Bruxelles », to come back, takes « être » in the passé composé, and the participle agrees with the subject: two women, so « rentrées ».",
+        "fr": "« Rentrer de Bruxelles », c’est-à-dire revenir, se conjugue avec « être » au passé composé, et le participe s’accorde avec le sujet : deux femmes, donc « rentrées »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "garage prices",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au garage solidaire, les réparations coûtent ___ cher que dans les autres garages.",
+       "options": [
+        "moins",
+        "moins de",
+        "le moins",
+        "peu"
+       ],
+       "point": {
+        "en": "Comparing: moins… que",
+        "fr": "La comparaison : moins… que"
+       },
+       "why": {
+        "en": "« Moins cher que » compares two prices. « Moins de » goes before a noun, « moins de clients », and « le moins » is a superlative: « le garage le moins cher de la ville ».",
+        "fr": "« Moins cher que » compare deux prix. « Moins de » se place devant un nom, « moins de clients », et « le moins » est un superlatif : « le garage le moins cher de la ville »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "doctor",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dites au médecin ___ vous inquiète, même si cela vous paraît sans importance.",
+       "options": [
+        "ce qui",
+        "ce que",
+        "qu’est-ce qui",
+        "quoi"
+       ],
+       "point": {
+        "en": "Ce qui or ce que",
+        "fr": "Ce qui ou ce que"
+       },
+       "why": {
+        "en": "Something worries you: « ce qui » is the subject of « inquiète ». « Ce que » would be an object, « ce que vous ressentez », and « qu’est-ce qui » is for a direct question.",
+        "fr": "Quelque chose vous inquiète : « ce qui » est le sujet de « inquiète ». « Ce que » serait un complément, « ce que vous ressentez », et « qu’est-ce qui » sert à poser une question directe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dressmaking",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Toutes les robes que Clémence a ___ cet hiver ont trouvé un acheteur.",
+       "options": [
+        "cousues",
+        "cousu",
+        "cousus",
+        "cousue"
+       ],
+       "point": {
+        "en": "Participle agreement with avoir",
+        "fr": "L’accord du participe passé avec avoir"
+       },
+       "why": {
+        "en": "With « avoir », the participle agrees with a direct object placed before it: « que » stands for « les robes », feminine plural. It never agrees with the subject, « Clémence ».",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant lui : « que » représente « les robes », féminin pluriel. Il ne s’accorde jamais avec le sujet, « Clémence »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "late work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Émile était épuisé : la veille, il ___ jusqu’à trois heures du matin pour finir son rapport.",
+       "options": [
+        "avait travaillé",
+        "a travaillé",
+        "travaillait",
+        "aura travaillé"
+       ],
+       "point": {
+        "en": "The plus-que-parfait: earlier in the past",
+        "fr": "Le plus-que-parfait : avant dans le passé"
+       },
+       "why": {
+        "en": "« La veille » places the work before the tiredness, which is already in the past (« était »): plus-que-parfait, « avait travaillé ». « A travaillé » would go with « hier » and « Émile est épuisé ».",
+        "fr": "« La veille » place le travail avant la fatigue, déjà au passé (« était ») : plus-que-parfait, « avait travaillé ». « A travaillé » irait avec « hier » et « Émile est épuisé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bottle collection",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le mois dernier, deux tonnes de bouteilles ___ à l’usine de recyclage par des écoliers.",
+       "options": [
+        "ont été apportées",
+        "ont apporté",
+        "sont apportées",
+        "ont été apporté"
+       ],
+       "point": {
+        "en": "The passive in the past",
+        "fr": "La voix passive au passé"
+       },
+       "why": {
+        "en": "The children do the action, and « par des écoliers » shows a passive: « être » + participle, which agrees with « tonnes ». « Le mois dernier » calls for the passé composé, « ont été ».",
+        "fr": "Ce sont les écoliers qui agissent, et « par des écoliers » signale un passif : « être » + participe, accordé avec « tonnes ». « Le mois dernier » demande le passé composé, « ont été »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "insurance claim",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "N’___ reçu aucune réponse de son assurance, Solène a écrit au médiateur.",
+       "options": [
+        "ayant",
+        "étant",
+        "avoir",
+        "avait"
+       ],
+       "point": {
+        "en": "The compound participle",
+        "fr": "Le participe composé"
+       },
+       "why": {
+        "en": "« N’ayant reçu aucune réponse » gives a cause that is already complete: « comme elle n’avait reçu aucune réponse ». « Recevoir » takes « avoir », so « étant » is impossible.",
+        "fr": "« N’ayant reçu aucune réponse » donne une cause déjà accomplie : « comme elle n’avait reçu aucune réponse ». « Recevoir » se conjugue avec « avoir », donc « étant » est impossible."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "building noise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le bruit du chantier est devenu insupportable, ___ plusieurs locataires sont partis dormir à l’hôtel.",
+       "options": [
+        "au point que",
+        "parce que",
+        "sans que",
+        "à condition que"
+       ],
+       "point": {
+        "en": "An extreme result: au point que",
+        "fr": "Une conséquence extrême : au point que"
+       },
+       "why": {
+        "en": "The nights at the hotel are the result of the noise: « au point que » introduces an extreme consequence, with the indicative « sont partis ». « Parce que » would make them the cause of the noise.",
+        "fr": "Les nuits à l’hôtel sont le résultat du bruit : « au point que » introduit une conséquence extrême, avec l’indicatif « sont partis ». « Parce que » en ferait la cause du bruit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "concert",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est dommage que tu ___ jusqu’à la fin du concert, hier : ils ont joué trois chansons de plus.",
+       "options": [
+        "ne sois pas resté",
+        "n’es pas resté",
+        "ne restes pas",
+        "n’étais pas resté"
+       ],
+       "point": {
+        "en": "The past subjunctive after a feeling",
+        "fr": "Le subjonctif passé après un sentiment"
+       },
+       "why": {
+        "en": "« C’est dommage que » takes the subjunctive, and « hier » speaks of a finished fact: past subjunctive, « ne sois pas resté ». « Ne restes pas » would be about today.",
+        "fr": "« C’est dommage que » demande le subjonctif, et « hier » parle d’un fait accompli : subjonctif passé, « ne sois pas resté ». « Ne restes pas » parlerait d’aujourd’hui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "training course",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Zoé regrette de ne pas ___ à temps : la formation est déjà complète.",
+       "options": [
+        "s’être inscrite",
+        "s’avoir inscrite",
+        "s’être inscrit",
+        "s’inscrire"
+       ],
+       "point": {
+        "en": "The past infinitive of a reflexive verb",
+        "fr": "L’infinitif passé d’un verbe pronominal"
+       },
+       "why": {
+        "en": "She regrets something past (« déjà complète »), hence the past infinitive. « S’inscrire » takes « être », and the participle agrees with Zoé: « s’être inscrite ».",
+        "fr": "Elle regrette un fait passé (« déjà complète »), d’où l’infinitif passé. « S’inscrire » se conjugue avec « être », et le participe s’accorde avec Zoé : « s’être inscrite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "under the hood",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En soulevant le capot, ___.",
+       "options": [
+        "Marc a découvert un nid d’oiseau",
+        "un nid d’oiseau est apparu à Marc",
+        "un nid d’oiseau attendait Marc",
+        "il y avait un nid d’oiseau"
+       ],
+       "point": {
+        "en": "The subject of « en » + participle",
+        "fr": "Le sujet du gérondif"
+       },
+       "why": {
+        "en": "In careful French, « en soulevant » has the same subject as the main verb: it is Marc who lifts the hood. With « un nid d’oiseau » as the subject, the nest would be lifting it!",
+        "fr": "Dans la langue soignée, « en soulevant » a le même sujet que le verbe principal : c’est Marc qui soulève le capot. Avec « un nid d’oiseau » pour sujet, c’est le nid qui le soulèverait !"
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "festival volunteers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les musiciens étaient épuisés ; la plupart ___ pourtant jusqu’à l’aube pour ranger la scène.",
+       "options": [
+        "sont restés",
+        "est restée",
+        "est resté",
+        "sont restées"
+       ],
+       "point": {
+        "en": "Agreement with la plupart",
+        "fr": "L’accord avec la plupart"
+       },
+       "why": {
+        "en": "« La plupart » stands for « la plupart des musiciens »: the verb and the participle agree with this noun, masculine plural. The feminine « la » does not count.",
+        "fr": "« La plupart » résume « la plupart des musiciens » : le verbe et le participe s’accordent avec ce nom, masculin pluriel. Le féminin de « la » ne compte pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "praise at work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Être félicitée pour une erreur, voilà bien ___ Clémence ne s’attendait pas !",
+       "options": [
+        "ce à quoi",
+        "ce dont",
+        "ce que",
+        "à ce que"
+       ],
+       "point": {
+        "en": "Ce à quoi or ce dont",
+        "fr": "Ce à quoi ou ce dont"
+       },
+       "why": {
+        "en": "We say « s’attendre à quelque chose »: the preposition goes between « ce » and the relative pronoun, « ce à quoi ». « Ce dont » goes with a verb followed by « de »: « ce dont elle rêvait ».",
+        "fr": "On dit « s’attendre à quelque chose » : la préposition se place entre « ce » et le relatif, « ce à quoi ». « Ce dont » va avec un verbe suivi de « de » : « ce dont elle rêvait »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "mending jeans",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Atelier du mardi",
+      "text": "Votre jean est troué ? Ne le jetez pas : venez le réparer avec Clémence, mardi à 18 h 30. ____ (1) choisi un joli tissu, vous y découperez une pièce, puis vous la coudrez à la main ou à la machine. Le matériel est fourni ; apportez seulement votre pantalon, propre et sec. Réservez vite, ____ (2) il faudra attendre le mois prochain : l’atelier ne compte que huit machines."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Après avoir",
+        "Après",
+        "Avant de",
+        "Depuis"
+       ],
+       "point": {
+        "en": "Après avoir + past participle",
+        "fr": "Après avoir + participe passé"
+       },
+       "why": {
+        "en": "First you choose the fabric, then you cut it: « après avoir » + past participle, « après avoir choisi ». « Avant de » would be followed by an infinitive: « avant de choisir ».",
+        "fr": "On choisit d’abord le tissu, puis on le découpe : « après avoir » + participe passé, « après avoir choisi ». « Avant de » serait suivi d’un infinitif : « avant de choisir »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "sinon",
+        "pourtant",
+        "d’abord",
+        "au contraire"
+       ],
+       "point": {
+        "en": "Sinon: if not",
+        "fr": "Sinon : dans le cas contraire"
+       },
+       "why": {
+        "en": "« Sinon » means « si vous ne réservez pas »: it says what will happen in that case. « Pourtant » would set two facts against each other, and there is no such contrast here.",
+        "fr": "« Sinon » veut dire « si vous ne réservez pas » : il annonce ce qui se passera dans ce cas. « Pourtant » opposerait deux faits, et rien ne s’oppose ici."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plastic recycling",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Après la poubelle jaune",
+      "text": "Que deviennent les bouteilles que nous trions ? À l’usine de recyclage de la vallée, elles sont lavées, broyées, puis fondues ; on en tire des bancs, des tuyaux et même des pulls. ____ (1) les barquettes colorées, la réponse est moins réjouissante : aucune machine ne sait encore les traiter, ____ (2) ces montagnes multicolores qui s’élèvent derrière les bâtiments. « On les garde, explique Émile, le chef d’équipe. Un jour, quelqu’un trouvera la solution. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "En ce qui concerne",
+        "En ce que concerne",
+        "Au sujet",
+        "Quant"
+       ],
+       "point": {
+        "en": "En ce qui concerne: a new subject",
+        "fr": "En ce qui concerne : passer à un autre sujet"
+       },
+       "why": {
+        "en": "From the bottles, the text turns to the trays: « en ce qui concerne » introduces this new subject and stands directly before « les ». « Quant » and « au sujet » would need a preposition: « quant aux », « au sujet des ».",
+        "fr": "Des bouteilles, le texte passe aux barquettes : « en ce qui concerne » introduit ce nouveau sujet et se place directement devant « les ». « Quant » et « au sujet » demanderaient une préposition : « quant aux », « au sujet des »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "d’où",
+        "donc",
+        "si bien que",
+        "c’est pourquoi"
+       ],
+       "point": {
+        "en": "D’où + noun: the result",
+        "fr": "D’où + nom : la conséquence"
+       },
+       "why": {
+        "en": "« D’où » introduces a result with a noun alone: « d’où ces montagnes ». « Si bien que » and « c’est pourquoi » would need a complete clause: « si bien que ces montagnes s’élèvent… ».",
+        "fr": "« D’où » introduit une conséquence avec un nom seul : « d’où ces montagnes ». « Si bien que » et « c’est pourquoi » demanderaient une phrase complète : « si bien que ces montagnes s’élèvent… »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "community garage",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Petits miracles, rue des Forges",
+      "text": "____ (1) modestes que soient ses moyens, le garage solidaire de la rue des Forges accomplit chaque semaine de petits miracles. On y remet en état des voitures condamnées ailleurs, et chacun paie selon ce qu’il gagne. Mais les habitués le savent : la mécanique n’est qu’un prétexte. Beaucoup poussent la porte alors que leur voiture roule fort bien, ____ (2) pour échanger trois mots avec Solène et repartir un peu moins seuls qu’ils n’étaient venus."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Si",
+        "Quelques",
+        "Quels",
+        "Tant"
+       ],
+       "point": {
+        "en": "Si + adjective + que: concession",
+        "fr": "Si + adjectif + que : la concession"
+       },
+       "why": {
+        "en": "« Si » + adjective + « que » + subjunctive expresses a concession: its means are very small, and yet it works « de petits miracles ». « Quelque modestes que » would be right too, but without s: here it is an adverb.",
+        "fr": "« Si » + adjectif + « que » + subjonctif exprime une concession : ses moyens sont très faibles, et il accomplit pourtant « de petits miracles ». « Quelque modestes que » conviendrait aussi, mais sans s : c’est alors un adverbe."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "ne serait-ce que",
+        "quoi que ce soit",
+        "quand bien même",
+        "à moins que"
+       ],
+       "point": {
+        "en": "Ne serait-ce que: if only",
+        "fr": "Ne serait-ce que : même si c’est seulement"
+       },
+       "why": {
+        "en": "« Ne serait-ce que » means « même si c’est seulement »: a few words are reason enough to come, since « leur voiture roule fort bien ». « Quand bien même » must be followed by a conjugated verb.",
+        "fr": "« Ne serait-ce que » veut dire « même si c’est seulement » : quelques mots suffisent comme raison de venir, puisque « leur voiture roule fort bien ». « Quand bien même » doit être suivi d’un verbe conjugué."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

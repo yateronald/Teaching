@@ -1,0 +1,1002 @@
+{
+ "id": "vocabulary-tef-full-1",
+ "skill": "vocabulary",
+ "exam": "tef-full",
+ "n": 1,
+ "seconds": 1800,
+ "theme": {
+  "en": "A violin among the cardboard, a concert without power, a study of queues, a man who turns the pages",
+  "fr": "Un violon parmi les cartons, un concert sans courant, une étude sur les files d’attente, un tourneur de pages"
+ },
+ "cover": "An open cobalt violin case with a coral violin lying inside, travelling on a wide cream conveyor belt between a few plain saffron cartons, a crushed tin can and two glass-like blue bottles, all without labels. 3D matte geometric blocks and objects on a deep navy background, navy, cobalt, coral, saffron and cream, soft studio light. One short headline at the top in bold cream letters: \"L’ÉTUI À VIOLON\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Vocabulary, questions 1 to 14: complete the sentence",
+    "fr": "Lexique, questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il fait moins cinq ce matin : marche doucement, le trottoir est très ___.",
+       "options": [
+        "glissant",
+        "mouillé",
+        "étroit",
+        "bruyant"
+       ],
+       "point": {
+        "en": "Weather and what it does",
+        "fr": "La météo et ses conséquences"
+       },
+       "why": {
+        "en": "At minus five, water turns to ice, and one can fall: the pavement is « glissant », slippery. « Mouillé » (wet) goes with rain.",
+        "fr": "À moins cinq, l’eau gèle et on peut tomber : le trottoir est « glissant ». « Mouillé » se dit après la pluie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "breakfast",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour le petit déjeuner, il reste du pain et un ___ de confiture.",
+       "options": [
+        "pot",
+        "sac",
+        "paquet",
+        "morceau"
+       ],
+       "point": {
+        "en": "Food and its container",
+        "fr": "Les aliments et leur emballage"
+       },
+       "why": {
+        "en": "Jam is sold in « un pot ». « Un paquet » is for pasta or biscuits, « un morceau » for bread, cheese or cake.",
+        "fr": "La confiture se vend dans « un pot ». On dit « un paquet » de pâtes ou de biscuits, « un morceau » de pain ou de gâteau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "calendar",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le 1er janvier est un jour ___ : presque tous les bureaux sont fermés.",
+       "options": [
+        "férié",
+        "fermé",
+        "gratuit",
+        "vide"
+       ],
+       "point": {
+        "en": "Days without work",
+        "fr": "Les jours sans travail"
+       },
+       "why": {
+        "en": "« Un jour férié »: a public holiday. The offices are « fermés », but we do not say « un jour fermé ».",
+        "fr": "« Un jour férié » est un jour de fête où l’on ne travaille pas. Les bureaux sont « fermés », mais on ne dit pas « un jour fermé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "studies",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nour fait des études de ___ : elle veut devenir avocate.",
+       "options": [
+        "droit",
+        "loi",
+        "règle",
+        "procès"
+       ],
+       "point": {
+        "en": "The names of studies",
+        "fr": "Le nom des études"
+       },
+       "why": {
+        "en": "The studies of a future « avocate » are « des études de droit ». « Une loi » is one text of law; it is not the name of the studies.",
+        "fr": "Une future « avocate » fait « des études de droit ». « Une loi » est un texte ; ce n’est pas le nom des études."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pendant le congé de Fatou, c’est Julien qui assure son ___ à l’accueil du musée.",
+       "options": [
+        "remplacement",
+        "emplacement",
+        "déplacement",
+        "placement"
+       ],
+       "point": {
+        "en": "One family of words: place",
+        "fr": "Une famille de mots : place"
+       },
+       "why": {
+        "en": "Julien does her job while she is away: « assurer un remplacement ». « Un emplacement » is a spot, « un déplacement » is a trip.",
+        "fr": "Julien fait le travail de Fatou en son absence : il « assure son remplacement ». « Un emplacement » est un lieu, « un déplacement » est un voyage."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "food-label",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Une fois la bouteille ouverte, ce jus de pomme se ___ trois jours au réfrigérateur.",
+       "options": [
+        "conserve",
+        "réserve",
+        "observe",
+        "préserve"
+       ],
+       "point": {
+        "en": "Reading a food label",
+        "fr": "Lire une étiquette"
+       },
+       "why": {
+        "en": "« Se conserver »: to stay good to eat or drink. « Réserver » is to book or to put aside; « préserver » is to protect from a danger.",
+        "fr": "« Se conserver », pour un aliment, c’est rester bon. « Réserver », c’est retenir ou mettre de côté ; « préserver », c’est protéger d’un danger."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je croyais que Samira dirigeait ce restaurant ; ___, elle y vient seulement déjeuner.",
+       "options": [
+        "en fait",
+        "en effet",
+        "d’ailleurs",
+        "par exemple"
+       ],
+       "point": {
+        "en": "En fait or en effet",
+        "fr": "En fait ou en effet"
+       },
+       "why": {
+        "en": "« Je croyais… » announces a mistake, and « en fait » gives the truth. « En effet » does the opposite: it confirms what has just been said.",
+        "fr": "« Je croyais… » annonce une erreur, et « en fait » donne la vérité. « En effet » fait le contraire : il confirme ce qu’on vient de dire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "management",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tout le monde sait qu’on l’a poussé dehors, mais le communiqué parle d’un départ « pour ___ personnelles ».",
+       "options": [
+        "convenances",
+        "connaissances",
+        "compétences",
+        "confidences"
+       ],
+       "point": {
+        "en": "Polite words that hide the truth at work",
+        "fr": "Les euphémismes du monde professionnel"
+       },
+       "why": {
+        "en": "« Pour convenances personnelles »: for reasons of one’s own. It is the set phrase of official notes, and here it politely hides that he was « poussé dehors ».",
+        "fr": "« Pour convenances personnelles » veut dire « pour des raisons privées ». Cette formule officielle cache ici, avec politesse, qu’on l’a « poussé dehors »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "town-hall",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après douze ans à la tête de la commune, la maire ne briguera pas de nouveau ___.",
+       "options": [
+        "mandat",
+        "scrutin",
+        "bulletin",
+        "décret"
+       ],
+       "point": {
+        "en": "The words of local politics",
+        "fr": "Les mots de la politique locale"
+       },
+       "why": {
+        "en": "« Briguer un mandat »: to stand for election, to seek a term of office. « Le scrutin » is the vote itself, « un bulletin » is the paper put in the ballot box.",
+        "fr": "« Briguer un mandat », c’est se présenter pour exercer une fonction. « Le scrutin » est le vote lui-même, « un bulletin » est le papier que l’on met dans l’urne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "flea-market",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le brocanteur ___ que cette montre a appartenu à un roi, mais il n’en a aucune preuve.",
+       "options": [
+        "prétend",
+        "avoue",
+        "démontre",
+        "ignore"
+       ],
+       "point": {
+        "en": "The shades of saying",
+        "fr": "Les nuances du verbe dire"
+       },
+       "why": {
+        "en": "« Prétendre »: to claim something that others may doubt, here because « il n’en a aucune preuve ». « Avouer » is to admit a fault, « démontrer » is to prove.",
+        "fr": "« Prétendre », c’est affirmer une chose dont on peut douter : « il n’en a aucune preuve ». « Avouer », c’est reconnaître une faute ; « démontrer », c’est prouver."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "water",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Passée de 8 000 à 4 000 mètres cubes en cinq ans, la consommation d’eau du village a été ___ de moitié.",
+       "options": [
+        "réduite",
+        "divisée",
+        "doublée",
+        "partagée"
+       ],
+       "point": {
+        "en": "Saying how much a figure changes",
+        "fr": "Dire l’évolution d’un chiffre"
+       },
+       "why": {
+        "en": "From 8,000 to 4,000: « réduite de moitié », cut by half. « Divisée » needs « par »: « divisée par deux ».",
+        "fr": "De 8 000 à 4 000, elle est « réduite de moitié ». « Divisée » se construit avec « par » : « divisée par deux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "stadium",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier encore partisan du nouveau stade, l’adjoint au maire a ___ : il en est devenu le plus farouche adversaire.",
+       "options": [
+        "viré de bord",
+        "jeté l’ancre",
+        "touché le fond",
+        "fait naufrage"
+       ],
+       "point": {
+        "en": "Expressions that come from the sea",
+        "fr": "Des expressions venues de la mer"
+       },
+       "why": {
+        "en": "« Virer de bord », for a boat, is to change direction; for a person, to change sides: from « partisan » to « adversaire ». « Jeter l’ancre » is to settle somewhere.",
+        "fr": "« Virer de bord », pour un bateau, c’est changer de direction ; pour une personne, c’est changer de camp : de « partisan » à « adversaire ». « Jeter l’ancre », c’est s’installer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "craft",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ennemie des pléonasmes, la journaliste écrit que ce fabricant de boutons jouit d’un « monopole ___ ».",
+       "options": [
+        "de fait",
+        "exclusif",
+        "à lui seul",
+        "sans partage"
+       ],
+       "point": {
+        "en": "Pleonasms to avoid",
+        "fr": "Les pléonasmes à éviter"
+       },
+       "why": {
+        "en": "A « monopole » is by definition exclusive, held by one alone and not shared: the other words only repeat it. « De fait » adds something: no law gives it to him, it is simply so.",
+        "fr": "Un « monopole » est par définition exclusif, tenu par un seul et sans partage : ces mots ne font que le répéter. « De fait » ajoute une idée : aucune loi ne le lui donne, c’est la situation qui le crée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "dyke",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Que l’on cesse de repousser les travaux de la digue : il ___ de la sécurité de tout un village !",
+       "options": [
+        "y va",
+        "en va",
+        "y tient",
+        "en vient"
+       ],
+       "point": {
+        "en": "A formal impersonal phrase",
+        "fr": "Une tournure impersonnelle soutenue"
+       },
+       "why": {
+        "en": "« Il y va de » + noun: something important is at stake. « Il en va de », often confused with it, makes a comparison: « il en va de même pour… ».",
+        "fr": "La tournure « il y va de » + nom signifie qu’une chose importante est en jeu. « Il en va de », que l’on confond souvent avec elle, sert à comparer : « il en va de même pour… »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vocabulary, questions 15 to 20: complete the text",
+    "fr": "Lexique, questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "recycling-plant",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un violon parmi les cartons",
+      "text": "À l’usine de recyclage, huit personnes surveillent le tapis où passent nos ____ (1) : bouteilles, boîtes de conserve, cartons. Le mois dernier, Marc y a vu un étui à violon. L’instrument était à l’intérieur, en parfait état ! L’usine a ____ (2) une annonce dans le journal, et la propriétaire est arrivée le lendemain : son fils avait vidé le garage un peu trop vite. Pour remercier Marc, elle lui a offert deux places pour son prochain concert."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "emballages",
+        "aliments",
+        "bagages",
+        "appareils"
+       ],
+       "point": {
+        "en": "Sorting waste",
+        "fr": "Le tri des déchets"
+       },
+       "why": {
+        "en": "« Bouteilles, boîtes de conserve, cartons »: these are « des emballages », what our products are packed in. « Bagages » also travel on a belt, but in an airport.",
+        "fr": "« Bouteilles, boîtes de conserve, cartons » : ce sont des « emballages », qui contenaient nos produits. Les « bagages » passent aussi sur un tapis, mais à l’aéroport."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "passé",
+        "posé",
+        "pris",
+        "tenu"
+       ],
+       "point": {
+        "en": "The verb that goes with annonce",
+        "fr": "Le verbe qui va avec annonce"
+       },
+       "why": {
+        "en": "« Passer une annonce »: to put a notice in the paper. « Poser » goes with « une affiche » or « une question ».",
+        "fr": "« Passer une annonce », c’est la faire publier. « Poser » va avec « une affiche » ou « une question »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "festival",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le concert sans courant",
+      "text": "Samedi, à 22 h 10, une panne d’électricité a plongé le festival dans le noir : plus de micros, plus de guitares électriques. Zoé, la régisseuse, s’apprêtait à tout annuler quand une voix, dans la foule, a ____ (1) une vieille chanson. Dix personnes l’ont suivie, puis cent, puis quatre mille. Les musiciens sont descendus de scène avec un tambour et un accordéon. Quand les projecteurs se sont rallumés, personne n’y a prêté attention. Le journal local, d’ordinaire avare de ____ (2), a parlé du plus beau concert de l’été."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "entonné",
+        "prononcé",
+        "déclaré",
+        "proféré"
+       ],
+       "point": {
+        "en": "Starting a song",
+        "fr": "Commencer une chanson"
+       },
+       "why": {
+        "en": "« Entonner » une chanson: to be the first to start singing it; the others « l’ont suivie ». One can « prononcer » a speech, « proférer » a threat.",
+        "fr": "« Entonner » une chanson, c’est commencer à la chanter ; les autres « l’ont suivie ». On « prononce » un discours, on « profère » une menace."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "compliments",
+        "reproches",
+        "conseils",
+        "promesses"
+       ],
+       "point": {
+        "en": "Avare de: giving very little",
+        "fr": "Avare de : donner très peu"
+       },
+       "why": {
+        "en": "« Avare de compliments »: who seldom praises. « D’ordinaire » shows the contrast with this evening, when the paper speaks of « le plus beau concert de l’été ».",
+        "fr": "« Avare de compliments » : qui en fait rarement. « D’ordinaire » marque le contraste avec ce soir-là, où le journal parle du « plus beau concert de l’été »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "research",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "L’autre file avance toujours plus vite",
+      "text": "Solène étudie les files d’attente. Pendant deux ans, chronomètre en poche, elle a patienté pour rien dans les boulangeries, les gares et les bureaux de poste. Ses travaux, parus au printemps, ____ (1) une lacune : on savait combien de temps nous attendons, non ce que nous pensons de celui qui nous précède. Quant à sa conclusion, elle ne manque pas de ____ (2) : ce n’est pas l’attente que nous détestons, c’est l’idée que l’autre file avance plus vite. Le jour où l’université lui a remis un prix, tout le monde a fait la queue au buffet."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "comblent",
+        "renflouent",
+        "rebouchent",
+        "assouvissent"
+       ],
+       "point": {
+        "en": "The language of research",
+        "fr": "La langue de la recherche"
+       },
+       "why": {
+        "en": "« Combler une lacune »: to provide knowledge that was missing (« on savait… non ce que… »). The other verbs are close, but one « renfloue » a bank account, « rebouche » a hole and « assouvit » a hunger.",
+        "fr": "« Combler une lacune », c’est apporter le savoir qui manquait (« on savait… non ce que… »). Les autres verbes ont un sens voisin, mais on « renfloue » un compte, on « rebouche » un trou, on « assouvit » une faim."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "sel",
+        "poivre",
+        "sucre",
+        "beurre"
+       ],
+       "point": {
+        "en": "A set phrase about wit",
+        "fr": "Une expression figée sur l’esprit"
+       },
+       "why": {
+        "en": "« Ne pas manquer de sel »: to be witty and amusing, like this conclusion. The phrase is fixed: no other thing from the kitchen can take the place of « sel ».",
+        "fr": "« Ne pas manquer de sel », c’est être spirituel et amusant, comme cette conclusion. L’expression est figée : aucun autre mot de la cuisine ne peut remplacer « sel »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 21 to 34: complete the sentence",
+    "fr": "Structure, questions 21 à 34 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vite, Karim, le film ___ dans deux minutes !",
+       "options": [
+        "va commencer",
+        "vient de commencer",
+        "a commencé",
+        "commençait"
+       ],
+       "point": {
+        "en": "The near future: aller + infinitive",
+        "fr": "Le futur proche : aller + infinitif"
+       },
+       "why": {
+        "en": "« Dans deux minutes » speaks of the future: « aller » + infinitive. « Vient de commencer » would mean that the film started a moment ago.",
+        "fr": "« Dans deux minutes » parle de l’avenir : « aller » + infinitif. « Vient de commencer » voudrait dire que le film a débuté il y a un instant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je ne trouve pas la gare : ___ le chemin, s’il vous plaît.",
+       "options": [
+        "montrez-moi",
+        "me montrez",
+        "montrez-me",
+        "moi montrez"
+       ],
+       "point": {
+        "en": "The imperative and its pronoun",
+        "fr": "L’impératif et son pronom"
+       },
+       "why": {
+        "en": "In a positive order, the pronoun comes after the verb, with a hyphen, and « me » becomes « moi »: « montrez-moi ». In a negative order: « ne me montrez pas ».",
+        "fr": "Dans un ordre affirmatif, le pronom suit le verbe, avec un trait d’union, et « me » devient « moi » : « montrez-moi ». Avec une négation : « ne me montrez pas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bakery",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous n’avons plus ___ pain : tu peux passer à la boulangerie ?",
+       "options": [
+        "de",
+        "du",
+        "le",
+        "des"
+       ],
+       "point": {
+        "en": "De after a negation",
+        "fr": "De après une négation"
+       },
+       "why": {
+        "en": "After a negation (« ne… plus »), « du », « de la » and « des » become « de », except after « être »: « nous avons du pain », « nous n’avons plus de pain ».",
+        "fr": "Après une négation (« ne… plus »), « du », « de la » et « des » deviennent « de », sauf après « être » : « nous avons du pain », « nous n’avons plus de pain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nos voisins sont en voyage : Moussa ___ garde le courrier jusqu’à lundi.",
+       "options": [
+        "leur",
+        "lui",
+        "les",
+        "leurs"
+       ],
+       "point": {
+        "en": "Lui or leur",
+        "fr": "Lui ou leur"
+       },
+       "why": {
+        "en": "He keeps the letters « à nos voisins »: several people, so « leur », with no s in front of a verb. « Lui » stands for one person.",
+        "fr": "Il garde le courrier « à nos voisins » : plusieurs personnes, donc « leur », sans s devant un verbe. « Lui » remplace une seule personne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family-recipe",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma grand-mère voudrait que j’___ sa recette par cœur.",
+       "options": [
+        "apprenne",
+        "apprends",
+        "apprendrai",
+        "apprendrais"
+       ],
+       "point": {
+        "en": "Vouloir que + subjunctive",
+        "fr": "Vouloir que + subjonctif"
+       },
+       "why": {
+        "en": "After « vouloir que », the verb is in the subjunctive: « que j’apprenne ». The conditional « voudrait » does not change the rule.",
+        "fr": "Après « vouloir que », on emploie le subjonctif : « que j’apprenne ». Le conditionnel « voudrait » ne change rien à la règle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dentist",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le dentiste m’a reçue le jour même, ___ un agenda déjà plein.",
+       "options": [
+        "malgré",
+        "même si",
+        "bien que",
+        "pourtant"
+       ],
+       "point": {
+        "en": "Malgré + noun",
+        "fr": "Malgré + nom"
+       },
+       "why": {
+        "en": "« Un agenda déjà plein » is a noun with no verb: « malgré ». « Même si » needs a subject and a verb: « même si son agenda était plein ».",
+        "fr": "« Un agenda déjà plein » est un nom, sans verbe : « malgré ». « Même si » demande un sujet et un verbe : « même si son agenda était plein »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "dog",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Attaché devant la pharmacie, le chien attend ___ que son maître ressorte.",
+       "options": [
+        "patiemment",
+        "patientement",
+        "patiente",
+        "patience"
+       ],
+       "point": {
+        "en": "Adverbs in -emment",
+        "fr": "Les adverbes en -emment"
+       },
+       "why": {
+        "en": "An adjective in « -ent » usually gives an adverb in « -emment »: « patient », « patiemment ». « Patientement » does not exist, and « patience » is a noun.",
+        "fr": "Un adjectif en « -ent » donne en général un adverbe en « -emment » : « patient », « patiemment ». « Patientement » n’existe pas, et « patience » est un nom."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "castle",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les enfants, racontez-nous ___ vous avez vu pendant la visite du château.",
+       "options": [
+        "ce que",
+        "ce qui",
+        "qu’est-ce que",
+        "quoi"
+       ],
+       "point": {
+        "en": "Ce qui or ce que",
+        "fr": "Ce qui ou ce que"
+       },
+       "why": {
+        "en": "« Vous avez vu quelque chose »: the missing word is the object, so « ce que ». « Ce qui » is a subject: « ce qui vous a plu ». « Qu’est-ce que » is for a direct question.",
+        "fr": "« Vous avez vu quelque chose » : le mot cherché est complément, donc « ce que ». « Ce qui » est sujet : « ce qui vous a plu ». « Qu’est-ce que » sert à la question directe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "film",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les acteurs sont excellents, mais la fin du film n’est pas ___ : personne n’y croit.",
+       "options": [
+        "convaincante",
+        "convainquante",
+        "convaincant",
+        "convainquant"
+       ],
+       "point": {
+        "en": "Verbal adjective or present participle",
+        "fr": "Adjectif verbal ou participe présent"
+       },
+       "why": {
+        "en": "It is an adjective here: it agrees with « la fin » and is written with c, « convaincante ». The participle keeps « qu » and never agrees: « en convainquant le public ».",
+        "fr": "C’est ici un adjectif : il s’accorde avec « la fin » et s’écrit avec c, « convaincante ». Le participe présent garde « qu » et reste invariable : « en convainquant le public »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "old-radio",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ibrahim a l’impression que cette vieille radio ___ encore servir : il refuse de la jeter.",
+       "options": [
+        "peut",
+        "puisse",
+        "pût",
+        "ait pu"
+       ],
+       "point": {
+        "en": "Opinion verbs: indicative or subjunctive",
+        "fr": "Verbes d’opinion : indicatif ou subjonctif"
+       },
+       "why": {
+        "en": "« Avoir l’impression que », like « penser que » or « croire que », takes the indicative when the sentence is positive: « peut ». The subjunctive is mostly used after a negation: « je ne crois pas qu’elle puisse servir ».",
+        "fr": "« Avoir l’impression que », comme « penser que » ou « croire que », est suivi de l’indicatif dans une phrase affirmative : « peut ». Le subjonctif s’emploie surtout après une négation : « je ne crois pas qu’elle puisse servir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "shyness",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En public, mon frère ne chante ___ danse : il préfère tenir la caméra.",
+       "options": [
+        "ni ne",
+        "ni",
+        "et ne",
+        "pas ni"
+       ],
+       "point": {
+        "en": "Two negative verbs: ne… ni ne",
+        "fr": "Deux verbes niés : ne… ni ne"
+       },
+       "why": {
+        "en": "With two conjugated verbs, « ne » comes back in front of the second one: « il ne chante ni ne danse ». With nouns, it is « ni » that is repeated: « il n’ajoute ni sel ni poivre ».",
+        "fr": "Avec deux verbes conjugués, on répète « ne » devant le second : « il ne chante ni ne danse ». Avec des noms, c’est « ni » que l’on répète : « il n’ajoute ni sel ni poivre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "news",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’information reste à vérifier : la nuit dernière, trois statues ___ du parc municipal.",
+       "options": [
+        "auraient disparu",
+        "disparaîtraient",
+        "aient disparu",
+        "eurent disparu"
+       ],
+       "point": {
+        "en": "News that is not confirmed",
+        "fr": "L’information non confirmée"
+       },
+       "why": {
+        "en": "The conditional shows that the news « reste à vérifier ». The fact is past (« la nuit dernière »), so the past conditional is needed: « auraient disparu », not « disparaîtraient ».",
+        "fr": "Le conditionnel montre que la nouvelle « reste à vérifier ». Le fait est passé (« la nuit dernière ») : il faut le conditionnel passé, « auraient disparu », et non « disparaîtraient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "old-age",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À quatre-vingt-dix ans, notre voisin ne quitte ___ son fauteuil, même s’il sort encore une fois par mois.",
+       "options": [
+        "guère",
+        "point",
+        "jamais",
+        "nullement"
+       ],
+       "point": {
+        "en": "Ne… guère: hardly",
+        "fr": "Ne… guère : très peu"
+       },
+       "why": {
+        "en": "« Il sort encore une fois par mois »: he does leave his armchair, but very seldom, which is « ne… guère ». « Ne… jamais » and « ne… point » would say that he never leaves it.",
+        "fr": "« Il sort encore une fois par mois » : il quitte donc son fauteuil, mais très peu, ce que dit « ne… guère ». « Ne… jamais » et « ne… point » voudraient dire qu’il y reste toujours."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "village-band",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ainsi ___ la fanfare du village : un vieux tambour, deux trompettes et aucun professeur.",
+       "options": [
+        "naquit",
+        "naquit-elle",
+        "elle naquit",
+        "est-elle née"
+       ],
+       "point": {
+        "en": "The verb before its subject",
+        "fr": "Le verbe placé avant son sujet"
+       },
+       "why": {
+        "en": "After « ainsi » at the head of the sentence, the noun itself follows the verb: « ainsi naquit la fanfare ». With « elle », the subject would be said twice.",
+        "fr": "Après « ainsi » en tête de phrase, le nom sujet se place directement après le verbe : « ainsi naquit la fanfare ». Avec « elle », le sujet serait exprimé deux fois."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 35 to 40: complete the text",
+    "fr": "Structure, questions 35 à 40 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "community-garage",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Garage solidaire des Tanneurs",
+       "Objet : Votre voiture est prête"
+      ],
+      "text": "Bonjour Madame,\n\nVotre voiture est réparée. Nous avons monté une pièce d’occasion ____ (1) une pièce neuve : la facture est donc moins élevée que prévu, 85 euros et non 140. ____ (2), vos pneus avant sont très usés, et il faudra les changer avant l’hiver. Si vous avez deux heures et de vieux vêtements, un bénévole vous montrera comment faire. Vous pouvez venir chercher la voiture demain, à partir de 9 h.\n\nÀ demain,\nL’équipe du garage"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "au lieu d’",
+        "en plus d’",
+        "à cause d’",
+        "au moyen d’"
+       ],
+       "point": {
+        "en": "One thing in place of another",
+        "fr": "Une chose à la place d’une autre"
+       },
+       "why": {
+        "en": "The bill is lower because the part is second-hand, not new: « au lieu d’une pièce neuve ». With two parts, « en plus d’une pièce neuve », it would be higher.",
+        "fr": "La facture baisse parce que la pièce est « d’occasion », et non neuve : « au lieu d’une pièce neuve ». Avec deux pièces, « en plus d’une pièce neuve », elle augmenterait."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Par contre",
+        "En effet",
+        "De cette façon",
+        "C’est pourquoi"
+       ],
+       "point": {
+        "en": "Good news, then bad news",
+        "fr": "Une bonne nouvelle, puis une mauvaise"
+       },
+       "why": {
+        "en": "After the good news about the price come tyres that are « très usés »: « par contre » marks this contrast. « En effet » would explain the low bill, and « c’est pourquoi » would give a result of it.",
+        "fr": "Après la bonne nouvelle du prix viennent des pneus « très usés » : « par contre » marque cette opposition. « En effet » expliquerait la facture, « c’est pourquoi » en donnerait la conséquence."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sewing-workshop",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Douze chaises, trente élèves",
+      "text": "Deux soirs par mois, Clémence ouvre son atelier de couture à ceux qui n’ont jamais tenu une aiguille. Le succès l’a surprise, ____ (1) qu’elle n’avait fait aucune publicité : trente personnes se sont présentées le premier soir, pour douze chaises. ____ (2) de machines en nombre suffisant, on coud à la main, à deux sur le même tissu. Personne ne s’en plaint. « Les gens viennent pour un ourlet, raconte-t-elle, et ils restent pour la conversation. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "d’autant plus",
+        "à tel point",
+        "de telle sorte",
+        "si bien"
+       ],
+       "point": {
+        "en": "One more reason: d’autant plus que",
+        "fr": "Une raison de plus : d’autant plus que"
+       },
+       "why": {
+        "en": "« D’autant plus que » adds a reason: with no advertising, a full room is even more surprising. « Si bien que » and « à tel point que » would bring a result of her surprise.",
+        "fr": "« D’autant plus que » ajoute une raison : sans « aucune publicité », une salle pleine étonne encore davantage. « Si bien que » et « à tel point que » annonceraient une conséquence de sa surprise."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "À défaut",
+        "À force",
+        "En raison",
+        "À l’aide"
+       ],
+       "point": {
+        "en": "When something is missing: à défaut de",
+        "fr": "Quand une chose manque : à défaut de"
+       },
+       "why": {
+        "en": "« À défaut de »: because there are not enough machines, people sew by hand. « En raison de machines en nombre suffisant » would say the opposite, that there are enough.",
+        "fr": "« À défaut de » : comme les machines manquent, « on coud à la main ». « En raison de machines en nombre suffisant » dirait l’inverse, qu’il y en a assez."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "page-turner",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Le tourneur de pages",
+      "text": "Personne n’applaudit jamais Émile. Assis à gauche de la pianiste, il tourne les pages, et son travail ne se remarque que s’il est mal fait. ____ (1) on l’inviterait à saluer, il resterait sur sa chaise : la lumière, dit-il, n’est pas son affaire. Il n’en éprouve aucune amertume, ____ (2) une pointe d’orgueil. « Elle a droit à une fausse note, elle. Moi, si je tourne trop tôt, c’est la musique qui s’arrête. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Quand bien même",
+        "Même si",
+        "Pour peu que",
+        "Encore que"
+       ],
+       "point": {
+        "en": "Quand bien même + conditional",
+        "fr": "Quand bien même + conditionnel"
+       },
+       "why": {
+        "en": "« Quand bien même » is followed by the conditional, « on l’inviterait ». « Même si » has the same meaning, but needs the imparfait: « même si on l’invitait ».",
+        "fr": "« Quand bien même » est suivi du conditionnel, « on l’inviterait ». « Même si » a le même sens, mais demande l’imparfait : « même si on l’invitait »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "tout au plus",
+        "tant s’en faut",
+        "pour autant",
+        "à plus forte raison"
+       ],
+       "point": {
+        "en": "Granting very little: tout au plus",
+        "fr": "N’admettre que très peu : tout au plus"
+       },
+       "why": {
+        "en": "« Tout au plus »: at most. He feels no bitterness, and only « une pointe d’orgueil ». « À plus forte raison » would add something stronger, not something so small.",
+        "fr": "« Tout au plus » veut dire « au maximum » : aucune amertume, seulement « une pointe d’orgueil ». « À plus forte raison » ajouterait une idée plus forte, non une si petite réserve."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

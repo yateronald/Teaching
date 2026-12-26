@@ -1,0 +1,88 @@
+{
+  "id": "dictation-c2-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C2",
+  "n": 4,
+  "seconds": 1200,
+  "theme": {
+    "en": "A fable about learning: a scholar, a parchment and the woman who dusts his books",
+    "fr": "Une fable sur le savoir : un savant, un parchemin et celle qui époussette ses livres"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall leaning pile of thick old books in cobalt and coral, an unrolled cream parchment with only faint abstract marks lying across a desk, a saffron feather duster resting on it, a round golden loaf of bread and a small open salt pot beside it, warm lamp light. One short headline in bold cream letters at the top: \"LE GRIMOIRE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’érudit et la servante",
+  "text": "Kofi vivait | au milieu de ses grimoires | comme d’autres vivent en famille. | Il se vouait depuis vingt ans | au déchiffrement d’un parchemin | sur lequel de plus illustres que lui | s’étaient cassé les dents ; | il y décelait tour à tour | une prière, | un traité d’alchimie, | la confession voilée d’une reine. | Mariama, | qui époussetait tant de savoir | sans qu’on l’eût jamais interrogée | sur quoi que ce fût, | avait appris, | à force de patience, | à lire les vieux caractères | par-dessus l’épaule du maître. | Un soir qu’il déclamait | quelque vingt lignes enfin reconstituées, | elle posa son plumeau. | « Il y manque le sel, | fit-elle observer. | De la farine, | de l’eau, | du levain, | une nuit de repos : | c’est du pain, | monsieur. » | Le savant demeura coi. | Puis il eut cette grandeur, | rare chez ses pareils, | d’aller chercher un tablier.",
+  "given": ["Kofi", "Mariama"],
+  "traps": [
+    {
+      "word": "déchiffrement",
+      "why": {
+        "en": "The word comes from « chiffre » and keeps its two f’s. « Déchiffrer » is to make out a difficult piece of writing.",
+        "fr": "Le mot vient de « chiffre » et en garde les deux f. « Déchiffrer », c’est parvenir à lire une écriture difficile."
+      }
+    },
+    {
+      "word": "s’étaient cassé les dents",
+      "why": {
+        "en": "They had broken what? « Les dents », a direct object placed after the verb; « s’ » is only an indirect object. The participle does not agree, although the subject is plural.",
+        "fr": "Ils s’étaient cassé quoi ? « Les dents », complément direct placé après le verbe ; « s’ » n’est qu’un complément indirect. Le participe ne s’accorde pas, bien que le sujet soit au pluriel."
+      }
+    },
+    {
+      "word": "décelait",
+      "why": {
+        "en": "« Déceler », to detect, has one c and one l. In the imparfait, the second e has no accent: « il décelait », but « il décèle » in the present.",
+        "fr": "« Déceler », c’est découvrir ce qui est caché : un seul c, un seul l. À l’imparfait, le deuxième e n’a pas d’accent : « il décelait », mais « il décèle » au présent."
+      }
+    },
+    {
+      "word": "époussetait",
+      "why": {
+        "en": "Two s’s, as in « poussière », but only one t in the imparfait: « elle époussetait ». The t is doubled only before a silent e: « elle époussette ».",
+        "fr": "Deux s, comme dans « poussière », mais un seul t à l’imparfait : « elle époussetait ». Le t ne double que devant un e muet : « elle époussette »."
+      }
+    },
+    {
+      "word": "l’eût jamais interrogée",
+      "why": {
+        "en": "« Sans que » calls for the subjunctive, here the pluperfect: « eût interrogée », with a circumflex accent. « L’ » stands for Mariama and comes before the verb, so the participle is feminine.",
+        "fr": "« Sans que » demande le subjonctif, ici au plus-que-parfait : « eût interrogée », avec un accent circonflexe. « L’ » désigne Mariama et précède le verbe : le participe est au féminin."
+      }
+    },
+    {
+      "word": "quoi que ce fût",
+      "why": {
+        "en": "« Quoi que », in two words, means “whatever”. « Quoique », in one word, means “although”. « Fût » is the subjunctive: it takes a circumflex accent.",
+        "fr": "« Quoi que », en deux mots, signifie « quelle que soit la chose que ». « Quoique », en un mot, signifie « bien que ». « Fût » est au subjonctif : il porte un accent circonflexe."
+      }
+    },
+    {
+      "word": "quelque vingt lignes",
+      "why": {
+        "en": "Before a number, « quelque » means “about”: it is an adverb and takes no s. « Quelques lignes », without a number, would mean “a few lines”.",
+        "fr": "Devant un nombre, « quelque » signifie « environ » : il est adverbe et ne prend pas de s. « Quelques lignes », sans nombre, voudrait dire « un petit nombre de lignes »."
+      }
+    },
+    {
+      "word": "levain",
+      "why": {
+        "en": "« Le levain » makes the dough rise. It is written -ain, like « pain », and not -in, like « le vin ».",
+        "fr": "« Le levain » fait lever la pâte. Il s’écrit avec -ain, comme « pain », et non avec -in, comme « vin »."
+      }
+    },
+    {
+      "word": "demeura coi",
+      "why": {
+        "en": "« Coi » means quiet, silent. It sounds like « quoi », but it is written with a c and no u. Its feminine is « coite ».",
+        "fr": "« Coi » signifie « muet, silencieux ». Il se prononce comme « quoi », mais s’écrit avec un c et sans u. Son féminin est « coite »."
+      }
+    },
+    {
+      "word": "ses pareils",
+      "why": {
+        "en": "These are people like him, other scholars: « ses » shows possession. « Ces » would point at people already mentioned. « Pareils », used as a noun, takes the plural s.",
+        "fr": "Il s’agit de ceux qui lui ressemblent, les autres savants : « ses » est un possessif. « Ces » désignerait des personnes déjà citées. « Pareils », employé comme nom, prend le s du pluriel."
+      }
+    }
+  ]
+}

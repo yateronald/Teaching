@@ -1,0 +1,298 @@
+{
+  "id": "listening-delf-a1-1",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A1",
+  "n": 1,
+  "seconds": 900,
+  "theme": {
+    "en": "A dance class, a toy museum, a morning at the reception desk, five little scenes in town",
+    "fr": "Un cours de danse, un musée du jouet, une matinée à l’accueil, cinq petites scènes en ville"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small round saffron dance floor with a cobalt loudspeaker standing on it and a cream water bottle beside it, a little coral toy train on a curved track, a cream reception bell and a cobalt bunch of keys on a low block, soft studio light. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"ON DANSE\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A message from a friend", "fr": "Exercice 1 – Le message d’une amie" },
+      "say": "Vous habitez à Sherbrooke, au Québec. Vous écoutez ce message sur votre téléphone. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 4,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "leisure",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "Soraya leaves a message for a friend about a dance class", "fr": "Soraya laisse un message à un ami pour un cours de danse" },
+            "lines": [
+              { "v": "f2", "t": "Salut, c’est Soraya ! Jeudi, je vais à un cours de danse avec Naïm. Tu viens avec nous ? Le professeur s’appelle Tomás, il est très gentil. C’est dans une école, derrière la bibliothèque. On commence à dix-neuf heures et on finit à vingt heures. Mais rendez-vous à dix-huit heures trente, devant la porte ! Prends une bouteille d’eau. Tomás apporte la musique. Et les chaussures ? Pas besoin, on danse sans ! À jeudi !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qui est le professeur de danse ?",
+              "options": ["Tomás.", "Naïm.", "Soraya."],
+              "points": 1,
+              "why": {
+                "en": "Soraya says « Le professeur s’appelle Tomás ». Naïm goes to the class with her: he is a student, like Soraya.",
+                "fr": "Soraya dit : « Le professeur s’appelle Tomás ». Naïm va au cours avec elle : il est élève, comme Soraya."
+              }
+            },
+            {
+              "q": "Où est le cours de danse ?",
+              "options": ["Dans une école.", "Dans une bibliothèque.", "Chez Naïm."],
+              "points": 1,
+              "why": {
+                "en": "The class is « dans une école ». The library only helps you find the place: the school is « derrière la bibliothèque », behind it.",
+                "fr": "Le cours est « dans une école ». La bibliothèque aide seulement à trouver l’adresse : l’école est « derrière la bibliothèque »."
+              }
+            },
+            {
+              "q": "À quelle heure est votre rendez-vous avec Soraya ?",
+              "options": ["À 18 h 30.", "À 19 h.", "À 20 h."],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "« Rendez-vous à dix-huit heures trente, devant la porte ! »: you meet before the class. The class begins at « dix-neuf heures » and ends at « vingt heures ».",
+                "fr": "« Rendez-vous à dix-huit heures trente, devant la porte ! » : vous arrivez avant le cours. Le cours commence à « dix-neuf heures » et finit à « vingt heures »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez apporter ?",
+              "options": ["Une bouteille d’eau.", "De la musique.", "Des chaussures."],
+              "points": 1,
+              "why": {
+                "en": "Soraya says « Prends une bouteille d’eau ». The teacher brings the music, and you dance without shoes: « on danse sans ! »",
+                "fr": "Soraya dit : « Prends une bouteille d’eau ». Le professeur apporte la musique, et on danse sans chaussures : « on danse sans ! »"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – An announcement at the museum", "fr": "Exercice 2 – Une annonce au musée" },
+      "say": "Vous visitez un musée à Dijon. Vous écoutez cette annonce. Lisez les questions, écoutez l’annonce, puis répondez.",
+      "points": 5,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "culture",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "An announcement in a toy museum", "fr": "Une annonce dans un musée du jouet" },
+            "lines": [
+              { "v": "m4", "t": "Mesdames, messieurs, bonjour et bienvenue au musée du Jouet ! Attention, aujourd’hui, le deuxième étage est fermé. Vous ne pouvez pas voir les robots, nous sommes désolés. Mais les petits trains sont là, au premier étage. Pour les enfants, il y a un atelier de dessin à quinze heures, au rez-de-chaussée. Le café est dans le jardin. Il ouvre à midi. Et le musée ferme à dix-huit heures. Bonne visite !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui est fermé aujourd’hui ?",
+              "options": ["Le rez-de-chaussée.", "Le premier étage.", "Le deuxième étage."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "« Aujourd’hui, le deuxième étage est fermé »: the second floor is closed. The trains are on the first floor, and the children draw on the ground floor.",
+                "fr": "« Aujourd’hui, le deuxième étage est fermé ». Au premier étage, il y a les trains, et au rez-de-chaussée, il y a l’atelier."
+              }
+            },
+            {
+              "q": "Qu’est-ce qu’il y a au premier étage ?",
+              "options": ["Des trains.", "Des robots.", "Un atelier."],
+              "points": 1,
+              "why": {
+                "en": "« Les petits trains sont là, au premier étage. » You cannot see the robots today, because their floor is closed.",
+                "fr": "« Les petits trains sont là, au premier étage. » On ne peut pas voir les robots aujourd’hui : leur étage est fermé."
+              }
+            },
+            {
+              "q": "À quelle heure est l’atelier pour les enfants ?",
+              "options": ["À 12 h.", "À 15 h.", "À 18 h."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "There is « un atelier de dessin à quinze heures » for the children. The café opens at noon, « à midi », and the museum closes at « dix-huit heures ».",
+                "fr": "Il y a « un atelier de dessin à quinze heures » pour les enfants. « À midi », c’est le café qui ouvre, et à « dix-huit heures », le musée ferme."
+              }
+            },
+            {
+              "q": "Vous voulez boire un thé. Où allez-vous ?",
+              "options": ["Dans le jardin.", "À l’atelier.", "Au premier étage."],
+              "points": 2,
+              "why": {
+                "en": "To drink a tea, you go to the café, and « Le café est dans le jardin ». The workshop is for drawing, and the trains are on the first floor.",
+                "fr": "Pour boire un thé, on va au café, et « Le café est dans le jardin ». À l’atelier, les enfants dessinent, et au premier étage, il y a les trains."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A message at work", "fr": "Exercice 3 – Un message au travail" },
+      "say": "Vous travaillez dans une école de langues, à Cotonou. La directrice vous laisse ce message. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "work",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "The head of a language school asks an employee to work at the reception desk", "fr": "La directrice d’une école de langues demande à un employé de travailler à l’accueil" },
+            "lines": [
+              { "v": "f1", "t": "Bonjour, c’est Fatou, la directrice. J’ai un petit problème : Romain est malade. Est-ce que vous pouvez travailler à l’accueil ce matin ? Venez à huit heures. Les clés sont chez Moussa, le gardien. Ouvrez la porte et allumez l’ordinateur. À neuf heures, vingt nouveaux étudiants arrivent. Donnez un plan de l’école à chaque étudiant. Pour les livres et les cahiers, ils vont voir leur professeur. Nadia arrive à midi, et après, vous êtes libre. Merci beaucoup !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quel est le problème ?",
+              "options": ["Un collègue est malade.", "Un groupe est en retard.", "Un ordinateur est cassé."],
+              "points": 1,
+              "why": {
+                "en": "Fatou says « Romain est malade », and you work at the reception desk this morning in his place. The computer works: you must only switch it on, « allumez l’ordinateur ».",
+                "fr": "Fatou dit : « Romain est malade ». Ce matin, vous travaillez à l’accueil à sa place. L’ordinateur marche : « allumez l’ordinateur »."
+              }
+            },
+            {
+              "q": "Où sont les clés ?",
+              "options": ["Chez Moussa.", "Chez Fatou.", "Chez Romain."],
+              "points": 1,
+              "why": {
+                "en": "« Les clés sont chez Moussa, le gardien »: the caretaker has them. Fatou only tells you where they are, and Romain is ill.",
+                "fr": "« Les clés sont chez Moussa, le gardien ». Fatou explique seulement où sont les clés, et Romain est malade."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous donnez aux étudiants ?",
+              "options": ["Un plan.", "Un livre.", "Un cahier."],
+              "points": 2,
+              "why": {
+                "en": "You give « un plan de l’école » to each student. For the books and the exercise books, « ils vont voir leur professeur »: it is not your job.",
+                "fr": "Vous donnez « un plan de l’école » à chaque étudiant. Pour les livres et les cahiers, « ils vont voir leur professeur » : ce n’est pas votre travail."
+              }
+            },
+            {
+              "q": "À midi, qu’est-ce que vous faites ?",
+              "options": ["Vous finissez le travail.", "Vous fermez la porte.", "Vous téléphonez à Nadia."],
+              "points": 2,
+              "why": {
+                "en": "« Nadia arrive à midi, et après, vous êtes libre »: she takes your place and your work is finished. You do not phone her, because she comes to the school.",
+                "fr": "« Nadia arrive à midi, et après, vous êtes libre » : elle prend votre place et votre travail est fini. Il ne faut pas téléphoner à Nadia : elle vient à l’école."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Five little dialogues", "fr": "Exercice 4 – Cinq petits dialogues" },
+      "say": "Vous écoutez cinq petits dialogues. Regardez les six images, écoutez les dialogues, puis choisissez l’image de chaque dialogue. Attention, il y a une image en plus.",
+      "points": 10,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "town life",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "layout": "match",
+          "choices": ["Image A", "Image B", "Image C", "Image D", "Image E", "Image F"],
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "At the pharmacy, at the office, at school, at the station, at the bakery", "fr": "À la pharmacie, au bureau, à l’école, à la gare, à la boulangerie" },
+            "picture": "A panel of six separate drawings in two rows of three, with thin white space between them, each with its letter in a small white circle in its top left corner: A, B, C on the top row, D, E, F on the bottom row. Same warm realistic illustration style. A: an office, a man standing and a woman sitting at a desk with a computer and a pile of papers. B: a sunny beach, a grandfather and two small children playing in the sand near the sea. C: inside a bakery, a man at the counter in front of a woman baker, with baguettes, croissants and tarts behind the glass. D: a railway platform, a young woman and a man running with a suitcase beside a train. E: a school playground, an older woman talking to a young male teacher near the school door, children playing behind them. F: inside a pharmacy, an older man holding his head in front of a woman pharmacist in a white coat, shelves of medicine boxes behind her. No other text.",
+            "dialogues": [
+              [
+                { "v": "m3", "t": "Bonjour, madame. J’ai très mal à la tête." },
+                { "v": "f4", "t": "Vous prenez des médicaments ?" },
+                { "v": "m3", "t": "Non, rien. Et demain, je vais à la plage avec mes petits-enfants !" },
+                { "v": "f4", "t": "Alors, prenez ça, matin et soir. Et attention au soleil !" }
+              ],
+              [
+                { "v": "m1", "t": "Amina, où sont les documents pour la réunion ?" },
+                { "v": "f1", "t": "Sur la table, à côté de l’ordinateur." },
+                { "v": "m1", "t": "Ah oui, merci. Et le directeur est là ?" },
+                { "v": "f1", "t": "Non, il est encore dans le train." }
+              ],
+              [
+                { "v": "f3", "t": "Bonjour, monsieur. Je suis la grand-mère de Noémie." },
+                { "v": "m2", "t": "Bonjour, madame. Elle est dans la cour, avec ses amis." },
+                { "v": "f3", "t": "Elle travaille bien ?" },
+                { "v": "m2", "t": "Oui, très bien. Mais en classe, elle parle beaucoup !" }
+              ],
+              [
+                { "v": "f2", "t": "Vite, Antoine ! On part dans cinq minutes !" },
+                { "v": "m1", "t": "Attends, je veux un croissant !" },
+                { "v": "f2", "t": "Non, on n’a pas le temps ! C’est quel quai ?" },
+                { "v": "m1", "t": "Le quai numéro quatre. Tu as les billets ?" },
+                { "v": "f2", "t": "Moi ? Non, c’est toi !" }
+              ],
+              [
+                { "v": "m4", "t": "Bonjour. Deux baguettes et une tarte aux pommes, s’il vous plaît." },
+                { "v": "f1", "t": "Une grande tarte ou une petite ?" },
+                { "v": "m4", "t": "Une grande. C’est pour mes collègues, au bureau." },
+                { "v": "f1", "t": "Ils ont de la chance ! Ça fait dix-huit euros." }
+              ]
+            ]
+          },
+          "qs": [
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "The man says « J’ai très mal à la tête » and the woman gives him a medicine for « matin et soir »: they are at the pharmacy. The beach is for tomorrow.",
+                "fr": "L’homme dit : « J’ai très mal à la tête », et la femme lui donne un médicament pour « matin et soir » : ils sont à la pharmacie. La plage, c’est pour demain."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 2,
+              "why": {
+                "en": "They speak of « documents pour la réunion » and of a computer: they are at the office. The director is on the train, but the two people are not.",
+                "fr": "Ils parlent des « documents pour la réunion » et d’un ordinateur : ils sont au bureau. Le directeur est dans le train, mais pas eux."
+              }
+            },
+            {
+              "answer": 4,
+              "points": 2,
+              "why": {
+                "en": "Noémie is « dans la cour », and « en classe, elle parle beaucoup »: her grandmother is talking to the teacher, at school.",
+                "fr": "Noémie est « dans la cour » et « en classe, elle parle beaucoup » : sa grand-mère parle avec le professeur, à l’école."
+              }
+            },
+            {
+              "answer": 3,
+              "points": 2,
+              "why": {
+                "en": "« Le quai numéro quatre » and « les billets »: they are taking a train, so they are at the station. Antoine wants a croissant, but they have no time to buy one.",
+                "fr": "« Le quai numéro quatre » et « les billets » : ils prennent un train, ils sont à la gare. Antoine veut un croissant, mais ils n’ont pas le temps."
+              }
+            },
+            {
+              "answer": 2,
+              "points": 2,
+              "why": {
+                "en": "The man buys « deux baguettes et une tarte aux pommes »: he is at the bakery. His colleagues are at the office, and the tart is for them.",
+                "fr": "L’homme achète « deux baguettes et une tarte aux pommes » : il est à la boulangerie. Ses collègues sont au bureau, et la tarte est pour eux."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

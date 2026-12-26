@@ -1,0 +1,427 @@
+{
+  "id": "grammar-tcf-15",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 15,
+  "seconds": 900,
+  "theme": {
+    "en": "A neighbourhood library, a student residence, a circus troupe and a marina: from pronouns to literary French",
+    "fr": "Une bibliothèque de quartier, une résidence universitaire, une troupe de cirque et un port de plaisance : des pronoms à la langue littéraire"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream sailing boat with a coral sail moored to a saffron bollard by a thick cobalt rope, long cream planks of a quay made of simple blocks, a few cobalt waves cut like steps and a coral lifebuoy beside it, soft studio light. One short headline in bold cream letters, at the top right: \"À QUAI\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "books",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Ce livre est à ___ : mon nom est écrit dedans.",
+              "options": [
+                "moi",
+                "me",
+                "mon",
+                "je"
+              ],
+              "point": {
+                "en": "Pronouns after a preposition",
+                "fr": "Les pronoms après une préposition"
+              },
+              "why": {
+                "en": "After « à », « pour » or « avec », we use « moi, toi, lui, elle, nous, vous, eux, elles »: « ce livre est à moi ». « Mon » needs a noun after it: « mon livre ».",
+                "fr": "Après « à », « pour » ou « avec », on emploie « moi, toi, lui, elle, nous, vous, eux, elles » : « ce livre est à moi ». « Mon » va toujours avec un nom : « mon livre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ce soir, Mathis]] [[mange à ses parents]] [[avec sa sœur]] [[et son petit frère]].",
+              "answer": 1,
+              "fix": "mange chez ses parents",
+              "point": {
+                "en": "Chez or à",
+                "fr": "Chez ou à"
+              },
+              "why": {
+                "en": "For the home of a person, we use « chez »: « chez ses parents ». « À » goes with the name of a place: « il mange à la maison ».",
+                "fr": "Pour la maison d’une personne, on dit « chez » : « chez ses parents ». « À » s’emploie avec le nom d’un lieu : « il mange à la maison »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "countries",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "À la résidence universitaire, Félix vous demande où habitent vos parents. Vous répondez :",
+              "options": [
+                "Ils habitent au Sénégal, à Dakar.",
+                "Ils habitent en Sénégal, à Dakar.",
+                "Ils habitent à Sénégal, en Dakar.",
+                "Ils habitent au Sénégal, en Dakar."
+              ],
+              "point": {
+                "en": "En, au, à: countries and towns",
+                "fr": "En, au, à : pays et villes"
+              },
+              "why": {
+                "en": "We say « le Sénégal », a masculine country, so « au Sénégal ». « En » goes with feminine countries, « en France », and a town takes « à »: « à Dakar ».",
+                "fr": "On dit « le Sénégal », un pays masculin, donc « au Sénégal ». « En » s’emploie avec les pays féminins, « en France », et une ville prend « à » : « à Dakar »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "food",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "– Tu veux un sandwich ? – Non merci, **je viens de manger**.",
+              "options": [
+                "j’ai mangé il y a un instant",
+                "je vais manger dans un instant",
+                "je suis en train de manger",
+                "je voudrais manger plus tard"
+              ],
+              "point": {
+                "en": "Venir de + infinitive",
+                "fr": "Venir de + infinitif"
+              },
+              "why": {
+                "en": "« Venir de » + infinitive tells what happened a very short time ago: the meal is finished. For something that is going to happen soon, we say « je vais manger ».",
+                "fr": "« Venir de » + infinitif parle d’une action finie depuis très peu de temps : le repas est terminé. Pour une action proche dans le futur, on dit « je vais manger »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "evening",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Hier, Joséphine a dîné]] [[chez des amis,]] [[puis elle a rentré]] [[à la résidence à pied]].",
+              "answer": 2,
+              "fix": "puis elle est rentrée",
+              "point": {
+                "en": "Past tense with être",
+                "fr": "Le passé composé avec être"
+              },
+              "why": {
+                "en": "« Rentrer » somewhere, like « aller » and « venir », makes its past with « être », and the participle agrees with « elle »: « elle est rentrée ». « Dîner » takes « avoir »: « elle a dîné ».",
+                "fr": "« Rentrer » quelque part, comme « aller » et « venir », se conjugue avec « être », et le participe s’accorde avec « elle » : « elle est rentrée ». « Dîner » prend « avoir » : « elle a dîné »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "rent",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Ma chambre est ___ chère que celle de Mathis : nous payons chacun 340 euros.",
+              "options": [
+                "aussi",
+                "autant",
+                "plus",
+                "moins"
+              ],
+              "point": {
+                "en": "Comparison: aussi… que",
+                "fr": "La comparaison : aussi… que"
+              },
+              "why": {
+                "en": "Both pay the same, « chacun 340 euros »: with an adjective, equality is « aussi chère que ». « Autant » goes with a verb or a noun: « je paie autant que lui ».",
+                "fr": "Les deux loyers sont égaux, « chacun 340 euros » : devant un adjectif, on dit « aussi chère que ». « Autant » s’emploie avec un verbe ou un nom : « je paie autant que lui »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "noise",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Il y a trop de bruit la nuit dans la résidence. Mei veut prévenir le gardien, mais vous l’avez déjà fait. Vous lui répondez :",
+              "options": [
+                "Je lui en ai parlé ce matin.",
+                "J’en lui ai parlé ce matin.",
+                "Je l’en ai parlé ce matin.",
+                "Je lui y ai parlé ce matin."
+              ],
+              "point": {
+                "en": "Two pronouns: lui en",
+                "fr": "Deux pronoms : lui en"
+              },
+              "why": {
+                "en": "We say « parler de quelque chose à quelqu’un »: « lui » is the caretaker, « en » is the noise. « En » always comes last: « je lui en ai parlé ».",
+                "fr": "On dit « parler de quelque chose à quelqu’un » : « lui » remplace le gardien, « en » remplace le bruit. « En » se place toujours en dernier : « je lui en ai parlé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "library",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Un étudiant a dormi]] [[sur ses livres]] [[quand Joséphine est entrée]] [[dans la salle de lecture]].",
+              "answer": 0,
+              "fix": "Un étudiant dormait",
+              "point": {
+                "en": "Imperfect or passé composé",
+                "fr": "Imparfait ou passé composé"
+              },
+              "why": {
+                "en": "Joséphine comes in, one short event: « est entrée ». The student was already asleep, so this scene is in the imperfect: « un étudiant dormait ».",
+                "fr": "Joséphine arrive, c’est un fait court : « est entrée ». L’étudiant était déjà endormi, et cette scène se met à l’imparfait : « un étudiant dormait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "marina",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Au port, **l’employée nous a demandé : « Avez-vous réservé ? »**",
+              "options": [
+                "l’employée nous a demandé si nous avions réservé.",
+                "l’employée nous a demandé si nous aurions réservé.",
+                "l’employée nous a demandé quand nous avions réservé.",
+                "l’employée nous a demandé de réserver."
+              ],
+              "point": {
+                "en": "Reported question in the past",
+                "fr": "La question rapportée au passé"
+              },
+              "why": {
+                "en": "A yes-or-no question is reported with « si ». After « a demandé », the passé composé « avez réservé » becomes the pluperfect « avions réservé », never the conditional.",
+                "fr": "Une question à réponse oui ou non se rapporte avec « si ». Après « a demandé », le passé composé « avez réservé » devient le plus-que-parfait « avions réservé », jamais le conditionnel."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le loyer de cette chambre]] [[est d’autant intéressant]] [[que l’eau et le chauffage]] [[sont compris]].",
+              "answer": 1,
+              "fix": "est d’autant plus intéressant",
+              "point": {
+                "en": "D’autant plus… que",
+                "fr": "D’autant plus… que"
+              },
+              "why": {
+                "en": "« D’autant » needs « plus » or « moins » before the adjective: « d’autant plus intéressant que ». The part after « que » gives the reason: water and heating are included.",
+                "fr": "« D’autant » demande « plus » ou « moins » devant l’adjectif : « d’autant plus intéressant que ». La suite, après « que », donne la raison : l’eau et le chauffage sont compris."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "closing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Je doute que la maire]] [[ait donné son accord,]] [[mais il paraît que la bibliothèque]] [[soit fermée tout l’été]].",
+              "answer": 3,
+              "fix": "sera fermée tout l’été",
+              "point": {
+                "en": "Indicative or subjunctive after an opinion",
+                "fr": "Indicatif ou subjonctif après une opinion"
+              },
+              "why": {
+                "en": "« Il paraît que » reports a piece of news and takes the indicative: « il paraît que la bibliothèque sera fermée ». The subjunctive « ait donné » is correct, because « je doute que » asks for it.",
+                "fr": "« Il paraît que » rapporte une nouvelle et demande l’indicatif : « il paraît que la bibliothèque sera fermée ». Le subjonctif « ait donné » est correct, car « je doute que » le demande."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "marina",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au port de plaisance, vous décrivez votre vieux bateau, sans moteur et sans électricité. Vous dites :",
+              "options": [
+                "Il n’a ni moteur ni électricité.",
+                "Il n’a pas ni moteur ni électricité.",
+                "Il n’a ni de moteur ni d’électricité.",
+                "Il n’a ni moteur et électricité."
+              ],
+              "point": {
+                "en": "Ne… ni… ni",
+                "fr": "Ne… ni… ni"
+              },
+              "why": {
+                "en": "« Ni… ni » already replaces « pas », and the article « de » disappears: « il n’a ni moteur ni électricité ». With « pas », the sentence would be « il n’a pas de moteur ».",
+                "fr": "« Ni… ni » remplace déjà « pas », et l’article « de » disparaît : « il n’a ni moteur ni électricité ». Avec « pas », on dirait « il n’a pas de moteur »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "circus",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Félix a quitté la troupe, **non qu’il s’y ennuyât**, mais parce que la mer lui manquait.",
+              "options": [
+                "non pas parce qu’il s’y ennuyait",
+                "uniquement parce qu’il s’y ennuyait",
+                "avant même qu’il s’y ennuie",
+                "de peur de finir par s’y ennuyer"
+              ],
+              "point": {
+                "en": "Non que… mais",
+                "fr": "Non que… mais"
+              },
+              "why": {
+                "en": "« Non que » + subjunctive sets aside a wrong explanation: boredom was not the reason. The true one comes after « mais »: « parce que la mer lui manquait ».",
+                "fr": "« Non que » + subjonctif écarte une fausse explication : l’ennui n’est pas la raison du départ. La vraie raison vient après « mais » : « parce que la mer lui manquait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "press",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous terminez un article sur une troupe de cirque. À votre avis, elle donnera d’autres spectacles. Dans un style soigné, vous écrivez :",
+              "options": [
+                "Sans doute la troupe jouera-t-elle encore l’an prochain.",
+                "Sans doute que la troupe jouera-t-elle encore l’an prochain.",
+                "Sans doute jouera-t-elle la troupe encore l’an prochain.",
+                "Sans doute la troupe jouera-elle encore l’an prochain."
+              ],
+              "point": {
+                "en": "Inversion after sans doute, peut-être",
+                "fr": "L’inversion après sans doute, peut-être"
+              },
+              "why": {
+                "en": "When « sans doute » opens a careful sentence, the noun stays before the verb and a pronoun repeats it after, with « -t- » between two vowels: « la troupe jouera-t-elle ». After « sans doute que », there is no inversion.",
+                "fr": "Quand « sans doute » ouvre une phrase soignée, le nom reste devant le verbe et un pronom le reprend après, avec « -t- » entre deux voyelles : « la troupe jouera-t-elle ». Après « sans doute que », il n’y a pas d’inversion."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "show",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les décors que j’ai vus construire]] [[pendant l’hiver]] [[ont été dessinés]] [[par les acrobates eux-mêmes]].",
+              "answer": 0,
+              "fix": "Les décors que j’ai vu construire",
+              "point": {
+                "en": "Participle followed by an infinitive",
+                "fr": "Le participe suivi d’un infinitif"
+              },
+              "why": {
+                "en": "The sets do not build anything, other people build them: « que » is the object of « construire », and « vu » does not agree. In « les acrobates que j’ai vus tomber », it agrees: they are the ones who fall.",
+                "fr": "Les décors ne construisent rien, on les construit : « que » est le complément de « construire », et « vu » ne s’accorde pas. Dans « les acrobates que j’ai vus tomber », il s’accorde : ce sont eux qui tombent."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "costumes",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "___ se défende d’être un artiste, Mathis a dessiné tous les costumes de la troupe.",
+              "options": [
+                "Quoiqu’il",
+                "Quoi qu’il",
+                "Quoi qu’il en",
+                "Quel qu’il"
+              ],
+              "point": {
+                "en": "Quoique, quoi que",
+                "fr": "Quoique, quoi que"
+              },
+              "why": {
+                "en": "In one word, « quoique » means « bien que »: although he says he is no artist, he drew everything. In two words, « quoi que » means « whatever »: « quoi qu’il dise », « quoi qu’il en soit ».",
+                "fr": "En un mot, « quoique » signifie « bien que » : il dit ne pas être un artiste, et pourtant il a tout dessiné. En deux mots, « quoi que » veut dire « peu importe ce que » : « quoi qu’il dise », « quoi qu’il en soit »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "sailing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Il n’est pas un port de la côte que Félix ne connaisse.**",
+              "options": [
+                "Félix connaît tous les ports de la côte.",
+                "Félix ne connaît aucun port de la côte.",
+                "Félix connaît un seul port de la côte.",
+                "Félix ne connaît pas tous les ports de la côte."
+              ],
+              "point": {
+                "en": "Que… ne + literary subjunctive",
+                "fr": "Que… ne + subjonctif littéraire"
+              },
+              "why": {
+                "en": "Two negatives make a strong positive: there is not one port « que Félix ne connaisse », so he knows them all. In this literary turn of phrase, « ne » stands alone and the verb is in the subjunctive.",
+                "fr": "Les deux négations donnent une affirmation forte : pas un seul port « que Félix ne connaisse », donc il les connaît tous. Dans cette tournure littéraire, « ne » s’emploie seul et le verbe est au subjonctif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "walk",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nu-tête malgré le vent,]] [[Maya arpenta le quai désert]] [[pendant une heure et demi]] [[sans croiser âme qui vive]].",
+              "answer": 2,
+              "fix": "pendant une heure et demie",
+              "point": {
+                "en": "Agreement of demi and nu",
+                "fr": "L’accord de demi et de nu"
+              },
+              "why": {
+                "en": "After the noun, « demi » takes its gender: « une heure et demie ». Before the noun, it does not change: « une demi-heure ». « Nu » works the same way with a part of the body: « nu-tête », but « tête nue ».",
+                "fr": "Après le nom, « demi » en prend le genre : « une heure et demie ». Devant le nom, il ne change pas : « une demi-heure ». « Nu » fait de même avec une partie du corps : « nu-tête », mais « tête nue »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "id": "listening-delf-a2-3",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A2",
+  "n": 3,
+  "seconds": 1200,
+  "theme": {
+    "en": "A windy beach, a dog looking for a family, a cold soup, bicycles to hire",
+    "fr": "Une plage en plein vent, un chien qui cherche une famille, une soupe froide, des vélos à louer"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: one large cobalt bicycle with saffron wheels and a small coral basket, standing in profile on a low cream block, a closed coral beach parasol beside it, a cream dog bowl with a saffron ball, and a small cobalt soup bowl with two slices of cucumber. One short headline in bold cream letters, at the top: \"À VÉLO\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – Public announcements", "fr": "Exercice 1 – Des annonces publiques" },
+      "say": "Vous allez entendre six annonces dans des lieux publics. Pour chaque annonce, lisez la question, écoutez, puis choisissez la bonne réponse.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "museum",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the museum: a closed room", "fr": "Au musée : une salle fermée" },
+            "lines": [
+              { "v": "f1", "t": "Bonjour et bienvenue au musée. Aujourd’hui, nous préparons une nouvelle exposition, et la salle des bijoux est fermée. Mais les tableaux sont toujours au premier étage, et les statues vous attendent dans le jardin. Bonne visite !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce que les visiteurs ne peuvent pas voir aujourd’hui ?",
+              "options": ["Les bijoux.", "Les tableaux.", "Les statues."],
+              "points": 1,
+              "why": {
+                "en": "« La salle des bijoux est fermée. » You can still see the paintings « au premier étage » and the statues « dans le jardin ».",
+                "fr": "« La salle des bijoux est fermée. » On peut voir les tableaux « au premier étage » et les statues « dans le jardin »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "school life",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At school: the headteacher speaks to the pupils", "fr": "À l’école : la directrice parle aux élèves" },
+            "lines": [
+              { "v": "f3", "t": "Bonjour à tous, c’est votre directrice. Demain, il va beaucoup pleuvoir : nous ne pouvons pas aller à la ferme. Vous avez donc classe toute la journée, et la cantine est ouverte. N’apportez pas de pique-nique ! Pour la ferme, nous allons choisir une autre date. Dites-le bien à vos parents." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que vont faire les élèves demain ?",
+              "options": ["Rester à l’école.", "Visiter une ferme.", "Faire un pique-nique."],
+              "points": 1,
+              "why": {
+                "en": "« Vous avez donc classe toute la journée »: they stay at school. Because of the rain, they will go to the farm on « une autre date », and there is no picnic.",
+                "fr": "« Vous avez donc classe toute la journée » : ils restent à l’école. À cause de la pluie, la visite de la ferme aura lieu à « une autre date », et il n’y a pas de pique-nique."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "beach",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "On a beach in Nouméa: strong wind", "fr": "Sur une plage de Nouméa : un vent fort" },
+            "lines": [
+              { "v": "m1", "t": "Votre attention, s’il vous plaît ! Il y a beaucoup de vent, et la mer est dangereuse. La baignade est interdite jusqu’à ce soir, même au bord. Vous pouvez rester sur le sable, mais fermez vos parasols, s’il vous plaît. Ils peuvent s’envoler et blesser quelqu’un." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qu’on peut faire sur la plage en ce moment ?",
+              "options": ["S’asseoir sur le sable.", "Ouvrir son parasol.", "Nager près du bord."],
+              "points": 1,
+              "why": {
+                "en": "« Vous pouvez rester sur le sable. » Swimming is forbidden « même au bord », and you must close the parasols.",
+                "fr": "« Vous pouvez rester sur le sable. » La baignade est interdite, « même au bord », et il faut fermer les parasols."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "guided tour",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At a castle: the guided tour", "fr": "Au château : la visite guidée" },
+            "lines": [
+              { "v": "m3", "t": "La visite guidée commence dans dix minutes. Votre guide, Solène, vous attend devant la boutique, et pas à l’accueil. Vous avez votre billet d’entrée ? Alors vous n’avez rien à payer en plus ! Vous allez découvrir le château pendant une heure, et Solène va répondre à vos questions." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "La visite guidée…",
+              "options": ["est comprise dans le prix d’entrée.", "commence à l’accueil du château.", "dure seulement dix minutes."],
+              "points": 1,
+              "why": {
+                "en": "With an entrance ticket, « vous n’avez rien à payer en plus ». Solène waits « devant la boutique », and the tour takes one hour: it starts in ten minutes.",
+                "fr": "Avec le billet d’entrée, « vous n’avez rien à payer en plus ». Solène attend « devant la boutique », et la visite dure une heure : elle commence dans dix minutes."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "class photo",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At a secondary school: the class photo", "fr": "Au collège : la photo de classe" },
+            "lines": [
+              { "v": "m2", "t": "Un message pour les élèves de sixième B. Le photographe vous attend dans la cour, maintenant ! Laissez vos sacs et vos manteaux en classe : votre professeur ferme la porte à clé. Pour les élèves de sixième A, la photo est cet après-midi." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que doivent faire les élèves de sixième B ?",
+              "options": ["Sortir sans leurs affaires.", "Attendre jusqu’à l’après-midi.", "Mettre vite leur manteau."],
+              "points": 1,
+              "why": {
+                "en": "They must go to the « cour » now and leave bags and coats in the classroom: « Laissez vos sacs et vos manteaux en classe ». The afternoon is for the other class, « sixième A ».",
+                "fr": "Ils doivent aller dans la cour maintenant, et laisser « vos sacs et vos manteaux en classe ». L’après-midi, c’est pour l’autre classe, la « sixième A »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "environment",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "By a lake: a morning for nature", "fr": "Au bord d’un lac : une matinée pour la nature" },
+            "lines": [
+              { "v": "f2", "t": "Bonjour à tous ! Vous avez une petite heure ? Aidez-nous à garder notre lac propre ! On se retrouve à dix heures, devant le poste de secours. On vous prête des gants et un grand sac. Et à la fin, on boit un jus de fruits tous ensemble. Les enfants sont les bienvenus !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que propose cette annonce ?",
+              "options": ["De ramasser des déchets.", "De vendre des jus de fruits.", "D’apprendre à aider un blessé."],
+              "points": 1,
+              "why": {
+                "en": "To keep the lake « propre », with « des gants et un grand sac », people pick up rubbish. « Le poste de secours » is only the meeting point, and the juice is for the end.",
+                "fr": "Pour garder le lac « propre », avec « des gants et un grand sac », on ramasse les déchets. « Le poste de secours » est seulement le lieu du rendez-vous, et le jus de fruits, c’est pour la fin."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – On the radio", "fr": "Exercice 2 – À la radio" },
+      "say": "Vous écoutez la radio. Pour chaque extrait, lisez les deux questions, écoutez, puis choisissez les bonnes réponses.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "animals",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: a dog at the animal shelter in Liège", "fr": "À la radio : un chien au refuge de Liège" },
+            "lines": [
+              { "v": "f4", "t": "Cette semaine, le refuge de Liège cherche une famille pour Biscuit, un grand chien de six ans. Biscuit est très doux et il adore jouer avec les enfants. Par contre, il n’aime pas du tout les chats ! Et il a besoin d’un jardin, parce qu’il court beaucoup. Vous voulez l’adopter ? Attention, vous n’allez pas repartir avec lui le premier jour. Il faut venir le voir trois fois. Le refuge est ouvert tous les après-midi." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quelle famille est parfaite pour Biscuit ?",
+              "options": ["Une famille avec des enfants et un jardin.", "Une famille avec des enfants et un chat.", "Une famille avec un chat et un jardin."],
+              "points": 1,
+              "why": {
+                "en": "Biscuit « adore jouer avec les enfants » and « il a besoin d’un jardin ». A cat is impossible: « il n’aime pas du tout les chats ».",
+                "fr": "Biscuit « adore jouer avec les enfants » et « il a besoin d’un jardin ». Avec un chat, c’est impossible : « il n’aime pas du tout les chats »."
+              }
+            },
+            {
+              "q": "Pour adopter Biscuit, il faut…",
+              "options": ["aller plusieurs fois au refuge.", "être le premier à téléphoner.", "arriver le matin au refuge."],
+              "points": 1,
+              "why": {
+                "en": "« Il faut venir le voir trois fois »: so several visits. The shelter is open « tous les après-midi », not in the morning, and nobody talks about a phone call.",
+                "fr": "« Il faut venir le voir trois fois » : donc plusieurs visites. Le refuge est ouvert « tous les après-midi », pas le matin, et on ne parle pas de téléphoner."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cooking",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: Aïssata’s recipe", "fr": "À la radio : la recette d’Aïssata" },
+            "lines": [
+              { "v": "m4", "t": "Aïssata, il fait très chaud. Vous avez une recette pour nous ?" },
+              { "v": "f1", "t": "Oui, ma soupe froide ! Vous mélangez deux concombres, trois yaourts et un peu de sel. C’est tout ! Mon fils de huit ans la fait tout seul." },
+              { "v": "m4", "t": "Et on la mange tout de suite ?" },
+              { "v": "f1", "t": "Surtout pas ! Le secret, c’est de la laisser trois heures au frigo. Elle est bien meilleure comme ça !" },
+              { "v": "m4", "t": "Et avec ça, du pain ?" },
+              { "v": "f1", "t": "Moi, je préfère avec un œuf, et ça fait un repas complet." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que dit Aïssata de sa recette ?",
+              "options": ["Elle est facile à faire.", "Elle est prête tout de suite.", "Elle vient de son fils."],
+              "points": 1,
+              "why": {
+                "en": "You just mix the food, « C’est tout ! », and an eight-year-old boy makes it « tout seul »: it is easy. But you do not eat it at once: it stays three hours in the fridge.",
+                "fr": "On mélange, « C’est tout ! », et un enfant de huit ans la fait « tout seul » : c’est facile. Mais on ne la mange pas tout de suite : elle reste trois heures au frigo."
+              }
+            },
+            {
+              "q": "Quel est le secret d’Aïssata ?",
+              "options": ["Attendre avant de manger la soupe.", "Mettre beaucoup de sel dans la soupe.", "Servir la soupe avec du pain."],
+              "points": 1,
+              "why": {
+                "en": "« Le secret, c’est de la laisser trois heures au frigo »: you must wait. She uses only « un peu de sel », and bread is the journalist’s idea.",
+                "fr": "« Le secret, c’est de la laisser trois heures au frigo » : il faut attendre. Elle met seulement « un peu de sel », et le pain est une idée du journaliste."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "traffic",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "On the radio: the traffic in Lyon", "fr": "À la radio : la circulation à Lyon" },
+            "lines": [
+              { "v": "m2", "t": "Il est sept heures et demie, et c’est difficile d’entrer dans Lyon ce matin ! Un camion est en panne dans le tunnel, et les voitures n’avancent plus. Vous allez perdre quarante minutes. Mon conseil : laissez votre voiture au parking du stade et continuez en métro. Et une bonne nouvelle, tout de même : la route de l’aéroport est ouverte, après trois semaines de travaux !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi les voitures n’avancent-elles pas ?",
+              "options": ["Un véhicule bloque le passage.", "Des travaux ont commencé.", "Il y a un match au stade."],
+              "points": 1,
+              "why": {
+                "en": "« Un camion est en panne dans le tunnel »: it blocks the road. The works were on the airport road, and they are finished. The stadium is only a place to park.",
+                "fr": "« Un camion est en panne dans le tunnel » : il bloque la route. Les travaux étaient sur la route de l’aéroport, et ils sont finis. Le stade, c’est seulement pour se garer."
+              }
+            },
+            {
+              "q": "Que dit le journaliste sur la route de l’aéroport ?",
+              "options": ["On peut de nouveau l’utiliser.", "Elle ferme pendant trois semaines.", "On y perd quarante minutes."],
+              "points": 1,
+              "why": {
+                "en": "It is the good news: this road « est ouverte, après trois semaines de travaux ». The forty minutes are lost near the tunnel.",
+                "fr": "C’est la bonne nouvelle : cette route « est ouverte, après trois semaines de travaux ». Les quarante minutes perdues, c’est à cause du camion dans le tunnel."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A voicemail", "fr": "Exercice 3 – Un message sur répondeur" },
+      "say": "Vous travaillez dans un magasin de location de vélos, à Lyon. Vous écoutez ce message sur le répondeur. Lisez les questions, écoutez, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "bicycle hire",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "A bicycle shop’s voicemail: Clémence wants to hire bicycles for her company", "fr": "Le répondeur d’un magasin de vélos : Clémence veut louer des vélos pour son entreprise" },
+            "lines": [
+              { "v": "f1", "t": "Allô, bonjour ! Clémence Perrin, de l’entreprise Perrin. Le jeudi douze, nous avons vingt ans… enfin, l’entreprise ! Alors on part tous à la campagne. Il me faut quatorze vélos : dix vélos normaux et quatre vélos électriques. Ce n’est pas très loin, mais ça monte beaucoup, et tout le monde n’est pas sportif ! Et puis il y a Gaspard. Il mesure presque deux mètres, alors il lui faut un très grand vélo. Vous avez ça ? Pour les casques, on en a déjà. Par contre, je veux bien deux cartes de la région, si vous en prêtez. On part jeudi à sept heures, c’est tôt ! Je préfère venir chercher les vélos la veille au soir, vers dix-huit heures. Dernière chose : s’il pleut, est-ce qu’on peut venir la semaine suivante ? Rappelez-moi vite, merci !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi l’entreprise veut-elle louer des vélos ?",
+              "options": ["Pour fêter un anniversaire.", "Pour livrer des clients.", "Pour venir au travail."],
+              "points": 1,
+              "why": {
+                "en": "The company is twenty years old (« nous avons vingt ans… enfin, l’entreprise ! »), and « on part tous à la campagne »: they are celebrating an anniversary. It is a day out, not a day of work.",
+                "fr": "C’est l’entreprise qui a « vingt ans », alors « on part tous à la campagne » : on fête un anniversaire. C’est une sortie, pas une journée de travail."
+              }
+            },
+            {
+              "q": "Pourquoi certains veulent-ils un vélo électrique ?",
+              "options": ["La route est difficile.", "Le trajet est très long.", "Ils sont trop grands."],
+              "points": 1,
+              "why": {
+                "en": "« Ça monte beaucoup », and « tout le monde n’est pas sportif »: the road is hard for some people. The place « n’est pas très loin », and only Gaspard is very tall.",
+                "fr": "« Ça monte beaucoup », et « tout le monde n’est pas sportif » : la route est dure pour certains. Ce « n’est pas très loin », et c’est seulement Gaspard qui est très grand."
+              }
+            },
+            {
+              "q": "De quoi Gaspard a-t-il besoin ?",
+              "options": ["D’un vélo à sa taille.", "D’un casque plus large.", "D’un vélo moins lourd."],
+              "points": 1,
+              "why": {
+                "en": "Gaspard is « presque deux mètres » tall, so « il lui faut un très grand vélo ». Clémence does not need any helmets from the shop.",
+                "fr": "Gaspard mesure « presque deux mètres », alors « il lui faut un très grand vélo ». Pour les casques, Clémence ne demande rien au magasin."
+              }
+            },
+            {
+              "q": "Que devez-vous prêter avec les vélos, si c’est possible ?",
+              "options": ["Des cartes.", "Des casques.", "Des sacs."],
+              "points": 1,
+              "why": {
+                "en": "She says « je veux bien deux cartes de la région ». For the helmets, « on en a déjà »: they do not need yours. She does not talk about bags.",
+                "fr": "Elle dit « je veux bien deux cartes de la région ». Pour les casques, « on en a déjà » : ils n’ont pas besoin de vous. Elle ne parle pas de sacs."
+              }
+            },
+            {
+              "q": "Quand Clémence veut-elle venir chercher les vélos ?",
+              "options": ["Mercredi soir.", "Jeudi matin.", "Jeudi soir."],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "They leave on Thursday, and she wants to come « la veille au soir »: the day before Thursday is Wednesday. Thursday at seven is when they leave.",
+                "fr": "Ils partent jeudi, et elle veut venir « la veille au soir » : la veille du jeudi, c’est mercredi. Jeudi, à sept heures, c’est l’heure du départ."
+              }
+            },
+            {
+              "q": "Que veut savoir Clémence à la fin du message ?",
+              "options": ["Si elle peut changer de date.", "Si elle peut payer plus tard.", "S’il va pleuvoir ce jour-là."],
+              "points": 1,
+              "why": {
+                "en": "« S’il pleut, est-ce qu’on peut venir la semaine suivante ? »: she wants to know if another date is possible. She does not ask you about the weather.",
+                "fr": "« S’il pleut, est-ce qu’on peut venir la semaine suivante ? » : elle demande si une autre date est possible. Elle ne vous demande pas la météo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Four dialogues", "fr": "Exercice 4 – Quatre dialogues" },
+      "say": "Vous allez entendre quatre dialogues. Pour chaque dialogue, choisissez la situation qui correspond. Attention : il y a six situations, mais seulement quatre dialogues.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "everyday life",
+          "layout": "match",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Four short conversations", "fr": "Quatre petites conversations" },
+            "dialogues": [
+              [
+                { "v": "m2", "t": "Alors, Lucie, il est comment, ce nouveau restaurant ?" },
+                { "v": "f2", "t": "Franchement, je suis déçue. C’était cher, et mon plat est arrivé froid." },
+                { "v": "m2", "t": "Ah bon ? Maya l’a trouvé super !" },
+                { "v": "f2", "t": "Eh bien, pas moi. Je n’y retourne pas !" }
+              ],
+              [
+                { "v": "f1", "t": "Bonsoir, Émile ! Vous n’allez pas monter tout ça au quatrième ?" },
+                { "v": "m3", "t": "Il faut bien, l’ascenseur est encore en panne !" },
+                { "v": "f1", "t": "Attendez, donnez-moi ces deux sacs. Je monte avec vous." },
+                { "v": "m3", "t": "Bon, d’accord. Mais attention, il y a des œufs !" }
+              ],
+              [
+                { "v": "m1", "t": "Salon de coiffure, bonjour !" },
+                { "v": "f4", "t": "Bonjour, c’est Zoé Lemaire. Je voudrais venir samedi matin, pour une coupe." },
+                { "v": "m1", "t": "Alors, samedi, c’est complet. Vendredi, à dix-huit heures, ça vous va ?" },
+                { "v": "f4", "t": "Vendredi, dix-huit heures… Oui, c’est parfait. À vendredi !" }
+              ],
+              [
+                { "v": "f3", "t": "Allô, Olivier ? Je viens d’ouvrir ton paquet. Elle est magnifique, cette lampe !" },
+                { "v": "m4", "t": "Ah, elle te plaît ? J’ai hésité entre la bleue et la verte." },
+                { "v": "f3", "t": "Je l’adore ! Mais tu es fou, il ne fallait pas !" },
+                { "v": "m4", "t": "Mais si ! On n’a pas soixante ans tous les jours !" }
+              ]
+            ]
+          },
+          "choices": [
+            "Remercier quelqu’un",
+            "Réserver une table",
+            "Proposer son aide",
+            "Acheter un objet",
+            "Donner son avis",
+            "Prendre rendez-vous"
+          ],
+          "qs": [
+            {
+              "answer": 4,
+              "points": 1.5,
+              "why": {
+                "en": "Lucie says what she thinks of the restaurant: « Franchement, je suis déçue. » She is not booking a table: she has already been there, and « Je n’y retourne pas ! ».",
+                "fr": "Lucie dit ce qu’elle pense du restaurant : « Franchement, je suis déçue. » Elle ne réserve pas de table : elle y est déjà allée, et elle dit « Je n’y retourne pas ! »."
+              }
+            },
+            {
+              "answer": 2,
+              "points": 1.5,
+              "why": {
+                "en": "The neighbour wants to carry Émile’s shopping: « donnez-moi ces deux sacs. Je monte avec vous. »",
+                "fr": "La voisine veut porter les courses d’Émile : « donnez-moi ces deux sacs. Je monte avec vous. »"
+              }
+            },
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "Zoé calls the hairdresser to choose a day and a time for « une coupe »: « Vendredi, dix-huit heures… Oui, c’est parfait. » It is not a restaurant, so there is no table to book.",
+                "fr": "Zoé appelle le coiffeur pour choisir un jour et une heure, pour « une coupe » : « Vendredi, dix-huit heures… Oui, c’est parfait. » Ce n’est pas un restaurant : elle ne réserve pas de table."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 2,
+              "why": {
+                "en": "She calls about her present: « Je l’adore ! », and « il ne fallait pas ! » is a warm way to say thank you. The lamp is already bought: Olivier sent it to her.",
+                "fr": "Elle appelle pour son cadeau : « Je l’adore ! », et « il ne fallait pas ! » est une façon chaleureuse de dire merci. La lampe est déjà achetée : c’est Olivier qui l’a envoyée."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

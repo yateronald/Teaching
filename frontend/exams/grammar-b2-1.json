@@ -1,0 +1,511 @@
+{
+ "id": "grammar-b2-1",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "B2",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A soufflé to get right, a deer on the path, a hotel nobody can find, a bank and its Saturdays",
+  "fr": "Un soufflé à réussir, un cerf sur le sentier, un hôtel introuvable, une banque et ses samedis"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a tall golden saffron soufflé rising high above its round cream dish, a cobalt whisk and a coral oven glove on the right, two halves of a cream eggshell in front, soft studio light. One short headline in bold cream letters at the top: \"LE SOUFFLÉ\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Chaque matin,]] [[l’hôpital de jour accueille]] [[une quinzaine de personnes souffrantes]] [[de douleurs chroniques]].",
+       "answer": 2,
+       "fix": "une quinzaine de personnes souffrant",
+       "point": {
+        "en": "Present participle or adjective",
+        "fr": "Participe présent ou adjectif verbal"
+       },
+       "why": {
+        "en": "« Souffrant » is followed by its complement, « de douleurs chroniques »: it is a present participle and it never changes. Without a complement, the adjective agrees: « une personne souffrante ».",
+        "fr": "« Souffrant » est suivi de son complément, « de douleurs chroniques » : c’est un participe présent, toujours invariable. Sans complément, l’adjectif s’accorde : « une personne souffrante »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Joséphine s’est foulée la cheville]] [[pendant l’échauffement]] [[et a dû regarder le match]] [[depuis le banc]].",
+       "answer": 0,
+       "fix": "Joséphine s’est foulé la cheville",
+       "point": {
+        "en": "Participle of a reflexive verb",
+        "fr": "Le participe d’un verbe pronominal"
+       },
+       "why": {
+        "en": "What did she sprain? « La cheville », a direct object placed after the verb: the participle does not agree. Compare with « elle s’est blessée », where « s’ » is the direct object.",
+        "fr": "Elle s’est foulé quoi ? « La cheville », complément direct placé après le verbe : le participe ne s’accorde pas. Comparez avec « elle s’est blessée », où « s’ » est le complément direct."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "wildlife",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Un cerf a traversé le sentier]] [[sans que les randonneurs,]] [[occupés à photographier un champignon,]] [[l’ont remarqué]].",
+       "answer": 3,
+       "fix": "l’aient remarqué",
+       "point": {
+        "en": "Sans que + subjunctive",
+        "fr": "Sans que + subjonctif"
+       },
+       "why": {
+        "en": "« Sans que » always takes the subjunctive: « sans que les randonneurs l’aient remarqué ». The words between commas move the verb away, but the rule stays the same.",
+        "fr": "« Sans que » demande toujours le subjonctif : « sans que les randonneurs l’aient remarqué ». Les mots entre virgules éloignent le verbe, mais la règle reste la même."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "house-sale",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le notaire a soulevé un problème]] [[duquel nous n’avions pas pensé]] [[en préparant]] [[la vente de la maison]].",
+       "answer": 1,
+       "fix": "auquel nous n’avions pas pensé",
+       "point": {
+        "en": "Auquel or duquel",
+        "fr": "Auquel ou duquel"
+       },
+       "why": {
+        "en": "We say « penser à quelque chose »: « à » + « lequel » gives « auquel ». « Duquel » contains « de »: « le problème à cause duquel la vente a été annulée ».",
+        "fr": "On dit « penser à quelque chose » : « à » + « lequel » donne « auquel ». « Duquel » contient « de » : « le problème à cause duquel la vente a été annulée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "luggage",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[En ce qui concernent les bagages,]] [[la règle n’a pas changé :]] [[une valise et un sac]] [[par voyageur]].",
+       "answer": 0,
+       "fix": "En ce qui concerne les bagages",
+       "point": {
+        "en": "En ce qui concerne",
+        "fr": "En ce qui concerne"
+       },
+       "why": {
+        "en": "The subject of the verb is « ce qui », and not « les bagages »: the verb always stays in the singular, « en ce qui concerne ».",
+        "fr": "Le sujet du verbe est « ce qui », et non « les bagages » : le verbe reste toujours au singulier, « en ce qui concerne »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "television",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Devant la caméra, Maya **parle naturellement** : on dirait qu’elle a fait cela toute sa vie.",
+       "options": [
+        "s’exprime avec aisance",
+        "s’exprime, bien entendu",
+        "s’exprime malgré elle",
+        "s’exprime à voix haute"
+       ],
+       "point": {
+        "en": "The place of an adverb changes its meaning",
+        "fr": "La place de l’adverbe change le sens"
+       },
+       "why": {
+        "en": "After the verb, « naturellement » tells how she speaks: she is at ease. At the head of the sentence, the same word would mean « bien entendu »: « Naturellement, Maya parle. »",
+        "fr": "Après le verbe, « naturellement » dit comment elle parle : elle est à l’aise. En tête de phrase, le même mot voudrait dire « bien entendu » : « Naturellement, Maya parle. »"
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "À Liège, les appartements avec balcon **se louent** en quelques heures.",
+       "options": [
+        "trouvent un locataire",
+        "cherchent un locataire",
+        "changent de locataire",
+        "attendent un locataire"
+       ],
+       "point": {
+        "en": "A reflexive verb with a passive meaning",
+        "fr": "Le passif pronominal"
+       },
+       "why": {
+        "en": "« Se louer » has a passive meaning here: somebody rents these flats, and it takes only a few hours. « Cherchent un locataire » would say that they are still empty.",
+        "fr": "« Se louer » a ici un sens passif : quelqu’un loue ces appartements, et cela ne prend que quelques heures. « Cherchent un locataire » dirait qu’ils sont encore vides."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Une soupe, tout le monde sait la faire ; un soufflé, c’est **une tout autre affaire**.",
+       "options": [
+        "une chose très différente",
+        "une chose comme une autre",
+        "n’importe quelle autre chose",
+        "la seule chose difficile"
+       ],
+       "point": {
+        "en": "Tout as an adverb: une tout autre",
+        "fr": "« Tout » adverbe : une tout autre"
+       },
+       "why": {
+        "en": "Here « tout » is an adverb: it means « complètement » and does not change before « autre ». « Toute autre », with an e, means « n’importe quelle autre »: « toute autre question ».",
+        "fr": "Ici, « tout » est un adverbe : il veut dire « complètement » et ne change pas devant « autre ». « Toute autre », avec un e, veut dire « n’importe quelle autre » : « toute autre question »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "club-visit",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Soigne ta présentation, Félix : la dame qui nous reçoit a dirigé la fédération de judo, **ce n’est pas n’importe qui**.",
+       "options": [
+        "c’est quelqu’un d’important",
+        "c’est quelqu’un d’ordinaire",
+        "c’est une parfaite inconnue",
+        "ce n’est pas la bonne personne"
+       ],
+       "point": {
+        "en": "N’importe qui",
+        "fr": "N’importe qui"
+       },
+       "why": {
+        "en": "« N’importe qui » means any person at all, chosen by chance. « Ce n’est pas n’importe qui » says the opposite: this lady matters, she « a dirigé la fédération ».",
+        "fr": "« N’importe qui » désigne une personne quelconque, prise au hasard. « Ce n’est pas n’importe qui » dit le contraire : cette dame compte, elle « a dirigé la fédération »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "team",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Mei a beau être** la plus jeune de l’équipe, c’est elle que l’on consulte en premier.",
+       "options": [
+        "Même si Mei est",
+        "Puisque Mei est",
+        "Tant que Mei est",
+        "Dès lors que Mei est"
+       ],
+       "point": {
+        "en": "Avoir beau + infinitive",
+        "fr": "Avoir beau + infinitif"
+       },
+       "why": {
+        "en": "« Avoir beau » + infinitive presents an obstacle that changes nothing: she is young, and yet people ask her first. « Puisque » would make her age the reason.",
+        "fr": "« Avoir beau » + infinitif présente un obstacle qui ne change rien : elle est jeune, et pourtant on la consulte en premier. « Puisque » ferait de son âge la raison."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "bank-hours",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans votre banque, un collègue propose de fermer le samedi. Vous n’êtes pas convaincue. Vous lui dites :",
+       "options": [
+        "Je ne suis pas sûre que ce soit une bonne idée.",
+        "Je suis certaine que ce soit une mauvaise idée.",
+        "Je pense que ce ne soit pas une bonne idée.",
+        "Je trouve que ce soit une idée dangereuse."
+       ],
+       "point": {
+        "en": "Subjunctive or indicative after a verb of opinion",
+        "fr": "Subjonctif ou indicatif après un verbe d’opinion"
+       },
+       "why": {
+        "en": "« Je ne suis pas sûre que » expresses a doubt: subjunctive, « ce soit ». « Je suis certaine que », « je pense que » and « je trouve que » state an opinion: indicative, « c’est ».",
+        "fr": "« Je ne suis pas sûre que » exprime un doute : subjonctif, « ce soit ». « Je suis certaine que », « je pense que » et « je trouve que » affirment une opinion : indicatif, « c’est »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "travel",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous racontez à des amis votre arrivée à Bruxelles, un soir de pluie. Vous dites :",
+       "options": [
+        "Après nous être perdus deux fois, nous avons trouvé l’hôtel.",
+        "Après nous avoir perdus deux fois, nous avons trouvé l’hôtel.",
+        "Après s’être perdus deux fois, nous avons trouvé l’hôtel.",
+        "Après nous étant perdus deux fois, nous avons trouvé l’hôtel."
+       ],
+       "point": {
+        "en": "The past infinitive after après",
+        "fr": "L’infinitif passé après « après »"
+       },
+       "why": {
+        "en": "« Après » takes the past infinitive. « Se perdre » is reflexive: it takes « être », and its pronoun is in the same person as the subject « nous »: « après nous être perdus, nous avons… ».",
+        "fr": "« Après » demande l’infinitif passé. « Se perdre » est pronominal : il se conjugue avec « être », et son pronom est à la même personne que le sujet « nous » : « après nous être perdus, nous avons… »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "tournament",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le tournoi de votre association sportive a lieu demain, en plein air, et le ciel se couvre. Vous faites un vœu :",
+       "options": [
+        "Pourvu qu’il ne pleuve pas demain !",
+        "Pourvu qu’il ne pleuvra pas demain !",
+        "À moins qu’il ne pleuve pas demain !",
+        "Pourvu de ne pas pleuvoir demain !"
+       ],
+       "point": {
+        "en": "A wish with pourvu que",
+        "fr": "Le souhait avec pourvu que"
+       },
+       "why": {
+        "en": "Alone in an exclamation, « pourvu que » + subjunctive expresses a wish: « pourvu qu’il ne pleuve pas ». « À moins que » introduces an obstacle and completes another verb: « nous jouerons, à moins qu’il ne pleuve ».",
+        "fr": "Seul dans une exclamation, « pourvu que » + subjonctif exprime un souhait : « pourvu qu’il ne pleuve pas ». « À moins que » introduit un obstacle et complète un autre verbe : « nous jouerons, à moins qu’il ne pleuve »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "park-ranger",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un parc naturel, des promeneurs étaient montés sur un rocher fragile. Un garde est intervenu et ils ont obéi. Vous racontez :",
+       "options": [
+        "Le garde les a fait descendre.",
+        "Le garde les a faits descendre.",
+        "Le garde a fait les descendre.",
+        "Le garde leur a fait descendre."
+       ],
+       "point": {
+        "en": "Faire + infinitive and its pronoun",
+        "fr": "Faire + infinitif et son pronom"
+       },
+       "why": {
+        "en": "« Faire » + infinitive forms one block: the pronoun comes before « a », and « fait » never agrees. « Descendre » has no object here, so the pronoun is « les », not « leur ».",
+        "fr": "« Faire » + infinitif forme un bloc : le pronom se place devant « a », et « fait » ne s’accorde jamais. « Descendre » n’a pas de complément ici, donc le pronom est « les », et non « leur »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "waiting-time",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous rédigez le bilan d’un parc d’attractions : l’attente a diminué, mais elle est encore trop longue. Vous écrivez :",
+       "options": [
+        "L’attente a diminué ; elle reste cependant trop longue.",
+        "L’attente a diminué ; elle reste par conséquent trop longue.",
+        "L’attente a diminué ; elle reste d’ailleurs trop longue.",
+        "L’attente a diminué ; elle reste ainsi trop longue."
+       ],
+       "point": {
+        "en": "Cependant: a restriction",
+        "fr": "Cependant : la restriction"
+       },
+       "why": {
+        "en": "« Cependant » limits what has just been said, as « mais » does. « Par conséquent » and « ainsi » would present the long wait as a result of the progress.",
+        "fr": "« Cependant » limite ce qui vient d’être dit, comme « mais ». « Par conséquent » et « ainsi » feraient de cette longue attente une suite logique du progrès."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "cycling",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je regrette ___ mon vieux vélo que le nouveau est beaucoup plus confortable.",
+       "options": [
+        "d’autant moins",
+        "d’autant plus",
+        "beaucoup moins",
+        "encore moins"
+       ],
+       "point": {
+        "en": "D’autant moins… que",
+        "fr": "D’autant moins… que"
+       },
+       "why": {
+        "en": "« D’autant moins… que » adds a reason: the new bike is better, so I miss the old one even less. « D’autant plus » would say the opposite; after « beaucoup moins », « que » would introduce a comparison.",
+        "fr": "« D’autant moins… que » ajoute une raison : le nouveau vélo est meilleur, donc l’ancien me manque encore moins. « D’autant plus » dirait le contraire ; après « beaucoup moins », « que » introduirait une comparaison."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "garage",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le garage m’a proposé deux dates, mais ___ ne me convenait.",
+       "options": [
+        "ni l’une ni l’autre",
+        "ni l’un ni l’autre",
+        "pas l’une ni l’autre",
+        "ni une ni l’autre"
+       ],
+       "point": {
+        "en": "Ni l’un ni l’autre",
+        "fr": "Ni l’un ni l’autre"
+       },
+       "why": {
+        "en": "« Ni l’une ni l’autre » excludes both dates and agrees with « dates », feminine. With « ni… ni », the verb takes only « ne », and « pas » disappears.",
+        "fr": "« Ni l’une ni l’autre » exclut les deux dates et s’accorde avec « dates », féminin. Avec « ni… ni », le verbe garde seulement « ne », et « pas » disparaît."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ fatiguée par le voyage, ma grand-mère a tenu à préparer le dîner elle-même.",
+       "options": [
+        "Bien que",
+        "Malgré",
+        "En dépit de",
+        "À moins que"
+       ],
+       "point": {
+        "en": "Bien que without a verb",
+        "fr": "Bien que sans verbe"
+       },
+       "why": {
+        "en": "When the subject is the same, « bien que » can stand directly before an adjective: « bien que fatiguée » = « bien qu’elle soit fatiguée ». « Malgré » and « en dépit de » need a noun: « malgré la fatigue ».",
+        "fr": "Quand le sujet est le même, « bien que » peut précéder directement un adjectif : « bien que fatiguée » = « bien qu’elle soit fatiguée ». « Malgré » et « en dépit de » demandent un nom : « malgré la fatigue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plumbing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je te laisse le numéro du plombier, au cas où il y ___ une fuite pendant mon absence.",
+       "options": [
+        "aurait",
+        "ait",
+        "aura",
+        "avait"
+       ],
+       "point": {
+        "en": "Au cas où + conditional",
+        "fr": "Au cas où + conditionnel"
+       },
+       "why": {
+        "en": "« Au cas où » takes the conditional: « au cas où il y aurait une fuite ». The subjunctive « ait » goes with « à condition que » or « à moins que ».",
+        "fr": "« Au cas où » demande le conditionnel : « au cas où il y aurait une fuite ». Le subjonctif « ait » va avec « à condition que » ou « à moins que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "noise",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au début, le bruit des trains empêchait Mathis de dormir ; depuis, il ___.",
+       "options": [
+        "s’y est habitué",
+        "s’en est habitué",
+        "s’est y habitué",
+        "se l’est habitué"
+       ],
+       "point": {
+        "en": "Y or en with a verb",
+        "fr": "Y ou en avec un verbe"
+       },
+       "why": {
+        "en": "We say « s’habituer à quelque chose »: « y » replaces « à ce bruit » and goes before « est ». « En » replaces « de » + a thing: « il s’en est plaint ».",
+        "fr": "On dit « s’habituer à quelque chose » : « y » remplace « à ce bruit » et se place devant « est ». « En » remplace « de » + une chose : « il s’en est plaint »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

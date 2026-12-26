@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-c1-1",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "C1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "Strawberries with pepper, greenhouses to pay for, a paragraph without quotation marks, the last metro",
+  "fr": "Des fraises au poivre, des serres à payer, un paragraphe sans guillemets, le dernier métro"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: three large coral strawberries with small cobalt leaves in a round cream bowl, a tall turned saffron wooden pepper mill standing on the right, a few round dark peppercorns scattered in front, soft studio light. One short headline in bold cream letters at the top: \"FRAISE ET POIVRE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Trouvez la partie où un mot est mal choisi, par son sens, sa construction ou son registre.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "market garden",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Au moment des récoltes,]] [[les maraîchers de la vallée]] [[s’entraident mutuellement]] [[depuis trois générations]].",
+       "answer": 2,
+       "fix": "s’entraident",
+       "point": {
+        "en": "Pleonasms to avoid",
+        "fr": "Les pléonasmes à éviter"
+       },
+       "why": {
+        "en": "The prefix « entre- » already says « les uns les autres »: « mutuellement » repeats it. The same goes for « s’entre-déchirer ». One may say « s’aider mutuellement ».",
+        "fr": "Le préfixe « entre- » dit déjà « les uns les autres » : « mutuellement » le répète. Il en va de même pour « s’entre-déchirer ». On peut dire « s’aider mutuellement »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "library",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Lucie, directrice de la médiathèque,]] [[s’est engagée à adresser]] [[le problème des horaires]] [[avant l’été]].",
+       "answer": 1,
+       "fix": "s’est engagée à traiter",
+       "point": {
+        "en": "An anglicism: adresser un problème",
+        "fr": "Un anglicisme : adresser un problème"
+       },
+       "why": {
+        "en": "« Adresser un problème » copies the English « to address ». In French, one « adresse » a letter or a reproach to somebody; a problem, one « traite », « aborde » or « règle » it.",
+        "fr": "« Adresser un problème » est calqué sur l’anglais « to address ». En français, on « adresse » une lettre ou un reproche à quelqu’un ; un problème, on le « traite », on l’« aborde » ou on le « règle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "court",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le tribunal a débouté la demande]] [[d’un commerçant]] [[qui réclamait une indemnité]] [[après la fermeture de sa rue]].",
+       "answer": 0,
+       "fix": "Le tribunal a rejeté la demande",
+       "point": {
+        "en": "The law in everyday life: débouter",
+        "fr": "Le droit au quotidien : débouter"
+       },
+       "why": {
+        "en": "« Débouter » is said of a person: « le tribunal a débouté le commerçant de sa demande ». The request itself is « rejetée ».",
+        "fr": "« Débouter » se dit d’une personne : « le tribunal a débouté le commerçant de sa demande ». La demande, elle, est « rejetée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "metro",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Retardée par un appel,]] [[Aïssata a dévalé l’escalier]] [[et attrapé le dernier métro]] [[in extenso]].",
+       "answer": 3,
+       "fix": "in extremis",
+       "point": {
+        "en": "Everyday Latin: in extremis, in extenso",
+        "fr": "Le latin courant : in extremis, in extenso"
+       },
+       "why": {
+        "en": "« In extremis »: at the very last moment. « In extenso »: in full, from the first word to the last, « publier un discours in extenso ».",
+        "fr": "« In extremis » : au tout dernier moment. « In extenso » : en entier, du premier mot au dernier, « publier un discours in extenso »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "meeting",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[La réunion du personnel]] [[s’est perdue en considérations oisives]] [[sur la couleur des chaises,]] [[au lieu d’aborder le budget]].",
+       "answer": 1,
+       "fix": "s’est perdue en considérations oiseuses",
+       "point": {
+        "en": "Oiseux or oisif",
+        "fr": "Oiseux ou oisif"
+       },
+       "why": {
+        "en": "« Oiseux », feminine « oiseuse », is said of words that lead nowhere. « Oisif », feminine « oisive », is said of a person who has nothing to do, or of their life.",
+        "fr": "« Oiseux », au féminin « oiseuse », se dit de paroles qui ne mènent à rien. « Oisif », au féminin « oisive », se dit d’une personne sans occupation, ou de sa vie."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "theatre",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Au théâtre municipal, une débutante de vingt ans **brûle les planches** chaque soir.",
+       "options": [
+        "joue avec fougue",
+        "oublie son texte",
+        "bouscule ses partenaires",
+        "vole la vedette à tous"
+       ],
+       "point": {
+        "en": "An expression from the stage",
+        "fr": "Une expression venue de la scène"
+       },
+       "why": {
+        "en": "« Les planches » are the stage, and « brûler les planches » is to act with passion and talent. « Voler la vedette » is another matter: to draw to oneself the attention meant for somebody else.",
+        "fr": "« Les planches », c’est la scène, et « brûler les planches », c’est jouer avec ardeur et talent. « Voler la vedette », c’est autre chose : attirer à soi l’attention due à un autre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "job cuts",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Interrogée sur les suppressions de postes, la directrice **a louvoyé** pendant vingt minutes.",
+       "options": [
+        "a évité toute réponse franche",
+        "a gardé un silence obstiné",
+        "a défendu son choix pied à pied",
+        "a cherché à attendrir la salle"
+       ],
+       "point": {
+        "en": "A sailor’s word: louvoyer",
+        "fr": "Un mot de marin : louvoyer"
+       },
+       "why": {
+        "en": "A boat « louvoie » when it zigzags against the wind. A person who « louvoie » takes detours so as not to answer: the director did speak, but said nothing clear.",
+        "fr": "Un bateau « louvoie » quand il avance en zigzag contre le vent. Une personne qui « louvoie » prend des détours pour ne pas répondre : la directrice a parlé, mais sans rien dire de net."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "recruitment",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Cinq langues, vingt ans de métier, un salaire de débutant : Gaspard, aux ressources humaines, cherche **un mouton à cinq pattes**.",
+       "options": [
+        "un candidat presque introuvable",
+        "un candidat docile et peu exigeant",
+        "un candidat rapide et endurant",
+        "un candidat sorti du rang"
+       ],
+       "point": {
+        "en": "Speaking of what is rare",
+        "fr": "Dire la rareté"
+       },
+       "why": {
+        "en": "A sheep has four legs: « un mouton à cinq pattes » is a person or a thing so rare that one hardly ever finds it. The list, which asks for everything at a low price, says so. The sheep is not here for its obedience.",
+        "fr": "Un mouton a quatre pattes : « un mouton à cinq pattes » est une personne ou une chose si rare qu’on ne la trouve presque jamais. La liste, qui demande tout à bas prix, le montre. Le mouton n’est pas là pour sa docilité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "contract",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Passé le 30 juin, votre silence **vaudra acceptation**.",
+       "options": [
+        "sera considéré comme un accord",
+        "sera interprété comme un refus",
+        "entraînera une nouvelle proposition",
+        "retardera la décision"
+       ],
+       "point": {
+        "en": "Silence in official letters",
+        "fr": "Le silence dans les courriers officiels"
+       },
+       "why": {
+        "en": "« Valoir », followed by a noun without an article: to count as, « cette lettre vaut engagement ». If you write nothing, you have said yes; to refuse, you must answer in time.",
+        "fr": "« Valoir », suivi d’un nom sans article, veut dire compter comme : « cette lettre vaut engagement ». Si vous n’écrivez rien, vous avez dit oui ; pour refuser, il faut répondre à temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**N’en déplaise aux** puristes, la fraise se marie fort bien avec le poivre.",
+       "options": [
+        "Même si cela fâche les",
+        "De l’aveu même des",
+        "Pour le plus grand plaisir des",
+        "Comme le répètent les"
+       ],
+       "point": {
+        "en": "Conceding with a smile",
+        "fr": "Concéder avec le sourire"
+       },
+       "why": {
+        "en": "« N’en déplaise à »: even if they do not like it, often said with a little irony. « De l’aveu même des puristes » would mean that they admit it themselves.",
+        "fr": "« N’en déplaise à » : même si cela ne leur plaît pas, souvent avec un peu d’ironie. « De l’aveu même des puristes » voudrait dire qu’ils le reconnaissent eux-mêmes."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient par son sens et par son ton.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "office email",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous envoyez à une collègue un rapport qu’elle n’a pas demandé, mais qui pourrait lui servir un jour :",
+       "options": [
+        "Je vous transmets ce rapport à toutes fins utiles.",
+        "Je vous transmets ce rapport sous toutes réserves.",
+        "Je vous transmets ce rapport en désespoir de cause.",
+        "Je vous refile ce rapport, on ne sait jamais."
+       ],
+       "point": {
+        "en": "A set phrase of the administration",
+        "fr": "Une formule de l’administration"
+       },
+       "why": {
+        "en": "« À toutes fins utiles »: in case it can be of use. « Sous toutes réserves »: without guarantee that it is right. « En désespoir de cause »: because nothing else has worked. « Refiler » is familiar.",
+        "fr": "« À toutes fins utiles » : au cas où cela pourrait servir. « Sous toutes réserves » : sans garantir que c’est exact. « En désespoir de cause » : parce que rien d’autre n’a marché. « Refiler » est familier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "unpaid bill",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Après trois relances sans effet, vous adressez à un client un dernier avertissement écrit, avant de saisir le tribunal :",
+       "options": [
+        "Je vous mets en demeure de régler cette facture sous quinze jours.",
+        "Je vous mets au défi de régler cette facture sous quinze jours.",
+        "Je vous saurais gré de songer, à l’occasion, à régler cette facture.",
+        "Vous avez quinze jours pour cracher l’argent, sinon, c’est le juge !"
+       ],
+       "point": {
+        "en": "A last warning: la mise en demeure",
+        "fr": "Un dernier avertissement : la mise en demeure"
+       },
+       "why": {
+        "en": "« Mettre en demeure de »: to order somebody officially to do what they owe; it often comes before a court case. « Mettre au défi » is to say that they are not able to do it. « À l’occasion » leaves the client all his time, and « cracher l’argent » is very familiar.",
+        "fr": "« Mettre en demeure de », c’est sommer officiellement quelqu’un de faire ce qu’il doit, souvent avant un procès. « Mettre au défi », c’est dire qu’il n’en est pas capable. « À l’occasion » laisse au client tout son temps, et « cracher l’argent » est très familier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "tenancy",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Bailleur, vous écrivez à votre locataire qu’elle est tout à fait libre de refuser une visite :",
+       "options": [
+        "Il vous est loisible de refuser cette visite.",
+        "Il vous tarde de refuser cette visite.",
+        "Il vous en coûte de refuser cette visite.",
+        "Libre à toi d’envoyer balader les visiteurs."
+       ],
+       "point": {
+        "en": "Formal impersonal phrases",
+        "fr": "Les tournures impersonnelles soutenues"
+       },
+       "why": {
+        "en": "« Il vous est loisible de »: you are free to; the word belongs to the family of « loisir ». « Il me tarde de »: I cannot wait to. « Il m’en coûte de »: it is hard for me to. « Envoyer balader » is familiar.",
+        "fr": "« Il vous est loisible de » : vous avez toute liberté de ; le mot est de la famille de « loisir ». « Il me tarde de » : je suis impatient de. « Il m’en coûte de » : cela m’est pénible. « Envoyer balader » est familier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "university",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans le mémoire de Théo, un paragraphe est recopié mot pour mot, sans guillemets. Vous le lui signalez avec mesure :",
+       "options": [
+        "Ce passage est un emprunt : la source doit être citée.",
+        "Ce passage est inédit : la source doit être citée.",
+        "Ce passage est une redite : il faut la supprimer du mémoire.",
+        "Ce passage, tu l’as pompé : sors-moi la source !"
+       ],
+       "point": {
+        "en": "University words: l’emprunt",
+        "fr": "Les mots de l’université : l’emprunt"
+       },
+       "why": {
+        "en": "« Un emprunt », in a text, comes from another author: quotation marks and a source are needed. « Inédit » means never published before, and « une redite » is something the author has already said himself. « Pomper » is schoolchildren’s slang.",
+        "fr": "« Un emprunt », dans un texte, vient d’un autre auteur : il faut des guillemets et une source. « Inédit » veut dire jamais publié, et « une redite » est une chose que l’auteur a déjà dite lui-même. « Pomper » est de l’argot scolaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "public finances",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Adjoint aux finances, vous annoncez à un club, avec tact, qu’il recevra moins d’argent l’an prochain :",
+       "options": [
+        "Nous serons contraints de minorer votre subvention.",
+        "Nous serons en mesure d’abonder votre subvention.",
+        "Nous serons contraints de reconduire votre subvention.",
+        "On va devoir raboter vos sous, la caisse est vide."
+       ],
+       "point": {
+        "en": "Public money: minorer, abonder",
+        "fr": "L’argent public : minorer, abonder"
+       },
+       "why": {
+        "en": "« Minorer » an amount: to make it smaller; the opposite is « majorer ». « Abonder » a fund or a budget is to add money to it, and « reconduire » a grant is to give the same one again.",
+        "fr": "« Minorer » une somme, c’est la diminuer ; le contraire est « majorer ». « Abonder » un fonds ou un budget, c’est y ajouter de l’argent, et « reconduire » une subvention, c’est accorder la même une nouvelle fois."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "architecture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au fil de la visite, l’architecte a ___ chaque fissure dans un procès-verbal.",
+       "options": [
+        "consigné",
+        "consolidé",
+        "confiné",
+        "colmaté"
+       ],
+       "point": {
+        "en": "A precise verb for mettre: consigner",
+        "fr": "Un verbe précis pour mettre : consigner"
+       },
+       "why": {
+        "en": "« Consigner » a fact: to put it in writing so that it is not lost. One « colmate » a crack and « consolide » a wall, but not « dans un procès-verbal », which is a written report.",
+        "fr": "« Consigner » un fait, c’est le mettre par écrit pour en garder la trace. On « colmate » une fissure, on « consolide » un mur, mais pas « dans un procès-verbal », qui est un rapport écrit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "greenhouses",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour financer ses serres, Olivier a ___ un emprunt sur quinze ans.",
+       "options": [
+        "contracté",
+        "commis",
+        "prodigué",
+        "dressé"
+       ],
+       "point": {
+        "en": "A precise verb for faire: contracter",
+        "fr": "Un verbe précis pour faire : contracter"
+       },
+       "why": {
+        "en": "Each noun has its verb: one « contracte » a loan or a debt, « commet » a mistake, « prodigue » care or advice, « dresse » a list or a report.",
+        "fr": "Chaque nom a son verbe : on « contracte » un emprunt ou une dette, on « commet » une erreur, on « prodigue » des soins ou des conseils, on « dresse » une liste ou un constat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "heritage",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le département a ___ 40 000 euros à la restauration d’un ancien lavoir.",
+       "options": [
+        "alloué",
+        "recouvré",
+        "acquitté",
+        "grevé"
+       ],
+       "point": {
+        "en": "Giving public money: allouer",
+        "fr": "Donner de l’argent public : allouer"
+       },
+       "why": {
+        "en": "« Allouer » a sum « à » a project: to set it aside for that use. « Recouvrer » a tax is to collect it, « acquitter » a bill, to pay it, and an expense « grève » a budget when it weighs on it.",
+        "fr": "« Allouer » une somme « à » un projet, c’est la réserver à cet usage. « Recouvrer » un impôt, c’est l’encaisser ; « acquitter » une facture, la payer ; et une dépense « grève » un budget quand elle pèse sur lui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "town hall",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Faute de service compétent, la mairie a créé une commission ___, qui sera dissoute une fois sa mission accomplie.",
+       "options": [
+        "ad hoc",
+        "ex æquo",
+        "de visu",
+        "a priori"
+       ],
+       "point": {
+        "en": "Made for one purpose: ad hoc",
+        "fr": "Créé pour un seul but : ad hoc"
+       },
+       "why": {
+        "en": "« Ad hoc », in Latin « for this »: made for one precise purpose, and only for that. « Ex æquo »: equal in a ranking. « De visu »: with one’s own eyes.",
+        "fr": "« Ad hoc », en latin « pour cela » : créé pour un besoin précis, et pour lui seul. « Ex æquo » : à égalité dans un classement. « De visu » : de ses propres yeux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "research",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Publié il y a trente ans, son ouvrage sur les charpentes fait toujours ___ : aucun spécialiste n’oserait s’en écarter.",
+       "options": [
+        "autorité",
+        "abstraction",
+        "diversion",
+        "concurrence"
+       ],
+       "point": {
+        "en": "Faire + noun without an article",
+        "fr": "Faire + nom sans article"
+       },
+       "why": {
+        "en": "A book « fait autorité » when all the specialists trust it. « Faire abstraction de » is to leave something aside, and « faire diversion », to draw the attention elsewhere.",
+        "fr": "Un livre « fait autorité » quand tous les spécialistes s’y fient. « Faire abstraction de », c’est laisser une chose de côté, et « faire diversion », c’est attirer l’attention ailleurs."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

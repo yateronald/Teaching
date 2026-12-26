@@ -1,0 +1,355 @@
+{
+  "id": "listening-delf-b2-2",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B2",
+  "n": 2,
+  "seconds": 1500,
+  "theme": {
+    "en": "Town centres being renovated, learning after forty, sleep and noise, choosing a first name",
+    "fr": "La rénovation des centres-villes, apprendre après quarante ans, le sommeil et le bruit, le choix d’un prénom"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small coral cello leaning on a cream cube, a row of three narrow cobalt and cream town houses with saffron shutters, a round saffron alarm clock and a pair of cream ice skates with cobalt laces, arranged like a tidy still life with soft studio light. One short headline at the top in bold cream letters: JAMAIS TROP TARD. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A radio debate", "fr": "Exercice 1 – Un débat à la radio" },
+      "say": "Vous écoutez un débat à la radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "town life",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio debate about the renovation of town centres", "fr": "Un débat à la radio sur la rénovation des centres-villes" },
+            "lines": [
+              { "v": "m4", "t": "Façades repeintes, pavés neufs, bancs en bois : partout, les centres-villes font peau neuve. Mais une rue rénovée est-elle une rue vivante ? Autour de la table, Hélène Castaing, architecte, Awa, infirmière, et Bilal Mansour, libraire dans une petite ville à une heure de Toulouse. Bilal, votre rue vient d’être refaite. Elle est belle ?" },
+              { "v": "m1", "t": "Magnifique ! On la photographie beaucoup. Seulement, une photo, ça ne remplit pas une caisse. Et puis, on nous avait annoncé six mois de travaux, il y en a eu quatorze. Mes clients passaient sur une planche pour entrer. Deux voisins ont fermé." },
+              { "v": "m4", "t": "Vous étiez contre ce projet ?" },
+              { "v": "m1", "t": "Mais non, je le réclamais depuis dix ans ! Ce que je n’ai pas digéré, c’est qu’on nous distribue un calendrier déjà imprimé. Si la mairie était passée nous voir avant, on lui aurait dit : surtout pas en décembre ! Décembre, pour moi, c’est un tiers de l’année." },
+              { "v": "m4", "t": "Hélène Castaing, de belles rues et des vitrines vides, vous en voyez souvent ?" },
+              { "v": "f3", "t": "Trop souvent. On soigne ce qui se voit. Mais levez la tête, dans ces rues : les volets sont fermés. Et savez-vous pourquoi ? Autrefois, pour gagner deux mètres de vitrine, on a supprimé la porte de l’immeuble et l’escalier. Il y a au-dessus des boutiques des appartements entiers où plus personne ne peut monter !" },
+              { "v": "m4", "t": "Il faudrait donc commencer par les étages ?" },
+              { "v": "f3", "t": "Évidemment ! On répète que les boutiques feront revenir les gens. Je crois exactement l’inverse. Une boulangerie n’ouvre pas parce que les pavés sont jolis, elle ouvre parce que trois cents personnes prennent leur petit-déjeuner à côté." },
+              { "v": "m4", "t": "Awa, vous, vous avez quitté une maison avec jardin pour un appartement du centre." },
+              { "v": "f1", "t": "Oui, et mes parents ne s’en sont toujours pas remis ! Ils sont persuadés que j’avais des soucis d’argent. Pas du tout : j’en avais assez de passer ma vie au volant. L’école, le médecin, le pain, c’était vingt minutes à chaque fois. Maintenant, mon fils de dix ans va tout seul à la bibliothèque." },
+              { "v": "m4", "t": "Aucun regret ?" },
+              { "v": "f1", "t": "Si, quand même. L’été, les terrasses ferment à une heure du matin, et moi, je me lève à cinq heures. Et si je veux m’asseoir sans consommer, il y a bien des bancs, mais en plein soleil !" },
+              { "v": "f3", "t": "C’est révélateur. On dessine ces places pour ceux qui passent, pas pour ceux qui restent." },
+              { "v": "m1", "t": "Doucement, madame ! « Ceux qui passent », l’été, ce sont eux qui paient mon loyer. Les gens du quartier me font vivre dix mois sur douze, les touristes me sauvent les deux autres." },
+              { "v": "f3", "t": "Je ne veux pas les chasser ! Je dis qu’il y a un ordre. Une ville où l’on vit bien plaira toujours aux visiteurs. Le contraire est beaucoup moins sûr." },
+              { "v": "m4", "t": "Bilal, si vous aviez une seule chose à demander à la mairie ?" },
+              { "v": "m1", "t": "Qu’elle s’occupe de l’immeuble d’en face : douze appartements, fermés depuis vingt ans. Remettez-moi douze familles là-dedans, et je ne dirai plus un mot sur les pavés !" },
+              { "v": "f3", "t": "Vous voyez bien que nous sommes d’accord !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que veut dire Bilal quand il parle des photos de sa rue ?",
+              "options": ["La rue plaît, mais les ventes ne suivent pas.", "La rue plaît, mais les travaux continuent.", "La rue plaisait davantage avant les travaux."],
+              "points": 1,
+              "why": {
+                "en": "The street is « Magnifique ! », but « une photo, ça ne remplit pas une caisse »: people admire it and do not buy. The works are finished: his street « vient d’être refaite ».",
+                "fr": "La rue est « Magnifique ! », mais « une photo, ça ne remplit pas une caisse » : on l’admire sans acheter. Les travaux sont finis, puisque la rue « vient d’être refaite »."
+              }
+            },
+            {
+              "q": "Que reproche Bilal à la mairie ?",
+              "options": ["D’avoir fixé les dates sans consulter les commerçants.", "D’avoir lancé un projet dont il ne voulait pas.", "D’avoir refusé d’aider les magasins en difficulté."],
+              "points": 1.5,
+              "why": {
+                "en": "The shopkeepers were given « un calendrier déjà imprimé », and nobody came to see them first. He was not against the project: « je le réclamais depuis dix ans ! ».",
+                "fr": "On a distribué aux commerçants « un calendrier déjà imprimé », sans passer les voir avant. Il n’était pas contre le projet : « je le réclamais depuis dix ans ! »."
+              }
+            },
+            {
+              "q": "D’après Hélène, pourquoi des appartements restent-ils vides au-dessus des boutiques ?",
+              "options": ["Il n’existe plus de passage pour y accéder.", "Leur loyer est devenu trop cher.", "Les commerçants y rangent leur stock."],
+              "points": 1,
+              "why": {
+                "en": "The front door and « l’escalier » were removed to make the shop windows wider, so « plus personne ne peut monter ». She says nothing about rents or storage.",
+                "fr": "On a supprimé la porte et « l’escalier » pour agrandir les vitrines : « plus personne ne peut monter ». Elle ne parle ni de loyers ni de stock."
+              }
+            },
+            {
+              "q": "Quelle idée Hélène défend-elle ?",
+              "options": ["Les commerces s’installent là où des gens vivent.", "Les gens s’installent là où il y a des commerces.", "Les commerces s’installent là où les rues sont belles."],
+              "points": 2,
+              "why": {
+                "en": "A bakery opens « parce que trois cents personnes prennent leur petit-déjeuner à côté », not because the paving is pretty. That shops bring people back is what others say, and she believes « exactement l’inverse ».",
+                "fr": "Une boulangerie ouvre « parce que trois cents personnes prennent leur petit-déjeuner à côté », et non parce que les pavés sont jolis. L’idée que les boutiques font revenir les gens est celle des autres : elle croit « exactement l’inverse »."
+              }
+            },
+            {
+              "q": "Pourquoi Awa a-t-elle choisi de vivre dans le centre ?",
+              "options": ["Pour ne plus dépendre autant de sa voiture.", "Pour réduire le coût de son logement.", "Pour habiter plus près de ses parents."],
+              "points": 1,
+              "why": {
+                "en": "She was tired of « passer ma vie au volant », that is, of driving all the time. Money problems are only what her parents imagine: « Pas du tout », she says.",
+                "fr": "Elle en avait assez de passer sa vie « au volant », c’est-à-dire de conduire tout le temps. Les soucis d’argent, c’est ce que ses parents imaginent, et elle répond : « Pas du tout »."
+              }
+            },
+            {
+              "q": "Que rappelle Bilal à Hélène au sujet des touristes ?",
+              "options": ["Il ne pourrait pas se passer d’eux.", "Ils achètent plus que les habitants.", "Ils gênent les clients du quartier."],
+              "points": 1.5,
+              "why": {
+                "en": "In summer, « ce sont eux qui paient mon loyer », and they save two months of his year. But the local people keep him going « dix mois sur douze », so tourists do not count more than they do.",
+                "fr": "L’été, « ce sont eux qui paient mon loyer » : ils sauvent deux mois de son année. Mais les gens du quartier le font vivre « dix mois sur douze » : les touristes ne comptent donc pas plus qu’eux."
+              }
+            },
+            {
+              "q": "Que souhaite Bilal à la fin du débat ?",
+              "options": ["Que des logements soient de nouveau occupés.", "Que les pavés de sa rue soient remplacés.", "Que l’immeuble d’en face devienne un commerce."],
+              "points": 1,
+              "why": {
+                "en": "He wants « douze familles » in the building opposite, which has been closed for twenty years. In that case, he will not say « un mot sur les pavés » any more.",
+                "fr": "Il veut « douze familles » dans l’immeuble d’en face, fermé depuis vingt ans. Dans ce cas, il ne dira plus « un mot sur les pavés »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio programme", "fr": "Exercice 2 – Une émission de radio" },
+      "say": "Vous écoutez une émission de radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "studies",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme: a bus driver, his cello teacher and a psychologist talk about learning after forty", "fr": "Une émission de radio : un conducteur de bus, son professeur de violoncelle et une psychologue parlent de l’apprentissage après quarante ans" },
+            "lines": [
+              { "v": "f4", "t": "La musique, il faut s’y mettre à cinq ans ; après, c’est fichu ! Vous l’avez sûrement déjà entendu. Trois invités ce matin pour en juger : Wassila Ferhat, psychologue, spécialiste de la mémoire ; Rachid, cinquante-trois ans, conducteur de bus, qui s’est mis au violoncelle il y a quatre ans ; et son professeur, Salim, qui en a vingt-six. Rachid, pourquoi le violoncelle ?" },
+              { "v": "m3", "t": "À cause de mon terminus ! Il est juste devant l’école de musique. Chaque soir, je m’arrêtais dix minutes, la vitre ouverte, et j’écoutais. Un jour, je suis entré me renseigner… pour ma fille, soi-disant. La secrétaire a souri : elle avait tout compris." },
+              { "v": "f4", "t": "Et le premier cours ?" },
+              { "v": "m3", "t": "Dans le couloir, un gamin m’a demandé si je venais chercher mon petit-fils. J’ai failli repartir !" },
+              { "v": "f4", "t": "Wassila Ferhat, avait-il ses chances ?" },
+              { "v": "f1", "t": "Bien sûr. Retenir une liste par cœur, oui, ça devient plus lent. Mais un adulte possède un trésor que l’enfant n’a pas : tout ce qu’il sait déjà. Il compare, il accroche le nouveau à l’ancien. Et le cerveau, lui, se transforme toute la vie." },
+              { "v": "f4", "t": "Alors pourquoi tant de gens abandonnent-ils ?" },
+              { "v": "f1", "t": "Rarement parce qu’ils n’y arrivent pas. À huit ans, on se trompe vingt fois par jour et personne ne s’en étonne. À quarante ans, on a organisé toute sa vie pour ne plus jamais être débutant. Alors, se retrouver maladroit devant quelqu’un… voilà ce qui fait fuir." },
+              { "v": "f4", "t": "Salim, vous confirmez ?" },
+              { "v": "m2", "t": "Tout à fait. Les adultes passent leur temps à s’excuser ! Et puis, ils veulent avoir tout compris avant de toucher une corde. Un enfant, il joue faux, il rigole, il recommence. Du coup, avec les adultes, le premier mois, j’interdis les questions. On joue, c’est tout !" },
+              { "v": "m3", "t": "Moi qui pose toujours mille questions, j’ai souffert !" },
+              { "v": "f4", "t": "Et pour tenir, Wassila Ferhat ? Il faut y sacrifier ses dimanches ?" },
+              { "v": "f1", "t": "Surtout pas ! Un quart d’heure chaque jour vaut mieux que deux heures d’un coup. Entre deux séances, et en particulier la nuit, le cerveau trie, range, consolide. Il travaille pour vous." },
+              { "v": "f4", "t": "On lit partout qu’apprendre protégerait la mémoire des maladies…" },
+              { "v": "f1", "t": "Là, je serais plus prudente. Quelques études vont dans ce sens, mais de là à vendre le violoncelle en pharmacie… Apprenez parce que vous en avez envie, c’est une raison bien suffisante." },
+              { "v": "f4", "t": "Rachid, on vous verra un jour dans un orchestre ?" },
+              { "v": "m3", "t": "Oh, je ne me raconte pas d’histoires ! Par contre, il s’est passé une chose que je n’avais pas vue venir. Au dépôt, c’est moi qui forme les nouveaux. Avant, quand un jeune ratait trois fois sa manœuvre, je levais les yeux au ciel. Maintenant, je me revois avec mon archet, et je lui dis : « Respire, on recommence. »" },
+              { "v": "f4", "t": "Salim, vous avez là un élève modèle !" },
+              { "v": "m2", "t": "Modèle, modèle… Ça fait trois ans que je lui demande de jouer au concert de juin, et trois ans qu’il a, comme par hasard, un bus à conduire ce soir-là !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Comment Rachid a-t-il eu envie de jouer du violoncelle ?",
+              "options": ["En entendant de la musique pendant ses pauses.", "En accompagnant sa fille à l’école de musique.", "En discutant avec des musiciens dans son bus."],
+              "points": 1,
+              "why": {
+                "en": "His last stop is in front of the music school, and every evening he listened, « la vitre ouverte ». His daughter was only an excuse: « pour ma fille, soi-disant ».",
+                "fr": "Son terminus est devant l’école de musique, et chaque soir il écoutait, « la vitre ouverte ». Sa fille n’était qu’un prétexte : « pour ma fille, soi-disant »."
+              }
+            },
+            {
+              "q": "Selon Wassila, quel est l’avantage des adultes sur les enfants ?",
+              "options": ["Ils s’appuient sur leurs connaissances.", "Ils retiennent mieux les listes par cœur.", "Ils savent mieux organiser leur temps."],
+              "points": 1.5,
+              "why": {
+                "en": "The adult’s treasure is « tout ce qu’il sait déjà »: he links « le nouveau à l’ancien ». Learning by heart, on the other hand, « devient plus lent ».",
+                "fr": "Le trésor de l’adulte, c’est « tout ce qu’il sait déjà » : il accroche « le nouveau à l’ancien ». Apprendre par cœur, au contraire, « devient plus lent »."
+              }
+            },
+            {
+              "q": "D’après Wassila, pourquoi beaucoup d’adultes abandonnent-ils ?",
+              "options": ["Ils supportent mal de paraître incapables.", "Ils constatent que leurs capacités ont baissé.", "Ils se lassent de répéter les mêmes gestes."],
+              "points": 2,
+              "why": {
+                "en": "« Se retrouver maladroit devant quelqu’un » is what makes them run away: it is a question of pride. « Rarement parce qu’ils n’y arrivent pas », she says, so lack of ability is seldom the reason.",
+                "fr": "« Se retrouver maladroit devant quelqu’un », voilà ce qui les fait fuir : c’est une question d’amour-propre. « Rarement parce qu’ils n’y arrivent pas », précise-t-elle : les capacités sont donc rarement en cause."
+              }
+            },
+            {
+              "q": "Comment Salim travaille-t-il avec les adultes au début ?",
+              "options": ["Il les fait jouer avant qu’ils aient tout compris.", "Il répond d’abord à toutes leurs questions.", "Il leur propose des cours avec des enfants."],
+              "points": 1.5,
+              "why": {
+                "en": "« Le premier mois, j’interdis les questions. On joue, c’est tout ! » Adults would like to understand everything first, and that is what he wants to avoid.",
+                "fr": "« Le premier mois, j’interdis les questions. On joue, c’est tout ! » Les adultes voudraient d’abord tout comprendre, et c’est justement ce qu’il veut éviter."
+              }
+            },
+            {
+              "q": "Quel rythme de travail Wassila recommande-t-elle ?",
+              "options": ["Des séances courtes, mais fréquentes.", "Une longue séance, une fois par semaine.", "Des séances le soir, juste avant de dormir."],
+              "points": 1,
+              "why": {
+                "en": "« Un quart d’heure chaque jour vaut mieux que deux heures d’un coup. » The night helps because the brain sorts what was learned; she does not say that one should practise in the evening.",
+                "fr": "« Un quart d’heure chaque jour vaut mieux que deux heures d’un coup. » La nuit aide parce que le cerveau trie ce qu’on a appris ; elle ne dit pas qu’il faut s’exercer le soir."
+              }
+            },
+            {
+              "q": "Que pense Wassila des effets de l’apprentissage contre les maladies ?",
+              "options": ["Il est trop tôt pour les affirmer.", "Ils sont désormais démontrés.", "Ils sont une invention des journaux."],
+              "points": 1,
+              "why": {
+                "en": "She is « plus prudente »: « Quelques études vont dans ce sens », but this is not enough to sell the cello « en pharmacie ». So she neither confirms the idea nor rejects it.",
+                "fr": "Elle est « plus prudente » : « Quelques études vont dans ce sens », mais cela ne suffit pas pour vendre le violoncelle « en pharmacie ». Elle ne confirme donc pas l’idée, sans la rejeter non plus."
+              }
+            },
+            {
+              "q": "Qu’est-ce que le violoncelle a changé dans la vie de Rachid ?",
+              "options": ["Il est plus patient avec ses collègues.", "Il espère entrer un jour dans un orchestre.", "Il a pris goût à jouer devant un public."],
+              "points": 1,
+              "why": {
+                "en": "When a new driver fails, he now says « Respire, on recommence », because he remembers his own beginnings. He has no dream of an orchestra, and he always finds an excuse to miss the « concert de juin ».",
+                "fr": "Quand un nouveau rate sa manœuvre, il lui dit maintenant « Respire, on recommence », car il pense à ses propres débuts. Il ne rêve pas d’orchestre, et il trouve toujours une excuse pour éviter le « concert de juin »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – Three radio extracts", "fr": "Exercice 3 – Trois extraits de radio" },
+      "say": "Vous écoutez trois extraits de radio. Vous entendrez chaque document une seule fois. Pour chacun, lisez les questions, écoutez, puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "health",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio extract: a sleep doctor and a woman who lives near a railway line", "fr": "Un extrait de radio : un médecin du sommeil et une femme qui habite près d’une voie ferrée" },
+            "lines": [
+              { "v": "m4", "t": "Brigitte habite à Toulouse, à trente mètres de la voie ferrée. Brigitte, comment faites-vous pour dormir ?" },
+              { "v": "f3", "t": "Les trains ? Mais je ne les entends plus ! Il faut que ma sœur vienne passer le week-end pour que je m’en souvienne. Elle, elle ne ferme pas l’œil." },
+              { "v": "m4", "t": "Farid Benamar, vous êtes médecin du sommeil. On s’habitue donc au bruit ?" },
+              { "v": "m1", "t": "Oui et non. Madame ne se réveille plus, c’est vrai. Mais nous avons enregistré ses nuits. À chaque train, son cœur s’accélère, et son sommeil devient plus léger pendant quelques secondes. La tête s’est habituée, le corps, jamais." },
+              { "v": "f3", "t": "Et moi qui accusais mon matelas ! J’en ai changé deux fois, et j’étais toujours aussi fatiguée." },
+              { "v": "m4", "t": "Alors, que faire ? Mettre des bouchons ?" },
+              { "v": "m1", "t": "Pour une nuit d’hôtel, pourquoi pas. Mais avant tout, je pousserais le lit de l’autre côté de l’appartement, même dans une pièce plus petite. Et n’exigez pas un silence total ! Un bruit régulier, comme la pluie, ne dérange presque personne. Ce qui abîme une nuit, c’est ce qui surgit." },
+              { "v": "f3", "t": "De l’autre côté, c’est mon bureau… Eh bien, il va déménager, le bureau !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que montrent les enregistrements des nuits de Brigitte ?",
+              "options": ["Elle réagit aux trains sans le savoir.", "Elle se réveille à chaque passage de train.", "Elle dort aussi bien que dans un lieu calme."],
+              "points": 1,
+              "why": {
+                "en": "With each train, « son cœur s’accélère » and her sleep becomes lighter, although she notices nothing. The doctor agrees that she « ne se réveille plus ».",
+                "fr": "À chaque train, « son cœur s’accélère » et son sommeil devient plus léger, alors qu’elle ne remarque rien. Le médecin confirme qu’elle « ne se réveille plus »."
+              }
+            },
+            {
+              "q": "Que conseille Farid en priorité ?",
+              "options": ["D’installer sa chambre dans une autre pièce.", "De porter des bouchons d’oreilles.", "De supprimer tous les bruits de fond."],
+              "points": 1,
+              "why": {
+                "en": "« Avant tout », he would push the bed « de l’autre côté de l’appartement ». Earplugs are fine « pour une nuit d’hôtel », and a regular noise bothers almost nobody.",
+                "fr": "« Avant tout », il pousserait le lit « de l’autre côté de l’appartement ». Les bouchons conviennent « pour une nuit d’hôtel », et un bruit régulier ne dérange presque personne."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "family",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "An interview with a sociologist from Abidjan about first names", "fr": "Un entretien avec une sociologue d’Abidjan sur les prénoms" },
+            "lines": [
+              { "v": "m2", "t": "À l’école, nous étions quatre Hugo dans la même classe. Autant vous dire que le sujet me passionne ! Fanta Soro, vous êtes sociologue à Abidjan, et vous avez interrogé deux cents familles. Que cherchent les parents, quand ils choisissent un prénom ?" },
+              { "v": "f1", "t": "D’abord, un prénom qui voyage. Deux syllabes, facile à dire à Paris comme à Montréal. Un père m’a confié : « Je ne veux pas que ma fille passe sa vie à épeler. »" },
+              { "v": "m2", "t": "Alors, les prénoms des grands-parents, c’est fini ?" },
+              { "v": "f1", "t": "C’est ce que je m’apprêtais à écrire ! Et puis, à la fin d’un entretien, une mère a appelé son fils autrement. J’ai repris toutes mes notes, j’ai rappelé tout le monde. Résultat : neuf enfants sur dix portent aussi le prénom d’un aïeul. Simplement, les parents ne pensaient pas à me le dire. Celui-là, on le garde pour la maison, surtout quand l’enfant a fait une bêtise !" },
+              { "v": "m2", "t": "Il finit donc par s’oublier…" },
+              { "v": "f1", "t": "Eh bien, non ! Vers seize, dix-sept ans, beaucoup demandent à leurs amis de les appeler comme ça. Pour les parents, c’était un hommage discret. Pour ces jeunes, c’est une façon de dire : voilà d’où je viens." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce que Fanta a découvert au cours de son enquête ?",
+              "options": ["Un usage que les parents oubliaient de signaler.", "Un désaccord entre les parents et les grands-parents.", "Un regret chez certains parents."],
+              "points": 1,
+              "why": {
+                "en": "Nine children out of ten also have the name of an ancestor, but « les parents ne pensaient pas à me le dire ». She speaks of no quarrel and no regret.",
+                "fr": "Neuf enfants sur dix portent aussi le prénom d’un aïeul, mais « les parents ne pensaient pas à me le dire ». Elle ne parle ni de dispute ni de regret."
+              }
+            },
+            {
+              "q": "Que font beaucoup de jeunes vers seize ou dix-sept ans ?",
+              "options": ["Ils mettent en avant leur prénom familial.", "Ils choisissent un prénom plus international.", "Ils réservent leur second prénom à la maison."],
+              "points": 1,
+              "why": {
+                "en": "They ask their friends to use the name of the ancestor, to say « voilà d’où je viens ». Keeping it « pour la maison » is what the parents did.",
+                "fr": "Ils demandent à leurs amis d’employer le prénom de l’aïeul, pour dire « voilà d’où je viens ». Le garder « pour la maison », c’est ce que faisaient les parents."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "sport",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio discussion in Gatineau: natural ice or a synthetic rink?", "fr": "Une discussion à la radio à Gatineau : glace naturelle ou patinoire synthétique ?" },
+            "lines": [
+              { "v": "f4", "t": "Nous sommes à Gatineau, au bord d’une patinoire de quartier. L’hiver dernier, elle n’est restée ouverte que trois semaines : il faisait trop doux. On parle donc d’installer une surface synthétique, utilisable toute l’année. Simon Gervais, vous arrosez la glace ici depuis trente ans. J’ai l’impression que l’idée ne vous enchante pas…" },
+              { "v": "m3", "t": "Du plastique ! Vous iriez nager dans une piscine sans eau, vous ? Et puis, la glace, on la fabrique ensemble. À onze heures du soir, il y a toujours quelqu’un qui sort tenir le tuyau avec moi. J’ai connu toute la rue comme ça ! Le plastique, lui, il n’a besoin de personne." },
+              { "v": "f4", "t": "Chloé Lavigne, vous entraînez les enfants. Vous êtes du même avis ?" },
+              { "v": "f2", "t": "Pour les sensations, Simon a raison : ça glisse moins, et les lames s’usent plus vite. Mais mes débutants, la vitesse, ils s’en moquent ! Ils doivent apprendre à tomber et à se relever. Et ça, en trois semaines, c’est impossible." },
+              { "v": "f4", "t": "Donc, vous dites oui au projet ?" },
+              { "v": "f2", "t": "Oui, à condition qu’on laisse la glace de Simon où elle est. L’autre, on peut la mettre derrière l’école." },
+              { "v": "m3", "t": "Derrière l’école… Bon, là, je n’ai plus rien à dire. Mais je vous préviens : au premier grand froid, vos petits, ils seront tous chez moi !" },
+              { "v": "f2", "t": "Mais j’y compte bien !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "À quoi Simon est-il surtout attaché ?",
+              "options": ["Aux liens que crée l’entretien de la glace.", "À la vitesse que permet une vraie glace.", "Au calme de la patinoire tard le soir."],
+              "points": 1.5,
+              "why": {
+                "en": "« La glace, on la fabrique ensemble », and he got to know « toute la rue » that way. Speed is mentioned by Chloé, and at eleven at night he is never alone.",
+                "fr": "« La glace, on la fabrique ensemble », et c’est ainsi qu’il a connu « toute la rue ». C’est Chloé qui parle de la vitesse, et à onze heures du soir, il n’est jamais seul."
+              }
+            },
+            {
+              "q": "Quelle est la position de Chloé ?",
+              "options": ["Les deux patinoires se compléteraient.", "La surface synthétique suffirait à tous.", "La glace naturelle convient mieux aux débutants."],
+              "points": 1.5,
+              "why": {
+                "en": "She says yes, « à condition qu’on laisse la glace de Simon où elle est »: she wants both. The synthetic rink suits beginners, who need more than three weeks of practice, but on it « ça glisse moins ».",
+                "fr": "Elle dit oui, « à condition qu’on laisse la glace de Simon où elle est » : elle veut donc les deux. La surface synthétique convient aux débutants, à qui trois semaines ne suffisent pas, mais « ça glisse moins »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

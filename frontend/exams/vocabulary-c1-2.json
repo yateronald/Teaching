@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-c1-2",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "C1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "An exhibition about sharks, old automata to repair, a lake frozen in April, apprentice pastry cooks",
+  "fr": "Une exposition sur les requins, de vieux automates à réparer, un lac gelé en avril, des apprentis pâtissiers"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a large smooth cobalt shark with a cream belly, made of folded thick paper, displayed on a round cream museum plinth on the right, a smaller coral shark behind it, a saffron rope barrier with two round posts in front, soft studio light. One short headline in bold cream letters at the top: \"LES REQUINS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Trouvez la partie où un mot est mal choisi, par son sens, sa construction ou son registre.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "thesis",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dans sa thèse,]] [[Émile a placé en épitaphe]] [[du premier chapitre]] [[deux vers d’un poète sénégalais]].",
+       "answer": 1,
+       "fix": "Émile a placé en épigraphe",
+       "point": {
+        "en": "Learned look-alikes: épigraphe, épitaphe",
+        "fr": "Des paronymes savants : épigraphe, épitaphe"
+       },
+       "why": {
+        "en": "« Une épigraphe » is a short quotation at the beginning of a book or a chapter. « Une épitaphe » is written on a tomb.",
+        "fr": "« Une épigraphe » est une courte citation placée en tête d’un livre ou d’un chapitre. « Une épitaphe » se lit sur une tombe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "publishing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Après vingt ans de combat,]] [[le petit éditeur, criblé de dettes,]] [[a passé l’éponge]] [[et vendu son catalogue]].",
+       "answer": 2,
+       "fix": "a jeté l’éponge",
+       "point": {
+        "en": "Two expressions with éponge",
+        "fr": "Deux expressions avec éponge"
+       },
+       "why": {
+        "en": "« Jeter l’éponge »: to give up; the image, dear to the press, comes from boxing. « Passer l’éponge »: to forgive and forget, as one wipes a blackboard.",
+        "fr": "« Jeter l’éponge », c’est abandonner ; l’image, chère à la presse, vient de la boxe. « Passer l’éponge », c’est pardonner et oublier, comme on efface un tableau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "science museum",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le musée des sciences a pris avantage]] [[de sa fermeture hivernale]] [[pour remettre en état]] [[ses vieux automates]].",
+       "answer": 0,
+       "fix": "Le musée des sciences a tiré parti",
+       "point": {
+        "en": "An anglicism: prendre avantage de",
+        "fr": "Un anglicisme : prendre avantage de"
+       },
+       "why": {
+        "en": "« Prendre avantage de » copies the English « to take advantage of ». French says « tirer parti de » or « profiter de ». « Prendre l’avantage sur » does exist: it is to get ahead of an opponent.",
+        "fr": "« Prendre avantage de » est calqué sur l’anglais « to take advantage of ». Le français dit « tirer parti de » ou « profiter de ». « Prendre l’avantage sur » existe bien : c’est passer devant un adversaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "school anniversary",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le lycée professionnel]] [[réunira ses anciens élèves]] [[samedi prochain,]] [[pour commémorer son cinquantième anniversaire]].",
+       "answer": 3,
+       "fix": "pour fêter son cinquantième anniversaire",
+       "point": {
+        "en": "Commémorer or fêter",
+        "fr": "Commémorer ou fêter"
+       },
+       "why": {
+        "en": "One « commémore » an event, to keep its memory alive: « commémorer la fondation du lycée ». An « anniversaire » is « fêté » or « célébré ».",
+        "fr": "On « commémore » un événement, pour en garder la mémoire : « commémorer la fondation du lycée ». Un « anniversaire », on le « fête » ou on le « célèbre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Des mois durant,]] [[les experts de la compagnie d’assurances]] [[ont tenté d’éluder]] [[les causes de l’incendie, sans y parvenir]].",
+       "answer": 2,
+       "fix": "ont tenté d’élucider",
+       "point": {
+        "en": "Élucider or éluder",
+        "fr": "Élucider ou éluder"
+       },
+       "why": {
+        "en": "« Élucider » a mystery: to make it clear. « Éluder » a question: to avoid it cleverly. These experts were looking for the causes, not running away from them.",
+        "fr": "« Élucider » un mystère, c’est le rendre clair. « Éluder » une question, c’est l’éviter avec adresse. Ces experts cherchaient les causes, ils ne les fuyaient pas."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "pastry school",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Les apprentis pâtissiers progressent **sous la férule** d’une cheffe redoutée.",
+       "options": [
+        "sous l’autorité sévère",
+        "sous le regard amusé",
+        "sous la protection",
+        "dans l’ombre"
+       ],
+       "point": {
+        "en": "A word of power: la férule",
+        "fr": "Un mot du pouvoir : la férule"
+       },
+       "why": {
+        "en": "« La férule » was the flat piece of wood or leather with which schoolmasters hit pupils’ hands: « sous la férule de » speaks of strict authority. « Redoutée » shows the way.",
+        "fr": "« La férule » était la palette de bois ou de cuir dont les maîtres frappaient la main des écoliers : « sous la férule de » exprime une autorité stricte. « Redoutée » met sur la voie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "book review",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La critique **a éreinté** le deuxième roman de Solène.",
+       "options": [
+        "a jugé très durement",
+        "a passé sous silence",
+        "a disséqué longuement",
+        "a couvert d’éloges"
+       ],
+       "point": {
+        "en": "Harsh criticism: éreinter",
+        "fr": "La critique sévère : éreinter"
+       },
+       "why": {
+        "en": "« Éreinter » a person is to exhaust them; « éreinter » a book or a play is to say all the harm one can of it. The opposite is « encenser ». « Disséquer » is only to examine in detail.",
+        "fr": "« Éreinter » une personne, c’est l’épuiser ; « éreinter » un livre ou une pièce, c’est en dire tout le mal possible. Le contraire est « encenser ». « Disséquer », c’est seulement examiner en détail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "company sale",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le repreneur n’a encore rien annoncé : Marc et ses collègues **restent dans l’expectative**.",
+       "options": [
+        "attendent d’en savoir plus",
+        "gardent bon espoir",
+        "s’attendent au pire",
+        "campent sur leurs positions"
+       ],
+       "point": {
+        "en": "Uncertainty: l’expectative",
+        "fr": "L’incertitude : l’expectative"
+       },
+       "why": {
+        "en": "« Être dans l’expectative »: to wait, without deciding anything, until things become clearer. The word says neither hope nor fear, although it looks like the English « expectation ».",
+        "fr": "« Être dans l’expectative », c’est attendre, sans rien décider, que la situation s’éclaircisse. Le mot ne dit ni espoir ni crainte, même s’il ressemble à l’anglais « expectation »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "watchmaker",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le vieil horloger **s’enquit de** ma santé avant même d’examiner la montre.",
+       "options": [
+        "s’informa de",
+        "s’étonna de",
+        "s’amusa de",
+        "se réjouit de"
+       ],
+       "point": {
+        "en": "A literary verb: s’enquérir",
+        "fr": "Un verbe littéraire : s’enquérir"
+       },
+       "why": {
+        "en": "« S’enquérir de »: to ask about, in careful or literary French; « il s’enquit » is its past historic. In everyday language: « il m’a demandé comment j’allais ».",
+        "fr": "« S’enquérir de », c’est se renseigner sur, en langue soignée ou littéraire ; « il s’enquit » en est le passé simple. Dans la langue courante : « il m’a demandé comment j’allais »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "exhibition",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Trop **timorée**, la direction a renoncé à son exposition sur les requins.",
+       "options": [
+        "craintive",
+        "économe",
+        "orgueilleuse",
+        "désordonnée"
+       ],
+       "point": {
+        "en": "Shades of fear: timoré",
+        "fr": "Les nuances de la peur : timoré"
+       },
+       "why": {
+        "en": "« Timoré »: who is afraid of risk and of what people will say; the word is a reproach. A person who counts their money is « économe », which is not a matter of courage.",
+        "fr": "« Timoré » : qui a peur du risque et de ce qu’on dira ; le mot est un reproche. Une personne qui compte son argent est « économe », ce qui n’a rien à voir avec le courage."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient par son sens et par son ton.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "telephone salesman",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Un démarcheur vous promet au téléphone un abonnement gratuit à vie. Vous lui faites comprendre que vous n’êtes pas naïve :",
+       "options": [
+        "Je ne suis pas née de la dernière pluie.",
+        "Je n’ai pas inventé la poudre.",
+        "Je n’y vais pas par quatre chemins.",
+        "Je ne suis pas au bout de mes peines."
+       ],
+       "point": {
+        "en": "Saying less to suggest more",
+        "fr": "Dire moins pour suggérer plus"
+       },
+       "why": {
+        "en": "« Ne pas être né de la dernière pluie »: to have enough experience not to be fooled. « Ne pas avoir inventé la poudre » says the opposite, with irony: to be rather silly. « Ne pas y aller par quatre chemins » is to say things directly.",
+        "fr": "« Ne pas être né de la dernière pluie », c’est avoir assez d’expérience pour ne pas se laisser tromper. « Ne pas avoir inventé la poudre » dit l’inverse, avec ironie : être un peu bête. « Ne pas y aller par quatre chemins », c’est parler sans détour."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cancelled stay",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Une tempête a fermé l’aéroport, et vous n’avez pas pu rejoindre votre gîte. Pour être remboursé, vous écrivez que nul ne pouvait empêcher cela :",
+       "options": [
+        "Cette tempête constitue un cas de force majeure.",
+        "Cette tempête constitue un vice caché.",
+        "Cette tempête constitue une circonstance aggravante.",
+        "Franchement, une tempête, qu’est-ce que j’y peux, moi ?"
+       ],
+       "point": {
+        "en": "Everyday law: la force majeure",
+        "fr": "Le droit courant : la force majeure"
+       },
+       "why": {
+        "en": "« Un cas de force majeure »: an event that nobody could foresee or prevent. « Un vice caché » is a fault that the buyer could not see, and « une circonstance aggravante » makes a guilty person’s sentence heavier.",
+        "fr": "« Un cas de force majeure » est un événement que personne ne pouvait prévoir ni empêcher. « Un vice caché » est un défaut que l’acheteur ne pouvait pas voir, et « une circonstance aggravante » alourdit la peine d’un coupable."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "homework",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Zoé affirme avoir rendu son dossier à temps. Rien ne le prouve, rien ne prouve le contraire ; vous décidez donc de ne pas la sanctionner :",
+       "options": [
+        "Je vous accorde le bénéfice du doute.",
+        "Je mets votre parole en doute.",
+        "Votre retard ne fait aucun doute.",
+        "Dans le doute, je maintiens la sanction prévue."
+       ],
+       "point": {
+        "en": "Expressions with doute",
+        "fr": "Les expressions avec doute"
+       },
+       "why": {
+        "en": "« Accorder le bénéfice du doute »: when nothing is proved, one decides in the person’s favour. « Mettre en doute » her word is to say that you do not believe her, and « ne fait aucun doute » means that it is certain.",
+        "fr": "« Accorder le bénéfice du doute » : quand rien n’est prouvé, on tranche en faveur de la personne. « Mettre en doute » sa parole, c’est dire qu’on ne la croit pas, et « ne fait aucun doute » veut dire que c’est certain."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "office language",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre directrice bannit les anglicismes. Vous récrivez pour elle la phrase « On va challenger le planning » :",
+       "options": [
+        "Nous allons remettre le calendrier en question.",
+        "Nous allons lancer un défi au calendrier de l’équipe.",
+        "Nous allons faire respecter le calendrier.",
+        "Nous allons booster le calendrier."
+       ],
+       "point": {
+        "en": "French words for challenger",
+        "fr": "Des équivalents de challenger"
+       },
+       "why": {
+        "en": "At work, « challenger » an idea is to discuss it to see if it holds: « remettre en question », « réexaminer ». « Lancer un défi » translates the word, not the idea, and « booster » is one more anglicism.",
+        "fr": "Au bureau, « challenger » une idée, c’est la discuter pour voir si elle tient : « remettre en question », « réexaminer ». « Lancer un défi » traduit le mot, pas l’idée, et « booster » est un anglicisme de plus."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "debate",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un débat, votre adversaire soigne ses gestes et sa voix, mais ne démontre rien. Vous le lui faites remarquer, sur un ton soutenu :",
+       "options": [
+        "Trêve d’effets de manche, venons-en aux faits.",
+        "Trêve de fausse modestie, venons-en aux faits.",
+        "Trêve de confidences, venons-en aux faits.",
+        "Arrêtez votre cirque, on veut des faits, nous !"
+       ],
+       "point": {
+        "en": "A lawyer’s gestures: les effets de manche",
+        "fr": "Les gestes de l’avocat : les effets de manche"
+       },
+       "why": {
+        "en": "« Des effets de manche »: the grand gestures of a lawyer whose wide sleeves fly about; by extension, a brilliant speech with nothing in it. Nothing here speaks of modesty or secrets, and « arrêtez votre cirque » is familiar.",
+        "fr": "« Des effets de manche » : les grands gestes de l’avocat, qui font voler les manches de sa robe ; par extension, une éloquence brillante et vide. Rien ici ne parle de modestie ni de secrets, et « arrêtez votre cirque » est familier."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "essay",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’idée qui ___ tout l’ouvrage n’est formulée qu’à la dernière page.",
+       "options": [
+        "sous-tend",
+        "sous-entend",
+        "sous-traite",
+        "sous-titre"
+       ],
+       "point": {
+        "en": "A verb of the essay: sous-tendre",
+        "fr": "Un verbe de l’essai : sous-tendre"
+       },
+       "why": {
+        "en": "An idea « sous-tend » a book when it holds it up from below, like a frame. « Sous-entendre » is done by a person or a sentence that suggests something without saying it: the book may « sous-entendre » the idea, not the other way round.",
+        "fr": "Une idée « sous-tend » un livre quand elle le soutient par-dessous, comme une charpente. « Sous-entendre », c’est suggérer sans dire : l’ouvrage peut « sous-entendre » l’idée, mais non l’inverse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "award",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Clémence, qui fuit les ___ de la rampe, a laissé son associé recevoir le prix à sa place.",
+       "options": [
+        "feux",
+        "lueurs",
+        "éclats",
+        "flammes"
+       ],
+       "point": {
+        "en": "Fame, in the words of the theatre",
+        "fr": "La célébrité, avec les mots du théâtre"
+       },
+       "why": {
+        "en": "« Les feux de la rampe » were the row of lights along the edge of the stage; today they stand for fame. The phrase is fixed: no other word for light can replace « feux ».",
+        "fr": "« Les feux de la rampe » étaient les lumières alignées au bord de la scène ; ils désignent aujourd’hui la célébrité. L’expression est figée : aucun autre mot évoquant la lumière ne peut remplacer « feux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "trial",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’avocate a demandé que cette lettre soit ___ au dossier.",
+       "options": [
+        "versée",
+        "déversée",
+        "infligée",
+        "vouée"
+       ],
+       "point": {
+        "en": "A precise verb for mettre: verser",
+        "fr": "Un verbe précis pour mettre : verser"
+       },
+       "why": {
+        "en": "« Verser une pièce au dossier »: to add a document to the papers of a case. « Déverser » is to pour out a large quantity, water or complaints.",
+        "fr": "« Verser une pièce au dossier », c’est ajouter un document à ceux d’une affaire. « Déverser », c’est répandre en grande quantité, de l’eau ou des plaintes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "frozen lake",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "De ___ d’homme, on n’avait jamais vu le lac geler en avril.",
+       "options": [
+        "mémoire",
+        "souvenir",
+        "parole",
+        "vie"
+       ],
+       "point": {
+        "en": "As far back as people remember",
+        "fr": "Aussi loin que l’on se souvienne"
+       },
+       "why": {
+        "en": "« De mémoire d’homme »: as far back as anyone can remember. The phrase is fixed, and « souvenir » cannot take the place of « mémoire ». « Parole d’homme » is a promise.",
+        "fr": "« De mémoire d’homme » : aussi loin que remontent les souvenirs des gens. L’expression est figée, et « souvenir » ne peut pas y remplacer « mémoire ». « Parole d’homme » est une promesse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lease",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Même un juriste se perd dans ce bail ; ___, un simple locataire n’y comprend rien.",
+       "options": [
+        "a fortiori",
+        "a contrario",
+        "ex æquo",
+        "in extremis"
+       ],
+       "point": {
+        "en": "An even stronger reason: a fortiori",
+        "fr": "À plus forte raison : a fortiori"
+       },
+       "why": {
+        "en": "« A fortiori »: all the more so. If an expert gets lost, an ordinary tenant does even more. « A contrario » would bring in the opposite case, a person who understands.",
+        "fr": "« A fortiori » : à plus forte raison. Si un spécialiste s’y perd, un simple locataire s’y perd plus encore. « A contrario » introduirait le cas inverse, celui d’une personne qui comprend."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "reading-delf-a1-3",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A1",
+  "n": 3,
+  "seconds": 1800,
+  "theme": {
+    "en": "A child to pick up from school, a covered market, neighbours’ notices, a kitchen for a whole district",
+    "fr": "Une petite fille à aller chercher à l’école, un marché couvert, des annonces entre voisins, une cuisine pour tout un quartier"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a very large cobalt soup pot with a coral lid lying next to it, a tall stack of cream bowls, a long saffron wooden spoon, three carrots, a leek and a round loaf of bread on a cream table made of simple blocks, soft studio light. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"TOUS EN CUISINE\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: a message from a friend", "fr": "Exercice 1 : le message d’un ami" },
+      "say": "Vous recevez ce message d’un ami sur votre téléphone. Lisez le message, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "family",
+          "doc": {
+            "kind": "text",
+            "look": "sms",
+            "title": "",
+            "meta": ["Samir"],
+            "text": "Salut ! Je suis encore au bureau, j’ai une réunion. Est-ce que tu peux aller chercher ma fille à l’école, à 16 h 30 ? Chloé n’attend pas devant la porte : elle est dans la cour, avec sa maîtresse. Prends ta carte d’identité !\n\nElle a judo à 17 h 30. Avant, donne-lui son goûter, il est dans son sac. À 18 h 30, ma mère va la chercher au judo.\n\nMerci, tu es super !"
+          },
+          "qs": [
+            {
+              "q": "Où est Samir ?",
+              "options": ["À son travail.", "À l’école.", "Au judo."],
+              "points": 1,
+              "why": {
+                "en": "Samir writes « Je suis encore au bureau »: he is at work. His daughter is at school, and then at judo.",
+                "fr": "Samir écrit : « Je suis encore au bureau ». Il est donc au travail. C’est sa fille qui est à l’école, puis au judo."
+              }
+            },
+            {
+              "q": "À quelle heure est-ce que vous allez à l’école ?",
+              "options": ["À 16 h 30.", "À 17 h 30.", "À 18 h 30."],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "You pick up Chloé from school « à 16 h 30 ». Her judo starts at « 17 h 30 » and she leaves it at « 18 h 30 ».",
+                "fr": "Vous allez chercher Chloé à l’école « à 16 h 30 ». Le judo commence à « 17 h 30 » et elle part à « 18 h 30 »."
+              }
+            },
+            {
+              "q": "Où est-ce que Chloé vous attend ?",
+              "options": ["Dans la cour.", "Devant la porte.", "Dans sa classe."],
+              "points": 1,
+              "why": {
+                "en": "« Elle est dans la cour, avec sa maîtresse. » Samir also writes « Chloé n’attend pas devant la porte ».",
+                "fr": "« Elle est dans la cour, avec sa maîtresse. » Samir écrit aussi : « Chloé n’attend pas devant la porte »."
+              }
+            },
+            {
+              "q": "Après l’école, qu’est-ce que Chloé fait d’abord ?",
+              "options": ["Elle mange.", "Elle fait du sport.", "Elle va voir son père."],
+              "points": 1.5,
+              "why": {
+                "en": "Before judo, « donne-lui son goûter »: Chloé eats first. The sport comes after that, at « 17 h 30 ». Her father is still « au bureau ».",
+                "fr": "Avant le judo, « donne-lui son goûter » : Chloé mange d’abord. Le sport, c’est après, à « 17 h 30 ». Son père est encore « au bureau »."
+              }
+            },
+            {
+              "q": "Qui va chercher Chloé au judo ?",
+              "options": ["Sa grand-mère.", "Sa maîtresse.", "Son père."],
+              "points": 1.5,
+              "why": {
+                "en": "Samir writes « ma mère va la chercher au judo ». Samir is Chloé’s father, so his mother is Chloé’s grandmother.",
+                "fr": "Samir écrit : « ma mère va la chercher au judo ». Samir est le père de Chloé : sa mère est donc la grand-mère de Chloé."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a sign", "fr": "Exercice 2 : un panneau" },
+      "say": "Vous êtes à Tours. Vous lisez ce panneau à l’entrée d’un marché. Répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "shopping",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "Marché couvert de la Fontaine",
+            "text": "Mardi, jeudi et samedi : 7 h – 14 h\nDimanche : 8 h – 13 h\n\n• Allée A : fruits et légumes\n• Allée B : viandes et poissons\n• Allée C : pains, gâteaux et fromages\n• Allée D : fleurs (le samedi seulement)\n\nToilettes : allez au fond de l’allée A, descendez l’escalier, puis tournez à gauche.\n\nParking sous le marché : une heure gratuite, puis 2 € par heure.\n\nNe touchez pas les fruits, demandez aux vendeurs !\nLes chiens restent dehors. Merci !"
+          },
+          "qs": [
+            {
+              "q": "Vous voulez acheter un gâteau aux pommes. Où est-ce que vous allez ?",
+              "options": ["Dans l’allée A.", "Dans l’allée B.", "Dans l’allée C."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "The cakes are here: « Allée C : pains, gâteaux et fromages ». In aisle A, with the « fruits », you find apples, but not an apple cake.",
+                "fr": "Les gâteaux sont ici : « Allée C : pains, gâteaux et fromages ». Dans l’allée A, avec les « fruits », il y a des pommes, mais pas de gâteau."
+              }
+            },
+            {
+              "q": "Quel jour est-ce que vous pouvez acheter des fleurs ?",
+              "options": ["Le samedi.", "Le mardi.", "Le dimanche."],
+              "points": 1,
+              "why": {
+                "en": "The flowers are there « le samedi seulement ». On Tuesday and Sunday, the market is open, but without flowers.",
+                "fr": "Les fleurs, c’est « le samedi seulement ». Le mardi et le dimanche, le marché est ouvert, mais il n’y a pas de fleurs."
+              }
+            },
+            {
+              "q": "Au marché, qu’est-ce que vous ne pouvez pas faire ?",
+              "options": ["Entrer avec un chien.", "Venir en voiture.", "Venir le dimanche."],
+              "points": 1,
+              "why": {
+                "en": "« Les chiens restent dehors. » You can come by car, because there is a « parking », and the market is open on Sunday, from « 8 h » to « 13 h ».",
+                "fr": "« Les chiens restent dehors. » On peut venir en voiture, parce qu’il y a un « parking », et le dimanche, le marché est ouvert de « 8 h » à « 13 h »."
+              }
+            },
+            {
+              "q": "Vous êtes au fond de l’allée A. Comment est-ce que vous allez aux toilettes ?",
+              "options": ["Vous descendez, puis vous allez à gauche.", "Vous descendez, puis vous allez à droite.", "Vous montez, puis vous allez à gauche."],
+              "points": 1.5,
+              "why": {
+                "en": "The sign says « descendez l’escalier, puis tournez à gauche »: the toilets are downstairs, on the left.",
+                "fr": "Le panneau dit : « descendez l’escalier, puis tournez à gauche ». Les toilettes sont en bas, à gauche."
+              }
+            },
+            {
+              "q": "Vous laissez votre voiture deux heures au parking. Combien est-ce que vous payez ?",
+              "options": ["0 €.", "2 €.", "4 €."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "« Une heure gratuite, puis 2 € par heure »: you pay nothing for the first hour, and 2 € for the second one.",
+                "fr": "« Une heure gratuite, puis 2 € par heure » : la première heure, vous ne payez pas, et la deuxième heure coûte 2 €."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: neighbours’ notices", "fr": "Exercice 3 : des annonces entre voisins" },
+      "say": "Vous habitez dans une résidence, à Fribourg, en Suisse. Vous lisez ces annonces dans l’entrée. Répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "housing",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              { "title": "Du bruit vendredi", "text": "Vendredi, j’ai trente ans ! Il y a de la musique chez moi jusqu’à minuit. Vous aimez les gâteaux ? Montez au 4e étage !\nHugo" },
+              { "title": "Pas d’eau mardi", "text": "Mardi, de 8 h à 11 h, il n’y a pas d’eau dans la résidence. Préparez des bouteilles lundi soir.\nRachid, concierge" },
+              { "title": "Mercredi après-midi", "text": "Qui peut garder mon fils, de 13 h à 18 h ? Il a trois ans et il est très gentil. 22 francs l’heure.\nAwa" },
+              { "title": "À donner", "text": "Une table, quatre chaises et une petite armoire. Je change d’appartement samedi. Venez avant !\nSalim" },
+              { "title": "Qui est-ce ?", "text": "J’ai un paquet avec le nom « Morel », mais je ne connais pas cette personne. Je suis à la maison après 18 h, appartement 7.\nFanta" },
+              { "title": "Cours de guitare", "text": "Pour les enfants et les adultes, chez moi ou chez vous. 50 francs l’heure. Premier cours gratuit.\nCédric" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que fait Hugo vendredi ?",
+              "options": ["Il fête son anniversaire.", "Il change d’appartement.", "Il donne un cours de guitare."],
+              "points": 1,
+              "why": {
+                "en": "Hugo writes « Vendredi, j’ai trente ans ! »: it is his birthday, with music and cakes. Salim is the one who is moving, and Cédric gives guitar lessons.",
+                "fr": "Hugo écrit : « Vendredi, j’ai trente ans ! » C’est son anniversaire, avec de la musique et des gâteaux. C’est Salim qui change d’appartement, et Cédric qui donne des cours."
+              }
+            },
+            {
+              "q": "Vous cherchez un petit travail. À qui est-ce que vous parlez ?",
+              "options": ["À Awa.", "À Cédric.", "À Salim."],
+              "points": 1,
+              "why": {
+                "en": "Awa is looking for someone: « Qui peut garder mon fils », and she pays « 22 francs l’heure ». With Cédric, you are the one who pays, for a guitar lesson.",
+                "fr": "Awa cherche une personne : « Qui peut garder mon fils », et elle paie « 22 francs l’heure ». Avec Cédric, c’est vous qui payez, pour un cours de guitare."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Salim donne ?",
+              "options": ["Des meubles.", "Des gâteaux.", "Des leçons."],
+              "points": 1,
+              "why": {
+                "en": "Salim gives « une table, quatre chaises et une petite armoire »: these are pieces of furniture, « des meubles ». The cakes are at Hugo’s.",
+                "fr": "Salim donne « une table, quatre chaises et une petite armoire » : ce sont des meubles. Les gâteaux sont chez Hugo."
+              }
+            },
+            {
+              "q": "Quand est-ce que vous ne pouvez pas prendre de douche ?",
+              "options": ["Mardi, à 9 h.", "Lundi, à 20 h.", "Mardi, à 13 h."],
+              "points": 1.5,
+              "why": {
+                "en": "On Tuesday, « de 8 h à 11 h, il n’y a pas d’eau »: at 9 a.m., you cannot have a shower. On Monday evening there is water, and on Tuesday it comes back at 11.",
+                "fr": "Mardi, « de 8 h à 11 h, il n’y a pas d’eau » : à 9 h, la douche n’est pas possible. Lundi soir, il y a de l’eau, et mardi, l’eau revient à 11 h."
+              }
+            },
+            {
+              "q": "Vous vous appelez Morel. Où est votre paquet ?",
+              "options": ["Chez Fanta.", "Chez le concierge.", "À la poste."],
+              "points": 1.5,
+              "why": {
+                "en": "Fanta writes « J’ai un paquet avec le nom “Morel” »: it is at her home, in flat 7. The caretaker, Rachid, only speaks of the water.",
+                "fr": "Fanta écrit : « J’ai un paquet avec le nom “Morel” ». Il est chez elle, à l’appartement 7. Rachid, le concierge, parle seulement de l’eau."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: an article", "fr": "Exercice 4 : un article" },
+      "say": "Vous lisez cet article dans un journal de quartier. Répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "food",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "La cuisine de tout le monde",
+            "text": "À Québec, dans une vieille école, il y a une très grande cuisine. Ce n’est pas un restaurant : ici, tous les habitants du quartier peuvent venir cuisiner !\n\nRokia vient le lundi. Dans son petit studio, elle n’a pas de four. Alors, elle fait son pain ici. Bilal a soixante-douze ans et il n’aime pas manger seul. Le jeudi, il prépare une soupe pour vingt personnes.\n\nL’entrée coûte 3 $ et le café, 1 $. Les légumes viennent du jardin : prenez-les, vous ne payez rien ! Mais après le repas, vous lavez vos assiettes.\n\nEt le samedi ? Les enfants font la cuisine. Les parents, eux, restent à table et attendent leur assiette !"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que Rokia vient à la cuisine ?",
+              "options": ["Pour faire du pain.", "Pour manger une soupe.", "Pour prendre un café."],
+              "points": 1,
+              "why": {
+                "en": "Rokia « n’a pas de four » at home, so « elle fait son pain ici ». Bilal makes the soup, on Thursday, and she comes on Monday.",
+                "fr": "Rokia « n’a pas de four » chez elle, alors « elle fait son pain ici ». La soupe, c’est Bilal, le jeudi, et elle vient le lundi."
+              }
+            },
+            {
+              "q": "Vous aimez la soupe. Quel jour est-ce que vous venez ?",
+              "options": ["Le jeudi.", "Le lundi.", "Le samedi."],
+              "points": 1,
+              "why": {
+                "en": "« Le jeudi, il prépare une soupe pour vingt personnes. » On Monday, Rokia makes bread, and on Saturday, the children cook.",
+                "fr": "« Le jeudi, il prépare une soupe pour vingt personnes. » Le lundi, Rokia fait du pain, et le samedi, les enfants font la cuisine."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui est gratuit ?",
+              "options": ["Les légumes.", "L’entrée.", "Le café."],
+              "points": 1.5,
+              "why": {
+                "en": "For the vegetables, « vous ne payez rien ». The entrance costs « 3 $ » and the coffee « 1 $ ».",
+                "fr": "Pour les légumes, « vous ne payez rien ». L’entrée coûte « 3 $ » et le café coûte « 1 $ »."
+              }
+            },
+            {
+              "q": "Vous avez fini de manger. Qu’est-ce que vous faites ?",
+              "options": ["Vous faites la vaisselle.", "Vous payez votre repas.", "Vous travaillez au jardin."],
+              "points": 1.5,
+              "why": {
+                "en": "« Après le repas, vous lavez vos assiettes »: you do the washing-up. You pay for the entrance, not for the meal, and the garden only gives the vegetables.",
+                "fr": "« Après le repas, vous lavez vos assiettes » : vous faites la vaisselle. On paie l’entrée, pas le repas, et au jardin, on prend seulement les légumes."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui est différent le samedi ?",
+              "options": ["Les parents ne cuisinent pas.", "Les parents ne mangent pas.", "Les enfants ne viennent pas."],
+              "points": 2,
+              "why": {
+                "en": "On Saturday, « les enfants font la cuisine » and the parents « restent à table »: they do not cook. But they do eat: they « attendent leur assiette ».",
+                "fr": "Le samedi, « les enfants font la cuisine » et les parents « restent à table » : ils ne cuisinent pas. Mais ils mangent : ils « attendent leur assiette »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

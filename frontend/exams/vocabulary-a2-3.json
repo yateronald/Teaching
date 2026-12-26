@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-a2-3",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "A2",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "Boots that are too small, a friend with the flu, a film in Japanese, a football pitch under the snow",
+  "fr": "Des bottes trop petites, un ami grippé, un film en japonais, un terrain de foot sous la neige"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a tall pair of coral boots with thick cream soles standing on a cobalt block, an open cream shoebox beside them with crumpled saffron tissue paper, a saffron shoehorn leaning on the box, a few small cream snowflakes made of paper on the floor, soft studio light. One short headline at the top in bold cream letters: \"LES BOTTES\". The scene fills the whole wide picture from edge to edge, with no poster, no panel and no frame inside it, and the headline is as wide as the picture. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Laquelle ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "people",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Tu vas vite reconnaître ma cousine Fanta :]] [[elle est petite,]] [[elle a les poils noirs et courts]] [[et elle porte un pull jaune]].",
+       "answer": 2,
+       "fix": "elle a les cheveux noirs et courts",
+       "point": {
+        "en": "Describing a person’s hair",
+        "fr": "Décrire les cheveux de quelqu’un"
+       },
+       "why": {
+        "en": "On the head, we have « des cheveux ». « Les poils » are on the arms and legs, and on animals: « les poils du chat ».",
+        "fr": "Sur la tête, on a « des cheveux ». « Les poils » sont sur les bras et les jambes, et sur les animaux : « les poils du chat »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "work",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Ce matin, à l’usine de recyclage,]] [[Salim était tard :]] [[son bus]] [[est tombé en panne]].",
+       "answer": 1,
+       "fix": "Salim était en retard",
+       "point": {
+        "en": "Tard or en retard",
+        "fr": "Tard ou en retard"
+       },
+       "why": {
+        "en": "A person who comes after the right time is « en retard ». « Tard » is about the time of day: « il est tard, je vais dormir ».",
+        "fr": "Une personne qui arrive après l’heure prévue est « en retard ». « Tard » parle du moment de la journée : « il est tard, je vais dormir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[La terre de foot]] [[est sous la neige :]] [[ce matin,]] [[le match de Hugo est annulé]].",
+       "answer": 0,
+       "fix": "Le terrain de foot",
+       "point": {
+        "en": "Places for sport",
+        "fr": "Les lieux du sport"
+       },
+       "why": {
+        "en": "You play football on « un terrain »: « un terrain de foot, un terrain de basket ». « La terre » is what you put in a flower pot, or our planet.",
+        "fr": "On joue au football sur « un terrain » : « un terrain de foot, un terrain de basket ». « La terre », c’est ce qu’on met dans un pot de fleurs, ou notre planète."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shopping",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour le petit-déjeuner,]] [[achète six croissants,]] [[une plaquette de beurre]] [[et un verre de confiture]].",
+       "answer": 3,
+       "fix": "et un pot de confiture",
+       "point": {
+        "en": "Food and its container",
+        "fr": "Les aliments et leur emballage"
+       },
+       "why": {
+        "en": "Jam is sold in « un pot »: « un pot de confiture, un pot de miel ». « Un verre » is for drinks: « un verre de lait ».",
+        "fr": "La confiture se vend en « pot » : « un pot de confiture, un pot de miel ». « Un verre », c’est pour les boissons : « un verre de lait »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour cuire des pâtes,]] [[remplissez d’eau une grande assiette,]] [[ajoutez du sel]] [[et mettez-la sur le feu]].",
+       "answer": 1,
+       "fix": "remplissez d’eau une grande casserole",
+       "point": {
+        "en": "Things in the kitchen",
+        "fr": "Les objets de la cuisine"
+       },
+       "why": {
+        "en": "You heat water in « une casserole », « sur le feu ». « Une assiette » is on the table: you eat from it.",
+        "fr": "On fait chauffer l’eau dans « une casserole », « sur le feu ». « Une assiette » est sur la table : on mange dedans."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Range vite le parasol : **il y a trop de vent** !",
+       "options": [
+        "ça souffle trop fort",
+        "il fait trop chaud",
+        "il pleut trop fort",
+        "il fait trop sombre"
+       ],
+       "point": {
+        "en": "Speaking of the wind",
+        "fr": "Parler du vent"
+       },
+       "why": {
+        "en": "« Souffler » is what the wind does: « ça souffle » = « il y a du vent ». « Il fait sombre » is about the light, and « il pleut » is about the rain.",
+        "fr": "« Souffler », c’est ce que fait le vent : « ça souffle » = « il y a du vent ». « Il fait sombre » parle de la lumière, et « il pleut » parle de la pluie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurants",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« Alors, ce nouveau restaurant ? — **Pas mal !** »",
+       "options": [
+        "C’était plutôt bon !",
+        "C’était plutôt mauvais !",
+        "C’était plutôt cher !",
+        "C’était plutôt loin !"
+       ],
+       "point": {
+        "en": "Giving a simple opinion",
+        "fr": "Donner une opinion simple"
+       },
+       "why": {
+        "en": "« Pas mal » is positive: the person quite liked the meal. « Mal » alone is negative, but with « pas », the meaning changes.",
+        "fr": "« Pas mal » est positif : la personne a assez bien aimé. « Mal » tout seul est négatif, mais avec « pas », le sens change."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "studies",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Hugo **a raté** son examen de biologie.",
+       "options": [
+        "n’a pas réussi",
+        "n’a pas passé",
+        "n’a pas préparé",
+        "n’a pas terminé"
+       ],
+       "point": {
+        "en": "Exams: rater, réussir, passer",
+        "fr": "Les examens : rater, réussir, passer"
+       },
+       "why": {
+        "en": "« Rater » is the opposite of « réussir »: the result is bad. « Passer un examen » is only to take it: « il l’a passé, mais il l’a raté ».",
+        "fr": "« Rater » est le contraire de « réussir » : le résultat est mauvais. « Passer un examen », c’est seulement le faire : « il l’a passé, mais il l’a raté »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "air travel",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Pour aller à Tunis, nous avons pris **un vol direct**.",
+       "options": [
+        "un avion sans arrêt en route",
+        "un avion avec un changement",
+        "un avion qui part très tôt",
+        "un avion à un très bon prix"
+       ],
+       "point": {
+        "en": "Choosing a flight",
+        "fr": "Choisir un vol"
+       },
+       "why": {
+        "en": "« Direct »: the plane goes from one city to the other and does not stop. « Avec un changement », you take two planes: it is the opposite.",
+        "fr": "« Direct » : l’avion va d’une ville à l’autre et ne s’arrête pas. « Avec un changement », on prend deux avions : c’est le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Chloé aime beaucoup ce studio, mais **le loyer est trop élevé**.",
+       "options": [
+        "il est trop cher",
+        "il est trop haut",
+        "il est trop petit",
+        "il est trop loin"
+       ],
+       "point": {
+        "en": "The price of a home",
+        "fr": "Le prix d’un logement"
+       },
+       "why": {
+        "en": "« Le loyer » is the money that you pay every month for your home. Here, « élevé » is about the price, not about the floor: a studio can be « au rez-de-chaussée » and have « un loyer élevé ».",
+        "fr": "« Le loyer », c’est l’argent qu’on paie chaque mois pour son logement. Ici, « élevé » parle du prix, pas de l’étage : un studio « au rez-de-chaussée » peut avoir « un loyer élevé »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "nursery",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous demandez une place à la crèche pour votre fils. Vous ne connaissez pas la directrice. Vous finissez votre message par :",
+       "options": [
+        "Merci de votre réponse. Cordialement,",
+        "Merci de ta réponse. Cordialement,",
+        "Merci de votre réponse. Bisous,",
+        "Merci de ta réponse. À plus !"
+       ],
+       "point": {
+        "en": "Tu or vous in a message",
+        "fr": "Tu ou vous dans un message"
+       },
+       "why": {
+        "en": "You do not know her: write « votre », and finish with « Cordialement ». « Ta », « bisous » and « à plus » are for friends and family.",
+        "fr": "Vous ne la connaissez pas : écrivez « votre », et finissez par « Cordialement ». « Ta », « bisous » et « à plus », c’est pour les amis et la famille."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous sortez de la mairie. Une dame cherche le cinéma du village : il est de l’autre côté de la rue. Vous lui dites :",
+       "options": [
+        "C’est juste en face, madame.",
+        "C’est loin d’ici, madame.",
+        "C’est au bout de la rue, madame.",
+        "C’est derrière la mairie, madame."
+       ],
+       "point": {
+        "en": "Saying where a place is",
+        "fr": "Dire où se trouve un lieu"
+       },
+       "why": {
+        "en": "« En face »: on the other side of the street, in front of you. « Derrière la mairie », you must walk round the town hall, and « au bout de la rue » is where the street ends.",
+        "fr": "« En face » : de l’autre côté de la rue, devant vous. « Derrière la mairie », il faut faire le tour de la mairie ; « au bout de la rue », c’est à la fin de la rue."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shoes",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un magasin, vous essayez des bottes : elles sont trop petites et vous avez mal aux pieds. Vous demandez au vendeur :",
+       "options": [
+        "Vous les avez en plus grand ?",
+        "Vous les avez en plus petit ?",
+        "Vous les avez en plus clair ?",
+        "Vous les avez en moins cher ?"
+       ],
+       "point": {
+        "en": "Asking for another size",
+        "fr": "Demander une autre taille"
+       },
+       "why": {
+        "en": "The boots are too small: you want them « en plus grand ». « En plus clair », you ask for another colour. For shoes, the size is « la pointure »: « je fais du 39 ».",
+        "fr": "Les bottes sont trop petites : vous les voulez « en plus grand ». « En plus clair », vous demandez une autre couleur. Pour les chaussures, on dit « la pointure » : « je fais du 39 »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "money",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au festival de musique, le vendeur de sandwichs refuse la carte bancaire, et vous n’avez pas un euro sur vous. Vous demandez à une bénévole :",
+       "options": [
+        "Où est-ce que je peux retirer de l’argent ?",
+        "Où est-ce que je peux dépenser de l’argent ?",
+        "Où est-ce que je peux prêter de l’argent ?",
+        "Où est-ce que je peux gagner de l’argent ?"
+       ],
+       "point": {
+        "en": "Getting cash",
+        "fr": "Retirer de l’argent"
+       },
+       "why": {
+        "en": "You take money out of the bank with your card: « retirer de l’argent », at a cash machine. « Prêter de l’argent » is to give it to somebody for a time.",
+        "fr": "On prend l’argent de son compte avec sa carte, au distributeur : c’est « retirer de l’argent ». « Prêter de l’argent », c’est le donner à quelqu’un pour un temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "good wishes",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre ami Salim a la grippe et il reste au lit. Vous lui écrivez :",
+       "options": [
+        "Bon rétablissement !",
+        "Bonne continuation !",
+        "Meilleurs vœux !",
+        "À tes souhaits !"
+       ],
+       "point": {
+        "en": "Kind words for a sick friend",
+        "fr": "Un petit mot pour un ami malade"
+       },
+       "why": {
+        "en": "« Bon rétablissement ! »: you hope that he will be well again soon. « À tes souhaits ! » is for somebody who sneezes, and « Meilleurs vœux ! » is for the New Year.",
+        "fr": "« Bon rétablissement ! » : vous espérez qu’il va vite guérir. « À tes souhaits ! », c’est pour une personne qui éternue, et « Meilleurs vœux ! », c’est pour la nouvelle année."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "painting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Farid veut repeindre la porte de sa chambre : il a acheté un pot de peinture bleue et un ___.",
+       "options": [
+        "pinceau",
+        "panneau",
+        "crayon",
+        "rideau"
+       ],
+       "point": {
+        "en": "Tools for painting",
+        "fr": "Le matériel de peinture"
+       },
+       "why": {
+        "en": "You put paint on a door with « un pinceau ». « Un panneau » looks like this word, but it is a sign, on the road for example.",
+        "fr": "On met la peinture sur la porte avec « un pinceau ». « Un panneau » ressemble à ce mot, mais on le voit au bord de la route : « un panneau stop »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bags",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ton sac est trop lourd pour toi, Chloé ? Prends le mien, il est beaucoup plus ___.",
+       "options": [
+        "léger",
+        "faible",
+        "maigre",
+        "facile"
+       ],
+       "point": {
+        "en": "The opposite of lourd",
+        "fr": "Le contraire de lourd"
+       },
+       "why": {
+        "en": "« Lourd » and « léger » are opposites. « Faible » is the opposite of « fort », and « facile » is the opposite of « difficile ».",
+        "fr": "« Lourd » et « léger » sont des contraires. « Faible » est le contraire de « fort », et « facile » est le contraire de « difficile »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les acteurs parlent japonais, mais on comprend tout : il y a des ___ en français en bas de l’écran.",
+       "options": [
+        "sous-titres",
+        "affiches",
+        "billets",
+        "articles"
+       ],
+       "point": {
+        "en": "Words of the cinema",
+        "fr": "Les mots du cinéma"
+       },
+       "why": {
+        "en": "« Les sous-titres » are the words that you read under the picture, « en bas de l’écran ». « Une affiche » is outside, on the wall of the cinema.",
+        "fr": "« Les sous-titres » sont les phrases qu’on lit sous l’image, « en bas de l’écran ». « Une affiche » est dehors, sur le mur du cinéma."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "school",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tous les jours, à 16 h 30, Fanta va ___ son petit frère à l’école, et ils rentrent ensemble.",
+       "options": [
+        "chercher",
+        "visiter",
+        "rencontrer",
+        "attraper"
+       ],
+       "point": {
+        "en": "Aller chercher quelqu’un",
+        "fr": "Aller chercher quelqu’un"
+       },
+       "why": {
+        "en": "« Aller chercher quelqu’un »: to go where the person is, and to come back together. « Visiter » is for a place: « visiter un musée ».",
+        "fr": "« Aller chercher quelqu’un » : aller là où est la personne, et revenir avec elle. « Visiter », c’est pour un lieu : « visiter un musée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "telephone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Zut ! Mon téléphone n’a plus de batterie. Tu peux me prêter ton ___ ?",
+       "options": [
+        "chargeur",
+        "numéro",
+        "clavier",
+        "écran"
+       ],
+       "point": {
+        "en": "The telephone and its objects",
+        "fr": "Le téléphone et ses objets"
+       },
+       "why": {
+        "en": "When « la batterie » is empty, you need « un chargeur ». « Prêter » is to give for a short time: you do not lend « un numéro », you give it.",
+        "fr": "Quand « la batterie » est vide, il faut « un chargeur ». « Prêter », c’est donner pour un petit moment : on ne prête pas « un numéro », on le donne."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

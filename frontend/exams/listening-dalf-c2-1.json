@@ -1,0 +1,199 @@
+{
+  "id": "listening-dalf-c2-1",
+  "skill": "listening",
+  "exam": "dalf",
+  "level": "C2",
+  "n": 1,
+  "seconds": 2100,
+  "theme": {
+    "en": "Should we keep everything? Archives, old buildings, family boxes and digital memory",
+    "fr": "Faut-il tout conserver ? Les archives, les vieux murs, les cartons de famille, la mémoire numérique"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: an open cream archive box with its lid leaning against it, a leaning pile of cobalt and cream folders, a small coral factory with a saw-tooth roof and one bright saffron beam, a big bunch of saffron keys, and an old rounded cobalt answering machine, arranged like things waiting to be sorted, soft studio light. One short headline at the top in bold cream letters: \"TOUT GARDER ?\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "A round table", "fr": "Une table ronde" },
+      "say": "Vous allez entendre deux fois une table ronde d’environ quatorze minutes. Le jour de l’examen, vous en présentez ensuite le compte rendu à l’oral ; ici, vous répondez à des questions. Vous avez d’abord trois minutes pour les lire. Vous aurez deux minutes entre les deux écoutes, puis cinq minutes pour compléter vos réponses.",
+      "points": 25,
+      "items": [
+        {
+          "level": "C2",
+          "topic": "heritage and memory",
+          "plays": 2,
+          "before": 180,
+          "gap": 120,
+          "after": 300,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A public radio debate in Namur with an archivist, an architect and a sociologist", "fr": "Un débat radiophonique en public, à Namur, avec une archiviste, un architecte et une sociologue" },
+            "lines": [
+              { "v": "m4", "t": "Bonsoir à tous, et merci d’être venus si nombreux dans cette salle de Namur. Ce matin, mon téléphone m’a envoyé un message : « Votre mémoire est pleine. » J’y ai vu un signe. Faut-il tout conserver ? Nos papiers, nos murs, nos quatorze photos du même gâteau ? Pour en débattre, trois invités que leur métier oblige à trancher. Inès Vandermeulen, vous êtes archiviste, ici même. Tomás Ferreira, vous êtes architecte à Lille, où vous transformez d’anciennes usines. Et vous, Soraya Mansouri, sociologue à Montpellier, vous avez passé quatre ans à regarder des familles vider la maison de leurs parents. Inès Vandermeulen, la question a dû vous faire bondir : tout garder, c’est votre métier !" },
+              { "v": "f3", "t": "Elle m’a surtout fait sourire, parce que c’est l’inverse. Sur dix mètres de dossiers qui m’arrivent, j’en détruis neuf. On m’imagine en gardienne du trésor ; je suis la meilleure cliente d’une entreprise de broyage. Et je vais aggraver mon cas : je ne le fais même pas à contrecœur. Des archives où l’on aurait tout gardé seraient aussi muettes que des archives où l’on n’aurait rien gardé. Dans les secondes, il n’y a rien à trouver. Dans les premières, on ne trouve rien." },
+              { "v": "m4", "t": "Vous retenez donc ce qui est important." },
+              { "v": "f3", "t": "Surtout pas ! Important pour qui ? Si je ne retenais que ce que notre époque juge digne d’elle, je lui tirerais un très joli portrait, et elle serait enchantée. Or ceux qui viendront après nous n’auront que faire de notre portrait. Ils arriveront avec leurs questions, que je ne connais pas et que je serais bien présomptueuse de vouloir deviner. Tout ce que je peux faire, c’est leur laisser de quoi nous donner tort." },
+              { "v": "m4", "t": "Tomás Ferreira, de l’architecte, on attend plutôt qu’il réclame la page blanche." },
+              { "v": "m1", "t": "On l’attend, et je vais décevoir, moi aussi. Il y a vingt ans, je vous aurais fait tout le numéro : place à l’audace, la ville n’est pas un musée… J’ai adoré ces phrases. Elles ont un défaut, c’est qu’elles dispensent de regarder ce qui est là. Aujourd’hui, quand un confrère m’explique qu’il a bien fallu raser, que c’était irrécupérable, j’entends surtout qu’il n’a pas cherché. La pelleteuse, ce n’est plus de l’audace, c’est de la paresse avec un gros moteur. Et l’addition, c’est le climat qui la règle : ce béton, il a fallu le fabriquer une fois ; on le jette, et on en fabrique d’autre." },
+              { "v": "f3", "t": "Eh bien, nous allons nous entendre !" },
+              { "v": "m1", "t": "Attendez la suite ! Car ceux qui mettent tout sous cloche ne m’agacent pas moins. On m’a montré un jour une filature où il était interdit de déplacer la moindre cloison. Une splendeur. Vide depuis trente ans. On l’avait si bien protégée que plus personne ne pouvait s’en servir. Moi, je perce, je coupe, j’ajoute un étage s’il le faut. Un bâtiment auquel on n’ose plus toucher, c’est un bâtiment dont on a déjà fait son deuil." },
+              { "v": "f3", "t": "Là, en effet, je vous suis moins. Si je perçais une fenêtre dans un registre du dix-huitième siècle, on me reprendrait les clés du dépôt." },
+              { "v": "m1", "t": "Mais personne n’habite dans un registre !" },
+              { "v": "f3", "t": "Non, seulement on le lit. Et votre filature aussi, quelqu’un voudra la lire un jour. Comprenez-moi : nous faisons des dégâts tous les deux, mais pas les mêmes. Quand je détruis, il reste un trou, et un trou, cela se voit, c’est honnête. Quand vous retouchez, on ne sait même plus qu’il manque quelque chose." },
+              { "v": "m1", "t": "Sauf si la retouche saute aux yeux. Je ne maquille rien, moi : mes poutres neuves sont en acier, à côté des vieilles, qui sont en bois. Un enfant de six ans ferait la différence." },
+              { "v": "f3", "t": "Alors je retire la moitié de ce que j’ai dit. L’autre, je la conserve : on ne se refait pas." },
+              { "v": "m4", "t": "Soraya Mansouri, vous souriez depuis tout à l’heure." },
+              { "v": "f1", "t": "J’admire. Cela fait cinq minutes que j’entends « on garde », « on détruit », « on protège », et moi, par déformation professionnelle, je me demande qui est ce « on ». J’ai travaillé dans une ancienne cité minière des Cévennes. On y a classé la maison du directeur, avec son perron et ses hortensias. Les logements des mineurs, eux, ont été rasés ; à la place, il y a un panneau. Personne n’a voulu cela, j’insiste. On m’a expliqué, très gentiment, que la villa était « en bon état ». Je n’en doute pas une seconde : elle avait été bâtie pour durer, et les autres, pour coûter le moins possible. Si l’on garde ce qui a bien tenu, on reconduit, sans penser à mal, les écarts d’autrefois. Et on appelle cela le patrimoine." },
+              { "v": "m1", "t": "C’est embarrassant, ce que vous dites : l’état du bâtiment, c’est la première ligne de mes rapports. Mais enfin, vous n’auriez pas voulu que l’on garde toutes ces rangées de logements insalubres ?" },
+              { "v": "f1", "t": "Toutes, non. Un seul, tel quel, avec sa pièce unique pour six personnes. Personne n’y aurait fait ses photos de mariage, et c’était justement l’intérêt. Quant à vos rapports, n’enlevez rien ! Ajoutez seulement une deuxième ligne : pourquoi est-il dans cet état ?" },
+              { "v": "m4", "t": "Inès Vandermeulen, il y a une histoire que vous racontez volontiers, celle de Gilles." },
+              { "v": "f3", "t": "Volontiers, c’est beaucoup dire : on me la réclame. Gilles était un retraité des chemins de fer. Un matin, il pose sur mon comptoir trente et un ans de listes de courses. Les siennes. Classées par année. J’ai failli lui indiquer la poubelle, avec tous les égards possibles. Pourquoi ne l’ai-je pas fait ? Il pleuvait, je crois, et je n’ai pas eu le cœur de le renvoyer sous l’averse avec ses cartons. Onze ans plus tard, une chercheuse qui travaille sur l’alimentation n’en revenait pas : on y voyait, semaine après semaine, un homme apprendre à cuisiner pour une seule personne." },
+              { "v": "m4", "t": "Comme quoi, il faut se fier à son instinct !" },
+              { "v": "f3", "t": "Voilà, vous êtes tombé dedans, comme tout le monde. La même année, avec le même instinct, j’ai accepté neuf cartons de clés sans leurs serrures. Personne n’a jamais demandé à les voir, et elles me narguent à chaque inventaire. Seulement, cette histoire-là, on ne me la réclame pas." },
+              { "v": "m4", "t": "Et l’inverse ? Il vous est arrivé de détruire ce qu’il fallait garder ?" },
+              { "v": "f3", "t": "Certainement. Mais voyez comme le métier est bien fait : quand je garde à tort, cela prend la poussière sous mes yeux ; quand je détruis à tort, la preuve part au broyeur avec le reste. Je ne connaîtrai jamais que la moitié de mes erreurs, et ce n’est pas la plus grave." },
+              { "v": "m4", "t": "Soraya Mansouri, dans les familles que vous avez suivies, c’est aussi la loterie ?" },
+              { "v": "f1", "t": "La même, avec les larmes en plus. D’abord, un constat tout bête : trois fois sur quatre, c’est une fille qui trie. Les frères passent le dimanche, ils emportent la perceuse, et ils trouvent qu’elle jette trop. Ou pas assez, cela dépend des dimanches. Ensuite, il y a toujours une boîte sur laquelle quelqu’un écrit « à trier ». J’ai mis longtemps à comprendre que cette boîte n’était pas une étape, mais une solution. On ne garde pas, on ne jette pas : on se donne du temps. Certaines ont trente ans." },
+              { "v": "m4", "t": "Vous vous moquez un peu, là…" },
+              { "v": "f1", "t": "Pas du tout ! Tenez, une femme, Amina, a gardé le répondeur de son père. Un vieil appareil, avec sa voix : « Vous êtes bien chez moi, mais moi, je n’y suis pas. » Je lui demande si elle l’écoute souvent. Elle me regarde, horrifiée : jamais ! « J’ai besoin de savoir que je pourrais. » Depuis, quand on me dit qu’une chose dont on ne se sert pas ne sert à rien, je demande à voir." },
+              { "v": "m4", "t": "Tout de même, nous vivons une époque bénie ! Avec le numérique, plus besoin de place, donc plus besoin de choisir." },
+              { "v": "f3", "t": "Vous m’ôtez un poids… J’ai au sous-sol des disquettes que plus aucune machine ne sait lire, et, à l’étage, un parchemin du treizième siècle qu’une étudiante déchiffre en une matinée. Voyez-vous, la grande conservatrice de l’histoire, ce n’est pas la science, c’est la négligence. On oublie une malle au grenier, et deux siècles plus tard, elle est encore là. Le papier supporte admirablement qu’on l’oublie. Le fichier, non : il faut le recopier, le convertir, payer un abonnement. Le jour où l’on n’y pense plus, il est mort. Nous avons inventé la première mémoire qui ne pardonne aucune distraction, et à qui l’avons-nous confiée ? À nous !" },
+              { "v": "f1", "t": "Et quand bien même elle durerait… Autrefois, une photo, on la choisissait, on écrivait un prénom au dos. J’ai vu une famille hériter de soixante-deux mille images. Ils ont ouvert l’ordinateur, et ils l’ont refermé. À force de tout laisser à ses enfants, on peut très bien ne rien leur transmettre." },
+              { "v": "m1", "t": "Bon, je vais me dénoncer. Avant de toucher à un bâtiment, je le fais numériser, au millimètre près : les murs, les fissures, jusqu’aux clous." },
+              { "v": "m4", "t": "Un double parfait, en somme !" },
+              { "v": "m1", "t": "Parfait, oui. Et que personne n’a jamais ouvert, moi le premier." },
+              { "v": "f1", "t": "Mais alors, il vous sert à quoi ?" },
+              { "v": "m1", "t": "À bien dormir, je suppose." },
+              { "v": "f1", "t": "Nous y voilà. Beaucoup de nos copies ne servent qu’à cela : elles ne nous rendent pas la chose, elles nous donnent la permission de nous en séparer." },
+              { "v": "m4", "t": "Une question dans la salle ? Oui, monsieur, au deuxième rang." },
+              { "v": "m2", "t": "Bonsoir. Ousmane, je suis étudiant en histoire. Depuis le début, vous parlez de ce que nous risquons de perdre. Mais ceux que l’on conserve, est-ce qu’on leur a demandé leur avis ? Ma grand-mère a brûlé ses carnets, un après-midi, au fond du jardin. Dans la famille, on en parle encore comme d’un crime. Moi, je me demande si ce n’est pas elle qui avait raison." },
+              { "v": "f1", "t": "Elle a fait ce que nous n’osons presque plus : elle a choisi elle-même ce que les autres sauraient d’elle." },
+              { "v": "m2", "t": "Donc, elle a eu raison ?" },
+              { "v": "f1", "t": "Elle en avait le droit, ce n’est pas la même chose. Et votre famille a bien le droit de le regretter." },
+              { "v": "f3", "t": "Et moi, me voilà obligée de rougir. J’ai dans mes rayons des lettres qui se terminent par « Surtout, brûle ceci ». Le destinataire n’en a rien fait, et moi, je les ai lues. Je les ai même fait relier ! La loi m’y autorise, les historiens m’en remercient, et pourtant, chaque fois, j’ai l’impression d’écouter aux portes. Je continuerai, monsieur, autant vous le dire. Mais je m’inquiéterais beaucoup le jour où cela ne me gênerait plus." },
+              { "v": "m4", "t": "Tomás Ferreira, à vous aussi, on demande des comptes. À Lille, il paraît que l’on vous parle encore d’une certaine piscine…" },
+              { "v": "m1", "t": "On la gravera sur ma tombe ! C’était une piscine de quartier, fissurée de partout, ruineuse, et pour celle-là, croyez-moi, j’avais cherché : il n’y avait rien à faire. Je l’ai fait démolir, et je recommencerais. Mais j’étais venu devant les habitants avec mes courbes et mes chiffres, et j’avais conclu, assez content de moi : « Ce bâtiment n’a aucune valeur. » Une dame s’est levée. Elle a dit : « J’y ai appris à nager à cinquante-six ans. » Et elle s’est rassise. J’avais raison sur le béton, et il m’a fallu des années pour comprendre que ce n’était pas le sujet. Ces gens ne me demandaient pas de sauver leur piscine. Ils me demandaient de ne pas leur dire qu’ils n’avaient rien perdu." },
+              { "v": "f1", "t": "C’est pour cela, pardonnez-moi, que je me méfie de la question de ce soir. « Faut-il tout conserver ? » Cela ne fâche personne, puisque la réponse est non. Demandez plutôt : « Qui décide, et devant qui doit-il s’expliquer ? » Là, vous allez voir, la salle se réveille." },
+              { "v": "f3", "t": "Chez nous, quand on détruit, on signe. C’est un formulaire affreux, gris, en trois exemplaires : la liste de ce qui disparaît, le motif, et mon nom en bas. Et ces formulaires-là, nous ne les détruisons jamais. C’est peut-être ce que je laisserai de plus honnête." },
+              { "v": "m1", "t": "Je vous envie. Nous, les architectes, nous signons ce que nous bâtissons. Ce que nous rasons, personne ne le signe. Il faudrait commencer par là." },
+              { "v": "m4", "t": "Dernier tour de table. Une chose que vous laisseriez disparaître sans remords ?" },
+              { "v": "f1", "t": "Ma propre boîte « à trier ». Elle est dans ma cave depuis huit ans. J’ai écrit trois cents pages sur le sujet plutôt que de l’ouvrir." },
+              { "v": "m1", "t": "Mes bâtiments, évidemment ! Dans soixante ans, qu’on les coupe en deux, qu’on les rase, c’est la règle du jeu. Enfin… pas la médiathèque. Pour la médiathèque, j’aimerais autant qu’on m’appelle avant." },
+              { "v": "f3", "t": "J’allais répondre : l’enregistrement de cette émission. Et puis je me suis rappelé que ce n’était pas à moi d’en décider, mais à ma collègue Nadia. Elle est au premier rang. Elle n’a encore rien noté, si cela peut vous éclairer." },
+              { "v": "m4", "t": "Nadia, nous voilà entre vos mains… Merci à tous les trois, et bonsoir." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quel principe guide Inès Vandermeulen dans ses choix ?",
+              "options": ["Donner à l’avenir les moyens de contredire le présent.", "Retenir ce que ses contemporains tiennent pour essentiel.", "Pressentir les sujets qui occuperont les futurs chercheurs.", "Laisser de son époque l’image la plus fidèle possible."],
+              "points": 2,
+              "why": {
+                "en": "She wants to leave future readers « de quoi nous donner tort ». She would be « bien présomptueuse » to guess their questions, and they will have no use for « notre portrait ».",
+                "fr": "Elle veut laisser aux lecteurs de demain « de quoi nous donner tort ». Elle serait « bien présomptueuse » de deviner leurs questions, et ils n’auront que faire « de notre portrait »."
+              }
+            },
+            {
+              "q": "Comment Tomás Ferreira juge-t-il, en général, la décision de démolir ?",
+              "options": ["C’est un renoncement que l’on déguise en nécessité.", "C’est une audace dont la ville aurait encore bien besoin.", "C’est un sacrifice que l’état des murs rend inévitable.", "C’est une solution à laquelle on recourt toujours trop tard."],
+              "points": 2,
+              "why": {
+                "en": "When a colleague says that a building was « irrécupérable », he hears that the man « n’a pas cherché »: it is « de la paresse », presented as something unavoidable. Boldness is what he believed in twenty years ago.",
+                "fr": "Quand un confrère dit qu’un bâtiment était « irrécupérable », il comprend que celui-ci « n’a pas cherché » : c’est « de la paresse », présentée comme une obligation. L’audace, c’est ce qu’il défendait il y a vingt ans."
+              }
+            },
+            {
+              "q": "Que craint Inès Vandermeulen lorsqu’on transforme un bâtiment ?",
+              "options": ["Que la perte elle-même passe inaperçue.", "Que les dégâts soient plus étendus qu’après un tri.", "Que les nouveaux matériaux enlaidissent les anciens.", "Que le lieu ne puisse plus retrouver son premier usage."],
+              "points": 2,
+              "why": {
+                "en": "A hole « se voit, c’est honnête », but after an alteration « on ne sait même plus qu’il manque quelque chose ». That is why the visible steel beams make her take back half of her criticism.",
+                "fr": "Un trou « se voit, c’est honnête », mais après une retouche, « on ne sait même plus qu’il manque quelque chose ». C’est pourquoi les poutres en acier, bien visibles, lui font retirer la moitié de sa critique."
+              }
+            },
+            {
+              "q": "Que montre, selon Soraya Mansouri, l’exemple de la cité minière ?",
+              "options": ["Un critère en apparence neutre prolonge une inégalité.", "Une volonté discrète a effacé la mémoire des mineurs.", "Une expertise bâclée a condamné des logements encore sains.", "Une politique de protection sacrifie l’histoire à la beauté."],
+              "points": 2,
+              "why": {
+                "en": "The good state of the villa seems an objective reason, but it was « bâtie pour durer » and the miners’ homes were not: choosing that way repeats « les écarts d’autrefois ». Nobody planned it: « Personne n’a voulu cela ».",
+                "fr": "Le « bon état » de la villa semble une raison objective, mais elle avait été « bâtie pour durer », et les autres non : ce choix reconduit « les écarts d’autrefois ». Aucun calcul là-dedans : « Personne n’a voulu cela »."
+              }
+            },
+            {
+              "q": "Pourquoi Inès Vandermeulen évoque-t-elle les cartons de clés ?",
+              "options": ["Pour ramener le succès des listes à un heureux hasard.", "Pour montrer que tout objet finit par trouver son lecteur.", "Pour inviter à suivre plus souvent sa première impression.", "Pour plaider en faveur de règles de tri plus sévères."],
+              "points": 2,
+              "why": {
+                "en": "With « le même instinct », she accepted keys that nobody wants to see: the shopping lists were simply a lucky case. The presenter praises instinct, and she tells him that he has fallen into the trap.",
+                "fr": "Avec « le même instinct », elle a accepté des clés que personne ne demande à voir : les listes de courses ont seulement eu de la chance. C’est le présentateur qui vante l’instinct, et elle lui répond qu’il est « tombé dedans »."
+              }
+            },
+            {
+              "q": "Quelle leçon Soraya Mansouri tire-t-elle du témoignage d’Amina ?",
+              "options": ["Un objet peut compter sans que l’on y ait jamais recours.", "Un objet devient précieux à force d’être manipulé.", "Un enregistrement ravive le chagrin plus qu’il ne l’apaise.", "Un héritage encombrant finit par peser sur toute une famille."],
+              "points": 2,
+              "why": {
+                "en": "Amina never listens to the machine, but she keeps it: « J’ai besoin de savoir que je pourrais. » So Soraya no longer believes that a thing we do not use « ne sert à rien ».",
+                "fr": "Amina n’écoute jamais le répondeur, mais elle le garde : « J’ai besoin de savoir que je pourrais. » Soraya ne croit donc plus qu’une chose dont on ne se sert pas « ne sert à rien »."
+              }
+            },
+            {
+              "q": "En quoi la mémoire numérique est-elle fragile, d’après Inès Vandermeulen ?",
+              "options": ["Elle ne survit qu’au prix d’une attention constante.", "Elle s’altère un peu plus chaque fois qu’on la recopie.", "Elle n’est accessible qu’à une poignée de spécialistes.", "Elle pousse à accumuler des documents sans intérêt."],
+              "points": 2,
+              "why": {
+                "en": "Paper can be forgotten in an attic, but a file dies « le jour où l’on n’y pense plus ». Copying is what keeps it alive, it does not damage it: « il faut le recopier, le convertir ».",
+                "fr": "Le papier supporte l’oubli, mais le fichier meurt « le jour où l’on n’y pense plus ». La copie ne l’abîme pas, elle le maintient en vie : « il faut le recopier, le convertir »."
+              }
+            },
+            {
+              "q": "Que pense Soraya Mansouri du double numérique que Tomás Ferreira fait réaliser ?",
+              "options": ["Il sert avant tout à rassurer celui qui sacrifie l’original.", "Il permettra un jour de rebâtir à l’identique ce qui aura disparu.", "Il restera lisible bien moins longtemps que le bâtiment lui-même.", "Il rend mal ce que l’on ressentait en parcourant les lieux."],
+              "points": 2,
+              "why": {
+                "en": "Such copies « nous donnent la permission de nous en séparer »: they put our mind at rest, as Tomás says himself (« À bien dormir »). « Elles ne nous rendent pas la chose » : nobody has even opened the file.",
+                "fr": "Ces copies « nous donnent la permission de nous en séparer » : elles tranquillisent, comme Tomás le dit lui-même (« À bien dormir »). Elles « ne nous rendent pas la chose » : personne n’a même ouvert le fichier."
+              }
+            },
+            {
+              "q": "Quelle est l’attitude d’Inès Vandermeulen à l’égard des lettres qu’il fallait brûler ?",
+              "options": ["Elle persiste à les lire sans chercher à s’en absoudre.", "Elle s’abrite derrière la loi pour écarter tout scrupule.", "Elle regrette de les avoir lues au point d’y renoncer.", "Elle en veut aux destinataires d’avoir trahi une confiance."],
+              "points": 2,
+              "why": {
+                "en": "« Je continuerai », she says, but she would worry « le jour où cela ne me gênerait plus »: she wants to keep her feeling of guilt. The law allows it, « et pourtant » she feels that she is listening at doors.",
+                "fr": "« Je continuerai », dit-elle, mais elle s’inquiéterait « le jour où cela ne me gênerait plus » : elle tient à garder mauvaise conscience. La loi l’y autorise, « et pourtant » elle a l’impression d’écouter aux portes."
+              }
+            },
+            {
+              "q": "Quelle faute Tomás Ferreira se reconnaît-il dans l’affaire de la piscine ?",
+              "options": ["Avoir tenu pour négligeable l’attachement des habitants.", "Avoir appuyé son exposé sur des chiffres inexacts.", "Avoir fait démolir un bâtiment qui pouvait être réparé.", "Avoir caché aux habitants le véritable coût des travaux."],
+              "points": 2,
+              "why": {
+                "en": "He had told them that the building had « aucune valeur », but they did not want to hear « qu’ils n’avaient rien perdu ». His figures were right, and he does not regret the demolition: « je recommencerais ».",
+                "fr": "Il avait déclaré que le bâtiment n’avait « aucune valeur », alors que les habitants ne voulaient pas s’entendre dire « qu’ils n’avaient rien perdu ». Ses chiffres étaient justes, et il ne regrette pas la démolition : « je recommencerais »."
+              }
+            },
+            {
+              "q": "Sur quelle exigence les trois invités finissent-ils par se rejoindre ?",
+              "options": ["Que l’on réponde ouvertement de ce que l’on supprime.", "Que l’on soumette chaque destruction au vote des habitants.", "Que l’on détruise le moins possible, faute de certitudes.", "Que l’on confie ces choix à des experts indépendants."],
+              "points": 3,
+              "why": {
+                "en": "Soraya asks « devant qui » the person who decides must explain the choice, Inès signs what she destroys, and Tomás wants the same for demolished buildings: « Il faudrait commencer par là ». Nobody speaks of a vote or of experts.",
+                "fr": "Soraya demande « devant qui » celui qui décide doit s’expliquer, Inès signe ce qu’elle détruit, et Tomás voudrait la même chose pour les démolitions : « Il faudrait commencer par là ». Personne ne parle de vote ni d’experts."
+              }
+            },
+            {
+              "q": "Que trahit la dernière réponse de Tomás Ferreira ?",
+              "options": ["Il peine à s’appliquer la règle qu’il vient d’énoncer.", "Il tient la plupart de ses bâtiments pour des échecs.", "Il redoute que ses œuvres soient rasées de son vivant.", "Il souhaite que ses œuvres soient protégées par la loi."],
+              "points": 2,
+              "why": {
+                "en": "His buildings may disappear, « c’est la règle du jeu », but he makes an exception at once: « Enfin… pas la médiathèque ». He only asks for a phone call, not for legal protection.",
+                "fr": "Ses bâtiments peuvent disparaître, « c’est la règle du jeu », mais il fait aussitôt une exception : « Enfin… pas la médiathèque ». Il demande seulement « qu’on m’appelle avant », pas une protection légale."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

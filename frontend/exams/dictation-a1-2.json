@@ -1,0 +1,78 @@
+{
+  "id": "dictation-a1-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A1",
+  "n": 2,
+  "seconds": 480,
+  "theme": {
+    "en": "A little scene: breakfast in the kitchen, at seven o’clock",
+    "fr": "Une petite scène : le petit-déjeuner dans la cuisine, à sept heures"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a round cream kitchen table with four cobalt cups, a coral coffee pot, a long loaf of bread cut into thick slices and a small jar of saffron jam, a round clock on the wall behind, bright early-morning light from a window on the right. One short headline in bold cream letters at the top: \"À TABLE !\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "À table !",
+  "text": "Il est sept heures. | J’ai faim ! | Dans la cuisine, | Sarah prépare le café. | Idriss coupe le pain. | Denis cherche la confiture. | Moi, | je mets quatre tasses | sur la table. | À table ! | Tout est prêt.",
+  "given": [
+    "Sarah",
+    "Idriss",
+    "Denis"
+  ],
+  "traps": [
+    {
+      "word": "sept heures",
+      "why": {
+        "en": "You do not hear the p of « sept », but you must write it. « Heures » is plural after « sept », so it takes an s.",
+        "fr": "On n’entend pas le p de « sept », mais il faut l’écrire. Après « sept », « heures » est au pluriel : il prend un s."
+      }
+    },
+    {
+      "word": "J’ai faim",
+      "why": {
+        "en": "« J’ai » is « je » + the verb « avoir ». « Faim » is written with -aim: « la faim ». Do not write « fin », which means the end.",
+        "fr": "« J’ai » réunit « je » et le verbe « avoir ». « Faim » s’écrit avec -aim : « la faim ». Le mot « fin » a un autre sens : la fin du film."
+      }
+    },
+    {
+      "word": "prépare",
+      "why": {
+        "en": "The verb is « préparer ». With « il » or « elle », it ends in -e: « Sarah prépare ». There is an accent on the first e: é.",
+        "fr": "Le verbe est « préparer ». Avec « il » ou « elle », il se termine par -e : « Sarah prépare ». Il y a un accent sur le premier e : é."
+      }
+    },
+    {
+      "word": "pain",
+      "why": {
+        "en": "« Le pain » is written with -ain, like « la main ». You hear the same sound in « matin », but the letters are different.",
+        "fr": "« Le pain » s’écrit avec -ain, comme « la main ». On entend le même son dans « matin », mais les lettres changent."
+      }
+    },
+    {
+      "word": "je mets",
+      "why": {
+        "en": "This is the verb « mettre ». With « je », it ends in -ts: « je mets ». You do not hear these two letters.",
+        "fr": "C’est le verbe « mettre ». Avec « je », il se termine par -ts : « je mets ». On n’entend pas ces deux lettres."
+      }
+    },
+    {
+      "word": "quatre tasses",
+      "why": {
+        "en": "There are four cups, so « tasses » takes an s at the end. « Quatre » never takes an s. Write « tasse » with two s in the middle.",
+        "fr": "Il y a quatre tasses : on met un s à la fin de « tasses ». « Quatre » ne prend jamais de s. Il y a aussi deux s au milieu de « tasse »."
+      }
+    },
+    {
+      "word": "À table",
+      "why": {
+        "en": "Here « à » has an accent: it is not the verb « avoir ». « À table ! » means: come and eat!",
+        "fr": "Ici, « à » a un accent : ce n’est pas le verbe « avoir ». « À table ! » veut dire : venez manger !"
+      }
+    },
+    {
+      "word": "prêt",
+      "why": {
+        "en": "« Prêt » has a circumflex accent, ê, and a t at the end that you do not hear. In the feminine, « prête », you hear it.",
+        "fr": "« Prêt » a un accent circonflexe, ê, et un t à la fin qu’on n’entend pas. Au féminin, « prête », on l’entend."
+      }
+    }
+  ]
+}

@@ -35,7 +35,8 @@ export function loadSealed(src: string): Promise<string> {
   let p = pending.get(src);
   if (!p) {
     p = fetch(src)
-      .then(r => { if (!r.ok) throw new Error(`audio ${r.status}`); return r.arrayBuffer(); })
+      // A page instead of the file (a sign-in page of a public Wi-Fi…) is not kept: the next try asks again.
+      .then(r => { if (!r.ok || r.headers.get('content-type')?.includes('text/html')) throw new Error(`audio ${r.status}`); return r.arrayBuffer(); })
       .then(buf => {
         const bytes = new Uint8Array(buf);
         unscramble(bytes);

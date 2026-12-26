@@ -1,0 +1,510 @@
+{
+ "id": "vocabulary-tef-13",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 13,
+ "seconds": 900,
+ "theme": {
+  "en": "A present to wrap, the wrong lamp in the post, a rumour about a mammoth, an essay on working with one’s hands",
+  "fr": "Un cadeau à emballer, une lampe de la mauvaise couleur, une rumeur sur un mammouth, un essai sur le travail manuel"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: the skeleton of a mammoth seen from the side, built from smooth cream paper-like pieces with two long curved tusks, standing on a low cobalt museum plinth; in its back, two vertebrae are bright coral instead of cream; beside the plinth, a small saffron magnifying glass, soft studio light. One short headline at the top in bold cream letters: \"LE MAMMOUTH\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "birthday",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai acheté du papier rouge pour ___ le cadeau de Mariama : c’est sa couleur préférée.",
+       "options": [
+        "emballer",
+        "déballer",
+        "ranger",
+        "remplir"
+       ],
+       "point": {
+        "en": "Wrapping a present",
+        "fr": "Préparer un cadeau"
+       },
+       "why": {
+        "en": "« Emballer » a present: to put paper around it, here « du papier rouge ». « Déballer » is the opposite: Mariama will do that when she takes the paper off.",
+        "fr": "« Emballer » un cadeau, c’est mettre du papier autour, ici « du papier rouge ». « Déballer » est le contraire : c’est ce que fera Mariama en enlevant le papier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Notre voisin est très gentil : il nous ___ souvent service.",
+       "options": [
+        "rend",
+        "donne",
+        "fait",
+        "porte"
+       ],
+       "point": {
+        "en": "Rendre service",
+        "fr": "Rendre service"
+       },
+       "why": {
+        "en": "« Rendre service à quelqu’un »: to help somebody. The verb is « rendre », and « service » has no article here. « Donner » is used in another phrase with the same idea: « il nous donne un coup de main ».",
+        "fr": "« Rendre service à quelqu’un », c’est l’aider. Le verbe est « rendre », et « service » n’a pas d’article ici. « Donner » s’emploie dans une autre expression de même sens : « il nous donne un coup de main »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "pharmacy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Adama s’est coupé le doigt : il lave la coupure et met un ___ dessus.",
+       "options": [
+        "pansement",
+        "comprimé",
+        "thermomètre",
+        "sirop"
+       ],
+       "point": {
+        "en": "At the chemist’s",
+        "fr": "À la pharmacie"
+       },
+       "why": {
+        "en": "« Un pansement » covers a cut and keeps it clean: you put it « dessus ». « Un comprimé » comes from the chemist’s too, but you swallow it with water.",
+        "fr": "« Un pansement » couvre une coupure et la garde propre : on le met « dessus ». « Un comprimé » s’achète aussi en pharmacie, mais on l’avale avec de l’eau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "symptoms",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier, Martin a couru pour la première fois depuis dix ans : ce matin, il a des ___ et marche comme un robot.",
+       "options": [
+        "courbatures",
+        "coupures",
+        "piqûres",
+        "fractures"
+       ],
+       "point": {
+        "en": "Saying what is wrong: des courbatures",
+        "fr": "Décrire un symptôme : des courbatures"
+       },
+       "why": {
+        "en": "« Des courbatures » are the pains felt in the muscles the day after an unusual effort, here a run after ten years. « Une fracture » is a broken bone: with broken legs, Martin would not walk at all.",
+        "fr": "« Des courbatures » sont les douleurs que l’on sent dans les muscles le lendemain d’un effort inhabituel, ici une course après dix ans. « Une fracture » est un os cassé : avec les jambes cassées, Martin ne marcherait pas du tout."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "theatre",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’___, les spectateurs sortent prendre l’air : la deuxième partie de la pièce commence dans un quart d’heure.",
+       "options": [
+        "entracte",
+        "intervalle",
+        "escale",
+        "étape"
+       ],
+       "point": {
+        "en": "The break in a show",
+        "fr": "La pause au spectacle"
+       },
+       "why": {
+        "en": "The break between two parts of a play is « l’entracte ». « Un intervalle » is only the time or the space between two things. « Une escale » is a stop made by a ship or a plane.",
+        "fr": "La pause entre deux parties d’une pièce s’appelle « l’entracte ». « Un intervalle » est seulement le temps ou l’espace entre deux choses. « Une escale » est l’arrêt d’un bateau ou d’un avion."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "conversation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Comment s’appelle cette astronome, déjà ? Attends, j’ai son nom sur le bout de la ___ !",
+       "options": [
+        "langue",
+        "bouche",
+        "gorge",
+        "tête"
+       ],
+       "point": {
+        "en": "An expression with a part of the body",
+        "fr": "Une expression avec une partie du corps"
+       },
+       "why": {
+        "en": "« Avoir un mot sur le bout de la langue »: to know a word but not find it at that moment. The expression is fixed: « bouche » and « gorge » are close to the idea, but nobody uses them here.",
+        "fr": "« Avoir un mot sur le bout de la langue », c’est le connaître sans le retrouver sur le moment. L’expression est figée : « bouche » ou « gorge » en sont proches, mais personne ne les emploie ici."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "holidays",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour les vacances, Martin a trouvé une ___ près de la plage : un deux-pièces à 380 euros la semaine.",
+       "options": [
+        "location",
+        "localisation",
+        "allocation",
+        "occupation"
+       ],
+       "point": {
+        "en": "A false friend: location",
+        "fr": "Un faux ami : location"
+       },
+       "why": {
+        "en": "« Une location » is a home that you rent, here « à 380 euros la semaine »; it is not the English “location”. To say where something is, French has « l’emplacement » or « la localisation ». « Une allocation » is money paid by the State.",
+        "fr": "« Une location » est un logement que l’on loue, ici « à 380 euros la semaine » ; ce n’est pas le mot anglais « location ». Pour dire où se trouve une chose, on emploie « l’emplacement » ou « la localisation ». « Une allocation » est une aide en argent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cycling",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Loin de contredire Mariama, la responsable des transports a ___ dans son sens : oui, la piste cyclable s’arrête trop tôt.",
+       "options": [
+        "abondé",
+        "approuvé",
+        "appuyé",
+        "acquiescé"
+       ],
+       "point": {
+        "en": "Agreeing in a debate",
+        "fr": "Donner raison dans un débat"
+       },
+       "why": {
+        "en": "« Abonder dans le sens de quelqu’un »: to agree fully with what the person says. The clues are « loin de contredire » and « oui ». « Approuver » and « appuyer » give the same idea, but without « dans son sens »: « elle l’a approuvée ».",
+        "fr": "« Abonder dans le sens de quelqu’un », c’est être tout à fait de son avis. Les indices sont « loin de contredire » et « oui ». « Approuver » et « appuyer » ont un sens proche, mais se construisent sans « dans son sens » : « elle l’a approuvée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "school rules",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le lycée a ___ son règlement : les élèves peuvent désormais sortir entre deux cours.",
+       "options": [
+        "assoupli",
+        "affaibli",
+        "attendri",
+        "ramolli"
+       ],
+       "point": {
+        "en": "Shades of changing: assouplir",
+        "fr": "Les nuances de changer : assouplir"
+       },
+       "why": {
+        "en": "« Assouplir » a rule: to make it less strict; pupils « peuvent désormais sortir ». « Affaiblir » is to take away strength, « attendrir » to touch somebody’s heart (or to make meat tender), and « ramollir » is said of butter.",
+        "fr": "« Assouplir » un règlement, c’est le rendre moins strict : les élèves « peuvent désormais sortir ». « Affaiblir », c’est ôter de la force ; on « attendrit » une personne ou une viande, et la chaleur « ramollit » le beurre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "time off",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Plutôt que de prendre trois semaines en août, Priya préfère ___ ses congés sur toute l’année.",
+       "options": [
+        "étaler",
+        "élargir",
+        "écourter",
+        "éterniser"
+       ],
+       "point": {
+        "en": "Managing one’s time: étaler",
+        "fr": "Gérer son temps : étaler"
+       },
+       "why": {
+        "en": "« Étaler quelque chose sur » a period: to spread it over that time, a few days here and a few days there. « Écourter » her holidays would mean making them shorter, and it is not used with « sur toute l’année ».",
+        "fr": "« Étaler quelque chose sur » une période, c’est le répartir dans le temps, quelques jours ici, quelques jours là. « Écourter » ses congés, ce serait les rendre plus courts, et ce verbe ne va pas avec « sur toute l’année »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès qu’un dossier se perd, on accuse Kofi : à la compagnie d’assurances, il est devenu le ___ émissaire du service.",
+       "options": [
+        "bouc",
+        "loup",
+        "coq",
+        "mouton"
+       ],
+       "point": {
+        "en": "An expression with an animal: le bouc émissaire",
+        "fr": "Une expression animalière : le bouc émissaire"
+       },
+       "why": {
+        "en": "« Le bouc émissaire »: the scapegoat, who is blamed for everything: « on accuse Kofi ». « Le mouton noir » also exists: it is the one who does not fit in with the family or the group.",
+        "fr": "« Le bouc émissaire » est celui que l’on rend responsable de tout : « on accuse Kofi ». « Le mouton noir » existe aussi : c’est celui qui ne ressemble pas aux autres et que le groupe accepte mal."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "manuscript",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Qui a écrit ce manuscrit, arrivé sans nom ni adresse ? À la maison d’édition, on se ___ en conjectures.",
+       "options": [
+        "perd",
+        "noie",
+        "lance",
+        "plonge"
+       ],
+       "point": {
+        "en": "Words of doubt: se perdre en conjectures",
+        "fr": "Les mots du doute : se perdre en conjectures"
+       },
+       "why": {
+        "en": "« Se perdre en conjectures »: to imagine many explanations and be sure of none. The expression is fixed, with « en » and no article. The other verbs would need « dans »: « se lancer dans des conjectures ».",
+        "fr": "« Se perdre en conjectures », c’est imaginer beaucoup d’explications sans être sûr d’aucune. L’expression est figée, avec « en » et sans article. Les autres verbes demanderaient « dans » : « se lancer dans des conjectures »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lecture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "D’un bout à l’autre de sa conférence, l’oratrice a ___ la métaphore du jardin : semer une idée, l’arroser, en récolter les fruits.",
+       "options": [
+        "filé",
+        "brodé",
+        "cousu",
+        "noué"
+       ],
+       "point": {
+        "en": "A figure of speech: filer la métaphore",
+        "fr": "Une figure de style : filer la métaphore"
+       },
+       "why": {
+        "en": "« Filer une métaphore »: to go on with the same image through a whole speech or text, here with « semer », « arroser », « récolter ». « Broder », in the figurative sense, is mostly used with « sur »: « broder sur un sujet », to add details to it.",
+        "fr": "« Filer une métaphore », c’est développer la même image tout au long d’un discours ou d’un texte, ici avec « semer », « arroser », « récolter ». « Broder », au sens figuré, s’emploie surtout avec « sur » : « broder sur un sujet », y ajouter des détails."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "On reproche souvent aux producteurs de cinéma leur ___ : ils n’osent miser que sur des valeurs sûres.",
+       "options": [
+        "frilosité",
+        "frayeur",
+        "épouvante",
+        "phobie"
+       ],
+       "point": {
+        "en": "Shades of fear: la frilosité",
+        "fr": "Les nuances de la peur : la frilosité"
+       },
+       "why": {
+        "en": "« La frilosité » is the fault of those who are too careful and never dare: « ils n’osent miser que sur des valeurs sûres ». « La frayeur » and « l’épouvante » are strong fears before a danger, not a habit in business.",
+        "fr": "« La frilosité » est le défaut de ceux qui, par excès de prudence, ne prennent aucun risque : « ils n’osent miser que sur des valeurs sûres ». « La frayeur » et « l’épouvante » sont des peurs violentes devant un danger, pas une attitude en affaires."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "online order",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "À : Service clients",
+       "Objet : Commande du 4 mars"
+      ],
+      "text": "Bonjour,\n\nJe vous écris pour faire une ____ (1). Le 4 mars, j’ai commandé sur votre site une lampe bleue. Dix jours plus tard, j’ai reçu une lampe verte, avec un pied cassé. Je vous l’ai renvoyée le jour même, mais je n’ai toujours pas de nouvelles.\n\nJe ne veux pas d’une autre lampe : entre-temps, j’en ai trouvé une dans mon quartier. Je voudrais simplement être ____ (2), frais d’envoi compris.\n\nMerci d’avance pour votre réponse.\n\nPriya"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "réclamation",
+        "recommandation",
+        "réservation",
+        "proposition"
+       ],
+       "point": {
+        "en": "Complaining to a shop: faire une réclamation",
+        "fr": "Se plaindre à un magasin : faire une réclamation"
+       },
+       "why": {
+        "en": "« Faire une réclamation »: to complain in order to get what you are owed. The whole message tells of a problem: the wrong colour, « un pied cassé », no news. « Une recommandation » is a piece of advice.",
+        "fr": "« Faire une réclamation », c’est se plaindre pour obtenir ce qui est dû. Tout le message raconte un problème : la mauvaise couleur, « un pied cassé », pas de nouvelles. « Une recommandation » est un conseil."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "remboursée",
+        "remplacée",
+        "livrée",
+        "dépannée"
+       ],
+       "point": {
+        "en": "Getting one’s money back: être remboursé",
+        "fr": "Récupérer son argent : être remboursé"
+       },
+       "why": {
+        "en": "« Être remboursée »: to get her money back, « frais d’envoi compris ». Priya wants nothing else sent to her: « Je ne veux pas d’une autre lampe ». So she asks neither to be « livrée » again nor for the lamp to be « remplacée ».",
+        "fr": "« Être remboursée », c’est récupérer son argent, « frais d’envoi compris ». Priya n’attend aucun nouvel envoi : « Je ne veux pas d’une autre lampe ». Elle ne demande donc ni à être « livrée » de nouveau, ni que la lampe soit « remplacée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "rumour",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La rumeur du plastique",
+      "text": "Publié un dimanche soir par un visiteur, le message tenait en une ligne : le mammouth du musée des sciences serait en plastique. En une nuit, l’information s’est répandue comme une ____ (1) de poudre, surtout chez des gens qui n’avaient jamais mis les pieds au musée. Dès le lundi, l’équipe a ____ (2) la rumeur, photos à l’appui : à l’exception de deux vertèbres, moulées en résine, tous les os ont plus de vingt mille ans. Depuis, on vient de loin pour chercher les deux fausses."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "traînée",
+        "pincée",
+        "poignée",
+        "volée"
+       ],
+       "point": {
+        "en": "Spreading very fast: comme une traînée de poudre",
+        "fr": "Se répandre très vite : comme une traînée de poudre"
+       },
+       "why": {
+        "en": "« Se répandre comme une traînée de poudre »: to spread very fast, « en une nuit », as fire runs along a line of gunpowder. « Une pincée » is what you hold between two fingers: a pinch of salt spreads nowhere.",
+        "fr": "« Se répandre comme une traînée de poudre », c’est circuler très vite, « en une nuit », comme le feu le long d’une ligne de poudre. « Une pincée » est ce que l’on tient entre deux doigts : une pincée de sel ne se répand pas."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "démenti",
+        "déjoué",
+        "dévoilé",
+        "détourné"
+       ],
+       "point": {
+        "en": "Saying that news is false: démentir",
+        "fr": "Déclarer une nouvelle fausse : démentir"
+       },
+       "why": {
+        "en": "« Démentir une rumeur »: to say publicly that it is false, here with proof: « photos à l’appui ». You can « déjouer » a trap or a plan, not a rumour. « Dévoiler » is to make a secret known.",
+        "fr": "« Démentir une rumeur », c’est déclarer publiquement qu’elle est fausse, ici avec des preuves : « photos à l’appui ». On « déjoue » un piège ou un complot, pas une rumeur. « Dévoiler », c’est révéler ce qui était caché."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "essay",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "Des mains et des idées",
+      "text": "Professeur d’ébénisterie dans un lycée professionnel, l’auteur de cet essai prend le ____ (1) d’un préjugé tenace : la main exécuterait, la tête seule penserait. Rien de doctoral, pourtant : un tiroir qui coince, une planche qui travaille lui suffisent pour montrer tout ce qu’un geste suppose d’hypothèses et de doutes. On regrettera d’autant plus qu’il fasse l’____ (2) sur les salaires : en trois cents pages, pas une ligne sur ce que gagne un ébéniste."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "contre-pied",
+        "contrepoint",
+        "contre-jour",
+        "contretemps"
+       ],
+       "point": {
+        "en": "Defending the opposite view: prendre le contre-pied",
+        "fr": "Défendre l’idée contraire : prendre le contre-pied"
+       },
+       "why": {
+        "en": "« Prendre le contre-pied d’une idée »: to defend the exact opposite; for the author, a gesture too is made « d’hypothèses et de doutes ». « Un contrepoint » goes along with a theme, as in music, and « un contretemps » is a hitch.",
+        "fr": "« Prendre le contre-pied d’une idée », c’est soutenir exactement le contraire : pour l’auteur, un geste aussi est fait « d’hypothèses et de doutes ». « Un contrepoint » accompagne un thème, comme en musique, et « un contretemps » est un ennui imprévu."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "impasse",
+        "économie",
+        "éloge",
+        "épreuve"
+       ],
+       "point": {
+        "en": "Leaving a subject out: faire l’impasse sur",
+        "fr": "Passer un sujet sous silence : faire l’impasse sur"
+       },
+       "why": {
+        "en": "« Faire l’impasse sur » a subject: to leave it out on purpose, « pas une ligne ». « Faire l’économie de » (to do without) and « faire l’éloge de » (to praise) take « de », not « sur ».",
+        "fr": "« Faire l’impasse sur » un sujet, c’est choisir de ne pas en parler : « pas une ligne ». « Faire l’économie de » (se passer de) et « faire l’éloge de » (vanter) se construisent avec « de », et non avec « sur »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

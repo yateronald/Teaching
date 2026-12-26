@@ -1,0 +1,511 @@
+{
+ "id": "grammar-c1-2",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "C1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "The microscope of a ruined inventor, a cat and a vase, a heroine to save, tools asleep under the dust",
+  "fr": "Le microscope d’un inventeur ruiné, un chat et un vase, une héroïne à sauver, des outils sous la poussière"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cobalt microscope with saffron rings on a round cream base, three small coral glass slides and one round lens on the right, a few cream cubes stacked behind, soft studio light. One short headline in bold cream letters at the top: \"LE MICROSCOPE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "heritage",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Au fond de la grange]] [[gésissaient,]] [[couverts de poussière,]] [[les outils d’un autre siècle]].",
+       "answer": 1,
+       "fix": "gisaient",
+       "point": {
+        "en": "Defective verbs: gésir",
+        "fr": "Les verbes défectifs : gésir"
+       },
+       "why": {
+        "en": "« Gésir » has only a few forms: « il gît », « ils gisent » and, in the imparfait, « ils gisaient ». It does not follow the model of « finir ».",
+        "fr": "« Gésir » n’a que quelques formes : « il gît », « ils gisent » et, à l’imparfait, « ils gisaient ». Il ne suit pas le modèle de « finir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "vocational-school",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Au lycée professionnel,]] [[la plupart des candidats ont réussi l’écrit,]] [[mais plus d’un]] [[ont échoué à l’oral]].",
+       "answer": 3,
+       "fix": "a échoué à l’oral",
+       "point": {
+        "en": "Agreement with la plupart, plus d’un",
+        "fr": "L’accord avec la plupart, plus d’un"
+       },
+       "why": {
+        "en": "After « plus d’un », the verb stays in the singular, although several people failed: « plus d’un a échoué ». After « la plupart des candidats », the plural « ont réussi » is right.",
+        "fr": "Après « plus d’un », le verbe reste au singulier, même si plusieurs personnes ont échoué : « plus d’un a échoué ». Après « la plupart des candidats », le pluriel « ont réussi » est juste."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "working-life",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Ce dont Marc tient le plus,]] [[ce n’est pas son salaire,]] [[mais la liberté]] [[qu’on lui laisse]].",
+       "answer": 0,
+       "fix": "Ce à quoi Marc tient le plus",
+       "point": {
+        "en": "Ce dont or ce à quoi",
+        "fr": "Ce dont ou ce à quoi"
+       },
+       "why": {
+        "en": "We say « tenir à quelque chose »: « ce à quoi Marc tient ». « Ce dont » goes with verbs that take « de »: « ce dont il a besoin ».",
+        "fr": "On dit « tenir à quelque chose » : « ce à quoi Marc tient ». « Ce dont » va avec les verbes construits avec « de » : « ce dont il a besoin »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "opera",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[La soprano]] [[que nous avons entendu chanter]] [[remplaçait au pied levé]] [[une collègue souffrante]].",
+       "answer": 1,
+       "fix": "que nous avons entendue chanter",
+       "point": {
+        "en": "Participle followed by an infinitive",
+        "fr": "Le participe suivi d’un infinitif"
+       },
+       "why": {
+        "en": "« La soprano » comes before the verb and she is the one who sings: « entendue » agrees. In « les airs que nous avons entendu chanter », there is no agreement: the songs do not sing.",
+        "fr": "« La soprano » précède le verbe et c’est elle qui chante : « entendue » s’accorde. Dans « les airs que nous avons entendu chanter », pas d’accord : ce ne sont pas les airs qui chantent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "flood",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Peu s’en est fallu]] [[que les archives de la mairie]] [[n’ont disparu]] [[dans l’inondation de la cave]].",
+       "answer": 2,
+       "fix": "ne disparaissent",
+       "point": {
+        "en": "Il s’en faut que, peu s’en faut que",
+        "fr": "Il s’en faut que, peu s’en faut que"
+       },
+       "why": {
+        "en": "« Peu s’en est fallu que » means that it almost happened, and it takes the subjunctive: « que les archives ne disparaissent ». This « ne » denies nothing.",
+        "fr": "« Peu s’en est fallu que » veut dire que cela a failli arriver, et demande le subjonctif : « que les archives ne disparaissent ». Ce « ne » ne nie rien."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "puzzle",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Émile finira ce puzzle géant, **dût-il y passer** toutes ses nuits.",
+       "options": [
+        "même s’il doit y passer",
+        "parce qu’il a dû y passer",
+        "pourvu qu’il y passe",
+        "à moins d’y passer"
+       ],
+       "point": {
+        "en": "Dût-il: a literary concession",
+        "fr": "Dût-il : l’hypothèse littéraire"
+       },
+       "why": {
+        "en": "« Dût-il », the imperfect subjunctive of « devoir » with its subject after it, replaces « même s’il doit »: no sacrifice will stop him. Without a circumflex, « dut » would be a past fact.",
+        "fr": "« Dût-il », subjonctif imparfait de « devoir » avec sujet inversé, remplace « même s’il doit » : aucun sacrifice ne l’arrêtera. Sans accent circonflexe, « dut » serait un fait passé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "footbridge",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Cette passerelle de bois date de 1890 ; **aussi les randonneurs sont-ils priés** de la traverser un par un.",
+       "options": [
+        "c’est pourquoi les randonneurs sont priés",
+        "les randonneurs sont également priés",
+        "malgré cela, les randonneurs sont priés",
+        "même les randonneurs aguerris sont priés"
+       ],
+       "point": {
+        "en": "Aussi at the head of a clause",
+        "fr": "Aussi en tête de proposition"
+       },
+       "why": {
+        "en": "At the head of a clause, with the subject repeated after the verb, « aussi » means « c’est pourquoi »: the footbridge is old, so be careful. To mean « également », it would follow the verb: « ils sont aussi priés ».",
+        "fr": "En tête de proposition, avec reprise du sujet après le verbe, « aussi » veut dire « c’est pourquoi » : la passerelle est ancienne, d’où la prudence. Au sens d’« également », il suivrait le verbe : « ils sont aussi priés »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "novel",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "L’éditeur voulait une fin tragique ; la romancière exigea **que son héroïne vécût**.",
+       "options": [
+        "que son héroïne survive",
+        "que son héroïne revienne",
+        "que son héroïne triomphe",
+        "que son héroïne se venge"
+       ],
+       "point": {
+        "en": "Recognising the imperfect subjunctive",
+        "fr": "Reconnaître l’imparfait du subjonctif"
+       },
+       "why": {
+        "en": "« Vécût » is the imperfect subjunctive of « vivre »: today, we would say « que son héroïne vive ». « Revînt » would come from « revenir », and « vainquît » from « vaincre ».",
+        "fr": "« Vécût » est le subjonctif imparfait de « vivre » : aujourd’hui, on dirait « que son héroïne vive ». « Revînt » viendrait de « revenir », et « vainquît » de « vaincre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "criticism",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "À la lecture de cette critique féroce, Clémence, **loin de s’en offusquer**, a éclaté de rire.",
+       "options": [
+        "au lieu de s’en vexer",
+        "après s’en être vexée",
+        "de peur de s’en vexer",
+        "avant de s’en vexer"
+       ],
+       "point": {
+        "en": "Loin de + infinitive",
+        "fr": "Loin de + infinitif"
+       },
+       "why": {
+        "en": "« Loin de » + infinitive rejects an idea and announces the opposite: she was not offended, she laughed. « Après s’en être vexée » would say that she was offended first.",
+        "fr": "« Loin de » + infinitif écarte une idée et annonce le contraire : elle ne s’est pas vexée, elle a ri. « Après s’en être vexée » dirait qu’elle l’a d’abord mal pris."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "workshop-safety",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Quelque habiles qu’ils soient**, les apprentis n’utilisent jamais cette machine seuls.",
+       "options": [
+        "Même très habiles",
+        "Puisqu’ils sont habiles",
+        "Faute d’être assez habiles",
+        "Quelques-uns étant habiles"
+       ],
+       "point": {
+        "en": "Quelque… que",
+        "fr": "Quelque… que"
+       },
+       "why": {
+        "en": "« Quelque… que » + subjunctive means « si… que »: their skill, however great, changes nothing. Before an adjective, « quelque » is an adverb and takes no s: it has nothing to do with « quelques-uns ».",
+        "fr": "« Quelque… que » + subjonctif veut dire « si… que » : leur habileté, même grande, n’y change rien. Devant un adjectif, « quelque » est un adverbe et ne prend pas de s : rien à voir avec « quelques-uns »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "insurance-claim",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre chat a sauté sur une étagère et a renversé un vase de valeur. Vous le déclarez à votre assurance. Vous écrivez :",
+       "options": [
+        "En sautant sur l’étagère, le chat a fait tomber un vase.",
+        "En sautant sur l’étagère, un vase a été renversé par le chat.",
+        "En sautant sur l’étagère, un vase est tombé à cause du chat.",
+        "En sautant sur l’étagère, j’ai perdu un vase à cause du chat."
+       ],
+       "point": {
+        "en": "The gerund and its subject",
+        "fr": "Le gérondif et son sujet"
+       },
+       "why": {
+        "en": "The gerund has the same subject as the main verb: the cat jumped, so « le chat » must be the subject. In the other sentences, it is « un vase » or « je » that jumps onto the shelf.",
+        "fr": "Le gérondif a le même sujet que le verbe principal : c’est le chat qui a sauté, « le chat » doit donc être le sujet. Dans les autres phrases, c’est « un vase » ou « je » qui saute sur l’étagère."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "club-brochure",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous validez les photos de la brochure de votre club de voile. Vous demandez à l’imprimeur de ne rien y changer :",
+       "options": [
+        "Reproduisez-les telles quelles, sans aucune retouche.",
+        "Reproduisez-les telles qu’elles, sans aucune retouche.",
+        "Reproduisez-les telles que, sans aucune retouche.",
+        "Reproduisez-les tel quel, sans aucune retouche."
+       ],
+       "point": {
+        "en": "Tel quel",
+        "fr": "Tel quel"
+       },
+       "why": {
+        "en": "« Tel quel » means « without changing anything » and agrees with « les photos »: « telles quelles ». « Telles qu’elles » sounds the same, but needs a verb: « telles qu’elles sont ».",
+        "fr": "« Tel quel » veut dire « sans rien changer » et s’accorde avec « les photos » : « telles quelles ». « Telles qu’elles » se prononce de la même façon, mais demande un verbe : « telles qu’elles sont »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "history-article",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un article d’histoire, vous évoquez le collier d’une reine. L’existence de ce bijou n’est pas prouvée, mais vous l’admettez un instant, pour raisonner. Vous écrivez :",
+       "options": [
+        "À supposer que ce bijou ait existé, quelle était sa valeur ?",
+        "À supposer que ce bijou a existé, quelle était sa valeur ?",
+        "Étant donné que ce bijou a existé, quelle était sa valeur ?",
+        "Quoique ce bijou ait existé, quelle était sa valeur ?"
+       ],
+       "point": {
+        "en": "À supposer que + subjunctive",
+        "fr": "À supposer que + subjonctif"
+       },
+       "why": {
+        "en": "« À supposer que » + subjunctive accepts an idea for a moment, without believing it. « Étant donné que » would present the jewel as a proved fact.",
+        "fr": "« À supposer que » + subjonctif accepte une idée un instant, sans y croire pour autant. « Étant donné que » présenterait l’existence du bijou comme un fait établi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "training-report",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans un rapport, vous comparez la durée d’une formation à ce que demandent les entreprises. Vous écrivez :",
+       "options": [
+        "Au regard des besoins des entreprises, cette formation est trop courte.",
+        "En vertu des besoins des entreprises, cette formation est trop courte.",
+        "En égard aux besoins des entreprises, cette formation est trop courte.",
+        "Au regard aux besoins des entreprises, cette formation est trop courte."
+       ],
+       "point": {
+        "en": "Au regard de or en vertu de",
+        "fr": "Au regard de ou en vertu de"
+       },
+       "why": {
+        "en": "« Au regard de » means « compared with ». « En vertu de » introduces what gives a right: « en vertu du contrat ». The other formal phrase is « eu égard à », not « en égard à ».",
+        "fr": "« Au regard de » veut dire « par rapport à ». « En vertu de » introduit ce qui donne un droit : « en vertu du contrat ». L’autre tournure soutenue est « eu égard à », et non « en égard à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "recruitment",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Solène, votre associée, doit engager un chef pour votre restaurant. Vous lui laissez entièrement le choix. Vous lui écrivez :",
+       "options": [
+        "Engage qui tu voudras, je te fais confiance.",
+        "Engage quiconque tu voudras, je te fais confiance.",
+        "Engage qui que tu voudras, je te fais confiance.",
+        "Engage celui tu voudras, je te fais confiance."
+       ],
+       "point": {
+        "en": "Qui without a noun before it",
+        "fr": "Le relatif sans antécédent"
+       },
+       "why": {
+        "en": "« Qui » alone can mean « la personne que »: « engage qui tu voudras ». A verb that follows « quiconque » has « quiconque » as its subject: « engage quiconque postule ». Here, the subject is « tu ».",
+        "fr": "« Qui » employé seul peut vouloir dire « la personne que » : « engage qui tu voudras ». Le verbe qui suit « quiconque » a « quiconque » pour sujet : « engage quiconque postule ». Ici, le sujet est « tu »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "construction",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous ne pourrons pas livrer l’immeuble avant mars, ___ travailler aussi la nuit.",
+       "options": [
+        "sauf à",
+        "hormis",
+        "au lieu de",
+        "de peur de"
+       ],
+       "point": {
+        "en": "Sauf à or hormis",
+        "fr": "Sauf à ou hormis"
+       },
+       "why": {
+        "en": "« Sauf à » + infinitive means « à moins de » here, a common use today; dictionaries also give it the sense of « quitte à ». « Hormis » also marks an exception, but it goes before a noun: « hormis le dimanche ».",
+        "fr": "« Sauf à » + infinitif veut dire ici « à moins de », emploi courant aujourd’hui ; les dictionnaires lui donnent aussi le sens de « quitte à ». « Hormis » marque aussi une exception, mais se place devant un nom : « hormis le dimanche »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "science-history",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La notice du musée le rappelle : l’inventeur de ce microscope ___ en 1821 et mourut ruiné.",
+       "options": [
+        "naquit",
+        "naissa",
+        "naquis",
+        "naquît"
+       ],
+       "point": {
+        "en": "The passé simple of naître",
+        "fr": "Le passé simple de naître"
+       },
+       "why": {
+        "en": "« Naître » is irregular in the passé simple: « il naquit », like « il mourut » in this story of a life. With a circumflex, « naquît » is an imperfect subjunctive.",
+        "fr": "« Naître » a un passé simple irrégulier : « il naquit », comme « il mourut » dans ce récit de vie. Avec un accent circonflexe, « naquît » est un subjonctif imparfait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "customer-mail",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est de loin le courriel le plus étrange que nous ___ reçu cette année.",
+       "options": [
+        "ayons",
+        "ayions",
+        "avions",
+        "aurions"
+       ],
+       "point": {
+        "en": "The subjunctive after a superlative",
+        "fr": "Le subjonctif après un superlatif"
+       },
+       "why": {
+        "en": "After a superlative such as « le plus étrange », careful French uses the subjunctive: « que nous ayons reçu ». There is no i after the y: « ayons », « ayez ».",
+        "fr": "Après un superlatif comme « le plus étrange », la langue soignée emploie le subjonctif : « que nous ayons reçu ». Il n’y a pas de i après le y : « ayons », « ayez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "laboratory",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À peine Zoé ___ la porte du laboratoire que l’alarme se déclencha.",
+       "options": [
+        "eut-elle poussé",
+        "eût-elle poussé",
+        "a-t-elle poussé",
+        "aurait-elle poussé"
+       ],
+       "point": {
+        "en": "À peine… que",
+        "fr": "À peine… que"
+       },
+       "why": {
+        "en": "After « à peine » at the head of a sentence, a pronoun repeats the subject after the verb. The passé antérieur « eut poussé » marks an action finished just before « se déclencha »; « eût », with a circumflex, is a subjunctive.",
+        "fr": "Après « à peine » en tête de phrase, un pronom reprend le sujet après le verbe. Le passé antérieur « eut poussé » marque une action achevée juste avant « se déclencha » ; « eût », avec un accent circonflexe, est un subjonctif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "visit",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Passez nous voir dimanche, ___ cinq minutes : cela nous ferait tellement plaisir !",
+       "options": [
+        "ne serait-ce que",
+        "ne soit-ce que",
+        "ne sera-ce que",
+        "n’est-ce que"
+       ],
+       "point": {
+        "en": "Ne serait-ce que",
+        "fr": "Ne serait-ce que"
+       },
+       "why": {
+        "en": "« Ne serait-ce que » means « même si ce n’est que »: a very short visit would be enough. This fixed phrase is in the conditional; literary French also has « ne fût-ce que ».",
+        "fr": "« Ne serait-ce que » veut dire « même si ce n’est que » : une visite très courte suffirait. Cette tournure figée est au conditionnel ; la langue littéraire connaît aussi « ne fût-ce que »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

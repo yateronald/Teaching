@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-2", "skill": "vocabulary", "exam": "tcf", "n": 2,
+  "seconds": 900,
+  "theme": { "en": "A heavy suitcase, a walk by the lake, a sailing boat to deliver, a contract signed too fast: the right word every time", "fr": "Une valise trop lourde, un petit bois au bord du lac, un voilier à livrer, un contrat vite signé : le mot juste à chaque fois" },
+  "cover": "A small grove of rounded geometric trees in navy, cobalt and saffron, standing on a smooth cream hill beside a calm cobalt lake; a tiny coral cabin and a short wooden footbridge at the edge of the water, two low clouds above. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline at the top in bold cream letters: \"LE PETIT BOIS\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez la partie où un mot est mal choisi, par son sens ou par son registre, ou bien de trop.",
+      "items": [
+        { "level": "A1", "topic": "breakfast", "qs": [ { "task": "gap",
+          "fr": "Le matin, Thomas boit toujours une ___ de thé au lait.",
+          "options": ["tasse", "boîte", "tranche", "assiette"],
+          "point": { "en": "Drinks and what holds them", "fr": "Les boissons et leur récipient" },
+          "why": {
+            "en": "You drink tea from « une tasse ». « Une boîte de thé » is what you buy in a shop, and « une tranche » is for bread or ham.",
+            "fr": "On boit le thé dans « une tasse ». « Une boîte de thé », on l’achète au magasin, et « une tranche », c’est pour le pain ou le jambon." } } ] },
+        { "level": "A1", "topic": "evening", "qs": [ { "task": "situation",
+          "fr": "Il est 23 h. Toute la famille va dormir. Vous dites :",
+          "options": ["Bonne nuit !", "Bonne soirée !", "Bonne journée !", "Bon appétit !"],
+          "point": { "en": "Good night, good evening", "fr": "Bonne nuit, bonne soirée" },
+          "why": {
+            "en": "« Bonne nuit » is for people who are going to bed. « Bonne soirée » is said earlier, when somebody still has the evening in front of them.",
+            "fr": "« Bonne nuit » se dit aux personnes qui vont au lit. « Bonne soirée » se dit plus tôt, quand on a encore toute la soirée devant soi." } } ] },
+        { "level": "A1", "topic": "market", "qs": [ { "task": "error",
+          "fr": "[[Au marché,]] [[Yasmine achète des légumes :]] [[des pommes, des poires]] [[et un petit melon]].",
+          "answer": 1, "fix": "Yasmine achète des fruits",
+          "point": { "en": "Fruit and vegetables", "fr": "Les fruits et les légumes" },
+          "why": {
+            "en": "Apples, pears and melons are « des fruits ». « Des légumes » are carrots, potatoes or beans.",
+            "fr": "Les pommes, les poires et le melon sont « des fruits ». « Des légumes », ce sont par exemple des carottes ou des haricots." } } ] },
+
+        { "level": "A2", "topic": "phone", "qs": [ { "task": "error",
+          "fr": "[[Ce matin,]] [[Mehdi n’a pas répondu :]] [[j’ai quitté un message]] [[sur son répondeur]].",
+          "answer": 2, "fix": "j’ai laissé un message",
+          "point": { "en": "Laisser or quitter", "fr": "Laisser ou quitter" },
+          "why": {
+            "en": "English says to leave for both, but French makes a difference. You « quittez » a place or a person, but you « laissez un message ».",
+            "fr": "On « quitte » un lieu ou une personne : « quitter le bureau ». Pour un message, on dit « laisser » : « laisser un message sur le répondeur »." } } ] },
+        { "level": "A2", "topic": "nature", "qs": [ { "task": "same",
+          "fr": "Derrière l’hôtel, près du lac, il y a **un petit bois**.",
+          "options": ["une petite forêt", "un petit jardin", "un pont en bois", "une cabane en bois"],
+          "point": { "en": "The two meanings of bois", "fr": "Les deux sens de bois" },
+          "why": {
+            "en": "« Un bois » is a place with many trees, smaller than « une forêt ». « En bois » says what a thing is made of: « un pont en bois ».",
+            "fr": "« Un bois », c’est un terrain couvert d’arbres, plus petit qu’une forêt. « En bois » dit en quoi une chose est faite : « un pont en bois »." } } ] },
+        { "level": "A2", "topic": "luggage", "qs": [ { "task": "gap",
+          "fr": "Cette valise est lourde : Rémi m’aide à la ___ jusqu’à la gare.",
+          "options": ["porter", "mettre", "prendre", "poser"],
+          "point": { "en": "Porter, mettre, prendre", "fr": "Porter, mettre, prendre" },
+          "why": {
+            "en": "« Porter » is having something in your hands while you walk: « porter une valise jusqu’à la gare ». « Mettre » and « poser » say where the thing stays: « mettre la valise dans le train ».",
+            "fr": "« Porter », c’est avoir une chose dans les mains pendant qu’on marche : « porter une valise jusqu’à la gare ». « Mettre » et « poser » disent où la chose reste : « mettre la valise dans le train »." } } ] },
+
+        { "level": "B1", "topic": "health", "qs": [ { "task": "situation",
+          "fr": "Depuis hier, vous éternuez et votre nez coule, mais vous n’avez mal nulle part. Vous dites à la pharmacienne :",
+          "options": [
+            "Je crois que j’ai attrapé un rhume.",
+            "Je crois que j’ai attrapé une angine.",
+            "Je crois que j’ai une indigestion.",
+            "Je crois que je me suis fait une entorse."],
+          "point": { "en": "Naming what is wrong", "fr": "Nommer ce qu’on a" },
+          "why": {
+            "en": "A runny nose and sneezing: that is « un rhume ». « Une angine » gives a very sore throat, « une indigestion » comes from food, and « une entorse » is a hurt ankle or wrist.",
+            "fr": "Le nez qui coule et des éternuements : c’est « un rhume ». « Une angine » fait très mal à la gorge, « une indigestion » vient d’un repas, et « une entorse » touche la cheville ou le poignet." } } ] },
+        { "level": "B1", "topic": "theatre", "qs": [ { "task": "gap",
+          "fr": "La pièce a tellement de succès que le théâtre ajoute trois ___ en juin.",
+          "options": ["représentations", "répétitions", "expositions", "interprétations"],
+          "point": { "en": "Words of the stage", "fr": "Les mots du spectacle" },
+          "why": {
+            "en": "« Une représentation »: the actors perform the play in front of the public. « Une répétition » takes place before, without the public: they practise.",
+            "fr": "« Une représentation » : les comédiens jouent la pièce devant le public. « Une répétition » a lieu avant, sans public : ils travaillent leur texte." } } ] },
+        { "level": "B1", "topic": "travel-agency", "qs": [ { "task": "same",
+          "fr": "À l’agence de voyages, on confie les gros budgets à Kadiatou : elle **a la tête sur les épaules**.",
+          "options": ["est sérieuse et réfléchie", "calcule vite et bien", "a beaucoup voyagé", "garde toujours le sourire"],
+          "point": { "en": "Phrases with the body", "fr": "Les expressions du corps" },
+          "why": {
+            "en": "« Avoir la tête sur les épaules »: to be sensible and think before acting. The phrase says nothing about mental arithmetic, even if the sentence speaks of budgets.",
+            "fr": "« Avoir la tête sur les épaules », c’est être raisonnable et réfléchir avant d’agir. L’expression ne parle pas de calcul, même s’il est question de budgets." } } ] },
+
+        { "level": "B2", "topic": "debate", "qs": [ { "task": "situation",
+          "fr": "Dans un débat public sur l’avenir du port, un intervenant vous attribue une idée que vous n’avez jamais défendue. Vous le reprenez avec courtoisie :",
+          "options": [
+            "Vous me prêtez des propos que je n’ai pas tenus.",
+            "Vous me coupez la parole, je n’ai pas terminé.",
+            "Vous reprenez à votre compte ce que j’ai dit.",
+            "Vous racontez n’importe quoi, j’ai jamais dit ça !"],
+          "point": { "en": "Answering in a debate", "fr": "Répondre dans un débat" },
+          "why": {
+            "en": "« Prêter des propos à quelqu’un »: to claim that somebody said something. « Reprendre à son compte » is to adopt another person’s idea, and « vous racontez n’importe quoi » is not courteous.",
+            "fr": "« Prêter des propos à quelqu’un », c’est lui attribuer des paroles. « Reprendre à son compte », c’est faire sienne l’idée d’un autre, et « vous racontez n’importe quoi » manque de courtoisie." } } ] },
+        { "level": "B2", "topic": "museum", "qs": [ { "task": "error",
+          "fr": "[[La direction a altéré]] [[les horaires du musée des sciences]] [[afin d’accueillir]] [[davantage de groupes scolaires]].",
+          "answer": 0, "fix": "La direction a modifié",
+          "point": { "en": "Modifier or altérer", "fr": "Modifier ou altérer" },
+          "why": {
+            "en": "« Altérer » is not to alter: it is to spoil, to make worse: « la lumière altère les couleurs ». Opening hours are « modifiés » or « changés ».",
+            "fr": "« Altérer », c’est changer en mal, abîmer : « la lumière altère les couleurs ». Des horaires, on les « modifie », on les « change »." } } ] },
+        { "level": "B2", "topic": "shipyard", "qs": [ { "task": "gap",
+          "fr": "Le voilier doit être livré dans dix jours : au chantier naval, on met les bouchées ___.",
+          "options": ["doubles", "pleines", "entières", "rapides"],
+          "point": { "en": "Working against the clock", "fr": "Travailler contre la montre" },
+          "why": {
+            "en": "« Mettre les bouchées doubles »: to work twice as fast to finish on time. It is a fixed phrase: none of the other adjectives can be used, not even « rapides ».",
+            "fr": "« Mettre les bouchées doubles », c’est aller deux fois plus vite pour finir à temps. L’expression est figée : aucun autre adjectif n’y entre, pas même « rapides »." } } ] },
+
+        { "level": "C1", "topic": "research", "qs": [ { "task": "gap",
+          "fr": "Faute d’un échantillon représentatif, ces résultats ne sauraient être ___ à l’ensemble de la population.",
+          "options": ["extrapolés", "corrélés", "imputés", "assimilés"],
+          "point": { "en": "Verbs of research", "fr": "Les verbes de la recherche" },
+          "why": {
+            "en": "« Extrapoler »: to extend to a whole what was seen in a part. The clue is « échantillon ». « Corréler » links two variables, and « imputer » says who or what is responsible.",
+            "fr": "« Extrapoler », c’est étendre à un ensemble ce qu’on a observé sur une partie. L’indice est « échantillon ». « Corréler » relie deux variables, « imputer » désigne un responsable ou une cause." } } ] },
+        { "level": "C1", "topic": "associations", "qs": [ { "task": "same",
+          "fr": "Depuis le départ de sa présidente, l’association **navigue à vue**.",
+          "options": ["avance au jour le jour", "surveille ses dépenses", "suit un cap bien défini", "cherche des soutiens"],
+          "point": { "en": "Phrases from the sea", "fr": "Les expressions venues de la mer" },
+          "why": {
+            "en": "A sailor without instruments steers by what he can see. « Naviguer à vue »: to act from day to day, without a plan. It is the opposite of « suivre un cap ».",
+            "fr": "Sans instruments, le marin se guide sur ce qu’il voit. « Naviguer à vue », c’est agir au jour le jour, sans plan d’ensemble : le contraire de « suivre un cap »." } } ] },
+        { "level": "C1", "topic": "work", "qs": [ { "task": "error",
+          "fr": "[[Utile à bien des égards,]] [[le télétravail]] [[n’est pas pour autant]] [[une panacée universelle]].",
+          "answer": 3, "fix": "une panacée",
+          "point": { "en": "A word that says it twice", "fr": "Le pléonasme" },
+          "why": {
+            "en": "« Une panacée » is already a cure for everything: « universelle » repeats what the noun says. « Une panacée » alone is enough.",
+            "fr": "« Une panacée » est déjà un remède à tous les maux : « universelle » répète ce que dit le nom. « Une panacée » suffit." } } ] },
+
+        { "level": "C2", "topic": "insurance", "qs": [ { "task": "same",
+          "fr": "Le courtier **avait circonvenu** sa cliente bien avant la signature du contrat d’assurance.",
+          "options": ["avait gagné par la ruse", "avait convaincu sans détour", "avait tenu à distance", "avait averti par courrier"],
+          "point": { "en": "Circonvenir", "fr": "Circonvenir" },
+          "why": {
+            "en": "« Circonvenir quelqu’un »: to win a person over by cunning and patience. « Sans détour » says the contrary: openly.",
+            "fr": "« Circonvenir quelqu’un », c’est manœuvrer habilement pour l’amener là où l’on veut. « Sans détour » dit le contraire : avec franchise." } } ] },
+        { "level": "C2", "topic": "office", "qs": [ { "task": "situation",
+          "fr": "Pour réserver une simple salle de réunion, une collègue a écrit : « J’ose solliciter de votre haute bienveillance l’insigne faveur d’un local. » Vous lui dites :",
+          "options": [
+            "Ton message est un rien grandiloquent : va droit au fait.",
+            "Ton message est un rien laconique : développe davantage.",
+            "Ton message est un rien cavalier : soigne tes formules.",
+            "Ton message est un rien sibyllin : précise ta demande."],
+          "point": { "en": "Judging a style", "fr": "Juger un style" },
+          "why": {
+            "en": "Big words for a small request: the style is « grandiloquent », or « ampoulé ». « Laconique » means very short, « cavalier » offhand, and « sibyllin » hard to understand; here, the request is clear.",
+            "fr": "De grands mots pour une petite demande : le style est « grandiloquent », ou « ampoulé ». « Laconique » veut dire très bref, « cavalier » désinvolte, et « sibyllin » obscur ; or la demande est claire." } } ] },
+        { "level": "C2", "topic": "dance", "qs": [ { "task": "same",
+          "fr": "Minée par les querelles, la compagnie de ballet **s’en allait à vau-l’eau**.",
+          "options": ["courait à sa perte", "partait en tournée", "changeait de répertoire", "cherchait un mécène"],
+          "point": { "en": "À vau-l’eau", "fr": "À vau-l’eau" },
+          "why": {
+            "en": "« À vau-l’eau » first meant down the river, with the current. A company that « s’en va à vau-l’eau » falls apart little by little, until it is ruined: it is not going on a journey.",
+            "fr": "« À vau-l’eau » voulait dire au fil du courant. Une compagnie qui « s’en va à vau-l’eau » se défait peu à peu, jusqu’à la ruine : elle ne part pas en voyage." } } ] }
+      ]
+    }
+  ]
+}

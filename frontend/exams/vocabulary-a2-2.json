@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-a2-2",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "A2",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A phone call after work, a dog at the vet’s, a birthday present, a piano in a lorry",
+  "fr": "Un coup de fil après le travail, un chien chez le vétérinaire, un cadeau d’anniversaire, un piano dans un camion"
+ },
+ "cover": "A big old-style telephone receiver in cobalt lying on a coral block; its cord becomes a long saffron sewing thread that makes two loops and ends in the eye of a large cream needle, next to a small coral reel of thread. One short headline in bold cream letters, at the top: \"COUP DE FIL\". 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. No people, no logo, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Trouvez cette partie.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "recipe",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Mettez les légumes]] [[dans une assiette,]] [[ajoutez un verre d’eau]] [[et faites cuire à feu doux]].",
+       "answer": 1,
+       "fix": "dans une casserole",
+       "point": {
+        "en": "The things you use in the kitchen",
+        "fr": "Les objets de la cuisine"
+       },
+       "why": {
+        "en": "To cook something « à feu doux », you need « une casserole ». You eat from « une assiette »: it does not go on the cooker.",
+        "fr": "Pour faire cuire « à feu doux », il faut « une casserole ». « Une assiette », c’est pour manger : on ne la met pas sur le feu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "veterinary clinic",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Rachid apporte son chien]] [[à la clinique vétérinaire :]] [[le pauvre animal]] [[ne mange plus depuis deux jours]].",
+       "answer": 0,
+       "fix": "Rachid emmène son chien",
+       "point": {
+        "en": "Apporter or emmener",
+        "fr": "Apporter ou emmener"
+       },
+       "why": {
+        "en": "You « apportez » a thing: a cake, a letter. For a person or an animal, say « emmener » or « amener »: « il emmène son chien ».",
+        "fr": "On « apporte » une chose : un gâteau, une lettre. Pour une personne ou un animal, on dit « emmener » ou « amener » : « il emmène son chien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "letter to a director",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Madame la Directrice,]] [[je vous envoie]] [[les documents demandés.]] [[Gros bisous, Bilal]].",
+       "answer": 3,
+       "fix": "Cordialement, Bilal",
+       "point": {
+        "en": "Ending a message",
+        "fr": "Finir un message"
+       },
+       "why": {
+        "en": "The message is formal: « Madame la Directrice », « je vous envoie ». It ends with « Cordialement ». « Gros bisous » is for family and close friends.",
+        "fr": "Le message est formel : « Madame la Directrice », « je vous envoie ». On finit par « Cordialement ». « Gros bisous », c’est pour la famille et les amis proches."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "holiday money",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Cette année,]] [[Linh reste chez elle :]] [[elle n’a pas assez de monnaie]] [[pour partir en vacances]].",
+       "answer": 2,
+       "fix": "elle n’a pas assez d’argent",
+       "point": {
+        "en": "Argent or monnaie",
+        "fr": "Argent ou monnaie"
+       },
+       "why": {
+        "en": "To pay for a holiday, you need « de l’argent ». « La monnaie » is the coins in your pocket, or what the shop gives you back.",
+        "fr": "Pour payer des vacances, il faut « de l’argent ». « La monnaie », ce sont les pièces, ou ce que le magasin vous rend."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "new neighbours",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Hélène ne sait pas bien]] [[ses nouveaux voisins :]] [[elle est arrivée]] [[la semaine dernière]].",
+       "answer": 0,
+       "fix": "Hélène ne connaît pas bien",
+       "point": {
+        "en": "Savoir or connaître",
+        "fr": "Savoir ou connaître"
+       },
+       "why": {
+        "en": "You « connaissez » a person or a place: « elle ne connaît pas ses voisins ». « Savoir » goes with a verb, or with « que », « où », « quand »: « elle sait nager », « elle sait où ils habitent ».",
+        "fr": "On « connaît » une personne ou un lieu : « elle ne connaît pas ses voisins ». « Savoir » va avec un verbe, ou avec « que », « où », « quand » : « elle sait nager », « elle sait où ils habitent »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "phone call",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Ce soir, après le travail, je **te passe un coup de fil**.",
+       "options": [
+        "te téléphone",
+        "t’écris une lettre",
+        "te rends visite",
+        "te raccompagne"
+       ],
+       "point": {
+        "en": "An everyday word for a phone call",
+        "fr": "Un mot courant pour un appel"
+       },
+       "why": {
+        "en": "« Un coup de fil » is a phone call: old telephones had a wire, « un fil ». « Passer un coup de fil » is to phone, not to go and see somebody.",
+        "fr": "« Un coup de fil », c’est un appel : les vieux téléphones avaient « un fil ». « Passer un coup de fil », c’est téléphoner, pas aller voir quelqu’un."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "flat share",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Awa habite un grand quatre-pièces. Elle cherche **un colocataire**.",
+       "options": [
+        "quelqu’un pour partager son appartement",
+        "quelqu’un pour acheter son appartement",
+        "quelqu’un pour nettoyer son appartement",
+        "quelqu’un pour réparer son appartement"
+       ],
+       "point": {
+        "en": "Sharing a flat",
+        "fr": "Partager un logement"
+       },
+       "why": {
+        "en": "« Co- » means together, and « un locataire » pays a rent: « les colocataires » live in the same flat and share the rent. The person does not buy anything.",
+        "fr": "« Co- » veut dire ensemble, et « un locataire » paie un loyer : « les colocataires » vivent dans le même logement et partagent le loyer. Ils n’achètent rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "character",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Mon petit frère **est très bavard**.",
+       "options": [
+        "parle tout le temps",
+        "rit tout le temps",
+        "dort tout le temps",
+        "se plaint tout le temps"
+       ],
+       "point": {
+        "en": "Speaking of somebody’s character",
+        "fr": "Parler du caractère de quelqu’un"
+       },
+       "why": {
+        "en": "« Une personne bavarde » likes to talk, and talks a lot. « Une personne rieuse » laughs all the time.",
+        "fr": "« Une personne bavarde » aime parler et parle beaucoup. « Une personne rieuse » rit tout le temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "concert",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Le concert de samedi est annulé.**",
+       "options": [
+        "Il n’y a pas de concert samedi.",
+        "Il n’y a plus de places samedi.",
+        "Le concert est gratuit samedi.",
+        "Le concert finit tard samedi."
+       ],
+       "point": {
+        "en": "Changes in a programme",
+        "fr": "Les changements de programme"
+       },
+       "why": {
+        "en": "« Annulé »: the concert will not take place at all. When there are no more seats, the concert is « complet ».",
+        "fr": "« Annulé » : le concert n’aura pas lieu. Quand il n’y a plus de places, le concert est « complet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "club computer",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "L’ordinateur du club **est en panne** : Hélène note tout dans un cahier.",
+       "options": [
+        "ne marche plus",
+        "est très lent",
+        "est tout neuf",
+        "est déjà pris"
+       ],
+       "point": {
+        "en": "When a machine stops",
+        "fr": "Quand une machine s’arrête"
+       },
+       "why": {
+        "en": "« En panne »: the machine does not work any more, so Hélène writes « dans un cahier ». A slow computer still works.",
+        "fr": "« En panne » : la machine ne marche plus, alors Hélène écrit « dans un cahier ». Un ordinateur lent marche encore."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "tu or vous",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre voisine vous demande : « On se tutoie ? » Vous êtes d’accord. Vous répondez :",
+       "options": [
+        "Oui, bien sûr ! Tu vas bien ?",
+        "Oui, bien sûr ! Vous allez bien ?",
+        "Oui, bien sûr ! Et votre travail ?",
+        "Non, merci ! Tu es gentille."
+       ],
+       "point": {
+        "en": "Tu or vous",
+        "fr": "Tu ou vous"
+       },
+       "why": {
+        "en": "« Se tutoyer » is to say « tu ». You agree, so you say « tu » at once: « Tu vas bien ? ». « Vous allez bien ? » and « votre travail » keep the « vous ».",
+        "fr": "« Se tutoyer », c’est se dire « tu ». Vous êtes d’accord, alors vous dites « tu » tout de suite : « Tu vas bien ? ». « Vous allez bien ? » et « votre travail » gardent le « vous »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "trying on a jacket",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans une boutique, une veste vous plaît, mais est-ce que c’est votre taille ? Vous demandez au vendeur :",
+       "options": [
+        "Je peux l’essayer ?",
+        "Je peux l’échanger ?",
+        "Je peux la rendre ?",
+        "Je peux la réserver ?"
+       ],
+       "point": {
+        "en": "In a clothes shop",
+        "fr": "Dans un magasin de vêtements"
+       },
+       "why": {
+        "en": "You put the jacket on to see if the size is right: « essayer une veste ». You « échangez » a jacket when you have already bought it.",
+        "fr": "On met la veste pour voir si la taille est bonne : « essayer une veste ». On « échange » une veste quand on l’a déjà achetée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "birthday present",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Pour votre anniversaire, Linh vous offre un très beau livre. Vous la remerciez :",
+       "options": [
+        "Merci, il ne fallait pas !",
+        "Merci, il n’en faut pas !",
+        "Merci, ça ne fait rien !",
+        "Merci, ce n’est pas à moi !"
+       ],
+       "point": {
+        "en": "Receiving a present",
+        "fr": "Recevoir un cadeau"
+       },
+       "why": {
+        "en": "« Il ne fallait pas ! » is what people say, with a smile, when they receive a present: it is too kind. « Ça ne fait rien » is the answer to an apology.",
+        "fr": "« Il ne fallait pas ! » se dit avec un sourire quand on reçoit un cadeau : c’est trop gentil. « Ça ne fait rien », c’est la réponse à une excuse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant booking",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Samedi soir, vous voulez dîner avec trois amis. Vous téléphonez au restaurant :",
+       "options": [
+        "Je voudrais réserver une table pour quatre.",
+        "Je voudrais commander une table pour quatre.",
+        "Je voudrais mettre une table pour quatre.",
+        "Je voudrais louer une table pour quatre."
+       ],
+       "point": {
+        "en": "Booking a table",
+        "fr": "Réserver une table"
+       },
+       "why": {
+        "en": "Before you go, you « réservez » a table. You « commandez » the dishes when you are sitting in the restaurant.",
+        "fr": "Avant de venir, on « réserve » une table. On « commande » les plats quand on est assis au restaurant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "dentist",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez rendez-vous chez le dentiste jeudi, mais vous préférez venir vendredi. Vous téléphonez :",
+       "options": [
+        "Je voudrais déplacer mon rendez-vous.",
+        "Je voudrais annuler mon rendez-vous.",
+        "Je voudrais confirmer mon rendez-vous.",
+        "Je voudrais préparer mon rendez-vous."
+       ],
+       "point": {
+        "en": "Changing an appointment",
+        "fr": "Changer un rendez-vous"
+       },
+       "why": {
+        "en": "« Déplacer un rendez-vous »: to choose another day. If you « annulez », you do not come at all. If you « confirmez », you come on Thursday.",
+        "fr": "« Déplacer un rendez-vous », c’est choisir un autre jour. Si on « annule », on ne vient pas du tout. Si on « confirme », on vient jeudi."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "rowing club",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le club d’aviron est au bord d’un grand ___ : l’eau est calme, c’est parfait pour débuter.",
+       "options": [
+        "lac",
+        "champ",
+        "bois",
+        "sentier"
+       ],
+       "point": {
+        "en": "The words of nature",
+        "fr": "Les mots de la nature"
+       },
+       "why": {
+        "en": "You row on water, and « l’eau est calme »: it is « un lac ». « Un champ » is for wheat or maize, « un bois » is a small forest.",
+        "fr": "Pour l’aviron, il faut de l’eau, et « l’eau est calme » : c’est « un lac ». Dans « un champ », il y a du blé ou du maïs ; « un bois » est une petite forêt."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "signing a contract",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’agence immobilière, Awa prend un stylo et met sa ___ en bas du contrat.",
+       "options": [
+        "signature",
+        "écriture",
+        "lecture",
+        "facture"
+       ],
+       "point": {
+        "en": "The words of official papers",
+        "fr": "Les mots des papiers officiels"
+       },
+       "why": {
+        "en": "Your name written by hand « en bas du contrat » is « la signature ». « L’écriture » is the way you write: « une jolie écriture ».",
+        "fr": "Le nom qu’on écrit à la main « en bas du contrat », c’est « la signature ». « L’écriture », c’est la façon d’écrire : « une jolie écriture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "catching a cold",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Rachid a ___ froid sous la pluie : maintenant, il tousse et il a de la fièvre.",
+       "options": [
+        "pris",
+        "mis",
+        "porté",
+        "tenu"
+       ],
+       "point": {
+        "en": "Expressions with prendre",
+        "fr": "Les expressions avec prendre"
+       },
+       "why": {
+        "en": "« Prendre froid »: to become ill because of the cold. You also say « attraper froid ». « Mettre » and « porter » are for clothes: « mettre un manteau ».",
+        "fr": "« Prendre froid », c’est tomber malade à cause du froid. On dit aussi « attraper froid ». « Mettre » et « porter » vont avec les vêtements : « mettre un manteau »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "noise at night",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les voisins du dessus font trop de ___ : à minuit, je ne dors pas encore.",
+       "options": [
+        "bruit",
+        "son",
+        "voix",
+        "calme"
+       ],
+       "point": {
+        "en": "Faire du bruit",
+        "fr": "Faire du bruit"
+       },
+       "why": {
+        "en": "The fixed phrase is « faire du bruit ». « Le son » is for music or a television: « baisse le son ». « Le calme » is the opposite of noise.",
+        "fr": "L’expression est « faire du bruit ». « Le son » se dit pour la musique ou la télé : « baisse le son ». « Le calme » est le contraire du bruit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "moving a piano",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bilal et trois amis montent dans le camion un piano qui ___ deux cents kilos !",
+       "options": [
+        "pèse",
+        "mesure",
+        "porte",
+        "coûte"
+       ],
+       "point": {
+        "en": "Weight, size and price",
+        "fr": "Le poids, la taille, le prix"
+       },
+       "why": {
+        "en": "« Deux cents kilos » is a weight: « il pèse ». For metres, say « il mesure ». For euros, « il coûte ».",
+        "fr": "« Deux cents kilos », c’est un poids : « il pèse ». Avec des mètres, on dit « il mesure ». Avec des euros, « il coûte »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

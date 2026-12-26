@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-1",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A walk in the dark, a piano made in four countries, a radio station without a lease, a flooded kitchen",
+  "fr": "Une balade dans le noir, un piano né dans quatre pays, une radio sans bail, une cuisine inondée"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a round owl built of cobalt and cream blocks with large saffron eyes, perched on a coral wooden branch, a cream crescent moon behind it, a small pair of saffron walking boots at the foot of the branch, soft night studio light. One short headline at the top in bold cream letters: \"LA CHOUETTE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "team",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Arrête de me dire « vous », Kadiatou ! Dans notre équipe, tout le monde se ___.",
+       "options": [
+        "tutoie",
+        "vouvoie",
+        "salue",
+        "présente"
+       ],
+       "point": {
+        "en": "Saying tu or vous",
+        "fr": "Dire tu ou vous"
+       },
+       "why": {
+        "en": "« Tutoyer » somebody is to say « tu » to them; « vouvoyer » is to say « vous ». Kadiatou must stop saying « vous »: in this team, people « se tutoient ».",
+        "fr": "« Tutoyer » quelqu’un, c’est lui dire « tu » ; « vouvoyer », c’est lui dire « vous ». Kadiatou doit arrêter de dire « vous » : dans cette équipe, on « se tutoie »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Épluchez les carottes, puis faites-les ___ vingt minutes dans l’eau salée.",
+       "options": [
+        "cuire",
+        "griller",
+        "frire",
+        "fondre"
+       ],
+       "point": {
+        "en": "Ways of cooking",
+        "fr": "Les façons de cuire"
+       },
+       "why": {
+        "en": "In water, one « fait cuire » the vegetables. « Frire » is for very hot oil, « griller » is for a strong heat without water, and « fondre » is for butter or chocolate.",
+        "fr": "Dans l’eau, on « fait cuire » les légumes. « Frire » se fait dans l’huile très chaude, « griller » sur un feu vif, sans eau, et « fondre » se dit du beurre ou du chocolat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "clothes",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce pantalon est trop ___ : Rémi n’arrive pas à le fermer. Il doit prendre la taille au-dessus.",
+       "options": [
+        "serré",
+        "large",
+        "long",
+        "court"
+       ],
+       "point": {
+        "en": "Clothes that do not fit",
+        "fr": "Les vêtements à la bonne taille"
+       },
+       "why": {
+        "en": "Rémi cannot close it and needs « la taille au-dessus », a bigger one: the trousers are too « serré ». Trousers that are too « large » fall down.",
+        "fr": "Rémi n’arrive pas à le fermer et il lui faut « la taille au-dessus » : le pantalon est trop « serré ». Un pantalon trop « large » tombe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "talk",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Parlez plus fort, s’il vous plaît : au fond de la salle, on vous entend ___.",
+       "options": [
+        "à peine",
+        "à fond",
+        "à point",
+        "à part"
+       ],
+       "point": {
+        "en": "How much? Adverbs of degree",
+        "fr": "Les adverbes d’intensité"
+       },
+       "why": {
+        "en": "« Parlez plus fort »: the voice is too low, people hear it « à peine », almost not. « À fond » would be the opposite: as loud as possible.",
+        "fr": "« Parlez plus fort » : la voix est trop basse, on l’entend « à peine », presque pas. « À fond » dirait le contraire : au volume maximum."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "character",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "On prenait Yasmine pour une personne ___, parce qu’elle ne disait jamais bonjour ; en fait, elle est très timide.",
+       "options": [
+        "impolie",
+        "impatiente",
+        "imprudente",
+        "injuste"
+       ],
+       "point": {
+        "en": "The opposite with in- or im-",
+        "fr": "Le contraire avec in- ou im-"
+       },
+       "why": {
+        "en": "Not saying « bonjour » is a lack of « politesse »: « poli », « impoli ». « Impatiente » is said of somebody who cannot wait, « imprudente » of somebody who takes risks.",
+        "fr": "Ne pas dire « bonjour », c’est manquer de politesse : « poli », « impoli ». « Impatiente » se dit d’une personne qui ne sait pas attendre, « imprudente » d’une personne qui prend des risques."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’eau a coulé toute la nuit dans notre cuisine. Nous devons maintenant ___ le sinistre à l’assurance.",
+       "options": [
+        "déclarer",
+        "avertir",
+        "réclamer",
+        "rembourser"
+       ],
+       "point": {
+        "en": "After an accident at home",
+        "fr": "Après un accident à la maison"
+       },
+       "why": {
+        "en": "« Un sinistre » is the damage that an insurance covers, and one « déclare » it. « Avertir » goes with a person: « avertir l’assurance ». « Rembourser » is what the insurance will do.",
+        "fr": "« Un sinistre », c’est le dommage que l’assurance couvre, et on le « déclare ». « Avertir » va avec une personne : « avertir l’assurance ». « Rembourser », c’est le travail de l’assurance."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le studio est loué 540 euros par mois, plus 60 euros de ___ : l’eau froide, le gardien et l’entretien de l’ascenseur.",
+       "options": [
+        "charges",
+        "taxes",
+        "caution",
+        "remise"
+       ],
+       "point": {
+        "en": "The costs of a building",
+        "fr": "Les frais d’un immeuble"
+       },
+       "why": {
+        "en": "« Les charges » pay for what the building shares: the water, the caretaker, the lift. « La caution » is paid once, at the beginning, and given back at the end.",
+        "fr": "« Les charges » paient ce que l’immeuble partage : l’eau, le gardien, l’ascenseur. « La caution » se paie une seule fois, au début, et on la récupère à la fin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "contest",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Invitée à présider le jury d’un concours de pâtisserie, la boulangère a ___ la proposition avec regret : ce jour-là, elle marie sa fille.",
+       "options": [
+        "décliné",
+        "démenti",
+        "contesté",
+        "désavoué"
+       ],
+       "point": {
+        "en": "Different ways of saying no",
+        "fr": "Les façons de dire non"
+       },
+       "why": {
+        "en": "« Décliner » an invitation or an offer is to refuse it politely. « Démentir » is to say that a piece of news is false, and « contester » is to say that a decision is not right.",
+        "fr": "« Décliner » une invitation, une proposition, c’est la refuser poliment. « Démentir », c’est dire qu’une nouvelle est fausse ; « contester », c’est dire qu’une décision n’est pas juste."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hospital",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En cas d’absence, l’hôpital de jour vous ___ gré de prévenir le secrétariat la veille.",
+       "options": [
+        "saurait",
+        "serait",
+        "aurait",
+        "ferait"
+       ],
+       "point": {
+        "en": "A formal request: savoir gré",
+        "fr": "Une demande soutenue : savoir gré"
+       },
+       "why": {
+        "en": "« Savoir gré à quelqu’un de » is the formal way to say that one would be grateful. The verb is « savoir »: « il vous saurait gré ». « Serait gré » is a frequent mistake, a mix with « serait reconnaissant ».",
+        "fr": "« Savoir gré à quelqu’un de », c’est lui être reconnaissant, en langue soutenue. Le verbe est « savoir » : « il vous saurait gré ». « Serait gré » est une faute fréquente, par confusion avec « serait reconnaissant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "garage",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le garage refuse toujours de rembourser la réparation ratée : Thomas a décidé de ___ la justice.",
+       "options": [
+        "saisir",
+        "traduire",
+        "convoquer",
+        "plaider"
+       ],
+       "point": {
+        "en": "Going to court",
+        "fr": "Aller devant le juge"
+       },
+       "why": {
+        "en": "« Saisir la justice », « saisir le tribunal »: to bring a case before a judge. « Traduire » has another construction, « traduire quelqu’un en justice », and it is the judge who « convoque » people.",
+        "fr": "« Saisir la justice », « saisir le tribunal », c’est porter une affaire devant un juge. « Traduire » se construit autrement, « traduire quelqu’un en justice », et c’est le juge qui « convoque » les gens."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "privacy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Publier ces photos sans l’accord de la comédienne, c’est porter ___ à sa vie privée.",
+       "options": [
+        "atteinte",
+        "plainte",
+        "secours",
+        "conseil"
+       ],
+       "point": {
+        "en": "Expressions with porter",
+        "fr": "Les expressions avec porter"
+       },
+       "why": {
+        "en": "« Porter atteinte à » is to harm something that must be respected: a right, private life, a reputation. « Porter plainte », against somebody, is what the actress can do next.",
+        "fr": "« Porter atteinte à », c’est nuire à une chose que l’on doit respecter : un droit, la vie privée, une réputation. « Porter plainte » contre quelqu’un, c’est ce que la comédienne peut faire ensuite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Las du jargon de bureau, Mehdi a rayé « deadline » de son courriel et l’a remplacé par « date ___ ».",
+       "options": [
+        "butoir",
+        "charnière",
+        "phare",
+        "pivot"
+       ],
+       "point": {
+        "en": "The French for an English word",
+        "fr": "L’équivalent français d’un anglicisme"
+       },
+       "why": {
+        "en": "« Une date butoir » is the last day possible: « le butoir » is the block that stops a train at the end of the line. « Une date charnière » stands between two periods, it is not a limit.",
+        "fr": "« Une date butoir » est la dernière limite : « le butoir » est l’obstacle qui arrête le train au bout de la voie. « Une date charnière » sépare deux périodes, elle ne fixe pas de limite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "school",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le dossier de bourse a été déposé ___, dix minutes avant la fermeture du bureau.",
+       "options": [
+        "in extremis",
+        "a posteriori",
+        "ex aequo",
+        "grosso modo"
+       ],
+       "point": {
+        "en": "Latin phrases in use today",
+        "fr": "Les locutions latines courantes"
+       },
+       "why": {
+        "en": "« In extremis » means at the very last moment: « dix minutes avant la fermeture ». « A posteriori » means afterwards, once the facts are known, « ex aequo » is said of two equal results.",
+        "fr": "« In extremis » veut dire au tout dernier moment : « dix minutes avant la fermeture ». « A posteriori » signifie après coup, une fois les faits connus, et « ex aequo » se dit de deux résultats égaux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "notary",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au bas de chaque page, les acheteurs ___ leur paraphe sous le regard de la notaire.",
+       "options": [
+        "apposent",
+        "imposent",
+        "opposent",
+        "exposent"
+       ],
+       "point": {
+        "en": "A precise verb for mettre",
+        "fr": "Un verbe précis pour mettre"
+       },
+       "why": {
+        "en": "« Apposer » is to put a signature, initials (« un paraphe ») or a stamp on a document. « Imposer » is to force something on somebody: « imposer une règle ».",
+        "fr": "« Apposer », c’est mettre une signature, un paraphe ou un cachet sur un document. « Imposer », c’est obliger quelqu’un à accepter : « imposer une règle »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "nature park",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Le parc naturel, la nuit",
+      "text": "De juin à septembre, le parc naturel propose chaque jeudi une ____ (1) guidée à la tombée de la nuit. Pendant deux heures, on marche sans lampe et presque sans parler, pour écouter les chouettes et les grenouilles. Le parcours est facile : il convient aux enfants à partir de huit ans. ____ (2) de bonnes chaussures et un vêtement chaud, même en août. Les groupes sont de douze personnes au maximum : réservez à la maison du parc. En cas de pluie, la sortie est reportée au samedi."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "balade",
+        "croisière",
+        "course",
+        "escale"
+       ],
+       "point": {
+        "en": "Going out as a tourist",
+        "fr": "Les sorties du touriste"
+       },
+       "why": {
+        "en": "« On marche » for two hours, calmly: it is « une balade ». « Une croisière » is on a boat, and in « une course » people run to arrive first.",
+        "fr": "« On marche » pendant deux heures, tranquillement : c’est « une balade ». « Une croisière » se fait en bateau, et dans « une course », on court pour arriver le premier."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Prévoyez",
+        "Prévenez",
+        "Prêtez",
+        "Promettez"
+       ],
+       "point": {
+        "en": "Prévoir or prévenir",
+        "fr": "Prévoir ou prévenir"
+       },
+       "why": {
+        "en": "« Prévoir » shoes and warm clothes is to think of taking them. « Prévenir » is to tell somebody something in advance: « prévenez-nous si vous êtes en retard ».",
+        "fr": "« Prévoir » des chaussures et un vêtement chaud, c’est penser à les emporter. « Prévenir », c’est informer quelqu’un à l’avance : « prévenez-nous si vous êtes en retard »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "world trade",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un piano, quatre pays",
+      "text": "Le nouveau piano de l’école de musique porte une marque française. Une marque, et rien d’autre : l’entreprise a ____ (1) sa production il y a quinze ans pour réduire ses coûts. Le bois vient de Slovaquie, les cordes d’Allemagne, et l’assemblage se fait en Indonésie. Tout allait bien jusqu’au jour où un cargo est resté bloqué trois semaines dans un port : faute de cordes, l’usine s’est arrêtée. Depuis, la direction cherche à ____ (2) ses fournisseurs, afin de ne plus dépendre d’un seul."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "délocalisé",
+        "délaissé",
+        "dévalué",
+        "détourné"
+       ],
+       "point": {
+        "en": "The words of globalisation",
+        "fr": "Les mots de la mondialisation"
+       },
+       "why": {
+        "en": "The brand is French, but the pianos are put together in Indonesia, « pour réduire ses coûts »: the company « a délocalisé ». « Délaisser » is to neglect something, but the company still makes pianos.",
+        "fr": "La marque est française, mais les pianos sont assemblés en Indonésie, « pour réduire ses coûts » : l’entreprise « a délocalisé ». « Délaisser », c’est négliger, or l’entreprise fabrique toujours des pianos."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "diversifier",
+        "divertir",
+        "dissiper",
+        "dissuader"
+       ],
+       "point": {
+        "en": "Look-alike words: diversifier, divertir",
+        "fr": "Des mots qui se ressemblent : diversifier, divertir"
+       },
+       "why": {
+        "en": "« Diversifier » one’s suppliers is to buy from several of them, « afin de ne plus dépendre d’un seul ». « Divertir » is to amuse.",
+        "fr": "« Diversifier » ses fournisseurs, c’est acheter à plusieurs, « afin de ne plus dépendre d’un seul ». « Divertir », c’est amuser."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "radio",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "À l’antenne, sans bail",
+      "text": "Depuis vingt-deux ans, la radio associative occupe à titre ____ (1) le rez-de-chaussée d’un bâtiment communal : ni loyer ni bail, une simple poignée de main. La mairie souhaite désormais un écrit. Son projet de convention maintient le prêt du local, à condition que la radio prenne en charge le chauffage et l’assurance. Les bénévoles ont jusqu’au 30 juin pour le signer. Passé ce délai, l’offre sera ____ (2), et les studios devront être libérés avant l’automne."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "gracieux",
+        "onéreux",
+        "honorifique",
+        "indicatif"
+       ],
+       "point": {
+        "en": "The legal phrase à titre…",
+        "fr": "La formule juridique à titre…"
+       },
+       "why": {
+        "en": "« Ni loyer ni bail », « le prêt du local »: the radio pays nothing, it is there « à titre gracieux ». « À titre onéreux » is the opposite: against payment.",
+        "fr": "« Ni loyer ni bail », « le prêt du local » : la radio ne paie rien, elle est là « à titre gracieux ». « À titre onéreux » est l’inverse : contre paiement."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "caduque",
+        "vétuste",
+        "désuète",
+        "révolue"
+       ],
+       "point": {
+        "en": "No longer valid: caduc",
+        "fr": "Ce qui n’est plus valable : caduc"
+       },
+       "why": {
+        "en": "An offer or a contract that has lost its legal value is « caduc », « caduque ». « Désuète » is said of a fashion or a word, « vétuste » of a worn-out building, « révolue » of a period of the past.",
+        "fr": "Une offre ou un contrat qui n’a plus de valeur légale est « caduc », « caduque ». « Désuète » se dit d’une mode ou d’un mot, « vétuste » d’un bâtiment abîmé par le temps, « révolue » d’une époque."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

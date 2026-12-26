@@ -1,0 +1,338 @@
+{
+  "id": "grammar-tcf-2",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 2,
+  "seconds": 900,
+  "theme": {
+    "en": "A sailing boat in the rain, a flower seller, a giant model of a heart, a forgotten scientist",
+    "fr": "Un voilier sous la pluie, une marchande de fleurs, une maquette de cœur, un savant oublié"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cream and cobalt sailing boat resting on a coral wooden cradle at the top of a slipway, a saffron crane hook hanging above its mast, a few stepped cobalt blocks of water on the right, small cream raindrops, soft studio light. One short headline in bold cream letters at the top: \"LE VOILIER\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation et choisissez la bonne réponse. Si la phrase est divisée en quatre parties, une seule contient une erreur : trouvez-la.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "jobs",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Thomas répare des motos. ___ mécanicien.",
+              "options": ["Il est", "C’est", "Il a", "Il y a"],
+              "point": { "en": "Il est or c’est, with a job", "fr": "Il est ou c’est, avec un métier" },
+              "why": {
+                "en": "Before a job with no article, we say « il est »: « il est mécanicien ». « C’est » needs an article: « c’est un mécanicien ».",
+                "fr": "Devant un métier sans article, on dit « il est » : « il est mécanicien ». Avec « c’est », il faut un article : « c’est un mécanicien »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "office hours",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre bureau est fermé le lundi. Un client veut venir ce jour-là. Vous répondez :",
+              "options": [
+                "Je ne travaille pas le lundi.",
+                "Je ne pas travaille le lundi.",
+                "Je travaille ne pas le lundi.",
+                "Je ne suis pas travaille le lundi."
+              ],
+              "point": { "en": "Ne… pas around the verb", "fr": "Ne… pas autour du verbe" },
+              "why": {
+                "en": "« Ne » comes before the verb and « pas » after it: « je ne travaille pas ». In the present, « travailler » does not need « être ».",
+                "fr": "« Ne » se place avant le verbe et « pas » après : « je ne travaille pas ». Au présent, « travailler » n’a pas besoin du verbe « être »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "school trip",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le mercredi,]] [[les enfants de l’école]] [[visite une ferme]] [[avec leur professeur]].",
+              "answer": 2,
+              "fix": "visitent une ferme",
+              "point": { "en": "Verbs in -er: ils visitent", "fr": "Verbes en -er : ils visitent" },
+              "why": {
+                "en": "The subject is « les enfants », plural: the verb ends in -ent, « visitent ». « L’école » is just before the verb, but it is not the subject.",
+                "fr": "Le sujet est « les enfants », au pluriel : le verbe se termine par -ent, « visitent ». « L’école » est juste avant le verbe, mais ce n’est pas le sujet."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "concert",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Rémi envoie les billets aux spectateurs** une semaine avant le concert.",
+              "options": [
+                "Rémi leur envoie les billets",
+                "Rémi lui envoie les billets",
+                "Rémi les envoie les billets",
+                "Rémi leurs envoie les billets"
+              ],
+              "point": { "en": "Lui or leur", "fr": "Lui ou leur" },
+              "why": {
+                "en": "We say « envoyer à » someone, and « leur » replaces « à » + several people: « aux spectateurs ». Before a verb, « leur » never takes an -s.",
+                "fr": "On dit « envoyer à » quelqu’un, et « leur » remplace « à » + plusieurs personnes : « aux spectateurs ». Devant un verbe, « leur » ne prend jamais de -s."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "town life",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[La dame]] [[que vend des fleurs]] [[devant la gare]] [[connaît tout le quartier]].",
+              "answer": 1,
+              "fix": "qui vend des fleurs",
+              "point": { "en": "Qui or que", "fr": "Qui ou que" },
+              "why": {
+                "en": "The lady sells the flowers: she is the subject of « vend », so we need « qui ». « Que » is for an object: « la dame que je connais ».",
+                "fr": "C’est la dame qui fait l’action : elle est le sujet de « vend », donc on emploie « qui ». « Que » est un complément : « la dame que je connais »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "home",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous êtes dans le train et la fenêtre de votre cuisine est restée ouverte. Vous écrivez à Yasmine, la voisine qui a vos clés :",
+              "options": [
+                "J’ai oublié de fermer la fenêtre !",
+                "J’ai oublié à fermer la fenêtre !",
+                "J’ai oublié pour fermer la fenêtre !",
+                "J’ai oublié fermer la fenêtre !"
+              ],
+              "point": { "en": "Oublier de + infinitive", "fr": "Oublier de + infinitif" },
+              "why": {
+                "en": "The verb is « oublier de » + infinitive: « j’ai oublié de fermer ». Other verbs take « à »: « penser à fermer ».",
+                "fr": "On dit « oublier de » + infinitif : « j’ai oublié de fermer ». D’autres verbes se construisent avec « à » : « penser à fermer »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "shipyard",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Malgré la pluie**, les ouvriers du chantier naval ont mis le voilier à l’eau.",
+              "options": ["Même s’il pleuvait", "Puisqu’il pleuvait", "Dès qu’il a plu", "Avant qu’il pleuve"],
+              "point": { "en": "Malgré and même si", "fr": "Malgré et même si" },
+              "why": {
+                "en": "« Malgré » + noun and « même si » + verb say the same thing: the rain did not stop the workers. « Puisque » would make the rain the reason for their work.",
+                "fr": "« Malgré » + nom et « même si » + verbe disent la même chose : la pluie n’a pas arrêté les ouvriers. « Puisque » ferait de la pluie la raison de leur travail."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre fils de quinze ans prend l’avion seul pour la première fois. Vous lui dites :",
+              "options": [
+                "Je veux que tu m’écrives dès ton arrivée.",
+                "Je veux que tu m’écris dès ton arrivée.",
+                "Je veux que tu m’écriras dès ton arrivée.",
+                "Je te veux m’écrire dès ton arrivée."
+              ],
+              "point": { "en": "Vouloir que + subjunctive", "fr": "Vouloir que + subjonctif" },
+              "why": {
+                "en": "One person wants, another one writes: « vouloir que » + subjunctive, « que tu m’écrives ». The infinitive is only possible with the same person: « je veux écrire ».",
+                "fr": "Une personne veut, une autre écrit : « vouloir que » + subjonctif, « que tu m’écrives ». L’infinitif n’est possible que pour la même personne : « je veux écrire »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "insurance",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Après un dégât des eaux,]] [[prévenez votre voisin]] [[et votre assurance]] [[le plus rapide possible]].",
+              "answer": 3,
+              "fix": "le plus rapidement possible",
+              "point": { "en": "Adjective or adverb of manner", "fr": "Adjectif ou adverbe de manière" },
+              "why": {
+                "en": "The words describe the verb « prévenez »: we need an adverb, « rapidement ». « Rapide » is an adjective and goes with a noun: « le train le plus rapide ».",
+                "fr": "Ces mots précisent le verbe « prévenez » : il faut un adverbe, « rapidement ». « Rapide » est un adjectif et accompagne un nom : « le train le plus rapide »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "science museum",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Au musée des sciences, la maquette autour ___ se pressent les visiteurs représente un cœur humain.",
+              "options": ["de laquelle", "duquel", "dont", "de quoi"],
+              "point": { "en": "Lequel after a preposition", "fr": "Lequel après une préposition" },
+              "why": {
+                "en": "After a group such as « autour de », « dont » is impossible: we use « de laquelle ». The word it stands for is « la maquette », feminine, so « duquel » does not fit.",
+                "fr": "Après un groupe comme « autour de », « dont » est impossible : on emploie « de laquelle ». Le mot repris est « la maquette », féminin, ce qui exclut « duquel »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "holidays",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "À l’agence de voyages, Mehdi **s’est laissé convaincre** de prolonger son séjour.",
+              "options": ["a finalement accepté", "a refusé sans hésiter", "a conseillé à son frère", "a aussitôt proposé"],
+              "point": { "en": "Se laisser + infinitive", "fr": "Se laisser + infinitif" },
+              "why": {
+                "en": "« Se laisser » + infinitive: someone else acts, and he does not resist for long. He was persuaded, so he said yes; the idea did not come from him, unlike with « a aussitôt proposé ».",
+                "fr": "« Se laisser » + infinitif : quelqu’un d’autre agit, et la personne ne résiste pas longtemps. On l’a persuadé, il a donc dit oui ; l’idée ne vient pas de lui, contrairement à « a aussitôt proposé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "property sale",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le notaire a conseillé ses clients]] [[de relire tout l’acte]] [[avant de le signer,]] [[même si cela retarde la vente]].",
+              "answer": 0,
+              "fix": "Le notaire a conseillé à ses clients",
+              "point": { "en": "Conseiller quelqu’un, conseiller à quelqu’un de…", "fr": "Conseiller quelqu’un, conseiller à quelqu’un de…" },
+              "why": {
+                "en": "With « de » + infinitive, the person takes « à »: « conseiller à ses clients de relire ». « Conseiller ses clients », without « de », means to be their adviser.",
+                "fr": "Avec « de » + infinitif, la personne est introduite par « à » : « conseiller à ses clients de relire ». « Conseiller ses clients », sans « de », veut dire les guider dans leurs choix."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "company news",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Loin de calmer** les esprits, le communiqué de la direction a ravivé la colère.",
+              "options": ["Au lieu de calmer", "Bien qu’il ait calmé", "À force de calmer", "Avant de calmer"],
+              "point": { "en": "Loin de + infinitive", "fr": "Loin de + infinitif" },
+              "why": {
+                "en": "« Loin de » + infinitive rejects an idea and introduces its opposite: nobody was calmed, the anger came back. « Bien qu’il ait calmé » would admit that the text did calm people.",
+                "fr": "« Loin de » + infinitif écarte une idée et annonce son contraire : personne n’a été calmé, la colère est revenue. « Bien qu’il ait calmé » reconnaîtrait un apaisement."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "archives",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[À la veille du déménagement,]] [[les archivistes,]] [[fallant encore tout étiqueter,]] [[sont restés jusqu’à minuit]].",
+              "answer": 2,
+              "fix": "devant encore tout étiqueter",
+              "point": { "en": "Falloir, a verb with missing forms", "fr": "Falloir, un verbe défectif" },
+              "why": {
+                "en": "« Falloir » only exists with « il » and has no present participle. For « les archivistes », we use « devoir »: « devant encore tout étiqueter ».",
+                "fr": "« Falloir » ne s’emploie qu’avec « il » et n’a pas de participe présent. Pour « les archivistes », on recourt à « devoir » : « devant encore tout étiqueter »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "history of science",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans un article au style soutenu, vous rendez hommage à un savant oublié, à qui seule la chance a manqué. Vous écrivez :",
+              "options": [
+                "Eût-il eu plus de chance, il serait devenu célèbre.",
+                "Eut-il eu plus de chance, il serait devenu célèbre.",
+                "Fût-il eu plus de chance, il serait devenu célèbre.",
+                "Eusse-t-il eu plus de chance, il serait devenu célèbre."
+              ],
+              "point": { "en": "Eût-il: a formal « if he had »", "fr": "Eût-il : un « s’il avait » soutenu" },
+              "why": {
+                "en": "« Eût-il eu » is the literary form of « s’il avait eu »: a subjunctive, with a circumflex. « Eut » is the past historic, « fût » belongs to « être », and « eusse » goes with « je ».",
+                "fr": "« Eût-il eu » est la forme littéraire de « s’il avait eu » : un subjonctif, avec un accent circonflexe. « Eut » est un passé simple, « fût » vient du verbe « être », et « eusse » va avec « je »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "claims",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Bertrand comptait sur un geste commercial de son assureur ; il **en a été pour ses frais**.",
+              "options": ["n’a rien obtenu du tout", "a dû payer un supplément", "a été entièrement remboursé", "a dépensé plus que prévu"],
+              "point": { "en": "En être pour ses frais", "fr": "En être pour ses frais" },
+              "why": {
+                "en": "« En être pour ses frais » means to have made an effort for nothing: he hoped for a gesture, and none came. The expression does not speak of an extra bill, despite the word « frais ».",
+                "fr": "« En être pour ses frais », c’est s’être donné du mal pour rien : il espérait un geste, qui n’est pas venu. Malgré le mot « frais », il n’est pas question d’une facture supplémentaire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "research",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour séduisante ___, cette théorie ne résiste pas à l’examen des faits.",
+              "options": ["qu’elle soit", "qu’elle est", "soit-elle", "d’être"],
+              "point": { "en": "Pour + adjective + que + subjunctive", "fr": "Pour + adjectif + que + subjonctif" },
+              "why": {
+                "en": "« Pour séduisante qu’elle soit » means « however attractive it may be », with the subjunctive. « Soit-elle » follows « si », not « pour »: « si séduisante soit-elle ».",
+                "fr": "« Pour séduisante qu’elle soit » équivaut à « bien qu’elle soit séduisante », avec le subjonctif. « Soit-elle » suit « si », et non « pour » : « si séduisante soit-elle »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "manuscripts",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Les deux manuscrits sont identiques, **à ceci près que** le second n’est pas signé.",
+              "options": ["si ce n’est que", "d’autant plus que", "à tel point que", "attendu que"],
+              "point": { "en": "À ceci près que", "fr": "À ceci près que" },
+              "why": {
+                "en": "« À ceci près que » introduces the only difference between two things, like « si ce n’est que ». The missing signature is an exception, not a cause (« attendu que ») or a result (« à tel point que »).",
+                "fr": "« À ceci près que » introduit la seule différence entre deux choses, comme « si ce n’est que ». L’absence de signature est une exception, et non une cause (« attendu que ») ou une conséquence (« à tel point que »)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

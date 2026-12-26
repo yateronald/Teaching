@@ -1,0 +1,435 @@
+{
+  "id": "grammar-tcf-16",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 16,
+  "seconds": 900,
+  "theme": {
+    "en": "A ski resort, a call centre, a dairy cooperative and a district town hall: from a sign on the slopes to a formal letter",
+    "fr": "Une station de ski, un centre d’appels, une coopérative laitière et une mairie d’arrondissement : du panneau des pistes à la lettre soignée"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a pair of coral skis planted in smooth cream snow blocks shaped like a mountain slope, a cobalt fir tree made of stacked cones, a small saffron signpost without any writing and a round cream sun, soft studio light. One short headline in bold cream letters, at the top right: \"HORS-PISTE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "shops",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Bonjour, je voudrais ___ écharpe bleue, s’il vous plaît.",
+              "options": [
+                "cette",
+                "cet",
+                "ce",
+                "ces"
+              ],
+              "point": {
+                "en": "Ce, cet, cette",
+                "fr": "Ce, cet, cette"
+              },
+              "why": {
+                "en": "« Écharpe » is feminine, as « bleue » shows: we say « cette écharpe ». « Cet » also comes before a vowel, but only with a masculine noun: « cet anorak ».",
+                "fr": "« Écharpe » est féminin, « bleue » le montre : on dit « cette écharpe ». « Cet » va aussi devant une voyelle, mais seulement avec un nom masculin : « cet anorak »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "time",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Sur le panneau de la piste, vous lisez : « Fermeture : 16 h 30 ». Vous dites à Lucie :",
+              "options": [
+                "La piste ferme à quatre heures et demie.",
+                "La piste ferme quatre heures et demie.",
+                "La piste ferme à quatre et demie heures.",
+                "La piste ferme à quatre heures et quart."
+              ],
+              "point": {
+                "en": "Telling the time",
+                "fr": "Dire l’heure"
+              },
+              "why": {
+                "en": "« 16 h 30 » is « quatre heures et demie » in the afternoon, and we need « à » before the time: « elle ferme à quatre heures et demie ». Without « à », it would be closed for four and a half hours.",
+                "fr": "« 16 h 30 », c’est « quatre heures et demie » de l’après-midi, avec « à » devant l’heure : « elle ferme à quatre heures et demie ». Sans « à », la piste serait fermée pendant quatre heures et demie."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "objects",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Où est ma sac ?]] [[J’ai mes gants]] [[et mon écharpe,]] [[mais je n’ai pas mes clés]].",
+              "answer": 0,
+              "fix": "Où est mon sac ?",
+              "point": {
+                "en": "Mon, ma, mes",
+                "fr": "Mon, ma, mes"
+              },
+              "why": {
+                "en": "« Sac » is masculine: « mon sac ». « Écharpe » is feminine, but we also say « mon écharpe », because the word begins with a vowel.",
+                "fr": "« Sac » est masculin : « mon sac ». « Écharpe » est féminin, mais on dit aussi « mon écharpe », parce que le mot commence par une voyelle."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "ski",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "C’est votre tout premier cours de ski. Vous dites à Théo, le moniteur :",
+              "options": [
+                "Je n’ai jamais fait de ski.",
+                "Je n’ai plus fait de ski.",
+                "Je n’ai rien fait de ski.",
+                "Je ne jamais ai fait de ski."
+              ],
+              "point": {
+                "en": "Ne… jamais, plus, rien",
+                "fr": "Ne… jamais, plus, rien"
+              },
+              "why": {
+                "en": "Your « premier cours » means zero times before: « ne… jamais ». « Ne… plus » is for something that has stopped, and « jamais » comes after « ai »: « je n’ai jamais fait ».",
+                "fr": "« Premier cours » veut dire zéro fois avant : « ne… jamais ». « Ne… plus » parle d’une chose arrêtée, et « jamais » se place après « ai » : « je n’ai jamais fait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "commuting",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Avant, Olivier ___ à la mairie à vélo tous les jours ; maintenant, il prend le métro.",
+              "options": [
+                "allait",
+                "est allé",
+                "va",
+                "ira"
+              ],
+              "point": {
+                "en": "Imperfect: a habit in the past",
+                "fr": "L’imparfait : une habitude dans le passé"
+              },
+              "why": {
+                "en": "« Avant » and « tous les jours » show a habit in the past: imperfect, « il allait ». The passé composé « est allé » would tell of one single trip: « hier, il est allé à la mairie ».",
+                "fr": "« Avant » et « tous les jours » indiquent une habitude dans le passé : imparfait, « il allait ». Le passé composé « est allé » raconterait un seul trajet : « hier, il est allé à la mairie »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "morning",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le samedi, Gaspard et sa sœur]] [[se lèvent à six heures,]] [[boivent un café]] [[et préparent pour le ski]].",
+              "answer": 3,
+              "fix": "et se préparent pour le ski",
+              "point": {
+                "en": "Reflexive verbs",
+                "fr": "Les verbes pronominaux"
+              },
+              "why": {
+                "en": "They get themselves ready: the verb is « se préparer », like « se lever », so « ils se préparent ». Without « se », you prepare something: « ils préparent le repas ».",
+                "fr": "Ils se rendent prêts eux-mêmes : le verbe est « se préparer », comme « se lever », donc « ils se préparent ». Sans « se », on prépare une chose : « ils préparent le repas »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "administration",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dès que vous ___ votre dossier complet, la mairie vous enverra une confirmation.",
+              "options": [
+                "aurez déposé",
+                "ayez déposé",
+                "auriez déposé",
+                "aviez déposé"
+              ],
+              "point": {
+                "en": "Futur antérieur",
+                "fr": "Le futur antérieur"
+              },
+              "why": {
+                "en": "The confirmation is in the future, « enverra », and the file must be handed in before: futur antérieur, « aurez déposé ». « Dès que » is not followed by the subjunctive « ayez déposé ».",
+                "fr": "La confirmation est au futur, « enverra », et le dépôt du dossier est terminé avant : futur antérieur, « aurez déposé ». « Dès que » n’est pas suivi du subjonctif « ayez déposé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "hotel",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nous resterions bien]] [[une semaine de plus]] [[si les chambres seraient]] [[un peu moins chères]].",
+              "answer": 2,
+              "fix": "si les chambres étaient",
+              "point": {
+                "en": "Si + imperfect",
+                "fr": "Si + imparfait"
+              },
+              "why": {
+                "en": "To imagine a different situation, « si » takes the imperfect, « si les chambres étaient », and the conditional goes in the other part: « nous resterions ».",
+                "fr": "Pour imaginer une autre situation, « si » demande l’imparfait, « si les chambres étaient », et le conditionnel va dans l’autre partie : « nous resterions »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "customers",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Aïssata, **puisque** tu parles italien, réponds à cette cliente, s’il te plaît.",
+              "options": [
+                "comme",
+                "car",
+                "même si",
+                "pendant que"
+              ],
+              "point": {
+                "en": "Cause: comme, car, puisque",
+                "fr": "La cause : comme, car, puisque"
+              },
+              "why": {
+                "en": "« Puisque » and « comme » can both give a known cause before the request. « Car » gives a cause too, but always after the other part: « réponds-lui, car tu parles italien ».",
+                "fr": "« Puisque » et « comme » peuvent tous les deux donner une cause connue avant la demande. « Car » exprime aussi la cause, mais toujours après l’autre partie : « réponds-lui, car tu parles italien »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "trainees",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les deux nouvelles téléconseillères,]] [[tout fières d’elles,]] [[ont raconté leur premier appel]] [[à toute l’équipe]].",
+              "answer": 1,
+              "fix": "toutes fières d’elles,",
+              "point": {
+                "en": "Tout before an adjective",
+                "fr": "Tout devant un adjectif"
+              },
+              "why": {
+                "en": "« Tout » in the sense of « très » agrees before a feminine adjective that begins with a consonant: « toutes fières ». Before a vowel, it does not change: « tout étonnées ».",
+                "fr": "« Tout » au sens de « très » s’accorde devant un adjectif féminin qui commence par une consonne : « toutes fières ». Devant une voyelle, il ne change pas : « tout étonnées »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "results",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous rédigez le bilan d’une coopérative laitière : elle a vendu moins de lait, mais l’année reste bonne. Vous écrivez :",
+              "options": [
+                "Bien que les ventes aient baissé, l’année reste bonne.",
+                "Bien que les ventes ont baissé, l’année reste bonne.",
+                "Quoi que les ventes aient baissé, l’année reste bonne.",
+                "Malgré que les ventes ont baissé, l’année reste bonne."
+              ],
+              "point": {
+                "en": "Bien que, quoique + subjunctive",
+                "fr": "Bien que, quoique + subjonctif"
+              },
+              "why": {
+                "en": "« Bien que » takes the subjunctive: « bien que les ventes aient baissé ». « Quoique » means the same, but in one word; « quoi que », in two words, means « whatever ».",
+                "fr": "« Bien que » demande le subjonctif : « bien que les ventes aient baissé ». « Quoique » a le même sens, mais en un seul mot ; « quoi que », en deux mots, signifie « quelle que soit la chose que »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "cheese",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Ce fromage de montagne **se conserve** deux mois au réfrigérateur.",
+              "options": [
+                "peut être conservé",
+                "a été conservé",
+                "devait être conservé",
+                "peut avoir conservé"
+              ],
+              "point": {
+                "en": "Reflexive form with a passive meaning",
+                "fr": "La forme pronominale de sens passif"
+              },
+              "why": {
+                "en": "The cheese does not keep anything: people keep it. « Se conserve » has a passive meaning and tells what is generally possible: « peut être conservé ». « A été conservé » would speak of one past case.",
+                "fr": "Le fromage ne conserve rien : c’est nous qui le conservons. « Se conserve » a un sens passif et dit ce qui est possible en général : « peut être conservé ». « A été conservé » parlerait d’un cas passé."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "letter",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au nom d’une mairie d’arrondissement, vous répondez, dans une lettre soignée, à une habitante qui a déposé son dossier hier. Vous écrivez :",
+              "options": [
+                "Ayant déposé votre dossier hier, vous aurez notre réponse sous peu.",
+                "Ayant déposé votre dossier hier, notre réponse arrivera sous peu.",
+                "Ayant déposé votre dossier hier, nous vous répondrons sous peu.",
+                "Ayant déposé votre dossier hier, la mairie vous répondra très vite."
+              ],
+              "point": {
+                "en": "Detached participle and its subject",
+                "fr": "Le participe détaché et son sujet"
+              },
+              "why": {
+                "en": "A participle placed at the start refers to the subject of the main verb. The person who handed in the file is « vous », so the sentence goes on with « vous aurez ». « Nous » or « la mairie » would mean that the office did it.",
+                "fr": "Le participe placé en tête se rapporte au sujet du verbe principal. C’est « vous » qui avez déposé le dossier, donc la phrase continue par « vous aurez ». Avec « nous » ou « la mairie », c’est l’administration qui l’aurait déposé."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "road",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Pour peu qu’il neige**, la route de la station est coupée.",
+              "options": [
+                "Dès qu’il neige un peu",
+                "Comme il neige peu",
+                "Quand il neige trop",
+                "Bien qu’il neige très peu"
+              ],
+              "point": {
+                "en": "Pour peu que",
+                "fr": "Pour peu que"
+              },
+              "why": {
+                "en": "« Pour peu que » means that very little is enough: a few flakes, and the road is closed. « Quand il neige trop » would ask for heavy snow, the opposite idea.",
+                "fr": "« Pour peu que » signifie qu’il suffit de très peu : quelques flocons, et la route est coupée. « Quand il neige trop » supposerait beaucoup de neige, l’idée contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "colleagues",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Olivier travaille à la mairie depuis un mois à peine ; il ___ connaît pas moins tous les dossiers par cœur.",
+              "options": [
+                "n’en",
+                "ne",
+                "n’y",
+                "ne les"
+              ],
+              "point": {
+                "en": "N’en… pas moins",
+                "fr": "N’en… pas moins"
+              },
+              "why": {
+                "en": "« N’en… pas moins » means « malgré cela »: he is new, and yet he knows every file. « En » is part of this fixed phrase; « les » would repeat « tous les dossiers ».",
+                "fr": "« N’en… pas moins » signifie « malgré cela » : il est nouveau, et pourtant il connaît tout. « En » fait partie de cette expression figée ; « les » répéterait « tous les dossiers »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "politics-local",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les critiques que lui a valu]] [[son projet de téléphérique]] [[n’ont jamais découragé]] [[l’ancienne maire de la station]].",
+              "answer": 0,
+              "fix": "Les critiques que lui a values",
+              "point": {
+                "en": "Participle of valoir and coûter",
+                "fr": "Le participe de valoir et de coûter"
+              },
+              "why": {
+                "en": "In the sense of « bring », « valoir » has a direct object: « que », les critiques, feminine plural, so « values ». The participle is invariable only for a price: « les mille euros que ce tableau a valu », « que ce voyage a coûté ».",
+                "fr": "Au sens de « procurer », « valoir » a un complément direct : « que », les critiques, au féminin pluriel, donc « values ». Le participe n’est invariable que pour un prix : « les mille euros que ce tableau a valu », « que ce voyage a coûté »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "dispute",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans un courrier ferme, vous réclamez un accord qui, selon vous, n’a sans doute jamais été signé. Vous écrivez :",
+              "options": [
+                "Envoyez-moi cet accord, si tant est qu’il ait été signé.",
+                "Envoyez-moi cet accord, si tant est qu’il a été signé.",
+                "Envoyez-moi cet accord, si tant soit qu’il ait été signé.",
+                "Envoyez-moi cet accord, tant est qu’il ait été signé."
+              ],
+              "point": {
+                "en": "Si tant est que + subjunctive",
+                "fr": "Si tant est que + subjonctif"
+              },
+              "why": {
+                "en": "« Si tant est que » (supposing that) expresses a strong doubt and takes the subjunctive: « si tant est qu’il ait été signé ». The phrase is fixed: « si » and « est » cannot change.",
+                "fr": "« Si tant est que » (à supposer que) exprime un doute marqué et demande le subjonctif : « si tant est qu’il ait été signé ». L’expression est figée : ni « si » ni « est » ne peuvent changer."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "call-centre",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**N’était** le bruit des téléphones, on travaillerait ici dans un calme parfait.",
+              "options": [
+                "S’il n’y avait pas",
+                "Quand bien même il y aurait",
+                "Puisqu’il n’y a pas",
+                "Bien qu’il y ait"
+              ],
+              "point": {
+                "en": "N’était, n’eût été: a literary « without »",
+                "fr": "N’était, n’eût été : un « sans » littéraire"
+              },
+              "why": {
+                "en": "« N’était » + noun means « without » this thing: the telephones do ring, and they alone spoil the calm. For the past, one writes « n’eût été ». « Quand bien même » would mean that the noise changes nothing.",
+                "fr": "« N’était » + nom signifie « sans » cette chose : les téléphones sonnent bel et bien, et eux seuls gâchent le calme. Au passé, on écrit « n’eût été ». « Quand bien même » dirait que le bruit ne change rien."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

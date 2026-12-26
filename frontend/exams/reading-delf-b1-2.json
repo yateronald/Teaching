@@ -1,0 +1,406 @@
+{
+  "id": "reading-delf-b1-2",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B1",
+  "n": 2,
+  "seconds": 2700,
+  "theme": {
+    "en": "A course for people who blush in public, a workshop where broken things find a new life, a wooden box for restaurant phones",
+    "fr": "Une formation pour ceux qui rougissent en public, un atelier où les objets cassés revivent, une boîte en bois pour les téléphones du restaurant"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a big old-fashioned table radio in coral and cream with a round saffron dial, its back panel open, with a few small gears, screws and a cobalt screwdriver laid out neatly beside it, a small microphone on a stand, and a little open wooden box holding a plain dark phone. Soft studio light, tidy still life. One short headline at the top in bold cream letters: LA VIEILLE RADIO. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: choosing a course", "fr": "Exercice 1 : choisir une formation" },
+      "say": "Vous habitez à Amiens et vous travaillez du lundi au vendredi, de 9 h à 18 h. Vous devez bientôt présenter un projet devant cent personnes, mais vous n’avez jamais parlé en public. Vous cherchez donc une formation courte. Elle doit être adaptée aux débutants, avoir lieu en dehors de vos heures de travail, réunir dix participants au maximum et ne pas coûter plus de 200 € en tout. Lisez les quatre annonces. Pour chaque annonce et pour chaque critère, répondez « Oui » ou « Non ».",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "course-club",
+          "doc": {
+            "kind": "text",
+            "look": "post",
+            "title": "Le Café des orateurs",
+            "text": "Chaque mardi, à 20 h, l’arrière-salle d’un café du centre se transforme en petite scène. On tire un sujet au sort, on en parle pendant trois minutes, puis les autres disent ce qui les a touchés. Presque aucun de nos membres n’avait tenu un micro avant de pousser la porte, et personne ne se moque de ceux qui tremblent. Nous sommes en général une vingtaine autour des tables, ce qui fait déjà un vrai public ! L’inscription coûte 35 € pour trois mois. Les boissons sont à votre charge."
+          },
+          "qs": [
+            {
+              "q": "Adaptée aux débutants",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Presque aucun de nos membres n’avait tenu un micro » before coming: people start here without any experience.",
+                "fr": "« Presque aucun de nos membres n’avait tenu un micro » avant de venir : on commence ici sans expérience."
+              }
+            },
+            {
+              "q": "En dehors de vos heures de travail",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The meetings are on Tuesdays « à 20 h », and you finish work at 6 p.m.",
+                "fr": "Les rencontres ont lieu le mardi « à 20 h », et vous finissez le travail à 18 h."
+              }
+            },
+            {
+              "q": "Dix participants au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "They are « en général une vingtaine », so about twenty people: that is too many for you.",
+                "fr": "Ils sont « en général une vingtaine », donc environ vingt personnes : c’est trop pour vous."
+              }
+            },
+            {
+              "q": "200 € au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "You pay « 35 € pour trois mois », and only the drinks are extra.",
+                "fr": "On paie « 35 € pour trois mois », et seules les boissons sont en plus."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "course-professional",
+          "doc": {
+            "kind": "text",
+            "look": "ad",
+            "title": "Convaincre, ça s’apprend",
+            "text": "Vous animez déjà des réunions, vous avez l’habitude des présentations, mais vos arguments ne passent pas toujours ? En deux samedis, Mehdi, ancien avocat, vous aide à construire un discours solide et à répondre aux questions difficiles. Vous travaillez avec cinq autres personnes seulement, chacune sur un cas tiré de sa vie professionnelle, et vous repartez avec une vidéo de vos progrès. Comptez 130 € par journée, déjeuner compris. Si vous n’avez encore jamais parlé devant un public, choisissez plutôt notre stage de printemps."
+          },
+          "qs": [
+            {
+              "q": "Adaptée aux débutants",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "It is for people who already have « l’habitude des présentations ». The others should choose « plutôt notre stage de printemps ».",
+                "fr": "Elle s’adresse à ceux qui ont déjà « l’habitude des présentations ». Les autres doivent choisir « plutôt notre stage de printemps »."
+              }
+            },
+            {
+              "q": "En dehors de vos heures de travail",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "It takes place « en deux samedis », and you do not work on Saturdays.",
+                "fr": "Elle a lieu « en deux samedis », et vous ne travaillez pas le samedi."
+              }
+            },
+            {
+              "q": "Dix participants au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "You work « avec cinq autres personnes seulement »: with you, that makes six.",
+                "fr": "Vous travaillez « avec cinq autres personnes seulement » : avec vous, cela fait six."
+              }
+            },
+            {
+              "q": "200 € au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "It is « 130 € par journée » and there are two days, so 260 € in all.",
+                "fr": "C’est « 130 € par journée » et il y a deux journées, donc 260 € en tout."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "course-evenings",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Les soirées de la parole",
+            "text": "Gilles a été guide de musée pendant trente ans. Avant cela, dit-il, il rougissait quand un inconnu lui demandait l’heure ! Il a imaginé quatre rencontres pour ceux qui partent de zéro : la voix, le regard, les mains et le trac. On se retrouve le jeudi, de 18 h 45 à 21 h, à la maison de quartier. Comme Gilles tient à entendre tout le monde à chaque fois, il n’ouvre que huit places. Il faut suivre les quatre soirées, à 45 € chacune, car elles forment un tout."
+          },
+          "qs": [
+            {
+              "q": "Adaptée aux débutants",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The evenings are « pour ceux qui partent de zéro »: people who have never done it.",
+                "fr": "Ces soirées sont « pour ceux qui partent de zéro » : des personnes qui ne l’ont jamais fait."
+              }
+            },
+            {
+              "q": "En dehors de vos heures de travail",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The evenings begin on Thursdays at « 18 h 45 », three quarters of an hour after the end of your working day.",
+                "fr": "Les soirées commencent le jeudi à « 18 h 45 », trois quarts d’heure après la fin de votre journée."
+              }
+            },
+            {
+              "q": "Dix participants au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "Gilles « n’ouvre que huit places », because he wants to hear everybody.",
+                "fr": "Gilles « n’ouvre que huit places », parce qu’il veut entendre tout le monde."
+              }
+            },
+            {
+              "q": "200 € au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Quatre soirées, à 45 € chacune »: that makes 180 €. This is the only course that meets your four criteria.",
+                "fr": "« Quatre soirées, à 45 € chacune » : cela fait 180 €. C’est la seule formation qui respecte vos quatre critères."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "course-week",
+          "doc": {
+            "kind": "text",
+            "look": "ad",
+            "title": "Stop au trac !",
+            "text": "Votre cœur s’emballe dès que vous devez dire quelques mots devant les autres ? Ce stage a été pensé pour les grands timides et pour tous ceux qui n’ont encore jamais osé. Au programme : respiration, jeux de théâtre, petits discours. Il a lieu la première semaine de chaque mois, du lundi au vendredi, de 14 h à 17 h, à l’école de commerce. Nous sommes une trentaine à chaque session, car on apprend beaucoup en regardant les autres. Tout est compris dans les 160 € : le café, le livret et les exercices en ligne."
+          },
+          "qs": [
+            {
+              "q": "Adaptée aux débutants",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "It is for shy people and for « tous ceux qui n’ont encore jamais osé ».",
+                "fr": "Ce stage est fait pour les timides et pour « tous ceux qui n’ont encore jamais osé »."
+              }
+            },
+            {
+              "q": "En dehors de vos heures de travail",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "It is « du lundi au vendredi, de 14 h à 17 h »: you are at work at that time.",
+                "fr": "C’est « du lundi au vendredi, de 14 h à 17 h » : à cette heure-là, vous travaillez."
+              }
+            },
+            {
+              "q": "Dix participants au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "There are « une trentaine » of people in each session: far more than ten.",
+                "fr": "Il y a « une trentaine » de personnes à chaque session : beaucoup plus que dix."
+              }
+            },
+            {
+              "q": "200 € au maximum",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Tout est compris dans les 160 € »: there is nothing more to pay.",
+                "fr": "« Tout est compris dans les 160 € » : il n’y a rien à payer en plus."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: reading for information", "fr": "Exercice 2 : lire pour s’informer" },
+      "say": "Vous lisez cet article dans un magazine. Répondez aux questions.",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "repair",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "À Fort-de-France, on soigne les objets",
+            "meta": [],
+            "text": "Il est à peine 8 h 30, ce samedi, et une dizaine de personnes attendent déjà devant une ancienne école de Fort-de-France. L’une tient un ventilateur, une autre une machine à coudre plus âgée qu’elle. Toutes viennent à l’atelier de réparation ouvert il y a trois ans par Nadia, une électricienne à la retraite.\n\nAu début, Nadia n’avait pas de grand projet. « Ma voisine allait jeter un mixeur. Il lui manquait une vis à dix centimes ! Cela m’a mise en colère », raconte-t-elle. Elle a donc installé une table devant chez elle. Un mois plus tard, la file d’attente bloquait les voitures, et la mairie lui a prêté deux salles de classe.\n\nIci, on ne dépose pas son appareil pour revenir le chercher le soir. Chaque visiteur s’assoit à côté d’un bénévole, prend le tournevis et cherche la panne avec lui. « Les premières minutes, les gens ont peur de tout casser. Après, ils ne veulent plus me rendre mes outils ! », s’amuse Naïm, un étudiant qui vient deux samedis par mois.\n\nEnviron six objets sur dix repartent en état de marche. Pour les autres, l’obstacle est souvent le même : la pièce à changer n’existe pas sur l’île. Il faut l’attendre pendant des semaines, et son transport coûte parfois plus cher que l’appareil. L’équipe garde donc les machines trop abîmées et range leurs pièces dans les casiers des anciens élèves. On ne sait jamais !\n\nAucun prix n’est affiché. Une boîte, à l’entrée, permet à chacun de laisser ce qu’il veut, ou de passer devant sans s’arrêter. L’argent sert à acheter du matériel.\n\nCe que Nadia préfère, pourtant, ce sont les histoires. L’an dernier, un homme a apporté une vieille radio. Quand elle s’est remise à chanter, il a pleuré : c’était celle de son père. « Il n’avait pas besoin d’une radio, dit-elle. Il avait besoin de celle-là. »",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Nadia a-t-elle commencé à réparer des objets ?",
+              "options": [
+                "Elle ne supportait pas le gaspillage.",
+                "Elle s’ennuyait depuis sa retraite.",
+                "Elle répondait à une demande de la mairie."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Her neighbour was going to throw away a blender because of one missing screw, and « cela m’a mise en colère ». The town hall only helped later, with two classrooms.",
+                "fr": "Sa voisine allait jeter un mixeur à cause d’une seule vis, et « cela m’a mise en colère ». La mairie l’a aidée seulement plus tard, avec deux salles de classe."
+              }
+            },
+            {
+              "q": "Pourquoi l’atelier s’est-il installé dans une école ?",
+              "options": [
+                "Il attirait trop de monde dans la rue.",
+                "Il faisait trop de bruit pour les voisins.",
+                "Il voulait former les élèves du quartier."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« La file d’attente bloquait les voitures »: too many people were waiting outside Nadia’s house. The article does not talk about noise, and the school no longer has any pupils.",
+                "fr": "« La file d’attente bloquait les voitures » : trop de gens attendaient devant chez Nadia. L’article ne parle pas de bruit, et l’école n’a plus d’élèves."
+              }
+            },
+            {
+              "q": "Les visiteurs participent à la réparation de leur appareil.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "Each visitor « prend le tournevis et cherche la panne » with a volunteer. They do not leave the machine and come back in the evening.",
+                "fr": "Chaque visiteur « prend le tournevis et cherche la panne » avec un bénévole. Il ne laisse pas son appareil pour revenir le soir."
+              }
+            },
+            {
+              "q": "D’après Naïm, comment les visiteurs changent-ils pendant l’atelier ?",
+              "options": [
+                "Ils prennent confiance en eux.",
+                "Ils deviennent plus prudents.",
+                "Ils ont envie d’acheter des outils."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "At first they « ont peur de tout casser »; then they enjoy it so much that they « ne veulent plus me rendre mes outils ». They keep Naïm’s tools for a while; nobody talks about buying any.",
+                "fr": "D’abord, ils « ont peur de tout casser » ; ensuite, ils aiment tellement cela qu’ils « ne veulent plus me rendre mes outils ». Ils gardent les outils de Naïm ; personne ne parle d’en acheter."
+              }
+            },
+            {
+              "q": "Pourquoi certains appareils ne sont-ils pas réparés ?",
+              "options": [
+                "Les pièces sont difficiles à obtenir.",
+                "Les bénévoles manquent de temps.",
+                "Les modèles récents sont trop compliqués."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The part « n’existe pas sur l’île », and you have to wait for it « pendant des semaines ». The article does not say that the volunteers are short of time.",
+                "fr": "La pièce « n’existe pas sur l’île », et il faut l’attendre « pendant des semaines ». L’article ne dit pas que les bénévoles manquent de temps."
+              }
+            },
+            {
+              "q": "Il faut donner un peu d’argent pour faire réparer un objet.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Each person can leave « ce qu’il veut, ou […] passer devant sans s’arrêter »: you may give nothing at all.",
+                "fr": "Chacun peut laisser « ce qu’il veut, ou […] passer devant sans s’arrêter » : on a le droit de ne rien donner."
+              }
+            },
+            {
+              "q": "Avec l’histoire de la radio, Nadia veut montrer que…",
+              "options": [
+                "certains objets ont surtout une valeur sentimentale.",
+                "les appareils anciens sont plus solides que les autres.",
+                "les personnes âgées n’aiment pas changer d’appareil."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The radio was « celle de son père »: the man needed « celle-là », not just any radio. What counts is the memory, not the quality of the machine.",
+                "fr": "La radio était « celle de son père » : l’homme avait besoin de « celle-là », et pas de n’importe quelle radio. Ce qui compte, c’est le souvenir, et non la qualité de l’appareil."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: points of view", "fr": "Exercice 3 : des points de vue" },
+      "say": "Vous lisez cet article dans un journal. Répondez aux questions.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "phones",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Et si le téléphone ne passait plus à table ?",
+            "meta": [],
+            "text": "Chez Inès, à Perpignan, une petite boîte en bois est posée sur chaque table, à côté du pain. Les clients qui y laissent leur téléphone jusqu’à l’addition reçoivent un café offert. « Je n’oblige personne, précise la patronne. Je propose un jeu. » Depuis le printemps, une table sur trois accepte.\n\nL’idée est née un soir de fête des Mères. « À la table 4, six personnes regardaient leur écran, et la grand-mère regardait son assiette. J’ai eu envie de m’asseoir avec elle ! »\n\nLes clients, eux, sont partagés. Rémi, chauffeur de taxi, a joué le jeu avec ses deux filles. « Les dix premières minutes ont été longues. Puis l’aînée nous a parlé de son stage à l’étranger. Elle partait trois semaines plus tard, et elle était sûre de me l’avoir dit ! » Depuis, il a acheté une boîte pour la maison.\n\nYasmine, infirmière, trouve l’idée charmante, mais elle ne participera pas. « Quand une baby-sitter garde mon fils, elle doit pouvoir me joindre. Je pose mon téléphone sur la table, je ne le touche pas, et je passe une excellente soirée. Un objet n’est jamais impoli. Les gens, parfois. »\n\nThomas, 28 ans, est moins tendre. Il dîne souvent seul, et il aime lire les nouvelles sur son écran entre deux plats. « Mon grand-père faisait la même chose avec son journal. Personne ne lui a jamais tendu une boîte ! »\n\nLes professionnels hésitent aussi. Soraya, qui a ouvert son restaurant l’an dernier près de la gare, ne veut pas se passer des photos de ses clients. « Je n’ai pas les moyens de faire de la publicité. Une belle assiette en ligne, et le lendemain, j’ai deux réservations de plus. » En revanche, elle demande que l’on sorte pour téléphoner, et les vidéos se regardent sans le son. « Voir un écran ne me dérange pas. L’entendre, si. »\n\nInès ne cherche d’ailleurs pas à convaincre ses collègues, car sa boîte a un défaut. Sans téléphone, on discute, on reprend un dessert, on oublie l’heure : les repas durent vingt minutes de plus. « Le samedi, des gens attendent dehors, et je ne peux pas les faire asseoir, reconnaît-elle. Mais si vous entendiez comme on rit, dans ma salle ! »",
+            "source": "Journal de quartier"
+          },
+          "qs": [
+            {
+              "q": "Dans le restaurant d’Inès, les téléphones sont interdits à table.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "« Je n’oblige personne », says Inès: it is a game, and only « une table sur trois » plays it.",
+                "fr": "« Je n’oblige personne », dit Inès : c’est un jeu, et seulement « une table sur trois » accepte."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a donné cette idée à Inès ?",
+              "options": [
+                "Une vieille dame que sa famille oubliait.",
+                "Une grand-mère qui ne quittait pas son écran.",
+                "Une famille qui se plaignait de son repas."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Six people « regardaient leur écran, et la grand-mère regardait son assiette »: nobody was talking to her. She was not the one with the phone.",
+                "fr": "Six personnes « regardaient leur écran, et la grand-mère regardait son assiette » : personne ne lui parlait. Ce n’est pas elle qui avait un téléphone."
+              }
+            },
+            {
+              "q": "Que s’est-il passé pendant le repas de Rémi ?",
+              "options": [
+                "Il a appris une nouvelle importante.",
+                "Il s’est ennuyé jusqu’au dessert.",
+                "Il a annoncé son départ à ses filles."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "His daughter was leaving « trois semaines plus tard » and « elle était sûre de me l’avoir dit »: so he did not know. Only « les dix premières minutes » seemed long.",
+                "fr": "Sa fille partait « trois semaines plus tard » et « elle était sûre de me l’avoir dit » : il ne le savait donc pas. Seules « les dix premières minutes » ont été longues."
+              }
+            },
+            {
+              "q": "Pourquoi Yasmine garde-t-elle son téléphone près d’elle ?",
+              "options": [
+                "Pour être prévenue en cas de problème.",
+                "Pour répondre aux appels de l’hôpital.",
+                "Pour montrer des photos de son fils."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The babysitter « doit pouvoir me joindre »: Yasmine thinks of her son, not of her patients. She is a nurse, but she does not talk about her work.",
+                "fr": "La baby-sitter « doit pouvoir me joindre » : Yasmine pense à son fils, et non à ses malades. Elle est infirmière, mais elle ne parle pas de son travail."
+              }
+            },
+            {
+              "q": "Thomas parle de son grand-père pour…",
+              "options": [
+                "défendre sa propre habitude.",
+                "critiquer les clients trop bruyants.",
+                "regretter les repas d’autrefois."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He reads at the table as his grandfather did « avec son journal », and « personne ne lui a jamais tendu une boîte »: for him, his habit is just as normal. He does not say that meals were better then.",
+                "fr": "Il lit à table comme son grand-père « avec son journal », et « personne ne lui a jamais tendu une boîte » : pour lui, son habitude est donc normale. Il ne dit pas que les repas étaient meilleurs avant."
+              }
+            },
+            {
+              "q": "Soraya accepte que l’on photographie ses plats.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "She « ne veut pas se passer des photos de ses clients », because they bring her bookings. It is only the noise of the phones that bothers her.",
+                "fr": "Elle « ne veut pas se passer des photos de ses clients », parce qu’elles lui apportent des réservations. C’est seulement le bruit des téléphones qui la dérange."
+              }
+            },
+            {
+              "q": "Quel est, pour Inès, l’inconvénient de la boîte ?",
+              "options": [
+                "Les tables se libèrent moins vite.",
+                "Les cafés offerts coûtent trop cher.",
+                "Les clients parlent beaucoup trop fort."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Les repas durent vingt minutes de plus », so she cannot seat the people who are waiting. As for the laughter in the room, she loves it.",
+                "fr": "« Les repas durent vingt minutes de plus », et elle ne peut pas faire asseoir les gens qui attendent. Quant aux rires dans la salle, elle les adore."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

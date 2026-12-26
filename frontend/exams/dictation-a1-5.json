@@ -1,0 +1,78 @@
+{
+  "id": "dictation-a1-5",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A1",
+  "n": 5,
+  "seconds": 480,
+  "theme": {
+    "en": "A little scene: a rainy Sunday at home",
+    "fr": "Une petite scène : un dimanche de pluie à la maison"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cosy living room with a rounded coral sofa and a cream blanket on it, a round chocolate cake on a small saffron table, a cobalt radio on a shelf, a large window with smooth raindrops on the glass, warm lamp light. One short headline in bold cream letters at the top: \"DIMANCHE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Dimanche à la maison",
+  "text": "C’est dimanche et il pleut. | Nous restons à la maison. | Adama fait un gâteau au chocolat, | Priya écoute de la musique | et Joséphine dort | sur le canapé. | Ça sent bon ! | Quel beau dimanche !",
+  "given": [
+    "Adama",
+    "Priya",
+    "Joséphine"
+  ],
+  "traps": [
+    {
+      "word": "C’est",
+      "why": {
+        "en": "« C’est » is « ce » + « est », with an apostrophe. You use it to say the day: « c’est dimanche ».",
+        "fr": "« C’est » réunit « ce » et « est », avec une apostrophe. On l’utilise pour dire le jour : « c’est dimanche »."
+      }
+    },
+    {
+      "word": "et il pleut",
+      "why": {
+        "en": "Here « et » links two ideas: it is Sunday, and it is raining. It is not the verb « est ». « Pleut » ends in a silent t.",
+        "fr": "Ici, « et » relie deux idées : c’est dimanche, et il pleut. Ce n’est pas le verbe « est ». « Pleut » se termine par un t muet."
+      }
+    },
+    {
+      "word": "Nous restons",
+      "why": {
+        "en": "The verb is « rester ». With « nous », it ends in -ons: « nous restons ». You do not hear the s at the end.",
+        "fr": "Le verbe est « rester ». Avec « nous », il se termine par -ons : « nous restons ». On n’entend pas le s de la fin."
+      }
+    },
+    {
+      "word": "fait",
+      "why": {
+        "en": "This is the verb « faire ». With « il » or « elle », it ends in a t that you do not hear: « il fait un gâteau ».",
+        "fr": "C’est le verbe « faire ». Avec « il » ou « elle », il se termine par un t qu’on n’entend pas : « il fait un gâteau »."
+      }
+    },
+    {
+      "word": "gâteau",
+      "why": {
+        "en": "« Gâteau » has a circumflex accent on the a, and the sound « o » is written -eau, as in « bateau ».",
+        "fr": "« Gâteau » a un accent circonflexe sur le a, et le son « o » s’écrit -eau, comme dans « bateau »."
+      }
+    },
+    {
+      "word": "écoute",
+      "why": {
+        "en": "The verb is « écouter ». With « il » or « elle », it ends in -e. It begins with é.",
+        "fr": "Le verbe est « écouter ». Avec « il » ou « elle », il se termine par -e. Il commence par é."
+      }
+    },
+    {
+      "word": "Ça sent bon",
+      "why": {
+        "en": "« Ça » has a cedilla: ç. « Sent » is the verb « sentir », with a silent t. Do not write « cent », the number 100.",
+        "fr": "« Ça » a une cédille : ç. « Sent » est le verbe « sentir », avec un t muet. Il ne faut pas écrire « cent », le nombre 100."
+      }
+    },
+    {
+      "word": "Quel beau dimanche",
+      "why": {
+        "en": "« Dimanche » is masculine: « un dimanche ». So write « quel », with one l, and « beau ». In the feminine: « quelle belle journée ».",
+        "fr": "« Dimanche » est masculin : « un dimanche ». On écrit donc « quel », avec un seul l, et « beau ». Au féminin : « quelle belle journée »."
+      }
+    }
+  ]
+}

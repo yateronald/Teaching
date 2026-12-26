@@ -1,0 +1,85 @@
+{
+  "id": "dictation-brevet-12",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 12,
+  "seconds": 1200,
+  "theme": {
+    "en": "A lively story: a village dance saved by a trumpet",
+    "fr": "Un récit animé : un bal de village sauvé par une trompette"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small village square with two rounded cobalt plane trees, a garland of saffron and coral lights hanging between them, a low cream wooden stage with one shiny saffron trumpet standing on it, a table with two round tarts on the right, warm evening light. One short headline in bold cream letters at the top: \"LA FÊTE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La fête du village",
+  "text": "Toute la semaine, | les habitants avaient travaillé. | Les guirlandes | que Samir avait suspendues | se balançaient entre les platanes, | et les tartes | qu’Élodie avait préparées | embaumaient la place. | Il ne manquait que la musique. | Hélas, | les musiciens | qu’on avait invités | tombèrent en panne | à trente kilomètres de là. | Déçus, | les danseurs | avaient déjà rangé les bancs | quand Arthur, | le boulanger, | monta sur l’estrade. | Il tenait une trompette cabossée, | que personne n’avait jamais entendue. | Les premières notes | qu’il en tira | étaient fausses ; | les suivantes | prirent de l’assurance. | On rit, | on applaudit, | on valsa jusqu’à minuit. | Des fêtes, | le village en a connu d’autres, | mais celle-là, | nul ne l’a oubliée.",
+  "given": [
+    "Samir",
+    "Élodie",
+    "Arthur"
+  ],
+  "traps": [
+    {
+      "word": "travaillé",
+      "why": {
+        "en": "With « avoir », the participle never agrees with the subject. « Les habitants » is plural, but there is no direct object here: « travaillé » does not change.",
+        "fr": "Avec « avoir », le participe ne s’accorde jamais avec le sujet. « Les habitants » est au pluriel, mais il n’y a pas de complément d’objet direct : « travaillé » ne change pas."
+      }
+    },
+    {
+      "word": "suspendues",
+      "why": {
+        "en": "« Que » stands for « les guirlandes », a direct object placed before « avait »: feminine plural. Samir, the subject, plays no part in the agreement.",
+        "fr": "« Que » remplace « les guirlandes », complément d’objet direct placé avant « avait » : féminin pluriel. Samir, le sujet, n’intervient pas dans l’accord."
+      }
+    },
+    {
+      "word": "préparées",
+      "why": {
+        "en": "What had Élodie prepared? « Les tartes », and the pronoun « qu’ » recalls them before the verb: feminine plural.",
+        "fr": "Élodie avait préparé quoi ? « Les tartes », que le pronom « qu’ » reprend avant le verbe : féminin pluriel."
+      }
+    },
+    {
+      "word": "embaumaient",
+      "why": {
+        "en": "The subject is « les tartes », far before the verb, not « Élodie »: -aient. The verb means to fill with a pleasant smell.",
+        "fr": "Le sujet est « les tartes », loin devant le verbe, et non « Élodie » : -aient. Le verbe veut dire remplir d’une bonne odeur."
+      }
+    },
+    {
+      "word": "invités",
+      "why": {
+        "en": "« Qu’ » stands for « les musiciens »: the participle is masculine plural. The s is silent.",
+        "fr": "« Qu’ » remplace « les musiciens » : le participe est au masculin pluriel. Le s est muet."
+      }
+    },
+    {
+      "word": "avaient déjà rangé les bancs",
+      "why": {
+        "en": "The direct object « les bancs » comes after the verb: no agreement. Compare: « les bancs qu’ils avaient rangés ».",
+        "fr": "Le complément d’objet direct « les bancs » est placé après le verbe : pas d’accord. Comparez : « les bancs qu’ils avaient rangés »."
+      }
+    },
+    {
+      "word": "entendue",
+      "why": {
+        "en": "What had nobody ever heard? The trumpet: « que » stands for « une trompette » and comes before « avait », hence the silent e.",
+        "fr": "Qu’est-ce que personne n’avait entendu ? La trompette : « que » remplace « une trompette » et précède « avait », d’où le e muet."
+      }
+    },
+    {
+      "word": "en a connu",
+      "why": {
+        "en": "The direct object is the pronoun « en », which has neither gender nor number: « connu » does not change, although « des fêtes » is feminine plural.",
+        "fr": "Le complément d’objet direct est le pronom « en », qui n’a ni genre ni nombre : « connu » ne change pas, bien que « des fêtes » soit au féminin pluriel."
+      }
+    },
+    {
+      "word": "oubliée",
+      "why": {
+        "en": "« L’ » comes before « a » and stands for « celle-là », that is « cette fête »: feminine singular.",
+        "fr": "« L’ » est placé avant « a » et remplace « celle-là », c’est-à-dire cette fête : féminin singulier."
+      }
+    }
+  ]
+}

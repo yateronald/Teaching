@@ -1,0 +1,510 @@
+{
+ "id": "vocabulary-tef-8",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 8,
+ "seconds": 900,
+ "theme": {
+  "en": "A circus in search of a field, a first contract in a call centre, a ski resort at nightfall, a recruiter full of promises",
+  "fr": "Un cirque en quête d’un terrain, un premier contrat au centre d’appels, une station de ski à la nuit tombée, un recruteur plein de promesses"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a thin coral rope stretched between two tall cobalt blocks, a small open saffron umbrella balanced in the middle of the rope next to a pair of cream ballet slippers, a little cream and coral striped big top far below, soft studio light. One short headline at the top in bold cream letters: \"SUR LE FIL\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "studies",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bilal veut être dentiste : il ___ de longues études à Montréal.",
+       "options": [
+        "fait",
+        "prend",
+        "passe",
+        "étudie"
+       ],
+       "point": {
+        "en": "The verb that goes with études",
+        "fr": "Le verbe qui va avec études"
+       },
+       "why": {
+        "en": "French says « faire des études ». « Passer » goes with an exam, and « étudier » with a subject: « étudier la médecine ».",
+        "fr": "On dit « faire des études ». On « passe » un examen, et « étudier » s’emploie avec une matière : « étudier la médecine »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "plane",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je n’ai pas de valise, juste un petit bagage à ___ : je le garde avec moi dans l’avion.",
+       "options": [
+        "main",
+        "dos",
+        "bras",
+        "tête"
+       ],
+       "point": {
+        "en": "Luggage",
+        "fr": "Les bagages"
+       },
+       "why": {
+        "en": "The small bag that you keep « avec moi dans l’avion » is « un bagage à main ». « Dos » is used for another bag: « un sac à dos ».",
+        "fr": "Le petit sac que l’on garde « avec moi dans l’avion » est « un bagage à main ». « Dos » s’emploie avec un autre mot : « un sac à dos »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au rond-point, prenez la deuxième ___ : la piscine est à trois cents mètres.",
+       "options": [
+        "sortie",
+        "entrée",
+        "porte",
+        "place"
+       ],
+       "point": {
+        "en": "Showing the way",
+        "fr": "Indiquer le chemin"
+       },
+       "why": {
+        "en": "You leave a roundabout by « une sortie »: « la première, la deuxième sortie ». « La porte » and « l’entrée » are for a building.",
+        "fr": "On quitte un rond-point par « une sortie » : « la première, la deuxième sortie ». « La porte » et « l’entrée », c’est pour un bâtiment."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cover letter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tu peux jeter un coup d’___ à ma lettre de motivation ? J’ai peur d’avoir laissé des fautes.",
+       "options": [
+        "œil",
+        "oreille",
+        "épaule",
+        "orteil"
+       ],
+       "point": {
+        "en": "Phrases with parts of the body",
+        "fr": "Les expressions du corps"
+       },
+       "why": {
+        "en": "« Jeter un coup d’œil à »: to look at quickly, here to find « des fautes ». « Donner un coup d’épaule » is to push with the shoulder, not to read.",
+        "fr": "« Jeter un coup d’œil à », c’est regarder rapidement, ici pour trouver « des fautes ». « Donner un coup d’épaule », c’est pousser quelque chose, pas lire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "faulty washing machine",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon lave-linge tout neuf fuit déjà : j’ai appelé le service après-___, et un technicien passe jeudi.",
+       "options": [
+        "vente",
+        "achat",
+        "usage",
+        "panne"
+       ],
+       "point": {
+        "en": "Buying and complaining",
+        "fr": "Acheter et réclamer"
+       },
+       "why": {
+        "en": "« Le service après-vente » helps customers with what they have already bought: here, it sends « un technicien ». « Achat » is what the customer does, but the phrase is fixed.",
+        "fr": "« Le service après-vente » aide les clients pour ce qu’ils ont déjà acheté : ici, il envoie « un technicien ». « Achat » décrit le geste du client, mais l’expression est figée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "orchestra",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le ___ lève sa baguette, et les quatre-vingts musiciens se taisent.",
+       "options": [
+        "chef d’orchestre",
+        "conducteur",
+        "contrôleur",
+        "metteur en scène"
+       ],
+       "point": {
+        "en": "A false friend: conducteur",
+        "fr": "Un faux ami : conducteur"
+       },
+       "why": {
+        "en": "The English word conductor is a trap: in French, « le conducteur » drives a car or a bus. The person who leads « les musiciens » with « sa baguette » is « le chef d’orchestre ».",
+        "fr": "Le mot anglais « conductor » est un piège : en français, « le conducteur » est au volant d’une voiture ou d’un bus. Celui qui dirige « les musiciens » avec « sa baguette » est « le chef d’orchestre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "hiking map",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant de partir en randonnée, ___ le plan du sentier : là-haut, il n’y a pas de réseau.",
+       "options": [
+        "télécharge",
+        "recharge",
+        "décharge",
+        "surcharge"
+       ],
+       "point": {
+        "en": "Phones and files",
+        "fr": "Le téléphone et les fichiers"
+       },
+       "why": {
+        "en": "« Pas de réseau » up there: the map must already be in the phone, so you have to « télécharger » it. « Recharger » is for the battery.",
+        "fr": "« Pas de réseau » là-haut : le plan doit déjà être dans le téléphone, donc on le « télécharge ». « Recharger », c’est pour la batterie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "too many messages",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Répondre à chaque message dans la minute est ___ : notre cheffe y laisse deux heures par jour.",
+       "options": [
+        "chronophage",
+        "chronologique",
+        "chronique",
+        "chronométré"
+       ],
+       "point": {
+        "en": "Words of time",
+        "fr": "Les mots du temps"
+       },
+       "why": {
+        "en": "« Chronophage »: something that eats up time, here « deux heures par jour ». « Chronique » is said of an illness or a problem that lasts; « chronologique » means in the order of the dates.",
+        "fr": "« Chronophage » : qui dévore le temps, ici « deux heures par jour ». « Chronique » se dit d’une maladie ou d’un problème qui dure ; « chronologique » veut dire dans l’ordre des dates."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "newspaper mistake",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Accusée à tort dans un article, la directrice du zoo a exigé un droit de ___ : le journal l’a publié le lendemain.",
+       "options": [
+        "réponse",
+        "recours",
+        "regard",
+        "visite"
+       ],
+       "point": {
+        "en": "Words of the media",
+        "fr": "Les mots des médias"
+       },
+       "why": {
+        "en": "« Le droit de réponse »: a person named in an article can have an answer printed in the same newspaper. « Avoir un droit de regard » is to be allowed to check a thing.",
+        "fr": "« Le droit de réponse » : une personne citée dans un article peut faire paraître sa réponse dans le même journal. « Avoir un droit de regard », c’est pouvoir contrôler quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "unhappy customers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Awa a décidé de prendre le ___ par les cornes : dès lundi, elle appelle un à un tous les clients mécontents.",
+       "options": [
+        "taureau",
+        "bélier",
+        "buffle",
+        "bouc"
+       ],
+       "point": {
+        "en": "Animals in French phrases",
+        "fr": "Les expressions animalières"
+       },
+       "why": {
+        "en": "« Prendre le taureau par les cornes »: to face a problem straight away, here « dès lundi ». The three other animals have horns too, but the phrase only knows the bull.",
+        "fr": "« Prendre le taureau par les cornes », c’est affronter un problème sans attendre, ici « dès lundi ». Les trois autres animaux ont aussi des cornes, mais l’expression ne connaît que le taureau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "false promises",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Votre contrat arrive demain » : voilà trois mois que ce recruteur nous mène en ___.",
+       "options": [
+        "bateau",
+        "train",
+        "voiture",
+        "avion"
+       ],
+       "point": {
+        "en": "Phrases with mener",
+        "fr": "Les expressions avec mener"
+       },
+       "why": {
+        "en": "« Mener en bateau »: to make people believe what is not true, here for « trois mois ». « Train » is in another phrase, « mener une affaire bon train »: to get on with it fast.",
+        "fr": "« Mener en bateau », c’est faire croire ce qui n’est pas vrai, ici depuis « trois mois ». « Train » est dans une autre expression, « mener une affaire bon train » : la faire avancer vite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "reform rejected",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Faute d’accord sur la réforme, le conseil s’en tient au ___ : l’ancien règlement s’applique, à la virgule près.",
+       "options": [
+        "statu quo",
+        "modus vivendi",
+        "mea culpa",
+        "nec plus ultra"
+       ],
+       "point": {
+        "en": "Everyday Latin",
+        "fr": "Le latin de tous les jours"
+       },
+       "why": {
+        "en": "Nothing changes, « à la virgule près »: this is « le statu quo ». « Un modus vivendi » is an arrangement that lets two sides live together, and here there is no « accord ».",
+        "fr": "Rien ne change, « à la virgule près » : c’est « le statu quo ». « Un modus vivendi » est un arrangement qui permet à deux camps de cohabiter ; or ici, il n’y a pas d’« accord »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "marina",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En entrant au port de plaisance, un voilier étranger doit, selon l’usage, ___ le pavillon du pays qui l’accueille.",
+       "options": [
+        "hisser",
+        "jucher",
+        "ériger",
+        "percher"
+       ],
+       "point": {
+        "en": "A precise verb for mettre",
+        "fr": "Un verbe précis pour mettre"
+       },
+       "why": {
+        "en": "A flag (« le pavillon ») or a sail is « hissé »: pulled up with a rope. « Ériger » is said of a statue or a monument, and « jucher » or « percher » of somebody or something set on a high place.",
+        "fr": "Un « pavillon », comme une voile, se « hisse » : on le fait monter avec une corde. « Ériger » se dit d’une statue ou d’un monument, « jucher » et « percher » de ce que l’on pose en hauteur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lease",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Aux termes du bail, toute modification du loyer devra faire l’objet d’un ___ signé par les deux parties.",
+       "options": [
+        "avenant",
+        "avènement",
+        "avertissement",
+        "avoir"
+       ],
+       "point": {
+        "en": "Everyday legal language",
+        "fr": "La langue juridique courante"
+       },
+       "why": {
+        "en": "« Un avenant » is a page added to a contract to change it: « toute modification ». « Un avènement » is the coming of a king or of an age; « un avoir » is a credit note from a shop.",
+        "fr": "« Un avenant » est un texte ajouté à un contrat pour le changer : « toute modification ». « Un avènement », c’est l’arrivée d’un roi ou d’une époque ; « un avoir », une somme qu’un magasin vous doit."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "call centre",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Service du personnel",
+       "Objet : Votre contrat"
+      ],
+      "text": "Bonjour Linh,\n\nBonne nouvelle : vous avez le poste au centre d’appels ! Vous commencez le 2 mars, à 8 h 30. Vous ne payez que la moitié de votre abonnement de bus : le reste est pris en ____ (1) par l’entreprise. Vous aurez aussi cinq semaines de ____ (2) payés par an ; demandez vos dates deux mois à l’avance.\n\nMerci de me renvoyer le contrat signé avant vendredi. Gardez bien le plan du bâtiment : le premier jour, tout le monde se perd !"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "charge",
+        "compte",
+        "location",
+        "note"
+       ],
+       "point": {
+        "en": "Phrases with prendre en: who pays?",
+        "fr": "Les expressions avec prendre en : qui paie ?"
+       },
+       "why": {
+        "en": "« Prendre en charge »: to pay for something in the place of another person; Linh pays « la moitié », and the company pays « le reste ». « Prendre en compte » is to think of a thing before deciding.",
+        "fr": "« Prendre en charge », c’est payer à la place de quelqu’un ; Linh paie « la moitié », et l’entreprise paie « le reste ». « Prendre en compte », c’est penser à une chose avant de décider."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "congés",
+        "vacances",
+        "loisirs",
+        "absences"
+       ],
+       "point": {
+        "en": "Days off in a contract",
+        "fr": "Les jours libres dans un contrat"
+       },
+       "why": {
+        "en": "In a contract, the days off are « les congés payés ». « Vacances » has the same meaning in everyday French, but it is feminine: it would be « payées », with an e.",
+        "fr": "Dans un contrat, les jours libres sont « les congés payés ». « Vacances » a le même sens dans la langue de tous les jours, mais le mot est féminin : on écrirait « payées »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "circus",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un chapiteau sur la pelouse",
+      "text": "Pour planter son chapiteau trois semaines sur le terrain de football, la troupe de cirque offrait 2 000 euros ; la mairie en voulait 4 000. Pendant un mois, chacun a campé sur ses ____ (1), et l’on a cru l’affaire enterrée. Puis Hélène, la funambule, a proposé 2 500 euros et deux ateliers gratuits pour les écoles. La mairie a dit oui le soir même. Question d’équilibre : même sur une pelouse, on finit par trouver un terrain d’____ (2)."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "positions",
+        "conditions",
+        "dispositions",
+        "ambitions"
+       ],
+       "point": {
+        "en": "Refusing to give way",
+        "fr": "Refuser de céder"
+       },
+       "why": {
+        "en": "2,000 for one side, 4,000 for the other, « pendant un mois »: nobody moves. The fixed phrase is « camper sur ses positions »; one « pose ses conditions ».",
+        "fr": "2 000 pour l’une, 4 000 pour l’autre, « pendant un mois » : personne ne bouge. L’expression est « camper sur ses positions » ; les « conditions », on les « pose »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "entente",
+        "attente",
+        "alliance",
+        "audience"
+       ],
+       "point": {
+        "en": "Reaching an agreement",
+        "fr": "Arriver à un accord"
+       },
+       "why": {
+        "en": "« La mairie a dit oui »: the two sides found « un terrain d’entente », a point on which both agree. « L’attente » is the time spent waiting, or what one hopes for.",
+        "fr": "« La mairie a dit oui » : les deux camps ont trouvé « un terrain d’entente », un point sur lequel ils sont d’accord. « L’attente », c’est le temps passé à attendre, ou ce que l’on espère."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "ski resort",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Vingt hivers",
+      "text": "À dix-sept heures, les remontées s’arrêtent et la station de ski se vide d’un coup. La neige étouffe tout : les pas se font ____ (1), les portes se ferment sans claquer. C’est l’heure de Rachid, qui dame les pistes depuis vingt hivers. Un soir, un journaliste vint l’interroger sur la solitude. Pour toute réponse, le vieil homme contempla longuement la montagne, et ce silence était si ____ (2) que l’autre referma son carnet : il tenait son article."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "feutrés",
+        "tacites",
+        "laconiques",
+        "mutiques"
+       ],
+       "point": {
+        "en": "Shades of silence: things",
+        "fr": "Les nuances du silence : les choses"
+       },
+       "why": {
+        "en": "« La neige étouffe tout »: the steps make almost no noise, as on felt, « des pas feutrés ». « Tacite » is said of an agreement that is understood without words, « laconique » of a very short answer.",
+        "fr": "« La neige étouffe tout » : les pas ne font presque plus de bruit, comme sur du feutre, « des pas feutrés ». « Tacite » se dit d’un accord conclu sans paroles, « laconique » d’une réponse très brève."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "éloquent",
+        "pesant",
+        "coupable",
+        "glacial"
+       ],
+       "point": {
+        "en": "Shades of silence: people",
+        "fr": "Les nuances du silence : les personnes"
+       },
+       "why": {
+        "en": "The journalist asks nothing more, « il tenait son article »: this silence said more than words, it was « éloquent ». « Pesant » is an awkward silence, which would have given him nothing to write.",
+        "fr": "Le journaliste ne demande plus rien, « il tenait son article » : ce silence en disait plus que des mots, il était « éloquent ». « Pesant » se dit d’un silence gênant, qui ne lui aurait rien appris."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

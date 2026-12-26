@@ -1,0 +1,145 @@
+{
+  "id": "vocabulary-tcf-10", "skill": "vocabulary", "exam": "tcf", "n": 10,
+  "seconds": 900,
+  "theme": { "en": "A film to talk about, a leak in the kitchen, a burglary at the theatre and a candidate not to miss", "fr": "Un film dont on parle, une fuite dans la cuisine, un cambriolage au théâtre et une perle rare à recruter" },
+  "cover": "A large open scallop shell in saffron holding a single glossy coral pearl, set in the middle of neat rows of plain cobalt and cream cubes that all look the same; a small navy pair of tweezers lies beside the shell. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"PERLE RARE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, une seule contient un mot mal choisi, par son sens ou par son registre : trouvez-la.",
+      "items": [
+        { "level": "A1", "topic": "shopping", "qs": [ { "task": "same",
+          "fr": "**Fanta travaille dans une boucherie**, à Dakar.",
+          "options": ["Fanta vend de la viande", "Fanta vend du pain", "Fanta vend du poisson", "Fanta vend des fleurs"],
+          "point": { "en": "Shops", "fr": "Les magasins" },
+          "why": {
+            "en": "People buy meat at « la boucherie ». « La boulangerie » begins in the same way, but it is the shop for bread.",
+            "fr": "On achète de la viande à la « boucherie ». Le mot « boulangerie » commence de la même façon, mais c’est le magasin du pain." } } ] },
+        { "level": "A1", "topic": "weather", "qs": [ { "task": "error",
+          "fr": "[[Il fait très chaud :]] [[Salim a faim,]] [[il boit]] [[un grand verre d’eau]].",
+          "answer": 1, "fix": "Salim a soif",
+          "point": { "en": "Hungry or thirsty", "fr": "Avoir faim, avoir soif" },
+          "why": {
+            "en": "Salim drinks water: he « a soif ». « Avoir faim » is when you want to eat.",
+            "fr": "Salim boit de l’eau : il « a soif ». On « a faim » quand on veut manger." } } ] },
+        { "level": "A1", "topic": "culture", "qs": [ { "task": "situation",
+          "fr": "Il est 20 heures. Vous arrivez au théâtre et vous parlez à la dame de l’accueil. Vous lui dites :",
+          "options": ["Bonsoir, madame !", "Bonne nuit, madame !", "Bonne soirée, madame !", "À ce soir, madame !"],
+          "point": { "en": "Greetings in the evening", "fr": "Saluer le soir" },
+          "why": {
+            "en": "« Bonsoir » is the « bonjour » of the evening: you say it when you arrive. « Bonne soirée » is for when you leave, and « bonne nuit » for when people go to bed.",
+            "fr": "« Bonsoir » est le « bonjour » du soir : on le dit quand on arrive. « Bonne soirée » se dit quand on part, et « bonne nuit » quand on va dormir." } } ] },
+
+        { "level": "A2", "topic": "housing", "qs": [ { "task": "gap",
+          "fr": "Hugo n’a ni lit, ni table, ni canapé : il cherche un studio ___.",
+          "options": ["meublé", "vide", "neuf", "libre"],
+          "point": { "en": "Looking for a flat", "fr": "Chercher un logement" },
+          "why": {
+            "en": "« Un studio meublé » is rented with the furniture: a bed, a table, a sofa. In « un studio vide », Hugo would have nothing to sleep on.",
+            "fr": "Un studio « meublé » se loue avec les meubles : le lit, la table, le canapé. Dans un studio « vide », Hugo n’aurait rien pour dormir." } } ] },
+        { "level": "A2", "topic": "going out", "qs": [ { "task": "same",
+          "fr": "**Ce film m’a plu.** Et toi, qu’est-ce que tu en penses ?",
+          "options": ["J’ai bien aimé ce film.", "J’ai déjà vu ce film.", "J’ai pleuré devant ce film.", "J’ai mal compris ce film."],
+          "point": { "en": "Plaire à quelqu’un", "fr": "Plaire à quelqu’un" },
+          "why": {
+            "en": "« Ce film m’a plu » means that I liked it. This « plu » comes from « plaire », not from « pleurer » or « pleuvoir ».",
+            "fr": "« Ce film m’a plu » veut dire que je l’ai aimé. Ce « plu » vient du verbe « plaire », pas de « pleurer » ni de « pleuvoir »." } } ] },
+        { "level": "A2", "topic": "family", "qs": [ { "task": "error",
+          "fr": "[[Tu peux laisser les enfants]] [[avec Farid :]] [[il est très nerveux,]] [[il ne se fâche jamais]].",
+          "answer": 2, "fix": "il est très patient",
+          "point": { "en": "Words for character", "fr": "Décrire le caractère" },
+          "why": {
+            "en": "Someone who « ne se fâche jamais » is « patient » or « calme ». « Nerveux » is the opposite: a person who gets worried or angry very quickly.",
+            "fr": "Quelqu’un qui « ne se fâche jamais » est « patient » ou « calme ». « Nerveux », c’est le contraire : une personne qui s’inquiète ou s’énerve très vite." } } ] },
+
+        { "level": "B1", "topic": "insurance", "qs": [ { "task": "situation",
+          "fr": "Cette nuit, une fuite a abîmé le plafond de votre cuisine. Vous appelez votre assurance :",
+          "options": ["Je voudrais déclarer un dégât des eaux.", "Je voudrais souscrire un dégât des eaux.", "Je voudrais rembourser un dégât des eaux.", "Il y a de la flotte partout, c’est la galère !"],
+          "point": { "en": "Calling the insurance company", "fr": "Appeler son assurance" },
+          "why": {
+            "en": "After an accident, you « déclarez » it to your insurance company: « déclarer un dégât des eaux, un vol ». You « souscrivez » a contract, and it is the company that « rembourse ». « La flotte » and « la galère » are familiar.",
+            "fr": "Après un accident, on le « déclare » à son assurance : « déclarer un dégât des eaux, un vol ». On « souscrit » un contrat, et c’est la compagnie qui « rembourse ». « La flotte » et « la galère » sont des mots familiers." } } ] },
+        { "level": "B1", "topic": "neighbours", "qs": [ { "task": "gap",
+          "fr": "Dans notre immeuble, l’entrée, l’escalier et la cour sont des parties ___ : merci de n’y laisser ni vélo ni poussette.",
+          "options": ["communes", "publiques", "mutuelles", "générales"],
+          "point": { "en": "Living in a building", "fr": "La vie en immeuble" },
+          "why": {
+            "en": "« Les parties communes » of a building belong to all the owners together. They are not « publiques »: people from the street have no right to use them.",
+            "fr": "Les « parties communes » d’un immeuble appartiennent à tous les propriétaires ensemble. Elles ne sont pas « publiques » : les gens de la rue n’ont pas le droit de les utiliser." } } ] },
+        { "level": "B1", "topic": "friends", "qs": [ { "task": "same",
+          "fr": "Je suis vraiment désolé, Chloé, j’ai complètement **zappé** ton anniversaire !",
+          "options": ["oublié", "gâché", "annulé", "repoussé"],
+          "point": { "en": "A familiar verb: zapper", "fr": "Un verbe familier : zapper" },
+          "why": {
+            "en": "« Zapper » is first to change channels with a remote control. In familiar French, it also means to forget: « j’ai zappé le rendez-vous ». To a client, say « j’ai oublié ».",
+            "fr": "« Zapper », c’est d’abord changer de chaîne avec une télécommande. En français familier, c’est aussi oublier : « j’ai zappé le rendez-vous ». À un client, on dit « j’ai oublié »." } } ] },
+
+        { "level": "B2", "topic": "environment", "qs": [ { "task": "gap",
+          "fr": "Les efforts de la commune ont porté leurs ___ : on peut de nouveau se baigner dans la rivière.",
+          "options": ["fruits", "effets", "progrès", "bénéfices"],
+          "point": { "en": "Phrases with porter", "fr": "Les expressions avec porter" },
+          "why": {
+            "en": "« Porter ses fruits »: to give at last the results one hoped for, like a tree. With « effets », the verb is « produire »: « les mesures ont produit leurs effets ».",
+            "fr": "« Porter ses fruits », c’est donner enfin les résultats espérés, comme un arbre. Avec « effets », le verbe est « produire » : « les mesures ont produit leurs effets »." } } ] },
+        { "level": "B2", "topic": "justice", "qs": [ { "task": "error",
+          "fr": "[[D’après l’enquête,]] [[les voleurs ont pénétré]] [[dans la réserve du théâtre]] [[par infraction]].",
+          "answer": 3, "fix": "par effraction",
+          "point": { "en": "Effraction or infraction", "fr": "Effraction ou infraction" },
+          "why": {
+            "en": "« Entrer par effraction » is to get in by breaking a door or a window. « Une infraction » is any act against the law or the rules: « une infraction au code de la route ».",
+            "fr": "« Entrer par effraction », c’est entrer en forçant une porte ou une fenêtre. « Une infraction » est un acte contraire à la loi ou au règlement : « une infraction au code de la route »." } } ] },
+        { "level": "B2", "topic": "building", "qs": [ { "task": "same",
+          "fr": "Le retard du chantier **découle d’**une erreur dans les plans du cabinet d’architectes.",
+          "options": ["résulte d’", "aboutit à", "s’ajoute à", "débouche sur"],
+          "point": { "en": "Verbs of cause", "fr": "Les verbes de cause" },
+          "why": {
+            "en": "After « découler de » and « résulter de » comes the cause: first the mistake, then the delay. « Aboutir à » and « déboucher sur » work the other way round: what follows them is the result.",
+            "fr": "Après « découler de » et « résulter de » vient la cause : d’abord l’erreur, ensuite le retard. « Aboutir à » et « déboucher sur » marchent dans l’autre sens : ce qui les suit est le résultat." } } ] },
+
+        { "level": "C1", "topic": "business", "qs": [ { "task": "gap",
+          "fr": "Si l’exploitation maraîchère cesse ses livraisons, le contrat sera résilié de plein ___, sans autre formalité.",
+          "options": ["droit", "gré", "titre", "chef"],
+          "point": { "en": "Everyday legal phrases", "fr": "La langue juridique courante" },
+          "why": {
+            "en": "« De plein droit »: by the sole effect of the law or of the contract, with no need to ask a judge. « De son plein gré » is said of a person who acts of his or her own free will.",
+            "fr": "« De plein droit » : par le seul effet de la loi ou du contrat, sans qu’il faille saisir un juge. « De son plein gré » se dit d’une personne qui agit volontairement." } } ] },
+        { "level": "C1", "topic": "media", "qs": [ { "task": "same",
+          "fr": "Le dossier de presse **passe sous silence** les trois démissions de l’automne.",
+          "options": ["omet de mentionner", "évoque à demi-mot", "déplore à mi-voix", "annonce sans détour"],
+          "point": { "en": "Shades of silence", "fr": "Les nuances du silence" },
+          "why": {
+            "en": "« Passer sous silence » is to say nothing of something, often on purpose. « À demi-mot » would mean that the text hints at it: here, there is not a word.",
+            "fr": "« Passer sous silence », c’est ne rien dire d’une chose, souvent à dessein. « À demi-mot » voudrait dire que le texte la laisse entendre : ici, il n’y a pas un mot." } } ] },
+        { "level": "C1", "topic": "work", "qs": [ { "task": "situation",
+          "fr": "Au service des ressources humaines, vous venez de recevoir une candidate hors du commun, la perle rare. Vous pressez votre directrice de l’engager :",
+          "options": ["Les profils de ce niveau se comptent sur les doigts d’une main.", "Les profils de ce niveau sont légion sur le marché du travail.", "Les profils de ce niveau ne font jamais long feu chez nous.", "Les profils de ce niveau sont monnaie courante dans le métier."],
+          "point": { "en": "Saying that something is rare", "fr": "Dire la rareté" },
+          "why": {
+            "en": "The argument is that she is rare: « se compter sur les doigts d’une main » is to be very few. « Être légion » and « être monnaie courante » say the opposite, and « ne pas faire long feu » is not to stay long.",
+            "fr": "L’argument est sa rareté : « se compter sur les doigts d’une main », c’est être très peu nombreux. « Être légion » et « être monnaie courante » disent le contraire, et « ne pas faire long feu », c’est ne pas rester longtemps." } } ] },
+
+        { "level": "C2", "topic": "character", "qs": [ { "task": "gap",
+          "fr": "Esprit ___, il échafaude chaque hiver dix projets grandioses et, le printemps venu, n’en a entrepris aucun.",
+          "options": ["velléitaire", "atrabilaire", "débonnaire", "téméraire"],
+          "point": { "en": "Adjectives of temperament", "fr": "Les adjectifs de tempérament" },
+          "why": {
+            "en": "A person who is « velléitaire » has intentions and never acts on them. « Atrabilaire » means gloomy and bad-tempered, « débonnaire » kind to the point of weakness, « téméraire » too bold.",
+            "fr": "Un « velléitaire » a des intentions, mais ne passe jamais à l’acte. « Atrabilaire » veut dire sombre et irritable, « débonnaire » bon jusqu’à la faiblesse, « téméraire » trop hardi." } } ] },
+        { "level": "C2", "topic": "art", "qs": [ { "task": "error",
+          "fr": "[[Longtemps controuvée,]] [[l’attribution de ce portrait]] [[à un élève de l’atelier]] [[ne fait plus débat]].",
+          "answer": 0, "fix": "Longtemps controversée",
+          "point": { "en": "Controversé or controuvé", "fr": "Controversé ou controuvé" },
+          "why": {
+            "en": "« Controversé »: discussed, contested, until it « ne fait plus débat ». « Controuvé », a rare word, means made up from beginning to end: « une anecdote controuvée ».",
+            "fr": "« Controversé » : discuté, contesté, jusqu’au jour où cela « ne fait plus débat ». « Controuvé », mot rare, veut dire inventé de toutes pièces : « une anecdote controuvée »." } } ] },
+        { "level": "C2", "topic": "debate", "qs": [ { "task": "situation",
+          "fr": "Au terme d’un colloque, une oratrice vient de résumer tout le débat en une phrase. Vous saluez la justesse de sa formule :",
+          "options": ["On ne saurait mieux dire.", "Voilà qui va sans dire.", "C’est beaucoup dire.", "C’est vous qui le dites, madame."],
+          "point": { "en": "Praising the right words", "fr": "Saluer une formule juste" },
+          "why": {
+            "en": "« On ne saurait mieux dire »: nobody could put it better. « Cela va sans dire » means that it is obvious, « c’est beaucoup dire » that it is an exaggeration, and « c’est vous qui le dites » shows doubt.",
+            "fr": "« On ne saurait mieux dire » : personne ne trouverait de meilleurs mots. « Cela va sans dire » signifie que c’est évident, « c’est beaucoup dire » que c’est exagéré, et « c’est vous qui le dites » marque le doute." } } ] }
+      ]
+    }
+  ]
+}

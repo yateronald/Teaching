@@ -15,6 +15,7 @@
 //   practice/<kind>/<id>.json    full practice items (text, mission, dialogue, ear, doc, dictation, game)
 //   public/...                   stripped public outlines + filtered audio-manifest/text-audio
 //                                (a lesson: its summary points and words; a practice item: a short introduction)
+//   exams/<id>.json              exam series of Practice (backend/routes/learnSeries.js)
 //   course-videos.json           which video each course plays (backend/routes/learnVideo.js)
 //   leak-samples.json            sentences of locked courses & practice items checked in dist/
 import fs from 'node:fs';
@@ -23,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { canadaExamQuestions } from './canada-exam-questions.mjs';
 import { createLocalePacks } from './locale/pack.mjs';
+import { packSeries } from './exams/pack.mjs';
 
 /** Points that give the answer of an exercise in other words (found by reading them all, 2026-12-25). */
 const GIVEN_IN_OTHER_WORDS = {
@@ -332,6 +334,9 @@ try {
       addSamples('practice/drill', id, [drill.steps, drill.exam, drill.memo.examples, drill.memo.table], { id }, 12);
     }
   }
+
+  // 4b3. Exam series: the papers go to the server, the site only has their list
+  const seriesCount = packSeries(TMP, addSamples);
 
   // 4c. Dialogues (grouped per theme file)
   const dialogueThemes = fs.readdirSync(path.join(root, 'src/learn/practice/dialogues/content')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
@@ -722,7 +727,7 @@ try {
   removeDir(`${OUT}.old`);
 
   console.log(`✓ Learn access: ${counts.visitor} lessons open to visitors, ${counts.free} with a free account, ${counts.premium} Premium`);
-  console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+  console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${seriesCount} exam series; ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   console.log(`  Summaries: ${noteCounts.points} points shown on ${noteCounts.lessons} locked lessons, ${noteCounts.kept} that give an exercise away kept with the lesson; ${noteCounts.none.length} lessons without a public point${without ? `; ${without} locked items without a sample` : ''}`);
   console.log(`  ${localeReport}`);
 } finally {

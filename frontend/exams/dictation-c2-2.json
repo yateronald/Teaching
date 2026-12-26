@@ -1,0 +1,88 @@
+{
+  "id": "dictation-c2-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C2",
+  "n": 2,
+  "seconds": 1200,
+  "theme": {
+    "en": "An ironic chronicle: a family of silk merchants that goes down with good manners",
+    "fr": "Une chronique ironique : une famille de marchands de soie qui sombre avec de bonnes manières"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall elegant cream mansion made of stacked blocks, leaning and coming apart block by block, a long ribbon of coral silk unrolling from its front door down a wide staircase, a single saffron lamp lit in one window, a delicate cobalt porcelain coffee cup and saucer standing perfectly upright in the foreground. One short headline in bold cream letters at the top: \"LA CHUTE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Une grande maison",
+  "text": "On a prétendu | que la maison s’était effondrée | en une nuit. | Rien n’est moins vrai : | elle mit quarante ans à tomber, | avec la lenteur d’une grande dame | qui descend un escalier. | Bâtie sur le commerce de la soie, | elle avait survécu aux guerres, | aux modes | et même à ses gendres ; | elle ne survécut pas à sa réputation. | Dernier du nom, | Denis n’eût pour rien au monde | congédié son troisième jardinier, | ni laissé entendre | que l’argent manquait. | On dînait à la lueur | d’une seule lampe ; | les convives y voyaient un raffinement. | Agathe, | qui tenait les livres, | avait multiplié les mises en garde ; | quelque fondées qu’elles fussent, | elles s’étaient heurtées | à une politesse exquise. | Les créanciers se lassèrent les premiers. | Le matin où les huissiers se présentèrent, | Denis leur fit servir le café, | sans un tremblement, | dans la porcelaine même | qu’ils venaient saisir.",
+  "given": ["Denis", "Agathe"],
+  "traps": [
+    {
+      "word": "effondrée",
+      "why": {
+        "en": "« S’effondrer » takes two f’s. The participle agrees with the subject « la maison », here the family business: feminine singular.",
+        "fr": "« S’effondrer » prend deux f. Le participe s’accorde avec le sujet « la maison », ici l’entreprise familiale : féminin singulier."
+      }
+    },
+    {
+      "word": "Bâtie",
+      "why": {
+        "en": "« Bâtir », to build, always keeps its circumflex accent. The participle at the head of the sentence describes « elle », the house: it is feminine.",
+        "fr": "« Bâtir » garde toujours son accent circonflexe. Le participe placé en tête de phrase se rapporte à « elle », la maison : il est au féminin."
+      }
+    },
+    {
+      "word": "ne survécut pas",
+      "why": {
+        "en": "This is the passé simple of « survivre », with a final t and no circumflex accent. « Elle avait survécu », just before, is the past participle: it ends in u.",
+        "fr": "C’est le passé simple de « survivre », avec un t final et sans accent circonflexe. « Elle avait survécu », juste avant, contient le participe passé, qui se termine par u."
+      }
+    },
+    {
+      "word": "n’eût pour rien au monde",
+      "why": {
+        "en": "« N’eût … congédié » is the literary past conditional: it means « n’aurait congédié ». « Eût » therefore takes a circumflex accent; « il eut » is the passé simple.",
+        "fr": "« N’eût … congédié » est un conditionnel passé littéraire : il équivaut à « n’aurait congédié ». « Eût » prend donc un accent circonflexe ; « il eut » est un passé simple."
+      }
+    },
+    {
+      "word": "voyaient",
+      "why": {
+        "en": "The y of « voir » appears before a pronounced ending: « ils voyaient ». The i of « nous voyions » is not needed here.",
+        "fr": "Le y de « voir » apparaît devant une terminaison qui s’entend : « ils voyaient ». Le i de « nous voyions » n’a pas sa place ici."
+      }
+    },
+    {
+      "word": "quelque fondées qu’elles fussent",
+      "why": {
+        "en": "Before an adjective or a participle without a noun, « quelque … que » means “however”: « quelque » is an adverb and never takes an s. « Fondées » agrees with « les mises en garde », and the verb is in the subjunctive: « fussent ».",
+        "fr": "Devant un adjectif ou un participe sans nom, « quelque … que » signifie « si … que » : « quelque » est adverbe et ne prend jamais de s. « Fondées » s’accorde avec « les mises en garde », et le verbe est au subjonctif : « fussent »."
+      }
+    },
+    {
+      "word": "heurtées",
+      "why": {
+        "en": "« Se heurter à » means to come up against. The verb begins with h, and its participle agrees with « elles », the warnings: feminine plural.",
+        "fr": "« Se heurter à », c’est rencontrer un obstacle. Le verbe commence par un h, et son participe s’accorde avec « elles », les mises en garde : féminin pluriel."
+      }
+    },
+    {
+      "word": "exquise",
+      "why": {
+        "en": "« Exquis » is written x-qu, without a c after the x, unlike « excuse » or « excès ». In the feminine, the s is pronounced z.",
+        "fr": "« Exquis » s’écrit x-qu, sans c après le x, à la différence de « excuse » ou de « excès ». Au féminin, le s se prononce z."
+      }
+    },
+    {
+      "word": "se lassèrent",
+      "why": {
+        "en": "« Se lasser », to grow tired, comes from « las, lasse ». Do not mix it up with « laisser », which would not make sense here.",
+        "fr": "« Se lasser », c’est se fatiguer de quelque chose : le verbe vient de « las, lasse ». Ne le confondez pas avec « laisser », qui n’aurait pas de sens ici."
+      }
+    },
+    {
+      "word": "la porcelaine même",
+      "why": {
+        "en": "Placed after a noun, « même » stresses it: that very china. It is an adjective and agrees with « la porcelaine », singular, so there is no s.",
+        "fr": "Placé après un nom, « même » le met en relief : cette porcelaine-là, précisément. Il est adjectif et s’accorde avec « la porcelaine », au singulier : pas de s."
+      }
+    }
+  ]
+}

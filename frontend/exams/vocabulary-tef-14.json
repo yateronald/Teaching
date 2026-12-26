@@ -1,0 +1,507 @@
+{
+ "id": "vocabulary-tef-14",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 14,
+ "seconds": 900,
+ "theme": {
+  "en": "A steak cooked just right, a bus sent another way, piano music for dogs, a seagull that steals the show",
+  "fr": "Un steak à point, un bus dévié, du piano pour les chiens, un goéland qui vole la vedette"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a plump cream and white seagull with a saffron beak and saffron feet, standing proudly on top of a cobalt stage spotlight; a warm beam falls on a small empty coral speaker’s stand with a microphone; behind, the simple rounded bow of a cream ship, soft studio light. One short headline at the top in bold cream letters: \"LE GOÉLAND\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "money",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je n’ai qu’un billet de vingt euros, et la machine ne prend que les pièces. Vous pouvez me faire de la ___ ?",
+       "options": [
+        "monnaie",
+        "somme",
+        "caisse",
+        "carte"
+       ],
+       "point": {
+        "en": "Change for a banknote: la monnaie",
+        "fr": "Changer un billet : la monnaie"
+       },
+       "why": {
+        "en": "« Faire de la monnaie »: to give coins or small notes for a bigger note. « La monnaie » is not all your money: that is « l’argent ». « La caisse » is the place where you pay.",
+        "fr": "« Faire de la monnaie », c’est donner des pièces ou de petits billets contre un gros billet. « La monnaie » n’est pas tout ce que vous possédez : cela, c’est « l’argent ». « La caisse » est l’endroit où l’on paie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’___ de l’agence est en panne : Mei voit les billets d’avion à l’écran, mais aucune feuille ne sort.",
+       "options": [
+        "imprimante",
+        "ordinateur",
+        "éclairage",
+        "ascenseur"
+       ],
+       "point": {
+        "en": "At the computer: l’imprimante",
+        "fr": "Devant l’ordinateur : l’imprimante"
+       },
+       "why": {
+        "en": "« L’imprimante » puts on paper what you see on the screen, and here « aucune feuille ne sort ». « L’ordinateur » works: Mei can see the tickets « à l’écran ».",
+        "fr": "« L’imprimante » met sur le papier ce que l’on voit à l’écran, et ici « aucune feuille ne sort ». « L’ordinateur », lui, marche : Mei voit les billets « à l’écran »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Un steak pour moi, s’il vous plaît. — Très bien. Quelle ___ ? — À point.",
+       "options": [
+        "cuisson",
+        "cuisine",
+        "couleur",
+        "recette"
+       ],
+       "point": {
+        "en": "Ordering meat: la cuisson",
+        "fr": "Commander une viande : la cuisson"
+       },
+       "why": {
+        "en": "The customer answers « à point » (medium): the waiter asked how long to cook the meat, « la cuisson ». « La cuisine » is the room, or the way a country or a person cooks.",
+        "fr": "Le client répond « à point » : le serveur a donc demandé combien de temps cuire la viande, « la cuisson ». « La cuisine » est la pièce, ou la façon de préparer les plats."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "pay",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En décembre, Félix et ses collègues de l’usine touchent une ___ de 300 euros en plus de leur salaire.",
+       "options": [
+        "prime",
+        "bourse",
+        "pension",
+        "amende"
+       ],
+       "point": {
+        "en": "Money from work: une prime",
+        "fr": "L’argent du travail : une prime"
+       },
+       "why": {
+        "en": "« Une prime » is money that a company gives « en plus » of the pay. « Une bourse » helps a student, « une pension » is paid to somebody who no longer works, and « une amende » is money that you have to pay.",
+        "fr": "« Une prime » est une somme que l’entreprise verse « en plus » du salaire. « Une bourse » aide un étudiant, « une pension » est versée à quelqu’un qui ne travaille plus, et « une amende » se paie, elle ne se touche pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "phone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ton téléphone est devenu lent ? Fais la mise à ___ : la dernière version corrige le problème.",
+       "options": [
+        "jour",
+        "neuf",
+        "feu",
+        "prix"
+       ],
+       "point": {
+        "en": "An update: la mise à jour",
+        "fr": "La mise à jour"
+       },
+       "why": {
+        "en": "« Une mise à jour » replaces a program with « la dernière version ». « Remettre à neuf » is said of a flat or a piece of furniture that is made like new again, not of a program.",
+        "fr": "« Une mise à jour » remplace un programme par « la dernière version ». « Remettre à neuf » se dit d’un appartement ou d’un meuble que l’on rénove, pas d’un programme."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "brother and sister",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mathis ___ à sa sœur de ne jamais faire la vaisselle.",
+       "options": [
+        "reproche",
+        "accuse",
+        "critique",
+        "insulte"
+       ],
+       "point": {
+        "en": "Verbs of speech: reprocher",
+        "fr": "Les verbes de parole : reprocher"
+       },
+       "why": {
+        "en": "« Reprocher à quelqu’un de faire quelque chose »: only this verb takes « à » before the person. « Accuser » has nearly the same meaning, but one says « il accuse sa sœur de… », without « à ».",
+        "fr": "« Reprocher à quelqu’un de faire quelque chose » : seul ce verbe demande « à » devant la personne. « Accuser » a presque le même sens, mais on dit « il accuse sa sœur de… », sans « à »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "television",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La remise des prix passe en ___ à la télévision : on la voit au moment même où elle a lieu.",
+       "options": [
+        "direct",
+        "public",
+        "avance",
+        "boucle"
+       ],
+       "point": {
+        "en": "On television: en direct",
+        "fr": "À la télévision : en direct"
+       },
+       "why": {
+        "en": "« En direct »: shown « au moment même où elle a lieu ». « En boucle » is said of pictures that are shown again and again, and « en public » of something done in front of people.",
+        "fr": "« En direct » : montré « au moment même » où cela se passe. « En boucle » se dit d’images que l’on repasse sans arrêt, et « en public » de ce que l’on fait devant des gens."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "negotiation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le budget de la région est déjà voté : ses négociateurs n’ont presque aucune ___ de manœuvre.",
+       "options": [
+        "marge",
+        "place",
+        "zone",
+        "piste"
+       ],
+       "point": {
+        "en": "Room to negotiate: la marge de manœuvre",
+        "fr": "Pouvoir négocier : la marge de manœuvre"
+       },
+       "why": {
+        "en": "« La marge de manœuvre » is the freedom one has to act or to give way in a discussion: with a budget « déjà voté », it is very small. « Une zone de manœuvre » is a real place, where lorries turn round.",
+        "fr": "« La marge de manœuvre » est la liberté dont on dispose pour agir ou pour céder : avec un budget « déjà voté », elle est très réduite. « Une zone de manœuvre » est un vrai lieu, où tournent les camions."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sale",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Rendez-vous le lundi, devis le mercredi, contrat le vendredi : Joséphine a ___ mené l’affaire.",
+       "options": [
+        "rondement",
+        "longuement",
+        "platement",
+        "vaguement"
+       ],
+       "point": {
+        "en": "With the verb mener: mener rondement",
+        "fr": "Avec le verbe mener : mener rondement"
+       },
+       "why": {
+        "en": "« Mener rondement une affaire »: to deal with it fast and well, here in five days. « Longuement » would say the reverse. « Platement » is used in another phrase: « s’excuser platement ».",
+        "fr": "« Mener rondement une affaire », c’est la conduire vite et bien, ici en cinq jours. « Longuement » dirait le contraire. « Platement » s’emploie dans une autre expression : « s’excuser platement »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "reviews",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les avis sur cette auto-école sont ___ : on y lit autant de compliments que de reproches.",
+       "options": [
+        "mitigés",
+        "médiocres",
+        "unanimes",
+        "accablants"
+       ],
+       "point": {
+        "en": "Adjectives of judgement: mitigé",
+        "fr": "Les adjectifs de jugement : mitigé"
+       },
+       "why": {
+        "en": "« Mitigés »: partly good, partly bad, « autant de compliments que de reproches ». « Unanimes » would mean that everybody says the same thing, and « accablants » that there are only reproaches. « Médiocres » means rather poor: it leaves out the « compliments ».",
+        "fr": "« Mitigés » : en partie bons, en partie mauvais, « autant de compliments que de reproches ». « Unanimes » voudrait dire que tout le monde est du même avis, et « accablants » qu’il n’y a que des reproches. « Médiocres » veut dire assez mauvais : ce serait oublier les « compliments »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sea",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Du haut de la digue, Maya ___ l’horizon pendant des heures, sans voir revenir le voilier.",
+       "options": [
+        "a scruté",
+        "a entrevu",
+        "a aperçu",
+        "a repéré"
+       ],
+       "point": {
+        "en": "Shades of seeing: scruter",
+        "fr": "Les nuances de voir : scruter"
+       },
+       "why": {
+        "en": "« Scruter »: to look at something for a long time and with great attention, in order to find something. « Pendant des heures » rules out « entrevoir », « apercevoir » and « repérer »: they happen in an instant.",
+        "fr": "« Scruter », c’est regarder longuement, avec une grande attention, pour découvrir quelque chose. « Pendant des heures » exclut « entrevoir », « apercevoir » et « repérer », qui se font en un instant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "novel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce premier roman est parcouru de ___ des lectures d’enfance de l’auteur : une image, un rythme, repris sans doute à son insu.",
+       "options": [
+        "réminiscences",
+        "commémorations",
+        "mémoires",
+        "amnésies"
+       ],
+       "point": {
+        "en": "Words of memory: réminiscence",
+        "fr": "Les mots de la mémoire : réminiscence"
+       },
+       "why": {
+        "en": "« Une réminiscence » is a memory that comes back without being recognised as one: here the author takes up an image or a rhythm « à son insu », without knowing it. « Une commémoration » is quite the opposite: a ceremony held on purpose to remember.",
+        "fr": "« Une réminiscence » est un souvenir qui revient sans être reconnu comme tel : ici, l’auteur reprend une image ou un rythme « à son insu ». « Une commémoration » est tout le contraire : une cérémonie voulue, pour ne pas oublier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "brochure",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans la brochure, « vous aimerez définitivement cette île » est un calque de l’anglais « definitely » ; il fallait écrire : « vous aimerez ___ cette île ».",
+       "options": [
+        "à coup sûr",
+        "pour de bon",
+        "à la longue",
+        "en définitive"
+       ],
+       "point": {
+        "en": "A hidden anglicism: définitivement",
+        "fr": "Un anglicisme caché : définitivement"
+       },
+       "why": {
+        "en": "“Definitely” expresses certainty: « à coup sûr », « sans aucun doute ». The French « définitivement » means for ever, « pour de bon »: « il est parti définitivement ». « En définitive » looks like it, but means when all is said and done.",
+        "fr": "« Definitely » exprime la certitude : « à coup sûr », « sans aucun doute ». En français, « définitivement » veut dire pour toujours, « pour de bon » : « il est parti définitivement ». « En définitive » lui ressemble, mais signifie tout bien considéré."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Personne ne l’a jamais nommée, mais, depuis le départ du conservateur en chef, c’est son assistante qui, ___, dirige le musée.",
+       "options": [
+        "de facto",
+        "de jure",
+        "ex aequo",
+        "in extenso"
+       ],
+       "point": {
+        "en": "Latin in everyday French: de facto",
+        "fr": "Le latin courant : de facto"
+       },
+       "why": {
+        "en": "« De facto »: in fact, if not in law. She runs the museum though « personne ne l’a jamais nommée ». « De jure » says the reverse, by right: it would need an official appointment.",
+        "fr": "« De facto » : dans les faits, sinon en droit. Elle dirige le musée alors que « personne ne l’a jamais nommée ». « De jure » dit l’inverse, en droit : il faudrait une nomination officielle."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "bus",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Travaux rue du Port",
+      "text": "À cause de travaux rue du Port, la ligne 14 est ____ (1) du 6 au 10 octobre. Nos bus passeront par le boulevard de la Mer et ne s’arrêteront ni à la Poste ni au Marché. Un arrêt provisoire sera installé devant la bibliothèque.\n\nComptez dix minutes de plus pour aller à la gare. Si ce retard vous fait manquer votre ____ (2), montrez ce message au guichet : votre billet restera valable dans le train suivant.",
+      "source": "Réseau de bus de la ville"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "déviée",
+        "supprimée",
+        "fermée",
+        "coupée"
+       ],
+       "point": {
+        "en": "A change of route: dévier",
+        "fr": "Un changement de trajet : dévier"
+       },
+       "why": {
+        "en": "A line that takes other streets for a time is « déviée »: « Nos bus passeront par le boulevard de la Mer ». The buses still run, so the line is neither « supprimée » nor « fermée ».",
+        "fr": "Une ligne qui prend d’autres rues pendant un temps est « déviée » : « Nos bus passeront par le boulevard de la Mer ». Les bus roulent toujours : la ligne n’est donc ni « supprimée » ni « fermée »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "correspondance",
+        "destination",
+        "réservation",
+        "circulation"
+       ],
+       "point": {
+        "en": "Changing from bus to train: la correspondance",
+        "fr": "Passer du bus au train : la correspondance"
+       },
+       "why": {
+        "en": "« La correspondance » is the train or bus you change to on the way, here « à la gare ». The clue is « dans le train suivant ». « La destination » is the place where the journey ends: you reach it later, you do not miss it.",
+        "fr": "« La correspondance » est le train ou le bus que l’on prend en descendant d’un autre, ici « à la gare ». L’indice est « dans le train suivant ». « La destination » est le lieu où l’on va : on y arrive plus tard, on ne la manque pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "research",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Du piano pour les chiens",
+      "text": "La musique calmerait les animaux. Pour vérifier cette ____ (1), une clinique vétérinaire a observé pendant six mois trois cents chiens de toutes races et de tous âges. Les uns attendaient leur tour au son du piano, les autres dans une salle silencieuse. Les premiers ont semblé un peu moins agités, mais l’écart est trop faible pour que l’étude soit ____ (2). Seule certitude, côté piano : les maîtres, eux, étaient parfaitement détendus."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "hypothèse",
+        "synthèse",
+        "parenthèse",
+        "prothèse"
+       ],
+       "point": {
+        "en": "The words of research: une hypothèse",
+        "fr": "Les mots de la recherche : une hypothèse"
+       },
+       "why": {
+        "en": "« Une hypothèse » is an idea that is not proved yet, and that one tries to « vérifier ». The conditional « calmerait » shows that nobody is sure. « Une synthèse » comes at the end of the work: it brings all the results together.",
+        "fr": "« Une hypothèse » est une idée qui n’est pas encore prouvée et que l’on cherche à « vérifier ». Le conditionnel « calmerait » montre que personne n’en est sûr. « Une synthèse » vient à la fin du travail : elle réunit les résultats."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "concluante",
+        "convaincue",
+        "confiante",
+        "consentante"
+       ],
+       "point": {
+        "en": "A study that proves something: concluant",
+        "fr": "Une étude qui prouve : concluant"
+       },
+       "why": {
+        "en": "« Une étude concluante » gives a clear proof; here « l’écart est trop faible ». « Convaincue » is said of a person who believes something. A study that makes others believe is « convaincante ».",
+        "fr": "« Une étude concluante » apporte une preuve nette ; ici, « l’écart est trop faible ». « Convaincue » se dit d’une personne qui croit quelque chose. Une étude qui fait croire est « convaincante »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "ceremony",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Discours à deux voix",
+      "text": "Pour le baptême du ferry, la présidente du chantier naval avait poli son discours pendant un mois. C’était compter sans un goéland, qui lui a ____ (1) la vedette dès la deuxième phrase : perché sur un projecteur, il ponctuait chaque silence d’un cri, et l’assistance n’avait d’yeux que pour lui. Une autre s’en serait offusquée ; elle a préféré lui donner la ____ (2). « Vous me trouvez trop longue, cher ami ? J’abrège. » Jamais on n’a tant applaudi un discours dont personne n’a rien retenu."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "volé",
+        "tenu",
+        "cédé",
+        "prêté"
+       ],
+       "point": {
+        "en": "From the stage: voler la vedette",
+        "fr": "Venu de la scène : voler la vedette"
+       },
+       "why": {
+        "en": "« Voler la vedette à quelqu’un »: to draw to oneself the attention that the person should have had: « l’assistance n’avait d’yeux que pour lui ». « Céder la vedette » would say the reverse, that the bird left her the first place.",
+        "fr": "« Voler la vedette à quelqu’un », c’est attirer sur soi l’attention qui lui revenait : « l’assistance n’avait d’yeux que pour lui ». « Céder la vedette » dirait l’inverse : l’oiseau lui aurait laissé la première place."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "réplique",
+        "tirade",
+        "rampe",
+        "doublure"
+       ],
+       "point": {
+        "en": "Answering like an actor: donner la réplique",
+        "fr": "Répondre comme au théâtre : donner la réplique"
+       },
+       "why": {
+        "en": "« Donner la réplique à quelqu’un »: to reply to a partner, as actors do. The president pretends to talk with the bird: « Vous me trouvez trop longue, cher ami ? » « Une tirade » is a long speech by one actor alone.",
+        "fr": "« Donner la réplique à quelqu’un », c’est lui répondre, comme le fait un partenaire de scène. La présidente feint de dialoguer avec l’oiseau : « Vous me trouvez trop longue, cher ami ? » « Une tirade » est un long texte dit par un seul acteur."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

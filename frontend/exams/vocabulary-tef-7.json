@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-7",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 7,
+ "seconds": 900,
+ "theme": {
+  "en": "A storm, eleven costumes to finish, an old hall of residence, a consultant at the garage",
+  "fr": "Un orage, onze costumes à finir, une vieille résidence universitaire, un consultant au garage"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a big saffron button with four holes standing upright on its edge, a long cream needle leaning on it with a coral thread running through one hole, two cobalt spools of thread and a folded piece of coral cloth behind, soft studio light. One short headline at the top in bold cream letters: \"LE DERNIER BOUTON\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "storm",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’orage a coupé le ___ : on ne voit plus rien, allume une bougie !",
+       "options": [
+        "courant",
+        "chauffage",
+        "téléphone",
+        "gaz"
+       ],
+       "point": {
+        "en": "The weather and what it does",
+        "fr": "Le temps et ses conséquences"
+       },
+       "why": {
+        "en": "« On ne voit plus rien »: there is no light, so no electricity. « Couper le courant » is the usual phrase. Without « chauffage », it is cold, but you can still see.",
+        "fr": "« On ne voit plus rien » : il n’y a plus de lumière, donc plus d’électricité. On dit « couper le courant ». Sans « chauffage », il fait froid, mais on voit encore."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "at the butcher’s",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Bonjour, je voudrais quatre ___ de jambon, très fines, s’il vous plaît.",
+       "options": [
+        "tranches",
+        "feuilles",
+        "tablettes",
+        "branches"
+       ],
+       "point": {
+        "en": "Food and quantities",
+        "fr": "Les aliments et les quantités"
+       },
+       "why": {
+        "en": "Ham, bread and cheese are cut in « tranches ». « Une feuille » is for salad or paper, « une tablette » for chocolate.",
+        "fr": "Le jambon, le pain ou le fromage se coupent en « tranches ». « Une feuille », c’est pour la salade ou le papier, « une tablette » pour le chocolat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "office hours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis la naissance de sa fille, Cédric travaille à ___ : il ne vient au bureau que le matin.",
+       "options": [
+        "mi-temps",
+        "plein temps",
+        "temps libre",
+        "mi-chemin"
+       ],
+       "point": {
+        "en": "Working hours",
+        "fr": "Les horaires de travail"
+       },
+       "why": {
+        "en": "« Que le matin »: he works half of the day, « à mi-temps ». « À plein temps » is the opposite: the whole day.",
+        "fr": "« Que le matin » : il travaille la moitié de la journée, « à mi-temps ». « À plein temps » est le contraire : toute la journée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "car accident",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après l’accrochage, les deux conducteurs ont rempli un ___ ; chacun en a envoyé un exemplaire à son assurance.",
+       "options": [
+        "constat",
+        "contrat",
+        "certificat",
+        "devis"
+       ],
+       "point": {
+        "en": "Words of insurance",
+        "fr": "Les mots de l’assurance"
+       },
+       "why": {
+        "en": "« Un constat » is the form that the two drivers fill in together after an accident, « l’accrochage ». « Le contrat » is what you sign with « l’assurance » before any accident.",
+        "fr": "« Un constat » est le papier que les deux conducteurs remplissent ensemble après « l’accrochage ». « Le contrat », c’est ce que l’on signe avec « l’assurance », avant tout accident."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "leaving a studio flat",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En entrant dans le studio, j’ai versé 700 euros de ___ ; à mon départ, tout était propre, et la propriétaire m’a remboursé la somme entière.",
+       "options": [
+        "caution",
+        "loyer",
+        "charges",
+        "précaution"
+       ],
+       "point": {
+        "en": "Renting a flat",
+        "fr": "Louer un logement"
+       },
+       "why": {
+        "en": "The money paid « en entrant » and given back when the flat is clean is « la caution ». « Le loyer » is paid every month, and nobody pays it back.",
+        "fr": "La somme versée « en entrant » et rendue quand le logement est propre, c’est « la caution ». « Le loyer » se paie chaque mois, et personne ne le rembourse."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "message to the boss",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avec ses copains, Arthur dit : « Je suis crevé ! » Dans un mail poli à sa directrice, il écrit plutôt : « Je suis ___. »",
+       "options": [
+        "épuisé",
+        "claqué",
+        "vanné",
+        "naze"
+       ],
+       "point": {
+        "en": "Familiar or neutral word",
+        "fr": "Mot familier ou mot courant"
+       },
+       "why": {
+        "en": "For « un mail poli », you need a neutral word: « épuisé », very tired. « Claqué », « vanné » and « naze » are as familiar as « crevé »: keep them for friends.",
+        "fr": "Dans « un mail poli », il faut un mot courant : « épuisé », très fatigué. « Claqué », « vanné » et « naze » sont aussi familiers que « crevé » : on les garde pour les copains."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sore throat",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Élodie a si mal à la gorge qu’elle ne peut plus ___ : même l’eau ne passe pas.",
+       "options": [
+        "avaler",
+        "mâcher",
+        "digérer",
+        "goûter"
+       ],
+       "point": {
+        "en": "Saying what is wrong",
+        "fr": "Dire ce qui ne va pas"
+       },
+       "why": {
+        "en": "« Même l’eau ne passe pas »: nothing goes down her throat, she cannot « avaler ». « Mâcher » is what the teeth do, and « digérer » is the work of the stomach.",
+        "fr": "« Même l’eau ne passe pas » : rien ne descend dans la gorge, elle ne peut plus « avaler ». « Mâcher », c’est avec les dents, et « digérer », c’est le travail de l’estomac."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "neighbours’ dispute",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les deux voisins ont réglé leur désaccord à l’___ : inutile d’aller devant le juge.",
+       "options": [
+        "amiable",
+        "aimable",
+        "amicale",
+        "entente"
+       ],
+       "point": {
+        "en": "Everyday legal words",
+        "fr": "Les mots courants du droit"
+       },
+       "why": {
+        "en": "« À l’amiable »: by an agreement between the two people, without « le juge ». « Aimable » means kind; it looks like « amiable », but it is another word.",
+        "fr": "« À l’amiable » : par un accord entre les deux personnes, sans « le juge ». « Aimable » veut dire gentil ; il ressemble à « amiable », mais c’est un autre mot."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mistake at work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Toute l’équipe s’est trompée, mais c’est le stagiaire qui porte le ___ : la direction n’a convoqué que lui.",
+       "options": [
+        "chapeau",
+        "manteau",
+        "masque",
+        "casque"
+       ],
+       "point": {
+        "en": "Phrases with porter",
+        "fr": "Les expressions avec porter"
+       },
+       "why": {
+        "en": "« Porter le chapeau »: to be blamed for everybody, here for « toute l’équipe ». The other things can be worn too, but they do not make a fixed phrase with this meaning.",
+        "fr": "« Porter le chapeau », c’est être accusé à la place des autres, ici de « toute l’équipe ». Les autres objets se portent aussi, mais sans former une expression qui a ce sens."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "local library",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La panne de la chaudière a ___ la fermeture de la bibliothèque de quartier pendant trois jours.",
+       "options": [
+        "entraîné",
+        "abouti",
+        "résulté",
+        "découlé"
+       ],
+       "point": {
+        "en": "Verbs of cause",
+        "fr": "Les verbes de cause"
+       },
+       "why": {
+        "en": "« Entraîner » a thing: to cause it, with nothing between the verb and « la fermeture ». « Aboutir » needs « à », and « résulter » needs « de »: « la fermeture résulte de la panne ».",
+        "fr": "« Entraîner » quelque chose, c’est le causer, sans préposition devant « la fermeture ». « Aboutir » demande « à », et « résulter » demande « de » : « la fermeture résulte de la panne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "press conference",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Interrogée trois fois sur le coût du chantier, l’élue a ___ la question : elle a parlé de la météo.",
+       "options": [
+        "éludé",
+        "élucidé",
+        "tranché",
+        "soulevé"
+       ],
+       "point": {
+        "en": "What you can do with a question",
+        "fr": "Ce que l’on fait d’une question"
+       },
+       "why": {
+        "en": "She talked « de la météo »: she avoided the question, « éluder ». « Élucider » looks like it, but means something quite different: to make a thing clear.",
+        "fr": "Elle a parlé « de la météo » : elle a évité la question, c’est « éluder ». « Élucider » lui ressemble, mais veut dire tout autre chose : rendre clair ce qui ne l’était pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "literary essay",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Jamais nommée, la ville natale de l’autrice se lit pourtant en ___ dans chacun de ses romans.",
+       "options": [
+        "filigrane",
+        "exergue",
+        "aparté",
+        "préambule"
+       ],
+       "point": {
+        "en": "The phrases of an essay",
+        "fr": "Les formules de l’essai"
+       },
+       "why": {
+        "en": "« En filigrane », like the picture hidden inside a banknote: present, but never said, « jamais nommée ». « En exergue » is almost the opposite: placed at the top, where everybody sees it.",
+        "fr": "« En filigrane », comme le dessin caché dans un billet de banque : présent, mais jamais dit, « jamais nommée ». « En exergue » est presque le contraire : placé en tête, bien en vue."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "horse fair",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette foire aux chevaux se tient depuis des temps ___ : aucune archive n’en indique l’origine.",
+       "options": [
+        "immémoriaux",
+        "mémorables",
+        "mémoriels",
+        "inoubliables"
+       ],
+       "point": {
+        "en": "Words around memory",
+        "fr": "Autour de la mémoire"
+       },
+       "why": {
+        "en": "« Des temps immémoriaux » are so old that no memory of them is left: « aucune archive ». « Mémorable » is almost the opposite: worth remembering.",
+        "fr": "« Des temps immémoriaux » sont si anciens qu’on n’en a gardé aucun souvenir : « aucune archive ». « Mémorable » dit presque le contraire : digne de rester dans les mémoires."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "empty theatre",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dix-sept spectateurs le premier soir, neuf le lendemain : malgré ses trois vedettes, la pièce a fait un ___.",
+       "options": [
+        "four",
+        "tabac",
+        "carton",
+        "malheur"
+       ],
+       "point": {
+        "en": "Success and failure on stage",
+        "fr": "Succès et échec au théâtre"
+       },
+       "why": {
+        "en": "Seventeen people, then nine: it is a failure, « un four ». The trap: « faire un tabac », « faire un carton » and even « faire un malheur » all mean a great success.",
+        "fr": "Dix-sept personnes, puis neuf : c’est un échec, « un four ». Le piège : « faire un tabac », « faire un carton » et même « faire un malheur » parlent tous d’un grand succès."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "sewing workshop",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Encore onze costumes",
+      "text": "Dans trois jours, c’est la ____ (1) : jusqu’ici, la troupe n’a dansé que devant des fauteuils vides. À l’atelier de couture, il reste onze costumes à finir, et Rokia ne dort plus beaucoup.\n\nLe grand soir, elle ne sera pas assise avec le public. Elle attendra dans les ____ (2), derrière le rideau, avec du fil, une aiguille et des épingles. « Il y a toujours un bouton qui tombe au mauvais moment, dit-elle. L’an dernier, c’était celui d’un pantalon. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "première",
+        "répétition",
+        "reprise",
+        "critique"
+       ],
+       "point": {
+        "en": "The life of a show",
+        "fr": "La vie d’un spectacle"
+       },
+       "why": {
+        "en": "Until now, only « des fauteuils vides »; in three days, « le public »: it is « la première », the first evening of a show. « Les répétitions » are the work done before, in an empty theatre.",
+        "fr": "Jusqu’ici, seulement « des fauteuils vides » ; dans trois jours, « le public » : c’est « la première », le premier soir d’un spectacle. « Les répétitions », c’est le travail d’avant, dans une salle vide."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "coulisses",
+        "gradins",
+        "tribunes",
+        "guichets"
+       ],
+       "point": {
+        "en": "The places of a theatre",
+        "fr": "Les lieux d’une salle de spectacle"
+       },
+       "why": {
+        "en": "« Derrière le rideau », where the public never goes, are « les coulisses ». « Les gradins » and « les tribunes » are places for the public, and Rokia is not « avec le public ».",
+        "fr": "« Derrière le rideau », là où le public ne va pas, ce sont « les coulisses ». « Les gradins » et « les tribunes » sont des places pour le public, et Rokia n’est pas « avec le public »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hall of residence",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Du linge et des violons",
+      "text": "Construite en 1968, la résidence universitaire avait mal vieilli. Plutôt que de la démolir, la ville l’a entièrement ____ (1) : toit isolé, fenêtres neuves, cuisines refaites. Seuls les murs et quelques prénoms gravés dans l’escalier sont d’origine.\n\nLe loyer, lui, a été ____ (2) à la hausse : 340 euros par mois, contre 280 auparavant. En échange, l’ancienne laverie est devenue une salle de musique. La première semaine, trois étudiants y sont entrés avec leur linge sale."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "rénovée",
+        "renouvelée",
+        "restituée",
+        "rétablie"
+       ],
+       "point": {
+        "en": "Making a building new again",
+        "fr": "Remettre un bâtiment à neuf"
+       },
+       "why": {
+        "en": "« Toit isolé, fenêtres neuves, cuisines refaites »: an old building made like new is « rénové ». « Renouveler » is said of a contract, a passport or a team.",
+        "fr": "« Toit isolé, fenêtres neuves, cuisines refaites » : un vieux bâtiment remis à neuf est « rénové ». « Renouveler » se dit d’un contrat, d’un passeport ou d’une équipe."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "revu",
+        "remis",
+        "refait",
+        "rendu"
+       ],
+       "point": {
+        "en": "Shades of changer",
+        "fr": "Les nuances de changer"
+       },
+       "why": {
+        "en": "A price that is changed is « revu à la hausse » or « à la baisse »: here, from 280 to 340 euros. « Refait » is said of a thing made again, like « les cuisines », not of a rent.",
+        "fr": "Un prix que l’on change est « revu à la hausse » ou « à la baisse » : ici, de 280 à 340 euros. « Refait » se dit de ce que l’on fait de nouveau, comme « les cuisines », pas d’un loyer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "community garage",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Traduction simultanée",
+      "text": "Un consultant était venu dispenser ses lumières au garage solidaire. Il fallait, disait-il, tenir la « deadline » du 30 mai, puis recueillir du « feedback ». Samir, clé de douze en main, l’écouta avec une courtoisie suspecte. « Pour la date, dit-il enfin, parlons d’____ (1) : tout le monde comprendra, même ma mère. Quant à la suite, j’y vois un banal ____ (2) d’expérience. Le nôtre tient en une phrase : quand une voiture freine, les gens reviennent. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "échéance",
+        "expiration",
+        "urgence",
+        "ajournement"
+       ],
+       "point": {
+        "en": "A French word for deadline",
+        "fr": "Un équivalent de deadline"
+       },
+       "why": {
+        "en": "The date by which a thing must be done, here « le 30 mai », is « l’échéance » (or « la date limite »). « L’expiration » is the end of what was valid: a visa, a contract.",
+        "fr": "La date à laquelle une chose doit être faite, ici « le 30 mai », est « l’échéance » (ou « la date limite »). « L’expiration », c’est la fin de ce qui était valable : un visa, un contrat."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "retour",
+        "rendu",
+        "rappel",
+        "renvoi"
+       ],
+       "point": {
+        "en": "A French word for feedback",
+        "fr": "Un équivalent de feedback"
+       },
+       "why": {
+        "en": "For « feedback », French has « un retour » or « un retour d’expérience »: what people tell you after they have used a thing. « Un rappel » only repeats what you know already.",
+        "fr": "Pour « feedback », le français dispose de « retour » ou « retour d’expérience » : ce que les gens vous disent après usage. « Un rappel » répète seulement ce que l’on sait déjà."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

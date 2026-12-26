@@ -1,0 +1,91 @@
+{
+  "id": "dictation-b1-7",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 7,
+  "seconds": 720,
+  "theme": {
+    "en": "A description in the present: life in a neighbourhood library",
+    "fr": "Une description au présent : la vie d’une bibliothèque de quartier"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cobalt bookcase with rows of plain cream, coral and saffron books, two old rounded coral armchairs facing each other, a small round table with an open book and a folded newspaper without any writing, a saffron floor lamp giving a warm light. One short headline in bold cream letters at the top: \"À VOIX BASSE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La bibliothèque du quartier",
+  "text": "Dans mon quartier, | on ne va pas à la bibliothèque | seulement pour les livres. | Le matin, | des retraités y lisent le journal | en bavardant à voix basse. | L’après-midi, | Yann et ses camarades | s’installent à l’étage | pour faire leurs devoirs. | Odile, | la bibliothécaire, | sait ce que chacun aime lire. | Quand un lecteur hésite, | elle lui tend un roman | en souriant : | « Si vous ne l’aimez pas, | vous me le rapporterez demain. » | Personne ne l’a jamais fait. | La mairie voudrait agrandir la salle. | Moi, | j’espère seulement | qu’on gardera les vieux fauteuils, | où j’ai lu | mes plus belles histoires.",
+  "given": [
+    "Yann",
+    "Odile"
+  ],
+  "traps": [
+    {
+      "word": "y lisent",
+      "why": {
+        "en": "« Y » is a word on its own: it means “there”, at the library. The subject « des retraités » is plural, so the verb ends in -ent.",
+        "fr": "« Y » est un mot à part : il remplace « à la bibliothèque ». Le sujet « des retraités » est au pluriel : le verbe se termine par -ent."
+      }
+    },
+    {
+      "word": "en bavardant",
+      "why": {
+        "en": "After « en », the form in -ant never changes, even if several people are talking. You do not add an s.",
+        "fr": "Après « en », la forme en -ant ne change jamais, même si plusieurs personnes parlent. On n’ajoute pas de s."
+      }
+    },
+    {
+      "word": "s’installent",
+      "why": {
+        "en": "There are two parts in the subject, « Yann » and « ses camarades »: the verb is plural, with a silent -ent.",
+        "fr": "Le sujet a deux parties, « Yann » et « ses camarades » : le verbe est au pluriel, avec -ent, qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "leurs devoirs",
+      "why": {
+        "en": "Before a plural noun, « leurs » takes an s. School homework is « les devoirs », in the plural. Before a verb, « leur » never takes an s: « elle leur parle ».",
+        "fr": "Devant un nom au pluriel, « leurs » prend un s. Le travail d’école, ce sont « les devoirs », au pluriel. Devant un verbe, « leur » ne prend jamais de s : « elle leur parle »."
+      }
+    },
+    {
+      "word": "sait ce que",
+      "why": {
+        "en": "« Sait » comes from « savoir »: you could say « savait ». « Ce que » means « la chose que »: it is written with a c.",
+        "fr": "« Sait » vient du verbe « savoir » : on pourrait dire « savait ». « Ce que » veut dire « la chose que » : il s’écrit avec un c."
+      }
+    },
+    {
+      "word": "tend",
+      "why": {
+        "en": "The verb is « tendre »: with « elle », it keeps a silent d. Do not mix it up with « le temps » or « tant de livres ».",
+        "fr": "Le verbe est « tendre » : avec « elle », il garde un d muet. Il ne faut pas le confondre avec « le temps » ou « tant de livres »."
+      }
+    },
+    {
+      "word": "rapporterez",
+      "why": {
+        "en": "It is the future, as « demain » shows: with « vous », the ending is -rez. The conditional would be « vous rapporteriez ». Note the two p.",
+        "fr": "C’est le futur, comme le montre « demain » : avec « vous », la terminaison est -rez. Le conditionnel serait « vous rapporteriez ». Attention aux deux p."
+      }
+    },
+    {
+      "word": "ne l’a jamais fait",
+      "why": {
+        "en": "« L’a » is « le » + « a »: you could say « ne l’avait jamais fait ». « La » in one word is an article or a pronoun, and « là » shows a place.",
+        "fr": "« L’a », c’est « le » + « a » : on pourrait dire « ne l’avait jamais fait ». « La » en un mot est un article ou un pronom, et « là » indique un lieu."
+      }
+    },
+    {
+      "word": "voudrait",
+      "why": {
+        "en": "The town hall has a wish, not a decision: it is the conditional of « vouloir », in -ait. The future is « voudra ».",
+        "fr": "La mairie a un souhait, pas encore une décision : c’est le conditionnel de « vouloir », en -ait. Le futur est « voudra »."
+      }
+    },
+    {
+      "word": "vieux fauteuils",
+      "why": {
+        "en": "« Vieux » already ends with an x in the singular. « Fauteuil » is masculine: it ends in -euil, with one l, and not in -euille like « une feuille ».",
+        "fr": "« Vieux » a déjà un x au singulier. « Fauteuil » est masculin : il se termine par -euil, avec un seul l, et non par -euille comme « une feuille »."
+      }
+    }
+  ]
+}

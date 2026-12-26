@@ -1,0 +1,464 @@
+{
+  "id": "listening-delf-a2-1",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A2",
+  "n": 1,
+  "seconds": 1200,
+  "theme": {
+    "en": "A street sale in the rain, a boat trip, a concert at the swimming pool, an order at a caterer’s",
+    "fr": "Une braderie sous la pluie, une promenade en bateau, un concert à la piscine, une commande chez un traiteur"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a long cream buffet table seen slightly from above, with neat rows of small round sandwiches in saffron and coral, a cobalt serving dish with its dome lid half open, a small upright piano in cobalt at one end of the table, and a tiny coral tram on a curved cream rail in front. One short headline in bold cream letters, at the top right: \"LE BUFFET\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – Public announcements", "fr": "Exercice 1 – Des annonces publiques" },
+      "say": "Vous allez entendre six annonces dans des lieux publics. Pour chaque annonce, lisez la question, écoutez, puis choisissez la bonne réponse.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "transport",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "On a tram in Strasbourg", "fr": "Dans un tram, à Strasbourg" },
+            "lines": [
+              { "v": "f1", "t": "Mesdames, messieurs, bonjour. À cause de travaux, aucun tram ne s’arrête à la gare ce matin. Vous allez à la gare ? Descendez à l’arrêt Musée, puis marchez cinq minutes. Attention, il n’y a pas de bus de remplacement." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Comment peut-on aller à la gare ce matin ?",
+              "options": ["En finissant le trajet à pied.", "En prenant un bus de remplacement.", "En attendant le tram suivant."],
+              "points": 1,
+              "why": {
+                "en": "You get off at « Musée », « puis marchez cinq minutes »: the end of the journey is on foot. The voice says that « il n’y a pas de bus de remplacement », and no tram stops at the station.",
+                "fr": "On descend à l’arrêt Musée, « puis marchez cinq minutes » : on finit à pied. « Il n’y a pas de bus de remplacement », et aucun tram ne s’arrête à la gare."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "culture",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "At the public library, before closing time", "fr": "À la médiathèque, avant la fermeture" },
+            "lines": [
+              { "v": "m1", "t": "Chers lecteurs, la médiathèque ferme dans quinze minutes. Vous voulez emprunter un livre ou un film ? L’accueil est déjà fermé, mais vous pouvez utiliser les machines, à côté de l’escalier. Et pour rendre vos documents, il y a une grande boîte bleue, dans l’entrée. Bonne soirée !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Vous voulez emprunter un film. Où devez-vous aller ?",
+              "options": ["Près de l’escalier.", "À la boîte bleue.", "Au bureau d’accueil."],
+              "points": 1,
+              "why": {
+                "en": "To borrow something, you use « les machines, à côté de l’escalier ». The blue box is for giving things back (« pour rendre vos documents »), and « l’accueil est déjà fermé ».",
+                "fr": "Pour emprunter, il faut utiliser « les machines, à côté de l’escalier ». La boîte bleue sert à « rendre » les documents, et « l’accueil est déjà fermé »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "car",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "In an underground car park", "fr": "Dans un parking souterrain" },
+            "lines": [
+              { "v": "f3", "t": "Cette annonce est pour le conducteur d’une petite voiture grise. Vous êtes au deuxième sous-sol, place deux cent douze, juste à côté de la caisse. Vous êtes bien garé, mais les lumières de votre voiture sont encore allumées ! Merci de revenir vite." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce qu’on appelle ce conducteur ?",
+              "options": ["Il n’a pas éteint ses lumières.", "Il n’est pas bien garé.", "Il n’a pas payé sa place."],
+              "points": 1,
+              "why": {
+                "en": "The lights of his car « sont encore allumées », so he forgot to turn them off. He is « bien garé », and « la caisse » only tells him where his car is.",
+                "fr": "Les lumières de sa voiture « sont encore allumées » : il a oublié de les éteindre. Il est « bien garé », et « la caisse » indique seulement où se trouve sa voiture."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "travel",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "On a long-distance coach: the driver speaks", "fr": "Dans un autocar : le chauffeur parle aux voyageurs" },
+            "lines": [
+              { "v": "m3", "t": "Voilà, on fait une pause de vingt minutes. Tout le monde descend, s’il vous plaît ! Vos valises peuvent rester dans le coffre, il est fermé à clé. Par contre, prenez votre téléphone et votre argent, parce que le car reste ouvert. On repart pour Metz à onze heures dix." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que devez-vous faire pendant la pause ?",
+              "options": ["Garder votre argent sur vous.", "Sortir vos valises du car.", "Attendre assis à votre place."],
+              "points": 1,
+              "why": {
+                "en": "The driver says « prenez votre téléphone et votre argent », because « le car reste ouvert ». The suitcases « peuvent rester dans le coffre », and everybody gets off.",
+                "fr": "Le chauffeur dit « prenez votre téléphone et votre argent », parce que « le car reste ouvert ». Les valises « peuvent rester dans le coffre », et « tout le monde descend »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "town life",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "In the street, on the day of the big street sale", "fr": "Dans la rue, le jour de la braderie" },
+            "lines": [
+              { "v": "f2", "t": "Chers visiteurs, il commence à pleuvoir ! Pour le spectacle de danse, ne restez pas sur la place. Les danseurs vous attendent dans la salle des fêtes. On commence toujours à seize heures, et c’est toujours gratuit. Et dans la rue, la braderie continue jusqu’à dix-neuf heures !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui change pour le spectacle ?",
+              "options": ["L’endroit.", "L’heure.", "Le prix."],
+              "points": 1,
+              "why": {
+                "en": "Because of the rain, the dancers are not on the square, they are « dans la salle des fêtes »: the place changes. The time and the price are the same: « toujours à seize heures », « toujours gratuit ».",
+                "fr": "À cause de la pluie, les danseurs ne sont pas sur la place, ils sont « dans la salle des fêtes » : l’endroit change. Pour l’heure et le prix, le mot « toujours » montre que c’est comme avant."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "tourism",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "On the river bank: boat trips", "fr": "Au bord de la rivière : les promenades en bateau" },
+            "lines": [
+              { "v": "m2", "t": "Les visiteurs qui ont un billet pour le bateau de quatorze heures peuvent monter. Ce bateau est complet. Vous n’avez pas encore de billet ? Il reste des places à quinze heures trente. Attention, le dernier bateau, à dix-sept heures, est réservé à une école." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Vous n’avez pas de billet. À quelle heure pouvez-vous partir ?",
+              "options": ["À 14 h.", "À 15 h 30.", "À 17 h."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Without a ticket, « il reste des places à quinze heures trente ». The boat at two o’clock « est complet », and the one at five « est réservé à une école ».",
+                "fr": "Sans billet, « il reste des places à quinze heures trente ». Le bateau de quatorze heures « est complet », et celui de dix-sept heures « est réservé à une école »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – On the radio", "fr": "Exercice 2 – À la radio" },
+      "say": "Vous écoutez la radio locale. Pour chaque extrait, lisez les deux questions, écoutez, puis choisissez les bonnes réponses.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "heritage",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "Local radio in Chicoutimi: a guided tour", "fr": "Radio locale de Chicoutimi : une visite guidée" },
+            "lines": [
+              { "v": "f4", "t": "Samedi, à Chicoutimi, vous pouvez entrer dans l’ancienne imprimerie du centre-ville. Votre guide s’appelle Colette. Elle a soixante-dix-huit ans, et elle a fabriqué des journaux ici pendant trente ans ! Elle va vous montrer les vieilles machines et vous raconter ses souvenirs. La visite commence à dix heures et elle est gratuite. Mettez de bonnes chaussures, parce qu’il y a beaucoup d’escaliers. Et après, Colette offre le café !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Colette connaît-elle bien ce lieu ?",
+              "options": ["Elle y a travaillé très longtemps.", "Elle y a habité pendant trente ans.", "Elle y a réparé de vieilles machines."],
+              "points": 1,
+              "why": {
+                "en": "Colette « a fabriqué des journaux ici pendant trente ans »: it was her job. She will show the old machines, but nobody says that she repaired them or lived there.",
+                "fr": "Colette « a fabriqué des journaux ici pendant trente ans » : c’était son travail. Elle va montrer les vieilles machines, mais on ne dit pas qu’elle les a réparées ni qu’elle a habité là."
+              }
+            },
+            {
+              "q": "Quel conseil est-ce qu’on donne aux visiteurs ?",
+              "options": ["De bien choisir leurs chaussures.", "De payer leur billet avant samedi.", "D’apporter une boisson chaude."],
+              "points": 1,
+              "why": {
+                "en": "« Mettez de bonnes chaussures, parce qu’il y a beaucoup d’escaliers. » There is nothing to pay (the tour is « gratuite »), and it is Colette who « offre le café ».",
+                "fr": "« Mettez de bonnes chaussures, parce qu’il y a beaucoup d’escaliers. » La visite est « gratuite », et c’est Colette qui « offre le café »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "music",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "Local radio: Margaux talks about a concert", "fr": "Radio locale : Margaux présente un concert" },
+            "lines": [
+              { "v": "m4", "t": "Margaux, vendredi soir, vous organisez un concert un peu spécial…" },
+              { "v": "f2", "t": "Oui, à la piscine ! Simon et ses musiciens jouent à côté du bassin. Et le public, lui, écoute dans l’eau." },
+              { "v": "m4", "t": "Ah bon ? Et si on ne sait pas nager ?" },
+              { "v": "f2", "t": "Aucun problème, l’eau n’est pas profonde, et elle est chaude ! Vous apportez un maillot et une serviette, c’est tout." },
+              { "v": "m4", "t": "On peut acheter un billet à l’entrée ?" },
+              { "v": "f2", "t": "Non, il faut réserver avant, sur le site de la ville." },
+              { "v": "m4", "t": "Donc n’appelez pas la radio : nous n’avons pas de billets !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui est spécial dans ce concert ?",
+              "options": ["Le public est dans l’eau.", "Les musiciens sont dans l’eau.", "Le public joue avec les musiciens."],
+              "points": 1,
+              "why": {
+                "en": "« Le public, lui, écoute dans l’eau »: the listeners are in the pool. The musicians stay dry, « à côté du bassin », and only they play.",
+                "fr": "« Le public, lui, écoute dans l’eau. » Les musiciens, eux, ne sont pas dans l’eau : ils jouent « à côté du bassin »."
+              }
+            },
+            {
+              "q": "Où est-ce qu’on peut avoir une place ?",
+              "options": ["Sur Internet.", "À l’entrée.", "À la radio."],
+              "points": 1,
+              "why": {
+                "en": "« Il faut réserver avant, sur le site de la ville »: so on the Internet. You cannot buy a ticket at the door, and the radio says « nous n’avons pas de billets ».",
+                "fr": "« Il faut réserver avant, sur le site de la ville » : c’est donc sur Internet. On ne vend rien à l’entrée, et la radio dit « nous n’avons pas de billets »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "leisure",
+          "plays": 2,
+          "before": 15,
+          "after": 10,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "Local radio: the ice rink opens", "fr": "Radio locale : l’ouverture de la patinoire" },
+            "lines": [
+              { "v": "m1", "t": "Bonne nouvelle, la patinoire du port ouvre ce samedi, deux semaines plus tôt que l’année dernière. Il a gelé toutes les nuits, et la glace est prête ! L’entrée est gratuite, et vous pouvez louer des patins sur place, pour huit dollars. Attention, le stationnement est encore en travaux. Laissez votre auto à la maison et prenez l’autobus au centre-ville. Samedi, vous ne payez pas le trajet !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi la patinoire ouvre-t-elle plus tôt cette année ?",
+              "options": ["Parce que les nuits ont été froides.", "Parce que les travaux sont finis.", "Parce que la ville a des patins neufs."],
+              "points": 1,
+              "why": {
+                "en": "« Il a gelé toutes les nuits, et la glace est prête »: the cold weather made it possible. The works are not finished: the car park « est encore en travaux ».",
+                "fr": "« Il a gelé toutes les nuits, et la glace est prête » : c’est grâce au froid. Les travaux ne sont pas finis : le stationnement « est encore en travaux »."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui est gratuit samedi ?",
+              "options": ["L’entrée et l’autobus.", "L’entrée et les patins.", "Les patins et le stationnement."],
+              "points": 1,
+              "why": {
+                "en": "« L’entrée est gratuite », and for the bus, « vous ne payez pas le trajet ». The skates cost « huit dollars ».",
+                "fr": "« L’entrée est gratuite » et, pour l’autobus, « vous ne payez pas le trajet ». Les patins, eux, coûtent « huit dollars »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A voicemail", "fr": "Exercice 3 – Un message sur répondeur" },
+      "say": "Vous travaillez chez un traiteur, à Metz. Une cliente a laissé ce message sur le répondeur. Lisez les questions, écoutez, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "food order",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "A caterer’s voicemail: Brigitte changes her order", "fr": "Le répondeur d’un traiteur : Brigitte change sa commande" },
+            "lines": [
+              { "v": "f3", "t": "Bonjour, ici Brigitte Weber, de l’école de musique. J’ai commandé un buffet pour vendredi. Farid, notre professeur de piano, part à la retraite. Alors voilà, d’anciens élèves vont venir aussi : nous ne sommes plus vingt-cinq, mais trente-deux ! Et pour les petits pains, pas de saumon, finalement. Vous m’avez proposé du jambon, mais je préfère le fromage. Pour le dessert, ne faites rien : ma collègue Wassila prépare un gâteau. Vous pouvez livrer à dix-sept heures, mais entrez par le jardin, s’il vous plaît. Farid ne sait rien, et sa salle est juste à côté de la grande porte ! Ah, et envoyez-moi le nouveau prix par mail. J’ai des cours toute la journée, je ne réponds pas au téléphone. Merci beaucoup !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi l’école organise-t-elle une fête ?",
+              "options": ["Un professeur arrête de travailler.", "Un nouveau professeur arrive.", "L’école de musique a vingt-cinq ans."],
+              "points": 1,
+              "why": {
+                "en": "Farid « part à la retraite »: he stops working. « Vingt-cinq » is the first number of guests, not the age of the school.",
+                "fr": "Farid « part à la retraite » : il arrête de travailler. « Vingt-cinq », c’est le premier nombre d’invités, pas l’âge de l’école."
+              }
+            },
+            {
+              "q": "Pourquoi faut-il préparer un buffet plus grand ?",
+              "options": ["D’anciens élèves sont invités.", "Des parents d’élèves sont invités.", "Les professeurs viennent en famille."],
+              "points": 1,
+              "why": {
+                "en": "« D’anciens élèves vont venir aussi », so there are thirty-two people now. Brigitte does not talk about parents or families.",
+                "fr": "« D’anciens élèves vont venir aussi » : il y a maintenant trente-deux personnes. Brigitte ne parle pas des parents ni des familles."
+              }
+            },
+            {
+              "q": "Que devez-vous mettre dans les petits pains ?",
+              "options": ["Du fromage.", "Du jambon.", "Du saumon."],
+              "points": 1,
+              "why": {
+                "en": "Brigitte says « je préfère le fromage ». She does not want salmon any more (« pas de saumon, finalement »), and the ham was the caterer’s idea.",
+                "fr": "Brigitte dit « je préfère le fromage ». Elle ne veut plus de saumon (« pas de saumon, finalement »), et le jambon était une idée du traiteur."
+              }
+            },
+            {
+              "q": "Qui va faire le dessert ?",
+              "options": ["Wassila.", "Brigitte.", "Le traiteur."],
+              "points": 1,
+              "why": {
+                "en": "« Ma collègue Wassila prépare un gâteau. » Brigitte tells the caterer not to do it: « ne faites rien ».",
+                "fr": "« Ma collègue Wassila prépare un gâteau. » Au traiteur, Brigitte demande de ne rien faire pour le dessert : « ne faites rien »."
+              }
+            },
+            {
+              "q": "Pourquoi faut-il passer par le jardin ?",
+              "options": ["La fête est une surprise.", "La grande porte est fermée.", "La livraison dérange les cours."],
+              "points": 1,
+              "why": {
+                "en": "« Farid ne sait rien », and his room is near the big door: he must not see the buffet. Nobody says that this door is closed.",
+                "fr": "« Farid ne sait rien », et sa salle est près de la grande porte : il ne doit pas voir le buffet. On ne dit pas que cette porte est fermée."
+              }
+            },
+            {
+              "q": "Comment devez-vous répondre à Brigitte ?",
+              "options": ["En lui écrivant.", "En l’appelant.", "En allant à l’école."],
+              "points": 1,
+              "why": {
+                "en": "She wants the new price « par mail », so you must write to her. She cannot take calls: « je ne réponds pas au téléphone ».",
+                "fr": "Elle veut le nouveau prix « par mail » : il faut donc lui écrire. L’appeler ne sert à rien : « je ne réponds pas au téléphone »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Four dialogues", "fr": "Exercice 4 – Quatre dialogues" },
+      "say": "Vous allez entendre quatre dialogues. Pour chaque dialogue, choisissez la situation qui correspond. Attention : il y a six situations, mais seulement quatre dialogues.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "everyday life",
+          "layout": "match",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Four short conversations", "fr": "Quatre petites conversations" },
+            "dialogues": [
+              [
+                { "v": "f2", "t": "Julien, on va au cinéma avec Karim, ce soir. Tu viens avec nous ?" },
+                { "v": "m2", "t": "Ah, c’est gentil, mais demain, je me lève à cinq heures. Je préfère rester à la maison." },
+                { "v": "f2", "t": "Oh, dommage ! La prochaine fois, alors ?" },
+                { "v": "m2", "t": "Oui, la prochaine fois, c’est promis !" }
+              ],
+              [
+                { "v": "m1", "t": "Louise, tu as deux minutes ? Mon ordinateur est en panne, et j’ai une réunion à dix heures." },
+                { "v": "f1", "t": "Aïe ! Ce n’est vraiment pas le moment." },
+                { "v": "m1", "t": "Tu peux me prêter le tien ? Juste une heure !" },
+                { "v": "f1", "t": "D’accord, mais je le veux sur mon bureau à onze heures !" }
+              ],
+              [
+                { "v": "f3", "t": "Alors, Idriss, ton permis de conduire ?" },
+                { "v": "m2", "t": "Ça y est, mamie, je l’ai !" },
+                { "v": "f3", "t": "Bravo, mon grand ! Tu as bien travaillé, je suis fière de toi." },
+                { "v": "m2", "t": "Et maintenant, c’est moi le chauffeur de la famille !" }
+              ],
+              [
+                { "v": "f1", "t": "Bonjour, monsieur. J’ai acheté cette veste ici, hier, et regardez : elle est déjà déchirée !" },
+                { "v": "m3", "t": "Ah… Vous l’avez peut-être lavée à la machine ?" },
+                { "v": "f1", "t": "Mais je ne l’ai pas lavée ! Quatre-vingts euros pour une seule journée, ce n’est pas normal !" },
+                { "v": "m3", "t": "Bon, je vais voir avec ma directrice." }
+              ]
+            ]
+          },
+          "choices": [
+            "Féliciter quelqu’un",
+            "Annuler un rendez-vous",
+            "Se plaindre d’un achat",
+            "Refuser une invitation",
+            "Donner un conseil",
+            "Demander un service"
+          ],
+          "qs": [
+            {
+              "answer": 3,
+              "points": 1.5,
+              "why": {
+                "en": "A friend asks Julien to come to the cinema, and he says no politely: « c’est gentil, mais… », « Je préfère rester à la maison ». He cancels nothing: there was no appointment before.",
+                "fr": "On propose à Julien d’aller au cinéma, et il dit non poliment : « c’est gentil, mais… », « Je préfère rester à la maison ». Il n’annule rien : il n’avait pas de rendez-vous."
+              }
+            },
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "His computer does not work, so he asks Louise for hers: « Tu peux me prêter le tien ? » He does not want a piece of advice, he needs a computer.",
+                "fr": "Son ordinateur est en panne, alors il demande celui de Louise : « Tu peux me prêter le tien ? » Il ne cherche pas un conseil, il a besoin d’un ordinateur."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "Idriss has his driving licence, and his grandmother says « Bravo, mon grand ! » and « je suis fière de toi ».",
+                "fr": "Idriss a eu son permis, et sa grand-mère lui dit « Bravo, mon grand ! » et « je suis fière de toi »."
+              }
+            },
+            {
+              "answer": 2,
+              "points": 2,
+              "why": {
+                "en": "The jacket is one day old and « déjà déchirée »: the customer is not happy and says « ce n’est pas normal ! ».",
+                "fr": "La veste a un jour et elle est « déjà déchirée » : la cliente n’est pas contente et dit « ce n’est pas normal ! »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

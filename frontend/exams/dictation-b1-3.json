@@ -1,0 +1,85 @@
+{
+  "id": "dictation-b1-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 3,
+  "seconds": 720,
+  "theme": {
+    "en": "A story in the past: two strangers stuck between two floors",
+    "fr": "Un récit au passé : deux inconnus bloqués entre deux étages"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cutaway of a tall cream tower with a small cobalt lift cabin stopped halfway between two floors, its doors half open, one half of a big round coral birthday cake, the other half already eaten, standing inside it on a saffron box, thick round cables above, a simple staircase of blocks on the right, soft light from inside the cabin. One short headline in bold cream letters at the top: \"ENTRE DEUX ÉTAGES\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Une rencontre dans l’ascenseur",
+  "text": "Naïm prenait toujours l’escalier, | car il détestait les ascenseurs. | Ce matin-là, | cependant, | il portait un gros gâteau | pour l’anniversaire de Soraya, | sa collègue. | Entre le quatrième | et le cinquième étage, | la cabine s’est bloquée. | Naïm est devenu tout pâle. | « Respirez doucement, | ce n’est pas grave », | lui a dit l’inconnue | qui se tenait à côté de lui. | Elle s’appelait Inès | et travaillait dans la même tour | depuis des années. | Pour passer le temps, | ils ont parlé de leur enfance, | puis ils ont eu faim. | Quand on les a enfin délivrés, | il ne restait plus | que la moitié du gâteau.",
+  "given": [
+    "Naïm",
+    "Soraya",
+    "Inès"
+  ],
+  "traps": [
+    {
+      "word": "s’est bloquée",
+      "why": {
+        "en": "The verb is « se bloquer »: « s’est », with an s. The participle agrees with « la cabine », a feminine noun: we add an e that you do not hear.",
+        "fr": "Le verbe est « se bloquer » : « s’est », avec un s. Le participe s’accorde avec « la cabine », un nom féminin : on ajoute un e, qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "Respirez",
+      "why": {
+        "en": "She is giving advice to Naïm and says « vous » to him: this is the imperative, in -ez. Try « prendre »: she would say « prenez », and not « prendre ».",
+        "fr": "Elle donne un conseil à Naïm et le vouvoie : c’est l’impératif, en -ez. Essayez avec « prendre » : elle dirait « prenez », et non « prendre »."
+      }
+    },
+    {
+      "word": "l’inconnue",
+      "why": {
+        "en": "You cannot hear if it is a man or a woman. The next sentence tells you: « Elle s’appelait Inès ». So we add an e. Note the two n, as in « connaissance ».",
+        "fr": "On n’entend pas s’il s’agit d’un homme ou d’une femme. La phrase suivante le dit : « Elle s’appelait Inès ». On met donc un e. Attention aux deux n, comme dans « connaissance »."
+      }
+    },
+    {
+      "word": "à côté",
+      "why": {
+        "en": "Three accents in two words: « à », then « ô », then « é ». « La côte », without the last accent, is the seaside.",
+        "fr": "Trois accents en deux mots : « à », puis « ô », puis « é ». « La côte », sans le dernier accent, est le bord de la mer."
+      }
+    },
+    {
+      "word": "s’appelait",
+      "why": {
+        "en": "Two p, but only one l in the imparfait: « elle s’appelait ». In the present, « elle s’appelle » has two l, because the e before them is heard as « è ».",
+        "fr": "Deux p, mais un seul l à l’imparfait : « elle s’appelait ». Au présent, « elle s’appelle » a deux l, parce qu’on entend « è » juste avant."
+      }
+    },
+    {
+      "word": "leur enfance",
+      "why": {
+        "en": "« Enfance » is singular here, so « leur » has no s. If it were plural, you would hear a link with the sound z.",
+        "fr": "« Enfance » est ici au singulier : « leur » ne prend pas de s. Au pluriel, on entendrait une liaison, avec le son z."
+      }
+    },
+    {
+      "word": "faim",
+      "why": {
+        "en": "« Avoir faim » means wanting to eat: we write -aim, with the m of « famine ». « La fin », which sounds the same, is the end.",
+        "fr": "« Avoir faim », c’est vouloir manger : on écrit -aim, avec le m de « famine ». « La fin », qu’on entend de la même façon, est le contraire du début."
+      }
+    },
+    {
+      "word": "délivrés",
+      "why": {
+        "en": "With « avoir », the participle agrees with the object when the object comes before. Here it is « les »: Naïm and Inès, a man and a woman. So masculine plural: -és.",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément d’objet direct placé avant. Ici, c’est « les », Naïm et Inès, un homme et une femme : on met le masculin pluriel, -és."
+      }
+    },
+    {
+      "word": "moitié",
+      "why": {
+        "en": "This noun is feminine, but it does not take an e at the end. It is the same for « amitié » and « pitié ».",
+        "fr": "Ce nom est féminin, mais il ne prend pas de e à la fin. C’est pareil pour « amitié » et « pitié »."
+      }
+    }
+  ]
+}

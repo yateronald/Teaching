@@ -1,0 +1,88 @@
+{
+  "id": "dictation-brevet-1",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 1,
+  "seconds": 1200,
+  "theme": {
+    "en": "A literary story: leaving home at daybreak",
+    "fr": "Un récit littéraire : partir au petit jour"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cream house with closed cobalt shutters, a small coral suitcase standing on a path of rounded stones, a saffron sun just above a smooth cobalt sea, one little cream boat lying on the sand, soft early-morning light. One short headline in bold cream letters: \"LE DÉPART\". No people, no logo, no exam name, no other text.",
+  "title": "Le départ",
+  "text": "Ce matin-là, | toute la maison dormait. | Jeanne descendit l’escalier, | ses chaussures à la main, | et poussa la lourde porte | que son père avait repeinte | au printemps. | Encore humides de rosée, | les pierres de l’allée | brillaient dans le petit jour. | Elle s’arrêta un instant | devant les rosiers | que sa grand-mère avait plantés, | puis elle reprit sa marche. | Derrière elle, | les volets restaient clos : | personne ne l’avait entendue. | Au bout du chemin, | la mer apparut, | immense, | à peine ridée par le vent. | Les barques, | couchées sur le sable, | semblaient attendre la marée. | Jeanne posa sa valise, | ferma les yeux | et respira longuement. | Elle n’emportait presque rien : | quelques lettres, | une photographie jaunie | et l’odeur du sel, | qu’elle n’oublierait jamais.",
+  "given": ["Jeanne"],
+  "traps": [
+    {
+      "word": "descendit",
+      "why": {
+        "en": "This is the passé simple of « descendre »: it tells one completed action. With « il » or « elle », verbs in -endre end in -it, with a silent t and no circumflex accent.",
+        "fr": "C’est le passé simple de « descendre » : il raconte une action achevée. Avec « il » ou « elle », les verbes en -endre se terminent par -it, avec un t muet et sans accent circonflexe."
+      }
+    },
+    {
+      "word": "ses chaussures",
+      "why": {
+        "en": "These are Jeanne’s own shoes, so we need the possessive « ses ». You can check with the singular: « sa chaussure ». « Ces » would point at them: « cette chaussure ».",
+        "fr": "Ce sont les chaussures de Jeanne : il faut le possessif « ses ». On vérifie au singulier : « sa chaussure ». « Ces » servirait à les montrer : « cette chaussure »."
+      }
+    },
+    {
+      "word": "repeinte",
+      "why": {
+        "en": "With « avoir », the past participle agrees with the direct object when that object comes before the verb. Here « que » stands for « la porte »: feminine singular.",
+        "fr": "Avec « avoir », le participe passé s’accorde avec le complément d’objet direct placé avant le verbe. Ici, « que » remplace « la porte » : féminin singulier."
+      }
+    },
+    {
+      "word": "humides",
+      "why": {
+        "en": "What is wet? The stones, « les pierres », which come after the adjective. It is therefore plural, even though the noun has not been heard yet.",
+        "fr": "Qu’est-ce qui est humide ? « Les pierres », un nom placé après l’adjectif. Il faut donc le pluriel, même si l’on n’a pas encore entendu le nom."
+      }
+    },
+    {
+      "word": "brillaient",
+      "why": {
+        "en": "The subject is « les pierres », not « l’allée », the noun just before the verb. So the imparfait takes the plural ending -aient.",
+        "fr": "Le sujet est « les pierres », et non « l’allée », le nom qui précède le verbe. L’imparfait prend donc la terminaison du pluriel : -aient."
+      }
+    },
+    {
+      "word": "plantés",
+      "why": {
+        "en": "« Que » stands for « les rosiers », the direct object, and it comes before « avait ». The participle is therefore masculine plural. The subject « sa grand-mère » changes nothing.",
+        "fr": "« Que » remplace « les rosiers », complément d’objet direct placé avant « avait » : le participe est au masculin pluriel. Le sujet « sa grand-mère » ne change rien à l’accord."
+      }
+    },
+    {
+      "word": "clos",
+      "why": {
+        "en": "« Clos » means closed. The masculine always ends in a silent s, even in the singular: « un volet clos ». The feminine « close » lets you hear this consonant.",
+        "fr": "« Clos » veut dire fermé. Au masculin, il se termine toujours par un s muet, même au singulier : « un volet clos ». Le féminin « close » fait entendre cette consonne."
+      }
+    },
+    {
+      "word": "entendue",
+      "why": {
+        "en": "The direct object « l’ » comes before « avait » and stands for Jeanne. The participle is therefore feminine singular, with an e that you do not hear.",
+        "fr": "Le complément d’objet direct « l’ » est placé avant « avait » et remplace Jeanne. Le participe est donc au féminin singulier, avec un e qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "couchées",
+      "why": {
+        "en": "This past participle, used without a helping verb, works like an adjective. It agrees with « les barques »: feminine plural.",
+        "fr": "Ce participe passé, employé sans auxiliaire, s’accorde comme un adjectif avec « les barques » : féminin pluriel."
+      }
+    },
+    {
+      "word": "oublierait",
+      "why": {
+        "en": "This is the conditional: it tells the future seen from the past. Keep the e of the infinitive « oublier », even though it is no longer heard. The ending with « elle » is -ait.",
+        "fr": "C’est le conditionnel, qui exprime ici un futur vu depuis le passé. On garde le e de l’infinitif « oublier », même s’il ne s’entend plus, et la terminaison avec « elle » est -ait."
+      }
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "id": "reading-delf-b1-3",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B1",
+  "n": 3,
+  "seconds": 2700,
+  "theme": {
+    "en": "Two days away from the office with twenty colleagues, a museum visited by lantern light, life in a car-free district three years on",
+    "fr": "Deux jours loin du bureau avec vingt collègues, un musée que l’on visite à la lanterne, la vie dans un quartier sans voitures trois ans après"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large lantern in saffron and coral with a warm soft glow, standing in front of a tall cobalt arched door with round cream studs, a small folded cream carpet and an old key on the floor beside it, and a little block of flats with a green roof in the distance. Soft studio light, tidy still life. One short headline on the right in bold cream letters: LA LANTERNE. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: choosing a place", "fr": "Exercice 1 : choisir un lieu" },
+      "say": "Vous travaillez à Ottawa. Vous devez organiser un séminaire de deux jours pour un groupe de vingt personnes. Vous cherchez un lieu qui se trouve à moins d’une heure de route d’Ottawa, où les vingt participants peuvent dormir sur place, qui propose une activité en plein air et qui est accessible en fauteuil roulant, car l’un de vos collègues en utilise un. Lisez les quatre annonces. Pour chaque annonce et pour chaque critère, répondez « Oui » ou « Non ».",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "seminar-inn",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Auberge des Trois Pins",
+            "text": "Quittez Ottawa à 8 h, et vous boirez votre premier café avec nous à 8 h 40 ! Nos quatorze chambres à deux lits permettent de loger tout un groupe sous le même toit. Le matin, on travaille dans la grande salle, face au lac ; l’après-midi, on sort les canots, ou les raquettes quand la neige est là. La maison date de 1890, et elle a gardé son bel escalier de bois : il faut le monter pour rejoindre la salle et les chambres, car nous n’avons pas d’ascenseur."
+          },
+          "qs": [
+            {
+              "q": "À moins d’une heure de route d’Ottawa",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "You leave « à 8 h » and you arrive « à 8 h 40 »: the journey takes forty minutes.",
+                "fr": "On part « à 8 h » et on arrive « à 8 h 40 » : le trajet dure quarante minutes."
+              }
+            },
+            {
+              "q": "Vingt personnes peuvent dormir sur place",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Quatorze chambres à deux lits »: there is room for twenty-eight people.",
+                "fr": "« Quatorze chambres à deux lits » : il y a de la place pour vingt-huit personnes."
+              }
+            },
+            {
+              "q": "Activité en plein air",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "In the afternoon, you go out on the lake with « les canots », or for a walk in the snow with « les raquettes ».",
+                "fr": "L’après-midi, on va sur le lac avec « les canots », ou dans la neige avec « les raquettes »."
+              }
+            },
+            {
+              "q": "Accessible en fauteuil roulant",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "You must go up the « escalier de bois » to reach the meeting room and the bedrooms, and there is « pas d’ascenseur ».",
+                "fr": "Il faut monter l’« escalier de bois » pour aller dans la salle et les chambres, et il n’y a « pas d’ascenseur »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "seminar-chalets",
+          "doc": {
+            "kind": "text",
+            "look": "ad",
+            "title": "Domaine de la Petite Chute",
+            "text": "Chez nous, après le souper, personne ne reprend la voiture : onze chalets de deux lits attendent les équipes, à trois minutes de la salle de réunion. Nous sommes pourtant tout près de la capitale : quarante-cinq kilomètres, soit une demi-heure par l’autoroute. Entre deux réunions, un guide vous emmène écouter les oiseaux autour de l’étang. Tout a été refait l’an dernier : les portes sont larges, et vous ne trouverez plus une seule marche, ni dans la salle, ni dans les chalets, ni sur le sentier."
+          },
+          "qs": [
+            {
+              "q": "À moins d’une heure de route d’Ottawa",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "It is « une demi-heure par l’autoroute » from the capital.",
+                "fr": "C’est à « une demi-heure par l’autoroute » de la capitale."
+              }
+            },
+            {
+              "q": "Vingt personnes peuvent dormir sur place",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Onze chalets de deux lits »: that makes twenty-two beds.",
+                "fr": "« Onze chalets de deux lits » : cela fait vingt-deux lits."
+              }
+            },
+            {
+              "q": "Activité en plein air",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "A guide takes you outside to listen to the birds « autour de l’étang ».",
+                "fr": "Un guide vous emmène dehors pour écouter les oiseaux « autour de l’étang »."
+              }
+            },
+            {
+              "q": "Accessible en fauteuil roulant",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "« Les portes sont larges », and there is not « une seule marche ». This is the only place that meets your four criteria.",
+                "fr": "« Les portes sont larges », et il n’y a pas « une seule marche ». C’est le seul lieu qui respecte vos quatre critères."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "seminar-farm",
+          "doc": {
+            "kind": "text",
+            "look": "post",
+            "title": "Ferme Beauséjour",
+            "text": "On ne vient pas ici par hasard : depuis Ottawa, il faut compter une heure et demie, dont vingt minutes sur une petite route de campagne. Mais quel calme ! Vos collègues ramassent les légumes avec nous, puis ils les cuisinent pour tout le groupe. Notre fils se déplace en fauteuil, et nous avons pensé à lui partout, de la salle de réunion au potager. La ferme compte huit chambres doubles. Au-delà de seize personnes, nous vous réservons des lits dans une auberge du village voisin."
+          },
+          "qs": [
+            {
+              "q": "À moins d’une heure de route d’Ottawa",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "You need « une heure et demie » from Ottawa. The « vingt minutes » are only the last part, on the country road.",
+                "fr": "Il faut « une heure et demie » depuis Ottawa. Les « vingt minutes » sont seulement la partie sur la petite route."
+              }
+            },
+            {
+              "q": "Vingt personnes peuvent dormir sur place",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "The farm has room for sixteen people. The four others would sleep « dans une auberge du village voisin ».",
+                "fr": "La ferme peut loger seize personnes. Les quatre autres dormiraient « dans une auberge du village voisin »."
+              }
+            },
+            {
+              "q": "Activité en plein air",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The group picks vegetables in the garden: « Vos collègues ramassent les légumes avec nous ».",
+                "fr": "Le groupe travaille au potager : « Vos collègues ramassent les légumes avec nous »."
+              }
+            },
+            {
+              "q": "Accessible en fauteuil roulant",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The owners’ son uses a wheelchair, and they have « pensé à lui partout ».",
+                "fr": "Le fils des propriétaires est en fauteuil, et ils ont « pensé à lui partout »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "seminar-city",
+          "doc": {
+            "kind": "text",
+            "look": "ad",
+            "title": "Le Douzième",
+            "text": "Pourquoi quitter la ville ? Notre salle de réunion se trouve au cœur d’Ottawa, au douzième étage, avec une vue superbe sur la rivière. Ascenseur, portes automatiques, toilettes adaptées : tout le monde y circule librement, à pied ou en fauteuil. Pour souder votre équipe, choisissez un jeu d’énigmes au sous-sol ou un cours de cuisine dans notre atelier : hiver comme été, vous n’aurez jamais besoin de votre manteau. Le soir, vos collègues rentrent chez eux ou dorment dans l’un des trois hôtels de la rue, qui font une réduction à nos clients."
+          },
+          "qs": [
+            {
+              "q": "À moins d’une heure de route d’Ottawa",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "The room is « au cœur d’Ottawa »: you do not even leave the city.",
+                "fr": "La salle est « au cœur d’Ottawa » : on ne quitte même pas la ville."
+              }
+            },
+            {
+              "q": "Vingt personnes peuvent dormir sur place",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "There are no bedrooms: people go home or sleep in « l’un des trois hôtels de la rue ».",
+                "fr": "Il n’y a pas de chambres : on rentre chez soi ou on dort dans « l’un des trois hôtels de la rue »."
+              }
+            },
+            {
+              "q": "Activité en plein air",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 1, "points": 0.5,
+              "why": {
+                "en": "The game is « au sous-sol » and the cooking lesson is in a workshop: everything happens indoors, without « votre manteau ».",
+                "fr": "Le jeu est « au sous-sol » et le cours de cuisine dans un atelier : tout se passe à l’intérieur, sans « votre manteau »."
+              }
+            },
+            {
+              "q": "Accessible en fauteuil roulant",
+              "options": ["Oui", "Non"], "fixed": true, "answer": 0, "points": 0.5,
+              "why": {
+                "en": "There is an « ascenseur », and everybody can move about « à pied ou en fauteuil ».",
+                "fr": "Il y a un « ascenseur », et tout le monde circule « à pied ou en fauteuil »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: reading for information", "fr": "Exercice 2 : lire pour s’informer" },
+      "say": "Vous lisez cet article dans un magazine. Répondez aux questions.",
+      "points": 8,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "museum",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Tunis : le musée qui se réveille le soir",
+            "meta": [],
+            "text": "À 21 heures, quand les boutiques de la médina baissent leur rideau, une lourde porte bleue s’ouvre à Tunis. De juin à septembre, le musée des Artisans reçoit ses visiteurs trois soirs par semaine, jusqu’à minuit.\n\n« En juillet, l’après-midi, j’avais plus de gardiens que de visiteurs. Avec cette chaleur, qui aurait eu envie de sortir ? », se souvient Amina, la directrice. Impossible d’installer la climatisation dans ce palais ancien et fragile. Il y a quatre ans, elle a donc fait un essai. Elle espérait quatre-vingts personnes le premier soir ; il en est venu six cents.\n\nPendant ces soirées, presque toutes les lampes sont éteintes. Chacun reçoit une petite lanterne et choisit ce qu’il veut éclairer : un tapis, une clé, le visage d’une poupée. « Le jour, les gens traversent les salles en une demi-heure. La nuit, ils s’arrêtent devant chaque objet et ils parlent tout bas, comme s’ils étaient invités chez quelqu’un », explique Moussa, gardien depuis vingt ans. Lui qui avait peur de s’ennuyer la nuit est devenu la vedette du musée : dans la cour, il raconte la vie de ceux qui ont habité là.\n\nLe public a changé, lui aussi. Les touristes sont toujours là, mais on voit surtout des voisins, qui n’étaient jamais entrés dans le palais et qui viennent en famille. Fatou, étudiante en médecine, passe même devant les vitrines sans les regarder : « Chez moi, nous sommes six. Ici, je m’assois près de la fontaine et je révise. »\n\nCe succès a obligé l’équipe à s’organiser. Depuis l’an dernier, il faut réserver, car les vieux carreaux du sol commençaient à se casser sous les pas des visiteurs. Il a aussi fallu payer des employés de nuit : c’est le petit café de la cour qui permet de le faire.\n\nEt en hiver ? Amina a essayé, une fois, en décembre. « Le palais était magnifique, mais personne n’a quitté ses gants ! » Les soirées reprendront donc en juin, avec une nouveauté : une fois par mois, des artisans du quartier viendront travailler devant le public.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Amina a-t-elle décidé d’ouvrir le musée le soir ?",
+              "options": [
+                "L’été, il restait presque vide l’après-midi.",
+                "L’été, il manquait de gardiens l’après-midi.",
+                "L’été, il était plein de touristes l’après-midi."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« J’avais plus de gardiens que de visiteurs »: because of the heat, hardly anybody came. There were enough guards; it was the visitors who were missing.",
+                "fr": "« J’avais plus de gardiens que de visiteurs » : à cause de la chaleur, presque personne ne venait. Les gardiens étaient assez nombreux ; c’est le public qui manquait."
+              }
+            },
+            {
+              "q": "Comment s’est passée la première soirée ?",
+              "options": [
+                "Elle a dépassé les espoirs d’Amina.",
+                "Elle a réuni environ quatre-vingts personnes.",
+                "Elle a fini plus tard que prévu."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Amina « espérait quatre-vingts personnes », and « il en est venu six cents »: many more than she had hoped.",
+                "fr": "Amina « espérait quatre-vingts personnes », et « il en est venu six cents » : beaucoup plus que ce qu’elle attendait."
+              }
+            },
+            {
+              "q": "D’après Moussa, que font les visiteurs la nuit ?",
+              "options": [
+                "Ils prennent leur temps.",
+                "Ils touchent les objets.",
+                "Ils parlent plus fort."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "In the day, the visit takes « une demi-heure »; at night, « ils s’arrêtent devant chaque objet ». As for their voices, they keep them down: they speak « tout bas », that is, very quietly.",
+                "fr": "Le jour, la visite dure « une demi-heure » ; la nuit, « ils s’arrêtent devant chaque objet ». Quant aux voix, elles baissent : on parle « tout bas », comme chez quelqu’un."
+              }
+            },
+            {
+              "q": "Au début, Moussa était inquiet à l’idée de travailler le soir.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "He « avait peur de s’ennuyer ». Today, he tells stories in the courtyard and he is « la vedette du musée ».",
+                "fr": "Il « avait peur de s’ennuyer ». Aujourd’hui, il raconte des histoires dans la cour et il est « la vedette du musée »."
+              }
+            },
+            {
+              "q": "Pourquoi Fatou vient-elle au musée ?",
+              "options": [
+                "Pour étudier dans un endroit calme.",
+                "Pour écouter les histoires.",
+                "Pour sortir avec sa famille."
+              ],
+              "points": 1,
+              "why": {
+                "en": "There are six people in her home; near the fountain, « je révise ». Other visitors come « en famille », but Fatou wants to be away from hers for a while.",
+                "fr": "Chez elle, ils sont six ; près de la fontaine, « je révise ». D’autres visiteurs viennent « en famille », mais Fatou, elle, cherche surtout la tranquillité."
+              }
+            },
+            {
+              "q": "Pourquoi faut-il maintenant réserver sa visite ?",
+              "options": [
+                "Pour éviter d’abîmer le bâtiment.",
+                "Pour payer les employés de nuit.",
+                "Pour laisser la place aux voisins."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« Les vieux carreaux du sol commençaient à se casser »: too many people were walking on them. The night staff are paid thanks to the café, not thanks to the bookings.",
+                "fr": "« Les vieux carreaux du sol commençaient à se casser » : trop de gens marchaient dessus. Les employés de nuit sont payés grâce au café, et non grâce aux réservations."
+              }
+            },
+            {
+              "q": "L’hiver prochain, le musée organisera aussi des soirées.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "It was too cold in December (« personne n’a quitté ses gants »), so the evenings « reprendront donc en juin ».",
+                "fr": "En décembre, il faisait trop froid (« personne n’a quitté ses gants ») : les soirées « reprendront donc en juin »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: points of view", "fr": "Exercice 3 : des points de vue" },
+      "say": "Vous lisez cet article dans un journal. Répondez aux questions.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "eco-district",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Écoquartier : trois ans après, ils racontent",
+            "meta": [],
+            "text": "Des toits couverts d’herbe, des rues sans voitures, une buanderie commune dans chaque immeuble : il y a trois ans, les premiers habitants s’installaient aux Rives-Claires, un écoquartier de Rouen. Sur les affiches, tout le monde souriait. Et dans la vraie vie ?\n\nPaulette, 71 ans, a quitté une grande maison à la campagne pour un petit trois-pièces. Ses enfants, qui vivent loin, la croyaient folle. Elle ne regrette rien, même pas son jardin. « J’y passais mes journées sans voir personne. Ici, je partage un carré de légumes avec les voisins, et je connais le prénom de tout l’immeuble. »\n\nOusmane, lui, a failli repartir au bout de six mois. Cuisinier, il finit après minuit, quand il n’y a plus de bus, et sa voiture doit rester au parking, à l’entrée du quartier. « Dix minutes à pied sous la pluie, en pleine nuit… On a pensé à ceux qui travaillent dans un bureau, pas aux autres. » Il est resté pour ses jumeaux, qui jouent dehors sans danger.\n\nIrène connaît bien ces critiques : architecte, elle a dessiné une partie des immeubles, et elle y habite. « Nous avons livré de beaux bâtiments, mais nous avons oublié le mode d’emploi », reconnaît-elle. Le premier hiver, beaucoup de gens ouvraient leurs fenêtres tous les matins, comme dans leur ancien logement. Or, ici, l’air se renouvelle tout seul : la chaleur partait dehors, et les factures montaient. Depuis, des volontaires rendent visite aux nouveaux arrivants pour leur expliquer les bons gestes.\n\nÉtienne habite juste en face, de l’autre côté du boulevard. « C’est joli, bien sûr. Mais mon immeuble a soixante ans, et on y met un manteau pour regarder la télé. Avec le même argent, on aurait pu réparer tout mon quartier ! » Il reconnaît pourtant que le marché du samedi, ouvert à tous, a changé les choses : avant, on ne traversait jamais le boulevard ; maintenant, on se dit bonjour.\n\nÀ la mairie, on promet un minibus de nuit pour l’automne et des travaux chez Étienne dans deux ans. Paulette, elle, a sa propre idée du progrès. Le mois dernier, les machines de la buanderie sont tombées en panne. « Nous nous sommes retrouvés à douze autour d’une vieille bassine, avec du savon jusqu’aux coudes. C’était ma meilleure soirée de l’année ! »",
+            "source": "Journal de quartier"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce que Paulette apprécie le plus aux Rives-Claires ?",
+              "options": [
+                "Elle se sent beaucoup moins seule.",
+                "Elle n’a plus de jardin à cultiver.",
+                "Elle habite plus près de ses enfants."
+              ],
+              "points": 1,
+              "why": {
+                "en": "In the country, she spent her days « sans voir personne »; now she knows « le prénom de tout l’immeuble ». She still grows vegetables, and her children « vivent loin ».",
+                "fr": "À la campagne, elle passait ses journées « sans voir personne » ; maintenant, elle connaît « le prénom de tout l’immeuble ». Elle cultive encore des légumes, et ses enfants « vivent loin »."
+              }
+            },
+            {
+              "q": "Que reproche Ousmane à l’écoquartier ?",
+              "options": [
+                "Il n’est pas adapté à ses horaires.",
+                "Il n’a pas assez de places de parking.",
+                "Il n’est pas fait pour les enfants."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He finishes « après minuit, quand il n’y a plus de bus », and he thinks that the planners forgot people like him. He does have a place in the car park, but it is ten minutes’ walk from his home.",
+                "fr": "Il finit « après minuit, quand il n’y a plus de bus », et il pense qu’on a oublié les gens comme lui. Il a bien une place au parking, mais elle est à dix minutes à pied."
+              }
+            },
+            {
+              "q": "Ousmane a déménagé au bout de six mois.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "He « a failli repartir »: he almost left, but in the end « il est resté pour ses jumeaux ».",
+                "fr": "Il « a failli repartir » : il a presque quitté le quartier, mais finalement « il est resté pour ses jumeaux »."
+              }
+            },
+            {
+              "q": "Le premier hiver, pourquoi les factures ont-elles augmenté ?",
+              "options": [
+                "Les habitants connaissaient mal leur logement.",
+                "Les murs des immeubles laissaient passer le froid.",
+                "Les appareils de chauffage étaient en panne."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "People opened their windows « comme dans leur ancien logement », and the heat went out: nobody had given them « le mode d’emploi ». The article says nothing about bad walls or broken heating.",
+                "fr": "Les gens ouvraient leurs fenêtres « comme dans leur ancien logement », et la chaleur sortait : personne ne leur avait donné « le mode d’emploi ». L’article ne parle ni de mauvais murs, ni de chauffage en panne."
+              }
+            },
+            {
+              "q": "Selon Étienne, il aurait mieux valu…",
+              "options": [
+                "rénover des immeubles anciens.",
+                "construire un quartier plus grand.",
+                "créer un marché dans sa rue."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "His building is sixty years old and cold; « avec le même argent, on aurait pu réparer tout mon quartier ». The market already exists, and he admits that it has changed things.",
+                "fr": "Son immeuble a soixante ans et il y fait froid ; « avec le même argent, on aurait pu réparer tout mon quartier ». Le marché existe déjà, et Étienne reconnaît qu’il « a changé les choses »."
+              }
+            },
+            {
+              "q": "Le marché a rapproché les habitants des deux côtés du boulevard.",
+              "options": ["Vrai", "Faux"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "Before, « on ne traversait jamais le boulevard »; now, « on se dit bonjour ». Even Étienne, who is critical, says so.",
+                "fr": "Avant, « on ne traversait jamais le boulevard » ; maintenant, « on se dit bonjour ». Même Étienne, qui est critique, le dit."
+              }
+            },
+            {
+              "q": "Que montre l’histoire de la panne racontée par Paulette ?",
+              "options": [
+                "Une difficulté peut créer des liens.",
+                "Un lavage à la main est plus efficace.",
+                "Un matériel partagé s’abîme plus vite."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Twelve neighbours washed their clothes together, and it was her « meilleure soirée de l’année ». She is not complaining about the machines: she is talking about a good time spent together.",
+                "fr": "Douze voisins ont lavé leur linge ensemble, et c’était sa « meilleure soirée de l’année ». Elle ne se plaint pas des machines : elle parle d’un bon moment passé ensemble."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

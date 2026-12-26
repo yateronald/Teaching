@@ -1,0 +1,92 @@
+{
+  "id": "dictation-brevet-9",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 9,
+  "seconds": 1200,
+  "theme": {
+    "en": "A family story: going back to the childhood home after a flood",
+    "fr": "Un récit de famille : revenir dans la maison d’enfance après une inondation"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cream house with coral shutters standing on a small mound beside a wide, smooth cobalt river that curves around it, a few cream steps going down to the water, one fallen saffron branch lying across the path, low wet morning light. One short headline in bold cream letters at the top: \"LE FLEUVE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La maison au bord du fleuve",
+  "text": "Odile et Étienne étaient nés là, | dans cette maison blanche | que longeait le fleuve. | Ils en étaient partis à vingt ans | et n’y étaient jamais revenus. | Un matin, | une lettre d’Irène, | leur ancienne voisine, | leur était parvenue : | après des pluies interminables, | la crue était montée | jusqu’aux marches du perron. | Ils accoururent le dimanche suivant. | L’eau s’était retirée. | La vigne était tombée sur le banc, | des branches s’étaient échouées | au milieu de l’allée, | mais les murs étaient restés debout. | Dans la cuisine, | les traits de crayon | qui marquaient la taille des enfants | ne s’étaient pas effacés. | Odile s’en approcha, | émue, | et posa la main sur le plus haut. | « Nous voilà rentrés », | dit doucement son frère.",
+  "given": [
+    "Odile",
+    "Étienne",
+    "Irène"
+  ],
+  "traps": [
+    {
+      "word": "nés",
+      "why": {
+        "en": "With « être », the participle agrees with the subject, « Odile et Étienne ». A feminine and a masculine together make a masculine plural.",
+        "fr": "Avec « être », le participe s’accorde avec le sujet, « Odile et Étienne ». Un féminin et un masculin réunis donnent un masculin pluriel."
+      }
+    },
+    {
+      "word": "partis",
+      "why": {
+        "en": "The subject « ils » is masculine plural. The s cannot be heard, but the verb « étaient » reminds you of it.",
+        "fr": "Le sujet « ils » est au masculin pluriel. Le s ne s’entend pas, mais le verbe « étaient » le rappelle."
+      }
+    },
+    {
+      "word": "n’y étaient",
+      "why": {
+        "en": "« N’ » is the first half of « ne… jamais », and « y » stands for « dans cette maison »: « ils n’étaient jamais revenus là ». Do not write « ni ».",
+        "fr": "« N’ » est la première partie de « ne… jamais » et « y » remplace « dans cette maison » : « ils n’étaient jamais revenus là ». Il ne faut pas écrire « ni »."
+      }
+    },
+    {
+      "word": "parvenue",
+      "why": {
+        "en": "What had reached them? The letter. The subject « une lettre » is far from the verb, separated from it by « leur ancienne voisine »: feminine singular all the same.",
+        "fr": "Qu’est-ce qui leur était parvenu ? La lettre. Le sujet « une lettre » est loin du verbe, séparé de lui par « leur ancienne voisine » : l’accord se fait quand même au féminin singulier."
+      }
+    },
+    {
+      "word": "la crue était montée",
+      "why": {
+        "en": "« Une crue » is the rise of a river: a feminine noun in -ue. With « être », the participle takes its gender: « montée ».",
+        "fr": "« Une crue » est la montée des eaux d’un fleuve : c’est un nom féminin en -ue. Avec « être », le participe prend son genre : « montée »."
+      }
+    },
+    {
+      "word": "échouées",
+      "why": {
+        "en": "« S’échouer », to run aground, goes with « être ». The participle agrees with « des branches »: feminine plural.",
+        "fr": "« S’échouer » se conjugue avec « être ». Le participe s’accorde avec « des branches » : féminin pluriel."
+      }
+    },
+    {
+      "word": "restés debout",
+      "why": {
+        "en": "« Restés » agrees with « les murs », but « debout » is an adverb: it never changes.",
+        "fr": "« Restés » s’accorde avec « les murs », mais « debout » est un adverbe : il ne change jamais."
+      }
+    },
+    {
+      "word": "effacés",
+      "why": {
+        "en": "The subject is « les traits de crayon », not « la taille »: masculine plural. The verb « s’effacer » goes with « être ».",
+        "fr": "Le sujet est « les traits de crayon », et non « la taille » : masculin pluriel. Le verbe « s’effacer » se conjugue avec « être »."
+      }
+    },
+    {
+      "word": "émue",
+      "why": {
+        "en": "Placed between two commas, the participle describes Odile: it agrees with her and takes a silent e.",
+        "fr": "Placé entre deux virgules, le participe se rapporte à Odile : il s’accorde avec elle et prend un e qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "Nous voilà rentrés",
+      "why": {
+        "en": "There is no verb « être », but « rentrés » still describes « nous », that is a brother and a sister: masculine plural.",
+        "fr": "Le verbe « être » n’est pas exprimé, mais « rentrés » se rapporte à « nous », c’est-à-dire à un frère et à une sœur : masculin pluriel."
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
 import { LEVELS, tx, type CourseAbout, type Lang, type Lesson } from './types';
 import { allLevelPages, categoryLevelPath, levelPath } from './levels';
 import { GAMES, gamePath, gamesPath } from './games/meta';
-import { TEXTS, practicePath, readingPath, textPath } from './practice/meta';
+import { SKILLS, TEXTS, practicePath, readingPath, textPath } from './practice/meta';
 import { MISSIONS, missionPath } from './practice/missions';
 import { LISTENING, exercisePath, listeningPath } from './practice/listening/catalog';
 import { checkText } from './practice/model';
@@ -30,6 +30,7 @@ import { registerDialogue } from './practice/dialogues/registry';
 import type { Dialogue } from './practice/dialogues/types';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './practice/dictation/catalog';
 import { DRILLS, drillPath, drillsPath } from './practice/drills/meta';
+import { seriesListPath } from './practice/exams/meta';
 import { checkDrill } from './practice/drills/check';
 import { registerDrill } from './practice/drills/registry';
 import type { Drill } from './practice/drills/types';
@@ -173,5 +174,6 @@ export function learnPages(): LearnPage[] {
   DICTATIONS.forEach(d => both(l => dictationCoursePath(d, l), '0.7'));
   (['grammar', 'vocabulary'] as const).forEach(skill => both(l => drillsPath(skill, l), '0.8'));
   DRILLS.forEach(d => both(l => drillPath(d, l), '0.7'));
+  SKILLS.forEach(s => both(l => seriesListPath(s.id, l), '0.7'));
   return pages;
 }

@@ -1,0 +1,435 @@
+{
+  "id": "grammar-tcf-17",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 17,
+  "seconds": 900,
+  "theme": {
+    "en": "A craft bakery, a tourist office, a software company and a medical laboratory: from everyday requests to elegant letters",
+    "fr": "Une boulangerie artisanale, un office de tourisme, une société de logiciels et un laboratoire d’analyses : de la demande de tous les jours à la lettre élégante"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large rounded cobalt computer screen made of stacked blocks showing only a thick saffron circular arrow, a coral gear and a cream gear leaning against it, a few small cream cubes rising like steps on the left side, soft studio light. One short headline in bold cream letters, at the top right: \"MISE À JOUR\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "help",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nous ne peuvons pas]] [[venir samedi,]] [[mais Zoé et Marc]] [[veulent bien vous aider]].",
+              "answer": 0,
+              "fix": "Nous ne pouvons pas",
+              "point": {
+                "en": "Pouvoir and vouloir",
+                "fr": "Pouvoir et vouloir"
+              },
+              "why": {
+                "en": "With « nous » and « vous », the verb keeps « -ou- »: « nous pouvons », « vous voulez ». The other persons have « -eu- »: « je peux », « ils peuvent », « ils veulent ».",
+                "fr": "Avec « nous » et « vous », le verbe garde « -ou- » : « nous pouvons », « vous voulez ». Les autres personnes ont « -eu- » : « je peux », « ils peuvent », « ils veulent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "bakery",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dans la boulangerie de Clémence, les tartes sont très ___.",
+              "options": [
+                "bonnes",
+                "bons",
+                "bonne",
+                "bon"
+              ],
+              "point": {
+                "en": "Agreement of the adjective",
+                "fr": "L’accord de l’adjectif"
+              },
+              "why": {
+                "en": "« Les tartes » is feminine plural, so the adjective is « bonnes ». « Bons » is masculine plural: « les gâteaux sont bons ».",
+                "fr": "« Les tartes » est féminin pluriel : l’adjectif est « bonnes ». « Bons » est masculin pluriel : « les gâteaux sont bons »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "directions",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous êtes à l’office de tourisme. La gare est de l’autre côté de la rue. Vous dites à un visiteur :",
+              "options": [
+                "La gare est en face de l’office.",
+                "La gare est en face l’office.",
+                "La gare est en face à l’office.",
+                "La gare est à droite de l’office."
+              ],
+              "point": {
+                "en": "Prepositions of place",
+                "fr": "Les prépositions de lieu"
+              },
+              "why": {
+                "en": "« En face » means on the other side of the street, and it is followed by « de »: « en face de l’office ». « À droite » is on the same side.",
+                "fr": "De l’autre côté de la rue, c’est « en face », avec « de » : « en face de l’office ». « À droite », c’est du même côté."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "visits",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Pour visiter le château en été, **il faut réserver** deux jours avant.",
+              "options": [
+                "vous devez réserver",
+                "vous pouvez réserver",
+                "vous voulez réserver",
+                "vous venez de réserver"
+              ],
+              "point": {
+                "en": "Il faut, devoir",
+                "fr": "Il faut, devoir"
+              },
+              "why": {
+                "en": "« Il faut » + infinitive says that something is necessary, like « vous devez ». « Vous pouvez réserver » would leave you the choice.",
+                "fr": "« Il faut » + infinitif dit qu’une chose est obligatoire, comme « vous devez ». « Vous pouvez réserver » vous laisserait le choix."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "work-abroad",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Marc connaît très bien Genève : il ___ a travaillé pendant six ans.",
+              "options": [
+                "y",
+                "en",
+                "là",
+                "lui"
+              ],
+              "point": {
+                "en": "The pronoun y: a place",
+                "fr": "Le pronom y : un lieu"
+              },
+              "why": {
+                "en": "« Y » replaces the place where he worked: « il a travaillé à Genève », « il y a travaillé ». « En » would replace the place he comes from: « il en vient ».",
+                "fr": "« Y » remplace le lieu où il a travaillé : « il a travaillé à Genève », « il y a travaillé ». « En » remplacerait le lieu d’où il vient : « il en vient »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "weekend",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Samedi prochain,]] [[nous irons à la mer]] [[s’il fera beau]] [[et nous mangerons sur la plage]].",
+              "answer": 2,
+              "fix": "s’il fait beau",
+              "point": {
+                "en": "Simple future, but not after si",
+                "fr": "Le futur simple, mais pas après si"
+              },
+              "why": {
+                "en": "After « si », a condition for the future stays in the present: « s’il fait beau ». The simple future is for the result: « nous irons », « nous mangerons ».",
+                "fr": "Après « si », la condition reste au présent : « s’il fait beau ». Le futur simple sert pour le résultat : « nous irons », « nous mangerons »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "appointment",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous avez rendez-vous au laboratoire d’analyses. Au téléphone, vous demandez quels papiers sont nécessaires :",
+              "options": [
+                "Je voudrais savoir ce que je dois apporter.",
+                "Je voudrais savoir qu’est-ce que je dois apporter.",
+                "Je voudrais savoir que je dois apporter.",
+                "Je voudrais savoir ce qui je dois apporter."
+              ],
+              "point": {
+                "en": "Indirect question: ce que",
+                "fr": "L’interrogation indirecte : ce que"
+              },
+              "why": {
+                "en": "After « je voudrais savoir », « qu’est-ce que » becomes « ce que »: « ce que je dois apporter ». « Ce qui » would be the subject of a verb: « ce qui est nécessaire ».",
+                "fr": "Après « je voudrais savoir », « qu’est-ce que » devient « ce que » : « ce que je dois apporter ». « Ce qui » serait le sujet d’un verbe : « ce qui est nécessaire »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "colleagues",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Zoé travaille avec un informaticien ___ le frère est pâtissier.",
+              "options": [
+                "dont",
+                "qui",
+                "que",
+                "lequel"
+              ],
+              "point": {
+                "en": "Dont: the link of possession",
+                "fr": "Dont : le lien de possession"
+              },
+              "why": {
+                "en": "We say « le frère de l’informaticien », and « dont » contains this « de »: « un informaticien dont le frère est pâtissier ». « Qui » would be the subject: « un informaticien qui fait des gâteaux ».",
+                "fr": "On dit « le frère de l’informaticien », et « dont » contient ce « de » : « un informaticien dont le frère est pâtissier ». « Qui » serait le sujet : « un informaticien qui fait des gâteaux »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "instructions",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Notez votre numéro]] [[pour ne l’oublier pas :]] [[on vous le demandera]] [[à l’accueil du laboratoire]].",
+              "answer": 1,
+              "fix": "pour ne pas l’oublier :",
+              "point": {
+                "en": "Purpose: pour, afin de + negative infinitive",
+                "fr": "Le but : pour, afin de + infinitif négatif"
+              },
+              "why": {
+                "en": "Before an infinitive, « ne » and « pas » stay together: « pour ne pas l’oublier », « afin de ne pas l’oublier ». They go around the verb only when it is conjugated: « je ne l’oublie pas ».",
+                "fr": "Devant un infinitif, « ne » et « pas » restent ensemble : « pour ne pas l’oublier », « afin de ne pas l’oublier ». Ils entourent le verbe seulement quand il est conjugué : « je ne l’oublie pas »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "boat-trip",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**L’excursion en bateau n’est toujours pas complète.**",
+              "options": [
+                "Il reste encore des places pour l’excursion.",
+                "Il reste parfois des places pour l’excursion.",
+                "Il ne reste jamais de places pour l’excursion.",
+                "Il ne reste plus de places pour l’excursion."
+              ],
+              "point": {
+                "en": "Toujours pas, pas toujours",
+                "fr": "Toujours pas, pas toujours"
+              },
+              "why": {
+                "en": "The place of the adverb changes the meaning: « toujours pas complète » means that up to now the trip is not full, so « il reste encore des places ». « Pas toujours complète » would mean that it is full on some days only: « il reste parfois des places ».",
+                "fr": "La place de l’adverbe change le sens : « toujours pas complète » indique que, jusqu’à maintenant, l’excursion n’est pas pleine : « il reste encore des places ». « Pas toujours complète » voudrait dire qu’elle est pleine certains jours seulement : « il reste parfois des places »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "prices",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Les tarifs ___ vous faites référence dans votre courriel ne sont plus en vigueur.",
+              "options": [
+                "auxquels",
+                "auxquelles",
+                "desquels",
+                "dont"
+              ],
+              "point": {
+                "en": "Auquel, auxquels: relative with à",
+                "fr": "Auquel, auxquels : le relatif avec à"
+              },
+              "why": {
+                "en": "We say « faire référence à » something: « à » + « lesquels » gives « auxquels », masculine like « les tarifs ». « Dont » goes with « de »: « les tarifs dont vous parlez ».",
+                "fr": "On dit « faire référence à » quelque chose : « à » + « lesquels » donne « auxquels », au masculin comme « les tarifs ». « Dont » va avec « de » : « les tarifs dont vous parlez »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "hygiene",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Avant de toucher aux échantillons,]] [[Solène et sa collègue]] [[ont mis une blouse]] [[et se sont lavées les mains]].",
+              "answer": 3,
+              "fix": "et se sont lavé les mains",
+              "point": {
+                "en": "Participle of reflexive verbs",
+                "fr": "Le participe des verbes pronominaux"
+              },
+              "why": {
+                "en": "What did they wash? « Les mains », a direct object placed after the verb: the participle does not agree, « elles se sont lavé les mains ». Without this object, it does: « elles se sont lavées ».",
+                "fr": "Elles ont lavé quoi ? « Les mains », un complément direct placé après le verbe : le participe ne s’accorde pas, « elles se sont lavé les mains ». Sans ce complément, il s’accorde : « elles se sont lavées »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "staff",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Toute l’équipe a approuvé le nouveau logiciel, **hormis** deux développeurs.",
+              "options": [
+                "à l’exception de",
+                "à commencer par",
+                "en compagnie de",
+                "sous la pression de"
+              ],
+              "point": {
+                "en": "Hormis",
+                "fr": "Hormis"
+              },
+              "why": {
+                "en": "« Hormis » means « sauf », « à l’exception de »: two developers did not approve it. « À commencer par » would say the opposite: they were the first to approve.",
+                "fr": "« Hormis » signifie « sauf », « à l’exception de » : deux développeurs n’ont pas approuvé. « À commencer par » dirait le contraire : ils auraient été les premiers à approuver."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "breakdown",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les développeurs accoururent,]] [[relurent le code ligne à ligne]] [[et résoudirent le problème]] [[avant le lever du jour]].",
+              "answer": 2,
+              "fix": "et résolurent le problème",
+              "point": {
+                "en": "Irregular passé simple",
+                "fr": "Le passé simple irrégulier"
+              },
+              "why": {
+                "en": "The passé simple of « résoudre » is « il résolut, ils résolurent », in « -u- » like « ils relurent ». « Résoudirent » copies regular verbs such as « ils rendirent ».",
+                "fr": "Le passé simple de « résoudre » est « il résolut, ils résolurent », en « -u- » comme « ils relurent ». « Résoudirent » imite à tort des verbes comme « ils rendirent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "report",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Hier, le site de votre entreprise a failli tomber en panne. Dans un compte rendu soigné, vous écrivez :",
+              "options": [
+                "Il s’en est fallu de peu que le site ne tombe en panne.",
+                "Il s’en est fallu de beaucoup que le site ne tombe en panne.",
+                "Il s’en est fallu de peu que le site est tombé en panne.",
+                "Il en a fallu de peu que le site ne tombe en panne."
+              ],
+              "point": {
+                "en": "Il s’en faut de peu que",
+                "fr": "Il s’en faut de peu que"
+              },
+              "why": {
+                "en": "« Il s’en est fallu de peu que » + subjunctive means that something almost happened, like « a failli tomber ». « De beaucoup » would mean that the site was very far from breaking down.",
+                "fr": "« Il s’en est fallu de peu que » + subjonctif signifie qu’une chose est presque arrivée, comme « a failli tomber ». « De beaucoup » voudrait dire que le site en était très loin."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "research",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le laboratoire n’avait plus d’argent : **force lui fut de** renoncer à ses recherches.",
+              "options": [
+                "il fut bien obligé de",
+                "il eut le courage de",
+                "il n’eut pas la force de",
+                "on l’empêcha de justesse de"
+              ],
+              "point": {
+                "en": "Force est de",
+                "fr": "Force est de"
+              },
+              "why": {
+                "en": "In « force est de », « force » means necessity, not strength: « force lui fut de renoncer », the laboratory had no other choice. The same phrase is found in « force est de constater ».",
+                "fr": "Dans « force est de », « force » signifie la nécessité, et non l’énergie : « force lui fut de renoncer », le laboratoire n’avait pas d’autre choix. On retrouve l’expression dans « force est de constater »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "recipe",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "___ prétendent que la recette viendrait du village voisin ; Émile, le boulanger, s’en amuse.",
+              "options": [
+                "D’aucuns",
+                "Plus d’un",
+                "Quiconque",
+                "Tout un chacun"
+              ],
+              "point": {
+                "en": "D’aucuns",
+                "fr": "D’aucuns"
+              },
+              "why": {
+                "en": "« D’aucuns » is a literary word for « certains », and it goes with the plural « prétendent ». « Plus d’un » has nearly the same meaning, but its verb is in the singular: « plus d’un prétend ».",
+                "fr": "« D’aucuns » est un mot littéraire pour « certains », et il va avec le pluriel « prétendent ». « Plus d’un » a presque le même sens, mais son verbe est au singulier : « plus d’un prétend »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "offer",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "On veut racheter la boulangerie que vous tenez de vos parents. Dans une lettre au style soutenu, vous refusez, même pour une très grosse somme. Vous écrivez :",
+              "options": [
+                "Je ne la vendrai pas, fût-ce à prix d’or.",
+                "Je ne la vendrai pas, fut-ce à prix d’or.",
+                "Je ne la vendrai pas, ne fût-ce qu’à prix d’or.",
+                "Je ne la vendrai pas, fusse à prix d’or."
+              ],
+              "point": {
+                "en": "Fût-ce, ne fût-ce que",
+                "fr": "Fût-ce, ne fût-ce que"
+              },
+              "why": {
+                "en": "« Fût-ce » (even if it were) is the imperfect subjunctive of « être », third person, with a circumflex. « Ne fût-ce que » has another meaning, « if only »: « recevez-moi, ne fût-ce qu’un instant ».",
+                "fr": "« Fût-ce » (même si c’était) est le subjonctif imparfait de « être », à la troisième personne, avec un accent circonflexe. « Ne fût-ce que » a un autre sens, « ne serait-ce que » : « recevez-moi, ne fût-ce qu’un instant »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

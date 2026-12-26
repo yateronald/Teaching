@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-a1-2",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "A1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A full bus, a trip to Montréal, a Spanish teacher, a cake at a friend’s place",
+  "fr": "Un bus plein, un voyage à Montréal, un professeur d’espagnol, un gâteau chez une amie"
+ },
+ "cover": "A toy city bus in cobalt with its side open like a doll’s house: inside, two rows of saffron and coral seats, one small cream handbag left on a seat, cream wheels, and a row of simple cream and coral houses behind. One short headline in bold cream letters, at the top: \"DANS LE BUS\". 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. No people, no logo, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Trouvez cette partie.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "airport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Anaïs part à Montréal.]] [[À l’aéroport,]] [[elle montre son passeport]] [[et elle prend le bateau]].",
+       "answer": 3,
+       "fix": "et elle prend l’avion",
+       "point": {
+        "en": "The means of transport",
+        "fr": "Les moyens de transport"
+       },
+       "why": {
+        "en": "At the airport, « à l’aéroport », you take a plane: « l’avion ». « Le bateau » goes on the water: you take it in a port.",
+        "fr": "« À l’aéroport », on prend « l’avion ». « Le bateau » va sur l’eau : on le prend au port."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "classroom",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[En classe,]] [[Manon fait une question]] [[à sa professeure :]] [[« Il y a un examen lundi ? »]]",
+       "answer": 1,
+       "fix": "Manon pose une question",
+       "point": {
+        "en": "Poser une question",
+        "fr": "Poser une question"
+       },
+       "why": {
+        "en": "To ask a question is « poser une question » in French. « Faire » goes with an exercise or homework: « faire un exercice ».",
+        "fr": "En français, on dit « poser une question ». Le verbe « faire » va avec un exercice ou les devoirs : « faire un exercice »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "vegetable stall",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Bonne nuit, madame !]] [[Je voudrais]] [[un kilo de carottes]] [[et une salade, s’il vous plaît]].",
+       "answer": 0,
+       "fix": "Bonjour, madame !",
+       "point": {
+        "en": "Saying hello, saying good night",
+        "fr": "Dire bonjour, dire bonne nuit"
+       },
+       "why": {
+        "en": "You begin with « Bonjour ! » when you buy something. « Bonne nuit ! » is for people who are going to bed.",
+        "fr": "Quand on achète quelque chose, on commence par « Bonjour ! ». On dit « Bonne nuit ! » avant de dormir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "working week",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À la bibliothèque,]] [[Luis travaille]] [[quatre jours par année :]] [[du lundi au jeudi]].",
+       "answer": 2,
+       "fix": "quatre jours par semaine",
+       "point": {
+        "en": "The week, the month, the year",
+        "fr": "La semaine, le mois, l’année"
+       },
+       "why": {
+        "en": "« Du lundi au jeudi » are days of the week: « quatre jours par semaine ». « Une année » has twelve months.",
+        "fr": "« Du lundi au jeudi », ce sont des jours de la semaine : « quatre jours par semaine ». « Une année » a douze mois."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "feeling cold",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Paul est froid :]] [[il ferme la fenêtre]] [[et il met]] [[un gros pull rouge]].",
+       "answer": 0,
+       "fix": "Paul a froid",
+       "point": {
+        "en": "Avoir froid, avoir chaud",
+        "fr": "Avoir froid, avoir chaud"
+       },
+       "why": {
+        "en": "For a person who needs a jumper, say « avoir froid »: « Paul a froid ». A drink or a room can be cold: « le café est froid ».",
+        "fr": "Pour une personne, on dit « avoir froid » : « Paul a froid ». Une boisson ou une pièce « est froide » : « le café est froid »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "job interview",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Ndeye a un entretien à **dix heures moins le quart**.",
+       "options": [
+        "9 h 45",
+        "10 h 15",
+        "10 h 45",
+        "9 h 15"
+       ],
+       "point": {
+        "en": "Telling the time",
+        "fr": "Dire l’heure"
+       },
+       "why": {
+        "en": "« Moins le quart »: fifteen minutes before. Before ten o’clock, it is 9 h 45. 10 h 15 is « dix heures et quart ».",
+        "fr": "« Moins le quart » : quinze minutes avant. Avant dix heures, c’est 9 h 45. 10 h 15, c’est « dix heures et quart »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "teacher",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Paul **est professeur d’espagnol**.",
+       "options": [
+        "donne des cours d’espagnol",
+        "prend des cours d’espagnol",
+        "achète des livres en espagnol",
+        "habite dans une ville d’Espagne"
+       ],
+       "point": {
+        "en": "Jobs and what people do",
+        "fr": "Les métiers et les activités"
+       },
+       "why": {
+        "en": "The teacher « donne des cours ». The student « prend des cours ».",
+        "fr": "Le professeur « donne des cours ». L’élève « prend des cours »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "fish",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Manon **n’aime pas du tout** le poisson.",
+       "options": [
+        "déteste",
+        "adore",
+        "achète",
+        "prépare"
+       ],
+       "point": {
+        "en": "Likes and dislikes",
+        "fr": "Les goûts"
+       },
+       "why": {
+        "en": "« Ne pas aimer du tout » is the same as « détester ». « Adorer » is the opposite: to like very much.",
+        "fr": "« Ne pas aimer du tout », c’est « détester ». « Adorer », c’est le contraire : aimer beaucoup."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "in town",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La boulangerie est **à côté de** la poste.",
+       "options": [
+        "près de",
+        "loin de",
+        "derrière",
+        "au-dessus de"
+       ],
+       "point": {
+        "en": "Saying where a place is",
+        "fr": "Dire où est un lieu"
+       },
+       "why": {
+        "en": "« À côté de » and « près de »: only a few metres away. « Loin de » is the opposite.",
+        "fr": "« À côté de » et « près de » : à quelques mètres. « Loin de », c’est le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "Sunday meal",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le dimanche, Ndeye **fait la cuisine**.",
+       "options": [
+        "prépare le repas",
+        "nettoie la cuisine",
+        "fait la vaisselle",
+        "mange à la cuisine"
+       ],
+       "point": {
+        "en": "The housework",
+        "fr": "Les tâches de la maison"
+       },
+       "why": {
+        "en": "« Faire la cuisine »: to cook, to make the meal. « Nettoyer la cuisine » is to clean the room.",
+        "fr": "« Faire la cuisine », c’est préparer le repas. « Nettoyer la cuisine », c’est laver la pièce."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "at the till",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous êtes à la caisse d’un magasin. Vous n’avez pas de billets, pas de pièces. Vous demandez :",
+       "options": [
+        "Je peux payer par carte ?",
+        "Je peux payer en espèces ?",
+        "Vous avez de la monnaie ?",
+        "Elle coûte combien, cette carte ?"
+       ],
+       "point": {
+        "en": "Ways to pay",
+        "fr": "Payer dans un magasin"
+       },
+       "why": {
+        "en": "Without « billets » and « pièces », you use your bank card: « payer par carte ». « Payer en espèces » is to pay with notes and coins.",
+        "fr": "Sans « billets » et sans « pièces », on peut « payer par carte ». « Payer en espèces », c’est payer avec des billets et des pièces."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "full bus",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le bus est plein. Une dame âgée est debout devant vous. Vous vous levez et vous lui dites :",
+       "options": [
+        "Prenez ma place, madame.",
+        "Prenez le bus, madame.",
+        "Prenez un billet, madame.",
+        "Prenez votre temps, madame."
+       ],
+       "point": {
+        "en": "Giving your seat",
+        "fr": "Laisser sa place"
+       },
+       "why": {
+        "en": "The lady is standing and you stand up: she can sit down on your seat, « ma place ». « Prenez votre temps » means: do not hurry.",
+        "fr": "La dame est debout et vous vous levez : elle peut s’asseoir à « ma place ». « Prenez votre temps » veut dire : n’allez pas vite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "late for class",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le cours commence à 8 heures. Vous arrivez à 8 h 15. Vous dites au professeur :",
+       "options": [
+        "Excusez-moi, je suis en retard.",
+        "Excusez-moi, je suis en avance.",
+        "Excusez-moi, je suis à l’heure.",
+        "Excusez-moi, je suis en vacances."
+       ],
+       "point": {
+        "en": "Late, early, on time",
+        "fr": "En retard, en avance, à l’heure"
+       },
+       "why": {
+        "en": "8 h 15 is after 8 o’clock: « je suis en retard ». At 7 h 50, you are « en avance ». At 8 o’clock, you are « à l’heure ».",
+        "fr": "8 h 15, c’est après 8 heures : « je suis en retard ». À 7 h 50, on est « en avance ». À 8 heures, on est « à l’heure »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "thanks",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous aidez votre collègue Luis. Il vous dit : « Merci beaucoup ! » Vous répondez :",
+       "options": [
+        "De rien, Luis !",
+        "Bravo, Luis !",
+        "Pardon, Luis !",
+        "Bon appétit, Luis !"
+       ],
+       "point": {
+        "en": "Answering thank you",
+        "fr": "Répondre à merci"
+       },
+       "why": {
+        "en": "After « merci », you answer « de rien ». « Bravo ! » is for a person who does something very well.",
+        "fr": "Après « merci », on répond « de rien ». On dit « Bravo ! » à une personne qui fait quelque chose de très bien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "cake",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le gâteau d’Anaïs est très bon, mais vous n’avez plus faim. Elle demande : « Encore un peu ? » Vous répondez :",
+       "options": [
+        "Non merci, ça va.",
+        "Oui, avec plaisir.",
+        "Oui, un petit morceau.",
+        "Non, il n’est pas bon."
+       ],
+       "point": {
+        "en": "Saying no politely",
+        "fr": "Dire non avec politesse"
+       },
+       "why": {
+        "en": "You are not hungry: say no, but politely, with « Non merci, ça va ». « Avec plaisir » means yes.",
+        "fr": "Vous n’avez plus faim : dites non, mais avec politesse : « Non merci, ça va ». « Avec plaisir » veut dire oui."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "school bag",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans mon sac, les stylos et les crayons sont dans ma ___.",
+       "options": [
+        "trousse",
+        "gomme",
+        "règle",
+        "montre"
+       ],
+       "point": {
+        "en": "The things in a school bag",
+        "fr": "Les objets du sac"
+       },
+       "why": {
+        "en": "You put pens and pencils in « une trousse ». You use « une gomme » to rub out what you write with a pencil.",
+        "fr": "On met les stylos et les crayons dans « une trousse ». Avec « une gomme », on efface le crayon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "kitchen",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Paul veut du lait bien froid : il met la bouteille au ___.",
+       "options": [
+        "frigo",
+        "four",
+        "lavabo",
+        "placard"
+       ],
+       "point": {
+        "en": "Furniture and machines of the kitchen",
+        "fr": "Les meubles et les appareils de la cuisine"
+       },
+       "why": {
+        "en": "It is cold in « le frigo »: the milk stays cold there. « Le four » is very hot: you cook a cake in it.",
+        "fr": "Dans « le frigo », il fait froid : c’est bien pour le lait. « Le four » est très chaud : c’est pour un gâteau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "street",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les voitures s’arrêtent : le feu est ___.",
+       "options": [
+        "rouge",
+        "vert",
+        "bleu",
+        "blanc"
+       ],
+       "point": {
+        "en": "The colours in the street",
+        "fr": "Les couleurs dans la rue"
+       },
+       "why": {
+        "en": "Cars stop when the light is « rouge ». When it is « vert », they go.",
+        "fr": "Les voitures s’arrêtent au feu « rouge ». Au feu « vert », elles passent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "vocational school",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au lycée professionnel, Anaïs répare des voitures : elle veut être ___.",
+       "options": [
+        "mécanicienne",
+        "pharmacienne",
+        "informaticienne",
+        "musicienne"
+       ],
+       "point": {
+        "en": "The names of jobs",
+        "fr": "Les noms de métiers"
+       },
+       "why": {
+        "en": "The person who repairs cars is « une mécanicienne ». « Une informaticienne » works with computers.",
+        "fr": "La personne qui répare les voitures est « une mécanicienne ». « Une informaticienne » travaille avec des ordinateurs."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "evening at home",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le soir, Ndeye et ses enfants regardent la télé sur le canapé, dans le ___.",
+       "options": [
+        "salon",
+        "garage",
+        "couloir",
+        "jardin"
+       ],
+       "point": {
+        "en": "Rooms and furniture",
+        "fr": "Les pièces et les meubles"
+       },
+       "why": {
+        "en": "« Le canapé » is in the living room: « le salon ». « Le garage » is for the car.",
+        "fr": "« Le canapé » est dans « le salon ». « Le garage », c’est pour la voiture."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

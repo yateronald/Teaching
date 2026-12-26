@@ -1,0 +1,83 @@
+{
+  "id": "dictation-a2-5",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 5,
+  "seconds": 600,
+  "theme": {
+    "en": "A family memory: a recipe that nobody has written down",
+    "fr": "Un souvenir de famille : une recette que personne n’a écrite"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large cobalt cooking pot with a cream lid leaning against it, two smooth coral carrots, a small bowl full of round lentils, a bunch of green geometric herbs, a bright saffron lemon cut in half on a cream wooden board, warm kitchen light. One short headline in bold cream letters at the top: \"LA SOUPE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La recette de ma tante",
+  "text": "Ma tante Clémence | prépare une soupe délicieuse, | mais elle n’a jamais écrit la recette. | Dimanche, | j’ai pris des notes | dans sa cuisine. | Elle a lavé les lentilles | et elle a coupé deux carottes. | Ensuite, | elle a ajouté de l’eau, | du sel | et des herbes du jardin. | Hier, | j’ai essayé chez moi, | mais ma soupe était moins bonne. | Au téléphone, | ma tante a ri : | « J’ai oublié de te parler du citron ! »",
+  "given": [
+    "Clémence"
+  ],
+  "traps": [
+    {
+      "word": "tante",
+      "why": {
+        "en": "« Tante », with an a, is the sister of your mother or father. « Tente », with an e, is what you sleep in at a campsite.",
+        "fr": "« Tante », avec un a, est la sœur de la mère ou du père. « Tente », avec un e, est l’abri où l’on dort en camping."
+      }
+    },
+    {
+      "word": "délicieuse",
+      "why": {
+        "en": "« Soupe » is feminine. Adjectives in -eux end in -euse in the feminine: « délicieux », « délicieuse ».",
+        "fr": "« Soupe » est un nom féminin. Les adjectifs en -eux se terminent par -euse au féminin : « délicieux », « délicieuse »."
+      }
+    },
+    {
+      "word": "écrit",
+      "why": {
+        "en": "This is the past participle of « écrire ». It ends with a silent t, which you hear in the feminine: « une lettre écrite ».",
+        "fr": "C’est le participe passé de « écrire ». Il se termine par un t muet, qu’on entend au féminin : « une lettre écrite »."
+      }
+    },
+    {
+      "word": "lentilles",
+      "why": {
+        "en": "The end of the word is written -ille, as in « famille ». There are several of them, so we add an s.",
+        "fr": "La fin du mot s’écrit -ille, comme dans « famille ». Il y en a plusieurs : on ajoute un s."
+      }
+    },
+    {
+      "word": "carottes",
+      "why": {
+        "en": "Only one r, but two t. The s is there because there are two carrots.",
+        "fr": "Un seul r, mais deux t. Le s est là parce qu’il y a deux carottes."
+      }
+    },
+    {
+      "word": "herbes",
+      "why": {
+        "en": "The word begins with an h that you do not hear, but that you must write. After « des », we make the link, as before a vowel, and we hear a z: « des herbes ».",
+        "fr": "Le mot commence par un h qu’on n’entend pas, mais qu’il faut écrire. Après « des », on fait la liaison, comme devant une voyelle, avec le son z : « des herbes »."
+      }
+    },
+    {
+      "word": "bonne",
+      "why": {
+        "en": "« Soupe » is feminine: « bon » becomes « bonne », with two n. The opposite of « moins bonne » is « meilleure ».",
+        "fr": "« Soupe » est un nom féminin : « bon » devient « bonne », avec deux n. Le contraire de « moins bonne » est « meilleure »."
+      }
+    },
+    {
+      "word": "a ri",
+      "why": {
+        "en": "After « a », the participle of « rire » is « ri », without a t. « Elle rit », with a t, is the present.",
+        "fr": "Après « a », le participe de « rire » est « ri », sans t. « Elle rit », avec un t, est au présent."
+      }
+    },
+    {
+      "word": "oublié de te parler",
+      "why": {
+        "en": "The same sound, but two spellings. After « ai », we write the participle: « oublié ». After « de », we write the infinitive: « parler ».",
+        "fr": "Le même son, mais deux orthographes. Après « ai », on écrit le participe : « oublié ». Après « de », on écrit l’infinitif : « parler »."
+      }
+    }
+  ]
+}

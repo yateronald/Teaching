@@ -1,0 +1,511 @@
+{
+ "id": "grammar-a1-2",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "A1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "Dinosaurs at the museum, a bakery closed in August, an umbrella left on the bus, a journey by boat",
+  "fr": "Des dinosaures au musée, une boulangerie fermée en août, un parapluie oublié dans le bus, un voyage en bateau"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a friendly dinosaur skeleton built of rounded cream blocks standing on a low cobalt plinth, a saffron museum rope barrier in front of it, a small coral magnifying glass and two cream block bones on the floor, soft studio light. One short headline in bold cream letters, at the top right: \"AU MUSÉE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Samir est malade :]] [[sa sœur reste]] [[avec il]] [[cet après-midi]].",
+       "answer": 2,
+       "fix": "avec lui",
+       "point": {
+        "en": "Pronouns after avec, pour, chez",
+        "fr": "Les pronoms après avec, pour, chez"
+       },
+       "why": {
+        "en": "After « avec », « il » becomes « lui »: « elle reste avec lui ». « Il » is only the subject of a verb: « il est malade ».",
+        "fr": "Après « avec », « il » devient « lui » : « elle reste avec lui ». « Il » est seulement le sujet d’un verbe : « il est malade »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "luggage",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Cette valise est trop petit :]] [[je voudrais]] [[une grande valise]] [[pour mon voyage]].",
+       "answer": 0,
+       "fix": "Cette valise est trop petite",
+       "point": {
+        "en": "The feminine of the adjective",
+        "fr": "Le féminin de l’adjectif"
+       },
+       "why": {
+        "en": "« Valise » is feminine: « une grande valise », so « cette valise est petite ». « Petit » goes with a masculine noun: « ce sac est petit ».",
+        "fr": "« Valise » est féminin : « une grande valise », donc « cette valise est petite ». « Petit » va avec un nom masculin : « ce sac est petit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "messages",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Salut, Arthur !]] [[Je suis devant le cinéma.]] [[Et toi,]] [[tu est où]] ?",
+       "answer": 3,
+       "fix": "tu es où",
+       "point": {
+        "en": "Être in the present",
+        "fr": "Être au présent"
+       },
+       "why": {
+        "en": "« Être » in the present: « je suis, tu es, il est ». « Es » and « est » sound the same, but « est » goes with « il », « elle » or « on ».",
+        "fr": "« Être » au présent : « je suis, tu es, il est ». « Es » et « est » se prononcent pareil, mais « est » va avec « il », « elle » ou « on »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "furniture",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Samir et Cédric]] [[peut porter les chaises,]] [[mais la table]] [[est très lourde]].",
+       "answer": 1,
+       "fix": "peuvent porter les chaises",
+       "point": {
+        "en": "Pouvoir in the present",
+        "fr": "Pouvoir au présent"
+       },
+       "why": {
+        "en": "Samir and Cédric are two people: « ils peuvent ». « Peut » goes with one person: « Cédric peut porter les chaises ».",
+        "fr": "Samir et Cédric sont deux : « ils peuvent ». « Peut » va avec une seule personne : « Cédric peut porter les chaises »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "countries",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Cet été,]] [[nous visitons l’Italie,]] [[puis nous allons au Grèce]] [[en bateau]].",
+       "answer": 2,
+       "fix": "puis nous allons en Grèce",
+       "point": {
+        "en": "En or au + country",
+        "fr": "En ou au + pays"
+       },
+       "why": {
+        "en": "We say « la Grèce », a feminine country, so « en Grèce ». « Au » goes with masculine countries: « au Portugal ».",
+        "fr": "On dit « la Grèce », un pays féminin, donc « en Grèce ». « Au » va avec les pays masculins : « au Portugal »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "home",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Il y a quatre personnes** dans ma famille.",
+       "options": [
+        "Nous sommes quatre",
+        "Nous avons quatre",
+        "J’ai quatre enfants",
+        "J’ai quatre sœurs"
+       ],
+       "point": {
+        "en": "Il y a + number",
+        "fr": "Il y a + nombre"
+       },
+       "why": {
+        "en": "« Il y a » tells how many people there are. With « nous », we use « être » + the number: « nous sommes quatre ». « Avoir » goes with what we have: « j’ai quatre sœurs ».",
+        "fr": "« Il y a » dit combien de personnes il y a. Avec « nous », on emploie « être » + le nombre : « nous sommes quatre ». « Avoir » va avec ce qu’on a : « j’ai quatre sœurs »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "departure",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Est-ce que vous partez** demain matin ?",
+       "options": [
+        "Vous partez",
+        "Où partez-vous",
+        "Comment partez-vous",
+        "Avec qui partez-vous"
+       ],
+       "point": {
+        "en": "Est-ce que",
+        "fr": "Est-ce que"
+       },
+       "why": {
+        "en": "At the beginning of a sentence, « est-ce que » asks a question with the answer « oui » or « non »: « vous partez demain ? » asks the same thing. « Où » asks for a place, « comment » for a way to travel.",
+        "fr": "Au début de la phrase, « est-ce que » pose une question avec la réponse « oui » ou « non » : « vous partez demain ? » demande la même chose. « Où » demande un lieu, « comment » demande un moyen de transport."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Élodie **va au travail à vélo**.",
+       "options": [
+        "prend son vélo pour aller au travail",
+        "travaille dans un magasin de vélos",
+        "laisse son vélo à la maison le matin",
+        "cherche un vélo pour son travail"
+       ],
+       "point": {
+        "en": "À pied, à vélo, en bus",
+        "fr": "À pied, à vélo, en bus"
+       },
+       "why": {
+        "en": "« À vélo » tells how Élodie travels: she takes her bike. We say « à pied » and « à vélo », but « en bus », « en voiture », « en train ».",
+        "fr": "« À vélo » dit comment Élodie se déplace : elle prend son vélo. On dit « à pied » et « à vélo », mais « en bus », « en voiture », « en train »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "holidays",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La boulangerie du quartier est fermée **en août**.",
+       "options": [
+        "au mois d’août",
+        "le 31 août",
+        "avant le mois d’août",
+        "jusqu’au mois d’août"
+       ],
+       "point": {
+        "en": "En + month",
+        "fr": "En + mois"
+       },
+       "why": {
+        "en": "Before a month, « en » and « au mois de » mean the same thing. « Le 31 août » is one day only, and « jusqu’au mois d’août » gives the end of the closure.",
+        "fr": "Devant un mois, « en » et « au mois de » ont le même sens. « Le 31 août », c’est un seul jour, et « jusqu’au mois d’août » donne la fin de la fermeture."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "evening",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Ce soir, Rokia **reste chez elle**.",
+       "options": [
+        "reste à la maison",
+        "reste au bureau",
+        "va chez une amie",
+        "mange au restaurant"
+       ],
+       "point": {
+        "en": "Chez + person",
+        "fr": "Chez + personne"
+       },
+       "why": {
+        "en": "« Chez » + a person is the home of this person: « chez elle » is the home of Rokia. « Chez une amie » is another person’s home.",
+        "fr": "« Chez » + une personne, c’est la maison de cette personne : « chez elle », c’est la maison de Rokia. « Chez une amie », c’est la maison d’une autre personne."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous travaillez dans un restaurant. Un client demande une table pour ce soir, mais c’est complet. Vous lui répondez :",
+       "options": [
+        "Non, monsieur, nous n’avons pas de table ce soir.",
+        "Non, monsieur, nous n’avons pas des tables ce soir.",
+        "Non, monsieur, nous n’avons pas table ce soir.",
+        "Non, monsieur, nous ne avons pas de table ce soir."
+       ],
+       "point": {
+        "en": "Pas de",
+        "fr": "Pas de"
+       },
+       "why": {
+        "en": "After « ne… pas », « un », « une » and « des » become « de »: « nous avons une table », but « nous n’avons pas de table ». Before a vowel, « ne » is « n’ ».",
+        "fr": "Après « ne… pas », « un », « une » et « des » deviennent « de » : « nous avons une table », mais « nous n’avons pas de table ». Devant une voyelle, « ne » s’écrit « n’ »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "birthday",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "C’est l’anniversaire du petit Arthur, le fils d’Élodie. Vous lui demandez son âge :",
+       "options": [
+        "Tu as quel âge, Arthur ?",
+        "Tu es quel âge, Arthur ?",
+        "Tu as quelle âge, Arthur ?",
+        "Tu as combien âge, Arthur ?"
+       ],
+       "point": {
+        "en": "Avoir + age",
+        "fr": "Avoir + âge"
+       },
+       "why": {
+        "en": "In French, we use « avoir » for the age: « tu as quel âge ? », « j’ai dix ans ». « Âge » is masculine, so « quel », not « quelle ».",
+        "fr": "En français, on emploie « avoir » pour l’âge : « tu as quel âge ? », « j’ai dix ans ». « Âge » est masculin, donc « quel », pas « quelle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "street",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous êtes dans la rue et votre téléphone est éteint. Vous demandez l’heure à une dame :",
+       "options": [
+        "Pardon, madame, il est quelle heure ?",
+        "Pardon, madame, il a quelle heure ?",
+        "Pardon, madame, il est quel heure ?",
+        "Pardon, madame, c’est à quelle heure ?"
+       ],
+       "point": {
+        "en": "Asking the time",
+        "fr": "Demander l’heure"
+       },
+       "why": {
+        "en": "« Il est quelle heure ? » asks the time now, with « il est ». « C’est à quelle heure ? » is correct, but it asks when something begins: a film, a lesson…",
+        "fr": "« Il est quelle heure ? » demande l’heure de maintenant, avec « il est ». « C’est à quelle heure ? » est correct, mais demande le début d’un film, d’un cours…"
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "bus",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans le bus, une dame se lève et oublie son parapluie. Vous lui dites :",
+       "options": [
+        "Madame, c’est votre parapluie ?",
+        "Madame, c’est vos parapluie ?",
+        "Madame, c’est vous parapluie ?",
+        "Madame, c’est ton parapluie ?"
+       ],
+       "point": {
+        "en": "Votre, vos, ton",
+        "fr": "Votre, vos, ton"
+       },
+       "why": {
+        "en": "You say « vous » to a lady you do not know, so « votre parapluie ». « Vos » is for several things, « vos clés », and « ton » is for a friend or a child.",
+        "fr": "On dit « vous » à une dame qu’on ne connaît pas, donc « votre parapluie ». « Vos » est pour plusieurs choses, « vos clés », et « ton » est pour un ami ou un enfant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "tickets",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous travaillez dans une agence de voyages. Un client veut des billets de train pour sa famille. Vous demandez le nombre :",
+       "options": [
+        "Vous voulez combien de billets ?",
+        "Vous voulez combien billets ?",
+        "Vous voulez combien des billets ?",
+        "Vous voulez quels billets ?"
+       ],
+       "point": {
+        "en": "Combien de + noun",
+        "fr": "Combien de + nom"
+       },
+       "why": {
+        "en": "Before a noun, we say « combien de »: « combien de billets ? ». « Quels billets ? » is correct, but it does not ask for a number.",
+        "fr": "Devant un nom, on dit « combien de » : « combien de billets ? ». « Quels billets ? » est correct, mais ne demande pas un nombre."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au musée des sciences, mes enfants adorent ___ dinosaures.",
+       "options": [
+        "les",
+        "des",
+        "de",
+        "aux"
+       ],
+       "point": {
+        "en": "Aimer, adorer + le, la, les",
+        "fr": "Aimer, adorer + le, la, les"
+       },
+       "why": {
+        "en": "After « aimer » and « adorer », we use « le, la, les »: « ils adorent les dinosaures ». « Des » means some, not all: « il y a des dinosaures dans cette salle ».",
+        "fr": "Après « aimer » et « adorer », on emploie « le, la, les » : « ils adorent les dinosaures ». « Des » parle de quelques-uns, pas de tous : « il y a des dinosaures dans cette salle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À l’agence d’assurances : « ___ est votre date de naissance, monsieur ? »",
+       "options": [
+        "Quelle",
+        "Quel",
+        "Quelles",
+        "Que"
+       ],
+       "point": {
+        "en": "Quel, quelle",
+        "fr": "Quel, quelle"
+       },
+       "why": {
+        "en": "« Date » is feminine singular: « quelle est votre date de naissance ? ». « Quel » goes with a masculine noun: « quel est votre nom ? ».",
+        "fr": "« Date » est féminin singulier : « quelle est votre date de naissance ? ». « Quel » va avec un nom masculin : « quel est votre nom ? »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "souvenirs",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Vous désirez ? — Je voudrais ___ deux cartes postales, s’il vous plaît.",
+       "options": [
+        "ces",
+        "ce",
+        "cette",
+        "cet"
+       ],
+       "point": {
+        "en": "The plural of ce and cette",
+        "fr": "Le pluriel de ce et cette"
+       },
+       "why": {
+        "en": "The noun is plural: « ces cartes postales ». We use « ces » for the masculine and the feminine. « Cette » is singular: « cette carte ».",
+        "fr": "Le nom est au pluriel : « ces cartes postales ». On emploie « ces » pour le masculin et le féminin. « Cette » est au singulier : « cette carte »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "places",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Notre nouveau bureau est ___ la banque et la poste.",
+       "options": [
+        "entre",
+        "en face",
+        "à côté",
+        "près"
+       ],
+       "point": {
+        "en": "Entre, en face de, à côté de",
+        "fr": "Entre, en face de, à côté de"
+       },
+       "why": {
+        "en": "« Entre » goes with two places: « entre la banque et la poste ». The three other words need « de »: « à côté de la banque ».",
+        "fr": "« Entre » va avec deux lieux : « entre la banque et la poste ». Les trois autres mots demandent « de » : « à côté de la banque »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "working-time",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cédric travaille ___ : le soir, il rentre souvent à vingt heures.",
+       "options": [
+        "beaucoup",
+        "très",
+        "beaucoup de",
+        "trop de"
+       ],
+       "point": {
+        "en": "Très or beaucoup",
+        "fr": "Très ou beaucoup"
+       },
+       "why": {
+        "en": "« Beaucoup » goes with a verb: « il travaille beaucoup ». « Très » goes before an adjective: « il est très fatigué ».",
+        "fr": "« Beaucoup » va avec un verbe : « il travaille beaucoup ». « Très » va devant un adjectif : « il est très fatigué »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

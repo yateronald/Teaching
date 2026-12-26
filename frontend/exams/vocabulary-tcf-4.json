@@ -1,0 +1,153 @@
+{
+  "id": "vocabulary-tcf-4", "skill": "vocabulary", "exam": "tcf", "n": 4,
+  "seconds": 900,
+  "theme": { "en": "A piano for sale, nap time at the nursery, a predictable film, a village dance: the exact word and the right tone", "fr": "Un piano à vendre, la sieste à la crèche, un film sans surprise, un bal de village : le mot exact et le ton juste" },
+  "cover": "A cream notice board covered with small blank cards held by round coral and saffron pins, all without any writing; in front of the board, a small navy upright piano with its lid open and a cobalt stool. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline at the top in bold cream letters: \"PETITE ANNONCE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez la partie où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "clothes", "qs": [ { "task": "error",
+          "fr": "[[Tous les matins,]] [[Nadia se lave,]] [[porte ses vêtements]] [[et part au travail]].",
+          "answer": 2, "fix": "met ses vêtements",
+          "point": { "en": "Mettre or porter clothes", "fr": "Mettre ou porter un vêtement" },
+          "why": {
+            "en": "« Mettre un vêtement » is the action of the morning. « Porter » comes after, when the clothes are on you: « aujourd’hui, Nadia porte une robe bleue ».",
+            "fr": "« Mettre un vêtement », c’est l’action du matin. « Porter » vient après, quand on a le vêtement sur soi : « aujourd’hui, Nadia porte une robe bleue »." } } ] },
+        { "level": "A1", "topic": "leisure", "qs": [ { "task": "same",
+          "fr": "Le samedi, Ousmane **joue de la guitare** avec deux amis.",
+          "options": ["fait de la musique", "fait de la cuisine", "fait du sport", "fait des photos"],
+          "point": { "en": "Jouer de, jouer à", "fr": "Jouer de, jouer à" },
+          "why": {
+            "en": "The guitar is an instrument: Ousmane « fait de la musique ». French says « jouer de » for an instrument, but « jouer à » for a game: « jouer au tennis, jouer aux cartes ».",
+            "fr": "La guitare est un instrument : Ousmane « fait de la musique ». On dit « jouer de » pour un instrument, mais « jouer à » pour un jeu : « jouer au tennis, jouer aux cartes »." } } ] },
+        { "level": "A1", "topic": "body", "qs": [ { "task": "situation",
+          "fr": "Vos nouvelles chaussures sont trop petites. Après une heure de marche, vous dites :",
+          "options": ["J’ai mal aux pieds !", "J’ai mal aux yeux !", "J’ai mal aux mains !", "J’ai mal aux dents !"],
+          "point": { "en": "Parts of the body", "fr": "Les parties du corps" },
+          "why": {
+            "en": "Shoes go on « les pieds ». Gloves go on « les mains », and glasses are for « les yeux ».",
+            "fr": "Les chaussures se mettent aux « pieds ». Les gants sont pour « les mains », et les lunettes pour « les yeux »." } } ] },
+
+        { "level": "A2", "topic": "money", "qs": [ { "task": "error",
+          "fr": "[[Fatou veut acheter une voiture :]] [[depuis un an,]] [[elle travaille le samedi]] [[et sauve de l’argent]].",
+          "answer": 3, "fix": "et met de l’argent de côté",
+          "point": { "en": "Saving money", "fr": "Garder de l’argent" },
+          "why": {
+            "en": "« Sauver » is for a person or an animal in danger. For money that you keep, French says « mettre de l’argent de côté » or « faire des économies ».",
+            "fr": "On « sauve » une personne ou un animal en danger. Pour l’argent qu’on garde, on dit « mettre de l’argent de côté » ou « faire des économies »." } } ] },
+        { "level": "A2", "topic": "computer", "qs": [ { "task": "gap",
+          "fr": "J’ai perdu trois pages : j’ai fermé l’ordinateur sans ___ mon document !",
+          "options": ["enregistrer", "télécharger", "allumer", "supprimer"],
+          "point": { "en": "Words of the computer", "fr": "Les mots de l’ordinateur" },
+          "why": {
+            "en": "« Enregistrer un document »: to keep it in the computer. « Télécharger » is taking a file from the internet, « supprimer » is deleting it.",
+            "fr": "« Enregistrer un document », c’est le garder dans l’ordinateur. « Télécharger », c’est prendre un fichier sur internet ; « supprimer », c’est l’effacer." } } ] },
+        { "level": "A2", "topic": "restaurant", "qs": [ { "task": "situation",
+          "fr": "Au restaurant, vous avez fini de manger et vous voulez payer. Vous dites au serveur :",
+          "options": ["L’addition, s’il vous plaît !", "La commande, s’il vous plaît !", "La monnaie, s’il vous plaît !", "La carte, s’il vous plaît !"],
+          "point": { "en": "Asking for the bill", "fr": "Demander à payer" },
+          "why": {
+            "en": "« L’addition » is the paper with the price of your meal. « La carte » is the list of dishes, at the beginning, and « la commande » is what you ask for.",
+            "fr": "« L’addition », c’est le papier avec le prix du repas. « La carte », c’est la liste des plats, au début, et « la commande », c’est ce que vous demandez." } } ] },
+
+        { "level": "B1", "topic": "technology", "qs": [ { "task": "same",
+          "fr": "Romain ne peut pas montrer son billet à l’entrée du festival : son téléphone **est déchargé**.",
+          "options": ["n’a plus de batterie", "n’a plus de mémoire", "n’a plus de connexion", "est tombé en panne"],
+          "point": { "en": "Charger, décharger", "fr": "Charger, décharger" },
+          "why": {
+            "en": "« Un téléphone déchargé » has no more power: « il n’a plus de batterie ». It is not broken: « en panne », it would not work again, even once charged.",
+            "fr": "« Un téléphone déchargé » n’a plus d’énergie : « il n’a plus de batterie ». Il n’est pas « en panne » : une fois rechargé, il marchera." } } ] },
+        { "level": "B1", "topic": "nursery", "qs": [ { "task": "gap",
+          "fr": "À l’heure de la sieste, à la crèche, les éducateurs ___ pour ne pas réveiller les petits.",
+          "options": ["chuchotent", "bavardent", "plaisantent", "protestent"],
+          "point": { "en": "Ways of speaking", "fr": "Les façons de parler" },
+          "why": {
+            "en": "« Chuchoter »: to speak very low, almost without a voice. « Bavarder » is to talk for a long time about little things, and that can be noisy.",
+            "fr": "« Chuchoter », c’est parler tout bas, presque sans voix. « Bavarder », c’est parler longtemps de petites choses, et cela peut faire du bruit." } } ] },
+        { "level": "B1", "topic": "press", "qs": [ { "task": "error",
+          "fr": "[[Tomás a vendu son piano]] [[grâce à une petite publicité]] [[parue dans le journal]] [[de sa commune]].",
+          "answer": 1, "fix": "grâce à une petite annonce",
+          "point": { "en": "Annonce or publicité", "fr": "Annonce ou publicité" },
+          "why": {
+            "en": "A person who sells a piano or looks for a flat puts « une petite annonce » in the paper. « Une publicité » is made by a company to sell its products.",
+            "fr": "Un particulier qui vend un piano ou cherche un logement passe « une petite annonce ». « Une publicité » est faite par une entreprise pour vendre ses produits." } } ] },
+
+        { "level": "B2", "topic": "factory", "qs": [ { "task": "gap",
+          "fr": "En six mois, l’usine de recyclage a mené à ___ la modernisation de ses machines.",
+          "options": ["bien", "neuf", "jour", "plein"],
+          "point": { "en": "Phrases with mener", "fr": "Les expressions avec mener" },
+          "why": {
+            "en": "« Mener à bien »: to carry out successfully, to the end: « mener à bien un projet, une enquête ». « Neuf » and « jour » go with « remettre à neuf » and « mettre à jour ».",
+            "fr": "« Mener à bien », c’est réaliser jusqu’au bout, avec succès : « mener à bien un projet, une enquête ». « Neuf » et « jour » vont avec d’autres verbes : « remettre à neuf », « mettre à jour »." } } ] },
+        { "level": "B2", "topic": "cinema", "qs": [ { "task": "same",
+          "fr": "Au cinéma du village, on donnait hier un film policier bien joué, mais **convenu**.",
+          "options": ["sans originalité", "difficile à suivre", "beaucoup trop long", "peu crédible"],
+          "point": { "en": "Adjectives for a review", "fr": "Les adjectifs de la critique" },
+          "why": {
+            "en": "« Convenu », said of a film or a speech: it follows the usual rules and surprises nobody. The story can be quite clear and credible all the same.",
+            "fr": "« Convenu », pour un film ou un discours : qui suit les usages et ne surprend personne. L’histoire peut malgré cela être claire et crédible." } } ] },
+        { "level": "B2", "topic": "research", "qs": [ { "task": "situation",
+          "fr": "Devant des confrères, vous présentez une étude : un lien entre le bruit et la mémoire paraît probable, mais il n’est pas prouvé. Vous dites :",
+          "options": [
+            "Nos données laissent supposer un lien entre bruit et mémoire.",
+            "Nos données établissent nettement un lien entre bruit et mémoire.",
+            "Nos données permettent d’écarter un lien entre bruit et mémoire.",
+            "Nos données, c’est du béton : le bruit abîme la mémoire."],
+          "point": { "en": "Presenting a result with care", "fr": "Présenter un résultat avec prudence" },
+          "why": {
+            "en": "« Laisser supposer » says that the thing is probable, not proved. « Établir » is for a proof, « écarter » is to rule out, and « c’est du béton » is familiar, and much too sure.",
+            "fr": "« Laisser supposer » : la chose est probable, sans être prouvée. « Établir » s’emploie pour une preuve, « écarter » veut dire exclure, et « c’est du béton » est familier, et bien trop affirmatif." } } ] },
+
+        { "level": "C1", "topic": "archaeology", "qs": [ { "task": "same",
+          "fr": "Selon l’archéologue, l’espoir de retrouver l’épave est **ténu**.",
+          "options": ["très mince", "tenu secret", "bien fondé", "fort ancien"],
+          "point": { "en": "Ténu", "fr": "Ténu" },
+          "why": {
+            "en": "« Ténu »: very thin, almost nothing: « un fil ténu, une différence ténue ». The accent makes the difference: « tenu », from « tenir », is another word.",
+            "fr": "« Ténu » : très fin, presque inexistant : « un fil ténu, une différence ténue ». L’accent fait la différence : « tenu », de « tenir », est un autre mot." } } ] },
+        { "level": "C1", "topic": "meeting", "qs": [ { "task": "situation",
+          "fr": "En réunion, un collègue vous oppose un argument que vous jugez fondé, mais vous ne changez pas d’avis. Vous répondez :",
+          "options": [
+            "Je vous concède ce point ; ma position n’en demeure pas moins la même.",
+            "Je récuse formellement ce point ; ma position demeure donc la même.",
+            "Je vous concède ce point ; je me range par conséquent à votre position.",
+            "Je préfère ne pas relever ce point ; ma position demeure la même."],
+          "point": { "en": "Conceding a point", "fr": "Concéder un point" },
+          "why": {
+            "en": "Two ideas are needed: « concéder » admits that the argument is good, « n’en demeure pas moins » keeps the opinion. « Récuser » rejects the argument, « se ranger à » accepts the other’s view.",
+            "fr": "Il faut dire deux choses : « concéder » reconnaît la valeur de l’argument, « n’en demeure pas moins » maintient l’avis. « Récuser », c’est rejeter l’argument ; « se ranger à », c’est adopter l’avis de l’autre." } } ] },
+        { "level": "C1", "topic": "public-finance", "qs": [ { "task": "gap",
+          "fr": "La commune a clos l’exercice sur un ___ de 40 000 euros, qu’elle affectera à la réfection du gymnase.",
+          "options": ["excédent", "découvert", "déficit", "passif"],
+          "point": { "en": "The town’s accounts", "fr": "Les comptes d’une commune" },
+          "why": {
+            "en": "« Un excédent »: more money came in than went out. The sum can be used (« qu’elle affectera à »), so it is really there. « Déficit », « découvert » and « passif » all speak of money that is missing or owed.",
+            "fr": "« Un excédent » : les recettes ont dépassé les dépenses. Une somme qu’on « affecte » à des travaux est une somme disponible. « Déficit », « découvert » et « passif » désignent un manque ou des dettes." } } ] },
+
+        { "level": "C2", "topic": "music", "qs": [ { "task": "error",
+          "fr": "[[Compositrice prolixe,]] [[elle a laissé]] [[plus de trois cents mélodies,]] [[toutes d’une brièveté admirable]].",
+          "answer": 0, "fix": "Compositrice prolifique",
+          "point": { "en": "Prolifique or prolixe", "fr": "Prolifique ou prolixe" },
+          "why": {
+            "en": "« Prolifique »: who produces a lot. « Prolixe »: who is too long, who uses too many words; that does not fit melodies « d’une brièveté admirable ».",
+            "fr": "« Prolifique » : qui produit beaucoup. « Prolixe » : trop long, qui se perd en détails ; cela contredirait des mélodies « d’une brièveté admirable »." } } ] },
+        { "level": "C2", "topic": "village-dance", "qs": [ { "task": "same",
+          "fr": "Au bal du village, les enfants ont dansé **tout leur soûl**.",
+          "options": ["autant qu’ils le désiraient", "jusqu’à en perdre l’équilibre", "sans se soucier des regards", "chacun pour soi, sans partenaire"],
+          "point": { "en": "Tout son soûl", "fr": "Tout son soûl" },
+          "why": {
+            "en": "« Tout son soûl »: as much as one wants, until one has had enough: « dormir, rire tout son soûl ». The word « soûl » keeps here its old meaning, « rassasié »: nobody is dizzy.",
+            "fr": "« Tout son soûl » : autant qu’on veut, jusqu’à en avoir assez : « dormir, rire tout son soûl ». « Soûl » garde ici son sens ancien, « rassasié » : personne n’a la tête qui tourne." } } ] },
+        { "level": "C2", "topic": "staff", "qs": [ { "task": "gap",
+          "fr": "Dès son arrivée, l’administrateur toisa le personnel avec une ___ qui lui valut bien des inimitiés.",
+          "options": ["morgue", "ferveur", "gouaille", "candeur"],
+          "point": { "en": "Shades of contempt", "fr": "Les nuances du mépris" },
+          "why": {
+            "en": "« La morgue » is a cold and contemptuous pride; it goes with « toiser », to look somebody up and down. « La gouaille » is a cheeky, popular humour, and « la candeur » a pure simplicity.",
+            "fr": "« La morgue » est un orgueil froid et méprisant ; elle va avec « toiser », regarder de haut. « La gouaille » est une verve moqueuse et populaire, « la candeur » une pureté naïve." } } ] }
+      ]
+    }
+  ]
+}

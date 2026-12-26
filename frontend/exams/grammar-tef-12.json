@@ -1,0 +1,510 @@
+{
+ "id": "grammar-tef-12",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 12,
+ "seconds": 900,
+ "theme": {
+  "en": "A ski resort, a call centre, a dairy cooperative and a town hall: past and future, conditions, moods and careful French",
+  "fr": "Une station de ski, un centre d’appels, une coopérative laitière et une mairie d’arrondissement : passé et futur, hypothèse, modes et langue soignée"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small coral and cream mountain train climbing a curved cobalt track, three pointed cream mountains with snowy tops, a few saffron cube houses with white roofs, a pair of skis standing in the snow, soft studio light. One short headline in bold cream letters at the top: \"LE PETIT TRAIN\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "waiting your turn",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la mairie, vous ___ prendre un numéro, puis attendre votre tour.",
+       "options": [
+        "devez",
+        "faut",
+        "fallez",
+        "doivent"
+       ],
+       "point": {
+        "en": "Devoir or il faut",
+        "fr": "Devoir ou il faut"
+       },
+       "why": {
+        "en": "« Devoir » changes with its subject: « vous devez ». « Falloir » only exists with « il »: « il faut prendre un numéro ».",
+        "fr": "« Devoir » se conjugue avec son sujet : « vous devez ». « Falloir » n’existe qu’avec « il » : « il faut prendre un numéro »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "market",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Vous allez encore au marché le samedi ? — Oui, nous ___ allons toutes les semaines.",
+       "options": [
+        "y",
+        "en",
+        "là",
+        "lui"
+       ],
+       "point": {
+        "en": "The pronoun y for a place",
+        "fr": "Le pronom y pour un lieu"
+       },
+       "why": {
+        "en": "« Y » replaces « au marché », the place where one goes. « En » is for the place one comes from: « nous en revenons ».",
+        "fr": "« Y » remplace « au marché », le lieu où l’on va. « En » remplace le lieu d’où l’on vient : « nous en revenons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "a dream for later",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans dix ans, Naïm ___ son propre restaurant, j’en suis sûre !",
+       "options": [
+        "aura",
+        "avait",
+        "a eu",
+        "avoir"
+       ],
+       "point": {
+        "en": "The futur simple",
+        "fr": "Le futur simple"
+       },
+       "why": {
+        "en": "« Dans dix ans » speaks of the future: futur simple. « Avoir » is irregular: « j’aurai », « il aura ».",
+        "fr": "« Dans dix ans » parle de l’avenir : futur simple. « Avoir » est irrégulier : « j’aurai », « il aura »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "lost phone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Soraya ___ son téléphone dans la neige pendant qu’elle descendait la piste.",
+       "options": [
+        "a perdu",
+        "perdait",
+        "perd",
+        "perdra"
+       ],
+       "point": {
+        "en": "Passé composé or imparfait",
+        "fr": "Passé composé ou imparfait"
+       },
+       "why": {
+        "en": "The descent is the scene, in the imparfait (« descendait »); the loss is the event that happens during it: passé composé, « a perdu ». « Perdait » would show a loss in progress or a habit.",
+        "fr": "La descente est le décor, à l’imparfait (« descendait ») ; la perte est l’événement qui s’y produit : passé composé, « a perdu ». « Perdait » montrerait une perte en cours ou une habitude."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sleep",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le médecin m’a demandé ___ je dormais bien depuis mon retour de voyage.",
+       "options": [
+        "si",
+        "que",
+        "est-ce que",
+        "ce que"
+       ],
+       "point": {
+        "en": "A reported yes-or-no question",
+        "fr": "La question rapportée avec si"
+       },
+       "why": {
+        "en": "The doctor asked: « Dormez-vous bien ? ». In reported speech, a yes-or-no question begins with « si »; « est-ce que » stays in the direct question.",
+        "fr": "Le médecin a demandé : « Dormez-vous bien ? » Au discours rapporté, une question à laquelle on répond par oui ou non commence par « si » ; « est-ce que » reste dans la question directe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "after the exams",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès que Gilles ___ ses examens, il partira deux mois au Québec.",
+       "options": [
+        "aura terminé",
+        "avait terminé",
+        "aurait terminé",
+        "ait terminé"
+       ],
+       "point": {
+        "en": "The futur antérieur",
+        "fr": "Le futur antérieur"
+       },
+       "why": {
+        "en": "Two future facts, one before the other: the first is in the futur antérieur, « aura terminé », the second in the futur simple, « partira ». « Dès que » does not take the subjunctive « ait terminé ».",
+        "fr": "Deux faits à venir, l’un avant l’autre : le premier est au futur antérieur, « aura terminé », le second au futur simple, « partira ». « Dès que » ne demande pas le subjonctif « ait terminé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "opening hours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si la mairie d’arrondissement ___ plus tard le jeudi, je n’aurais pas besoin de prendre un jour de congé.",
+       "options": [
+        "fermait",
+        "fermerait",
+        "ferme",
+        "fermera"
+       ],
+       "point": {
+        "en": "Si + imparfait, conditional",
+        "fr": "Si + imparfait, conditionnel"
+       },
+       "why": {
+        "en": "The result is in the conditional, « je n’aurais pas besoin »: after « si », the imagined situation is in the imparfait, « fermait ». The conditional « fermerait » is never used after this « si ».",
+        "fr": "Le résultat est au conditionnel, « je n’aurais pas besoin » : après « si », la situation imaginée est à l’imparfait, « fermait ». Le conditionnel « fermerait » ne s’emploie jamais après ce « si »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "advertising cheese",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Naïm doute que la coopérative laitière ___ besoin de publicité : ses clients la recommandent déjà.",
+       "options": [
+        "ait",
+        "a",
+        "avait",
+        "ayant"
+       ],
+       "point": {
+        "en": "Douter que + subjunctive",
+        "fr": "Douter que + subjonctif"
+       },
+       "why": {
+        "en": "« Douter que » takes the subjunctive, because the fact is not held to be true: « il doute qu’elle ait besoin ». « Penser que », in a positive sentence, takes the indicative: « il pense qu’elle a besoin ».",
+        "fr": "« Douter que » demande le subjonctif, car le fait n’est pas tenu pour vrai : « il doute qu’elle ait besoin ». « Penser que », à la forme affirmative, demande l’indicatif : « il pense qu’elle a besoin »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plain yoghurt",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce yaourt est fabriqué ___ : du lait, des ferments, et c’est tout.",
+       "options": [
+        "sans sucre ni colorant",
+        "ni sucre ni colorant",
+        "sans sucre et colorant",
+        "sans sucre ni sans colorant"
+       ],
+       "point": {
+        "en": "Sans… ni",
+        "fr": "Sans… ni"
+       },
+       "why": {
+        "en": "After « sans », « ni » stands alone, « sans sucre ni colorant », while « et » needs a second « sans »: « sans sucre et sans colorant ». « Ni… ni » needs a verb with « ne »: « il ne contient ni sucre ni colorant ».",
+        "fr": "Après « sans », « ni » s’emploie seul, « sans sucre ni colorant », alors que « et » demande un second « sans » : « sans sucre et sans colorant ». « Ni… ni » demande un verbe avec « ne » : « il ne contient ni sucre ni colorant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "hired on the spot",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Inès est sortie de l’entretien ___ surprise : on l’avait engagée sur-le-champ.",
+       "options": [
+        "toute",
+        "tout",
+        "toutes",
+        "tous"
+       ],
+       "point": {
+        "en": "Tout before an adjective",
+        "fr": "Tout devant un adjectif"
+       },
+       "why": {
+        "en": "Here « tout » means « très ». This adverb still agrees before a feminine adjective that begins with a consonant or an aspirated h: « toute surprise », but « tout étonnée ».",
+        "fr": "Ici, « tout » veut dire « très ». Cet adverbe s’accorde pourtant devant un adjectif féminin qui commence par une consonne ou un h aspiré : « toute surprise », mais « tout étonnée »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "ski passes",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les forfaits de ski ___ surtout en ligne : deux guichets sur trois vont fermer.",
+       "options": [
+        "se vendent",
+        "vendent",
+        "se vend",
+        "ont vendu"
+       ],
+       "point": {
+        "en": "The reflexive form with a passive meaning",
+        "fr": "Le pronominal de sens passif"
+       },
+       "why": {
+        "en": "A ski pass sells nothing, it is sold: the reflexive form has a passive meaning here, « se vendent » = « sont vendus ». The verb agrees with « les forfaits », plural.",
+        "fr": "Un forfait ne vend rien, on le vend : la forme pronominale a ici un sens passif, « se vendent » = « sont vendus ». Le verbe s’accorde avec « les forfaits », au pluriel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "official letter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Un ton aussi familier ne ___ guère à un courrier de la mairie.",
+       "options": [
+        "sied",
+        "seoit",
+        "siège",
+        "sis"
+       ],
+       "point": {
+        "en": "A defective verb: seoir",
+        "fr": "Un verbe défectif : seoir"
+       },
+       "why": {
+        "en": "« Seoir » (to suit) keeps only a few forms, in the third person: « il sied », « il seyait ». « Siège » comes from another verb, « siéger »: « le conseil siège le lundi ».",
+        "fr": "« Seoir » (convenir) n’a gardé que quelques formes, à la troisième personne : « il sied », « il seyait ». « Siège » vient d’un autre verbe, « siéger » : « le conseil siège le lundi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "customer complaint",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En admettant que le client ___ de bonne foi, rien ne prouve que la panne existait à la livraison.",
+       "options": [
+        "soit",
+        "est",
+        "serait",
+        "sera"
+       ],
+       "point": {
+        "en": "En admettant que + subjunctive",
+        "fr": "En admettant que + subjonctif"
+       },
+       "why": {
+        "en": "« En admettant que » accepts an idea for the sake of the discussion, and it takes the subjunctive: « soit ». The conditional « serait » expresses a doubt elsewhere, but it cannot follow these words.",
+        "fr": "« En admettant que » accepte une idée le temps de la discussion, et demande le subjonctif : « soit ». Le conditionnel « serait » exprime ailleurs un doute, mais il ne peut pas suivre cette locution."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "steep slope",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est la piste la plus raide que l’on ___ descendre dans toute la station : débutants s’abstenir !",
+       "options": [
+        "puisse",
+        "pouvait",
+        "pût",
+        "peuve"
+       ],
+       "point": {
+        "en": "The subjunctive after a superlative",
+        "fr": "Le subjonctif après un superlatif"
+       },
+       "why": {
+        "en": "After a superlative, « la plus raide que », careful French uses the subjunctive: « puisse ». « Pût » is a subjunctive too, but an imperfect one: it would go with « c’était ».",
+        "fr": "Après un superlatif, « la plus raide que », la langue soignée emploie le subjonctif : « puisse ». « Pût » est aussi un subjonctif, mais à l’imparfait : il irait avec « c’était »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "snow on the road",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "À : Inès",
+       "Objet : Samedi à la station"
+      ],
+      "text": "Salut Inès,\n\n____ (1) il a beaucoup neigé, la route de la station est coupée jusqu’à samedi soir. Pas de panique : nous prendrons le petit train de 9 h 40, c’est encore plus joli ! Et surtout, ne loue pas de skis. Ma sœur, qui fait la même taille que toi, ne peut pas venir : elle te prête ____ (2). Rendez-vous sur le quai, avec des gants et de bonnes chaussettes.\n\nCamille"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Comme",
+        "Car",
+        "Donc",
+        "Pourtant"
+       ],
+       "point": {
+        "en": "Comme or car",
+        "fr": "Comme ou car"
+       },
+       "why": {
+        "en": "At the head of a sentence, « comme » gives the cause before the result: the snow, then the closed road. « Car » gives a cause too, but only after the result: « la route est coupée, car il a neigé ».",
+        "fr": "En tête de phrase, « comme » donne la cause avant la conséquence : la neige, puis la route coupée. « Car » donne aussi une cause, mais après la conséquence : « la route est coupée, car il a neigé »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "les siens",
+        "les siennes",
+        "ses",
+        "les tiens"
+       ],
+       "point": {
+        "en": "The possessive pronoun",
+        "fr": "Le pronom possessif"
+       },
+       "why": {
+        "en": "« Les siens » stands for « ses skis », masculine plural: the skis of Camille’s sister. « Ses » is always followed by a noun: « ses skis ».",
+        "fr": "« Les siens » remplace « ses skis », masculin pluriel : les skis de la sœur de Camille. « Ses » est toujours suivi d’un nom : « ses skis »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "a call centre without scripts",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Au bout du fil",
+      "text": "Dans ce centre d’appels, les conseillers devaient autrefois lire leurs réponses mot à mot. Depuis un an, ils parlent comme ils veulent. ____ (1) les clients soient toujours aussi pressés, les conversations se terminent mieux : on plaisante, on s’excuse, on cherche ensemble. ____ (2) ce que craignait la direction, les appels ne durent pas plus longtemps et les plaintes ont diminué d’un tiers. « Avant, j’étais un répondeur, résume Soraya. Maintenant, je suis quelqu’un. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Bien que",
+        "Même si",
+        "Étant donné que",
+        "Alors que"
+       ],
+       "point": {
+        "en": "Bien que or même si",
+        "fr": "Bien que ou même si"
+       },
+       "why": {
+        "en": "« Soient » is a subjunctive, and here only « bien que » can take it. « Même si » has nearly the same meaning, but it goes with the indicative: « même si les clients sont toujours aussi pressés ».",
+        "fr": "« Soient » est un subjonctif, et ici, seul « bien que » le demande. « Même si » a presque le même sens, mais s’emploie avec l’indicatif : « même si les clients sont toujours aussi pressés »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Contrairement à",
+        "Conformément à",
+        "Grâce à",
+        "À cause de"
+       ],
+       "point": {
+        "en": "Contrairement à: against expectations",
+        "fr": "Contrairement à : l’inverse de ce qu’on attendait"
+       },
+       "why": {
+        "en": "The managers were afraid of longer calls and more complaints; the opposite happened: « contrairement à ce que craignait la direction ». « Conformément à » would mean that their fears came true.",
+        "fr": "La direction craignait des appels plus longs et davantage de plaintes ; c’est l’inverse qui s’est produit : « contrairement à ». « Conformément à » dirait que ses craintes se sont réalisées."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "an old roof",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Sous les vieilles poutres",
+      "text": "Pour que la coopérative laitière ____ (1) enfin un toit, chaque famille du village donna une poutre. Que ces poutres fussent toutes de longueurs différentes n’inquiéta personne : on les ajusta tant bien que mal, un dimanche de pluie. Cent ans plus tard, la charpente penche, grince et laisse passer le vent. ____ (2) les architectes recommandent-ils chaque printemps de la refaire à neuf ; et chaque printemps, le village leur répond par un banquet, servi sous les vieilles poutres."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "eût",
+        "eut",
+        "avait",
+        "aurait"
+       ],
+       "point": {
+        "en": "Recognising the imperfect subjunctive",
+        "fr": "Reconnaître l’imparfait du subjonctif"
+       },
+       "why": {
+        "en": "« Pour que » takes the subjunctive; in a literary story in the past, it is the imperfect subjunctive, « eût », like « fussent » in the next sentence. « Eut », without the circumflex, is a passé simple.",
+        "fr": "« Pour que » demande le subjonctif ; dans un récit littéraire au passé, c’est l’imparfait du subjonctif, « eût », comme « fussent » dans la phrase suivante. « Eut », sans accent circonflexe, est un passé simple."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Aussi",
+        "Donc",
+        "C’est pourquoi",
+        "Par conséquent"
+       ],
+       "point": {
+        "en": "Aussi + inversion: the result",
+        "fr": "Aussi + inversion : la conséquence"
+       },
+       "why": {
+        "en": "At the head of a sentence, « aussi » means « c’est pourquoi » and puts a pronoun after the verb: « recommandent-ils ». After « c’est pourquoi » or « donc », the usual order stays: « les architectes recommandent ».",
+        "fr": "En tête de phrase, « aussi » veut dire « c’est pourquoi » et entraîne un pronom après le verbe : « recommandent-ils ». Après « c’est pourquoi » ou « donc », l’ordre habituel demeure : « les architectes recommandent »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

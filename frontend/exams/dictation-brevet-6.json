@@ -1,0 +1,81 @@
+{
+  "id": "dictation-brevet-6",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 6,
+  "seconds": 1200,
+  "theme": {
+    "en": "A lively scene: the fish market at daybreak",
+    "fr": "Une scène animée : le marché aux poissons au lever du jour"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a market stall on trestles covered with crushed cream ice, three smooth geometric fish in cobalt, coral and silver lying on it, two saffron buckets on a wet quay, a small cream fishing boat moored behind, a half sun rising over the harbour on the right. One short headline in bold cream letters at the top: \"À L’AUBE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le marché aux poissons",
+  "text": "À cinq heures, | la ville dort encore, | mais le port s’agite. | Les bateaux rentrent un à un, | salués par les cris des oiseaux. | Sur le quai mouillé, | Fatou aligne ses seaux, | aiguise ses couteaux | et recouvre les étals | de glace pilée. | Les rougets, | les soles | et les maquereaux | luisent comme des métaux précieux. | Bientôt, | les restaurateurs arrivent, | le col relevé. | Ils tâtent, | reniflent, | discutent les prix. | Toujours les mêmes signaux : | un doigt levé, | un clin d’œil, | et l’affaire est conclue. | Ousmane, | l’apprenti, | transporte les cageots, | les épaules raidies par le froid. | Puis le soleil surgit | derrière les entrepôts. | On plie les tréteaux, | on rince le sol, | et il ne reste sur les pavés | que des écailles d’argent.",
+  "given": ["Fatou", "Ousmane"],
+  "traps": [
+    {
+      "word": "bateaux",
+      "why": {
+        "en": "Nouns in -eau take an x in the plural: « un bateau, des bateaux ». It is the same for « oiseaux », « couteaux », « maquereaux » and « tréteaux ». « Bateau » has no circumflex accent.",
+        "fr": "Les noms en -eau prennent un x au pluriel : « un bateau, des bateaux ». C’est la même chose pour « oiseaux », « couteaux », « maquereaux » et « tréteaux ». « Bateau » n’a pas d’accent circonflexe."
+      }
+    },
+    {
+      "word": "salués",
+      "why": {
+        "en": "It is the boats that are greeted by the birds: « les bateaux » is masculine plural, so the participle ends in -és.",
+        "fr": "Ce sont les bateaux que les oiseaux saluent. « Les bateaux » est au masculin pluriel : le participe se termine par -és."
+      }
+    },
+    {
+      "word": "seaux",
+      "why": {
+        "en": "« Un seau » is a bucket. The word sounds like « un saut » (a jump), « un sot » (a fool) and « un sceau » (an official stamp): the meaning decides. In the plural, it takes an x.",
+        "fr": "« Un seau » sert à porter de l’eau ou du poisson. Il se prononce comme « un saut », « un sot » et « un sceau » : c’est le sens qui décide. Au pluriel, il prend un x."
+      }
+    },
+    {
+      "word": "étals",
+      "why": {
+        "en": "« Un étal » is the table of a market seller. Most nouns in -al have a plural in -aux, but this one usually takes an s, like « des bals », « des carnavals » and « des festivals ».",
+        "fr": "« Un étal » est la table du marchand. La plupart des noms en -al font leur pluriel en -aux, mais celui-ci prend d’ordinaire un s, comme « des bals », « des carnavals » et « des festivals »."
+      }
+    },
+    {
+      "word": "métaux",
+      "why": {
+        "en": "The singular is « un métal »: the plural is « des métaux », in -aux, without an e. Do not mix it up with the words in -eau.",
+        "fr": "Le singulier est « un métal » : le pluriel est « des métaux », en -aux, sans e. Il ne faut pas le confondre avec les mots en -eau."
+      }
+    },
+    {
+      "word": "signaux",
+      "why": {
+        "en": "Think of the singular, « un signal »: a noun in -al has a plural in -aux. There is no e before the a.",
+        "fr": "Pensez au singulier, « un signal » : un nom en -al a un pluriel en -aux. Il n’y a pas de e avant le a."
+      }
+    },
+    {
+      "word": "conclue",
+      "why": {
+        "en": "With « être », the participle agrees with the subject, « l’affaire », a feminine noun. The masculine is « conclu », with no s or t; here you add an e.",
+        "fr": "Avec « être », le participe s’accorde avec le sujet, « l’affaire », un nom féminin. Le masculin est « conclu », sans s ni t ; on ajoute ici un e."
+      }
+    },
+    {
+      "word": "cageots",
+      "why": {
+        "en": "The end sounds like -eau, but this word ends in -ot: « un cageot, des cageots ». The e is there to keep the soft sound of g, as in « cage ».",
+        "fr": "On entend la même fin que dans « bateau », mais ce mot se termine par -ot : « un cageot, des cageots ». Le e garde au g le son qu’il a dans « cage »."
+      }
+    },
+    {
+      "word": "raidies",
+      "why": {
+        "en": "What is stiff with cold? His shoulders: « les épaules raidies », feminine plural. Do not make the agreement with Ousmane.",
+        "fr": "Qu’est-ce qui est raidi par le froid ? « Les épaules » : féminin pluriel. On n’accorde pas avec Ousmane."
+      }
+    }
+  ]
+}

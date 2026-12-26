@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-5",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 5,
+ "seconds": 900,
+ "theme": {
+  "en": "A cat home from the vet’s, a good year at the estate agent’s, coaches that leave too early, a door to paint",
+  "fr": "Un chat opéré, une bonne année à l’agence immobilière, des cars qui partent trop tôt, une porte à repeindre"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a sitting cat made of rounded cream and saffron blocks, wearing a wide translucent cobalt vet cone around its neck, a coral ball of wool rolling in front of it and a small cream bandage roll beside its paw, soft studio light. One short headline at the top in bold cream letters: \"LA COLLERETTE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "bank card",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai tapé trois fois un mauvais ___, et la machine a gardé ma carte bancaire !",
+       "options": [
+        "code",
+        "compte",
+        "prix",
+        "billet"
+       ],
+       "point": {
+        "en": "Paying by card",
+        "fr": "Payer par carte"
+       },
+       "why": {
+        "en": "You type « un code » to use « une carte bancaire »; after three mistakes, the machine keeps the card. « Un compte » is where your money is, at the bank: you do not type it.",
+        "fr": "On tape « un code » pour utiliser « une carte bancaire » ; après trois erreurs, la machine garde la carte. « Un compte », c’est l’endroit où est votre argent, à la banque : on ne le tape pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "computer",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis ce matin, Irène ne peut plus cliquer : la ___ de son ordinateur est cassée.",
+       "options": [
+        "souris",
+        "touche",
+        "fenêtre",
+        "caméra"
+       ],
+       "point": {
+        "en": "Around the computer",
+        "fr": "Autour de l’ordinateur"
+       },
+       "why": {
+        "en": "« Cliquer » is what you do with « la souris ». « Une touche » is one of the keys that you press to write a letter or a number.",
+        "fr": "On « clique » avec « la souris ». « Une touche » sert à écrire une lettre ou un chiffre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le serveur était charmant : en partant, Victor lui a laissé un ___ de trois euros.",
+       "options": [
+        "pourboire",
+        "supplément",
+        "paiement",
+        "remboursement"
+       ],
+       "point": {
+        "en": "Words of the restaurant",
+        "fr": "Les mots du restaurant"
+       },
+       "why": {
+        "en": "« Un pourboire » is a small sum left to thank a waiter who was « charmant ». « Un supplément » is something more to pay, and the restaurant asks for it.",
+        "fr": "« Un pourboire », c’est une petite somme pour remercier un serveur « charmant ». « Un supplément », c’est un prix en plus, demandé par le restaurant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "exam results",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avec 17 sur 20 de moyenne générale, Étienne a eu son bac avec la ___ « très bien ».",
+       "options": [
+        "mention",
+        "note",
+        "marque",
+        "remarque"
+       ],
+       "point": {
+        "en": "Results and diplomas",
+        "fr": "Les résultats et les diplômes"
+       },
+       "why": {
+        "en": "« La mention » goes with the diploma: « assez bien », « bien », « très bien ». « La note » is the figure: here, 17 out of 20.",
+        "fr": "« La mention » accompagne le diplôme : « assez bien », « bien », « très bien ». « La note », c’est le chiffre : ici, 17 sur 20."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Profitons de cette ___ pour promener le chien : on annonce de nouvelles averses avant midi.",
+       "options": [
+        "éclaircie",
+        "clarté",
+        "clairière",
+        "clarification"
+       ],
+       "point": {
+        "en": "The word family of clair",
+        "fr": "La famille du mot clair"
+       },
+       "why": {
+        "en": "All four words come from « clair », but « une éclaircie » is the short bright moment between two showers (« de nouvelles averses »). « Une clairière » is an open space in a forest.",
+        "fr": "Les quatre mots viennent de « clair », mais « une éclaircie » est le court moment de beau temps entre deux pluies (« de nouvelles averses »). « Une clairière » est un espace sans arbres dans une forêt."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "waste",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au semi-marathon de Liège, finis les gobelets ___ qui remplissaient les poubelles : chaque coureur apporte sa gourde.",
+       "options": [
+        "jetables",
+        "lavables",
+        "durables",
+        "périssables"
+       ],
+       "point": {
+        "en": "Adjectives in -able",
+        "fr": "Les adjectifs en -able"
+       },
+       "why": {
+        "en": "The cups « remplissaient les poubelles »: they were used once and thrown away, « jetables », from « jeter ». « Périssable » is said of food that does not keep.",
+        "fr": "Les gobelets « remplissaient les poubelles » : ils servaient une fois et on les jetait, ils étaient « jetables ». « Périssable » se dit d’un aliment qui ne se conserve pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "food label",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Peut contenir des ___ de noisettes » : Yann est allergique, il repose les biscuits.",
+       "options": [
+        "traces",
+        "restes",
+        "marques",
+        "taches"
+       ],
+       "point": {
+        "en": "Reading a food label",
+        "fr": "Lire une étiquette alimentaire"
+       },
+       "why": {
+        "en": "On a label, « des traces de » means a tiny quantity: enough to be a danger when you are « allergique ». « Des restes » is the food left after a meal.",
+        "fr": "Sur une étiquette, « des traces de » veut dire une quantité minuscule : assez pour être un danger quand on est « allergique ». « Des restes », c’est ce qui n’a pas été mangé à un repas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "street party",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Née dans une seule rue, la fête de la soupe a pris de l’___ : trente quartiers y participent aujourd’hui.",
+       "options": [
+        "ampleur",
+        "avance",
+        "altitude",
+        "assurance"
+       ],
+       "point": {
+        "en": "Phrases with prendre",
+        "fr": "Les expressions avec prendre"
+       },
+       "why": {
+        "en": "« Prendre de l’ampleur »: to grow and become important, here from « une seule rue » to « trente quartiers ». « Prendre de l’assurance » is said of a person who feels more and more confident.",
+        "fr": "« Prendre de l’ampleur », c’est grandir et devenir important, ici d’« une seule rue » à « trente quartiers ». « Prendre de l’assurance » se dit d’une personne qui a de plus en plus confiance en elle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sales report",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour ne pas parler d’une chute des ventes, le rapport évoque un simple « ___ » de l’activité.",
+       "options": [
+        "tassement",
+        "effondrement",
+        "redressement",
+        "écrasement"
+       ],
+       "point": {
+        "en": "The soft words of business",
+        "fr": "Les mots adoucis de l’entreprise"
+       },
+       "why": {
+        "en": "« Un tassement » is the soft word for a fall: « un simple » shows that the report wants to reassure. « Un effondrement » would be even stronger than « une chute ».",
+        "fr": "« Un tassement » est le mot adouci pour une baisse : « un simple » montre que le rapport veut rassurer. « Un effondrement » serait encore plus fort qu’« une chute »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "town council",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour protéger les élèves, la maire a signé un ___ qui interdit aux camions la rue de l’école.",
+       "options": [
+        "arrêté",
+        "arrêt",
+        "décret",
+        "verdict"
+       ],
+       "point": {
+        "en": "Who decides what",
+        "fr": "Qui décide de quoi"
+       },
+       "why": {
+        "en": "The written decision of « la maire » is « un arrêté ». « Un arrêt » is given by certain courts, such as « la cour d’appel », and « un décret » comes from the government.",
+        "fr": "La décision écrite de « la maire » est « un arrêté ». « Un arrêt » est rendu par une cour, comme la cour d’appel, et « un décret » vient du gouvernement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "safety at work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« La sécurité ne se négocie pas », a ___ la directrice à quatre reprises, en tapant du poing sur la table.",
+       "options": [
+        "martelé",
+        "glissé",
+        "concédé",
+        "murmuré"
+       ],
+       "point": {
+        "en": "Shades of dire",
+        "fr": "Les nuances de dire"
+       },
+       "why": {
+        "en": "« Marteler » is to repeat with force, as with a hammer: « à quatre reprises », « en tapant du poing ». « Glisser » a remark is to say it quickly and quietly.",
+        "fr": "« Marteler », c’est répéter avec force, comme avec un marteau : « à quatre reprises », « en tapant du poing ». « Glisser » une remarque, c’est la dire vite et discrètement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "rowing club",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Là où Karim dit simplement « mon bateau », le poète du club d’aviron préfère un mot littéraire : « mon frêle ___ ».",
+       "options": [
+        "esquif",
+        "rafiot",
+        "canot",
+        "radeau"
+       ],
+       "point": {
+        "en": "Literary or everyday word",
+        "fr": "Mot littéraire ou mot courant"
+       },
+       "why": {
+        "en": "« Esquif », a small light boat, is « un mot littéraire », often found with « frêle ». « Rafiot » is familiar and speaks of a bad old boat; « canot » and « radeau » are ordinary words.",
+        "fr": "« Esquif », petit bateau léger, est « un mot littéraire », souvent associé à « frêle ». « Rafiot » est familier et désigne un mauvais bateau ; « canot » et « radeau » sont des mots courants."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "foundation",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au conseil de la fondation, les donateurs n’ont pas voix au ___ : ils paient, ils écoutent et ils se taisent.",
+       "options": [
+        "chapitre",
+        "débat",
+        "scrutin",
+        "parlement"
+       ],
+       "point": {
+        "en": "Words of power",
+        "fr": "Les mots du pouvoir"
+       },
+       "why": {
+        "en": "« Avoir voix au chapitre »: to have the right to give one’s opinion in a decision; here, the donors « se taisent ». « Débat » and « scrutin » fit the idea, but the phrase is fixed.",
+        "fr": "« Avoir voix au chapitre », c’est avoir le droit de donner son avis sur une décision ; ici, les donateurs « se taisent ». « Débat » et « scrutin » conviennent à l’idée, mais l’expression est figée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "irony in a meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après quatre heures de débat sur la couleur d’une porte, le trésorier a salué, sans l’ombre d’un sourire, « une décision éclair » : quel ___ !",
+       "options": [
+        "pince-sans-rire",
+        "boute-en-train",
+        "touche-à-tout",
+        "m’as-tu-vu"
+       ],
+       "point": {
+        "en": "Irony and those who use it",
+        "fr": "L’ironie et ceux qui la manient"
+       },
+       "why": {
+        "en": "« Une décision éclair » after « quatre heures », said « sans l’ombre d’un sourire »: this is the dry humour of « un pince-sans-rire ». « Un boute-en-train » makes people laugh too, but noisily.",
+        "fr": "« Une décision éclair » après « quatre heures », et cela « sans l’ombre d’un sourire » : c’est l’humour froid du « pince-sans-rire ». « Un boute-en-train » fait rire aussi, mais avec bruit et bonne humeur."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "vet clinic",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Votre chat rentre à la maison",
+      "text": "Votre chat vient d’être opéré. Ce soir, il sera fatigué et il n’aura sans doute pas faim. Ne vous ____ (1) pas, c’est normal. Mais s’il ne mange toujours rien demain à midi, appelez la clinique vétérinaire.\n\nLaissez-lui sa collerette pendant dix jours, même s’il la déteste : sans elle, il risque de lécher la ____ (2) et de la rouvrir. Prévoyez de la place : avec ce cône autour du cou, il ne passe plus par sa petite porte."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "inquiétez",
+        "ennuyez",
+        "méfiez",
+        "excusez"
+       ],
+       "point": {
+        "en": "Reassuring somebody",
+        "fr": "Rassurer quelqu’un"
+       },
+       "why": {
+        "en": "« C’est normal »: tonight, there is no reason to be afraid for the cat, so « ne vous inquiétez pas ». « S’ennuyer » is another feeling: to be bored, to have nothing interesting to do.",
+        "fr": "« C’est normal » : ce soir, il n’y a pas de raison d’avoir peur pour le chat, donc « ne vous inquiétez pas ». « S’ennuyer » est un autre sentiment : c’est n’avoir rien d’intéressant à faire."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "plaie",
+        "douleur",
+        "fièvre",
+        "maladie"
+       ],
+       "point": {
+        "en": "Words of health",
+        "fr": "Les mots de la santé"
+       },
+       "why": {
+        "en": "« Une plaie » is an opening in the skin, here after the operation: the cat can « lécher » it and « rouvrir » it. « Une douleur » is what one feels: it cannot be licked or opened again.",
+        "fr": "« Une plaie » est une ouverture dans la peau, ici après l’opération : le chat peut la « lécher » et la « rouvrir ». « Une douleur », on la sent, mais on ne peut ni la lécher ni la rouvrir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "estate agency",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Chacun attend l’autre",
+      "text": "Avec 197 ventes en douze mois, l’agence immobilière d’Odile a ____ (1) la barre des deux cents. « Il s’en est fallu de trois signatures ! » sourit-elle.\n\nCette belle année ne dit pourtant pas tout du marché. Pour les petits appartements du centre, les prix ____ (2) : 2 400 euros le mètre carré en janvier, 2 400 en juin, 2 400 en décembre. Les acheteurs hésitent, les vendeurs patientent, et chacun espère que l’autre cédera le premier."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "frôlé",
+        "franchi",
+        "dépassé",
+        "crevé"
+       ],
+       "point": {
+        "en": "Figures: coming close to a level",
+        "fr": "Les chiffres : approcher d’un seuil"
+       },
+       "why": {
+        "en": "« 197 », and « il s’en est fallu de trois signatures »: the agency came very close to two hundred without getting there. « Franchir la barre » or « dépasser la barre » would mean reaching it and going past it.",
+        "fr": "« 197 », et « il s’en est fallu de trois signatures » : l’agence est passée tout près de deux cents sans y arriver. « Franchir la barre » ou « dépasser la barre », ce serait l’atteindre et aller plus loin."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "stagnent",
+        "fléchissent",
+        "flambent",
+        "s’envolent"
+       ],
+       "point": {
+        "en": "Verbs for rising, falling and standing still",
+        "fr": "Les verbes de hausse, de baisse et de stabilité"
+       },
+       "why": {
+        "en": "« 2 400 » three times in the year: the price does not move, so prices « stagnent ». « Fléchir » is to go down a little; « flamber » and « s’envoler » are to go up fast.",
+        "fr": "« 2 400 » trois fois dans l’année : le prix ne bouge pas, donc les prix « stagnent ». « Fléchir », c’est baisser un peu ; « flamber » et « s’envoler », c’est monter très vite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "transport company",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un rapport très poli",
+      "text": "On attendait une volée de bois vert, ce fut presque une caresse. Dans son rapport sur l’entreprise de transport, la commission des usagers s’en tient à quelques ____ (1) à l’adresse de la direction : une phrase aigre-douce sur les retards, une autre sur les tarifs, et l’on passe à la suite. Indulgence ? Voire. Sous leurs dehors aimables, certaines formules sont ____ (2). Féliciter un transporteur d’avoir « presque renoncé » à faire partir ses cars en avance, c’est dire, sans hausser le ton, qu’il laisse ses passagers sur le trottoir."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "piques",
+        "diatribes",
+        "invectives",
+        "louanges"
+       ],
+       "point": {
+        "en": "From a scratch to a savage review",
+        "fr": "De la petite pique à la critique féroce"
+       },
+       "why": {
+        "en": "« Une phrase aigre-douce », then « une autre »: small, sharp remarks, « des piques ». « Une diatribe » is a long, violent attack, like the « volée de bois vert » that did not come; « des louanges » would have nothing sour in them.",
+        "fr": "« Une phrase aigre-douce », puis « une autre » : ce sont de petites remarques pointues, « des piques ». « Une diatribe » est une attaque longue et violente, comme la « volée de bois vert » qui n’est pas venue ; « des louanges » n’auraient rien d’aigre."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "assassines",
+        "anodines",
+        "flatteuses",
+        "convenues"
+       ],
+       "point": {
+        "en": "The polite words that hurt",
+        "fr": "Les mots polis qui blessent"
+       },
+       "why": {
+        "en": "« Sous leurs dehors aimables » announces the opposite: words that are polite and deadly, « assassines ». The example proves it: this compliment says that people are left « sur le trottoir ». « Anodines » would mean harmless.",
+        "fr": "« Sous leurs dehors aimables » annonce le contraire : des mots polis et cruels, « assassines ». L’exemple le prouve : ce compliment dit que l’on reste « sur le trottoir ». « Anodines » voudrait dire sans danger."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

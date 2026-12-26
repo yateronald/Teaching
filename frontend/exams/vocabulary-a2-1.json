@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-a2-1",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "A2",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A bicycle that has disappeared, a trip to Dakar, a day at the science museum, a game of tennis",
+  "fr": "Un vélo disparu, un voyage à Dakar, une journée au musée des sciences, un match de tennis"
+ },
+ "cover": "An empty bicycle stand in cobalt seen from slightly above, with one coral bicycle lock hanging open on it and a single saffron bicycle bell lying on the cream ground; beside it, a small cream street lamp and a simple navy wall. No bicycle in the picture. One short headline in bold cream letters, at the top: \"VÉLO DISPARU\". 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. No people, no logo, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Trouvez cette partie.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "website",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour lire votre contrat en ligne,]] [[tapez votre adresse mail]] [[et votre mot de passage,]] [[puis cliquez sur « Entrer »]].",
+       "answer": 2,
+       "fix": "et votre mot de passe",
+       "point": {
+        "en": "The words of the computer",
+        "fr": "Les mots de l’ordinateur"
+       },
+       "why": {
+        "en": "The secret word that opens an account is « le mot de passe ». « Un passage » is a place where you can walk through: « un passage piéton ».",
+        "fr": "Le mot secret qui ouvre un compte, c’est « le mot de passe ». « Un passage » est un endroit où l’on passe : « un passage piéton »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant order",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Au restaurant, Samir a ordonné]] [[une salade de tomates]] [[et une carafe d’eau :]] [[il n’avait pas très faim]].",
+       "answer": 0,
+       "fix": "Au restaurant, Samir a commandé",
+       "point": {
+        "en": "Commander or ordonner",
+        "fr": "Commander ou ordonner"
+       },
+       "why": {
+        "en": "In a restaurant, you « commandez » a dish: « il a commandé une salade ». « Ordonner » is to give an order to somebody.",
+        "fr": "Au restaurant, on « commande » un plat : « il a commandé une salade ». « Ordonner », c’est donner un ordre à quelqu’un."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "brothers and sisters",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Élodie a deux frères.]] [[Arthur, le plus jeune,]] [[a douze ans ;]] [[Cédric, le plus ancien, en a vingt]].",
+       "answer": 3,
+       "fix": "Cédric, le plus âgé, en a vingt",
+       "point": {
+        "en": "Speaking of somebody’s age",
+        "fr": "Parler de l’âge de quelqu’un"
+       },
+       "why": {
+        "en": "For a person’s age, say « âgé »: « le plus âgé » is the opposite of « le plus jeune ». « Ancien » is mostly for things: « un musée ancien ».",
+        "fr": "Pour l’âge d’une personne, on dit « âgé » : « le plus âgé » est le contraire de « le plus jeune ». « Ancien » se dit surtout des choses : « un musée ancien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "headache",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[J’avais mal à la tête :]] [[j’ai mangé un comprimé]] [[avec un grand verre d’eau]] [[et je me suis couché]].",
+       "answer": 1,
+       "fix": "j’ai pris un comprimé",
+       "point": {
+        "en": "Prendre un médicament",
+        "fr": "Prendre un médicament"
+       },
+       "why": {
+        "en": "For a medicine, French uses « prendre »: « prendre un comprimé », « prendre un sirop ». You « mangez » food.",
+        "fr": "Avec un médicament, on utilise « prendre » : « prendre un comprimé », « prendre un sirop ». On « mange » des aliments."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "family visit",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dimanche dernier,]] [[Rokia a pris le train]] [[et elle a visité sa tante]] [[à Liège]].",
+       "answer": 2,
+       "fix": "et elle a rendu visite à sa tante",
+       "point": {
+        "en": "Visiter or rendre visite",
+        "fr": "Visiter ou rendre visite"
+       },
+       "why": {
+        "en": "You « visitez » a place: a town, a museum. You « rendez visite à » a person: « elle a rendu visite à sa tante ».",
+        "fr": "On « visite » un lieu : une ville, un musée. On « rend visite à » une personne : « elle a rendu visite à sa tante »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Aujourd’hui, **il fait doux** : on peut déjeuner dehors.",
+       "options": [
+        "la température est agréable",
+        "la température est très basse",
+        "il y a beaucoup de vent",
+        "il va bientôt pleuvoir"
+       ],
+       "point": {
+        "en": "Speaking of the temperature",
+        "fr": "Parler de la température"
+       },
+       "why": {
+        "en": "« Il fait doux »: not cold, not very hot. That is why « on peut déjeuner dehors ». With a very low temperature, « il fait froid ».",
+        "fr": "« Il fait doux » : il ne fait ni froid ni très chaud, alors « on peut déjeuner dehors ». Avec une température très basse, « il fait froid »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "borrowed money",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Samir a emprunté cinquante euros à Rokia.**",
+       "options": [
+        "Rokia a prêté cinquante euros à Samir.",
+        "Rokia a emprunté cinquante euros à Samir.",
+        "Rokia a rendu cinquante euros à Samir.",
+        "Rokia a demandé cinquante euros à Samir."
+       ],
+       "point": {
+        "en": "Prêter, emprunter, rendre",
+        "fr": "Prêter, emprunter, rendre"
+       },
+       "why": {
+        "en": "Samir now has the money and must give it back: he « a emprunté », Rokia « a prêté ». « Rendre » the money comes later, and Samir will do it.",
+        "fr": "Samir a l’argent et il doit le rendre : lui, il « a emprunté » ; Rokia, elle, « a prêté ». « Rendre » l’argent, c’est après, et c’est Samir qui le fera."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cinema with a friend",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« On va au cinéma samedi ou dimanche ? — **Ça m’est égal.** »",
+       "options": [
+        "Comme tu veux.",
+        "Je ne peux pas.",
+        "Samedi, c’est mieux.",
+        "C’est trop cher."
+       ],
+       "point": {
+        "en": "Having no preference",
+        "fr": "Ne pas avoir de préférence"
+       },
+       "why": {
+        "en": "« Ça m’est égal »: the two days are fine for me, you choose. With « Samedi, c’est mieux », the person has a preference.",
+        "fr": "« Ça m’est égal » : les deux jours me vont, tu choisis. Avec « Samedi, c’est mieux », la personne a une préférence."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "exam",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Élodie **a eu** son examen de mathématiques : elle est très fière !",
+       "options": [
+        "a réussi",
+        "a passé",
+        "a raté",
+        "a préparé"
+       ],
+       "point": {
+        "en": "Avoir, passer, réussir un examen",
+        "fr": "Avoir, passer, réussir un examen"
+       },
+       "why": {
+        "en": "« Avoir son examen » is to succeed, so Élodie is proud. « Passer un examen » is only to sit it: you do not know the result yet.",
+        "fr": "« Avoir son examen », c’est réussir : Élodie est « très fière ». « Passer un examen », c’est seulement le faire : on ne connaît pas encore le résultat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "opening days",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le musée des sciences est ouvert **tous les jours, sauf le lundi**.",
+       "options": [
+        "du mardi au dimanche",
+        "du lundi au samedi",
+        "du lundi au dimanche",
+        "seulement le lundi"
+       ],
+       "point": {
+        "en": "Opening days",
+        "fr": "Les jours d’ouverture"
+       },
+       "why": {
+        "en": "« Sauf le lundi »: not on Monday. The museum is open on the six other days, « du mardi au dimanche ».",
+        "fr": "« Sauf le lundi » : pas le lundi. Le musée est ouvert les six autres jours, « du mardi au dimanche »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "the way to the station",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Dans la rue, une dame vous demande le chemin de la gare. Vous ne connaissez pas cette ville. Vous lui répondez :",
+       "options": [
+        "Excusez-moi, je ne suis pas d’ici.",
+        "Excusez-moi, je ne suis pas là.",
+        "Excusez-moi, je n’y vais pas.",
+        "Excusez-moi, je ne pars pas."
+       ],
+       "point": {
+        "en": "When you do not know the way",
+        "fr": "Quand on ne connaît pas le chemin"
+       },
+       "why": {
+        "en": "« Je ne suis pas d’ici »: I do not live in this town, so I do not know the way. « Je ne suis pas là » is what an absent person says on an answering machine.",
+        "fr": "« Je ne suis pas d’ici » : je n’habite pas cette ville, je ne connais pas le chemin. « Je ne suis pas là », c’est le message d’une personne absente."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "travel agency",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous voulez partir à Dakar le 3 mars et rentrer le 17. À l’agence de voyages, vous demandez :",
+       "options": [
+        "Je voudrais un aller-retour pour Dakar.",
+        "Je voudrais un aller simple pour Dakar.",
+        "Je voudrais une visite guidée de Dakar.",
+        "Je voudrais une carte postale de Dakar."
+       ],
+       "point": {
+        "en": "Buying a ticket",
+        "fr": "Acheter un billet"
+       },
+       "why": {
+        "en": "You go and you come back: « un aller-retour ». With « un aller simple », you have no ticket to come home on the 17th.",
+        "fr": "Vous partez et vous rentrez : « un aller-retour ». Avec « un aller simple », vous n’avez pas de billet pour rentrer le 17."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "pharmacy",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous toussez, mais vous n’avez pas vu de médecin. Vous demandez de l’aide au pharmacien :",
+       "options": [
+        "Qu’est-ce que vous me conseillez ?",
+        "Est-ce que vous avez lu mon ordonnance ?",
+        "Vous toussez depuis combien de jours ?",
+        "Mes médicaments sont déjà prêts ?"
+       ],
+       "point": {
+        "en": "Asking for advice",
+        "fr": "Demander un conseil"
+       },
+       "why": {
+        "en": "You want help, so you ask for advice: « Qu’est-ce que vous me conseillez ? ». « Une ordonnance » comes from a doctor, and you have not seen one.",
+        "fr": "Vous voulez de l’aide, donc un conseil : « Qu’est-ce que vous me conseillez ? ». « Une ordonnance » vient d’un médecin, et vous n’en avez pas vu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Cette nuit, on a pris votre vélo devant chez vous. Vous téléphonez à votre compagnie d’assurances :",
+       "options": [
+        "Bonjour, je voudrais déclarer un vol.",
+        "Bonjour, je voudrais réserver un vol.",
+        "Bonjour, je voudrais annuler un vol.",
+        "Bonjour, je voudrais changer de vol."
+       ],
+       "point": {
+        "en": "The two meanings of vol",
+        "fr": "Les deux sens du mot vol"
+       },
+       "why": {
+        "en": "Somebody took your bicycle: it is « un vol », and you must « déclarer » it to the insurance company. You « réservez » or « annulez » another kind of « vol »: a trip by plane.",
+        "fr": "On a pris votre vélo : c’est « un vol », et il faut le « déclarer » à l’assurance. On « réserve » ou on « annule » un autre « vol » : un voyage en avion."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "tennis match",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre amie Rokia a perdu son match de tennis. Vous lui dites gentiment :",
+       "options": [
+        "Dommage ! Tu gagneras une autre fois.",
+        "Tant mieux ! Tu gagneras une autre fois.",
+        "Félicitations ! C’est une belle victoire.",
+        "Bien fait ! Tu t’entraînes trop peu."
+       ],
+       "point": {
+        "en": "Reacting to bad news",
+        "fr": "Réagir à une mauvaise nouvelle"
+       },
+       "why": {
+        "en": "« Dommage ! » is for bad news. « Tant mieux ! » is for good news, and « Bien fait ! » is not kind: it means that she deserves it.",
+        "fr": "« Dommage ! » se dit pour une mauvaise nouvelle. « Tant mieux ! » se dit pour une bonne nouvelle, et « Bien fait ! » n’est pas gentil du tout."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "repairs at home",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il n’y a plus de lumière dans la cuisine : Cédric monte sur une chaise et change l’___.",
+       "options": [
+        "ampoule",
+        "image",
+        "horloge",
+        "étagère"
+       ],
+       "point": {
+        "en": "Little repairs",
+        "fr": "Les petits travaux"
+       },
+       "why": {
+        "en": "« L’ampoule » gives the light: when it stops working, you change it. « L’horloge » gives the time.",
+        "fr": "« L’ampoule » donne la lumière : quand elle ne marche plus, on la change. « L’horloge » donne l’heure."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "suitcase",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette valise n’est pas lourde ; elle est même très ___.",
+       "options": [
+        "légère",
+        "faible",
+        "douce",
+        "lente"
+       ],
+       "point": {
+        "en": "Opposites",
+        "fr": "Les contraires"
+       },
+       "why": {
+        "en": "The opposite of « lourd » is « léger ». « Faible » is the opposite of « fort »: it is for a person, a voice or a light.",
+        "fr": "Le contraire de « lourd », c’est « léger ». « Faible » est le contraire de « fort » : on le dit d’une personne, d’une voix ou d’une lumière."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "making a salad",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour la salade de riz, Arthur ouvre une ___ de thon.",
+       "options": [
+        "boîte",
+        "tranche",
+        "botte",
+        "douzaine"
+       ],
+       "point": {
+        "en": "Food and quantities",
+        "fr": "Les aliments et les quantités"
+       },
+       "why": {
+        "en": "You open « une boîte » of tuna. You cut « une tranche » of ham, you buy « une botte » of radishes and « une douzaine » of eggs.",
+        "fr": "On ouvre « une boîte » de thon. On coupe « une tranche » de jambon, on achète « une botte » de radis et « une douzaine » d’œufs."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shipyard",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Au chantier naval, Samir gagne 2 000 euros par mois : c’est un bon ___.",
+       "options": [
+        "salaire",
+        "horaire",
+        "tarif",
+        "loyer"
+       ],
+       "point": {
+        "en": "Money and work",
+        "fr": "L’argent et le travail"
+       },
+       "why": {
+        "en": "The money you earn each month at work is « le salaire ». « L’horaire » gives the times: « de 8 h à 16 h ». « Le loyer » is what you pay for your flat.",
+        "fr": "L’argent qu’on gagne chaque mois au travail, c’est « le salaire ». « L’horaire » donne les heures : « de 8 h à 16 h ». « Le loyer », on le paie pour son logement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "football",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Deux buts à deux, c’est fini : les deux équipes ont fait match ___.",
+       "options": [
+        "nul",
+        "égal",
+        "pareil",
+        "moyen"
+       ],
+       "point": {
+        "en": "The result of a match",
+        "fr": "Le résultat d’un match"
+       },
+       "why": {
+        "en": "The two teams have the same score: « match nul ». This phrase never changes: we do not say « match égal ».",
+        "fr": "Les deux équipes ont le même nombre de buts : « match nul ». C’est une expression fixe : on ne dit pas « match égal »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

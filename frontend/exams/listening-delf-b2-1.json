@@ -1,0 +1,349 @@
+{
+  "id": "listening-delf-b2-1",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B2",
+  "n": 1,
+  "seconds": 1500,
+  "theme": {
+    "en": "Young volunteers, screens in waiting rooms, local flowers, comics about history",
+    "fr": "Les jeunes bénévoles, les écrans des salles d’attente, les fleurs locales, la bande dessinée historique"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a coral wooden crate filled with saffron apples and cream jars, a cobalt wall screen with a blank face on a small stand, a cream vase with a bouquet of coral and saffron paper flowers, and an open comic album with empty coloured panels, arranged like a tidy still life with soft studio light. One short headline at the top in bold cream letters: COUP DE MAIN. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A radio debate", "fr": "Exercice 1 – Un débat à la radio" },
+      "say": "Vous écoutez une émission de radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "town life",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio debate: do young people still volunteer?", "fr": "Un débat à la radio : les jeunes sont-ils encore bénévoles ?" },
+            "lines": [
+              { "v": "f4", "t": "« Les jeunes ne s’engagent plus. » Cette phrase, je l’ai entendue trois fois cette semaine, dans trois associations. Pour en avoir le cœur net, j’ai invité Victor Chazal, qui dirige une épicerie solidaire à Clermont-Ferrand, Anaïs Bellec, sociologue, et Manon, étudiante et bénévole. Victor, cette phrase, vous auriez pu la dire ?" },
+              { "v": "m3", "t": "Il y a cinq ans, je la répétais tous les matins ! Des jeunes venaient trois samedis, et puis plus rien, pas un mot. Je trouvais ça blessant. À mon époque, quand on entrait dans une association, c’était pour vingt ans." },
+              { "v": "f4", "t": "Anaïs Bellec, les chiffres lui donnent-ils raison ?" },
+              { "v": "f1", "t": "Pas vraiment. J’ai suivi quatre cents jeunes pendant trois ans, et la proportion de ceux qui donnent de leur temps n’a pas baissé. Ce qui recule, c’est l’adhésion : la carte, la réunion du mardi. Ils s’engagent pour une cause, pas pour une maison. Et comme les associations comptent leurs adhérents, elles en concluent que les jeunes ont disparu." },
+              { "v": "f4", "t": "Manon, vous vous reconnaissez ?" },
+              { "v": "f2", "t": "Je vais être honnête : au départ, je cherchais une ligne pour mon CV. Dix heures, merci, au revoir. Et puis un jour, une dame n’osait pas entrer. On a discuté sur le trottoir, elle m’a raconté sa vie, sa cuisine… En partant, elle m’a demandé si je serais là le samedi suivant. J’ai dit oui sans réfléchir. Ça fait deux ans !" },
+              { "v": "f4", "t": "Et vous, Victor, qu’est-ce qui vous a fait changer d’avis ?" },
+              { "v": "m3", "t": "Une panne ! Notre logiciel de stocks nous a lâchés un vendredi soir, la veille d’une distribution. J’ai appelé les anciens : aucun ne savait quoi faire. C’est Luis, un garçon qu’on n’avait pas vu depuis six mois, qui est venu, et il y a passé la nuit. Là, j’ai compris que partir, ce n’était pas forcément abandonner. Depuis, on propose des missions d’un jour, d’un mois, à la carte." },
+              { "v": "f4", "t": "Et ça marche ?" },
+              { "v": "m3", "t": "Pour porter des cartons, oui, on n’a jamais été aussi nombreux. Mais trouvez-moi quelqu’un qui veuille tenir les comptes ! Notre trésorière a soixante-dix-huit ans, et personne à qui passer la main." },
+              { "v": "f4", "t": "Certaines universités accordent des points aux étudiants bénévoles. Bonne idée ?" },
+              { "v": "m3", "t": "Ah non ! Si on récompense, on ne donne plus, on échange." },
+              { "v": "f1", "t": "Je comprends votre gêne, et je me méfierais, moi aussi, d’un système obligatoire. Mais regardez qui a du temps libre à vingt ans : ceux dont les parents paient le loyer. Les autres travaillent le soir. Pour eux, ces points ne sont pas un cadeau, c’est ce qui rend la chose possible." },
+              { "v": "f2", "t": "C’est exactement mon cas ! Je travaille le dimanche dans une boulangerie. Grâce aux points, j’ai pu laisser tomber une option, et ces heures-là, je les passe à l’épicerie." },
+              { "v": "m3", "t": "Bon… Présenté comme ça, je veux bien y réfléchir. Mais qu’on ne me demande pas de mettre des notes !" },
+              { "v": "f4", "t": "Anaïs Bellec, un dernier conseil aux associations ?" },
+              { "v": "f1", "t": "N’appelez pas les jeunes seulement pour remplir les cases vides. Demandez-leur ce qu’ils ont envie de construire, et tranchez avec eux. On garde rarement quelqu’un à qui l’on ne confie que des cartons." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que reprochait Victor aux jeunes bénévoles, il y a cinq ans ?",
+              "options": ["De disparaître sans explication.", "De ne venir que le samedi matin.", "De ne pas assister aux réunions."],
+              "points": 1,
+              "why": {
+                "en": "Young people came for three Saturdays, « et puis plus rien, pas un mot », and he found it hurtful. The meetings are mentioned by Anaïs, not by him.",
+                "fr": "Les jeunes venaient trois samedis, « et puis plus rien, pas un mot » : ce silence le blessait. C’est Anaïs, et non lui, qui parle des réunions."
+              }
+            },
+            {
+              "q": "Que montre l’étude d’Anaïs ?",
+              "options": ["Les jeunes aident autant, mais autrement.", "Les jeunes aident moins, faute de temps libre.", "Les jeunes aident plus, surtout comme adhérents."],
+              "points": 1.5,
+              "why": {
+                "en": "The share of young people who give their time « n’a pas baissé »; what goes down is « l’adhésion », that is, official membership. So they still help, but without joining.",
+                "fr": "La proportion de jeunes qui donnent de leur temps « n’a pas baissé » ; ce qui recule, c’est « l’adhésion ». Ils aident donc toujours, mais sans prendre de carte."
+              }
+            },
+            {
+              "q": "Pourquoi Manon a-t-elle continué à venir à l’épicerie ?",
+              "options": ["Elle a été touchée par une rencontre.", "Son CV était encore trop court.", "Elle avait promis un certain nombre d’heures."],
+              "points": 1,
+              "why": {
+                "en": "A woman « n’osait pas entrer »; they talked, and Manon agreed to come back « sans réfléchir ». The CV was only her reason « au départ ».",
+                "fr": "Une dame « n’osait pas entrer » ; elles ont discuté, et Manon a accepté de revenir « sans réfléchir ». Le CV était seulement sa raison « au départ »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que la panne a fait comprendre à Victor ?",
+              "options": ["Un absent peut rester attaché à l’association.", "Un logiciel ne remplacera jamais les bénévoles.", "Un ancien est plus disponible qu’un étudiant."],
+              "points": 1.5,
+              "why": {
+                "en": "Luis had not been seen for six months, but he came and worked all night: « partir, ce n’était pas forcément abandonner ». Victor did call the older members, but « aucun ne savait quoi faire ».",
+                "fr": "On n’avait pas vu Luis depuis six mois, et pourtant il est venu y passer la nuit : « partir, ce n’était pas forcément abandonner ». Les anciens, eux, ont été appelés, mais « aucun ne savait quoi faire »."
+              }
+            },
+            {
+              "q": "Quelle difficulté l’association de Victor rencontre-t-elle encore ?",
+              "options": ["Trouver une relève pour la gestion.", "Réunir assez de monde aux distributions.", "Convaincre la trésorière de rester."],
+              "points": 1,
+              "why": {
+                "en": "Nobody wants to « tenir les comptes », and the treasurer has « personne à qui passer la main ». There are plenty of people to carry boxes: « on n’a jamais été aussi nombreux ».",
+                "fr": "Personne ne veut « tenir les comptes », et la trésorière n’a « personne à qui passer la main ». Pour porter les cartons, au contraire, « on n’a jamais été aussi nombreux »."
+              }
+            },
+            {
+              "q": "Que pense Anaïs des points accordés aux étudiants bénévoles ?",
+              "options": ["Ils ouvrent le bénévolat aux moins aisés.", "Ils devraient être imposés à tous les étudiants.", "Ils transforment le bénévolat en simple échange."],
+              "points": 2,
+              "why": {
+                "en": "For students who work in the evening, the points are « ce qui rend la chose possible ». The idea of an exchange is Victor’s, and Anaïs would not trust « un système obligatoire ».",
+                "fr": "Pour les étudiants qui travaillent le soir, ces points sont « ce qui rend la chose possible ». L’idée d’échange est celle de Victor, et Anaïs se méfierait « d’un système obligatoire »."
+              }
+            },
+            {
+              "q": "Que conseille Anaïs aux associations ?",
+              "options": ["De laisser aux jeunes une part dans les décisions.", "De confier aux jeunes les postes vacants.", "De donner aux jeunes des tâches plus simples."],
+              "points": 1,
+              "why": {
+                "en": "Associations should ask young people what they want to build, « et tranchez avec eux », that is, decide with them. Using them only « pour remplir les cases vides » is exactly what she criticises.",
+                "fr": "Il faut demander aux jeunes ce qu’ils ont envie de construire, puis décider ensemble : « tranchez avec eux ». Les appeler seulement « pour remplir les cases vides », c’est justement ce qu’elle critique."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio report", "fr": "Exercice 2 – Un reportage à la radio" },
+      "say": "Vous écoutez un reportage à la radio. Vous entendrez le document deux fois. Lisez les questions, écoutez, puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "health",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A report in a health centre in La Rochelle: life without the waiting-room screen", "fr": "Un reportage dans un centre de santé de La Rochelle : la salle d’attente sans son écran" },
+            "lines": [
+              { "v": "m4", "t": "Dans une salle d’attente, on ne choisit ni sa chaise, ni ses voisins, ni, de plus en plus souvent, ce qu’on regarde. Je suis dans un centre de santé de La Rochelle, où l’on a éteint l’écran pendant deux mois, juste pour voir. Docteure Ndeye Sarr, d’où vous est venue cette idée ?" },
+              { "v": "f3", "t": "D’une histoire de vitamines ! Une entreprise nous prêtait l’écran, il diffusait des conseils de prévention, rien à redire. Et puis un matin, un patient me demande si les vitamines que je conseille sont remboursées. Mais je n’en conseille aucune ! Il les avait vues dans une publicité, à deux mètres de ma porte. Pour lui, forcément, c’était moi qui parlais." },
+              { "v": "m4", "t": "Arthur Delmas, l’entreprise, c’est la vôtre. Qu’avez-vous répondu ?" },
+              { "v": "m1", "t": "Que c’était regrettable, et cette annonce a été retirée le jour même. Maintenant, soyons clairs : ce sont les annonceurs qui paient l’écran. Supprimez-les, et la facture arrive chez le médecin. Beaucoup y renonceraient." },
+              { "v": "m4", "t": "Et les messages de santé, vous êtes sûr qu’ils passent ?" },
+              { "v": "m1", "t": "D’après nos enquêtes, sept patients sur dix regardent l’écran. Quelle affiche peut en dire autant ?" },
+              { "v": "m4", "t": "Vérifions ! Voici Paul, un habitué du centre. Paul, l’écran, vous le regardiez ?" },
+              { "v": "m3", "t": "Ah oui, tout le temps !" },
+              { "v": "m4", "t": "Et qu’est-ce qu’il disait ?" },
+              { "v": "m3", "t": "Alors là… Il y avait des gens qui couraient dans un parc. C’était pour le cœur, je crois. Ou pour une assurance ?" },
+              { "v": "f3", "t": "Vous voyez ! On regarde parce que ça bouge, voilà tout." },
+              { "v": "m4", "t": "Docteure, quand vous l’avez éteint, les gens ont protesté ?" },
+              { "v": "f3", "t": "Pas un seul. En revanche, je n’avais pas pensé au silence. Ici, l’accueil était dans la même pièce que les chaises. Sans le son de l’écran, tout le monde entendait tout : les noms, les adresses, la raison de la visite… Un jour, une dame a fait demi-tour plutôt que d’expliquer son problème devant dix personnes. J’en étais malade." },
+              { "v": "m4", "t": "Il servait donc à quelque chose, cet écran !" },
+              { "v": "f3", "t": "Oui, mais pas du tout à ce qu’on croyait ! Alors, on a déplacé l’accueil dans une pièce fermée, et on a remis un écran. Muet, sans publicité, et cette fois, c’est nous qui l’avons acheté. Il affiche une seule chose : le retard de chaque médecin." },
+              { "v": "m4", "t": "Et ça, Paul, vous le lisez ?" },
+              { "v": "m3", "t": "Plutôt deux fois qu’une ! L’autre jour, je lis « quarante minutes ». Eh bien, je suis allé chercher mon pain, j’ai posté une lettre, et je suis revenu de bonne humeur. Avant, j’attendais aussi longtemps, sauf que je restais là, à regarder la porte." },
+              { "v": "m4", "t": "Arthur Delmas, un écran sans annonces, pour vous, c’est une mauvaise nouvelle ?" },
+              { "v": "m1", "t": "Un peu, je ne vais pas dire le contraire. Mais ça m’a fait réfléchir. On avait voulu tout mettre : la grippe, la météo, des recettes de soupe… À force de parler de tout, on n’était plus écoutés. Nos prochains programmes seront trois fois plus courts." },
+              { "v": "m4", "t": "Quant à moi, j’ai patienté vingt minutes dans cette salle. J’ai bavardé avec ma voisine, et je n’ai pas sorti mon téléphone une seule fois. À vous, les studios !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi la docteure a-t-elle voulu éteindre l’écran ?",
+              "options": ["À cause d’un malentendu sur une annonce.", "À cause de conseils de santé inexacts.", "À cause du prix élevé de sa location."],
+              "points": 1,
+              "why": {
+                "en": "A patient thought that she recommended vitamins he had seen « dans une publicité »: « c’était moi qui parlais ». About the health advice itself, she had « rien à redire ».",
+                "fr": "Un patient a cru qu’elle conseillait des vitamines vues « dans une publicité » : pour lui, « c’était moi qui parlais ». Sur les conseils de prévention, elle n’avait « rien à redire »."
+              }
+            },
+            {
+              "q": "Quel argument Arthur avance-t-il en faveur de la publicité ?",
+              "options": ["Elle évite une dépense aux médecins.", "Elle est contrôlée par les médecins.", "Elle est mieux comprise que les affiches."],
+              "points": 1,
+              "why": {
+                "en": "The advertisers « paient l’écran »; without them, « la facture arrive chez le médecin ». When he mentions posters, he compares them with the whole screen, not with advertising, and he only says that people look at it, not that they understand it.",
+                "fr": "Les annonceurs « paient l’écran » ; sans eux, « la facture arrive chez le médecin ». Quand il parle d’affiches, il les compare à l’écran en général, pas à la publicité, et il dit seulement qu’on le regarde, pas qu’on le comprend."
+              }
+            },
+            {
+              "q": "Que révèle le témoignage de Paul sur l’ancien écran ?",
+              "options": ["On oubliait vite ce qu’il montrait.", "On évitait souvent de le regarder.", "On y apprenait à protéger son cœur."],
+              "points": 1.5,
+              "why": {
+                "en": "Paul watched it « tout le temps », but he cannot say what the film was about: « pour le cœur, je crois. Ou pour une assurance ? ». He saw the pictures and did not keep the message.",
+                "fr": "Paul le regardait « tout le temps », mais il ne sait plus de quoi parlait le film : « pour le cœur, je crois. Ou pour une assurance ? ». Il a vu les images sans retenir le message."
+              }
+            },
+            {
+              "q": "Qu’est-ce que la docteure n’avait pas prévu en éteignant l’écran ?",
+              "options": ["Le manque de discrétion à l’accueil.", "Les protestations de certains patients.", "Les longs bavardages entre les patients."],
+              "points": 2,
+              "why": {
+                "en": "Without the sound, « tout le monde entendait tout », even the reason for the visit, and one woman left. As for protests, there was « pas un seul ».",
+                "fr": "Sans le son, « tout le monde entendait tout », même la raison de la visite, et une dame est repartie. Quant aux protestations, il n’y en a pas eu : « Pas un seul »."
+              }
+            },
+            {
+              "q": "Quelle est la particularité du nouvel écran ?",
+              "options": ["Il se limite à un renseignement pratique.", "Il diffuse uniquement des conseils de santé.", "Il est prêté par une autre entreprise."],
+              "points": 1.5,
+              "why": {
+                "en": "It shows « une seule chose : le retard de chaque médecin ». It is no longer lent by a company: « c’est nous qui l’avons acheté ».",
+                "fr": "Il affiche « une seule chose : le retard de chaque médecin ». Aucune entreprise ne le prête : « c’est nous qui l’avons acheté »."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a changé pour Paul ?",
+              "options": ["Il occupe mieux son temps d’attente.", "Il attend moins longtemps qu’avant.", "Il discute plus volontiers avec les autres."],
+              "points": 1,
+              "why": {
+                "en": "He now goes to buy his bread and post a letter while he waits. The wait is not shorter: « Avant, j’attendais aussi longtemps ».",
+                "fr": "Il va chercher son pain et poster une lettre pendant ce temps. L’attente n’est pas plus courte : « Avant, j’attendais aussi longtemps »."
+              }
+            },
+            {
+              "q": "Quelle leçon Arthur tire-t-il de cette expérience ?",
+              "options": ["Ses programmes étaient trop chargés.", "Ses annonces étaient trop nombreuses.", "Ses clients étaient trop exigeants."],
+              "points": 1,
+              "why": {
+                "en": "« On avait voulu tout mettre », and « À force de parler de tout, on n’était plus écoutés »: too many subjects. He does not say that there were too many advertisements; losing them is bad news for him.",
+                "fr": "« On avait voulu tout mettre », et « À force de parler de tout, on n’était plus écoutés » : il y avait trop de sujets. Il ne critique pas le nombre d’annonces ; les perdre est plutôt une mauvaise nouvelle pour lui."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – Three radio extracts", "fr": "Exercice 3 – Trois extraits de radio" },
+      "say": "Vous écoutez trois extraits de radio. Vous entendrez chaque document une seule fois. Pour chacun, lisez les questions, écoutez, puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "environment",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "An interview with a florist in Trois-Rivières", "fr": "Un entretien avec un fleuriste de Trois-Rivières" },
+            "lines": [
+              { "v": "f4", "t": "Offrir des roses rouges à la Saint-Valentin ? Ne comptez pas sur Samir Belkadi. Fleuriste à Trois-Rivières, il ne vend que des fleurs cultivées à moins de cent kilomètres de sa boutique. Samir, vos clients vous ont suivi ?" },
+              { "v": "m2", "t": "Pas tout de suite ! La première année, j’en ai perdu un sur trois. Ils voulaient des roses en février, je leur montrais des fleurs séchées… Si vous aviez vu leur tête !" },
+              { "v": "f4", "t": "Vous l’avez fait pour la planète ?" },
+              { "v": "m2", "t": "En partie, oui. Mais je me méfie du mot « local », on le met un peu à toutes les sauces. Une tulipe d’ici, si elle a poussé en janvier dans une serre chauffée jour et nuit, je ne suis pas sûr qu’elle vaille mieux qu’une tulipe arrivée par avion. Moi, je suis les saisons, c’est tout." },
+              { "v": "f4", "t": "Et le prix ?" },
+              { "v": "m2", "t": "Un peu plus élevé, je ne m’en cache pas. Seulement, mes bouquets sont cueillis la veille, alors ils tiennent deux semaines. Et vous savez ce qu’on me dit le plus souvent, maintenant ? « Tiens, elles sentent quelque chose ! » Les gens avaient fini par oublier qu’une fleur, ça ne se regarde pas seulement." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quelle réserve Samir exprime-t-il sur les fleurs locales ?",
+              "options": ["En hiver, leur culture peut beaucoup polluer.", "En hiver, leur transport prend trop de temps.", "En hiver, leur parfum est bien moins fort."],
+              "points": 1,
+              "why": {
+                "en": "A tulip grown in January « dans une serre chauffée jour et nuit » may be no better than one « arrivée par avion ». So local does not always mean good for the planet.",
+                "fr": "Une tulipe qui a poussé en janvier « dans une serre chauffée jour et nuit » ne vaut peut-être pas mieux qu’une tulipe « arrivée par avion ». Local ne veut donc pas toujours dire écologique."
+              }
+            },
+            {
+              "q": "Qu’est-ce que les clients de Samir redécouvrent ?",
+              "options": ["Le plaisir de respirer un bouquet.", "Le plaisir de cueillir un bouquet.", "Le plaisir d’offrir un bouquet."],
+              "points": 1,
+              "why": {
+                "en": "What he hears most often is « elles sentent quelque chose ! »: people had forgotten that flowers have a scent. The flowers are « cueillis la veille », but not by the customers.",
+                "fr": "On lui dit le plus souvent : « elles sentent quelque chose ! » ; les gens avaient oublié le parfum des fleurs. Les bouquets sont bien « cueillis la veille », mais pas par les clients."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "science",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A science column on the radio: walking and ideas", "fr": "Une chronique scientifique à la radio : la marche et les idées" },
+            "lines": [
+              { "v": "m4", "t": "C’est l’heure de la chronique de Linh. Linh, ce matin, vous voulez nous faire marcher !" },
+              { "v": "f2", "t": "Au sens propre, oui ! Quand on est bloqué devant une page blanche, on nous répète toujours : « Va donc prendre l’air. » Le conseil est vieux comme le monde, mais des psychologues ont voulu le vérifier. Ils ont demandé à des volontaires d’imaginer tout ce qu’on peut faire avec un objet banal, un bouton par exemple. Assis, ils trouvaient quelques idées. En marchant, beaucoup plus ! On se dit : c’est le grand air, les arbres, les oiseaux… Eh bien, pas du tout. Certains avançaient sur un tapis roulant, face à un mur blanc, et le résultat était presque aussi bon. Mieux encore : de retour sur leur chaise, ils gardaient leur élan pendant un moment. Mais attention, n’allez pas faire vos comptes en trottinant autour du pâté de maisons ! Dès qu’il n’y a qu’une seule bonne réponse à trouver, la marche n’apporte plus rien. D’ailleurs, l’idée de cette chronique m’est venue dans l’escalier. Pour vérifier les chiffres, en revanche, je suis restée bien sagement à mon bureau." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "D’après cette chronique, qu’est-ce qui aide à trouver des idées ?",
+              "options": ["Le mouvement, où que l’on soit.", "La nature, même sans marcher.", "Le calme d’une pièce sans décor."],
+              "points": 1,
+              "why": {
+                "en": "On a treadmill, « face à un mur blanc », the result was « presque aussi bon ». So it is walking that counts, not the fresh air or the trees.",
+                "fr": "Sur un tapis roulant, « face à un mur blanc », le résultat était « presque aussi bon ». C’est donc la marche qui compte, et non le grand air ou les arbres."
+              }
+            },
+            {
+              "q": "Quelle limite Linh signale-t-elle ?",
+              "options": ["La marche est inutile pour un calcul.", "La marche n’a plus d’effet une fois assis.", "La marche n’aide que les plus créatifs."],
+              "points": 1,
+              "why": {
+                "en": "When there is « une seule bonne réponse », as in doing your accounts, walking « n’apporte plus rien ». The effect does last after sitting down: « ils gardaient leur élan ».",
+                "fr": "Quand il n’y a « qu’une seule bonne réponse », par exemple pour faire ses comptes, la marche « n’apporte plus rien ». Une fois assis, au contraire, « ils gardaient leur élan »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "culture",
+          "plays": 1,
+          "before": 15,
+          "after": 20,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A comic-book writer and a history teacher on the radio", "fr": "Un scénariste de bande dessinée et une professeure d’histoire à la radio" },
+            "lines": [
+              { "v": "f1", "t": "Vous êtes avec Élodie, et nous parlons des bandes dessinées historiques, qui entrent maintenant dans les classes. Cédric Morvan, vous en écrivez. Vous respectez toujours les faits ?" },
+              { "v": "m1", "t": "Quand je les connais ! Pour mon dernier album, j’ai retrouvé le prix du pain, le nom des bateaux, la couleur des uniformes. Mais ce que deux marins se disent un soir de tempête, aucune archive ne le raconte. Donc j’invente, et je l’assume." },
+              { "v": "f1", "t": "Rokia Tall, vous enseignez l’histoire. Ça ne vous dérange pas ?" },
+              { "v": "f3", "t": "Au contraire, c’est du pain bénit ! Je distribue deux pages, et je demande : « À votre avis, qu’est-ce qui est vrai, là-dedans ? » Ils se disputent, ils fouillent, ils comparent. Devant un manuel, ils ne le font jamais : pour eux, un manuel a toujours raison." },
+              { "v": "f1", "t": "Donc, aucun danger ?" },
+              { "v": "f3", "t": "Si, un seul : l’image. Un paragraphe, ça s’oublie. Un dessin faux, vous mettez dix ans à le faire sortir des têtes !" },
+              { "v": "m1", "t": "Ça, je vous l’accorde. C’est pour cette raison que j’ajoute toujours quelques pages, à la fin, pour dire ce qui vient de moi." },
+              { "v": "f3", "t": "À la fin, surtout ! Si vous les mettez au début, vous me gâchez mon cours !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Rokia utilise-t-elle la bande dessinée en classe ?",
+              "options": ["Pour développer l’esprit critique.", "Pour donner le goût de la lecture.", "Pour corriger les erreurs des manuels."],
+              "points": 1.5,
+              "why": {
+                "en": "She asks « qu’est-ce qui est vrai, là-dedans ? », and the pupils search and compare. She does not say that textbooks contain mistakes, only that pupils never question them: « un manuel a toujours raison ».",
+                "fr": "Elle demande « qu’est-ce qui est vrai, là-dedans ? », et les élèves fouillent et comparent. Elle ne parle pas d’erreurs dans les manuels ; elle regrette que, pour les élèves, « un manuel a toujours raison »."
+              }
+            },
+            {
+              "q": "Sur quel point Cédric et Rokia sont-ils d’accord ?",
+              "options": ["Un dessin inexact marque durablement les esprits.", "Un auteur ne devrait pas inventer de dialogues.", "Un album doit annoncer dès le début ce qui est imaginé."],
+              "points": 1.5,
+              "why": {
+                "en": "Rokia says that a false drawing takes « dix ans » to leave people’s heads, and Cédric answers « Ça, je vous l’accorde ». He has no regret about inventing dialogues, and Rokia does not want the explanations « au début ».",
+                "fr": "Rokia dit qu’il faut « dix ans » pour faire sortir un dessin faux des têtes, et Cédric répond : « Ça, je vous l’accorde ». Lui invente des dialogues sans regret, et elle ne veut surtout pas des explications « au début »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

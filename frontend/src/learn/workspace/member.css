@@ -270,62 +270,64 @@
   .ws-chips::-webkit-scrollbar { display: none; }
 }
 
-/* ── Practice: the three studios, then a quick start ── */
-.ws-studios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ws-gap); margin: 0; padding: 0; list-style: none; }
-.ws-studios > li { min-width: 0; }
-.ws-studio {
-  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+/* ── Practice: the five skills, then a quick start ──
+   One row of five equal cards when the page is wide enough (its own width counts, not the
+   screen's: the menu can be folded). Under that, one list with a line for each skill. */
+.ws-skills { container-type: inline-size; }
+.ws-skills > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.3cqi, 18px); margin: 0; padding: 0; list-style: none; }
+.ws-skill {
+  --skill-pad: clamp(11px, 1.2cqi, 14px);
+  position: relative; display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) auto; min-width: 0; overflow: hidden;
   border: 1px solid var(--ws-line); border-radius: var(--ws-r-l); background: var(--ws-surface); box-shadow: var(--ws-shadow);
   transition: border-color .18s, box-shadow .18s, transform .18s;
 }
-.ws-studio:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); transform: translateY(-2px); }
-.ws-studio:has(.lx-stretch:focus-visible) { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
-.ws-studio-img { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: #dde6f3; }
-.ws-studio-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ws-studio-ico {
-  position: absolute; left: 16px; bottom: -22px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
-  background: var(--ws-surface); color: var(--ws-accent); font-size: 21px; box-shadow: 0 0 0 1px var(--ws-line), var(--ws-shadow-up);
+.ws-skill:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); transform: translateY(-2px); }
+.ws-skill:has(.lx-stretch:focus-visible) { outline: 2px solid var(--ws-accent); outline-offset: 2px; }
+.ws-skill > img { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: #dde6f3; }
+.ws-skill-name { min-width: 0; padding: 12px 0 11px var(--skill-pad); }
+.ws-frame .ws-skill h2 { margin: 0; font: 800 17px/1.3 var(--display); letter-spacing: -.025em; }
+.ws-frame .ws-skill h2 a { color: var(--ws-ink); text-decoration: none; }
+.ws-frame .ws-skill-name p { margin: 1px -22px 0 0; color: var(--ws-muted); font-size: 13px; line-height: 1.45; }
+.ws-skill-go { align-self: start; margin: 16px var(--skill-pad) 0 8px; color: var(--ws-accent); font-size: 14px; transition: transform .18s; }
+.ws-skill:hover .ws-skill-go { transform: translateX(3px); }
+.ws-skill-parts { grid-column: 1 / -1; grid-row: 3; margin: 0 var(--skill-pad); padding: 5px 0 9px; border-top: 1px solid var(--ws-line); }
+.ws-frame .ws-skill-parts a {
+  position: relative; z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0;
+  color: var(--ws-ink-2); font: 600 13px/1.35 var(--sans); text-decoration: none;
 }
-.ws-studio-img { overflow: visible; }
-.ws-studio-img img { border-radius: calc(var(--ws-r-l) - 1px) calc(var(--ws-r-l) - 1px) 0 0; }
-.ws-studio-body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 34px 18px 18px; }
-.ws-frame .ws-studio h2 { margin: 0; font: 800 19px/1.3 var(--display); letter-spacing: -.027em; }
-.ws-frame .ws-studio h2 a { color: var(--ws-ink); text-decoration: none; }
-.ws-frame .ws-studio p { margin: 0; color: var(--ws-muted); font-size: 14.5px; line-height: 1.5; }
-.ws-frame .ws-studio .ws-studio-meta { color: var(--ws-accent); font-size: 13px; font-weight: 700; }
-.ws-studio-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.ws-frame .ws-studio-parts a {
-  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px;
-  border: 1px solid var(--ws-line-2); border-radius: 10px; background: var(--ws-surface); color: var(--ws-ink-2);
-  font: 650 13px/1.2 var(--sans); text-decoration: none; transition: border-color .15s, color .15s, background-color .15s;
+.ws-skill-parts b { color: var(--ws-muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+.ws-frame .ws-skill-parts a:hover, .ws-frame .ws-skill-parts a:hover b { color: var(--ws-accent); }
+.ws-frame .ws-skill-parts a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 929px) {
+  .ws-skills > ul { display: block; overflow: hidden; border: 1px solid var(--ws-line); border-radius: var(--ws-r-l); background: var(--ws-surface); box-shadow: var(--ws-shadow); }
+  .ws-skill {
+    grid-template: auto / 116px auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 16px 12px 12px;
+    border: 0; border-radius: 0; background: none; box-shadow: none;
+  }
+  .ws-skill + .ws-skill { border-top: 1px solid var(--ws-line); }
+  .ws-skill:hover { background: var(--ws-soft); box-shadow: none; transform: none; }
+  .ws-skill:has(.lx-stretch:focus-visible) { outline-offset: -3px; border-radius: var(--ws-r-m); }
+  .ws-skill > img { grid-column: auto; aspect-ratio: 16 / 9; border-radius: 10px; }
+  .ws-skill-name { padding: 0; }
+  .ws-frame .ws-skill-name p { margin-right: 0; }
+  .ws-skill-parts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; grid-column: auto; grid-row: auto; margin: 0; padding: 0; border: 0; }
+  .ws-frame .ws-skill-parts a { gap: 6px; padding: 4px 0; }
+  .ws-skill-go { align-self: center; margin: 0; }
 }
-.ws-frame .ws-studio-parts a:hover { border-color: var(--ws-accent); background: var(--ws-accent-soft); color: var(--ws-accent); }
-.ws-studio-parts b { color: var(--ws-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ws-studio-go { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 14px; color: var(--ws-accent); font: 750 14px/1.2 var(--sans); }
-.ws-studio-go .anticon { transition: transform .18s; }
-.ws-studio:hover .ws-studio-go .anticon { transform: translateX(3px); }
+/* On a phone the line leads to the skill, whose page opens on the same parts. */
+@container (max-width: 619px) {
+  .ws-skill { grid-template-columns: clamp(72px, 26.5cqi, 92px) minmax(0, 1fr) auto; gap: clamp(10px, 4cqi, 14px); padding: 10px 14px 10px 10px; }
+  .ws-skill-parts { display: none; }
+}
 .ws-frame .ws-practicepage .ws-sub .ws-seg { margin-left: auto; }
 .ws-frame .px-picks { gap: 16px; }
 .ws-frame .px-pick { border-color: var(--ws-line); border-radius: 16px; box-shadow: var(--ws-shadow); }
 .ws-frame .px-pick:hover { border-color: var(--ws-accent-line); box-shadow: var(--ws-shadow-up); }
-@media (max-width: 980px) {
-  .ws-studios { grid-template-columns: minmax(0, 1fr); }
-  .ws-studio { flex-direction: row; }
-  .ws-studio-img { flex: none; width: 34%; max-width: 240px; aspect-ratio: auto; }
-  .ws-studio-img img { height: 100%; border-radius: calc(var(--ws-r-l) - 1px) 0 0 calc(var(--ws-r-l) - 1px); }
-  .ws-studio-ico { left: auto; right: -20px; bottom: auto; top: 16px; width: 40px; height: 40px; font-size: 18px; }
-  .ws-studio-body { padding: 16px 16px 16px 32px; }
-}
 @media (max-width: 560px) {
-  .ws-studio-img { width: 92px; }
-  .ws-studio-body { padding: 14px 14px 14px 30px; }
-  .ws-frame .ws-studio h2 { font-size: 17px; }
-  .ws-frame .ws-studio p:not(.ws-studio-meta) { display: none; }
-  .ws-studio-go { padding-top: 10px; }
   .ws-frame .ws-practicepage .ws-sub .ws-seg { margin-left: 0; width: 100%; }
   .ws-frame .ws-practicepage .ws-sub .ws-seg button { flex: 1 0 auto; }
 }
-@media (prefers-reduced-motion: reduce) { .ws-studio, .ws-studio-go .anticon { transition: none; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ws-skill, .ws-skill-go { transition: none; transform: none !important; } }
 
 /* ── Games ── */
 .ws-frame .ws-kpis { padding: 0; list-style: none; }

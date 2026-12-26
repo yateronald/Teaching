@@ -1,0 +1,1104 @@
+{
+ "id": "reading-tef-canada-3",
+ "skill": "reading",
+ "exam": "tef-canada",
+ "n": 3,
+ "seconds": 3600,
+ "theme": {
+  "en": "Two black umbrellas, dogs at the office, a lake four hours’ walk away, painted signs without a shop",
+  "fr": "Deux parapluies noirs, des chiens au bureau, un lac à quatre heures de marche, des enseignes sans boutique"
+ },
+ "cover": "Still life of 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream: two closed umbrellas in cobalt fabric leaning side by side against a stack of blocks, one with a curved pale wooden handle, the other with a curved coral red handle, a small cream train carriage with round windows, a round pair of saffron glasses, and a plate with a neat pile of thin crêpes. One short headline in big bold cream letters across the top of the picture, on the empty navy background, exactly: \"DEUX PARAPLUIES\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 7",
+    "fr": "Questions 1 à 7"
+   },
+   "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "doctor",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Le cabinet du docteur Aubert change d’adresse",
+      "text": "À partir du lundi 4 mai, le docteur Aubert vous reçoit au 12, rue des Tilleuls, au premier étage. C’est à cinq minutes à pied d’ici, derrière la gare.\n\nLe cabinet sera fermé du mercredi 29 avril au dimanche 3 mai. En cas d’urgence pendant ces cinq jours, appelez le 15.\n\nVous avez déjà un rendez-vous en mai ? Il reste au même jour et à la même heure : vous n’avez pas besoin de nous appeler.\n\nLe numéro de téléphone du cabinet ne change pas."
+     },
+     "qs": [
+      {
+       "q": "Vous avez rendez-vous avec le docteur Aubert le 6 mai. Que devez-vous faire ?",
+       "options": [
+        "Aller rue des Tilleuls ce jour-là",
+        "Revenir ici, à l’heure prévue",
+        "Téléphoner pour confirmer l’heure",
+        "Demander une autre date en mai"
+       ],
+       "why": {
+        "en": "The appointment « reste au même jour et à la même heure », but from 4 May the doctor works « rue des Tilleuls ». There is no need to phone: « vous n’avez pas besoin de nous appeler ».",
+        "fr": "Le rendez-vous « reste au même jour et à la même heure », mais, à partir du 4 mai, le docteur reçoit « rue des Tilleuls ». Inutile de téléphoner : « vous n’avez pas besoin de nous appeler »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cooking",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Pâte à crêpes (pour 12 crêpes)",
+      "text": "Il vous faut : 250 g de farine, 3 œufs, un demi-litre de lait, une pincée de sel, un peu de beurre.\n\n1. Mélangez la farine, le sel et les œufs dans un grand bol.\n2. Ajoutez le lait petit à petit.\n3. Laissez la pâte une heure au réfrigérateur.\n4. Faites cuire chaque crêpe une minute de chaque côté, avec un peu de beurre.\n\nNos conseils\n• La pâte est trop épaisse ? Ajoutez un demi-verre d’eau : les crêpes seront plus légères.\n• Ne mettez pas de sucre dans la pâte : les personnes qui préfèrent le fromage ou le jambon pourront en manger aussi !"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi ne faut-il pas sucrer la pâte ?",
+       "options": [
+        "Pour faire aussi des crêpes salées",
+        "Pour avoir des crêpes plus légères",
+        "Pour préparer la pâte plus vite",
+        "Pour garder la pâte plus longtemps"
+       ],
+       "why": {
+        "en": "Without sugar, « les personnes qui préfèrent le fromage ou le jambon » can eat these crêpes too. It is the water that makes them « plus légères ».",
+        "fr": "Sans sucre, « les personnes qui préfèrent le fromage ou le jambon » peuvent aussi manger ces crêpes. C’est l’eau qui les rend « plus légères »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "walking club",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Club de marche Les Bonnes Semelles, Strasbourg : sorties de novembre",
+      "head": [
+       "Sortie",
+       "Départ",
+       "Distance",
+       "Remarque"
+      ],
+      "rows": [
+       [
+        "Les quais",
+        "Mardi, 18 h 30",
+        "5 km",
+        "Lampe obligatoire"
+       ],
+       [
+        "Le canal",
+        "Samedi, 14 h",
+        "8 km",
+        "Chiens acceptés"
+       ],
+       [
+        "Les collines",
+        "Dimanche, 9 h",
+        "14 km",
+        "Trajet en minibus"
+       ],
+       [
+        "La forêt",
+        "Dimanche, 13 h 30",
+        "9 km",
+        "Trajet en minibus"
+       ]
+      ],
+      "note": "Il y a seize places dans le minibus : inscrivez-vous avant le vendredi soir. Les deux premières sorties sont gratuites. Ensuite, la carte du club coûte 40 € par an. Nous prêtons les bâtons de marche."
+     },
+     "qs": [
+      {
+       "q": "Vous voulez marcher en forêt avec ce club, pour la première fois. Que faut-il faire avant ce jour-là ?",
+       "options": [
+        "Réserver une place",
+        "Acheter la carte du club",
+        "Trouver une lampe",
+        "Louer des bâtons"
+       ],
+       "why": {
+        "en": "The forest walk is a « trajet en minibus » with « seize places »: you must put your name down « avant le vendredi soir ». The card comes later, because « les deux premières sorties sont gratuites ».",
+        "fr": "Pour la forêt, le « trajet » se fait « en minibus », avec « seize places » : il faut s’inscrire « avant le vendredi soir ». La carte vient plus tard, car « les deux premières sorties sont gratuites »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lost property",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Objets trouvés, gare de Rennes",
+       "À : Émile Garnier",
+       "Objet : Votre parapluie noir"
+      ],
+      "text": "Bonjour Monsieur,\n\nNous avons bien reçu votre message. Samedi, dans le train de 17 h 42, nous avons trouvé deux parapluies noirs. Le premier a un manche en bois, le second a un manche rouge. Dans votre message, vous ne parlez pas du manche.\n\nPouvez-vous nous donner ce détail, ou nous envoyer une photo ? Ne venez pas tout de suite : attendez notre réponse.\n\nEnsuite, vous pourrez passer à notre bureau avec une pièce d’identité. Nous pouvons aussi envoyer le parapluie chez vous, pour 8 €.\n\nBonne journée,\nLe service des objets trouvés"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi le service écrit-il à Émile ?",
+       "options": [
+        "Pour savoir quel parapluie est à lui",
+        "Pour lui dire de venir au bureau",
+        "Pour lui annoncer l’envoi de son parapluie",
+        "Pour lui demander de payer 8 €"
+       ],
+       "why": {
+        "en": "There are « deux parapluies noirs » and the office does not know which one is his, so it asks about the handle: « Pouvez-vous nous donner ce détail… ? ». He must not come « tout de suite ».",
+        "fr": "Il y a « deux parapluies noirs » et le service ne sait pas lequel est à Émile. Il lui demande donc comment est le manche : « Pouvez-vous nous donner ce détail… ? » Émile ne doit pas venir « tout de suite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "glasses",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "Bon de réparation n° 318",
+      "meta": [
+       "Optique du Pont, Liège",
+       "Cliente : Yasmine Cherif",
+       "Lunettes déposées le mardi 10 mars"
+      ],
+      "text": "**Problème** : la branche droite est cassée. Les verres sont intacts.\n\n**Réparation** : pose d’une nouvelle branche. La pièce est commandée ; nous la recevrons dans huit à dix jours.\n\n**Prix** : 35 €, à régler le jour du retrait. Ce montant ne changera pas.\n\n**En attendant** : vous ne pouvez pas conduire sans vos lunettes. Vous repartez donc avec une monture prêtée par le magasin, dans laquelle nous avons placé vos propres verres.\n\n**Retrait** : nous vous enverrons un message dès que la nouvelle branche sera posée. Rapportez ce jour-là la monture prêtée et prévoyez un quart d’heure sur place.\n\nRéparation garantie six mois."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Yasmine devra-t-elle rester un quart d’heure au magasin le jour du retrait ?",
+       "options": [
+        "Ses verres devront changer de monture.",
+        "La nouvelle branche devra être fixée.",
+        "Le prix de la réparation devra être calculé.",
+        "Sa vue devra être contrôlée."
+       ],
+       "why": {
+        "en": "Her own lenses (« vos propres verres ») are in the frame lent by the shop: they must go back into her own frame. The new arm will already be « posée » when the message is sent.",
+        "fr": "Ses verres (« vos propres verres ») se trouvent dans la monture prêtée : il faudra les remettre dans la sienne. La nouvelle branche, elle, sera déjà « posée » quand le magasin enverra son message."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "playground",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Parc des Pins : à vous la parole !",
+      "meta": [
+       "Ville de Sherbrooke, enquête ouverte jusqu’au 30 novembre"
+      ],
+      "text": "Les jeux du parc des Pins ont presque vingt-cinq ans. Le conseil municipal a voté l’argent nécessaire pour les remplacer, et le chantier commencera en mai, après la fonte des neiges.\n\nReste la question la plus amusante : par quoi ? Une tyrolienne, un mur d’escalade, des jeux d’eau, un plus grand carré de sable ? Tout ne tiendra pas dans le parc.\n\nParents, grands-parents, adolescents, et vous aussi, les plus petits : remplissez ce questionnaire en ligne ou à l’accueil de la bibliothèque. Cinq minutes suffisent, et les dessins sont les bienvenus.\n\nLes résultats seront présentés au public le 15 janvier."
+     },
+     "qs": [
+      {
+       "q": "À quoi servira cette enquête ?",
+       "options": [
+        "À sélectionner les nouveaux jeux",
+        "À savoir s’il faut changer les jeux",
+        "À décider de la date des travaux",
+        "À préparer le budget du parc"
+       ],
+       "why": {
+        "en": "The old games will be replaced, that is decided; the question is « par quoi ? », because « tout ne tiendra pas dans le parc ». The money is voted and the work starts « en mai ».",
+        "fr": "Le remplacement des jeux est déjà décidé ; la question est « par quoi ? », car « tout ne tiendra pas dans le parc ». L’argent est voté et le chantier commence « en mai »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "housewarming",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "Ça y est, nous avons les clés !",
+      "text": "Venez fêter ça avec nous le samedi 14 novembre, à partir de 18 h 30, dans notre nouvel appartement.\n\nCôté cuisine, ne vous occupez de rien : Rémi prépare un couscous pour trente, et son frère se charge des boissons. Côté confort, en revanche, c’est encore un peu le camping. La table est là, mais les chaises n’arriveront qu’à la fin du mois. Si vous avez un tabouret, un gros coussin ou un siège de plage, ne venez pas sans lui ! Quant aux murs, ils sont nus et nous les aimons comme ça.\n\nSurtout, pas de cadeau : après trois déménagements en quatre ans, nous ne voulons plus rien porter.\n\nDites-nous avant le 7 combien vous serez. L’interphone est en panne : appelez-nous d’en bas.\n\nClémence et Rémi"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que les invités sont priés d’apporter ?",
+       "options": [
+        "De quoi s’asseoir",
+        "De quoi boire",
+        "De quoi cuisiner",
+        "De quoi décorer les murs"
+       ],
+       "why": {
+        "en": "The chairs « n’arriveront qu’à la fin du mois », so guests should bring « un tabouret, un gros coussin ou un siège de plage ». Rémi cooks, and his brother « se charge des boissons ».",
+        "fr": "Les chaises « n’arriveront qu’à la fin du mois » : il faut donc venir avec « un tabouret, un gros coussin ou un siège de plage ». Rémi cuisine, et son frère « se charge des boissons »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 8 to 17",
+    "fr": "Questions 8 à 17"
+   },
+   "say": "Choisissez le mot ou l’expression qui complète la phrase ou le texte.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "books",
+     "qs": [
+      {
+       "q": "As-tu fini le roman que je t’ai ____ le mois dernier ? J’aimerais bien le récupérer.",
+       "options": [
+        "prêté",
+        "emprunté",
+        "offert",
+        "rendu"
+       ],
+       "why": {
+        "en": "« Le récupérer » shows that the speaker wants his own book back: he lent it, « prêté ». With « emprunté », the book would belong to the other person.",
+        "fr": "« Le récupérer » montre que la personne veut retrouver son propre livre : elle l’a « prêté ». Avec « emprunté », le livre appartiendrait à l’autre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "allergy",
+     "qs": [
+      {
+       "q": "Si j’avais su que tu étais allergique aux noix, j’____ un autre dessert.",
+       "options": [
+        "aurais choisi",
+        "avais choisi",
+        "aurai choisi",
+        "ai choisi"
+       ],
+       "why": {
+        "en": "After « si j’avais su », the result that did not happen is in the past conditional: « j’aurais choisi ». « J’aurai choisi » is the future perfect.",
+        "fr": "Après « si j’avais su », le résultat qui n’a pas eu lieu se met au conditionnel passé : « j’aurais choisi ». « J’aurai choisi » est un futur antérieur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "museum",
+     "qs": [
+      {
+       "q": "Prévue au printemps, l’ouverture du musée n’aura finalement ____ qu’en septembre.",
+       "options": [
+        "lieu",
+        "place",
+        "cours",
+        "séance"
+       ],
+       "why": {
+        "en": "An event « a lieu »: this is the fixed phrase for “to take place”. « Avoir place » is not used for an event, and « avoir cours » means to have a lesson.",
+        "fr": "Un événement « a lieu » : c’est l’expression figée. « Avoir place » ne se dit pas pour un événement, et « avoir cours » s’emploie pour une leçon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "driving",
+     "qs": [
+      {
+       "q": "Pour apprendre à conduire à un adolescent, mieux vaut faire ____ de patience.",
+       "options": [
+        "preuve",
+        "part",
+        "envie",
+        "besoin"
+       ],
+       "why": {
+        "en": "« Faire preuve de patience » means to be patient, to show patience. « Faire part de » means to announce something: « faire part de sa décision ».",
+        "fr": "« Faire preuve de patience », c’est se montrer patient. « Faire part de » signifie annoncer : « faire part de sa décision »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "concert",
+     "qs": [
+      {
+       "q": "Je te conseille de réserver vite, ____ la salle est petite et que la chanteuse n’est pas venue ici depuis dix ans.",
+       "options": [
+        "d’autant que",
+        "si bien que",
+        "bien que",
+        "afin que"
+       ],
+       "why": {
+        "en": "« D’autant que » adds a strong reason to the advice: the hall is small. « Si bien que » would announce a result, and « bien que » needs the subjunctive: « bien que la salle soit petite ».",
+        "fr": "« D’autant que » ajoute une raison de plus au conseil : la salle est petite. « Si bien que » annoncerait une conséquence, et « bien que » demande le subjonctif : « bien que la salle soit petite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "contract",
+     "qs": [
+      {
+       "q": "La jeune joueuse a signé sans vraiment comprendre ____ ce contrat l’engageait.",
+       "options": [
+        "à quoi",
+        "de quoi",
+        "ce que",
+        "ce dont"
+       ],
+       "why": {
+        "en": "A contract « engage quelqu’un à quelque chose », so the question word keeps « à »: « à quoi ce contrat l’engageait ». « Ce dont » would need a verb with « de »: « ce dont elle parlait ».",
+        "fr": "Un contrat « engage quelqu’un à quelque chose » : le mot interrogatif garde donc « à », « à quoi ce contrat l’engageait ». « Ce dont » demanderait un verbe construit avec « de » : « ce dont elle parlait »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "yawning",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Bâiller, ça s’attrape ?",
+      "text": "Vous lisez le mot « bâiller » et, déjà, vous en avez envie. C’est normal : devant quelqu’un qui bâille, on bâille aussi, même ____ (1) avoir sommeil. Cela marche mieux entre amis qu’entre inconnus, et certains chiens bâillent après leur maître.\n\nLes chercheurs discutent encore de l’explication. Une chose est sûre : les tout-petits n’y sont pas ____ (2). Avant quatre ans, un enfant peut vous regarder bâiller dix fois et continuer tranquillement à jouer."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "sans",
+        "pour",
+        "après",
+        "depuis"
+       ],
+       "why": {
+        "en": "« Même sans avoir sommeil »: you can yawn although you are not sleepy, only because somebody else yawned. « Pour » would make sleepiness an aim, and « après » would need « avoir eu sommeil ».",
+        "fr": "« Même sans avoir sommeil » : on bâille alors que l’on n’est pas fatigué, parce qu’un autre a bâillé. « Pour » ferait du sommeil un but, et « après » demanderait « avoir eu sommeil »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "sensibles",
+        "capables",
+        "responsables",
+        "contents"
+       ],
+       "why": {
+        "en": "The child sees ten yawns and goes on playing: they have no effect on him, so he is not « sensible à » yawning. The pronoun « y » replaces « à »; « capable », « responsable » and « content » are built with « de ».",
+        "fr": "L’enfant voit dix bâillements et continue à jouer : ils n’ont pas d’effet sur lui, il n’y est pas « sensible ». Le pronom « y » remplace « à » ; « capable », « responsable » et « content » se construisent avec « de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "nordic walking",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Des bâtons sur terrain plat",
+      "text": "Marcher avec des bâtons là où il n’y a pas la moindre pente : l’idée a longtemps fait sourire. Née en Finlande, où des skieurs cherchaient à s’entraîner hors saison, la marche nordique n’a pourtant rien d’une fantaisie. Elle fait travailler les bras, le dos et les épaules, ____ (1) la marche ordinaire ne sollicite guère que les jambes.\n\nÀ condition, bien sûr, de savoir se servir des bâtons : beaucoup de débutants les traînent derrière eux comme une valise. Deux ou trois séances avec un moniteur suffisent en général pour ____ (2) le bon geste."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "alors que",
+        "de sorte que",
+        "à mesure que",
+        "pour peu que"
+       ],
+       "why": {
+        "en": "The sentence contrasts two sports: one uses the arms and the back, the other hardly anything but the legs. « Alors que » marks this contrast; « de sorte que » would announce a result.",
+        "fr": "La phrase oppose deux activités : l’une fait travailler les bras et le dos, l’autre presque uniquement les jambes. « Alors que » marque cette opposition ; « de sorte que » annoncerait une conséquence."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "acquérir",
+        "parvenir",
+        "aboutir",
+        "accéder"
+       ],
+       "why": {
+        "en": "« Acquérir le bon geste » means to learn it for good. The three other verbs need « à »: « parvenir à un résultat », « accéder à un poste ».",
+        "fr": "« Acquérir le bon geste », c’est l’apprendre durablement. Les trois autres verbes demandent « à » : « parvenir à un résultat », « accéder à un poste »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 18 to 22",
+    "fr": "Questions 18 à 22"
+   },
+   "say": "Lisez les quatre textes ou observez les quatre graphiques, puis choisissez celui qui correspond à la demande.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "party",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Salle 1",
+        "text": "Grand jardin et terrasse couverte, jusqu’à 120 personnes. Vous choisissez l’un des trois menus de notre cuisine ; aucun plat venu de l’extérieur n’est accepté. La fête peut durer toute la nuit. 350 000 francs."
+       },
+       {
+        "title": "Salle 2",
+        "text": "Salle climatisée pour cinquante personnes, avec cuisine à votre disposition. Vous apportez tout ; nous ne fournissons que les tables et les chaises. Le quartier est calme : la musique s’arrête à 23 h. 150 000 francs."
+       },
+       {
+        "title": "Salle 3",
+        "text": "Au rez-de-chaussée d’un hôtel, une salle de quarante-cinq places assises. Four et réfrigérateurs sur place : libre à vous de vous passer de traiteur. Nous fermons les portes à deux heures du matin. 200 000 francs."
+       },
+       {
+        "title": "Salle 4",
+        "text": "Petite salle avec vue sur la lagune, idéale pour un repas en famille : trente couverts au maximum. Vous pouvez venir avec vos plats et danser jusqu’à trois heures du matin. 120 000 francs, ménage compris."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "À Abidjan, Aïssata organise les soixante ans de sa mère : quarante invités, de la musique jusqu’à une heure du matin et des plats préparés par ses tantes. Quelle salle lui convient ?",
+       "options": [
+        "Salle 1",
+        "Salle 2",
+        "Salle 3",
+        "Salle 4"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "« Quarante-cinq places », « libre à vous de vous passer de traiteur » and doors closed « à deux heures du matin »: everything fits. Elsewhere, the music stops « à 23 h », there are only « trente couverts », or outside food is not accepted.",
+        "fr": "« Quarante-cinq places », « libre à vous de vous passer de traiteur », fermeture « à deux heures du matin » : tout convient. Ailleurs, la musique s’arrête « à 23 h », il n’y a que « trente couverts » ou les plats de l’extérieur sont refusés."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "gap year",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Témoignage 1",
+        "text": "Je voulais souffler un an avant de reprendre le droit. Un ami de mon père, qui répare des bateaux en bois, cherchait quelqu’un pour l’aider. J’y ai passé dix mois. La faculté m’attend toujours ; moi, je commence un apprentissage de charpentier."
+       },
+       {
+        "title": "Témoignage 2",
+        "text": "Mes parents avaient peur que j’abandonne la médecine. Après huit mois dans un centre de santé à la campagne, c’est tout le contraire. Avant, je voulais devenir médecin pour leur faire plaisir ; maintenant, je sais pourquoi je le veux."
+       },
+       {
+        "title": "Témoignage 3",
+        "text": "J’ai servi des petits déjeuners dans un hôtel en Irlande. Au début, je ne comprenais rien ! En septembre, je retrouve mon école de commerce, comme prévu. Mais cette fois, je suivrai les cours en anglais sans trembler."
+       },
+       {
+        "title": "Témoignage 4",
+        "text": "Franchement, je n’avais rien préparé. J’ai cherché un stage pendant trois mois, puis j’ai gardé les enfants de ma sœur. Quand les cours d’histoire ont recommencé, j’étais soulagée. Si c’était à refaire, je m’organiserais bien plus tôt."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quatre étudiants racontent leur année de césure. Lequel de ces témoignages vient d’une personne qui a finalement changé de voie ?",
+       "options": [
+        "Témoignage 1",
+        "Témoignage 2",
+        "Témoignage 3",
+        "Témoignage 4"
+       ],
+       "fixed": true,
+       "answer": 0,
+       "why": {
+        "en": "This person was studying law and now begins « un apprentissage de charpentier ». The medical student has found new reasons, not a new plan: « maintenant, je sais pourquoi je le veux ».",
+        "fr": "Cette personne étudiait le droit et commence « un apprentissage de charpentier ». Dans le témoignage sur la médecine, les raisons ont changé, pas le projet : « maintenant, je sais pourquoi je le veux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "pets",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Avis 1",
+        "text": "Des chiens au bureau, j’en rêvais depuis des années. Le mien dort sous ma table, il ne gêne personne, et ceux qui se plaignaient au début lui apportent maintenant des biscuits. Je me demande vraiment ce qu’on attendait."
+       },
+       {
+        "title": "Avis 2",
+        "text": "J’ai deux chiens et je les adore. C’est bien pour cela que je les laisse à la maison : huit heures sous un bureau, entre les téléphones et l’imprimante, ce n’est pas une vie. On a pensé aux maîtres, pas aux bêtes."
+       },
+       {
+        "title": "Avis 3",
+        "text": "Un chien par étage, jamais en réunion, jamais à la cantine : les règles sont claires et chacun les respecte. Je n’ai rien à redire là-dessus. Seulement, je suis allergique, et personne n’a pris la peine de me poser la question."
+       },
+       {
+        "title": "Avis 4",
+        "text": "Les chiens, très peu pour moi : ça perd ses poils et ça sent fort les jours de pluie. Je dois pourtant reconnaître que, depuis leur arrivée, on se parle d’un service à l’autre et qu’on sort enfin prendre l’air. Qu’ils restent !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Dans une entreprise de Genève, les salariés ont le droit de venir avec leur chien. Quel avis est favorable à cette mesure, alors que son auteur n’aime guère les chiens ?",
+       "options": [
+        "Avis 1",
+        "Avis 2",
+        "Avis 3",
+        "Avis 4"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "« Très peu pour moi » says that dogs are not for this person, and yet the opinion ends with « Qu’ils restent ! », because colleagues talk to each other more. Another person says the reverse: dogs are loved, but should stay « à la maison ».",
+        "fr": "« Très peu pour moi » veut dire que l’auteur n’aime pas les chiens ; pourtant, il conclut par « Qu’ils restent ! », car les collègues se parlent davantage. Une autre personne dit l’inverse : elle adore les chiens, mais les laisse « à la maison »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "photography",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Concours 1",
+        "text": "Ouvert à tous les amateurs, quel que soit leur âge. Chaque participant présente dix images réunies par un même thème et en reste l’unique propriétaire. Attention : les photographies déjà montrées au public, même en ligne, seront écartées."
+       },
+       {
+        "title": "Concours 2",
+        "text": "Vous ne vivez pas de la photographie ? Ce concours est pour vous. Peu importe que votre série soit inédite ou non. Les images seront accrochées pendant un mois à la médiathèque ; toute autre utilisation se fera avec l’accord de leur auteur."
+       },
+       {
+        "title": "Concours 3",
+        "text": "Amateurs et professionnels, proposez-nous une série de huit à douze images, nouvelles ou anciennes. En s’inscrivant, les candidats autorisent la ville à reproduire leurs photographies sur tout support, gratuitement et sans limite de durée."
+       },
+       {
+        "title": "Concours 4",
+        "text": "Un prix pour celles et ceux qui débutent. La série peut avoir été exposée ou publiée auparavant, et les participants conservent tous leurs droits. Seule condition : ne pas avoir fêté ses trente-cinq ans avant la date de clôture."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Solène, 58 ans, est photographe amateur. Elle veut présenter une série déjà exposée dans sa mairie et rester maîtresse de l’usage de ses images. Quel concours lui convient ?",
+       "options": [
+        "Concours 1",
+        "Concours 2",
+        "Concours 3",
+        "Concours 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "« Peu importe que votre série soit inédite ou non »: a series already shown is accepted, and nothing is done without « l’accord de leur auteur ». The other contests refuse pictures already shown, take the rights or set an age limit.",
+        "fr": "« Peu importe que votre série soit inédite ou non » : une série déjà montrée est acceptée, et rien ne se fait sans « l’accord de leur auteur ». Les autres concours écartent les images déjà vues, prennent les droits ou fixent un âge limite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "fashion",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Graphique 1",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "Chaînes",
+          "Internet",
+          "Friperies",
+          "Marchés"
+         ],
+         "values": [
+          41,
+          28,
+          21,
+          10
+         ]
+        }
+       },
+       {
+        "title": "Graphique 2",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "Chaînes",
+          "Internet",
+          "Friperies",
+          "Marchés"
+         ],
+         "values": [
+          30,
+          21,
+          39,
+          10
+         ]
+        }
+       },
+       {
+        "title": "Graphique 3",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "Chaînes",
+          "Internet",
+          "Friperies",
+          "Marchés"
+         ],
+         "values": [
+          40,
+          20,
+          31,
+          9
+         ]
+        }
+       },
+       {
+        "title": "Graphique 4",
+        "chart": {
+         "type": "bars",
+         "unit": "%",
+         "labels": [
+          "Chaînes",
+          "Internet",
+          "Friperies",
+          "Marchés"
+         ],
+         "values": [
+          40,
+          9,
+          31,
+          20
+         ]
+        }
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Ces graphiques montrent où les habitants de quatre villes achètent leurs vêtements. Lequel correspond à cette phrase : « Les friperies ont beau avoir pris le pas sur la vente en ligne, elles n’inquiètent pas encore les grandes chaînes ; quant aux marchés, ils ferment la marche » ?",
+       "options": [
+        "Graphique 1",
+        "Graphique 2",
+        "Graphique 3",
+        "Graphique 4"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "« Prendre le pas sur » means to pass in front of, and « fermer la marche » means to come last. The right order is therefore: chain stores, second-hand shops, internet, markets.",
+        "fr": "« Prendre le pas sur » signifie passer devant, et « fermer la marche », arriver en dernier. L’ordre est donc : les chaînes, les friperies, internet, puis les marchés."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 23 to 32",
+    "fr": "Questions 23 à 32"
+   },
+   "say": "Lisez ces documents administratifs et professionnels, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "meetings",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Olivier Derouet, directeur",
+       "À : Tous les services",
+       "Objet : Moins de réunions, et plus courtes"
+      ],
+      "text": "Bonjour à tous,\n\nEn juin, nous vous avons demandé de compter vos heures de réunion. Résultat : onze heures par semaine en moyenne. Une personne sur deux estime qu’elle aurait pu rester à son poste sans rien manquer d’important.\n\nÀ partir du 1er octobre, nous appliquerons donc ces règles :\n• Une réunion dure quarante-cinq minutes au plus.\n• Le jeudi, il n’y en a aucune.\n• La personne qui invite envoie, au plus tard la veille, la liste des points à traiter. Si vous ne l’avez pas reçue, rien ne vous oblige à venir.\n• On n’invite que les collègues qui ont une décision à prendre ou une information à donner. Les autres reçoivent un résumé d’une page.\n\nLes rendez-vous avec les clients ne sont pas concernés.\n\nNous ferons le point en janvier : ce qui ne marche pas sera abandonné, et vos idées seront les bienvenues.\n\nOlivier Derouet"
+     },
+     "qs": [
+      {
+       "q": "Dans quel cas un salarié invité à une réunion peut-il ne pas y aller ?",
+       "options": [
+        "S’il ignore de quoi on y parlera",
+        "S’il est prévenu seulement la veille",
+        "S’il a déjà fait onze heures de réunion",
+        "S’il a demandé un résumé"
+       ],
+       "why": {
+        "en": "Without « la liste des points à traiter », « rien ne vous oblige à venir ». Eleven hours a week is only the average measured in June, and the list may arrive as late as « la veille ».",
+        "fr": "Sans « la liste des points à traiter », « rien ne vous oblige à venir ». Onze heures par semaine, c’est seulement la moyenne calculée en juin, et la liste peut arriver « la veille »."
+       }
+      },
+      {
+       "q": "Que sait-on de ces nouvelles règles ?",
+       "options": [
+        "Elles pourront être modifiées.",
+        "Elles s’appliqueront dès janvier.",
+        "Elles ont été écrites par les salariés.",
+        "Elles valent aussi pour les clients."
+       ],
+       "why": {
+        "en": "« Nous ferons le point en janvier : ce qui ne marche pas sera abandonné »: some rules may disappear. They start « à partir du 1er octobre », and meetings with clients « ne sont pas concernés ».",
+        "fr": "« Nous ferons le point en janvier : ce qui ne marche pas sera abandonné » : certaines règles pourront donc disparaître. Elles commencent « à partir du 1er octobre », et les rendez-vous avec les clients « ne sont pas concernés »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "surgery",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Votre opération de jour, étape par étape",
+      "meta": [
+       "Clinique des Aubiers, service de chirurgie",
+       "Patient : M. Traoré",
+       "Opération prévue le jeudi 19 mars"
+      ],
+      "text": "Vous rentrerez chez vous le soir même. Pour que tout se passe bien, lisez cette fiche jusqu’au bout.\n\n**La semaine qui précède**\nVous avez un rhume, de la fièvre, un nouveau médicament ? Prévenez-nous : le chirurgien décidera si l’opération peut avoir lieu.\n\n**La veille**\nAppelez le service entre 14 h et 17 h : l’ordre de passage des patients n’est fixé qu’à ce moment-là. Ne mangez plus rien à partir de minuit. Vous pouvez boire un verre d’eau jusqu’à deux heures avant votre arrivée.\n\n**Le jour même**\nLavez-vous avec le savon que nous vous avons donné. Laissez vos bijoux à la maison. Vous pouvez venir seul, en taxi par exemple.\n\n**Le retour**\nVous n’aurez pas le droit de conduire ni de repartir seul, même en taxi. Un adulte devra venir vous chercher et passer la nuit chez vous. S’il n’y a personne, nous serons obligés d’annuler l’opération, même au dernier moment.\n\nLe lendemain, une infirmière vous appellera pour prendre de vos nouvelles."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi le patient doit-il téléphoner la veille ?",
+       "options": [
+        "Pour savoir à quelle heure se présenter",
+        "Pour dire qu’il est en bonne santé",
+        "Pour donner le nom de son accompagnateur",
+        "Pour demander ce qu’il peut manger"
+       ],
+       "why": {
+        "en": "« L’ordre de passage des patients n’est fixé qu’à ce moment-là »: the clinic cannot give the time any earlier. A health problem must be reported before, during « la semaine qui précède ».",
+        "fr": "« L’ordre de passage des patients n’est fixé qu’à ce moment-là » : la clinique ne peut pas donner l’heure plus tôt. Un problème de santé se signale avant, pendant « la semaine qui précède »."
+       }
+      },
+      {
+       "q": "Quelle situation empêchera certainement l’opération ?",
+       "options": [
+        "Le patient n’a trouvé personne pour le ramener.",
+        "Le patient a pris froid quelques jours auparavant.",
+        "Le patient a bu un peu d’eau le matin.",
+        "Le patient est arrivé seul à la clinique."
+       ],
+       "why": {
+        "en": "An adult must come to fetch him; « s’il n’y a personne », the clinic will be « obligés d’annuler l’opération ». After a cold, the operation is not always cancelled: « le chirurgien décidera ».",
+        "fr": "Un adulte doit venir le chercher ; « s’il n’y a personne », la clinique est obligée « d’annuler l’opération ». En cas de rhume, rien n’est sûr : « le chirurgien décidera »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "airport",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Comité des riverains : compte rendu de la réunion du 7 octobre",
+      "meta": [
+       "Aéroport des Trois-Vallées"
+      ],
+      "text": "**1. Vols de nuit**\nLa direction indique que le nombre de vols de passagers entre 23 h et 6 h a reculé de 18 % en un an. Mme Ferrand, de l’association Ciel tranquille, fait remarquer que ce calcul laisse de côté les avions-cargos, dont l’activité est restée la même. « Ce sont eux qui nous réveillent, et ce sont eux qu’on oublie de compter », ajoute-t-elle. La direction s’engage à présenter un tableau complet à la prochaine séance.\n\n**2. Aide à l’isolation des logements**\nEn deux ans, 212 demandes ont été déposées et 140 acceptées. La carte des rues concernées, établie il y a douze ans selon le niveau de bruit, sera remplacée en avril. Certaines rues y entreront, d’autres en sortiront. Les demandes déposées avant cette date seront étudiées d’après la carte actuelle.\n\n**3. Mesure du bruit**\nLes relevés des deux appareils installés près des écoles sont désormais publiés chaque semaine sur le site de l’aéroport. La commune de Varennes en réclame un troisième. La direction n’y est pas opposée, à condition que la commune paie la moitié de la dépense.\n\nProchaine réunion : le 9 décembre, à 18 h 30."
+     },
+     "qs": [
+      {
+       "q": "Que reproche Mme Ferrand à la direction ?",
+       "options": [
+        "De donner une image trompeuse de la situation",
+        "D’avoir laissé augmenter le nombre de vols de nuit",
+        "De garder pour elle les relevés de bruit",
+        "De rejeter un trop grand nombre de demandes d’aide"
+       ],
+       "why": {
+        "en": "The drop of 18 % « laisse de côté les avions-cargos », the very planes that wake people up: the figure is true but misleading. The number of cargo flights has not gone up, it « est restée la même », and the noise readings are published.",
+        "fr": "La baisse de 18 % « laisse de côté les avions-cargos », ceux qui réveillent les habitants : le chiffre est exact, mais trompeur. L’activité des cargos n’a pas augmenté, elle « est restée la même », et les relevés de bruit sont publiés."
+       }
+      },
+      {
+       "q": "Pourquoi certains habitants ont-ils intérêt à demander l’aide avant avril ?",
+       "options": [
+        "Leur rue risque de ne plus y donner droit.",
+        "Le montant versé sera ensuite moins élevé.",
+        "La commune ne paiera plus la moitié des travaux.",
+        "Le nombre de demandes sera désormais limité."
+       ],
+       "why": {
+        "en": "The map changes in April and some streets « en sortiront »; until then, « la carte actuelle » is used. The half paid by the town concerns the third noise meter, not the insulation work.",
+        "fr": "La carte change en avril et certaines rues « en sortiront » ; jusque-là, on applique « la carte actuelle ». La moitié payée par la commune concerne le troisième appareil de mesure, pas l’isolation."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "firefighters",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Pompier volontaire : vos questions, nos réponses",
+      "meta": [
+       "Service départemental de secours"
+      ],
+      "text": "**Faut-il être un grand sportif ?**\nIl faut être en bonne santé, ce que vérifiera un médecin. Quant au feu, il occupe moins de place qu’on ne l’imagine : huit sorties sur dix concernent des malades, des blessés ou des personnes âgées tombées chez elles.\n\n**Serai-je payé ?**\nVous toucherez une indemnité à chaque intervention. Ce n’est pas un salaire : elle ne remplace pas votre métier.\n\n**Mon employeur doit-il me laisser partir pendant mes heures de travail ?**\nNon, sauf s’il l’a accepté. C’est pourquoi nous lui proposons de signer une convention. Elle précise à quels moments vous pouvez quitter votre poste, comment vous l’avertissez et si ces heures vous sont payées.\n\n**Et si je déménage, ou si je reprends des études ?**\nL’engagement est de cinq ans, mais la vie est pleine de surprises. Vous pouvez demander à le suspendre, pour trois ans au plus. À votre retour, votre formation reste acquise ; seule une remise à niveau de deux jours vous sera demandée.\n\n**Par où commencer ?**\nPoussez la porte de la caserne un samedi matin. Ce jour-là, personne ne vous fera signer quoi que ce soit."
+     },
+     "qs": [
+      {
+       "q": "À quoi sert la convention proposée à l’employeur ?",
+       "options": [
+        "À régler à l’avance la question des absences",
+        "À dispenser le salarié d’avertir son employeur",
+        "À garantir un second salaire au volontaire",
+        "À réserver son poste au salarié pendant cinq ans"
+       ],
+       "why": {
+        "en": "It says « à quels moments vous pouvez quitter votre poste », how to tell the employer and whether the hours are paid. The volunteer must still say when he leaves: « comment vous l’avertissez ».",
+        "fr": "Elle précise « à quels moments vous pouvez quitter votre poste », de quelle façon prévenir et si les heures sont payées. Le volontaire doit donc toujours avertir son employeur : « comment vous l’avertissez »."
+       }
+      },
+      {
+       "q": "Une volontaire part étudier deux ans à l’étranger. Que se passera-t-il à son retour ?",
+       "options": [
+        "Elle reprendra du service après une courte formation.",
+        "Elle repartira en intervention dès le premier jour.",
+        "Elle devra suivre de nouveau toute la formation.",
+        "Elle devra s’engager une nouvelle fois pour cinq ans."
+       ],
+       "why": {
+        "en": "She may « suspendre » her commitment for up to three years; her training « reste acquise », and she only follows « une remise à niveau de deux jours ». She cannot go out on the very first day.",
+        "fr": "Elle peut « suspendre » son engagement pendant trois ans au plus ; sa formation « reste acquise », et elle suit seulement « une remise à niveau de deux jours ». Elle ne repart donc pas en intervention dès le premier jour."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "ethics",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "Avis n° 14 : capteurs de chute dans les chambres",
+      "meta": [
+       "Résidence Les Embruns, comité d’éthique"
+      ],
+      "text": "La direction a saisi le comité d’un projet : équiper les soixante-quatre chambres de capteurs capables de signaler une chute. Ont été entendus le médecin de l’établissement, deux aides-soignantes et un représentant du fabricant.\n\nL’intérêt du dispositif n’est pas contesté : une personne tombée la nuit peut rester des heures sans secours. Le comité relève néanmoins que l’efficacité annoncée repose sur une seule étude, financée par le fabricant. Il s’étonne surtout que les résidents n’aient été ni consultés ni même informés, alors que le dossier consacre un chapitre entier à leur « adhésion ».\n\nÀ ses yeux, le danger tient pourtant moins aux erreurs de la machine qu’aux économies qu’elle pourrait inspirer. Une fois les murs réputés vigilants, qui défendra encore les rondes de nuit ? Le dossier n’aborde pas la question, et ce silence n’est pas de nature à rassurer.\n\nEn conséquence, le comité se prononce en faveur d’une installation limitée à dix chambres volontaires, pour une durée de six mois, sous réserve que l’effectif de nuit soit maintenu. Il rappelle qu’un refus, quel qu’en soit le motif, ne saurait valoir au résident une surveillance moindre.\n\nDifférer une innovation, le temps d’en mesurer les effets, ce n’est pas lui faire obstacle : c’est lui donner une chance de tenir ses promesses."
+     },
+     "qs": [
+      {
+       "q": "Que redoute avant tout le comité ?",
+       "options": [
+        "Que l’appareil serve de prétexte à réduire le personnel",
+        "Que l’appareil ne signale pas toutes les chutes",
+        "Que les résidents soient nombreux à refuser l’appareil",
+        "Que le fabricant recueille des données sur les résidents"
+       ],
+       "why": {
+        "en": "The danger lies « moins aux erreurs de la machine qu’aux économies »: once the walls watch, « qui défendra encore les rondes de nuit ? ». The use of personal data is never mentioned.",
+        "fr": "Le danger tient « moins aux erreurs de la machine qu’aux économies » : si les murs veillent, « qui défendra encore les rondes de nuit ? ». Il n’est pas question des données personnelles."
+       }
+      },
+      {
+       "q": "Quelle est la position du comité sur le projet ?",
+       "options": [
+        "Il accepte un essai restreint, à certaines conditions.",
+        "Il s’y oppose, les résidents n’ayant pas été consultés.",
+        "Il l’approuve, pourvu que les résidents soient informés.",
+        "Il réserve son avis, le temps d’une seconde étude."
+       ],
+       "why": {
+        "en": "The committee is « en faveur d’une installation limitée à dix chambres volontaires », « sous réserve que » the night staff stays the same. To put off the rest is not to refuse: « ce n’est pas lui faire obstacle ».",
+        "fr": "Le comité est « en faveur d’une installation limitée à dix chambres volontaires », « sous réserve que l’effectif de nuit soit maintenu ». Attendre pour le reste n’est pas refuser : « ce n’est pas lui faire obstacle »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 33 to 40",
+    "fr": "Questions 33 à 40"
+   },
+   "say": "Lisez ces articles de presse, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "lakes",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le lac où personne ne va",
+      "text": "Pour rejoindre le lac Perdu, en Mauricie, il faut marcher quatre heures. Pas de route, pas de chalet, pas de plage. C’est justement pour cela que Kadiatou Barry l’avait choisi. Cette spécialiste des eaux douces voulait comparer un lac très fréquenté, bordé de deux campings, à un lac que l’on aurait laissé tranquille. Elle pensait tenir son modèle de pureté.\n\nLes analyses ont ruiné son plan. À volume égal, l’eau du lac Perdu contient presque autant de particules de plastique que celle de l’autre lac. « On cherchait les coupables au bord de l’eau, il fallait lever la tête », résume-t-elle. Car il s’agit surtout de fibres minuscules, arrachées à nos vêtements, que le vent emporte sur des centaines de kilomètres et que la pluie et la neige finissent par déposer.\n\nAu bord du lac fréquenté, la municipalité venait d’interdire les bouteilles jetables sur la plage. La chercheuse s’en réjouit : les rives sont plus propres et les oiseaux ne s’en portent que mieux. Elle doute seulement que l’effet se voie un jour dans ses éprouvettes. Pour cela, il faudrait des tissus qui s’usent moins et des filtres sur les machines à laver ; bref, des décisions qui se prennent loin des plages.\n\nOn l’interroge souvent sur les risques pour la santé. Elle pourrait faire peur, et obtenir plus facilement de l’argent pour son laboratoire. Elle s’y refuse. « Ces fibres, je sais les compter. Dire ce qu’elles nous font, c’est un autre métier, et ceux qui l’exercent n’ont pas terminé. »\n\nQuant au lac Perdu, elle y retournera chaque été pendant dix ans. Faute d’être pur, il lui dira au moins si l’air le devient.",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que les analyses ont montré à Kadiatou Barry ?",
+       "options": [
+        "L’isolement ne protège pas un lac du plastique.",
+        "Les campings salissent l’eau plus que prévu.",
+        "Le plastique vient surtout de bouteilles jetées.",
+        "La neige retient les fibres loin des lacs."
+       ],
+       "why": {
+        "en": "Nobody goes to the lac Perdu, and yet it contains « presque autant de particules de plastique » as the busy lake. They are mostly « fibres minuscules, arrachées à nos vêtements », not pieces of bottles.",
+        "fr": "Personne ne va au lac Perdu, et pourtant il contient « presque autant de particules de plastique » que le lac fréquenté. Ce sont surtout des « fibres minuscules, arrachées à nos vêtements », pas des morceaux de bouteilles."
+       }
+      },
+      {
+       "q": "Que pense-t-elle de l’interdiction des bouteilles jetables ?",
+       "options": [
+        "Elle la trouve utile, mais bien loin de suffire.",
+        "Elle la trouve juste, mais difficile à faire respecter.",
+        "Elle la trouve sévère, mais efficace contre les fibres.",
+        "Elle la trouve tardive, mais capable de purifier le lac."
+       ],
+       "why": {
+        "en": "She « s’en réjouit » because the banks are cleaner, but « doute » that the change will show in the water: the real answers « se prennent loin des plages ».",
+        "fr": "Elle « s’en réjouit », car les rives sont plus propres, mais elle « doute » que l’effet se voie dans l’eau : les vraies décisions « se prennent loin des plages »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "friendship",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« Cherche amis »",
+      "text": "« Cherche amis. Pas un club, pas un réseau professionnel : des amis. » Gaspard Lemoine avait trente-huit ans et venait de s’installer à La Rochelle quand il a punaisé ce mot sur le tableau d’affichage de la piscine, entre une poussette à vendre et des cours de guitare. Il s’attendait à des moqueries. Il a reçu soixante réponses.\n\nDepuis, un dîner réunit chaque premier mardi du mois ceux qui le souhaitent. Une seule question y est interdite : « Et toi, qu’est-ce que tu fais dans la vie ? » On parle donc de soupe, de voisins, de ce qu’on lisait à douze ans.\n\nSe faire des amis à l’âge adulte a la réputation d’être difficile. Nous deviendrions plus méfiants, plus exigeants. Zoé Andrieu, sociologue, n’en croit rien. « Enfant, on s’attache à celui qui est assis à côté, et il y sera encore le lendemain. À quarante ans, on rencontre des gens charmants que l’on ne recroise jamais. Ce n’est pas l’envie qui manque, c’est le deuxième rendez-vous, puis le dixième. »\n\nLes dîners de La Rochelle lui donnent raison. La plupart des convives ne viennent qu’une fois : ils passent une excellente soirée et promettent de s’appeler. D’autres reviennent, y compris les soirs de pluie, y compris quand la conversation, le mois d’avant, était tombée à plat. Ceux qui, aujourd’hui, se prêtent une voiture ou se gardent les enfants n’ont souvent rien en commun, ni l’âge, ni le métier, ni les goûts. Ils étaient là, voilà tout.\n\nEt Gaspard ? Quand on lui demande combien d’amis il s’est faits, il compte sur ses doigts et s’arrête à deux. Puis il lève les yeux, radieux : « Deux en trois ans, vous vous rendez compte ? »",
+      "source": "Journal des Deux Rives"
+     },
+     "qs": [
+      {
+       "q": "Selon Zoé Andrieu, qu’est-ce qui complique l’amitié à l’âge adulte ?",
+       "options": [
+        "Le manque d’occasions de se revoir",
+        "La peur de faire confiance aux inconnus",
+        "Des exigences devenues trop élevées",
+        "La place que prend la vie professionnelle"
+       ],
+       "why": {
+        "en": "What is missing is « le deuxième rendez-vous, puis le dixième »: adults meet nice people « que l’on ne recroise jamais ». That we become « plus méfiants, plus exigeants » is the common idea, and she « n’en croit rien ».",
+        "fr": "Ce qui manque, c’est « le deuxième rendez-vous, puis le dixième » : on rencontre des gens « que l’on ne recroise jamais ». L’idée que nous serions « plus méfiants, plus exigeants » est répandue, mais elle « n’en croit rien »."
+       }
+      },
+      {
+       "q": "Comment faut-il comprendre la dernière phrase de Gaspard ?",
+       "options": [
+        "Il s’émerveille d’en avoir déjà deux.",
+        "Il avoue qu’il en espérait davantage.",
+        "Il s’étonne d’avoir perdu tant de temps.",
+        "Il annonce que cela lui suffit désormais."
+       ],
+       "why": {
+        "en": "He says it « radieux », beaming: after all that the article has shown, two real friends in three years is a lot. Nothing says that he hoped for more or that he will stop.",
+        "fr": "Il le dit « radieux » : après tout ce que l’article a montré, deux vrais amis en trois ans, c’est beaucoup. Rien n’indique qu’il en espérait davantage ni qu’il compte s’arrêter là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "cafés that look alike",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le café de partout",
+      "text": "À Rabat, Mehdi Zerrad dessine des cafés. Ses clients arrivent avec un téléphone et, dans ce téléphone, toujours les mêmes images : un mur de briques, trois ampoules nues, une plante qui tombe d’une étagère, quelques mots d’anglais en lettres de néon. « Je voudrais quelque chose qui me ressemble », disent-ils en faisant défiler les photos.\n\nLongtemps, il s’est exécuté. Il commence désormais par un jeu : il projette douze salles, photographiées dans douze villes, de Québec à Dakar, et demande au client de trouver celle de Rabat. Presque personne n’y parvient. Un patron a même cru reconnaître son propre établissement. C’était à Lausanne.\n\nOn accuse volontiers les grandes chaînes. Elles n’y sont pour rien, ou pour peu : ces cafés appartiennent presque tous à des indépendants, et fiers de l’être. Nul ne leur a imposé les briques. Mais chacun sait que le client photographie avant de goûter, que son image en attirera d’autres et qu’une salle trop singulière passe mal à l’écran. Alors on regarde ce qui a plu ailleurs, et on l’accroche chez soi. Il n’a fallu ni chef ni complot ; il a suffi que tout le monde cherche à se distinguer en consultant les mêmes pages.\n\nFaut-il s’en désoler ? Le voyageur fatigué y trouve son compte : partout, il sait où est la prise et combien coûte le café au lait. C’est le compliment que l’on fait, d’ordinaire, aux gares.\n\nMehdi Zerrad ne refuse aucun chantier. Il pose seulement une question, qui agace : « Qu’y avait-il ici avant ? » Rue des Tisserands, c’était un marchand de boutons. Le patron a fini par garder le comptoir, les quatre cents petits tiroirs et le nom sur la porte. Il a tout de même tenu au néon. Il y est écrit, en anglais : « Sois unique ».",
+      "source": "Cahiers du dimanche"
+     },
+     "qs": [
+      {
+       "q": "Que veut faire entendre l’auteur en comparant ces cafés aux gares ?",
+       "options": [
+        "Un lieu où tout est prévu d’avance peut manquer de caractère.",
+        "Un bon café devrait rendre les mêmes services qu’une gare.",
+        "Un voyageur fatigué cherche d’abord un endroit chaleureux.",
+        "Une gare d’autrefois avait plus de charme que ces cafés."
+       ],
+       "why": {
+        "en": "Knowing « où est la prise » is praise, but the kind one gives « aux gares »: useful and the same everywhere, not places one loves for themselves. The author does not ask cafés to copy stations, nor speak of the stations of the past.",
+        "fr": "Savoir « où est la prise » est un compliment, mais celui que l’on fait « aux gares » : pratiques, partout les mêmes, rarement aimées pour elles-mêmes. L’auteur ne demande pas aux cafés d’imiter les gares et ne parle pas de celles d’autrefois."
+       }
+      },
+      {
+       "q": "Comment l’auteur explique-t-il la ressemblance de ces cafés ?",
+       "options": [
+        "Chacun reprend de lui-même ce qui plaît en ligne.",
+        "Les grandes chaînes imposent partout leur décor.",
+        "Les décorateurs vendent à tous le même modèle.",
+        "Les clients exigent un endroit où brancher un appareil."
+       ],
+       "why": {
+        "en": "« On regarde ce qui a plu ailleurs, et on l’accroche chez soi »: neither « chef ni complot », everybody consults « les mêmes pages ». The chains « n’y sont pour rien, ou pour peu », and it is the owners who bring the pictures.",
+        "fr": "« On regarde ce qui a plu ailleurs, et on l’accroche chez soi » : « ni chef ni complot », tous consultent « les mêmes pages ». Les chaînes « n’y sont pour rien, ou pour peu », et ce sont les patrons qui apportent les photos."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "collecting",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Des enseignes sans boutique",
+      "text": "Thomas Kouadio n’a jamais eu l’intention de devenir collectionneur. Comptable à Abidjan, il passait chaque matin devant la même enseigne peinte à la main : un téléphone jaune, souriant, coiffé d’une casquette. Un jour, une bâche imprimée l’a remplacée. Il a retrouvé le téléphone au fond d’une benne et l’a accroché dans son couloir. Treize ans plus tard, il possède quatre cents enseignes, et le couloir n’a pas suffi.\n\nAu début, on les lui donnait ; on le remerciait presque de débarrasser le trottoir. Puis des revues ont parlé de lui, une galerie a exposé soixante pièces, et les prix ont suivi. Aujourd’hui, c’est le coiffeur qui décroche lui-même son enseigne pour venir la lui proposer.\n\n« Je voulais qu’on cesse de les jeter. J’ai réussi : on ne les accroche plus », dit-il, avec un rire qui n’en est pas tout à fait un. Dans leurs ateliers, des peintres composent désormais des enseignes pour des boutiques qui n’existent pas. Ils y glissent des fautes d’orthographe que leurs clients d’autrefois auraient refusées, puis les laissent deux mois au soleil, car l’acheteur aime ce qui a vécu. On aurait mauvaise grâce à s’en indigner : jamais ils n’ont aussi bien gagné leur vie.\n\nThomas Kouadio, lui, n’achète plus guère. Il photographie, il prête, il note des adresses. Surtout, il a pris une habitude que les autres collectionneurs jugent extravagante. Quand un commerçant s’installe dans son quartier, il lui offre une enseigne, commandée à un vrai peintre, à la seule condition qu’elle soit suspendue dehors. La pluie et les gaz d’échappement en viendront à bout. C’est bien ce qu’il espère.",
+      "source": "Magazine Horizons"
+     },
+     "qs": [
+      {
+       "q": "Quel effet inattendu l’initiative de Thomas Kouadio a-t-elle eu ?",
+       "options": [
+        "Les enseignes ont déserté la rue au profit des collections.",
+        "Les commerçants se sont remis à commander des enseignes peintes.",
+        "Les peintres ont vu leurs revenus baisser d’année en année.",
+        "Les bâches imprimées sont devenues des objets recherchés."
+       ],
+       "why": {
+        "en": "He wanted to save the signs, but now that they are worth money « on ne les accroche plus »: people take them down to sell them, and painters make some « pour des boutiques qui n’existent pas ». The painters have not lost by it: « jamais ils n’ont aussi bien gagné leur vie ».",
+        "fr": "Il voulait sauver les enseignes, mais, depuis qu’elles valent de l’argent, « on ne les accroche plus » : on les décroche pour les vendre, et l’on en peint « pour des boutiques qui n’existent pas ». Les peintres n’y ont pas perdu : « jamais ils n’ont aussi bien gagné leur vie »."
+       }
+      },
+      {
+       "q": "Pourquoi espère-t-il que les enseignes offertes s’abîmeront ?",
+       "options": [
+        "Elles auront alors joué leur véritable rôle.",
+        "Elles se vendront plus cher une fois usées.",
+        "Elles passeront pour plus anciennes qu’elles ne le sont.",
+        "Elles lui seront rendues par les commerçants."
+       ],
+       "why": {
+        "en": "He gives them on one condition, « qu’elle soit suspendue dehors »: a sign worn out by the rain is a sign that has been used, not kept. It is the buyers who like « ce qui a vécu »; he is not thinking of selling them.",
+        "fr": "Il les offre à une seule condition, « qu’elle soit suspendue dehors » : une enseigne usée par la pluie est une enseigne qui a servi au lieu d’être conservée. Ce sont les acheteurs qui aiment « ce qui a vécu » ; lui ne songe pas à la revente."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

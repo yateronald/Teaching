@@ -1,0 +1,424 @@
+{
+  "id": "reading-delf-a2-3",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A2",
+  "n": 3,
+  "seconds": 1800,
+  "theme": {
+    "en": "Places to sleep near Nîmes, a helpful landlord, first day in a warehouse, a baker without a shop",
+    "fr": "Des logements près de Nîmes, un propriétaire arrangeant, le premier jour dans un entrepôt, un boulanger sans magasin"
+  },
+  "cover": "A small wooden tree house on a big rounded cobalt tree, with a tiny staircase and a breakfast basket hanging from a rope; at the foot of the tree, a coral delivery bicycle with a crate full of golden loaves, a small brass bell and a stack of cardboard boxes. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters on the right: \"LA CABANE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: short ads", "fr": "Exercice 1 : petites annonces" },
+      "say": "Huit personnes cherchent un logement à Nîmes ou dans la région. Lisez les six annonces et associez chaque annonce à la personne qui correspond. Attention : il y a huit personnes, mais seulement six annonces.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "accommodation",
+          "layout": "match",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Hôtel des Voyageurs",
+                "text": "En face de la gare. Des chambres simples, mais très propres. Vous pouvez arriver à toute heure : il y a quelqu’un à l’accueil jour et nuit. Café et croissants dès 5 h. Les animaux ne sont pas acceptés. 58 €."
+              },
+              {
+                "title": "La Maison aux volets verts",
+                "text": "Six chambres, une cuisine immense et un jardin avec une table pour douze personnes. Le premier village est à quatre kilomètres : venez en voiture ! Location à la semaine seulement, du samedi au samedi."
+              },
+              {
+                "title": "Camping du Vieux Moulin",
+                "text": "Des arbres, une rivière et des douches chaudes. Installez-vous où vous voulez : ici, les places n’ont pas de numéro ! 9 € la nuit. Petite épicerie ouverte le matin. Les chiens sont les bienvenus."
+              },
+              {
+                "title": "Chez nous, c’est chez vous",
+                "text": "Nous sommes retraités et nous louons la chambre de notre fils. La salle de bains est à partager. Le soir, vous dînez avec nous et nous parlons de tout : c’est notre moment préféré ! 40 €, repas compris."
+              },
+              {
+                "title": "Résidence Soleil du Sud",
+                "text": "Des studios avec un coin cuisine, un vrai bureau et une bonne connexion internet. Location d’un à six mois. Bus direct pour l’université et l’hôpital. Nous faisons le ménage tous les lundis."
+              },
+              {
+                "title": "Le Grand Chêne",
+                "text": "Montez vingt-deux marches et dormez dans les branches ! Un lit, une lampe, et c’est tout : pas de télévision, pas de téléphone. Le matin, votre petit déjeuner arrive dans un panier, au bout d’une corde."
+              }
+            ]
+          },
+          "choices": [
+            "Mei apprend le français et cherche des gens pour discuter.",
+            "Martin cherche une chambre d’hôtel pour lui et son chien.",
+            "Kofi veut offrir à sa femme une nuit qui ne ressemble pas aux autres.",
+            "Agathe veut réunir ses parents, ses frères et ses neveux pendant sept jours.",
+            "Priya va travailler à l’hôpital de septembre à décembre.",
+            "Joséphine et son mari veulent louer une maison avec un jardin pour le week-end.",
+            "Désiré arrive tard ce soir et repart demain, avant le lever du soleil.",
+            "Félix voyage à vélo, avec sa tente et très peu d’argent."
+          ],
+          "qs": [
+            {
+              "answer": 6,
+              "points": 1,
+              "why": {
+                "en": "There is somebody « à l’accueil jour et nuit » and coffee « dès 5 h »: good for Désiré, who arrives late and leaves very early. It is not for Martin: « Les animaux ne sont pas acceptés ».",
+                "fr": "Il y a quelqu’un « à l’accueil jour et nuit » et du café « dès 5 h » : c’est bien pour Désiré, qui arrive tard et part très tôt. Ce n’est pas pour Martin : « Les animaux ne sont pas acceptés »."
+              }
+            },
+            {
+              "answer": 3,
+              "points": 1,
+              "why": {
+                "en": "« Six chambres » and a table « pour douze personnes »: Agathe’s big family can stay there for a week. Joséphine only wants the weekend, but it is « à la semaine seulement ».",
+                "fr": "« Six chambres » et une table « pour douze personnes » : la grande famille d’Agathe peut y passer une semaine. Joséphine veut seulement un week-end, mais la location est « à la semaine seulement »."
+              }
+            },
+            {
+              "answer": 7,
+              "points": 1,
+              "why": {
+                "en": "Félix can put up his tent there, and « 9 € la nuit » is cheap. Dogs are welcome too, but Martin wants a hotel room, not a campsite.",
+                "fr": "Félix peut y installer sa tente, et « 9 € la nuit », ce n’est pas cher. Les chiens sont aussi les bienvenus, mais Martin veut une chambre d’hôtel, pas un camping."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "« Vous dînez avec nous et nous parlons de tout »: every evening, Mei can speak French with this couple.",
+                "fr": "« Vous dînez avec nous et nous parlons de tout » : tous les soirs, Mei peut parler français avec ce couple."
+              }
+            },
+            {
+              "answer": 4,
+              "points": 1,
+              "why": {
+                "en": "Priya needs a place for four months, near her work: here, the rental is « d’un à six mois » and there is a « bus direct pour l’université et l’hôpital ».",
+                "fr": "Priya a besoin d’un logement pour quatre mois, pratique pour son travail : ici, la location est « d’un à six mois » et il y a un « bus direct pour l’université et l’hôpital »."
+              }
+            },
+            {
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "You sleep « dans les branches » of a tree and breakfast comes « dans un panier »: it is a very special night, as Kofi wants.",
+                "fr": "On dort « dans les branches » d’un arbre et le petit déjeuner arrive « dans un panier » : c’est une nuit très spéciale, comme Kofi le veut."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a message", "fr": "Exercice 2 : un message" },
+      "say": "Vous louez un appartement à Genève. Vous recevez ce message de Denis, le propriétaire. Lisez le message, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "landlord",
+          "doc": {
+            "kind": "text",
+            "look": "email",
+            "title": "",
+            "meta": ["De : Denis Rochat", "Objet : Vos questions"],
+            "text": "Bonjour,\n\nMerci pour vos photos. C’est vrai, les murs de la cuisine ne sont plus très jolis ! Je n’ai pas le temps de les peindre avant l’été, mais vous aimez bricoler, je crois. Alors, voici mon idée : vous choisissez la couleur, j’achète la peinture et vous faites le travail. En mars, vous payez 300 francs de moins.\n\nPour le radiateur de la chambre, j’ai appelé quelqu’un. Il passe mardi, entre 8 h et 10 h. Si vous n’êtes pas là, laissez votre clé à la boulangerie, en bas de l’immeuble : ils ont l’habitude.\n\nAutre chose : Leïla, votre voisine du dessous, m’a téléphoné. Elle est très gentille, mais elle se lève à 4 h… et vous faites votre lessive à minuit !\n\nEnfin, vous me demandez si votre sœur peut habiter avec vous jusqu’en juin. Bien sûr ! Donnez-moi seulement son nom pour la boîte aux lettres.\n\nBonne semaine,\nDenis Rochat"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qu’il faut faire dans la cuisine ?",
+              "options": [
+                "Repeindre les murs.",
+                "Réparer le radiateur.",
+                "Changer la machine à laver."
+              ],
+              "points": 1,
+              "why": {
+                "en": "In the kitchen, the walls « ne sont plus très jolis » and Denis talks about paint. The « radiateur » is in the bedroom.",
+                "fr": "Dans la cuisine, les murs « ne sont plus très jolis » et Denis parle de peinture. Le « radiateur » est dans la chambre."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Denis vous propose ?",
+              "options": [
+                "Vous faites les travaux et vous payez moins.",
+                "Vous faites les travaux et vous payez la peinture.",
+                "Il fait les travaux et vous payez plus."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Vous faites le travail » and, in March, « vous payez 300 francs de moins ». You do not pay for the paint: « j’achète la peinture ».",
+                "fr": "« Vous faites le travail » et, en mars, « vous payez 300 francs de moins ». La peinture n’est pas pour vous : « j’achète la peinture »."
+              }
+            },
+            {
+              "q": "Mardi matin, qui doit venir chez vous ?",
+              "options": [
+                "Quelqu’un pour le chauffage.",
+                "Quelqu’un pour la peinture.",
+                "Quelqu’un pour la boîte aux lettres."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Denis called somebody « pour le radiateur de la chambre »: a radiator heats the room. You will do the painting yourself, and nobody comes for the letter box.",
+                "fr": "Denis a appelé quelqu’un « pour le radiateur de la chambre » : un radiateur, c’est pour le chauffage. La peinture, c’est vous, et personne ne vient pour la boîte aux lettres."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que Leïla a appelé Denis ?",
+              "options": [
+                "Elle dort mal à cause de vous.",
+                "Elle voudrait utiliser votre machine.",
+                "Elle a perdu la clé de l’immeuble."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Leïla « se lève à 4 h », but you do your washing « à minuit »: the noise keeps her awake. The « clé » is yours, for Tuesday.",
+                "fr": "Leïla « se lève à 4 h », mais vous faites votre lessive « à minuit » : le bruit la réveille. La « clé », c’est la vôtre, pour mardi."
+              }
+            },
+            {
+              "q": "Vous voulez habiter avec votre sœur. Que répond Denis ?",
+              "options": [
+                "« Oui, c’est possible. »",
+                "« Oui, mais c’est plus cher. »",
+                "« Non, pas avant le mois de juin. »"
+              ],
+              "points": 1,
+              "why": {
+                "en": "Denis writes « Bien sûr »: he says yes. June is the end of your sister’s stay (« jusqu’en juin »), not the beginning, and he does not ask for more money.",
+                "fr": "Denis écrit « Bien sûr » : il dit oui. Juin, c’est la fin du séjour de votre sœur (« jusqu’en juin »), pas le début, et Denis ne demande pas plus d’argent."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez donner à Denis ?",
+              "options": [
+                "Le nom d’une personne.",
+                "Les photos de la cuisine.",
+                "La clé de l’appartement."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Donnez-moi seulement son nom »: he needs your sister’s name. He already has the photos (« Merci pour vos photos »), and the key is for the bakery.",
+                "fr": "« Donnez-moi seulement son nom » : il a besoin du nom de votre sœur. Il a déjà les photos (« Merci pour vos photos »), et la clé, c’est pour la boulangerie."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: at work", "fr": "Exercice 3 : au travail" },
+      "say": "Vous commencez un nouveau travail dans un entrepôt, près de Nantes. Lisez les trois documents, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "safety",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "Entrepôt : les cinq règles",
+            "text": "• Portez toujours votre gilet orange et vos grosses chaussures.\n• Marchez à droite de la ligne jaune. À gauche, ce sont les chariots, et ils vont vite !\n• Pas d’écouteurs : vous devez entendre les machines arriver.\n• Plus de 20 kilos ? Ne portez jamais le carton seul.\n• Pour conduire un chariot, il faut un permis. Vous n’en avez pas ? N’y touchez pas !"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce qu’on ne peut pas écouter de musique en travaillant ?",
+              "options": [
+                "C’est dangereux.",
+                "C’est trop bruyant.",
+                "C’est impoli."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Vous devez entendre les machines arriver »: it is to avoid accidents. The notice says nothing about being polite, and it does not say that music makes noise.",
+                "fr": "Sans musique, on peut « entendre les machines arriver » : c’est pour éviter les accidents. L’affiche ne parle pas de politesse, et elle ne dit pas que la musique fait du bruit."
+              }
+            },
+            {
+              "q": "Vous n’avez pas de permis. Vous devez déplacer un carton de 25 kilos. Qu’est-ce que vous faites ?",
+              "options": [
+                "Vous appelez un collègue.",
+                "Vous prenez un chariot.",
+                "Vous le portez doucement."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Over 20 kilos, « ne portez jamais le carton seul »: you need a second person. You may not use a « chariot » without a permit.",
+                "fr": "Plus de 20 kilos : « Ne portez jamais le carton seul ». Il faut donc être deux. Et sans permis, vous ne pouvez pas conduire de « chariot »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "schedule",
+          "doc": {
+            "kind": "table",
+            "look": "timetable",
+            "title": "Planning de mercredi",
+            "head": ["", "Équipe bleue", "Équipe verte"],
+            "rows": [
+              ["6 h – 8 h", "Décharger les camions", "Préparer les commandes"],
+              ["8 h – 8 h 20", "Pause", "Nettoyer l’entrepôt"],
+              ["8 h 20 – 8 h 40", "Nettoyer l’entrepôt", "Pause"],
+              ["8 h 40 – 11 h 40", "Préparer les commandes", "Décharger les camions"],
+              ["11 h 40 – 12 h", "Réunion avec Mariama", "Réunion avec Mariama"]
+            ],
+            "note": "Les nouveaux employés sont dans l’équipe verte."
+          },
+          "qs": [
+            {
+              "q": "Mercredi, à quelle heure commence votre pause ?",
+              "options": ["À 8 h.", "À 8 h 20.", "À 8 h 40."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "You are new, so you are « dans l’équipe verte »: its break is from 8 h 20 to 8 h 40. The break at 8 h is for the blue team.",
+                "fr": "Vous commencez ce travail, donc vous êtes « dans l’équipe verte » : sa pause est de 8 h 20 à 8 h 40. La pause de 8 h, c’est pour l’équipe bleue."
+              }
+            },
+            {
+              "q": "Mercredi, à 10 h, que fait votre équipe ?",
+              "options": [
+                "Elle vide les camions.",
+                "Elle prépare les commandes.",
+                "Elle nettoie l’entrepôt."
+              ],
+              "points": 1,
+              "why": {
+                "en": "From 8 h 40 to 11 h 40, the green team has to « décharger les camions »: take the goods out of them. At that time, the blue team prepares the orders.",
+                "fr": "De 8 h 40 à 11 h 40, l’équipe verte doit « décharger les camions » : elle les vide. À cette heure-là, c’est l’équipe bleue qui prépare les commandes."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "damaged-parcels",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Colis abîmés : important !",
+            "text": "Bonjour à tous,\n\nLundi, une cliente d’Angers a ouvert son colis : trois lampes, trois lampes cassées ! Chez nous, quelqu’un a vu le carton abîmé, mais cette personne n’a rien dit.\n\nAlors, maintenant, si vous voyez un carton ouvert ou mouillé :\n\n• ne l’envoyez pas ;\n• posez-le sur l’étagère rouge ;\n• venez me voir.\n\nJe ne vais pas me fâcher : tout le monde peut faire tomber un carton. Mais il faut le dire !\n\nMariama, votre cheffe d’équipe"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que Mariama écrit ce message ?",
+              "options": [
+                "Un client a eu une mauvaise surprise.",
+                "Un colis est parti à la mauvaise adresse.",
+                "Un employé a oublié un carton sous la pluie."
+              ],
+              "points": 1,
+              "why": {
+                "en": "A customer opened her parcel and found « trois lampes cassées ». The parcel did arrive, and « mouillé » is only an example of a problem.",
+                "fr": "Une cliente a ouvert son colis et a trouvé « trois lampes cassées ». Le colis est bien arrivé, et « mouillé » est seulement un exemple de problème."
+              }
+            },
+            {
+              "q": "Vous faites tomber un carton et il s’ouvre. Que vous dit Mariama ?",
+              "options": [
+                "« Venez m’en parler, ce n’est pas grave. »",
+                "« Refermez-le bien et envoyez-le vite. »",
+                "« Jetez-le, puis nettoyez l’étagère rouge. »"
+              ],
+              "points": 1,
+              "why": {
+                "en": "She writes « venez me voir » and « Je ne vais pas me fâcher ». You must not send the box (« ne l’envoyez pas »): you put it on the red shelf.",
+                "fr": "Elle écrit « venez me voir » et « Je ne vais pas me fâcher ». Il ne faut pas envoyer le carton (« ne l’envoyez pas ») : on le pose sur l’étagère rouge."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: a press article", "fr": "Exercice 4 : un article de presse" },
+      "say": "Lisez cet article, puis répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "bakery",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Le pain arrive à vélo",
+            "text": "À Brévalle, à 7 h, une petite cloche sonne dans la rue. Les habitants sortent, parfois en pantoufles : Adama est là, avec son pain encore chaud.\n\nÀ 34 ans, ce boulanger n’a pas de magasin. La nuit, il prépare son pain chez lui. Puis il part à vélo dans cinq villages où il n’y a plus de boulangerie. Trente kilomètres, même sous la pluie !\n\n« Au début, j’avais une camionnette, raconte-t-il. Un matin d’hiver, elle est tombée en panne. Un ami m’a prêté son vélo électrique pour deux jours. C’était il y a quatre ans, et je l’ai toujours ! »\n\nAdama rend aussi des services : il apporte des médicaments, il poste des lettres. En novembre, une cliente de 88 ans n’a pas ouvert sa porte. Adama a appelé les pompiers : elle était par terre, dans sa cuisine, la jambe cassée. Aujourd’hui, elle marche, et quand il passe, elle a toujours un café pour lui.\n\nEt le dimanche ? Adama dort jusqu’à midi. Ce jour-là, tout le village mange des biscottes.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce qu’Adama va dans cinq villages ?",
+              "options": [
+                "Les boulangeries y ont fermé.",
+                "Il y cherche un nouveau magasin.",
+                "Il y prépare son pain la nuit."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "In these villages, « il n’y a plus de boulangerie », so Adama brings the bread. He bakes it « chez lui », not there.",
+                "fr": "Dans ces villages, « il n’y a plus de boulangerie » : Adama apporte donc le pain. Il le prépare « chez lui », pas là-bas."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce qu’il a commencé à travailler à vélo ?",
+              "options": [
+                "Sa camionnette ne marchait plus.",
+                "Il voulait faire plus de sport.",
+                "Il n’aimait pas conduire en hiver."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The van « est tombée en panne », and a friend lent him a bike. It was in winter, but Adama does not say that he did not like driving.",
+                "fr": "La camionnette « est tombée en panne », et un ami lui a prêté un vélo. C’était en hiver, mais Adama ne dit pas qu’il n’aimait pas conduire."
+              }
+            },
+            {
+              "q": "Adama utilise encore le vélo de son ami.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "True: the friend lent it « pour deux jours », four years ago, but Adama says: « je l’ai toujours ».",
+                "fr": "C’est vrai : son ami l’a prêté « pour deux jours », il y a quatre ans, mais Adama dit : « je l’ai toujours »."
+              }
+            },
+            {
+              "q": "En novembre, qu’est-ce qu’Adama a fait ?",
+              "options": [
+                "Il a aidé une femme blessée.",
+                "Il a eu un accident de vélo.",
+                "Il a cassé la porte d’une cliente."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "He called the « pompiers » for a customer who had « la jambe cassée ». Her leg was broken, not the door, and the accident was not his.",
+                "fr": "Il a appelé les « pompiers » pour une cliente qui avait « la jambe cassée ». C’est la jambe qui était cassée, pas la porte, et ce n’est pas Adama qui a eu un accident."
+              }
+            },
+            {
+              "q": "Le dimanche, les habitants de Brévalle…",
+              "options": [
+                "n’ont pas de pain frais.",
+                "attendent Adama jusqu’à midi.",
+                "boivent un café avec Adama."
+              ],
+              "points": 1,
+              "why": {
+                "en": "On Sunday, Adama sleeps, so « tout le village mange des biscottes »: dry bread from a packet. « Jusqu’à midi » is how long he sleeps, not how long they wait.",
+                "fr": "Le dimanche, Adama dort, et « tout le village mange des biscottes » : c’est du pain sec, en paquet. « Midi », c’est l’heure où il se réveille ; personne ne l’attend."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

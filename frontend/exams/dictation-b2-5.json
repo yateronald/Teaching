@@ -1,0 +1,92 @@
+{
+  "id": "dictation-b2-5",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 5,
+  "seconds": 900,
+  "theme": {
+    "en": "A story in the passé simple: strangers share a night in a mountain hut",
+    "fr": "Un récit au passé simple : des inconnus partagent une nuit en montagne"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small stone mountain hut in cream blocks with a coral door and one window glowing saffron, set on a rocky ledge above a smooth sea of rounded cream clouds, tall cobalt snowy peaks behind it, a pair of hiking boots and a steaming enamel mug on a wooden bench on the right, first light of day. One short headline in bold cream letters at the top: \"LE REFUGE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Une nuit au refuge",
+  "text": "Surpris par le brouillard, | Cédric et Linh atteignirent le refuge | alors que la nuit tombait. | Ils s’attendaient à le trouver désert ; | quinze randonneurs s’y pressaient déjà, | serrés autour du poêle. | Les conversations s’interrompirent, | puis on leur fit une place | sans qu’ils aient à la demander. | Bilal, | le gardien, | leur servit une soupe fumante. | Il fallut ensuite partager | les dernières couvertures, | s’allonger côte à côte | et supporter les ronflements. | Linh, | qui redoutait cette promiscuité, | ne ferma presque pas l’œil. | Mais lorsque l’aube dévoila | une mer de nuages, | ces inconnus | contemplèrent ensemble le spectacle, | une tasse à la main, | sans prononcer un mot. | Au moment des adieux, | Linh s’aperçut | qu’aucun d’entre eux | n’avait dit son nom.",
+  "given": [
+    "Cédric",
+    "Linh",
+    "Bilal"
+  ],
+  "traps": [
+    {
+      "word": "Surpris",
+      "why": {
+        "en": "This participle opens the sentence, but it describes « Cédric et Linh », who come after it. « Surpris » already has an s in the singular: think of « surprise ».",
+        "fr": "Ce participe ouvre la phrase, mais il décrit « Cédric et Linh », placés après lui. « Surpris » a déjà un s au singulier : pensez à « surprise »."
+      }
+    },
+    {
+      "word": "atteignirent",
+      "why": {
+        "en": "It is the passé simple of « atteindre »: with « ils », the ending is -irent. The verb takes two t and is written with ei, like « peindre ».",
+        "fr": "C’est le passé simple de « atteindre » : avec « ils », la terminaison est -irent. Le verbe prend deux t et s’écrit avec ei, comme « peindre »."
+      }
+    },
+    {
+      "word": "désert",
+      "why": {
+        "en": "One s between two vowels reads z: the hut is empty. With two s, « dessert », you would be talking about the end of a meal.",
+        "fr": "Un seul s entre deux voyelles se lit z : le refuge est vide. Avec deux s, « dessert », on parlerait de la fin du repas."
+      }
+    },
+    {
+      "word": "s’y pressaient",
+      "why": {
+        "en": "« Y » stands for « dans le refuge »; « s’y » is not « si ». The subject « quinze randonneurs » is plural: -aient.",
+        "fr": "« Y » remplace « dans le refuge » ; « s’y » n’est pas « si ». Le sujet « quinze randonneurs » est au pluriel : -aient."
+      }
+    },
+    {
+      "word": "poêle",
+      "why": {
+        "en": "With a circumflex accent on the e. In the masculine, « un poêle » heats a room; in the feminine, « une poêle » is used for cooking.",
+        "fr": "Il y a un accent circonflexe sur le e. Au masculin, « un poêle » chauffe une pièce ; au féminin, « une poêle » sert à cuisiner."
+      }
+    },
+    {
+      "word": "aient",
+      "why": {
+        "en": "After « sans que », the verb is in the subjunctive. This is « avoir » with « ils »: « aient ». Test it with « nous »: « sans que nous ayons à demander ».",
+        "fr": "Après « sans que », le verbe est au subjonctif. C’est « avoir » avec « ils » : « aient ». Essayez avec « nous » : « sans que nous ayons à demander »."
+      }
+    },
+    {
+      "word": "Il fallut",
+      "why": {
+        "en": "It is the passé simple of « falloir »: -ut, with no accent. « Fallût », with a circumflex, is a subjunctive found in literary French.",
+        "fr": "C’est le passé simple de « falloir » : -ut, sans accent. « Fallût », avec un accent circonflexe, est un subjonctif de la langue littéraire."
+      }
+    },
+    {
+      "word": "côte à côte",
+      "why": {
+        "en": "It means side by side. « Côte » takes a circumflex, unlike « la cote » (a value, a rating), and there is no s in this expression.",
+        "fr": "Cela veut dire l’un à côté de l’autre. « Côte » prend un accent circonflexe, contrairement à « la cote » d’un tableau, et l’expression ne prend pas de s."
+      }
+    },
+    {
+      "word": "ces inconnus",
+      "why": {
+        "en": "« Ces » points at the people we have just met: « ces inconnus-là ». « Ses inconnus » would mean that they belong to someone.",
+        "fr": "« Ces » désigne les personnes dont on vient de parler : « ces inconnus-là ». « Ses inconnus » voudrait dire qu’ils sont à quelqu’un."
+      }
+    },
+    {
+      "word": "s’aperçut",
+      "why": {
+        "en": "« Apercevoir » takes only one p, unlike « apporter ». The c needs a cedilla before u to keep the sound s.",
+        "fr": "« Apercevoir » ne prend qu’un p, contrairement à « apporter ». Le c a besoin d’une cédille devant u pour garder le son s."
+      }
+    }
+  ]
+}

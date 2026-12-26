@@ -1,0 +1,1097 @@
+{
+ "id": "listening-tcf-irn-2",
+ "skill": "listening",
+ "exam": "tcf-irn",
+ "n": 2,
+ "seconds": 1200,
+ "theme": {
+  "en": "A hedgehog in the garden, an apprentice who makes stained glass, a village that gets its pharmacy back, a hairdresser who does not want a bigger salon",
+  "fr": "Un hérisson au jardin, une apprentie chez un maître verrier, un village qui retrouve sa pharmacie, un coiffeur qui ne veut pas s’agrandir"
+ },
+ "cover": "A friendly hedgehog built from matte geometric shapes, its spikes made of small cobalt, coral and saffron cones, its face in cream; it walks towards a round opening cut in a low cream garden fence, between a small heap of coral and saffron paper leaves and a shallow cobalt bowl of water. 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream. One short headline in big bold cream letters at the top of the picture, on the empty navy background: LE HÉRISSON. The lower left corner is plain navy, with no letters near it. No people, no hands, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 4",
+    "fr": "Questions 1 à 4"
+   },
+   "say": "Regardez chaque image et écoutez les quatre phrases. Une seule phrase décrit l’image. Laquelle ?",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "transport",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "On a station platform",
+       "fr": "Sur le quai d’une gare"
+      },
+      "picture": "Realistic warm illustration of a station platform in the morning. A young man with curly dark hair and a brown jacket, a big blue suitcase in his hand, is stepping down from the open door of a regional train: one foot is already on the platform and he faces the platform. A few steps away, a woman in a red coat smiles and waves at him. Behind them, the carriage and the glass roof of the station. No bus, no plane, no ticket machine, no counter, nobody else, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Il descend du train avec sa valise.",
+        "Il monte dans le bus avec sa valise.",
+        "Il achète un billet à la gare.",
+        "Il cherche sa valise à l’aéroport."
+       ],
+       "why": {
+        "en": "The young man already has one foot on the platform and his suitcase in his hand: « il descend du train ». He is not getting on, and there is no bus, so « il monte dans le bus » is wrong.",
+        "fr": "Le jeune homme a déjà un pied sur le quai et sa valise à la main : « il descend du train ». Il ne monte pas, et il n’y a pas de bus : « il monte dans le bus » est faux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "leisure",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In a pottery workshop",
+       "fr": "Dans un atelier de poterie"
+      },
+      "picture": "Realistic warm illustration of a pottery workshop. A woman of about fifty, with short grey hair and a blue apron, sits at a potter's wheel and shapes a bowl of wet clay with both hands; her fingers are covered with clay. Behind her, wooden shelves with plain vases and plates that are drying. No sink, no tap, no food, no spoon, no market stall, no money, nobody else, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Elle fabrique un bol.",
+        "Elle lave un bol.",
+        "Elle achète un bol.",
+        "Elle mange dans un bol."
+       ],
+       "why": {
+        "en": "She has clay on her fingers and the bowl takes shape in her hands: « elle fabrique un bol ». There is no water tap and no shop, so « elle lave » and « elle achète » do not fit.",
+        "fr": "Elle a de la terre sur les doigts et le bol prend forme dans ses mains : « elle fabrique un bol ». Il n’y a ni évier ni magasin : « elle lave » et « elle achète » ne vont pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "winter sports",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Near Chicoutimi, in winter",
+       "fr": "Près de Chicoutimi, en hiver"
+      },
+      "picture": "Realistic warm illustration of a snowy forest in Quebec on a bright winter day. Two friends, a man in an orange jacket and a woman in a purple jacket and a woollen hat, walk one behind the other on a narrow path, with snowshoes on their boots and a walking pole in each hand. Tall fir trees heavy with snow on both sides. No skis, no tent, no fire, no axe, no beach, no other people, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Ils marchent dans la forêt, en hiver.",
+        "Ils marchent sur la plage, en été.",
+        "Ils coupent du bois dans la forêt.",
+        "Ils dorment sous une tente, en forêt."
+       ],
+       "why": {
+        "en": "Two people are walking between the trees and there is snow everywhere: « dans la forêt, en hiver ». They have poles in their hands, not an axe, so « ils coupent du bois » is wrong.",
+        "fr": "Deux personnes marchent entre les arbres et il y a de la neige partout : « dans la forêt, en hiver ». Elles ont des bâtons à la main, pas une hache : « ils coupent du bois » est faux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "shopping",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At a street sale of second-hand things",
+       "fr": "Au vide-grenier du quartier"
+      },
+      "picture": "Realistic warm illustration of a town street without cars on a sunny Sunday, with folding tables covered with old things. In the foreground, a girl of about seven, with two black braids and a green dress, gives a coin with one hand to an elderly man sitting behind his table; in her other hand she holds a small red wooden toy car. On the table: a lamp, some plates, a few closed books, other toys. Nobody is reading, no playground, no bedroom, no shelf, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "La petite fille achète un jouet.",
+        "La petite fille range ses jouets.",
+        "La petite fille lit un livre.",
+        "La petite fille joue dans un parc."
+       ],
+       "why": {
+        "en": "She gives a coin to the man and holds a toy car: she « achète un jouet ». The toys are on a table in the street, not in her bedroom, so she does not « range ses jouets ».",
+        "fr": "Elle donne une pièce au monsieur et tient une petite voiture : elle « achète un jouet ». Les jouets sont sur une table, dans la rue, pas dans sa chambre : elle ne « range » rien."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 5 to 10",
+    "fr": "Questions 5 à 10"
+   },
+   "say": "Vous allez entendre une phrase ou un court échange, puis quatre réponses. Choisissez la réponse qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "animals",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "On the stairs of a block of flats",
+       "fr": "Dans l’escalier d’un immeuble"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Bonsoir, madame. Je cherche mon chat. Il est petit et noir."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond la voisine ?",
+       "options": [
+        "Il est là, sous l’escalier !",
+        "Il est dix heures et demie.",
+        "Elle est grande et blonde.",
+        "Non, merci, je n’ai pas faim."
+       ],
+       "why": {
+        "en": "The man is looking for his cat, « je cherche mon chat »: the neighbour tells him where it is, « sous l’escalier ». « Il est dix heures et demie » gives the time, not a place.",
+        "fr": "L’homme cherche son chat, « je cherche mon chat » : la voisine dit où il est, « sous l’escalier ». « Il est dix heures et demie » donne l’heure, pas un lieu."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "health",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the front desk of a hospital",
+       "fr": "À l’accueil d’un hôpital"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Bonjour, monsieur. Votre date de naissance, s’il vous plaît ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond le patient ?",
+       "options": [
+        "Le trois mai quatre-vingt-douze.",
+        "Je suis né au Portugal, madame.",
+        "J’ai rendez-vous à trois heures.",
+        "Ma fille a douze ans, madame."
+       ],
+       "why": {
+        "en": "« Votre date de naissance » asks for a day, a month and a year: « le trois mai quatre-vingt-douze ». « Je suis né au Portugal » gives the country, not the date.",
+        "fr": "« Votre date de naissance » demande un jour, un mois et une année : « le trois mai quatre-vingt-douze ». « Je suis né au Portugal » donne le pays, pas la date."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "studies",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two students in a corridor",
+       "fr": "Deux étudiants dans un couloir"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Il est déjà neuf heures dix, et monsieur Weber n’est pas là. Tu sais pourquoi ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond l’étudiante ?",
+       "options": [
+        "Oui, il a raté son train. Il arrive.",
+        "Oui, son cours finit à dix heures.",
+        "Désolée, je me suis levée trop tard.",
+        "Parce que j’adore son cours."
+       ],
+       "why": {
+        "en": "The student asks why the teacher is not there, « tu sais pourquoi ? »: « il a raté son train » gives the reason. « Je me suis levée trop tard » would explain her own lateness, not his.",
+        "fr": "L’étudiant demande pourquoi le professeur n’est pas là, « tu sais pourquoi ? » : « il a raté son train » donne la raison. « Je me suis levée trop tard » explique un retard à elle, pas à lui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "friends",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A phone call on a Sunday morning",
+       "fr": "Un appel, un dimanche matin"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Allô, Nadia ? C’est Naïm. On est tous devant le musée, et on t’attend. Tu es où ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond Nadia ?",
+       "options": [
+        "Oh, pardon ! Je viens de me réveiller.",
+        "Oui, on y est allés samedi dernier.",
+        "D’habitude, je me couche tôt.",
+        "Merci, c’était très intéressant."
+       ],
+       "why": {
+        "en": "Her friends are waiting for her, « on t’attend »: she apologises and explains, « je viens de me réveiller ». « C’était très intéressant » would come after the visit, and she has not arrived yet.",
+        "fr": "Ses amis l’attendent, « on t’attend » : elle s’excuse et explique, « je viens de me réveiller ». « C’était très intéressant » se dit après la visite, et elle n’est pas encore arrivée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "work",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In the office kitchen",
+       "fr": "Dans la cuisine du bureau"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Vendredi midi, on déjeune tous ensemble au bureau. Chacun prépare quelque chose. Moi, je fais une salade. Et toi ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond son collègue ?",
+       "options": [
+        "Moi, je peux apporter un gâteau.",
+        "Moi, j’ai mangé à la cantine.",
+        "Moi, je fais mes courses le samedi.",
+        "Moi, j’ai trouvé la salade très bonne."
+       ],
+       "why": {
+        "en": "Everyone makes something for Friday, « chacun prépare quelque chose »: he offers « un gâteau ». « J’ai trouvé la salade très bonne » speaks of a meal that is over.",
+        "fr": "Chacun fait un plat pour vendredi, « chacun prépare quelque chose » : il propose « un gâteau ». « J’ai trouvé la salade très bonne » parle d’un repas déjà fini."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A call to a restaurant",
+       "fr": "Un appel à un restaurant"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Restaurant Le Tilleul, bonjour !"
+       },
+       {
+        "v": "f2",
+        "t": "Bonjour, monsieur. Je voudrais une table pour quatre, ce soir, en terrasse, si c’est possible."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond le serveur ?",
+       "options": [
+        "Dehors, c’est complet. À l’intérieur, ça vous va ?",
+        "Très bien. Je prends le plat du jour, alors.",
+        "Désolé, nous avons déjà mangé, tous les quatre.",
+        "Avec plaisir ! Nous arrivons à vingt heures."
+       ],
+       "why": {
+        "en": "She wants to sit outside tonight, « en terrasse »: the waiter says it is full outside and offers a table « à l’intérieur ». « Nous arrivons à vingt heures » is what a customer says, not a waiter.",
+        "fr": "Elle veut manger dehors ce soir, « en terrasse » : le serveur dit que c’est complet et propose une table « à l’intérieur ». « Nous arrivons à vingt heures » est une phrase de cliente, pas de serveur."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 14",
+    "fr": "Questions 11 à 14"
+   },
+   "say": "Vous allez entendre une annonce, des conversations et un message. Après chaque document, écoutez la question et choisissez la bonne réponse parmi les quatre qui sont écrites.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "public transport",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "station",
+      "scene": {
+       "en": "At the main station in Strasbourg",
+       "fr": "À la gare de Strasbourg"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Mesdames, messieurs, votre attention, s’il vous plaît. À cause des travaux, il n’y a pas de tram ce week-end entre la gare et l’hôpital. Des bus de remplacement partent toutes les dix minutes, à côté des taxis. Vous pouvez utiliser votre ticket de tram. Merci de votre compréhension."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que dit-on des bus de remplacement ?",
+       "options": [
+        "On n’achète pas de nouveau ticket.",
+        "On les attend à l’arrêt du tram.",
+        "Ils passent une fois par heure.",
+        "Ils circulent toute la semaine."
+       ],
+       "why": {
+        "en": "« Vous pouvez utiliser votre ticket de tram »: there is nothing more to buy. People wait « à côté des taxis », not at the tram stop.",
+        "fr": "« Vous pouvez utiliser votre ticket de tram » : il n’y a rien d’autre à acheter. On attend le bus « à côté des taxis », pas à l’arrêt du tram."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "school",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At a neighbour’s door",
+       "fr": "À la porte d’un voisin"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Bonsoir, monsieur ! Je vends des billets pour la tombola de l’école. C’est deux euros."
+       },
+       {
+        "v": "m3",
+        "t": "Et qu’est-ce qu’on peut gagner ?"
+       },
+       {
+        "v": "f2",
+        "t": "Un vélo, des livres et une entrée au zoo. Avec l’argent, ma classe va passer trois jours à la mer."
+       },
+       {
+        "v": "m3",
+        "t": "C’est bien, ça ! Alors, donne-moi cinq billets. Si je gagne le vélo, il est pour toi !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "À quoi va servir l’argent de la tombola ?",
+       "options": [
+        "À faire un voyage",
+        "À acheter un vélo",
+        "À acheter des livres",
+        "À visiter un zoo"
+       ],
+       "why": {
+        "en": "« Avec l’argent, ma classe va passer trois jours à la mer »: it pays for a class trip. The bicycle, the books and the zoo are the things people can win, « ce qu’on peut gagner ».",
+        "fr": "« Avec l’argent, ma classe va passer trois jours à la mer » : il paie un voyage. Le vélo, les livres et le zoo, c’est « ce qu’on peut gagner »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "health",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In the street, in front of a closed door",
+       "fr": "Dans la rue, devant une porte fermée"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Bonjour, monsieur. Vous cherchez quelqu’un ?"
+       },
+       {
+        "v": "m1",
+        "t": "Oui, j’ai rendez-vous chez le docteur Haddad, à onze heures, mais personne n’ouvre."
+       },
+       {
+        "v": "f3",
+        "t": "Ah, il n’est plus ici depuis lundi ! Maintenant, il est derrière la poste. C’est à cinq minutes à pied."
+       },
+       {
+        "v": "m1",
+        "t": "Il est déjà onze heures moins dix !"
+       },
+       {
+        "v": "f3",
+        "t": "Vous avez le temps. Prenez la petite rue, à gauche."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quel est le problème de l’homme ?",
+       "options": [
+        "Il est venu à l’ancienne adresse.",
+        "Il est venu le mauvais jour.",
+        "Il a oublié l’heure du rendez-vous.",
+        "Il a perdu la clé de la porte."
+       ],
+       "why": {
+        "en": "The doctor « n’est plus ici depuis lundi », he has moved behind the post office: the man went to the old address. He knows the time very well, « à onze heures ».",
+        "fr": "Le médecin « n’est plus ici depuis lundi », il est maintenant derrière la poste : l’homme est allé à l’ancienne adresse. Il connaît bien l’heure du rendez-vous, « à onze heures »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "housing",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message from the caretaker",
+       "fr": "Un message de la gardienne"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Bonjour, monsieur Marin, c’est Inès, la gardienne. Demain matin, il n’y a pas d’eau dans l’immeuble, de neuf heures à midi. Un plombier change un gros tuyau, à la cave. Alors, ce soir, remplissez deux ou trois bouteilles. Et demain, attendez l’après-midi pour faire votre lessive. Bonne soirée !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que doit faire monsieur Marin ce soir ?",
+       "options": [
+        "Garder un peu d’eau pour demain",
+        "Fermer l’eau dans son appartement",
+        "Attendre la visite du plombier",
+        "Descendre des bouteilles à la cave"
+       ],
+       "why": {
+        "en": "« Ce soir, remplissez deux ou trois bouteilles »: he needs water for the next morning, when there is none. The plumber works « à la cave », he does not come to the flats.",
+        "fr": "« Ce soir, remplissez deux ou trois bouteilles » : il faut de l’eau pour le lendemain matin, quand il n’y en a pas. Le plombier travaille « à la cave », il ne passe pas chez les gens."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Vous allez entendre des documents de la vie de tous les jours et du travail, une seule fois. Après chaque document, écoutez la question et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "student housing",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two friends talk about a room in Fribourg",
+       "fr": "Deux amis parlent d’une chambre à Fribourg"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Alors, Tomás, cette chambre, à Fribourg, tu la prends ?"
+       },
+       {
+        "v": "m2",
+        "t": "J’ai dit oui ce matin ! Elle est petite, la cuisine est au bout du couloir, mais je serai à l’université en dix minutes, à pied."
+       },
+       {
+        "v": "f1",
+        "t": "Et le loyer ? Tu disais que c’était trop cher."
+       },
+       {
+        "v": "m2",
+        "t": "C’est surtout le mois d’août qui me gênait. Il fallait payer, alors que les cours ne commencent qu’à la mi-septembre. J’ai fini par en parler au propriétaire."
+       },
+       {
+        "v": "f1",
+        "t": "Et il a baissé le prix ?"
+       },
+       {
+        "v": "m2",
+        "t": "Pas d’un franc ! Mais les murs ont besoin d’être repeints. Je m’en occupe en août, et ce mois-là, il me l’offre."
+       },
+       {
+        "v": "f1",
+        "t": "Toi, peintre ? Je veux voir ça !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quel accord Tomás a-t-il trouvé avec le propriétaire ?",
+       "options": [
+        "Des travaux contre un mois gratuit",
+        "Un loyer plus bas toute l’année",
+        "Une arrivée repoussée à septembre",
+        "Une cuisine refaite avant son arrivée"
+       ],
+       "why": {
+        "en": "Tomás will paint the walls, « je m’en occupe en août », and he will not pay for that month: « il me l’offre ». The rent itself does not go down, « pas d’un franc ».",
+        "fr": "Tomás va repeindre les murs, « je m’en occupe en août », et il ne paiera pas ce mois-là : « il me l’offre ». Le loyer, lui, ne baisse pas, « pas d’un franc »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "nature",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "Gardening advice on the radio",
+       "fr": "Des conseils de jardinage à la radio"
+      },
+      "lines": [
+       {
+        "v": "m3",
+        "t": "Chaque automne, des auditeurs m’écrivent la même chose : « Il y a un hérisson dans mon jardin, je lui donne du lait tous les soirs. » C’est gentil, mais arrêtez tout de suite ! Le lait le rend malade, une assiette d’eau suffit. Et si vous voulez vraiment lui faire plaisir, soyez paresseux : ne ramassez pas toutes les feuilles, il passera l’hiver dessous. Pensez aussi au grillage. Un hérisson fait deux kilomètres par nuit pour trouver à manger. Avec un petit trou, tout en bas, il va chez le voisin, et il revient. Sinon, il passe par la route, et là, ça finit souvent mal."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que faut-il faire pour aider les hérissons ?",
+       "options": [
+        "Laisser un coin du jardin en désordre",
+        "Leur donner un peu de lait le soir",
+        "Bien fermer le jardin pour les protéger",
+        "Leur apporter à manger chez le voisin"
+       ],
+       "why": {
+        "en": "The gardener says « soyez paresseux » and « ne ramassez pas toutes les feuilles »: the hedgehog sleeps under them in winter. The milk « le rend malade », and a closed fence sends it to the road.",
+        "fr": "Le jardinier dit « soyez paresseux » et « ne ramassez pas toutes les feuilles » : le hérisson dort dessous en hiver. Le lait « le rend malade », et un jardin bien fermé l’envoie sur la route."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "training",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "An apprentice interviewed on the radio",
+       "fr": "Une apprentie interrogée à la radio"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Kadiatou, vous avez dix-neuf ans, et vous êtes apprentie chez un maître verrier, à Strasbourg. Vous fabriquez des vitraux, c’est ça ?"
+       },
+       {
+        "v": "f2",
+        "t": "Maintenant, oui. Mais au début, je n’ai pas vu beaucoup de verre ! Pendant des mois, j’ai balayé, j’ai rangé les outils des autres. Un soir, j’ai dit à mon patron que je perdais mon temps."
+       },
+       {
+        "v": "m4",
+        "t": "Et comment a-t-il réagi ?"
+       },
+       {
+        "v": "f2",
+        "t": "Il m’a demandé : « Où est le bleu numéro quatre ? » J’ai répondu tout de suite. « Et avec quoi est-ce qu’on le coupe ? » Pareil. En fait, j’avais tout dans la tête, sans m’en rendre compte. Le lundi suivant, il m’a confié mon premier vitrail."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Kadiatou a compris ce soir-là ?",
+       "options": [
+        "Elle avait déjà beaucoup appris.",
+        "Elle n’aimait pas assez ce métier.",
+        "Elle rangeait mal les outils.",
+        "Elle devait changer de patron."
+       ],
+       "why": {
+        "en": "She could answer every question, « j’avais tout dans la tête »: she had learned a lot without noticing. She thought she was wasting her time, « je perdais mon temps », but that was before her boss’s questions.",
+        "fr": "Elle a su répondre à toutes les questions, « j’avais tout dans la tête » : elle avait beaucoup appris sans le remarquer. Elle croyait perdre son temps, « je perdais mon temps », mais c’était avant les questions de son patron."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "village life",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "Local news on the radio",
+       "fr": "Les nouvelles de la région à la radio"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Pendant deux ans, les habitants de Valmoret ont fait vingt-cinq kilomètres pour acheter leurs médicaments. La pharmacienne était partie à la retraite, et personne ne voulait reprendre une si petite boutique. Depuis lundi, la croix verte brille de nouveau. Thomas Wendling, trente-quatre ans, a grandi ici. La mairie lui loue le local pour une somme modeste, mais ce n’est pas ce qui l’a décidé. L’hiver dernier, la route était gelée, et sa grand-mère est restée quatre jours sans son traitement. « J’avais une bonne place en ville, raconte-t-il. Mais ce jour-là, j’ai compris où j’étais vraiment utile. »"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Thomas Wendling a-t-il ouvert cette pharmacie ?",
+       "options": [
+        "Pour que les gens puissent se soigner sur place",
+        "Pour profiter d’un local loué à bas prix",
+        "Pour reprendre la boutique de sa grand-mère",
+        "Pour quitter un poste qui ne lui plaisait plus"
+       ],
+       "why": {
+        "en": "His grandmother stayed « quatre jours sans son traitement » because the road was icy: he wants the village to have its medicines. The low rent is real, « mais ce n’est pas ce qui l’a décidé ».",
+        "fr": "Sa grand-mère est restée « quatre jours sans son traitement » à cause de la route gelée : il veut que le village ait ses médicaments. Le loyer est bas, « mais ce n’est pas ce qui l’a décidé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town services",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message from the town cleaning service",
+       "fr": "Un message du service de la propreté"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Bonjour, madame Costa, ici le service de la propreté, à la mairie. Vous nous avez demandé de venir prendre un canapé, deux chaises et un vieux réfrigérateur. Nous passerons jeudi, très tôt. Vous pouvez donc tout descendre sur le trottoir mercredi soir, après vingt heures. Pas avant, sinon, vous risquez une amende ! Par contre, laissez le réfrigérateur chez vous : à cause du gaz, nous ne pouvons pas le prendre. Vous m’avez dit que le neuf arrivait samedi. Eh bien, le magasin est obligé d’emporter l’ancien, sans rien vous demander en plus. Rappelez-le-lui avant samedi, certains « oublient »… Bonne journée !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que doit faire madame Costa du vieux réfrigérateur ?",
+       "options": [
+        "Le confier aux livreurs du magasin",
+        "Le descendre dans la rue mercredi soir",
+        "Le rapporter elle-même au magasin",
+        "Payer quelqu’un pour l’emporter"
+       ],
+       "why": {
+        "en": "The shop that brings the new one « est obligé d’emporter l’ancien »: the delivery people will take it on Saturday. The sofa and the chairs go down on Wednesday evening, but « laissez le réfrigérateur chez vous ».",
+        "fr": "Le magasin qui apporte le neuf « est obligé d’emporter l’ancien » : les livreurs le prendront samedi. Le canapé et les chaises descendent mercredi soir, mais « laissez le réfrigérateur chez vous »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "career",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In a hotel, a manager and an employee",
+       "fr": "Dans un hôtel, un directeur et une employée"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Yasmine, vous avez une minute ? C’est au sujet de la réception."
+       },
+       {
+        "v": "f2",
+        "t": "J’ai fait une erreur ?"
+       },
+       {
+        "v": "m1",
+        "t": "Au contraire ! Les clients que vous avez aidés samedi ne parlent que de vous. Et justement, Élise nous quitte en juin. Est-ce que sa place vous intéresserait ?"
+       },
+       {
+        "v": "f2",
+        "t": "Mais je m’occupe des chambres, moi ! Et mon français, à l’écrit…"
+       },
+       {
+        "v": "m1",
+        "t": "On a des modèles de courriels. Le reste, Élise vous le montrera."
+       },
+       {
+        "v": "f2",
+        "t": "Et puis, il y a le soir. À dix-neuf heures, il faut que je sois chez moi, pour mon fils."
+       },
+       {
+        "v": "m1",
+        "t": "Et si vous étiez toujours du matin ?"
+       },
+       {
+        "v": "f2",
+        "t": "Ah, là… Laissez-moi jusqu’à lundi, mais je crois que vous avez déjà votre réponse !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que fait le directeur pour convaincre Yasmine ?",
+       "options": [
+        "Il adapte ses heures de travail.",
+        "Il augmente un peu son salaire.",
+        "Il lui paie des cours de français.",
+        "Il fait garder son fils le soir."
+       ],
+       "why": {
+        "en": "She has to be at home at seven, so he offers « toujours du matin »: that is what changes her mind. For her written French, he only mentions « des modèles de courriels », not lessons.",
+        "fr": "Elle doit être chez elle à dix-neuf heures, alors il propose « toujours du matin » : c’est ce qui la fait changer d’avis. Pour l’écrit, il parle seulement de « modèles de courriels », pas de cours."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "town life",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A town hall employee welcomes newcomers",
+       "fr": "Une employée de mairie accueille des nouveaux venus"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Bonjour à tous, et bienvenue ! Je m’appelle Camille, et je travaille à la mairie depuis trente ans, alors j’en ai vu arriver, du monde ! D’habitude, à cette petite fête, on vous offre un plan de la ville et un beau discours. Le plan, il est sur votre téléphone. Et le discours, tout le monde l’oublie. Alors, cette année, nous avons invité vingt voisins. Ils portent un foulard jaune. Allez les voir ! Demandez-leur où ils achètent leur pain, quel médecin prend encore des patients, dans quel club inscrire les enfants… Je voudrais qu’à midi, chacun de vous reparte avec une bonne adresse et, si possible, un prénom. Voilà, c’est à vous !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui est nouveau cette année ?",
+       "options": [
+        "Des habitants viennent donner leurs conseils.",
+        "La mairie offre un plan de la ville.",
+        "On visite les commerces du quartier.",
+        "Le discours de bienvenue est plus long."
+       ],
+       "why": {
+        "en": "This year the town hall has « invité vingt voisins », and people can ask them for good addresses. The map and the speech are what is done « d’habitude ».",
+        "fr": "Cette année, la mairie a « invité vingt voisins », à qui l’on peut demander de bonnes adresses. Le plan et le discours, c’est ce qu’on fait « d’habitude »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Voici les quatre derniers documents. Ils sont plus longs et plus difficiles. Écoutez chacun une seule fois, puis la question, et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "jobs",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A report on a roofing company",
+       "fr": "Un reportage dans une entreprise de couverture"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Dans la région, il faut parfois attendre un an pour faire refaire son toit. Ce n’est pas le travail qui manque, ce sont les couvreurs. Gilles Schaub, patron d’une petite entreprise, en a cherché longtemps."
+       },
+       {
+        "v": "m3",
+        "t": "Je passais des annonces : « cinq ans d’expérience exigés ». Zéro réponse. J’ai augmenté les salaires, j’ai trouvé trois gars, et l’année d’après, un concurrent me les a repris. On se volait toujours les mêmes, en fait !"
+       },
+       {
+        "v": "f4",
+        "t": "Alors, il a rayé une ligne de son annonce. Depuis deux ans, il prend des gens qui n’ont jamais tenu un marteau : une ancienne caissière, un cuisinier, un étudiant en histoire. Et il leur apprend tout, sur les toits."
+       },
+       {
+        "v": "m3",
+        "t": "On me dit que je perds du temps. Mais j’en perdais bien plus à attendre l’oiseau rare ! Et sur onze personnes, neuf sont encore là."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que montre l’expérience de Gilles Schaub ?",
+       "options": [
+        "Il vaut mieux former des débutants qu’attendre des experts.",
+        "Un bon salaire suffit à garder les meilleurs ouvriers.",
+        "Les gens sans expérience abandonnent vite ce métier.",
+        "Il faut au moins cinq ans pour devenir un bon couvreur."
+       ],
+       "why": {
+        "en": "He stopped waiting for « l’oiseau rare », took people who had « jamais tenu un marteau » and taught them: nine out of eleven have stayed. Better pay had not been enough, « un concurrent me les a repris ».",
+        "fr": "Il a cessé d’attendre « l’oiseau rare », il a pris des gens qui n’avaient « jamais tenu un marteau » et les a formés : neuf sur onze sont restés. Mieux payer n’avait pas suffi, « un concurrent me les a repris »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "traffic",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A radio debate on paying to drive into town",
+       "fr": "Un débat à la radio sur le péage urbain"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Faire payer les voitures qui entrent dans le centre : la ville y réfléchit. Soraya, vous tenez une boutique de tissus. On vous imagine plutôt contre…"
+       },
+       {
+        "v": "f1",
+        "t": "Je l’étais ! Cinq euros pour entrer, je me disais : mes clientes iront ailleurs. Et puis, pendant une semaine, j’ai demandé à chacune comment elle était venue. En voiture ? Deux sur dix."
+       },
+       {
+        "v": "m1",
+        "t": "Moi, je n’ai pas ce luxe. Je suis cuisinier à l’hôpital, j’habite à vingt kilomètres et je commence à six heures. Le premier bus passe à sept heures et demie. Autrement dit, je paierais pour aller travailler !"
+       },
+       {
+        "v": "f1",
+        "t": "Là, je vous rejoins. On nous promet davantage de bus, plus tard, grâce à l’argent du péage. C’est prendre le problème à l’envers."
+       },
+       {
+        "v": "m1",
+        "t": "Exactement ! Qu’on me donne un bus à cinq heures, et on reparlera des cinq euros."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que réclament les deux invités ?",
+       "options": [
+        "De meilleurs bus avant la création du péage",
+        "Un tarif plus bas pour ceux qui travaillent tôt",
+        "L’abandon définitif du projet de la ville",
+        "L’entrée gratuite pour les clients des boutiques"
+       ],
+       "why": {
+        "en": "Soraya finds it wrong to promise buses « plus tard », and the cook wants his bus first: « et on reparlera des cinq euros ». So they do not ask the town to give up the idea for good.",
+        "fr": "Soraya trouve absurde de promettre des bus « plus tard », et le cuisinier veut d’abord son bus : « et on reparlera des cinq euros ». Ils ne demandent donc pas de renoncer pour toujours au projet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "business",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "In a small hair salon",
+       "fr": "Dans un petit salon de coiffure"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Mehdi, trois semaines d’attente pour une coupe, tu exagères ! Le magasin d’à côté est à vendre. Tu casses un mur, et tu ajoutes six fauteuils."
+       },
+       {
+        "v": "m2",
+        "t": "Vous êtes la quatrième à me le dire. Même mon banquier s’y met, il me prête quand je veux."
+       },
+       {
+        "v": "f3",
+        "t": "Alors, qu’est-ce qui te retient ? Tu as peur que les gens ne viennent pas ?"
+       },
+       {
+        "v": "m2",
+        "t": "Oh, non, j’en refuse tous les jours ! Seulement, quand une cliente n’ose pas me dire que c’est trop court, moi, je le vois dans le miroir. Avec huit fauteuils, j’aurai cinq employés, des plannings, des réunions, et ce regard-là, je passerai à côté."
+       },
+       {
+        "v": "f3",
+        "t": "Peut-être, mais tu gagnerais mieux ta vie."
+       },
+       {
+        "v": "m2",
+        "t": "Sûrement. Pour l’instant, je la gagne avec des ciseaux, pas avec des tableaux de chiffres. Ça me va très bien."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Mehdi ne veut-il pas agrandir son salon ?",
+       "options": [
+        "Il s’éloignerait de ce qu’il aime dans son métier.",
+        "Il craint de ne pas avoir assez de clients.",
+        "Il n’a pas l’argent nécessaire pour les travaux.",
+        "Il a trop de mal à trouver de bons employés."
+       ],
+       "why": {
+        "en": "With meetings and rotas, he would miss what he sees in the mirror, « ce regard-là, je passerai à côté », and he likes earning his living « avec des ciseaux ». Customers are not the problem: « j’en refuse tous les jours ».",
+        "fr": "Avec des réunions et des plannings, il ne verrait plus ses clientes, « ce regard-là, je passerai à côté », et il aime gagner sa vie « avec des ciseaux ». Les clients ne manquent pas : « j’en refuse tous les jours »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sign language",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Rémi, who works at a counter, talks about his job",
+       "fr": "Rémi, agent au guichet, parle de son travail"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Je m’appelle Rémi, je travaille au guichet de l’assurance maladie, et j’ai appris la langue des signes à quarante-cinq ans. Au bout de trente heures de cours, je savais dire bonjour, compter et réclamer le papier qui manque, ce qui, chez nous, sert tous les jours. On me félicite, on me dit que c’est gentil. Gentil, ce n’est pas le mot. Avant, une dame venait toujours avec sa fille, neuf ans, qui lui traduisait tout : les remboursements, les arrêts de travail et, une fois, les résultats d’une analyse. On trouvait cette petite formidable, et personne ne se posait de questions. L’autre matin, sa mère est venue seule. Je signe lentement, je me trompe, elle me corrige en riant. Mais sa fille, à cette heure-là, elle était à l’école."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que veut faire comprendre Rémi ?",
+       "options": [
+        "Ce n’était pas à une enfant de traduire.",
+        "Les enfants apprennent les signes plus vite que lui.",
+        "Quelques heures de cours suffisent à tout traduire.",
+        "La gentillesse est ce qui compte le plus au guichet."
+       ],
+       "why": {
+        "en": "A girl of nine translated even « les résultats d’une analyse », and « personne ne se posait de questions »; now she is where she should be, « à l’école ». He refuses the word « gentil »: for him, it is not a question of kindness.",
+        "fr": "Une fille de neuf ans traduisait même « les résultats d’une analyse », et « personne ne se posait de questions » ; maintenant, elle est à sa place, « à l’école ». Il refuse le mot « gentil » : ce n’est pas une question de gentillesse."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

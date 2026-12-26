@@ -1,0 +1,88 @@
+{
+  "id": "dictation-c2-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C2",
+  "n": 3,
+  "seconds": 1200,
+  "theme": {
+    "en": "A landscape in literary prose: a windswept moor and those who live there",
+    "fr": "Un paysage en prose littéraire : une lande battue par le vent et ceux qui y vivent"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: rolling heath covered with rounded coral and violet heather tufts, three cobalt pine trees all bent in the same direction, long smooth cream ribbons of wind flowing across the hills, a small low cream stone house with a saffron door ajar, two simple woolly sheep, wide pale sky. One short headline in bold cream letters at the top: \"LES LANDES\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le vent sur les landes",
+  "text": "Là-haut, | le vent ne se lève pas : | il est chez lui. | Les bruyères, | courbées depuis des siècles, | ont fini par en prendre le pli, | et les rares pins | qui se sont risqués hors des combes | ont l’air de voyageurs | qu’une tempête aurait pétrifiés | en pleine fuite. | Martin, | né dans ces solitudes, | n’entendait pas plus le vent | qu’un meunier n’entend sa roue. | Leïla, | fût-ce au cœur de juillet, | ne s’y aventurait | qu’emmitouflée jusqu’aux yeux. | Elle avait d’abord haï | les rafales | qui lui volaient ses phrases, | puis s’était laissé gagner | par leur entêtement. | Or il arrivait, | une heure par an peut-être, | que ce grand souffle tombât tout à fait. | Les moutons se figeaient, | les portes s’entrouvraient une à une, | et les gens paraissaient sur le seuil, | interdits, | comme si quelqu’un, | dans la maison, | eût cessé de respirer.",
+  "given": ["Martin", "Leïla"],
+  "traps": [
+    {
+      "word": "bruyères",
+      "why": {
+        "en": "« Bruyère », heather, is written with a y, like « gruyère », and not with -ill-. The e before the r takes a grave accent.",
+        "fr": "« Bruyère » s’écrit avec un y, comme « gruyère », et non avec -ill-. Le e qui précède le r porte un accent grave."
+      }
+    },
+    {
+      "word": "se sont risqués",
+      "why": {
+        "en": "The subject « qui » stands for « les rares pins », masculine plural: the participle takes an s, which you do not hear.",
+        "fr": "Le sujet « qui » reprend « les rares pins », masculin pluriel : le participe prend un s, qui ne s’entend pas."
+      }
+    },
+    {
+      "word": "pétrifiés",
+      "why": {
+        "en": "« Qu’ » stands for « voyageurs » and is the direct object of « aurait pétrifiés ». The agreement is with the travellers, not with « une tempête », the subject.",
+        "fr": "« Qu’ » reprend « voyageurs » et sert de complément direct à « aurait pétrifiés ». L’accord se fait avec les voyageurs, et non avec « une tempête », le sujet."
+      }
+    },
+    {
+      "word": "fût-ce",
+      "why": {
+        "en": "« Fût-ce » is a literary way to say « même si c’était », even if it were. It is the imperfect subjunctive of « être »: circumflex accent and hyphen.",
+        "fr": "« Fût-ce » est un tour littéraire pour « même si c’était ». C’est l’imparfait du subjonctif de « être » : accent circonflexe et trait d’union."
+      }
+    },
+    {
+      "word": "emmitouflée",
+      "why": {
+        "en": "Two m’s, as in « emmener », but only one f. The word describes Leïla: it is feminine.",
+        "fr": "Deux m, comme dans « emmener », mais un seul f. Le mot se rapporte à Leïla : il est au féminin."
+      }
+    },
+    {
+      "word": "haï",
+      "why": {
+        "en": "« Haïr » keeps its two dots in the past participle: they separate the a and the i. Its object, « les rafales », comes after the verb, so there is no agreement.",
+        "fr": "« Haïr » garde son tréma au participe passé : il sépare le a et le i. Le complément, « les rafales », vient après le verbe : il n’y a pas d’accord."
+      }
+    },
+    {
+      "word": "s’était laissé gagner",
+      "why": {
+        "en": "Leïla does not win: it is the stubborn wind that wins her over. When the subject does not do the action of the infinitive, « laissé » does not change.",
+        "fr": "Ce n’est pas Leïla qui gagne, c’est l’entêtement du vent qui la gagne. Quand le sujet ne fait pas l’action de l’infinitif, « laissé » reste invariable."
+      }
+    },
+    {
+      "word": "tombât",
+      "why": {
+        "en": "« Il arrivait que » calls for the subjunctive. In the imperfect subjunctive, the third person ends in -ât: « qu’il tombât ». « Il tomba » is the passé simple.",
+        "fr": "« Il arrivait que » demande le subjonctif. À l’imparfait du subjonctif, la troisième personne se termine par -ât : « qu’il tombât ». « Il tomba » est un passé simple."
+      }
+    },
+    {
+      "word": "interdits",
+      "why": {
+        "en": "« Interdit » means here struck dumb with surprise. It describes « les gens », so it takes an s; the t is silent, but you hear it in « interdite ».",
+        "fr": "« Interdit » signifie ici « stupéfait ». Il se rapporte à « les gens », d’où le s ; le t est muet, mais on l’entend dans « interdite »."
+      }
+    },
+    {
+      "word": "eût cessé",
+      "why": {
+        "en": "After « comme si », literary French may use the pluperfect subjunctive in place of « avait cessé ». This is why « eût » has a circumflex accent.",
+        "fr": "Après « comme si », la langue littéraire peut employer le plus-que-parfait du subjonctif au lieu de « avait cessé ». C’est pourquoi « eût » porte un accent circonflexe."
+      }
+    }
+  ]
+}

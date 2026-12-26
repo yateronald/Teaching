@@ -1,0 +1,84 @@
+{
+  "id": "dictation-a2-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 2,
+  "seconds": 600,
+  "theme": {
+    "en": "A little story in the past: two days by the sea",
+    "fr": "Une petite histoire au passé : deux jours au bord de la mer"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cream lighthouse with one coral stripe on a small rounded cliff, a smooth cobalt sea with two simple waves, a saffron beach with three large cream seashells and a folded striped towel, a round sun low on the right, fresh morning light. One short headline in bold cream letters at the top: \"LE PHARE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un week-end à la mer",
+  "text": "Samedi, | Félix et moi, | nous sommes partis à la mer | avec ma cousine Mei. | La plage était presque vide. | Mei a ramassé | de jolis coquillages blancs. | Ensuite, | nous avons nagé, | mais l’eau était très froide ! | Le lendemain, | il y avait trop de vent | pour se baigner. | Nous avons donc marché | jusqu’au vieux phare. | Le soir, | dans le train du retour, | nos cheveux sentaient encore le sel.",
+  "given": [
+    "Félix",
+    "Mei"
+  ],
+  "traps": [
+    {
+      "word": "sommes partis",
+      "why": {
+        "en": "With « être », the past participle agrees with the subject. « Nous » means Félix and me: two people, and Félix is a man. So we use the masculine plural, « partis », with an s that you do not hear.",
+        "fr": "Avec « être », le participe passé s’accorde avec le sujet. « Nous », c’est Félix et moi : deux personnes, et Félix est un homme. On met donc le masculin pluriel, « partis », avec un s qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "a ramassé",
+      "why": {
+        "en": "After « a », you need the past participle, in -é, and not the infinitive « ramasser ». Test it with « prendre »: we say « elle a pris ». Note the two s.",
+        "fr": "Après « a », il faut le participe passé, en -é, et non l’infinitif « ramasser ». Essayez avec « prendre » : on dit « elle a pris ». Attention aux deux s."
+      }
+    },
+    {
+      "word": "jolis coquillages blancs",
+      "why": {
+        "en": "There are several shells: the noun and its two adjectives all take an s, and you hear none of them. « Des » has become « de » before « jolis », but the words are still plural.",
+        "fr": "Il y a plusieurs coquillages : le nom et ses deux adjectifs prennent un s, et on n’en entend aucun. « Des » est devenu « de » devant « jolis », mais les mots restent au pluriel."
+      }
+    },
+    {
+      "word": "froide",
+      "why": {
+        "en": "« Eau » is a feminine noun, so we write « froide ». In the feminine, you hear the d, which is silent in « froid ».",
+        "fr": "« Eau » est un nom féminin : on écrit « froide ». Au féminin, on entend le d, qui est muet dans « froid »."
+      }
+    },
+    {
+      "word": "lendemain",
+      "why": {
+        "en": "« Le lendemain » means “the next day”. It is one single word, and it ends in -ain, like « demain » and « pain ».",
+        "fr": "« Le lendemain » veut dire « le jour d’après ». Il s’écrit en un seul mot et se termine par -ain, comme « demain » et « pain »."
+      }
+    },
+    {
+      "word": "se baigner",
+      "why": {
+        "en": "After « pour », the verb is in the infinitive: -er, and not -é. Try another verb to be sure: « pour partir ».",
+        "fr": "Après « pour », le verbe est à l’infinitif : -er, et non -é. Essayez un autre verbe pour être sûr : « pour partir »."
+      }
+    },
+    {
+      "word": "jusqu’au",
+      "why": {
+        "en": "« Jusque » loses its e before « au », and an apostrophe takes its place. We say « jusqu’au phare », but « jusqu’à la plage ».",
+        "fr": "« Jusque » perd son e devant « au » : on met une apostrophe. On dit « jusqu’au phare », mais « jusqu’à la plage »."
+      }
+    },
+    {
+      "word": "cheveux",
+      "why": {
+        "en": "« Un cheveu » becomes « des cheveux »: most nouns in -eu take an x in the plural, and not an s.",
+        "fr": "« Un cheveu » devient « des cheveux » : la plupart des noms en -eu prennent un x au pluriel, et non un s."
+      }
+    },
+    {
+      "word": "sentaient",
+      "why": {
+        "en": "The subject is « nos cheveux », a plural: in the imparfait, the verb ends in -aient. It sounds exactly like « il sentait ».",
+        "fr": "Le sujet est « nos cheveux », un pluriel : à l’imparfait, le verbe se termine par -aient. On entend la même chose que dans « il sentait »."
+      }
+    }
+  ]
+}

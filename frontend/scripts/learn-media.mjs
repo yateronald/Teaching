@@ -23,6 +23,7 @@ import { existsSync, statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promptsOf } from './exams/lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backend = path.resolve(root, '..', 'backend');
@@ -109,6 +110,13 @@ async function retry(fn, tries = 4) {
 const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
 const { collectMedia, lessonAudioKeys } = await vite.ssrLoadModule('/src/learn/mediaSources.ts');
 const media = collectMedia();
+// The exam series (frontend/exams): the cover of each one, and the scenes of its picture questions.
+const examPrompts = {};
+for (const f of (await fs.readdir(path.join(root, 'exams')).catch(() => [])).filter(f => f.endsWith('.json'))) {
+  const paper = JSON.parse(await fs.readFile(path.join(root, 'exams', f), 'utf8'));
+  Object.assign(examPrompts, promptsOf(paper));
+}
+media.images.push(...Object.keys(examPrompts));
 const courseAudioKeys = new Set();
 if (coursePrefix) {
   const courseFiles = await fs.readdir(path.join(root, 'src/learn/content/courses'));
@@ -148,7 +156,7 @@ async function genImage(key, prompt) {
 
 if (doImages) {
   await fs.mkdir(IMG_DIR, { recursive: true });
-  const prompts = JSON.parse(await fs.readFile(path.join(root, 'scripts', 'learn-images.json'), 'utf8'));
+  const prompts = { ...JSON.parse(await fs.readFile(path.join(root, 'scripts', 'learn-images.json'), 'utf8')), ...examPrompts };
   const wanted = media.images.filter(k => (only ? only.includes(k) : true));
   const missingPrompt = wanted.filter(k => !prompts[k]);
   if (missingPrompt.length) console.warn(`  ⚠ no prompt for: ${missingPrompt.join(', ')}`);

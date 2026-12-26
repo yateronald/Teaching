@@ -1,0 +1,1155 @@
+{
+  "id": "reading-tef-canada-1",
+  "skill": "reading",
+  "exam": "tef-canada",
+  "n": 1,
+  "seconds": 3600,
+  "theme": {
+    "en": "Everyday documents, forms, contracts and four press articles",
+    "fr": "Documents du quotidien, formulaires, contrat et quatre articles de presse"
+  },
+  "cover": "Still life of 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream: an opened envelope with a folded letter, a coach ticket, a small line chart standing like a sign, a form with a big paper clip, a rolled newspaper, a round pair of glasses, all balanced on stacked blocks. One short headline in bold cream letters, exactly: \"BIEN LIRE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 7",
+        "fr": "Questions 1 à 7"
+      },
+      "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+      "items": [
+        {
+          "level": "A2",
+          "topic": "food",
+          "doc": {
+            "kind": "text",
+            "look": "menu",
+            "title": "Restaurant Le Petit Beffroi, Lille",
+            "text": "Formule du midi : 16 €\n• Entrée + plat ou plat + dessert\n• Un café offert\n• Du lundi au vendredi, sauf les jours fériés\n\nPlat du jour seul : 12 €\n\nMenu enfant (jusqu’à 10 ans) : 9 €\n\nSupplément frites ou salade : 3 €\n\nLe soir et le week-end, nous servons uniquement à la carte. Tous nos plats sont faits maison. Nous n’acceptons pas les chèques."
+          },
+          "qs": [
+            {
+              "q": "Que peut-on dire de la formule à 16 € ?",
+              "options": [
+                "Elle n’est pas servie le samedi.",
+                "Elle est servie le midi et le soir.",
+                "Elle comprend une entrée et un dessert.",
+                "Elle ne comprend pas le café."
+              ],
+              "why": {
+                "en": "The set lunch is served « du lundi au vendredi »: at the weekend, everything is « à la carte ». It holds a main course with a starter or a dessert, not a starter and a dessert.",
+                "fr": "La formule est servie « du lundi au vendredi » : le week-end, on mange « à la carte ». Elle comprend un plat avec une entrée ou un dessert, pas une entrée et un dessert."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "transport",
+          "doc": {
+            "kind": "text",
+            "look": "ticket",
+            "title": "Billet d’autocar",
+            "meta": [
+              "Passagère : Lucia Moreno",
+              "Montréal → Trois-Rivières",
+              "Vendredi 17 octobre, départ à 14 h 30",
+              "Siège 12A, 38 $"
+            ],
+            "text": "Présentez-vous à la porte 6 au moins 20 minutes avant le départ.\n\n• Une valise en soute et un petit sac à bord sont inclus dans le prix. Valise supplémentaire : 10 $.\n• Changement de date ou d’heure : gratuit jusqu’à deux heures avant le départ, 15 $ ensuite.\n• Ce billet n’est pas remboursable."
+          },
+          "qs": [
+            {
+              "q": "Que peut faire Lucia sans payer de supplément ?",
+              "options": [
+                "Changer d’horaire la veille du voyage",
+                "Voyager avec deux valises en soute",
+                "Annuler son voyage et être remboursée",
+                "Prendre un autre autocar au dernier moment"
+              ],
+              "why": {
+                "en": "A change is « gratuit jusqu’à deux heures avant le départ », so the day before costs nothing. At the last moment, it costs 15 $, and the ticket « n’est pas remboursable ».",
+                "fr": "Le changement est « gratuit jusqu’à deux heures avant le départ » : la veille, Lucia ne paie donc rien. Au dernier moment, cela coûte 15 $, et le billet « n’est pas remboursable »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "culture",
+          "doc": {
+            "kind": "table",
+            "look": "timetable",
+            "title": "Bibliothèque du Canal, Bruxelles : les activités de la semaine",
+            "head": [
+              "Activité",
+              "Jour et heure",
+              "Pour qui ?",
+              "Prix"
+            ],
+            "rows": [
+              [
+                "Ciné-goûter",
+                "Mercredi, 14 h",
+                "En famille, dès 6 ans",
+                "3 €"
+              ],
+              [
+                "Heure du conte",
+                "Mercredi, 18 h 30",
+                "De 3 à 5 ans, avec un parent",
+                "Gratuit"
+              ],
+              [
+                "Club de lecture",
+                "Jeudi, 19 h",
+                "Adultes",
+                "Gratuit"
+              ],
+              [
+                "Soirée jeux",
+                "Vendredi, 19 h",
+                "En famille, dès 6 ans",
+                "Gratuit"
+              ],
+              [
+                "Atelier de dessin",
+                "Samedi, 10 h",
+                "De 7 à 12 ans, sans les parents",
+                "5 €"
+              ]
+            ],
+            "note": "Inscription à l’accueil ou par téléphone."
+          },
+          "qs": [
+            {
+              "q": "Karim travaille en semaine jusqu’à 18 h. Il veut faire une activité avec sa fille de 8 ans. Laquelle peut-il choisir ?",
+              "options": [
+                "La soirée jeux",
+                "L’heure du conte",
+                "Le ciné-goûter",
+                "L’atelier de dessin"
+              ],
+              "why": {
+                "en": "The games evening is on Friday at « 19 h », « en famille, dès 6 ans ». The film starts at « 14 h », while he is at work, and the drawing workshop is « sans les parents ».",
+                "fr": "La soirée jeux a lieu le vendredi à « 19 h », « en famille, dès 6 ans ». Le ciné-goûter commence à « 14 h », pendant son travail, et l’atelier de dessin est « sans les parents »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "colleagues",
+          "doc": {
+            "kind": "text",
+            "look": "email",
+            "title": "",
+            "meta": [
+              "De : Ousmane Fall",
+              "À : Toute l’équipe de Dakar",
+              "Objet : Le 30 juin, entre nous"
+            ],
+            "text": "Bonjour à tous,\n\nAprès 31 ans dans l’entreprise, Solange Mbaye prend sa retraite à la fin du mois. Pour lui dire merci, nous organisons une fête le mardi 30 juin, à 17 h, dans la salle du deuxième étage.\n\nSolange pense que nous avons une réunion ce jour-là. Laissons-la le croire !\n\nLe repas et le cadeau sont déjà prévus. Apportez seulement une photo de vos années de travail avec elle : nous en ferons un album.\n\nMerci de me répondre avant le 20 juin.\n\nOusmane"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qu’Ousmane demande à ses collègues ?",
+              "options": [
+                "De ne rien dire à Solange",
+                "De donner de l’argent pour le cadeau",
+                "De préparer un plat",
+                "D’assister à une réunion"
+              ],
+              "why": {
+                "en": "Solange believes there is a meeting, and Ousmane writes « Laissons-la le croire ! »: the party is a surprise. The meal and the present « sont déjà prévus ».",
+                "fr": "Solange croit qu’il y a une réunion et Ousmane écrit « Laissons-la le croire ! » : la fête est une surprise. Le repas et le cadeau « sont déjà prévus »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "shopping",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "Rappel de produit : gourde « Petit Renard »",
+            "meta": [
+              "Réf. PR-35, modèles bleu et orange"
+            ],
+            "text": "Cette gourde pour enfant a été vendue dans nos magasins entre le 3 mars et le 28 mai. Nous avons constaté que le bouchon peut se casser et qu’un enfant risque d’en avaler de petits morceaux.\n\nSi vous possédez cette gourde :\n• ne l’utilisez plus, même si elle semble en bon état ;\n• rapportez-la à l’accueil de l’un de nos magasins, avec ou sans ticket de caisse. Le prix d’achat vous sera rendu immédiatement.\n\nLes gourdes achetées depuis le 1er juin ont un nouveau bouchon et ne sont pas concernées.\n\nNous vous prions de nous excuser pour ce désagrément."
+          },
+          "qs": [
+            {
+              "q": "Que propose le magasin aux clients concernés ?",
+              "options": [
+                "Un remboursement, même sans preuve d’achat",
+                "Un échange contre une gourde d’un autre modèle",
+                "Un nouveau bouchon, plus solide que le premier",
+                "Un remboursement, sur présentation du ticket"
+              ],
+              "why": {
+                "en": "« Le prix d’achat vous sera rendu », « avec ou sans ticket de caisse »: the receipt is not needed. The new cap is only on the bottles sold since 1 June.",
+                "fr": "« Le prix d’achat vous sera rendu », « avec ou sans ticket de caisse » : le ticket n’est pas nécessaire. Le nouveau bouchon équipe seulement les gourdes vendues depuis le 1er juin."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "travel",
+          "doc": {
+            "kind": "text",
+            "look": "review",
+            "title": "Maison d’hôtes Dar Yasmine, Djerba",
+            "meta": [
+              "Avis de Geneviève P., six nuits en avril"
+            ],
+            "text": "Nous cherchions le calme et nous l’avons trouvé… le jour ! La maison est superbe, le petit déjeuner de Samia est un vrai bonheur, et son fils nous a donné d’excellentes adresses, loin des circuits habituels.\n\nSeul regret : notre chambre donnait sur la route, où les camions passent dès cinq heures du matin. Quand nous en avons parlé, on nous a tout de suite proposé une autre chambre, mais nous partions le lendemain.\n\nNous avons déjà réservé pour l’an prochain, côté jardin cette fois !"
+          },
+          "qs": [
+            {
+              "q": "Que pense Geneviève de son séjour ?",
+              "options": [
+                "Elle est ravie, malgré des nuits trop courtes.",
+                "Elle est déçue par la réaction de ses hôtes.",
+                "Elle a aimé la maison, mais n’y reviendra pas.",
+                "Elle est satisfaite, surtout de sa chambre."
+              ],
+              "why": {
+                "en": "She praises the house and the breakfast and has « déjà réservé pour l’an prochain »: she is delighted, although the lorries woke her « dès cinq heures ». Her hosts offered another room « tout de suite ».",
+                "fr": "Elle vante la maison et le petit déjeuner et a « déjà réservé pour l’an prochain » : elle est enchantée, même si les camions la réveillaient « dès cinq heures ». Ses hôtes ont réagi « tout de suite »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "neighbours",
+          "doc": {
+            "kind": "text",
+            "look": "post",
+            "title": "",
+            "meta": [
+              "Groupe « Entre voisins de Limoilou »",
+              "Publié par Huguette, hier à 19 h 12"
+            ],
+            "text": "Bonsoir les voisins !\n\nMes petits-enfants m’ont offert une tablette pour mes 70 ans. Elle est très belle… dans sa boîte. J’aimerais apprendre à envoyer des photos et à faire des appels vidéo. Je cherche donc quelqu’un de patient, une heure par semaine, chez moi ou au café du coin.\n\nJe vis d’une petite retraite, alors je ne peux pas vous payer. Par contre, j’ai été couturière pendant trente ans : un pantalon trop long, une fermeture éclair cassée, des rideaux à faire ? Je m’en occupe !\n\nÉcrivez-moi en privé. À bientôt !"
+          },
+          "qs": [
+            {
+              "q": "Que propose Huguette à ses voisins ?",
+              "options": [
+                "D’échanger un service contre un autre",
+                "De leur donner des cours de couture",
+                "De les payer un peu pour leur aide",
+                "De leur vendre une tablette neuve"
+              ],
+              "why": {
+                "en": "She wants help with her tablet and cannot pay, but she will sew for the person who helps her: « un pantalon trop long… Je m’en occupe ! ». She offers to sew, not to teach sewing.",
+                "fr": "Elle veut de l’aide pour sa tablette et ne peut pas payer, mais elle coudra pour la personne qui l’aidera : « un pantalon trop long… Je m’en occupe ! ». Elle propose de coudre, pas d’enseigner la couture."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Questions 8 to 17",
+        "fr": "Questions 8 à 17"
+      },
+      "say": "Choisissez le mot ou l’expression qui complète la phrase ou le texte.",
+      "items": [
+        {
+          "level": "B1",
+          "topic": "sport",
+          "qs": [
+            {
+              "q": "La randonnée de dimanche a été maintenue ____ le mauvais temps annoncé par la météo.",
+              "options": [
+                "malgré",
+                "selon",
+                "parmi",
+                "envers"
+              ],
+              "why": {
+                "en": "The bad weather should have stopped the walk, but it took place: « malgré » marks this opposition. « Selon » would introduce a source of information: « selon la météo ».",
+                "fr": "Le mauvais temps aurait dû empêcher la randonnée, mais elle a lieu : « malgré » marque cette opposition. « Selon » introduirait une source d’information : « selon la météo »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "meeting",
+          "qs": [
+            {
+              "q": "Si vous souhaitez ____ à la réunion d’information, merci de répondre à ce message avant jeudi.",
+              "options": [
+                "assister",
+                "rejoindre",
+                "suivre",
+                "accompagner"
+              ],
+              "why": {
+                "en": "Only « assister » is built with « à »: « assister à une réunion ». « Rejoindre » and « suivre » take a direct object: « rejoindre un groupe ».",
+                "fr": "Seul « assister » se construit avec « à » : « assister à une réunion ». « Rejoindre » et « suivre » ont un complément direct : « rejoindre un groupe »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "water",
+          "qs": [
+            {
+              "q": "Après trois mois sans pluie, la commune a pris la ____ d’interdire l’arrosage des jardins.",
+              "options": [
+                "décision",
+                "proposition",
+                "promesse",
+                "volonté"
+              ],
+              "why": {
+                "en": "The fixed expression is « prendre la décision de ». One says « faire une proposition » and « faire une promesse »; « volonté » goes with « avoir »: « avoir la volonté de ».",
+                "fr": "L’expression est « prendre la décision de ». On dit « faire une proposition » et « faire une promesse » ; « volonté » s’emploie avec « avoir » : « avoir la volonté de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "expenses",
+          "qs": [
+            {
+              "q": "Vos frais vous seront remboursés sous dix jours, ____ votre dossier soit complet.",
+              "options": [
+                "pourvu que",
+                "dès que",
+                "puisque",
+                "tandis que"
+              ],
+              "why": {
+                "en": "« Soit » is a subjunctive: only « pourvu que » (on condition that) calls for it. « Dès que » would need the indicative: « dès que votre dossier sera complet ».",
+                "fr": "« Soit » est au subjonctif : seul « pourvu que » (à condition que) le demande. « Dès que » veut l’indicatif : « dès que votre dossier sera complet »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "heritage",
+          "qs": [
+            {
+              "q": "La rénovation du théâtre est un projet ____ la ville a consacré beaucoup de temps et d’argent.",
+              "options": [
+                "auquel",
+                "duquel",
+                "lequel",
+                "dont"
+              ],
+              "why": {
+                "en": "One says « consacrer du temps à un projet »: the preposition « à » gives « auquel ». « Dont » would replace a noun with « de »: « un projet dont on parle ».",
+                "fr": "On dit « consacrer du temps à un projet » : la préposition « à » donne « auquel ». « Dont » remplacerait un nom précédé de « de » : « un projet dont on parle »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "outing",
+          "qs": [
+            {
+              "q": "Faute de participants en nombre suffisant, le voyage prévu en mars a été ____ à l’automne suivant.",
+              "options": [
+                "reporté",
+                "prolongé",
+                "avancé",
+                "annulé"
+              ],
+              "why": {
+                "en": "« Reporter à » means to move to a later date, here « l’automne suivant ». « Avancer » would mean an earlier date, and a trip that is « annulé » has no new date.",
+                "fr": "« Reporter à » signifie remettre à plus tard, ici à « l’automne suivant ». « Avancer » indiquerait une date plus proche, et un voyage « annulé » n’a pas de nouvelle date."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "chameleons",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Le caméléon n’a rien à cacher",
+            "text": "Posez un caméléon sur une nappe à carreaux : il ne deviendra pas à carreaux. Tout le monde le croit ; c’est ____ (1) faux. Au repos, l’animal est vert ou brun, et cela suffit pour disparaître dans les feuilles. S’il change de couleur, c’est surtout pour ____ (2) avec ses semblables : il s’illumine devant un rival ou une femelle, il s’assombrit quand il a perdu un combat.\n\nLe matin, il devient aussi plus sombre afin de se réchauffer plus vite au soleil. Loin de se cacher, le caméléon se fait remarquer !"
+          },
+          "qs": [
+            {
+              "q": "(1)",
+              "options": [
+                "pourtant",
+                "par conséquent",
+                "par exemple",
+                "de même"
+              ],
+              "why": {
+                "en": "« Tout le monde le croit », but it is false: « pourtant » sets the belief against the truth. « Par conséquent » would mean that it is false because everybody believes it.",
+                "fr": "« Tout le monde le croit », mais c’est faux : « pourtant » oppose l’idée reçue et la vérité. « Par conséquent » voudrait dire que c’est faux parce que tout le monde le croit."
+              }
+            },
+            {
+              "q": "(2)",
+              "options": [
+                "communiquer",
+                "ressembler",
+                "participer",
+                "obéir"
+              ],
+              "why": {
+                "en": "With its colours, it tells a rival or a female something: it « communique avec » the others. « Ressembler » and « obéir » are built with « à », and « participer » needs something to take part in.",
+                "fr": "Par ses couleurs, il dit quelque chose à un rival ou à une femelle : il « communique avec » les autres. « Ressembler » et « obéir » se construisent avec « à », et « participer » demande une activité."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "wellbeing",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Et si l’on dormait au bureau ?",
+            "text": "Faire la sieste au travail, une perte de temps ? ____ (1). Plusieurs études montrent qu’un repos de quinze à vingt minutes améliore l’attention et réduit les erreurs en fin de journée. Au-delà, l’effet s’inverse : on se réveille plus fatigué qu’avant.\n\nReste à vaincre les habitudes. Là où une salle de repos existe, beaucoup de salariés n’osent pas profiter de cet espace mis à leur ____ (2), de peur de passer pour des paresseux."
+          },
+          "qs": [
+            {
+              "q": "(1)",
+              "options": [
+                "Loin de là",
+                "Sans aucun doute",
+                "À tout hasard",
+                "Tant bien que mal"
+              ],
+              "why": {
+                "en": "The studies show that a nap « améliore l’attention »: the answer to the question is a firm no, « loin de là ». « Sans aucun doute » would say the opposite.",
+                "fr": "Les études montrent que la sieste « améliore l’attention » : la réponse à la question est un non énergique, « loin de là ». « Sans aucun doute » dirait le contraire."
+              }
+            },
+            {
+              "q": "(2)",
+              "options": [
+                "disposition",
+                "attention",
+                "permission",
+                "initiative"
+              ],
+              "why": {
+                "en": "The expression is « mettre quelque chose à la disposition de quelqu’un ». « Attention » goes with « porter »: « porter une information à leur attention ».",
+                "fr": "L’expression est « mettre quelque chose à la disposition de quelqu’un ». « Attention » s’emploie avec « porter » : « porter une information à leur attention »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Questions 18 to 22",
+        "fr": "Questions 18 à 22"
+      },
+      "say": "Lisez les quatre textes ou observez les quatre graphiques, puis choisissez celui qui correspond à la demande.",
+      "items": [
+        {
+          "level": "B1",
+          "topic": "housing",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Annonce 1",
+                "text": "Chambre meublée chez l’habitant, à cinq minutes à pied de la gare. Libre du 1er septembre au 30 juin. Petit déjeuner et repas du soir compris ; la cuisine est réservée à la famille. 780 francs par mois, charges comprises."
+              },
+              {
+                "title": "Annonce 2",
+                "text": "Chambre lumineuse dans un appartement partagé avec deux étudiantes. Métro au coin de la rue, grande cuisine commune. Libre pour l’année universitaire, de septembre à juin. Apportez votre lit et votre bureau ! 690 francs par mois."
+              },
+              {
+                "title": "Annonce 3",
+                "text": "Studio meublé avec coin cuisine, dans un village très calme. Libre de septembre à juin. Place de parc gratuite devant la maison, bien utile : le premier arrêt de bus est à quatre kilomètres. 650 francs par mois."
+              },
+              {
+                "title": "Annonce 4",
+                "text": "Petite chambre au cinquième étage sans ascenseur. Lit, armoire et table fournis ; cuisine sur le palier, à partager avec un voisin. Bus de jour et de nuit devant l’immeuble. Location de dix mois à partir de septembre, 640 francs par mois."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Inès étudie à Lausanne de septembre à juin. Elle n’a ni meubles ni voiture, et elle veut préparer ses repas elle-même. Quelle annonce lui convient ?",
+              "options": [
+                "Annonce 1",
+                "Annonce 2",
+                "Annonce 3",
+                "Annonce 4"
+              ],
+              "fixed": true,
+              "answer": 3,
+              "why": {
+                "en": "Bed, wardrobe and table are « fournis », she can use the kitchen « sur le palier » and the bus stops outside. Elsewhere the kitchen is « réservée à la famille », the bed is missing, or a car is needed.",
+                "fr": "Le lit, l’armoire et la table sont « fournis », elle peut utiliser la cuisine « sur le palier » et le bus passe devant l’immeuble. Ailleurs, la cuisine est « réservée à la famille », il manque un lit ou il faut une voiture."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "volunteering",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Offre 1",
+                "text": "Banque alimentaire, le samedi de 9 h à 12 h. Vous accueillez les familles et vous les aidez à choisir leurs produits. Avant l’ouverture, toute l’équipe décharge le camion : comptez une trentaine de caisses."
+              },
+              {
+                "title": "Offre 2",
+                "text": "Aide aux devoirs, le lundi et le mercredi de 15 h 30 à 17 h 30. Dans une salle de l’école, vous accompagnez deux ou trois enfants de 8 à 11 ans. Aucun diplôme n’est demandé, seulement de la patience."
+              },
+              {
+                "title": "Offre 3",
+                "text": "Visites d’amitié, deux soirs par mois à partir de 18 h 30. Vous passez un moment avec une personne âgée du quartier : conversation, jeu de cartes, petite promenade. Une courte formation est prévue."
+              },
+              {
+                "title": "Offre 4",
+                "text": "Boutique solidaire, le dimanche de 10 h à 15 h. Assis à une table, au calme, à l’arrière du magasin, vous vérifiez les vêtements reçus et vous préparez les étiquettes. La vente est assurée par une autre équipe."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Marc travaille du lundi au vendredi jusqu’à 17 h et il a mal au dos. Il aimerait devenir bénévole et parler avec les personnes qu’il aide. Quelle offre lui convient ?",
+              "options": [
+                "Offre 1",
+                "Offre 2",
+                "Offre 3",
+                "Offre 4"
+              ],
+              "fixed": true,
+              "answer": 2,
+              "why": {
+                "en": "The visits begin « à partir de 18 h 30 », are not tiring, and he will talk with « une personne âgée ». At the food bank, everybody « décharge le camion »; in the shop, he would work « à l’arrière », without meeting the people who come.",
+                "fr": "Les visites ont lieu « à partir de 18 h 30 », sans effort physique, et il parlera avec « une personne âgée ». À la banque alimentaire, toute l’équipe « décharge le camion » ; à la boutique, il resterait « à l’arrière », sans voir les personnes qui viennent."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "training",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Formation 1",
+                "text": "Diplôme national de gestion de projet. Cours en direct, à distance, le mardi et le jeudi de 18 h 30 à 20 h 30. Rentrée en mars, examen final en novembre, diplôme remis avant la mi-décembre. L’entreprise peut régler directement les frais d’inscription."
+              },
+              {
+                "title": "Formation 2",
+                "text": "Diplôme d’université en gestion de projet. Enseignement à distance, deux soirs par semaine et un samedi sur deux. Rentrée en mars ; le projet de fin d’études se présente douze mois plus tard. Paiement en quatre fois sans frais."
+              },
+              {
+                "title": "Formation 3",
+                "text": "Diplôme national de gestion de projet, formule intensive. Du lundi au vendredi, de 9 h à 16 h, pendant huit semaines. Rentrée en avril, examen en juin. Repas et documents compris, facture au nom de l’employeur sur demande."
+              },
+              {
+                "title": "Formation 4",
+                "text": "Gestion de projet : l’essentiel. Vidéos et exercices à suivre à votre rythme, de jour comme de nuit, entre mars et août. Une attestation de participation vous est remise à la fin ; elle n’a pas valeur de diplôme."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Awa travaille toute la journée dans un bureau d’Abidjan. Son employeur paiera sa formation si elle obtient un vrai diplôme avant la fin de l’année. Que doit-elle choisir ?",
+              "options": [
+                "Formation 1",
+                "Formation 2",
+                "Formation 3",
+                "Formation 4"
+              ],
+              "fixed": true,
+              "answer": 0,
+              "why": {
+                "en": "Evening classes, a « diplôme national » handed over « avant la mi-décembre »: every condition is met. The university diploma ends « douze mois plus tard », and the videos only lead to an « attestation ».",
+                "fr": "Des cours le soir, un « diplôme national » remis « avant la mi-décembre » : toutes les conditions sont réunies. Le diplôme d’université se termine « douze mois plus tard », et les vidéos ne donnent droit qu’à une « attestation »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "town life",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Avis 1",
+                "text": "Enfin des enfants qui arrivent à l’école à pied ! Quelques conducteurs râlent, mais ils s’y feront. La commune a tout bien préparé : affiches, réunions, plan distribué dans les boîtes aux lettres. Je dis bravo, et vivement la rue suivante."
+              },
+              {
+                "title": "Avis 2",
+                "text": "On respire mieux, on s’entend parler : pour rien au monde je ne reviendrais en arrière. Encore aurait-il fallu prévoir une période d’essai, au lieu de tout changer du jour au lendemain. Le premier matin, c’était la pagaille."
+              },
+              {
+                "title": "Avis 3",
+                "text": "Trois réunions, des plans, un vrai dialogue : sur la méthode, je n’ai rien à redire. Le problème, c’est le résultat. Les voitures n’ont pas disparu, elles passent désormais par la rue voisine. La mienne."
+              },
+              {
+                "title": "Avis 4",
+                "text": "Au départ, j’étais plutôt pour. Deux mois plus tard, je reconnais que je m’étais trompée : les livreurs se garent n’importe où et les parents restent bloqués au carrefour. Mieux vaudrait rouvrir la rue."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "À Namur, la rue d’une école a été fermée aux voitures. Quel avis approuve la mesure, mais critique la manière dont elle a été mise en place ?",
+              "options": [
+                "Avis 1",
+                "Avis 2",
+                "Avis 3",
+                "Avis 4"
+              ],
+              "fixed": true,
+              "answer": 1,
+              "why": {
+                "en": "« Pour rien au monde je ne reviendrais en arrière » approves the closed street; « encore aurait-il fallu prévoir une période d’essai » criticises the way it was done. Another person says the reverse: a good « méthode », a bad « résultat ».",
+                "fr": "« Pour rien au monde je ne reviendrais en arrière » approuve la fermeture ; « encore aurait-il fallu prévoir une période d’essai » critique la façon de faire. Une autre personne dit l’inverse : bonne « méthode », mauvais « résultat »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "commuting",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Graphique 1",
+                "chart": {
+                  "type": "line",
+                  "unit": "%",
+                  "labels": [
+                    "2018",
+                    "2019",
+                    "2020",
+                    "2021",
+                    "2022",
+                    "2023",
+                    "2024",
+                    "2025"
+                  ],
+                  "values": [
+                    9,
+                    6,
+                    14,
+                    10,
+                    18,
+                    12,
+                    12,
+                    12
+                  ]
+                }
+              },
+              {
+                "title": "Graphique 2",
+                "chart": {
+                  "type": "line",
+                  "unit": "%",
+                  "labels": [
+                    "2018",
+                    "2019",
+                    "2020",
+                    "2021",
+                    "2022",
+                    "2023",
+                    "2024",
+                    "2025"
+                  ],
+                  "values": [
+                    6,
+                    9,
+                    12,
+                    15,
+                    18,
+                    12,
+                    14,
+                    17
+                  ]
+                }
+              },
+              {
+                "title": "Graphique 3",
+                "chart": {
+                  "type": "line",
+                  "unit": "%",
+                  "labels": [
+                    "2018",
+                    "2019",
+                    "2020",
+                    "2021",
+                    "2022",
+                    "2023",
+                    "2024",
+                    "2025"
+                  ],
+                  "values": [
+                    6,
+                    9,
+                    12,
+                    15,
+                    18,
+                    12,
+                    12,
+                    12
+                  ]
+                }
+              },
+              {
+                "title": "Graphique 4",
+                "chart": {
+                  "type": "line",
+                  "unit": "%",
+                  "labels": [
+                    "2018",
+                    "2019",
+                    "2020",
+                    "2021",
+                    "2022",
+                    "2023",
+                    "2024",
+                    "2025"
+                  ],
+                  "values": [
+                    6,
+                    9,
+                    12,
+                    15,
+                    18,
+                    15,
+                    11,
+                    7
+                  ]
+                }
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Ces graphiques montrent la part des habitants qui vont travailler à vélo dans quatre villes. Lequel correspond à cette phrase : « Après une hausse continue jusqu’en 2022, la part des cyclistes a nettement reculé, avant de se stabiliser » ?",
+              "options": [
+                "Graphique 1",
+                "Graphique 2",
+                "Graphique 3",
+                "Graphique 4"
+              ],
+              "fixed": true,
+              "answer": 2,
+              "why": {
+                "en": "« Une hausse continue »: the line climbs every year up to 2022; « nettement reculé »: it drops in 2023; « se stabiliser »: it then stays level at 12 %. The others go up and down before 2022, climb again after the drop, or never stop falling.",
+                "fr": "« Une hausse continue » : la courbe monte chaque année jusqu’en 2022 ; « nettement reculé » : elle chute en 2023 ; « se stabiliser » : elle reste ensuite à 12 %. Les autres varient avant 2022, remontent après la chute ou ne cessent de baisser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Questions 23 to 32",
+        "fr": "Questions 23 à 32"
+      },
+      "say": "Lisez ces documents administratifs et professionnels, puis répondez aux deux questions posées sur chacun.",
+      "items": [
+        {
+          "level": "B1",
+          "topic": "building works",
+          "doc": {
+            "kind": "text",
+            "look": "letter",
+            "title": "",
+            "meta": [
+              "Régie des Trois Fontaines, service technique",
+              "Genève, le 4 mars",
+              "Réf. : IMM-2114 / escalier B",
+              "Objet : remplacement des fenêtres"
+            ],
+            "text": "Madame, Monsieur,\n\nNous vous informons que les fenêtres de votre appartement seront remplacées entre le 14 et le 25 avril. Les travaux dureront une journée par logement. Un avis déposé dans votre boîte aux lettres vous indiquera la date retenue au moins une semaine à l’avance.\n\nNous vous prions de décrocher vos rideaux et de déplacer les meubles qui se trouvent à moins d’un mètre des fenêtres. Les ouvriers protégeront les sols et emporteront les anciennes fenêtres.\n\nVotre présence n’est pas obligatoire : vous pouvez remettre vos clés au concierge, contre signature, la veille avant 18 h. Si l’équipe ne peut pas entrer, un deuxième passage sera organisé et vous sera facturé 120 francs.\n\nPour toute question, notre service technique se tient à votre disposition du lundi au vendredi, de 8 h à 11 h 30.\n\nNous vous remercions de votre compréhension et vous prions d’agréer, Madame, Monsieur, nos salutations distinguées.\n\nLe service technique"
+          },
+          "qs": [
+            {
+              "q": "Que doivent faire les locataires avant les travaux ?",
+              "options": [
+                "Dégager l’espace devant les fenêtres",
+                "Protéger le sol de chaque pièce",
+                "Choisir une date avec la régie",
+                "Démonter les anciennes fenêtres"
+              ],
+              "why": {
+                "en": "They must take down the curtains and « déplacer les meubles » that stand near the windows. The workers look after the floors, and the date comes by « un avis ».",
+                "fr": "Ils doivent décrocher les rideaux et « déplacer les meubles » proches des fenêtres. Ce sont les ouvriers qui s’occupent des sols, et la date est annoncée par « un avis »."
+              }
+            },
+            {
+              "q": "Dans quel cas un locataire devra-t-il payer ?",
+              "options": [
+                "Si les ouvriers trouvent sa porte fermée",
+                "S’il est absent le jour des travaux",
+                "S’il confie ses clés au concierge",
+                "Si les travaux durent plus longtemps que prévu"
+              ],
+              "why": {
+                "en": "« Si l’équipe ne peut pas entrer », the second visit costs 120 francs. Being away is allowed: « votre présence n’est pas obligatoire », as long as the keys are left with the caretaker.",
+                "fr": "« Si l’équipe ne peut pas entrer », le deuxième passage coûte 120 francs. On a le droit d’être absent : « votre présence n’est pas obligatoire », il suffit de laisser ses clés au concierge."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "insurance",
+          "doc": {
+            "kind": "text",
+            "look": "form",
+            "title": "Déclaration de sinistre",
+            "meta": [
+              "Assurance familiale, contrat n° RC 508 114",
+              "À envoyer dans les huit jours qui suivent les faits"
+            ],
+            "text": "Assurée : Mme Rania Haddad, 14, rue des Tilleuls, Liège\n\nDate et lieu : samedi 8 novembre, vers 16 h, chez M. et Mme Lambert, à Seraing\n\nNature du sinistre : dommage causé à une autre personne\n\nQue s’est-il passé ? Mon fils Elias, 9 ans, était invité chez un camarade de classe. En jouant au ballon dans le salon, il a renversé le téléviseur. L’écran est fendu et l’appareil ne s’allume plus. Il n’y a pas eu de blessé.\n\nMontant estimé : 640 € (facture d’achat ci-jointe, fournie par M. Lambert)\n\nAvez-vous déjà versé de l’argent à la victime ? Non, j’ai préféré attendre votre réponse.\n\nImportant : l’objet abîmé ne doit être ni réparé ni jeté avant la visite de notre expert, qui prendra rendez-vous avec la personne concernée. Toute fausse déclaration entraîne la perte du droit au remboursement."
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Mme Haddad remplit-elle ce formulaire ?",
+              "options": [
+                "Son fils a abîmé l’appareil d’une autre famille.",
+                "Son fils s’est fait mal en jouant chez un ami.",
+                "Son téléviseur a été cassé par un ami d’Elias.",
+                "Son assurance a refusé de la rembourser."
+              ],
+              "why": {
+                "en": "It is a « dommage causé à une autre personne »: Elias knocked over the television of Mr and Mrs Lambert. Nobody was hurt: « il n’y a pas eu de blessé ».",
+                "fr": "Il s’agit d’un « dommage causé à une autre personne » : Elias a renversé le téléviseur de M. et Mme Lambert. Personne ne s’est fait mal : « il n’y a pas eu de blessé »."
+              }
+            },
+            {
+              "q": "Que doivent faire M. et Mme Lambert pour le moment ?",
+              "options": [
+                "Garder le téléviseur tel qu’il est",
+                "Racheter un téléviseur du même prix",
+                "Prendre rendez-vous avec l’expert",
+                "Faire réparer l’écran du téléviseur"
+              ],
+              "why": {
+                "en": "The object « ne doit être ni réparé ni jeté » before the visit: they must keep it as it is. It is the expert who « prendra rendez-vous », not the family.",
+                "fr": "L’objet « ne doit être ni réparé ni jeté » avant la visite : il faut le conserver sans y toucher. C’est l’expert qui « prendra rendez-vous », pas la famille."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "work contract",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Contrat de travail à durée déterminée (extrait)",
+            "meta": [
+              "Entre la société Brunel Éclairage et Mme Salma Idrissi",
+              "Contrat n° 2208-D"
+            ],
+            "text": "**Article 2. Durée**\nLe présent contrat est conclu pour huit mois, du 2 mars au 31 octobre, afin de remplacer Mme Claire Vasseur, en congé de formation. Il prendra fin à cette date, sauf prolongation convenue par écrit.\n\n**Article 3. Période d’essai**\nDurant les quatre premières semaines, chacune des parties peut mettre fin au contrat sans avoir à se justifier, en respectant un délai de quarante-huit heures.\n\n**Article 5. Horaires**\nLa durée du travail est fixée à 35 heures par semaine, réparties du mardi au samedi. L’employeur peut modifier cette répartition pour les besoins du service, à condition d’en informer la salariée au moins sept jours à l’avance.\n\n**Article 6. Déplacements**\nLa salariée pourra être amenée à travailler ponctuellement sur un autre site de l’entreprise, dans un rayon de 40 kilomètres. Ses frais de transport lui seront remboursés sur présentation de justificatifs.\n\n**Article 9. Autre activité**\nLa salariée reste libre d’exercer une seconde activité professionnelle, sous réserve que celle-ci ne fasse pas concurrence à l’entreprise et que l’employeur en soit averti au préalable."
+          },
+          "qs": [
+            {
+              "q": "Que peut faire l’employeur, d’après ce contrat ?",
+              "options": [
+                "Changer les jours de travail avec une semaine de préavis",
+                "Se séparer de Mme Idrissi du jour au lendemain en mars",
+                "Envoyer Mme Idrissi travailler définitivement sur un autre site",
+                "Demander à Mme Idrissi de rester après octobre sans autre formalité"
+              ],
+              "why": {
+                "en": "He may « modifier cette répartition » if he gives notice « sept jours à l’avance ». During the trial period, he must still respect « un délai de quarante-huit heures ».",
+                "fr": "Il peut « modifier cette répartition » s’il prévient « sept jours à l’avance ». Pendant la période d’essai, il doit tout de même respecter « un délai de quarante-huit heures »."
+              }
+            },
+            {
+              "q": "Mme Idrissi souhaite avoir un second emploi. Que doit-elle faire ?",
+              "options": [
+                "En informer d’abord l’entreprise",
+                "Obtenir l’accord écrit de l’entreprise",
+                "Attendre la fin de la période d’essai",
+                "Chercher un poste chez un concurrent"
+              ],
+              "why": {
+                "en": "She is « libre » to do so, provided the employer is « averti au préalable »: she must tell him first, but she does not have to ask for permission.",
+                "fr": "Elle est « libre » de le faire, à condition que l’employeur soit « averti au préalable » : elle doit le prévenir, mais n’a pas d’autorisation à demander."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "local taxes",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Votre propriété est-elle bien évaluée ?",
+            "meta": [
+              "Ville de Rivière-aux-Pins, service des finances"
+            ],
+            "text": "Vos taxes municipales sont calculées à partir de la valeur de votre propriété, que la Ville révise tous les trois ans. Si vous estimez que cette valeur est inexacte, vous pouvez la contester.\n\n**À quelles conditions ?**\n• Votre demande doit nous parvenir dans les 60 jours qui suivent l’envoi de l’avis.\n• Elle doit être motivée : erreur sur la surface, défaut du bâtiment dont on n’a pas tenu compte, prix de vente de maisons comparables, etc. Le seul fait que vos taxes aient augmenté ne constitue pas un motif valable.\n• Les frais d’étude s’élèvent à 75 $. Ils ne sont pas remboursés, quelle que soit la décision.\n\n**Et pendant l’étude du dossier ?**\n\nLe dépôt d’une demande ne vous dispense pas de payer votre compte aux dates prévues. Si la valeur est revue à la baisse, la différence vous sera restituée avec les intérêts.\n\n**Bon à savoir**\n\nUn évaluateur peut demander à visiter les lieux. À l’issue de son examen, la valeur de votre propriété peut être maintenue ou abaissée, mais aussi relevée.",
+            "source": "Site de la ville"
+          },
+          "qs": [
+            {
+              "q": "Quelle demande sera rejetée, d’après ce dépliant ?",
+              "options": [
+                "Celle d’une personne qui trouve simplement ses taxes trop lourdes",
+                "Celle d’une personne qui signale une erreur dans la surface de sa maison",
+                "Celle d’une personne qui cite le prix des maisons du quartier",
+                "Celle d’une personne qui a déjà payé son compte de taxes"
+              ],
+              "why": {
+                "en": "The fact that taxes have gone up « ne constitue pas un motif valable ». A wrong surface and the price of « maisons comparables » are accepted reasons, and everyone has to pay the bill in the meantime.",
+                "fr": "La hausse des taxes à elle seule « ne constitue pas un motif valable ». Une surface fausse et le prix de « maisons comparables » sont des raisons admises, et tout le monde doit payer son compte en attendant."
+              }
+            },
+            {
+              "q": "Quel risque prend le propriétaire qui fait cette démarche ?",
+              "options": [
+                "Voir finalement ses taxes augmenter",
+                "Devoir verser des intérêts à la Ville",
+                "Perdre les sommes payées en trop",
+                "Recevoir une amende si on lui donne tort"
+              ],
+              "why": {
+                "en": "The value may also be « relevée », and the taxes are worked out from it: they could go up. The interest is paid by the City, on the money it gives back.",
+                "fr": "La valeur peut aussi être « relevée », et les taxes en dépendent : elles pourraient donc monter. Les intérêts, eux, sont versés par la Ville sur la somme qu’elle rend."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "grants",
+          "doc": {
+            "kind": "text",
+            "look": "letter",
+            "title": "",
+            "meta": [
+              "Fondation Terres et Voix, commission des aides",
+              "Marseille, le 12 juin",
+              "Dossier n° 0472-C",
+              "Objet : votre demande de subvention"
+            ],
+            "text": "Madame la Présidente,\n\nLa commission a examiné avec attention le projet de festival du conte que votre association entend organiser au printemps prochain. Ses membres ont unanimement salué l’originalité du programme et la place qui y est faite aux conteurs amateurs.\n\nIls n’ont toutefois pu que relever la fragilité du plan de financement. Plus de la moitié des recettes proviendrait de la billetterie, alors que le festival n’a encore jamais eu lieu. Quant au soutien de la région, dont vous faites état, aucun document n’est venu le confirmer à ce jour.\n\nDans ces conditions, la commission a choisi de surseoir à sa décision. Elle réexaminera votre demande lors de sa séance du 8 octobre, pour autant que vous lui fassiez parvenir, avant le 15 septembre, un budget révisé et l’accord écrit de vos partenaires. Passé ce délai, votre dossier sera réputé abandonné.\n\nNous nous permettons de préciser que la présente lettre ne saurait être interprétée comme un engagement de la Fondation, ni sur le principe ni sur le montant d’une aide.\n\nNous vous prions d’agréer, Madame la Présidente, l’expression de notre considération distinguée.\n\nOdile Santoni, secrétaire de la commission"
+          },
+          "qs": [
+            {
+              "q": "Où en est la demande de l’association ?",
+              "options": [
+                "La commission attend des garanties pour se prononcer.",
+                "La commission l’a rejetée, faute d’un programme original.",
+                "La commission l’a acceptée, mais le montant reste à fixer.",
+                "La commission la transmettra à la région avant l’automne."
+              ],
+              "why": {
+                "en": "« Surseoir à sa décision » means to put it off: the committee wants « un budget révisé et l’accord écrit de vos partenaires » first. The letter is not an agreement, « ni sur le principe ni sur le montant ».",
+                "fr": "« Surseoir à sa décision », c’est la remettre à plus tard : la commission veut d’abord « un budget révisé et l’accord écrit de vos partenaires ». La lettre ne vaut pas accord, « ni sur le principe ni sur le montant »."
+              }
+            },
+            {
+              "q": "Que reproche la commission à ce dossier ?",
+              "options": [
+                "Il compte sur des ressources très incertaines.",
+                "Il accorde trop de place aux artistes amateurs.",
+                "Il a été déposé après la date prévue.",
+                "Il demande une somme trop importante."
+              ],
+              "why": {
+                "en": "The « fragilité du plan de financement » comes from ticket sales nobody can foresee and from regional support not proved yet: « aucun document n’est venu le confirmer ». The committee praised the place given to « conteurs amateurs ».",
+                "fr": "La « fragilité du plan de financement » vient d’une billetterie imprévisible et d’une aide régionale qu’« aucun document » ne confirme. La commission se félicite au contraire de la place faite aux « conteurs amateurs »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Questions 33 to 40",
+        "fr": "Questions 33 à 40"
+      },
+      "say": "Lisez ces articles de presse, puis répondez aux deux questions posées sur chacun.",
+      "items": [
+        {
+          "level": "B2",
+          "topic": "agriculture",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Le fonio prend sa revanche",
+            "text": "Pendant longtemps, le fonio a été la céréale que l’on mangeait faute de mieux. Cette graine minuscule, cultivée depuis des siècles en Afrique de l’Ouest, pousse sur des sols pauvres, se contente de peu de pluie et mûrit avant toutes les autres. Dans les villages, elle permettait d’attendre la récolte du mil. En ville, on l’avait oubliée au profit du riz importé.\n\nLa voilà aujourd’hui dans les épiceries chics de Dakar et d’Abidjan, vendue deux à trois fois plus cher que le riz. Sans gluten, facile à digérer, elle séduit une clientèle soucieuse de sa santé. « Ma grand-mère n’en reviendrait pas : quand elle en servait à des invités, elle s’excusait », sourit Aïssatou Kanté, qui dirige une coopérative de quarante-cinq femmes près de Kédougou, au sud-est du Sénégal.\n\nReste un obstacle, presque invisible : la fine enveloppe qui entoure chaque grain. Au mortier, il faut près de deux heures pour en débarrasser deux kilos de graines. Des machines font le même travail en quelques minutes, mais elles sont chères et peu de coopératives en possèdent. La demande augmente donc plus vite que la production.\n\nAïssatou Kanté, elle, s’inquiète d’autre chose. Au village, certaines familles vendent désormais toute leur récolte et achètent du riz à la place. « Gagner de l’argent, c’est bien, dit-elle. Mais si nos enfants ne connaissent plus le goût du fonio, qu’aurons-nous gagné ? » Sa coopérative a pris une décision : chaque membre garde un sac sur cinq pour sa propre table.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Que nous apprend la remarque d’Aïssatou Kanté sur sa grand-mère ?",
+              "options": [
+                "Le fonio passait autrefois pour un plat modeste.",
+                "Le fonio était autrefois réservé aux jours de fête.",
+                "Les invités d’autrefois refusaient de manger du fonio.",
+                "La recette d’autrefois était plus difficile à réussir."
+              ],
+              "why": {
+                "en": "Her grandmother « s’excusait » when she served fonio: it was food eaten « faute de mieux », not a dish to be proud of. Nothing says that the guests refused it.",
+                "fr": "Sa grand-mère « s’excusait » de servir du fonio : on le mangeait « faute de mieux », ce n’était pas un plat dont on était fier. Rien ne dit que les invités le refusaient."
+              }
+            },
+            {
+              "q": "Pourquoi la coopérative met-elle une partie de la récolte de côté ?",
+              "options": [
+                "Pour que les familles continuent d’en manger",
+                "Pour attendre que les prix montent en ville",
+                "Pour financer l’achat d’une nouvelle machine",
+                "Pour l’échanger contre du riz importé"
+              ],
+              "why": {
+                "en": "Aïssatou Kanté fears that the children will no longer know « le goût du fonio »: one sack in five stays « pour sa propre table ». Replacing it with rice is exactly what worries her.",
+                "fr": "Aïssatou Kanté craint que les enfants ne connaissent plus « le goût du fonio » : un sac sur cinq reste « pour sa propre table ». Le remplacer par du riz, c’est justement ce qui l’inquiète."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "science",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "La forêt sur écoute",
+            "text": "À première vue, ce sont de simples boîtes vertes, de la taille d’un livre de poche, attachées aux troncs. Depuis trois étés, cent vingt enregistreurs captent les sons de la forêt au nord du lac Saint-Jean, au Québec : une minute toutes les dix minutes, jour et nuit. Au total, près de quatre-vingt mille heures de chants, de pluie et de vent, que personne n’aurait la patience d’écouter.\n\nUn logiciel s’en charge. Il reconnaît les oiseaux à leur voix, comme d’autres reconnaissent une chanson, et des bénévoles vérifient les cas douteux. « La machine est rapide, mais il lui arrive encore de prendre une branche qui grince pour une mésange », plaisante la biologiste Maude Tremblay, qui dirige le projet.\n\nLes premiers résultats ont surpris son équipe. Là où des arbres ont été coupés il y a quelques années, on entend davantage d’oiseaux que dans les vieilles forêts. De quoi se rassurer ? Pas vraiment : ce sont partout les mêmes, ceux qui s’accommodent de tout. Dans les forêts anciennes, le concert est plus discret, mais on y distingue des voix introuvables ailleurs. « Une rue bruyante n’est pas forcément une rue où l’on parle beaucoup de langues », résume la chercheuse.\n\nL’intérêt de la méthode est aussi ailleurs. Une visite de spécialistes laisse quelques pages de notes ; les enregistrements, eux, restent. Dans trente ans, d’autres pourront y chercher ce que nul ne pense à écouter aujourd’hui : un insecte, une grenouille, un silence. « Nous ignorons quelles questions ils se poseront, dit Maude Tremblay. Nous leur laissons au moins de quoi y répondre. »",
+            "source": "Magazine Planète claire"
+          },
+          "qs": [
+            {
+              "q": "Que veut dire Maude Tremblay avec l’image de la rue bruyante ?",
+              "options": [
+                "On peut entendre beaucoup d’oiseaux, mais peu d’espèces.",
+                "Le bruit des villes éloigne les oiseaux des forêts.",
+                "Les vieilles forêts sont devenues anormalement silencieuses.",
+                "Les oiseaux chantent plus fort quand ils vivent près d’une route."
+              ],
+              "why": {
+                "en": "Where trees were cut, there are more birds but « partout les mêmes »: a lot of noise, few « langues », that is few species. In the old forests the concert is « plus discret » but richer: their quiet is not a problem.",
+                "fr": "Là où l’on a coupé des arbres, il y a plus d’oiseaux, mais ce sont « partout les mêmes » : beaucoup de bruit, peu de « langues », c’est-à-dire peu d’espèces. Le concert « plus discret » des vieilles forêts est au contraire plus riche."
+              }
+            },
+            {
+              "q": "Quel avantage de la méthode est souligné à la fin de l’article ?",
+              "options": [
+                "Elle pourra servir à des recherches encore inconnues.",
+                "Elle coûte moins cher qu’une visite de spécialistes.",
+                "Elle annonce l’état des forêts dans trente ans.",
+                "Elle fait découvrir la forêt à de nombreux bénévoles."
+              ],
+              "why": {
+                "en": "The recordings « restent », and other people will look in them for « ce que nul ne pense à écouter aujourd’hui ». They keep a trace of the present, they do not foretell the future.",
+                "fr": "Les enregistrements « restent », et d’autres y chercheront « ce que nul ne pense à écouter aujourd’hui ». Ils gardent une trace du présent, ils ne prédisent pas l’avenir."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "digital services",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Un métier que l’on disait condamné",
+            "text": "Il y a trente ans, on donnait peu d’avenir aux écrivains publics. À quoi bon s’adresser à quelqu’un pour rédiger une lettre, quand presque tout le monde sait écrire ? À Roubaix, Farid Belkacem n’a pourtant jamais eu autant de travail. Simplement, on ne lui demande plus guère de lettres : on lui apporte des mots de passe.\n\nTrois après-midi par semaine, dans une salle prêtée par un centre social, il aide des inconnus à créer un compte, à joindre un document trop lourd ou à récupérer un code envoyé à un numéro qu’ils n’ont plus. Des retraités, bien sûr. Mais aussi des moins de trente ans, habiles à monter une vidéo et perdus devant une déclaration de revenus. « Savoir se servir d’un téléphone n’a jamais appris à personne ce qu’est un justificatif de domicile », observe-t-il.\n\nLes administrations, de leur côté, brandissent leurs chiffres : neuf démarches sur dix peuvent se faire en ligne, à toute heure, sans file d’attente. C’est exact, et nul ne regrette les matinées perdues au guichet. Mais la file n’a pas disparu ; elle s’est déplacée. Elle passe maintenant par le centre social, où l’on patiente parfois une heure et demie pour obtenir, en ligne, le rendez-vous qui permettra enfin de parler à quelqu’un.\n\nFarid Belkacem ne plaide pas pour le retour du papier. Il demande moins : un numéro de téléphone sur chaque page, et quelqu’un au bout du fil. En attendant, la ville, qui se félicitait l’an dernier d’avoir fermé son dernier guichet, vient de financer un quatrième après-midi de permanence. Il y voit un encouragement. On peut aussi y lire un aveu.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Que veut dire l’auteur quand il écrit que la file « s’est déplacée » ?",
+              "options": [
+                "Les services en ligne font attendre les gens ailleurs.",
+                "Les guichets ont été installés dans les centres sociaux.",
+                "Les usagers préfèrent encore se rendre au guichet.",
+                "Les démarches se font désormais plus vite au centre social."
+              ],
+              "why": {
+                "en": "Online services were meant to end the queue, but people now wait at the community centre, « parfois une heure et demie ». The counters have not moved there, and « nul ne regrette » the old ones.",
+                "fr": "Les services en ligne devaient supprimer la file, mais on attend maintenant au centre social, « parfois une heure et demie ». Les guichets n’y ont pas été transférés, et « nul ne regrette » les anciens."
+              }
+            },
+            {
+              "q": "Quel « aveu » l’auteur voit-il dans la décision de la ville ?",
+              "options": [
+                "Les démarches en ligne ne peuvent pas tout remplacer.",
+                "La fermeture des guichets n’a permis aucune économie.",
+                "Le travail de Farid Belkacem était mal organisé.",
+                "Le retour aux formulaires en papier est inévitable."
+              ],
+              "why": {
+                "en": "The city closed « son dernier guichet », and now pays for one more afternoon of human help: it admits, without saying so, that online services are not enough. Savings are never mentioned, and he does not ask for « le retour du papier ».",
+                "fr": "La ville a fermé « son dernier guichet » et finance maintenant une aide humaine de plus : elle reconnaît, sans le dire, que le numérique ne suffit pas. Il n’est pas question d’économies, et Farid Belkacem ne demande pas « le retour du papier »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "night sky",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Victime de son ciel",
+            "text": "En éteignant ses lampadaires à vingt-trois heures, le village des Combes-Dessus, 310 habitants, voulait d’abord faire des économies. C’était il y a six ans. La facture d’électricité de cette commune du Jura suisse a baissé d’un tiers et les chouettes sont revenues. Puis quelqu’un a photographié la Voie lactée au-dessus de la fontaine, et tout a changé.\n\nL’été dernier, onze mille visiteurs ont fait le voyage. Ils montent à la tombée du jour, se garent le long des prés et cherchent l’obscurité à grand renfort de phares, de lampes de poche et d’écrans de téléphone. « Certains soirs, on y voit comme en plein jour », soupire Mathilde Froidevaux, agricultrice, qui avait pourtant applaudi l’extinction des lampadaires. Un gîte a ouvert ; pour la sécurité de ses clients, il a éclairé son allée.\n\nÀ la mairie, on préfère parler de réussite. L’auberge affiche complet, l’épicerie a trouvé un repreneur : qui oserait s’en plaindre ? Personne, en effet, ou presque. On baisse la voix, on évoque « quelques ajustements ». Un parc de stationnement sera aménagé en contrebas, avec une navette et un sentier bordé de bornes lumineuses. De faible intensité, précise le projet.\n\nL’astronome amateur Nadir Amrani, à qui l’on doit la fameuse photographie, ne monte plus guère aux Combes-Dessus. Il ne fait la leçon à personne et se sait mal placé pour cela. « J’ai voulu partager un trésor, dit-il. Seulement, celui-là ne supporte pas la lumière. » Il a trouvé depuis, à une heure de là, un autre coin de ciel noir. Quand on lui demande où, il parle d’autre chose.",
+            "source": "Journal des Hauts Plateaux"
+          },
+          "qs": [
+            {
+              "q": "Quel paradoxe l’auteur met-il en évidence ?",
+              "options": [
+                "Ceux qui viennent chercher la nuit la font disparaître.",
+                "Le village dépense plus pour s’éclairer qu’il y a six ans.",
+                "Les visiteurs photographient le village plus que le ciel.",
+                "Les habitants réclament le retour de leurs lampadaires."
+              ],
+              "why": {
+                "en": "The visitors « cherchent l’obscurité à grand renfort de phares »: they light up the very darkness they came for. The bill went down « d’un tiers », and nobody asks for the street lamps back.",
+                "fr": "Les visiteurs « cherchent l’obscurité à grand renfort de phares » : ils éclairent le noir qu’ils sont venus voir. La facture a baissé « d’un tiers », et personne ne demande à rallumer les lampadaires."
+              }
+            },
+            {
+              "q": "Pourquoi Nadir Amrani « parle-t-il d’autre chose » ?",
+              "options": [
+                "Il craint que l’histoire ne se répète ailleurs.",
+                "Il évite de critiquer les habitants du village.",
+                "Il a perdu le goût d’observer les étoiles.",
+                "Il redoute la concurrence d’autres photographes."
+              ],
+              "why": {
+                "en": "His photograph drew the crowds, and he « se sait mal placé » to give advice: he now keeps his new spot secret to protect it. He still watches the sky, since he has found « un autre coin de ciel noir ».",
+                "fr": "Sa photographie a attiré la foule, et il « se sait mal placé » pour donner des conseils : il garde donc secret son nouveau lieu pour le protéger. Il observe toujours le ciel, puisqu’il a trouvé « un autre coin de ciel noir »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

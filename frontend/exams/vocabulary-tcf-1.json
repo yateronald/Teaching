@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-1", "skill": "vocabulary", "exam": "tcf", "n": 1,
+  "seconds": 900,
+  "theme": { "en": "The right word and the right tone, from a first hello to a lawyer’s speech", "fr": "Le bon mot et le bon ton, du premier bonjour à la plaidoirie" },
+  "cover": "A wooden tray with square holes, filled with smooth blank cubes in navy, cobalt and cream; one square hole is empty and a single coral cube hangs just above it, the only one with the right size; beside the tray, a small staircase of six steps and a saffron magnifying glass. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"LE BON MOT\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez la partie où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "health", "qs": [ { "task": "situation",
+          "fr": "Vous arrivez chez un nouveau médecin. Vous lui dites :",
+          "options": ["Bonjour, docteur !", "Salut, docteur !", "Coucou, docteur !", "À bientôt, docteur !"],
+          "point": { "en": "Saying hello", "fr": "Saluer quelqu’un" },
+          "why": {
+            "en": "« Bonjour » suits everybody, also a person you do not know. « Salut » and « coucou » are for friends and family. « À bientôt » is said when you leave.",
+            "fr": "« Bonjour » convient à tout le monde, même à une personne qu’on ne connaît pas. « Salut » et « coucou » sont pour les amis et la famille. « À bientôt » se dit quand on part." } } ] },
+        { "level": "A1", "topic": "family", "qs": [ { "task": "same",
+          "fr": "**L’anniversaire de Tom est** en mars.",
+          "options": ["Tom est né", "Tom se marie", "Tom déménage", "Tom travaille"],
+          "point": { "en": "Birth and birthday", "fr": "La naissance et l’anniversaire" },
+          "why": {
+            "en": "Your « anniversaire » is the day and the month when you were born: Tom « est né » in March. For a couple, French says « anniversaire de mariage ».",
+            "fr": "L’« anniversaire » rappelle le jour et le mois de la naissance : Tom « est né » en mars. Pour un couple, on dit « anniversaire de mariage »." } } ] },
+        { "level": "A1", "topic": "food", "qs": [ { "task": "error",
+          "fr": "[[Le matin,]] [[je mange un café]] [[et deux tartines]] [[avec du beurre]].",
+          "answer": 1, "fix": "je prends un café",
+          "point": { "en": "Manger, boire, prendre", "fr": "Manger, boire, prendre" },
+          "why": {
+            "en": "« Manger » is for food and « boire » is for drinks. « Prendre » goes with both: « je prends un café et deux tartines ».",
+            "fr": "On « mange » du pain, on « boit » un café. « Prendre » va avec les deux : « je prends un café et deux tartines »." } } ] },
+
+        { "level": "A2", "topic": "shopping", "qs": [ { "task": "gap",
+          "fr": "Cette chemise est trop petite : je voudrais l’___ contre une taille 42.",
+          "options": ["échanger", "essayer", "emporter", "acheter"],
+          "point": { "en": "In a clothes shop", "fr": "Dans un magasin de vêtements" },
+          "why": {
+            "en": "« Échanger une chose contre une autre »: you give one back and you get another one. « Essayer » is putting the shirt on to see if it fits: it does not go with « contre ».",
+            "fr": "« Échanger une chose contre une autre », c’est rendre la première et recevoir la deuxième. « Essayer », c’est mettre la chemise pour voir si elle va : ce verbe ne se construit pas avec « contre »." } } ] },
+        { "level": "A2", "topic": "holidays", "qs": [ { "task": "error",
+          "fr": "[[Nous avons dépensé]] [[deux semaines de vacances]] [[chez des amis]] [[à la montagne]].",
+          "answer": 0, "fix": "Nous avons passé",
+          "point": { "en": "Passer or dépenser", "fr": "Passer ou dépenser" },
+          "why": {
+            "en": "English has one verb, to spend, and French has two. For time, use « passer »: « passer une semaine, une soirée ». For money, use « dépenser »: « dépenser cent euros ».",
+            "fr": "Pour le temps, on dit « passer » : « passer une semaine, une soirée ». « Dépenser » s’emploie pour l’argent : « dépenser cent euros »." } } ] },
+        { "level": "A2", "topic": "town", "qs": [ { "task": "same",
+          "fr": "Le samedi, il y a **du monde** au marché.",
+          "options": ["beaucoup de gens", "des étrangers", "peu de clients", "des musiciens"],
+          "point": { "en": "The two meanings of monde", "fr": "Les deux sens de monde" },
+          "why": {
+            "en": "« Il y a du monde »: there are a lot of people, wherever they come from. « Le monde entier », on the other hand, is the whole world.",
+            "fr": "« Il y a du monde » veut dire qu’il y a beaucoup de gens, d’ici ou d’ailleurs. « Le monde entier », c’est autre chose : tous les pays de la Terre." } } ] },
+
+        { "level": "B1", "topic": "driving", "qs": [ { "task": "same",
+          "fr": "Contrairement à son frère, Inès a eu son permis de conduire **du premier coup**.",
+          "options": ["au premier essai", "avant tout le monde", "sans aucune leçon", "le matin même"],
+          "point": { "en": "Phrases with coup", "fr": "Les expressions avec coup" },
+          "why": {
+            "en": "« Du premier coup »: the first time you try. Her brother had to take the test again. « Avant tout le monde » speaks of the order between people, not of the number of tries.",
+            "fr": "« Du premier coup » : dès la première tentative. Son frère, lui, a dû repasser l’examen. « Avant tout le monde » parle de l’ordre entre les personnes, pas du nombre d’essais." } } ] },
+        { "level": "B1", "topic": "travel", "qs": [ { "task": "situation",
+          "fr": "Vous avez réservé une chambre d’hôtel, mais vous ne partez plus. Vous écrivez à l’hôtel :",
+          "options": [
+            "Je souhaite annuler ma réservation pour le 12 mai.",
+            "Je souhaite confirmer ma réservation pour le 12 mai.",
+            "Je souhaite refuser ma réservation pour le 12 mai.",
+            "Finalement, je laisse tomber la chambre du 12 mai."],
+          "point": { "en": "Cancelling a booking", "fr": "Annuler une réservation" },
+          "why": {
+            "en": "For a booking that you made and no longer want, the verb is « annuler ». « Refuser » is for an offer or an invitation, not for your own booking. « Laisser tomber » is familiar: fine with a friend, not with a hotel.",
+            "fr": "On « annule » une réservation qu’on a faite. On peut « refuser » une offre ou une invitation, pas sa propre réservation. « Laisser tomber » est familier : cela va avec un ami, pas avec un hôtel." } } ] },
+        { "level": "B1", "topic": "transport", "qs": [ { "task": "error",
+          "fr": "[[Ma voiture est au garage :]] [[pour le week-end,]] [[ma sœur m’a emprunté]] [[sa vieille camionnette]].",
+          "answer": 2, "fix": "ma sœur m’a prêté",
+          "point": { "en": "Prêter or emprunter", "fr": "Prêter ou emprunter" },
+          "why": {
+            "en": "The owner « prête », the person who receives « emprunte ». The van belongs to the sister, so she is the one who « prête ». You could also say: « j’ai emprunté la camionnette de ma sœur ».",
+            "fr": "Celui qui possède « prête », celui qui reçoit « emprunte ». La camionnette est à la sœur : c’est donc elle qui « prête ». On peut dire aussi : « j’ai emprunté la camionnette de ma sœur »." } } ] },
+
+        { "level": "B2", "topic": "housing", "qs": [ { "task": "error",
+          "fr": "[[Nous vous informons que]] [[la visite de l’appartement]] [[est reportée au 4 juin]] [[à cause d’un gros pépin]].",
+          "answer": 3, "fix": "en raison d’un contretemps",
+          "point": { "en": "A familiar word in a letter", "fr": "Un mot familier dans une lettre" },
+          "why": {
+            "en": "« Nous vous informons que » sets a formal tone. « Un pépin », for a problem, is familiar: a company writes « un contretemps » or « un incident ».",
+            "fr": "« Nous vous informons que » donne un ton officiel. « Un pépin », pour un problème, est familier : une agence écrit « un contretemps » ou « un incident »." } } ] },
+        { "level": "B2", "topic": "environment", "qs": [ { "task": "gap",
+          "fr": "La nouvelle loi sur les emballages entrera en ___ le 1er janvier.",
+          "options": ["vigueur", "service", "marche", "fonction"],
+          "point": { "en": "Phrases with entrer en", "fr": "Les expressions avec entrer en" },
+          "why": {
+            "en": "A law, a rule or a price « entre en vigueur »: from that day, it applies. A new tram line « entre en service », and a person who starts a job « entre en fonction ».",
+            "fr": "Une loi, un règlement, un tarif « entre en vigueur » : à partir de ce jour, il s’applique. Une ligne de tramway « entre en service », et une personne qui prend son poste « entre en fonction »." } } ] },
+        { "level": "B2", "topic": "administration", "qs": [ { "task": "situation",
+          "fr": "Le montant de votre facture d’électricité vous paraît anormal. Vous écrivez au fournisseur :",
+          "options": [
+            "Il semble qu’une erreur se soit glissée dans ma dernière facture.",
+            "Il semble que vous vous soyez plantés dans ma facture.",
+            "Il semble qu’un malentendu se soit glissé dans ma facture.",
+            "Il semble que vous me preniez pour un imbécile."],
+          "point": { "en": "Pointing out a mistake", "fr": "Signaler une erreur" },
+          "why": {
+            "en": "« Une erreur s’est glissée dans… » points out the mistake and accuses nobody. « Se planter » is familiar. « Un malentendu » happens between two people who misunderstand each other, not in a bill.",
+            "fr": "« Une erreur s’est glissée dans… » signale la faute sans accuser personne. « Se planter » est familier. « Un malentendu » naît entre deux personnes qui se comprennent mal, pas dans une facture." } } ] },
+
+        { "level": "C1", "topic": "culture", "qs": [ { "task": "same",
+          "fr": "Menée auprès de deux mille familles, cette étude **bat en brèche** l’idée que les adolescents ne lisent plus.",
+          "options": ["réfute", "conforte", "reprend", "propage"],
+          "point": { "en": "Battre en brèche", "fr": "Battre en brèche" },
+          "why": {
+            "en": "The image is that of cannons opening « une brèche », a hole, in a wall. « Battre en brèche » an idea: to attack it until it falls. « Conforter » an idea does the opposite: it makes it stronger.",
+            "fr": "L’image est celle du canon qui ouvre « une brèche » dans un mur. « Battre en brèche » une idée, c’est l’attaquer jusqu’à la faire tomber. « Conforter » une idée, au contraire, c’est la renforcer." } } ] },
+        { "level": "C1", "topic": "work", "qs": [ { "task": "situation",
+          "fr": "En réunion, la directrice défend une piste qui ne vous convainc qu’à moitié. Vous le lui dites avec tact :",
+          "options": [
+            "Cette piste est prometteuse ; j’y mettrais toutefois un bémol.",
+            "Cette piste est prometteuse ; j’y mettrais toutefois un point d’orgue.",
+            "Cette piste est prometteuse ; j’y souscris d’ailleurs sans réserve.",
+            "Cette piste n’est pas idiote, mais vous êtes à côté de la plaque."],
+          "point": { "en": "Expressing a reservation", "fr": "Exprimer une réserve" },
+          "why": {
+            "en": "In music, « un bémol » lowers the note: « mettre un bémol » is to temper one’s approval. « Un point d’orgue » is the high point of an event. « Souscrire sans réserve » is to agree completely, and « à côté de la plaque » is familiar and hurtful.",
+            "fr": "En musique, « un bémol » abaisse la note : « mettre un bémol », c’est tempérer son approbation. « Un point d’orgue » est le moment fort d’un événement. « Souscrire sans réserve », c’est approuver tout à fait, et « à côté de la plaque » est familier et blessant." } } ] },
+        { "level": "C1", "topic": "language", "qs": [ { "task": "error",
+          "fr": "[[Dans son acceptation première,]] [[ce mot savant désignait]] [[un instrument de mesure]] [[aujourd’hui oublié]].",
+          "answer": 0, "fix": "Dans son acception première",
+          "point": { "en": "Acception or acceptation", "fr": "Acception ou acceptation" },
+          "why": {
+            "en": "« Une acception » is one of the meanings of a word: « dans toutes les acceptions du terme ». « L’acceptation » is the fact of saying yes: « l’acceptation d’un devis ».",
+            "fr": "« Une acception » est l’un des sens d’un mot : « dans toutes les acceptions du terme ». « L’acceptation » est le fait d’accepter : « l’acceptation d’un devis »." } } ] },
+
+        { "level": "C2", "topic": "studies", "qs": [ { "task": "gap",
+          "fr": "Très ___ de ses prérogatives, le doyen de la faculté n’en délègue aucune.",
+          "options": ["jaloux", "envieux", "avide", "curieux"],
+          "point": { "en": "Jaloux de what one owns", "fr": "Jaloux de ce qu’on possède" },
+          "why": {
+            "en": "« Jaloux de » can be said of what one already has and guards with care: « jaloux de son indépendance, de ses droits ». « Envieux » and « avide » look towards what one does not have yet.",
+            "fr": "« Jaloux de » peut porter sur ce qu’on possède et qu’on défend avec soin : « jaloux de son indépendance, de ses droits ». « Envieux » et « avide » visent ce qu’on n’a pas encore." } } ] },
+        { "level": "C2", "topic": "associations", "qs": [ { "task": "same",
+          "fr": "Sollicitée depuis des mois, elle a accepté la présidence du club **de guerre lasse**.",
+          "options": ["à bout de résistance", "avec un enthousiasme feint", "dès la fin des hostilités", "sans poser de condition"],
+          "point": { "en": "De guerre lasse", "fr": "De guerre lasse" },
+          "why": {
+            "en": "« De guerre lasse »: tired of resisting, one ends up giving in. The clue is « sollicitée depuis des mois ». There is no war here, and nothing says that she pretended to be happy.",
+            "fr": "« De guerre lasse » : on cède parce qu’on est fatigué de résister. L’indice est « sollicitée depuis des mois ». Il n’est question d’aucune guerre, et rien ne dit qu’elle ait feint la joie." } } ] },
+        { "level": "C2", "topic": "justice", "qs": [ { "task": "error",
+          "fr": "[[Dans sa plaidoirie,]] [[l’avocate a abjuré]] [[le tribunal d’écarter]] [[ces témoignages tardifs]].",
+          "answer": 1, "fix": "l’avocate a adjuré",
+          "point": { "en": "Adjurer or abjurer", "fr": "Adjurer ou abjurer" },
+          "why": {
+            "en": "« Adjurer quelqu’un de faire quelque chose »: to beg somebody solemnly to do something. « Abjurer » is to give up a belief in public: « abjurer sa foi, ses erreurs ».",
+            "fr": "« Adjurer quelqu’un de faire quelque chose », c’est l’en supplier solennellement. « Abjurer », c’est renoncer publiquement à une croyance : « abjurer sa foi, ses erreurs »." } } ] }
+      ]
+    }
+  ]
+}

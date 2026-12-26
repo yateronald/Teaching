@@ -1,0 +1,161 @@
+{
+  "id": "vocabulary-tcf-15", "skill": "vocabulary", "exam": "tcf", "n": 15,
+  "seconds": 900,
+  "theme": { "en": "Coffee spilt on new books, a circus to buy, boats in danger, lazy Sundays in a student residence", "fr": "Un café renversé sur des livres neufs, un cirque à racheter, des bateaux en danger, des dimanches paresseux à la résidence" },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded coral cup lying on its side on top of a neat stack of four thick closed books, cobalt, cream and saffron, a smooth glossy brown wave of coffee flowing down over the edges of the books, a small saucer and a tiny saffron spoon beside them, soft studio light. One short headline in bold cream letters, at the top right: \"LE CAFÉ RENVERSÉ\". No people, no logo, no exam name, no text on the books, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la réponse qui convient. Quand la phrase est coupée en quatre parties, trouvez celle où un mot ne va pas, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "time", "qs": [ { "task": "same",
+          "fr": "Ce soir, le spectacle commence à **huit heures et demie**.",
+          "options": ["20 h 30", "18 h 30", "20 h 15", "19 h 30"],
+          "point": { "en": "Telling the time", "fr": "Dire l’heure" },
+          "why": {
+            "en": "For the evening, add twelve: « huit heures » is « 20 h » on a ticket. « Et demie » is thirty minutes more. « 20 h 15 » is « huit heures et quart ».",
+            "fr": "Pour le soir, on ajoute douze : « huit heures », c’est « 20 h » sur un billet. « Et demie », c’est trente minutes de plus. « 20 h 15 », c’est « huit heures et quart »." } } ] },
+        { "level": "A1", "topic": "school", "qs": [ { "task": "error",
+          "fr": "[[Dans la classe de Maya,]] [[il y a vingt-deux écoles,]] [[une professeure]] [[et un grand tableau]].",
+          "answer": 1, "fix": "il y a vingt-deux élèves",
+          "point": { "en": "École or élève", "fr": "École ou élève" },
+          "why": {
+            "en": "« L’école » is the place where children learn. The children in the class are « les élèves »: « il y a vingt-deux élèves ».",
+            "fr": "« L’école » est le lieu où les enfants apprennent. Les enfants de la classe sont « les élèves » : « il y a vingt-deux élèves »." } } ] },
+        { "level": "A1", "topic": "handbag", "qs": [ { "task": "gap",
+          "fr": "À la caisse, Mei cherche dans son sac : « Pardon, je ne peux pas payer. Je n’ai pas mon ___. »",
+          "options": ["portefeuille", "parapluie", "dictionnaire", "cahier"],
+          "point": { "en": "What is in the bag", "fr": "Les objets du sac" },
+          "why": {
+            "en": "Mei wants to « payer »: she needs the money and the cards that are in her « portefeuille ». « Un parapluie » is for the rain.",
+            "fr": "Mei veut « payer » : elle a besoin de l’argent et des cartes de son « portefeuille ». « Un parapluie », c’est pour la pluie." } } ] },
+
+        { "level": "A2", "topic": "weather", "qs": [ { "task": "gap",
+          "fr": "Cette nuit, il a ___ : ce matin, sur le port, l’eau des seaux est dure comme de la pierre.",
+          "options": ["gelé", "neigé", "plu", "tonné"],
+          "point": { "en": "Cold weather", "fr": "Le temps froid" },
+          "why": {
+            "en": "Below zero degrees, water becomes hard: it is ice, and we say « il a gelé ». When « il a neigé », the ground is white, but the snow is soft.",
+            "fr": "Au-dessous de zéro degré, l’eau devient dure : c’est de la glace, et on dit « il a gelé ». Quand « il a neigé », tout est blanc, mais la neige est molle." } } ] },
+        { "level": "A2", "topic": "shopping", "qs": [ { "task": "error",
+          "fr": "[[Pour faire des crêpes,]] [[il me faut trois œufs,]] [[une bouteille de farine]] [[et un demi-litre de lait]].",
+          "answer": 2, "fix": "un paquet de farine",
+          "point": { "en": "Quantities and packets", "fr": "Les quantités et les emballages" },
+          "why": {
+            "en": "« Une bouteille » is for liquids: water, milk, oil. Flour is sold in « un paquet »: « un paquet de farine, de sucre, de café ».",
+            "fr": "« Une bouteille », c’est pour les liquides : l’eau, le lait, l’huile. La farine se vend en « paquet » : « un paquet de farine, de sucre, de café »." } } ] },
+        { "level": "A2", "topic": "opening hours", "qs": [ { "task": "same",
+          "fr": "La bibliothèque du quartier est ouverte **sans interruption** de 10 h à 18 h.",
+          "options": ["sans pause à midi", "sans jour de repos", "sans rendez-vous", "sans carte de lecteur"],
+          "point": { "en": "Reading opening hours", "fr": "Lire des horaires" },
+          "why": {
+            "en": "« Sans interruption, de 10 h à 18 h »: the library does not close at lunchtime. The sentence speaks of the hours of one day, not of the days of the week: we do not know if it opens on Sundays.",
+            "fr": "« Sans interruption, de 10 h à 18 h » : la bibliothèque ne ferme pas à l’heure du déjeuner. La phrase parle des heures d’une journée, pas des jours de la semaine : on ne sait pas si elle ouvre le dimanche." } } ] },
+
+        { "level": "B1", "topic": "student life", "qs": [ { "task": "same",
+          "fr": "Le dimanche, à la résidence universitaire, tout le monde **fait la grasse matinée**.",
+          "options": ["reste tard au lit", "mange trop le matin", "se couche très tard", "nettoie sa chambre"],
+          "point": { "en": "Phrases with faire", "fr": "Les expressions avec faire" },
+          "why": {
+            "en": "« Faire la grasse matinée »: to stay in bed late in the morning. « Grasse » has nothing to do with food here, and the phrase does not say at what time people went to bed.",
+            "fr": "« Faire la grasse matinée », c’est rester au lit tard le matin. « Grasse » ne parle pas ici de nourriture, et l’expression ne dit pas à quelle heure on s’est couché." } } ] },
+        { "level": "B1", "topic": "job application", "qs": [ { "task": "situation",
+          "fr": "Le port de plaisance cherche un agent d’accueil pour l’été. Le poste vous intéresse. Vous écrivez :",
+          "options": [
+            "Je vous adresse ma candidature au poste d’agent d’accueil.",
+            "Je vous adresse ma démission du poste d’agent d’accueil.",
+            "Je vous adresse une offre d’emploi d’agent d’accueil.",
+            "Je vous file mon CV pour le boulot d’agent d’accueil."],
+          "point": { "en": "Applying for a job", "fr": "Poser sa candidature" },
+          "why": {
+            "en": "You send « une candidature » when you want a job. « Une démission » is for leaving one, and « une offre d’emploi » comes from the employer. « Filer » and « le boulot » are familiar: not in a letter to an employer.",
+            "fr": "On envoie « une candidature » quand on veut un poste. « Une démission », c’est pour le quitter, et « une offre d’emploi » vient de l’employeur. « Filer » et « le boulot » sont familiers : pas dans une lettre à un employeur." } } ] },
+        { "level": "B1", "topic": "exams", "qs": [ { "task": "error",
+          "fr": "[[Grâce à ses cours du soir,]] [[Mathis a obtenu]] [[son baccalauréat]] [[avec de très bonnes marques]].",
+          "answer": 3, "fix": "avec de très bonnes notes",
+          "point": { "en": "Note or marque", "fr": "Note ou marque" },
+          "why": {
+            "en": "The numbers given for a test are « des notes »: « avoir une bonne note en maths ». « Une marque » is a brand (« une marque de voitures ») or a trace on something.",
+            "fr": "À un examen, on obtient « des notes » : « avoir une bonne note en maths ». « Une marque », c’est le nom d’un fabricant (« une marque de voitures ») ou une trace sur un objet." } } ] },
+
+        { "level": "B2", "topic": "business", "qs": [ { "task": "same",
+          "fr": "Pour racheter ce cirque, il faut **avoir les reins solides**.",
+          "options": ["disposer de gros moyens", "être en excellente santé", "travailler jour et nuit", "connaître des gens influents"],
+          "point": { "en": "Parts of the body in idioms", "fr": "Le corps dans les expressions" },
+          "why": {
+            "en": "« Avoir les reins solides »: to have enough money to face a heavy expense. The phrase does not speak of health here. To know people who have power is « avoir le bras long ».",
+            "fr": "« Avoir les reins solides », c’est avoir assez d’argent pour supporter une lourde dépense. Il n’est pas question de santé ici. Connaître des gens influents, c’est « avoir le bras long »." } } ] },
+        { "level": "B2", "topic": "company finances", "qs": [ { "task": "gap",
+          "fr": "L’atelier du port croule sous les commandes, mais ses clients paient avec trois mois de retard : il manque de ___ pour régler ses fournisseurs.",
+          "options": ["trésorerie", "clientèle", "productivité", "concurrence"],
+          "point": { "en": "The money of a company", "fr": "L’argent d’une entreprise" },
+          "why": {
+            "en": "« La trésorerie » is the money that a company has at once, to pay its bills. There is no lack of « clientèle »: the workshop « croule sous les commandes ». But the money comes in late.",
+            "fr": "« La trésorerie », c’est l’argent dont une entreprise dispose tout de suite pour payer ses factures. La « clientèle » ne manque pas, puisque l’atelier « croule sous les commandes » ; mais l’argent rentre trop tard." } } ] },
+        { "level": "B2", "topic": "correspondence", "qs": [ { "task": "situation",
+          "fr": "Mei annonce par écrit qu’elle quittera sa chambre le 30 juin. Au nom de la résidence universitaire, vous lui répondez :",
+          "options": [
+            "Nous prenons acte de votre départ au 30 juin.",
+            "Nous prenons ombrage de votre départ au 30 juin.",
+            "Nous prenons congé de votre départ au 30 juin.",
+            "Nous prenons le relais de votre départ au 30 juin."],
+          "point": { "en": "Phrases with prendre", "fr": "Les collocations avec prendre" },
+          "why": {
+            "en": "« Prendre acte » of a decision: to state officially that you have noted it. « Prendre ombrage de » is to be offended by something. One « prend congé » of a person, not of a departure, and one « prend le relais » of somebody who stops working.",
+            "fr": "« Prendre acte » d’une décision, c’est déclarer officiellement qu’on en a pris note. « Prendre ombrage de » quelque chose, c’est s’en vexer. On « prend congé » d’une personne, pas d’un départ, et on « prend le relais » de quelqu’un qui s’arrête." } } ] },
+
+        { "level": "C1", "topic": "library", "qs": [ { "task": "situation",
+          "fr": "Félix vient de renverser son café sur les livres neufs de la bibliothèque. Vous le taquinez par une antiphrase :",
+          "options": [
+            "Bravo, voilà du beau travail !",
+            "Quelle maladresse, tout de même !",
+            "Ce n’est pas très malin, ça !",
+            "Fais donc un peu attention !"],
+          "point": { "en": "Irony: saying the opposite", "fr": "L’ironie : dire le contraire" },
+          "why": {
+            "en": "An « antiphrase » says the opposite of what one thinks: « du beau travail » for a disaster. « Quelle maladresse » says things directly, and « ce n’est pas très malin » is a « litote »: it says less, not the opposite.",
+            "fr": "L’« antiphrase » dit le contraire de ce qu’on pense : « du beau travail » pour une catastrophe. « Quelle maladresse » dit les choses directement, et « ce n’est pas très malin » est une « litote » : on en dit moins, pas le contraire." } } ] },
+        { "level": "C1", "topic": "reviews", "qs": [ { "task": "gap",
+          "fr": "Deux phrases moqueuses dans un article par ailleurs élogieux : la presse a tout juste ___ le nouveau spectacle de la troupe.",
+          "options": ["égratigné", "vilipendé", "éreinté", "étrillé"],
+          "point": { "en": "How harsh is a critic?", "fr": "Les degrés de la critique" },
+          "why": {
+            "en": "« Égratigner » is to scratch: a light criticism, which fits « tout juste » and « deux phrases moqueuses ». « Éreinter », « étriller » and « vilipender » are for violent attacks, which an « article élogieux » does not contain.",
+            "fr": "« Égratigner », c’est critiquer légèrement, comme on griffe la peau : cela va avec « tout juste » et « deux phrases moqueuses ». « Éreinter », « étriller » et « vilipender » disent une attaque violente, qu’un « article élogieux » ne contient pas." } } ] },
+        { "level": "C1", "topic": "safety", "qs": [ { "task": "error",
+          "fr": "[[L’éminence du danger]] [[a contraint la capitainerie]] [[à faire évacuer]] [[la moitié des bateaux]].",
+          "answer": 0, "fix": "L’imminence du danger",
+          "point": { "en": "Imminence or éminence", "fr": "Imminence ou éminence" },
+          "why": {
+            "en": "« L’imminence » of a danger: it is about to happen. « Une éminence » is a small hill, or a person of high rank; the adjective is « éminent »: « une éminente juriste ».",
+            "fr": "« L’imminence » d’un danger : il est sur le point de se produire. « Une éminence » est une petite hauteur, ou un personnage de haut rang ; l’adjectif est « éminent » : « une éminente juriste »." } } ] },
+
+        { "level": "C2", "topic": "fame", "qs": [ { "task": "same",
+          "fr": "Adulé à ses débuts, le directeur de la troupe fut **voué aux gémonies** dès son premier échec.",
+          "options": ["livré au mépris public", "renvoyé sans indemnité", "contraint à l’exil", "abandonné de ses proches"],
+          "point": { "en": "Praise and blame", "fr": "L’éloge et le blâme" },
+          "why": {
+            "en": "In ancient Rome, the bodies of condemned people were shown on a staircase called « les Gémonies ». « Vouer quelqu’un aux gémonies »: to cover him with public contempt. Nothing says that he lost his job or his friends.",
+            "fr": "Dans la Rome antique, on exposait le corps des condamnés sur l’escalier des « Gémonies ». « Vouer quelqu’un aux gémonies », c’est l’accabler publiquement de mépris. Rien ne dit qu’il ait perdu son poste ou ses proches." } } ] },
+        { "level": "C2", "topic": "audition", "qs": [ { "task": "gap",
+          "fr": "Félix n’a pas eu l’___ de plaire au jury : son numéro de jonglage fut écarté sans un mot.",
+          "options": ["heur", "heure", "heurt", "humeur"],
+          "point": { "en": "An old word still alive", "fr": "Un mot ancien toujours vivant" },
+          "why": {
+            "en": "« Avoir l’heur de plaire »: to have the luck to please. « Heur », an old word for luck, survives in « bonheur » and « malheur ». « Heure » and « heurt » sound the same, but « un heurt » is a clash.",
+            "fr": "« Avoir l’heur de plaire », c’est avoir la chance de plaire. « Heur », ancien mot pour la chance, survit dans « bonheur » et « malheur ». « Heure » et « heurt » se prononcent de la même façon, mais « un heurt » est un choc." } } ] },
+        { "level": "C2", "topic": "indulgence", "qs": [ { "task": "situation",
+          "fr": "Un étudiant a oublié de rendre la clé de la buanderie. Vous plaidez l’indulgence auprès du directeur de la résidence :",
+          "options": [
+            "Ce n’est là qu’une faute vénielle.",
+            "Ce n’est là qu’une faute vénale.",
+            "Ce n’est là qu’une faute vénérable.",
+            "Ce n’est là qu’une faute vénéneuse."],
+          "point": { "en": "Véniel or vénal", "fr": "Véniel ou vénal" },
+          "why": {
+            "en": "« Une faute vénielle » is a light one, easy to forgive. « Vénal » is said of a person who can be bought: « un témoin vénal ». « Vénérable » is worthy of respect, and « vénéneux » is said of a plant that contains poison.",
+            "fr": "« Une faute vénielle » est légère, facile à pardonner. « Vénal » se dit de celui qui se laisse acheter : « un témoin vénal ». « Vénérable » signifie digne de respect, et « vénéneux » se dit d’une plante qui contient du poison." } } ] }
+      ]
+    }
+  ]
+}

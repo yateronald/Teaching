@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-7",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 7,
+  "seconds": 900,
+  "theme": {
+    "en": "A dairy cooperative, a town hall, a tourist office, a software update: places, habits, causes, rare agreements",
+    "fr": "Une coopérative laitière, une mairie, un office de tourisme, un logiciel : lieux, habitudes, causes, accords rares"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cream milk churn, a round saffron cheese wheel with one wedge cut out and set in front of it, a small coral bucket, a cobalt wooden crate holding three cream milk bottles, soft studio light. One short headline at the top in bold cream letters: \"LAIT FRAIS\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Si la phrase est coupée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "dentist",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Cet après-midi,]] [[Paul ne travaille pas :]] [[il va au dentiste]] [[avec sa fille]].",
+              "answer": 2,
+              "fix": "il va chez le dentiste",
+              "point": {
+                "en": "Chez or à",
+                "fr": "Chez ou à"
+              },
+              "why": {
+                "en": "For a person, we use « chez »: « il va chez le dentiste ». « Au » goes with a place: « au bureau », « au marché ».",
+                "fr": "Pour une personne, on emploie « chez » : « il va chez le dentiste ». « Au » va avec un lieu : « au bureau », « au marché »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "countries",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Luis habite ___ Portugal et il travaille en Espagne.",
+              "options": [
+                "au",
+                "en",
+                "à",
+                "du"
+              ],
+              "point": {
+                "en": "En or au + country",
+                "fr": "En ou au + pays"
+              },
+              "why": {
+                "en": "« Le Portugal » is masculine: we say « au Portugal ». « En » goes with a feminine country: « en Espagne ».",
+                "fr": "« Le Portugal » est masculin : on dit « au Portugal ». « En » va avec un pays féminin : « en Espagne »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "tourist-office",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "À l’office de tourisme, vous montrez une photo. Vous demandez :",
+              "options": [
+                "Où est cet hôtel, s’il vous plaît ?",
+                "Où est ce hôtel, s’il vous plaît ?",
+                "Où est cette hôtel, s’il vous plaît ?",
+                "Où est ces hôtel, s’il vous plaît ?"
+              ],
+              "point": {
+                "en": "Ce, cet, cette",
+                "fr": "Ce, cet, cette"
+              },
+              "why": {
+                "en": "« Hôtel » is masculine and begins with a vowel sound: « ce » becomes « cet », « cet hôtel ». « Cette » goes with a feminine noun: « cette rue ».",
+                "fr": "« Hôtel » est masculin et commence par un son de voyelle : « ce » devient « cet », « cet hôtel ». « Cette » va avec un nom féminin : « cette rue »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "town-hall",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La mairie du 3e arrondissement **n’est plus ouverte** le samedi.",
+              "options": [
+                "est maintenant fermée",
+                "est encore ouverte",
+                "n’a jamais été ouverte",
+                "va bientôt être ouverte"
+              ],
+              "point": {
+                "en": "Ne… plus",
+                "fr": "Ne… plus"
+              },
+              "why": {
+                "en": "« Ne… plus » says that something has stopped: before, the town hall was open on Saturdays; now it is closed. « Ne… jamais » would say that it was never open.",
+                "fr": "« Ne… plus » indique que quelque chose s’est arrêté : avant, la mairie était ouverte le samedi ; maintenant, elle est fermée. « Ne… jamais » dirait qu’elle n’a pas ouvert une seule fois."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "childhood",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quand Ndeye était petite,]] [[elle est allée à la ferme]] [[avec son grand-père]] [[tous les étés]].",
+              "answer": 1,
+              "fix": "elle allait à la ferme",
+              "point": {
+                "en": "Imparfait for a habit",
+                "fr": "L’imparfait d’habitude"
+              },
+              "why": {
+                "en": "« Tous les étés » shows a habit in the past: we use the imparfait, « elle allait ». The passé composé would tell an event, not a habit: « un jour, elle est allée à la ferme ».",
+                "fr": "« Tous les étés » indique une habitude dans le passé : on emploie l’imparfait, « elle allait ». Le passé composé raconterait un événement, et non une habitude : « un jour, elle est allée à la ferme »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "visit",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vos amis et vous arrivez en retard à la visite de la fromagerie. Vous expliquez :",
+              "options": [
+                "Désolés, nous nous sommes perdus.",
+                "Désolés, nous nous avons perdus.",
+                "Désolés, nous avons nous perdus.",
+                "Désolés, nous se sommes perdus."
+              ],
+              "point": {
+                "en": "Pronominal verbs in the past",
+                "fr": "Les verbes pronominaux au passé"
+              },
+              "why": {
+                "en": "« Se perdre » takes « être » in the passé composé, and its pronoun changes with the person: « nous nous sommes perdus ». « Se » is only for « il, elle, on, ils, elles ».",
+                "fr": "Au passé composé, « se perdre » se conjugue avec « être », et son pronom change avec la personne : « nous nous sommes perdus ». « Se » ne va qu’avec « il, elle, on, ils, elles »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "computing",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Quand vous arriverez au bureau demain, les techniciens ___ la mise à jour depuis longtemps.",
+              "options": [
+                "auront terminé",
+                "termineront",
+                "ont terminé",
+                "avaient terminé"
+              ],
+              "point": {
+                "en": "Futur antérieur",
+                "fr": "Le futur antérieur"
+              },
+              "why": {
+                "en": "The update will be over before another future moment, « quand vous arriverez »: this is the futur antérieur, « auront terminé ». « Termineront » does not fit with « depuis longtemps »: the work will already be done.",
+                "fr": "La mise à jour sera finie avant un autre moment du futur, « quand vous arriverez » : c’est le futur antérieur, « auront terminé ». « Termineront » ne va pas avec « depuis longtemps » : le travail sera déjà fait."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Anaïs vous propose une maison à louer loin de la ville, mais vous n’avez pas de voiture. Vous lui répondez :",
+              "options": [
+                "Si j’avais une voiture, j’accepterais.",
+                "Si j’aurais une voiture, j’accepterais.",
+                "Si j’avais une voiture, j’accepterai.",
+                "Si j’ai une voiture, j’accepterais."
+              ],
+              "point": {
+                "en": "Si + imparfait, conditional",
+                "fr": "Si + imparfait, conditionnel"
+              },
+              "why": {
+                "en": "You have no car, so you imagine another situation: « si » + imparfait, then the conditional, « si j’avais…, j’accepterais ». The conditional never comes right after this « si ».",
+                "fr": "Vous n’avez pas de voiture, vous imaginez donc une autre situation : « si » + imparfait, puis le conditionnel, « si j’avais…, j’accepterais ». Le conditionnel ne vient jamais juste après ce « si »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "guided-walk",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Car il pleuvait très fort,]] [[l’office de tourisme]] [[a remplacé la promenade]] [[par une visite du musée]].",
+              "answer": 0,
+              "fix": "Comme il pleuvait très fort",
+              "point": {
+                "en": "Cause: comme or car",
+                "fr": "La cause : comme ou car"
+              },
+              "why": {
+                "en": "To give the cause first, we use « comme »: « comme il pleuvait très fort, … ». « Car » always comes after the fact it explains: « on a changé le programme, car il pleuvait ».",
+                "fr": "Pour donner la cause en premier, on emploie « comme » : « comme il pleuvait très fort, … ». « Car » vient toujours après le fait qu’il explique : « on a changé le programme, car il pleuvait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "buildings",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Avec ses trois bureaux, l’ancienne mairie paraît ___ petite à côté de la nouvelle.",
+              "options": [
+                "toute",
+                "tout",
+                "toutes",
+                "tous"
+              ],
+              "point": {
+                "en": "Tout as an adverb",
+                "fr": "Tout, adverbe"
+              },
+              "why": {
+                "en": "« Tout » means « très » here. This adverb does not change, except before a feminine adjective that begins with a consonant or an aspirated « h »: « toute petite », but « tout étonnée ».",
+                "fr": "« Tout » veut dire « très » ici. Cet adverbe est invariable, sauf devant un adjectif féminin qui commence par une consonne ou un « h » aspiré : « toute petite », mais « tout étonnée »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "software",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Bien que ce logiciel soit gratuit**, très peu de communes l’utilisent.",
+              "options": [
+                "Ce logiciel a beau être gratuit",
+                "Comme ce logiciel est gratuit",
+                "Pourvu que ce logiciel soit gratuit",
+                "Dès que ce logiciel est gratuit"
+              ],
+              "point": {
+                "en": "Concession: bien que, avoir beau",
+                "fr": "La concession : bien que, avoir beau"
+              },
+              "why": {
+                "en": "« Bien que » + subjunctive gives a fact that should have led to another result: the software is free, and yet few towns use it. « Avoir beau » + infinitive says the same thing.",
+                "fr": "« Bien que » + subjonctif présente un fait qui aurait dû avoir un autre résultat : le logiciel est gratuit, et pourtant peu de communes l’utilisent. « Avoir beau » + infinitif dit la même chose."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "festival",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Selon les organisateurs,]] [[les trois cents places du concert]] [[se sont vendu]] [[en moins d’une heure]].",
+              "answer": 2,
+              "fix": "se sont vendues",
+              "point": {
+                "en": "Pronominal verb with a passive meaning",
+                "fr": "Le pronominal de sens passif"
+              },
+              "why": {
+                "en": "« Se vendre » has a passive meaning here: people bought the seats. The participle then agrees with the subject, « les places »: « se sont vendues ».",
+                "fr": "« Se vendre » a ici un sens passif : on a vendu les places. Le participe s’accorde alors avec le sujet, « les places » : « se sont vendues »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "dairy-cooperative",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous rédigez la présentation d’une coopérative laitière pour son site. Vous écrivez :",
+              "options": [
+                "Fondée en 1962, la coopérative réunit soixante éleveurs.",
+                "Fondée en 1962, soixante éleveurs forment la coopérative.",
+                "Fondée en 1962, on trouve soixante éleveurs à la coopérative.",
+                "Fondée en 1962, son lait est vendu dans toute la région."
+              ],
+              "point": {
+                "en": "Participle at the head of the sentence",
+                "fr": "Le participe détaché en tête de phrase"
+              },
+              "why": {
+                "en": "A participle placed at the head of the sentence describes the subject of the verb: it is « la coopérative » that was founded in 1962. In the other sentences, « fondée » would describe « soixante éleveurs », « on » or « son lait ».",
+                "fr": "Un participe placé en tête de phrase décrit le sujet du verbe : c’est « la coopérative » qui a été fondée en 1962. Dans les autres phrases, « fondée » décrirait « soixante éleveurs », « on » ou « son lait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "roads",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Chaque hiver,]] [[la route du col est fermée]] [[pour peu que la neige]] [[tient quelques jours]].",
+              "answer": 3,
+              "fix": "tienne quelques jours",
+              "point": {
+                "en": "Pour peu que + subjunctive",
+                "fr": "Pour peu que + subjonctif"
+              },
+              "why": {
+                "en": "« Pour peu que » means that very little is enough, and it takes the subjunctive: « pour peu que la neige tienne ». « Dès que » would take the indicative: « dès que la neige tient ».",
+                "fr": "« Pour peu que » signifie qu’il suffit de très peu, et demande le subjonctif : « pour peu que la neige tienne ». « Dès que » serait suivi de l’indicatif : « dès que la neige tient »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "cheese",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Moins connu que ses voisins, ce fromage **n’en reste pas moins** le préféré des habitants.",
+              "options": [
+                "reste malgré tout",
+                "n’est plus vraiment",
+                "reste moins souvent",
+                "est de moins en moins"
+              ],
+              "point": {
+                "en": "N’en… pas moins",
+                "fr": "N’en… pas moins"
+              },
+              "why": {
+                "en": "« N’en… pas moins » takes nothing away: it says that a fact stays true in spite of another one. The cheese is less famous, and yet it is still the favourite.",
+                "fr": "« N’en… pas moins » ne retire rien : on affirme qu’un fait reste vrai malgré un autre. Le fromage est moins connu, et pourtant il est toujours le préféré."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "farm-equipment",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les quatre-vingt mille euros]] [[que ce robot de traite nous a coûtés]] [[ne sont rien]] [[à côté des ennuis qu’il nous a valus]].",
+              "answer": 1,
+              "fix": "que ce robot de traite nous a coûté",
+              "point": {
+                "en": "Participle of coûter and valoir",
+                "fr": "Le participe de coûter et de valoir"
+              },
+              "why": {
+                "en": "With a price, the participle of « coûter » does not change: « euros » answers the question « combien ? », not « quoi ? ». In the figurative sense, these verbs have a real object and agree: « les ennuis qu’il nous a valus ».",
+                "fr": "Avec un prix, le participe de « coûter » est invariable : « euros » répond à la question « combien ? », et non « quoi ? ». Au sens figuré, ces verbes ont un vrai complément direct et s’accordent : « les ennuis qu’il nous a valus »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "public-works",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le square rouvrira en mars, si tant est que l’entreprise ___ ses délais.",
+              "options": [
+                "tienne",
+                "tient",
+                "tiendra",
+                "tiendrait"
+              ],
+              "point": {
+                "en": "Si tant est que + subjunctive",
+                "fr": "Si tant est que + subjonctif"
+              },
+              "why": {
+                "en": "« Si tant est que » expresses a strong doubt (« if indeed ») and takes the subjunctive: « tienne ». With « si » alone, the verb is in the indicative: « si l’entreprise tient ses délais ».",
+                "fr": "« Si tant est que » exprime un doute marqué (« en supposant que ce soit possible ») et demande le subjonctif : « tienne ». Avec « si » seul, le verbe est à l’indicatif : « si l’entreprise tient ses délais »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "archives",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**N’eût été** l’obstination de Manon, ces plans du vieux quartier auraient été jetés.",
+              "options": [
+                "Sans",
+                "Malgré",
+                "Grâce à",
+                "À la suite de"
+              ],
+              "point": {
+                "en": "N’eût été: a literary « without »",
+                "fr": "N’eût été : un « sans » littéraire"
+              },
+              "why": {
+                "en": "« N’eût été » + noun is a literary way of saying « without », « had it not been for »: Manon held firm, and the plans were saved. « Malgré » would mean that they were lost in spite of her.",
+                "fr": "« N’eût été » + nom est une façon littéraire de dire « sans », « s’il n’y avait pas eu » : Manon a tenu bon, et les plans ont été sauvés. « Malgré » voudrait dire qu’ils ont été perdus en dépit de ses efforts."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

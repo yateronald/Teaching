@@ -1,0 +1,92 @@
+{
+  "id": "dictation-brevet-17",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 17,
+  "seconds": 1200,
+  "theme": {
+    "en": "A story of the sea: the island seen from the village",
+    "fr": "Un récit de mer : l’île que l’on voit du village"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small rounded cobalt and cream island far away on a smooth sea, a cream lighthouse, one low broken wall and two small stylised goats on it, a little sailing boat with a coral sail heading towards it, a saffron sun low on the right, clear dawn light. One short headline in bold cream letters at the top: \"L’ÎLE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’île au loin",
+  "text": "Par temps clair, | l’île semblait si proche | que Simon croyait pouvoir la toucher. | Personne n’y vivait plus, | ni le gardien du phare | ni les pêcheurs, | et aucun bateau | ne s’y arrêtait. | « Si la mer est calme, | nous irons dimanche », | promit Wassila, | qui possédait un petit voilier. | Ils partirent à l’aube. | En débarquant, | le garçon chercha en vain | les palais | qu’il y avait imaginés. | Il ne trouva | que des murets écroulés, | des chèvres à demi sauvages | et un grand silence. | Pourtant, | il s’y sentit aussitôt chez lui. | Le soir, | sa tante Brigitte | lui demanda | s’il n’était pas déçu. | « Si, | un peu, | avoua-t-il. | Mais de là-bas, | c’est notre village | qui fait rêver. »",
+  "given": [
+    "Simon",
+    "Wassila",
+    "Brigitte"
+  ],
+  "traps": [
+    {
+      "word": "si proche",
+      "why": {
+        "en": "Here « si » is an adverb: it means « tellement » and makes the adjective « proche » stronger. It is written in one word.",
+        "fr": "Ici, « si » est un adverbe : il signifie « tellement » et renforce l’adjectif « proche ». Il s’écrit en un seul mot."
+      }
+    },
+    {
+      "word": "n’y vivait",
+      "why": {
+        "en": "« N’y » is « ne » + « y ». « Ne » belongs to the negation « personne… ne », and « y » stands for the island: nobody lived there.",
+        "fr": "« N’y », c’est « ne » + « y ». « Ne » appartient à la négation « personne… ne », et « y » remplace « sur l’île » : personne ne vivait là."
+      }
+    },
+    {
+      "word": "ni les pêcheurs",
+      "why": {
+        "en": "« Ni » links two people or things in a negative sentence: neither the keeper nor the fishermen. There is no place for « y » to stand for here, so it is one word.",
+        "fr": "« Ni » relie deux éléments dans une phrase négative : pas le gardien, pas les pêcheurs non plus. Aucun lieu n’est remplacé par « y » ici : on l’écrit en un seul mot."
+      }
+    },
+    {
+      "word": "s’y arrêtait",
+      "why": {
+        "en": "« S’y » is « se » + « y »: the verb is « s’arrêter », and « y » stands for the place. Check by changing the person: « je m’y arrêtais ».",
+        "fr": "« S’y », c’est « se » + « y » : le verbe est « s’arrêter », et « y » remplace le lieu. On vérifie en changeant de personne : « je m’y arrêtais »."
+      }
+    },
+    {
+      "word": "Si la mer est calme",
+      "why": {
+        "en": "This « si » introduces a condition. After it, French uses the present, « est », when the main verb is in the future: « nous irons ».",
+        "fr": "Ce « si » introduit une condition. Il est suivi du présent, « est », quand le verbe principal est au futur : « nous irons »."
+      }
+    },
+    {
+      "word": "imaginés",
+      "why": {
+        "en": "What had he imagined? The palaces: « qu’ » stands for « les palais », masculine plural, and comes before « avait ». « Palais » always ends in s, so look at « les ».",
+        "fr": "Qu’avait-il imaginé ? « Qu’ » remplace « les palais », masculin pluriel, et se trouve avant « avait ». « Palais » a toujours un s : c’est « les » qui indique le pluriel."
+      }
+    },
+    {
+      "word": "à demi sauvages",
+      "why": {
+        "en": "After « à demi », which never changes, the adjective agrees as usual with « des chèvres »: plural. There is no hyphen.",
+        "fr": "Après « à demi », qui est invariable, l’adjectif s’accorde normalement avec « des chèvres » : il est au pluriel. Il n’y a pas de trait d’union."
+      }
+    },
+    {
+      "word": "s’y sentit",
+      "why": {
+        "en": "The verb is « se sentir » and « y » means « on the island ». With « je », it would be « je m’y sentis »: this proves that you need « s’y ».",
+        "fr": "Le verbe est « se sentir » et « y » signifie « sur l’île ». Avec « je », on dirait « je m’y sentis » : c’est la preuve qu’il faut écrire « s’y »."
+      }
+    },
+    {
+      "word": "s’il",
+      "why": {
+        "en": "« Si » loses its i before « il » and « ils » only: « s’il ». Here it introduces an indirect question, after « lui demanda ».",
+        "fr": "« Si » perd son i devant « il » et « ils » seulement : « s’il ». Il introduit ici une question indirecte, après « lui demanda »."
+      }
+    },
+    {
+      "word": "Si, un peu",
+      "why": {
+        "en": "Here « si » replaces « oui »: it is the way to say yes to a negative question. It is always one word.",
+        "fr": "Ici, « si » remplace « oui » : on l’emploie pour répondre de façon positive à une question négative. Il s’écrit toujours en un mot."
+      }
+    }
+  ]
+}

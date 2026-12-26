@@ -1,0 +1,289 @@
+{
+  "id": "reading-delf-a1-2",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A1",
+  "n": 2,
+  "seconds": 1800,
+  "theme": {
+    "en": "A surprise dinner, a museum of old trams and buses, a gym in Dakar, a Sunday without cars",
+    "fr": "Un dîner surprise, un musée de vieux trams et de vieux bus, une salle de sport à Dakar, un dimanche sans voiture"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded old-fashioned tram in cream and coral on two short rails, a small cobalt bicycle with a saffron basket leaning against it, and in front a rolled saffron sports mat and a round cheese with one slice cut out, soft studio light. The tram has no number and no sign. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"LE VIEUX TRAM\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: a colleague’s message", "fr": "Exercice 1 : le message d’une collègue" },
+      "say": "Vous recevez ce message d’une collègue. Lisez le message, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "invitation",
+          "doc": {
+            "kind": "text",
+            "look": "email",
+            "title": "",
+            "meta": ["De : Irène", "Objet : Samedi, chez moi"],
+            "text": "Bonjour !\n\nSamedi, Victor a cinquante ans. Je prépare un dîner chez moi, mais c’est une surprise : ne dites rien au bureau !\n\nVous, venez à 19 h 30. Victor arrive à 20 h et on mange à 20 h 30. Je fais un poulet au citron et Luis apporte un gâteau. Est-ce que vous pouvez acheter un fromage ?\n\nDans ma rue, il n’y a pas de place pour les voitures. Mais le bus s’arrête devant ma porte !\n\nÀ samedi,\nIrène"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qu’on fête samedi ?",
+              "options": ["L’anniversaire de Victor.", "L’anniversaire d’Irène.", "Le nouveau travail de Luis."],
+              "points": 1,
+              "why": {
+                "en": "« Samedi, Victor a cinquante ans »: it is his birthday. The dinner is at Irène’s home, but it is for Victor.",
+                "fr": "« Samedi, Victor a cinquante ans » : c’est son anniversaire. Le dîner est chez Irène, mais il est pour Victor."
+              }
+            },
+            {
+              "q": "À quelle heure est-ce que vous arrivez chez Irène ?",
+              "options": ["À 19 h 30.", "À 20 h.", "À 20 h 30."],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "Irène writes « Vous, venez à 19 h 30 ». At « 20 h », Victor arrives, and dinner is at « 20 h 30 ».",
+                "fr": "Irène écrit : « Vous, venez à 19 h 30 ». À « 20 h », c’est Victor qui arrive, et on mange à « 20 h 30 »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous apportez ?",
+              "options": ["Un fromage.", "Un poulet.", "Un gâteau."],
+              "points": 1,
+              "why": {
+                "en": "Irène asks you « Est-ce que vous pouvez acheter un fromage ? » She cooks the chicken, and Luis brings the cake.",
+                "fr": "Irène vous demande : « Est-ce que vous pouvez acheter un fromage ? » Elle prépare le poulet, et Luis apporte le gâteau."
+              }
+            },
+            {
+              "q": "Vendredi, vous voyez Victor au bureau. Qu’est-ce que vous faites ?",
+              "options": ["Vous ne parlez pas du dîner.", "Vous l’invitez à dîner chez Irène.", "Vous lui donnez son gâteau."],
+              "points": 1.5,
+              "why": {
+                "en": "« C’est une surprise : ne dites rien au bureau ! » So you do not speak of the dinner. The cake is for Saturday.",
+                "fr": "« C’est une surprise : ne dites rien au bureau ! » Vous ne parlez donc pas du dîner. Le gâteau, c’est pour samedi."
+              }
+            },
+            {
+              "q": "Quelle est la bonne solution pour aller chez Irène ?",
+              "options": ["Prendre le bus.", "Prendre sa voiture.", "Prendre le tram."],
+              "points": 1.5,
+              "why": {
+                "en": "« Le bus s’arrête devant ma porte »: it is easy. By car, it is difficult: « il n’y a pas de place pour les voitures ». Irène does not speak of a tram.",
+                "fr": "« Le bus s’arrête devant ma porte » : c’est facile. En voiture, c’est difficile : « il n’y a pas de place pour les voitures ». Irène ne parle pas de tram."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a museum leaflet", "fr": "Exercice 2 : le dépliant d’un musée" },
+      "say": "Vous êtes en vacances à Bordeaux. Vous lisez ce dépliant à l’office de tourisme. Répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "museum",
+          "doc": {
+            "kind": "text",
+            "look": "leaflet",
+            "title": "Le Grand Hangar, musée des transports",
+            "text": "Montez dans un vieux bus, un petit avion et un tram de 1910 !\n\nOuvert de 10 h à 18 h, sauf le lundi\nVisite avec un guide à 14 h 30\n\nAdultes : 8 €\nEnfants de 6 à 12 ans : 4 €\nMoins de 6 ans : gratuit\n\nPour venir : descendez du tram à l’arrêt Quai des Grues. Marchez jusqu’au pont, puis prenez la rue à droite. Le musée est en face de l’école.\n\n• Photos : oui, mais sans flash\n• Vélos et grands sacs : à laisser à l’entrée\n• Café : dans un wagon de 1930"
+          },
+          "qs": [
+            {
+              "q": "Vous voulez visiter le musée avec un guide. À quelle heure est-ce que vous venez ?",
+              "options": ["À 10 h.", "À 14 h 30.", "À 18 h."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "« Visite avec un guide à 14 h 30 ». The museum opens at « 10 h » and closes at « 18 h ».",
+                "fr": "« Visite avec un guide à 14 h 30 ». Le musée ouvre à « 10 h » et il ferme à « 18 h »."
+              }
+            },
+            {
+              "q": "Vous voulez boire un thé. Où est-ce que vous allez ?",
+              "options": ["Dans un train.", "Dans un avion.", "Dans un bus."],
+              "points": 1,
+              "why": {
+                "en": "The café is « dans un wagon de 1930 »: a « wagon » is a part of a train. The bus and the plane are for the visit.",
+                "fr": "Le café est « dans un wagon de 1930 » : un « wagon », c’est une partie d’un train. Le bus et l’avion, c’est pour la visite."
+              }
+            },
+            {
+              "q": "Dans le musée, il est interdit…",
+              "options": ["d’utiliser le flash.", "de faire des photos.", "de monter dans l’avion."],
+              "points": 1,
+              "why": {
+                "en": "« Photos : oui, mais sans flash »: you can take photos, but you cannot use the flash. You can also get into the plane: « Montez dans un vieux bus, un petit avion… »",
+                "fr": "« Photos : oui, mais sans flash » : on peut faire des photos, mais on n’utilise pas le flash. On peut aussi monter dans l’avion : « Montez dans un vieux bus, un petit avion… »"
+              }
+            },
+            {
+              "q": "Vous descendez du tram et vous marchez. Vous êtes au pont. Qu’est-ce que vous faites ?",
+              "options": ["Vous tournez à droite.", "Vous traversez le pont.", "Vous reprenez le tram."],
+              "points": 1.5,
+              "why": {
+                "en": "At the bridge, « prenez la rue à droite ». You do not cross the bridge, and you took the tram before.",
+                "fr": "Au pont, « prenez la rue à droite ». On ne traverse pas le pont, et le tram, c’est avant."
+              }
+            },
+            {
+              "q": "Vous venez avec votre fils de huit ans. Combien est-ce que vous payez pour vous deux ?",
+              "options": ["4 €.", "8 €.", "12 €."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1.5,
+              "why": {
+                "en": "You pay « 8 € » and your son « 4 € », because he is between 6 and 12: that makes 12 €. It is free only for the « moins de 6 ans ».",
+                "fr": "Vous payez « 8 € » et votre fils « 4 € », parce qu’il a entre 6 et 12 ans : cela fait 12 €. C’est gratuit seulement pour les « moins de 6 ans »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: times and prices", "fr": "Exercice 3 : horaires et tarifs" },
+      "say": "Vous habitez à Dakar et vous voulez faire du sport. Lisez ce tableau, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "sport",
+          "doc": {
+            "kind": "table",
+            "look": "timetable",
+            "title": "Salle de sport Les Filaos",
+            "head": ["Activité", "Jours et heures", "Prix par mois", "Bon à savoir"],
+            "rows": [
+              ["Gymnastique", "Mardi et jeudi, 9 h – 10 h", "8 000 F", "Pour les plus de 60 ans, avec Odile"],
+              ["Danse", "Mercredi, 16 h – 17 h 30", "10 000 F", "Pour les enfants de 8 à 14 ans, avec Ndeye"],
+              ["Yoga", "Lundi et jeudi, 19 h – 20 h", "12 000 F", "Apportez votre tapis"],
+              ["Musculation", "Du lundi au samedi, 7 h – 21 h", "15 000 F", "Paul vous aide le matin"],
+              ["Basket", "Samedi et dimanche, 17 h – 19 h", "9 000 F", "Pour les adultes ; les ballons sont à l’accueil"]
+            ],
+            "note": "Étudiants : 2 000 F de moins par mois. Pour l’inscription, apportez une photo et votre carte d’identité."
+          },
+          "qs": [
+            {
+              "q": "Votre fille a dix ans. Quelle activité est pour elle ?",
+              "options": ["La danse.", "Le basket.", "La gymnastique."],
+              "points": 1,
+              "why": {
+                "en": "Dance is « pour les enfants de 8 à 14 ans ». Basketball is « pour les adultes », and gymnastics is for people over 60.",
+                "fr": "La danse est « pour les enfants de 8 à 14 ans ». Le basket est « pour les adultes », et la gymnastique est « pour les plus de 60 ans »."
+              }
+            },
+            {
+              "q": "Quelle activité est possible le dimanche ?",
+              "options": ["Le basket.", "La musculation.", "La danse."],
+              "points": 1,
+              "why": {
+                "en": "Basketball is « samedi et dimanche ». Weight training stops on Saturday: « du lundi au samedi ».",
+                "fr": "Le basket, c’est « samedi et dimanche ». La musculation s’arrête le samedi : « du lundi au samedi »."
+              }
+            },
+            {
+              "q": "Le jour de l’inscription, qu’est-ce que vous apportez ?",
+              "options": ["Une photo.", "Un tapis.", "Un ballon."],
+              "points": 1,
+              "why": {
+                "en": "« Pour l’inscription, apportez une photo et votre carte d’identité. » You need the mat later, for the yoga class, and the balls are already at the gym.",
+                "fr": "« Pour l’inscription, apportez une photo et votre carte d’identité. » Le tapis, c’est après, pour le cours de yoga, et les ballons sont déjà à la salle."
+              }
+            },
+            {
+              "q": "Vous travaillez jusqu’à 18 h. Quelle activité est possible pour vous le jeudi ?",
+              "options": ["Le yoga.", "La gymnastique.", "Le basket."],
+              "points": 1.5,
+              "why": {
+                "en": "On Thursday, yoga is in the evening: « 19 h – 20 h ». Gymnastics is on Thursday too, but at « 9 h », and basketball is at the weekend.",
+                "fr": "Le jeudi, le yoga est le soir : « 19 h – 20 h ». La gymnastique aussi est le jeudi, mais à « 9 h », et le basket est le week-end."
+              }
+            },
+            {
+              "q": "Vous êtes étudiant. Combien coûte le yoga, pour vous, par mois ?",
+              "options": ["8 000 F.", "10 000 F.", "12 000 F."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "Yoga costs « 12 000 F », and students pay « 2 000 F de moins »: that makes 10 000 F.",
+                "fr": "Le yoga coûte « 12 000 F », et les étudiants paient « 2 000 F de moins » : cela fait 10 000 F."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: an article", "fr": "Exercice 4 : un article" },
+      "say": "Vous lisez cet article sur Internet. Répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "town life",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Toute la ville à vélo",
+            "text": "À Saint-Étienne, chaque année, au mois de mai, il y a un dimanche sans voiture : c’est la journée du vélo.\n\nLe matin, Élodie répare les vieux vélos devant la mairie. À midi, tout le monde mange au parc. À 15 h, c’est la course des enfants. Arthur, sept ans, est très content : « J’ai le numéro 1 ! »\n\nYann, lui, habite à Lyon. Il fait soixante kilomètres à vélo pour venir. « Mais le soir, mes jambes disent non, dit-il. Alors, je rentre en train ! »\n\nVous n’avez pas de vélo ? La ville a cent vélos pour vous, à la gare. C’est gratuit : montrez votre carte d’identité et partez !",
+            "source": "Site de la ville"
+          },
+          "qs": [
+            {
+              "q": "La journée du vélo, c’est…",
+              "options": ["une fois par an.", "une fois par mois.", "tous les dimanches."],
+              "points": 1,
+              "why": {
+                "en": "« Chaque année, au mois de mai, il y a un dimanche sans voiture »: it is once a year, in May. It is not every month, and it is only one Sunday.",
+                "fr": "« Chaque année, au mois de mai, il y a un dimanche sans voiture » : c’est une fois par an, en mai. Ce n’est pas tous les mois, et c’est un seul dimanche."
+              }
+            },
+            {
+              "q": "Votre vieux vélo est cassé. Où est-ce qu’on peut le réparer ?",
+              "options": ["Devant la mairie.", "Au parc.", "À la gare."],
+              "points": 1,
+              "why": {
+                "en": "« Élodie répare les vieux vélos devant la mairie. » People eat in the park, and at the station you take one of the town’s bikes: nobody repairs yours there.",
+                "fr": "« Élodie répare les vieux vélos devant la mairie. » Au parc, on mange, et à la gare, on prend un vélo de la ville : on ne répare pas les vélos."
+              }
+            },
+            {
+              "q": "Quand est-ce qu’Arthur fait la course ?",
+              "options": ["Après le repas.", "Avant le repas.", "Tôt le matin."],
+              "points": 1.5,
+              "why": {
+                "en": "People eat « à midi », and the children’s race is « à 15 h »: it is after the meal. In the morning, Élodie repairs the bikes.",
+                "fr": "On mange « à midi », et la course des enfants est « à 15 h » : c’est donc après. Le matin, Élodie répare les vélos."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que Yann ne rentre pas à vélo ?",
+              "options": ["Il est trop fatigué.", "Son vélo est cassé.", "Il n’aime pas la nuit."],
+              "points": 1.5,
+              "why": {
+                "en": "Yann says « le soir, mes jambes disent non »: after sixty kilometres, he is tired. He does not say that his bike is broken.",
+                "fr": "Yann dit : « le soir, mes jambes disent non ». Après soixante kilomètres, il est fatigué. Et il ne parle pas de problème avec son vélo."
+              }
+            },
+            {
+              "q": "Vous n’avez pas de vélo. Quelle est la solution ?",
+              "options": ["Prendre un vélo à la gare.", "Acheter un vélo à la mairie.", "Demander un vélo à Élodie."],
+              "points": 2,
+              "why": {
+                "en": "« La ville a cent vélos pour vous, à la gare », and « c’est gratuit ». Élodie repairs bikes in front of the town hall; she does not lend or sell them.",
+                "fr": "« La ville a cent vélos pour vous, à la gare », et « c’est gratuit ». Devant la mairie, Élodie répare des vélos ; elle ne prête pas et ne vend pas de vélos."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

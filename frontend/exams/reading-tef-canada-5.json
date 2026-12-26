@@ -1,0 +1,1137 @@
+{
+ "id": "reading-tef-canada-5",
+ "skill": "reading",
+ "exam": "tef-canada",
+ "n": 5,
+ "seconds": 3600,
+ "theme": {
+  "en": "A parakeet that talks too much, a river open to swimmers again, a bus stop where no bus ever stops, meetings that never start on time",
+  "fr": "Une perruche trop bavarde, une rivière rendue aux nageurs, un arrêt où aucun bus ne passe, des réunions qui commencent toujours en retard"
+ },
+ "cover": "Still life of 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream: a stylised parakeet made of simple rounded shapes, saffron head and cobalt wings, standing on an open round-topped cage, a small bowl of seeds, a kitchen window frame, a rolled sheet of paper held by a drawing pin, a few stacked blocks like a balcony rail. One short headline in bold cream letters at the top, exactly: PERRUCHE TROUVÉE. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 7",
+    "fr": "Questions 1 à 7"
+   },
+   "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "parking",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "Place de parking à louer",
+      "meta": [
+       "Grenoble, quartier de l’Île-Verte"
+      ],
+      "text": "Place au premier sous-sol d’un immeuble calme, à deux minutes du tram. Le parking est surveillé jour et nuit.\n\n• Loyer : 75 € par mois\n• Prise pour voiture électrique : 20 € de plus par mois\n• Télécommande : 50 € de garantie, que je vous rends à la fin de la location\n\nLe premier mois et la garantie se paient le jour où je vous donne la télécommande.\n\nLa place est libre à partir du 1er octobre. Pour la visiter, envoyez-moi un message : je ne peux pas répondre au téléphone pendant mon travail."
+     },
+     "qs": [
+      {
+       "q": "Victor a une petite voiture à essence. Combien doit-il payer le jour où il reçoit la télécommande ?",
+       "options": [
+        "50 €",
+        "75 €",
+        "125 €",
+        "145 €"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "On the first day, he pays « le premier mois et la garantie »: 75 + 50 = 125 €. The 20 € are only for a « voiture électrique ».",
+        "fr": "Le premier jour, il paie « le premier mois et la garantie » : 75 + 50 = 125 €. Les 20 € sont seulement pour une « voiture électrique »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "night bus",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Bus de nuit au départ de la gare d’Angers",
+      "head": [
+       "Ligne",
+       "Direction",
+       "Soirs",
+       "Départs"
+      ],
+      "rows": [
+       [
+        "N1",
+        "Belle-Beille",
+        "Tous les soirs",
+        "23 h 30 et 0 h 30"
+       ],
+       [
+        "N2",
+        "La Roseraie",
+        "Jeudi, vendredi et samedi",
+        "0 h, 1 h et 2 h"
+       ],
+       [
+        "N3",
+        "Monplaisir",
+        "Vendredi et samedi",
+        "0 h 15 et 1 h 15"
+       ],
+       [
+        "N4",
+        "Avrillé",
+        "Du lundi au samedi",
+        "23 h 15"
+       ]
+      ],
+      "note": "Votre ticket de jour est aussi valable la nuit. Montez par la porte avant."
+     },
+     "qs": [
+      {
+       "q": "Mercredi soir, Yann arrive à la gare à 23 h 45. Quel bus peut-il encore prendre ?",
+       "options": [
+        "Le bus de Belle-Beille",
+        "Le bus de La Roseraie",
+        "Le bus de Monplaisir",
+        "Le bus d’Avrillé"
+       ],
+       "why": {
+        "en": "The N1 runs « tous les soirs », and its last bus leaves at « 0 h 30 ». On Wednesdays, the only other line is the N4, but its bus left at « 23 h 15 ».",
+        "fr": "La ligne N1 fonctionne « tous les soirs » et son dernier bus part à « 0 h 30 ». Le mercredi, la seule autre ligne est la N4, mais son bus est parti à « 23 h 15 »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "recycling",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Dans la cour : quatre bacs, quatre couleurs",
+      "text": "Chers voisins,\n\nDepuis lundi, nous trions nos déchets :\n• bac jaune : papiers, cartons pliés, bouteilles en plastique\n• bac vert : verre (pas après 21 h, à cause du bruit !)\n• bac marron : restes de cuisine\n• bac gris : tout le reste, dans un sac fermé\n\nPour les meubles et les vieux appareils, c’est différent : ne laissez rien dans la cour ! Donnez votre nom à la gardienne. La mairie vient les prendre le premier mardi du mois, devant votre porte.\n\nMerci à tous !\n\nLe conseil des habitants"
+     },
+     "qs": [
+      {
+       "q": "Un habitant ne veut plus de sa vieille table. Que doit-il faire ?",
+       "options": [
+        "En parler à la gardienne",
+        "La laisser à côté du bac gris",
+        "La descendre dans la cour un mardi",
+        "L’apporter à la mairie"
+       ],
+       "why": {
+        "en": "For furniture, « donnez votre nom à la gardienne »: the town comes to the door. Nothing must stay in the yard: « ne laissez rien dans la cour ».",
+        "fr": "Pour les meubles, « donnez votre nom à la gardienne » : la mairie vient à la porte. Rien ne doit rester en bas : « ne laissez rien dans la cour »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "wedding",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Manon et Luis"
+      ],
+      "text": "Chère famille, chers amis,\n\nSurprise ! Nous nous sommes mariés le 14 février à Montréal, avec nos parents et deux témoins. Il neigeait, nous étions huit et c’était très beau.\n\nMais un mariage sans vous n’est pas un vrai mariage ! Nous vous invitons donc à notre grande fête :\n\n**samedi 20 juin, à partir de midi, au bord du lac de Maine, à Angers.**\n\nAu programme : un pique-nique, de la musique et un match de ballon, les jeunes contre les moins jeunes. Nous préparons le repas. Apportez seulement une couverture et votre bonne humeur.\n\nRépondez-nous avant le 1er mai : nous devons connaître le nombre d’invités.\n\nNous vous embrassons,\nManon et Luis"
+     },
+     "qs": [
+      {
+       "q": "Que peut-on dire de la fête du 20 juin ?",
+       "options": [
+        "Elle a lieu après le mariage.",
+        "Elle a lieu au Canada.",
+        "Elle est réservée aux parents.",
+        "Elle est préparée par les invités."
+       ],
+       "why": {
+        "en": "They wrote « Nous nous sommes mariés le 14 février »: the wedding is already over. It took place in Montréal, but the party is in Angers, and « nous préparons le repas ».",
+        "fr": "Ils écrivent « Nous nous sommes mariés le 14 février » : le mariage est déjà passé. Il a eu lieu à Montréal, mais la fête est à Angers, et « nous préparons le repas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cycling",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Remise en selle : trois samedis pour reprendre confiance",
+      "meta": [
+       "Association Deux Roues et demie, Grenoble"
+      ],
+      "text": "Vous saviez très bien pédaler… il y a quinze ans. Depuis, votre vélo dort à la cave, et l’idée de rouler au milieu des voitures vous inquiète un peu ? Cet atelier est pour vous.\n\n• **Premier samedi** : on retrouve son équilibre dans une cour d’école, loin de la circulation.\n• **Deuxième samedi** : on sort en petit groupe dans les rues calmes du quartier.\n• **Troisième samedi** : un moniteur vous accompagne sur un trajet que vous faites vraiment, de chez vous à votre travail, par exemple.\n\nVélo et casque prêtés si besoin. Six participants au maximum, à partir de 18 ans. 45 € les trois séances.\n\nVous n’avez jamais appris ? Un autre cours a lieu le mercredi soir. Et si votre vélo est en mauvais état, passez d’abord nous voir au magasin."
+     },
+     "qs": [
+      {
+       "q": "À qui cet atelier s’adresse-t-il ?",
+       "options": [
+        "À des adultes qui n’osent plus circuler à vélo",
+        "À des adultes qui n’ont encore jamais fait de vélo",
+        "À des cyclistes qui veulent réparer leur vélo",
+        "À des enfants qui vont seuls à l’école"
+       ],
+       "why": {
+        "en": "They could ride « il y a quinze ans », but traffic « vous inquiète un peu »: they need confidence. Those who have « jamais appris » have another class, on Wednesdays.",
+        "fr": "Ces personnes savaient pédaler « il y a quinze ans », mais la circulation les « inquiète un peu » : il leur manque la confiance. Ceux qui n’ont « jamais appris » ont un autre cours, le mercredi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "lost pet",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Perruche trouvée !",
+      "text": "Mardi matin, une perruche verte à tête jaune s’est posée sur notre balcon, au quatrième étage, et elle est entrée dans la cuisine comme si elle habitait là. Elle va bien. La vétérinaire de la rue nous a prêté une cage, et nous avons acheté des graines.\n\nTrois personnes sont déjà venues nous dire : « C’est la mienne ! » Nous aimerions les croire toutes les trois… Mais cette perruche répète la même phrase du matin au soir, et son vrai propriétaire sait sûrement laquelle. Sonnez chez nous et dites-la-nous !\n\nSi personne n’a trouvé avant la fin du mois, nous la confierons à un refuge : nos deux chats commencent à la regarder avec un peu trop d’intérêt.\n\nFamille Girard, 12, rue du Port"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire la personne qui veut reprendre la perruche ?",
+       "options": [
+        "Citer les paroles préférées de l’oiseau",
+        "Présenter un papier de la vétérinaire",
+        "Se rendre au refuge à la fin du mois",
+        "Rembourser la cage et les graines"
+       ],
+       "why": {
+        "en": "The bird always says « la même phrase », and the owner must say which one: « dites-la-nous ! ». The refuge is only for the case where « personne n’a trouvé ».",
+        "fr": "L’oiseau dit toujours « la même phrase », et le propriétaire doit dire laquelle : « dites-la-nous ! ». Le refuge est prévu seulement si « personne n’a trouvé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "shared fridge",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Le frigo partagé, mode d’emploi",
+      "meta": [
+       "Maison de quartier des Érables, Montréal"
+      ],
+      "text": "Vous partez en voyage et il vous reste six yaourts ? Quelqu’un, dans le quartier, en fera son dessert !\n\n**Donner**\nÉcrivez la date sur une étiquette et rangez vos aliments dans le frigo. Nous acceptons les fruits, les légumes, le pain et les produits encore fermés. Pas de viande, pas de poisson, pas de plats faits à la maison.\n\n**Prendre**\nServez-vous, tout simplement. Personne ne vous demandera votre nom, ni ce que vous gagnez, ni ce que vous avez apporté. Pensez seulement à ceux qui viendront après vous.\n\n**Et si le frigo est vide ?**\nRevenez le mardi ou le vendredi, vers 17 h : les deux épiceries de la rue y déposent ce qu’elles n’ont pas vendu. Nos bénévoles, eux, passent chaque soir pour le ménage."
+     },
+     "qs": [
+      {
+       "q": "Comment ce service fonctionne-t-il ?",
+       "options": [
+        "Chacun prend ce qu’il veut, sans se justifier.",
+        "Chacun échange un aliment contre un autre.",
+        "Des bénévoles servent un repas chaque soir.",
+        "Les personnes inscrites reçoivent un panier."
+       ],
+       "why": {
+        "en": "« Servez-vous, tout simplement »: nobody asks your name, « ni ce que vous gagnez, ni ce que vous avez apporté ». So there is no exchange and no registration; the volunteers come every evening « pour le ménage ».",
+        "fr": "« Servez-vous, tout simplement » : personne ne demande votre nom, « ni ce que vous gagnez, ni ce que vous avez apporté ». Il n’y a donc ni échange ni inscription ; les bénévoles passent chaque soir « pour le ménage »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 8 to 17",
+    "fr": "Questions 8 à 17"
+   },
+   "say": "Choisissez le mot ou l’expression qui complète la phrase ou le texte.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "loose food",
+     "qs": [
+      {
+       "q": "Dans cette épicerie, les pâtes et le riz se vendent en vrac : on apporte ses bocaux et on paie ____ poids.",
+       "options": [
+        "au",
+        "du",
+        "en",
+        "par"
+       ],
+       "why": {
+        "en": "The fixed expression is « payer au poids », as in « vendre au kilo » or « louer au mois ». « Par » would need another noun: « deux euros par kilo ».",
+        "fr": "L’expression est « payer au poids », comme « vendre au kilo » ou « louer au mois ». « Par » s’emploie autrement : « deux euros par kilo »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "snow",
+     "qs": [
+      {
+       "q": "La neige a bloqué la route pendant deux jours, ____ les commerces du village n’ont pas été livrés.",
+       "options": [
+        "si bien que",
+        "même si",
+        "afin que",
+        "à moins que"
+       ],
+       "why": {
+        "en": "The shops received nothing because of the snow: « si bien que » introduces a result. « Afin que » would give an aim, and it needs the subjunctive.",
+        "fr": "Les commerces n’ont rien reçu à cause de la neige : « si bien que » introduit une conséquence. « Afin que » exprimerait un but et demande le subjonctif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "car hire",
+     "qs": [
+      {
+       "q": "Pour louer ce véhicule, vous devez être ____ du permis de conduire depuis au moins deux ans.",
+       "options": [
+        "titulaire",
+        "propriétaire",
+        "responsable",
+        "candidat"
+       ],
+       "why": {
+        "en": "One is « titulaire » of a licence, a diploma or a card. « Propriétaire » is for a thing that one owns: « propriétaire d’une voiture ».",
+        "fr": "On est « titulaire » d’un permis, d’un diplôme ou d’une carte. « Propriétaire » s’emploie pour un bien : « propriétaire d’une voiture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "company",
+     "qs": [
+      {
+       "q": "La direction a ____ un temps à fermer le site, puis elle a préféré le moderniser.",
+       "options": [
+        "songé",
+        "envisagé",
+        "prévu",
+        "projeté"
+       ],
+       "why": {
+        "en": "Only « songer » is built with « à »: « songer à fermer ». The three others are followed by « de »: « envisager de fermer », « prévoir de fermer ».",
+        "fr": "Seul « songer » se construit avec « à » : « songer à fermer ». Les trois autres verbes demandent « de » : « envisager de fermer », « prévoir de fermer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "building site",
+     "qs": [
+      {
+       "q": "Je doute que ces travaux ____ terminés avant l’été : le toit n’est même pas commencé.",
+       "options": [
+        "soient",
+        "sont",
+        "seront",
+        "seraient"
+       ],
+       "why": {
+        "en": "In an affirmative sentence, « douter que » takes the subjunctive: « soient ». « Seront » is tempting because the end is in the future, but one would say « je pense qu’ils seront ».",
+        "fr": "Dans une phrase affirmative, « douter que » demande le subjonctif : « soient ». « Seront » tente parce que la fin est à venir, mais il irait avec « je pense qu’ils seront »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "complaint",
+     "qs": [
+      {
+       "q": "Aucun justificatif n’étant parvenu à nos services, votre réclamation a été ____ sans suite.",
+       "options": [
+        "classée",
+        "rangée",
+        "donnée",
+        "posée"
+       ],
+       "why": {
+        "en": "« Classer sans suite » is the set phrase for a file that is closed with no action taken. One can « donner suite à une réclamation », but « donner sans suite » does not exist.",
+        "fr": "« Classer sans suite » est l’expression figée pour un dossier que l’on ferme sans aller plus loin. On peut « donner suite à une réclamation », mais « donner sans suite » ne se dit pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "repairs",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Réparer ou racheter ?",
+      "text": "Un téléphone qui ne s’allume plus, une machine à laver qui fuit… ____ (1) de les remplacer aussitôt, de plus en plus de gens cherchent quelqu’un qui saura les remettre en état. L’appareil dure quelques années de plus, et l’on évite une grosse dépense.\n\nMais la réparation n’en vaut pas toujours la ____ (2). Quand la facture dépasse la moitié du prix du neuf, les réparateurs eux-mêmes conseillent souvent d’acheter un autre appareil, si possible garanti longtemps."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Au lieu",
+        "À condition",
+        "Afin",
+        "À moins"
+       ],
+       "why": {
+        "en": "People have things repaired and do not replace them: « au lieu de » sets one choice against the other. « Afin de » would mean that they want to replace them.",
+        "fr": "Les gens font réparer et ne remplacent pas : « au lieu de » oppose les deux choix. « Afin de » voudrait dire qu’ils cherchent à remplacer l’appareil."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "peine",
+        "chance",
+        "raison",
+        "valeur"
+       ],
+       "why": {
+        "en": "The expression is « en valoir la peine », to be worth it. « Valeur » is close to the verb « valoir », but it is never used in this phrase.",
+        "fr": "L’expression est « en valoir la peine ». « Valeur » ressemble au verbe « valoir », mais ne s’emploie jamais dans cette expression."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "weather",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "L’odeur de la pluie",
+      "text": "On la sent parfois avant même la première goutte. L’eau n’y est pourtant pour ____ (1) : elle n’a pas d’odeur. Ce sont les plantes qui, par temps sec, laissent dans le sol des huiles que la pluie libère en frappant la terre. Le vent porte ce parfum au loin et annonce l’averse à ceux qui ne la voient pas encore.\n\nÀ la campagne, après un mois de sécheresse, l’odeur peut être saisissante. En ville, ____ (2), on la remarque à peine : presque partout, le béton a recouvert la terre."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "rien",
+        "personne",
+        "jamais",
+        "guère"
+       ],
+       "why": {
+        "en": "« N’y être pour rien » means not to be the cause of something: water « n’a pas d’odeur ». « Guère » cannot follow « pour » in this expression.",
+        "fr": "« N’y être pour rien » signifie ne pas être la cause de quelque chose : l’eau « n’a pas d’odeur ». « Guère » ne peut pas suivre « pour » dans cette expression."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "en revanche",
+        "par conséquent",
+        "en effet",
+        "de même"
+       ],
+       "why": {
+        "en": "In the country the smell is « saisissante », in town one notices it « à peine »: « en revanche » marks the contrast. « De même » would say that the two places are alike.",
+        "fr": "À la campagne, l’odeur est « saisissante », en ville on la remarque « à peine » : « en revanche » marque ce contraste. « De même » dirait que les deux lieux se ressemblent."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 18 to 22",
+    "fr": "Questions 18 à 22"
+   },
+   "say": "Lisez les quatre textes ou observez les quatre graphiques, puis choisissez celui qui correspond à la demande.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "street food",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Camion 1",
+        "text": "Sandwichs chauds à la marocaine : boulettes de bœuf ou légumes grillés, au choix, à 6,50 €. Notre cuisine est tout électrique : prévoyez une prise à moins de vingt mètres. Nous servons deux cents personnes à l’heure, avec le sourire."
+       },
+       {
+        "title": "Camion 2",
+        "text": "Currys de lentilles, de pois chiches ou d’aubergines : ici, ni viande ni poisson. Le camion produit lui-même son courant. Le repas complet, avec boisson et dessert, est à 11 €, ou à 10 € à partir de cent repas."
+       },
+       {
+        "title": "Camion 3",
+        "text": "Galettes cuites au gaz sous vos yeux : jambon, fromage, champignons ou œuf. Menu à 7,50 € avec une boisson et une crêpe au sucre. Nous apportons nos tables et nos lampes ; il ne nous faut qu’un terrain plat."
+       },
+       {
+        "title": "Camion 4",
+        "text": "Une seule spécialité, mais nous la faisons bien : la brochette de poulet au citron, cuite au feu de bois, avec ses frites maison. Menu à 6 € pour les enfants, à 8 € pour les adultes. Aucun branchement nécessaire."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Une école de Namur organise sa fête dans un pré sans électricité. Elle ne veut pas dépasser 8 € par personne, et plusieurs enfants ne mangent pas de viande. Quel camion doit-elle choisir ?",
+       "options": [
+        "Camion 1",
+        "Camion 2",
+        "Camion 3",
+        "Camion 4"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "The pancakes are « cuites au gaz », the set meal costs 7,50 € and there are cheese, mushrooms or eggs. The others need « une prise », cost at least 10 € or sell only « la brochette de poulet ».",
+        "fr": "Les galettes sont « cuites au gaz », le menu coûte 7,50 € et il y a du fromage, des champignons ou des œufs. Les autres ont besoin d’« une prise », coûtent au moins 10 € ou ne vendent que « la brochette de poulet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "easy walks",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Balade 1",
+        "text": "Quatre kilomètres tout plats le long du canal, sur un chemin goudronné. Un banc tous les deux cents mètres, des tables à l’ombre, des canards qui surveillent les paniers. Le départ se fait juste en face de la gare : on descend du train, et on y est."
+       },
+       {
+        "title": "Balade 2",
+        "text": "Le tour du petit lac se fait en une heure, sans la moindre côte, avec des tables au bord de l’eau et un arrêt de bus à cent mètres. Le sentier est plein de racines et de grosses pierres : oubliez tout ce qui roule."
+       },
+       {
+        "title": "Balade 3",
+        "text": "Un large chemin bien lisse suit la rivière jusqu’à une petite plage, où l’on peut déjeuner sur l’herbe. Bancs, jeux, marchand de glaces : tout y est. Le parking est gratuit, et heureusement, car aucun bus ne va jusque-là."
+       },
+       {
+        "title": "Balade 4",
+        "text": "Terminus du tram, trois cents mètres à pied, et vous voilà dans le parc du château. Allées bien plates, bancs partout, grand bassin plein de poissons rouges. On marche, on regarde, on se repose, mais on ne mange pas : un gardien y veille."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Dimanche, Malik sort avec sa fille de deux ans, en poussette, et sa mère, qui marche lentement. Il n’a pas de voiture et voudrait pique-niquer au bord de l’eau. Quelle balade lui conseillez-vous ?",
+       "options": [
+        "Balade 1",
+        "Balade 2",
+        "Balade 3",
+        "Balade 4"
+       ],
+       "fixed": true,
+       "answer": 0,
+       "why": {
+        "en": "A flat tarred path along the canal, benches, « des tables à l’ombre », and the start is « en face de la gare ». By the lake, one must forget « tout ce qui roule »; « aucun bus » goes to the river; in the castle park, « on ne mange pas ».",
+        "fr": "Un chemin plat et goudronné le long du canal, des bancs, « des tables à l’ombre », et le départ « en face de la gare ». Au lac, il faut oublier « tout ce qui roule » ; « aucun bus » ne va à la rivière ; dans le parc du château, « on ne mange pas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "travel insurance",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Formule 1",
+        "text": "Frais médicaux pris en charge jusqu’à 500 000 €, y compris pour les maladies déclarées à la signature. Annulation possible à tout moment, sans justificatif. Aucune limite d’âge. Cette formule couvre les voyages de quatre-vingt-dix jours au plus."
+       },
+       {
+        "title": "Formule 2",
+        "text": "Pour les séjours de deux à six mois. Souscription ouverte jusqu’à 80 ans. Vous renoncez à partir ? Vous n’avez pas à nous dire pourquoi. Toutes les maladies sont couvertes, hormis celles dont vous souffriez avant la signature du contrat."
+       },
+       {
+        "title": "Formule 3",
+        "text": "Un an de protection, quels que soient votre âge et votre état de santé, sous réserve d’un questionnaire médical rempli avec sincérité. En cas d’accident, de décès d’un proche ou de licenciement, l’annulation est remboursée, pièces à l’appui."
+       },
+       {
+        "title": "Formule 4",
+        "text": "Conçue pour les séjours de trois à huit mois. Affections anciennes couvertes, dès lors qu’elles ont été signalées à l’inscription. Vous changez d’avis ? Prévenez-nous avant le départ : nous remboursons 80 % du billet, sans poser de questions. Adhésion jusqu’à 75 ans."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Mme Keller, 71 ans, va passer quatre mois chez sa fille à Montréal. Elle est suivie depuis longtemps pour le cœur et ne le cache pas. Elle veut aussi pouvoir annuler sans avoir à se justifier. Quelle formule lui convient ?",
+       "options": [
+        "Formule 1",
+        "Formule 2",
+        "Formule 3",
+        "Formule 4"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "Old illnesses are covered if they were « signalées », the stay may last « trois à huit mois », and she can cancel « sans poser de questions ». The others stop at 90 days, leave out earlier illnesses or ask for proof, « pièces à l’appui ».",
+        "fr": "Les maladies anciennes sont couvertes si elles sont « signalées », le séjour peut durer « trois à huit mois » et l’on peut annuler « sans poser de questions ». Les autres s’arrêtent à 90 jours, excluent les maladies antérieures ou exigent des preuves, « pièces à l’appui »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "caricature",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Témoignage 1",
+        "text": "On me demande souvent si je cherche à faire mal. Je cherche à faire juste, et tant pis si le modèle m’en veut. Un portrait qui ne dérange personne ne dit rien. Les compliments de l’intéressé, d’ailleurs, je m’en méfie."
+       },
+       {
+        "title": "Témoignage 2",
+        "text": "Dans les mariages, je dessine à la chaîne, dix minutes par visage. Je grossis un menton, jamais une cicatrice. Mon seul juge, c’est celui qui a posé. S’il rit jaune, je déchire la feuille et je recommence à mes frais."
+       },
+       {
+        "title": "Témoignage 3",
+        "text": "Le public s’amuse, et c’est pour lui que je travaille. Le modèle, lui, découvre le dessin dans le journal, en même temps que tout le monde. En revanche, je relis dix fois ma légende : un mot de trop, et l’effet est perdu."
+       },
+       {
+        "title": "Témoignage 4",
+        "text": "Une caricature réussie, c’est d’abord une ressemblance ; le rire vient après, s’il vient. J’ai vu des gens pleurer devant leur portrait, et j’en étais plutôt fier. Le pire, c’est quand on me demande : « C’est qui ? »"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quatre dessinateurs parlent de la caricature. Pour lequel le dessin est-il raté si la personne représentée le prend mal ?",
+       "options": [
+        "Témoignage 1",
+        "Témoignage 2",
+        "Témoignage 3",
+        "Témoignage 4"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "« Rire jaune » is to laugh when one is hurt: this artist then tears up the drawing, for the only judge is « celui qui a posé ». Another one says the reverse: « tant pis si le modèle m’en veut ».",
+        "fr": "« Rire jaune », c’est rire alors qu’on est vexé : ce dessinateur déchire alors sa feuille, car le seul juge est « celui qui a posé ». Un autre dit le contraire : « tant pis si le modèle m’en veut »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "glaciers",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Graphique 1",
+        "chart": {
+         "type": "line",
+         "unit": "m",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          50,
+          105,
+          160,
+          160,
+          185,
+          205,
+          230,
+          250
+         ]
+        }
+       },
+       {
+        "title": "Graphique 2",
+        "chart": {
+         "type": "line",
+         "unit": "m",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          20,
+          40,
+          65,
+          95,
+          130,
+          130,
+          195,
+          265
+         ]
+        }
+       },
+       {
+        "title": "Graphique 3",
+        "chart": {
+         "type": "line",
+         "unit": "m",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          25,
+          50,
+          75,
+          75,
+          125,
+          180,
+          235,
+          295
+         ]
+        }
+       },
+       {
+        "title": "Graphique 4",
+        "chart": {
+         "type": "line",
+         "unit": "m",
+         "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+         ],
+         "values": [
+          20,
+          45,
+          75,
+          110,
+          150,
+          195,
+          245,
+          300
+         ]
+        }
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Ces graphiques montrent de combien de mètres quatre glaciers ont reculé depuis 2017. Lequel correspond à cette phrase : « Le glacier n’a connu qu’un court répit, en 2021 ; dès l’année suivante, il s’est remis à reculer, et bien plus vite qu’auparavant » ?",
+       "options": [
+        "Graphique 1",
+        "Graphique 2",
+        "Graphique 3",
+        "Graphique 4"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "« Un court répit, en 2021 »: the line stays at 75 m that year. « Bien plus vite »: it then climbs by 50 to 60 m a year, against 25 before. The others slow down after the pause, pause in 2023, or never pause at all.",
+        "fr": "« Un court répit, en 2021 » : la courbe reste à 75 m cette année-là. « Bien plus vite » : elle monte ensuite de 50 à 60 m par an, contre 25 avant. Les autres ralentissent après la pause, s’arrêtent en 2023 ou ne s’arrêtent jamais."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 23 to 32",
+    "fr": "Questions 23 à 32"
+   },
+   "say": "Lisez ces documents administratifs et professionnels, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "safety at work",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Mme Delorme, responsable de la sécurité",
+       "À : Tout le personnel",
+       "Objet : exercice d’évacuation de jeudi"
+      ],
+      "text": "Bonjour à toutes et à tous,\n\nMerci d’avoir participé à l’exercice de jeudi. Les 84 personnes présentes ont quitté le bâtiment en sept minutes. C’est mieux que l’an dernier (neuf minutes), mais notre objectif est de quatre.\n\nVoici ce que nous avons observé :\n• Au deuxième étage, une dizaine de personnes sont retournées chercher leur manteau ou leur ordinateur. C’est là que nous avons perdu le plus de temps.\n• La sortie côté jardin était bloquée par des cartons. Ils ont été enlevés le jour même.\n• Dans la salle de pause, on entendait mal l’alarme. Une seconde sonnerie y sera installée ce mois-ci.\n• Sur le parking, deux visiteurs attendaient sans que personne sache qui ils étaient.\n\nJe vous rappelle donc la règle : quand l’alarme sonne, on laisse tout et on sort. Si vous recevez quelqu’un, c’est à vous de l’accompagner dehors et de donner son nom au responsable d’étage.\n\nUn nouvel exercice aura lieu avant l’été. Cette fois, vous n’en connaîtrez pas la date !\n\nMme Delorme"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a surtout ralenti l’évacuation ?",
+       "options": [
+        "Des salariés ont voulu prendre leurs affaires.",
+        "Des salariés n’ont pas bien entendu l’alarme.",
+        "Des cartons empêchaient d’ouvrir une porte.",
+        "Des visiteurs ne trouvaient pas la sortie."
+       ],
+       "why": {
+        "en": "People went back for « leur manteau ou leur ordinateur », and « c’est là que nous avons perdu le plus de temps ». The boxes and the alarm were problems too, but not the main one.",
+        "fr": "Des personnes sont allées chercher « leur manteau ou leur ordinateur », et « c’est là que nous avons perdu le plus de temps ». Les cartons et l’alarme ont aussi posé problème, mais moins."
+       }
+      },
+      {
+       "q": "Que doit faire un salarié qui se trouve avec un visiteur quand l’alarme sonne ?",
+       "options": [
+        "Sortir avec lui et signaler sa présence",
+        "Le confier au responsable de son étage",
+        "L’envoyer seul attendre sur le parking",
+        "Le conduire dans la salle de pause"
+       ],
+       "why": {
+        "en": "He must « l’accompagner dehors » and « donner son nom au responsable d’étage ». He gives a name to this person, he does not leave the visitor with him.",
+        "fr": "Il doit « l’accompagner dehors » et « donner son nom au responsable d’étage ». Il donne un nom à ce responsable, il ne lui laisse pas le visiteur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "career change",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "Bilan de période d’immersion en entreprise",
+      "meta": [
+       "Stagiaire : Anaïs Ferrand, comptable",
+       "Lieu : boulangerie Kervella, Angers",
+       "Durée : deux semaines"
+      ],
+      "text": "**But de l’immersion**\nAprès onze ans dans un cabinet comptable, Mme Ferrand veut devenir boulangère. Avant de financer une formation de neuf mois, nous lui avons demandé de découvrir le métier sur le terrain.\n\n**Avis de l’entreprise**\nAnaïs est arrivée à 4 h tous les matins, sans un retard. Elle pose de bonnes questions et ne se vexe pas quand on la corrige. Ses gestes sont encore lents, mais cela s’apprend. J’étais plus inquiet pour son dos, car nos sacs pèsent 25 kilos : elle a tenu. Elle a même mis de l’ordre dans mes factures, ce que je ne lui avais pas demandé !\n\n**Avis de la stagiaire**\nJe savais que je me lèverais tôt. Je ne savais pas que les gens me manqueraient autant : au fournil, on travaille presque en silence et on n’entend les clients qu’à travers la porte. Je ne renonce pas ! Mais j’imagine maintenant une petite boutique où je cuirais le pain devant eux.\n\n**Suite à donner**\nProjet confirmé. Avant son inscription, Mme Ferrand passera trois jours dans une boulangerie dont le fournil est ouvert sur la salle de vente."
+     },
+     "qs": [
+      {
+       "q": "Quelle crainte le patron avait-il au sujet d’Anaïs ?",
+       "options": [
+        "Qu’elle ne soit pas assez solide",
+        "Qu’elle n’accepte pas les critiques",
+        "Qu’elle n’arrive pas à l’heure",
+        "Qu’elle ne travaille pas assez vite"
+       ],
+       "why": {
+        "en": "He was « inquiet pour son dos », because the bags weigh 25 kilos. She is still slow, but this does not worry him: « cela s’apprend ».",
+        "fr": "Il était « inquiet pour son dos », parce que les sacs pèsent 25 kilos. Elle est encore lente, mais cela ne l’inquiète pas : « cela s’apprend »."
+       }
+      },
+      {
+       "q": "Qu’est-ce que cette immersion a changé pour Anaïs ?",
+       "options": [
+        "L’idée qu’elle se fait de son futur travail",
+        "L’envie qu’elle avait de quitter son métier",
+        "La durée de la formation qu’elle va suivre",
+        "L’opinion qu’elle avait des horaires de nuit"
+       ],
+       "why": {
+        "en": "She missed the customers, so she now imagines a shop where she would bake « devant eux ». She still wants to change jobs (« Je ne renonce pas ! »), and she already knew that she would get up early.",
+        "fr": "Les clients lui ont manqué : elle imagine maintenant une boutique où elle cuirait le pain « devant eux ». Elle veut toujours changer de métier (« Je ne renonce pas ! ») et savait déjà qu’elle se lèverait tôt."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "street art",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Une fresque pour le 14, rue des Tisserands : appel à candidatures",
+      "meta": [
+       "Copropriété Les Tisserands et association Murs parlants, Lille"
+      ],
+      "text": "La façade nord de l’immeuble, sans fenêtre et grise depuis cinquante ans, mesure 18 mètres de haut. Les copropriétaires ont voté, à une courte majorité, pour la confier à un artiste. Les règles qui suivent tiennent compte des réserves exprimées lors de l’assemblée.\n\n**1. Le projet**\nLe sujet est libre, à l’exclusion de toute publicité. Afin de ne pas assombrir les logements d’en face, les fonds noirs ou très foncés seront écartés.\n\n**2. La sélection**\nUn jury de sept personnes, dont deux copropriétaires, retiendra trois esquisses. Chacune sera payée 600 €, qu’elle soit réalisée ou non. Les trois projets seront ensuite affichés un mois dans le hall. Les remarques des habitants seront transmises aux artistes, libres d’en tenir compte. Le choix final revient au jury.\n\n**3. Les droits**\nL’artiste reste l’auteur de son œuvre. La copropriété s’engage à la conserver telle quelle pendant dix ans, sauf si des travaux d’isolation ou de sécurité s’imposent ; l’artiste en serait alors averti trois mois à l’avance. Passé ces dix ans, elle pourra la recouvrir.\n\n**4. Les frais**\nL’échafaudage et l’assurance sont à la charge de l’association. L’artiste reçoit 9 000 €, peinture comprise ; tout dépassement est à ses frais.\n\nDate limite d’envoi : 31 janvier"
+     },
+     "qs": [
+      {
+       "q": "Quel rôle les habitants de l’immeuble jouent-ils dans le choix de la fresque ?",
+       "options": [
+        "Ils s’expriment, sans avoir le dernier mot.",
+        "Ils votent pour l’un des trois projets affichés.",
+        "Ils proposent un sujet à l’artiste sélectionné.",
+        "Ils peuvent exiger des changements de l’artiste."
+       ],
+       "why": {
+        "en": "Their remarks are passed on, but the artists are « libres d’en tenir compte » and « le choix final revient au jury ». There is no vote on the three projects.",
+        "fr": "Leurs remarques sont transmises, mais les artistes sont « libres d’en tenir compte » et « le choix final revient au jury ». Aucun vote n’est prévu sur les trois projets."
+       }
+      },
+      {
+       "q": "Dans quel cas la fresque pourrait-elle disparaître au bout de cinq ans ?",
+       "options": [
+        "Si le mur a besoin d’être mieux isolé",
+        "Si une majorité d’habitants le demande",
+        "Si l’artiste a dépassé son budget",
+        "Si elle assombrit les logements voisins"
+       ],
+       "why": {
+        "en": "The painting stays « pendant dix ans », except if « des travaux d’isolation ou de sécurité s’imposent ». Dark projects are refused from the start, not painted over later.",
+        "fr": "La fresque est conservée « pendant dix ans », sauf si « des travaux d’isolation ou de sécurité s’imposent ». Les projets sombres sont écartés dès le départ, pas effacés plus tard."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "student budget",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Fin de mois impossible ? Pensez au fonds de dépannage",
+      "meta": [
+       "Services aux étudiants, Montréal"
+      ],
+      "text": "Un employeur qui tarde à payer, un ordinateur qui rend l’âme en pleine session : il suffit parfois d’un coup dur pour mettre des études en péril. Le fonds de dépannage a été créé pour ces moments-là.\n\n**Ce qu’il finance**\nUne dépense urgente et ponctuelle, jusqu’à 800 $, une seule fois par année universitaire. Il ne remplace ni un prêt ni une bourse. Si l’argent vous manque tous les mois, un conseiller cherchera avec vous une solution plus durable.\n\n**Ce qu’on vous demandera**\n• vos trois derniers relevés bancaires ;\n• un budget mensuel, même approximatif, que vous pouvez remplir sur place avec notre aide ;\n• la preuve de la dépense (facture, lettre du propriétaire, etc.).\n\nVos notes n’entrent pas en ligne de compte, et votre faculté n’est pas informée de votre démarche.\n\n**Comment l’aide est versée**\nVous recevez une réponse dans les cinq jours ouvrables. Si elle est positive, nous réglons directement le propriétaire, le magasin ou la clinique. Vous n’avez rien à rembourser. Nous vous invitons simplement, si votre situation le permet un jour, à donner à votre tour ce que vous voudrez : un tiers du fonds provient d’anciens étudiants que nous avons aidés."
+     },
+     "qs": [
+      {
+       "q": "Dans quelle situation ce fonds est-il prévu ?",
+       "options": [
+        "Quand une dépense soudaine ne peut pas attendre",
+        "Quand les dépenses dépassent toujours les revenus",
+        "Quand une demande de bourse vient d’être refusée",
+        "Quand les résultats d’un étudiant sont en baisse"
+       ],
+       "why": {
+        "en": "It pays for « une dépense urgente et ponctuelle », after « un coup dur ». If money is short « tous les mois », the student is sent to an adviser, and the fund does not take the place of « une bourse ».",
+        "fr": "Il paie « une dépense urgente et ponctuelle », après « un coup dur ». Si l’argent manque « tous les mois », l’étudiant voit un conseiller, et le fonds ne remplace pas « une bourse »."
+       }
+      },
+      {
+       "q": "Que peut-on dire de la somme accordée ?",
+       "options": [
+        "Elle n’est pas remise à l’étudiant lui-même.",
+        "Elle doit être rendue par l’étudiant plus tard.",
+        "Elle peut être versée deux fois la même année.",
+        "Elle est versée à l’étudiant en cinq jours."
+       ],
+       "why": {
+        "en": "« Nous réglons directement le propriétaire, le magasin ou la clinique »: the student never receives the money. He has « rien à rembourser »; giving later is only an invitation.",
+        "fr": "« Nous réglons directement le propriétaire, le magasin ou la clinique » : l’étudiant ne reçoit jamais l’argent. Il n’a « rien à rembourser » ; donner plus tard est une simple invitation."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "everyday courage",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Prix Vies ordinaires : rapport du jury",
+      "meta": [
+       "Fondation des Deux Rives, Bordeaux"
+      ],
+      "text": "Le règlement du prix invitait à distinguer « un acte de courage accompli dans la vie de tous les jours ». Le jury s’est vite aperçu que les 212 dossiers reçus prenaient ce mot dans des sens que rien, ou presque, ne réunissait.\n\nLa plupart rendaient hommage à des personnes éprouvées par la maladie, le deuil ou la pauvreté. Leur lecture nous a émus ; elle nous a aussi embarrassés. Supporter avec dignité ce que l’on n’a pas choisi force l’admiration, mais est-ce encore du courage, là où aucune autre voie n’était ouverte ? Nous n’avons pas prétendu trancher. Il nous fallait cependant un critère, et nous avons retenu celui-ci : la personne aurait pu se taire, ou s’abstenir, sans que nul lui en fît reproche.\n\nÀ cette aune, une dizaine de dossiers se détachaient. Nous avons choisi celui d’Antoine Grandin, technicien, qui s’est aperçu un dimanche soir qu’il avait mal réglé un ascenseur. Aucun incident n’était survenu, et un contrôle prévu trois semaines plus tard lui aurait permis de corriger discrètement son erreur. Il a fait arrêter l’appareil dans l’heure, puis a écrit lui-même aux habitants pour leur en donner la raison.\n\nCertains d’entre nous ont objecté que l’on récompensait ainsi une faute. C’est exact : sans faute, il n’y aurait pas eu d’aveu. Mais il est plus aisé de signaler l’erreur d’un collègue que la sienne, et le geste, à la réflexion, n’en a que plus de prix.\n\nNous suggérons enfin que le règlement soit précisé avant la prochaine édition. Faute de dire ce qu’il récompense, ce prix s’expose à mettre en concurrence des peines qui ne se comparent pas.\n\nPour le jury, I. Carpentier"
+     },
+     "qs": [
+      {
+       "q": "Quel critère le jury a-t-il finalement retenu ?",
+       "options": [
+        "Le candidat devait avoir été libre de ne rien faire.",
+        "Le candidat devait avoir surmonté une lourde épreuve.",
+        "Le candidat devait avoir agi à l’insu de tout le monde.",
+        "Le candidat devait n’avoir commis lui-même aucune faute."
+       ],
+       "why": {
+        "en": "The person « aurait pu se taire, ou s’abstenir »: there had to be a real choice. Bearing an illness or a loss « force l’admiration », but there « aucune autre voie n’était ouverte ».",
+        "fr": "La personne « aurait pu se taire, ou s’abstenir » : il fallait un vrai choix. Supporter la maladie ou le deuil « force l’admiration », mais là, « aucune autre voie n’était ouverte »."
+       }
+      },
+      {
+       "q": "Comment le rapport répond-il à l’objection de certains membres du jury ?",
+       "options": [
+        "Il l’admet, mais y trouve un argument de plus.",
+        "Il la rejette, car la faute était sans gravité.",
+        "Il la partage et regrette en partie son choix.",
+        "Il l’écarte, faute de temps pour en débattre."
+       ],
+       "why": {
+        "en": "« C’est exact », says the report, but owning up to one’s own mistake is harder, so the act « n’en a que plus de prix »: the objection becomes a reason to reward it. There is no regret.",
+        "fr": "« C’est exact », dit le rapport, mais avouer sa propre erreur est plus difficile, et le geste « n’en a que plus de prix » : l’objection devient une raison de le récompenser. Il n’y a aucun regret."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 33 to 40",
+    "fr": "Questions 33 à 40"
+   },
+   "say": "Lisez ces articles de presse, puis répondez aux deux questions posées sur chacun.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "river",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le drapeau de onze heures",
+      "source": "Magazine Rivières et Villages",
+      "text": "Chaque matin d’été, à huit heures, Moussa, employé de la commune, remplit un petit flacon dans la rivière, le glisse dans une glacière et file au laboratoire. À onze heures, il hisse un drapeau. Vert, on se baigne ; rouge, on regarde. À Brévault, un village de 1 800 habitants à une demi-heure d’Angers, l’eau a été rendue aux nageurs il y a trois ans, après quarante-quatre ans d’interdiction.\n\nElle n’est pourtant pas devenue pure du jour au lendemain. Par temps sec, les analyses sont excellentes. Mais qu’un orage éclate, et les égouts débordent : il faut alors patienter deux jours, parfois trois. L’été dernier, le drapeau est resté rouge dix-neuf jours sur soixante-deux. « Au début, on me le reprochait comme si j’avais commandé la pluie, raconte Moussa. Maintenant, on me demande ce qu’attend la commune pour réparer la conduite de la rue Basse. »\n\nC’est peut-être là le résultat le plus inattendu. Tant que la rivière n’était qu’un décor, personne ne s’inquiétait de ce qu’on y versait. Depuis que les enfants y plongent, les réunions sur les eaux usées, jadis désertes, se tiennent dans une salle pleine. Deux éleveurs ont planté des haies le long de leurs prés. Quant au conseil municipal, il a voté en une soirée des travaux repoussés depuis quinze ans.\n\nTout le monde n’applaudit pas. Paulette Guérin, 83 ans, a appris à nager ici bien avant l’interdiction. Les bouées, les horaires, le ponton tout neuf, très peu pour elle : « On nous a rendu une piscine. » Elle vient quand même, tous les matins à sept heures, un peu plus haut, derrière les saules. Elle n’attend pas le drapeau. Moussa fait semblant de ne pas la voir."
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que la baignade a changé à Brévault, d’après l’article ?",
+       "options": [
+        "Les habitants veillent désormais sur leur rivière.",
+        "L’eau y reste propre, même les jours d’orage.",
+        "Les éleveurs ont dû renoncer à une partie des prés.",
+        "Les baigneurs en veulent à Moussa quand il pleut."
+       ],
+       "why": {
+        "en": "Before, « personne ne s’inquiétait de ce qu’on y versait »; today the meetings are full and the works are voted. People did blame Moussa for the rain, but only « au début ».",
+        "fr": "Avant, « personne ne s’inquiétait de ce qu’on y versait » ; aujourd’hui, les réunions sont pleines et les travaux sont votés. On reprochait la pluie à Moussa, mais seulement « au début »."
+       }
+      },
+      {
+       "q": "Que regrette Paulette Guérin ?",
+       "options": [
+        "La liberté de la baignade d’autrefois",
+        "Le calme du temps de l’interdiction",
+        "L’absence d’une vraie piscine au village",
+        "L’accès des enfants à la rivière"
+       ],
+       "why": {
+        "en": "Buoys, opening hours, a new pontoon: for her, « on nous a rendu une piscine ». She learned to swim here « bien avant l’interdiction », and she still goes in without waiting for the flag.",
+        "fr": "Des bouées, des horaires, un ponton neuf : pour elle, « on nous a rendu une piscine ». Elle a appris à nager « bien avant l’interdiction » et se baigne encore sans attendre le drapeau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "a bus stop without a bus",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Ligne 14, direction Centre",
+      "text": "Devant la résidence Les Hirondelles, à Gatineau, il y a un banc, un abri vitré et un panneau : ligne 14, direction Centre. Rien ne manque, sauf le bus. Il n’en est jamais passé un seul.\n\nL’idée vient de Samir Blondeau, infirmier. Presque tous les résidents ont des troubles de la mémoire. En fin d’après-midi, quand la lumière baisse, certains s’agitent : ils doivent absolument rentrer, leurs enfants les attendent à la sortie de l’école. « Les enfants ont soixante ans, sourit-il. Avant, nous leur expliquions la vérité. Ils ne nous croyaient pas, et ils avaient encore plus peur. Deux fois, il a fallu les chercher dans tout le quartier. »\n\nIl avait remarqué que ceux qui s’échappaient allaient toujours vers un arrêt de bus. La ville lui en a donné un vieux, dont elle ne voulait plus. Désormais, on s’y assied, on surveille le coin de la rue. Un employé arrive, parle du temps qu’il fait, s’étonne du retard. Au bout de dix minutes, l’inquiétude est passée, souvent le projet aussi, et l’on rentre boire un thé.\n\nTout le monde n’a pas applaudi. « On se moquait de mon père, voilà ce que j’ai pensé », raconte Hélène Courchesne. Un soir, elle s’est pourtant assise à côté de lui, sur le banc. Il lui a parlé de sa première voiture, d’un chien, d’une fille qu’il avait, paraît-il, et qui était très têtue. « Dans sa chambre, il regardait le mur. Là, nous regardions tous les deux la route. Nous n’avions pas bavardé ainsi depuis trois ans. »\n\nElle revient maintenant chaque jeudi. Elle a même affiché un horaire, pour faire plus vrai. Son père, qui a conduit des autobus toute sa vie, l’a étudié avec soin. Il trouve que cette ligne est très mal organisée.",
+      "source": "Magazine Villes et visages"
+     },
+     "qs": [
+      {
+       "q": "Dans quel but cet arrêt de bus a-t-il été installé ?",
+       "options": [
+        "Pour calmer des résidents qui veulent partir",
+        "Pour aider les familles à venir plus souvent",
+        "Pour rappeler à un résident son ancien métier",
+        "Pour habituer les résidents à sortir seuls"
+       ],
+       "why": {
+        "en": "In the late afternoon, some residents « doivent absolument rentrer »; on the bench, after ten minutes, « l’inquiétude est passée ». No bus ever comes for the families, an employee keeps the residents company, and the former driver is only one of them.",
+        "fr": "En fin d’après-midi, certains « doivent absolument rentrer » ; sur le banc, au bout de dix minutes, « l’inquiétude est passée ». Aucun bus n’amène les familles, un employé vient tenir compagnie aux résidents, et l’ancien conducteur n’est que l’un d’entre eux."
+       }
+      },
+      {
+       "q": "Qu’est-ce qui a fait changer Hélène Courchesne d’avis ?",
+       "options": [
+        "Elle y a retrouvé le plaisir de parler avec son père.",
+        "Elle a vu que son père avait cessé de s’échapper.",
+        "Elle a compris que son père n’était pas dupe du jeu.",
+        "Elle a appris que son père avait choisi cet endroit."
+       ],
+       "why": {
+        "en": "« Nous n’avions pas bavardé ainsi depuis trois ans »: on the bench, her father talks, whereas « dans sa chambre, il regardait le mur ». Nothing says that he used to run away, and he believes in the bus line so well that he criticises its timetable.",
+        "fr": "« Nous n’avions pas bavardé ainsi depuis trois ans » : sur le banc, son père parle, alors que « dans sa chambre, il regardait le mur ». Rien ne dit qu’il s’échappait, et il croit si bien à cette ligne qu’il en critique l’horaire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "punctuality",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un euro de retard",
+      "source": "Magazine Horizons",
+      "text": "Pendant huit mois, la sociologue Noémie Laroche a suivi les réunions d’une entreprise de Lyon, un chronomètre dans la poche. De son rapport, la direction attendait un remède aux retards. Elle y a surtout trouvé un portrait d’elle-même.\n\nCar si aucune réunion ne commence à l’heure, on n’y est pas en retard n’importe comment. Les stagiaires ont cinq minutes d’avance, les chefs d’équipe arrivent à l’heure dite, les directeurs un quart d’heure après. Nul ne l’a décidé, chacun le sait. Et le même quart d’heure change de nom selon celui qui l’inflige : chez l’un, c’est un agenda chargé ; chez l’autre, un manque de sérieux. « Faire attendre, résume la chercheuse, c’est disposer du temps d’autrui sans avoir à le demander. »\n\nLa direction a cru bien faire en instituant une amende : un euro par retard. Les retards ont augmenté. Les cadres, qui jusque-là bredouillaient au moins une excuse, glissaient désormais leur pièce dans la boîte avec bonne humeur, parfois d’avance pour la semaine. L’impolitesse était devenue un tarif, et un tarif très abordable. Les employés les moins bien payés, eux, arrivaient encore plus tôt.\n\nLa boîte a disparu au printemps. On l’a remplacée par une règle que Noémie Laroche avait glissée, sans illusion, dans une note de bas de page : à l’heure prévue, on ferme la porte et l’on commence, quel que soit l’absent. Le premier lundi, le directeur général a manqué la moitié d’une décision qui le concernait. Depuis, on l’a vu courir dans les couloirs.\n\nReste le rapport lui-même. Le personnel, qui en a fourni la matière, ne l’a toujours pas reçu. La direction assure qu’il sera diffusé et qu’elle attend simplement le bon moment. Elle n’a pas précisé lequel."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi les retards ont-ils augmenté après la création de l’amende ?",
+       "options": [
+        "Payer dispensait les retardataires de toute gêne.",
+        "Les cadres refusaient de payer comme les autres.",
+        "Les employés ne pouvaient pas payer une telle somme.",
+        "La direction oubliait de réclamer l’argent aux absents."
+       ],
+       "why": {
+        "en": "The managers used to mumble « une excuse »; now they pay « avec bonne humeur », as « un tarif très abordable ». They bought the right to be late, far from refusing to pay.",
+        "fr": "Les cadres bredouillaient « une excuse » ; désormais, ils paient « avec bonne humeur » « un tarif très abordable ». Loin de refuser l’amende, ils achètent le droit d’être en retard."
+       }
+      },
+      {
+       "q": "Que laisse entendre l’auteur dans le dernier paragraphe ?",
+       "options": [
+        "La direction continue de faire attendre les autres.",
+        "La direction a enfin appris à respecter les horaires.",
+        "La direction trouve le rapport encore incomplet.",
+        "La direction craint de manquer de temps pour le lire."
+       ],
+       "why": {
+        "en": "The staff « ne l’a toujours pas reçu », and nobody knows until when: « Elle n’a pas précisé lequel ». After a report on those who make others wait, the irony is clear. Nothing says that the report has to be completed.",
+        "fr": "Le personnel « ne l’a toujours pas reçu » et ne sait pas jusqu’à quand il attendra : « Elle n’a pas précisé lequel ». Après un rapport sur ceux qui font attendre, l’ironie est nette. Rien ne dit que le rapport est à compléter."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "childhood",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« Mangé une poire »",
+      "source": "Revue Page à page",
+      "text": "En 1951, Odile Tessier a neuf ans et tient un carnet. « Jeudi. Rien. Mangé une poire. » En 2009, devenue romancière, elle publie le récit de la même année : l’odeur du préau, la honte d’un manteau retourné, la lumière d’octobre et « cette certitude, déjà, que je partirais ». Une exposition, à Lausanne, réunit les deux textes dans une même vitrine, et l’on passe de l’un à l’autre avec un léger vertige.\n\nLe lecteur, bien sûr, préfère le second : il y entend une enfance. Dans le premier, il n’y a qu’une enfant. Elle compte ses billes, recopie le prix d’un vélo, note qu’il pleut. De la gêne de ses parents, dont le livre fera son grand sujet, pas un mot, sinon ceci, qu’elle ne commente pas : « Papa a vendu l’horloge. »\n\nOn aurait tort d’en conclure que la romancière a menti. Elle s’en explique dans un entretien projeté à côté : les mots lui manquaient à neuf ans, les souvenirs lui manquent à soixante-sept, et il faut bien écrire entre ces deux ignorances. Soit. Mais ce compromis a un gagnant. C’est toujours l’adulte qui tient la plume, et il prête volontiers à l’enfant les qualités dont il est fier : un petit être lucide, sensible, un peu seul. Cherchez, parmi les jeunes héros de nos bibliothèques, celui qui s’est bien amusé et n’a rien remarqué.\n\nAu bout de la salle, une table, des crayons et une consigne pour les moins de douze ans : « Raconte ta journée. » Onze feuilles étaient déjà accrochées au mur, et des parents attendris y cherchaient un poète. L’une d’elles disait : « On est allés au musée. C’était long. » Je me suis surpris à admirer la sobriété du style, l’audace de ce point final. Puis je suis sorti, assez peu fier de moi."
+     },
+     "qs": [
+      {
+       "q": "Que reproche l’auteur aux récits d’enfance écrits par des adultes ?",
+       "options": [
+        "Ils font de l’enfant un portrait flatteur de l’adulte.",
+        "Ils rapportent des événements inventés de toutes pièces.",
+        "Ils passent sous silence les soucis d’argent des parents.",
+        "Ils s’attardent sur des détails sans le moindre intérêt."
+       ],
+       "why": {
+        "en": "The adult « prête volontiers à l’enfant les qualités dont il est fier ». The author does not speak of lies: « On aurait tort d’en conclure que la romancière a menti. » And money worries are the « grand sujet » of the book.",
+        "fr": "L’adulte « prête volontiers à l’enfant les qualités dont il est fier ». L’auteur ne parle pas de mensonge : « On aurait tort d’en conclure que la romancière a menti. » Et la gêne des parents est le « grand sujet » du livre."
+       }
+      },
+      {
+       "q": "Pourquoi l’auteur sort-il « assez peu fier » de lui ?",
+       "options": [
+        "Il a cédé au travers qu’il venait de dénoncer.",
+        "Il s’est ennuyé autant que les jeunes visiteurs.",
+        "Il a lu des textes qui n’étaient pas pour lui.",
+        "Il a jugé trop vite le livre de la romancière."
+       ],
+       "why": {
+        "en": "He catches himself admiring « la sobriété du style » in a plain « C’était long ». Like the « parents attendris », and like the adults he has just criticised, he lends an adult’s talent to a child who was simply bored.",
+        "fr": "Il se surprend à admirer « la sobriété du style » dans un simple « C’était long ». Comme les « parents attendris », et comme les adultes qu’il vient de critiquer, il prête un talent d’adulte à un enfant qui s’ennuyait, voilà tout."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

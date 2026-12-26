@@ -16,6 +16,7 @@ import { UI } from '../../ui';
 import { practicePath } from '../meta';
 import { practiceListJsonLd } from '../schema';
 import { SkillTabs } from '../parts';
+import { SeriesStrip } from '../exams/SeriesStrip';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
 import { ListeningCover } from './ListeningCover';
 import { EarSection } from '../ear/EarSection';
@@ -179,6 +180,8 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
           ))}
         </div>
       </nav>
+
+      <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="listening" /></div>
 
       {/* ── Track 1: Everyday Dialogues ── */}
       <DialogueSection lang={lang} hidden={mounted && track !== 'all' && track !== 'dialogues'} />

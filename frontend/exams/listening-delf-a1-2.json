@@ -1,0 +1,296 @@
+{
+  "id": "listening-delf-a1-2",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "A1",
+  "n": 2,
+  "seconds": 900,
+  "theme": {
+    "en": "A picnic by the lake, a late plane, a meeting room to prepare, five moments of the day",
+    "fr": "Un pique-nique près du lac, un avion en retard, une salle de réunion à préparer, cinq moments de la journée"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: an open cream picnic basket on a small saffron blanket, with a rounded coral bottle, a triangular sandwich and a cobalt cup, a small cream aeroplane resting on a cobalt block behind it, and a single coral office chair, soft studio light. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"PIQUE-NIQUE\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A message from a friend", "fr": "Exercice 1 – Le message d’un ami" },
+      "say": "Un ami vous laisse ce message sur votre téléphone. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 4,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "leisure",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "Luis invites a friend to a picnic", "fr": "Luis invite un ami à un pique-nique" },
+            "lines": [
+              { "v": "m2", "t": "Salut, c’est Luis ! Dimanche, avec Anaïs, on fait un pique-nique au parc, à côté du lac. Tu viens ? Anaïs prépare des sandwichs, et moi, j’achète les boissons. Toi, tu peux faire un dessert ? Et s’il pleut, pas de problème, on mange chez nous ! Envoie-moi un message avant vendredi, parce que je fais les courses samedi. Mais n’appelle pas : au travail, je ne réponds jamais. Allez, salut !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quel jour est le pique-nique ?",
+              "options": ["Dimanche.", "Samedi.", "Vendredi."],
+              "points": 1,
+              "why": {
+                "en": "Luis says « Dimanche, avec Anaïs, on fait un pique-nique ». On Saturday, he does the shopping, and you must answer him before Friday.",
+                "fr": "Luis dit : « Dimanche, avec Anaïs, on fait un pique-nique ». Samedi, il fait les courses, et vous répondez avant vendredi."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous devez préparer ?",
+              "options": ["Un dessert.", "Des sandwichs.", "Des boissons."],
+              "points": 1,
+              "why": {
+                "en": "Luis asks you « Toi, tu peux faire un dessert ? » Anaïs makes the sandwiches, and Luis buys the drinks.",
+                "fr": "Luis vous demande : « Toi, tu peux faire un dessert ? » Anaïs prépare les sandwichs, et Luis achète les boissons."
+              }
+            },
+            {
+              "q": "Dimanche, il pleut. Où mangez-vous ?",
+              "options": ["Chez Luis.", "Chez vous.", "Au parc."],
+              "points": 1,
+              "why": {
+                "en": "If it rains, « on mange chez nous »: Luis is speaking, so « chez nous » is the home of Luis and Anaïs. The park is for a day without rain.",
+                "fr": "S’il pleut, « on mange chez nous » : c’est Luis qui parle, alors « chez nous », c’est chez Luis et Anaïs. Le parc, c’est quand il ne pleut pas."
+              }
+            },
+            {
+              "q": "Comment est-ce que vous répondez à Luis ?",
+              "options": ["Vous écrivez un message.", "Vous téléphonez à son bureau.", "Vous passez chez lui samedi."],
+              "points": 1,
+              "why": {
+                "en": "Luis says « Envoie-moi un message ». Do not phone him: « n’appelle pas », because he never answers at work.",
+                "fr": "Luis dit : « Envoie-moi un message ». Il ne faut pas téléphoner : « n’appelle pas », parce qu’il ne répond jamais au travail."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – An announcement at the airport", "fr": "Exercice 2 – Une annonce à l’aéroport" },
+      "say": "Vous êtes à l’aéroport de Bordeaux. Vous allez à Dakar. Vous écoutez cette annonce. Lisez les questions, écoutez l’annonce, puis répondez.",
+      "points": 5,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "transport",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "station",
+            "scene": { "en": "An announcement about a late flight, at the airport", "fr": "Une annonce pour un vol en retard, à l’aéroport" },
+            "lines": [
+              { "v": "f4", "t": "Votre attention, s’il vous plaît. Le vol de quatorze heures pour Dakar est en retard, à cause du vent. L’avion part à seize heures trente. Vous pouvez manger un sandwich gratuit au café du premier étage. Montrez votre billet, le passeport n’est pas nécessaire. Pour les enfants, il y a une salle de jeux, porte cinq. À seize heures, allez à la porte huit, avec vos bagages. Merci !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi l’avion est-il en retard ?",
+              "options": ["À cause du vent.", "À cause de la pluie.", "À cause de la neige."],
+              "points": 1,
+              "why": {
+                "en": "The plane is late « à cause du vent », because of the wind. The announcement does not speak of rain or snow.",
+                "fr": "L’avion est en retard « à cause du vent ». L’annonce ne parle pas de pluie, et elle ne parle pas de neige."
+              }
+            },
+            {
+              "q": "À quelle heure part l’avion ?",
+              "options": ["À 14 h.", "À 16 h.", "À 16 h 30."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "« L’avion part à seize heures trente. » « Quatorze heures » is the old time, and « à seize heures » you go to the gate.",
+                "fr": "« L’avion part à seize heures trente. » « Quatorze heures », c’est l’ancienne heure, et « à seize heures », vous allez à la porte."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous montrez au café ?",
+              "options": ["Votre billet.", "Votre passeport.", "Vos bagages."],
+              "points": 1,
+              "why": {
+                "en": "To have the free sandwich, « Montrez votre billet ». You do not need the passport: « le passeport n’est pas nécessaire ».",
+                "fr": "Pour avoir le sandwich gratuit, « Montrez votre billet ». Au café, « le passeport n’est pas nécessaire »."
+              }
+            },
+            {
+              "q": "Il est seize heures. Où allez-vous ?",
+              "options": ["À la porte 8.", "À la porte 5.", "Au premier étage."],
+              "points": 2,
+              "why": {
+                "en": "« À seize heures, allez à la porte huit »: this is the gate for your plane. Gate 5 is the games room for the children, and the café is on the first floor.",
+                "fr": "« À seize heures, allez à la porte huit » : c’est la porte de votre avion. Porte cinq, il y a la salle de jeux des enfants, et le café est au premier étage."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A message at work", "fr": "Exercice 3 – Un message au travail" },
+      "say": "Vous travaillez dans un bureau, à Saint-Étienne. Votre directeur vous laisse ce message. Lisez les questions, écoutez le message, puis répondez.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "work",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "doc": {
+            "kind": "audio",
+            "effect": "phone",
+            "scene": { "en": "Victor asks an employee to prepare the meeting room", "fr": "Victor demande à un employé de préparer la salle de réunion" },
+            "lines": [
+              { "v": "m1", "t": "Bonjour, c’est Victor. Demain matin, à neuf heures, nous avons une réunion importante. Est-ce que vous pouvez préparer la grande salle ce soir ? Huit clients viennent de Nantes, et nous sommes quatre. Alors, il faut douze chaises. Sur les tables, mettez de l’eau et des stylos. Mais ne faites pas de café : Irène apporte le café demain. Après, fermez la salle et donnez la clé à Odile, à l’accueil. Moi, je suis dans le train. Merci, et à demain !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Quand est la réunion ?",
+              "options": ["Demain matin.", "Demain soir.", "Ce soir."],
+              "points": 1,
+              "why": {
+                "en": "« Demain matin, à neuf heures, nous avons une réunion importante. » « Ce soir », you prepare the room.",
+                "fr": "« Demain matin, à neuf heures, nous avons une réunion importante. » « Ce soir », vous préparez la salle."
+              }
+            },
+            {
+              "q": "Combien de clients viennent à la réunion ?",
+              "options": ["4 clients.", "8 clients.", "12 clients."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "« Huit clients viennent de Nantes. » There are also four people from the office, so you need twelve chairs in all.",
+                "fr": "« Huit clients viennent de Nantes. » Avec les quatre personnes du bureau, il faut douze chaises."
+              }
+            },
+            {
+              "q": "Qu’est-ce que vous mettez sur les tables ?",
+              "options": ["De l’eau et des stylos.", "Du café et des stylos.", "De l’eau et du café."],
+              "points": 2,
+              "why": {
+                "en": "Victor says « mettez de l’eau et des stylos ». You do not make the coffee: « Irène apporte le café demain ».",
+                "fr": "Victor dit : « mettez de l’eau et des stylos ». Vous ne faites pas le café : « Irène apporte le café demain »."
+              }
+            },
+            {
+              "q": "À qui donnez-vous la clé de la salle ?",
+              "options": ["À Odile.", "À Irène.", "À Victor."],
+              "points": 2,
+              "why": {
+                "en": "« Donnez la clé à Odile, à l’accueil. » Irène only brings the coffee, and Victor is on the train.",
+                "fr": "« Donnez la clé à Odile, à l’accueil. » Irène apporte seulement le café, et Victor est dans le train."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4 – Five little dialogues", "fr": "Exercice 4 – Cinq petits dialogues" },
+      "say": "Vous écoutez cinq petits dialogues. Regardez les six images, écoutez les dialogues, puis choisissez l’image de chaque dialogue. Attention, il y a une image en plus.",
+      "points": 10,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "town life",
+          "plays": 2,
+          "before": 30,
+          "after": 30,
+          "layout": "match",
+          "choices": ["Image A", "Image B", "Image C", "Image D", "Image E", "Image F"],
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "On the bus, at the cinema, at the market, at the hospital, in the kitchen", "fr": "Dans le bus, au cinéma, au marché, à l’hôpital, dans la cuisine" },
+            "picture": "A panel of six separate drawings in two rows of three, with thin white space between them, each with its letter in a small white circle in its top left corner: A, B, C on the top row, D, E, F on the bottom row. Same warm realistic illustration style. A: a hospital room, a man in bed with one leg in a white cast, a woman doctor in a white coat standing beside him. B: an outdoor market, a woman with a shopping basket in front of an older man's stall of tomatoes, carrots and apples. C: a restaurant, a young man and a young woman sitting at a table with plates and glasses, a waiter standing beside them. D: a dark cinema, a young man and a young woman sitting in red seats, lit by the big blank screen. E: a home kitchen, a mother beside a pot on the cooker and her teenage son at the table with carrots, a fridge behind them. F: inside a city bus, an older woman with a handbag standing in front of a man who is sitting on a seat. No other text.",
+            "dialogues": [
+              [
+                { "v": "f3", "t": "Pardon, monsieur, vous descendez ici ?" },
+                { "v": "m1", "t": "Non, madame. Vous allez où ?" },
+                { "v": "f3", "t": "À l’hôpital, voir ma sœur." },
+                { "v": "m1", "t": "Alors, c’est dans deux arrêts. Vous voulez ma place ?" }
+              ],
+              [
+                { "v": "f2", "t": "Paul, c’est ici, nos places ?" },
+                { "v": "m2", "t": "Oui. Chut ! Le film commence." },
+                { "v": "f2", "t": "Mais j’ai faim, moi !" },
+                { "v": "m2", "t": "Après, on va au restaurant. Regarde !" }
+              ],
+              [
+                { "v": "f1", "t": "Elles sont belles, vos tomates ! C’est combien ?" },
+                { "v": "m3", "t": "Trois euros le kilo. Elles viennent de mon jardin." },
+                { "v": "f1", "t": "Un kilo, alors. Et des carottes, pour ma soupe." },
+                { "v": "m3", "t": "Voilà, madame. Et une pomme, c’est cadeau !" }
+              ],
+              [
+                { "v": "m4", "t": "Docteur, je peux sortir demain ?" },
+                { "v": "f4", "t": "Non, monsieur. Votre jambe est cassée." },
+                { "v": "m4", "t": "Mais samedi, je vais au cinéma avec ma fille !" },
+                { "v": "f4", "t": "Désolée, vous restez au lit cette semaine." }
+              ],
+              [
+                { "v": "f1", "t": "Arthur, tu peux couper les carottes ?" },
+                { "v": "m2", "t": "D’accord, maman. Où est le couteau ?" },
+                { "v": "f1", "t": "À côté du frigo. Attention, la soupe est chaude !" },
+                { "v": "m2", "t": "Et les tomates ?" },
+                { "v": "f1", "t": "Papa est au marché. Il arrive !" }
+              ]
+            ]
+          },
+          "qs": [
+            {
+              "answer": 5,
+              "points": 2,
+              "why": {
+                "en": "« Vous descendez ici ? » and « c’est dans deux arrêts »: they are on a bus. The woman is going to the hospital, but she is not there yet.",
+                "fr": "« Vous descendez ici ? » et « c’est dans deux arrêts » : ils sont dans un bus. La femme va à l’hôpital, mais elle n’est pas encore arrivée."
+              }
+            },
+            {
+              "answer": 3,
+              "points": 2,
+              "why": {
+                "en": "They find their seats and « Le film commence »: they are at the cinema. The restaurant is for later: « Après, on va au restaurant ».",
+                "fr": "Ils trouvent leurs places et « Le film commence » : ils sont au cinéma. Le restaurant, c’est pour plus tard : « Après, on va au restaurant »."
+              }
+            },
+            {
+              "answer": 1,
+              "points": 2,
+              "why": {
+                "en": "The woman buys tomatoes and carrots, « Trois euros le kilo »: she is at the market. She will make her soup later, at home.",
+                "fr": "La femme achète des tomates et des carottes, « Trois euros le kilo » : elle est au marché. La soupe, c’est pour plus tard, à la maison."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 2,
+              "why": {
+                "en": "The man speaks to a doctor, « Votre jambe est cassée » and « vous restez au lit »: he is in hospital. He cannot go to the cinema on Saturday.",
+                "fr": "L’homme parle avec un docteur : « Votre jambe est cassée » et « vous restez au lit ». Il est à l’hôpital, et il ne peut pas aller au cinéma samedi."
+              }
+            },
+            {
+              "answer": 4,
+              "points": 2,
+              "why": {
+                "en": "Arthur cuts the carrots, the knife is « À côté du frigo » and the soup is hot: they are in the kitchen. Only the father is at the market.",
+                "fr": "Arthur coupe les carottes, le couteau est « À côté du frigo » et la soupe est chaude : ils sont dans la cuisine. Seul le père est au marché."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

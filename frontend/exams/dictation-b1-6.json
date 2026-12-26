@@ -1,0 +1,91 @@
+{
+  "id": "dictation-b1-6",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 6,
+  "seconds": 720,
+  "theme": {
+    "en": "A true-to-life account: learning to swim at forty",
+    "fr": "Un témoignage : apprendre à nager à quarante ans"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: the corner of a swimming pool with smooth cobalt water and a coral and cream lane rope, a saffron kickboard floating on it, a pair of rounded swimming goggles and a neatly folded cream towel on the tiled edge, a small metal ladder on the right, clear light from high windows. One short headline in bold cream letters at the top: \"À L’EAU !\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le grand bassin",
+  "text": "Je m’appelle Antoine | et j’ai appris à nager | à quarante ans. | Pendant longtemps, | j’ai inventé des excuses : | l’eau était trop froide, | j’avais mal au dos | ou j’avais oublié mon maillot. | En réalité, | j’avais honte. | L’été dernier, | ma fille m’a demandé | pourquoi je ne quittais jamais ma serviette. | Dès la rentrée, | je me suis inscrit | à un cours réservé aux débutants. | Au début, | je m’accrochais au bord, | mais Paulette, | la monitrice, | ne s’énervait jamais. | « Respirez, | l’eau vous porte », | répétait-elle. | Neuf mois plus tard, | j’ai traversé le grand bassin | sans m’arrêter. | Si j’avais su, | j’aurais commencé plus tôt !",
+  "given": [
+    "Antoine",
+    "Paulette"
+  ],
+  "traps": [
+    {
+      "word": "appris",
+      "why": {
+        "en": "This is the past participle of « apprendre ». The final s is silent, but you hear it in the feminine: « une leçon apprise ». Note the two p.",
+        "fr": "C’est le participe passé de « apprendre ». Le s final est muet, mais on l’entend au féminin : « une leçon apprise ». Attention aux deux p."
+      }
+    },
+    {
+      "word": "à quarante ans",
+      "why": {
+        "en": "Try « avait »: « nager avait quarante ans » makes no sense, so this is the preposition « à », with an accent.",
+        "fr": "Essayez « avait » : « nager avait quarante ans » n’a pas de sens. C’est donc la préposition « à », avec un accent."
+      }
+    },
+    {
+      "word": "ma fille m’a demandé",
+      "why": {
+        "en": "The same sound, two spellings. « Ma fille »: you could say « ta fille ». « M’a demandé »: it is « me » + « a », and you could say « m’avait demandé ».",
+        "fr": "Un même son, deux orthographes. « Ma fille » : on pourrait dire « ta fille ». « M’a demandé » : c’est « me » + « a », et on pourrait dire « m’avait demandé »."
+      }
+    },
+    {
+      "word": "je ne quittais jamais",
+      "why": {
+        "en": "It is a habit in the past: the imparfait. With « je », the ending is -ais, with a silent s, as in « je m’accrochais ».",
+        "fr": "C’est une habitude dans le passé : l’imparfait. Avec « je », la terminaison est -ais, avec un s muet, comme dans « je m’accrochais »."
+      }
+    },
+    {
+      "word": "inscrit",
+      "why": {
+        "en": "The verb is « s’inscrire » and the participle ends in a silent t, which you hear in « inscrite ». Antoine is a man, so there is no e.",
+        "fr": "Le verbe est « s’inscrire » et le participe se termine par un t muet, qu’on entend dans « inscrite ». Antoine est un homme : pas de e."
+      }
+    },
+    {
+      "word": "aux débutants",
+      "why": {
+        "en": "« Aux » announces a plural: « débutants » takes an s that you do not hear. The course is for all beginners.",
+        "fr": "« Aux » annonce un pluriel : « débutants » prend un s, qu’on n’entend pas. Le cours s’adresse à tous les débutants."
+      }
+    },
+    {
+      "word": "répétait-elle",
+      "why": {
+        "en": "After words that are quoted, the subject comes after the verb and a hyphen links them. « Elle » is singular: -ait.",
+        "fr": "Après des paroles rapportées, le sujet passe derrière le verbe et un trait d’union les relie. « Elle » est au singulier : -ait."
+      }
+    },
+    {
+      "word": "sans m’arrêter",
+      "why": {
+        "en": "After « sans », the verb is in the infinitive: -er. With another verb, you would say « sans attendre ». Do not forget the circumflex accent.",
+        "fr": "Après « sans », le verbe est à l’infinitif : -er. Avec un autre verbe, on dirait « sans attendre ». N’oubliez pas l’accent circonflexe."
+      }
+    },
+    {
+      "word": "j’aurais commencé",
+      "why": {
+        "en": "After « si j’avais su », we use the past conditional: « j’aurais », with an s. Test it with « nous »: « nous aurions commencé ».",
+        "fr": "Après « si j’avais su », on emploie le conditionnel passé : « j’aurais », avec un s. Essayez avec « nous » : « nous aurions commencé »."
+      }
+    },
+    {
+      "word": "plus tôt",
+      "why": {
+        "en": "In two words, « plus tôt » is the opposite of « plus tard ». In one word, « plutôt » means “rather”.",
+        "fr": "En deux mots, « plus tôt » est le contraire de « plus tard ». En un seul mot, « plutôt » exprime une préférence : « plutôt le matin que le soir »."
+      }
+    }
+  ]
+}

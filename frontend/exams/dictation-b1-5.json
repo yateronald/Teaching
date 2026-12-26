@@ -1,0 +1,84 @@
+{
+  "id": "dictation-b1-5",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 5,
+  "seconds": 720,
+  "theme": {
+    "en": "A story in the past: a stolen bike, a note and a surprise",
+    "fr": "Un récit au passé : un vélo volé, un mot et une surprise"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cobalt city bicycle with a saffron saddle leaning on a cream bike rack, a small folded cream note tied to its handlebar with a coral ribbon, an open coral padlock lying on the pavement, the rounded front of a small cinema with a striped awning on the right, soft morning light. One short headline in bold cream letters at the top: \"LE VÉLO VOLÉ\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le vélo volé",
+  "text": "En sortant du cinéma, | Amina a cherché son vélo partout. | Elle avait eu si peur | de rater le début du film | qu’elle avait oublié de l’attacher. | Elle est donc rentrée à pied, | persuadée qu’on le lui avait volé. | Le lendemain, | surprise : | il était revenu à sa place, | avec un petit mot | accroché au guidon. | « Excusez-moi, | je l’ai pris pour le mien, | qui était garé derrière le bâtiment. | Vos freins faisaient du bruit : | je les ai réparés. » | C’était signé Romain. | Depuis, | Amina attache toujours son vélo, | mais elle se méfie un peu moins | des inconnus.",
+  "given": [
+    "Amina",
+    "Romain"
+  ],
+  "traps": [
+    {
+      "word": "a cherché",
+      "why": {
+        "en": "After « a », you need the past participle, in -é. Test it with « prendre »: « Amina a pris », not « Amina a prendre ».",
+        "fr": "Après « a », il faut le participe passé, en -é. Essayez avec « prendre » : on dit « Amina a pris », et non « Amina a prendre »."
+      }
+    },
+    {
+      "word": "qu’elle avait oublié",
+      "why": {
+        "en": "« Si peur… que » announces a result: « que » + « elle » gives « qu’elle », with an apostrophe. « Quelle » goes with a noun: « quelle peur ! ».",
+        "fr": "« Si peur… que » annonce une conséquence : « que » + « elle » donne « qu’elle », avec une apostrophe. « Quelle » accompagne un nom : « quelle peur ! »."
+      }
+    },
+    {
+      "word": "l’attacher",
+      "why": {
+        "en": "After the preposition « de », the verb is in the infinitive: -er. With another verb, you would say « oublié de le prendre ».",
+        "fr": "Après la préposition « de », le verbe est à l’infinitif : -er. Avec un autre verbe, on dirait « oublié de le prendre »."
+      }
+    },
+    {
+      "word": "est donc rentrée",
+      "why": {
+        "en": "With « être », the participle agrees with the subject, even when a word such as « donc » comes between the two. « Elle » is feminine: -ée.",
+        "fr": "Avec « être », le participe s’accorde avec le sujet, même si un mot comme « donc » les sépare. « Elle » est féminin : -ée."
+      }
+    },
+    {
+      "word": "le lui avait volé",
+      "why": {
+        "en": "« Le » is the bike, « lui » is Amina. With « avoir », the participle agrees with the object placed before it: « le » is masculine, so there is no e.",
+        "fr": "« Le », c’est le vélo ; « lui », c’est Amina. Avec « avoir », le participe s’accorde avec le complément direct placé avant : « le » est masculin, donc pas de e."
+      }
+    },
+    {
+      "word": "à sa place",
+      "why": {
+        "en": "« Sa » shows whose place it is: you could say « à ma place ». « Ça », with a cedilla, means « cela ».",
+        "fr": "« Sa » indique à qui est la place : on pourrait dire « à ma place ». « Ça », avec une cédille, veut dire « cela »."
+      }
+    },
+    {
+      "word": "freins faisaient",
+      "why": {
+        "en": "The subject « vos freins » is plural: the verb ends in -aient, which sounds like -ait. « Frein » is written with ein, like « plein ».",
+        "fr": "Le sujet « vos freins » est au pluriel : le verbe se termine par -aient, qu’on prononce comme -ait. « Frein » s’écrit avec ein, comme « plein »."
+      }
+    },
+    {
+      "word": "les ai réparés",
+      "why": {
+        "en": "« Les » stands for the brakes and comes before the verb: the participle takes the masculine plural, -és. Without « les », we would write « j’ai réparé vos freins ».",
+        "fr": "« Les » remplace les freins et se trouve avant le verbe : le participe prend le masculin pluriel, -és. Sans « les », on écrirait « j’ai réparé vos freins »."
+      }
+    },
+    {
+      "word": "C’était signé",
+      "why": {
+        "en": "« C’ » means « cela »: « cela était signé Romain ». « S’était » belongs to a verb with « se »: « il s’était trompé ».",
+        "fr": "« C’ » veut dire « cela » : « cela était signé Romain ». « S’était » appartient à un verbe avec « se » : « il s’était trompé »."
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "dictation-brevet-10",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 10,
+  "seconds": 1200,
+  "theme": {
+    "en": "A mountain story: a sheepdog in the fog",
+    "fr": "Une histoire de montagne : un chien de berger dans le brouillard"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: rounded cobalt mountain slopes wrapped in thick bands of cream fog, four simple cream sheep standing close together near a small coral stone hut, one saffron bell hanging from a wooden post in the foreground on the right, soft evening light. One short headline in bold cream letters at the top: \"LE BERGER\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le chien du berger",
+  "text": "Marius n’a pas de montre : | son chien sait mieux que lui | l’heure où il faut rentrer. | À la tombée du jour, | Tango contourne le troupeau | et ramène les brebis à la bergerie, | qu’il pleuve ou qu’il vente. | Ce soir, | pourtant, | le brouillard a tout avalé. | Où est passée l’agnelle | qui a une tache noire | sur le front ? | À droite, | des rochers ; | à gauche, | le ravin. | Marius appelle, | puis se tait : | aucune cloche ne tinte. | Tango, | lui, | a déjà compris. | Il s’élance | là où personne n’ose aller. | Une minute passe, | ou peut-être dix. | Enfin, | deux silhouettes | sortent de la brume, | à petits pas. | L’agnelle boite un peu ; | le chien, | couvert de boue, | a l’air d’un roi.",
+  "given": [
+    "Marius",
+    "Tango"
+  ],
+  "traps": [
+    {
+      "word": "n’a pas",
+      "why": {
+        "en": "You can say « n’avait pas »: this is the verb « avoir », so « a » has no accent.",
+        "fr": "On peut dire « n’avait pas » : c’est le verbe « avoir », donc « a » s’écrit sans accent."
+      }
+    },
+    {
+      "word": "l’heure où il faut",
+      "why": {
+        "en": "« Où » with an accent does not only speak of a place: it also goes with a time, « l’heure où », « le jour où ». You could not say « ou bien » here.",
+        "fr": "« Où » avec un accent n’indique pas seulement un lieu : il accompagne aussi un moment, « l’heure où », « le jour où ». On ne pourrait pas dire « ou bien »."
+      }
+    },
+    {
+      "word": "À la tombée du jour",
+      "why": {
+        "en": "« Avait » is impossible here: this is the preposition « à », with its accent, even on a capital letter.",
+        "fr": "Impossible de dire « avait » : c’est la préposition « à », qui garde son accent, même en majuscule."
+      }
+    },
+    {
+      "word": "qu’il pleuve ou qu’il vente",
+      "why": {
+        "en": "It means “whether it rains or blows”. You can say « ou bien », so « ou » has no accent. « Pleuve » is the subjunctive of « pleuvoir ».",
+        "fr": "On peut dire « ou bien qu’il vente » : « ou » s’écrit donc sans accent. « Pleuve » est le subjonctif de « pleuvoir »."
+      }
+    },
+    {
+      "word": "Où est passée",
+      "why": {
+        "en": "The question is about a place: « où », with an accent. With « être », the participle agrees with the subject, « l’agnelle », even though it comes after.",
+        "fr": "La question porte sur un lieu : « où », avec un accent. Avec « être », le participe s’accorde avec le sujet, « l’agnelle », même s’il vient après."
+      }
+    },
+    {
+      "word": "une tache",
+      "why": {
+        "en": "« Une tache » is a mark. « Une tâche », with a circumflex accent, is a piece of work to do.",
+        "fr": "« Une tache » est une marque de couleur. « Une tâche », avec un accent circonflexe, est un travail à faire."
+      }
+    },
+    {
+      "word": "là où",
+      "why": {
+        "en": "« Là » tells the place, with a grave accent; the article « la » would need a noun after it. « Où » continues it: « à l’endroit où ».",
+        "fr": "« Là » désigne un lieu et prend un accent grave ; l’article « la » serait suivi d’un nom. « Où » le complète : « à l’endroit où »."
+      }
+    },
+    {
+      "word": "ou peut-être dix",
+      "why": {
+        "en": "The storyteller hesitates between two numbers: « une minute ou bien dix ». So « ou » has no accent. The adverb « peut-être » takes a hyphen.",
+        "fr": "On hésite entre deux nombres : « une minute ou bien dix ». « Ou » n’a donc pas d’accent. L’adverbe « peut-être » prend un trait d’union."
+      }
+    },
+    {
+      "word": "boite",
+      "why": {
+        "en": "This is the verb « boiter », to limp, without an accent. Do not think of the noun « une boîte », a box.",
+        "fr": "C’est le verbe « boiter », marcher en penchant d’un côté : il n’a pas d’accent. Il ne faut pas penser au nom « une boîte »."
+      }
+    },
+    {
+      "word": "a l’air",
+      "why": {
+        "en": "« Avoir l’air » means to look like. You can say « avait l’air »: « a » is the verb, without an accent.",
+        "fr": "« Avoir l’air » veut dire ressembler ou sembler. On peut dire « avait l’air » : « a » est le verbe, sans accent."
+      }
+    }
+  ]
+}

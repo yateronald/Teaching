@@ -1,0 +1,435 @@
+{
+  "id": "grammar-tcf-12",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 12,
+  "seconds": 900,
+  "theme": {
+    "en": "A boatyard proud of its work, a cat that will not eat, a travel agency that closed, a storm told at dinner",
+    "fr": "Un chantier naval fier de son travail, un chat qui ne mange plus, une agence de voyages fermée, une tempête racontée à table"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large smooth cream boat hull resting on coral wooden supports, half painted in cobalt, a small saffron ladder leaning against its side, a pale cobalt slope going down to flat geometric waves in front, a small round saffron buoy, soft studio light. One short headline in bold cream letters at the top: \"MISE À L’EAU\". Lower left corner left empty. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "introductions",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "En classe, le professeur vous demande votre ville d’origine. Vous répondez :",
+              "options": [
+                "Je viens d’Abidjan.",
+                "Je viens de Abidjan.",
+                "Je viens du Abidjan.",
+                "Je viens à Abidjan."
+              ],
+              "point": {
+                "en": "Venir de + a city",
+                "fr": "Venir de + une ville"
+              },
+              "why": {
+                "en": "For your city of origin, we say « venir de », and « de » becomes « d’ » before a vowel: « d’Abidjan ». There is no article before the name of this city.",
+                "fr": "Pour la ville d’origine, on dit « venir de », et « de » devient « d’ » devant une voyelle : « d’Abidjan ». Il n’y a pas d’article devant le nom de cette ville."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Julien et sa femme ___ deux enfants et un chien.",
+              "options": [
+                "ont",
+                "sont",
+                "a",
+                "avons"
+              ],
+              "point": {
+                "en": "Avoir in the present",
+                "fr": "Avoir au présent"
+              },
+              "why": {
+                "en": "« Julien et sa femme » = « ils », and the verb is « avoir »: « ils ont deux enfants ». « Ils sont » comes from « être »: « ils sont contents ».",
+                "fr": "« Julien et sa femme » = « ils », et le verbe est « avoir » : « ils ont deux enfants ». « Ils sont » vient de « être » : « ils sont contents »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "village",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Dans ce petit village,]] [[il n’y a pas des magasins :]] [[les habitants font]] [[leurs courses en ville]].",
+              "answer": 1,
+              "fix": "il n’y a pas de magasins",
+              "point": {
+                "en": "Pas de",
+                "fr": "Pas de"
+              },
+              "why": {
+                "en": "« Il y a des magasins » becomes « il n’y a pas de magasins »: after « il n’y a pas », « des » changes to « de ».",
+                "fr": "« Il y a des magasins » devient « il n’y a pas de magasins » : après « il n’y a pas », « des » se transforme en « de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cooking",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dans cette sauce, je mets des tomates, ___ et un peu de sel.",
+              "options": [
+                "de l’ail",
+                "du ail",
+                "de la ail",
+                "d’ail"
+              ],
+              "point": {
+                "en": "De l’ before a vowel",
+                "fr": "De l’ devant une voyelle"
+              },
+              "why": {
+                "en": "Before a vowel, « du » and « de la » become « de l’ »: « de l’ail ». « D’ » alone comes after a quantity: « un peu d’ail ».",
+                "fr": "Devant une voyelle, « du » et « de la » deviennent « de l’ » : « de l’ail ». « D’ » seul s’emploie après une quantité : « un peu d’ail »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Dans un vieil immeuble]] [[du centre-ville,]] [[Louise a trouvé]] [[un beau appartement]].",
+              "answer": 3,
+              "fix": "un bel appartement",
+              "point": {
+                "en": "Bel, nouvel, vieil",
+                "fr": "Bel, nouvel, vieil"
+              },
+              "why": {
+                "en": "Before a masculine noun beginning with a vowel, « beau » becomes « bel »: « un bel appartement ». It is the same with « un vieil immeuble ».",
+                "fr": "Devant un nom masculin qui commence par une voyelle, « beau » devient « bel » : « un bel appartement ». C’est la même chose dans « un vieil immeuble »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "office",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous arrivez au bureau avec une heure de retard. Vous expliquez pourquoi à votre directrice :",
+              "options": [
+                "J’ai attendu le bus très longtemps.",
+                "J’ai attendé le bus très longtemps.",
+                "J’ai attendre le bus très longtemps.",
+                "Je suis attendu le bus très longtemps."
+              ],
+              "point": {
+                "en": "Passé composé with avoir",
+                "fr": "Le passé composé avec avoir"
+              },
+              "why": {
+                "en": "« Attendre » goes with « avoir », and its participle ends in -u: « j’ai attendu », like « j’ai perdu » or « j’ai vendu ».",
+                "fr": "« Attendre » se conjugue avec « avoir », et son participe finit par -u : « j’ai attendu », comme « j’ai perdu » ou « j’ai vendu »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "pets",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre chat ne mange plus depuis deux jours. À la clinique vétérinaire, vous dites :",
+              "options": [
+                "Je ne comprends pas ce qui lui arrive.",
+                "Je ne comprends pas ce que lui arrive.",
+                "Je ne comprends pas quoi lui arrive.",
+                "Je ne comprends pas qu’est-ce qui lui arrive."
+              ],
+              "point": {
+                "en": "Ce qui, ce que",
+                "fr": "Ce qui, ce que"
+              },
+              "why": {
+                "en": "The question « qu’est-ce qui lui arrive ? » becomes « ce qui lui arrive » inside a sentence. « Ce qui » is the subject of « arrive »; « ce que » is an object: « ce que je vois ».",
+                "fr": "La question « qu’est-ce qui lui arrive ? » devient « ce qui lui arrive » à l’intérieur d’une phrase. « Ce qui » est le sujet de « arrive » ; « ce que » est un complément : « ce que je vois »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "lost-property",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ne cherche plus tes lunettes :]] [[Karim et moi,]] [[nous les avons trouvé]] [[sous le canapé]].",
+              "answer": 2,
+              "fix": "nous les avons trouvées",
+              "point": {
+                "en": "Participle with avoir, after les",
+                "fr": "Le participe avec avoir, après les"
+              },
+              "why": {
+                "en": "« Les » stands for « tes lunettes », feminine plural, and comes before the verb: the participle agrees with it, « trouvées ». It does not agree with « nous ».",
+                "fr": "« Les » remplace « tes lunettes », féminin pluriel, et se trouve avant le verbe : le participe s’accorde avec lui, « trouvées ». Il ne s’accorde pas avec « nous »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Quand notre camion est arrivé à l’entrepôt, les employés ___ depuis une heure.",
+              "options": [
+                "étaient partis",
+                "sont partis",
+                "partaient",
+                "avaient partis"
+              ],
+              "point": {
+                "en": "The pluperfect",
+                "fr": "Le plus-que-parfait"
+              },
+              "why": {
+                "en": "Two past actions: the employees left first, the lorry came an hour later. The earlier one is in the pluperfect, with « être » for « partir »: « étaient partis ».",
+                "fr": "Il y a deux actions passées : les employés partent d’abord, le camion arrive une heure après. La première se met au plus-que-parfait, avec « être » pour « partir » : « étaient partis »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "travel",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**L’agence de voyages ayant fermé**, nous avons perdu notre acompte.",
+              "options": [
+                "Comme l’agence de voyages avait fermé",
+                "Quoique l’agence de voyages ait fermé",
+                "Avant que l’agence de voyages ferme",
+                "Au cas où l’agence de voyages fermerait"
+              ],
+              "point": {
+                "en": "Ayant + participle: a cause",
+                "fr": "Ayant + participe : la cause"
+              },
+              "why": {
+                "en": "« Ayant fermé » shows an action already over, which explains the rest: the agency closed, so the money was lost. « Quoique » would mean that the closure should have had no such effect.",
+                "fr": "« Ayant fermé » présente une action déjà accomplie qui explique la suite : l’agence a fermé, donc l’argent est perdu. « Quoique » voudrait dire que l’on s’attendait au contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "workshop",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "La chaleur est devenue insupportable dans l’atelier, ___ nous avons dû arrêter le travail à midi.",
+              "options": [
+                "au point que",
+                "de peur que",
+                "à moins que",
+                "en attendant que"
+              ],
+              "point": {
+                "en": "Au point que + indicative",
+                "fr": "Au point que + indicatif"
+              },
+              "why": {
+                "en": "Stopping work is a real consequence of the heat: « au point que » + indicative, « nous avons dû ». « De peur que » and « à moins que » would need the subjunctive.",
+                "fr": "L’arrêt du travail est une conséquence réelle de la chaleur : « au point que » + indicatif, « nous avons dû ». « De peur que » et « à moins que » demanderaient le subjonctif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "success",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "À soixante-dix ans, votre amie Colette vient d’obtenir son permis bateau. Vous lui écrivez :",
+              "options": [
+                "Quel bonheur que tu aies réussi !",
+                "Quel bonheur que tu as réussi !",
+                "Quel bonheur que tu avais réussi !",
+                "Quel bonheur que tu aurais réussi !"
+              ],
+              "point": {
+                "en": "The past subjunctive",
+                "fr": "Le subjonctif passé"
+              },
+              "why": {
+                "en": "After a feeling, « quel bonheur que », the verb is in the subjunctive. Her success is already a fact, so we use the past subjunctive: « que tu aies réussi ».",
+                "fr": "Après un sentiment, « quel bonheur que », le verbe se met au subjonctif. Sa réussite est déjà un fait, donc on emploie le subjonctif passé : « que tu aies réussi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "literature",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La vieille romancière ne souhaitait pas **que l’on sût** son âge.",
+              "options": [
+                "que l’on connaisse",
+                "que l’on mentionne",
+                "que l’on demande",
+                "que l’on vérifie"
+              ],
+              "point": {
+                "en": "Imperfect subjunctive: sût",
+                "fr": "L’imparfait du subjonctif : sût"
+              },
+              "why": {
+                "en": "« Sût » is the imperfect subjunctive of « savoir »; today we would say « que l’on sache » or « que l’on connaisse ». The circumflex marks this form, as in « qu’il fût » or « qu’il eût ».",
+                "fr": "« Sût » est l’imparfait du subjonctif de « savoir » ; on dirait aujourd’hui « que l’on sache » ou « que l’on connaisse ». L’accent circonflexe signale cette forme, comme dans « qu’il fût » ou « qu’il eût »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "town-works",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**À supposer que** la mairie accepte, les travaux ne commenceront pas avant un an.",
+              "options": [
+                "En admettant que",
+                "En attendant que",
+                "De crainte que",
+                "À moins que"
+              ],
+              "point": {
+                "en": "À supposer que, en admettant que",
+                "fr": "À supposer que, en admettant que"
+              },
+              "why": {
+                "en": "Both phrases accept an uncertain idea for a moment, to show that it changes little: even with a yes, the wait is one year. « À moins que » would make the town’s yes the way to start sooner.",
+                "fr": "Les deux expressions acceptent un instant une idée incertaine, pour montrer qu’elle change peu de chose : même avec un oui, il faudra attendre un an. « À moins que » ferait de cet accord le moyen de commencer plus tôt."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "boatyard",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "C’est sans doute la plus belle coque que notre chantier naval ___ depuis trente ans.",
+              "options": [
+                "ait construite",
+                "ait construit",
+                "a construit",
+                "soit construite"
+              ],
+              "point": {
+                "en": "Subjunctive after a superlative",
+                "fr": "Le subjonctif après un superlatif"
+              },
+              "why": {
+                "en": "After a superlative, « la plus belle », the relative clause is usually in the subjunctive: « ait ». The object « que » stands for « la coque » and comes before the verb, so the participle must agree: « construite », not « construit ».",
+                "fr": "Après un superlatif, « la plus belle », la relative se met en général au subjonctif : « ait ». Le complément « que » remplace « la coque » et se trouve avant le verbe, donc le participe s’accorde : « construite », et non « construit »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "sea",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[À table, Idriss nous décrivit]] [[avec forces détails]] [[la tempête qu’il avait essuyée]] [[au large de Dakar]].",
+              "answer": 1,
+              "fix": "avec force détails",
+              "point": {
+                "en": "Force + noun",
+                "fr": "Force + nom"
+              },
+              "why": {
+                "en": "Placed before a noun without an article, « force » means « beaucoup de » in literary French, and it never changes: « avec force détails ».",
+                "fr": "Placé devant un nom sans article, « force » signifie « beaucoup de » dans la langue littéraire, et il reste invariable : « avec force détails »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "contract",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Ce sont là les termes même]] [[du contrat que votre père]] [[a signé autrefois]] [[devant deux témoins]].",
+              "answer": 0,
+              "fix": "Ce sont là les termes mêmes",
+              "point": {
+                "en": "Même: adjective or adverb",
+                "fr": "Même : adjectif ou adverbe"
+              },
+              "why": {
+                "en": "Just after the noun, « même » means « exactly this one »; it is an adjective and agrees: « les termes mêmes ». As an adverb, it does not change: « même les témoins ».",
+                "fr": "Juste après le nom, « même » insiste et signifie « exactement celui-là » ; c’est un adjectif, qui s’accorde : « les termes mêmes ». Adverbe, il reste invariable : « même les témoins »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "hiking",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "En été, on **ne saurait trop recommander** aux marcheurs de partir avant l’aube.",
+              "options": [
+                "recommande vivement",
+                "ne recommande guère",
+                "hésite à recommander",
+                "a trop recommandé"
+              ],
+              "point": {
+                "en": "Ne saurait, without pas",
+                "fr": "Ne saurait, sans pas"
+              },
+              "why": {
+                "en": "« On ne saurait », without « pas », means « on ne peut ». We can never recommend it too much: it is strong advice, not a doubt.",
+                "fr": "« On ne saurait », sans « pas », signifie « on ne peut ». On ne le recommandera jamais trop : c’est un conseil appuyé, et non une réserve."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

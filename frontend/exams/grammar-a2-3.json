@@ -1,0 +1,511 @@
+{
+ "id": "grammar-a2-3",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "A2",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "Green buttons for a coat, a car that breaks down, a mathematics exercise, a room with a sea view",
+  "fr": "Des boutons verts pour un manteau, une voiture en panne, un exercice de mathématiques, une chambre avec vue sur la mer"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a large cream spool wound with thick coral thread, the loose end of the thread making one wide curve across the scene, a round saffron button with four holes, a pair of closed cobalt scissors, a small cream thimble on a block, soft studio light. One short headline at the top in bold cream letters: \"FIL ROUGE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "sewing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À l’atelier de couture,]] [[Brigitte cherche]] [[des verts boutons]] [[pour un manteau]].",
+       "answer": 2,
+       "fix": "des boutons verts",
+       "point": {
+        "en": "The place of colour adjectives",
+        "fr": "La place des adjectifs de couleur"
+       },
+       "why": {
+        "en": "A colour adjective goes after the noun: « des boutons verts ». Only some short, very common adjectives go before it: « un petit bouton ».",
+        "fr": "Un adjectif de couleur se place après le nom : « des boutons verts ». Seuls quelques adjectifs courts et très courants se placent avant : « un petit bouton »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "car",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Hier matin,]] [[devant le garage solidaire,]] [[la voiture de Simon]] [[est tombé en panne]].",
+       "answer": 3,
+       "fix": "est tombée en panne",
+       "point": {
+        "en": "Past participle with être: agreement",
+        "fr": "L’accord du participe passé avec être"
+       },
+       "why": {
+        "en": "With « être », the past participle agrees with the subject. The subject is « la voiture », not « Simon »: « elle est tombée en panne ».",
+        "fr": "Avec « être », le participe passé s’accorde avec le sujet. Le sujet est « la voiture », et non « Simon » : « elle est tombée en panne »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le car est moins cher]] [[comme le train,]] [[mais il met]] [[une heure de plus]].",
+       "answer": 1,
+       "fix": "que le train",
+       "point": {
+        "en": "Comparing: plus, moins, aussi… que",
+        "fr": "Comparer : plus, moins, aussi… que"
+       },
+       "why": {
+        "en": "After « plus », « moins » or « aussi », the second part of the comparison begins with « que »: « moins cher que le train ». « Comme » is used without these words: « blanc comme la neige ».",
+        "fr": "Après « plus », « moins » ou « aussi », la suite de la comparaison commence par « que » : « moins cher que le train ». « Comme » s’emploie sans ces mots : « blanc comme la neige »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "daily-routine",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Mes enfants se couchent]] [[à huit heures,]] [[mais moi, je se couche]] [[vers minuit]].",
+       "answer": 2,
+       "fix": "mais moi, je me couche",
+       "point": {
+        "en": "Reflexive verbs",
+        "fr": "Les verbes pronominaux"
+       },
+       "why": {
+        "en": "With « se coucher », the pronoun changes with the subject: « ils se couchent », but « je me couche ».",
+        "fr": "Avec « se coucher », le pronom change avec le sujet : « ils se couchent », mais « je me couche »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "library",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Vous devez de rendre ces livres]] [[à la bibliothèque du quartier]] [[avant la fin]] [[du mois]].",
+       "answer": 0,
+       "fix": "Vous devez rendre ces livres",
+       "point": {
+        "en": "Devoir + infinitive",
+        "fr": "Devoir + infinitif"
+       },
+       "why": {
+        "en": "« Devoir » is followed directly by the infinitive, without « de »: « vous devez rendre ». « Il faut » works in the same way: « il faut rendre ces livres ».",
+        "fr": "« Devoir » est suivi directement de l’infinitif, sans « de » : « vous devez rendre ». « Il faut » se construit de la même façon : « il faut rendre ces livres »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "cleaning",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Attention, **Bastien vient de laver le sol** !",
+       "options": [
+        "Bastien a lavé le sol il y a deux minutes",
+        "Bastien va laver le sol dans deux minutes",
+        "Bastien lave le sol depuis deux minutes",
+        "Bastien a lavé le sol pendant deux minutes"
+       ],
+       "point": {
+        "en": "Venir de + infinitive",
+        "fr": "Venir de + infinitif"
+       },
+       "why": {
+        "en": "« Venir de » + infinitive speaks of a very recent past: the work is finished, a very short time ago. « Va laver » would speak of the future.",
+        "fr": "« Venir de » + infinitif parle d’un passé très récent : le travail est fini, depuis très peu de temps. « Va laver » parlerait du futur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "swimming-pool",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "La piscine **n’est plus gratuite** pour les enfants.",
+       "options": [
+        "est maintenant payante",
+        "est encore gratuite",
+        "a toujours été payante",
+        "sera bientôt payante"
+       ],
+       "point": {
+        "en": "Ne… plus",
+        "fr": "Ne… plus"
+       },
+       "why": {
+        "en": "« Ne… plus » says that something has stopped: before, the pool was free; now, the children pay. « A toujours été payante » would mean that it was never free.",
+        "fr": "« Ne… plus » dit que quelque chose est fini : avant, la piscine était gratuite ; maintenant, les enfants paient. « A toujours été payante » voudrait dire qu’elle n’a jamais été gratuite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "music",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Brigitte a commencé le piano il y a dix ans, et elle en joue encore.**",
+       "options": [
+        "Brigitte joue du piano depuis dix ans.",
+        "Brigitte a joué du piano pendant dix ans.",
+        "Brigitte a joué du piano il y a dix ans.",
+        "Brigitte va jouer du piano pendant dix ans."
+       ],
+       "point": {
+        "en": "Depuis, pendant, il y a",
+        "fr": "Depuis, pendant, il y a"
+       },
+       "why": {
+        "en": "« Depuis » + present tells that something started in the past and goes on today: « elle en joue encore ». With « a joué pendant dix ans », it is finished.",
+        "fr": "« Depuis » + présent parle d’une action qui a commencé dans le passé et qui continue aujourd’hui : « elle en joue encore ». Avec « a joué pendant dix ans », c’est fini."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "park",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "J’adore ce parc ! Nous **allons souvent dans ce parc** le dimanche.",
+       "options": [
+        "y allons souvent",
+        "en allons souvent",
+        "l’allons souvent",
+        "allons y souvent"
+       ],
+       "point": {
+        "en": "The pronoun y for a place",
+        "fr": "Le pronom y pour un lieu"
+       },
+       "why": {
+        "en": "« Y » replaces the place where we go, « dans ce parc », and it stands before the verb: « nous y allons ».",
+        "fr": "« Y » remplace le lieu où l’on va, « dans ce parc », et il se place devant le verbe : « nous y allons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "noise",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**La rue est bruyante, alors Bastien ferme sa fenêtre.**",
+       "options": [
+        "Bastien ferme sa fenêtre parce que la rue est bruyante.",
+        "La rue est bruyante parce que Bastien ferme sa fenêtre.",
+        "Bastien ferme sa fenêtre, mais la rue reste bruyante.",
+        "Quand Bastien ferme sa fenêtre, la rue est bruyante."
+       ],
+       "point": {
+        "en": "Cause and result: parce que, alors",
+        "fr": "La cause et le résultat : parce que, alors"
+       },
+       "why": {
+        "en": "« Alors » introduces the result, « parce que » introduces the cause. The noise is the cause; the closed window is the result.",
+        "fr": "« Alors » introduit le résultat, « parce que » introduit la cause. Le bruit est la cause ; la fenêtre fermée est le résultat."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "school",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au cours de mathématiques, Wassila n’a pas compris l’exercice. Pour vous, c’est pareil. Vous lui dites :",
+       "options": [
+        "Je n’ai pas compris non plus.",
+        "Je n’ai pas compris aussi.",
+        "J’ai compris non plus.",
+        "J’ai compris aussi."
+       ],
+       "point": {
+        "en": "Aussi, non plus",
+        "fr": "Aussi, non plus"
+       },
+       "why": {
+        "en": "In a negative sentence, « aussi » becomes « non plus », and « ne… pas » stays: « je n’ai pas compris non plus ».",
+        "fr": "Dans une phrase négative, « aussi » devient « non plus », et « ne… pas » reste : « je n’ai pas compris non plus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "market",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au marché, la vendeuse vous demande : « Combien de kilos de pommes ? » Vous répondez :",
+       "options": [
+        "J’en voudrais deux kilos.",
+        "Je les voudrais deux kilos.",
+        "J’y voudrais deux kilos.",
+        "Je leur voudrais deux kilos."
+       ],
+       "point": {
+        "en": "The pronoun en with a quantity",
+        "fr": "Le pronom en avec une quantité"
+       },
+       "why": {
+        "en": "With a quantity, « en » replaces « de » + noun: « deux kilos de pommes », « j’en voudrais deux kilos ». « Les » would mean all the apples: « je les prends ».",
+        "fr": "Avec une quantité, « en » remplace « de » + nom : « deux kilos de pommes », « j’en voudrais deux kilos ». « Les » désignerait toutes les pommes : « je les prends »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "office",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Une collègue vous demande si vous connaissez le nouveau directeur. C’est votre ancien voisin ! Vous répondez :",
+       "options": [
+        "Oui, je le connais bien.",
+        "Oui, je lui connais bien.",
+        "Oui, je connais le bien.",
+        "Oui, j’en connais bien."
+       ],
+       "point": {
+        "en": "The pronouns le, la, les",
+        "fr": "Les pronoms le, la, les"
+       },
+       "why": {
+        "en": "We say « connaître quelqu’un », without « à »: the pronoun is « le », and it stands before the verb. « Lui » goes with verbs + « à »: « je lui parle ».",
+        "fr": "On dit « connaître quelqu’un », sans « à » : le pronom est « le », et il se place devant le verbe. « Lui » va avec les verbes + « à » : « je lui parle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "phone",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au téléphone, votre mère demande à parler à votre sœur Margaux, mais Margaux n’est plus à la maison. Vous répondez :",
+       "options": [
+        "Ah non, elle est sortie.",
+        "Ah non, elle a sorti.",
+        "Ah non, elle va sortir.",
+        "Ah non, elle s’est sortie."
+       ],
+       "point": {
+        "en": "The passé composé with être",
+        "fr": "Le passé composé avec être"
+       },
+       "why": {
+        "en": "« Sortir » (to go out) forms its passé composé with « être »: « elle est sortie ». « Elle va sortir » would mean that she is still at home.",
+        "fr": "« Sortir », quand on quitte un lieu, forme son passé composé avec « être » : « elle est sortie ». « Elle va sortir » voudrait dire qu’elle est encore à la maison."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "student-residence",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "À l’accueil de la résidence universitaire, vous remplissez la fiche d’une étudiante. Vous lui demandez :",
+       "options": [
+        "Quelle est votre nationalité ?",
+        "Quel est votre nationalité ?",
+        "Qu’est-ce que votre nationalité ?",
+        "Comment est votre nationalité ?"
+       ],
+       "point": {
+        "en": "Quel, quelle: asking for information",
+        "fr": "Quel, quelle : demander une information"
+       },
+       "why": {
+        "en": "Before « être » + noun, we ask with « quel », which agrees with the noun: « nationalité » is feminine, so « quelle est ». « Comment est… ? » asks for a description.",
+        "fr": "Devant « être » + nom, on demande avec « quel », qui s’accorde avec le nom : « nationalité » est féminin, donc « quelle est ». « Comment est… ? » demande une description."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le bébé dort : ferme la porte ___, s’il te plaît.",
+       "options": [
+        "doucement",
+        "douce",
+        "doux",
+        "douceur"
+       ],
+       "point": {
+        "en": "Adverbs in -ment",
+        "fr": "Les adverbes en -ment"
+       },
+       "why": {
+        "en": "To say how we do something, we use an adverb: the feminine « douce » + « -ment » gives « doucement ». « Douce » describes a noun: « une voix douce ».",
+        "fr": "Pour dire comment on fait quelque chose, on emploie un adverbe : le féminin « douce » + « -ment » donne « doucement ». « Douce » décrit un nom : « une voix douce »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "post",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avant, le facteur ___ deux fois par jour ; maintenant, il vient seulement le matin.",
+       "options": [
+        "passait",
+        "est passé",
+        "passera",
+        "va passer"
+       ],
+       "point": {
+        "en": "The imperfect for a habit",
+        "fr": "L’imparfait d’habitude"
+       },
+       "why": {
+        "en": "« Avant » and « deux fois par jour » show a habit in the past: we use the imperfect, « il passait ». « Il est passé » would tell one finished action.",
+        "fr": "« Avant » et « deux fois par jour » montrent une habitude dans le passé : on emploie l’imparfait, « il passait ». « Il est passé » raconterait une action finie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "holidays",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’été prochain, à Nice, nous ___ la mer depuis notre chambre.",
+       "options": [
+        "verrons",
+        "voirons",
+        "avons vu",
+        "voyions"
+       ],
+       "point": {
+        "en": "The future of voir",
+        "fr": "Le futur simple de voir"
+       },
+       "why": {
+        "en": "« L’été prochain » calls for the future. The future of « voir » is irregular: « je verrai, nous verrons ». The form « voirons » does not exist.",
+        "fr": "« L’été prochain » demande le futur. Le futur de « voir » est irrégulier : « je verrai, nous verrons ». La forme « voirons » n’existe pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "work-abroad",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après ses études, Wassila va travailler deux ans ___ Portugal.",
+       "options": [
+        "au",
+        "en",
+        "à",
+        "aux"
+       ],
+       "point": {
+        "en": "Au, en, aux before a country",
+        "fr": "Au, en, aux devant un pays"
+       },
+       "why": {
+        "en": "« Le Portugal » is masculine: « au Portugal ». We use « en » with a feminine country, « en Belgique », and « aux » with a plural, « aux Pays-Bas ».",
+        "fr": "« Le Portugal » est masculin : « au Portugal ». On emploie « en » avec un pays féminin, « en Belgique », et « aux » avec un pluriel, « aux Pays-Bas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hotel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand elle est à Lille, Brigitte dort toujours dans ___ hôtel.",
+       "options": [
+        "cet",
+        "ce",
+        "cette",
+        "ces"
+       ],
+       "point": {
+        "en": "Ce, cet, cette",
+        "fr": "Ce, cet, cette"
+       },
+       "why": {
+        "en": "« Hôtel » is masculine and begins with a vowel sound: « ce » becomes « cet ». « Cet » sounds like « cette », but « cette » is only for feminine nouns.",
+        "fr": "« Hôtel » est masculin et commence par un son de voyelle : « ce » devient « cet ». « Cet » se prononce comme « cette », mais « cette » est réservé aux noms féminins."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

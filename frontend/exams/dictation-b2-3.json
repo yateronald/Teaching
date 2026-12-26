@@ -1,0 +1,92 @@
+{
+  "id": "dictation-b2-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 3,
+  "seconds": 900,
+  "theme": {
+    "en": "A little family investigation: the secret of an old photograph",
+    "fr": "Une petite enquête de famille : le secret d’une vieille photographie"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large cream picture frame holding an old sepia view of a factory with a tall chimney and closed gates, an open cobalt wardrobe drawer in front of it with a coral ribbon and a few blank yellowed papers, a small saffron magnifying glass lying beside the frame, soft light from the right. One short headline in bold cream letters at the top: \"UN SOURIRE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La vieille photographie",
+  "text": "En vidant l’armoire de sa grand-mère, | Ndeye est tombée | sur une photographie | qu’elle n’avait jamais vue. | On y distingue | des ouvrières alignées | devant les grilles d’une usine, | l’air grave, | les manches retroussées. | Une seule sourit : | la troisième en partant de la gauche. | Au dos, | quelques mots à demi effacés | mentionnent un certain Arthur. | Qui était-ce ? | Un photographe de passage, | sans doute. | L’oncle Paul, | lui, | soutient que cet Arthur | était un comptable amoureux. | Rien ne le prouve, | mais l’hypothèse séduit Ndeye. | Elle a fait encadrer le cliché | et l’a accroché dans l’entrée. | Depuis, | chaque visiteur est prié d’imaginer | à qui s’adressait ce sourire.",
+  "given": [
+    "Ndeye",
+    "Arthur",
+    "Paul"
+  ],
+  "traps": [
+    {
+      "word": "est tombée",
+      "why": {
+        "en": "« Tomber sur quelque chose » means to find it by chance. With « être », the participle agrees with the subject: Ndeye is a woman, as « elle » shows further on.",
+        "fr": "« Tomber sur quelque chose », c’est le trouver par hasard. Avec « être », le participe s’accorde avec le sujet : Ndeye est une femme, comme le montre « elle » dans la suite."
+      }
+    },
+    {
+      "word": "n’avait jamais vue",
+      "why": {
+        "en": "With « avoir », the participle agrees with the direct object placed before it. « Que » stands for « une photographie », a feminine noun: « vue ».",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant. « Que » remplace « une photographie », un nom féminin : « vue »."
+      }
+    },
+    {
+      "word": "ouvrières alignées",
+      "why": {
+        "en": "« Des » announces a plural and « ouvrières » is feminine: « alignées » takes -ées. It is the women who stand in a line, not the gates.",
+        "fr": "« Des » annonce un pluriel et « ouvrières » est au féminin : « alignées » prend -ées. Ce sont les femmes qui forment une ligne, pas les grilles."
+      }
+    },
+    {
+      "word": "Une seule sourit",
+      "why": {
+        "en": "Here « sourit » is a verb, in the present: with « une seule », it takes a silent t. « Je souris » and « tu souris » take an s. The noun ends in -re: « ce sourire ».",
+        "fr": "Ici, « sourit » est un verbe au présent : avec « une seule », il prend un t muet. « Je souris » et « tu souris » prennent un s. Le nom, lui, se termine par -re : « ce sourire »."
+      }
+    },
+    {
+      "word": "à demi effacés",
+      "why": {
+        "en": "« À demi » never changes, and there is no hyphen after it here. « Effacés » agrees with « quelques mots », masculine plural. Note the two f, as in « effort ».",
+        "fr": "« À demi » ne change jamais et, devant un participe, il n’est pas suivi d’un trait d’union. « Effacés » s’accorde avec « quelques mots », au masculin pluriel. Attention aux deux f, comme dans « effort »."
+      }
+    },
+    {
+      "word": "cet Arthur",
+      "why": {
+        "en": "Before a masculine word that begins with a vowel, « ce » becomes « cet ». « Cette » is feminine, and « c’est » would mean « cela est ».",
+        "fr": "Devant un mot masculin qui commence par une voyelle, « ce » devient « cet ». « Cette » est féminin, et « c’est » voudrait dire « cela est »."
+      }
+    },
+    {
+      "word": "comptable",
+      "why": {
+        "en": "The p is silent. This word belongs to the family of « compter » (to count), not to that of « conter » (to tell a story).",
+        "fr": "Le p ne s’entend pas. Ce mot est de la famille de « compter », avec des chiffres, et non de « conter », qui veut dire raconter."
+      }
+    },
+    {
+      "word": "l’hypothèse",
+      "why": {
+        "en": "The word comes from Greek: a silent h, a y, then th. It is written like « thèse », with a grave accent.",
+        "fr": "Le mot vient du grec : un h muet, un y, puis th. La fin s’écrit comme « thèse », avec un accent grave."
+      }
+    },
+    {
+      "word": "a fait encadrer",
+      "why": {
+        "en": "Right after « faire », the second verb is in the infinitive: -er. With another verb, you would say « elle a fait refaire le cadre ».",
+        "fr": "Juste après « faire », le second verbe est à l’infinitif : -er. Avec un autre verbe, on dirait « elle a fait refaire le cadre »."
+      }
+    },
+    {
+      "word": "s’adressait ce sourire",
+      "why": {
+        "en": "The subject comes after the verb: it is « ce sourire », singular, so -ait. « S’adresser à » needs « se », with an s, and « adresser » has one d and two s.",
+        "fr": "Le sujet est placé après le verbe : c’est « ce sourire », au singulier, donc -ait. « S’adresser à » se construit avec « se », et « adresser » prend un seul d et deux s."
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "vocabulary-tcf-13", "skill": "vocabulary", "exam": "tcf", "n": 13,
+  "seconds": 900,
+  "theme": { "en": "A rowing club on the front page, hidden shoes at the nursery, a study to present with care and the many ways to look down on people", "fr": "Un club d’aviron à la une, des chaussures cachées à la crèche, une étude à présenter avec prudence et les nuances du mépris" },
+  "cover": "A tall stack of folded newspapers with completely blank cream pages, tied with a saffron ribbon; on top of the stack, a small cobalt rowing boat with two coral oars, and a round saffron medal leaning against the side. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"À LA UNE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, une seule contient un mot mal choisi, par son sens ou par son registre : trouvez-la.",
+      "items": [
+        { "level": "A1", "topic": "health", "qs": [ { "task": "gap",
+          "fr": "Désiré a mal aux ___ : il va chez le dentiste.",
+          "options": ["dents", "yeux", "pieds", "oreilles"],
+          "point": { "en": "Parts of the body", "fr": "Les parties du corps" },
+          "why": {
+            "en": "« Le dentiste » looks after « les dents »: the two words look alike. For « les yeux » or « les oreilles », you see other doctors.",
+            "fr": "Le « dentiste » soigne les « dents » : les deux mots se ressemblent. Pour les « yeux » ou les « oreilles », on va chez d’autres médecins." } } ] },
+        { "level": "A1", "topic": "going out", "qs": [ { "task": "situation",
+          "fr": "Au cinéma, le billet coûte quinze euros. Vous avez seulement dix euros. Vous dites :",
+          "options": ["C’est trop cher pour moi.", "C’est trop long pour moi.", "C’est gratuit pour moi.", "Ce n’est pas cher pour moi."],
+          "point": { "en": "Talking about prices", "fr": "Parler des prix" },
+          "why": {
+            "en": "The ticket costs more than you have: it is « trop cher ». « Gratuit » is when you pay nothing.",
+            "fr": "Le billet coûte quinze euros et vous avez dix euros : il est « trop cher ». « Gratuit », c’est quand on ne paie pas." } } ] },
+        { "level": "A1", "topic": "family", "qs": [ { "task": "same",
+          "fr": "Agathe est **la fille de mon frère**.",
+          "options": ["ma nièce", "ma cousine", "ma belle-sœur", "ma petite-fille"],
+          "point": { "en": "The family", "fr": "La famille" },
+          "why": {
+            "en": "The daughter of your brother or sister is « votre nièce ». « Une cousine » is the daughter of an uncle or an aunt, and « une petite-fille » is the daughter of your own child.",
+            "fr": "La fille de votre frère ou de votre sœur est votre « nièce ». Une « cousine » est la fille d’un oncle ou d’une tante, et une « petite-fille » est la fille de votre enfant." } } ] },
+
+        { "level": "A2", "topic": "money", "qs": [ { "task": "error",
+          "fr": "[[Denis doit enlever de l’argent]] [[au distributeur :]] [[au marché,]] [[tout le monde paie en espèces]].",
+          "answer": 0, "fix": "Denis doit retirer de l’argent",
+          "point": { "en": "At the cash machine", "fr": "Au distributeur de billets" },
+          "why": {
+            "en": "At a bank or a cash machine, you « retirez » money. « Enlever » is for clothes or for something that is in the way: « enlever son manteau ».",
+            "fr": "À la banque ou au distributeur, on « retire » de l’argent. On « enlève » un vêtement ou une chose qui gêne : « enlever son manteau »." } } ] },
+        { "level": "A2", "topic": "computers", "qs": [ { "task": "gap",
+          "fr": "Je ne peux plus écrire la lettre E : une touche de mon ___ est cassée.",
+          "options": ["clavier", "écran", "fichier", "câble"],
+          "point": { "en": "Parts of a computer", "fr": "Les parties de l’ordinateur" },
+          "why": {
+            "en": "« Le clavier » is the part with all the letters, and each letter is « une touche ». « L’écran » is the part you look at.",
+            "fr": "Le « clavier » est la partie où sont les lettres, et chaque lettre a sa « touche ». L’« écran » est la partie qu’on regarde." } } ] },
+        { "level": "A2", "topic": "restaurant", "qs": [ { "task": "same",
+          "fr": "« Désolé, madame, ce soir **nous sommes complets** », dit le serveur.",
+          "options": ["nous n’avons plus de table", "nous avons un menu complet", "nous sommes tous présents", "nous fermons plus tôt"],
+          "point": { "en": "At the restaurant", "fr": "Au restaurant" },
+          "why": {
+            "en": "A restaurant or a hotel « est complet » when all the places are taken. « Désolé » helps: the waiter cannot give you a table.",
+            "fr": "Un restaurant ou un hôtel « est complet » quand toutes les places sont prises. Le mot « désolé » aide : le serveur ne peut pas vous donner de table." } } ] },
+
+        { "level": "B1", "topic": "technology", "qs": [ { "task": "situation",
+          "fr": "Vous ne vous rappelez plus votre code d’accès au site de l’agence immobilière. Vous écrivez à l’assistance :",
+          "options": ["Pouvez-vous réinitialiser mon mot de passe ?", "Pouvez-vous redémarrer mon mot de passe ?", "Pouvez-vous télécharger mon mot de passe ?", "Pouvez-vous recharger mon mot de passe ?"],
+          "point": { "en": "Asking for technical help", "fr": "Demander une aide technique" },
+          "why": {
+            "en": "« Réinitialiser un mot de passe » is to cancel the old one so that you can choose a new one. You « redémarrez » a computer, you « rechargez » a battery and you « téléchargez » a file.",
+            "fr": "« Réinitialiser un mot de passe », c’est supprimer l’ancien pour en choisir un nouveau. On « redémarre » un ordinateur, on « recharge » une batterie, on « télécharge » un fichier." } } ] },
+        { "level": "B1", "topic": "childcare", "qs": [ { "task": "gap",
+          "fr": "À la crèche, la petite Sarah a rougi, puis elle a fini par ___ : c’était bien elle qui avait caché les chaussures de Leïla.",
+          "options": ["avouer", "nier", "promettre", "répliquer"],
+          "point": { "en": "Verbs of speech", "fr": "Les verbes de parole" },
+          "why": {
+            "en": "« Avouer » is to say that one did something wrong: « c’était bien elle ». « Nier » is the opposite, to say that it is not true.",
+            "fr": "« Avouer », c’est reconnaître qu’on a fait une bêtise : « c’était bien elle ». « Nier », c’est le contraire : dire que ce n’est pas vrai." } } ] },
+        { "level": "B1", "topic": "press", "qs": [ { "task": "same",
+          "fr": "La victoire du club d’aviron **fait la une** du journal local.",
+          "options": ["occupe la première page", "occupe la dernière page", "occupe une page entière", "occupe une seule colonne"],
+          "point": { "en": "Words of the press", "fr": "Les mots de la presse" },
+          "why": {
+            "en": "« La une » is page one of a newspaper, the place of the big news. The word does not say how long the article is.",
+            "fr": "« La une », c’est la page numéro un d’un journal, la place des grandes nouvelles. Le mot ne dit rien de la longueur de l’article." } } ] },
+
+        { "level": "B2", "topic": "studies", "qs": [ { "task": "same",
+          "fr": "Agathe **mène de front** ses études d’infirmière et un emploi dans une boulangerie.",
+          "options": ["poursuit en même temps", "affronte avec courage", "fait passer au premier plan", "abandonne tour à tour"],
+          "point": { "en": "Phrases with mener", "fr": "Les expressions avec mener" },
+          "why": {
+            "en": "« Mener de front » is to do several things at the same time, side by side. The word « front » is there, but nobody « affronte » anything.",
+            "fr": "« Mener de front », c’est faire plusieurs choses à la fois, côte à côte. Le mot « front » est là, mais personne n’« affronte » rien." } } ] },
+        { "level": "B2", "topic": "services", "qs": [ { "task": "error",
+          "fr": "[[Quand notre dossier a pris du retard,]] [[l’employée de l’agence]] [[s’est montrée]] [[très compréhensible]].",
+          "answer": 3, "fix": "très compréhensive",
+          "point": { "en": "Compréhensif or compréhensible", "fr": "Compréhensif ou compréhensible" },
+          "why": {
+            "en": "Somebody « compréhensif » understands and forgives other people. « Compréhensible » is said of what is easy to understand: « une erreur compréhensible, un texte compréhensible ».",
+            "fr": "Une personne « compréhensive » comprend les autres et les excuse. « Compréhensible » se dit de ce qu’on peut comprendre : « une erreur compréhensible, un texte compréhensible »." } } ] },
+        { "level": "B2", "topic": "science", "qs": [ { "task": "situation",
+          "fr": "Votre étude ne porte que sur trente patients. Devant des collègues, vous présentez vos conclusions avec prudence :",
+          "options": ["Ces résultats restent à confirmer.", "Ces résultats restent à infirmer.", "Ces résultats font désormais autorité.", "Ces résultats, c’est du béton !"],
+          "point": { "en": "Presenting research with care", "fr": "Présenter une recherche avec prudence" },
+          "why": {
+            "en": "Other studies must show that the results are true: they « restent à confirmer ». « Infirmer » is to show that they are false. « Faire autorité » and the familiar « c’est du béton » leave no room for doubt.",
+            "fr": "D’autres études doivent montrer que ces résultats sont vrais : ils « restent à confirmer ». « Infirmer », c’est montrer qu’ils sont faux. « Faire autorité » et le familier « c’est du béton » ne laissent aucune place au doute." } } ] },
+
+        { "level": "C1", "topic": "housing", "qs": [ { "task": "same",
+          "fr": "Le dernier message du propriétaire est pour le moins **sibyllin**.",
+          "options": ["énigmatique", "menaçant", "mensonger", "catégorique"],
+          "point": { "en": "Rare but useful adjectives", "fr": "Des adjectifs rares mais utiles" },
+          "why": {
+            "en": "In ancient times, « les sibylles » told the future in words that nobody understood: « un message sibyllin » has a hidden meaning. It does not have to be false or threatening.",
+            "fr": "Dans l’Antiquité, « les sibylles » prédisaient l’avenir en termes obscurs : un message « sibyllin » a un sens caché. Il n’est pas forcément faux ni menaçant." } } ] },
+        { "level": "C1", "topic": "cinema", "qs": [ { "task": "situation",
+          "fr": "Dans le journal local, vous recommandez un premier film dont vous reconnaissez pourtant les défauts. Vous écrivez :",
+          "options": ["Pour maladroit qu’il soit, ce premier film mérite le détour.", "Dès lors qu’il est maladroit, ce premier film mérite le détour.", "D’autant qu’il est maladroit, ce premier film mérite le détour.", "À moins qu’il ne soit maladroit, ce premier film mérite le détour."],
+          "point": { "en": "Conceding a point", "fr": "Exprimer une concession" },
+          "why": {
+            "en": "« Pour maladroit qu’il soit » means « même s’il est maladroit »: you admit a fault, then you recommend the film all the same. « Dès lors que » and « d’autant que » give a reason, « à moins que » a condition.",
+            "fr": "« Pour maladroit qu’il soit » veut dire « même s’il est maladroit » : on reconnaît un défaut, puis on recommande quand même le film. « Dès lors que » et « d’autant que » donnent une raison, « à moins que » une condition." } } ] },
+        { "level": "C1", "topic": "public finances", "qs": [ { "task": "error",
+          "fr": "[[L’entretien de la patinoire]] [[greffe lourdement le budget]] [[de la commune,]] [[déjà déficitaire]].",
+          "answer": 1, "fix": "grève lourdement le budget",
+          "point": { "en": "Grever or greffer", "fr": "Grever ou greffer" },
+          "why": {
+            "en": "« Grever un budget » is to weigh on it with heavy costs. « Greffer » is a word of gardeners and surgeons: « greffer un pommier, un rein ».",
+            "fr": "« Grever un budget », c’est l’alourdir de charges. « Greffer » est un mot de jardinier et de chirurgien : « greffer un pommier, un rein »." } } ] },
+
+        { "level": "C2", "topic": "health", "qs": [ { "task": "error",
+          "fr": "[[Depuis sa chute,]] [[l’ancien projectionniste,]] [[devenu ingambe,]] [[ne quitte plus son fauteuil]].",
+          "answer": 2, "fix": "devenu impotent",
+          "point": { "en": "Ingambe, a misleading word", "fr": "Ingambe, un mot trompeur" },
+          "why": {
+            "en": "In spite of its look, « ingambe » means quick on one’s feet, in good shape, from the Italian « in gamba ». A man who « ne quitte plus son fauteuil » is, on the contrary, « impotent ».",
+            "fr": "Malgré son allure, « ingambe » veut dire alerte, bien sur ses jambes, de l’italien « in gamba ». Un homme qui « ne quitte plus son fauteuil » est, au contraire, « impotent »." } } ] },
+        { "level": "C2", "topic": "architecture", "qs": [ { "task": "same",
+          "fr": "De tout l’appartement, seule la troisième salle de bains m’a paru **superfétatoire**.",
+          "options": ["de trop", "de mauvais goût", "d’un autre âge", "d’un luxe tapageur"],
+          "point": { "en": "Words of excess", "fr": "Les mots de l’excès" },
+          "why": {
+            "en": "What is « superfétatoire » is added to what was already enough: it is useless. The word is severe, but it does not speak of taste, age or luxury.",
+            "fr": "Ce qui est « superfétatoire » s’ajoute à ce qui suffisait déjà : c’est inutile. Le mot est sévère, mais il ne parle ni de goût, ni d’âge, ni de luxe." } } ] },
+        { "level": "C2", "topic": "sport", "qs": [ { "task": "gap",
+          "fr": "Avec un sourire affable, l’entraîneur expliquait aux rameurs, comme à des enfants, ce qu’ils savaient depuis dix ans : sa ___ les blessait plus qu’une insulte.",
+          "options": ["condescendance", "morgue", "déférence", "mansuétude"],
+          "point": { "en": "Shades of contempt", "fr": "Les nuances du mépris" },
+          "why": {
+            "en": "« La condescendance » is a kindness that looks down on people, here « comme à des enfants ». « La morgue » is cold, open pride, with no « sourire affable ». « La déférence » is respect, and « la mansuétude » is the indulgence that forgives a fault.",
+            "fr": "« La condescendance » est une bienveillance qui traite l’autre de haut, ici « comme à des enfants ». « La morgue » est un orgueil froid et affiché, sans « sourire affable ». « La déférence » est du respect, et « la mansuétude » l’indulgence qui pardonne une faute." } } ] }
+      ]
+    }
+  ]
+}

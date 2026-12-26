@@ -1,0 +1,774 @@
+{
+ "id": "reading-tcf-irn-4",
+ "skill": "reading",
+ "exam": "tcf-irn",
+ "n": 4,
+ "seconds": 2100,
+ "theme": {
+  "en": "A stained keyboard, a gratin that vanished from the office fridge, a village that names its lanes, artists who prepare for life after the circus",
+  "fr": "Un clavier taché, un gratin disparu au bureau, un village qui donne un nom à ses chemins, des artistes qui préparent l’après-cirque"
+ },
+ "cover": "A 3D scene of matte geometric blocks and objects on a deep navy background: a small circus tent with coral and cream stripes and a saffron pennant without any mark, standing on a low cobalt block; beside it, a cream trapeze hanging from two thin saffron ropes, three juggling balls in coral, saffron and cobalt, and a small cream sewing machine. One short headline in big bold cream letters across the top of the picture, on the empty navy background, exactly: \"SOUS LE CHAPITEAU\". The lower left corner is plain navy, with nothing in it. The tent and the blocks are blank. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 6",
+    "fr": "Questions 1 à 6"
+   },
+   "say": "Lisez ces petits documents de la vie quotidienne. Choisissez la seule bonne réponse à chaque question.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "public garden",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Jardin des Acacias",
+      "text": "Ouvert tous les jours, de 8 h à 20 h\n\n• Pour manger : les tables, près de l’entrée\n• Pour jouer au ballon : le terrain, derrière le lac\n• Pour les petits : le sable, à côté du café\n• Pour les chiens : l’allée des roses\n\nBonne promenade !"
+     },
+     "qs": [
+      {
+       "q": "Hugo veut faire un match de football avec ses amis. Où va-t-il ?",
+       "options": [
+        "Derrière le lac",
+        "Près de l’entrée",
+        "À côté du café",
+        "Dans l’allée des roses"
+       ],
+       "why": {
+        "en": "Football is a ball game: « Pour jouer au ballon : le terrain, derrière le lac ». Next to the café, there is sand for small children.",
+        "fr": "Le football se joue avec un ballon : « Pour jouer au ballon : le terrain, derrière le lac ». À côté du café, il y a du sable pour les petits."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "loyalty card",
+     "doc": {
+      "kind": "text",
+      "look": "ticket",
+      "title": "Boulangerie des Deux Épis, Amiens",
+      "meta": [
+       "Carte de fidélité",
+       "Client : Farid"
+      ],
+      "text": "Vous achetez une baguette : 1 point\nVous avez 10 points : une baguette gratuite !\n\nVos points aujourd’hui : 8\n\nLa boulangerie est fermée le lundi."
+     },
+     "qs": [
+      {
+       "q": "Combien de baguettes Farid doit-il encore acheter avant sa baguette gratuite ?",
+       "options": [
+        "Une",
+        "Deux",
+        "Huit",
+        "Dix"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "Farid needs « 10 points » and he has « 8 »: two points are missing, so two baguettes. « 8 » is what he has already.",
+        "fr": "Il faut « 10 points » et Farid en a « 8 » : il manque deux points, donc deux baguettes. « 8 », c’est ce qu’il a déjà."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "picnic",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Pique-nique des voisins, dimanche à midi, au parc",
+      "head": [
+       "Qui ?",
+       "Apporte"
+      ],
+      "rows": [
+       [
+        "Premier étage",
+        "du pain et du fromage"
+       ],
+       [
+        "Deuxième étage",
+        "une grande salade de riz"
+       ],
+       [
+        "Troisième étage",
+        "de l’eau et du jus de fruits"
+       ],
+       [
+        "Quatrième étage",
+        "des assiettes et des verres"
+       ]
+      ],
+      "note": "Nous n’avons pas encore de dessert. Merci au cinquième étage !"
+     },
+     "qs": [
+      {
+       "q": "Vous habitez au cinquième étage. Qu’est-ce que vous apportez ?",
+       "options": [
+        "Un gâteau aux pommes",
+        "Un poulet froid",
+        "Des tomates en salade",
+        "Des bouteilles d’eau"
+       ],
+       "why": {
+        "en": "« Nous n’avons pas encore de dessert. Merci au cinquième étage ! »: an apple cake is a dessert. Water comes from the third floor.",
+        "fr": "« Nous n’avons pas encore de dessert. Merci au cinquième étage ! » : un gâteau aux pommes est un dessert. L’eau, c’est pour le troisième étage."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "identity photo",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Pour une bonne photo d’identité",
+      "text": "1. Enlevez votre chapeau et vos lunettes.\n2. Gardez vos bijoux, si vous voulez.\n3. Regardez le point rouge.\n4. Fermez la bouche et ne souriez pas.\n\nPrix : 10 € les 4 photos\nLa machine prend les cartes et les pièces."
+     },
+     "qs": [
+      {
+       "q": "Sur la photo, qu’est-ce qui est possible ?",
+       "options": [
+        "Porter des bijoux",
+        "Porter des lunettes",
+        "Porter un chapeau",
+        "Faire un sourire"
+       ],
+       "why": {
+        "en": "« Gardez vos bijoux, si vous voulez »: jewellery is allowed. For the hat and the glasses, the text says « Enlevez ».",
+        "fr": "« Gardez vos bijoux, si vous voulez » : les bijoux sont permis. Pour le chapeau et les lunettes, le texte dit « Enlevez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "swimming lesson",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "Rachid, club de natation",
+       "Jeudi, 17 h 05"
+      ],
+      "text": "Bonjour Wassila,\n\nNotre piscine est fermée pour travaux. Samedi, le cours est à la piscine du Lac, à 11 h, et pas à 10 h.\n\nOn prend le bus ensemble ! Rendez-vous devant le club à 10 h 15. Retour à 12 h 45.\n\nN’oubliez pas votre bonnet !\n\nRachid"
+     },
+     "qs": [
+      {
+       "q": "À quelle heure commence le cours de natation, samedi ?",
+       "options": [
+        "À 10 h",
+        "À 10 h 15",
+        "À 11 h",
+        "À 12 h 45"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "« Le cours est à la piscine du Lac, à 11 h ». At « 10 h 15 », Wassila meets the others in front of the club to take the bus.",
+        "fr": "« Le cours est à la piscine du Lac, à 11 h ». À « 10 h 15 », Wassila retrouve les autres devant le club pour prendre le bus."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "harbour tour",
+     "doc": {
+      "kind": "text",
+      "look": "ticket",
+      "title": "Visite guidée du port de Fort-de-France",
+      "meta": [
+       "2 adultes, 1 enfant",
+       "Vendredi, de 9 h à 11 h"
+      ],
+      "text": "Rendez-vous à 8 h 45, devant le marché. Votre guide, Fanta, porte un chapeau jaune.\n\nVous marchez sur le grand quai, vous regardez les bateaux et vous finissez au café du Phare, avec un jus de fruits.\n\nPrenez de l’eau et de bonnes chaussures !"
+     },
+     "qs": [
+      {
+       "q": "Où est votre guide à 8 h 45 ?",
+       "options": [
+        "Devant le marché",
+        "Sur le grand quai",
+        "Dans un bateau",
+        "Au café du Phare"
+       ],
+       "why": {
+        "en": "« Rendez-vous à 8 h 45, devant le marché »: your guide, Fanta, is waiting for you there. The « café du Phare » is where the tour ends: « vous finissez au café ».",
+        "fr": "« Rendez-vous à 8 h 45, devant le marché » : votre guide, Fanta, vous attend là. Le « café du Phare », c’est la fin de la visite : « vous finissez au café »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 7 to 14",
+    "fr": "Questions 7 à 14"
+   },
+   "say": "Lisez ces courriers, ces affiches et ces informations utiles, puis répondez à la question.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "snow day",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "D’Awa, à Hélène",
+       "Mardi, 7 h 10"
+      ],
+      "text": "Coucou Hélène ! Tu as lu le message de la directrice ? L’école est fermée aujourd’hui à cause de la neige.\n\nToi, tu travailles à l’hôpital, alors j’ai une idée. Mon bureau est fermé aussi et je reste à la maison. Ton fils peut passer la journée chez nous ! Mes filles veulent déjà faire un bonhomme de neige avec lui.\n\nMets-lui des bottes et des gants. Pour midi, ne prépare rien : j’ai fait une grosse soupe. Tu viens le chercher ce soir, même tard.\n\nAwa"
+     },
+     "qs": [
+      {
+       "q": "Que propose Awa à Hélène ?",
+       "options": [
+        "De garder son fils",
+        "De déjeuner avec elle",
+        "De travailler à sa place",
+        "De rester à la maison"
+       ],
+       "why": {
+        "en": "« Ton fils peut passer la journée chez nous »: Awa will look after the boy while Hélène is at the hospital. It is Awa who stays at home, and the soup is for the children’s lunch.",
+        "fr": "« Ton fils peut passer la journée chez nous » : Awa va s’occuper de lui pendant qu’Hélène est à l’hôpital. C’est Awa qui reste à la maison, et la soupe est pour le déjeuner des enfants."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hotel breakfast",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Hôtel du Vieux Tilleul, Lyon",
+       "Objet : Votre réservation du 12 au 14 mai"
+      ],
+      "text": "Bonjour,\n\nVotre chambre est bien réservée : deux nuits, deux personnes, avec vue sur le jardin.\n\nLe petit-déjeuner n’est pas compris dans le prix de la chambre. Il coûte 14 € par personne, mais seulement 10 € si vous le demandez à l’accueil la veille, avant 20 h. Nous le servons dans la grande salle, de 7 h à 10 h. Vous préférez rester au lit ? Nous pouvons l’apporter dans votre chambre, pour 5 € de plus.\n\nVous venez en voiture ? Le parking est gratuit.\n\nÀ bientôt à Lyon !"
+     },
+     "qs": [
+      {
+       "q": "Comment peut-on payer le petit-déjeuner moins cher ?",
+       "options": [
+        "En le commandant un jour avant",
+        "En le prenant dans la chambre",
+        "En descendant avant 10 h",
+        "En restant deux nuits"
+       ],
+       "why": {
+        "en": "It costs « seulement 10 € si vous le demandez à l’accueil la veille ». In the bedroom, it is « 5 € de plus ».",
+        "fr": "Il coûte « seulement 10 € si vous le demandez à l’accueil la veille ». Dans la chambre, c’est « 5 € de plus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "computer help",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "Service informatique : demande d’aide",
+      "meta": [
+       "Nom : Chloé Garnier",
+       "Service : accueil"
+      ],
+      "text": "Que s’est-il passé ?\nJ’ai renversé mon jus d’orange à côté de l’ordinateur… et un peu dessus.\n\nQu’avez-vous déjà fait ?\nJ’ai tout éteint et j’ai séché avec une serviette. Ce matin, l’ordinateur marche bien et j’ai retrouvé tous mes dossiers. Mais plusieurs touches restent collées : je ne peux plus écrire les lettres A et E !\n\nEst-ce urgent ?\nOui. Je dois envoyer quarante messages avant midi. J’écris cette demande avec l’ordinateur d’un collègue, mais il en a besoin à 10 h."
+     },
+     "qs": [
+      {
+       "q": "De quoi Chloé a-t-elle besoin ?",
+       "options": [
+        "D’un nouveau clavier",
+        "D’un nouvel ordinateur",
+        "D’un nouvel écran",
+        "De ses anciens dossiers"
+       ],
+       "why": {
+        "en": "The computer works, but « plusieurs touches restent collées »: the keys are on the keyboard. She has not lost anything: « j’ai retrouvé tous mes dossiers ».",
+        "fr": "L’ordinateur marche, mais « plusieurs touches restent collées » : les touches sont sur le clavier. Elle n’a rien perdu : « j’ai retrouvé tous mes dossiers »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "queue at the town hall",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "Mairie du quartier Nord",
+      "meta": [
+       "Avis de Brigitte, le 9 septembre"
+      ],
+      "text": "Je suis arrivée à 8 h 30, avant l’ouverture, et il y avait déjà trente personnes devant moi. J’ai pris un ticket et j’ai attendu une heure et demie, debout.\n\nEnfin, mon numéro ! Mais l’employé m’a dit : « Pour un passeport, Madame, c’est l’autre file, au premier étage. » Là-haut, il n’y avait personne. En dix minutes, c’était fini.\n\nLes employés sont très aimables, mais les panneaux ne servent à rien. Alors, avant de prendre un ticket, parlez à la dame de l’accueil. Moi, je n’ai pas osé la déranger…"
+     },
+     "qs": [
+      {
+       "q": "Que conseille Brigitte aux visiteurs ?",
+       "options": [
+        "De se renseigner à l’accueil",
+        "D’arriver avant l’ouverture",
+        "De bien lire les panneaux",
+        "De prendre vite un ticket"
+       ],
+       "why": {
+        "en": "« Avant de prendre un ticket, parlez à la dame de l’accueil »: she waited in the wrong queue. She did come early, but it did not help her, and the signs « ne servent à rien ».",
+        "fr": "« Avant de prendre un ticket, parlez à la dame de l’accueil » : elle a attendu dans la mauvaise file. Elle est arrivée tôt, mais cela n’a rien changé, et les panneaux « ne servent à rien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "parents’ meeting",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Réunion de parents d’élèves : ce qu’il faut retenir",
+      "text": "Vous n’étiez pas à la réunion de mardi ? Voici le plus important.\n\n• La sortie à la ferme est le 12 mai. L’école paie le car et les entrées.\n• Les enfants ont vingt minutes de devoirs par soir, pas plus.\n• Les cours de vélo commencent en mars, le jeudi matin. La maîtresse ne peut pas surveiller seule vingt-six enfants : elle cherche encore deux personnes.\n• Les menus de la cantine sont maintenant sur le site de l’école.\n\nProchaine réunion : le 4 avril, à 18 h.\n\nLes parents délégués"
+     },
+     "qs": [
+      {
+       "q": "Pour quelle activité la maîtresse a-t-elle besoin d’aide ?",
+       "options": [
+        "Les cours de vélo",
+        "La sortie à la ferme",
+        "Les devoirs du soir",
+        "Les repas de la cantine"
+       ],
+       "why": {
+        "en": "For the cycling lessons, the teacher « cherche encore deux personnes ». The trip to the farm is ready: « L’école paie le car et les entrées ».",
+        "fr": "Pour les cours de vélo, la maîtresse « cherche encore deux personnes ». La sortie à la ferme est prête : « L’école paie le car et les entrées »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "hall for hire",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Salle des fêtes de Grandpré : les tarifs",
+      "head": [
+       "",
+       "Vous habitez à Grandpré",
+       "Vous habitez ailleurs"
+      ],
+      "rows": [
+       [
+        "Une journée, du lundi au jeudi",
+        "90 €",
+        "140 €"
+       ],
+       [
+        "Le vendredi soir",
+        "110 €",
+        "160 €"
+       ],
+       [
+        "Le week-end (samedi et dimanche)",
+        "210 €",
+        "320 €"
+       ],
+       [
+        "La vaisselle pour 100 personnes",
+        "30 €",
+        "30 €"
+       ],
+       [
+        "Le ménage, si vous ne le faites pas",
+        "60 €",
+        "60 €"
+       ]
+      ],
+      "note": "Les tables et les chaises sont comprises dans le prix."
+     },
+     "qs": [
+      {
+       "q": "Bilal habite à Grandpré. Il loue la salle pour un week-end, avec la vaisselle, et il fait le ménage. Combien va-t-il payer ?",
+       "options": [
+        "210 €",
+        "240 €",
+        "320 €",
+        "350 €"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "For someone who lives in Grandpré, the weekend costs « 210 € », and the dishes « 30 € »: 240 € in all. People from elsewhere pay 350 €, and Bilal does the cleaning himself.",
+        "fr": "Pour un habitant de Grandpré, le week-end coûte « 210 € » et la vaisselle « 30 € » : 240 € en tout. Les personnes qui habitent ailleurs paient 350 €, et Bilal fait le ménage lui-même."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bus works",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Bus 4 : l’arrêt Halles est fermé du 6 au 24 avril",
+      "text": "Pendant les travaux :\n\n• Vous allez vers la gare ? Prenez le bus 4 à l’arrêt Théâtre, à 200 mètres.\n• Vous allez vers l’hôpital ? Un minibus gratuit part de la place du Marché toutes les 15 minutes, de 7 h à 20 h. Après 20 h, prenez le bus 9, devant la poste.\n• Vous avez du mal à marcher ? Téléphonez-nous la veille : un chauffeur vient vous chercher chez vous.\n\nLe 25 avril, le bus 4 reprend son trajet habituel. Merci de votre patience !"
+     },
+     "qs": [
+      {
+       "q": "Il est 21 h. Vous êtes près des Halles et vous allez à l’hôpital. Que faites-vous ?",
+       "options": [
+        "Vous allez devant la poste.",
+        "Vous allez place du Marché.",
+        "Vous allez à l’arrêt Théâtre.",
+        "Vous téléphonez à un chauffeur."
+       ],
+       "why": {
+        "en": "« Après 20 h, prenez le bus 9, devant la poste. » The minibus leaves from the « place du Marché », but only « de 7 h à 20 h ».",
+        "fr": "« Après 20 h, prenez le bus 9, devant la poste. » Le minibus part de la « place du Marché », mais seulement « de 7 h à 20 h »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "swapping plants",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Grand troc de plantes à Tours",
+      "text": "Dimanche, de 10 h à 17 h, dans la cour de l’école des Peupliers\n\nIci, on ne vend rien et on n’achète rien ! Vous apportez une plante, des graines, un pot ou un livre de jardinage, et vous repartez avec autre chose.\n\nVous n’avez rien de tout cela ? Faites un gâteau pour le café du troc : vous recevez un ticket, et ce ticket vaut une plante.\n\nÀ 15 h, un jardinier répond à vos questions. Votre plante est malade ? Venez avec une photo.\n\nEntrée libre, sans inscription"
+     },
+     "qs": [
+      {
+       "q": "Comment peut-on avoir une plante ce jour-là ?",
+       "options": [
+        "En donnant quelque chose",
+        "En achetant un ticket",
+        "En montrant une photo",
+        "En s’inscrivant avant"
+       ],
+       "why": {
+        "en": "You bring « une plante, des graines, un pot » or a cake, and you leave « avec autre chose »: people swap. The ticket is not for sale: you receive it for a cake.",
+        "fr": "On apporte « une plante, des graines, un pot » ou un gâteau et on repart « avec autre chose » : c’est un échange. Le ticket ne se vend pas : on le reçoit pour un gâteau."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Prenez le temps de lire chaque texte. Une seule des quatre réponses est exacte.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "office fridge",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "À la personne qui a mangé mon déjeuner",
+      "meta": [
+       "Sur le réfrigérateur du deuxième étage"
+      ],
+      "text": "Chère ou cher collègue,\n\nMardi, entre 9 h et midi, un gratin de courgettes a quitté ce réfrigérateur sans moi. Il était dans une boîte bleue, avec mon prénom dessus.\n\nJe ne suis plus fâché. J’ai mangé un sandwich et j’ai survécu. Je ne cherche pas à savoir qui vous êtes et je ne veux pas d’argent. J’espère seulement que vous supportez bien les noix, car j’en avais mis beaucoup.\n\nLa boîte, par contre, était à ma grand-mère, et j’y tiens. Reposez-la ici un soir, quand tout le monde sera parti : je ne poserai aucune question.\n\nEt si c’était bon, dites-le-moi sur ce papier. J’en apporterai un grand jeudi prochain, pour tous ceux qui s’inscrivent ci-dessous !\n\nSimon, service des achats"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Simon demande à la personne qui a pris son repas ?",
+       "options": [
+        "De lui rendre un objet de famille",
+        "De lui payer un autre déjeuner",
+        "De venir lui dire qui elle est",
+        "De cuisiner un gratin pour jeudi"
+       ],
+       "why": {
+        "en": "The box « était à ma grand-mère, et j’y tiens. Reposez-la ici »: he only wants the box. He writes « je ne veux pas d’argent » and does not ask for a name.",
+        "fr": "La boîte « était à ma grand-mère, et j’y tiens. Reposez-la ici » : il veut seulement la boîte. Il écrit « je ne veux pas d’argent » et ne demande pas de nom."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "renting a home",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Nouveau logement : ne signez pas trop vite",
+      "text": "Le jour où l’on reçoit ses clés, on a surtout envie d’imaginer où ira le canapé. Pourtant, la demi-heure qui suit peut vous coûter cher. Avec le propriétaire, vous allez remplir l’état des lieux, un document qui décrit chaque pièce. Le jour de votre départ, on le relira ensemble : si une porte est cassée et que personne ne l’a écrit, on pensera que c’est vous.\n\nVenez donc en plein jour, car une tache au plafond ne se voit pas à la lumière d’une lampe. Ouvrez les robinets, les placards, les volets. Demandez des mots précis : « trois trous dans le mur de gauche » vaut mieux que « mur en état moyen ». Vous pouvez aussi prendre des photos, mais elles ne remplacent pas un papier signé par les deux personnes.\n\nVous découvrez un problème le lendemain ? Écrivez tout de suite au propriétaire pour compléter le document. Les meubles attendront.",
+      "source": "Magazine Clés en main"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi faut-il remplir ce document avec soin ?",
+       "options": [
+        "Pour ne pas payer les dégâts des autres",
+        "Pour obtenir un loyer un peu moins élevé",
+        "Pour savoir où l’on pourra mettre ses meubles",
+        "Pour recevoir ses clés plus rapidement"
+       ],
+       "why": {
+        "en": "If a broken door is not written down, « on pensera que c’est vous », and that « peut vous coûter cher ». The keys are given before, and the furniture can wait: « Les meubles attendront ».",
+        "fr": "Si une porte cassée n’est pas notée, « on pensera que c’est vous », et cela « peut vous coûter cher ». Les clés sont remises avant, et les meubles « attendront »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "neighbourhood band",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "La fanfare des Pentes, à Lyon, cherche des musiciens",
+      "text": "Nous sommes vingt-six, de 14 à 79 ans : une dentiste, deux plombiers, des étudiants, un boucher et sa mère. Nous jouons dans les fêtes d’école, les mariages et, une fois par an, sous la pluie (ce n’est jamais prévu).\n\nIl nous manque des trompettes et surtout quelqu’un pour le soubassophone, ce gros instrument que l’on porte autour du corps. Le nôtre attend son musicien depuis que Marcel a déménagé.\n\nVous n’avez jamais joué de votre vie ? La moitié d’entre nous ont commencé ici. Une professeure vient deux fois par mois et nous prêtons les instruments. Vous savez déjà jouer ? Tant mieux, mais vous ne passerez pas d’examen.\n\nPar contre, nous répétons tous les jeudis et nous comptons sur chacun. Une fanfare qui perd son tambour le matin de la fête, c’est une simple promenade !\n\nVenez essayer le 11 septembre, à 19 h 30, au gymnase. Mettez de bonnes chaussures : nous répétons en marchant."
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que la fanfare attend des nouveaux venus ?",
+       "options": [
+        "Qu’ils viennent régulièrement",
+        "Qu’ils aient leur propre instrument",
+        "Qu’ils sachent déjà un peu jouer",
+        "Qu’ils aident à organiser les fêtes"
+       ],
+       "why": {
+        "en": "« Nous répétons tous les jeudis et nous comptons sur chacun »: you must be there every week. The band lends the instruments, and half of the players « ont commencé ici ».",
+        "fr": "« Nous répétons tous les jeudis et nous comptons sur chacun » : il faut être là chaque semaine. La fanfare prête les instruments, et la moitié des musiciens « ont commencé ici »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "seeing a doctor on a screen",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Voir un médecin depuis votre pharmacie",
+      "text": "Votre médecin est absent et le prochain rendez-vous est dans dix jours ? Notre pharmacie vous propose une petite salle où vous parlez à un médecin sur un écran.\n\n**Comment ça marche ?** Vous appelez le matin et vous avez un rendez-vous dans la journée. L’infirmière prend votre température, puis elle ferme la porte : personne ne vous entend. À la fin, l’ordonnance sort de l’imprimante.\n\n**Pour quels problèmes ?** Une allergie, un mal de gorge, un traitement à continuer. Mais, à travers un écran, un médecin ne peut ni appuyer sur un ventre ni écouter un cœur. Si vous avez une douleur forte, ne perdez pas de temps chez nous : appelez les urgences.\n\n**Et votre médecin ?** Il reste votre médecin ! Si vous êtes d’accord, il reçoit un résumé de la consultation. Notre service dépanne, il ne remplace personne.",
+      "source": "Pharmacie des Trois-Fontaines"
+     },
+     "qs": [
+      {
+       "q": "Dans quelle situation ce service peut-il vous aider ?",
+       "options": [
+        "Votre médicament habituel est bientôt fini.",
+        "Vous avez très mal au ventre depuis ce matin.",
+        "Vous cherchez un autre médecin de famille.",
+        "Vous voulez faire examiner votre cœur."
+       ],
+       "why": {
+        "en": "The service is right for « un traitement à continuer »: you need a new prescription. On a screen, nobody can « appuyer sur un ventre », and for « une douleur forte », you must call the emergency services.",
+        "fr": "Le service convient pour « un traitement à continuer » : il faut une nouvelle ordonnance. Sur un écran, on ne peut pas « appuyer sur un ventre » et, pour « une douleur forte », il faut appeler les urgences."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "becoming a lifeguard",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Du taxi au bassin",
+      "text": "À 43 ans, Salim avait passé la moitié de sa vie derrière un volant. « J’avais mal au dos et je voyais mes enfants en photo », raconte-t-il. Un dimanche, il lit une affiche à la piscine : faute de maître-nageur, le petit bassin restera fermé. Et pourquoi pas lui ?\n\nLa formation dure presque un an. Pour y entrer, il a fallu nager huit cents mètres et remonter un mannequin du fond de l’eau. Rien d’effrayant pour Salim, qui nage depuis l’enfance.\n\nLa surprise est venue plus tard, le jour de sa première leçon. « Je savais flotter, je ne savais pas l’expliquer. Une dame de 70 ans tremblait au bord et mes beaux discours ne servaient à rien. J’ai dû apprendre à me taire et à la regarder. Ça m’a pris des mois. »\n\nSes amis craignaient qu’à son âge personne ne l’embauche. Il a reçu trois propositions avant l’examen. Il a choisi la piscine de l’affiche : le petit bassin a rouvert en mars.",
+      "source": "Magazine Changer de vie"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a été le plus difficile pour Salim ?",
+       "options": [
+        "Apprendre à enseigner aux autres",
+        "Nager assez vite sur huit cents mètres",
+        "Plonger jusqu’au fond du bassin",
+        "Trouver une place à plus de 40 ans"
+       ],
+       "why": {
+        "en": "« Je savais flotter, je ne savais pas l’expliquer […] Ça m’a pris des mois. » The swimming tests were « rien d’effrayant », and he had « trois propositions » of work.",
+        "fr": "« Je savais flotter, je ne savais pas l’expliquer […] Ça m’a pris des mois. » Les épreuves de natation n’avaient « rien d’effrayant » et il a reçu « trois propositions » de travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "night deliveries",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le mot sur le pare-brise",
+      "text": "Moussa livre des boulangeries de Grenoble entre deux et six heures du matin. Il connaît bien la nuit des autres : l’étudiante qui travaille encore, le bébé du numéro 12, le chien qui aboie avant même que le camion tourne.\n\nIl fait très attention. Il coupe son moteur, referme les portes avec l’épaule et marche sur la pointe des pieds. Alors, quand il a trouvé un papier sur son pare-brise, un matin de mars, il n’a pas compris.\n\n« Monsieur, disait le mot, vous avez une très belle voix. Mais il est quatre heures et je me lève à sept. »\n\nMoussa a relu la phrase deux fois. Puis il a touché ses oreilles : chaque nuit, il écoutait de la musique avec ses écouteurs… et il chantait. Fort. Depuis des mois.\n\nIl a répondu par une lettre d’excuses et deux croissants. Maintenant, il écoute des émissions d’histoire. En juin, la dame lui a laissé un second message : elle voulait savoir quand il donnerait un concert, si possible l’après-midi.",
+      "source": "Journal Le Petit Matin"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Moussa a découvert grâce au premier message ?",
+       "options": [
+        "Il faisait du bruit sans le savoir.",
+        "Son camion réveillait toute la rue.",
+        "Ses portes se fermaient trop fort.",
+        "Une voisine aimait la même musique."
+       ],
+       "why": {
+        "en": "With his earphones on, « il chantait. Fort. Depuis des mois », and he had not noticed. The engine and the doors were not the trouble: he was already careful with them.",
+        "fr": "Avec ses écouteurs, « il chantait. Fort. Depuis des mois », et il ne l’avait pas remarqué. Le moteur et les portes n’y étaient pour rien : il y faisait déjà attention."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "heavy school bags",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un livre pour deux",
+      "text": "Au collège des Tilleuls, Nadège Morin en avait assez de voir ses élèves de sixième pliés en deux sous leur cartable. Installer des casiers ? Trop cher. Tout lire sur un écran ? Il n’y a pas assez d’ordinateurs. Cette professeure a donc inventé une règle toute simple : un livre pour deux.\n\nDepuis octobre, chaque élève a un partenaire. L’un apporte le manuel de maths, l’autre celui d’histoire, et ils les posent au milieu de la table. Les sacs ont perdu deux kilos et demi : c’était le but.\n\n« Des parents m’ont dit qu’un enfant oublierait son livre un jour sur deux, raconte-t-elle. C’est arrivé, au début. Mais si vous aviez vu la tête du partenaire ! »\n\nEn décembre, le collège a regardé les chiffres et personne n’en croyait ses yeux. Dans cette classe, on manque deux fois moins souvent les cours. « Un matin, un garçon est arrivé avec un gros rhume, sourit la professeure. Il m’a dit qu’il ne pouvait pas rester chez lui : il avait le livre de maths. »",
+      "source": "Journal L’Écho du collège"
+     },
+     "qs": [
+      {
+       "q": "Quel résultat a surpris le collège ?",
+       "options": [
+        "Les élèves sont moins souvent absents.",
+        "Les élèves portent des sacs plus légers.",
+        "Les parents ont enfin acheté des casiers.",
+        "Les enfants enrhumés restent chez eux."
+       ],
+       "why": {
+        "en": "« Personne n’en croyait ses yeux »: in this class, « on manque deux fois moins souvent les cours ». Lighter bags were no surprise: « c’était le but ».",
+        "fr": "« Personne n’en croyait ses yeux » : dans cette classe, « on manque deux fois moins souvent les cours ». Des sacs plus légers, ce n’était pas une surprise : « c’était le but »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Lisez attentivement ces articles de presse. Choisissez la réponse qui correspond le mieux à ce que dit le texte.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "naming lanes",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Où habitez-vous, exactement ?",
+      "text": "Pendant des siècles, il a suffi d’écrire « à la ferme du haut » et le facteur trouvait. À Brissac-les-Bois, 640 habitants, personne n’avait jamais réclamé de nom de rue. Puis, un soir de janvier, les pompiers ont tourné vingt minutes avant d’atteindre une maison où un homme faisait un malaise. Il s’en est sorti. Le conseil municipal, lui, s’est mis au travail la semaine suivante.\n\nQuarante-sept chemins à nommer : on pensait en avoir pour un mois, il en a fallu quatorze. On a d’abord proposé des fleurs, parce que les fleurs ne fâchent personne. Elles ont ennuyé tout le monde. Quelqu’un a ensuite avancé le nom d’un ancien maire ; deux familles ont cessé de se saluer.\n\nLa solution est venue d’une institutrice, qui a envoyé ses élèves interroger les plus âgés. Ils sont revenus avec des noms que l’on ne prononçait plus guère : le chemin de la Peur, la montée des Sabots, l’impasse du Pain-Perdu. « J’ai appris que mon champ s’appelait le Paradis. Avec toute cette boue ! » s’amuse un agriculteur.\n\nLes plaques ont été posées au printemps. Les ambulances arrivent, les colis aussi, et c’était bien le but. Mais, le dimanche, ce sont les histoires que les habitants racontent aux promeneurs, pas les numéros.",
+      "source": "Journal La Gazette des collines"
+     },
+     "qs": [
+      {
+       "q": "Que raconte cet article ?",
+       "options": [
+        "Comment un besoin pratique a réveillé des souvenirs",
+        "Comment un accident a divisé durablement un village",
+        "Comment des habitants ont refusé une décision du maire",
+        "Comment une école a sauvé une fête presque oubliée"
+       ],
+       "why": {
+        "en": "The lanes needed names so that « les ambulances arrivent », and the search brought back names « que l’on ne prononçait plus guère ». The quarrel between « deux familles » is only one moment of the story.",
+        "fr": "Il fallait des noms pour que « les ambulances arrivent », et la recherche a ramené des noms « que l’on ne prononçait plus guère ». La brouille entre « deux familles » n’est qu’un moment du récit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "librarian’s advice",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Quel livre avez-vous abandonné ?",
+      "text": "Quand un lecteur lui demande conseil, Joëlle Santini ne l’interroge pas sur ses romans préférés. Cette bibliothécaire de Nancy veut savoir lequel il a refermé avant la fin, et à quelle page. « Ce qu’on aime, tout le monde sait le dire. Ce qui nous a fait fuir en apprend davantage. »\n\nLa question amuse, puis elle délie les langues. L’un n’a pas supporté un héros trop parfait, l’autre s’est perdu au milieu de onze cousins. Joëlle Santini disparaît alors entre les rayons et revient avec trois livres : un qui devrait plaire, un qui pourrait plaire, et un troisième dont elle ne garantit rien. C’est celui-là qu’on lui rapporte le plus souvent avec le sourire. Ou avec colère, ce qui lui convient aussi.\n\nElle n’a rien contre les sites qui annoncent : « Vous avez aimé ce roman, vous aimerez ceux-ci. » Ils se trompent peu, reconnaît-elle, et ne prennent jamais de vacances. « Seulement, ils vous donnent toujours raison. À force, on fait le tour de son propre salon. Mon métier consiste plutôt à laisser une fenêtre ouverte. »\n\nSur son bureau, un cahier porte le titre « Mes erreurs ». Elle y note les conseils qui ont échoué. Elle en est au quatrième volume et ne s’en cache pas : c’est là, dit-elle, qu’elle a tout appris.",
+      "source": "Magazine Pages ouvertes"
+     },
+     "qs": [
+      {
+       "q": "Que reproche Joëlle Santini aux conseils donnés par les sites ?",
+       "options": [
+        "Ils enferment le lecteur dans ses habitudes.",
+        "Ils se trompent souvent sur les goûts du lecteur.",
+        "Ils poussent le lecteur à abandonner ses romans.",
+        "Ils ne reconnaissent pas les erreurs qu’ils font."
+       ],
+       "why": {
+        "en": "They « vous donnent toujours raison » and « on fait le tour de son propre salon »: the reader never discovers anything new. She admits, however, that they « se trompent peu ».",
+        "fr": "Ils « vous donnent toujours raison » et « on fait le tour de son propre salon » : le lecteur ne découvre rien de nouveau. Elle admet pourtant qu’ils « se trompent peu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "family papers",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Ne jetez pas le carnet d’épicerie",
+      "text": "« Je n’ai rien d’intéressant. » C’est par cette phrase que commencent presque tous les appels, raconte Marie-Line Berthier, archiviste à Fort-de-France. Depuis un an, son service invite les familles à lui confier leurs vieux papiers, le temps de les photographier. Les originaux sont ensuite rendus.\n\nLe public imagine qu’on attend de lui la lettre d’un personnage illustre ou un titre de propriété couvert de cachets. Ces pièces-là sont les bienvenues, mais la plupart dorment déjà dans les dépôts officiels. Ce qui fait défaut, c’est le reste : la liste des invités d’un baptême, un carnet d’épicerie où l’on notait les dettes, une recette griffonnée au dos d’une facture. « L’administration a gardé la trace de ce que les gens devaient payer. Elle n’a jamais noté ce qu’ils mangeaient le dimanche », résume l’archiviste.\n\nLe temps presse. L’humidité, les insectes et les cyclones ont eu raison de bien des malles. Les déménagements aussi, d’ailleurs : c’est souvent en vidant une maison que l’on jette, sans y penser, ce que personne d’autre ne possède.\n\nCertaines familles hésitent, gênées à l’idée qu’un inconnu lise les affaires d’une grand-mère. On leur laisse le choix : un document peut rester fermé au public pendant trente ans. Encore faut-il qu’il existe toujours.",
+      "source": "Journal Les Nouvelles des Mornes"
+     },
+     "qs": [
+      {
+       "q": "Quels documents manquent le plus à ce service d’archives ?",
+       "options": [
+        "Ceux qui témoignent de la vie de tous les jours",
+        "Ceux qui prouvent à qui appartient un terrain",
+        "Ceux qui ont été écrits par des gens connus",
+        "Ceux que l’administration a perdus avec le temps"
+       ],
+       "why": {
+        "en": "« Ce qui fait défaut, c’est le reste »: a list of guests, a recipe, a grocer’s notebook. Letters of famous people and deeds « dorment déjà dans les dépôts officiels ».",
+        "fr": "« Ce qui fait défaut, c’est le reste » : une liste d’invités, une recette, un carnet d’épicerie. Les lettres de gens illustres et les titres de propriété « dorment déjà dans les dépôts officiels »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "circus careers",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le trapèze et la machine à coudre",
+      "text": "On quitte rarement la piste par choix. À trente-cinq ans, un acrobate a souvent connu deux opérations, parfois trois, et ses contrats raccourcissent. Que faire ensuite, quand on a consacré sa jeunesse à voler ?\n\nL’école de cirque des Hortillons, près d’Amiens, pose la question dès la première année. À côté du jonglage et du trapèze, chaque élève y apprend un second métier : éclairagiste, costumière, monteur de chapiteau, administrateur de tournée. L’idée a d’abord été très mal reçue. « C’était comme si on nous parlait de divorce le jour du mariage », se souvient Maëlle, trapéziste.\n\nDix ans plus tard, l’école a interrogé ses anciens élèves. Elle s’attendait à découvrir que beaucoup avaient changé de voie. C’est l’inverse qui est apparu : ils restent sur scène quatre ans de plus que les autres. L’explication tient en peu de mots. Celle qui gagne sa vie en cousant des costumes tout l’hiver n’est pas obligée d’accepter un numéro dangereux, ni de remonter là-haut avec une épaule mal guérie. « Savoir que je pouvais partir m’a permis de rester », dit Maëlle, qui a fêté ses trente-neuf ans dans les airs.\n\nReste à convaincre les nouveaux. Ils ont vingt ans et personne, à vingt ans, ne croit à ses genoux.",
+      "source": "Magazine Horizons, page « Métiers »"
+     },
+     "qs": [
+      {
+       "q": "Qu’a révélé l’enquête menée auprès des anciens élèves ?",
+       "options": [
+        "Un second métier prolonge leur vie d’artiste.",
+        "La plupart ont quitté le cirque assez jeunes.",
+        "Un second métier les éloigne peu à peu de la piste.",
+        "Beaucoup regrettent d’avoir appris deux métiers."
+       ],
+       "why": {
+        "en": "« Ils restent sur scène quatre ans de plus que les autres »: another income lets them refuse a risky act. The school expected « que beaucoup avaient changé de voie », but « c’est l’inverse qui est apparu ».",
+        "fr": "« Ils restent sur scène quatre ans de plus que les autres » : un autre revenu leur permet de refuser un numéro dangereux. L’école pensait « que beaucoup avaient changé de voie », mais « c’est l’inverse qui est apparu »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

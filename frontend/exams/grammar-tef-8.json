@@ -1,0 +1,510 @@
+{
+ "id": "grammar-tef-8",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 8,
+ "seconds": 900,
+ "theme": {
+  "en": "A travel agency, a boatyard, an animal clinic and a transport company: agreement, conditional and linking words",
+  "fr": "Une agence de voyages, un chantier naval, une clinique vétérinaire et une entreprise de transport : accords, conditionnel et liens"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: one fishing boat hull seen from the side on simple stands, its left half made of warm saffron wooden planks and its right half made of smooth cobalt steel plates, a coral paint pot and a cream brush in front, soft studio light. One short headline in bold cream letters at the top: \"BOIS OU ACIER\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "hotel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cet hôtel est ___ de la ville : une chambre coûte seulement trente euros.",
+       "options": [
+        "le moins cher",
+        "le plus cher",
+        "moins cher",
+        "aussi cher"
+       ],
+       "point": {
+        "en": "The superlative",
+        "fr": "Le superlatif"
+       },
+       "why": {
+        "en": "« De la ville » compares the hotel with all the others: « le moins cher de la ville ». « Moins cher » alone compares two hotels: « moins cher que l’autre ».",
+        "fr": "« De la ville » compare l’hôtel à tous les autres : « le moins cher de la ville ». « Moins cher » tout seul compare deux hôtels : « moins cher que l’autre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sick horse",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Félix est très fatigué : il a soigné un cheval malade ___ la nuit.",
+       "options": [
+        "toute",
+        "tout",
+        "tous",
+        "toutes"
+       ],
+       "point": {
+        "en": "Tout, toute, tous, toutes",
+        "fr": "Tout, toute, tous, toutes"
+       },
+       "why": {
+        "en": "« Nuit » is feminine singular: « toute la nuit ». « Tout » goes with a masculine noun: « tout le week-end ».",
+        "fr": "« Nuit » est un nom féminin singulier : « toute la nuit ». « Tout » s’emploie avec un nom masculin : « tout le week-end »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "a new driver",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Tu connais Maya, la nouvelle conductrice ? — Oui, je ___ vois tous les matins au dépôt.",
+       "options": [
+        "la",
+        "le",
+        "lui",
+        "elle"
+       ],
+       "point": {
+        "en": "The pronouns le, la, les",
+        "fr": "Les pronoms le, la, les"
+       },
+       "why": {
+        "en": "We say « voir quelqu’un », with no « à »: « Maya » becomes « la ». « Lui » goes with « à »: « je lui parle ».",
+        "fr": "On dit « voir quelqu’un », sans « à » : « Maya » devient « la ». « Lui » s’emploie avec « à » : « je lui parle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "waiting room",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Parlez moins fort, s’il vous plaît, ___ le petit chat ne prenne pas peur.",
+       "options": [
+        "pour que",
+        "afin de",
+        "parce que",
+        "si bien que"
+       ],
+       "point": {
+        "en": "Purpose: pour que + subjunctive",
+        "fr": "Le but : pour que + subjonctif"
+       },
+       "why": {
+        "en": "« Prenne » is a subjunctive with its own subject, « le petit chat »: « pour que ». « Afin de » is followed by an infinitive: « afin de ne pas lui faire peur ».",
+        "fr": "« Prenne » est un subjonctif avec son propre sujet, « le petit chat » : « pour que ». « Afin de » est suivi d’un infinitif : « afin de ne pas lui faire peur »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "group trip",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est moi qui ___ réservé les chambres : en cas de problème, appelez-moi.",
+       "options": [
+        "ai",
+        "a",
+        "est",
+        "as"
+       ],
+       "point": {
+        "en": "C’est moi qui: agreement",
+        "fr": "C’est moi qui : l’accord"
+       },
+       "why": {
+        "en": "After « qui », the verb agrees with the word that is stressed: « moi » is « je », so « c’est moi qui ai réservé ». « A » would go with « c’est lui qui ».",
+        "fr": "Après « qui », le verbe s’accorde avec le mot mis en relief : « moi », c’est « je », donc « c’est moi qui ai réservé ». « A » irait avec « c’est lui qui »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "traffic",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le chauffeur vient de téléphoner : il dit ___ en retard, parce qu’un accident bloque l’autoroute.",
+       "options": [
+        "qu’il sera",
+        "d’être",
+        "il sera",
+        "s’il sera"
+       ],
+       "point": {
+        "en": "Reported speech in the present",
+        "fr": "Le discours rapporté au présent"
+       },
+       "why": {
+        "en": "To report someone’s words, « dire » is followed by « que »: « il dit qu’il sera en retard ». « Dire de » + infinitive reports an order: « il me dit de partir ».",
+        "fr": "Pour rapporter des paroles, « dire » est suivi de « que » : « il dit qu’il sera en retard ». « Dire de » + infinitif rapporte un ordre : « il me dit de partir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "hiring a welder",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le chantier naval a reçu trente candidatures, mais ___ ne correspond au poste de soudeur.",
+       "options": [
+        "aucune",
+        "plusieurs",
+        "chacune",
+        "certaines"
+       ],
+       "point": {
+        "en": "Aucun, chacun, plusieurs",
+        "fr": "Aucun, chacun, plusieurs"
+       },
+       "why": {
+        "en": "Here « ne » is used without « pas »: a negative word is needed, « aucune ne correspond ». « Chacune » is not negative; « plusieurs » and « certaines » would take a plural verb.",
+        "fr": "Ici, « ne » est employé sans « pas » : il faut un mot négatif, « aucune ne correspond ». « Chacune » n’est pas négatif ; « plusieurs » et « certaines » demanderaient un verbe au pluriel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "old friends",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Joséphine et Mei se sont ___ pendant des années avant de se retrouver, par hasard, sur un quai de gare.",
+       "options": [
+        "écrit",
+        "écrites",
+        "écrits",
+        "écrite"
+       ],
+       "point": {
+        "en": "Participle of a reflexive verb",
+        "fr": "Le participe d’un verbe pronominal"
+       },
+       "why": {
+        "en": "We say « écrire à quelqu’un »: « se » means « l’une à l’autre », an indirect object, so the participle does not agree. Compare: « elles se sont vues ».",
+        "fr": "On dit « écrire à quelqu’un » : « se » veut dire « l’une à l’autre », c’est un complément indirect, donc le participe ne s’accorde pas. Comparez : « elles se sont vues »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "fresh paint",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Couvrez vite la coque du bateau, avant que la pluie ___ abîmer la peinture fraîche.",
+       "options": [
+        "ne vienne",
+        "ne vienne pas",
+        "ne vient",
+        "ne viendra"
+       ],
+       "point": {
+        "en": "Ne without a negative meaning",
+        "fr": "Le « ne » explétif"
+       },
+       "why": {
+        "en": "After « avant que », the verb is in the subjunctive, and careful French can add a « ne » that denies nothing: « avant que la pluie ne vienne ». With « pas », the sentence would say the opposite.",
+        "fr": "Après « avant que », le verbe est au subjonctif, et la langue soignée peut ajouter un « ne » qui ne nie rien : « avant que la pluie ne vienne ». Avec « pas », la phrase dirait le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "deliveries",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ la destination, nos camions sont suivis par satellite jusqu’à la livraison.",
+       "options": [
+        "Quelle que soit",
+        "Quel que soit",
+        "Quelque soit",
+        "Qu’elle que soit"
+       ],
+       "point": {
+        "en": "Quel que soit: agreement",
+        "fr": "Quel que soit : l’accord"
+       },
+       "why": {
+        "en": "Before « que » + « être », « quel » is written on its own and agrees with the noun that follows: « la destination », feminine, « quelle que soit ».",
+        "fr": "Devant « que » + « être », « quel » s’écrit séparément et s’accorde avec le nom qui suit : « la destination », féminin, « quelle que soit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plane tickets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ mieux fait de réserver plus tôt : je n’ai pas trouvé une seule place dans l’avion.",
+       "options": [
+        "J’aurais",
+        "J’avais",
+        "J’aurai",
+        "J’ai"
+       ],
+       "point": {
+        "en": "The past conditional for a regret",
+        "fr": "Le conditionnel passé et le regret"
+       },
+       "why": {
+        "en": "The speaker found no seat and is sorry about something that was not done: past conditional, « j’aurais mieux fait de ». « J’aurai », in the future, sounds almost the same but cannot express a regret.",
+        "fr": "La personne n’a pas trouvé de place et regrette ce qu’elle n’a pas fait : conditionnel passé, « j’aurais mieux fait de ». « J’aurai », au futur, se prononce presque de la même façon, mais n’exprime pas un regret."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "puppies",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les chiots que nous avons ___ naître à la clinique ont tous trouvé une famille.",
+       "options": [
+        "vus",
+        "vu",
+        "vue",
+        "vues"
+       ],
+       "point": {
+        "en": "Participle followed by an infinitive",
+        "fr": "Le participe suivi d’un infinitif"
+       },
+       "why": {
+        "en": "The puppies do the action of « naître », and « que » comes before the verb: the participle agrees, « vus », masculine plural. It would not in « les chiots que nous avons vu soigner », where someone else does the action.",
+        "fr": "Les chiots font l’action de « naître » et « que » est placé avant le verbe : le participe s’accorde, « vus », masculin pluriel. Il resterait invariable dans « les chiots que nous avons vu soigner », où un autre fait l’action."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "emergency call",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Inquiète pour son chat, ___.",
+       "options": [
+        "Mei a appelé la clinique en pleine nuit",
+        "un appel de Mei a réveillé le vétérinaire",
+        "la nuit de Mei a été particulièrement courte",
+        "le téléphone de Mei ne la quittait plus"
+       ],
+       "point": {
+        "en": "A detached adjective and its subject",
+        "fr": "L’adjectif détaché et son sujet"
+       },
+       "why": {
+        "en": "In careful French, an adjective at the head of the sentence describes the subject of the verb. Only « Mei » can be « inquiète »: « la nuit » is feminine too, but a night does not worry about a cat.",
+        "fr": "Dans la langue soignée, l’adjectif détaché en tête de phrase se rapporte au sujet du verbe. Seule « Mei » peut être « inquiète » : « la nuit » est aussi un nom féminin, mais une nuit ne s’inquiète pas pour un chat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "delivery round",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ deux chauffeurs soient malades, toute la tournée est à réorganiser.",
+       "options": [
+        "Pour peu que",
+        "Bien que",
+        "De peur que",
+        "Dès que"
+       ],
+       "point": {
+        "en": "Pour peu que + subjunctive",
+        "fr": "Pour peu que + subjonctif"
+       },
+       "why": {
+        "en": "« Pour peu que » + subjunctive means « il suffit que »: two people away are enough to upset the whole round. « Dès que » has a similar meaning, but takes the indicative: « dès que deux chauffeurs sont malades ».",
+        "fr": "« Pour peu que » + subjonctif veut dire « il suffit que » : deux absents suffisent à tout désorganiser. « Dès que » a un sens voisin, mais demande l’indicatif : « dès que deux chauffeurs sont malades »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "changing a booking",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "À : Agence Grand Large",
+       "Objet : Séjour à Tunis"
+      ],
+      "text": "Bonjour,\n\nJ’ai réservé dans votre agence un séjour à Tunis pour deux personnes, du 4 au 11 mai. Malheureusement, ma mère s’est cassé le bras et son médecin lui déconseille l’avion pendant un mois. J’____ (1) savoir s’il est possible de partir en juin, sans payer de supplément.\n\nMon numéro de téléphone figure dans le dossier, ____ (2) vous auriez besoin d’autres renseignements.\n\nCordialement,\nJoséphine Vauquier"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "aimerais",
+        "aimerai",
+        "aimais",
+        "aime"
+       ],
+       "point": {
+        "en": "The conditional for a polite request",
+        "fr": "Le conditionnel de politesse"
+       },
+       "why": {
+        "en": "To ask politely, French uses the conditional: « j’aimerais savoir ». « J’aimerai », without s, is the future: it sounds almost the same, but it is not a polite request.",
+        "fr": "Pour demander poliment, on emploie le conditionnel : « j’aimerais savoir ». « J’aimerai », sans s, est un futur : il se prononce presque de la même façon, mais n’exprime pas la politesse."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "au cas où",
+        "même si",
+        "pour que",
+        "dès que"
+       ],
+       "point": {
+        "en": "Au cas où + conditional",
+        "fr": "Au cas où + conditionnel"
+       },
+       "why": {
+        "en": "She mentions her number for a need that may arise: « au cas où » is followed by the conditional, « vous auriez besoin ». « Pour que » would take the subjunctive: « pour que vous ayez ».",
+        "fr": "Elle signale son numéro pour un besoin éventuel : « au cas où » est suivi du conditionnel, « vous auriez besoin ». « Pour que » demanderait le subjonctif : « pour que vous ayez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "wooden or steel boats",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Bois ou acier ?",
+      "text": "Au chantier naval, deux écoles s’affrontent. La coque en bois, élégante et légère, demande un entretien presque permanent. La coque en acier, ____ (1), se contente d’une couche de peinture tous les cinq ans et supporte mieux les chocs. Le choix paraît donc simple. Le bois garde pourtant ses fidèles, ____ (2) en témoignent les six commandes signées depuis janvier : un bateau, disent ces clients, ne se choisit pas seulement avec la tête."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "en revanche",
+        "de même",
+        "en effet",
+        "par conséquent"
+       ],
+       "point": {
+        "en": "En revanche: a contrast",
+        "fr": "En revanche : une opposition"
+       },
+       "why": {
+        "en": "The text sets two hulls against each other: one needs work all the time, the other « se contente d’une couche de peinture ». « En revanche » marks this contrast; « de même » would announce a likeness.",
+        "fr": "Le texte oppose deux coques : l’une demande un travail permanent, l’autre « se contente d’une couche de peinture ». « En revanche » marque cette opposition ; « de même » annoncerait une ressemblance."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "comme",
+        "dont",
+        "où",
+        "auxquels"
+       ],
+       "point": {
+        "en": "Comme en témoigne",
+        "fr": "Comme en témoigne"
+       },
+       "why": {
+        "en": "« Comme en témoignent les six commandes » means that the orders prove it: « comme » introduces the proof. « Dont » is impossible, because « en » already stands for the idea.",
+        "fr": "« Comme en témoignent les six commandes » veut dire que les commandes le prouvent : « comme » introduit la preuve. « Dont » est impossible, car « en » reprend déjà l’idée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "the depot cat",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Cambouis",
+      "text": "Personne n’a jamais su d’où venait le chat du dépôt. ____ (1) arrivé un soir d’hiver, caché entre deux palettes, à bord du camion de Mathis. On l’a baptisé Cambouis et, depuis, il inspecte chaque véhicule avant le départ. Les chauffeurs, gens raisonnables, jurent qu’ils ne sont pas superstitieux ; ____ (2) pas un ne prendrait la route sans lui avoir gratté la tête."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Sans doute est-il",
+        "Sans doute a-t-il",
+        "Sans doute soit-il",
+        "Sans doute qu’est-il"
+       ],
+       "point": {
+        "en": "The subject after sans doute",
+        "fr": "L’inversion après sans doute"
+       },
+       "why": {
+        "en": "When « sans doute » opens the sentence, careful French puts the pronoun after the verb, and « arriver » takes « être »: « sans doute est-il arrivé ». With « que », there is no inversion: « sans doute qu’il est arrivé ».",
+        "fr": "Quand « sans doute » ouvre la phrase, la langue soignée place le pronom après le verbe, et « arriver » se conjugue avec « être » : « sans doute est-il arrivé ». Avec « que », il n’y a pas d’inversion : « sans doute qu’il est arrivé »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "toujours est-il que",
+        "si tant est que",
+        "encore faut-il que",
+        "pour autant que"
+       ],
+       "point": {
+        "en": "Toujours est-il que",
+        "fr": "Toujours est-il que"
+       },
+       "why": {
+        "en": "Whatever they say, the fact remains: « toujours est-il que » sets a fact, in the indicative or the conditional, against the words before. The three others are followed by the subjunctive.",
+        "fr": "Quoi qu’ils disent, le fait est là : « toujours est-il que » oppose un fait, à l’indicatif ou au conditionnel, aux paroles qui précèdent. Les trois autres sont suivis du subjonctif."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

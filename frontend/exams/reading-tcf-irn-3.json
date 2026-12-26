@@ -1,0 +1,767 @@
+{
+ "id": "reading-tcf-irn-3",
+ "skill": "reading",
+ "exam": "tcf-irn",
+ "n": 3,
+ "seconds": 2100,
+ "theme": {
+  "en": "A key left at a neighbour’s, a scholarship from Nouméa, fathers who learn to braid hair, a small bird that arrives too late",
+  "fr": "Une clé oubliée chez la voisine, une bourse pour partir de Nouméa, des pères qui apprennent à tresser, un petit oiseau qui arrive trop tard"
+ },
+ "cover": "A 3D still life of matte geometric blocks and objects on a deep navy background: three stylised migrating birds made of folded coral, saffron and cream shapes, flying one behind the other in a rising diagonal line above two stacked cobalt blocks; on the blocks stand a small closed cream suitcase and one big saffron door key. One short headline in big bold cream letters across the top of the picture, on the empty navy background, exactly: \"OISEAUX DE PASSAGE\". The lower left corner is plain navy, with nothing in it. The suitcase and the blocks are blank. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 6",
+    "fr": "Questions 1 à 6"
+   },
+   "say": "Lisez ces petits textes de la vie de tous les jours. Pour chaque question, une seule réponse est juste.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "giving books",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Donnez vos livres !",
+      "text": "Samedi, de 10 h à 17 h, à la mairie\n\n• Livres pour enfants : sur la table bleue\n• Romans : sur la table verte\n• Livres de cuisine : dans la caisse rouge\n• Dictionnaires : à l’accueil\n\nMerci beaucoup !"
+     },
+     "qs": [
+      {
+       "q": "Vous donnez les livres de votre fille de 4 ans. Où les mettez-vous ?",
+       "options": [
+        "Sur la table bleue",
+        "Sur la table verte",
+        "Dans la caisse rouge",
+        "À l’accueil"
+       ],
+       "why": {
+        "en": "A girl of 4 has children’s books: « Livres pour enfants : sur la table bleue ». The « table verte » is for novels.",
+        "fr": "Une fille de 4 ans a des livres d’enfant : « Livres pour enfants : sur la table bleue ». La « table verte » est pour les romans."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "cooking class",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Petits chefs : cours de cuisine pour enfants",
+      "head": [
+       "Jour et heure",
+       "Âge",
+       "On prépare"
+      ],
+      "rows": [
+       [
+        "Mercredi, 10 h",
+        "6 à 8 ans",
+        "une pizza"
+       ],
+       [
+        "Mercredi, 14 h",
+        "9 à 12 ans",
+        "un gâteau au citron"
+       ],
+       [
+        "Samedi, 10 h",
+        "6 à 8 ans",
+        "une soupe"
+       ],
+       [
+        "Samedi, 14 h",
+        "9 à 12 ans",
+        "des crêpes"
+       ]
+      ],
+      "note": "Prix : 12 € le cours"
+     },
+     "qs": [
+      {
+       "q": "Linh a 10 ans. Elle n’est pas libre le mercredi. Qu’est-ce qu’elle prépare au cours ?",
+       "options": [
+        "Des crêpes",
+        "Une pizza",
+        "Une soupe",
+        "Un gâteau au citron"
+       ],
+       "why": {
+        "en": "Linh is in the group « 9 à 12 ans » and she comes on Saturday: she makes « des crêpes ». The lemon cake is for her age too, but on Wednesday.",
+        "fr": "Linh est dans le groupe « 9 à 12 ans » et elle vient le samedi : elle prépare « des crêpes ». Le gâteau au citron est aussi pour son âge, mais c’est le mercredi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "a forgotten key",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Sur la porte de Paul, 2e étage"
+      ],
+      "text": "Bonjour Paul,\n\nVous cherchez votre clé ? Elle était chez moi, sur une chaise !\n\nMaintenant, je pars au travail et je rentre à 22 h. Alors votre clé est chez Mme Costa, au 1er étage. Elle est à la maison toute la journée.\n\nBonne journée !\n\nRokia, 3e étage"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Paul pour avoir sa clé ?",
+       "options": [
+        "Aller au 1er étage",
+        "Aller au 3e étage",
+        "Attendre Rokia ce soir",
+        "Téléphoner à Mme Costa"
+       ],
+       "why": {
+        "en": "« Votre clé est chez Mme Costa, au 1er étage »: Paul goes there. Rokia lives on the « 3e étage », but she is at work and the key is not at her place any more.",
+        "fr": "« Votre clé est chez Mme Costa, au 1er étage » : Paul va chez elle. Rokia habite au « 3e étage », mais elle est au travail et elle n’a plus la clé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "guitar lesson",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "Arthur, cours de guitare",
+       "Dimanche, 11 h 20"
+      ],
+      "text": "Bonjour Manon,\n\nJe suis malade et je ne peux pas venir mardi. On fait le cours jeudi, à la même heure ? Je viens chez vous, comme d’habitude.\n\nCette semaine, continuez la chanson numéro 3. Pas trop vite !\n\nÀ jeudi, j’espère.\n\nArthur"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qu’Arthur veut changer ?",
+       "options": [
+        "Le jour du cours",
+        "L’heure du cours",
+        "L’adresse du cours",
+        "La chanson du cours"
+       ],
+       "why": {
+        "en": "Arthur cannot come « mardi » and offers « jeudi »: the day changes. The lesson stays « à la même heure » and at Manon’s home.",
+        "fr": "Arthur ne peut pas venir « mardi » et il propose « jeudi » : le jour change. Le cours reste « à la même heure » et chez Manon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "a colleague’s baby",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Samir",
+       "À : Toute l’équipe",
+       "Objet : Alma est là !"
+      ],
+      "text": "Bonjour à tous,\n\nMa fille est née mardi ! Elle s’appelle Alma et elle pèse 3 kg 200. Sa maman va bien. Elles rentrent à la maison vendredi.\n\nMerci pour vos fleurs, elles sont très belles. Je reviens au bureau le 2 juin, avec des photos !\n\nSamir"
+     },
+     "qs": [
+      {
+       "q": "Que fait Samir le 2 juin ?",
+       "options": [
+        "Il retourne au travail.",
+        "Il rentre de l’hôpital.",
+        "Il achète des fleurs.",
+        "Il prend des photos."
+       ],
+       "why": {
+        "en": "« Je reviens au bureau le 2 juin »: Samir goes back to work. On that day, he brings photos, he does not take them.",
+        "fr": "« Je reviens au bureau le 2 juin » : Samir retourne au travail. Ce jour-là, il apporte des photos, il ne les prend pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "present for a teacher",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Un cadeau pour Mme Faure",
+      "meta": [
+       "Groupe des parents, école des Oliviers"
+      ],
+      "text": "Bonjour !\n\nC’est bientôt l’anniversaire de Mme Faure, la maîtresse. Nous avons 40 € pour son cadeau.\n\nElle aime :\n• les plantes\n• la musique\n• le thé\n\nElle ne mange pas de chocolat.\n\nVous avez une idée ? Écrivez-la ici avant jeudi."
+     },
+     "qs": [
+      {
+       "q": "Quel cadeau est possible ?",
+       "options": [
+        "Une plante à 35 €",
+        "Une théière à 45 €",
+        "Des chocolats à 20 €",
+        "Un disque à 50 €"
+       ],
+       "why": {
+        "en": "Mme Faure likes « les plantes » and the parents have « 40 € »: a plant at 35 € is fine. The teapot costs too much, and she « ne mange pas de chocolat ».",
+        "fr": "Mme Faure aime « les plantes » et les parents ont « 40 € » : une plante à 35 €, c’est possible. La théière est trop chère et la maîtresse « ne mange pas de chocolat »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 7 to 14",
+    "fr": "Questions 7 à 14"
+   },
+   "say": "Lisez ces messages, ces affiches et ces annonces. Répondez à la question posée sur chaque document.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "lift",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Bâtiment B : ascenseur arrêté",
+      "text": "Bonjour à tous,\n\nL’ascenseur ne marche plus depuis dimanche. Le technicien est venu hier et il a trouvé le problème : il doit changer une pièce. Mais cette pièce vient d’Allemagne et elle va arriver seulement le 18 mars. Après, la réparation prend deux heures.\n\nPour vous reposer un peu, il y a maintenant une chaise au 2e et au 4e étage.\n\nMerci de votre patience, et bon courage pour les courses !\n\nLe gardien"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi l’ascenseur n’est-il pas encore réparé ?",
+       "options": [
+        "Il manque une pièce.",
+        "Le technicien n’est pas venu.",
+        "On cherche encore le problème.",
+        "La réparation dure plusieurs jours."
+       ],
+       "why": {
+        "en": "The part « va arriver seulement le 18 mars »: without it, the lift cannot be repaired. The technician « est venu hier », and the repair itself takes only « deux heures ».",
+        "fr": "La pièce « va arriver seulement le 18 mars » : sans elle, on ne peut pas réparer. Le technicien « est venu hier » et la réparation prend seulement « deux heures »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cafeteria",
+     "doc": {
+      "kind": "text",
+      "look": "menu",
+      "title": "Cafétéria de l’université : le menu du jeudi",
+      "text": "Plats chauds\n• Poulet rôti et frites : 9 €\n• Curry de légumes et riz : 8 €\n\nPlats froids\n• Grande salade au thon : 8 €\n• Sandwich au fromage : 5 €\n\nDesserts\n• Tarte aux pommes : 3 €\n• Yaourt au miel : 2 €\n\nLe café est offert avec un plat chaud. Avec un plat froid, il coûte 1 €.\n\nLa cuisine ferme à 14 h. Après, il reste seulement les sandwichs et les desserts."
+     },
+     "qs": [
+      {
+       "q": "Il est midi. Vous ne mangez pas de viande et vous voulez un café gratuit. Que choisissez-vous ?",
+       "options": [
+        "Le curry de légumes",
+        "La grande salade au thon",
+        "Le sandwich au fromage",
+        "Le poulet rôti"
+       ],
+       "why": {
+        "en": "Coffee is « offert avec un plat chaud », and the only hot dish without meat is the curry. With the salad or the sandwich, coffee « coûte 1 € ».",
+        "fr": "Le café est « offert avec un plat chaud » et le seul plat chaud sans viande est le curry. Avec la salade ou le sandwich, le café « coûte 1 € »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "exchanging a jumper",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De Luis, à Élodie",
+       "Mardi, 13 h 50"
+      ],
+      "text": "Salut Élodie !\n\nMerci encore pour le pull, je l’adore. Petit problème : il est trop petit et je ne peux pas lever les bras !\n\nCe midi, je suis passé au magasin. Ils ont le même en plus grand et l’échange est gratuit, mais la vendeuse veut voir le ticket de caisse. Est-ce que tu l’as encore ? Une photo suffit.\n\nJ’y retourne demain soir, après le travail. Et c’est promis, je ne regarde pas le prix !\n\nLuis"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Luis demande à Élodie ?",
+       "options": [
+        "De lui envoyer le ticket",
+        "De rapporter le pull au magasin",
+        "D’acheter un pull plus grand",
+        "De lui dire le prix du pull"
+       ],
+       "why": {
+        "en": "The shop assistant wants « voir le ticket de caisse », and Luis asks Élodie for « une photo » of it. He goes back to the shop himself, and he does not want to know the price.",
+        "fr": "La vendeuse veut « voir le ticket de caisse » et Luis demande à Élodie d’en envoyer « une photo ». Il retourne lui-même au magasin et il ne veut pas connaître le prix."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "new glasses",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Vos premières lunettes : nos conseils",
+      "text": "Les premiers jours, tout semble un peu bizarre : c’est normal !\n\n• Portez vos lunettes toute la journée, même si vous avez un peu mal à la tête. Vos yeux ont besoin de trois ou quatre jours.\n• Les deux premiers jours, ne conduisez pas avec vos lunettes.\n• Lavez-les avec de l’eau et du savon, pas avec votre pull !\n• La nuit, rangez-les dans leur boîte.\n\nAprès dix jours, ça ne va toujours pas ? Revenez nous voir, sans rendez-vous. Le contrôle est gratuit.",
+      "source": "Optique du Marché"
+     },
+     "qs": [
+      {
+       "q": "Le deuxième jour, vous avez un peu mal à la tête. Que conseille ce document ?",
+       "options": [
+        "De garder vos lunettes",
+        "De retourner au magasin",
+        "De ranger vos lunettes",
+        "De prendre un rendez-vous"
+       ],
+       "why": {
+        "en": "« Portez vos lunettes toute la journée, même si vous avez un peu mal à la tête »: the eyes need a few days. You go back to the shop only « après dix jours », and without an appointment.",
+        "fr": "« Portez vos lunettes toute la journée, même si vous avez un peu mal à la tête » : les yeux ont besoin de quelques jours. On retourne au magasin seulement « après dix jours », et sans rendez-vous."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "a noisy neighbour",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Anaïs",
+       "À : Maman",
+       "Objet : Le voisin du dessus"
+      ],
+      "text": "Coucou Maman,\n\nTu te souviens de mon nouveau voisin ? Tous les soirs, vers minuit, j’entendais un grand bruit au-dessus de ma chambre. J’ai pensé à une fête, puis à des travaux.\n\nHier, je suis montée chez lui. En fait, il travaille dans un restaurant et il rentre tard. Il n’a pas encore de lit, alors il dort sur un vieux canapé. Et quand il l’ouvre, tout l’immeuble l’entend !\n\nIl était vraiment désolé. Son lit arrive samedi. Et moi, je suis redescendue avec une part de tarte !\n\nBisous,\n\nAnaïs"
+     },
+     "qs": [
+      {
+       "q": "D’où venait le bruit ?",
+       "options": [
+        "D’un meuble",
+        "D’une fête",
+        "De travaux",
+        "D’un restaurant"
+       ],
+       "why": {
+        "en": "The neighbour sleeps on « un vieux canapé » and « quand il l’ouvre, tout l’immeuble l’entend »: a sofa is a piece of furniture. The party and the building work were only Anaïs’s first ideas.",
+        "fr": "Le voisin dort sur « un vieux canapé » et « quand il l’ouvre, tout l’immeuble l’entend » : un canapé est un meuble. La fête et les travaux étaient seulement les premières idées d’Anaïs."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "vegetable baskets",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Ferme des Trois Chênes : vos paniers de légumes",
+      "text": "Vos paniers vous attendent tous les mercredis, de 17 h à 19 h 30, dans la cour de la mairie.\n\nVous ne pouvez pas venir ?\n• Un ami peut prendre votre panier : il donne simplement votre nom.\n• Vous nous écrivez avant mardi midi : nous gardons votre panier à la ferme jusqu’à vendredi.\n• Vous ne prévenez pas : à 20 h, une association vient chercher votre panier pour des familles du quartier.\n\nNous ne livrons pas à la maison et nous ne remboursons pas les paniers oubliés."
+     },
+     "qs": [
+      {
+       "q": "Mercredi, vous oubliez votre panier et vous n’avez prévenu personne. Que devient-il ?",
+       "options": [
+        "Il est donné à des familles.",
+        "Il est gardé jusqu’à vendredi.",
+        "Il est livré chez vous.",
+        "Il est remboursé par la ferme."
+       ],
+       "why": {
+        "en": "Without a message, « une association vient chercher votre panier pour des familles ». The farm keeps it « jusqu’à vendredi » only if you wrote « avant mardi midi ».",
+        "fr": "Sans message, « une association vient chercher votre panier pour des familles ». La ferme le garde « jusqu’à vendredi » seulement si vous avez écrit « avant mardi midi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "playground",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Perpignan : l’aire de jeux du parc des Cigales rouvre mercredi",
+      "text": "Après trois mois de travaux, les enfants du quartier vont retrouver leur aire de jeux.\n\nCe sont eux qui ont dessiné le grand bateau en bois : leur école a gagné le concours de la ville. Le sol est plus doux qu’avant, et on a posé huit bancs sous les arbres, parce que les parents avaient trop chaud l’été.\n\nEt les balançoires ? Il faut encore un peu de patience : elles arrivent en avril.\n\nRendez-vous mercredi à 15 h. La mairie offre le goûter !",
+      "source": "Site de la ville"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que les enfants ne vont pas trouver mercredi ?",
+       "options": [
+        "Les balançoires",
+        "Le bateau en bois",
+        "Le nouveau sol",
+        "Les bancs à l’ombre"
+       ],
+       "why": {
+        "en": "The swings « arrivent en avril »: they are not there yet. The ship, the softer ground and the benches « sous les arbres » are ready.",
+        "fr": "Les balançoires « arrivent en avril » : elles ne sont pas encore là. Le bateau, le sol plus doux et les bancs « sous les arbres » sont prêts."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "job adverts",
+     "doc": {
+      "kind": "set",
+      "docs": [
+       {
+        "title": "Annonce 1",
+        "text": "Livreur ou livreuse de repas. Du lundi au vendredi, de 8 h à 14 h. Permis de conduire obligatoire. Nous prêtons la voiture."
+       },
+       {
+        "title": "Annonce 2",
+        "text": "Serveur ou serveuse, restaurant du centre. Du mardi au samedi, de 18 h à 23 h. Vous n’avez jamais travaillé ? Nous vous formons."
+       },
+       {
+        "title": "Annonce 3",
+        "text": "Vendeur ou vendeuse, magasin de sport. Du lundi au vendredi, de 13 h à 19 h. Il faut aimer parler avec les clients."
+       },
+       {
+        "title": "Annonce 4",
+        "text": "Employé ou employée de cantine, école primaire. Du lundi au vendredi, de 10 h à 15 h. Vous servez les repas et vous lavez la vaisselle."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Cédric n’a pas le permis de conduire. Tous les soirs, à partir de 16 h 30, il s’occupe de ses enfants. Quelle annonce est pour lui ?",
+       "options": [
+        "L’annonce 1",
+        "L’annonce 2",
+        "L’annonce 3",
+        "L’annonce 4"
+       ],
+       "fixed": true,
+       "answer": 3,
+       "why": {
+        "en": "At the school canteen, the day ends at « 15 h » and nobody asks for a driving licence. The delivery job ends early too, but the « permis de conduire » is « obligatoire ». The restaurant needs someone « de 18 h à 23 h ».",
+        "fr": "À la cantine, la journée finit à « 15 h » et on ne demande pas de permis. Le travail de livreur finit tôt aussi, mais le « permis de conduire » est « obligatoire ». Le restaurant cherche quelqu’un « de 18 h à 23 h »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Lisez chaque texte jusqu’au bout avant de répondre. Une seule réponse correspond à ce qui est écrit.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "nursery place",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Mairie de Clairval, service Petite enfance",
+       "Objet : votre demande de place en crèche"
+      ],
+      "text": "Madame, Monsieur,\n\nVous avez demandé une place à la crèche Les Coquelicots pour votre fils Adam, à partir du 1er septembre. Nous avons reçu 94 dossiers pour 31 places et nous ne pouvons malheureusement pas vous répondre oui aujourd’hui.\n\nAdam est huitième sur la liste d’attente. Chaque été, plusieurs familles déménagent : une place peut donc se libérer jusqu’au dernier moment. Pour rester sur cette liste, il suffit de nous l’écrire avant le 15 juin.\n\nEn attendant, le centre social pourrait accueillir Adam deux journées par semaine, le mardi et le jeudi, dès la rentrée. Vous ne perdriez pas votre tour aux Coquelicots. Si cette solution vous intéresse, contactez Mme Rolland, au secrétariat.\n\nNous savons que cette attente est difficile et nous restons à votre disposition."
+     },
+     "qs": [
+      {
+       "q": "Que propose la mairie aux parents d’Adam ?",
+       "options": [
+        "Un accueil ailleurs, une partie de la semaine",
+        "Deux journées par semaine aux Coquelicots",
+        "Une place aux Coquelicots à partir du 15 juin",
+        "Une meilleure place sur la liste d’attente"
+       ],
+       "why": {
+        "en": "It is « le centre social », not the nursery, that « pourrait accueillir Adam deux journées par semaine ». The 15th of June is only the last day to write, and Adam stays « huitième ».",
+        "fr": "C’est « le centre social », et non la crèche, qui « pourrait accueillir Adam deux journées par semaine ». Le 15 juin est seulement la date limite pour écrire, et Adam reste « huitième »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "summer leave",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Thierry, service clients",
+       "À : Toute l’équipe",
+       "Objet : Congés d’été, on change de méthode"
+      ],
+      "text": "Bonjour à toutes et à tous,\n\nJusqu’à présent, les collègues qui ont des enfants choisissaient leurs dates en premier, et les autres prenaient ce qui restait. Le résultat ? Certains sont partis en juin pour la quatrième année de suite, et j’ai reçu quelques messages plutôt secs. Je les comprends.\n\nCette fois, ceux qui n’ont pas eu les dates qu’ils voulaient l’été dernier choisiront d’abord. Avoir des enfants, travailler ici depuis longtemps ou m’écrire avant tout le monde ne changera rien.\n\nUne seule limite : il faut quatre personnes au bureau chaque semaine, sinon le téléphone sonnera dans le vide.\n\nEnvoyez-moi vos souhaits avant le 31 janvier, avec une deuxième possibilité. Et si vous vous mettez d’accord entre vous, encore mieux : je signerai sans discuter !\n\nThierry"
+     },
+     "qs": [
+      {
+       "q": "Qui choisira ses dates en premier cette année ?",
+       "options": [
+        "Ceux qui ont été mal servis l’an dernier",
+        "Ceux qui ont des enfants à la maison",
+        "Ceux qui enverront leurs souhaits très tôt",
+        "Ceux qui sont dans l’équipe depuis longtemps"
+       ],
+       "why": {
+        "en": "« Ceux qui n’ont pas eu les dates qu’ils voulaient l’été dernier choisiront d’abord. » Parents used to choose first, but this year having children « ne changera rien ».",
+        "fr": "« Ceux qui n’ont pas eu les dates qu’ils voulaient l’été dernier choisiront d’abord. » Avant, les parents passaient en premier, mais cette année, avoir des enfants « ne changera rien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "pollen",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Pollen : profiter du printemps quand même",
+      "text": "Nez qui coule, yeux rouges : pour les personnes allergiques, les beaux jours commencent mal. Voici quelques habitudes qui aident vraiment.\n\n**Ouvrez vos fenêtres, mais pas à midi.** Beaucoup de gens s’enferment pendant deux mois. C’est une erreur, car l’air de la maison devient mauvais. Aérez dix minutes, très tôt ou tard le soir.\n\n**Lavez-vous les cheveux avant de vous coucher.** Le pollen s’y accroche toute la journée. Si vous attendez le lendemain, il s’installe sur l’oreiller et vous le respirez pendant huit heures.\n\n**Oubliez le linge au soleil.** Dehors, les draps attrapent tout ce qui vole. Faites-les sécher à l’intérieur.\n\n**Parlez à votre pharmacien.** Certains médicaments donnent envie de dormir : mieux vaut le savoir avant de prendre le volant.\n\nEt la pluie ? Sortez en profiter : elle nettoie l’air.",
+      "source": "Magazine Vivre mieux"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi faut-il se laver les cheveux le soir ?",
+       "options": [
+        "Pour passer une nuit sans pollen",
+        "Pour s’endormir plus facilement",
+        "Pour pouvoir se passer de médicaments",
+        "Pour avoir le temps de les faire sécher"
+       ],
+       "why": {
+        "en": "Pollen stays in the hair, then « il s’installe sur l’oreiller et vous le respirez pendant huit heures ». The text speaks of sleep only about medicines, and of drying only about sheets.",
+        "fr": "Le pollen reste dans les cheveux, puis « il s’installe sur l’oreiller et vous le respirez pendant huit heures ». Le texte parle d’envie de dormir pour les médicaments, et de séchage pour les draps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "scholarship",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Bourse Grand Large : partir étudier loin de Nouméa",
+      "text": "Vous vivez à Nouméa ou dans les environs et vous voulez faire vos études à Montpellier, à Lille ou à Brest ? Notre association peut vous aider.\n\n**Ce que nous offrons.** 250 € par mois pendant deux ans et un billet d’avion aller-retour par an, pour passer les vacances en famille.\n\n**Pour qui ?** Nous ne cherchons pas les meilleures notes. Nous lisons d’abord votre projet, puis nous regardons les revenus de vos parents.\n\n**En échange.** S’installer à 17 000 kilomètres de chez soi n’est pas simple : il y a la chambre à trouver, les papiers, le premier hiver. Nos anciens boursiers le savent bien. La deuxième année, ce sera donc à vous d’accompagner un nouveau pendant ses premières semaines. Nous ne vous demanderons jamais d’argent et, après vos études, vous vivrez où vous voudrez.\n\n**Comment faire ?** Envoyez-nous deux pages avant le 31 mars. Écrivez-les vous-même : une lettre copiée se reconnaît tout de suite !",
+      "source": "Association Grand Large, Nouméa"
+     },
+     "qs": [
+      {
+       "q": "Que devra faire un étudiant qui reçoit cette bourse ?",
+       "options": [
+        "Aider un autre étudiant à s’installer",
+        "Rendre une partie de l’argent reçu",
+        "Revenir vivre à Nouméa après ses études",
+        "Avoir de très bonnes notes chaque année"
+       ],
+       "why": {
+        "en": "In the second year, « ce sera donc à vous d’accompagner un nouveau pendant ses premières semaines ». Nobody has to come back: « vous vivrez où vous voudrez ».",
+        "fr": "La deuxième année, « ce sera donc à vous d’accompagner un nouveau pendant ses premières semaines ». Personne n’est obligé de revenir : « vous vivrez où vous voudrez »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "first job",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Reims, le 8 octobre"
+      ],
+      "text": "Chère Madame Perrin,\n\nVous m’aviez demandé des nouvelles de mon premier emploi : les voici ! Depuis un mois, je prépare des commandes dans un entrepôt de matériel médical.\n\nLes collègues sont gentils et le travail me plaît. Pourtant, la première semaine a été horrible. Je ne comprenais pas la moitié des mots sur les étiquettes, mais je souriais et je répondais « oui, oui, c’est bon ». Résultat : une clinique a reçu 300 paires de béquilles à la place de 30 !\n\nJ’étais sûre de perdre ma place. Ma cheffe m’a seulement demandé pourquoi je n’avais rien dit. Puis elle a sorti un vieux carnet : à ses débuts, elle y notait tous les mots qu’elle ne connaissait pas. Si j’avais posé mes questions dès le lundi, j’aurais évité bien des larmes.\n\nMaintenant, moi aussi, j’ai mon carnet. Dites à vos élèves que personne ne rit de celui qui demande !\n\nJe vous embrasse,\n\nNdeye"
+     },
+     "qs": [
+      {
+       "q": "Que regrette Ndeye ?",
+       "options": [
+        "D’avoir caché ses difficultés",
+        "D’avoir accepté ce travail",
+        "D’avoir répondu trop vite à une cliente",
+        "D’avoir perdu les notes de sa cheffe"
+       ],
+       "why": {
+        "en": "She understood little but answered « oui, oui, c’est bon »; with questions « dès le lundi », she would have avoided « bien des larmes ». She does not regret the job: « le travail me plaît ».",
+        "fr": "Elle comprenait mal, mais elle répondait « oui, oui, c’est bon » ; avec des questions « dès le lundi », elle aurait « évité bien des larmes ». Elle ne regrette pas cet emploi : « le travail me plaît »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "car sharing",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Un an sans voiture à moi",
+      "meta": [
+       "Blog de Victor, 41 ans"
+      ],
+      "text": "Il y a un an, j’ai vendu ma voiture. Elle ne sortait que le week-end et me coûtait 280 € par mois, assurance comprise. Depuis, je fais de l’autopartage : dix voitures pour tout le quartier, que l’on réserve avec son téléphone.\n\nJe craignais surtout de ne jamais en trouver une de libre. C’est arrivé deux fois, deux samedis de grand soleil. J’ai aussi râlé, un matin, devant un siège couvert de miettes ; depuis, j’ai toujours une petite brosse dans mon sac.\n\nMais le vrai changement est ailleurs. Avant, je prenais le volant sans y penser, même pour une baguette. Aujourd’hui, avant chaque trajet, un prix s’affiche sur l’écran : 4 €, 7 €, 12 €. Alors je me demande si j’en ai vraiment besoin. Une fois sur deux, je pars à pied.\n\nMa fille trouve que nous avons enfin une belle voiture. Je lui réponds que nous en avons dix."
+     },
+     "qs": [
+      {
+       "q": "Pour Victor, quel est le changement le plus important ?",
+       "options": [
+        "Il réfléchit avant de se déplacer.",
+        "Il trouve une voiture à tout moment.",
+        "Il conduit des voitures plus propres.",
+        "Il a enfin une voiture qui lui plaît."
+       ],
+       "why": {
+        "en": "« Le vrai changement est ailleurs »: he sees the price and asks himself « si j’en ai vraiment besoin ». Twice, there was no car for him, and the beautiful car is his daughter’s idea.",
+        "fr": "« Le vrai changement est ailleurs » : il voit le prix et se demande « si j’en ai vraiment besoin ». Deux fois, il n’a pas trouvé de voiture, et la belle voiture, c’est l’idée de sa fille."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "fathers learning to braid",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Trois mèches et beaucoup de patience",
+      "text": "Le samedi matin, au salon de coiffure de Kadiatou Sarr, à Lyon, les élèves sont des papas. Assises devant eux, leurs filles choisissent les élastiques. Au programme : la queue de cheval, la tresse simple et, pour les plus courageux, la couronne.\n\nDésiré, chauffeur de bus, élève seul sa fille une semaine sur deux. « Elle partait à l’école mal coiffée, et elle n’osait pas me le dire. » D’autres sont là par curiosité, ou parce que leur femme part tôt au travail.\n\nAu bout de six séances, tous savent faire une tresse à peu près droite. « Mais ça, on peut l’apprendre sur internet, sourit la coiffeuse. Ce qui compte, c’est le quart d’heure où l’enfant reste assise et raconte sa semaine. À la maison, qui prend encore ce temps-là ? »\n\nCertains continuent d’ailleurs à venir, alors qu’ils n’ont plus rien à apprendre. Désiré prépare la couronne pour la photo de classe.",
+      "source": "Magazine Côté famille"
+     },
+     "qs": [
+      {
+       "q": "Selon la coiffeuse, à quoi servent surtout ces séances ?",
+       "options": [
+        "À passer un moment ensemble, à deux",
+        "À apprendre une technique difficile",
+        "À gagner du temps avant l’école",
+        "À aider les pères qui vivent seuls"
+       ],
+       "why": {
+        "en": "« Ce qui compte, c’est le quart d’heure où l’enfant reste assise et raconte sa semaine. » The braid itself « on peut l’apprendre sur internet », and only some of the fathers, like Désiré, raise their daughter alone.",
+        "fr": "« Ce qui compte, c’est le quart d’heure où l’enfant reste assise et raconte sa semaine. » La tresse, « on peut l’apprendre sur internet », et seuls certains pères, comme Désiré, élèvent leur fille sans aide."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Lisez attentivement ces articles et cet entretien. Choisissez la réponse qui respecte la pensée de l’auteur ou de la personne interrogée.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "holiday rentals",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Bienvenue chez nous",
+      "text": "Sur la grille de mon immeuble, dans le centre de Nîmes, douze petites boîtes noires sont accrochées. Chacune contient une clé, et chaque clé ouvre un appartement loué à la nuit. J’ai fait le compte : nous ne sommes plus que trois à y vivre toute l’année.\n\nJe n’ai rien contre les voyageurs ; j’en suis un dès que je le peux. Ceux de l’immeuble sont, dans l’ensemble, charmants. Ils me demandent comment fonctionne le chauffe-eau, où l’on trouve du bon pain, à quelle heure passe le dernier bus. Je réponds volontiers. Je monte même les valises des plus âgés. Il ne me manque que l’uniforme.\n\nCes locations, nous dit-on, font vivre le quartier. Les terrasses, sans doute. Mais l’école a perdu une classe, et le cordonnier a laissé la place à une boutique de savons en forme de cigale.\n\nL’hiver dernier, une fuite d’eau a traversé deux étages. J’ai sonné partout. Derrière les portes, il n’y avait personne, ou des gens qui repartaient le lendemain. L’immeuble est toujours plein, et je n’ai plus de voisins.\n\nLa mairie étudie un nouveau règlement. En attendant, on a sonné chez moi ce matin, vers sept heures. C’était pour les serviettes.",
+      "source": "Magazine Horizons, page « Vie des villes »"
+     },
+     "qs": [
+      {
+       "q": "Que veut dire l’auteur quand il écrit « Il ne me manque que l’uniforme » ?",
+       "options": [
+        "Il est devenu une sorte d’employé d’hôtel.",
+        "Il voudrait être payé pour accueillir les voyageurs.",
+        "Il pense que l’immeuble a besoin d’un vrai gardien.",
+        "Il fait respecter le règlement par les voyageurs."
+       ],
+       "why": {
+        "en": "He explains the water heater, gives addresses, carries « les valises des plus âgés »: he does a hotel’s work without being part of one. He asks for no money, and « un nouveau règlement » is the town hall’s business.",
+        "fr": "Il explique le chauffe-eau, donne des adresses, monte « les valises des plus âgés » : il fait le travail d’un hôtel sans en faire partie. Il ne réclame pas d’argent, et le « nouveau règlement » est l’affaire de la mairie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "migrating birds",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Partir à l’heure, arriver trop tard",
+      "text": "Chaque printemps, le gobemouche noir quitte l’Afrique de l’Ouest et parcourt cinq mille kilomètres pour venir nicher dans nos forêts. Cet oiseau de douze grammes se met en route à date presque fixe : c’est la longueur des jours qui lui donne le signal. Pendant des millénaires, ce calendrier a parfaitement fonctionné.\n\nSes petits se nourrissent de chenilles, qui n’abondent que deux ou trois semaines par an, quand les chênes ouvrent leurs feuilles. Or des printemps plus doux avancent cette période. Le gobemouche, lui, n’a aucun moyen de savoir, depuis l’Afrique, que les arbres sont déjà verts à l’autre bout du voyage. Lorsque ses œufs éclosent, le festin touche à sa fin.\n\nFaut-il en conclure que l’espèce est condamnée ? Les biologistes s’en gardent bien. Certains oiseaux raccourcissent leurs haltes ; d’autres, à peine posés, pondent sans attendre. En altitude, où la saison commence plus tard, les nichées se portent même très bien. Mais ces efforts ont une limite : on peut voyager plus vite, on ne peut pas pondre avant d’être arrivé.\n\nLa mésange, qui passe l’hiver chez nous, a moins de soucis. Pour savoir si le printemps est là, il lui suffit, en somme, de regarder dehors.",
+      "source": "Magazine Terres et Saisons"
+     },
+     "qs": [
+      {
+       "q": "Quelle difficulté le gobemouche noir rencontre-t-il aujourd’hui ?",
+       "options": [
+        "Ses petits naissent quand la nourriture se fait rare.",
+        "Il quitte l’Afrique plus tard qu’il ne le faisait autrefois.",
+        "Ses petits supportent mal les printemps trop doux.",
+        "Il doit partager les chenilles avec les mésanges."
+       ],
+       "why": {
+        "en": "When the eggs hatch, « le festin touche à sa fin »: the caterpillars came earlier. The bird does not leave later, it leaves « à date presque fixe », and that is precisely the trouble.",
+        "fr": "Quand les œufs éclosent, « le festin touche à sa fin » : les chenilles sont apparues plus tôt. L’oiseau ne part pas plus tard, il part « à date presque fixe », et c’est bien là le problème."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "energy",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Des ordinateurs sous le petit bain",
+      "text": "Vue des gradins, la piscine de Valcombe n’a rien d’extraordinaire. Il faut descendre au sous-sol pour comprendre pourquoi des ingénieurs viennent la visiter. À côté des pompes bourdonnent deux cents ordinateurs, loués à des laboratoires et à des studios de dessins animés. Comme toutes les machines, ils chauffent. Ailleurs, on dépense une fortune pour les refroidir ; ici, leur chaleur passe dans l’eau des bassins.\n\nLa commune y trouve son compte. Sa facture de gaz a été divisée par deux, l’eau est restée à 28 degrés et le prix de l’entrée n’a pas bougé. « Nous étions à deux doigts de fermer », rappelle la maire.\n\nFaut-il pour autant crier au miracle ? Soraya Wagner, spécialiste de l’énergie, invite à garder la tête froide. « Cette chaleur existe, autant s’en servir : c’est du bon sens. Mais ces machines avalent énormément d’électricité, et nous leur en demandons chaque année davantage. Si la belle histoire du petit bain nous sert d’excuse pour ne plus y penser, nous n’aurons rien gagné. »\n\nÀ l’entrée, un panneau explique désormais le système aux nageurs. Les enfants, paraît-il, sont déçus : ils espéraient voir les ordinateurs au fond de l’eau.",
+      "source": "Journal L’Écho des Vallées"
+     },
+     "qs": [
+      {
+       "q": "Que craint Soraya Wagner ?",
+       "options": [
+        "Qu’on oublie ce que consomment ces machines",
+        "Que cette chaleur ne suffise pas aux bassins",
+        "Que les machines coûtent trop cher à refroidir",
+        "Que la commune finisse par augmenter ses prix"
+       ],
+       "why": {
+        "en": "The machines « avalent énormément d’électricité », and the nice story could become an « excuse pour ne plus y penser ». She has nothing against using this heat: « c’est du bon sens ».",
+        "fr": "Les machines « avalent énormément d’électricité » et la belle histoire pourrait devenir une « excuse pour ne plus y penser ». Elle n’a rien contre l’usage de cette chaleur : « c’est du bon sens »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "dance and memory",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« Elles boitaient toutes comme moi »",
+      "text": "**Odile Garance, vous transmettez à de jeunes danseuses des pièces créées il y a quarante ans. Que reste-t-il d’un ballet quand le rideau tombe ?**\n\nDes photos, une affiche, parfois des notes que plus personne ne sait lire. Un compositeur laisse une partition. Nous, nous laissons des souvenirs, dans des genoux qui vieillissent.\n\n**Aujourd’hui, pourtant, on filme tout.**\n\nEt heureusement ! Sans les films, bien des œuvres auraient disparu. Seulement, une caméra enregistre ce qui s’est passé un soir. Un jour, une compagnie m’a invitée à revoir l’un de mes anciens rôles. Au milieu du solo, la danseuse a ralenti et a traîné la jambe gauche. La salle était bouleversée. Or, le soir où l’on m’avait filmée, je m’étais tordu la cheville ! Depuis vingt ans, elles boitaient toutes comme moi.\n\n**Vous avez corrigé l’erreur ?**\n\nJ’ai hésité, je l’avoue : c’était si beau. Puis j’ai expliqué à la danseuse ce que le chorégraphe voulait à cet endroit : de la colère, pas de la peine. Elle a essayé les deux et elle a choisi. Je ne vous dirai pas quoi.\n\n**Comment travaillez-vous, alors ?**\n\nNous regardons le film une fois, puis nous l’éteignons. Ensuite, je montre, je parle, je touche une épaule. C’est long, et cela ne tient pas dans un téléphone.",
+      "source": "Magazine Côté scène"
+     },
+     "qs": [
+      {
+       "q": "Que veut montrer Odile Garance en racontant l’histoire de sa cheville ?",
+       "options": [
+        "Un film ne dit pas ce que l’auteur cherchait.",
+        "Un film ne transmet pas l’émotion d’une salle.",
+        "Une grande danseuse continue malgré la douleur.",
+        "Une pièce ancienne ne doit jamais être modifiée."
+       ],
+       "why": {
+        "en": "The camera « enregistre ce qui s’est passé un soir »: an accident was taken for a choice, while the choreographer wanted « de la colère ». The emotion did come through: « La salle était bouleversée ».",
+        "fr": "La caméra « enregistre ce qui s’est passé un soir » : on a pris un accident pour un choix, alors que le chorégraphe voulait « de la colère ». L’émotion, elle, passait bien : « La salle était bouleversée »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

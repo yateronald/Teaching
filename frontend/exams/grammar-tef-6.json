@@ -1,0 +1,510 @@
+{
+ "id": "grammar-tef-6",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 6,
+ "seconds": 900,
+ "theme": {
+  "en": "An architects’ office, a town theatre, a vegetable farm and a human resources office: pronouns, moods and links",
+  "fr": "Un cabinet d’architectes, un théâtre municipal, une ferme maraîchère et un service des ressources humaines : pronoms, modes et liens"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a cream and cobalt brick wall with a neat round opening, behind it a big rolled painted canvas showing saffron and coral shapes, a folded coral theatre curtain on one side, a small architect’s set square and a pencil in front, soft studio light. One short headline in bold cream letters at the top: \"DERRIÈRE LE MUR\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "moving day",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les voisins de Sarah déménagent samedi. Elle ___ a proposé son aide.",
+       "options": [
+        "leur",
+        "les",
+        "lui",
+        "eux"
+       ],
+       "point": {
+        "en": "The pronouns lui and leur",
+        "fr": "Les pronoms lui et leur"
+       },
+       "why": {
+        "en": "We say « proposer quelque chose à quelqu’un »: « à ses voisins » becomes « leur ». « Lui » would replace only one person.",
+        "fr": "On dit « proposer quelque chose à quelqu’un » : « à ses voisins » devient « leur ». « Lui » ne remplacerait qu’une seule personne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cake",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le gâteau ___ Désiré a apporté ce midi était délicieux.",
+       "options": [
+        "que",
+        "qui",
+        "quoi",
+        "dont"
+       ],
+       "point": {
+        "en": "Qui or que",
+        "fr": "Qui ou que"
+       },
+       "why": {
+        "en": "Désiré brought the cake: « le gâteau » is the object of « a apporté », so « que ». « Qui » would be the subject of the verb: « le gâteau qui était délicieux ».",
+        "fr": "Désiré a apporté le gâteau : « le gâteau » est le complément de « a apporté », donc « que ». « Qui » serait le sujet du verbe : « le gâteau qui était délicieux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "greenhouse",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier soir, j’ai oublié ___ la serre, et les lapins ont mangé la moitié des salades.",
+       "options": [
+        "de fermer",
+        "à fermer",
+        "fermer",
+        "pour fermer"
+       ],
+       "point": {
+        "en": "Verbs followed by à or de",
+        "fr": "Les verbes suivis de à ou de"
+       },
+       "why": {
+        "en": "Before an infinitive, « oublier » is followed by « de »: « oublier de fermer ». Other verbs take « à »: « penser à fermer ».",
+        "fr": "Devant un infinitif, « oublier » est suivi de « de » : « oublier de fermer ». D’autres verbes demandent « à » : « penser à fermer »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "a colleague’s arrival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je me souviens très bien du jour ___ Leïla est entrée au cabinet pour la première fois.",
+       "options": [
+        "où",
+        "quand",
+        "dont",
+        "qui"
+       ],
+       "point": {
+        "en": "Où for a moment",
+        "fr": "Où pour un moment"
+       },
+       "why": {
+        "en": "« Où » is used for a place, but also for a moment: « le jour où », « l’année où ». « Quand » does not follow a noun such as « le jour ».",
+        "fr": "« Où » s’emploie pour un lieu, mais aussi pour un moment : « le jour où », « l’année où ». « Quand » ne se place pas après un nom comme « le jour »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "pay slips",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Avez-vous remis ses fiches de paie à Agathe ? — Oui, je ___ ai données ce matin.",
+       "options": [
+        "les lui",
+        "lui les",
+        "les leur",
+        "la lui"
+       ],
+       "point": {
+        "en": "Two pronouns together",
+        "fr": "Deux pronoms ensemble"
+       },
+       "why": {
+        "en": "« Les » replaces « ses fiches de paie » and « lui » replaces « à Agathe ». Before the verb, « le, la, les » come before « lui »: « je les lui ai données ».",
+        "fr": "« Les » remplace « ses fiches de paie » et « lui » remplace « à Agathe ». Devant le verbe, « le, la, les » précèdent « lui » : « je les lui ai données »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "power cut",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les comédiens ___ depuis dix minutes quand une panne de courant a plongé la salle dans le noir.",
+       "options": [
+        "jouaient",
+        "ont joué",
+        "jouent",
+        "joueraient"
+       ],
+       "point": {
+        "en": "Imparfait or passé composé",
+        "fr": "Imparfait ou passé composé"
+       },
+       "why": {
+        "en": "The play was going on (« depuis dix minutes ») when a sudden event stopped it: the imparfait for the scene, « jouaient », the passé composé for the event, « a plongé ».",
+        "fr": "La pièce était en cours (« depuis dix minutes ») quand un fait soudain l’a interrompue : l’imparfait pour la scène, « jouaient », le passé composé pour le fait, « a plongé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "job interview",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Lors de son entretien, l’an dernier, la candidate nous a assuré qu’elle ___ commencer dès le mois suivant.",
+       "options": [
+        "pourrait",
+        "pourra",
+        "puisse",
+        "aura pu"
+       ],
+       "point": {
+        "en": "Reported speech in the past",
+        "fr": "Le discours rapporté au passé"
+       },
+       "why": {
+        "en": "She said: « Je pourrai commencer ». After a verb in the past (« a assuré »), the future becomes the conditional, « pourrait », just as « le mois prochain » becomes « le mois suivant ».",
+        "fr": "Elle a dit : « Je pourrai commencer. » Après un verbe au passé (« a assuré »), le futur devient un conditionnel, « pourrait », comme « le mois prochain » devient « le mois suivant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "latecomers",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le règlement du théâtre est clair : ___ arrive après le lever du rideau attend l’entracte pour entrer.",
+       "options": [
+        "quiconque",
+        "n’importe qui",
+        "chacun",
+        "quelconque"
+       ],
+       "point": {
+        "en": "Quiconque or n’importe qui",
+        "fr": "Quiconque ou n’importe qui"
+       },
+       "why": {
+        "en": "« Quiconque » means « toute personne qui »: it is the subject of both verbs, « arrive » and « attend ». « N’importe qui » and « chacun » do not contain this « qui »: they cannot link two verbs.",
+        "fr": "« Quiconque » veut dire « toute personne qui » : il est le sujet des deux verbes, « arrive » et « attend ». « N’importe qui » et « chacun » ne contiennent pas ce « qui » : ils ne peuvent pas relier deux verbes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "rehearsals",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pendant les jours ___ la première représentation, toute la troupe a répété jusqu’à minuit.",
+       "options": [
+        "précédant",
+        "précédents",
+        "précédent",
+        "précédants"
+       ],
+       "point": {
+        "en": "Present participle or adjective",
+        "fr": "Participe présent ou adjectif verbal"
+       },
+       "why": {
+        "en": "Here the word has an object, « la première représentation »: it is the present participle « précédant » (= « qui précédaient »), which never changes. The adjective is written with an e: « les jours précédents ».",
+        "fr": "Ici, le mot a un complément, « la première représentation » : c’est le participe présent « précédant » (= « qui précédaient »), invariable. L’adjectif s’écrit avec un e : « les jours précédents »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "building permit",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Notre architecte est persuadée que la mairie ___ à la demande de permis dès la semaine prochaine.",
+       "options": [
+        "répondra",
+        "réponde",
+        "ait répondu",
+        "aurait répondu"
+       ],
+       "point": {
+        "en": "Indicative after a certain opinion",
+        "fr": "L’indicatif après une opinion certaine"
+       },
+       "why": {
+        "en": "« Être persuadé que » expresses a certainty: indicative, here in the future because of « la semaine prochaine ». The subjunctive « réponde » would be correct after « elle n’est pas persuadée que ».",
+        "fr": "« Être persuadé que » exprime une certitude : indicatif, ici au futur à cause de « la semaine prochaine ». Le subjonctif « réponde » conviendrait après « elle n’est pas persuadée que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "missed meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ni Sarah ni Denis ___ pu assister à la réunion : leur train est resté bloqué trois heures.",
+       "options": [
+        "n’ont",
+        "ont",
+        "n’ont pas",
+        "ont pas"
+       ],
+       "point": {
+        "en": "Ni… ni… ne",
+        "fr": "Ni… ni… ne"
+       },
+       "why": {
+        "en": "« Ni… ni » already denies: the verb takes « ne », but not « pas ». « Ni Sarah ni Denis n’ont pu ».",
+        "fr": "« Ni… ni » porte déjà la négation : le verbe prend « ne », mais pas « pas ». « Ni Sarah ni Denis n’ont pu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "harvest",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est de loin la meilleure récolte que notre ferme ___ jamais connue.",
+       "options": [
+        "ait",
+        "aurait",
+        "avait",
+        "aie"
+       ],
+       "point": {
+        "en": "The subjunctive after a superlative",
+        "fr": "Le subjonctif après un superlatif"
+       },
+       "why": {
+        "en": "After a superlative, « la meilleure récolte que », careful French puts the verb in the subjunctive: « ait jamais connue ». « Aie » is only for « je ».",
+        "fr": "Après un superlatif, « la meilleure récolte que », la langue soignée met le verbe au subjonctif : « ait jamais connue ». « Aie » ne s’emploie qu’avec « je »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "complaint",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma réclamation est restée sans réponse, soit que la lettre ___ perdue, soit que le service concerné manque de personnel.",
+       "options": [
+        "se soit",
+        "s’est",
+        "s’était",
+        "se serait"
+       ],
+       "point": {
+        "en": "Soit que… soit que + subjunctive",
+        "fr": "Soit que… soit que + subjonctif"
+       },
+       "why": {
+        "en": "« Soit que… soit que » gives two possible causes and takes the subjunctive: « soit que la lettre se soit perdue » (« manque » is a subjunctive too). « S’est » and « s’était » are indicative, « se serait » is conditional.",
+        "fr": "« Soit que… soit que » présente deux causes possibles et demande le subjonctif : « soit que la lettre se soit perdue » (« manque » est aussi un subjonctif). « S’est » et « s’était » sont à l’indicatif, « se serait » au conditionnel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "farm work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ vous m’offririez le double de mon salaire, je ne quitterais pas ces champs pour un bureau.",
+       "options": [
+        "Quand bien même",
+        "Même si",
+        "Bien que",
+        "À moins que"
+       ],
+       "point": {
+        "en": "Quand bien même + conditional",
+        "fr": "Quand bien même + conditionnel"
+       },
+       "why": {
+        "en": "« Quand bien même » has the meaning of « même si », but it takes the conditional: « vous m’offririez ». After « même si », it would be « même si vous m’offriez ».",
+        "fr": "« Quand bien même » a le sens de « même si », mais demande le conditionnel : « vous m’offririez ». Après « même si », on aurait « même si vous m’offriez »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "a farewell lunch",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "À : Tout le personnel, sauf Denis",
+       "Objet : Un repas pour Denis"
+      ],
+      "text": "Chers collègues,\n\nAprès trente ans au service des ressources humaines, Denis nous quitte. Son ____ (1) à la retraite est fixé au 30 juin. Il nous a tous accueillis le premier jour et il connaît encore chaque prénom !\n\nPour le remercier, nous préparons un repas dans le jardin, le 26 juin à midi. Apportez un plat à partager et gardez bien le secret : c’est une surprise, il ne ____ (2) doute pas."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "départ",
+        "partage",
+        "parti",
+        "partir"
+       ],
+       "point": {
+        "en": "From a verb to a noun",
+        "fr": "Du verbe au nom"
+       },
+       "why": {
+        "en": "After « son », we need a noun. The noun for « partir » is « le départ »: « Denis part à la retraite », « son départ à la retraite ».",
+        "fr": "Après « son », il faut un nom. Le nom qui correspond à « partir » est « le départ » : « Denis part à la retraite », « son départ à la retraite »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "s’en",
+        "se",
+        "s’y",
+        "le"
+       ],
+       "point": {
+        "en": "Se douter de: the pronoun en",
+        "fr": "Se douter de : le pronom en"
+       },
+       "why": {
+        "en": "We say « se douter de quelque chose », to suspect something: « de » + the surprise becomes « en ». « Il ne se doute pas » would be incomplete.",
+        "fr": "On dit « se douter de quelque chose » : « de » + la surprise devient « en ». « Il ne se doute pas » serait incomplet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "snow on the fields",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Des radis à la place des tomates",
+      "text": "À la mi-avril, la neige a surpris l’exploitation maraîchère des frères Vannier. Les jeunes tomates ont beaucoup souffert, ____ (1) la serre venait de perdre une partie de son toit. Au lieu de tout replanter, les deux frères ont semé des radis et des épinards. Le pari était risqué ; ____ (2), dès la fin du mois de mai, les premiers paniers quittaient la ferme, et pas un seul client n’a réclamé de tomates."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "d’autant plus que",
+        "à tel point que",
+        "si bien que",
+        "à supposer que"
+       ],
+       "point": {
+        "en": "D’autant plus que: one more reason",
+        "fr": "D’autant plus que : une raison de plus"
+       },
+       "why": {
+        "en": "The broken roof is one more reason for the damage: « d’autant plus que » adds a cause. « À tel point que » and « si bien que » would introduce a result.",
+        "fr": "Le toit abîmé est une raison de plus : « d’autant plus que » ajoute une cause. « À tel point que » et « si bien que » introduiraient un résultat."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "néanmoins",
+        "en effet",
+        "autrement dit",
+        "faute de quoi"
+       ],
+       "point": {
+        "en": "A linking word of concession",
+        "fr": "Un mot de liaison de la concession"
+       },
+       "why": {
+        "en": "The choice was « risqué », and yet it worked: « néanmoins » marks this contrast. « En effet » would confirm the risk.",
+        "fr": "Le choix était « risqué », et il a pourtant réussi : « néanmoins » marque ce contraste. « En effet » confirmerait le risque."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "a discovery on a building site",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Une toile derrière la cloison",
+      "text": "Les architectes chargés d’agrandir le théâtre municipal ne s’attendaient pas à pareille découverte : derrière une cloison dormait une toile peinte de dix mètres, roulée dans des draps. Elle ____ (1), d’après les premières observations, du dix-huitième siècle ; prudents, les historiens refusent toutefois de conclure avant l’analyse des pigments. Le chantier, lui, est suspendu : ____ (2) espérait une inauguration en janvier devra patienter."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "daterait",
+        "aurait daté",
+        "datera",
+        "datât"
+       ],
+       "point": {
+        "en": "The conditional for unconfirmed news",
+        "fr": "Le conditionnel de l’information non confirmée"
+       },
+       "why": {
+        "en": "The date is not certain: the historians « refusent toutefois de conclure ». The conditional gives a piece of news without confirming it; in the present, since the canvas still exists: « daterait ».",
+        "fr": "La date n’est pas certaine : les historiens « refusent toutefois de conclure ». Le conditionnel donne une information sans la garantir ; au présent, puisque la toile existe toujours : « daterait »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "qui",
+        "celui",
+        "lequel",
+        "quel"
+       ],
+       "point": {
+        "en": "Qui with no noun before it",
+        "fr": "« Qui » sans antécédent"
+       },
+       "why": {
+        "en": "« Qui espérait… devra patienter »: in careful French, « qui » alone can mean « toute personne qui » and be the subject of both verbs. « Celui » would need « qui » after it.",
+        "fr": "« Qui espérait… devra patienter » : dans la langue soignée, « qui » seul peut signifier « toute personne qui » et servir de sujet aux deux verbes. « Celui » devrait être suivi de « qui »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,511 @@
+{
+ "id": "grammar-a2-2",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "A2",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A noisy street, a guitar at a festival, a nursery that has moved, a bag lost on a train",
+  "fr": "Une rue bruyante, une guitare au festival, une crèche qui a déménagé, un sac perdu dans un train"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded saffron guitar standing on a small cream stage made of simple blocks, an open coral umbrella leaning beside it, two cobalt block clouds with a few cream raindrops above, soft studio light. One short headline in bold cream letters, at the top right: \"LA GUITARE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "noise",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Il y a trop du bruit]] [[dans cette rue :]] [[les enfants]] [[ne peuvent pas dormir]].",
+       "answer": 0,
+       "fix": "Il y a trop de bruit",
+       "point": {
+        "en": "Quantities with de",
+        "fr": "Les quantités avec de"
+       },
+       "why": {
+        "en": "After a word of quantity such as « trop », « beaucoup » or « un kilo », we use « de » alone: « trop de bruit ». Without « trop », « du » is right: « il y a du bruit ».",
+        "fr": "Après un mot de quantité comme « trop », « beaucoup » ou « un kilo », on emploie « de » seul : « trop de bruit ». Sans « trop », « du » est correct : « il y a du bruit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "nursery",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Notre crèche a déménagé :]] [[vous trouverez]] [[la nouvel adresse]] [[sur cette feuille]].",
+       "answer": 2,
+       "fix": "la nouvelle adresse",
+       "point": {
+        "en": "Nouveau, nouvel, nouvelle",
+        "fr": "Nouveau, nouvel, nouvelle"
+       },
+       "why": {
+        "en": "« Adresse » is feminine, so « la nouvelle adresse ». « Nouvel » sounds the same, but it is only for a masculine noun that begins with a vowel: « le nouvel immeuble ».",
+        "fr": "« Adresse » est féminin, donc « la nouvelle adresse ». « Nouvel » se prononce pareil, mais il est réservé à un nom masculin qui commence par une voyelle : « le nouvel immeuble »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "city",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Chloé découvre Dakar :]] [[le samedi, Hugo la montre]] [[les plages, les marchés]] [[et les vieux quartiers]].",
+       "answer": 1,
+       "fix": "le samedi, Hugo lui montre",
+       "point": {
+        "en": "The pronouns lui and leur",
+        "fr": "Les pronoms lui et leur"
+       },
+       "why": {
+        "en": "We say « montrer quelque chose à quelqu’un »: « à Chloé » becomes « lui », for a man or a woman. « La » would mean that he shows Chloé herself.",
+        "fr": "On dit « montrer quelque chose à quelqu’un » : « à Chloé » devient « lui », pour un homme ou une femme. « La » voudrait dire qu’il montre Chloé elle-même."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sleep",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Ton frère dort encore :]] [[ferme la porte,]] [[parle moins fort]] [[et ne réveille-le pas]].",
+       "answer": 3,
+       "fix": "et ne le réveille pas",
+       "point": {
+        "en": "Pronouns with the imperative",
+        "fr": "L’impératif et les pronoms"
+       },
+       "why": {
+        "en": "In a negative order, the pronoun goes before the verb: « ne le réveille pas ». It goes after the verb, with a hyphen, in a positive order: « réveille-le ».",
+        "fr": "Dans un ordre négatif, le pronom se place avant le verbe : « ne le réveille pas ». Il se place après, avec un trait d’union, dans un ordre positif : « réveille-le »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "career",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Fanta est devenu chanteuse]] [[à cinquante ans,]] [[après une longue carrière]] [[dans une banque]].",
+       "answer": 0,
+       "fix": "Fanta est devenue chanteuse",
+       "point": {
+        "en": "Agreement of the participle with être",
+        "fr": "L’accord du participe avec être"
+       },
+       "why": {
+        "en": "With « être », the participle agrees with the subject. Fanta is a woman, « une chanteuse », so « elle est devenue ». With « avoir », there is no such agreement: « elle a chanté ».",
+        "fr": "Avec « être », le participe s’accorde avec le sujet. Fanta est une femme, « une chanteuse », donc « elle est devenue ». Avec « avoir », il n’y a pas cet accord : « elle a chanté »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le cinéma du village ? **Farid y va** le vendredi soir.",
+       "options": [
+        "Farid va au cinéma",
+        "Farid vient du cinéma",
+        "Farid travaille au cinéma",
+        "Farid passe devant le cinéma"
+       ],
+       "point": {
+        "en": "The pronoun y",
+        "fr": "Le pronom y"
+       },
+       "why": {
+        "en": "« Y » replaces a place we have already named: « il y va » = « il va au cinéma ». For the place a person comes from, the pronoun is « en »: « il en vient ».",
+        "fr": "« Y » remplace un lieu dont on vient de parler : « il y va » = « il va au cinéma ». Pour le lieu d’où l’on vient, le pronom est « en » : « il en vient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "moving",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Salim vit à Genève depuis deux ans.**",
+       "options": [
+        "Salim est arrivé à Genève il y a deux ans.",
+        "Salim a vécu à Genève pendant deux ans.",
+        "Salim va vivre à Genève pendant deux ans.",
+        "Salim a quitté Genève il y a deux ans."
+       ],
+       "point": {
+        "en": "Depuis, pendant, il y a",
+        "fr": "Depuis, pendant, il y a"
+       },
+       "why": {
+        "en": "« Depuis » + present: it began in the past and it goes on today. Salim arrived « il y a deux ans » and he is still there. « A vécu pendant deux ans » says that it is finished.",
+        "fr": "« Depuis » + présent : cela a commencé dans le passé et cela continue. Salim est arrivé « il y a deux ans » et il est toujours là. « A vécu pendant deux ans » dit que c’est fini."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "weather",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le concert n’a pas eu lieu **à cause de la pluie**.",
+       "options": [
+        "parce qu’il pleuvait",
+        "même s’il pleuvait",
+        "avant la pluie",
+        "malgré le beau temps"
+       ],
+       "point": {
+        "en": "À cause de, parce que",
+        "fr": "À cause de, parce que"
+       },
+       "why": {
+        "en": "« À cause de » + noun and « parce que » + verb both give the reason, here the rain. « Malgré le beau temps » would mean that the weather was good.",
+        "fr": "« À cause de » + nom et « parce que » + verbe donnent tous les deux la raison, ici la pluie. « Malgré le beau temps » voudrait dire qu’il faisait beau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "children",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Avant de manger, les enfants se lavent les mains.**",
+       "options": [
+        "Les enfants se lavent les mains, puis ils mangent.",
+        "Les enfants mangent, puis ils se lavent les mains.",
+        "Les enfants se lavent les mains après le repas.",
+        "Les enfants ont oublié de se laver les mains."
+       ],
+       "point": {
+        "en": "Avant de + infinitive",
+        "fr": "Avant de + infinitif"
+       },
+       "why": {
+        "en": "« Avant de » + infinitive introduces what comes second, here the meal. They wash their hands first, « puis ils mangent ».",
+        "fr": "« Avant de » + infinitif présente ce qui vient en deuxième, ici le repas. Ils se lavent d’abord les mains, « puis ils mangent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "summer",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Cet été, Chloé a nagé **tous les jours**.",
+       "options": [
+        "chaque jour",
+        "toute la journée",
+        "un jour sur deux",
+        "pendant quelques jours"
+       ],
+       "point": {
+        "en": "Tous les jours, toute la journée",
+        "fr": "Tous les jours, toute la journée"
+       },
+       "why": {
+        "en": "« Tous les » + plural noun means each one, without exception: « tous les jours » = « chaque jour ». « Toute la journée » means from morning to evening.",
+        "fr": "« Tous les » + nom pluriel veut dire chacun, sans exception : « tous les jours » = « chaque jour ». « Toute la journée » veut dire du matin au soir."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre voisin Hugo a les bras pleins de cartons. Vous lui proposez votre aide :",
+       "options": [
+        "Je t’aide à porter ces cartons ?",
+        "Je t’aide de porter ces cartons ?",
+        "Je t’aide porter ces cartons ?",
+        "Je te aide à porter ces cartons ?"
+       ],
+       "point": {
+        "en": "Verbs followed by à or de",
+        "fr": "Les verbes suivis de à ou de"
+       },
+       "why": {
+        "en": "We say « aider quelqu’un à » + infinitive: « je t’aide à porter ». « De » goes with other verbs: « essayer de », « oublier de », « finir de ».",
+        "fr": "On dit « aider quelqu’un à » + infinitif : « je t’aide à porter ». « De » va avec d’autres verbes : « essayer de », « oublier de », « finir de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "phone",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Ce matin, votre directrice vous a téléphoné trois fois, sans réponse. Vous lui expliquez pourquoi :",
+       "options": [
+        "Excusez-moi, je n’ai pas entendu le téléphone.",
+        "Excusez-moi, je n’ai entendu pas le téléphone.",
+        "Excusez-moi, je n’ai pas entendre le téléphone.",
+        "Excusez-moi, je ne suis pas entendu le téléphone."
+       ],
+       "point": {
+        "en": "Ne… pas in the passé composé",
+        "fr": "Ne… pas au passé composé"
+       },
+       "why": {
+        "en": "In the passé composé, « ne… pas » goes around « avoir », and the participle comes after: « je n’ai pas entendu ». « Entendre » is the infinitive.",
+        "fr": "Au passé composé, « ne… pas » entoure « avoir », et le participe vient après : « je n’ai pas entendu ». « Entendre » est l’infinitif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "festival",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Samedi, Salim joue de la guitare dans un festival. Vous lui promettez d’être là :",
+       "options": [
+        "Je viendrai t’écouter, c’est promis !",
+        "Je venirai t’écouter, c’est promis !",
+        "Je viendra t’écouter, c’est promis !",
+        "Je viendrez t’écouter, c’est promis !"
+       ],
+       "point": {
+        "en": "The simple future of venir",
+        "fr": "Le futur simple de venir"
+       },
+       "why": {
+        "en": "The future of « venir » is irregular: « je viendrai ». With « je », it ends in -ai; « viendra » goes with « il » or « elle », and « viendrez » with « vous ».",
+        "fr": "Le futur de « venir » est irrégulier : « je viendrai ». Avec « je », il se termine par -ai ; « viendra » va avec « il » ou « elle », et « viendrez » avec « vous »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "breakfast",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "À l’hôtel, on vous demande ce que vous voulez au petit déjeuner. Vous répondez :",
+       "options": [
+        "Je vais prendre du pain et de la confiture.",
+        "Je vais prendre de pain et de confiture.",
+        "Je vais prendre du pain et du confiture.",
+        "Je vais prendre de la pain et de la confiture."
+       ],
+       "point": {
+        "en": "Du, de la, de l’, des",
+        "fr": "Les articles partitifs"
+       },
+       "why": {
+        "en": "For a certain quantity of food, we use « du » with a masculine noun and « de la » with a feminine one: « du pain », « de la confiture ». « De » alone follows a negative or a quantity: « pas de pain », « un peu de pain ».",
+        "fr": "Pour une certaine quantité de nourriture, on emploie « du » avec un nom masculin et « de la » avec un nom féminin : « du pain », « de la confiture ». « De » seul suit une négation ou une quantité : « pas de pain », « un peu de pain »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lost-property",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous avez perdu votre sac dans un train. Au guichet, vous décrivez ce sac :",
+       "options": [
+        "C’est un grand sac noir.",
+        "C’est un noir grand sac.",
+        "C’est un sac grand noir.",
+        "C’est un grand noir sac."
+       ],
+       "point": {
+        "en": "The place of the adjective",
+        "fr": "La place de l’adjectif"
+       },
+       "why": {
+        "en": "« Grand », « petit », « beau » and other short, common adjectives go before the noun; colours go after it: « un grand sac noir ».",
+        "fr": "« Grand », « petit », « beau » et d’autres adjectifs courts et courants se placent avant le nom ; les couleurs se placent après : « un grand sac noir »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "recycling",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Farid travaille dans une usine ___ recycle le verre et le papier.",
+       "options": [
+        "qui",
+        "que",
+        "où",
+        "elle"
+       ],
+       "point": {
+        "en": "Qui or que",
+        "fr": "Qui ou que"
+       },
+       "why": {
+        "en": "« Qui » is the subject of « recycle »: it is the factory that does the work. After « que », there is another subject: « l’usine que Farid visite ».",
+        "fr": "« Qui » est le sujet de « recycle » : c’est l’usine qui fait le travail. Après « que », il y a un autre sujet : « l’usine que Farid visite »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "forecast",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Prends ton parapluie : avec ces gros nuages noirs, il ___ pleuvoir !",
+       "options": [
+        "va",
+        "vient",
+        "est",
+        "fait"
+       ],
+       "point": {
+        "en": "Aller + infinitive: the near future",
+        "fr": "Aller + infinitif : le futur proche"
+       },
+       "why": {
+        "en": "« Aller » in the present + infinitive speaks of something that will happen soon: « il va pleuvoir ». With « venir », we need « de », and the rain is over: « il vient de pleuvoir ».",
+        "fr": "« Aller » au présent + infinitif parle d’une action proche : « il va pleuvoir ». Avec « venir », il faut « de », et la pluie est finie : « il vient de pleuvoir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bike-shop",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai peu d’argent : je prends le vélo ___ cher du magasin.",
+       "options": [
+        "le moins",
+        "le plus",
+        "moins de",
+        "aussi"
+       ],
+       "point": {
+        "en": "The superlative with le moins",
+        "fr": "Le superlatif avec le moins"
+       },
+       "why": {
+        "en": "After the noun, the superlative repeats the article: « le vélo le moins cher ». With little money, you do not choose « le vélo le plus cher ».",
+        "fr": "Après le nom, le superlatif répète l’article : « le vélo le moins cher ». Avec peu d’argent, on ne choisit pas « le vélo le plus cher »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "visit",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai frappé trois fois à la porte, mais ___ n’a répondu.",
+       "options": [
+        "personne",
+        "quelqu’un",
+        "rien",
+        "jamais"
+       ],
+       "point": {
+        "en": "Personne ne…",
+        "fr": "Personne ne…"
+       },
+       "why": {
+        "en": "« Personne ne » + verb means nobody: « personne n’a répondu ». « Quelqu’un » is the opposite: we would say « quelqu’un a répondu », without « ne ». « Rien » is for things.",
+        "fr": "« Personne ne » + verbe veut dire aucune personne : « personne n’a répondu ». « Quelqu’un » est le contraire : on dirait « quelqu’un a répondu », sans « ne ». « Rien » est pour les choses."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "reading",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Tu as déjà fini ton livre ? — Non, ___ : il me reste dix pages.",
+       "options": [
+        "pas encore",
+        "pas déjà",
+        "jamais",
+        "encore"
+       ],
+       "point": {
+        "en": "Déjà, pas encore",
+        "fr": "Déjà, pas encore"
+       },
+       "why": {
+        "en": "« Pas encore » is the negative answer to « déjà »: it is not finished now, but it will be soon. « Jamais » would mean at no time.",
+        "fr": "« Pas encore » est la réponse négative à « déjà » : ce n’est pas fini maintenant, mais ce sera bientôt le cas. « Jamais » voudrait dire à aucun moment."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

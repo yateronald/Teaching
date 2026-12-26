@@ -1,0 +1,511 @@
+{
+ "id": "grammar-a2-1",
+ "skill": "grammar",
+ "exam": "level",
+ "level": "A2",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A parcel safely delivered, a cat at the vet’s, a rowing club, a sofa too big for the door",
+  "fr": "Un colis bien arrivé, un chat chez le vétérinaire, un club d’aviron, un canapé trop grand pour la porte"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a neat cream cardboard parcel tied with a coral ribbon standing on a cobalt doorstep, a small saffron delivery van made of rounded blocks behind it, a cream door half open, soft studio light. One short headline in bold cream letters, at the top right: \"LE COLIS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Une seule contient une erreur. Laquelle ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "belongings",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Où sont mes gants ?]] [[Hier soir, ils étaient]] [[sur la table,]] [[et je ne le trouve plus]] !",
+       "answer": 3,
+       "fix": "et je ne les trouve plus",
+       "point": {
+        "en": "The pronouns le, la, les",
+        "fr": "Les pronoms le, la, les"
+       },
+       "why": {
+        "en": "« Mes gants » is plural, so the pronoun is « les »: « je ne les trouve plus ». « Le » would replace one masculine thing: « mon sac ? Je ne le trouve plus ».",
+        "fr": "« Mes gants » est au pluriel, donc le pronom est « les » : « je ne les trouve plus ». « Le » remplace une seule chose, au masculin : « mon sac ? Je ne le trouve plus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "birthday",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour mon anniversaire,]] [[Linh a venue de Liège]] [[avec son mari]] [[et un énorme gâteau]].",
+       "answer": 1,
+       "fix": "Linh est venue de Liège",
+       "point": {
+        "en": "The passé composé with être",
+        "fr": "Le passé composé avec être"
+       },
+       "why": {
+        "en": "« Venir », like « aller », « partir » and « arriver », takes « être » in the passé composé: « elle est venue ». With « avoir », we say for example « elle a apporté un gâteau ».",
+        "fr": "« Venir », comme « aller », « partir » et « arriver », se conjugue avec « être » au passé composé : « elle est venue ». Avec « avoir », on dit par exemple « elle a apporté un gâteau »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour aller à Marseille,]] [[prenez plutôt le car :]] [[il est aussi confortable comme le train]] [[et il coûte moins cher]].",
+       "answer": 2,
+       "fix": "il est aussi confortable que le train",
+       "point": {
+        "en": "Comparing with aussi… que",
+        "fr": "Comparer avec aussi… que"
+       },
+       "why": {
+        "en": "After « aussi », « plus » or « moins », the comparison goes on with « que »: « aussi confortable que le train ». « Comme » is used without « aussi »: « rapide comme le vent ».",
+        "fr": "Après « aussi », « plus » ou « moins », la comparaison continue avec « que » : « aussi confortable que le train ». « Comme » s’emploie sans « aussi » : « rapide comme le vent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shops",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Tout les magasins]] [[de cette rue]] [[ferment à dix-neuf heures,]] [[sauf la boulangerie]].",
+       "answer": 0,
+       "fix": "Tous les magasins",
+       "point": {
+        "en": "Tout, toute, tous, toutes",
+        "fr": "Tout, toute, tous, toutes"
+       },
+       "why": {
+        "en": "Before a masculine plural noun, we write « tous »: « tous les magasins ». « Tout » is singular: « tout le magasin » means the whole shop.",
+        "fr": "Devant un nom masculin pluriel, on écrit « tous » : « tous les magasins ». « Tout » est au singulier : « tout le magasin », c’est le magasin entier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "childhood",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Quand j’étais petit,]] [[nous habitions]] [[à côté d’une rivière]] [[et je nageait tous les jours]].",
+       "answer": 3,
+       "fix": "et je nageais tous les jours",
+       "point": {
+        "en": "The endings of the imparfait",
+        "fr": "Les terminaisons de l’imparfait"
+       },
+       "why": {
+        "en": "In the imparfait, « je » and « tu » end in -ais: « je nageais ». The ending -ait sounds the same, but it goes with « il », « elle » or « on »: « il nageait ».",
+        "fr": "À l’imparfait, « je » et « tu » prennent -ais : « je nageais ». La terminaison -ait se prononce pareil, mais elle va avec « il », « elle » ou « on » : « il nageait »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Par quoi peut-on remplacer les mots en gras sans changer le sens de la phrase ?",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "vet",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le vétérinaire **est sorti il y a deux minutes**.",
+       "options": [
+        "vient de sortir",
+        "va bientôt sortir",
+        "voudrait sortir",
+        "sort dans deux minutes"
+       ],
+       "point": {
+        "en": "Venir de + infinitive",
+        "fr": "Venir de + infinitif"
+       },
+       "why": {
+        "en": "« Venir de » + infinitive speaks of something that happened a very short time ago: « il vient de sortir ». « Dans deux minutes » speaks of the future: he would still be there.",
+        "fr": "« Venir de » + infinitif parle d’une action qui date de quelques instants : « il vient de sortir ». « Dans deux minutes » parle du futur : il serait encore là."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Bilal est en meilleure forme depuis qu’il **ne fume plus**.",
+       "options": [
+        "a arrêté de fumer",
+        "n’a jamais fumé",
+        "fume encore un peu",
+        "a recommencé à fumer"
+       ],
+       "point": {
+        "en": "Ne… plus",
+        "fr": "Ne… plus"
+       },
+       "why": {
+        "en": "« Ne… plus » means that he smoked before, and that it is finished: he has stopped. « Ne… jamais » would say that he has not smoked at any time in his life.",
+        "fr": "« Ne… plus » veut dire qu’il fumait avant et que c’est fini : il a arrêté. « Ne… jamais » dirait qu’il n’a pas fumé une seule fois dans sa vie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Pour s’inscrire au club d’aviron, **on doit savoir nager**.",
+       "options": [
+        "il faut savoir nager",
+        "on peut apprendre à nager",
+        "il vaut mieux aimer l’eau",
+        "on n’a pas besoin de nager"
+       ],
+       "point": {
+        "en": "Devoir and il faut",
+        "fr": "Devoir et il faut"
+       },
+       "why": {
+        "en": "« On doit » + infinitive and « il faut » + infinitive both express an obligation. « On peut » only speaks of a possibility.",
+        "fr": "« On doit » + infinitif et « il faut » + infinitif expriment tous les deux une obligation. « On peut » parle seulement d’une possibilité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "home",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Linh **est en train de préparer le dîner**.",
+       "options": [
+        "prépare le dîner en ce moment",
+        "a déjà fini de préparer le dîner",
+        "va bientôt préparer le dîner",
+        "prépare souvent le dîner"
+       ],
+       "point": {
+        "en": "Être en train de + infinitive",
+        "fr": "Être en train de + infinitif"
+       },
+       "why": {
+        "en": "« Être en train de » + infinitive speaks of an action that is going on now, « en ce moment ». With « va bientôt préparer », she has not begun yet.",
+        "fr": "« Être en train de » + infinitif parle d’une action qui se passe maintenant, « en ce moment ». Avec « va bientôt préparer », elle n’a pas encore commencé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lorries",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Rachid a trois camions, et son cousin **en a cinq**.",
+       "options": [
+        "a cinq camions",
+        "a cinq cousins",
+        "a cinq ans",
+        "a cinq chauffeurs"
+       ],
+       "point": {
+        "en": "The pronoun en with a number",
+        "fr": "Le pronom en avec un nombre"
+       },
+       "why": {
+        "en": "« En » replaces the noun we have just read, « camions », and the number stays after the verb: « il en a cinq ». For the age, we say « il a cinq ans », without « en ».",
+        "fr": "« En » remplace le nom qu’on vient de lire, « camions », et le nombre reste après le verbe : « il en a cinq ». Pour l’âge, on dit « il a cinq ans », sans « en »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase correcte qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "opinions",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Hélène dit : « Je n’aime pas beaucoup ce quartier. » Vous n’êtes pas d’accord avec elle. Vous répondez :",
+       "options": [
+        "Moi, si ! Il est très calme.",
+        "Moi aussi ! Il est très calme.",
+        "Moi non plus ! Il est très calme.",
+        "Moi, non ! Il est très calme."
+       ],
+       "point": {
+        "en": "Moi si, moi aussi, moi non plus",
+        "fr": "Moi si, moi aussi, moi non plus"
+       },
+       "why": {
+        "en": "After a negative sentence, « moi, si » says the opposite: you like this area. « Moi non plus » would mean that you do not like it either.",
+        "fr": "Après une phrase négative, « moi, si » dit le contraire : vous aimez ce quartier. « Moi non plus » voudrait dire que vous ne l’aimez pas, vous non plus."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "appointment",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous téléphonez à une clinique vétérinaire. Vous demandez poliment un rendez-vous :",
+       "options": [
+        "Je voudrais prendre rendez-vous pour mon chat.",
+        "Je voudrait prendre rendez-vous pour mon chat.",
+        "Je voudrais prends rendez-vous pour mon chat.",
+        "Je voudrez prendre rendez-vous pour mon chat."
+       ],
+       "point": {
+        "en": "Je voudrais: the polite form",
+        "fr": "Je voudrais : la politesse"
+       },
+       "why": {
+        "en": "« Je voudrais » is the polite form of « je veux »: with « je », it ends in -ais. The next verb stays in the infinitive: « prendre ».",
+        "fr": "« Je voudrais » est la forme polie de « je veux » : avec « je », elle se termine par -ais. Le verbe qui suit reste à l’infinitif : « prendre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "delivery",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre colis est arrivé. Vous écrivez à l’entreprise de transport :",
+       "options": [
+        "J’ai bien reçu mon colis ce matin.",
+        "J’ai bien recevu mon colis ce matin.",
+        "Je suis bien reçu mon colis ce matin.",
+        "J’ai bien recevoir mon colis ce matin."
+       ],
+       "point": {
+        "en": "The passé composé with avoir",
+        "fr": "Le passé composé avec avoir"
+       },
+       "why": {
+        "en": "« Recevoir » takes « avoir » in the passé composé, and its participle is irregular: « j’ai reçu », like « j’ai vu » or « j’ai bu ». The form « recevu » does not exist.",
+        "fr": "« Recevoir » se conjugue avec « avoir » au passé composé, et son participe est irrégulier : « j’ai reçu », comme « j’ai vu » ou « j’ai bu ». La forme « recevu » n’existe pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "lateness",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Linh n’est pas encore là : elle est dans le mauvais bus. Vous expliquez son retard à l’entraîneuse :",
+       "options": [
+        "Elle s’est trompée de bus.",
+        "Elle s’a trompée de bus.",
+        "Elle est trompée de bus.",
+        "Elle s’est tromper de bus."
+       ],
+       "point": {
+        "en": "Reflexive verbs in the passé composé",
+        "fr": "Les verbes pronominaux au passé composé"
+       },
+       "why": {
+        "en": "« Se tromper » is a reflexive verb: in the passé composé, it takes « être » and keeps its pronoun, « elle s’est trompée ». « Tromper » is the infinitive: it sounds the same.",
+        "fr": "« Se tromper » est un verbe pronominal : au passé composé, il se conjugue avec « être » et garde son pronom, « elle s’est trompée ». « Tromper » est l’infinitif : il se prononce pareil."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous travaillez dans une agence immobilière. Vous avez une bonne nouvelle pour un client :",
+       "options": [
+        "Nous avons un nouvel appartement à vous montrer.",
+        "Nous avons un nouveau appartement à vous montrer.",
+        "Nous avons un nouvelle appartement à vous montrer.",
+        "Nous avons un appartement nouvel à vous montrer."
+       ],
+       "point": {
+        "en": "Nouveau, nouvel, nouvelle",
+        "fr": "Nouveau, nouvel, nouvelle"
+       },
+       "why": {
+        "en": "Before a masculine noun that begins with a vowel, « nouveau » becomes « nouvel »: « un nouvel appartement ». « Nouvelle » is feminine: « une nouvelle maison ».",
+        "fr": "Devant un nom masculin qui commence par une voyelle, « nouveau » devient « nouvel » : « un nouvel appartement ». « Nouvelle » est le féminin : « une nouvelle maison »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Choisissez les mots qui complètent la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "travel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vous avez ___ chance : il reste une place dans le train de 18 heures !",
+       "options": [
+        "de la",
+        "la",
+        "du",
+        "des"
+       ],
+       "point": {
+        "en": "Du, de la, de l’, des",
+        "fr": "Les articles partitifs"
+       },
+       "why": {
+        "en": "We do not count luck: « avoir de la chance », as we say « avoir du courage » or « avoir de la patience ». « La chance » would need more words after it: « la chance de partir ».",
+        "fr": "La chance ne se compte pas : « avoir de la chance », comme « avoir du courage » ou « avoir de la patience ». « La chance » demanderait une suite : « la chance de partir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "driving",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Rachid conduit très ___ : en vingt ans, il n’a jamais eu d’accident.",
+       "options": [
+        "prudemment",
+        "prudent",
+        "prudente",
+        "prudence"
+       ],
+       "point": {
+        "en": "Adverbs in -ment",
+        "fr": "Les adverbes en -ment"
+       },
+       "why": {
+        "en": "« Prudemment » tells how he drives: it goes with the verb « conduit ». « Prudent » is an adjective, it describes a person: « c’est un chauffeur prudent ».",
+        "fr": "« Prudemment » dit comment il conduit : il va avec le verbe « conduit ». « Prudent » est un adjectif, il décrit une personne : « c’est un chauffeur prudent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "food",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Goûte ces croissants : ce sont ___ du quartier !",
+       "options": [
+        "les meilleurs",
+        "les mieux",
+        "les plus bons",
+        "meilleurs"
+       ],
+       "point": {
+        "en": "The superlative of bon",
+        "fr": "Le superlatif de bon"
+       },
+       "why": {
+        "en": "« Bon » becomes « meilleur », and the superlative needs its article: « les meilleurs du quartier ». « Mieux » goes with a verb: « on mange mieux ici ».",
+        "fr": "« Bon » devient « meilleur », et le superlatif garde son article : « les meilleurs du quartier ». « Mieux » va avec un verbe : « on mange mieux ici »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "outing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si Awa ___ trop tard, nous partirons sans elle.",
+       "options": [
+        "arrive",
+        "arrivera",
+        "arriverait",
+        "arriver"
+       ],
+       "point": {
+        "en": "Si + present",
+        "fr": "Si + présent"
+       },
+       "why": {
+        "en": "After « si », when we speak of a possible event, the verb is in the present: « si elle arrive ». The future is in the other half of the sentence: « nous partirons ».",
+        "fr": "Après « si », pour un événement possible, le verbe est au présent : « si elle arrive ». Le futur est dans l’autre partie de la phrase : « nous partirons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "furniture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce canapé est ___ grand : il ne passe pas par la porte.",
+       "options": [
+        "trop",
+        "beaucoup",
+        "trop de",
+        "moins"
+       ],
+       "point": {
+        "en": "Trop, trop de",
+        "fr": "Trop, trop de"
+       },
+       "why": {
+        "en": "« Trop » goes before an adjective when the limit is passed: « trop grand » for this door. « Trop de » goes before a noun: « trop de meubles ».",
+        "fr": "« Trop » va devant un adjectif quand la limite est dépassée : « trop grand » pour cette porte. « Trop de » va devant un nom : « trop de meubles »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

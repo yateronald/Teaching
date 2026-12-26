@@ -15,6 +15,7 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
+import { SeriesStrip } from '../exams/SeriesStrip';
 import { DRILL_COPY } from './copy';
 import { DrillCard } from './DrillCard';
 import { practiceListJsonLd } from '../schema';
@@ -111,6 +112,7 @@ export default function DrillLibraryPage({ lang, skill }: { lang: Lang; skill: D
 
       <section className="dr-lib" aria-labelledby="dr-list-title">
         <div className="lp-wrap">
+          <SeriesStrip lang={lang} skill={skill} />
           <h2 id="dr-list-title">{s.listTitle}</h2>
           <div className="rxl-toolbar">
             <div className="rxl-level-pills" role="group" aria-label={c.byLevel}>

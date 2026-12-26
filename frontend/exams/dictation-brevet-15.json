@@ -1,0 +1,85 @@
+{
+  "id": "dictation-brevet-15",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 15,
+  "seconds": 1200,
+  "theme": {
+    "en": "A story of friendship: a letter found twenty years later",
+    "fr": "Un récit d’amitié : une lettre retrouvée vingt ans plus tard"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: an old cream writing desk with one coral drawer pulled out, a sealed saffron envelope standing half hidden behind the drawer, a small cobalt screwdriver and two wooden knobs lying on the desk top, warm workshop light from the right. One short headline in bold cream letters at the top: \"LA LETTRE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La lettre retrouvée",
+  "text": "En démontant le vieux bureau | qu’Hélène lui avait confié, | Salim découvrit une enveloppe | coincée derrière un tiroir. | On ne l’avait jamais ouverte. | L’encre, | que les années avaient pâlie, | restait pourtant lisible. | Hélène reconnut aussitôt | l’écriture de Chloé, | son amie d’enfance. | Que de reproches | elle lui avait faits, | autrefois, | pour son silence ! | Elle s’assit près de la fenêtre | et déplia la lettre. | Les excuses | qu’elle avait tant attendues | étaient là, | simples et tendres, | accompagnées d’une invitation. | « Vingt ans de brouille | pour un tiroir trop plein ! » | soupira-t-elle. | Le lendemain, | elle posta sa réponse. | Elle ne l’avait pas relue : | les regrets | que l’on a trop longtemps gardés | se passent de belles phrases.",
+  "given": [
+    "Hélène",
+    "Salim",
+    "Chloé"
+  ],
+  "traps": [
+    {
+      "word": "confié",
+      "why": {
+        "en": "With « avoir », the past participle agrees with the direct object placed before it. Here « qu’ » stands for « le vieux bureau », masculine singular: nothing to add. The subject « Hélène » does not count.",
+        "fr": "Avec « avoir », le participe passé s’accorde avec le complément d’objet direct placé avant lui. Ici, « qu’ » remplace « le vieux bureau », masculin singulier : on n’ajoute rien. Le sujet « Hélène » ne compte pas."
+      }
+    },
+    {
+      "word": "ouverte",
+      "why": {
+        "en": "What had never been opened? « L’ », which stands for « une enveloppe » and comes before the verb. The participle is feminine singular, and here you can hear it.",
+        "fr": "Qu’est-ce qu’on n’avait jamais ouvert ? « L’ », qui remplace « une enveloppe » et se trouve avant le verbe. Le participe est au féminin singulier, et ici cela s’entend."
+      }
+    },
+    {
+      "word": "pâlie",
+      "why": {
+        "en": "The years had faded the ink: « que » stands for « l’encre », feminine singular. Do not make the participle agree with the subject « les années ». Remember the circumflex on the a.",
+        "fr": "Les années avaient pâli l’encre : « que » remplace « l’encre », féminin singulier. On n’accorde pas le participe avec le sujet « les années ». Attention à l’accent circonflexe sur le a."
+      }
+    },
+    {
+      "word": "Que de reproches",
+      "why": {
+        "en": "In an exclamation, « que de » means « how many ». There were many of them, so « reproches » is plural.",
+        "fr": "Dans une exclamation, « que de » signifie « combien de ». Il y en a eu beaucoup : « reproches » est donc au pluriel."
+      }
+    },
+    {
+      "word": "faits",
+      "why": {
+        "en": "The direct object « que de reproches » comes before the verb « avait faits ». The participle is therefore masculine plural. « Lui » is an indirect object and changes nothing.",
+        "fr": "Le complément d’objet direct « que de reproches » est placé avant le verbe « avait faits » : le participe est au masculin pluriel. « Lui » est un complément indirect et ne change rien."
+      }
+    },
+    {
+      "word": "attendues",
+      "why": {
+        "en": "« Qu’ » stands for « les excuses », feminine plural, and comes before « avait ». The small word « tant » between the two parts of the verb does not stop the agreement.",
+        "fr": "« Qu’ » remplace « les excuses », féminin pluriel, et précède « avait ». Le petit mot « tant », glissé entre l’auxiliaire et le participe, n’empêche pas l’accord."
+      }
+    },
+    {
+      "word": "accompagnées",
+      "why": {
+        "en": "This participle has no helping verb: it agrees like an adjective with the noun it describes, « les excuses », feminine plural, even though that noun is far away.",
+        "fr": "Ce participe est employé sans auxiliaire : il s’accorde comme un adjectif avec le nom qu’il complète, « les excuses », féminin pluriel, même si ce nom est loin."
+      }
+    },
+    {
+      "word": "relue",
+      "why": {
+        "en": "« L’ » stands for « sa réponse », feminine singular, and comes before « avait ». The e is silent, so ask yourself: what had she not read again?",
+        "fr": "« L’ » remplace « sa réponse », féminin singulier, et se trouve avant « avait ». Le e ne s’entend pas : il faut se demander ce qu’elle n’avait pas relu."
+      }
+    },
+    {
+      "word": "gardés",
+      "why": {
+        "en": "« Que » stands for « les regrets », masculine plural, and comes before « a ». The subject is « on »: the « l’ » before it is only there for the sound and changes nothing.",
+        "fr": "« Que » remplace « les regrets », masculin pluriel, et se trouve avant « a ». Le sujet est « on » : le « l’ » qui le précède n’est là que pour l’oreille et ne change rien."
+      }
+    }
+  ]
+}

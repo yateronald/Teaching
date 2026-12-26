@@ -1,0 +1,419 @@
+{
+  "id": "reading-delf-a2-2",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A2",
+  "n": 2,
+  "seconds": 1800,
+  "theme": {
+    "en": "A weekend in Strasbourg, a letter from Chicoutimi, a shared office, a school that floats on a lake",
+    "fr": "Un week-end à Strasbourg, une lettre de Chicoutimi, un bureau partagé, une école qui flotte sur un lac"
+  },
+  "cover": "A small open classroom floating on a calm cobalt lake, standing on a raft of coral and saffron barrels: three little wooden benches, a blank blackboard, a roof with two solar panels; beside it, a slim empty wooden canoe, an ice skate and an envelope with flower seeds spilling out. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"SUR LE LAC\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: short ads", "fr": "Exercice 1 : petites annonces" },
+      "say": "Huit amis viennent passer le week-end chez vous, à Strasbourg. Lisez les six annonces et associez chaque annonce à la personne qui correspond. Attention : il y a huit personnes, mais seulement six annonces.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "leisure",
+          "layout": "match",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Qui a volé le tableau ?",
+                "text": "Samedi, à 18 h, le musée ferme ses portes… mais vous restez ! Par équipes de quatre, vous parlez avec des comédiens, vous lisez des messages secrets et vous cherchez le voleur jusqu’à 20 h. 14 €."
+              },
+              {
+                "title": "Au bord du canal",
+                "text": "Quarante kilomètres sur une petite route plate, sans voitures. Départ samedi à 9 h, retour vers 17 h. Nous prêtons les vélos et les casques. Vous êtes trop fatigué ? Rentrez en train ! Gratuit."
+              },
+              {
+                "title": "Toutes les voix sont belles",
+                "text": "Vous chantez seulement sous la douche ? Retrouvez-nous dimanche, de 10 h à midi. Avec une musicienne, vous apprenez trois chansons par cœur. Pas de papier, pas de notes ! À la fin, petit concert pour vos amis. 8 €."
+              },
+              {
+                "title": "Premiers pas sur la glace",
+                "text": "Vous avez peur de tomber ? Samedi, de 14 h à 15 h, notre professeur vous tient la main. Le prix, 9 €, comprend le cours, les patins et le casque. Prenez des gants. Adultes seulement."
+              },
+              {
+                "title": "Deux cents arbres en un matin",
+                "text": "Dimanche, à partir de 9 h, la ville plante une petite forêt derrière le stade. Nous avons les outils, il nous manque des bras ! À midi, une soupe chaude vous attend. Mettez de vieux vêtements : vous allez vous salir."
+              },
+              {
+                "title": "Le Dé rouge",
+                "text": "Dehors, il pleut ? Chez nous, trois cents jeux vous attendent. Choisissez, et nous vous expliquons les règles. Ouvert dimanche, de 14 h à 20 h. L’entrée est gratuite, vous payez seulement vos boissons et vos gâteaux."
+              }
+            ]
+          },
+          "choices": [
+            "Colette connaît toutes les chansons de la radio, mais elle n’a jamais étudié la musique.",
+            "Julien cherche un cours de patin pour sa fille de six ans.",
+            "Karim voudrait passer un moment dehors et faire quelque chose d’utile.",
+            "Simon adore les romans policiers et n’a pas d’idée pour samedi soir.",
+            "Louise voudrait écouter un grand orchestre, bien assise dans un fauteuil.",
+            "Farid déteste avoir froid et veut s’amuser avec ses cousins autour d’une table.",
+            "Margaux veut faire du sport toute la journée, loin du bruit de la ville.",
+            "Brigitte, 58 ans, n’a jamais patiné, mais elle a très envie d’essayer."
+          ],
+          "qs": [
+            {
+              "answer": 3,
+              "points": 1,
+              "why": {
+                "en": "On Saturday evening, you « cherchez le voleur » with a team, as in a detective story: right for Simon, who loves « les romans policiers ».",
+                "fr": "Samedi soir, en équipe, « vous cherchez le voleur », comme dans une histoire policière : c’est bien pour Simon, qui adore « les romans policiers »."
+              }
+            },
+            {
+              "answer": 6,
+              "points": 1,
+              "why": {
+                "en": "« Quarante kilomètres » by bike, from « 9 h » to « 17 h », « sans voitures »: this is sport for the whole day in a quiet place, as Margaux wants. Karim wants to do something useful, not a bike ride.",
+                "fr": "« Quarante kilomètres » à vélo, de « 9 h » à « 17 h », « sans voitures » : c’est du sport toute la journée, au calme, comme Margaux le veut. Karim, lui, veut faire quelque chose d’utile, pas une promenade."
+              }
+            },
+            {
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "You sing « par cœur », with « pas de notes »: good for Colette, who loves songs but has never studied music. It is not for Louise: here you sing, you do not sit and listen to an orchestra.",
+                "fr": "On chante « par cœur », avec « pas de notes » : c’est bien pour Colette, qui aime les chansons mais n’a jamais étudié la musique. Ce n’est pas pour Louise : ici, on chante, on n’écoute pas un orchestre."
+              }
+            },
+            {
+              "answer": 7,
+              "points": 1,
+              "why": {
+                "en": "This lesson is for beginners who have « peur de tomber »: right for Brigitte. Julien’s daughter cannot come: « Adultes seulement ».",
+                "fr": "Ce cours est pour les personnes qui commencent et qui ont « peur de tomber » : c’est bien pour Brigitte. La fille de Julien ne peut pas venir : « Adultes seulement »."
+              }
+            },
+            {
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "The city « plante une petite forêt » and needs help (« il nous manque des bras »): Karim can be outside and be useful.",
+                "fr": "La ville « plante une petite forêt » et elle a besoin d’aide (« il nous manque des bras ») : Karim peut être dehors et faire quelque chose d’utile."
+              }
+            },
+            {
+              "answer": 5,
+              "points": 1,
+              "why": {
+                "en": "« Trois cents jeux », inside, even when it rains: Farid can stay warm and play at a table with his cousins.",
+                "fr": "« Trois cents jeux », à l’intérieur, même quand il pleut : Farid peut rester au chaud et jouer à une table avec ses cousins."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a letter", "fr": "Exercice 2 : une lettre" },
+      "say": "Vous recevez cette lettre de Wassila, votre correspondante au Québec. Lisez la lettre, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "penfriend",
+          "doc": {
+            "kind": "text",
+            "look": "letter",
+            "title": "",
+            "meta": ["Chicoutimi, le 4 octobre"],
+            "text": "Bonjour !\n\nMerci pour ta longue lettre ! Elle a voyagé pendant trois semaines, puis le facteur l’a mise dans la boîte d’un voisin. Heureusement, ce voisin me l’a apportée hier !\n\nCet été, je ne suis pas partie, mais j’ai passé de belles journées en forêt avec mon petit frère. Nous avons ramassé des bleuets : ici, c’est le nom des myrtilles. Mon frère les a vendus au bord de la route et, avec l’argent, il s’est acheté une guitare. Maintenant, il joue tous les soirs… Mes pauvres oreilles !\n\nEt j’ai un nouveau travail : je conduis le bus de l’école. Je me lève à 5 h, c’est dur, mais les enfants me font rire.\n\nJ’ai un service à te demander. Dans mon quartier, nous préparons un livre de cuisine du monde. Est-ce que tu peux m’écrire la recette de la soupe de ta grand-mère ? Envoie-la par courriel, c’est plus rapide !\n\nDans l’enveloppe, il y a des graines de fleurs pour ton balcon. Attends le printemps pour les planter !\n\nJe t’embrasse,\nWassila"
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui s’est passé avec votre lettre ?",
+              "options": [
+                "Elle est arrivée chez une autre personne.",
+                "Le facteur l’a perdue pendant trois semaines.",
+                "Wassila l’a oubliée chez son voisin."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The postman put it « dans la boîte d’un voisin »: so not at Wassila’s. Nobody lost it: the « trois semaines » are the time of the journey.",
+                "fr": "Le facteur l’a mise « dans la boîte d’un voisin », et pas chez Wassila. Personne ne l’a perdue : les « trois semaines », c’est le temps du voyage."
+              }
+            },
+            {
+              "q": "Cet été, Wassila…",
+              "options": [
+                "s’est promenée dans la nature.",
+                "a voyagé avec son petit frère.",
+                "a travaillé dans un magasin de fruits."
+              ],
+              "points": 1,
+              "why": {
+                "en": "She spent « de belles journées en forêt » with her brother. But she did not travel: « je ne suis pas partie ».",
+                "fr": "Elle a passé « de belles journées en forêt » avec son frère. Mais elle n’a pas voyagé : « je ne suis pas partie »."
+              }
+            },
+            {
+              "q": "Comment est-ce que son frère a gagné de l’argent ?",
+              "options": [
+                "Il a vendu des fruits.",
+                "Il a donné des concerts.",
+                "Il a vendu sa guitare."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« Bleuets » are blueberries, and « mon frère les a vendus au bord de la route ». He did not sell the guitar: he bought it « avec l’argent ».",
+                "fr": "Les « bleuets » sont des fruits, et « mon frère les a vendus au bord de la route ». Il n’a pas vendu la guitare : il l’a achetée « avec l’argent »."
+              }
+            },
+            {
+              "q": "Que dit Wassila de son nouveau travail ?",
+              "options": [
+                "Elle s’amuse, mais elle commence tôt.",
+                "Elle aime conduire, mais l’école est loin.",
+                "Elle adore les enfants, mais ils sont bruyants."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The children « me font rire », so she has fun; but « je me lève à 5 h, c’est dur ». She does not say that the school is far or that the children make noise.",
+                "fr": "Les enfants « me font rire » : elle s’amuse donc. Mais « je me lève à 5 h, c’est dur ». Elle ne dit pas que l’école est loin ou que les enfants font du bruit."
+              }
+            },
+            {
+              "q": "Wassila vous demande…",
+              "options": [
+                "d’expliquer comment faire un plat.",
+                "d’apporter une soupe à une fête.",
+                "de lui envoyer un livre de cuisine."
+              ],
+              "points": 1,
+              "why": {
+                "en": "She wants « la recette de la soupe de ta grand-mère »: you must explain how to make it. The « livre de cuisine » is what she and her neighbours are preparing.",
+                "fr": "Elle veut « la recette de la soupe de ta grand-mère » : vous devez expliquer comment on la fait. Le « livre de cuisine », c’est elle qui le prépare avec son quartier."
+              }
+            },
+            {
+              "q": "Quand est-ce que vous pouvez utiliser le cadeau de Wassila ?",
+              "options": [
+                "Après l’hiver.",
+                "Avant l’hiver.",
+                "Dans trois semaines."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The present is « des graines de fleurs », and Wassila says: « Attends le printemps ». Spring comes after winter, and she is writing in October.",
+                "fr": "Le cadeau, ce sont « des graines de fleurs », et Wassila dit : « Attends le printemps ». Le printemps vient après l’hiver, et elle écrit en octobre."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: at work", "fr": "Exercice 3 : au travail" },
+      "say": "Vous venez de louer une place dans un espace de travail partagé, à Metz. Lisez les trois documents, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "rules",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "L’Escalier bleu : bien travailler ensemble",
+            "text": "• Dans la grande salle, parlez doucement. Un appel ? Allez dans une cabine, au bout du couloir.\n• Les fruits de la cuisine sont gratuits. Servez-vous !\n• Le midi, on mange dans la cuisine ou sur la terrasse, jamais devant son ordinateur.\n• Le vendredi, vous pouvez venir avec votre chien.\n• Vous partez le dernier ? Fermez les fenêtres et éteignez les lumières.\n\nMerci à tous !"
+          },
+          "qs": [
+            {
+              "q": "Vous travaillez dans la grande salle et votre téléphone sonne. Que devez-vous faire ?",
+              "options": [
+                "Sortir de la salle pour répondre.",
+                "Répondre sans parler trop fort.",
+                "Attendre midi pour répondre."
+              ],
+              "points": 1,
+              "why": {
+                "en": "For a call, « allez dans une cabine, au bout du couloir »: you leave the room. « Parlez doucement » is for talking with the people in the room, not for calls.",
+                "fr": "Pour un appel, « allez dans une cabine, au bout du couloir » : vous quittez donc la salle. « Parlez doucement », c’est pour parler avec les personnes de la salle, pas au téléphone."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui est interdit à L’Escalier bleu ?",
+              "options": [
+                "Déjeuner à son bureau.",
+                "Prendre un fruit sans payer.",
+                "Venir un jour avec son chien."
+              ],
+              "points": 1,
+              "why": {
+                "en": "You never eat « devant son ordinateur », so not at your desk. The fruit is « gratuits » and dogs may come « le vendredi ».",
+                "fr": "On ne mange « jamais devant son ordinateur », donc pas à son bureau. Les fruits sont « gratuits » et les chiens peuvent venir « le vendredi »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "building-work",
+          "doc": {
+            "kind": "text",
+            "look": "email",
+            "title": "",
+            "meta": ["De : Bastien, à l’accueil", "Objet : Jeudi, ça va faire du bruit !"],
+            "text": "Bonjour à tous,\n\nJeudi, de 8 h à 16 h, des ouvriers vont changer les vieilles fenêtres de la grande salle. Cet hiver, nous n’allons plus avoir froid !\n\nMais jeudi, impossible de travailler ici. Vous avez deux solutions :\n\n• Vous allez à la bibliothèque, juste en face. Sarah, la directrice, nous garde vingt places.\n• Vous restez chez vous. Dans ce cas, je vous offre une journée en novembre : envoyez-moi un message lundi ou mardi.\n\nVendredi, nous ouvrons à 8 h, comme d’habitude.\n\nÀ bientôt,\nBastien"
+          },
+          "qs": [
+            {
+              "q": "Après les travaux, qu’est-ce qui va changer dans la grande salle ?",
+              "options": [
+                "La température.",
+                "Les horaires.",
+                "Le nombre de places."
+              ],
+              "points": 1,
+              "why": {
+                "en": "With the new windows, « nous n’allons plus avoir froid ». The hours stay the same (« comme d’habitude »), and the « vingt places » are at the library.",
+                "fr": "Avec les nouvelles fenêtres, « nous n’allons plus avoir froid ». Les horaires restent les mêmes (« comme d’habitude ») et les « vingt places » sont à la bibliothèque."
+              }
+            },
+            {
+              "q": "Jeudi, vous voulez rester chez vous et recevoir le cadeau de Bastien. Qu’est-ce que vous devez faire ?",
+              "options": [
+                "Lui écrire avant mercredi.",
+                "Appeler la bibliothèque.",
+                "Revenir vendredi à 8 h."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Bastien asks for « un message lundi ou mardi », so before Wednesday. The library is the other solution, and Friday at 8 is only the time when the room opens again.",
+                "fr": "Bastien demande « un message lundi ou mardi », donc avant mercredi. La bibliothèque, c’est l’autre solution, et vendredi à 8 h, c’est seulement l’heure d’ouverture."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "printer",
+          "doc": {
+            "kind": "text",
+            "look": "instructions",
+            "title": "L’imprimante : mode d’emploi",
+            "text": "1. Posez votre carte sur l’écran.\n2. Choisissez votre document et le nombre de pages. Chaque mois, les trente premières pages sont gratuites. Ensuite, c’est 10 centimes la page.\n3. Attendez la lumière verte. Le matin, la machine est lente : elle se réveille… comme vous !\n4. Reprenez votre carte. Nous en trouvons trois par semaine sur la machine !\n\nPlus de papier ? Il y en a dans l’armoire grise.\nPlus d’encre ? N’ouvrez pas la machine : dites-le à l’accueil."
+          },
+          "qs": [
+            {
+              "q": "Ce mois-ci, vous avez déjà imprimé trente pages. Vous avez besoin d’une page de plus. Qu’est-ce qui se passe ?",
+              "options": [
+                "Vous devez payer.",
+                "Vous devez attendre un mois.",
+                "Vous devez aller à l’accueil."
+              ],
+              "points": 1,
+              "why": {
+                "en": "Only « les trente premières pages sont gratuites »; after that, « c’est 10 centimes la page ». You go to « l’accueil » when there is no more ink.",
+                "fr": "Seulement « les trente premières pages sont gratuites » ; ensuite, « c’est 10 centimes la page ». On va à « l’accueil » quand il n’y a plus d’encre."
+              }
+            },
+            {
+              "q": "D’après ce document, qu’est-ce qu’on oublie souvent de faire ?",
+              "options": [
+                "De reprendre sa carte.",
+                "De remettre du papier.",
+                "D’attendre la lumière verte."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The staff find three cards a week « sur la machine »: people go away without them. The document says where the paper is, but not that people forget to add some.",
+                "fr": "L’accueil trouve trois cartes par semaine « sur la machine » : des personnes partent donc sans leur carte. Le document dit où est le papier, mais il ne dit pas qu’on oublie d’en remettre."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: a press article", "fr": "Exercice 4 : un article de presse" },
+      "say": "Lisez cet article, puis répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A2",
+          "topic": "floating-school",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "L’école qui monte avec le lac",
+            "text": "À Hounvié, au Bénin, les maisons sont construites sur un lac et les enfants vont partout en pirogue. Depuis janvier, leur école est sur l’eau, elle aussi : elle flotte !\n\nL’ancienne école était au bord du lac. Chaque année, pendant la saison des pluies, l’eau entrait dans la classe et les cours s’arrêtaient pendant deux mois. « Mes trois enfants oubliaient tout ! », raconte Idriss, menuisier.\n\nUn jour, il a vu des bidons vides sur l’eau et il a eu une idée : mettre une classe dessus. Quinze pêcheurs ont travaillé avec lui pendant cinq mois. Maintenant, quand le lac monte, l’école monte aussi.\n\nLa maîtresse, elle, a changé ses habitudes. « Quand un gros bateau passe, tout bouge. Alors, on pose les stylos et on chante ! »\n\nLe soir, les parents arrivent à leur tour : grâce aux panneaux solaires du toit, ils peuvent recharger leur téléphone. Et ils regardent, très fiers, les dessins de leurs enfants.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que l’ancienne école fermait pendant deux mois ?",
+              "options": [
+                "Il y avait de l’eau dans la classe.",
+                "Des ouvriers réparaient le bâtiment.",
+                "Les enfants partaient à la pêche."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "In the rainy season, « l’eau entrait dans la classe et les cours s’arrêtaient ». The fishermen are the people who helped to build the new school.",
+                "fr": "Pendant la saison des pluies, « l’eau entrait dans la classe et les cours s’arrêtaient ». Les pêcheurs, eux, ont aidé à construire la nouvelle école."
+              }
+            },
+            {
+              "q": "Qu’est-ce qu’Idriss a fait pour le village ?",
+              "options": [
+                "Il a imaginé une nouvelle école.",
+                "Il a donné des cours aux enfants.",
+                "Il a prêté son bateau à la maîtresse."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Idriss « a eu une idée : mettre une classe dessus », on empty barrels. He is a carpenter; the « maîtresse » is the one who teaches.",
+                "fr": "Idriss « a eu une idée : mettre une classe dessus », sur des bidons vides. Il est menuisier ; c’est la « maîtresse » qui fait la classe."
+              }
+            },
+            {
+              "q": "Idriss a construit la nouvelle classe sans aide.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "False: « Quinze pêcheurs ont travaillé avec lui pendant cinq mois ».",
+                "fr": "C’est faux : « Quinze pêcheurs ont travaillé avec lui pendant cinq mois »."
+              }
+            },
+            {
+              "q": "Que font les élèves quand un gros bateau passe ?",
+              "options": [
+                "Ils arrêtent d’écrire.",
+                "Ils sortent de la classe.",
+                "Ils changent de place."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "« On pose les stylos et on chante »: they stop writing. The classroom moves, but the pupils stay inside.",
+                "fr": "« On pose les stylos et on chante » : ils arrêtent donc d’écrire. La classe bouge, mais les élèves restent à l’intérieur."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que les parents vont à l’école le soir ?",
+              "options": [
+                "Pour avoir de l’électricité.",
+                "Pour apprendre à lire.",
+                "Pour réparer le toit."
+              ],
+              "points": 1,
+              "why": {
+                "en": "They come to « recharger leur téléphone », with the electricity of the « panneaux solaires ». These panels are on the roof, but nobody repairs it.",
+                "fr": "Ils viennent « recharger leur téléphone », avec l’électricité des « panneaux solaires ». Ces panneaux sont sur le toit, mais personne ne le répare."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b1-2",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B1",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "A show with no seats left, a storm warning in the harbour, a telephone without a signal, a fiancée to introduce",
+  "fr": "Un spectacle sans une place libre, un avis de tempête au port, un portable sans réseau, une fiancée à présenter"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small harbour made of blocks, two cream sailing boats with rolled sails tied to a coral pontoon, high rounded cobalt waves behind a cream breakwater, a saffron windsock stretched flat by the wind on a mast, one heavy geometric grey-blue cloud above, soft studio light. One short headline at the top in bold cream letters: \"AVIS DE TEMPÊTE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Laquelle ?",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "meetings",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pendant la réunion,]] [[Karim a demandé une question :]] [[le directeur n’a pas su]] [[quoi lui répondre]].",
+       "answer": 1,
+       "fix": "Karim a posé une question",
+       "point": {
+        "en": "Verbs of speech: poser, demander",
+        "fr": "Les verbes de parole : poser, demander"
+       },
+       "why": {
+        "en": "One « pose une question » and one « demande » something else: « il a demandé une explication », « il a demandé pourquoi ». The two verbs do not mix.",
+        "fr": "On « pose une question » et on « demande » autre chose : « il a demandé une explication », « il a demandé pourquoi ». Les deux verbes ne se mélangent pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family meal",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Dimanche,]] [[au repas de famille,]] [[Julien nous a introduit]] [[sa fiancée]].",
+       "answer": 2,
+       "fix": "Julien nous a présenté",
+       "point": {
+        "en": "A false friend: introduire",
+        "fr": "Un faux ami : introduire"
+       },
+       "why": {
+        "en": "« Présenter quelqu’un »: to say who the person is. « Introduire » is mostly to put something inside: « introduire une pièce dans la machine ». The English word “introduce” is the trap.",
+        "fr": "« Présenter quelqu’un », c’est dire qui il est. « Introduire », c’est surtout faire entrer un objet dans un autre : « introduire une pièce dans la machine ». Le piège vient de l’anglais."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family outing",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Idriss a apporté sa grand-mère]] [[au cirque :]] [[elle n’y était pas allée]] [[depuis cinquante ans]].",
+       "answer": 0,
+       "fix": "Idriss a emmené sa grand-mère",
+       "point": {
+        "en": "Apporter or emmener",
+        "fr": "Apporter ou emmener"
+       },
+       "why": {
+        "en": "One « apporte » an object that one carries: « apporter un gâteau ». With a person, who walks beside you, say « emmener » or « amener ».",
+        "fr": "On « apporte » un objet qu’on porte : « apporter un gâteau ». Pour une personne, qui marche à côté de vous, on dit « emmener » ou « amener »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "shops",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Vous pouvez échanger ces gants]] [[pendant quinze jours,]] [[si vous avez gardé]] [[le billet de caisse]].",
+       "answer": 3,
+       "fix": "le ticket de caisse",
+       "point": {
+        "en": "Exchanging something in a shop",
+        "fr": "Échanger un article en magasin"
+       },
+       "why": {
+        "en": "The proof that you have paid in a shop is « le ticket de caisse ». « Un billet » is for a train or a show, or it is money: « un billet de dix euros ».",
+        "fr": "La preuve qu’on a payé dans un magasin est « le ticket de caisse ». « Un billet », c’est pour un train ou un spectacle, ou bien de l’argent : « un billet de dix euros »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "ski resort",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Cet hiver, faute de neige,]] [[la station de ski]] [[a démissionné]] [[la moitié de ses employés]].",
+       "answer": 2,
+       "fix": "a licencié",
+       "point": {
+        "en": "The end of a work contract",
+        "fr": "La fin d’un contrat de travail"
+       },
+       "why": {
+        "en": "The employer « licencie » somebody. « Démissionner » is what the employee does, when they choose to leave: « il a démissionné ». An employer cannot « démissionner » somebody.",
+        "fr": "C’est l’employeur qui « licencie » quelqu’un. « Démissionner », c’est ce que fait le salarié qui choisit de partir : « il a démissionné ». Un employeur ne « démissionne » pas quelqu’un."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "shows",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le nouveau spectacle de la troupe **affiche complet** jusqu’à dimanche.",
+       "options": [
+        "n’a plus une place à vendre",
+        "est annoncé dans toutes les rues",
+        "réunit l’ensemble des artistes",
+        "dure plus longtemps que prévu"
+       ],
+       "point": {
+        "en": "The success of a show",
+        "fr": "Le succès d’un spectacle"
+       },
+       "why": {
+        "en": "« Afficher complet »: all the seats are sold. « Afficher » makes you think of « une affiche », in the street, but here « complet » gives the meaning, as in « l’hôtel est complet ».",
+        "fr": "« Afficher complet » : toutes les places sont vendues. « Afficher » fait penser à « une affiche » dans la rue, mais c’est « complet » qui donne le sens, comme dans « l’hôtel est complet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "traffic",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Pour aller à l’aéroport, évitez le périphérique **aux heures de pointe**.",
+       "options": [
+        "quand la circulation est dense",
+        "quand la nuit est déjà tombée",
+        "quand la chaussée est glissante",
+        "quand le péage est plus cher"
+       ],
+       "point": {
+        "en": "Traffic at different times of day",
+        "fr": "La circulation selon l’heure"
+       },
+       "why": {
+        "en": "« Les heures de pointe »: the time when everybody is on the road, in the morning and in the evening. The rest of the day is « les heures creuses ».",
+        "fr": "« Les heures de pointe », c’est le moment où tout le monde circule, le matin et le soir. Le reste de la journée, ce sont « les heures creuses »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "luxury hotel",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Une nuit dans ce palace **coûte les yeux de la tête**.",
+       "options": [
+        "est hors de prix",
+        "attire tous les regards",
+        "offre une vue superbe",
+        "repose merveilleusement"
+       ],
+       "point": {
+        "en": "Expressions with parts of the body",
+        "fr": "Les expressions du corps"
+       },
+       "why": {
+        "en": "« Coûter les yeux de la tête » = to be very expensive, like « être hors de prix ». The eyes are the price here: nobody is looking at anything.",
+        "fr": "« Coûter les yeux de la tête » = coûter très cher, comme « être hors de prix ». Ici, les yeux sont le prix à payer : personne ne regarde rien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "brothers and sisters",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Depuis l’enfance, mon oncle et ma mère **s’entendent comme chien et chat**.",
+       "options": [
+        "se disputent sans arrêt",
+        "jouent toujours ensemble",
+        "se ressemblent beaucoup",
+        "se protègent l’un l’autre"
+       ],
+       "point": {
+        "en": "Getting on badly",
+        "fr": "Mal s’entendre"
+       },
+       "why": {
+        "en": "A dog and a cat are said to fight all the time. « S’entendre » alone would mean to get on well, but « comme chien et chat » turns the meaning round.",
+        "fr": "On dit que le chien et le chat se battent tout le temps. « S’entendre » tout seul voudrait dire avoir de bonnes relations, mais « comme chien et chat » dit le contraire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "laundry",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« Attends-moi, je mets mes **fringues** dans la machine et j’arrive ! »",
+       "options": [
+        "vêtements",
+        "assiettes",
+        "chaussures",
+        "draps"
+       ],
+       "point": {
+        "en": "Familiar and everyday words",
+        "fr": "Mots familiers, mots courants"
+       },
+       "why": {
+        "en": "« Les fringues » is a familiar word for « les vêtements », used with friends and family. In a shop or at work, say « les vêtements ».",
+        "fr": "« Les fringues » est le mot familier pour « les vêtements », entre amis ou en famille. Dans un magasin ou au travail, dites « les vêtements »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "buying a computer",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous achetez un ordinateur à 900 euros, mais vous ne pouvez pas tout régler aujourd’hui. Vous demandez au vendeur :",
+       "options": [
+        "Est-il possible de payer en plusieurs fois ?",
+        "Est-il possible de payer plusieurs fois ?",
+        "Est-il possible de payer en avance ?",
+        "Est-il possible de payer en espèces ?"
+       ],
+       "point": {
+        "en": "Spreading a payment",
+        "fr": "Étaler un paiement"
+       },
+       "why": {
+        "en": "« Payer en plusieurs fois »: to divide the price into several payments. Without « en », you would offer to pay the 900 euros again and again.",
+        "fr": "« Payer en plusieurs fois », c’est partager le prix en plusieurs paiements. Sans « en », vous proposeriez de payer les 900 euros plusieurs fois de suite."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "insurance",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Au camping, une grosse branche a abîmé votre caravane. Vous voulez savoir si votre assurance paiera les réparations. Vous lui écrivez :",
+       "options": [
+        "Les réparations sont-elles prises en charge ?",
+        "Les réparations sont-elles prises en compte ?",
+        "Les réparations sont-elles prises en photo ?",
+        "Les réparations sont-elles prises en note ?"
+       ],
+       "point": {
+        "en": "What the insurance pays",
+        "fr": "Ce que paie l’assurance"
+       },
+       "why": {
+        "en": "« Prendre en charge » a cost is to pay it. « Prendre en compte » is only to think of something before you decide: it does not say who pays.",
+        "fr": "« Prendre en charge » des frais, c’est les payer. « Prendre en compte », c’est seulement penser à une chose avant de décider : cela ne dit pas qui paie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "call centre",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous travaillez dans un centre d’appels. Avant de répondre à un client, vous devez interroger une collègue. Vous dites au client :",
+       "options": [
+        "Je vous mets en attente un instant.",
+        "Je vous mets en retard un instant.",
+        "Je vous laisse tomber un petit instant.",
+        "Je vous fais marcher un petit instant."
+       ],
+       "point": {
+        "en": "Speaking to a client on the telephone",
+        "fr": "Parler à un client au téléphone"
+       },
+       "why": {
+        "en": "« Mettre en attente »: the client stays on the line and waits. « Laisser tomber quelqu’un » is to abandon them, and « faire marcher quelqu’un » is to tease them.",
+        "fr": "« Mettre en attente » : le client reste en ligne et patiente. « Laisser tomber quelqu’un », c’est l’abandonner, et « faire marcher quelqu’un », c’est se moquer de lui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "tenants",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous êtes locataire et vous allez déménager. Vous l’annoncez à votre propriétaire, un mois avant votre départ :",
+       "options": [
+        "Par cette lettre, je vous donne mon préavis.",
+        "Par cette lettre, je vous donne mon avis.",
+        "Par cette lettre, je vous donne ma démission.",
+        "Par cette lettre, je vous donne ma caution."
+       ],
+       "point": {
+        "en": "Leaving a flat",
+        "fr": "Quitter un appartement"
+       },
+       "why": {
+        "en": "« Le préavis » tells the owner in advance that you are leaving. « Donner son avis » is to say what you think, and « une démission » is for a job, not for a flat.",
+        "fr": "« Le préavis » prévient le propriétaire, à l’avance, que vous partez. « Donner son avis », c’est dire ce qu’on pense, et « une démission » concerne un emploi, pas un logement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "skiing",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Louise skie pour la première fois. Elle descend lentement et elle a peur de vous retarder. Vous la rassurez :",
+       "options": [
+        "Prends ton temps, rien ne presse !",
+        "Perds ton temps, rien ne presse !",
+        "Gagne du temps, il se fait tard !",
+        "Rattrape le temps, il se fait tard !"
+       ],
+       "point": {
+        "en": "Expressions with temps",
+        "fr": "Expressions avec temps"
+       },
+       "why": {
+        "en": "« Prendre son temps »: to do something without hurrying. « Perdre son temps » is to use it badly, and « gagner du temps » is to be quicker.",
+        "fr": "« Prendre son temps », c’est faire une chose sans se presser. « Perdre son temps », c’est mal l’employer, et « gagner du temps », c’est aller plus vite."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "magazines",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Colette ne passe plus au kiosque : elle s’est ___ à son magazine, qui arrive chaque jeudi dans sa boîte aux lettres.",
+       "options": [
+        "abonnée",
+        "inscrite",
+        "engagée",
+        "réservée"
+       ],
+       "point": {
+        "en": "Receiving a magazine at home",
+        "fr": "Recevoir un magazine chez soi"
+       },
+       "why": {
+        "en": "To receive a newspaper or a magazine regularly, one « s’abonne ». One « s’inscrit » for a course, in a club or for an exam.",
+        "fr": "Pour recevoir régulièrement un journal ou un magazine, on « s’abonne ». On « s’inscrit » à un cours, dans un club ou à un examen."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Depuis sa chute à vélo, Julien a la cheville toute ___ : elle a presque doublé de volume.",
+       "options": [
+        "gonflée",
+        "grossie",
+        "élargie",
+        "remplie"
+       ],
+       "point": {
+        "en": "Describing an injury",
+        "fr": "Décrire une blessure"
+       },
+       "why": {
+        "en": "After a blow, a part of the body is « gonflée », or « enflée ». « Grossir » is for a person who puts on weight, and « élargir » for a road or a piece of clothing.",
+        "fr": "Après un choc, une partie du corps est « gonflée », ou « enflée ». « Grossir » se dit d’une personne qui prend du poids, « élargir » d’une route ou d’un vêtement."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "driving",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le pont est fermé : il faut faire ___, revenir au village et prendre l’autre route.",
+       "options": [
+        "demi-tour",
+        "détour",
+        "contour",
+        "passage"
+       ],
+       "point": {
+        "en": "Expressions with faire: faire demi-tour",
+        "fr": "Expressions avec faire : faire demi-tour"
+       },
+       "why": {
+        "en": "« Faire demi-tour »: to turn round and go back, « revenir au village ». « Détour » needs an article: « faire un détour » is to take a longer way.",
+        "fr": "« Faire demi-tour », c’est repartir dans l’autre sens, « revenir au village ». « Détour » demande un article : « faire un détour », c’est prendre un chemin plus long."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "mobile phones",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Chez ma grand-mère, au fond de la vallée, mon portable ne ___ pas : je dois monter sur la colline pour avoir du réseau.",
+       "options": [
+        "capte",
+        "attrape",
+        "ramasse",
+        "branche"
+       ],
+       "point": {
+        "en": "Having a signal or not",
+        "fr": "Avoir du réseau ou non"
+       },
+       "why": {
+        "en": "« Capter »: to receive a signal. You will often hear « ça ne capte pas ici ». « Attraper » is for a ball or a cold, « ramasser » for something on the ground.",
+        "fr": "« Capter », c’est recevoir un signal. On entend souvent : « ça ne capte pas ici ». On « attrape » un ballon ou un rhume, on « ramasse » ce qui est par terre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sea and weather",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Aujourd’hui, aucun voilier ne quitte le port : une ___ est annoncée, avec des vents de 110 km/h.",
+       "options": [
+        "tempête",
+        "averse",
+        "marée",
+        "éclaircie"
+       ],
+       "point": {
+        "en": "Bad weather at sea",
+        "fr": "Le mauvais temps en mer"
+       },
+       "why": {
+        "en": "« Une tempête » is a very strong wind, often with high waves. « Une averse » is a short shower: rain, but no wind « de 110 km/h ».",
+        "fr": "« Une tempête », c’est un vent très violent, souvent avec de hautes vagues. « Une averse » est une pluie forte et courte : elle n’apporte pas des vents « de 110 km/h »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

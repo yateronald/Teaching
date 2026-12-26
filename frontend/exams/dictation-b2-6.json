@@ -1,0 +1,81 @@
+{
+  "id": "dictation-b2-6",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 6,
+  "seconds": 900,
+  "theme": {
+    "en": "A country postman, his long round and a cold January morning",
+    "fr": "Un facteur de campagne, sa longue tournée et un matin froid de janvier"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a winding cream road climbing between smooth cobalt hills, a row of three coral letter boxes on wooden posts, one of them half open with a rolled cream newspaper sticking out, a small saffron delivery van at the bend of the road, two brown cardboard parcels in the foreground, pale winter light. One short headline in bold cream letters at the top: \"LA TOURNÉE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La tournée de Rachid",
+  "text": "Facteur depuis dix-huit ans, | Rachid parcourt la même vallée, | quel que soit le temps. | Les lettres se sont raréfiées, | remplacées par des colis | toujours plus encombrants. | Pourtant, | sa tournée n’a pas raccourci : | les habitants les plus isolés | tiennent à leurs cinq minutes de conversation. | On lui confie une ordonnance, | on lui fait lire | un contrat en petits caractères. | Un matin de janvier, | les journaux qu’il avait déposés la veille | étaient restés dans la boîte d’Hélène. | Il a frappé, | puis a prévenu les secours. | Elle était tombée dans sa cuisine, | mais elle s’en est remise. | Depuis, | bien qu’elle ne reçoive guère de lettres, | elle le guette au portail. | « Aucun courrier pour vous », | annonce-t-il. | « Tant mieux, | répond-elle, | vous avez le temps d’entrer. »",
+  "given": ["Rachid", "Hélène"],
+  "traps": [
+    {
+      "word": "quel que soit le temps",
+      "why": {
+        "en": "Before the verb « être », « quel que » is written as two words. « Quel » agrees with the noun that follows, « le temps », and the verb is in the subjunctive: « soit ».",
+        "fr": "Devant le verbe « être », « quel que » s’écrit en deux mots. « Quel » s’accorde avec le nom qui suit, « le temps », et le verbe est au subjonctif : « soit »."
+      }
+    },
+    {
+      "word": "se sont raréfiées",
+      "why": {
+        "en": "« Se raréfier » means to become rare. The participle agrees with « les lettres », feminine plural: -ées. « Remplacées », just after, follows the same noun.",
+        "fr": "« Se raréfier », c’est devenir rare. Le participe s’accorde avec « les lettres », féminin pluriel : -ées. « Remplacées », juste après, dépend du même nom."
+      }
+    },
+    {
+      "word": "colis",
+      "why": {
+        "en": "« Un colis » already ends in a silent s in the singular. In the plural it does not change, but « encombrants », which describes it, takes an s.",
+        "fr": "« Un colis » se termine déjà par un s muet au singulier. Il ne change pas au pluriel, mais « encombrants », qui le décrit, prend un s."
+      }
+    },
+    {
+      "word": "n’a pas raccourci",
+      "why": {
+        "en": "With « avoir », the participle does not agree with the subject. « Tournée » is feminine, but we write « raccourci », with no e. The first c is doubled, as in « accourir ».",
+        "fr": "Avec « avoir », le participe ne s’accorde pas avec le sujet. « Tournée » est féminin, mais on écrit « raccourci », sans e. Le premier c est double, comme dans « accourir »."
+      }
+    },
+    {
+      "word": "leurs cinq minutes",
+      "why": {
+        "en": "« Leurs » comes before a plural noun, « minutes », so it takes an s. « Leur » without s comes before a singular noun, or before a verb: « il leur parle ».",
+        "fr": "« Leurs » accompagne un nom au pluriel, « minutes » : il prend un s. « Leur » sans s se place devant un nom singulier, ou devant un verbe : « il leur parle »."
+      }
+    },
+    {
+      "word": "déposés",
+      "why": {
+        "en": "What had he left? « Les journaux », taken up by « qu’ » before the verb. The participle agrees with this object: masculine plural, -és.",
+        "fr": "Il avait déposé quoi ? « Les journaux », repris par « qu’ » avant le verbe. Le participe s’accorde avec ce complément : masculin pluriel, -és."
+      }
+    },
+    {
+      "word": "s’en est remise",
+      "why": {
+        "en": "The verb is « se remettre de quelque chose », to recover. « S’en » stands for « se » and « en » (from her fall). The participle agrees with « elle »: « remise ».",
+        "fr": "Le verbe est « se remettre de quelque chose », c’est-à-dire guérir. « S’en » réunit « se » et « en » (de sa chute). Le participe s’accorde avec « elle » : « remise »."
+      }
+    },
+    {
+      "word": "reçoive",
+      "why": {
+        "en": "« Bien que » is followed by the subjunctive: « qu’elle reçoive », not « qu’elle reçoit ». The c takes a cedilla before o to keep the sound s.",
+        "fr": "« Bien que » est suivi du subjonctif : « qu’elle reçoive », et non « qu’elle reçoit ». Le c prend une cédille devant le o pour garder le son s."
+      }
+    },
+    {
+      "word": "annonce-t-il",
+      "why": {
+        "en": "The verb ends in e, and « il » begins with a vowel. We put a t between two hyphens to link them: « annonce-t-il ». « Répond-elle » does not need it: the d is already pronounced t.",
+        "fr": "Le verbe se termine par un e et « il » commence par une voyelle. On place un t entre deux traits d’union pour les lier : « annonce-t-il ». « Répond-elle » n’en a pas besoin : le d se prononce déjà t."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1365 @@
+{
+ "id": "listening-tcf-4",
+ "skill": "listening",
+ "exam": "tcf",
+ "n": 4,
+ "seconds": 1620,
+ "theme": {
+  "en": "A dog that listens to stories, a hundred-year-old lift in Brussels, a name we forget at once, three lemons to sell a flat",
+  "fr": "Un chien qui écoute des histoires, un ascenseur centenaire à Bruxelles, un nom aussitôt oublié, trois citrons pour vendre un appartement"
+ },
+ "cover": "A wide shallow cream bowl holding three big matte saffron lemons with small cobalt leaves, set on a plain cobalt block like a little table; beside it, a coral door standing ajar in a cream frame with a small saffron key in its lock, and a tiny cream apartment building made of blocks with square navy windows. 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream. One short headline in big bold cream letters at the top of the picture, on the plain navy background: TROIS CITRONS. The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 4",
+    "fr": "Questions 1 à 4"
+   },
+   "say": "Regardez chaque image. Vous allez entendre quatre phrases. Choisissez la phrase qui correspond à l’image.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "neighbours",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A meal between neighbours",
+       "fr": "Un repas entre voisins"
+      },
+      "picture": "Realistic warm illustration of a summer evening in the paved courtyard of an old apartment building. Eight neighbours of different ages and origins sit around one long wooden table and eat together: big bowls of salad, a tomato tart, bread, jugs of water. Everybody is sitting; one woman holds a fork, one old man cuts the bread. Lit windows, a few plant pots and a string of small lamps on the wall behind them. Nobody is dancing, no waiter, no broom, no text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Des voisins mangent dans la cour.",
+        "Des voisins dansent dans la cour.",
+        "Des voisins nettoient la cour.",
+        "Des voisins mangent dans une cuisine."
+       ],
+       "why": {
+        "en": "The people sit around a table outside, between the walls of the building: « mangent dans la cour ». They are not inside, « dans une cuisine ».",
+        "fr": "Les gens sont assis autour d’une table, dehors, entre les murs de l’immeuble : « mangent dans la cour ». Ils ne sont pas « dans une cuisine »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "home",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "No heating at home",
+       "fr": "Pas de chauffage à la maison"
+      },
+      "picture": "Realistic warm illustration of a living room in winter. A woman of about thirty with curly brown hair sits on a green sofa in her own home; she wears a thick navy winter coat, a woollen hat and a scarf, has a blanket over her knees and holds a steaming cup in both hands, her shoulders raised because she is cold. Next to the sofa, a white radiator. Through the window, snow falls on the roofs. She is alone and indoors. No shop, no other coats, no text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Elle a froid dans son salon.",
+        "Elle a chaud dans son salon.",
+        "Elle joue dehors, dans la neige.",
+        "Elle achète un manteau d’hiver."
+       ],
+       "why": {
+        "en": "She is at home on her sofa, but she wears a coat, a hat and a scarf: « Elle a froid ». The snow is outside the window, she is not « dans la neige ».",
+        "fr": "Elle est chez elle, sur son canapé, mais elle porte un manteau, un bonnet et une écharpe : « Elle a froid ». La neige est derrière la fenêtre, elle n’est pas « dans la neige »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "music",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A concert in a village",
+       "fr": "Un concert au village"
+      },
+      "picture": "Realistic warm illustration of the inside of a small old stone village church with a wooden ceiling. A choir of ten adults of different ages and origins, in white shirts, stands in two rows at the front and sings, mouths open, each holding a blue folder. In the foreground, seen from behind, a few people sit on wooden benches and listen. Warm evening light. No children, no piano, no guitar, nobody with a camera, no readable text anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Des adultes chantent dans une église.",
+        "Des enfants chantent dans une école.",
+        "Des touristes visitent une église.",
+        "Des adultes chantent dans un train."
+       ],
+       "why": {
+        "en": "The singers are men and women, not « des enfants », and there are stone walls and wooden benches around them: they sing « dans une église ».",
+        "fr": "Les chanteurs sont des hommes et des femmes, pas « des enfants », et il y a autour d’eux des murs de pierre et des bancs : ils chantent « dans une église »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "work",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A break at the office",
+       "fr": "Une pause au bureau"
+      },
+      "picture": "Realistic warm illustration of the small kitchen corner of an office. A man of about thirty-five with short black hair and a light blue shirt stands in front of a coffee machine; hot coffee is running into a white cup under the machine, and he waits with one hand near the cup. Through a glass wall behind him, desks with computers and one colleague at work. No tools, the machine is closed and works well, he is not sitting, no terrace, no text or logo anywhere.",
+      "lines": []
+     },
+     "qs": [
+      {
+       "q": "Quelle phrase correspond à l’image ?",
+       "options": [
+        "Il prend un café au bureau.",
+        "Il répare la machine à café.",
+        "Il boit un café en terrasse.",
+        "Il écrit sur son ordinateur."
+       ],
+       "why": {
+        "en": "There are desks behind him and his cup is under the machine: « Il prend un café au bureau ». He has no tools and the coffee is running, so « Il répare la machine » is wrong.",
+        "fr": "Il y a des bureaux derrière lui et sa tasse est sous la machine : « Il prend un café au bureau ». Il n’a pas d’outil et le café coule, donc « Il répare la machine » est faux."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 5 to 9",
+    "fr": "Questions 5 à 9"
+   },
+   "say": "Vous allez entendre une phrase, un court échange ou un message, puis une question et quatre réponses. Choisissez la réponse qui convient.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "food",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A call to a cake shop",
+       "fr": "Un appel à la pâtisserie"
+      },
+      "lines": [
+       {
+        "v": "m3",
+        "t": "Pâtisserie Delmas, bonjour !"
+       },
+       {
+        "v": "f1",
+        "t": "Bonjour, monsieur. Je voudrais commander un gâteau au chocolat pour samedi. C’est pour l’anniversaire de mon mari."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond le pâtissier ?",
+       "options": [
+        "Très bien. Vous serez combien ?",
+        "Merci, il était vraiment délicieux.",
+        "Oui, je suis né un samedi.",
+        "Non, il a déjà mangé."
+       ],
+       "why": {
+        "en": "The customer is ordering a cake: « Je voudrais commander un gâteau ». The baker must know its size, so he asks how many people there will be. The cake is for Saturday: nobody can say yet « il était vraiment délicieux ».",
+        "fr": "La cliente passe une commande : « Je voudrais commander un gâteau ». Pour choisir la taille, le pâtissier demande le nombre de personnes. Le gâteau est pour samedi : on ne peut pas encore dire « il était vraiment délicieux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "travel",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "Luis calls a friend",
+       "fr": "Luis appelle une amie"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Salut, Anaïs, c’est Luis. Ça y est, je suis à Genève ! Mais ma valise, elle, est restée à Montréal. Je vais l’avoir demain soir, normalement."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond Anaïs ?",
+       "options": [
+        "Mince ! Je te prête des vêtements ?",
+        "Super ! Ouvre-la tout de suite.",
+        "D’accord ! Bon voyage à Montréal.",
+        "Zut ! Tu as raté ton avion ?"
+       ],
+       "why": {
+        "en": "Luis has arrived, but his suitcase « est restée à Montréal »: he has nothing to wear, so Anaïs offers to help. He is « à Genève », so he did not miss his plane.",
+        "fr": "Luis est arrivé, mais sa valise « est restée à Montréal » : il n’a rien à se mettre, et Anaïs propose son aide. Il est « à Genève » : il n’a donc pas raté son avion."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sport",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message from the judo club",
+       "fr": "Un message du club de judo"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Bonjour, c’est le club de judo de Reims. Votre fils Arthur est inscrit au cours du mercredi, et nous avons bien reçu votre chèque. Il manque seulement une photo pour sa carte. Vous pouvez l’apporter mercredi. Pour le kimono, attendez un peu : le club en prête un le premier mois."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que doivent apporter les parents d’Arthur ?",
+       "options": [
+        "Une photo de l’enfant.",
+        "Un kimono à sa taille.",
+        "Un chèque pour le club.",
+        "Une carte d’identité."
+       ],
+       "why": {
+        "en": "« Il manque seulement une photo »: this is the only thing to bring. The cheque has already arrived, « nous avons bien reçu votre chèque », and the club lends the kimono.",
+        "fr": "« Il manque seulement une photo » : c’est la seule chose à apporter. Le chèque est déjà arrivé, « nous avons bien reçu votre chèque », et le club prête le kimono."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "work",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two colleagues whisper in the corridor",
+       "fr": "Deux collègues parlent tout bas dans le couloir"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Clara, viens voir ! Demain, c’est l’anniversaire de Martin. On lui fait une surprise à midi, dans la salle de réunion. Surtout, ne lui dis rien !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que répond Clara ?",
+       "options": [
+        "Promis ! J’apporte les bougies.",
+        "Merci ! C’est très gentil à vous.",
+        "Oh ! La réunion est déjà finie ?",
+        "Oui ! Je fête mes trente ans."
+       ],
+       "why": {
+        "en": "Clara must keep the secret, « ne lui dis rien »: she promises and offers to help. It is Martin’s birthday, not hers, so she does not say « Merci ».",
+        "fr": "Clara doit garder le secret, « ne lui dis rien » : elle promet et propose son aide. C’est l’anniversaire de Martin, pas le sien : elle ne dit donc pas « Merci »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "repairs",
+     "plays": 1,
+     "before": 3,
+     "after": 6,
+     "heard": true,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "At the shoe repairer’s",
+       "fr": "Chez le cordonnier"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Bonjour, monsieur. Je viens chercher mes bottes."
+       },
+       {
+        "v": "m1",
+        "t": "Ah, madame, elles ne sont pas prêtes. J’attends toujours les talons, ils arrivent demain. Vous pouvez repasser jeudi ?"
+       },
+       {
+        "v": "f3",
+        "t": "Jeudi, oui, mais le matin. L’après-midi, je travaille."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi la femme repart-elle sans ses bottes ?",
+       "options": [
+        "La réparation n’est pas terminée.",
+        "La boutique ferme ce matin.",
+        "Elle a oublié son argent.",
+        "Elles sont trop petites pour elle."
+       ],
+       "why": {
+        "en": "The boots « ne sont pas prêtes »: the shoe repairer is still waiting for the heels. The morning is only the moment when she can come back, « Jeudi, oui, mais le matin ».",
+        "fr": "Les bottes « ne sont pas prêtes » : le cordonnier attend encore les talons. Le matin, c’est seulement le moment où elle peut revenir : « Jeudi, oui, mais le matin »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 10 to 15",
+    "fr": "Questions 10 à 15"
+   },
+   "say": "Vous allez entendre des conversations, des messages et des extraits de radio, une seule fois. Après chaque document, écoutez la question et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "studies",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two students talk about a work placement",
+       "fr": "Deux étudiants parlent d’un stage"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "Alors, Manon, c’est vrai ? Tu pars à Winnipeg ?"
+       },
+       {
+        "v": "f2",
+        "t": "Oui, Yann ! Trois mois de stage dans un atelier de costumes. J’ai eu la réponse hier."
+       },
+       {
+        "v": "m2",
+        "t": "En plein hiver… Tu sais qu’il fait moins trente, là-bas ?"
+       },
+       {
+        "v": "f2",
+        "t": "Tout le monde me dit ça ! Un bon manteau, et c’est réglé. Et une future collègue me loue une chambre à côté de l’atelier. Non, ce qui m’embête, c’est que je commence le six janvier, et que j’ai un examen ici le dix."
+       },
+       {
+        "v": "m2",
+        "t": "Aïe ! L’université ne peut pas le déplacer ?"
+       },
+       {
+        "v": "f2",
+        "t": "Je vois la responsable lundi. Si elle refuse, je perds mon semestre. Croise les doigts pour moi !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui inquiète Manon ?",
+       "options": [
+        "Un problème de dates",
+        "Le froid de l’hiver",
+        "Le prix de sa chambre",
+        "La réponse de l’atelier"
+       ],
+       "why": {
+        "en": "She starts work on 6 January, but « j’ai un examen ici le dix »: she cannot be in two places at once. The cold does not worry her: « Un bon manteau, et c’est réglé ».",
+        "fr": "Elle commence le 6 janvier, mais « j’ai un examen ici le dix » : elle ne peut pas être à deux endroits à la fois. Le froid ne l’inquiète pas : « Un bon manteau, et c’est réglé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "work clothes",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message before the first day at work",
+       "fr": "Un message avant le premier jour de travail"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "Bonjour, Victor, c’est madame Faure, la responsable de l’atelier. On vous attend lundi, à six heures. Votre veste et votre pantalon sont prêts, vous les trouverez dans un casier à votre nom. En revanche, nous n’avons plus de chaussures de sécurité en quarante-cinq, et la livraison n’arrive que jeudi. Or, sans elles, je n’ai pas le droit de vous laisser entrer. Pourriez-vous en acheter une paire ce week-end ? Gardez bien la facture, l’entreprise vous remboursera. Bon courage, et à lundi !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Victor avant lundi ?",
+       "options": [
+        "Compléter lui-même sa tenue",
+        "Essayer une veste à l’atelier",
+        "Attendre une livraison chez lui",
+        "Ranger ses affaires dans un casier"
+       ],
+       "why": {
+        "en": "The safety shoes are missing and he must « en acheter une paire ce week-end ». He has nothing to try on or to put away: his jacket and trousers are already « dans un casier à votre nom ».",
+        "fr": "Il manque les chaussures de sécurité, et il doit « en acheter une paire ce week-end ». Il n’a rien à essayer ni à ranger : sa veste et son pantalon sont déjà « dans un casier à votre nom »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "nature",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "station",
+      "scene": {
+       "en": "An announcement in a butterfly house",
+       "fr": "Une annonce dans une serre aux papillons"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Bonjour à tous, et bienvenue dans la serre aux papillons. Ici, il fait vingt-huit degrés toute l’année : vous pouvez laisser vos manteaux au vestiaire. Les photos sont permises, mais sans flash, s’il vous plaît. Si un papillon se pose sur vous, ne bougez pas, il repartira tout seul. Enfin, avant de passer la dernière porte, arrêtez-vous devant le grand miroir. Regardez bien vos épaules, votre dos, votre sac… Chaque semaine, nous en retrouvons sur le parking, et dehors, ils ne vivent pas longtemps. Bonne visite !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "À quoi sert le grand miroir ?",
+       "options": [
+        "À empêcher des papillons de sortir",
+        "À prendre des photos sans flash",
+        "À voir les papillons de plus près",
+        "À retrouver ses affaires oubliées"
+       ],
+       "why": {
+        "en": "Visitors must look at « vos épaules, votre dos, votre sac » because some butterflies leave with them and are found « sur le parking ». Photos are mentioned earlier and have nothing to do with the mirror.",
+        "fr": "Il faut regarder « vos épaules, votre dos, votre sac », car des papillons partent avec les visiteurs et on les retrouve « sur le parking ». Les photos, dont on parle avant, n’ont aucun rapport avec le miroir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A hairdresser talks about a first aid course",
+       "fr": "Un coiffeur parle d’une formation aux premiers secours"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Étienne, vous êtes coiffeur à Nantes et, depuis mardi, vous connaissez les gestes qui sauvent."
+       },
+       {
+        "v": "m1",
+        "t": "Oui, la ville propose cette formation aux commerçants qui le souhaitent : deux heures, un soir, après la fermeture."
+       },
+       {
+        "v": "f4",
+        "t": "Qu’est-ce qui vous a décidé ?"
+       },
+       {
+        "v": "m1",
+        "t": "L’an dernier, un client s’est senti mal dans mon salon. Les pompiers sont arrivés très vite, et il va bien. Mais, pendant six minutes, je suis resté là, les bras ballants, à lui parler de la pluie et du beau temps. Je ne veux plus jamais revivre ça."
+       },
+       {
+        "v": "f4",
+        "t": "Et maintenant ?"
+       },
+       {
+        "v": "m1",
+        "t": "Maintenant, je saurais quoi faire. Et mes deux apprentis s’inscrivent en mars."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Étienne a-t-il suivi cette formation ?",
+       "options": [
+        "Il s’était senti inutile face à un malade.",
+        "La ville l’a demandé à tous les commerçants.",
+        "Un client lui a conseillé de s’inscrire.",
+        "Les pompiers étaient arrivés trop tard."
+       ],
+       "why": {
+        "en": "He stood there « les bras ballants », not knowing how to help, and does not want to « revivre ça ». The firefighters came « très vite », and the course is only for shopkeepers « qui le souhaitent ».",
+        "fr": "Il est resté « les bras ballants », sans savoir quoi faire, et ne veut plus « revivre ça ». Les pompiers sont venus « très vite », et la formation est réservée à ceux « qui le souhaitent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "reading",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A librarian and her dog on the radio",
+       "fr": "Une bibliothécaire et son chien à la radio"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Dans votre bibliothèque, à Liège, les enfants lisent des histoires à voix haute… à un chien ! Irène, expliquez-nous."
+       },
+       {
+        "v": "f3",
+        "t": "C’est tout simple. Un enfant qui lit mal a peur de lire devant les autres : on rit, on le corrige, et il se tait. Mon vieux Biscuit, lui, écoute. Si un mot est difficile, il attend."
+       },
+       {
+        "v": "m4",
+        "t": "Et il comprend quelque chose ?"
+       },
+       {
+        "v": "f3",
+        "t": "Rien du tout, il dort une fois sur deux ! Mais une petite fille, qui refusait d’ouvrir un livre, est venue lui en lire dix. Et, la semaine dernière, elle a lu un poème devant toute sa classe."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Selon Irène, pourquoi la présence du chien aide-t-elle les enfants ?",
+       "options": [
+        "Elle leur évite d’être jugés.",
+        "Elle leur donne envie de jouer.",
+        "Elle les oblige à parler plus fort.",
+        "Elle les prépare à réciter un poème."
+       ],
+       "why": {
+        "en": "In front of other people, « on rit, on le corrige », and the child stops; the dog simply listens. The poem is what one little girl read to her class later: it is a result, not the reason for her progress.",
+        "fr": "Devant les autres, « on rit, on le corrige », et l’enfant se tait ; le chien, lui, écoute. Le poème, une petite fille l’a lu ensuite devant sa classe : c’est un résultat, pas la raison de ses progrès."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "flat-sharing",
+     "plays": 1,
+     "before": 3,
+     "after": 7,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two flatmates in the kitchen",
+       "fr": "Deux colocataires dans la cuisine"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Théo, c’est toi qui as mangé mon gratin ?"
+       },
+       {
+        "v": "m2",
+        "t": "Ah… c’était le tien ? Il n’y avait pas de nom dessus."
+       },
+       {
+        "v": "f2",
+        "t": "C’est la troisième fois ce mois-ci !"
+       },
+       {
+        "v": "m2",
+        "t": "Je suis désolé. Je rentre tard, j’ai faim, je ne regarde pas. On pourrait prendre une étagère chacun, dans le frigo ?"
+       },
+       {
+        "v": "f2",
+        "t": "On a déjà essayé, ça n’a pas duré une semaine. Non, j’ai une autre idée. Tu aimes ma cuisine ? Très bien. Alors je prépare le dîner pour deux, et toi, tu fais les courses."
+       },
+       {
+        "v": "m2",
+        "t": "Toutes les courses ?"
+       },
+       {
+        "v": "f2",
+        "t": "Toutes."
+       },
+       {
+        "v": "m2",
+        "t": "Bon… Marché conclu. Et demain, on mange quoi ?"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Comment vont-ils régler leur problème ?",
+       "options": [
+        "En partageant les tâches",
+        "En séparant leurs étagères",
+        "En notant leur nom sur les plats",
+        "En cuisinant chacun son tour"
+       ],
+       "why": {
+        "en": "She will cook « pour deux » and he will do « les courses »: each has a job. The separate shelves have already failed, « ça n’a pas duré une semaine ».",
+        "fr": "Elle va cuisiner « pour deux », et lui va faire « les courses » : chacun a son travail. Les étagères séparées, ils ont déjà essayé : « ça n’a pas duré une semaine »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 21",
+    "fr": "Questions 16 à 21"
+   },
+   "say": "Vous allez entendre des documents plus longs, une seule fois. Après chaque document, écoutez la question et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "heritage",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A lift engineer in an old building in Brussels",
+       "fr": "Une ascensoriste dans un vieil immeuble de Bruxelles"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Bruxelles, un immeuble de mille neuf cent douze. L’ascenseur est d’époque : cabine en acajou, petit miroir, double porte vitrée. Odile Baert en entretient une quarantaine de ce genre. On vous dit en guerre contre les normes de sécurité…"
+       },
+       {
+        "v": "f1",
+        "t": "Mais pas du tout ! À des freins de mille neuf cent douze, je ne confierais même pas mon pire ennemi. Ce que je refuse, c’est qu’on jette l’ensemble pour en changer un dixième. La cabine, on n’y touche pas. Et derrière, là où vous ne voyez rien, le moteur, les câbles, les sécurités, tout est neuf."
+       },
+       {
+        "v": "m4",
+        "t": "Les propriétaires vous suivent ?"
+       },
+       {
+        "v": "f1",
+        "t": "Quand ils ont compris qu’un appareil moderne se remplace au bout de vingt-cinq ans, oui. Celui-ci a vu passer quatre générations de locataires, et il ne se plaint pas."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quelle est la position d’Odile sur les ascenseurs anciens ?",
+       "options": [
+        "Il faut les moderniser sans les dénaturer.",
+        "Il faut les maintenir exactement en l’état.",
+        "Il faut les dispenser des normes actuelles.",
+        "Il faut les remplacer tous les vingt-cinq ans."
+       ],
+       "why": {
+        "en": "She keeps the old cabin, « on n’y touche pas », but behind it « tout est neuf ». She is not against safety rules, « Mais pas du tout ! », and the twenty-five years are the life of a modern lift.",
+        "fr": "Elle garde la vieille cabine, « on n’y touche pas », mais derrière, « tout est neuf ». Elle n’est pas contre les normes, « Mais pas du tout ! », et les vingt-cinq ans sont la durée de vie d’un appareil moderne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "animals",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two neighbours talk about the cats in the courtyard",
+       "fr": "Deux voisins parlent des chats de la cour"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Madame Vidal ? Excusez-moi, je viens au sujet des gamelles, dans la cour…"
+       },
+       {
+        "v": "f3",
+        "t": "Ah ! C’est le syndic qui vous envoie ?"
+       },
+       {
+        "v": "m1",
+        "t": "Non, ma femme. C’est pire."
+       },
+       {
+        "v": "f3",
+        "t": "Ces chats n’ont personne, monsieur ! Il faut bien que quelqu’un les nourrisse."
+       },
+       {
+        "v": "m1",
+        "t": "Mais je ne vous dis pas le contraire. Seulement, en mars, ils étaient trois, et ce matin, j’en ai compté onze. J’ai donc appelé une association : on les attrape, on les opère pour qu’ils n’aient plus de petits, et on les ramène ici."
+       },
+       {
+        "v": "f3",
+        "t": "Ici ? Vous êtes sûr ? Et qui paie ?"
+       },
+       {
+        "v": "m1",
+        "t": "La ville. Il n’y a qu’une difficulté : le jour venu, il faudra que tout ce petit monde soit au rendez-vous. Or, dans cette cour, ils n’obéissent qu’à vous."
+       },
+       {
+        "v": "f3",
+        "t": "Donc, je garde mes gamelles ?"
+       },
+       {
+        "v": "m1",
+        "t": "Je compte dessus !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi l’homme vient-il voir sa voisine ?",
+       "options": [
+        "Il a besoin d’elle pour réunir les chats.",
+        "Il veut qu’elle cesse de nourrir les chats.",
+        "Il lui apporte un avertissement du syndic.",
+        "Il aimerait qu’elle paie leur opération."
+       ],
+       "why": {
+        "en": "The cats must all be there on the day, and « ils n’obéissent qu’à vous »: he needs her and her bowls, « Je compte dessus ! ». So he does not want her to stop feeding them, and it is his wife who sent him, not the building manager.",
+        "fr": "Le jour venu, les chats doivent être là, et « ils n’obéissent qu’à vous » : il a besoin d’elle et de ses gamelles, « Je compte dessus ! ». Il ne veut donc pas qu’elle arrête, et c’est sa femme qui l’envoie, pas le syndic."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "economy",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "An interview about a local currency",
+       "fr": "Une interview sur une monnaie locale"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Dans votre vallée, on peut payer son pain en « marelles ». Or, une marelle vaut exactement un euro. Alors, à quoi bon ?"
+       },
+       {
+        "v": "m2",
+        "t": "C’est ce que me demandent tous les comptables ! Sur le papier, ça ne sert à rien. Mais une marelle, le boulanger ne peut ni la déposer à la banque, ni la dépenser sur Internet. Il est bien obligé de lui trouver un usage ici."
+       },
+       {
+        "v": "f4",
+        "t": "Une contrainte, en somme."
+       },
+       {
+        "v": "m2",
+        "t": "Et c’est elle qui fait tout le travail ! Notre boulanger achetait sa farine à trois cents kilomètres. Un jour, il s’est retrouvé avec un tiroir plein de marelles, et il s’est demandé qui les accepterait. Il y avait un moulin à douze kilomètres. Il passait devant tous les dimanches, et il n’y était jamais entré."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "D’après l’invité, quel est l’effet de cette monnaie ?",
+       "options": [
+        "Elle rapproche des professionnels voisins.",
+        "Elle fait baisser le prix des produits.",
+        "Elle simplifie les comptes des commerçants.",
+        "Elle attire des clients venus de loin."
+       ],
+       "why": {
+        "en": "To use his « marelles », the baker had to find somebody close, and went at last to the mill « à douze kilomètres ». Prices do not change: « une marelle vaut exactement un euro ».",
+        "fr": "Pour écouler ses « marelles », le boulanger a dû chercher tout près, et il a enfin poussé la porte du moulin « à douze kilomètres ». Les prix ne changent pas : « une marelle vaut exactement un euro »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "memory",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A talk about names and memory",
+       "fr": "Une conférence sur les noms et la mémoire"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "On vous présente quelqu’un, vous lui serrez la main et, trois secondes plus tard, son nom a disparu. Rassurez-vous, votre mémoire va très bien. On a fait l’expérience suivante. On montre le même visage à deux groupes. Au premier, on dit : cet homme est boulanger. Au second : cet homme s’appelle Boulanger. Une semaine après, les premiers se rappellent son métier, les seconds ont presque tous oublié son nom. C’est pourtant le même mot ! Seulement, un boulanger, vous le voyez aussitôt : la farine, le four, le réveil à trois heures du matin. Un nom de famille, lui, ne s’accroche à rien. Alors, la prochaine fois, ne vous contentez pas de le répéter comme un perroquet. Demandez à la personne d’où vient ce nom. C’est un peu indiscret, mais elle, vous ne l’oublierez plus."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "D’après la conférencière, pourquoi oublie-t-on si vite un nom ?",
+       "options": [
+        "Il ne fait naître aucune image.",
+        "On ne le répète pas assez souvent.",
+        "Il ressemble trop à un mot courant.",
+        "On écoute mal les gens que l’on rencontre."
+       ],
+       "why": {
+        "en": "You can picture a baker « aussitôt », with his flour and his oven, but a name « ne s’accroche à rien ». Repeating it « comme un perroquet » is not enough, she says.",
+        "fr": "Un boulanger, on le voit « aussitôt », avec sa farine et son four, alors qu’un nom « ne s’accroche à rien ». Le répéter « comme un perroquet » ne suffit pas, dit-elle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "swimming pool",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A swimmer in the mayor’s office",
+       "fr": "Une nageuse dans le bureau du maire"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "Deux médailles, à vingt-six ans ! Asseyez-vous, Ilona. La nouvelle piscine ouvre en septembre, et nous avons voté hier soir : elle portera votre nom."
+       },
+       {
+        "v": "f2",
+        "t": "Mon nom ? Au-dessus de la porte ?"
+       },
+       {
+        "v": "m1",
+        "t": "En lettres bleues. Vous les préférez dorées ?"
+       },
+       {
+        "v": "f2",
+        "t": "Le bleu est très bien. C’est juste que… Vous avez appris à nager où, vous ?"
+       },
+       {
+        "v": "m1",
+        "t": "Moi ? Comme tout le monde ici : avec madame Tessier et sa grande perche !"
+       },
+       {
+        "v": "f2",
+        "t": "Moi aussi. J’avais si peur que je restais accrochée à l’échelle. Elle s’est assise au bord, les pieds dans l’eau, tous les mercredis, pendant deux mois, sans jamais me presser. Moi, on m’a mise dans le journal. Elle, en quarante ans, pas une seule photo !"
+       },
+       {
+        "v": "m1",
+        "t": "Elle va être furieuse. Elle déteste qu’on parle d’elle !"
+       },
+       {
+        "v": "f2",
+        "t": "Alors, ne lui demandez pas son avis."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Ilona décline-t-elle cette offre ?",
+       "options": [
+        "Elle juge qu’une autre le mérite davantage.",
+        "Elle se trouve trop jeune pour un tel honneur.",
+        "Elle n’aime pas que l’on parle d’elle.",
+        "Elle garde un mauvais souvenir de ses débuts."
+       ],
+       "why": {
+        "en": "She is thinking of madame Tessier, who taught the whole town to swim and never had « une seule photo » in the paper. It is madame Tessier, not Ilona, who « déteste qu’on parle d’elle ».",
+        "fr": "Elle pense à madame Tessier, qui a appris à nager à toute la ville et n’a jamais eu « une seule photo » dans le journal. C’est madame Tessier, et non Ilona, qui « déteste qu’on parle d’elle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "associations",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "phone",
+      "scene": {
+       "en": "A message from the president of a rowing club",
+       "fr": "Le message du président d’un club d’aviron"
+      },
+      "lines": [
+       {
+        "v": "m3",
+        "t": "Bonsoir, Élodie, c’est Paul Vasseron, du club d’aviron. Vous recevrez ma lettre demain, mais je préfère que vous l’appreniez de vive voix : en juin, je ne me représenterai pas à la présidence. Non, je ne suis ni malade ni fâché, quoi qu’on en dise au vestiaire. Seulement, le mois dernier, en réunion, j’ai demandé qui avait une idée pour la fête d’été. Tout le monde s’est tourné vers moi. Au bout de dix-neuf ans, c’est mauvais signe. Personne n’osera tenir la barre tant que je serai assis derrière. Vous, par exemple, vous en aviez une, d’idée, et une excellente. Vous me l’avez donnée sur le parking, une fois tout le monde parti. Pensez-y d’ici juin, voulez-vous ? Bonne soirée !"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que cherche surtout Paul en appelant Élodie ?",
+       "options": [
+        "À l’encourager à prendre la relève",
+        "À la rassurer sur son état de santé",
+        "À lui confier la fête de l’été prochain",
+        "À lui reprocher son silence en réunion"
+       ],
+       "why": {
+        "en": "He is leaving so that somebody else dares to « tenir la barre », then adds « Vous, par exemple » and « Pensez-y d’ici juin », the month of the election. The summer party is only the story that opened his eyes.",
+        "fr": "Il s’en va pour que quelqu’un ose « tenir la barre », puis il ajoute « Vous, par exemple » et « Pensez-y d’ici juin », le mois de l’élection. La fête d’été n’est que l’histoire qui lui a ouvert les yeux."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 26",
+    "fr": "Questions 22 à 26"
+   },
+   "say": "Les documents deviennent plus difficiles : chroniques, débats, conférences. Écoutez chacun une seule fois, puis la question, et choisissez la réponse la plus exacte.",
+   "items": [
+    {
+     "level": "C1",
+     "topic": "democracy",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A radio debate on experts and citizens",
+       "fr": "Un débat à la radio sur les experts et les citoyens"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Cent cinquante habitants tirés au sort pour réfléchir à l’avenir du fleuve : est-ce bien raisonnable ? Vous êtes hydrologue, et vous les avez accompagnés."
+       },
+       {
+        "v": "f1",
+        "t": "À contrecœur, je l’avoue. J’ai passé trois week-ends à leur expliquer les crues, persuadée d’être là pour corriger des erreurs."
+       },
+       {
+        "v": "f4",
+        "t": "Et il n’y en avait pas ?"
+       },
+       {
+        "v": "f1",
+        "t": "Par dizaines ! Mais un facteur m’a demandé jusqu’à quelle hauteur d’eau la route de l’école restait praticable. Mes modèles savent tout du fleuve. Ils ignoraient l’école."
+       },
+       {
+        "v": "m1",
+        "t": "Permettez-moi de tempérer l’émerveillement. Une bonne question ne fait pas une compétence. Si la digue cède, c’est à vous que l’on demandera des comptes, pas au facteur."
+       },
+       {
+        "v": "f1",
+        "t": "Et ce sera justice ! Aussi n’ai-je jamais proposé qu’il la calcule à ma place. Je dis simplement qu’avant de calculer une digue, encore faut-il savoir ce qu’elle protège. Or cela, aucun diplôme ne me l’avait appris."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quel rôle l’hydrologue reconnaît-elle aux habitants ?",
+       "options": [
+        "Indiquer ce qu’il importe de préserver",
+        "Contrôler les calculs des spécialistes",
+        "Partager la responsabilité d’un accident",
+        "Choisir eux-mêmes la hauteur des digues"
+       ],
+       "why": {
+        "en": "The postman reminded her of the road to the school, and one must first know « ce qu’elle protège ». Calculation and responsibility remain hers: she never wanted him to do it « à ma place ».",
+        "fr": "Le facteur lui a rappelé la route de l’école, et il faut d’abord savoir « ce qu’elle protège ». Le calcul et la responsabilité restent les siens : elle n’a jamais voulu qu’il s’en charge « à ma place »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "music",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A music review on the radio",
+       "fr": "Une critique de disque à la radio"
+      },
+      "lines": [
+       {
+        "v": "m4",
+        "t": "Reprendre une chanson, c’est un peu emménager chez quelqu’un. Il y a ceux qui n’osent pas déplacer un fauteuil, de peur de fâcher l’ancien propriétaire : leur disque est exact, respectueux, et l’on se demande, au troisième morceau, pourquoi l’on n’écoute pas plutôt l’original. Il y a ceux qui abattent les murs dès le premier soir, et chez qui l’on cherche en vain la chambre de son enfance. La jeune chanteuse dont paraît cette semaine le deuxième album a trouvé mieux. Elle reprend une vieille rengaine d’été, de celles que l’on fredonne en faisant la vaisselle. Elle n’y change ni une note ni un mot ; elle la chante seulement deux fois plus lentement. Et voilà que l’on entend, pour la première fois, ce que l’on savait par cœur : un homme y supplie une femme de rester, et elle ne répond pas. Dire que, pendant quarante ans, nous avons dansé là-dessus…"
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Selon le critique, que réussit la chanteuse ?",
+       "options": [
+        "Elle révèle un sens que l’habitude cachait.",
+        "Elle réinvente librement une mélodie usée.",
+        "Elle égale la perfection de la version d’origine.",
+        "Elle rend au public l’envie de danser."
+       ],
+       "why": {
+        "en": "Because she sings slowly, one hears « pour la première fois, ce que l’on savait par cœur »: a sad plea. She does not rewrite the tune, « ni une note ni un mot », and dancing now seems out of place.",
+        "fr": "Grâce à sa lenteur, on entend « pour la première fois, ce que l’on savait par cœur » : une prière triste. Elle ne récrit pas la mélodie, « ni une note ni un mot », et danser là-dessus paraît désormais déplacé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "school",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "Two teachers in the staff room",
+       "fr": "Deux professeurs dans la salle des professeurs"
+      },
+      "lines": [
+       {
+        "v": "f2",
+        "t": "Dis, tu as deux minutes ? Je crois que j’ai fait une bêtise. J’ai corrigé deux fois la même copie."
+       },
+       {
+        "v": "m3",
+        "t": "Excès de zèle. Ça se soigne."
+       },
+       {
+        "v": "f2",
+        "t": "Ne ris pas ! Dimanche soir, je lui ai mis huit. Ce matin, treize. La même dissertation, mot pour mot : l’élève me l’avait aussi envoyée par courriel."
+       },
+       {
+        "v": "m3",
+        "t": "Et, dimanche soir, tu en avais corrigé combien avant la sienne ?"
+       },
+       {
+        "v": "f2",
+        "t": "Trente. Ce matin, j’avais dormi. Mais enfin, cinq points d’écart, tu te rends compte ?"
+       },
+       {
+        "v": "m3",
+        "t": "Depuis vingt-cinq ans, oui."
+       },
+       {
+        "v": "f2",
+        "t": "Et ça ne te gêne pas ?"
+       },
+       {
+        "v": "m3",
+        "t": "Ça me retient surtout de défendre un demi-point devant des parents avec la mine d’un pharmacien penché sur sa balance. Des notes, j’en mets, puisqu’on m’en réclame. Mais je n’oublie pas qu’elles racontent aussi ma soirée."
+       },
+       {
+        "v": "f2",
+        "t": "Bon. Et lui, alors, je lui mets quoi ?"
+       },
+       {
+        "v": "m3",
+        "t": "Treize. Et tu lui écris ce qui lui manque pour avoir quinze. Ça, au moins, dimanche ou lundi, ce sera vrai."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quelle est l’attitude du collègue plus âgé envers les notes ?",
+       "options": [
+        "Il en met sans se fier à leur exactitude.",
+        "Il les trouve absurdes et n’en met plus.",
+        "Il les défend pied à pied devant les parents.",
+        "Il les arrondit par principe en faveur des élèves."
+       ],
+       "why": {
+        "en": "He gives marks « puisqu’on m’en réclame », but knows that « elles racontent aussi ma soirée »: they depend on the marker. That is why he refuses to defend half a point like a chemist with « sa balance ».",
+        "fr": "Il met des notes « puisqu’on m’en réclame », mais il sait qu’« elles racontent aussi ma soirée » : elles dépendent du correcteur. C’est pourquoi il refuse de défendre un demi-point comme un pharmacien devant « sa balance »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "housing",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A humorous column about selling a flat",
+       "fr": "Une chronique d’humeur sur la vente d’un appartement"
+      },
+      "lines": [
+       {
+        "v": "f3",
+        "t": "Je vends mon appartement. L’agent immobilier, un garçon charmant, l’a parcouru avec l’air d’un médecin qui cherche ses mots. « Il faudrait dépersonnaliser », a-t-il fini par dire. Dépersonnaliser consiste à retirer d’un salon tout ce qui pourrait laisser croire que quelqu’un y a vécu. Sont donc partis à la cave les livres, les photos, le fauteuil où le chat a ses habitudes, et chez ma sœur, le chat. En échange, j’ai reçu trois citrons dans une coupe blanche. Défense d’y toucher : ils ne sont pas là pour être mangés, mais pour que l’acheteur « se projette ». Samedi, une dame est venue. Elle a salué les citrons, puis elle s’est arrêtée devant la porte de la cuisine, où j’avais oublié d’effacer les traits de crayon qui mesuraient mes enfants. Elle les a lus un par un, jusqu’en haut. Le soir même, elle faisait une offre. L’agent est formel : ce sont les citrons."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que laisse entendre la chroniqueuse ?",
+       "options": [
+        "Des traces de vie ont séduit l’acheteuse.",
+        "Les conseils de l’agent ont porté leurs fruits.",
+        "L’acheteuse voulait un décor sans défaut.",
+        "Cette vente lui laisse un goût amer."
+       ],
+       "why": {
+        "en": "The buyer read the children’s heights « un par un, jusqu’en haut », then made an offer « Le soir même ». The last sentence is ironic: only the agent believes that it was the lemons.",
+        "fr": "L’acheteuse a lu les traits qui mesuraient les enfants « un par un, jusqu’en haut », puis elle a fait une offre « Le soir même ». La dernière phrase est ironique : seul l’agent croit au pouvoir des citrons."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "medicine",
+     "plays": 1,
+     "before": 3,
+     "after": 8,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A doctor’s lecture on proof",
+       "fr": "La conférence d’une médecin sur la preuve"
+      },
+      "lines": [
+       {
+        "v": "f1",
+        "t": "À mes débuts, je prescrivais aux gens qui souffraient du genou une injection dont j’étais très fière. Huit patients sur dix revenaient me remercier. Huit sur dix ! Comment douter ? Puis des confrères ont fait une chose que j’ai trouvée presque insultante : ils ont tiré au sort. À la moitié des malades, l’injection ; aux autres, de l’eau salée, sans que personne sache qui recevait quoi. Huit sur dix ont été soulagés… dans les deux groupes. Le genou, voyez-vous, a une fâcheuse tendance à se remettre tout seul, et le médecin, une tendance plus fâcheuse encore à s’en attribuer le mérite. Mes patients ne mentaient pas. Moi non plus, et c’est bien ce qui devrait nous inquiéter. Contre les charlatans, le bon sens suffit parfois. Mais une soignante sincère, entourée de gens reconnaissants, voilà contre qui il a fallu inventer le tirage au sort."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "De quoi la conférencière invite-t-elle surtout à se méfier ?",
+       "options": [
+        "Des certitudes nées de la pratique",
+        "Des remerciements feints des malades",
+        "Des promesses faites par les charlatans",
+        "Des essais qui s’en remettent au hasard"
+       ],
+       "why": {
+        "en": "She was honest and « très fière », eight patients out of ten thanked her, and yet she was wrong: experience alone deceives. Drawing lots annoyed her at first, but it is what opened her eyes, and her patients « ne mentaient pas ».",
+        "fr": "Elle était honnête, « très fière », huit patients sur dix la remerciaient, et pourtant elle se trompait : l’expérience seule est trompeuse. Le tirage au sort l’a d’abord vexée, mais c’est lui qui l’a éclairée, et ses patients « ne mentaient pas »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 27 to 29",
+    "fr": "Questions 27 à 29"
+   },
+   "say": "Voici les trois derniers documents, les plus exigeants. Écoutez chacun une seule fois, puis la question, et choisissez la réponse la plus exacte.",
+   "items": [
+    {
+     "level": "C2",
+     "topic": "art",
+     "plays": 1,
+     "before": 3,
+     "after": 10,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "An interview with an expert in fake paintings",
+       "fr": "Une interview d’un expert en faux tableaux"
+      },
+      "lines": [
+       {
+        "v": "f4",
+        "t": "Vous avez passé quarante ans à démasquer de faux tableaux. À quoi reconnaît-on un faux ?"
+       },
+       {
+        "v": "m3",
+        "t": "Au plaisir qu’il nous donne. Méfiez-vous d’un tableau ancien qui vous tombe dans les bras."
+       },
+       {
+        "v": "f4",
+        "t": "On vous attendait plutôt sur les pigments, les rayons…"
+       },
+       {
+        "v": "m3",
+        "t": "Cela vient après, pour convaincre les juges. Un maître d’autrefois ne se souciait pas de nous plaire, et pour cause. Il y a toujours chez lui quelque chose qui résiste, une main trop lourde, un goût qui n’est plus le nôtre. Le faussaire, lui, travaille pour nous. Il lit nos livres, il sait ce que nous espérons, et il nous l’accorde."
+       },
+       {
+        "v": "f4",
+        "t": "De là ces experts illustres qui s’y sont laissé prendre ?"
+       },
+       {
+        "v": "m3",
+        "t": "Comment auraient-ils résisté ? On leur tendait leur propre rêve, encadré. Seulement, trente ans passent. J’ai connu un portrait de jeune fille, prétendument de la Renaissance, devant lequel nos aînés se pâmaient. Aujourd’hui, le premier venu vous dira qu’elle ressemble à une vedette du cinéma muet. Eux ne l’avaient pas remarqué. On ne voit pas la mode de son temps : on appelle cela la beauté."
+       },
+       {
+        "v": "f4",
+        "t": "Et les faux que l’on peint aujourd’hui ?"
+       },
+       {
+        "v": "m3",
+        "t": "Ils sont merveilleux. Je n’en ai pas repéré un seul depuis dix ans, et cela m’ôte le sommeil."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Selon l’expert, qu’est-ce qui finit par trahir un faux tableau ?",
+       "options": [
+        "La marque du goût de son époque",
+        "La gaucherie de certains détails",
+        "L’examen des couleurs employées",
+        "La froideur d’un travail trop parfait"
+       ],
+       "why": {
+        "en": "After thirty years, everybody sees that the girl looks like « une vedette du cinéma muet »: the forger painted what his own time called « la beauté ». A heavy hand is, on the contrary, a sign of the real masters, and pigments only serve « pour convaincre les juges ».",
+        "fr": "Trente ans plus tard, chacun voit que la jeune fille ressemble à « une vedette du cinéma muet » : le faussaire a peint ce que son temps appelait « la beauté ». La main trop lourde est au contraire la marque des vrais maîtres, et les pigments ne servent qu’à « convaincre les juges »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C2",
+     "topic": "travel",
+     "plays": 1,
+     "before": 3,
+     "after": 10,
+     "doc": {
+      "kind": "audio",
+      "effect": "radio",
+      "scene": {
+       "en": "A radio essay on an old phrase book",
+       "fr": "Un billet à la radio sur un vieux guide de conversation"
+      },
+      "lines": [
+       {
+        "v": "m2",
+        "t": "J’ai hérité d’un guide de conversation pour voyageurs, imprimé il y a plus d’un siècle. Il prétend enseigner l’italien ; il enseigne surtout la peur. À la page douze, on a perdu sa malle. À la quinze, la soupe est froide, les draps sont humides, et l’on exige de voir le patron. À la trente-deux, il faut un médecin ; à la trente-trois, un meilleur médecin. L’homme qui parle dans ces pages n’admire rien, ne remercie guère, et n’interroge les gens que pour connaître un prix. J’en souriais encore l’été dernier, dans un village des Abruzzes, fort du téléphone qui me traduisait à la seconde, et sans une faute, les horaires de l’autocar. À côté de moi, une vieille femme écossait des pois. Elle m’en a tendu une poignée et m’a montré, du pouce, comment m’y prendre. Nous en avons rempli un saladier. L’autocar était passé depuis longtemps. Le soir, par curiosité, j’ai cherché dans mon vieux guide ce qu’il aurait fallu dire. Il saute de « Combien ? » à « Au secours ! ». Entre les deux, une page est restée blanche. J’avais toujours cru à une erreur de l’imprimeur."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Quelle idée l’auteur veut-il suggérer ?",
+       "options": [
+        "Une vraie rencontre échappe aux formules.",
+        "Le téléphone nous a guéris de nos peurs.",
+        "Une langue ne s’apprend bien que sur place.",
+        "Un voyageur averti prépare ses phrases."
+       ],
+       "why": {
+        "en": "The best moment, shelling peas side by side, happened without a word, and the page between « Combien ? » and « Au secours ! » is blank: no ready-made sentence says it. The phone, faultless for timetables, was of no more use than the old book.",
+        "fr": "Le plus beau moment, ces pois écossés côte à côte, se passe de mots, et la page entre « Combien ? » et « Au secours ! » est blanche : aucune phrase toute faite ne le dit. Le téléphone, parfait pour les horaires, n’y a pas plus servi que le vieux livre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C2",
+     "topic": "literature",
+     "plays": 1,
+     "before": 3,
+     "after": 10,
+     "doc": {
+      "kind": "audio",
+      "effect": "none",
+      "scene": {
+       "en": "A short story read aloud",
+       "fr": "Une nouvelle lue à voix haute"
+      },
+      "lines": [
+       {
+        "v": "m1",
+        "t": "J’habitais le village depuis trente et un ans, et l’on m’y appelait toujours « le monsieur de Bruxelles ». On le disait sans malice, comme on dit d’un chemin qu’il monte. J’avais porté des meubles, veillé des malades, tenu la buvette du quatorze Juillet ; rien n’y faisait. On m’expliquait encore, avec patience, de quel côté venait la pluie. J’en conçus longtemps une amertume que je prenais pour de la fierté. Puis, au printemps dernier, un jeune couple racheta le moulin. Je les vis arriver sur la place, embarrassés de leurs mains, et la mère Thuillier, sans lâcher ses poireaux, leur cria en me désignant du menton : « Demandez-lui, il est d’ici ! » Je l’avais attendue, cette phrase ; certains soirs, je me l’étais même répétée. Je leur indiquai la mairie, la fontaine, l’heure du pain. Ils me remercièrent, puis ils levèrent les yeux, tous deux en même temps, vers la crête où la lumière se retirait, et ils se turent. Je me retournai. Il y avait des années, je crois, que je n’avais plus regardé de ce côté-là."
+       }
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que découvre le narrateur à la fin du récit ?",
+       "options": [
+        "À force d’être d’ici, il ne voyait plus ces lieux.",
+        "Le village ne l’adoptera jamais tout à fait.",
+        "De plus jeunes que lui vont prendre sa place.",
+        "Il n’a jamais cessé de regretter sa ville natale."
+       ],
+       "why": {
+        "en": "He is at last « d’ici », but it takes two newcomers, silent before the light, to make him turn round: for years « je n’avais plus regardé de ce côté-là ». The village has just adopted him, so that is no longer his sorrow.",
+        "fr": "Il est enfin « d’ici », mais il faut deux nouveaux venus, muets devant la lumière, pour qu’il se retourne : depuis des années, « je n’avais plus regardé de ce côté-là ». Le village vient justement de l’adopter : ce n’est donc plus là son regret."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

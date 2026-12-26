@@ -1,0 +1,506 @@
+{
+ "id": "vocabulary-tef-2",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 2,
+ "seconds": 900,
+ "theme": {
+  "en": "An actor without a voice, a goalkeeper aged seventy-two, the ledgers of an old bank, an unpopular supermarket",
+  "fr": "Un acteur sans voix, un gardien de but de soixante-douze ans, les registres d’une banque, un supermarché mal accueilli"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream football goal with a simple square net, a pair of large saffron goalkeeper gloves standing in front of it, a coral ball, and a pair of round cobalt spectacles resting on the ball, soft studio light. One short headline at the top in bold cream letters: \"GARDIEN DE BUT\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "rent",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le 5 de chaque mois, Gilles paie le ___ de son studio à la propriétaire.",
+       "options": [
+        "loyer",
+        "salaire",
+        "crédit",
+        "tarif"
+       ],
+       "point": {
+        "en": "Paying for a home",
+        "fr": "Payer son logement"
+       },
+       "why": {
+        "en": "« Le loyer » is the money you give every month to « la propriétaire » of your flat. « Le salaire » is the money you receive for your work.",
+        "fr": "« Le loyer », c’est l’argent que l’on donne chaque mois à « la propriétaire » du logement. « Le salaire », c’est l’argent que l’on reçoit pour son travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "On va au cinéma ? Il y a une ___ à 18 heures et une autre à 20 h 30.",
+       "options": [
+        "séance",
+        "scène",
+        "salle",
+        "soirée"
+       ],
+       "point": {
+        "en": "Going to the cinema",
+        "fr": "Aller au cinéma"
+       },
+       "why": {
+        "en": "A cinema shows the film at certain times: each time is « une séance ». « La salle » is the room where you sit, « la scène » is where actors play in a theatre.",
+        "fr": "Le cinéma passe le film à certaines heures : chaque fois, c’est « une séance ». « La salle » est la pièce où l’on s’assoit, « la scène » est l’endroit où jouent les acteurs au théâtre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "friends",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Camille est très ___ : elle parle avec tout le monde et se fait des amis partout.",
+       "options": [
+        "sociable",
+        "sérieuse",
+        "timide",
+        "calme"
+       ],
+       "point": {
+        "en": "Describing character",
+        "fr": "Décrire le caractère"
+       },
+       "why": {
+        "en": "« Elle parle avec tout le monde »: Camille is « sociable », she likes meeting people. A « timide » person finds it hard to speak to others.",
+        "fr": "« Elle parle avec tout le monde » : Camille est « sociable », elle aime rencontrer des gens. Une personne « timide » a du mal à parler aux autres."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "letter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dans une lettre à sa banque, on n’écrit pas « mon fric », on écrit « mon ___ ».",
+       "options": [
+        "argent",
+        "salaire",
+        "compte",
+        "crédit"
+       ],
+       "point": {
+        "en": "Everyday or familiar words",
+        "fr": "Mot familier, mot courant"
+       },
+       "why": {
+        "en": "« Le fric » is a familiar word for « l’argent »: fine between friends, not in a letter to a bank. « Le salaire » is only the money that comes from work.",
+        "fr": "« Le fric » est un mot familier pour « l’argent » : il passe entre amis, pas dans une lettre à la banque. « Le salaire » est seulement l’argent que rapporte le travail."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "J’ai la tête qui ___ : dès que je me lève, je dois me tenir au mur.",
+       "options": [
+        "tourne",
+        "roule",
+        "saute",
+        "penche"
+       ],
+       "point": {
+        "en": "Describing a symptom",
+        "fr": "Décrire un symptôme"
+       },
+       "why": {
+        "en": "« Avoir la tête qui tourne » is to feel that everything is moving around you, so you hold on to the wall. In this expression, French uses only « tourner ».",
+        "fr": "« Avoir la tête qui tourne », c’est sentir que tout bouge autour de soi : on se tient au mur. Dans cette expression, on emploie seulement « tourner »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "moving house",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je déménage dimanche : qui peut me donner un coup de ___ pour descendre le canapé ?",
+       "options": [
+        "main",
+        "pied",
+        "tête",
+        "coude"
+       ],
+       "point": {
+        "en": "Expressions with parts of the body",
+        "fr": "Les expressions du corps"
+       },
+       "why": {
+        "en": "« Donner un coup de main » is to help, here with a sofa. « Donner un coup de pied » is to kick, and one acts « sur un coup de tête » when one does not think first.",
+        "fr": "« Donner un coup de main », c’est aider, ici à descendre un canapé. « Donner un coup de pied », c’est frapper avec le pied, et on agit « sur un coup de tête » quand on ne réfléchit pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "shopping",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le grille-pain est tombé en panne au bout d’un mois. Comme il est encore sous ___, le magasin le répare gratuitement.",
+       "options": [
+        "garantie",
+        "contrôle",
+        "condition",
+        "surveillance"
+       ],
+       "point": {
+        "en": "When a purchase breaks down",
+        "fr": "Quand un achat tombe en panne"
+       },
+       "why": {
+        "en": "A product « sous garantie » is repaired or replaced « gratuitement » for a certain time. « Sous contrôle » is said of a situation that somebody masters.",
+        "fr": "Un produit « sous garantie » est réparé ou remplacé « gratuitement » pendant un certain temps. « Sous contrôle » se dit d’une situation que l’on maîtrise."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "local shops",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’arrivée d’un supermarché au centre du village a ___ de vives réactions.",
+       "options": [
+        "suscité",
+        "incité",
+        "sollicité",
+        "abouti"
+       ],
+       "point": {
+        "en": "Verbs of cause",
+        "fr": "Les verbes de cause"
+       },
+       "why": {
+        "en": "« Susciter » a reaction, a debate, a feeling is to make it appear. « Inciter » goes with a person: « inciter les gens à acheter ». « Aboutir » is built with « à »: « aboutir à un accord ».",
+        "fr": "« Susciter » une réaction, un débat, un sentiment, c’est les faire naître. « Inciter » va avec une personne : « inciter les gens à acheter ». « Aboutir » se construit avec « à » : « aboutir à un accord »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "debate",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vos chiffres sont exacts, j’en ___, mais ils ne prouvent pas que le projet soit inutile.",
+       "options": [
+        "conviens",
+        "convaincs",
+        "contiens",
+        "consens"
+       ],
+       "point": {
+        "en": "Admitting a point in a debate",
+        "fr": "Admettre un argument"
+       },
+       "why": {
+        "en": "« J’en conviens »: I admit it. The speaker accepts the figures, then answers with « mais ». « Convaincre » needs a person, and « consentir » is built with « à »: « j’y consens ».",
+        "fr": "« J’en conviens » : je le reconnais. On admet les chiffres, puis on répond avec « mais ». « Convaincre » demande une personne, et « consentir » se construit avec « à » : « j’y consens »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "architecture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le cabinet d’architectes propose de ___ l’ancienne caserne en trente logements.",
+       "options": [
+        "convertir",
+        "modifier",
+        "remplacer",
+        "renouveler"
+       ],
+       "point": {
+        "en": "Different ways of changing",
+        "fr": "Les nuances de changer"
+       },
+       "why": {
+        "en": "« Convertir » a building « en » homes is to give it another use. « Modifier » is to change a part of something, without « en », and with « remplacer » one says « par »: the barracks would disappear.",
+        "fr": "« Convertir » un bâtiment « en » logements, c’est lui donner un autre usage. « Modifier », c’est changer une partie, sans « en » ; avec « remplacer », on dit « par » : la caserne disparaîtrait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "schedule",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Vos deux rendez-vous se ___ : le premier finit à 11 heures, le second commence à 10 h 30.",
+       "options": [
+        "chevauchent",
+        "succèdent",
+        "croisent",
+        "rejoignent"
+       ],
+       "point": {
+        "en": "Organising one’s time",
+        "fr": "Organiser son temps"
+       },
+       "why": {
+        "en": "Between 10.30 and 11, there are two appointments at once: they « se chevauchent ». If they « se succédaient », the second would begin after the end of the first.",
+        "fr": "Entre 10 h 30 et 11 heures, il y a deux rendez-vous à la fois : ils « se chevauchent ». S’ils « se succédaient », le second commencerait après la fin du premier."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "interview",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la journaliste qui l’interrogeait sur son avenir, la championne n’a livré qu’une réponse ___ : « On verra. »",
+       "options": [
+        "laconique",
+        "taciturne",
+        "mutique",
+        "tacite"
+       ],
+       "point": {
+        "en": "Saying little or nothing",
+        "fr": "Parler peu ou ne pas parler"
+       },
+       "why": {
+        "en": "An answer in very few words is « laconique ». « Taciturne » and « mutique » describe a person, not an answer, and what is « tacite » is understood without being said: here, two words are spoken.",
+        "fr": "Une réponse en très peu de mots est « laconique ». « Taciturne » et « mutique » qualifient une personne, pas une réponse, et ce qui est « tacite » est compris sans être dit : ici, deux mots sont prononcés."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "fishing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette année, les permis de pêche sont délivrés au ___ : une dizaine par mois, pas davantage.",
+       "options": [
+        "compte-gouttes",
+        "pied levé",
+        "tout-venant",
+        "petit bonheur"
+       ],
+       "point": {
+        "en": "Giving out sparingly",
+        "fr": "Donner avec parcimonie"
+       },
+       "why": {
+        "en": "« Au compte-gouttes »: in very small quantities, like a medicine counted drop by drop. « Au tout-venant » would be the opposite, to anybody who comes, and « au pied levé » means without preparation.",
+        "fr": "« Au compte-gouttes » : en très petites quantités, comme un médicament que l’on verse goutte à goutte. « Au tout-venant » dirait l’inverse, au premier qui se présente, et « au pied levé » signifie sans préparation."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "accounts",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les comptes de l’association de quartier sont enfin à l’équilibre, mais la trésorière veille au ___ : la moindre dépense doit être justifiée.",
+       "options": [
+        "grain",
+        "vent",
+        "cap",
+        "large"
+       ],
+       "point": {
+        "en": "Expressions that come from the sea",
+        "fr": "Les expressions venues de la mer"
+       },
+       "why": {
+        "en": "For sailors, « un grain » is a sudden storm: « veiller au grain » is to stay careful, even when all is well. « Prendre le large » is to leave, « garder le cap » is to keep one’s direction.",
+        "fr": "Pour les marins, « un grain » est un coup de vent soudain : « veiller au grain », c’est rester prudent, même quand tout va bien. « Prendre le large », c’est partir ; « garder le cap », c’est ne pas changer de direction."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "theatre",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le remplaçant",
+      "text": "Vendredi soir, au théâtre municipal, la salle était pleine pour la première de « La Valise ». Une heure avant le début, l’acteur principal a perdu sa voix. On a donc demandé à Naïm, le technicien, de le remplacer : depuis deux mois, il assistait à toutes les ____ (1) et connaissait le texte par cœur. Il a joué en jean, un peu pâle, mais il n’a pas oublié un mot. À la fin, le public s’est levé pour l’____ (2) pendant cinq longues minutes."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "répétitions",
+        "représentations",
+        "récréations",
+        "révisions"
+       ],
+       "point": {
+        "en": "Répétition or représentation",
+        "fr": "Répétition ou représentation"
+       },
+       "why": {
+        "en": "Actors prepare a play during « les répétitions ». Friday was « la première »: before that evening, there had been no « représentation » in front of an audience.",
+        "fr": "Les acteurs préparent la pièce pendant « les répétitions ». Vendredi, c’était « la première » : avant ce soir-là, il n’y avait eu aucune « représentation » devant le public."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "applaudir",
+        "accueillir",
+        "interrompre",
+        "approuver"
+       ],
+       "point": {
+        "en": "The audience of a show",
+        "fr": "Le public d’un spectacle"
+       },
+       "why": {
+        "en": "At the end of a good show, the audience stands up and « applaudit ». « Accueillir » somebody is to welcome them when they arrive, at the beginning.",
+        "fr": "À la fin d’un bon spectacle, le public se lève et « applaudit ». « Accueillir » quelqu’un, c’est le recevoir quand il arrive, au début."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "social media",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Dix secondes de gloire",
+      "text": "Tout est parti d’une vidéo de dix secondes : un gardien de but de soixante-douze ans arrête un tir, puis remet tranquillement ses lunettes. Mise en ligne un dimanche soir par une petite association sportive, elle a été ____ (1) quatre cent mille fois en deux jours. Les journalistes ont appelé, les demandes d’inscription ont doublé. Soraya, qui gère le compte du club, garde pourtant la tête froide : « Un tel ____ (2) ne dure jamais. Dans un mois, on nous aura oubliés. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "relayée",
+        "répétée",
+        "relevée",
+        "repérée"
+       ],
+       "point": {
+        "en": "How a video travels",
+        "fr": "La circulation d’une vidéo"
+       },
+       "why": {
+        "en": "« Relayer » a piece of news or a video is to pass it on to others: this is how it reached so many people « en deux jours ». « Répéter » is to say or do again, « repérer » is to notice.",
+        "fr": "« Relayer » une information ou une vidéo, c’est la transmettre à d’autres : voilà comment elle a circulé si vite, « en deux jours ». « Répéter », c’est redire ou refaire ; « repérer », c’est remarquer."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "engouement",
+        "dévouement",
+        "dénouement",
+        "acharnement"
+       ],
+       "point": {
+        "en": "Look-alike nouns: engouement, dévouement",
+        "fr": "Des noms qui se ressemblent : engouement, dévouement"
+       },
+       "why": {
+        "en": "« Un engouement » is a sudden and often short enthusiasm: « dans un mois, on nous aura oubliés ». « Le dévouement » is the quality of those who give their time to others, « le dénouement » is the end of a story.",
+        "fr": "« Un engouement » est un enthousiasme soudain et souvent bref : « dans un mois, on nous aura oubliés ». « Le dévouement » est la qualité de ceux qui se donnent aux autres, « le dénouement » est la fin d’une histoire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "research",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Six pages de conclusion",
+      "text": "Pour sa thèse sur l’épargne des ouvrières, Inès a passé trois hivers à ____ (1) les registres d’une banque régionale : quarante mille pages de dépôts et de retraits, lues une à une. Son hypothèse, selon laquelle ces femmes géraient seules leur argent, allait à rebours des travaux existants ; il lui fallait des chiffres solides pour l’____ (2). Le jury a salué un travail de fourmi, tout en regrettant, non sans malice, que la conclusion tienne en six pages."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "dépouiller",
+        "divulguer",
+        "débusquer",
+        "dilapider"
+       ],
+       "point": {
+        "en": "Working on archives",
+        "fr": "Le travail sur les archives"
+       },
+       "why": {
+        "en": "« Dépouiller » archives, a survey or votes is to go through them one by one: « lues une à une ». « Divulguer » is to make public what was secret, « dilapider » is to waste money.",
+        "fr": "« Dépouiller » des archives, une enquête, un scrutin, c’est les examiner pièce par pièce : « lues une à une ». « Divulguer », c’est rendre public ce qui était secret ; « dilapider », c’est gaspiller son argent."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "étayer",
+        "éluder",
+        "infirmer",
+        "évincer"
+       ],
+       "point": {
+        "en": "Supporting a hypothesis",
+        "fr": "Soutenir une hypothèse"
+       },
+       "why": {
+        "en": "Inès defends an idea that goes against other studies: she needs figures to support it, « l’étayer ». « Infirmer » is to show that an idea is false: she would be working against herself.",
+        "fr": "Inès défend une idée contraire aux « travaux existants » : il lui faut des chiffres pour l’appuyer, « l’étayer ». « Infirmer » une hypothèse, c’est montrer qu’elle est fausse : elle travaillerait contre elle-même."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

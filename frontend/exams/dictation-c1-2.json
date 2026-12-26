@@ -1,0 +1,74 @@
+{
+  "id": "dictation-c1-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C1",
+  "n": 2,
+  "seconds": 1080,
+  "theme": {
+    "en": "A short mystery: a night guard, silent galleries and a chair that moves",
+    "fr": "Une petite énigme : une gardienne de nuit, des salles silencieuses et une chaise qui se déplace"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a dark gallery with three large picture frames on cobalt walls, each frame holding simple abstract shapes, a coral folding chair standing alone in front of the middle frame, a saffron torch lying on the cream parquet floor and throwing a long cone of warm light towards the chair, a big ring of keys beside it. One short headline in bold cream letters at the top: \"LA RONDE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "La chaise des gardiens",
+  "text": "Sitôt les portes verrouillées, | le musée changeait de nature. | Les parquets craquaient | sans qu’on y marchât, | et les visages peints, | délivrés des visiteurs, | semblaient reprendre haleine. | Fanta, | qu’on avait engagée pour les rondes de nuit, | traversait les salles | une lampe à la main, | moins inquiète des voleurs | que de sa propre solitude. | Bientôt, | un détail l’intrigua : | la chaise des gardiens, | qu’elle avait pourtant rangée à l’aube, | l’attendait chaque soir | devant un tableau différent. | Elle soupçonna l’équipe de ménage, | puis sa mémoire. | L’énigme ne se dénoua | que le jour où Brigitte, | surveillante depuis trente ans, | prit sa retraite. | « Il y a cent douze toiles, | lui confia-t-elle, | et je ne vous en ai montré | que quarante. | Les autres, | il vous faudra les choisir vous-même. »",
+  "given": ["Fanta", "Brigitte"],
+  "traps": [
+    {
+      "word": "verrouillées",
+      "why": {
+        "en": "« Sitôt les portes verrouillées » means “as soon as the doors were locked”. The participle, without a helping verb, agrees with « les portes »: feminine plural.",
+        "fr": "« Sitôt les portes verrouillées » équivaut à « dès que les portes étaient verrouillées ». Le participe, employé sans auxiliaire, s’accorde avec « les portes » : féminin pluriel."
+      }
+    },
+    {
+      "word": "sans qu’on y marchât",
+      "why": {
+        "en": "« Sans que » calls for the subjunctive. In a story in the past, careful French uses the imperfect subjunctive: « marchât », with a circumflex accent and a t. « Marcha » would be the passé simple.",
+        "fr": "« Sans que » demande le subjonctif. Dans un récit au passé, la langue soignée emploie l’imparfait du subjonctif : « marchât », avec un accent circonflexe et un t. « Marcha » serait un passé simple."
+      }
+    },
+    {
+      "word": "reprendre haleine",
+      "why": {
+        "en": "« Haleine », the breath, begins with a silent h and is written with ei. In the fixed phrase « reprendre haleine », to get one’s breath back, there is no article.",
+        "fr": "« Haleine », le souffle, commence par un h muet et s’écrit avec ei. Dans l’expression figée « reprendre haleine », il n’y a pas d’article."
+      }
+    },
+    {
+      "word": "engagée",
+      "why": {
+        "en": "Whom had they hired? Fanta, taken up by « qu’ » before the verb. The participle agrees with this object: feminine singular.",
+        "fr": "On avait engagé qui ? Fanta, reprise par « qu’ » avant le verbe. Le participe s’accorde avec ce complément : féminin singulier."
+      }
+    },
+    {
+      "word": "rangée",
+      "why": {
+        "en": "« Qu’ » stands for « la chaise des gardiens », the object of « avait rangée ». The agreement is with « chaise », not with « gardiens », the word just before.",
+        "fr": "« Qu’ » remplace « la chaise des gardiens », complément de « avait rangée ». L’accord se fait avec « chaise », et non avec « gardiens », le mot le plus proche."
+      }
+    },
+    {
+      "word": "soupçonna",
+      "why": {
+        "en": "The c takes a cedilla before o, and the verb doubles the n of « soupçon »: « soupçonner », like « pardonner ».",
+        "fr": "Le c prend une cédille devant le o, et le verbe double le n de « soupçon » : « soupçonner », comme « pardonner »."
+      }
+    },
+    {
+      "word": "montré",
+      "why": {
+        "en": "The object is « en » (some of the paintings). With « en », the participle does not agree: « je ne vous en ai montré que quarante », although « toiles » is feminine plural.",
+        "fr": "Le complément est « en » (une partie des toiles). Avec « en », le participe ne s’accorde pas : « je ne vous en ai montré que quarante », bien que « toiles » soit féminin pluriel."
+      }
+    },
+    {
+      "word": "vous-même",
+      "why": {
+        "en": "Brigitte is speaking to Fanta alone: this « vous » is the polite form for one person. « Même » therefore has no s. To several people, we would write « vous-mêmes ».",
+        "fr": "Brigitte s’adresse à Fanta seule : ce « vous » est un vous de politesse. « Même » ne prend donc pas de s. À plusieurs personnes, on écrirait « vous-mêmes »."
+      }
+    }
+  ]
+}

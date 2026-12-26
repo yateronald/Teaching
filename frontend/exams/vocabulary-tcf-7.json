@@ -1,0 +1,149 @@
+{
+  "id": "vocabulary-tcf-7", "skill": "vocabulary", "exam": "tcf", "n": 7,
+  "seconds": 900,
+  "theme": { "en": "The way to the station, a suitcase to pack, milk from a cooperative, a vote at the town hall", "fr": "Le chemin de la gare, une valise à faire, le lait d’une coopérative, un vote à la mairie" },
+  "cover": "A straight cobalt road made of blocks running up between small cream houses, with one large saffron arrow lying on it and pointing ahead; beside the road, a cream milk bottle, a coral suitcase and two saffron keys. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"EN ROUTE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Choisissez la réponse qui convient à chaque question. Si la phrase est découpée en quatre parties, indiquez celle où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "school", "qs": [ { "task": "situation",
+          "fr": "En classe, vous lisez un mot nouveau. Vous ne le comprenez pas. Vous demandez au professeur :",
+          "options": ["Qu’est-ce que ce mot veut dire ?", "Comment est-ce que ce mot s’écrit ?", "Est-ce que je peux écrire ce mot ?", "Qui veut lire ce mot, s’il vous plaît ?"],
+          "point": { "en": "Asking for the meaning of a word", "fr": "Demander le sens d’un mot" },
+          "why": {
+            "en": "« Vouloir dire » asks for the meaning of a word. « Comment est-ce que ce mot s’écrit ? » asks for its letters.",
+            "fr": "« Vouloir dire » sert à demander le sens d’un mot. « Comment est-ce que ce mot s’écrit ? » demande ses lettres." } } ] },
+        { "level": "A1", "topic": "objects", "qs": [ { "task": "gap",
+          "fr": "Manon ne peut pas ouvrir sa porte : elle n’a pas ses ___.",
+          "options": ["clés", "lunettes", "livres", "stylos"],
+          "point": { "en": "Things in a bag", "fr": "Les objets du sac" },
+          "why": {
+            "en": "You open a door with « des clés ». « Les lunettes » help you to see or to read.",
+            "fr": "On ouvre une porte avec « des clés ». « Les lunettes » aident à voir ou à lire." } } ] },
+        { "level": "A1", "topic": "jobs", "qs": [ { "task": "error",
+          "fr": "[[Paul travaille]] [[dans un restaurant :]] [[il est cuisine]] [[depuis deux ans]].",
+          "answer": 2, "fix": "il est cuisinier",
+          "point": { "en": "The person and the place", "fr": "La personne et le lieu" },
+          "why": {
+            "en": "The person is « un cuisinier » or « une cuisinière ». « La cuisine » is the room, or the food.",
+            "fr": "La personne est « un cuisinier » ou « une cuisinière ». « La cuisine », c’est la pièce, ou les plats." } } ] },
+
+        { "level": "A2", "topic": "studies", "qs": [ { "task": "error",
+          "fr": "[[Ndeye travaille beaucoup :]] [[elle va prendre un examen]] [[d’informatique]] [[la semaine prochaine]].",
+          "answer": 1, "fix": "elle va passer un examen",
+          "point": { "en": "The verb for an exam", "fr": "Le verbe qui va avec un examen" },
+          "why": {
+            "en": "French says « passer un examen »: to sit it, not to pass it. To pass is « réussir un examen », and to fail is « rater un examen ».",
+            "fr": "On dit « passer un examen ». Si le résultat est bon, on a « réussi » l’examen ; s’il est mauvais, on l’a « raté »." } } ] },
+        { "level": "A2", "topic": "travel", "qs": [ { "task": "same",
+          "fr": "Luis part demain matin : ce soir, il **fait ses bagages**.",
+          "options": ["prépare ses valises", "achète des valises", "pèse ses valises", "enregistre ses valises"],
+          "point": { "en": "Before a trip", "fr": "Avant un voyage" },
+          "why": {
+            "en": "« Faire ses bagages »: to put your clothes and your things in a suitcase before a trip. You « enregistrez » a suitcase later, at the airport.",
+            "fr": "« Faire ses bagages », c’est mettre ses vêtements et ses affaires dans une valise avant de partir. On « enregistre » une valise plus tard, à l’aéroport." } } ] },
+        { "level": "A2", "topic": "directions", "qs": [ { "task": "situation",
+          "fr": "Un monsieur cherche la gare. Elle est au bout de la rue, il ne doit pas tourner. Vous lui dites :",
+          "options": ["Continuez tout droit, monsieur.", "Tournez à droite, monsieur.", "Prenez la première à droite, monsieur.", "Faites demi-tour, monsieur."],
+          "point": { "en": "Tout droit or à droite", "fr": "Tout droit ou à droite" },
+          "why": {
+            "en": "« Tout droit »: straight on, you do not turn. « À droite » is the side of your right hand: one « e » more, and it is another way.",
+            "fr": "« Tout droit » : devant vous, sans tourner. « À droite », c’est le côté de la main droite : un « e » de plus, et le chemin change." } } ] },
+
+        { "level": "B1", "topic": "family", "qs": [ { "task": "gap",
+          "fr": "Avec sa barbe et son chapeau, Luis était ___ : sa propre sœur est passée devant lui sans le saluer.",
+          "options": ["méconnaissable", "reconnaissant", "connaisseur", "méconnu"],
+          "point": { "en": "The family of connaître", "fr": "La famille de connaître" },
+          "why": {
+            "en": "« Méconnaissable »: so changed that nobody can recognise you, not even « sa propre sœur ». « Reconnaissant » is of the same family, but it means grateful.",
+            "fr": "« Méconnaissable » : si changé que personne ne le reconnaît, même pas « sa propre sœur ». « Reconnaissant » est de la même famille, mais il se dit de celui qui veut remercier." } } ] },
+        { "level": "B1", "topic": "environment", "qs": [ { "task": "same",
+          "fr": "La coopérative vend son lait dans des bouteilles **consignées**.",
+          "options": ["à rapporter contre remboursement", "à jeter après un seul usage", "à garder fermées au réfrigérateur", "à déposer dans le bac à papier"],
+          "point": { "en": "Returnable packaging", "fr": "La consigne" },
+          "why": {
+            "en": "« Une bouteille consignée »: you pay a little more for it, and you get that money back when you return it. So you must not throw it away.",
+            "fr": "« Une bouteille consignée » : on la paie un peu plus cher et on récupère cette somme quand on la rapporte. Il ne faut donc pas la jeter." } } ] },
+        { "level": "B1", "topic": "food", "qs": [ { "task": "situation",
+          "fr": "Au supermarché, vous trouvez un yaourt dont la date est passée depuis trois jours. Vous prévenez un employé :",
+          "options": ["Excusez-moi, ce yaourt est périmé.", "Excusez-moi, ce yaourt est dépassé.", "Excusez-moi, ce yaourt est démodé.", "Dites, il craint un peu, votre yaourt."],
+          "point": { "en": "Dates on food labels", "fr": "La date sur l’étiquette" },
+          "why": {
+            "en": "Food that is too old to be sold is « périmé ». The date is « dépassée », but not the yoghurt. « Il craint » is familiar: keep it for your friends.",
+            "fr": "Un aliment dont la date est passée est « périmé ». C’est la date qui est « dépassée », pas le yaourt. « Il craint » est familier : gardez-le pour vos amis." } } ] },
+
+        { "level": "B2", "topic": "work", "qs": [ { "task": "same",
+          "fr": "La société de logiciels **a remercié** son directeur technique, jugé trop cher.",
+          "options": ["a licencié", "a félicité", "a augmenté", "a averti"],
+          "point": { "en": "Soft words at work", "fr": "Les euphémismes au travail" },
+          "why": {
+            "en": "At work, « remercier quelqu’un » can be a soft way to say « licencier »: to dismiss. The clue is « jugé trop cher »: nobody is being thanked here.",
+            "fr": "Au travail, « remercier quelqu’un » peut être une façon douce de dire « licencier ». L’indice est « jugé trop cher » : personne ne lui dit merci." } } ] },
+        { "level": "B2", "topic": "politics", "qs": [ { "task": "error",
+          "fr": "[[Réunis samedi dernier]] [[en séance publique,]] [[les conseillers d’arrondissement]] [[ont voté leur nouvelle maire]].",
+          "answer": 3, "fix": "ont élu leur nouvelle maire",
+          "point": { "en": "Voter or élire", "fr": "Voter ou élire" },
+          "why": {
+            "en": "A person is chosen: « élire une maire ». A text or a sum is accepted: « voter une loi, un budget ». For a person, one can also say « voter pour ».",
+            "fr": "On choisit une personne : « élire une maire ». On adopte un texte ou une somme : « voter une loi, un budget ». Pour une personne, on peut dire aussi « voter pour »." } } ] },
+        { "level": "B2", "topic": "colleagues", "qs": [ { "task": "gap",
+          "fr": "Anaïs ne m’accuse pas ouvertement, mais elle ___ que j’ai copié le programme d’un concurrent.",
+          "options": ["insinue", "proclame", "certifie", "rétorque"],
+          "point": { "en": "Different ways of saying", "fr": "Les nuances de dire" },
+          "why": {
+            "en": "« Insinuer »: to let people understand something bad without saying it clearly; the clue is « pas ouvertement ». « Proclamer » is to say it aloud, for everybody to hear.",
+            "fr": "« Insinuer », c’est laisser entendre une chose désagréable sans la dire clairement ; l’indice est « pas ouvertement ». « Proclamer », c’est la dire haut et fort." } } ] },
+
+        { "level": "C1", "topic": "tourism", "qs": [ { "task": "same",
+          "fr": "Publiés par l’office de tourisme, ces chiffres de fréquentation restent **sujets à caution**.",
+          "options": ["d’une fiabilité douteuse", "soumis à une garantie", "réservés aux spécialistes", "en baisse constante"],
+          "point": { "en": "Words of doubt", "fr": "Les mots du doute" },
+          "why": {
+            "en": "« Sujet à caution »: not to be trusted without checking. This « caution » is not the sum of money, « la garantie », that a tenant leaves.",
+            "fr": "« Sujet à caution » : à quoi l’on ne peut se fier sans vérifier. Cette « caution » n’est pas la somme que l’on verse en garantie quand on loue un logement." } } ] },
+        { "level": "C1", "topic": "speech", "qs": [ { "task": "error",
+          "fr": "[[L’oratrice use d’une litote]] [[lorsqu’elle ouvre]] [[chacune de ses huit phrases]] [[par « nous étions là »]].",
+          "answer": 0, "fix": "L’oratrice use d’une anaphore",
+          "point": { "en": "Figures of speech", "fr": "Les figures de rhétorique" },
+          "why": {
+            "en": "The same words at the beginning of each sentence: that is « une anaphore ». « Une litote » says less to suggest more: « ce n’est pas mauvais » for « c’est très bon ».",
+            "fr": "Les mêmes mots au début de chaque phrase, c’est « une anaphore ». « Une litote » dit moins pour suggérer plus : « ce n’est pas mauvais » pour « c’est très bon »." } } ] },
+        { "level": "C1", "topic": "technology", "qs": [ { "task": "gap",
+          "fr": "Une panne générale le soir des élections : voilà la ___ de Paul, qui y pense des mois à l’avance.",
+          "options": ["hantise", "panique", "stupeur", "frousse"],
+          "point": { "en": "Shades of fear", "fr": "Les nuances de la peur" },
+          "why": {
+            "en": "« Une hantise » is a fear that never leaves you: the clue is « des mois à l’avance ». « La panique » is sudden and makes you lose control, « la stupeur » leaves you speechless, and « la frousse » is familiar.",
+            "fr": "« Une hantise » est une peur qui ne vous quitte pas : l’indice est « des mois à l’avance ». « La panique » est soudaine et fait perdre ses moyens, « la stupeur » laisse sans voix, et « la frousse » est familier." } } ] },
+
+        { "level": "C2", "topic": "power", "qs": [ { "task": "same",
+          "fr": "Depuis qu’il a été mis en minorité, l’adjoint à la culture **a perdu de sa superbe**.",
+          "options": ["se montre moins arrogant", "soigne moins sa tenue", "n’a plus aucun appui", "a laissé passer sa chance"],
+          "point": { "en": "Shades of pride", "fr": "Les nuances de l’orgueil" },
+          "why": {
+            "en": "Here « la superbe » is a noun, old and literary: a pride that looks down on others. It says nothing about beauty, unlike the adjective « superbe ».",
+            "fr": "« La superbe » est ici un nom, ancien et littéraire : un orgueil qui regarde les autres de haut. Il ne parle pas de beauté, contrairement à l’adjectif « superbe »." } } ] },
+        { "level": "C2", "topic": "career", "qs": [ { "task": "situation",
+          "fr": "On vous offre la direction de l’office de tourisme. Vous hésitez encore et demandez un délai, dans une langue très soutenue :",
+          "options": [
+            "Souffrez que je prenne le temps de la réflexion.",
+            "Souffrez que je vous prenne au mot dès aujourd’hui.",
+            "Souffrez que je m’en tienne à mes fonctions actuelles.",
+            "Souffrez que je passe la main à plus jeune que moi."],
+          "point": { "en": "Asking for time to think", "fr": "Demander un délai de réflexion" },
+          "why": {
+            "en": "« Souffrez que » is a very formal « permettez que ». « Prendre quelqu’un au mot » is to accept their offer at once; « s’en tenir à ses fonctions » is to refuse it.",
+            "fr": "« Souffrez que » est un « permettez que » très soutenu. « Prendre quelqu’un au mot », c’est accepter aussitôt son offre ; « s’en tenir à ses fonctions », c’est la refuser." } } ] },
+        { "level": "C2", "topic": "business", "qs": [ { "task": "gap",
+          "fr": "L’enquête aurait pu faire toute la lumière sur les comptes de la coopérative ; on l’a mise sous le ___, et nul n’en parle plus.",
+          "options": ["boisseau", "manteau", "sceau", "couvert"],
+          "point": { "en": "Light, shown or hidden", "fr": "La lumière, montrée ou cachée" },
+          "why": {
+            "en": "« Mettre sous le boisseau »: to hide what should be known. « Le boisseau » was a wooden measure for grain; put over a lamp, it hides its light. « Sous le manteau » is said of what is sold or passed round in secret.",
+            "fr": "« Mettre sous le boisseau », c’est cacher ce qui devrait être connu. « Le boisseau » servait à mesurer le grain ; posé sur une lampe, il en cache la lumière. « Sous le manteau » se dit de ce qui se vend ou circule en secret." } } ] }
+      ]
+    }
+  ]
+}

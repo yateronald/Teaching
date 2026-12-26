@@ -1,0 +1,85 @@
+{
+  "id": "dictation-a2-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 4,
+  "seconds": 600,
+  "theme": {
+    "en": "A story with a smile: a car that stops on the way home",
+    "fr": "Une histoire qui finit bien : une voiture qui s’arrête sur le chemin du retour"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small rounded coral car with its bonnet open, standing beside a curved cobalt road, a saffron warning triangle on the ground behind it, two smooth cream hills and three round trees, a low orange sun on the right, calm evening light. One short headline in bold cream letters at the top: \"LA PANNE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Une panne de voiture",
+  "text": "Dimanche soir, | Aïssata et Olivier | rentraient de la campagne. | Soudain, | leur voiture s’est arrêtée | au bord de la route. | Olivier a regardé le moteur, | mais il n’a rien compris. | Aïssata a donc appelé un garage. | Une heure plus tard, | Gaspard, | le mécanicien, | est arrivé. | Il s’est assis au volant | et il a souri : | « Votre voiture va bien, | mais elle a soif ! » | Il n’y avait plus d’essence.",
+  "given": [
+    "Aïssata",
+    "Olivier",
+    "Gaspard"
+  ],
+  "traps": [
+    {
+      "word": "rentraient",
+      "why": {
+        "en": "The subject is « Aïssata et Olivier », two people: in the imparfait, the verb ends in -aient. It sounds exactly like « il rentrait ».",
+        "fr": "Le sujet est « Aïssata et Olivier », deux personnes : à l’imparfait, le verbe se termine par -aient. On entend la même chose que dans « il rentrait »."
+      }
+    },
+    {
+      "word": "leur voiture",
+      "why": {
+        "en": "They have one car, so « leur » has no s. The verb, « s’est arrêtée », shows that the noun is singular. With several cars, we would write « leurs voitures ».",
+        "fr": "Ils ont une seule voiture : « leur » ne prend pas de s. Le verbe, « s’est arrêtée », montre que le nom est au singulier. Avec plusieurs voitures, on écrirait « leurs voitures »."
+      }
+    },
+    {
+      "word": "arrêtée",
+      "why": {
+        "en": "With « être », the participle agrees with the subject: « la voiture » is feminine, so we add an e. Note the two r, and the circumflex accent on the e before the t.",
+        "fr": "Avec « être », le participe s’accorde avec le sujet : « la voiture » est au féminin, on ajoute un e. Attention aux deux r, et à l’accent circonflexe sur le e, avant le t."
+      }
+    },
+    {
+      "word": "compris",
+      "why": {
+        "en": "The past participle of « comprendre » ends with a silent s. You hear it in the feminine: « une leçon bien comprise ».",
+        "fr": "Le participe passé de « comprendre » se termine par un s muet. On l’entend au féminin : « une leçon bien comprise »."
+      }
+    },
+    {
+      "word": "appelé",
+      "why": {
+        "en": "After « a », we write the participle, in -é. « Appelé » has two p but only one l; « elle appelle », in the present, has two l.",
+        "fr": "Après « a », on écrit le participe, en -é. « Appelé » a deux p, mais un seul l ; « elle appelle », au présent, a deux l."
+      }
+    },
+    {
+      "word": "mécanicien",
+      "why": {
+        "en": "In this name of a job, the sound s is written with a c, as in « musicien ». Remember « mécanique »: the c is already there.",
+        "fr": "Dans ce nom de métier, le son s s’écrit avec un c, comme dans « musicien ». Pensez à « mécanique » : le c est déjà là."
+      }
+    },
+    {
+      "word": "s’est assis",
+      "why": {
+        "en": "The verb is « s’asseoir ». Its participle ends in s, even for one man. You hear this s in the feminine: « elle s’est assise ».",
+        "fr": "Le verbe est « s’asseoir ». Son participe se termine par un s, même pour un seul homme. On entend ce s au féminin : « elle s’est assise »."
+      }
+    },
+    {
+      "word": "Il n’y avait plus",
+      "why": {
+        "en": "This is « il y a » in the past, with the negation « ne… plus ». Before « y », « ne » becomes « n’ »: write « n’y » in two pieces, with an apostrophe.",
+        "fr": "C’est « il y a » au passé, avec la négation « ne… plus ». Devant « y », « ne » devient « n’ » : on écrit « n’y » en deux morceaux, avec une apostrophe."
+      }
+    },
+    {
+      "word": "essence",
+      "why": {
+        "en": "You hear the sound s twice, but it is written ss, then c. The first e has no accent: before a double consonant such as ss, we do not put an accent on the e.",
+        "fr": "On entend deux fois le son s, mais il s’écrit ss, puis c. Le premier e ne prend pas d’accent : devant une consonne double, comme ss, on ne met pas d’accent sur le e."
+      }
+    }
+  ]
+}

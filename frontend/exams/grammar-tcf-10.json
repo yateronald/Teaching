@@ -1,0 +1,435 @@
+{
+  "id": "grammar-tcf-10",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 10,
+  "seconds": 900,
+  "theme": {
+    "en": "A theatre company taking its bow, a vegetable farm at dawn, a leave request refused, a climbing final",
+    "fr": "Une troupe de théâtre qui salue, une ferme maraîchère au petit matin, un congé refusé, une finale d’escalade"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small theatre stage built of cream blocks, two tall coral curtains drawn open on each side, a round saffron spotlight disc shining on one single cobalt stool in the middle of the stage, three curved rows of small cobalt cubes in front as empty seats, soft studio light. One short headline in bold cream letters at the top: \"EN SCÈNE\". Lower left corner left empty. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "leisure",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un ami veut savoir quand est votre prochain cours de natation. Vous répondez :",
+              "options": [
+                "C’est mardi à 18 heures.",
+                "C’est à mardi à 18 heures.",
+                "C’est en mardi à 18 heures.",
+                "C’est mardi en 18 heures."
+              ],
+              "point": {
+                "en": "Day and time",
+                "fr": "Le jour et l’heure"
+              },
+              "why": {
+                "en": "For one precise day, the name of the day stands alone: « mardi ». The time takes « à »: « à 18 heures ».",
+                "fr": "Pour un jour précis, on dit seulement le nom du jour : « mardi ». L’heure se dit avec « à » : « à 18 heures »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "neighbours",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Non, madame,]] [[Salim ne pas habite ici :]] [[son appartement est]] [[au numéro 14]].",
+              "answer": 1,
+              "fix": "Salim n’habite pas ici",
+              "point": {
+                "en": "The place of ne… pas",
+                "fr": "La place de ne… pas"
+              },
+              "why": {
+                "en": "« Ne » and « pas » go on each side of the verb: « il n’habite pas ». Before a vowel or a silent h, « ne » becomes « n’ ».",
+                "fr": "« Ne » et « pas » se placent de chaque côté du verbe : « il n’habite pas ». Devant une voyelle ou un h muet, « ne » devient « n’ »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "friends",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "— Qui est-ce, sur la photo ? — ___ un ami d’enfance, il s’appelle Farid.",
+              "options": [
+                "C’est",
+                "Il est",
+                "Ce sont",
+                "Il a"
+              ],
+              "point": {
+                "en": "C’est or il est",
+                "fr": "C’est ou il est"
+              },
+              "why": {
+                "en": "Before « un », « une » or « mon » + a noun, we say « c’est »: « c’est un ami ». « Il est » goes with an adjective: « il est gentil ».",
+                "fr": "Devant « un », « une » ou « mon » + un nom, on dit « c’est » : « c’est un ami ». « Il est » va avec un adjectif : « il est gentil »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Vite, montez ! Le train **va partir**.",
+              "options": [
+                "part dans un instant",
+                "vient de partir",
+                "est déjà parti",
+                "part toujours à l’heure"
+              ],
+              "point": {
+                "en": "The near future",
+                "fr": "Le futur proche"
+              },
+              "why": {
+                "en": "« Aller » + infinitive tells what happens very soon: the train is still there. « Vient de partir » would mean that it has just left.",
+                "fr": "« Aller » + infinitif annonce ce qui arrive très bientôt : le train est encore là. « Vient de partir » voudrait dire qu’il a quitté la gare il y a un instant."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "studies",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre amie Chloé passe un examen demain, et vous voulez avoir de ses nouvelles après l’épreuve. Vous lui dites :",
+              "options": [
+                "Appelle-moi demain soir !",
+                "M’appelle demain soir !",
+                "Appelles-moi demain soir !",
+                "Appelle-me demain soir !"
+              ],
+              "point": {
+                "en": "Imperative with a pronoun",
+                "fr": "L’impératif avec un pronom"
+              },
+              "why": {
+                "en": "In an order without a negative, the pronoun comes after the verb, and « me » becomes « moi »: « appelle-moi ». With « tu », verbs in -er lose their -s in the imperative.",
+                "fr": "Dans un ordre sans négation, le pronom se place après le verbe, et « me » devient « moi » : « appelle-moi ». Avec « tu », les verbes en -er perdent leur -s à l’impératif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "food",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Pour la soupe,]] [[ma voisine a acheté]] [[deux kilos de carottes]] [[et beaucoup des oignons]].",
+              "answer": 3,
+              "fix": "et beaucoup d’oignons",
+              "point": {
+                "en": "Quantity + de",
+                "fr": "La quantité + de"
+              },
+              "why": {
+                "en": "After a quantity, the noun follows « de », not « des »: « deux kilos de carottes », « beaucoup d’oignons ».",
+                "fr": "Après une quantité, on emploie « de », et non « des » : « deux kilos de carottes », « beaucoup d’oignons »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "health",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous n’êtes plus libre jeudi. Vous écrivez un message poli à votre dentiste :",
+              "options": [
+                "J’aimerais déplacer mon rendez-vous.",
+                "J’aimerai déplacer mon rendez-vous.",
+                "J’aimerais de déplacer mon rendez-vous.",
+                "J’aimerais que je déplace mon rendez-vous."
+              ],
+              "point": {
+                "en": "The conditional to be polite",
+                "fr": "Le conditionnel de politesse"
+              },
+              "why": {
+                "en": "A polite request is in the conditional: « j’aimerais », with -ais (« j’aimerai » is the future). The infinitive follows directly, without « de ».",
+                "fr": "Une demande polie se fait au conditionnel : « j’aimerais », avec -ais (« j’aimerai » est un futur). L’infinitif suit directement, sans « de »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "farm",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Tous les matins, dans les serres,]] [[Hugo prépare les paniers de légumes]] [[en boivant son café]] [[et en écoutant la radio]].",
+              "answer": 2,
+              "fix": "en buvant son café",
+              "point": {
+                "en": "The gerund",
+                "fr": "Le gérondif"
+              },
+              "why": {
+                "en": "The gerund is made from the « nous » form of the present: « nous buvons », so « en buvant »; « nous écoutons », so « en écoutant ».",
+                "fr": "Le gérondif se forme sur le « nous » du présent : « nous buvons », donc « en buvant » ; « nous écoutons », donc « en écoutant »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "work",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Infirmière depuis un mois, ma cousine s’est déjà habituée ___ travailler la nuit.",
+              "options": [
+                "à",
+                "de",
+                "pour",
+                "en"
+              ],
+              "point": {
+                "en": "Verb + à + infinitive",
+                "fr": "Verbe + à + infinitif"
+              },
+              "why": {
+                "en": "We say « s’habituer à » something, and « s’habituer à faire » something. « En » is never followed by an infinitive: « en travaillant ».",
+                "fr": "On dit « s’habituer à » quelque chose et « s’habituer à faire » quelque chose. « En » n’est jamais suivi d’un infinitif : « en travaillant »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "restaurant",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Toutes les tables sont prises : **j’aurais dû réserver** hier.",
+              "options": [
+                "je regrette de ne pas avoir réservé",
+                "je suis pourtant certain d’avoir réservé",
+                "je ne regrette pas d’avoir réservé",
+                "j’ai été obligé de réserver"
+              ],
+              "point": {
+                "en": "The past conditional: a regret",
+                "fr": "Le conditionnel passé : un regret"
+              },
+              "why": {
+                "en": "« J’aurais dû » + infinitive is a regret about something that was not done: there was no booking. « J’ai été obligé de réserver » would mean the booking was made.",
+                "fr": "« J’aurais dû » + infinitif exprime le regret d’une chose qu’on n’a pas faite : la table n’a pas été réservée. « J’ai été obligé de réserver » voudrait dire qu’on l’a fait."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "promise",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Elle m’avait promis qu’elle me ___ dès son arrivée, mais j’ai attendu son appel toute la soirée.",
+              "options": [
+                "préviendrait",
+                "préviendra",
+                "prévienne",
+                "prévient"
+              ],
+              "point": {
+                "en": "The future seen from the past",
+                "fr": "Le futur vu du passé"
+              },
+              "why": {
+                "en": "After a verb in the past, « elle m’avait promis », an action still to come is in the conditional: « elle me préviendrait ». « Promettre que » does not take the subjunctive.",
+                "fr": "Après un verbe au passé, « elle m’avait promis », une action encore à venir se met au conditionnel : « elle me préviendrait ». « Promettre que » n’est pas suivi du subjonctif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "sport",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au stade, vous avez encouragé votre équipe pendant deux heures. Le lendemain, vous expliquez pourquoi vous parlez si bas :",
+              "options": [
+                "À force de crier, je n’ai plus de voix.",
+                "Faute de crier, je n’ai plus de voix.",
+                "Au lieu de crier, je n’ai plus de voix.",
+                "Quitte à crier, je n’ai plus de voix."
+              ],
+              "point": {
+                "en": "À force de, faute de",
+                "fr": "À force de, faute de"
+              },
+              "why": {
+                "en": "« À force de » + infinitive: the action was repeated so much that it had this effect. « Faute de crier » would mean the opposite, because I did not shout.",
+                "fr": "« À force de » + infinitif : l’action s’est tant répétée qu’elle a eu cet effet. « Faute de crier » voudrait dire le contraire, parce que je n’ai pas crié."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "career",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Si exigeant que soit ce métier**, Fanta ne le quitterait pour rien au monde.",
+              "options": [
+                "Ce métier a beau être exigeant",
+                "Ce métier étant si exigeant",
+                "Si ce métier devenait exigeant",
+                "Dès lors que ce métier est exigeant"
+              ],
+              "point": {
+                "en": "Si… que + subjunctive",
+                "fr": "Si… que + subjonctif"
+              },
+              "why": {
+                "en": "« Si » + adjective + « que » + subjunctive is a concession: the job is demanding, and yet she stays. This « si » is not a condition: « si ce métier devenait exigeant » would mean that it is not demanding yet.",
+                "fr": "« Si » + adjectif + « que » + subjonctif exprime une concession : le métier est exigeant, et pourtant elle le garde. Ce « si » n’est pas une condition : « si ce métier devenait exigeant » voudrait dire qu’il ne l’est pas encore."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "human-resources",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Le service des ressources humaines vous refuse un congé que votre contrat prévoit. Vous invoquez ce document :",
+              "options": [
+                "En vertu de mon contrat, ce congé m’est dû.",
+                "En vue de mon contrat, ce congé m’est dû.",
+                "En dépit de mon contrat, ce congé m’est dû.",
+                "En guise de contrat, ce congé m’est dû."
+              ],
+              "point": {
+                "en": "En vertu de",
+                "fr": "En vertu de"
+              },
+              "why": {
+                "en": "« En vertu de » introduces the text that gives a right: a contract, a law, an agreement. « En dépit de » would mean that the contract is against you, and « en vue de » introduces a goal.",
+                "fr": "« En vertu de » introduit le texte qui donne un droit : un contrat, une loi, un accord. « En dépit de » voudrait dire que le contrat est contre vous, et « en vue de » introduit un but."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "architecture",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Séduite par les plans du cabinet,]] [[la cliente les a acceptés tels que,]] [[sans demander aux architectes]] [[la moindre modification]].",
+              "answer": 1,
+              "fix": "la cliente les a acceptés tels quels",
+              "point": {
+                "en": "Tel quel",
+                "fr": "Tel quel"
+              },
+              "why": {
+                "en": "« Without any change » is « tel quel », which agrees with « les plans »: « tels quels ». « Tels que » cannot stand alone, something must follow it: « tels que vous les aviez dessinés ».",
+                "fr": "« Sans aucun changement » se dit « tel quel », qui s’accorde avec « les plans » : « tels quels ». « Tels que » ne peut pas rester seul, il lui faut une suite : « tels que vous les aviez dessinés »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Il eut suffi d’un mot]] [[pour que la brouille prît fin,]] [[mais aucun des deux frères]] [[ne voulut le prononcer]].",
+              "answer": 0,
+              "fix": "Il eût suffi d’un mot",
+              "point": {
+                "en": "Pluperfect subjunctive: eût suffi",
+                "fr": "Le plus-que-parfait du subjonctif : eût suffi"
+              },
+              "why": {
+                "en": "Nobody said the word: the meaning is « il aurait suffi ». Its literary form is the pluperfect subjunctive, « il eût suffi », with a circumflex. « Il eut suffi », the past anterior, would tell a real event.",
+                "fr": "Personne n’a dit ce mot : le sens est « il aurait suffi ». Sa forme littéraire est le plus-que-parfait du subjonctif, « il eût suffi », avec un accent circonflexe. « Il eut suffi », au passé antérieur, raconterait un fait réel."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "theatre",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "___ épuisés qu’ils étaient, les comédiens du théâtre municipal revinrent saluer une quatrième fois.",
+              "options": [
+                "Tout",
+                "Si",
+                "Quelque",
+                "Aussi"
+              ],
+              "point": {
+                "en": "Tout… que + indicative",
+                "fr": "Tout… que + indicatif"
+              },
+              "why": {
+                "en": "« Qu’ils étaient » is in the indicative: among these concessions, only « tout… que » takes it. « Si », « quelque » and « aussi » need the subjunctive: « si épuisés qu’ils fussent ».",
+                "fr": "« Qu’ils étaient » est à l’indicatif : parmi ces tours de concession, seul « tout… que » l’admet. « Si », « quelque » et « aussi » demandent le subjonctif : « si épuisés qu’ils fussent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "climbing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "En finale, la jeune grimpeuse **s’est jouée de** toutes les difficultés.",
+              "options": [
+                "a surmonté sans peine",
+                "a évité de justesse",
+                "a sous-estimé au départ",
+                "a affronté avec crainte"
+              ],
+              "point": {
+                "en": "Se jouer de",
+                "fr": "Se jouer de"
+              },
+              "why": {
+                "en": "« Se jouer d’une difficulté » means to overcome it with ease, as if it were a game. With a person, « se jouer de quelqu’un » means to deceive them.",
+                "fr": "« Se jouer d’une difficulté », c’est en triompher avec aisance, comme dans un jeu. Avec une personne, « se jouer de quelqu’un » veut dire la tromper."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-17", "skill": "vocabulary", "exam": "tcf", "n": 17,
+  "seconds": 900,
+  "theme": { "en": "A recipe for walnut bread, the price of butter, a blood test, a neighbourhood to build", "fr": "Une recette de pain aux noix, le prix du beurre, une prise de sang, un quartier à construire" },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a big round saffron loaf cut in half on a cobalt wooden board, its cream inside dotted with coral and brown walnut pieces, three whole walnuts and an open walnut shell beside it, a small cream cube of butter on a coral dish, soft studio light. One short headline in bold cream letters, at the top right: \"PAIN AUX NOIX\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Lisez chaque phrase ou chaque situation et choisissez la réponse qui convient. Quand la phrase est coupée en quatre parties, trouvez celle où un mot ne va pas, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "meals", "qs": [ { "task": "error",
+          "fr": "[[Le soir,]] [[nous prenons le petit déjeuner]] [[à vingt heures]] [[avec les enfants]].",
+          "answer": 1, "fix": "nous prenons le dîner",
+          "point": { "en": "The meals of the day", "fr": "Les repas de la journée" },
+          "why": {
+            "en": "« Le petit déjeuner » is the first meal, in the morning. « Le soir », it is « le dîner »; in Québec and in Belgium, people say « le souper ».",
+            "fr": "« Le petit déjeuner » est le premier repas, le matin. « Le soir », c’est « le dîner » ; au Québec et en Belgique, on dit « le souper »." } } ] },
+        { "level": "A1", "topic": "furniture", "qs": [ { "task": "gap",
+          "fr": "Nous sommes cinq à table, mais il y a seulement quatre ___ : Marc mange debout.",
+          "options": ["chaises", "armoires", "étagères", "lampes"],
+          "point": { "en": "Furniture", "fr": "Les meubles" },
+          "why": {
+            "en": "Marc eats « debout », on his feet: there is no « chaise » for him to sit on. In « une armoire », you put clothes.",
+            "fr": "Marc mange « debout » : il n’a pas de « chaise » pour s’asseoir. Dans « une armoire », on range des vêtements." } } ] },
+        { "level": "A1", "topic": "town", "qs": [ { "task": "situation",
+          "fr": "Vous êtes en ville et vous voulez du pain. Vous demandez à une dame dans la rue :",
+          "options": [
+            "Pardon, madame, où est la boulangerie ?",
+            "Pardon, madame, où est la boucherie ?",
+            "Pardon, madame, où est la librairie ?",
+            "Salut, toi, elle est où, la boulangerie ?"],
+          "point": { "en": "Shops in town", "fr": "Les magasins de la ville" },
+          "why": {
+            "en": "Bread is sold in « une boulangerie », meat in « une boucherie », books in « une librairie ». « Salut, toi » is for a friend, not for a lady you do not know.",
+            "fr": "Le pain se vend dans « une boulangerie », la viande dans « une boucherie », les livres dans « une librairie ». « Salut, toi », c’est pour un ami, pas pour une dame qu’on ne connaît pas." } } ] },
+
+        { "level": "A2", "topic": "beach", "qs": [ { "task": "same",
+          "fr": "« Cette plage est trop loin. – **Je suis d’accord avec toi.** »",
+          "options": ["Tu as raison.", "Tu as de la chance.", "Tu as le temps.", "Tu as tort."],
+          "point": { "en": "Saying that you agree", "fr": "Dire qu’on est d’accord" },
+          "why": {
+            "en": "« Être d’accord »: to think the same thing as another person. « Tu as raison » says it too. « Tu as tort » is the opposite: you think that the other person is wrong.",
+            "fr": "« Être d’accord », c’est penser la même chose que l’autre. « Tu as raison » le dit aussi. « Tu as tort » est le contraire : on pense que l’autre se trompe." } } ] },
+        { "level": "A2", "topic": "football", "qs": [ { "task": "error",
+          "fr": "[[Nous avons gagné l’équipe de Nantes]] [[trois buts à deux :]] [[Zoé a marqué]] [[à la dernière minute]].",
+          "answer": 0, "fix": "Nous avons battu l’équipe de Nantes",
+          "point": { "en": "Gagner or battre", "fr": "Gagner ou battre" },
+          "why": {
+            "en": "You « gagnez » a match, a cup, a prize, but you « battez » a person or a team: « nous avons battu Nantes », « nous avons gagné contre Nantes ».",
+            "fr": "On « gagne » un match, une coupe, un prix, mais on « bat » une personne ou une équipe : « nous avons battu Nantes », « nous avons gagné contre Nantes »." } } ] },
+        { "level": "A2", "topic": "home repairs", "qs": [ { "task": "gap",
+          "fr": "Cette étagère bouge un peu : prends le tournevis et serre les ___.",
+          "options": ["vis", "clous", "trous", "fils"],
+          "point": { "en": "Tools and small parts", "fr": "Les outils du bricolage" },
+          "why": {
+            "en": "« Un tournevis » turns « les vis »: the word is inside the name of the tool. For « les clous », you need « un marteau », and you do not turn them.",
+            "fr": "« Un tournevis » sert à tourner « les vis » : le mot est dans le nom de l’outil. Pour « les clous », il faut « un marteau », et on ne les serre pas." } } ] },
+
+        { "level": "B1", "topic": "software", "qs": [ { "task": "same",
+          "fr": "Ce logiciel ne marche que sur les ordinateurs récents ; **autrement dit**, je ne peux pas l’installer sur le mien.",
+          "options": ["en d’autres termes", "en même temps", "en tout premier lieu", "en règle générale"],
+          "point": { "en": "Saying it another way", "fr": "Reformuler une idée" },
+          "why": {
+            "en": "« Autrement dit » introduces the same idea in other words: « en d’autres termes ». « En premier lieu » opens a list, and « en règle générale » means « le plus souvent ».",
+            "fr": "« Autrement dit » reprend la même idée avec d’autres mots : « en d’autres termes ». « En premier lieu » ouvre une liste, et « en règle générale » veut dire « le plus souvent »." } } ] },
+        { "level": "B1", "topic": "emotions", "qs": [ { "task": "gap",
+          "fr": "Marc pose la même question pour la dixième fois : sa collègue soupire et lève les yeux au ciel. Elle est ___.",
+          "options": ["agacée", "inquiète", "flattée", "émue"],
+          "point": { "en": "Naming an emotion", "fr": "Nommer une émotion" },
+          "why": {
+            "en": "« Soupirer » and « lever les yeux au ciel » show that somebody is losing patience: she is « agacée ». Somebody who is « émue » has tears in her eyes or a voice that trembles.",
+            "fr": "« Soupirer » et « lever les yeux au ciel », c’est montrer qu’on perd patience : elle est « agacée ». Une personne « émue » a les larmes aux yeux ou la voix qui tremble." } } ] },
+        { "level": "B1", "topic": "friends", "qs": [ { "task": "situation",
+          "fr": "Solène vient passer le week-end chez vous, et cela vous réjouit beaucoup. Vous lui écrivez :",
+          "options": ["J’ai hâte de te revoir !", "J’ai beau te revoir !", "J’ai du mal à te revoir !", "J’ai honte de te revoir !"],
+          "point": { "en": "Phrases with avoir", "fr": "Les expressions avec avoir" },
+          "why": {
+            "en": "« Avoir hâte de »: to look forward to something with joy. « Avoir du mal à » is to find something difficult. « Avoir beau » says that an effort is useless: « j’ai beau chercher, je ne trouve pas ».",
+            "fr": "« Avoir hâte de », c’est attendre une chose avec joie et impatience. « Avoir du mal à », c’est trouver une chose difficile. « Avoir beau » dit qu’un effort est inutile : « j’ai beau chercher, je ne trouve pas »." } } ] },
+
+        { "level": "B2", "topic": "prices", "qs": [ { "task": "gap",
+          "fr": "En deux mois, le prix du beurre a ___ : il a plus que doublé, et les boulangers s’en plaignent.",
+          "options": ["flambé", "fléchi", "stagné", "dégringolé"],
+          "point": { "en": "Verbs for figures that move", "fr": "Les verbes de la hausse et de la baisse" },
+          "why": {
+            "en": "« Il a plus que doublé »: the price has risen very fast, it « a flambé », as a fire suddenly grows. « Fléchir » is to go down a little, « dégringoler » to fall fast, and « stagner » not to move.",
+            "fr": "« Il a plus que doublé » : le prix a monté très vite, il « a flambé », comme un feu qui prend d’un coup. « Fléchir », c’est baisser un peu, « dégringoler » tomber très vite, et « stagner » ne pas bouger." } } ] },
+        { "level": "B2", "topic": "town planning", "qs": [ { "task": "same",
+          "fr": "La ville veut construire deux cents logements **sur une friche industrielle**.",
+          "options": ["sur le site d’une usine abandonnée", "dans une zone d’activité récente", "sur le parking d’une usine", "sur des terres agricoles"],
+          "point": { "en": "Words of town planning", "fr": "Les mots de l’urbanisme" },
+          "why": {
+            "en": "« Une friche » is a piece of land that nobody uses any more; « industrielle » says that there was a factory there. The word is also used for fields left empty, but here « industrielle » rules out farmland.",
+            "fr": "« Une friche » est un terrain que plus personne n’utilise ; « industrielle » dit qu’il y avait là une usine. Le mot s’emploie aussi pour des champs laissés à l’abandon, mais « industrielle » exclut ici les terres agricoles." } } ] },
+        { "level": "B2", "topic": "health", "qs": [ { "task": "error",
+          "fr": "[[Émile se rend à jeun]] [[au laboratoire d’analyses :]] [[son médecin lui a proscrit]] [[une prise de sang]].",
+          "answer": 2, "fix": "son médecin lui a prescrit",
+          "point": { "en": "Prescrire or proscrire", "fr": "Prescrire ou proscrire" },
+          "why": {
+            "en": "One letter changes everything: « prescrire » a treatment or a test is to order it, « proscrire » is to forbid it. Émile is on his way to the laboratory, so the test was « prescrite ».",
+            "fr": "Une voyelle change tout : « prescrire » un traitement ou un examen, c’est l’ordonner ; « proscrire », c’est l’interdire. Émile se rend au laboratoire : la prise de sang a donc été « prescrite »." } } ] },
+
+        { "level": "C1", "topic": "essay", "qs": [ { "task": "gap",
+          "fr": "Dans son dernier essai, la philosophe s’___ en faux contre l’idée que l’ennui serait du temps perdu.",
+          "options": ["inscrit", "élève", "insurge", "oppose"],
+          "point": { "en": "Rejecting an idea in an essay", "fr": "Contester une idée dans un essai" },
+          "why": {
+            "en": "The set phrase is « s’inscrire en faux contre » an idea: to declare it untrue. « S’élever contre » and « s’insurger contre » exist, but without « en faux », and « s’opposer » goes with « à ».",
+            "fr": "L’expression figée est « s’inscrire en faux contre » une idée : la déclarer fausse. « S’élever contre » et « s’insurger contre » existent, mais sans « en faux », et « s’opposer » se construit avec « à »." } } ] },
+        { "level": "C1", "topic": "bakery", "qs": [ { "task": "same",
+          "fr": "Le fondateur de la boulangerie **est passé à la postérité** grâce à une seule recette : celle du pain aux noix.",
+          "options": ["est resté dans les mémoires", "a eu beaucoup de descendants", "a gagné énormément d’argent", "a pu quitter son village"],
+          "point": { "en": "Staying in people’s memory", "fr": "Rester dans la mémoire des gens" },
+          "why": {
+            "en": "« Passer à la postérité »: to be remembered by the generations that come after. « La postérité » can also mean a person’s descendants, but nothing here speaks of his children.",
+            "fr": "« Passer à la postérité », c’est rester connu des générations suivantes. « La postérité » peut aussi désigner les descendants de quelqu’un, mais rien ne parle ici de ses enfants." } } ] },
+        { "level": "C1", "topic": "office", "qs": [ { "task": "situation",
+          "fr": "Zoé n’a aucun titre dans la société de logiciels, mais rien ne s’y décide sans elle. Vous l’expliquez à un nouveau collègue :",
+          "options": [
+            "En coulisses, c’est elle qui tire les ficelles.",
+            "En coulisses, c’est elle qui brûle les planches.",
+            "En coulisses, c’est elle qui amuse la galerie.",
+            "En coulisses, c’est elle qui essuie les plâtres."],
+          "point": { "en": "Phrases from the theatre", "fr": "Les expressions venues du théâtre" },
+          "why": {
+            "en": "« Tirer les ficelles », as with a puppet: to control everything without being seen. « Brûler les planches » is to act brilliantly on stage, in full view, and « essuyer les plâtres » is to be the first to suffer the problems of something new.",
+            "fr": "« Tirer les ficelles », comme avec une marionnette, c’est tout diriger sans se montrer. « Brûler les planches », c’est jouer avec brio, devant le public, et « essuyer les plâtres », c’est subir le premier les défauts d’une nouveauté." } } ] },
+
+        { "level": "C2", "topic": "painting", "qs": [ { "task": "same",
+          "fr": "Exposée à l’office de tourisme, cette aquarelle est d’une **facture** irréprochable.",
+          "options": ["exécution", "provenance", "authenticité", "ressemblance"],
+          "point": { "en": "Facture, in art", "fr": "La facture d’une œuvre" },
+          "why": {
+            "en": "In art, « la facture » is the way in which a work is made, the hand of the artist: its « exécution ». It has nothing to do with a bill, and it does not say who painted the work or where it comes from.",
+            "fr": "En art, « la facture » est la manière dont une œuvre est faite, la main de l’artiste : son « exécution ». Rien à voir avec une facture à payer, et le mot ne dit ni qui a peint l’œuvre ni d’où elle vient." } } ] },
+        { "level": "C2", "topic": "fashion", "qs": [ { "task": "error",
+          "fr": "[[L’engouement du public]] [[pour les visites virtuelles,]] [[si vif naguère,]] [[n’aura été qu’un homme de paille]].",
+          "answer": 3, "fix": "n’aura été qu’un feu de paille",
+          "point": { "en": "What does not last", "fr": "Ce qui ne dure pas" },
+          "why": {
+            "en": "« Un feu de paille » burns high and dies at once: an enthusiasm that does not last. « Un homme de paille » is a person who lends his name to somebody who wants to stay hidden.",
+            "fr": "« Un feu de paille » flambe et s’éteint aussitôt : c’est un enthousiasme sans lendemain. « Un homme de paille » est quelqu’un qui prête son nom à une personne qui veut rester cachée." } } ] },
+        { "level": "C2", "topic": "official letter", "qs": [ { "task": "situation",
+          "fr": "Dans une lettre officielle, vous rappelez, par une litote, un horaire que votre correspondant connaît fort bien :",
+          "options": [
+            "Vous n’êtes pas sans savoir que la salle ferme à 20 heures.",
+            "Vous n’êtes pas sans ignorer que la salle ferme à 20 heures.",
+            "Vous n’êtes pas censé savoir que la salle ferme à 20 heures.",
+            "Vous ne savez que trop bien que la salle ferme à 20 heures."],
+          "point": { "en": "Two negatives that say yes", "fr": "Deux négations qui affirment" },
+          "why": {
+            "en": "« Vous n’êtes pas sans savoir »: two negatives, so you do know. « Pas sans ignorer », often heard, says the opposite: you do not know. « Vous ne savez que trop bien » is not a « litote »: it insists, with a hint of reproach.",
+            "fr": "« Vous n’êtes pas sans savoir » : deux négations, donc vous savez. « Pas sans ignorer », souvent entendu, dit le contraire : vous ne savez pas. « Vous ne savez que trop bien » n’est pas une litote : la formule insiste, avec une pointe de reproche." } } ] }
+      ]
+    }
+  ]
+}

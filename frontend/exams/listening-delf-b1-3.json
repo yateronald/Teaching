@@ -1,0 +1,320 @@
+{
+  "id": "listening-delf-b1-3",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B1",
+  "n": 3,
+  "seconds": 1200,
+  "theme": {
+    "en": "A surprise for a colleague who is retiring, a library that lends drills and tents, advice for sleeping better",
+    "fr": "Une surprise pour une collègue qui part à la retraite, une bibliothèque qui prête des perceuses et des tentes, des conseils pour mieux dormir"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: neat cream shelves holding a coral cordless drill, a small saffron camping tent, a cobalt sewing machine and a cream popcorn machine, each object standing in its own square compartment like books in a library, soft studio light. One short headline at the top in bold cream letters: À EMPRUNTER. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A conversation", "fr": "Exercice 1 – Une conversation" },
+      "say": "Vous écoutez une conversation. Lisez les questions, écoutez le document puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "work",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Romain and Fatou, who work in a museum in Nantes, prepare a colleague’s last day", "fr": "Romain et Fatou, qui travaillent dans un musée de Nantes, préparent le départ d’une collègue" },
+            "lines": [
+              { "v": "m2", "t": "Fatou, tu as cinq minutes ? Paulette part à la retraite dans trois semaines, et c’est moi qui dois organiser la fête. Sauf qu’elle n’en veut pas !" },
+              { "v": "f1", "t": "Assieds-toi, Romain. Comment ça, elle n’en veut pas ?" },
+              { "v": "m2", "t": "Je lui en ai parlé ce matin. Elle m’a répondu : « Après trente ans dans ce musée, j’ai le droit de partir tranquille. »" },
+              { "v": "f1", "t": "Ça ne m’étonne pas. Tu te souviens de la soirée d’Antoine, l’an dernier ? Quatre discours, une heure et demie debout, et pas une seule chaise ! En sortant, Paulette m’a dit : « Le jour où tu me fais ça, je ne te parle plus ! »" },
+              { "v": "m2", "t": "Donc, on laisse tomber ?" },
+              { "v": "f1", "t": "Non, on cherche autre chose. Réfléchis : depuis trente ans, elle surveille les salles. Elle a écouté des centaines de guides, elle connaît chaque tableau, et personne ne lui a jamais donné la parole." },
+              { "v": "m2", "t": "Tu veux qu’elle fasse un discours ? Elle va détester !" },
+              { "v": "f1", "t": "Mais non ! Une visite ! Un soir, le musée est fermé, il n’y a que nous, et c’est elle qui nous montre ses tableaux préférés." },
+              { "v": "m2", "t": "Oh, j’adore ! Mais le directeur va nous parler du budget, comme d’habitude…" },
+              { "v": "f1", "t": "Je l’ai croisé à midi, et on a parlé de la fête : il veut même venir ! Il demande seulement que tout le monde soit parti à neuf heures." },
+              { "v": "m2", "t": "Et pour le cadeau ? Amina propose un week-end à Lisbonne." },
+              { "v": "f1", "t": "Paulette a peur de l’avion ! Non, moi, je pensais à sa chaise." },
+              { "v": "m2", "t": "Sa chaise ? Celle de la salle quatre ? Elle fait un bruit terrible dès qu’on s’assoit !" },
+              { "v": "f1", "t": "Justement, on la répare, et elle l’emporte chez elle. Elle a passé la moitié de sa vie dessus !" },
+              { "v": "m2", "t": "Elle va pleurer… et moi aussi, d’ailleurs ! Mais comment on la fait venir ce soir-là, si c’est une surprise ?" },
+              { "v": "f1", "t": "Ça, je te laisse trouver." },
+              { "v": "m2", "t": "Je peux lui dire que je suis malade, et qu’elle doit me remplacer à la fermeture." },
+              { "v": "f1", "t": "Toi, malade ? Elle ira tout de suite t’apporter une soupe !" },
+              { "v": "m2", "t": "Ah oui, tu as raison. Bon, alors, je serai chez le dentiste. Là, au moins, personne ne posera de questions !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Romain vient-il parler à Fatou ?",
+              "options": ["Paulette refuse qu’on fête son départ.", "Paulette part plus tôt que prévu.", "Paulette veut préparer sa fête elle-même."],
+              "points": 1,
+              "why": {
+                "en": "Romain must organise the party, « Sauf qu’elle n’en veut pas ! »: Paulette wants to « partir tranquille ». Her date has not changed: she leaves in three weeks.",
+                "fr": "Romain doit organiser la fête, « Sauf qu’elle n’en veut pas ! » : Paulette veut « partir tranquille ». La date n’a pas changé : elle part dans trois semaines."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Paulette n’a pas aimé à la soirée d’Antoine ?",
+              "options": ["On avait parlé trop longtemps.", "On avait invité trop de monde.", "On avait dépensé trop d’argent."],
+              "points": 1,
+              "why": {
+                "en": "There were « quatre discours, une heure et demie debout », and Paulette never wants the same: « Le jour où tu me fais ça, je ne te parle plus ! » Nobody speaks of the number of guests, nor of the cost of that evening.",
+                "fr": "Il y a eu « quatre discours, une heure et demie debout », et Paulette ne veut surtout pas la même chose : « Le jour où tu me fais ça, je ne te parle plus ! » On ne parle ni du nombre d’invités, ni du prix de cette soirée."
+              }
+            },
+            {
+              "q": "Que propose Fatou pour cette soirée ?",
+              "options": ["De laisser Paulette jouer le rôle de guide.", "De demander un petit discours à Paulette.", "De faire venir les anciens guides du musée."],
+              "points": 1.5,
+              "why": {
+                "en": "Fatou imagines « une visite »: « c’est elle qui nous montre ses tableaux préférés ». The speech is Romain’s mistake, and she answers « Mais non ! ».",
+                "fr": "Fatou imagine « une visite » : « c’est elle qui nous montre ses tableaux préférés ». Le discours, c’est ce que Romain a compris, et elle lui répond : « Mais non ! »"
+              }
+            },
+            {
+              "q": "Quelle est la condition du directeur ?",
+              "options": ["La soirée doit finir assez tôt.", "La soirée doit coûter peu d’argent.", "La soirée doit rester entre employés."],
+              "points": 1,
+              "why": {
+                "en": "« Il demande seulement que tout le monde soit parti à neuf heures. » Romain expects him to speak about the budget « comme d’habitude », but he did not.",
+                "fr": "« Il demande seulement que tout le monde soit parti à neuf heures. » Romain pense qu’il va parler du budget « comme d’habitude », mais il ne l’a pas fait."
+              }
+            },
+            {
+              "q": "Pourquoi Fatou veut-elle offrir cette chaise à Paulette ?",
+              "options": ["C’est un souvenir de sa vie au travail.", "C’est un objet ancien qui a de la valeur.", "C’est un siège très agréable pour lire."],
+              "points": 1.5,
+              "why": {
+                "en": "Paulette « a passé la moitié de sa vie dessus »: the chair stands for her thirty years at the museum. It is not comfortable: it needs repairing and « fait un bruit terrible ».",
+                "fr": "Paulette « a passé la moitié de sa vie dessus » : la chaise rappelle ses trente ans au musée. Elle n’a rien d’agréable : il faut la réparer, et elle « fait un bruit terrible »."
+              }
+            },
+            {
+              "q": "Que va faire Romain pour que Paulette vienne ?",
+              "options": ["Il va inventer un rendez-vous.", "Il va dire qu’il est malade.", "Il va l’inviter à manger une soupe."],
+              "points": 1,
+              "why": {
+                "en": "He finally chooses « je serai chez le dentiste », an appointment that is not real. He gives up the illness, because Paulette would go and bring him soup.",
+                "fr": "Il choisit finalement « je serai chez le dentiste », un rendez-vous qui n’existe pas. Il renonce à la maladie, parce que Paulette irait lui apporter une soupe."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio programme", "fr": "Exercice 2 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "consumption",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme about a library of objects in Ottawa", "fr": "Une émission sur une bibliothèque d’objets à Ottawa" },
+            "lines": [
+              { "v": "f4", "t": "Vous avez besoin d’une perceuse pour accrocher un seul tableau ? Ne l’achetez pas, empruntez-la ! À Ottawa, une bibliothèque d’objets compte déjà huit cents membres. Noémie, vous l’avez créée. Vous manquiez de place chez vous ?" },
+              { "v": "f2", "t": "Mon appartement est minuscule, c’est vrai, mais l’idée ne vient pas de là. Un dimanche matin, j’ai entendu quatre perceuses en même temps dans mon immeuble. Quatre ! Elles servent dix minutes par an, et le reste du temps, elles dorment dans un placard." },
+              { "v": "f4", "t": "Et comment ça marche ?" },
+              { "v": "f2", "t": "On paie quarante dollars par an, et on garde chaque objet une semaine. On a des outils, des tentes, des machines à coudre…" },
+              { "v": "f4", "t": "Et le grand succès, c’est la perceuse ?" },
+              { "v": "f2", "t": "Même pas ! C’est la machine à pop-corn. Elle est réservée tous les samedis jusqu’au printemps." },
+              { "v": "f4", "t": "Vous n’avez pas peur qu’on ne vous rende rien ?" },
+              { "v": "f2", "t": "Tout le monde me le demande ! En trois ans, nous avons perdu deux objets, c’est tout. Par contre, si vous voyiez l’état de certaines tentes… Nous passons des soirées entières à enlever la boue !" },
+              { "v": "f4", "t": "Moussa, vous, vous êtes bénévole à l’atelier. C’est vous qui réparez les objets ?" },
+              { "v": "m3", "t": "Ah non, pas à la place des gens ! Vous apportez votre grille-pain, je vous donne le tournevis, et je m’assois à côté de vous pour vous guider. La fois suivante, vous n’avez plus besoin de moi." },
+              { "v": "f4", "t": "Vous étiez bricoleur, avant ?" },
+              { "v": "m3", "t": "J’étais mécanicien. J’ai pris ma retraite, et je suis venu vivre à Ottawa, près de ma fille. Je ne connaissais personne. Un jour, je suis entré pour emprunter une échelle, et on m’a offert un café. L’échelle, je l’ai rendue ; moi, je suis resté !" },
+              { "v": "f4", "t": "Et les commerçants du quartier ? Vous leur prenez des clients, non ?" },
+              { "v": "f2", "t": "Au début, le marchand d’outils, en face, ne me disait plus bonjour ! Et puis, des membres ont essayé nos machines, ils y ont pris goût, et ils sont allés acheter les leurs chez lui. Maintenant, c’est lui qui distribue nos publicités !" },
+              { "v": "f4", "t": "Alors, bientôt une deuxième adresse ?" },
+              { "v": "f2", "t": "On y a réfléchi, mais les loyers sont trop élevés. Nous cherchons plutôt une petite camionnette, pour apporter les objets aux personnes qui ne peuvent pas se déplacer." },
+              { "v": "f4", "t": "Avis à nos auditeurs ! Merci à tous les deux." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qu’est-ce qui a donné à Noémie l’idée de cette bibliothèque ?",
+              "options": ["Les travaux de ses voisins.", "La taille de son logement.", "Le prix d’une perceuse."],
+              "points": 1,
+              "why": {
+                "en": "She heard « quatre perceuses en même temps » in her building. Her flat is « minuscule », but « l’idée ne vient pas de là ».",
+                "fr": "Elle a entendu « quatre perceuses en même temps » dans son immeuble. Son appartement est « minuscule », mais « l’idée ne vient pas de là »."
+              }
+            },
+            {
+              "q": "Quel est l’objet le plus demandé ?",
+              "options": ["Un appareil de cuisine.", "Un outil de bricolage.", "Un équipement de camping."],
+              "points": 1,
+              "why": {
+                "en": "The great success is « la machine à pop-corn », booked every Saturday until spring. The drill is the journalist’s guess: « Même pas ! »",
+                "fr": "Le grand succès, c’est « la machine à pop-corn », réservée tous les samedis jusqu’au printemps. La perceuse est une supposition de la journaliste : « Même pas ! »"
+              }
+            },
+            {
+              "q": "De quoi Noémie se plaint-elle ?",
+              "options": ["On lui rend des objets sales.", "On lui rend les objets en retard.", "On oublie de lui rendre des objets."],
+              "points": 1.5,
+              "why": {
+                "en": "« Nous passons des soirées entières à enlever la boue »: some tents come back full of mud. Only two objects have been lost in three years: « c’est tout ».",
+                "fr": "« Nous passons des soirées entières à enlever la boue » : certaines tentes reviennent très sales. En trois ans, seulement deux objets ont été perdus : « c’est tout »."
+              }
+            },
+            {
+              "q": "Comment Moussa travaille-t-il à l’atelier ?",
+              "options": ["Il apprend aux gens à réparer.", "Il répare à la place des gens.", "Il laisse les gens se débrouiller."],
+              "points": 1.5,
+              "why": {
+                "en": "He gives you the screwdriver and sits beside you; next time, « vous n’avez plus besoin de moi ». He does not do the job himself, but he does not leave people alone either: « je m’assois à côté de vous ».",
+                "fr": "Il donne le tournevis et s’assoit à côté des gens ; la fois suivante, « vous n’avez plus besoin de moi ». Il ne fait pas le travail lui-même, mais il ne les laisse pas seuls : « je m’assois à côté de vous »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Moussa a trouvé dans ce lieu ?",
+              "options": ["De la compagnie.", "Un nouveau métier.", "Un moyen d’aider sa fille."],
+              "points": 1,
+              "why": {
+                "en": "He had just moved to Ottawa: « Je ne connaissais personne. » People offered him a coffee, and he stayed. He is a retired mechanic and a volunteer, so it is not a job.",
+                "fr": "Il venait de s’installer à Ottawa : « Je ne connaissais personne. » On lui a offert un café, et il est resté. Il est à la retraite et « bénévole » : ce n’est donc pas un métier."
+              }
+            },
+            {
+              "q": "Pourquoi le marchand d’outils a-t-il changé d’attitude ?",
+              "options": ["Il a gagné de nouveaux clients.", "Il a été payé pour la publicité.", "Il a pu essayer des machines."],
+              "points": 1.5,
+              "why": {
+                "en": "Members tried the machines, then « ils sont allés acheter les leurs chez lui ». He does give out the library’s advertising now, but nobody says that he is paid for it.",
+                "fr": "Des membres ont essayé les machines, puis « ils sont allés acheter les leurs chez lui ». Il distribue maintenant les publicités de la bibliothèque, mais on ne dit pas qu’il est payé pour cela."
+              }
+            },
+            {
+              "q": "Quel est le projet de Noémie ?",
+              "options": ["Livrer des objets à domicile.", "Ouvrir une deuxième adresse.", "Prêter aussi des camionnettes."],
+              "points": 1.5,
+              "why": {
+                "en": "She is looking for a small van « pour apporter les objets aux personnes qui ne peuvent pas se déplacer ». She gave up the second address, because the rents are « trop élevés ».",
+                "fr": "Elle cherche une petite camionnette « pour apporter les objets aux personnes qui ne peuvent pas se déplacer ». Elle a renoncé à la deuxième adresse, parce que les loyers sont « trop élevés »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A radio programme", "fr": "Exercice 3 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "health",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A programme where listeners call a nurse who is a specialist in sleep", "fr": "Une émission où des auditeurs interrogent une infirmière spécialiste du sommeil" },
+            "lines": [
+              { "v": "m4", "t": "Vous nous écrivez beaucoup, et souvent… à trois heures du matin ! Ce soir, on parle donc du sommeil avec Irène, infirmière, qui anime des ateliers à Rouen. Irène, vous commencez toujours par le même exercice ?" },
+              { "v": "f3", "t": "Oui : je demande aux gens d’enlever le réveil de leur table de nuit. Regarder l’heure, faire le calcul, se dire « il ne me reste que quatre heures »… Rien de tel pour rester éveillé !" },
+              { "v": "m4", "t": "Premier appel : Étienne, bonsoir !" },
+              { "v": "m1", "t": "Bonsoir ! Moi, j’ai pris de bonnes résolutions : à neuf heures et demie, je suis au lit avec un livre. Et à minuit, je compte encore les voitures dans la rue !" },
+              { "v": "f3", "t": "Et vous êtes fatigué, à neuf heures et demie ?" },
+              { "v": "m1", "t": "Euh… pas vraiment. Mais je me dis que si je me couche tôt, je dormirai plus." },
+              { "v": "f3", "t": "Eh bien, c’est le contraire ! Attendez que vos yeux se ferment, même s’il est onze heures passées. Votre lit doit vous rappeler le sommeil, pas l’ennui." },
+              { "v": "m1", "t": "C’est exactement ce que dit ma femme. Elle va être insupportable !" },
+              { "v": "m4", "t": "Courage, Étienne ! Odile nous appelle de Tunis." },
+              { "v": "f1", "t": "Bonsoir. Moi, je m’endors tout de suite, mais chaque nuit, vers trois heures, j’ouvre les yeux. Il faut que je voie un médecin ?" },
+              { "v": "f3", "t": "Et dans la journée, vous vous sentez bien ?" },
+              { "v": "f1", "t": "Oui, ça va." },
+              { "v": "f3", "t": "Alors, gardez votre argent ! Nous nous réveillons tous plusieurs fois par nuit, mais la plupart des gens l’oublient. Et que faites-vous, à trois heures ?" },
+              { "v": "f1", "t": "Eh bien… je réponds à mes courriels." },
+              { "v": "m4", "t": "Aïe ! La lumière de l’écran !" },
+              { "v": "f3", "t": "Oh, la lumière, on l’accuse un peu trop. C’est ce qu’on lit qui pose problème. Une question du chef au milieu de la nuit, et on est déjà au bureau ! Prenez plutôt quelque chose de très ennuyeux. Le mode d’emploi du lave-linge, c’est parfait." },
+              { "v": "m4", "t": "Et la grasse matinée du dimanche, on y a droit ?" },
+              { "v": "f3", "t": "Vous allez me détester… Levez-vous tous les jours à la même heure ! Si vous êtes fatigué, faites une sieste, mais vingt minutes, pas plus." },
+              { "v": "m4", "t": "Dernière question, un peu indiscrète : vous, Irène, vous dormez bien ?" },
+              { "v": "f3", "t": "Très bien… sauf la veille d’une émission de radio ! Cette nuit, j’ai lu tout le mode d’emploi." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que demande Irène au début de ses ateliers ?",
+              "options": ["De ne plus surveiller l’heure.", "De se réveiller sans sonnerie.", "De lire un peu avant de dormir."],
+              "points": 1,
+              "why": {
+                "en": "People must « enlever le réveil de leur table de nuit », because looking at the time keeps them awake. The problem is the figures they see in the night, not the sound in the morning.",
+                "fr": "Il faut « enlever le réveil de leur table de nuit », parce que regarder l’heure empêche de dormir. Le problème, ce sont les chiffres qu’on voit la nuit, pas la sonnerie du matin."
+              }
+            },
+            {
+              "q": "Pourquoi Étienne se couche-t-il si tôt ?",
+              "options": ["Il espère dormir plus longtemps.", "Il est fatigué par son travail.", "Il écoute les conseils de sa femme."],
+              "points": 1,
+              "why": {
+                "en": "« Je me dis que si je me couche tôt, je dormirai plus. » He is not tired at that time (« pas vraiment »), and his wife tells him the opposite of what he does.",
+                "fr": "« Je me dis que si je me couche tôt, je dormirai plus. » Il n’est pas fatigué à cette heure-là (« pas vraiment »), et sa femme lui dit de faire le contraire."
+              }
+            },
+            {
+              "q": "Que conseille Irène à Étienne ?",
+              "options": ["D’aller au lit seulement quand il a sommeil.", "D’installer son lit dans une chambre plus calme.", "D’apporter au lit un livre plus ennuyeux."],
+              "points": 1.5,
+              "why": {
+                "en": "« Attendez que vos yeux se ferment, même s’il est onze heures passées. » The boring thing to read is her advice to Odile, not to Étienne.",
+                "fr": "« Attendez que vos yeux se ferment, même s’il est onze heures passées. » La lecture ennuyeuse, c’est le conseil donné à Odile, pas à Étienne."
+              }
+            },
+            {
+              "q": "Comment Irène réagit-elle au problème d’Odile ?",
+              "options": ["Elle la rassure sur sa santé.", "Elle l’envoie chez un médecin.", "Elle la trouve trop fatiguée."],
+              "points": 1.5,
+              "why": {
+                "en": "« Gardez votre argent ! » means that Odile does not need to see a doctor: everybody wakes up « plusieurs fois par nuit », and she feels well in the daytime.",
+                "fr": "« Gardez votre argent ! » veut dire qu’elle n’a pas besoin d’un médecin : tout le monde se réveille « plusieurs fois par nuit », et Odile se sent bien dans la journée."
+              }
+            },
+            {
+              "q": "D’après Irène, pourquoi ne faut-il pas lire ses courriels la nuit ?",
+              "options": ["Leur contenu occupe trop l’esprit.", "La lumière de l’écran abîme les yeux.", "Le chef peut s’en rendre compte."],
+              "points": 1.5,
+              "why": {
+                "en": "« C’est ce qu’on lit qui pose problème »: with a question from the boss, « on est déjà au bureau ». As for the light, « on l’accuse un peu trop ».",
+                "fr": "« C’est ce qu’on lit qui pose problème » : avec une question du chef, « on est déjà au bureau ». Quant à la lumière, « on l’accuse un peu trop »."
+              }
+            },
+            {
+              "q": "Que pense Irène de la grasse matinée du dimanche ?",
+              "options": ["Il vaut mieux s’en passer.", "Il faut en profiter un peu.", "Il faut la limiter à vingt minutes."],
+              "points": 1,
+              "why": {
+                "en": "« Levez-vous tous les jours à la même heure »: Sunday too, so no lie-in. The « vingt minutes » are for a nap.",
+                "fr": "« Levez-vous tous les jours à la même heure » : le dimanche aussi, donc pas de grasse matinée. Les « vingt minutes », c’est pour la sieste."
+              }
+            },
+            {
+              "q": "Qu’apprend-on sur Irène à la fin ?",
+              "options": ["Elle vient de passer une mauvaise nuit.", "Elle écoute souvent la radio la nuit.", "Elle s’endort toujours sans difficulté."],
+              "points": 1.5,
+              "why": {
+                "en": "She sleeps well « sauf la veille d’une émission de radio »: last night, she read « tout le mode d’emploi », so she stayed awake for a long time. The radio is the cause of her worry, not something she listens to.",
+                "fr": "Elle dort bien « sauf la veille d’une émission de radio » : cette nuit, elle a lu « tout le mode d’emploi », donc elle est restée longtemps éveillée. La radio est la cause de son inquiétude ; elle ne l’écoute pas la nuit."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

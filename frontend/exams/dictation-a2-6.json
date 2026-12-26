@@ -1,0 +1,85 @@
+{
+  "id": "dictation-a2-6",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 6,
+  "seconds": 600,
+  "theme": {
+    "en": "A message to a friend, written during a train journey",
+    "fr": "Un message à un ami, écrit pendant un voyage en train"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a smooth cobalt train with rounded cream windows running along a gentle curve, saffron fields in wide stripes, two simple cream cows, a tiny village with coral roofs on a hill to the right, clear afternoon light. One short headline in bold cream letters at the top: \"EN TRAIN\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un voyage en train",
+  "text": "Cher Thomas, | je t’écris du train. | Ce matin, | Émile a oublié nos billets | sur la table de la cuisine. | Il est retourné les chercher | et il est monté dans le wagon | au dernier moment, | tout rouge ! | Maintenant, | il dort, | la bouche ouverte. | Moi, | je regarde les champs, | les vaches | et les petits villages. | Nous arrivons à Dijon | dans deux heures. | Peux-tu venir à la gare ? | Nos valises sont lourdes !",
+  "given": [
+    "Thomas",
+    "Émile",
+    "Dijon"
+  ],
+  "traps": [
+    {
+      "word": "t’écris",
+      "why": {
+        "en": "« Te » becomes « t’ » before a vowel. With « je », the verb « écrire » ends with a silent s: « j’écris ».",
+        "fr": "« Te » devient « t’ » devant une voyelle. Avec « je », le verbe « écrire » se termine par un s muet : « j’écris »."
+      }
+    },
+    {
+      "word": "billets",
+      "why": {
+        "en": "After the i, you hear the sound that begins « yeux », but it is written with two l, as in « fille ». The word ends with a silent t, and « nos » asks for an s.",
+        "fr": "Après le i, on entend le même son qu’au début de « yeux », mais il s’écrit avec deux l, comme dans « fille ». Le mot se termine par un t muet, et « nos » demande un s."
+      }
+    },
+    {
+      "word": "est retourné",
+      "why": {
+        "en": "With « être », the participle agrees with the subject. « Il » is Émile, masculine singular: no e and no s. It is the same in « il est monté ».",
+        "fr": "Avec « être », le participe s’accorde avec le sujet. « Il », c’est Émile, au masculin singulier : ni e ni s. C’est pareil dans « il est monté »."
+      }
+    },
+    {
+      "word": "les chercher",
+      "why": {
+        "en": "He went back in order to get them: the second verb is in the infinitive, in -er. Try « prendre »: « il est retourné les prendre ».",
+        "fr": "Il est retourné pour les chercher : le deuxième verbe est à l’infinitif, en -er. Essayez avec « prendre » : « il est retourné les prendre »."
+      }
+    },
+    {
+      "word": "wagon",
+      "why": {
+        "en": "We say it with the sound v, but we write a w. The word came from English a long time ago.",
+        "fr": "On prononce un v, mais on écrit un w. Le mot est venu de l’anglais, il y a longtemps."
+      }
+    },
+    {
+      "word": "dort",
+      "why": {
+        "en": "With « il », the verb « dormir » ends with a silent t: « il dort ». With « je » and « tu », it ends with an s: « je dors ».",
+        "fr": "Avec « il », le verbe « dormir » se termine par un t muet : « il dort ». Avec « je » et « tu », il se termine par un s : « je dors »."
+      }
+    },
+    {
+      "word": "champs",
+      "why": {
+        "en": "« Un champ », in the country, ends with a silent p; the plural adds an s. « Un chant », with a t, is a song.",
+        "fr": "« Un champ », à la campagne, se termine par un p muet ; au pluriel, on ajoute un s. « Un chant », avec un t, est une chanson."
+      }
+    },
+    {
+      "word": "Peux-tu",
+      "why": {
+        "en": "With « tu », the verb « pouvoir » ends in x: « tu peux ». When « tu » comes after the verb, a hyphen joins the two words.",
+        "fr": "Avec « tu », le verbe « pouvoir » se termine par un x : « tu peux ». Quand « tu » est après le verbe, un trait d’union relie les deux mots."
+      }
+    },
+    {
+      "word": "lourdes",
+      "why": {
+        "en": "« Valises » is feminine plural, so the adjective takes -es. You hear the d because of the e, but not the s.",
+        "fr": "« Valises » est au féminin pluriel : l’adjectif prend -es. On entend le d grâce au e, mais on n’entend pas le s."
+      }
+    }
+  ]
+}

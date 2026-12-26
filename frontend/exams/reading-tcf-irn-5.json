@@ -1,0 +1,801 @@
+{
+ "id": "reading-tcf-irn-5",
+ "skill": "reading",
+ "exam": "tcf-irn",
+ "n": 5,
+ "seconds": 2100,
+ "theme": {
+  "en": "A loaf that gives a baker his nights back, a camera facing the wrong way, a street to rename, the forgotten sounds of a port",
+  "fr": "Un pain qui rend ses nuits au boulanger, une caméra mal tournée, une rue à rebaptiser, les bruits oubliés d’un port"
+ },
+ "cover": "A 3D scene of matte geometric blocks and objects on a deep navy background: one big round country loaf in saffron and cream, scored with a simple cross, sitting on a thick coral board; beside it a cobalt mixing bowl with a dome of cream dough rising above the rim, a small closed glass jar half full of pale dough, a wooden rolling pin in saffron and a little cream crescent moon standing on a cobalt block. One short headline in big bold cream letters across the top of the picture, on the empty navy background: \"PAIN AU LEVAIN\". The lower left corner is plain navy, with nothing in it. No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 6",
+    "fr": "Questions 1 à 6"
+   },
+   "say": "Lisez ces petits documents de tous les jours. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "fruit",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "Au Bon Verger, Perpignan",
+      "text": "Les prix du jour\n\n• Fraises : 4 € la barquette, 6 € les deux\n• Bananes : 2 € le kilo\n• Pommes : 3 € le kilo\n• Un melon acheté, un citron offert !\n\nOuvert jusqu’à 19 h"
+     },
+     "qs": [
+      {
+       "q": "Vous achetez deux barquettes de fraises. Combien payez-vous ?",
+       "options": [
+        "4 €",
+        "6 €",
+        "8 €",
+        "12 €"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "The sign says « 4 € la barquette, 6 € les deux »: for two punnets, you pay 6 € in all, not twice 4 €.",
+        "fr": "L’affiche dit « 4 € la barquette, 6 € les deux » : pour deux barquettes, on paie 6 € en tout, et non deux fois 4 €."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "family",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De : Maman",
+       "Vendredi, 12 h 10"
+      ],
+      "text": "Margaux, ton cousin Julien arrive d’Ottawa ce soir ! Son train est à Rouen à 18 h 40. Moi, je travaille jusqu’à 19 h. Tu peux aller à la gare ? Il a deux grosses valises : prenez un taxi. Le dîner est déjà prêt. Merci, ma chérie !"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Margaux doit faire ce soir ?",
+       "options": [
+        "Aller chercher Julien",
+        "Préparer le dîner",
+        "Prendre le train",
+        "Faire ses valises"
+       ],
+       "why": {
+        "en": "Julien arrives by train and her mother is at work: « Tu peux aller à la gare ? ». The dinner is « déjà prêt », and the suitcases are Julien’s.",
+        "fr": "Julien arrive en train et sa mère travaille : « Tu peux aller à la gare ? ». Le dîner est « déjà prêt », et les valises sont à Julien."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "ski hire",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "La Cabane à skis : fiche de location",
+      "text": "Client : Karim Saïdi\nMatériel : skis (170 cm) et chaussures (43)\nCasque : non\nDates : du lundi 9 au vendredi 13 février\nPrix : 95 €, déjà payé\nRetour du matériel : vendredi, avant 18 h"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Karim vendredi ?",
+       "options": [
+        "Rapporter les skis",
+        "Payer la location",
+        "Essayer un casque",
+        "Acheter des chaussures"
+       ],
+       "why": {
+        "en": "« Retour du matériel : vendredi, avant 18 h »: Karim must bring the skis and the boots back. The price is « déjà payé ».",
+        "fr": "« Retour du matériel : vendredi, avant 18 h » : Karim doit rendre les skis et les chaussures. Le prix est « déjà payé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "cat",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Moka est là !",
+      "text": "Chers voisins,\n\nNotre petit chat noir est à la maison ! Il a dormi deux nuits à la cave, derrière les vélos. Il est fatigué, mais il va bien.\n\nMerci à Mme Lopez : elle a entendu Moka ce matin !\n\nDésiré, 3e étage"
+     },
+     "qs": [
+      {
+       "q": "Où est le chat maintenant ?",
+       "options": [
+        "Chez Désiré",
+        "À la cave",
+        "Chez Mme Lopez",
+        "Avec les vélos"
+       ],
+       "why": {
+        "en": "Désiré writes « Notre petit chat noir est à la maison ! »: Moka is back at his place, on the third floor. The cat slept in the cellar before, for « deux nuits ».",
+        "fr": "Désiré écrit « Notre petit chat noir est à la maison ! » : Moka est de nouveau chez lui, au troisième étage. La cave, c’était avant, pendant « deux nuits »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "flat hunting",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De : Agathe",
+       "Samedi, 14 h 20"
+      ],
+      "text": "Coucou Louise ! Je sors de l’appartement. Il est grand et clair, et 620 €, c’est un bon prix. Mais il y a une école de musique au premier étage : du piano toute la journée ! Et moi, je travaille à la maison… Je visite un autre appartement lundi."
+     },
+     "qs": [
+      {
+       "q": "Agathe ne prend pas cet appartement. Pourquoi ?",
+       "options": [
+        "Il est trop bruyant.",
+        "Il est trop petit.",
+        "Il est trop cher.",
+        "Il est trop sombre."
+       ],
+       "why": {
+        "en": "She would hear « du piano toute la journée », and she works at home: there is too much noise. The flat is « grand et clair », at « un bon prix ».",
+        "fr": "Il y a « du piano toute la journée » et elle travaille à la maison : c’est trop de bruit. L’appartement est « grand et clair », à « un bon prix »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "work placement",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Bienvenue, Bastien ! Votre premier jour de stage",
+      "head": [
+       "Heure",
+       "Avec qui ?",
+       "Programme"
+      ],
+      "rows": [
+       [
+        "9 h",
+        "Sarah",
+        "Visite des bureaux"
+       ],
+       [
+        "10 h",
+        "Idriss",
+        "Badge et ordinateur"
+       ],
+       [
+        "12 h",
+        "Toute l’équipe",
+        "Déjeuner au restaurant"
+       ],
+       [
+        "14 h",
+        "Louise",
+        "Réunion avec un client"
+       ],
+       [
+        "16 h",
+        "Denis",
+        "Programme de la semaine"
+       ]
+      ],
+      "note": "Fin de la journée : 17 h"
+     },
+     "qs": [
+      {
+       "q": "Bastien a un problème avec son ordinateur. À qui demande-t-il de l’aide ?",
+       "options": [
+        "À Idriss",
+        "À Sarah",
+        "À Louise",
+        "À Denis"
+       ],
+       "why": {
+        "en": "In the table, Idriss is the person for « Badge et ordinateur ». Sarah only shows him the offices, and Louise takes him to a meeting.",
+        "fr": "Dans le tableau, Idriss s’occupe de « Badge et ordinateur ». Sarah lui montre seulement les bureaux, et Louise l’emmène à une réunion."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 7 to 14",
+    "fr": "Questions 7 à 14"
+   },
+   "say": "Lisez ces messages, ces annonces et ces informations pratiques. Pour chaque question, choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "drawing class",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De : Denis, professeur de dessin",
+       "Groupe du mardi, 18 h 05"
+      ],
+      "text": "Bonsoir à tous,\n\nJe suis encore dans le bus. Il y a un accident sur le pont et nous n’avançons pas ! Je vais arriver vers 19 h, avec une demi-heure de retard.\n\nMargaux a la clé de la salle. Entrez, installez-vous et dessinez les fruits qui sont sur la table, au crayon seulement. Pour la peinture, attendez-moi : je veux d’abord vous expliquer quelque chose. Et s’il vous plaît, ne mangez pas les pommes !\n\nNous allons finir à 21 h, et non à 20 h 30.\n\nÀ tout de suite,\n\nDenis"
+     },
+     "qs": [
+      {
+       "q": "Que vont faire les élèves avant l’arrivée de Denis ?",
+       "options": [
+        "Commencer un dessin",
+        "Préparer la peinture",
+        "Attendre dans la rue",
+        "Goûter les fruits"
+       ],
+       "why": {
+        "en": "Denis writes « dessinez les fruits qui sont sur la table, au crayon seulement ». They go into the room without him, because Margaux has the key, but the paint comes later: « attendez-moi ».",
+        "fr": "Denis écrit « dessinez les fruits qui sont sur la table, au crayon seulement ». Ils entrent sans lui, car Margaux a la clé, mais la peinture, c’est pour plus tard : « attendez-moi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "restaurant booking",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Louise Perrin",
+       "À : Restaurant La Petite Voile",
+       "Objet : Samedi midi"
+      ],
+      "text": "Bonjour,\n\nJ’ai réservé une table pour quatre personnes, samedi à 12 h 30, sur votre terrasse. Nous serons bien quatre, et nous serons à l’heure ! Mais j’ai un petit problème.\n\nMa grand-mère est tombée la semaine dernière et elle marche difficilement. Votre terrasse est magnifique, mais il faut monter deux étages… Est-ce que vous avez encore de la place dans la salle du bas, près d’une fenêtre ?\n\nBien sûr, nous gardons le samedi : c’est le jour de ses 80 ans !\n\nMerci d’avance pour votre réponse,\n\nLouise Perrin"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Louise veut changer ?",
+       "options": [
+        "La place de la table",
+        "Le nombre de personnes",
+        "L’heure du repas",
+        "Le jour du repas"
+       ],
+       "why": {
+        "en": "Her grandmother cannot climb two floors to the terrace, so Louise asks for a table « dans la salle du bas ». They are still four, and « nous gardons le samedi ».",
+        "fr": "Sa grand-mère ne peut pas monter deux étages jusqu’à la terrasse : Louise demande donc une table « dans la salle du bas ». Ils sont toujours quatre et « nous gardons le samedi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "left luggage",
+     "doc": {
+      "kind": "text",
+      "look": "ticket",
+      "title": "Consigne à bagages : votre réservation",
+      "meta": [
+       "Client : Idriss Benali",
+       "Rouen, mardi 7 avril",
+       "2 valises, 12 € (payé)"
+      ],
+      "text": "Vos valises vous attendent à la librairie Les Deux Quais, à dix minutes à pied de la gare.\n\n• Vous les déposez à partir de 9 h 30.\n• Vous les reprenez le même jour, avant 19 h.\n• La librairie ferme pour le déjeuner, de 12 h 30 à 14 h.\n\nPour reprendre vos bagages, montrez ce message et une pièce d’identité.\n\nVous avez oublié l’heure ? Vos valises passent la nuit chez nous, et cela coûte 8 € de plus."
+     },
+     "qs": [
+      {
+       "q": "Quand Idriss peut-il reprendre ses valises sans payer de supplément ?",
+       "options": [
+        "Mardi, à 13 h",
+        "Mardi, à 18 h",
+        "Mardi, à 20 h",
+        "Mercredi, à 10 h"
+       ],
+       "fixed": true,
+       "answer": 1,
+       "why": {
+        "en": "He must come « le même jour, avant 19 h », and the bookshop is closed « de 12 h 30 à 14 h »: 18 h is fine. After a night there, he pays « 8 € de plus ».",
+        "fr": "Il doit venir « le même jour, avant 19 h », et la librairie est fermée « de 12 h 30 à 14 h » : 18 h, c’est possible. Après une nuit, il paie « 8 € de plus »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "school raffle",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Tombola de l’école des Quatre-Vents",
+      "text": "Merci à tous ! Vous avez acheté 600 billets et, à la rentrée, chaque classe va avoir de nouveaux livres.\n\nVendredi soir, il y avait beaucoup de monde, mais trois numéros n’ont pas répondu :\n\n• 047 : une promenade en tracteur\n• 118 : un gros panier de fromages\n• 305 : une coupe de cheveux\n\nC’est vous ? Venez au bureau de la directrice avant le 3 juillet, avec votre billet. Et pour les fromages, dépêchez-vous : ils commencent à sentir très fort !\n\nAprès le 3 juillet, nous donnerons tout à la maison de retraite du quartier."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi l’école a-t-elle écrit ce message ?",
+       "options": [
+        "Des gagnants n’ont pas pris leur cadeau.",
+        "Il reste encore des billets à vendre.",
+        "Il manque des cadeaux pour la tombola.",
+        "La date de la tombola a changé."
+       ],
+       "why": {
+        "en": "« Trois numéros n’ont pas répondu »: three prizes are waiting in the office, and the winners must come « avant le 3 juillet ». The tickets are already sold and the raffle is over.",
+        "fr": "« Trois numéros n’ont pas répondu » : trois cadeaux attendent au bureau, et les gagnants doivent venir « avant le 3 juillet ». Les billets sont déjà vendus et la tombola est finie."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "conversation class",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Maison des associations : venez parler français !",
+      "head": [
+       "Atelier",
+       "Jour et heure",
+       "De quoi parle-t-on ?",
+       "Bon à savoir"
+      ],
+      "rows": [
+       [
+        "Autour d’un café",
+        "Lundi, 10 h",
+        "La vie de tous les jours",
+        "Les petits sont les bienvenus : nous avons des jouets."
+       ],
+       [
+        "Au téléphone",
+        "Mardi, 14 h",
+        "Prendre un rendez-vous, appeler un service",
+        "Groupe complet jusqu’au 31 janvier"
+       ],
+       [
+        "Vers l’emploi",
+        "Jeudi, 9 h 30",
+        "Se présenter, parler de son expérience",
+        "Pour adultes seulement, sans enfants"
+       ],
+       [
+        "On joue !",
+        "Samedi, 10 h",
+        "Jeux de cartes et de société",
+        "En famille, à partir de 6 ans"
+       ]
+      ],
+      "note": "Tous les ateliers sont gratuits."
+     },
+     "qs": [
+      {
+       "q": "Nous sommes le 5 janvier. Leïla veut commencer cette semaine et venir avec son bébé. Quel atelier choisit-elle ?",
+       "options": [
+        "Autour d’un café",
+        "Au téléphone",
+        "Vers l’emploi",
+        "On joue !"
+       ],
+       "why": {
+        "en": "« Les petits sont les bienvenus » in the Monday workshop. « Au téléphone » is full until 31 January, « Vers l’emploi » is « sans enfants » and « On joue ! » starts at 6 years old.",
+        "fr": "« Les petits sont les bienvenus » à l’atelier du lundi. « Au téléphone » est complet jusqu’au 31 janvier, « Vers l’emploi » est « sans enfants » et « On joue ! » commence à 6 ans."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "car-boot sale",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "",
+      "meta": [
+       "Groupe « Entre voisins », Perpignan",
+       "Publié par Sarah, ce matin à 9 h 15"
+      ],
+      "text": "Bonjour à tous !\n\nDimanche, je vends mes vieilles affaires au vide-grenier de la place. J’ai réservé six mètres, mais hier soir, j’ai fait mes cartons : trois mètres, c’est assez pour moi ! Qui veut l’autre moitié ? J’ai payé 24 €, alors ça fait 12 € pour vous.\n\nÀ la mairie, les inscriptions sont terminées : profitez-en ! J’ai aussi une table en plus. Par contre, ma voiture est déjà pleine. Apportez vos objets vous-mêmes, avant 7 h 30.\n\nRépondez-moi vite !\n\nSarah"
+     },
+     "qs": [
+      {
+       "q": "Que propose Sarah à ses voisins ?",
+       "options": [
+        "De vendre leurs objets à côté d’elle",
+        "De transporter leurs cartons en voiture",
+        "De s’inscrire avec elle à la mairie",
+        "D’acheter ses affaires avant dimanche"
+       ],
+       "why": {
+        "en": "Sarah has six metres and needs only three: « Qui veut l’autre moitié ? ». Her car is « déjà pleine », so she cannot carry anything for them.",
+        "fr": "Sarah a six mètres et trois mètres lui suffisent : « Qui veut l’autre moitié ? ». Sa voiture est « déjà pleine » : elle ne peut rien transporter pour eux."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "water meter",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Service de l’eau",
+       "À : Mme Marty",
+       "Objet : votre compteur"
+      ],
+      "text": "Madame,\n\nChaque année, un technicien vient chez vous pour lire votre compteur d’eau. Cette fois, vous allez le faire vous-même. C’est très simple !\n\n1. Trouvez le compteur. Il est souvent sous l’évier de la cuisine ou à la cave.\n2. Photographiez les chiffres noirs. Les chiffres rouges ne sont pas utiles.\n3. Envoyez-nous la photo avant le 15 octobre, sur notre site ou par la poste.\n\nVotre facture va arriver en novembre, comme d’habitude. Ne payez rien avant !\n\nMerci de votre aide,\n\nLe service de l’eau"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Mme Marty avant le 15 octobre ?",
+       "options": [
+        "Prendre son compteur en photo",
+        "Attendre la visite d’un technicien",
+        "Payer sa facture sur le site",
+        "Faire changer son compteur d’eau"
+       ],
+       "why": {
+        "en": "« Photographiez les chiffres noirs », then « envoyez-nous la photo avant le 15 octobre ». This time the technician does not come, and the bill arrives « en novembre ».",
+        "fr": "« Photographiez les chiffres noirs », puis « envoyez-nous la photo avant le 15 octobre ». Cette fois, le technicien ne vient pas, et la facture arrive « en novembre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "health at work",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Ressources humaines",
+       "À : Éric Salomon",
+       "Objet : Rendez-vous du 12 mars"
+      ],
+      "text": "Bonjour,\n\nVous travaillez avec nous depuis deux mois. Vous avez donc rendez-vous avec l’infirmière du travail le jeudi 12 mars, à 14 h, au deuxième étage.\n\nTout le monde fait cette visite, rassurez-vous ! L’infirmière va contrôler vos yeux, puis vous poser des questions sur votre dos, votre sommeil et vos gestes au travail. Il faut compter quarante minutes.\n\nApportez votre carnet de vaccination et vos lunettes, si vous en portez.\n\nNe posez pas de congé : cette visite fait partie de votre journée de travail. Vous ne pouvez pas venir ce jour-là ? Dites-le-moi, et j’appelle l’infirmière.\n\nBonne journée !"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui est vrai pour Éric Salomon ?",
+       "options": [
+        "Il sera payé pendant la visite.",
+        "Il doit poser une demi-journée.",
+        "Il a mal au dos depuis deux mois.",
+        "Il doit appeler l’infirmière."
+       ],
+       "why": {
+        "en": "« Cette visite fait partie de votre journée de travail »: he is paid as usual and takes no time off. The questions about his back are for everybody, and « j’appelle l’infirmière » is the office’s job.",
+        "fr": "« Cette visite fait partie de votre journée de travail » : il est payé normalement et ne pose pas de congé. Les questions sur le dos sont pour tout le monde, et c’est le bureau qui « appelle l’infirmière »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Lisez chaque document en entier, puis choisissez la bonne réponse à la question.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "training at work",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Bastien Aubry, chef d’atelier",
+       "À : Leïla Haddad",
+       "Objet : Ta demande de formation"
+      ],
+      "text": "Bonjour Leïla,\n\nJ’ai lu ta demande deux fois. Apprendre la soudure pour réparer nos machines nous-mêmes, au lieu d’attendre un technicien pendant trois jours : c’est une excellente idée, et je m’en veux un peu de ne pas l’avoir eue avant toi !\n\nLe stage que tu as choisi commence le 9 mars. Or, ce mois-là, nous préparons toutes les commandes du printemps et Julien sera absent. Sans toi, l’atelier ne tournerait pas.\n\nMais la même formation recommence le 21 septembre, avec le même professeur. Je t’ai gardé une place. L’entreprise paie tout, y compris tes trajets. Il me manque seulement ton accord : si ces dates te posent un problème, dis-le-moi avant vendredi et nous chercherons autre chose.\n\nÀ ton retour, j’aimerais que tu montres deux ou trois gestes à tes collègues. Qu’en penses-tu ?\n\nBonne fin de semaine,\n\nBastien"
+     },
+     "qs": [
+      {
+       "q": "Comment Bastien répond-il à la demande de Leïla ?",
+       "options": [
+        "Il l’accepte, mais à une date plus tardive.",
+        "Il l’accepte, mais sans payer les trajets.",
+        "Il la refuse, car l’atelier a besoin d’elle.",
+        "Il la refuse, car Julien suivra le stage."
+       ],
+       "why": {
+        "en": "March is impossible because « l’atelier ne tournerait pas » without her, but the course « recommence le 21 septembre » and « je t’ai gardé une place ». So it is not a refusal, and the company pays « tout, y compris tes trajets ».",
+        "fr": "En mars, « l’atelier ne tournerait pas » sans elle, mais la formation « recommence le 21 septembre » et « je t’ai gardé une place ». Ce n’est donc pas un refus, et l’entreprise paie « tout, y compris tes trajets »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "medicines at home",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Votre armoire à pharmacie n’est pas un grenier",
+      "text": "Un sirop ouvert il y a trois hivers, des comprimés sans boîte, une crème dont personne ne se rappelle l’usage… Voici comment remettre de l’ordre dans tout cela.\n\n**Changez-la de place.** Presque tout le monde l’installe dans la salle de bains, et c’est une erreur. À cause de la vapeur et des changements de température, certains produits perdent peu à peu leur effet. Un placard de la chambre convient mieux, en hauteur s’il y a des enfants.\n\n**Gardez les boîtes et les notices.** Un comprimé tout seul ne vous dira ni son nom, ni sa date, ni la dose à prendre.\n\n**Triez deux fois par an.** Rapportez au pharmacien ce qui ne sert plus. Ne videz rien dans l’évier et ne donnez pas votre traitement à un voisin, même s’il tousse comme vous.\n\nDernier conseil : le jour où vous ouvrez un sirop, écrivez la date sur le flacon. Il ne se gardera pas jusqu’à l’hiver suivant.",
+      "source": "Magazine Bien chez soi"
+     },
+     "qs": [
+      {
+       "q": "Selon cet article, pourquoi la salle de bains est-elle un mauvais endroit ?",
+       "options": [
+        "Les médicaments s’y conservent mal.",
+        "Les enfants y jouent souvent.",
+        "Les boîtes y prennent trop de place.",
+        "Les notices y sont difficiles à lire."
+       ],
+       "why": {
+        "en": "With the steam and the changes of temperature, « certains produits perdent peu à peu leur effet ». The children are a reason to put the cupboard « en hauteur », wherever it is.",
+        "fr": "Avec la vapeur et les changements de température, « certains produits perdent peu à peu leur effet ». Les enfants, eux, sont une raison de placer l’armoire « en hauteur », dans n’importe quelle pièce."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "refurbished phone",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "Téléphone Solea 5, reconditionné",
+      "meta": [
+       "Avis d’Agathe L., trois étoiles sur cinq"
+      ],
+      "text": "J’ai choisi un téléphone reconditionné pour deux raisons : il coûtait moitié moins cher qu’un neuf, et l’idée de faire durer un appareil me plaisait.\n\nÀ l’arrivée, rien à dire. L’écran était parfait, et ma fille a même cru que j’avais fait une folie ! C’est la batterie qui m’a déçue : dès le premier jour, elle était vide à 16 heures. J’ai pensé que je me servais trop de mon téléphone. J’ai supprimé des applications, j’ai patienté… Quand j’ai enfin écrit au vendeur, six semaines étaient passées. Or il échange les appareils pendant un mois, pas davantage, et sa garantie ne couvre pas la batterie. J’en ai donc payé une neuve : 49 €.\n\nDepuis, tout marche très bien et, même avec cette dépense, je reste gagnante. Je rachèterai sans doute un appareil de ce genre, mais je m’y prendrai autrement !"
+     },
+     "qs": [
+      {
+       "q": "Que regrette Agathe ?",
+       "options": [
+        "D’avoir trop tardé à se plaindre",
+        "D’avoir acheté un appareil usagé",
+        "D’avoir supprimé des applications",
+        "D’avoir fait une dépense trop élevée"
+       ],
+       "why": {
+        "en": "When she wrote to the seller, « six semaines étaient passées », and he only exchanges phones « pendant un mois ». She does not regret her purchase: « je rachèterai sans doute un appareil de ce genre ».",
+        "fr": "Quand elle a écrit au vendeur, « six semaines étaient passées », et il échange les appareils « pendant un mois » seulement. Elle ne regrette pas son achat : « je rachèterai sans doute un appareil de ce genre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "neighbours and cameras",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Perpignan, le 6 octobre",
+       "À M. Ferrer, 14, rue des Amandiers"
+      ],
+      "text": "Cher voisin,\n\nDepuis trois semaines, il y a une caméra au-dessus de votre garage. On vous a volé deux vélos cet été : je vous comprends, et à votre place, j’aurais sans doute fait la même chose.\n\nSeulement, elle ne regarde pas que votre portail. Mon neveu, qui s’y connaît, est formel : elle filme aussi ma terrasse. Or c’est là que je prends mon café tous les matins, en robe de chambre et pas coiffée. Avouez que ces images n’aideront pas beaucoup la police !\n\nOn n’a pas le droit de filmer chez les autres, vous le savez comme moi, mais je n’ai pas envie de parler de loi après vingt ans de bon voisinage. Il suffirait de tourner un peu l’appareil vers votre entrée. Mon neveu vient déjeuner dimanche : il peut s’en charger en cinq minutes, si vous lui prêtez une échelle.\n\nEt quand vous partirez en voyage, je garderai un œil sur votre maison, comme toujours. Moi, je n’ai pas besoin de pile !\n\nAmicalement,\n\nColette Puig"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que Colette demande à son voisin ?",
+       "options": [
+        "De diriger sa caméra autrement",
+        "De retirer la caméra du garage",
+        "De donner ses images à la police",
+        "De surveiller aussi sa terrasse"
+       ],
+       "why": {
+        "en": "Colette understands why he has a camera; she only wants him to « tourner un peu l’appareil vers votre entrée », because it films her terrace. She never asks him to take it down.",
+        "fr": "Colette comprend qu’il ait une caméra ; elle lui demande seulement de « tourner un peu l’appareil vers votre entrée », car il filme sa terrasse. Elle ne demande jamais de l’enlever."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "public swimming pools",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Pourquoi ces camions devant la piscine ?",
+      "text": "Chaque matin, deux camions s’arrêtent derrière la piscine municipale, dans l’est de Perpignan. Ils ne livrent rien : ils viennent faire le plein.\n\nPour que les bassins restent propres, une piscine doit remplacer tous les jours une partie de son eau, environ trente litres par nageur. Jusqu’au printemps dernier, tout partait à l’égout. Désormais, cette eau passe quelques jours dans un grand réservoir, le temps que le chlore disparaisse. Ensuite, elle sert à laver les rues et la place du marché. Avant, la ville le faisait avec l’eau du robinet, alors qu’il ne pleut presque plus dans la région.\n\nDes habitants craignaient une odeur de vestiaire sous leurs fenêtres. « En six mois, je n’ai pas reçu une seule plainte », sourit la directrice, Mme Esteve. Pour elle, le plus difficile n’a pas été la technique : il a fallu que l’équipe des sports et celle du nettoyage, qui ne se parlaient jamais, apprennent à travailler ensemble."
+     },
+     "qs": [
+      {
+       "q": "Quel est le but de ce projet ?",
+       "options": [
+        "Faire des économies d’eau potable",
+        "Avoir des bassins plus propres",
+        "Mettre moins de chlore dans l’eau",
+        "Rapprocher deux équipes de la ville"
+       ],
+       "why": {
+        "en": "The streets used to be washed « avec l’eau du robinet », in a region where it hardly rains; now the pool water does this work. The two teams had to work together, but that was a difficulty, not the aim.",
+        "fr": "On lavait les rues « avec l’eau du robinet », dans une région où il ne pleut presque plus ; maintenant, c’est l’eau de la piscine qui sert. Les deux équipes ont dû travailler ensemble, mais c’était une difficulté, pas le but."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "volunteer drivers",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« J’y vais de toute façon ! »",
+      "text": "Dans ce village proche de Rouen, le dernier car passe à 17 heures et il n’y a plus de médecin depuis six ans. Douze habitants ont donc décidé de prêter leur voiture et un peu de leur temps. On les appelle la veille. Ils vous conduisent chez le dentiste, au marché ou chez une amie, vous attendent et vous ramènent. Le passager donne quelques euros pour l’essence.\n\nAu début, l’association avait peur de manquer de conducteurs. « En une semaine, nous étions douze, et quatre autres attendent leur tour ! » raconte Désiré Lemoine, boucher à la retraite. En revanche, le téléphone sonnait peu. « Les gens nous disaient : “Gardez la place pour quelqu’un qui en a vraiment besoin.” Même Mme Auger, 88 ans, qui rentrait à pied avec ses courses ! »\n\nDésiré a trouvé une solution. Quand il va en ville, il frappe à une porte : « J’y vais de toute façon. Vous m’aidez à ne pas m’ennuyer au volant ? » Et là, on lui dit oui."
+     },
+     "qs": [
+      {
+       "q": "Quelle difficulté l’association a-t-elle rencontrée ?",
+       "options": [
+        "Les habitants n’osaient pas demander de l’aide.",
+        "Les conducteurs n’étaient pas assez nombreux.",
+        "Les trajets coûtaient trop cher aux passagers.",
+        "Les passagers annulaient souvent la veille."
+       ],
+       "why": {
+        "en": "People said « Gardez la place pour quelqu’un qui en a vraiment besoin »: they felt they had no right to call. The lack of drivers was only a fear « au début »: some even « attendent leur tour ».",
+        "fr": "Les gens disaient « Gardez la place pour quelqu’un qui en a vraiment besoin » : ils ne se permettaient pas d’appeler. Le manque de conducteurs n’était qu’une peur « au début » : certains « attendent » même « leur tour »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sourdough bread",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un seul pain pour tout le monde",
+      "text": "Pendant quinze ans, Idriss Maréchal s’est levé à deux heures du matin. Dans sa boulangerie de Rouen, il fabriquait des baguettes, des petits pains, des pains aux noix : vingt-trois sortes en tout. « Le soir, je m’endormais devant mes enfants », se souvient-il.\n\nIl a tout arrêté pour un gros pain rond, au levain. La pâte se prépare l’après-midi, puis elle lève très lentement, toute seule, jusqu’au matin. Idriss n’allume son four qu’à sept heures.\n\nLes débuts ont été difficiles. Ce pain coûtait plus cher, la croûte était dure, des clients repartaient les mains vides. Alors Idriss s’est mis à le vendre par moitiés ou par quarts, et à expliquer qu’il se garde cinq jours. Peu à peu, les clients sont revenus. Ils passent moins souvent, mais ils en prennent davantage.\n\n« On me félicite d’avoir retrouvé le goût du pain d’autrefois, dit-il. C’est gentil. Moi, ce que j’ai retrouvé, ce sont mes nuits. »"
+     },
+     "qs": [
+      {
+       "q": "Pour Idriss, quel est le plus grand avantage de ce changement ?",
+       "options": [
+        "Il a des horaires plus agréables.",
+        "Il fait un pain qui a plus de goût.",
+        "Il vend son pain plus cher.",
+        "Il voit ses clients plus souvent."
+       ],
+       "why": {
+        "en": "He used to get up « à deux heures du matin »; now he lights his oven « à sept heures » and has found « mes nuits » again. The taste is what other people congratulate him for.",
+        "fr": "Il se levait « à deux heures du matin » ; il allume maintenant son four « à sept heures » et a retrouvé « mes nuits », dit-il. Le goût du pain, ce sont les autres qui l’en félicitent."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Lisez attentivement cette lettre, ces articles et ce témoignage, puis choisissez la bonne réponse à chaque question.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "street names",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Mairie des Trois-Rives",
+       "Aux habitants de la rue de l’Église, à Montigny-le-Haut",
+       "Objet : votre adresse"
+      ],
+      "text": "Madame, Monsieur,\n\nDepuis que nos trois villages ne forment plus qu’une seule commune, celle-ci compte trois rues de l’Église. Au cours de l’année passée, onze lettres recommandées et une cuisine entière ont été livrées à huit kilomètres de leur destinataire. Une telle situation ne pouvait durer.\n\nLe conseil municipal a donc décidé qu’une seule de ces rues conserverait son nom : celle de Saint-Aubert, la plus peuplée. Nous mesurons ce que ce choix peut avoir de désagréable pour des familles installées chez vous depuis des générations. Il est cependant définitif et prendra effet le 1er septembre.\n\nReste à savoir comment s’appellera la vôtre. Plutôt que de trancher à votre place, nous vous invitons à déposer vos suggestions en mairie jusqu’au 30 avril, puis à voter lors de la réunion du 12 mai. Le nom retenu ne devra ni exister déjà dans la commune ni être celui d’une personne vivante.\n\nLa mairie se chargera de prévenir la poste, les impôts et les services de secours. Il vous reviendra d’avertir votre banque, votre employeur et votre assurance ; une attestation gratuite vous sera remise à cet effet.\n\nNous vous prions d’agréer, Madame, Monsieur, l’expression de nos salutations distinguées.\n\nMargaux Delattre, maire"
+     },
+     "qs": [
+      {
+       "q": "Que peuvent encore décider les habitants de cette rue ?",
+       "options": [
+        "Le nom que portera désormais leur rue",
+        "La rue qui gardera l’ancien nom",
+        "La date à laquelle elle sera rebaptisée",
+        "Les services que la mairie préviendra"
+       ],
+       "why": {
+        "en": "« Reste à savoir comment s’appellera la vôtre »: they can make suggestions, then vote. That the street of Saint-Aubert keeps its name is « définitif », and so is the date of 1 September.",
+        "fr": "« Reste à savoir comment s’appellera la vôtre » : ils peuvent proposer des noms, puis voter. Le choix de la rue de Saint-Aubert, lui, est « définitif », tout comme la date du 1er septembre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sound archives",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Les bobines du port",
+      "text": "Dans les années 1970, deux enquêteurs ont parcouru le port de Rouen, un magnétophone à l’épaule, pour recueillir les souvenirs des dockers. Leurs cent quarante bobines ont dormi un demi-siècle dans une cave. Les archives de la ville achèvent de les numériser, et la surprise n’est pas venue d’où on l’attendait.\n\nLes récits, eux, sont connus. Les mêmes hommes avaient déjà tout raconté dans des livres, presque mot pour mot. « On leur posait des questions d’historien, ils répondaient en historiens », résume Louise Carpentier, qui dirige le projet. Elle a donc tendu l’oreille vers l’arrière-plan : la sirène qui coupe une phrase, le marchand de charbon qui passe sous la fenêtre, l’épouse qui corrige une date depuis la cuisine et que personne n’a jugé bon d’interroger.\n\nDans leurs carnets, les enquêteurs s’excusaient de ces bruits et conseillaient de les supprimer. Faute d’argent, rien n’a été coupé. Aujourd’hui, des musiciens, des linguistes et des architectes viennent écouter ces bandes, sans toujours prêter attention à ce que l’on y raconte.\n\nLouise Carpentier en a tiré une règle pour les entretiens qu’elle enregistre à son tour : laisser la fenêtre ouverte.",
+      "source": "Magazine Villes et mémoires"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui rend aujourd’hui ces enregistrements précieux ?",
+       "options": [
+        "Des sons que l’on prenait pour des défauts",
+        "Des souvenirs que l’on croyait perdus",
+        "Des entretiens menés avec les épouses",
+        "Des questions posées par des historiens"
+       ],
+       "why": {
+        "en": "The investigators « s’excusaient de ces bruits », and these are what visitors now come to hear. The men’s stories « sont connus » from books, and nobody interviewed the wives.",
+        "fr": "Les enquêteurs « s’excusaient de ces bruits », et c’est justement ce que l’on vient écouter. Les récits des dockers « sont connus » grâce aux livres, et personne n’a interrogé les épouses."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "online restaurant reviews",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Le retour du lapin",
+      "meta": [
+       "Le blog de Karim Belkacem, restaurateur"
+      ],
+      "text": "Pendant trois ans, j’ai lu tous les avis publiés sur mon restaurant, le soir, une fois les chaises sur les tables. J’y répondais, je prenais des notes. Quand trois inconnus ont trouvé mon lapin à la moutarde « un peu rustique », je l’ai retiré de la carte. Quand un autre a réclamé des assiettes plus jolies à photographier, je les ai toutes changées. Ma moyenne est passée de 4,1 à 4,6. J’étais aux anges.\n\nPendant ce temps, la salle se vidait le mardi. Un matin, au marché, je suis tombé sur M. Soler, qui avait déjeuné chez moi deux fois par semaine pendant onze ans. Il m’a demandé des nouvelles de ma mère, puis du lapin. J’ai compris. J’ai appelé d’autres anciens, un par un. Tous avaient quelque chose à redire ; aucun n’avait songé à l’écrire. « On ne note pas un ami », m’a expliqué une habituée.\n\nJe ne jette pas la pierre à ceux qui publient : ils disent ce qu’ils pensent et, sur la température du café, ils avaient raison. C’est moi qui ai confondu ceux qui parlent avec ceux qui reviennent.\n\nLe lapin est de nouveau à la carte. Ma moyenne est redescendue à 4,3 et, le mardi, il faut réserver."
+     },
+     "qs": [
+      {
+       "q": "Quelle erreur Karim reconnaît-il ?",
+       "options": [
+        "Avoir changé sa cuisine pour des clients d’un jour",
+        "Avoir laissé des critiques injustes sans réponse",
+        "Avoir demandé à des amis de noter son restaurant",
+        "Avoir gardé trop longtemps un plat démodé"
+       ],
+       "why": {
+        "en": "He mixed up « ceux qui parlent » and « ceux qui reviennent »: he removed his rabbit to please « trois inconnus », and his regular customers left without a word. He did answer the reviews: « J’y répondais ».",
+        "fr": "Il a confondu « ceux qui parlent » et « ceux qui reviennent » : il a retiré son lapin pour plaire à « trois inconnus », et ses habitués sont partis sans rien dire. Quant aux critiques, il ne les ignorait pas : « J’y répondais »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "undertakers",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le jour où l’on ne se fait pas remarquer",
+      "text": "Julien Abadie forme depuis dix ans ceux que l’on appelle encore, à tort, les croque-morts.\n\n**On imagine que vos élèves ont tous répondu à un appel…**\n\nCertains le croient. Dès le premier entretien, ils me parlent de vocation, de don de soi, de leur grand-mère. Je les écoute avec sympathie, et je mets un point d’interrogation à côté de leur nom.\n\n**Vous préférez les indifférents ?**\n\nSurtout pas ! Une famille repère un indifférent avant qu’il ait enlevé son manteau. Mais celui qui vient pour consoler s’installe au milieu de la pièce. Il parle, il serre des mains, il a la larme à l’œil. Or, ce jour-là, le chagrin a déjà ses propriétaires. Nous, on nous demande que la voiture soit à l’heure, que le prénom soit bien prononcé et que personne n’ait à chercher sa place.\n\n**Un métier de l’ombre, en somme ?**\n\nUn métier de détails. Parmi mes meilleurs élèves, j’ai eu une régisseuse de théâtre et un chef de gare. Ces gens-là savent que, si tout se passe bien, on ne se souviendra pas d’eux.\n\n**Et votre propre émotion, qu’en faites-vous ?**\n\nJe la laisse dans la voiture et je la reprends le soir. Elle existe, mais elle ne fait pas partie de la cérémonie."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Julien se méfie-t-il des candidats qui parlent de vocation ?",
+       "options": [
+        "Ils risquent de se mettre trop en avant.",
+        "Ils cachent mal leur manque d’intérêt.",
+        "Ils se découragent au bout de peu de temps.",
+        "Ils manquent d’expérience dans un autre métier."
+       ],
+       "why": {
+        "en": "The one who comes to console « s’installe au milieu de la pièce », while « le chagrin a déjà ses propriétaires »: he takes a place that belongs to the family. Those who do not care are another group, which Julien also rejects.",
+        "fr": "Celui qui vient consoler « s’installe au milieu de la pièce », alors que « le chagrin a déjà ses propriétaires » : il prend une place qui revient à la famille. Les indifférents forment un autre groupe, dont Julien ne veut pas non plus."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

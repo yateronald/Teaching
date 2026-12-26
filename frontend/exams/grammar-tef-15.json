@@ -1,0 +1,511 @@
+{
+ "id": "grammar-tef-15",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 15,
+ "seconds": 900,
+ "theme": {
+  "en": "A speech forgotten at the microphone, a bank that comes by lorry, scenery built for one evening, a prompter in the shadows",
+  "fr": "Un discours oublié devant le micro, une banque en camion, des décors d’un seul soir, un souffleur dans l’ombre"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a small theatre stage built of cream blocks seen from the front, a saffron half-dome prompter box at the edge of the stage with a soft light coming out of it, a tall coral curtain drawn to one side, an open cobalt book with blank pages lying next to the box, soft studio light. One short headline at the top in bold cream letters: \"LE SOUFFLEUR\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "birthday",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "C’est l’anniversaire d’Irène demain : qu’est-ce que nous ___ offrons ?",
+       "options": [
+        "lui",
+        "la",
+        "leur",
+        "elle"
+       ],
+       "point": {
+        "en": "The pronouns lui and leur",
+        "fr": "Les pronoms lui et leur"
+       },
+       "why": {
+        "en": "We say « offrir quelque chose à quelqu’un »: « lui » replaces « à Irène ». « La » would replace a direct object, and « leur » would mean several people.",
+        "fr": "On dit « offrir quelque chose à quelqu’un » : « lui » remplace « à Irène ». « La » remplacerait un complément direct, et « leur » désignerait plusieurs personnes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "bank-counter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La dame ___ travaille au premier guichet parle très bien espagnol.",
+       "options": [
+        "qui",
+        "que",
+        "quelle",
+        "elle"
+       ],
+       "point": {
+        "en": "Qui or que",
+        "fr": "Qui ou que"
+       },
+       "why": {
+        "en": "« Qui » is the subject of « travaille »: the lady works. « Que » would be an object, with another subject after it: « la dame que je connais ».",
+        "fr": "« Qui » est le sujet de « travaille » : la dame travaille. « Que » serait un complément, avec un autre sujet après lui : « la dame que je connais »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "swimming",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À soixante ans, mon père apprend ___ nager à la piscine du quartier.",
+       "options": [
+        "à",
+        "de",
+        "pour",
+        "par"
+       ],
+       "point": {
+        "en": "Verbs followed by à or de",
+        "fr": "Les verbes suivis de à ou de"
+       },
+       "why": {
+        "en": "« Apprendre » is followed by « à » before an infinitive: « apprendre à nager », like « commencer à ». « De » goes with other verbs: « il essaie de nager ».",
+        "fr": "« Apprendre » est suivi de « à » devant un infinitif : « apprendre à nager », comme « commencer à ». « De » va avec d’autres verbes : « il essaie de nager »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cycling-to-work",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon collègue vient toujours au bureau à vélo, ___ le temps est mauvais.",
+       "options": [
+        "même si",
+        "malgré",
+        "bien que",
+        "en dépit de"
+       ],
+       "point": {
+        "en": "Concession: même si or malgré",
+        "fr": "La concession : même si ou malgré"
+       },
+       "why": {
+        "en": "« Même si » is followed by a verb in the indicative: « même si le temps est mauvais ». « Bien que » needs the subjunctive (« soit »), and « malgré » a noun alone: « malgré le mauvais temps ».",
+        "fr": "« Même si » est suivi d’un verbe à l’indicatif : « même si le temps est mauvais ». « Bien que » demande le subjonctif (« soit »), et « malgré » un nom seul : « malgré le mauvais temps »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "neighbour",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma voisine m’a ___ prêté son parapluie ; je le lui rends demain.",
+       "options": [
+        "gentiment",
+        "gentillement",
+        "gentille",
+        "gentil"
+       ],
+       "point": {
+        "en": "Adverbs of manner",
+        "fr": "Les adverbes de manière"
+       },
+       "why": {
+        "en": "The verb « a prêté » needs an adverb. The one made from « gentil » is irregular: « gentiment », without « l ». « Gentille » is an adjective: « ma voisine est gentille ».",
+        "fr": "Avec le verbe « a prêté », il faut un adverbe. Celui qui vient de « gentil » est irrégulier : « gentiment », sans « l ». « Gentille » est un adjectif : « ma voisine est gentille »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "house-sale",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ a plu aux acheteurs dans cette maison, c’est la lumière, pas la piscine.",
+       "options": [
+        "Ce qui",
+        "Ce que",
+        "Qu’est-ce qui",
+        "Quoi"
+       ],
+       "point": {
+        "en": "Ce qui or ce que",
+        "fr": "Ce qui ou ce que"
+       },
+       "why": {
+        "en": "« Ce qui » is the subject of « a plu »: something pleased the buyers. « Ce que » would be an object: « ce que les acheteurs ont aimé ». « Qu’est-ce qui » only asks a question.",
+        "fr": "« Ce qui » est le sujet de « a plu » : quelque chose a plu aux acheteurs. « Ce que » serait un complément : « ce que les acheteurs ont aimé ». « Qu’est-ce qui » sert seulement à poser une question."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "team-photos",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ces photos de l’équipe sont superbes ! Qui les a ___ ?",
+       "options": [
+        "prises",
+        "pris",
+        "prise",
+        "prendre"
+       ],
+       "point": {
+        "en": "Agreement of the participle with avoir",
+        "fr": "L’accord du participe avec avoir"
+       },
+       "why": {
+        "en": "With « avoir », the participle agrees with the direct object when it comes before the verb: « les » stands for « ces photos », feminine plural, so « prises ». « Pris » would be right in « qui a pris ces photos ? ».",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant le verbe : « les » remplace « ces photos », féminin pluriel, donc « prises ». « Pris » serait juste dans « qui a pris ces photos ? »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "parachute-jump",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon cousin ne voulait pas sauter en parachute, mais il ___ par ses camarades.",
+       "options": [
+        "s’est laissé convaincre",
+        "s’est laissé convaincu",
+        "a laissé convaincre",
+        "s’est laissé à convaincre"
+       ],
+       "point": {
+        "en": "Se laisser + infinitive",
+        "fr": "Se laisser + infinitif"
+       },
+       "why": {
+        "en": "« Se laisser » + infinitive has a passive meaning: his friends convinced him, and he gave in. The second verb stays in the infinitive, « convaincre », never in the participle « convaincu ».",
+        "fr": "« Se laisser » + infinitif a un sens passif : ses camarades l’ont convaincu, et il a cédé. Le second verbe reste à l’infinitif, « convaincre », jamais au participe « convaincu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "change-of-address",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ma sœur ___ tout l’après-midi à la préfecture pour un simple changement d’adresse.",
+       "options": [
+        "a passé",
+        "est passée",
+        "a passée",
+        "s’est passée"
+       ],
+       "point": {
+        "en": "Verbs used with être or avoir",
+        "fr": "Les verbes conjugués avec être ou avoir"
+       },
+       "why": {
+        "en": "Here « passer » has a direct object, « tout l’après-midi »: it takes « avoir », and the object comes after, so there is no agreement. « Est passée » means that she just called in: « elle est passée à la préfecture ».",
+        "fr": "Ici, « passer » a un complément direct, « tout l’après-midi » : il se conjugue avec « avoir » et, comme ce complément vient après, sans accord. « Est passée » se dit d’une courte visite : « elle est passée à la préfecture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "border",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ sans leurs passeports, mes parents ont dû faire demi-tour à la frontière.",
+       "options": [
+        "Étant partis",
+        "Ayant parti",
+        "Étant parti",
+        "Être partis"
+       ],
+       "point": {
+        "en": "The compound participle: étant parti",
+        "fr": "Le participe passé composé : étant parti"
+       },
+       "why": {
+        "en": "An earlier action that explains the next one: « étant » or « ayant » + participle. « Partir » takes « être », and the participle agrees with « mes parents »: « étant partis ». « Ayant » goes with verbs like « oublier ».",
+        "fr": "Une action antérieure explique la suivante : « étant » ou « ayant » + participe. « Partir » se conjugue avec « être », et le participe s’accorde avec « mes parents » : « étant partis ». « Ayant » va avec des verbes comme « oublier »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "school-proposal",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les parents d’élèves regrettent que le maire ___ leur proposition sans même la lire.",
+       "options": [
+        "ait refusé",
+        "a refusé",
+        "avait refusé",
+        "aurait refusé"
+       ],
+       "point": {
+        "en": "The past subjunctive",
+        "fr": "Le subjonctif passé"
+       },
+       "why": {
+        "en": "« Regretter que » expresses a feeling and takes the subjunctive. The refusal came before the regret, so the past subjunctive: « ait refusé ». « A refusé » is an indicative.",
+        "fr": "« Regretter que » exprime un sentiment et demande le subjonctif. Le refus a eu lieu avant le regret : on emploie donc le subjonctif passé, « ait refusé ». « A refusé » est un indicatif."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "stage-sets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les décors que le théâtre a ___ construire n’ont servi qu’un seul soir.",
+       "options": [
+        "fait",
+        "faits",
+        "faites",
+        "faire"
+       ],
+       "point": {
+        "en": "The participle fait before an infinitive",
+        "fr": "Le participe « fait » devant un infinitif"
+       },
+       "why": {
+        "en": "Before an infinitive, « fait » never agrees, even when the object comes first: « les décors que le théâtre a fait construire ». « Faits » would be right without the infinitive: « les décors qu’il a faits ».",
+        "fr": "Devant un infinitif, « fait » reste toujours invariable, même si le complément est placé avant : « les décors que le théâtre a fait construire ». « Faits » serait juste sans infinitif : « les décors qu’il a faits »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "furniture",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Architecte de formation, ___.",
+       "options": [
+        "Yann dessine lui-même ses meubles",
+        "les meubles de Yann sont ses créations",
+        "la passion de Yann est de créer des meubles",
+        "dessiner des meubles amuse beaucoup Yann"
+       ],
+       "point": {
+        "en": "Apposition and its subject",
+        "fr": "L’apposition et son sujet"
+       },
+       "why": {
+        "en": "In careful French, words set apart at the head of a sentence refer to the subject of the verb. The architect is « Yann »: he must be the subject, not « les meubles » or « la passion de Yann ».",
+        "fr": "Dans la langue soignée, le groupe détaché en tête de phrase se rapporte au sujet du verbe. L’architecte, c’est « Yann » : il doit donc être le sujet, et non « les meubles » ou « la passion de Yann »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "sports-club",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Personne ne croyait en ce petit club ; il ___ remporté trois championnats.",
+       "options": [
+        "n’en a pas moins",
+        "n’a pas moins",
+        "n’en a pas plus",
+        "n’y a pas moins"
+       ],
+       "point": {
+        "en": "In spite of that: n’en… pas moins",
+        "fr": "Malgré cela : n’en… pas moins"
+       },
+       "why": {
+        "en": "« N’en… pas moins » means « malgré cela »: nobody believed in the club, and yet it won. « En » recalls what has just been said and cannot be left out or replaced by « y ».",
+        "fr": "« N’en… pas moins » signifie « malgré cela » : personne n’y croyait, et pourtant le club a gagné. « En » rappelle ce qui vient d’être dit ; on ne peut ni le supprimer ni le remplacer par « y »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "club-party",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Étienne",
+       "À : Claire",
+       "Objet : La fête du club"
+      ],
+      "text": "Salut Claire,\n\nTu as manqué les quarante ans de l’association ! En tant que président, je devais faire un discours devant deux cents personnes. J’____ (1) mon texte par cœur la veille, mais, une fois devant le micro, j’ai tout oublié. Alors j’ai raconté notre premier match, perdu douze à zéro. Les gens ont ri ____ (2) fort qu’on les a entendus jusqu’à la gare ! Depuis, trois personnes m’ont demandé de parler à leur mariage.\n\nÀ mardi,\nÉtienne"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "avais appris",
+        "apprenais",
+        "apprendrai",
+        "apprends"
+       ],
+       "point": {
+        "en": "The plus-que-parfait",
+        "fr": "Le plus-que-parfait"
+       },
+       "why": {
+        "en": "He learnt the text « la veille », before the party that he is telling about: the plus-que-parfait, « avais appris », goes one step further back. « Apprenais » would describe a habit or an action in progress.",
+        "fr": "Il a étudié son texte « la veille », avant la fête qu’il raconte : le plus-que-parfait, « avais appris », recule d’un pas dans le passé. « Apprenais » décrirait une habitude ou une action en cours."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "si",
+        "aussi",
+        "très",
+        "trop"
+       ],
+       "point": {
+        "en": "Si + adverb + que: a consequence",
+        "fr": "Si + adverbe + que : la conséquence"
+       },
+       "why": {
+        "en": "« Si… que » gives the result of a high degree: they laughed so loudly that people heard them far away. « Aussi… que » compares two things, and « très » is not followed by « que ».",
+        "fr": "« Si… que » exprime le résultat d’un degré élevé : les rires étaient tellement forts qu’on les a entendus de loin. « Aussi… que » compare deux choses, et « très » ne s’emploie pas avec « que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mobile-bank",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La banque du jeudi",
+      "text": "Il y a deux ans, la banque régionale a fermé son agence de Saint-Aubin, trop peu fréquentée. Depuis, un camion bleu s’installe chaque jeudi sur la place, entre le fromager et la marchande de fleurs, ____ (1) les habitants font leurs courses et leurs comptes dans la même matinée. La direction redoutait de perdre ses derniers clients ; ____ (2), ils ont amené leurs voisins. Odile, la conseillère, reçoit parfois sous un parapluie. « On se parle plus franchement que dans un bureau », assure-t-elle."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "de sorte que",
+        "de peur que",
+        "sans que",
+        "à moins que"
+       ],
+       "point": {
+        "en": "A result: de sorte que + indicative",
+        "fr": "Le résultat : de sorte que + indicatif"
+       },
+       "why": {
+        "en": "The verb « font » is in the indicative: it gives a real result of the lorry’s place in the market, « de sorte que ». The three others need the subjunctive, « fassent ».",
+        "fr": "Le verbe « font » est à l’indicatif : il exprime le résultat réel de la présence du camion au marché, « de sorte que ». Les trois autres demandent le subjonctif, « fassent »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "au contraire",
+        "en effet",
+        "par conséquent",
+        "autrement dit"
+       ],
+       "point": {
+        "en": "The opposite of what was expected: au contraire",
+        "fr": "L’inverse de ce qu’on attendait : au contraire"
+       },
+       "why": {
+        "en": "The bank feared losing customers, and it won new ones (« leurs voisins »): « au contraire ». « En effet » would confirm the fear.",
+        "fr": "La banque craignait de perdre des clients, et elle en a gagné (« leurs voisins ») : « au contraire ». « En effet » confirmerait cette crainte."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "prompter",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Un mot, un seul",
+      "text": "Victor est souffleur au théâtre municipal, métier que l’on croit volontiers disparu. Assis dans l’ombre, il suit le texte du doigt et, neuf soirs sur dix, n’ouvre pas la bouche. ____ (1) la mémoire manque à un comédien, il lui glisse un mot, un seul, si bas que le premier rang ne se doute de rien. Les acteurs, à les entendre, n’ont jamais eu besoin de lui. ____ (2), le soir où une grippe le cloua au lit, aucun n’accepta d’entrer en scène."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Pour peu que",
+        "Quoique",
+        "En attendant que",
+        "À moins que"
+       ],
+       "point": {
+        "en": "A very small condition: pour peu que",
+        "fr": "Une condition minimale : pour peu que"
+       },
+       "why": {
+        "en": "« Pour peu que » + subjunctive means « il suffit que »: one gap in an actor’s memory, and Victor helps. « À moins que » would say the opposite: he would speak only when nobody needed him.",
+        "fr": "« Pour peu que » + subjonctif signifie « il suffit que » : un trou de mémoire, et Victor intervient. « À moins que » dirait l’inverse : il parlerait seulement quand personne n’a besoin de lui."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Reste que",
+        "De sorte que",
+        "D’autant que",
+        "Attendu que"
+       ],
+       "point": {
+        "en": "Holding on to a fact: reste que",
+        "fr": "Maintenir un fait : reste que"
+       },
+       "why": {
+        "en": "The actors say one thing, but the facts show another: « reste que » means « il n’en est pas moins vrai que ». « De sorte que » would make their refusal a result of never needing him.",
+        "fr": "Les acteurs disent une chose, mais les faits en montrent une autre : « reste que » signifie « il n’en est pas moins vrai que ». « De sorte que » ferait de leur refus une conséquence de ce qu’ils affirment."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

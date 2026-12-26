@@ -1,0 +1,334 @@
+{
+  "id": "grammar-tcf-22",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 22,
+  "seconds": 900,
+  "theme": {
+    "en": "Superlatives, the passive, conditions and rare verbs, from a rowing club to a vet’s clinic",
+    "fr": "Superlatif, voix passive, condition et verbes rares, d’un club d’aviron à une clinique vétérinaire"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a long slender rowing boat in cream and cobalt gliding over layered cobalt paper waves, two crossed coral oars, a round saffron buoy and a small row of cream and saffron cubes like a finish line, soft studio light. One short headline in bold cream letters, at the top: \"LA RÉGATE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "animals",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Victor a un chien et un chat. Aujourd’hui, ___ chien est malade.",
+              "options": ["le", "un", "la", "des"],
+              "point": { "en": "Un, then le", "fr": "Un, puis le" },
+              "why": {
+                "en": "The first time, we say « un chien ». Then we know which dog it is, Victor’s: « le chien ». « Un chien » would be a dog we do not know.",
+                "fr": "La première fois, on dit « un chien ». Ensuite, on sait de quel chien on parle, celui de Victor : « le chien ». « Un chien » serait un chien inconnu."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "housing-office",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous téléphonez à une agence immobilière. Vous voulez connaître l’heure de fermeture. Vous demandez :",
+              "options": [
+                "À quelle heure est-ce que vous fermez ?",
+                "À quelle heure est-ce que fermez-vous ?",
+                "Est-ce que à quelle heure vous fermez ?",
+                "À quelle heure est-ce vous fermez ?"
+              ],
+              "point": { "en": "Question word + est-ce que", "fr": "Mot interrogatif + est-ce que" },
+              "why": {
+                "en": "The order is: « à quelle heure » + « est-ce que » + subject + verb. After « est-ce que », the subject stays before the verb: « vous fermez », not « fermez-vous ».",
+                "fr": "L’ordre est : « à quelle heure » + « est-ce que » + sujet + verbe. Après « est-ce que », le sujet reste devant le verbe : « vous fermez », et non « fermez-vous »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Yann a trois sœurs.]] [[Sa grand-mère s’appelle Odile.]] [[Elle est quatre-vingts ans]] [[et elle habite avec lui]].",
+              "answer": 2,
+              "fix": "Elle a quatre-vingts ans",
+              "point": { "en": "Age with avoir", "fr": "L’âge avec avoir" },
+              "why": {
+                "en": "In French, we give the age with « avoir »: « elle a quatre-vingts ans ». We never use « être » here.",
+                "fr": "En français, on dit l’âge avec « avoir » : « elle a quatre-vingts ans ». On n’emploie jamais « être » ici."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "sport",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Au club d’aviron, c’est Irène qui rame ___ vite de nous quatre.",
+              "options": ["le plus", "la plus", "plus", "très"],
+              "point": { "en": "Superlative of an adverb", "fr": "Le superlatif de l’adverbe" },
+              "why": {
+                "en": "« De nous quatre » calls for the superlative. « Vite » is an adverb, so the article is always « le », even for a woman: « elle rame le plus vite ». « La plus » goes with an adjective: « la plus rapide ».",
+                "fr": "« De nous quatre » demande le superlatif. « Vite » est un adverbe : l’article est toujours « le », même pour une femme (« elle rame le plus vite »). « La plus » va avec un adjectif : « la plus rapide »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Étienne conduit un camion.]] [[Il est sur la route tout la semaine]] [[et il rentre chez lui]] [[tous les samedis]].",
+              "answer": 1,
+              "fix": "Il est sur la route toute la semaine",
+              "point": { "en": "Tout, toute, tous, toutes", "fr": "Tout, toute, tous, toutes" },
+              "why": {
+                "en": "« Tout » agrees with the noun. « Semaine » is feminine: « toute la semaine ». « Samedis » is masculine plural: « tous les samedis » is right.",
+                "fr": "« Tout » s’accorde avec le nom. « Semaine » est féminin : « toute la semaine ». « Samedis » est masculin pluriel : « tous les samedis » est juste."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "friends",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un ami vous envoie ses photos de vacances, mais vous êtes au travail. Vous lui répondez :",
+              "options": [
+                "Merci ! Je vais les regarder ce soir.",
+                "Merci ! Je les vais regarder ce soir.",
+                "Merci ! Je vais regarder les ce soir.",
+                "Merci ! Je vais leur regarder ce soir."
+              ],
+              "point": { "en": "Le, la, les with aller + infinitive", "fr": "Le, la, les avec aller + infinitif" },
+              "why": {
+                "en": "We say « regarder quelque chose », so « les photos » becomes « les ». With « aller » + infinitive, the pronoun comes just before the infinitive: « je vais les regarder ».",
+                "fr": "On dit « regarder quelque chose » : « les photos » devient donc « les ». Avec « aller » + infinitif, le pronom se place juste avant l’infinitif : « je vais les regarder »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "veterinary-clinic",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les deux chatons trouvés hier]] [[ont été examiné ce matin]] [[par la vétérinaire,]] [[qui les garde deux jours]].",
+              "answer": 1,
+              "fix": "ont été examinés ce matin",
+              "point": { "en": "The passive: agreement of the participle", "fr": "La voix passive : l’accord du participe" },
+              "why": {
+                "en": "In the passive, the participle follows « être » and agrees with the subject. « Les deux chatons » is masculine plural: « ont été examinés ». Only « été » never changes.",
+                "fr": "À la voix passive, le participe suit « être » et s’accorde avec le sujet. « Les deux chatons » est masculin pluriel : « ont été examinés ». Seul « été » ne change jamais."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "job-search",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Odile a relu sa lettre de motivation **avant de l’envoyer**.",
+              "options": ["et l’a ensuite envoyée", "après l’avoir envoyée", "au lieu de l’envoyer", "sans l’envoyer"],
+              "point": { "en": "Avant de + infinitive", "fr": "Avant de + infinitif" },
+              "why": {
+                "en": "« Avant de » + infinitive gives the second action: first she read the letter again, then she sent it. « Après l’avoir envoyée » turns the order around.",
+                "fr": "« Avant de » + infinitif annonce la deuxième action : elle a d’abord relu la lettre, puis elle l’a envoyée. « Après l’avoir envoyée » inverse l’ordre."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "school-trip",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre fils part en voyage scolaire demain matin. Vous lui rappelez de se préparer. Vous lui dites :",
+              "options": [
+                "Il faut que tu fasses ta valise ce soir.",
+                "Il faut que tu fais ta valise ce soir.",
+                "Il faut que tu feras ta valise ce soir.",
+                "Il faut que tu ferais ta valise ce soir."
+              ],
+              "point": { "en": "Il faut que + subjunctive", "fr": "Il faut que + subjonctif" },
+              "why": {
+                "en": "« Il faut que » is always followed by the subjunctive. The subjunctive of « faire » is « que tu fasses »; « tu fais » is the present indicative.",
+                "fr": "« Il faut que » est toujours suivi du subjonctif. Le subjonctif de « faire » est « que tu fasses » ; « tu fais » est le présent de l’indicatif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "public-transport",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le conducteur du bus a reçu une médaille **pour avoir secouru** un passager.",
+              "options": ["parce qu’il avait secouru", "dans le but de secourir", "avant même d’avoir secouru", "bien qu’il ait secouru"],
+              "point": { "en": "Pour + past infinitive: the cause", "fr": "Pour + infinitif passé : la cause" },
+              "why": {
+                "en": "The past infinitive « avoir secouru » shows an action already done: after « pour », it gives the reason for the medal. A purpose would need the present infinitive: « pour secourir ».",
+                "fr": "L’infinitif passé « avoir secouru » marque une action déjà faite : après « pour », il donne la raison de la médaille. Un but demanderait l’infinitif présent : « pour secourir »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "housing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Quand au dépôt de garantie,]] [[il vous sera rendu]] [[dans les deux mois]] [[qui suivent votre départ]].",
+              "answer": 0,
+              "fix": "Quant au dépôt de garantie",
+              "point": { "en": "Quant à, quand", "fr": "Quant à, quand" },
+              "why": {
+                "en": "« Quant à », with a t, means « en ce qui concerne » and introduces a new subject. « Quand », with a d, speaks of time: « quand vous partirez ».",
+                "fr": "« Quant à », avec un t, veut dire « en ce qui concerne » et introduit un nouveau sujet. « Quand », avec un d, parle du temps : « quand vous partirez »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "delivery",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le camion de livraison arrivera avant midi, ___ la neige ne bloque la route.",
+              "options": ["à moins que", "pourvu que", "bien que", "afin que"],
+              "point": { "en": "À moins que… ne, pourvu que", "fr": "À moins que… ne, pourvu que" },
+              "why": {
+                "en": "« À moins que » announces what could stop the delivery; « ne » alone is not a negative here. « Pourvu que » would need a real negative: « pourvu que la neige ne bloque pas la route ».",
+                "fr": "« À moins que » annonce ce qui pourrait empêcher la livraison ; « ne » employé seul n’est pas ici une négation. « Pourvu que » demanderait une vraie négation : « pourvu que la neige ne bloque pas la route »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "travel-stories",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Depuis sa traversée des Andes, mon oncle raconte la même anecdote à ___ veut bien l’écouter.",
+              "options": ["qui", "celui", "lequel", "ce qui"],
+              "point": { "en": "Qui without an antecedent", "fr": "Qui sans antécédent" },
+              "why": {
+                "en": "« Qui » can stand alone and mean « toute personne qui »: « à qui veut bien l’écouter ». « Celui » would need a second word: « à celui qui veut bien l’écouter ».",
+                "fr": "« Qui » peut s’employer seul, au sens de « toute personne qui » : « à qui veut bien l’écouter ». « Celui » aurait besoin d’un autre mot : « à celui qui veut bien l’écouter »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "business",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La direction n’a rien annoncé, mais l’entreprise de transport **aurait renoncé** à ce rachat.",
+              "options": ["a, paraît-il, renoncé", "a finalement renoncé", "aurait dû renoncer", "serait prête à renoncer"],
+              "point": { "en": "The conditional for unconfirmed news", "fr": "Le conditionnel de l’information non confirmée" },
+              "why": {
+                "en": "The past conditional reports a fact that nobody has confirmed: « a, paraît-il, renoncé ». « A finalement renoncé » would present it as certain; « aurait dû renoncer » would be a reproach.",
+                "fr": "Le conditionnel passé rapporte un fait que personne n’a confirmé : « a, paraît-il, renoncé ». « A finalement renoncé » le présenterait comme certain ; « aurait dû renoncer » serait un reproche."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "competition",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Personne n’accable le barreur :]] [[nos rivaux auraient gagné la régate]] [[quand bien même cet incident]] [[n’ait pas eu lieu]].",
+              "answer": 3,
+              "fix": "n’aurait pas eu lieu",
+              "point": { "en": "Quand bien même + conditional", "fr": "Quand bien même + conditionnel" },
+              "why": {
+                "en": "« Quand bien même » means « même si », and takes the conditional: « n’aurait pas eu lieu ». The subjunctive « n’ait pas eu lieu » would follow « bien que ».",
+                "fr": "« Quand bien même » signifie « même si » et se construit avec le conditionnel : « n’aurait pas eu lieu ». Le subjonctif « n’ait pas eu lieu » suivrait « bien que »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "digital-health",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[On ne saurait se passer]] [[de l’avis d’un médecin,]] [[quelques rassurantes que soient]] [[les applications de santé]].",
+              "answer": 2,
+              "fix": "quelque rassurantes que soient",
+              "point": { "en": "Quelque + adjective + que", "fr": "Quelque + adjectif + que" },
+              "why": {
+                "en": "Before an adjective followed by « que », « quelque » means « si » (« si rassurantes que soient… »): it is an adverb and takes no -s. « Quelques » with an -s goes with a noun: « quelques applications ».",
+                "fr": "Devant un adjectif suivi de « que », « quelque » a le sens de « si » (« si rassurantes que soient… ») : c’est un adverbe, sans -s. « Quelques », avec un -s, accompagne un nom : « quelques applications »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "ceremony",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "C’est à Irène, la plus jeune du club, **qu’échut** l’honneur de baptiser le bateau.",
+              "options": ["que revint", "que convint", "que manqua", "que déplut"],
+              "point": { "en": "Échoir à", "fr": "Échoir à" },
+              "why": {
+                "en": "« Échut » is the past historic of « échoir »: « échoir à quelqu’un » means « lui revenir », by chance or by right. « Convenir » would be the meaning of « seoir ».",
+                "fr": "« Échut » est le passé simple d’« échoir » : « échoir à quelqu’un », c’est « lui revenir », par le sort ou par droit. « Convenir » serait le sens de « seoir »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "recruitment",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans un rapport, vous reconnaissez que la nouvelle clinique vétérinaire est bien équipée, puis vous rappelez, dans un style soutenu, une condition indispensable. Vous écrivez :",
+              "options": [
+                "Encore faut-il recruter du personnel.",
+                "Encore il faut recruter du personnel.",
+                "Encore que faut-il recruter du personnel.",
+                "Encore faille-t-il recruter du personnel."
+              ],
+              "point": { "en": "Encore + inversion", "fr": "Encore + inversion" },
+              "why": {
+                "en": "At the head of a sentence, « encore » + inversion adds a condition without which the rest is useless: « encore faut-il ». « Encore que » means « bien que »: no inversion, and the subjunctive, « encore qu’il faille ».",
+                "fr": "En tête de phrase, « encore » + inversion ajoute une condition sans laquelle le reste ne sert à rien : « encore faut-il ». « Encore que » signifie « bien que » : il n’entraîne pas d’inversion et demande le subjonctif, « encore qu’il faille »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

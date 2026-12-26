@@ -1,0 +1,85 @@
+{
+  "id": "dictation-b1-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 4,
+  "seconds": 720,
+  "theme": {
+    "en": "A story with a smile: an unexpected dinner in the flat upstairs",
+    "fr": "Une histoire qui fait sourire : un dîner imprévu à l’étage du dessus"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a round cream table seen from slightly above, a large steaming coral pot of rice in the middle, five cobalt plates that do not match, two halves of a saffron orange, a folded apron on the back of a chair, five different chairs pulled close together, warm lamp light. One short headline in bold cream letters at the top: \"À L’IMPROVISTE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un repas chez les voisins",
+  "text": "Tous les samedis, | les voisins du dessus | faisaient un bruit terrible. | Un soir, | Tomás, | qui voulait dormir, | est monté leur dire | ce qu’il en pensait. | Nadia lui a ouvert, | un tablier autour du cou. | « Vous tombez bien, | le riz est cuit ! » | Avant de pouvoir protester, | il était assis | entre Ousmane et deux enfants bavards, | devant une assiette fumante. | Tout sentait le gingembre et l’orange. | On lui a posé mille questions, | puis on a chanté. | À minuit, | c’était lui qui riait le plus fort. | En redescendant, | il s’est dit | qu’il aurait dû se fâcher | bien plus tôt.",
+  "given": [
+    "Tomás",
+    "Nadia",
+    "Ousmane"
+  ],
+  "traps": [
+    {
+      "word": "Tous les samedis",
+      "why": {
+        "en": "The days of the week are nouns: they take an s in the plural. « Tous » agrees with « les samedis », masculine plural.",
+        "fr": "Les jours de la semaine sont des noms : ils prennent un s au pluriel. « Tous » s’accorde avec « les samedis », au masculin pluriel."
+      }
+    },
+    {
+      "word": "faisaient",
+      "why": {
+        "en": "We hear « fe », but we write « fai- », as in « faire ». The subject is « les voisins », a plural, so the verb ends in -aient.",
+        "fr": "On entend « fe », mais on écrit « fai- », comme dans « faire ». Le sujet est « les voisins », un pluriel : le verbe se termine par -aient."
+      }
+    },
+    {
+      "word": "leur dire",
+      "why": {
+        "en": "Before a verb, « leur » means « à eux » or « à elles » and never takes an s. It is the plural of « lui »: « lui dire », « leur dire ».",
+        "fr": "Devant un verbe, « leur » veut dire « à eux » ou « à elles » et ne prend jamais de s. C’est le pluriel de « lui » : « lui dire », « leur dire »."
+      }
+    },
+    {
+      "word": "cou",
+      "why": {
+        "en": "The part of the body has nothing after the u. « Un coup », with a silent p, is a knock; « un coût », with a t, is a price.",
+        "fr": "La partie du corps ne prend rien après le u. « Un coup », avec un p muet, est un choc ; « un coût », avec un t, est un prix."
+      }
+    },
+    {
+      "word": "cuit",
+      "why": {
+        "en": "The participle of « cuire » ends with a silent t. You hear it in the feminine: « la viande est cuite ».",
+        "fr": "Le participe de « cuire » se termine par un t muet. On l’entend au féminin : « la viande est cuite »."
+      }
+    },
+    {
+      "word": "bavards",
+      "why": {
+        "en": "The d is silent, but you hear it in the feminine, « bavarde ». The s is there because there are two children.",
+        "fr": "Le d ne s’entend pas, mais on l’entend au féminin, « bavarde ». Le s est là parce qu’il y a deux enfants."
+      }
+    },
+    {
+      "word": "aurait dû",
+      "why": {
+        "en": "« Dû », from « devoir », takes a circumflex accent, so that we do not mix it up with « du », as in « les voisins du dessus ».",
+        "fr": "« Dû », du verbe « devoir », prend un accent circonflexe : on ne le confond pas avec « du », comme dans « les voisins du dessus »."
+      }
+    },
+    {
+      "word": "se fâcher",
+      "why": {
+        "en": "After « il aurait dû », the second verb is in the infinitive, in -er. Try « partir »: « il aurait dû partir ».",
+        "fr": "Après « il aurait dû », le deuxième verbe est à l’infinitif, en -er. Essayez avec « partir » : « il aurait dû partir »."
+      }
+    },
+    {
+      "word": "plus tôt",
+      "why": {
+        "en": "In two words, it is the opposite of « plus tard », and that is the meaning here. « Plutôt », in one word, means “rather”.",
+        "fr": "En deux mots, c’est le contraire de « plus tard », et c’est bien le sens ici. « Plutôt », en un seul mot, veut dire « de préférence »."
+      }
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-b2-1",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "B2",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "Words of work, health, media and debate, and the tone that suits each person",
+  "fr": "Les mots du travail, de la santé, des médias et du débat, et le ton qui convient à chacun"
+ },
+ "cover": "An open toolbox seen from above, each tool lying in a hollow cut exactly to its shape: a cobalt spanner, a coral hammer, a cream ruler; one hollow in the shape of a key is empty and the saffron key stands beside it; around the box, a rolled blank newspaper, a small briefcase and a green leaf made of paper. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"MOTS CHOISIS\". No people, no logo, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Trouvez la partie où un mot est mal choisi, par son sens, sa construction ou son registre.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "museum",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Pour l’accueil du musée,]] [[nous cherchons une personne versatile,]] [[capable de renseigner les visiteurs]] [[et de tenir la caisse]].",
+       "answer": 1,
+       "fix": "nous cherchons une personne polyvalente",
+       "point": {
+        "en": "A false friend: versatile",
+        "fr": "Un faux ami : versatile"
+       },
+       "why": {
+        "en": "In French, « versatile » is a criticism: it is said of a person who keeps changing their mind. The English meaning is criticised, in Canada too. Somebody who can do several jobs is « polyvalent ».",
+        "fr": "« Versatile » est un reproche : on le dit d’une personne qui change sans cesse d’avis. Le sens anglais est critiqué, au Canada aussi. Quelqu’un qui sait remplir plusieurs tâches est « polyvalent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "internet",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Je ne fais plus confidence]] [[aux avis laissés en ligne]] [[depuis que j’ai découvert]] [[que beaucoup étaient faux]].",
+       "answer": 0,
+       "fix": "Je ne fais plus confiance",
+       "point": {
+        "en": "Confiance or confidence",
+        "fr": "Confiance ou confidence"
+       },
+       "why": {
+        "en": "« Faire confiance à »: to trust. « Une confidence » is a secret that you tell somebody: « elle m’a fait une confidence ».",
+        "fr": "« Faire confiance à », c’est croire quelqu’un ou quelque chose. « Une confidence », c’est un secret que l’on raconte : « elle m’a fait une confidence »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "economy",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Après deux années de crise,]] [[les agences immobilières]] [[ne s’attendaient pas d’une reprise]] [[aussi rapide des ventes]].",
+       "answer": 2,
+       "fix": "ne s’attendaient pas à une reprise",
+       "point": {
+        "en": "Verbs and their preposition",
+        "fr": "Les verbes et leur préposition"
+       },
+       "why": {
+        "en": "« S’attendre » is built with « à », and the pronoun is « y »: « je ne m’y attendais pas ». Do not mix it up with « attendre quelque chose de quelqu’un », to expect something from somebody.",
+        "fr": "« S’attendre » se construit avec « à », et le pronom est « y » : « je ne m’y attendais pas ». Ne le confondez pas avec « attendre quelque chose de quelqu’un »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "job search",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Titulaire d’un master en gestion,]] [[je souhaiterais mettre]] [[mes compétences]] [[au service de votre boîte]].",
+       "answer": 3,
+       "fix": "au service de votre entreprise",
+       "point": {
+        "en": "The register of a cover letter",
+        "fr": "Le registre de la lettre de motivation"
+       },
+       "why": {
+        "en": "« Une boîte », for a company, is a familiar word: fine between colleagues, not in a letter where you write « je souhaiterais ». Say « entreprise » or « société ».",
+        "fr": "« Une boîte », pour une entreprise, est un mot familier : il passe entre collègues, pas dans une lettre où l’on écrit « je souhaiterais ». On dit « entreprise » ou « société »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Le jury a discerné]] [[le premier prix]] [[à une lycéenne de Dakar]] [[pour son film sur la pêche]].",
+       "answer": 0,
+       "fix": "Le jury a décerné",
+       "point": {
+        "en": "Words that look alike: décerner, discerner",
+        "fr": "Des mots qui se ressemblent : décerner, discerner"
+       },
+       "why": {
+        "en": "« Décerner » un prix, une médaille: to award it. « Discerner »: to make something out, with the eyes or the mind, « discerner une lumière dans le brouillard ».",
+        "fr": "« Décerner » un prix, une médaille, c’est l’attribuer. « Discerner », c’est distinguer par la vue ou par l’esprit : « discerner une lumière dans le brouillard »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "local shops",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Faute de clients, une librairie de Trois-Rivières **a mis la clé sous la porte**.",
+       "options": [
+        "a cessé son activité",
+        "a changé de propriétaire",
+        "a réduit ses horaires",
+        "a pris quelques vacances"
+       ],
+       "point": {
+        "en": "An idiom of business life",
+        "fr": "Une expression de la vie économique"
+       },
+       "why": {
+        "en": "« Mettre la clé sous la porte »: to close for good, most often for lack of money. The clue is « faute de clients ». Shorter opening hours would leave the bookshop alive.",
+        "fr": "« Mettre la clé sous la porte », c’est fermer définitivement, le plus souvent faute d’argent. L’indice est « faute de clients ». Avec des horaires réduits, la librairie existerait encore."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "mountain rescue",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Les randonneurs sont sains et saufs : le succès du sauvetage **tient à** la rapidité des secours.",
+       "options": [
+        "s’explique par",
+        "se mesure à",
+        "passe avant",
+        "se limite à"
+       ],
+       "point": {
+        "en": "The meanings of tenir à",
+        "fr": "Les sens de tenir à"
+       },
+       "why": {
+        "en": "With a thing as its subject, « tenir à » gives the cause: the rescue succeeded because help came fast. With a person, it means to care about: « je tiens à mes amis ».",
+        "fr": "Quand le sujet est une chose, « tenir à » donne la cause : le sauvetage a réussi parce que les secours ont été rapides. Avec une personne, il exprime l’attachement : « je tiens à mes amis »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "transport",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Les experts ne s’entendent pas sur l’origine de la panne ; **quoi qu’il en soit**, la ligne restera fermée jusqu’à lundi.",
+       "options": [
+        "de toute façon",
+        "par conséquent",
+        "à première vue",
+        "dans ce cas"
+       ],
+       "point": {
+        "en": "Setting a discussion aside",
+        "fr": "Mettre fin à une discussion"
+       },
+       "why": {
+        "en": "« Quoi qu’il en soit »: whatever the truth is, the result is the same. « Par conséquent » would say that the line is closed because the experts disagree.",
+        "fr": "« Quoi qu’il en soit » : peu importe la vérité, le résultat est le même. « Par conséquent » voudrait dire que la ligne est fermée parce que les experts ne s’entendent pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "meetings",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« Il est 18 h, mesdames et messieurs : la séance **est levée**. »",
+       "options": [
+        "est terminée",
+        "est ouverte",
+        "est reportée",
+        "est complète"
+       ],
+       "point": {
+        "en": "The formal words of a meeting",
+        "fr": "Les formules d’une assemblée"
+       },
+       "why": {
+        "en": "« La séance est levée »: these are the words that end a meeting. To begin it, one says « la séance est ouverte ». « Reporter » a meeting is to hold it another day.",
+        "fr": "« La séance est levée » : c’est la formule qui met fin à une réunion. Pour la commencer, on dit « la séance est ouverte ». La « reporter », c’est la tenir un autre jour."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "health",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Après une mauvaise grippe, notre voisine **se remet** peu à peu.",
+       "options": [
+        "se rétablit",
+        "se soigne",
+        "s’affaiblit",
+        "s’impatiente"
+       ],
+       "point": {
+        "en": "Getting better",
+        "fr": "Retrouver la santé"
+       },
+       "why": {
+        "en": "« Se remettre », « se rétablir »: to get one’s health back. « Se soigner » is what you do before that: medicine, rest, hot drinks. A person can do all that and still be ill.",
+        "fr": "« Se remettre », « se rétablir », c’est retrouver la santé. « Se soigner », c’est ce qu’on fait pour y arriver : médicaments, repos, boissons chaudes. On peut se soigner et rester malade."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient par son sens et par son ton.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "job offer",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Une entreprise vous propose un poste. Vous le refusez par écrit, mais vous voulez garder de bonnes relations :",
+       "options": [
+        "Je ne peux pas donner suite à votre offre, mais j’aimerais rester en contact.",
+        "Je donne volontiers suite à votre offre et j’aimerais rejoindre votre équipe.",
+        "Votre offre ne me branche pas des masses, mais j’aimerais rester en contact.",
+        "Votre offre n’est pas à la hauteur de mon talent, mais restons en contact."
+       ],
+       "point": {
+        "en": "Refusing politely",
+        "fr": "Refuser avec politesse"
+       },
+       "why": {
+        "en": "« Donner suite à » une offre: to say yes to it; « ne pas donner suite » is the polite way to refuse. « Ça ne me branche pas » is familiar, and to say that the offer is not « à la hauteur de mon talent » is arrogant.",
+        "fr": "« Donner suite à » une offre, c’est y répondre favorablement ; « ne pas donner suite » est la façon polie de refuser. « Ça ne me branche pas » est familier, et juger l’offre indigne de son « talent » est arrogant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Votre voisin, un monsieur âgé, tousse depuis deux semaines. Vous lui conseillez avec tact de voir un médecin :",
+       "options": [
+        "À votre place, je consulterais pour cette toux.",
+        "À votre place, j’ausculterais cette toux.",
+        "Faut pas traîner, foncez chez le toubib !",
+        "Consultez donc, cette toux me casse les oreilles !"
+       ],
+       "point": {
+        "en": "Consulter or ausculter",
+        "fr": "Consulter ou ausculter"
+       },
+       "why": {
+        "en": "« Consulter », used alone, means to see a doctor. « Ausculter » is what the doctor does, listening to your heart and lungs. « Toubib », « foncez » and « faut pas » are familiar, and « casser les oreilles » is a complaint, not advice.",
+        "fr": "« Consulter », employé seul, veut dire aller voir un médecin. « Ausculter », c’est ce que fait le médecin quand il écoute le cœur et les poumons. « Toubib », « foncez » et « faut pas » sont familiers, et « casser les oreilles » est un reproche, pas un conseil."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "press",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Le journal local a publié un numéro de téléphone erroné pour votre association. Vous écrivez à la rédaction :",
+       "options": [
+        "Je vous prie de bien vouloir publier un rectificatif.",
+        "Je vous prie de bien vouloir publier un corrigé.",
+        "Ce serait sympa de publier un truc pour rattraper le coup.",
+        "Publiez un rectificatif demain, ou vous aurez de mes nouvelles."
+       ],
+       "point": {
+        "en": "Asking a newspaper for a correction",
+        "fr": "Demander une correction à un journal"
+       },
+       "why": {
+        "en": "A newspaper that made a mistake publishes « un rectificatif ». « Un corrigé » gives the answers of an exercise. « Un truc » and « rattraper le coup » are familiar, and « vous aurez de mes nouvelles » is a threat.",
+        "fr": "Un journal qui s’est trompé publie « un rectificatif ». « Un corrigé » donne les réponses d’un exercice. « Un truc » et « rattraper le coup » sont familiers, et « vous aurez de mes nouvelles » est une menace."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "friends",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Un ami proche a passé son samedi à vous aider à déménager. Vous lui dites :",
+       "options": [
+        "Merci mille fois, je te revaudrai ça !",
+        "Merci mille fois, tu me revaudras ça !",
+        "Merci mille fois, tu me le paieras !",
+        "Je te prie d’agréer mes sincères remerciements."
+       ],
+       "point": {
+        "en": "Thanking a friend",
+        "fr": "Remercier un ami"
+       },
+       "why": {
+        "en": "« Je te revaudrai ça »: I will do the same for you one day. With « tu me revaudras ça », your friend would owe you something. « Tu me le paieras » is a threat, and « je te prie d’agréer » sounds like an official letter.",
+        "fr": "« Je te revaudrai ça » : un jour, je te rendrai le même service. Avec « tu me revaudras ça », c’est l’ami qui aurait une dette. « Tu me le paieras » est une menace, et « je te prie d’agréer » sent la lettre officielle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "debate",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Devant le conseil d’administration, vous êtes du même avis qu’une collègue et vous voulez compléter ses propos :",
+       "options": [
+        "Je rejoins ma collègue et j’ajouterai un argument.",
+        "Je me démarque de ma collègue et j’ajouterai un argument.",
+        "Je rends la parole à ma collègue et j’ajouterai un argument.",
+        "Ma collègue a tout bon, et j’ai encore un truc à dire."
+       ],
+       "point": {
+        "en": "Agreeing in a formal debate",
+        "fr": "Marquer son accord dans un débat"
+       },
+       "why": {
+        "en": "« Rejoindre quelqu’un », in a discussion: to share their opinion. « Se démarquer de » is the opposite: to show that you think differently. « Rendre la parole » to a colleague is to let her speak again. « Avoir tout bon » and « un truc » are too familiar here.",
+        "fr": "« Rejoindre quelqu’un », dans une discussion, c’est partager son avis. « Se démarquer de », au contraire, c’est montrer qu’on pense autrement. « Rendre la parole » à une collègue, c’est la laisser parler de nouveau. « Avoir tout bon » et « un truc » sont trop familiers ici."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "sport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Elle a ___ la difficulté du parcours : elle pensait courir deux heures, il lui en a fallu quatre.",
+       "options": [
+        "sous-estimé",
+        "surestimé",
+        "sous-entendu",
+        "surchargé"
+       ],
+       "point": {
+        "en": "The prefixes sous- and sur-",
+        "fr": "Les préfixes sous- et sur-"
+       },
+       "why": {
+        "en": "« Sous- » says not enough, « sur- » says too much. The course was harder than she thought: she « a sous-estimé » the difficulty. « Sous-entendre » is to suggest something without saying it.",
+        "fr": "« Sous- » veut dire pas assez, « sur- » veut dire trop. Le parcours était plus dur qu’elle ne le croyait : elle « a sous-estimé » la difficulté. « Sous-entendre », c’est laisser comprendre sans dire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "media",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Reprise par toutes les radios, la rumeur s’est ___ comme une traînée de poudre.",
+       "options": [
+        "répandue",
+        "déployée",
+        "étalée",
+        "déversée"
+       ],
+       "point": {
+        "en": "How news travels",
+        "fr": "La circulation des nouvelles"
+       },
+       "why": {
+        "en": "A rumour, a smell or a piece of news « se répand ». « Comme une traînée de poudre »: very fast, like fire along a line of gunpowder. « Se déployer » is for wings, a sail or troops.",
+        "fr": "Une rumeur, une odeur, une nouvelle « se répand ». « Comme une traînée de poudre » : très vite, comme le feu le long d’une ligne de poudre. « Se déployer » se dit des ailes, d’une voile ou de troupes."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "business",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès sa première année, la jeune entreprise lyonnaise a ___ un chiffre d’affaires de deux millions d’euros.",
+       "options": [
+        "réalisé",
+        "fabriqué",
+        "remporté",
+        "exécuté"
+       ],
+       "point": {
+        "en": "Verbs that go with money words",
+        "fr": "Les verbes qui vont avec les mots de l’argent"
+       },
+       "why": {
+        "en": "One « réalise » un chiffre d’affaires, un bénéfice, des économies. One « remporte » a contract or a match and « exécute » an order. « Le chiffre d’affaires » is the total of the sales, not the profit.",
+        "fr": "On « réalise » un chiffre d’affaires, un bénéfice, des économies. On « remporte » un contrat ou un match, on « exécute » un ordre. « Le chiffre d’affaires » est le total des ventes, pas le bénéfice."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "administration",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Votre demande ne ___ pas de notre service : adressez-vous à la mairie.",
+       "options": [
+        "relève",
+        "concerne",
+        "convient",
+        "regarde"
+       ],
+       "point": {
+        "en": "Saying who is in charge",
+        "fr": "Dire qui est compétent"
+       },
+       "why": {
+        "en": "« Relever de »: to be the business of, « cela relève de la mairie ». The little word « de » decides: « concerner » and « regarder » have a direct object, « cela ne nous concerne pas ».",
+        "fr": "« Relever de », c’est être de la compétence de : « cela relève de la mairie ». Le petit mot « de » décide : « concerner » et « regarder » ont un complément direct, « cela ne nous concerne pas »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "environment",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La sécheresse de ce printemps aura de lourdes ___ sur les récoltes de l’été.",
+       "options": [
+        "répercussions",
+        "suites",
+        "causes",
+        "charges"
+       ],
+       "point": {
+        "en": "Speaking of effects",
+        "fr": "Parler des effets"
+       },
+       "why": {
+        "en": "« Avoir des répercussions sur »: to have effects, often far away or later. « Les suites » of an event are not followed by « sur ». The drought is itself the cause: the harvest suffers the effects.",
+        "fr": "« Avoir des répercussions sur », c’est produire des effets, souvent plus loin ou plus tard. « Les suites » d’un événement ne se construisent pas avec « sur ». La sécheresse est elle-même la cause : la récolte en subit les effets."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "listening-delf-b1-1",
+  "skill": "listening",
+  "exam": "delf",
+  "level": "B1",
+  "n": 1,
+  "seconds": 1200,
+  "theme": {
+    "en": "A vegetable garden between neighbours, a chef in a school, night trains",
+    "fr": "Un potager entre voisins, un chef à l’école, les trains de nuit"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded cobalt radio with a saffron dial, a coral watering can, a cream cooking pot with a lid, and a small cobalt night-train carriage with two glowing saffron windows, arranged like a tidy still life with soft studio light. One short headline in bold cream letters: \"ON ÉCOUTE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1 – A conversation", "fr": "Exercice 1 – Une conversation" },
+      "say": "Vous écoutez une conversation. Lisez les questions, écoutez le document puis répondez.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "town life",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "none",
+            "scene": { "en": "Two friends, Inès and Malik, meet on a Monday", "fr": "Deux amis, Inès et Malik, se retrouvent un lundi" },
+            "lines": [
+              { "v": "m2", "t": "Salut Inès ! Dis donc, tu as l’air épuisée. Tu es sortie hier soir ?" },
+              { "v": "f1", "t": "Salut Malik ! Pas du tout. J’ai passé le week-end à retourner la terre derrière mon immeuble, avec six voisins. J’ai mal partout, mais je suis ravie." },
+              { "v": "m2", "t": "Toi, tu jardines ? Même tes plantes vertes meurent au bout d’un mois !" },
+              { "v": "f1", "t": "Justement, je ne suis pas toute seule. On crée un potager partagé. Tu te souviens du terrain où les gens abandonnaient leurs vieux meubles ? Eh bien, cet été, il y aura des légumes à la place." },
+              { "v": "m2", "t": "Et ça t’est venu comment, cette idée ?" },
+              { "v": "f1", "t": "Par hasard ! J’avais appelé la mairie pour me plaindre de la saleté. Et là, l’employée m’a expliqué que la ville prêtait ce genre de terrain aux habitants qui avaient un projet. J’ai raccroché, et je suis allée frapper chez les voisins." },
+              { "v": "m2", "t": "Et tout le monde était d’accord ?" },
+              { "v": "f1", "t": "Oh non ! À la première réunion, certains avaient peur pour leur place de parking, mais ça s’est vite arrangé : on n’y touche pas. Le vrai problème, c’était l’eau. Qui allait payer ? On en a discuté pendant deux heures ! Finalement, on va récupérer la pluie qui tombe sur le toit." },
+              { "v": "m2", "t": "Pas bête ! Et les légumes, vous les partagez comment ? Celui qui travaille le plus en prend le plus ?" },
+              { "v": "f1", "t": "Non, on n’a pas envie de compter les heures. Chacun prendra ce qu’il lui faut, et avec le reste, on fera une grande soupe pour le quartier." },
+              { "v": "m2", "t": "Ça, je demande à voir…" },
+              { "v": "f1", "t": "Moi aussi, j’avais des doutes ! Tiens, les ados de l’immeuble, par exemple : je pensais qu’ils se moqueraient de nous. Eh bien, samedi, ils sont arrivés les premiers, et ils ont porté les sacs les plus lourds. Je n’en revenais pas !" },
+              { "v": "m2", "t": "Bon, tu m’as presque convaincu. Par contre, ne me demande pas de creuser, avec mon dos !" },
+              { "v": "f1", "t": "Dommage, on a besoin de bras…" },
+              { "v": "m2", "t": "Attends ! Il me reste des planches de ma terrasse. Je pourrais vous fabriquer un grand coffre pour les outils." },
+              { "v": "f1", "t": "Ce serait génial ! Pour l’instant, ils sont dans ma cave, et je dois descendre à chaque fois." },
+              { "v": "m2", "t": "Alors je passe samedi matin prendre les mesures." },
+              { "v": "f1", "t": "Parfait ! Et je te paierai en courgettes." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Pourquoi Inès est-elle fatiguée ?",
+              "options": ["Elle a fait un travail physique.", "Elle a passé la soirée dehors.", "Elle a transporté de vieux meubles."],
+              "points": 1,
+              "why": {
+                "en": "Inès spent the weekend « à retourner la terre », digging the ground, and she aches all over. Going out the evening before is only Malik’s guess, and she answers « Pas du tout ».",
+                "fr": "Inès a passé le week-end « à retourner la terre » et elle a mal partout. La sortie de la veille est seulement une supposition de Malik : elle lui répond « Pas du tout »."
+              }
+            },
+            {
+              "q": "Comment Inès a-t-elle eu l’idée de ce projet ?",
+              "options": ["En téléphonant pour signaler un problème.", "En discutant avec les gens de son immeuble.", "En découvrant le potager d’un autre quartier."],
+              "points": 1.5,
+              "why": {
+                "en": "She had called the town hall « pour me plaindre de la saleté », and the employee told her about the land. She only spoke to her neighbours afterwards: « je suis allée frapper chez les voisins ».",
+                "fr": "Elle avait appelé la mairie « pour me plaindre de la saleté », et l’employée lui a parlé du prêt de terrains. Elle est allée voir ses voisins seulement après cet appel."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a posé le plus de difficultés à la première réunion ?",
+              "options": ["Le coût de l’arrosage.", "Le manque de stationnement.", "Le choix des légumes."],
+              "points": 1,
+              "why": {
+                "en": "« Le vrai problème, c’était l’eau. Qui allait payer ? » : the neighbours talked about it for two hours. The fear for the parking spaces « s’est vite arrangé ».",
+                "fr": "« Le vrai problème, c’était l’eau. Qui allait payer ? » : les voisins en ont parlé pendant deux heures. Pour les places de parking, tout « s’est vite arrangé »."
+              }
+            },
+            {
+              "q": "Comment les légumes seront-ils partagés entre les voisins ?",
+              "options": ["Chacun se servira selon ses besoins.", "Chacun en aura selon ses heures de travail.", "Chacun recevra la même quantité."],
+              "points": 1,
+              "why": {
+                "en": "« Chacun prendra ce qu’il lui faut » : everyone takes what they need. Sharing according to the work done is Malik’s idea, and Inès says no: « on n’a pas envie de compter les heures ».",
+                "fr": "« Chacun prendra ce qu’il lui faut », donc selon ses besoins. Le partage selon le travail est une idée de Malik, et Inès la refuse : « on n’a pas envie de compter les heures »."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a étonné Inès samedi ?",
+              "options": ["L’aide des plus jeunes.", "Les moqueries des adolescents.", "Le nombre de voisins présents."],
+              "points": 1,
+              "why": {
+                "en": "The teenagers « sont arrivés les premiers » and carried the heaviest bags: « Je n’en revenais pas ! » means that she could hardly believe it. She expected them to laugh at the project, but they did not.",
+                "fr": "Les adolescents « sont arrivés les premiers » et ont porté les sacs les plus lourds : « Je n’en revenais pas ! » exprime une grande surprise. Elle s’attendait à des moqueries, mais il n’y en a pas eu."
+              }
+            },
+            {
+              "q": "Que propose Malik à la fin de la conversation ?",
+              "options": ["De construire un meuble de rangement.", "De prêter ses outils de jardinage.", "De venir creuser avec les voisins."],
+              "points": 1.5,
+              "why": {
+                "en": "Malik wants to « fabriquer un grand coffre pour les outils », with the boards he has left. The neighbours already have tools, and he refuses to dig because of his back.",
+                "fr": "Malik veut « fabriquer un grand coffre pour les outils » avec les planches qui lui restent. Les voisins ont déjà des outils, et il refuse de creuser à cause de son dos."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2 – A radio programme", "fr": "Exercice 2 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "work",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme about jobs: a chef in a school canteen", "fr": "Une émission sur les métiers : un chef dans une cantine scolaire" },
+            "lines": [
+              { "v": "f4", "t": "Bonjour à tous, et bienvenue dans « Côté coulisses ». Aujourd’hui, nous poussons la porte d’une cantine scolaire de Marseille, avec son chef, Joseph Almeida. Joseph, on vous a connu ailleurs…" },
+              { "v": "m3", "t": "Oui, j’ai tenu un restaurant près du port pendant vingt-cinq ans. Quand je l’ai vendu pour venir ici, tout le monde m’a cru malade ! Pourtant, j’étais en pleine forme." },
+              { "v": "f4", "t": "Alors, pourquoi ce choix ? Pas pour le salaire, j’imagine…" },
+              { "v": "m3", "t": "Ah non, je gagne moins ! Mais avant, je rentrais tous les soirs à une heure du matin. Un jour, ma femme m’a montré les photos de l’année : les fêtes, les vacances… Je n’étais sur aucune. Ça m’a fait un choc." },
+              { "v": "f4", "t": "Et vos débuts à l’école ? Préparer trois cents repas, ça doit faire peur !" },
+              { "v": "m3", "t": "Les quantités, on s’y habitue vite. Non, le plus dur, c’étaient les commentaires ! Au restaurant, un client déçu ne dit rien : il ne revient pas, c’est tout. Un enfant de sept ans, lui, il vous regarde et il vous dit : « Elle n’est pas bonne, ta soupe. » Au début, je le prenais mal." },
+              { "v": "f4", "t": "Et comment leur faites-vous aimer les légumes ?" },
+              { "v": "m3", "t": "Un collègue me conseillait de les cacher dans la sauce. J’ai refusé, je ne veux pas mentir aux enfants. Alors, chaque jeudi, un petit groupe vient en cuisine avec moi. Et croyez-moi, celui qui a épluché les carottes le matin, il les mange à midi !" },
+              { "v": "f4", "t": "À côté de vous, il y a Lucie, vingt-deux ans, votre stagiaire. Lucie, une cantine, c’était votre premier choix ?" },
+              { "v": "f2", "t": "Oui, et mes camarades de l’école hôtelière ont bien rigolé ! Eux, ils rêvent tous de grands restaurants. Mais là-bas, j’aurais coupé des oignons pendant six mois. Ici, je passe les commandes, je prépare les menus, je discute avec les producteurs… Je ne m’ennuie jamais." },
+              { "v": "f4", "t": "Joseph, pour finir, vous avez des projets ?" },
+              { "v": "m3", "t": "On me propose souvent d’ouvrir un nouveau restaurant : c’est non. On me demande aussi d’écrire mes recettes, mais je n’ai pas la patience. Ce que je prépare, c’est un déjeuner par mois où les parents viendront manger à la table de leurs enfants. Ils verront que la cantine a bien changé !" },
+              { "v": "f4", "t": "Merci à tous les deux, et bon appétit !" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que faisait Joseph avant de travailler à l’école ?",
+              "options": ["Il avait son propre établissement.", "Il vendait du poisson sur le port.", "Il donnait des cours de cuisine."],
+              "points": 1,
+              "why": {
+                "en": "« J’ai tenu un restaurant près du port pendant vingt-cinq ans » : he ran his own restaurant, which he then sold. The port only tells us where it was.",
+                "fr": "« J’ai tenu un restaurant près du port pendant vingt-cinq ans » : ce restaurant était à lui, puisqu’il l’a vendu. Le port indique seulement l’endroit."
+              }
+            },
+            {
+              "q": "Pour quelle raison Joseph a-t-il changé de travail ?",
+              "options": ["Pour passer plus de temps en famille.", "Pour gagner un peu plus d’argent.", "Pour s’occuper de sa santé."],
+              "points": 1.5,
+              "why": {
+                "en": "He came home at one in the morning, and he was in none of the family photos: « Je n’étais sur aucune. » People thought he was ill, but he was « en pleine forme », and he earns less than before.",
+                "fr": "Il rentrait à une heure du matin et il n’apparaissait pas sur les photos de famille : « Je n’étais sur aucune. » On l’a cru malade, mais il était « en pleine forme », et il gagne moins qu’avant."
+              }
+            },
+            {
+              "q": "Qu’est-ce qui a été le plus difficile pour Joseph au début ?",
+              "options": ["Accepter les critiques des élèves.", "Cuisiner pour beaucoup de monde.", "S’habituer à de nouveaux horaires."],
+              "points": 1.5,
+              "why": {
+                "en": "« Le plus dur, c’étaient les commentaires ! » : children say directly what they think, and he took it badly. As for the large quantities, « on s’y habitue vite ».",
+                "fr": "« Le plus dur, c’étaient les commentaires ! » : les enfants disent directement ce qu’ils pensent, et il le prenait mal. Quant aux grandes quantités, « on s’y habitue vite »."
+              }
+            },
+            {
+              "q": "Que fait Joseph pour que les enfants mangent des légumes ?",
+              "options": ["Il prépare les repas avec certains d’entre eux.", "Il mélange les légumes avec une très bonne sauce.", "Il leur explique que c’est bon pour la santé."],
+              "points": 1.5,
+              "why": {
+                "en": "« Chaque jeudi, un petit groupe vient en cuisine avec moi », and the children eat what they have peeled. Hiding vegetables in the sauce was a colleague’s advice, and he refused it.",
+                "fr": "« Chaque jeudi, un petit groupe vient en cuisine avec moi », et les enfants mangent ce qu’ils ont épluché. Cacher les légumes dans la sauce est le conseil d’un collègue, et Joseph l’a refusé."
+              }
+            },
+            {
+              "q": "Comment les camarades de Lucie ont-ils réagi à son choix ?",
+              "options": ["Ils se sont moqués d’elle.", "Ils ont voulu faire comme elle.", "Ils se sont inquiétés pour elle."],
+              "points": 1,
+              "why": {
+                "en": "They « ont bien rigolé »: they had a good laugh at her choice. They did not want to do the same, because they all dream « de grands restaurants ».",
+                "fr": "Ils « ont bien rigolé », c’est-à-dire qu’ils ont ri de son choix. Ils n’ont pas eu envie de faire comme elle : ils rêvent tous « de grands restaurants »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Lucie apprécie dans son stage ?",
+              "options": ["Elle a des tâches variées.", "Elle rencontre de grands chefs.", "Elle a moins de travail qu’ailleurs."],
+              "points": 1,
+              "why": {
+                "en": "Orders, menus, talks with the producers: she does many different things and « je ne m’ennuie jamais ». The big restaurants are her classmates’ dream, not her placement.",
+                "fr": "Les commandes, les menus, les discussions avec les producteurs : elle fait des choses très différentes et ne s’ennuie jamais. Les grands restaurants sont le rêve de ses camarades, pas son stage."
+              }
+            },
+            {
+              "q": "Quel est le projet de Joseph ?",
+              "options": ["Inviter les familles à partager un repas.", "Publier un livre avec ses meilleures recettes.", "Ouvrir un nouveau restaurant à Marseille."],
+              "points": 1.5,
+              "why": {
+                "en": "He is preparing « un déjeuner par mois où les parents viendront manger » with their children. People suggest a restaurant or written recipes, but he says no to both.",
+                "fr": "Il prépare « un déjeuner par mois où les parents viendront manger » avec leurs enfants. On lui propose un restaurant ou un recueil de recettes, mais il refuse les deux."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3 – A radio programme", "fr": "Exercice 3 – Une émission de radio" },
+      "say": "Vous écoutez la radio. Lisez les questions, écoutez le document puis répondez.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B1",
+          "topic": "transport",
+          "plays": 2,
+          "before": 60,
+          "after": 60,
+          "doc": {
+            "kind": "audio",
+            "effect": "radio",
+            "scene": { "en": "A radio programme about travel: the return of night trains", "fr": "Une émission sur les voyages : le retour des trains de nuit" },
+            "lines": [
+              { "v": "m4", "t": "Il est dix heures, vous écoutez « D’un lieu à l’autre ». On les croyait condamnés, et pourtant, les trains de nuit reviennent un peu partout en Europe. Sur certaines lignes, il faut même réserver des semaines à l’avance ! J’en parle avec Hélène Vasseur, géographe, et Yanis Benali, qui travaille à bord. Hélène, pourquoi avaient-ils presque disparu ?" },
+              { "v": "f3", "t": "On accuse souvent les vols bon marché. Ils ont joué un rôle, bien sûr, mais ce n’est pas l’essentiel. Les wagons avaient trente ou quarante ans. Il fallait en acheter d’autres, et personne ne voulait payer." },
+              { "v": "m4", "t": "Et qui prend ces trains, aujourd’hui ? Des étudiants, des nostalgiques ?" },
+              { "v": "f3", "t": "C’est ce que je croyais avant mon enquête ! Mais sur deux cents passagers interrogés, plus de la moitié avaient une réunion le lendemain matin." },
+              { "v": "m4", "t": "Et ils font ce choix pour la planète ?" },
+              { "v": "f3", "t": "Ils en parlent rarement. Non, ce qu’ils me répètent, c’est : « Je ferme les yeux dans une ville, je les ouvre dans une autre, et j’ai toute ma journée devant moi. »" },
+              { "v": "m4", "t": "Yanis, vous, la nuit, vous contrôlez les billets ?" },
+              { "v": "m1", "t": "Oh, ça, c’est fini en une heure ! Après, il y a ceux qui n’arrivent pas à dormir, ceux qui ont peur de rater leur arrêt… Alors je m’assois, on discute, parfois jusqu’à l’aube. C’est ça, mon vrai métier." },
+              { "v": "m4", "t": "Vous avez un souvenir particulier ?" },
+              { "v": "m1", "t": "Oui ! Un hiver, la neige nous a bloqués pendant six heures en pleine campagne. Je m’attendais à des cris. Eh bien, les gens ont sorti leurs sandwichs, quelqu’un a pris sa guitare, et à la fin, certains étaient presque déçus de repartir !" },
+              { "v": "m4", "t": "Hélène, qu’est-ce qu’il faudrait encore améliorer ?" },
+              { "v": "f3", "t": "Les lits sont devenus confortables, et les prix me semblent corrects. Mais pour traverser trois pays, il faut parfois acheter trois billets, sur trois sites différents. Là, franchement, beaucoup de gens abandonnent !" },
+              { "v": "m4", "t": "Le message est passé ! Merci à vous deux. Et vous, chers auditeurs, racontez-nous vos nuits en train sur notre site." }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Que dit le présentateur à propos des trains de nuit ?",
+              "options": ["Ils ont de nouveau du succès.", "Ils vont bientôt disparaître.", "Ils coûtent de plus en plus cher."],
+              "points": 1,
+              "why": {
+                "en": "They « reviennent un peu partout en Europe », and on some lines you must book weeks ahead. People believed they were finished, but « pourtant » shows that this was wrong.",
+                "fr": "Ils « reviennent un peu partout en Europe », et il faut parfois réserver des semaines à l’avance. On les croyait condamnés, mais « pourtant » montre que c’était faux."
+              }
+            },
+            {
+              "q": "Pour Hélène, quelle est la principale raison du déclin des trains de nuit ?",
+              "options": ["Le refus de remplacer le vieux matériel.", "La concurrence des avions pas chers.", "Le manque de personnel pendant la nuit."],
+              "points": 1.5,
+              "why": {
+                "en": "The carriages were thirty or forty years old, new ones were needed, and « personne ne voulait payer ». Cheap flights played a part, « mais ce n’est pas l’essentiel ».",
+                "fr": "Les wagons étaient vieux, il fallait en acheter d’autres et « personne ne voulait payer ». Les vols bon marché ont joué un rôle, « mais ce n’est pas l’essentiel »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que l’enquête d’Hélène a montré ?",
+              "options": ["Beaucoup de passagers voyagent pour le travail.", "La majorité des passagers font des études.", "Les passagers regrettent les trains d’autrefois."],
+              "points": 1.5,
+              "why": {
+                "en": "More than half of the passengers « avaient une réunion le lendemain matin », so they travel for work. Students and nostalgic travellers are what people imagined before the survey.",
+                "fr": "Plus de la moitié des passagers « avaient une réunion le lendemain matin » : ils se déplacent pour le travail. Les étudiants et les nostalgiques, c’est ce qu’on imaginait avant l’enquête."
+              }
+            },
+            {
+              "q": "Quel avantage les passagers citent-ils le plus souvent ?",
+              "options": ["Ils ne perdent pas de temps.", "Ils dépensent moins d’argent.", "Ils protègent l’environnement."],
+              "points": 1.5,
+              "why": {
+                "en": "They travel while they sleep: « j’ai toute ma journée devant moi ». As for the planet, « Ils en parlent rarement ».",
+                "fr": "Ils voyagent en dormant : « j’ai toute ma journée devant moi ». Quant à la planète, « Ils en parlent rarement »."
+              }
+            },
+            {
+              "q": "Que fait Yanis pendant la plus grande partie de la nuit ?",
+              "options": ["Il tient compagnie à des voyageurs.", "Il vérifie les billets des voyageurs.", "Il réveille les voyageurs avant leur arrêt."],
+              "points": 1,
+              "why": {
+                "en": "He sits and talks with the people who cannot sleep, « parfois jusqu’à l’aube ». Checking the tickets « est fini en une heure ».",
+                "fr": "Il s’assoit et discute avec ceux qui ne dorment pas, « parfois jusqu’à l’aube ». Le contrôle des billets, lui, « est fini en une heure »."
+              }
+            },
+            {
+              "q": "Comment les voyageurs ont-ils réagi quand la neige a bloqué le train ?",
+              "options": ["Ils ont passé un bon moment ensemble.", "Ils se sont mis en colère contre Yanis.", "Ils ont été déçus par leur voyage."],
+              "points": 1,
+              "why": {
+                "en": "They took out their sandwiches, someone played the guitar, and some were « presque déçus de repartir »: they would have liked to stay. Yanis expected shouting, but there was none.",
+                "fr": "Ils ont sorti leurs sandwichs, quelqu’un a joué de la guitare, et certains étaient « presque déçus de repartir » : ils seraient bien restés. Yanis s’attendait à des cris, mais il s’était trompé."
+              }
+            },
+            {
+              "q": "D’après Hélène, que faudrait-il améliorer ?",
+              "options": ["La réservation des billets.", "Le confort des lits.", "Le prix des voyages."],
+              "points": 1.5,
+              "why": {
+                "en": "To cross three countries, you sometimes need « trois billets, sur trois sites différents », and many people give up. She finds the beds comfortable and the prices fair.",
+                "fr": "Pour traverser trois pays, il faut parfois « trois billets, sur trois sites différents », et beaucoup de gens abandonnent. Elle trouve les lits confortables et les prix corrects."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

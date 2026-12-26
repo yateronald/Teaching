@@ -24,6 +24,7 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
+import { SeriesStrip } from '../exams/SeriesStrip';
 import { practiceListJsonLd } from '../schema';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './catalog';
 import { DICT_COPY } from './copy';
@@ -168,6 +169,7 @@ export default function DictationLibraryPage({ lang }: { lang: Lang }) {
       {/* ── Sleek 4-Column Dictation Catalog (Matches Reading & Listening) ── */}
       <section className="dx-lib-sec" aria-labelledby="dx-courses-title">
         <div className="lp-wrap">
+          <SeriesStrip lang={lang} skill="dictation" />
           <header className="rxl-sec-head">
             <div className="rxl-sec-head-copy">
               <p className="rxl-sec-k">{lang === 'fr' ? 'Atelier d’orthographe' : 'Spelling studio'}</p>

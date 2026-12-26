@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-14",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 14,
+  "seconds": 900,
+  "theme": {
+    "en": "A music festival, a sewing workshop, a community garage and a recycling plant: from simple questions to a formal speech",
+    "fr": "Un festival de musique, un atelier de couture, un garage solidaire et une usine de recyclage : de la question simple au discours en style soutenu"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large saffron spare wheel leaning against a stack of cobalt and cream blocks, a coral toolbox half open in front of it, a small cream spanner and a round cobalt bolt lying beside it, soft studio light. One short headline in bold cream letters, at the top right: \"ROUE DE SECOURS\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "week-plans",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Au téléphone, Priya demande : « **Est-ce que vous êtes** libre samedi matin ? »",
+              "options": [
+                "Êtes-vous",
+                "Quand êtes-vous",
+                "Pourquoi êtes-vous",
+                "Où êtes-vous"
+              ],
+              "point": {
+                "en": "Est-ce que: a yes-or-no question",
+                "fr": "Est-ce que : la question à réponse oui ou non"
+              },
+              "why": {
+                "en": "« Est-ce que vous êtes… ? » and « êtes-vous… ? » ask the same thing: the answer is « oui » or « non ». « Quand êtes-vous libre ? » would ask for a day or a time.",
+                "fr": "« Est-ce que vous êtes… ? » et « êtes-vous… ? » posent la même question : on répond « oui » ou « non ». « Quand êtes-vous libre ? » demanderait un jour ou une heure."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Mon cousin Kofi]] [[est dix-neuf ans]] [[et il étudie]] [[la musique à Lille]].",
+              "answer": 1,
+              "fix": "a dix-neuf ans",
+              "point": {
+                "en": "Age with avoir",
+                "fr": "L’âge avec avoir"
+              },
+              "why": {
+                "en": "For age, French uses « avoir »: « il a dix-neuf ans ». « Être » tells who or what a person is: « il est étudiant ».",
+                "fr": "Pour l’âge, on emploie « avoir » : « il a dix-neuf ans ». « Être » dit qui est la personne : « il est étudiant »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "sewing",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous commencez un cours de couture samedi. Vous demandez l’heure à Priya, la professeure :",
+              "options": [
+                "À quelle heure commence le cours ?",
+                "À quel heure commence le cours ?",
+                "Quelle heure commence le cours ?",
+                "À quelle l’heure commence le cours ?"
+              ],
+              "point": {
+                "en": "Quel, quelle",
+                "fr": "Quel, quelle"
+              },
+              "why": {
+                "en": "« Heure » is feminine, so we write « quelle », and there is no article after it. To ask when something starts, the question begins with « à »: « à quelle heure ».",
+                "fr": "« Heure » est un nom féminin : on écrit « quelle », sans article après. Pour demander quand une chose commence, on dit « à quelle heure »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "bikes",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Réparez gratuit votre vélo]] [[ce samedi]] [[au garage solidaire :]] [[Adama prête les outils]].",
+              "answer": 0,
+              "fix": "Réparez gratuitement votre vélo",
+              "point": {
+                "en": "Adverbs in -ment",
+                "fr": "Les adverbes en -ment"
+              },
+              "why": {
+                "en": "A verb needs an adverb: « réparez gratuitement ». « Gratuit » is an adjective, it describes a noun: « un service gratuit ».",
+                "fr": "Avec un verbe, il faut un adverbe : « réparez gratuitement ». « Gratuit » est un adjectif, il décrit un nom : « un service gratuit »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "music",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Après le premier concert du festival, Mariama vous dit : « J’ai beaucoup aimé. » Vous, vous n’avez pas aimé. Vous répondez :",
+              "options": [
+                "Pas moi.",
+                "Moi aussi.",
+                "Moi non plus.",
+                "Moi si."
+              ],
+              "point": {
+                "en": "Moi aussi, moi non plus, pas moi",
+                "fr": "Moi aussi, moi non plus, pas moi"
+              },
+              "why": {
+                "en": "Mariama’s sentence is positive and you do not agree: « pas moi ». « Moi non plus » agrees with a negative sentence: « je n’ai pas aimé – moi non plus ».",
+                "fr": "La phrase de Mariama est positive et votre avis est différent : « pas moi ». « Moi non plus » donne le même avis après une phrase négative : « je n’ai pas aimé – moi non plus »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "supplies",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Tu cherches des boutons rouges ? Regarde dans ce tiroir, il y ___ a plein.",
+              "options": [
+                "en",
+                "des",
+                "les",
+                "de"
+              ],
+              "point": {
+                "en": "En with a quantity",
+                "fr": "En avec une quantité"
+              },
+              "why": {
+                "en": "« En » replaces « des boutons rouges » when we give a quantity: « il y en a plein ». « Les » would replace all the buttons, without a quantity: « je les cherche ».",
+                "fr": "« En » remplace « des boutons rouges » quand on donne une quantité : « il y en a plein ». « Les » s’emploie sans quantité : « je les cherche »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le camion du groupe est en panne ; les musiciens arriveront **donc** en retard.",
+              "options": [
+                "par conséquent",
+                "par contre",
+                "par hasard",
+                "par exemple"
+              ],
+              "point": {
+                "en": "Consequence: donc, par conséquent, si bien que",
+                "fr": "La conséquence : donc, par conséquent, si bien que"
+              },
+              "why": {
+                "en": "The delay is the result of the breakdown: « donc », « par conséquent ». We could also say « si bien que les musiciens arriveront en retard ». « Par contre » introduces an opposite idea.",
+                "fr": "Le retard est le résultat de la panne : « donc », « par conséquent ». On dirait aussi « si bien que les musiciens arriveront en retard ». « Par contre » annonce une idée opposée."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "factory",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Mardi, après la fermeture]] [[de l’usine de recyclage,]] [[la nettoyage des machines]] [[durera environ trois heures]].",
+              "answer": 2,
+              "fix": "le nettoyage des machines",
+              "point": {
+                "en": "From verb to noun: nouns in -age",
+                "fr": "Du verbe au nom : les noms en -age"
+              },
+              "why": {
+                "en": "« Nettoyer » gives « le nettoyage »: the nouns made from a verb with « -age » are masculine. Those in « -ure », like « la fermeture », are feminine.",
+                "fr": "« Nettoyer » donne « le nettoyage » : les noms tirés d’un verbe avec « -age » sont masculins. Ceux en « -ure », comme « la fermeture », sont féminins."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "fabric",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Priya connaît bien le village ___ vient ce tissu : sa grand-mère y habite.",
+              "options": [
+                "d’où",
+                "où",
+                "que",
+                "auquel"
+              ],
+              "point": {
+                "en": "Où and d’où",
+                "fr": "Où et d’où"
+              },
+              "why": {
+                "en": "We say « venir de » a place: « de » + « où » gives « d’où ». « Où » alone is for the place where someone is or goes: « le village où sa grand-mère habite ».",
+                "fr": "On dit « venir de » un lieu : « de » + « où » donne « d’où ». « Où » seul indique le lieu où l’on est, où l’on va : « le village où sa grand-mère habite »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "festival-visit",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous êtes bénévole dans un festival de musique. Un groupe arrive demain, avant les concerts. Vous écrivez à son responsable :",
+              "options": [
+                "Je vous ferai visiter les coulisses.",
+                "Je ferai vous visiter les coulisses.",
+                "Je vous ferai visité les coulisses.",
+                "Je vous ferai de visiter les coulisses."
+              ],
+              "point": {
+                "en": "Faire + infinitive, with a pronoun",
+                "fr": "Faire + infinitif, avec un pronom"
+              },
+              "why": {
+                "en": "You are the guide, but the group does the visit: « faire » + infinitive. The pronoun goes before « faire », not between the two verbs: « je vous ferai visiter ». Only a positive command is different: « faites-nous visiter ».",
+                "fr": "Vous êtes le guide, mais c’est le groupe qui visite : « faire » + infinitif. Le pronom se place devant « faire », et non entre les deux verbes : « je vous ferai visiter ». Seul l’impératif affirmatif fait autrement : « faites-nous visiter »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "piano",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le piano du hall est à la disposition de **quiconque** sait en jouer.",
+              "options": [
+                "toute personne qui",
+                "la première personne qui",
+                "la seule personne qui",
+                "n’importe qui"
+              ],
+              "point": {
+                "en": "Quiconque",
+                "fr": "Quiconque"
+              },
+              "why": {
+                "en": "« Quiconque » means « toute personne qui »: the relative is already in the word, so the verb « sait » follows at once. « N’importe qui » has no relative in it and cannot introduce « sait en jouer ».",
+                "fr": "« Quiconque » veut dire « toute personne qui » : le relatif est déjà dans le mot, et le verbe « sait » suit aussitôt. « N’importe qui » ne contient pas de relatif et ne peut pas introduire « sait en jouer »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "opening",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les équipes ont travaillé]] [[sans relâche]] [[toute la semaine]] [[précédente l’ouverture de l’usine]].",
+              "answer": 3,
+              "fix": "précédant l’ouverture de l’usine",
+              "point": {
+                "en": "Present participle or verbal adjective",
+                "fr": "Participe présent ou adjectif verbal"
+              },
+              "why": {
+                "en": "The word has an object, « l’ouverture »: it is the present participle, a form of the verb that never changes, « la semaine précédant l’ouverture ». The adjective « précédente » is used without an object: « la semaine précédente ».",
+                "fr": "Le mot a un complément, « l’ouverture » : c’est le participe présent, une forme du verbe qui ne change jamais, « la semaine précédant l’ouverture ». L’adjectif « précédente » s’emploie sans complément : « la semaine précédente »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "humour",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Martin **ne goûte guère** ce genre de plaisanterie.",
+              "options": [
+                "n’apprécie pas beaucoup",
+                "n’apprécie rien d’autre que",
+                "n’apprécie plus du tout",
+                "ne comprend pas toujours"
+              ],
+              "point": {
+                "en": "Ne… guère",
+                "fr": "Ne… guère"
+              },
+              "why": {
+                "en": "« Ne… guère » means « pas beaucoup », and « goûter » something here means to enjoy it. « Plus du tout » would say that he used to like these jokes, which « guère » does not say.",
+                "fr": "« Ne… guère » signifie « pas beaucoup », et « goûter » une chose veut dire ici l’apprécier. « Plus du tout » dirait que ces plaisanteries lui plaisaient avant, ce que « guère » n’indique pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "economy",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les difficultés]] [[auxquelles se heurte]] [[les petits garages de quartier]] [[ne datent pas d’hier]].",
+              "answer": 1,
+              "fix": "auxquelles se heurtent",
+              "point": {
+                "en": "Verb before its subject",
+                "fr": "Le verbe placé avant son sujet"
+              },
+              "why": {
+                "en": "In this relative clause, the subject comes after the verb: « les petits garages » come up against difficulties, so the plural « se heurtent ». The usual order would be « auxquelles les petits garages se heurtent ».",
+                "fr": "Dans cette relative, le sujet est placé après le verbe : ce sont « les petits garages » qui se heurtent à des difficultés, donc le pluriel « se heurtent ». L’ordre habituel serait « auxquelles les petits garages se heurtent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "concert",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dès que les musiciens ___ leurs instruments, la pluie se mit à tomber.",
+              "options": [
+                "eurent rangé",
+                "eurent rangés",
+                "eussent rangé",
+                "auront rangé"
+              ],
+              "point": {
+                "en": "Passé antérieur",
+                "fr": "Le passé antérieur"
+              },
+              "why": {
+                "en": "After « dès que », an action finished just before a passé simple, « se mit », is in the passé antérieur: « eurent rangé ». « Rangé » does not agree: its object « leurs instruments » comes after it.",
+                "fr": "Après « dès que », l’action achevée juste avant un passé simple, « se mit », est au passé antérieur : « eurent rangé ». « Rangé » ne s’accorde pas : son complément « leurs instruments » est placé après."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "money",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le garage solidaire ne roule pas sur l’or, ___ : il lui est même arrivé de ne pas pouvoir payer son loyer.",
+              "options": [
+                "tant s’en faut",
+                "peu s’en faut",
+                "comme il faut",
+                "plus qu’il n’en faut"
+              ],
+              "point": {
+                "en": "Tant s’en faut, peu s’en faut",
+                "fr": "Tant s’en faut, peu s’en faut"
+              },
+              "why": {
+                "en": "« Tant s’en faut » (far from it) strengthens a negative: the garage is very far from being rich, since it could not always pay « son loyer ». « Peu s’en faut » means « presque », the opposite.",
+                "fr": "« Tant s’en faut » (loin de là) renforce une négation : le garage est très loin d’être riche, puisqu’il n’a pas toujours pu payer « son loyer ». « Peu s’en faut » signifie « presque », le contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "interview",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Soit qu’elle avait mal compris,]] [[soit qu’elle préférât se taire,]] [[Mariama ne répondit rien]] [[à la question du jury]].",
+              "answer": 0,
+              "fix": "Soit qu’elle eût mal compris,",
+              "point": {
+                "en": "Soit que… soit que + subjunctive",
+                "fr": "Soit que… soit que + subjonctif"
+              },
+              "why": {
+                "en": "« Soit que… soit que » presents two possible causes and takes the subjunctive both times: « soit qu’elle eût mal compris » (or « ait mal compris »), like « soit qu’elle préférât ».",
+                "fr": "« Soit que… soit que » présente deux causes possibles et demande le subjonctif les deux fois : « soit qu’elle eût mal compris » (ou « ait mal compris »), comme « soit qu’elle préférât »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "speech",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans un discours de style soutenu, vous exprimez une certitude : la nouvelle usine de recyclage créera des emplois. Vous dites :",
+              "options": [
+                "Nul doute que cette usine ne crée des emplois.",
+                "Nul doute que cette usine ne crée pas d’emplois.",
+                "Nulle doute que cette usine ne crée des emplois.",
+                "Nul doute si cette usine ne crée des emplois."
+              ],
+              "point": {
+                "en": "Nul doute que… ne",
+                "fr": "Nul doute que… ne"
+              },
+              "why": {
+                "en": "After « nul doute que » + subjunctive, « ne » alone denies nothing: it is certain that the factory will create jobs. With « ne… pas », you would be certain of the opposite. « Doute » is masculine: « nul ».",
+                "fr": "Après « nul doute que » + subjonctif, « ne » seul ne nie rien : il est certain que l’usine créera des emplois. Avec « ne… pas », on serait certain du contraire. « Doute » est masculin : « nul »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

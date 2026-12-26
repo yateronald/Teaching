@@ -1,0 +1,157 @@
+{
+  "id": "vocabulary-tcf-6", "skill": "vocabulary", "exam": "tcf", "n": 6,
+  "seconds": 900,
+  "theme": { "en": "A circus, a marina and a ski resort: the weather, the job hunt and words that are easily confused", "fr": "Un cirque, un port de plaisance, une station de ski : la météo, l’emploi et les mots qu’on confond" },
+  "cover": "A large saffron trapeze hanging on two cream ropes, right above a round circus ring in coral and cream; on one side, a pair of coral skis planted in a cream snow block; on the other side, a little cobalt sailing boat on a navy block. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters at the top: \"LE TRAPÈZE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Choisissez la réponse qui convient à chaque question. Si la phrase est découpée en quatre parties, indiquez celle où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "countries", "qs": [ { "task": "error",
+          "fr": "[[Irène est grecque :]] [[elle habite]] [[à Athènes,]] [[en Grec]].",
+          "answer": 3, "fix": "en Grèce",
+          "point": { "en": "Country or nationality", "fr": "Le pays ou la nationalité" },
+          "why": {
+            "en": "The country is « la Grèce »: Irène lives « en Grèce ». « Un Grec » is a man from this country, and « le grec » is the language.",
+            "fr": "Le pays, c’est « la Grèce » : Irène habite « en Grèce ». « Un Grec » est un homme de ce pays, et « le grec » est la langue." } } ] },
+        { "level": "A1", "topic": "weather", "qs": [ { "task": "same",
+          "fr": "À la montagne, **il fait beau** aujourd’hui.",
+          "options": ["il y a du soleil", "il y a du vent", "il y a des nuages", "il y a du brouillard"],
+          "point": { "en": "Talking about the weather", "fr": "Parler du temps" },
+          "why": {
+            "en": "« Il fait beau »: the sun is out and the sky is blue. With « des nuages » or « du brouillard », we say « il fait gris ».",
+            "fr": "« Il fait beau » : il y a du soleil et le ciel est bleu. Avec « des nuages » ou « du brouillard », on dit « il fait gris »." } } ] },
+        { "level": "A1", "topic": "time", "qs": [ { "task": "situation",
+          "fr": "Dans la rue, vous voulez savoir l’heure. Vous demandez à une dame :",
+          "options": ["Pardon, vous avez l’heure ?", "Pardon, vous avez le temps ?", "Pardon, quel temps fait-il ?", "Salut, tu as l’heure ?"],
+          "point": { "en": "L’heure and le temps", "fr": "L’heure et le temps" },
+          "why": {
+            "en": "« Vous avez l’heure ? » asks what time it is. « Vous avez le temps ? » asks if the person is free, and « quel temps fait-il ? » is about the weather. « Salut » and « tu » are for friends.",
+            "fr": "« Vous avez l’heure ? » veut dire « quelle heure est-il ? ». « Vous avez le temps ? » demande si la personne est libre, et « quel temps fait-il ? » parle de la météo. « Salut » et « tu » sont pour les amis." } } ] },
+
+        { "level": "A2", "topic": "harbour", "qs": [ { "task": "gap",
+          "fr": "À cause du ___, aucun bateau ne sort du port : on n’y voit pas à dix mètres.",
+          "options": ["brouillard", "vent", "froid", "verglas"],
+          "point": { "en": "The weather and what it causes", "fr": "La météo et ses conséquences" },
+          "why": {
+            "en": "« On n’y voit pas à dix mètres »: it is « le brouillard » that hides everything. « Le vent » can also keep the boats in, but it does not stop you from seeing.",
+            "fr": "« On n’y voit pas à dix mètres » : c’est « le brouillard » qui cache tout. « Le vent » aussi peut garder les bateaux au port, mais il n’empêche pas de voir." } } ] },
+        { "level": "A2", "topic": "market", "qs": [ { "task": "error",
+          "fr": "[[Au marché, Odile achète]] [[un kilo de tomates,]] [[une tranche d’œufs]] [[et un pot de miel]].",
+          "answer": 2, "fix": "une douzaine d’œufs",
+          "point": { "en": "Words for quantities", "fr": "Les mots de la quantité" },
+          "why": {
+            "en": "Eggs are counted: « une douzaine d’œufs » is twelve eggs. « Une tranche » is a thin piece that you cut: « une tranche de jambon ».",
+            "fr": "Les œufs se comptent : « une douzaine d’œufs », ce sont douze œufs. « Une tranche » est un morceau fin que l’on coupe : « une tranche de jambon »." } } ] },
+        { "level": "A2", "topic": "work", "qs": [ { "task": "same",
+          "fr": "Rappelez le service jeudi : mercredi, Yann **est en congé**.",
+          "options": ["ne travaille pas", "est en retard", "travaille chez lui", "commence plus tôt"],
+          "point": { "en": "Days off", "fr": "Les jours de congé" },
+          "why": {
+            "en": "« Être en congé »: to have a day off. A person who works from home is not « en congé » but « en télétravail ».",
+            "fr": "« Être en congé », c’est avoir un jour de repos. Une personne qui travaille chez elle n’est pas « en congé », elle est « en télétravail »." } } ] },
+
+        { "level": "B1", "topic": "circus", "qs": [ { "task": "same",
+          "fr": "Au milieu de son numéro, Victor **fait semblant de tomber** et toute la salle crie.",
+          "options": ["fait croire qu’il tombe", "risque vraiment de tomber", "tombe sans se faire mal", "a très peur de tomber"],
+          "point": { "en": "Phrases with faire", "fr": "Les expressions avec faire" },
+          "why": {
+            "en": "« Faire semblant de » + verb: to act as if. The fall is part of the show, it is not a real one. « Tomber sans se faire mal » is a real fall.",
+            "fr": "« Faire semblant de » + verbe : jouer la comédie. La chute fait partie du spectacle, elle n’est pas vraie. « Tomber sans se faire mal », c’est tomber pour de bon." } } ] },
+        { "level": "B1", "topic": "recruitment", "qs": [ { "task": "situation",
+          "fr": "Il y a trois semaines, vous avez envoyé votre CV à une station de ski. Vous n’avez reçu aucune réponse. Vous écrivez :",
+          "options": [
+            "Je me permets de vous relancer au sujet de ma candidature.",
+            "Je me permets de vous remercier d’avoir retenu ma candidature.",
+            "Je suis au regret de devoir retirer ma candidature.",
+            "Alors, ma candidature, ça avance ou pas ?"],
+          "point": { "en": "Following up an application", "fr": "Relancer un employeur" },
+          "why": {
+            "en": "« Relancer quelqu’un »: to contact a person again because they have not answered. « Retirer sa candidature » is to give up the job, and « ça avance ou pas ? » is too familiar for an employer.",
+            "fr": "« Relancer quelqu’un », c’est le contacter de nouveau parce qu’il n’a pas répondu. « Retirer sa candidature », c’est renoncer au poste, et « ça avance ou pas ? » est trop familier pour un employeur." } } ] },
+        { "level": "B1", "topic": "studies", "qs": [ { "task": "error",
+          "fr": "[[Étienne a gagné une licence]] [[de biologie marine]] [[après trois ans d’études]] [[à l’université de Brest]].",
+          "answer": 0, "fix": "Étienne a obtenu une licence",
+          "point": { "en": "The verb for a degree", "fr": "Le verbe qui va avec un diplôme" },
+          "why": {
+            "en": "For a degree, the verb is « obtenir »: « obtenir une licence, un master ». « Gagner » goes with money, a match or a prize.",
+            "fr": "Pour un diplôme, on dit « obtenir » : « obtenir une licence, un master ». On « gagne » de l’argent, un match ou un prix." } } ] },
+
+        { "level": "B2", "topic": "business", "qs": [ { "task": "same",
+          "fr": "En une matinée, la consultante **a mis le doigt sur** ce qui ne va pas au centre d’appels.",
+          "options": ["a repéré", "a réglé", "a aggravé", "a dissimulé"],
+          "point": { "en": "The body in a figurative sense", "fr": "Le corps au sens figuré" },
+          "why": {
+            "en": "« Mettre le doigt sur un problème »: to find exactly where it is. Nothing says that it is solved yet: « régler » comes later.",
+            "fr": "« Mettre le doigt sur un problème », c’est trouver exactement où il est. Rien ne dit qu’il soit déjà résolu : « régler », c’est l’étape suivante." } } ] },
+        { "level": "B2", "topic": "economy", "qs": [ { "task": "gap",
+          "fr": "La saison a été bonne : une fois toutes les dépenses payées, la station de ski dégage un ___ de 300 000 euros.",
+          "options": ["bénéfice", "chiffre d’affaires", "emprunt", "acompte"],
+          "point": { "en": "The money of a company", "fr": "L’argent d’une entreprise" },
+          "why": {
+            "en": "« Le bénéfice » is what is left « une fois toutes les dépenses payées ». « Le chiffre d’affaires » is all the money that came in, before the expenses.",
+            "fr": "« Le bénéfice » est ce qui reste « une fois toutes les dépenses payées ». « Le chiffre d’affaires » est le total des ventes, avant les dépenses." } } ] },
+        { "level": "B2", "topic": "rules", "qs": [ { "task": "error",
+          "fr": "[[Chaque plaisancier]] [[doit faire connaissance du règlement]] [[avant de renouveler]] [[son contrat annuel avec le port]].",
+          "answer": 1, "fix": "doit prendre connaissance du règlement",
+          "point": { "en": "Prendre connaissance or faire connaissance", "fr": "Prendre connaissance ou faire connaissance" },
+          "why": {
+            "en": "« Prendre connaissance d’un texte »: to read it in order to know what it says. « Faire connaissance » is for people who meet for the first time.",
+            "fr": "« Prendre connaissance d’un texte », c’est le lire pour savoir ce qu’il dit. « Faire connaissance », c’est rencontrer quelqu’un pour la première fois." } } ] },
+
+        { "level": "C1", "topic": "conversation", "qs": [ { "task": "situation",
+          "fr": "Vous avez adoré un spectacle de cirque. Vous le dites à une amie par une litote :",
+          "options": [
+            "On ne peut pas dire que le temps m’ait paru long.",
+            "C’est tout simplement le plus beau spectacle du monde !",
+            "Deux heures de sieste, et dans un excellent fauteuil !",
+            "C’était un spectacle de cirque, ni plus ni moins."],
+          "point": { "en": "Understatement and irony", "fr": "La litote et l’ironie" },
+          "why": {
+            "en": "« Une litote » says less to suggest more: if the time did not seem long, the evening was a delight. « Le plus beau spectacle du monde » exaggerates, and « deux heures de sieste » is irony: the show was boring.",
+            "fr": "« Une litote » dit moins pour suggérer plus : si le temps n’a pas paru long, c’est que la soirée a été un régal. « Le plus beau spectacle du monde » exagère, et « deux heures de sieste » est ironique : on s’est ennuyé." } } ] },
+        { "level": "C1", "topic": "environment", "qs": [ { "task": "same",
+          "fr": "Un rapport public **épingle** la station de ski pour sa consommation d’eau.",
+          "options": ["met en cause", "met à l’honneur", "met à l’amende", "met à contribution"],
+          "point": { "en": "Shades of criticism", "fr": "Les nuances de la critique" },
+          "why": {
+            "en": "In the press, « épingler » somebody is to point out their faults in public. A report criticises, it does not punish: « mettre à l’amende » is to make somebody pay a fine.",
+            "fr": "Dans la presse, « épingler » quelqu’un, c’est dénoncer publiquement ses torts. Un rapport critique, il ne punit pas : « mettre à l’amende », c’est infliger une sanction." } } ] },
+        { "level": "C1", "topic": "justice", "qs": [ { "task": "gap",
+          "fr": "On soupçonne une ___ entre le gérant du port et le loueur de voiliers : ils se seraient entendus en secret sur les prix.",
+          "options": ["collusion", "collision", "confusion", "conclusion"],
+          "point": { "en": "Collusion or collision", "fr": "Collusion ou collision" },
+          "why": {
+            "en": "« Une collusion » is a secret agreement that harms other people: the clue is « entendus en secret ». One letter away, « une collision » is a crash between two boats or two cars.",
+            "fr": "« Une collusion » est une entente secrète aux dépens d’autrui : l’indice est « entendus en secret ». À une lettre près, « une collision » est un choc entre deux bateaux ou deux voitures." } } ] },
+
+        { "level": "C2", "topic": "retirement", "qs": [ { "task": "situation",
+          "fr": "Odile prend sa retraite. Dans votre discours, vous louez son honnêteté sans la moindre réserve :",
+          "options": [
+            "Je salue une probité qui ne s’est jamais démentie.",
+            "Je salue une probité que rien ne laissait soupçonner.",
+            "Je salue une probité dont elle fait volontiers état.",
+            "Je salue une probité qu’on s’accorde à lui prêter."],
+          "point": { "en": "Praise and hidden blame", "fr": "L’éloge et le blâme caché" },
+          "why": {
+            "en": "« Qui ne s’est jamais démentie »: which has never failed. The other sentences sting: « que rien ne laissait soupçonner » says that nobody had noticed it, and to « prêter » a virtue to somebody is not to guarantee it.",
+            "fr": "« Qui ne s’est jamais démentie » : qui n’a jamais failli. Les autres phrases piquent : « que rien ne laissait soupçonner » dit que personne ne l’avait remarquée, et « prêter » une vertu à quelqu’un, ce n’est pas la garantir." } } ] },
+        { "level": "C2", "topic": "history", "qs": [ { "task": "error",
+          "fr": "[[À en croire les fresques,]] [[des acrobates]] [[se produisaient naguère]] [[devant les pharaons]].",
+          "answer": 2, "fix": "se produisaient jadis",
+          "point": { "en": "Naguère or jadis", "fr": "Naguère ou jadis" },
+          "why": {
+            "en": "« Naguère » comes from « il n’y a guère »: it speaks of a recent past, a few years ago. For a time as far away as that of the pharaohs, the word is « jadis ».",
+            "fr": "« Naguère » vient de « il n’y a guère » : il désigne un passé récent, de quelques années. Pour un temps aussi lointain que celui des pharaons, on dit « jadis »." } } ] },
+        { "level": "C2", "topic": "biography", "qs": [ { "task": "gap",
+          "fr": "À force de ___ ce vieux trapéziste, ses biographes en ont fait un demi-dieu dans lequel il ne se reconnaît plus.",
+          "options": ["mythifier", "mystifier", "mortifier", "momifier"],
+          "point": { "en": "Mythifier or mystifier", "fr": "Mythifier ou mystifier" },
+          "why": {
+            "en": "« Mythifier »: to turn somebody into a legend; the clue is « un demi-dieu ». « Mystifier » is to fool a person, and « mortifier » is to hurt their pride.",
+            "fr": "« Mythifier », c’est faire de quelqu’un une légende ; l’indice est « un demi-dieu ». « Mystifier », c’est duper une personne, et « mortifier », c’est blesser son amour-propre." } } ] }
+      ]
+    }
+  ]
+}

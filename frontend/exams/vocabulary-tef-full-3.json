@@ -1,0 +1,998 @@
+{
+ "id": "vocabulary-tef-full-3",
+ "skill": "vocabulary",
+ "exam": "tef-full",
+ "n": 3,
+ "seconds": 1800,
+ "theme": {
+  "en": "Beans on a traffic light, a station clock put right, a cheese without a name, a ski resort without skiers",
+  "fr": "Des haricots sur un feu rouge, une horloge remise à l’heure, un fromage sans nom, une station sans skieurs"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a cream traffic light with a round coral lamp, a leafy bean plant made of folded paper winding up its post, long cobalt bean pods hanging from it, a small saffron flower pot at its foot, soft studio light. One short headline at the top in bold cream letters: \"HARICOTS GRIMPANTS\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Vocabulary, questions 1 to 14: complete the sentence",
+    "fr": "Lexique, questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "diy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Passe-moi le ___, s’il te plaît : je veux savoir si l’étagère est plus longue que le mur.",
+       "options": [
+        "mètre",
+        "marteau",
+        "pinceau",
+        "tournevis"
+       ],
+       "point": {
+        "en": "Tools",
+        "fr": "Les outils"
+       },
+       "why": {
+        "en": "« Un mètre » is also the name of the tool that measures a length. « Un marteau » is for nails, « un tournevis » for screws and « un pinceau » for painting.",
+        "fr": "« Un mètre », c’est aussi le nom de l’outil qui mesure une longueur. « Un marteau » sert à planter un clou, « un tournevis » à tourner une vis, « un pinceau » à peindre."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "manners",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la réception de l’hôtel, on ___ tous les clients, même les plus jeunes. Jamais de « tu » !",
+       "options": [
+        "vouvoie",
+        "tutoie",
+        "remercie",
+        "salue"
+       ],
+       "point": {
+        "en": "Saying tu or vous",
+        "fr": "Dire tu ou vous"
+       },
+       "why": {
+        "en": "« Vouvoyer » somebody is to say « vous » to them, since nobody here may say « tu ». « Tutoyer » is the opposite: to say « tu ».",
+        "fr": "« Vouvoyer » quelqu’un, c’est lui dire « vous », puisqu’ici personne ne doit dire « tu ». « Tutoyer », c’est le contraire : dire « tu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cooking",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour la pâte à crêpes, ___ la farine, les œufs et le lait, puis laissez reposer une heure.",
+       "options": [
+        "mélangez",
+        "épluchez",
+        "découpez",
+        "grillez"
+       ],
+       "point": {
+        "en": "The verbs of a recipe",
+        "fr": "Les verbes d’une recette"
+       },
+       "why": {
+        "en": "The flour, the eggs and the milk must become one single batter, « une pâte »: you mix them, « mélangez ». You peel (« éplucher ») or cut up (« découper ») vegetables, not milk.",
+        "fr": "La farine, les œufs et le lait doivent former une seule « pâte » : on les mélange. On épluche ou on découpe des légumes, pas du lait."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "shoes",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Je voudrais essayer ces bottes, s’il vous plaît. — Bien sûr ! Quelle est votre ___ ? — Je fais du 39.",
+       "options": [
+        "pointure",
+        "ceinture",
+        "peinture",
+        "couture"
+       ],
+       "point": {
+        "en": "Sizes: shoes and clothes",
+        "fr": "Les tailles : chaussures et vêtements"
+       },
+       "why": {
+        "en": "« La pointure » is the size of a shoe: 39, 40… For clothes, one speaks of « la taille ». « Une ceinture » is a belt: it holds up your trousers.",
+        "fr": "« La pointure », c’est la taille d’une chaussure : 39, 40… Pour un vêtement, on dit « la taille ». « Une ceinture » sert à tenir un pantalon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "handwriting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "On voit bien trois lignes sur la carte de Gilles, mais personne ne peut les déchiffrer : son écriture est ___.",
+       "options": [
+        "illisible",
+        "invisible",
+        "illégale",
+        "inutile"
+       ],
+       "point": {
+        "en": "Prefixes that say the opposite: il-, in-",
+        "fr": "Les préfixes de contraire : il-, in-"
+       },
+       "why": {
+        "en": "« Illisible »: that nobody can read. The prefix « in- » becomes « il- » before an l. « Invisible » (that nobody can see) is wrong: « on voit bien trois lignes ».",
+        "fr": "« Illisible » : qu’on ne peut pas lire. Le préfixe « in- » devient « il- » devant un l. « Invisible » ne va pas, puisqu’« on voit bien trois lignes »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "burglary",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La porte était cassée, l’ordinateur et les bijoux avaient disparu : Soraya a déclaré le ___ à son assurance.",
+       "options": [
+        "cambriolage",
+        "bricolage",
+        "chantage",
+        "gaspillage"
+       ],
+       "point": {
+        "en": "Telling your insurance what happened",
+        "fr": "Déclarer un sinistre"
+       },
+       "why": {
+        "en": "Somebody broke the door to steal: this is « un cambriolage ». « Le chantage » is a crime too, but it is to threaten somebody in order to get something from them.",
+        "fr": "Quelqu’un a cassé la porte pour voler : c’est « un cambriolage ». « Le chantage » est aussi un délit, mais il consiste à menacer quelqu’un pour obtenir quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Inès et moi, nous habitons au même étage : c’est ma voisine de ___.",
+       "options": [
+        "palier",
+        "plafond",
+        "parquet",
+        "grenier"
+       ],
+       "point": {
+        "en": "The words of a block of flats",
+        "fr": "Les mots de l’immeuble"
+       },
+       "why": {
+        "en": "« Le palier » is the landing, the floor space onto which the doors of one storey open: « voisine de palier » = « au même étage ». « Le plafond » is above our heads, « le parquet » under our feet.",
+        "fr": "« Le palier » est l’espace sur lequel donnent les portes d’un même étage : « voisine de palier » = « au même étage ». « Le plafond » est au-dessus de nos têtes, « le parquet » sous nos pieds."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "absence-note",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Monsieur le Directeur, je vous prie d’excuser mon absence d’hier : mon ___ était malade. »",
+       "options": [
+        "fils",
+        "gosse",
+        "gamin",
+        "môme"
+       ],
+       "point": {
+        "en": "Everyday or familiar words",
+        "fr": "Registre courant ou familier"
+       },
+       "why": {
+        "en": "« Je vous prie d’excuser » sets a polite, written tone: « mon fils » fits it. « Gosse », « gamin » and « môme » are familiar words for a child, fine with friends, not in a letter to a director.",
+        "fr": "« Je vous prie d’excuser » donne un ton poli, celui de l’écrit : « mon fils » convient. « Gosse », « gamin » et « môme » sont familiers : ils passent entre amis, pas dans une lettre à un directeur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "shops",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La fermeture du pont ___ préjudice aux commerçants de la rive gauche : leurs clients ne traversent plus.",
+       "options": [
+        "porte",
+        "fait",
+        "met",
+        "tient"
+       ],
+       "point": {
+        "en": "Set phrases with porter",
+        "fr": "Les expressions avec porter"
+       },
+       "why": {
+        "en": "« Porter préjudice à » somebody is to harm them: here, the shops lose their customers. « Faire » is used with another noun: « faire du tort à » somebody.",
+        "fr": "« Porter préjudice à » quelqu’un, c’est lui nuire : ici, les commerces perdent leurs clients. « Faire » s’emploie avec un autre nom : « faire du tort à » quelqu’un."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "frost",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le gel a fait éclater une canalisation, ce qui a ___ la fermeture de l’école pendant deux jours.",
+       "options": [
+        "entraîné",
+        "résulté",
+        "découlé",
+        "incité"
+       ],
+       "point": {
+        "en": "Verbs of cause and verbs of result",
+        "fr": "Verbes de cause, verbes de conséquence"
+       },
+       "why": {
+        "en": "« Entraîner » goes from the cause to its result: the burst pipe led to the closure. « Résulter de » and « découler de » go the other way: « la fermeture résulte du gel ».",
+        "fr": "« Entraîner » va de la cause à la conséquence : la fuite a eu pour effet la fermeture. « Résulter de » et « découler de » vont dans l’autre sens : « la fermeture résulte du gel »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "justice",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mécontent de la décision du tribunal, le promoteur immobilier a fait ___ : l’affaire sera rejugée à l’automne.",
+       "options": [
+        "appel",
+        "défaut",
+        "foi",
+        "grâce"
+       ],
+       "point": {
+        "en": "The words of a trial",
+        "fr": "Les mots d’un procès"
+       },
+       "why": {
+        "en": "« Faire appel »: to ask a higher court to judge the case again, « l’affaire sera rejugée ». « Faire défaut » is to be missing, « faire foi » to be accepted as proof.",
+        "fr": "« Faire appel », c’est demander à une autre cour de juger de nouveau : « l’affaire sera rejugée ». « Faire défaut », c’est manquer ; « faire foi », c’est servir de preuve."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "public-finance",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Des deux millions d’euros de taxes impayées, l’administration n’a pu ___ que la moitié.",
+       "options": [
+        "recouvrer",
+        "recouvrir",
+        "renflouer",
+        "rétrocéder"
+       ],
+       "point": {
+        "en": "Look-alike words: recouvrer, recouvrir",
+        "fr": "Des mots qui se ressemblent : recouvrer, recouvrir"
+       },
+       "why": {
+        "en": "« Recouvrer » a tax or a debt: to obtain its payment; one also says « recouvrer la santé ». « Recouvrir » is to cover: « la neige recouvre le toit ». « Renflouer » is said of a company or a fund that lacks money.",
+        "fr": "« Recouvrer » un impôt ou une dette, c’est en obtenir le paiement ; on dit aussi « recouvrer la santé ». « Recouvrir », c’est couvrir : « la neige recouvre le toit ». « Renflouer » se dit d’une entreprise ou d’une caisse qui manque d’argent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "festival",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Entre les deux fondateurs du festival, le ___ brûle : ils ne se parlent plus que par journaux interposés.",
+       "options": [
+        "torchon",
+        "chiffon",
+        "tablier",
+        "tapis"
+       ],
+       "point": {
+        "en": "An open quarrel: le torchon brûle",
+        "fr": "Un conflit ouvert : le torchon brûle"
+       },
+       "why": {
+        "en": "« Le torchon brûle entre eux »: they are in open conflict. The noun never changes, even for a near synonym such as « chiffon ». « Le tablier » belongs to another image: « rendre son tablier », to resign.",
+        "fr": "« Le torchon brûle » entre deux personnes : elles sont en conflit ouvert. Le nom ne change jamais, même pour un mot proche comme « chiffon ». « Le tablier » appartient à une autre image : « rendre son tablier », démissionner."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "theatre-power",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour redresser le théâtre, on a laissé à la nouvelle directrice les coudées ___ : elle choisit seule son équipe et ses spectacles.",
+       "options": [
+        "franches",
+        "libres",
+        "larges",
+        "ouvertes"
+       ],
+       "point": {
+        "en": "Having a free hand",
+        "fr": "Le pouvoir d’agir seul"
+       },
+       "why": {
+        "en": "« Avoir les coudées franches »: to be free to act as one wishes, here « elle choisit seule ». « Libre » has the same idea, but it goes with other nouns: « avoir les mains libres », « le champ libre ».",
+        "fr": "« Avoir les coudées franches », c’est pouvoir agir à sa guise : « elle choisit seule ». « Libre » exprime la même idée, mais avec d’autres noms : « avoir les mains libres », « le champ libre »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vocabulary, questions 15 to 20: complete the text",
+    "fr": "Lexique, questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "new-cheese",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un fromage sans nom",
+      "text": "La coopérative laitière a créé un nouveau fromage, mais elle ne savait pas comment l’appeler. En mai, elle a donc lancé un ____ (1) : plus de deux cents personnes ont envoyé leur idée, et le gagnant devait recevoir son poids en yaourts. Après une longue discussion, le jury a ____ (2) celle de Camille, neuf ans : « Le Têtu ». Pourquoi ce nom ? « Parce qu’il colle au couteau et qu’il ne veut pas se laisser couper », explique-t-elle."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "concours",
+        "discours",
+        "recours",
+        "parcours"
+       ],
+       "point": {
+        "en": "Look-alike words in -cours",
+        "fr": "Des mots en -cours"
+       },
+       "why": {
+        "en": "People send ideas, a jury chooses and there is a prize for « le gagnant »: this is « un concours ». « Un discours » is a speech.",
+        "fr": "On envoie une idée, un jury choisit et « le gagnant » reçoit un prix : c’est « un concours ». « Un discours », c’est un texte que l’on dit devant un public."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "retenu",
+        "détenu",
+        "contenu",
+        "maintenu"
+       ],
+       "point": {
+        "en": "The family of tenir",
+        "fr": "La famille de tenir"
+       },
+       "why": {
+        "en": "« Retenir une idée », among many others: to choose it. « Maintenir une idée » is to keep to it when somebody asks you to change it.",
+        "fr": "« Retenir une idée » parmi d’autres, c’est la choisir. « Maintenir une idée », c’est ne pas en changer quand quelqu’un le demande."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "street-garden",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "text": "Madame,\n\nVous avez obtenu en mars l’autorisation de jardiner au pied du tilleul situé devant votre immeuble, et le résultat fait la joie du quartier. Plusieurs conducteurs nous ont toutefois ____ (1) que vos haricots avaient atteint le feu tricolore et qu’ils en cachaient la lumière rouge. Auriez-vous l’____ (2) de les guider dans une autre direction avant la fin de la semaine ? Les tomates, elles, peuvent rester.\n\nLe service des espaces verts, mairie du 3e arrondissement"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "signalé",
+        "alerté",
+        "dénoncé",
+        "interpellé"
+       ],
+       "point": {
+        "en": "Verbs that give information",
+        "fr": "Les verbes qui informent"
+       },
+       "why": {
+        "en": "« Signaler à quelqu’un que… »: to point something out to somebody. « Alerter » cannot be followed by « que »: one says « ils nous ont alertés sur le danger ».",
+        "fr": "« Signaler à quelqu’un que… », c’est attirer son attention sur un fait. « Alerter » ne se construit pas avec « que » : on dit « ils nous ont alertés sur le danger »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "obligeance",
+        "obligation",
+        "exigence",
+        "imprudence"
+       ],
+       "point": {
+        "en": "A very polite request",
+        "fr": "Une demande très polie"
+       },
+       "why": {
+        "en": "« Avoir l’obligeance de »: to be kind enough to. It is a formal way of saying « pouvez-vous ». « Avoir l’obligation de » is to be forced to do something: nobody asks it as a favour.",
+        "fr": "« Avoir l’obligeance de », c’est être assez aimable pour : une façon soutenue de dire « pouvez-vous ». « Avoir l’obligation de », c’est être forcé : on ne le demande pas comme un service."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "closed-resort",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Sans les skieurs",
+      "text": "De la station de ski, fermée depuis douze ans, subsistent une rangée de pylônes et un chalet aux volets clos. Les ronces ont eu ____ (1) de la piste noire, les marmottes ont pris leurs ____ (2) sous l’ancienne gare de départ, et l’on entend de nouveau le torrent, que couvrait jadis la musique des haut-parleurs. Soraya, qui fut monitrice ici, y remonte chaque automne. Ses amis la plaignent un peu. « Je viens voir la montagne guérir », leur répond-elle."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "raison",
+        "tort",
+        "besoin",
+        "envie"
+       ],
+       "point": {
+        "en": "A literary turn: avoir raison de",
+        "fr": "Un tour littéraire : avoir raison de"
+       },
+       "why": {
+        "en": "« Avoir raison de » something: to get the better of it. The brambles have covered the slope and won; everyday French would say « ont envahi la piste ». « Avoir tort de » needs a verb: « tu as tort de partir ».",
+        "fr": "« Avoir raison de » quelque chose, c’est en venir à bout. Les ronces ont recouvert la piste ; la langue courante dirait « ont envahi la piste ». « Avoir tort de » est suivi d’un verbe : « tu as tort de partir »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "quartiers",
+        "logis",
+        "foyers",
+        "domiciles"
+       ],
+       "point": {
+        "en": "Settling somewhere: prendre ses quartiers",
+        "fr": "S’installer : prendre ses quartiers"
+       },
+       "why": {
+        "en": "« Prendre ses quartiers » somewhere: to settle there, first said of an army that stops for the winter. The other nouns also name a place to live, but they do not form this phrase.",
+        "fr": "« Prendre ses quartiers » quelque part, c’est s’y installer ; on le disait d’abord d’une armée qui s’arrête pour l’hiver. Les autres noms désignent aussi un lieu où l’on vit, mais ne forment pas cette expression."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 21 to 34: complete the sentence",
+    "fr": "Structure, questions 21 à 34 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "cold-day",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dimanche, au carnaval de Québec, nous ___ très froid : il faisait moins quinze !",
+       "options": [
+        "avons eu",
+        "avons été",
+        "sommes eu",
+        "sommes été"
+       ],
+       "point": {
+        "en": "The passé composé of avoir",
+        "fr": "Le passé composé de avoir"
+       },
+       "why": {
+        "en": "In French, one says « avoir froid », and « avoir » makes its passé composé with itself: « nous avons eu froid ». « Avons été » is the passé composé of « être ».",
+        "fr": "On dit « avoir froid », et « avoir » forme son passé composé avec lui-même : « nous avons eu froid ». « Avons été » est le passé composé de « être »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "family-cook",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Demande à Naïm de préparer le repas : c’est ___ cuisinier de la famille.",
+       "options": [
+        "le meilleur",
+        "le mieux",
+        "le plus bon",
+        "le plus bien"
+       ],
+       "point": {
+        "en": "The superlative of bon",
+        "fr": "Le superlatif de bon"
+       },
+       "why": {
+        "en": "Before a noun, the superlative of « bon » is « le meilleur »; « le plus bon » is not said. « Le mieux » goes with a verb: « c’est lui qui cuisine le mieux ».",
+        "fr": "Devant un nom, le superlatif de « bon » est « le meilleur » ; « le plus bon » ne se dit pas. « Le mieux » accompagne un verbe : « c’est lui qui cuisine le mieux »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "rain",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le jardin est sous l’eau : il a plu ___ la nuit.",
+       "options": [
+        "toute",
+        "tout",
+        "tous",
+        "toutes"
+       ],
+       "point": {
+        "en": "Tout, toute, tous, toutes",
+        "fr": "Tout, toute, tous, toutes"
+       },
+       "why": {
+        "en": "« La nuit » is feminine singular: « toute la nuit », the whole night. « Toutes les nuits », in the plural, means every night.",
+        "fr": "« La nuit » est un nom féminin singulier : « toute la nuit », du début à la fin. Au pluriel, « toutes les nuits » veut dire chaque nuit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "neighbours",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Tu connais les voisins du troisième ? — Oui, je ___ croise souvent dans l’escalier.",
+       "options": [
+        "les",
+        "leur",
+        "eux",
+        "des"
+       ],
+       "point": {
+        "en": "Direct object pronouns: le, la, les",
+        "fr": "Les pronoms le, la, les"
+       },
+       "why": {
+        "en": "« Croiser quelqu’un » has no preposition, so « les voisins » becomes « les ». « Leur » goes with a verb built with « à »: « je leur parle ».",
+        "fr": "« Croiser quelqu’un » se construit sans préposition : « les voisins » devient « les ». « Leur » s’emploie avec un verbe suivi de « à » : « je leur parle »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "station-pick-up",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il faut que quelqu’un ___ chercher mamie à la gare : son train arrive dans dix minutes.",
+       "options": [
+        "aille",
+        "va",
+        "ira",
+        "irait"
+       ],
+       "point": {
+        "en": "The subjunctive after il faut que",
+        "fr": "Le subjonctif après il faut que"
+       },
+       "why": {
+        "en": "« Il faut que » is always followed by the subjunctive: « qu’il aille ». « Ira », in the future, would follow « je crois que » or « j’espère que ».",
+        "fr": "« Il faut que » est toujours suivi du subjonctif : « qu’il aille ». « Ira », au futur, conviendrait après « je crois que » ou « j’espère que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cat-keyboard",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le chat de Soraya a marché sur le clavier, ___ le message est parti sans la dernière phrase.",
+       "options": [
+        "si bien que",
+        "parce que",
+        "pourvu que",
+        "de peur que"
+       ],
+       "point": {
+        "en": "Giving a result: si bien que",
+        "fr": "Exprimer la conséquence : si bien que"
+       },
+       "why": {
+        "en": "The unfinished message is the result of the cat’s walk: « si bien que » + indicative. « Parce que » would turn things round and make the message the cause.",
+        "fr": "Le message incomplet est la conséquence de la promenade du chat : « si bien que » + indicatif. « Parce que » inverserait les choses et ferait du message la cause."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "merry-go-round",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les habitants regrettent la ___ du vieux manège : il grinçait, mais tout le monde l’aimait.",
+       "options": [
+        "disparition",
+        "disparaissance",
+        "disparue",
+        "disparaître"
+       ],
+       "point": {
+        "en": "From the verb to the noun",
+        "fr": "Du verbe au nom"
+       },
+       "why": {
+        "en": "The noun of « disparaître » is « la disparition ». « La naissance » does come from « naître », but « disparaissance » does not exist.",
+        "fr": "Le nom formé sur « disparaître » est « la disparition ». « Naître » donne bien « la naissance », mais « disparaissance » n’existe pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "phone-call",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le téléphone a sonné au moment ___ Camille fermait la porte à clé.",
+       "options": [
+        "où",
+        "que",
+        "quand",
+        "dont"
+       ],
+       "point": {
+        "en": "Où for a moment in time",
+        "fr": "Où pour un moment"
+       },
+       "why": {
+        "en": "After a noun of time, the relative « où » tells when something happens: « au moment où », « le jour où ». « Quand » would be right without the noun: « le téléphone a sonné quand Camille fermait la porte ».",
+        "fr": "Après un nom de temps, le relatif « où » indique quand le fait se produit : « au moment où », « le jour où ». « Quand » conviendrait sans ce nom : « le téléphone a sonné quand Camille fermait la porte »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "lake",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le lac au bord ___ nous avions planté notre tente a perdu deux mètres en un été.",
+       "options": [
+        "duquel",
+        "dont",
+        "auquel",
+        "lequel"
+       ],
+       "point": {
+        "en": "Relative pronouns after a preposition",
+        "fr": "Le relatif après une locution"
+       },
+       "why": {
+        "en": "« Au bord de » + « lequel » gives « au bord duquel ». « Dont » also replaces « de », but never after a phrase such as « au bord de » or « à côté de ».",
+        "fr": "« Au bord de » + « lequel » donne « au bord duquel ». « Dont » remplace aussi « de », mais jamais après une locution comme « au bord de » ou « à côté de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "sprain",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Inès s’est ___ la cheville en descendant du tramway.",
+       "options": [
+        "tordu",
+        "tordue",
+        "tordues",
+        "tordre"
+       ],
+       "point": {
+        "en": "The past participle of reflexive verbs",
+        "fr": "Le participe passé des verbes pronominaux"
+       },
+       "why": {
+        "en": "What did she twist? « La cheville »: the object comes after the verb, so there is no agreement. Compare: « elle s’est blessée », where « s’ » is the object.",
+        "fr": "Elle a tordu quoi ? « La cheville » : le complément direct est après le verbe, donc pas d’accord. Comparez : « elle s’est blessée », où « s’ » est le complément direct."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "boiler",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Finalement, changer la chaudière a coûté moins cher que nous ___.",
+       "options": [
+        "ne le craignions",
+        "le ne craignions",
+        "ne craignions-le",
+        "ne le craignions pas"
+       ],
+       "point": {
+        "en": "The ne that does not deny",
+        "fr": "Le ne explétif"
+       },
+       "why": {
+        "en": "After « moins… que » or « plus… que », careful French adds a « ne » that denies nothing: « moins cher que nous ne le craignions ». With « pas », the comparison would lose its meaning.",
+        "fr": "Après « moins… que » ou « plus… que », la langue soignée ajoute un « ne » qui ne nie rien : « moins cher que nous ne le craignions ». Avec « pas », la comparaison n’aurait plus de sens."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "bats",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sitôt la nuit ___, les chauves-souris quittent le clocher par dizaines.",
+       "options": [
+        "tombée",
+        "tombant",
+        "tombe",
+        "tombait"
+       ],
+       "point": {
+        "en": "The detached participle: sitôt la nuit tombée",
+        "fr": "Le participe détaché : sitôt la nuit tombée"
+       },
+       "why": {
+        "en": "« Sitôt » + noun + past participle forms a short clause without a conjugated verb: « sitôt la nuit tombée », as soon as night has fallen. For « tombe », one would need « sitôt que la nuit tombe ».",
+        "fr": "« Sitôt » + nom + participe passé forme une proposition sans verbe conjugué : « sitôt la nuit tombée ». Pour employer « tombe », il faudrait dire « sitôt que la nuit tombe »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "witness",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le témoin a beau s’être trompé de date, son récit ___ crédible.",
+       "options": [
+        "n’en demeure pas moins",
+        "ne s’en demeure pas moins",
+        "n’y demeure pas moins",
+        "n’en demeure que moins"
+       ],
+       "point": {
+        "en": "Conceding, then holding one’s ground: n’en… pas moins",
+        "fr": "Concéder, puis maintenir : n’en… pas moins"
+       },
+       "why": {
+        "en": "« A beau s’être trompé » admits the mistake; « n’en demeure pas moins crédible » says that the account is still believable. « N’en demeure que moins » would mean even less believable, against « a beau ».",
+        "fr": "« A beau s’être trompé » admet l’erreur ; « n’en demeure pas moins crédible » affirme que le récit reste digne de foi. « N’en demeure que moins » voudrait dire encore moins crédible, ce que « a beau » interdit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "two-copies",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Rien ne distingue les deux exemplaires de ce livre rare, ___ une tache d’encre à la page 12.",
+       "options": [
+        "hormis",
+        "moyennant",
+        "concernant",
+        "durant"
+       ],
+       "point": {
+        "en": "An exception: hormis",
+        "fr": "L’exception : hormis"
+       },
+       "why": {
+        "en": "« Hormis » = except: the ink stain is the only difference. « Moyennant » means in exchange for: « moyennant dix euros », « moyennant quelques travaux ».",
+        "fr": "« Hormis » = sauf : la tache est la seule différence. « Moyennant » veut dire en échange de : « moyennant dix euros », « moyennant quelques travaux »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 35 to 40: complete the text",
+    "fr": "Structure, questions 35 à 40 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "call-centre",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Le meilleur appel de l’année",
+      "text": "Hier, au centre d’appels, Naïm a passé vingt minutes au téléphone avec une dame : sa télécommande ne marchait plus. Les piles étaient ____ (1) neuves. Ils ont tout essayé : éteindre la télévision, la rallumer, appuyer sur chaque bouton. Rien ! Naïm allait envoyer un technicien ____ (2) la dame a éclaté de rire : depuis le début, elle tenait sa calculatrice. Elle a promis un gâteau à toute l’équipe."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "pourtant",
+        "donc",
+        "ainsi",
+        "sinon"
+       ],
+       "point": {
+        "en": "Two facts that do not go together: pourtant",
+        "fr": "Deux faits qui s’opposent : pourtant"
+       },
+       "why": {
+        "en": "With new batteries, a remote control should work: « pourtant » shows this surprise. « Donc » would make the new batteries the result of the breakdown.",
+        "fr": "Avec des piles neuves, une télécommande devrait marcher : « pourtant » montre cette surprise. « Donc » ferait des piles neuves la conséquence de la panne."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "quand",
+        "pendant que",
+        "tant que",
+        "jusqu’à ce que"
+       ],
+       "point": {
+        "en": "An event that interrupts another: quand",
+        "fr": "Un fait qui en interrompt un autre : quand"
+       },
+       "why": {
+        "en": "« Il allait envoyer… quand la dame a éclaté de rire »: a sudden event stops what was going to happen. « Pendant que » is for two actions that last at the same time.",
+        "fr": "« Il allait envoyer… quand la dame a éclaté de rire » : un fait soudain arrête ce qui allait se passer. « Pendant que » présente deux actions qui durent en même temps."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "station-clock",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Cinq minutes d’avance",
+      "text": "Depuis quarante ans, l’horloge de la gare avançait de cinq minutes. Un apprenti horloger l’a remise à l’heure, gratuitement, en une matinée. On s’attendait à des remerciements. Les voyageurs, ____ (1), se plaignent : ils comptaient sur ces cinq minutes pour attraper leur train et arrivent maintenant sur un quai vide. « ____ (2) l’horloge était fausse, je n’étais jamais en retard », résume Gilles, un habitué. La mairie envisage de la dérégler."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "cependant",
+        "en effet",
+        "en outre",
+        "de même"
+       ],
+       "point": {
+        "en": "Against what was expected: cependant",
+        "fr": "Contre toute attente : cependant"
+       },
+       "why": {
+        "en": "Thanks were expected, « on s’attendait à des remerciements », and complaints came: « cependant » marks the opposition. « En effet » would announce a proof of these thanks.",
+        "fr": "« On s’attendait à des remerciements » et ce sont des plaintes qui arrivent : « cependant » marque l’opposition. « En effet » annoncerait une preuve de ces remerciements."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Tant que",
+        "Dès que",
+        "Bien que",
+        "Avant que"
+       ],
+       "point": {
+        "en": "As long as: tant que + indicative",
+        "fr": "La durée : tant que + indicatif"
+       },
+       "why": {
+        "en": "« Tant que l’horloge était fausse » = during all the time that it was wrong. « Bien que » would fit the joke, but it needs the subjunctive: « bien que l’horloge soit fausse ».",
+        "fr": "« Tant que l’horloge était fausse » = pendant tout le temps où elle l’était. « Bien que » irait avec la plaisanterie, mais demande le subjonctif : « bien que l’horloge soit fausse »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lent-books",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Livres sans retour",
+      "text": "Prêter un livre, c’est accepter de ne jamais le revoir. ____ (1) l’ouvrage soit bon, l’emprunteur s’y attachera, le prêtera à son tour, et votre exemplaire finira ses jours chez des inconnus. On peut, bien sûr, inscrire son nom sur la première page, tenir un registre, envoyer des rappels : on n’y gagne qu’une réputation d’avare. ____ (2), mieux vaut donner que prêter ; on s’épargne au moins l’attente. Et puis, les livres rendus à temps sont rarement ceux que l’on a aimés."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Pour peu que",
+        "Encore que",
+        "De crainte que",
+        "En attendant que"
+       ],
+       "point": {
+        "en": "A condition that is enough: pour peu que",
+        "fr": "Une condition qui suffit : pour peu que"
+       },
+       "why": {
+        "en": "« Pour peu que » + subjunctive: it is enough for the book to be good, and it will not come back. « Encore que » means although, but the quality of the book explains why one gets attached to it.",
+        "fr": "« Pour peu que » + subjonctif : il suffit que le livre soit bon pour qu’il ne revienne pas. « Encore que » veut dire « bien que » ; or c’est justement la qualité du livre qui fait que l’on s’y attache."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "À tout prendre",
+        "À tout hasard",
+        "À tout propos",
+        "À tout moment"
+       ],
+       "point": {
+        "en": "Weighing things up: à tout prendre",
+        "fr": "Tout bien considéré : à tout prendre"
+       },
+       "why": {
+        "en": "« À tout prendre » = all things considered: the author weighs lending against giving and concludes. « À tout hasard » = just in case: « prends un parapluie, à tout hasard ».",
+        "fr": "« À tout prendre » = tout bien considéré : l’auteur compare le prêt et le don, puis conclut. « À tout hasard » = au cas où : « prends un parapluie, à tout hasard »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "reading-dalf-c1-1",
+  "skill": "reading",
+  "exam": "dalf",
+  "level": "C1",
+  "n": 1,
+  "seconds": 3000,
+  "theme": {
+    "en": "Mountains drawn at school, four cows hired for tea time, a small hill in Montréal, a panorama table that lies a little",
+    "fr": "Des montagnes dessinées à l’école, quatre vaches louées pour l’heure du thé, une butte à Montréal, une table d’orientation qui ment un peu"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: exactly four small cream cows with coral patches and round saffron bells, two on the left and two on the right, all four fully visible (one, two, three, four cows, never three), standing on a flat cobalt terrace next to a tiny cream tea table with one cup, and behind them a very simple triangular cream mountain with a white zigzag top, standing inside a large empty coral picture frame, soft studio light. One short headline at the top in bold cream letters: \"QUATRE VACHES\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Reading a text of ideas", "fr": "Lecture d’un texte d’idées" },
+      "say": "Lisez le texte suivant, puis répondez aux questions. Pour les affirmations, dites si elles sont vraies ou fausses d’après le texte.",
+      "points": 25,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "mountain landscape",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Le triangle et le brouillard",
+            "meta": ["Idées", "Par Lucie Montandre"],
+            "text": "Demandez à un enfant de dessiner une montagne : il trace un triangle, le coiffe d’une dentelure blanche et, s’il lui reste du temps, ajoute un soleil. À Angers, où rien ne dépasse beaucoup les toits, l’institutrice Mariama Courtin en a affiché vingt-six au mur de sa classe. Puis elle a proposé l’exercice à un collègue de Lausanne, dont les élèves ont les Alpes devant eux dès qu’ils lèvent la tête. Elle attendait des éboulis, des crêtes en dents de scie, au moins une bosse. Elle a reçu vingt-quatre triangles. Or rien, depuis leur cour de récréation, ne ressemble à un triangle : on y voit une longue échine ébréchée, qui fait plutôt penser à une mâchoire.\n\nOn dira que ces enfants ont dessiné ce qu’ils savaient, et non ce qu’ils voyaient. Soit. Mais de qui le tenaient-ils ? La réponse savante tient en une formule, « l’invention du paysage de montagne », et c’est à son premier mot que je voudrais chercher querelle, avant de lui rendre justice.\n\n**Le rideau de la berline**\n\nLe récit est bien rodé. Jusqu’au dix-huitième siècle, la montagne n’est qu’un obstacle, une verrue, un repaire de loups ; au passage du col, le voyageur de qualité baisse le rideau de sa berline. Arrivent alors quelques poètes et quelques naturalistes, qui déclarent sublime ce que l’on trouvait affreux, et voilà l’Europe cultivée sur les chemins, un carnet de croquis à la main. Pendant quinze ans, j’ai servi cette histoire à mes étudiants, sans oublier le rideau, qui faisait toujours son petit effet. Elle est exacte dans ses grandes lignes. Elle a surtout le charme de nous ranger du côté de ceux qui ont ouvert les yeux.\n\nMais qui, au juste, les avait fermés ? Théo Brançon, qui dépouille depuis vingt ans les archives de villages d’altitude, m’a posé la question avec une courtoisie dont je ne me suis pas remise. Des testaments, des contrats, des procès entre bergers, il en a lu des milliers. Il n’y a jamais rencontré le mot « beau ». Il y a relevé, en revanche, quatorze termes pour désigner une pente, selon qu’elle nourrit une chèvre, qu’elle retient la neige ou qu’elle tue. « Ces gens n’ont pas écrit qu’ils admiraient ; vous en concluez qu’ils n’admiraient pas. C’est aller un peu vite. Quand vous faites votre testament, le notaire vous demande-t-il si la vue vous plaît ? »\n\nLes mots, d’ailleurs, gardent la trace de ceux qui ont tenu la plume. « Paysage » sort de l’atelier du peintre : il a désigné un tableau avant de désigner ce que l’on découvre d’une fenêtre. Quant à l’alpe, c’était, pour ceux qui y conduisaient leurs bêtes en juin, un pâturage, et rien de plus haut. Les gens des villes ont étendu aux glaces le nom de l’herbe. Beaucoup de sommets, du reste, n’en portaient aucun : on ne baptise pas ce dont on n’a que faire.\n\n**De trois à cinq, avec leurs cloches**\n\nFaut-il donc renoncer au mot « invention » ? Je propose au contraire de le prendre au sérieux, comme on le ferait pour une machine : avec des plans, des ouvriers et des factures. Les factures, c’est Priya Monnerat, archiviste à Lausanne, qui me les a montrées. Elle classe les papiers d’un grand hôtel ouvert en 1871 et fermé depuis longtemps. On y apprend qu’au printemps 1874 le propriétaire fit abattre cent quarante épicéas, parce que la terrasse vantée dans ses brochures donnait sur des troncs. On y lit aussi, chaque été, cette ligne : « Location de quatre vaches, de trois à cinq heures, avec leurs cloches. » C’était l’heure du thé.\n\nLe lecteur sourit et s’apprête à crier à l’imposture. Je l’arrête. Cet homme n’abusait personne : il livrait à sa clientèle la montagne qu’elle avait commandée, celle qui était accrochée, en plus petit, dans son salon. Car l’image avait pris de l’avance. En 1838, on avait déroulé à Angers une toile de soixante mètres représentant la chaîne des Alpes au lever du jour, et toute la ville avait défilé. Félix, marchand de draps, y retourna trois fois. Quand il fit enfin le voyage, vingt ans plus tard, il s’arrêta devant les vrais sommets, les considéra longuement et prononça cette phrase, que ses descendants citent encore : « C’est très ressemblant. »\n\nOn aurait tort de croire l’affaire close avec les vaches de l’hôtel. Là où plus personne ne fauche ni ne mène de troupeau, la forêt reprend en une génération les pentes que nous aimons dégagées, et la vue se referme. Des communes paient donc des éleveurs pour que l’herbe reste rase. Adama, qui garde trois cents brebis au-dessus d’une vallée très photographiée, ne se fait guère d’illusions sur son rôle. « Les promeneurs me disent que j’ai bien de la chance de vivre dans un endroit auquel personne n’a touché. J’y touche tous les jours. »\n\n**Deux cent trente mètres**\n\nCeux que l’altitude intimide feront bien de passer par Montréal. On y va « à la montagne » le dimanche, à pied, derrière une poussette, et cette montagne culmine à deux cent trente mètres et des poussières. Un alpiniste n’y verrait qu’une butte. Je l’ai dit, en souriant, à Mei Lafortune, qui est urbaniste ; elle n’a pas souri. « Une butte, comparée à quoi ? Ici, on se repère sur elle. On lui tourne le dos, on la perd, on la retrouve au bout d’une rue. Le jour où une tour la cache, tout un quartier a l’impression qu’on lui a pris quelque chose. » Dans les livres, la montagne commence à un certain nombre de mètres. Elle commence peut-être plus sûrement là où l’on ne sait plus s’orienter sans elle.\n\n**La table d’orientation**\n\nReste le plus gênant. Un paysage est un cadre, et un cadre laisse du monde dehors. Nous prions ainsi de sortir du nôtre le barrage, la ligne à haute tension, les logements des saisonniers, tout ce qui rappelle qu’on vit et qu’on travaille là-haut. Contre chacune de ces verrues, une pétition circule, signée pour l’essentiel par des gens qui repartent le dimanche soir.\n\nKofi Amsler peint sur émail ces grandes tables d’orientation où sont nommés, un à un, les sommets que l’on a devant soi. On lui a demandé d’en refaire une, vieille de quatre-vingts ans. Il est monté avec ses crayons et il a dessiné ce qu’il voyait : de la roche nue là où l’ancienne table montrait un glacier et, juste au-dessous, un lac que personne n’avait encore songé à nommer. « La commune m’a prié de remettre du blanc. Des visiteurs risquaient de se plaindre : la table ne ressemblerait plus aux cartes postales. Qu’elle ne ressemble plus à la montagne, cela n’inquiétait personne. » Il a cédé sur le glacier. Il a tenu bon pour le lac, à côté duquel, faute de mieux, il a laissé un espace vide.\n\nJe me garderai de rire de cette commune. Nous avons eu peur de la montagne, puis nous l’avons adorée ; nous voici occupés à la retenir, comme on garde la photographie de quelqu’un sans plus jamais prendre de ses nouvelles. Le regard a changé d’humeur ; il n’a pas changé de place.\n\nMariama, elle, a voulu recommencer l’exercice. Cette fois, son collègue de Lausanne a fait sortir les enfants, avec pour seule consigne de dessiner ce qu’ils avaient devant eux. C’était en novembre. Maya, huit ans, a rendu une feuille grise d’un bord à l’autre, où l’on distingue, en bas à droite, l’angle du toit du gymnase. « On ne voyait rien », s’est-elle excusée. La feuille est arrivée à Angers, où on l’a affichée au milieu des cinquante triangles. C’est, à ma connaissance, le seul paysage du mur.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Que montre, selon l’auteure, l’exercice proposé aux deux classes ?",
+              "options": [
+                "Une image apprise l’emporte sur ce que l’on a sous les yeux.",
+                "Vivre loin des Alpes conduit à s’en faire une idée naïve.",
+                "Ce que l’on voit tous les jours finit par lasser le regard."
+              ],
+              "points": 2,
+              "why": {
+                "en": "The pupils in Lausanne « ont les Alpes devant eux », yet they draw the same triangles as the children in Angers: they drew « ce qu’ils savaient, et non ce qu’ils voyaient ». So living far from the Alps explains nothing.",
+                "fr": "Les élèves de Lausanne « ont les Alpes devant eux », et pourtant ils tracent les mêmes triangles que ceux d’Angers : ils ont dessiné « ce qu’ils savaient, et non ce qu’ils voyaient ». La distance n’explique donc rien."
+              }
+            },
+            {
+              "q": "L’auteure a longtemps contribué à répandre le récit qu’elle discute ici.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "« Pendant quinze ans, j’ai servi cette histoire à mes étudiants »: she taught it herself before Théo Brançon’s question made her doubt.",
+                "fr": "« Pendant quinze ans, j’ai servi cette histoire à mes étudiants » : elle l’a enseignée elle-même, avant que la question de Théo Brançon ne la fasse douter."
+              }
+            },
+            {
+              "q": "Quelle erreur Théo Brançon relève-t-il dans ce récit ?",
+              "options": [
+                "On y prend le silence des archives pour de l’indifférence.",
+                "On y prête aux bergers une admiration qu’ils n’avaient pas.",
+                "On y juge des villages entiers sur trop peu de documents."
+              ],
+              "points": 2,
+              "why": {
+                "en": "« Ces gens n’ont pas écrit qu’ils admiraient ; vous en concluez qu’ils n’admiraient pas »: a will or a contract does not speak of such things. The story does the opposite of lending them admiration, and papers are not lacking: he has read « des milliers ».",
+                "fr": "« Ces gens n’ont pas écrit qu’ils admiraient ; vous en concluez qu’ils n’admiraient pas » : un testament ou un contrat ne parle pas de cela. Le récit ne leur prête aucune admiration, au contraire, et les papiers ne manquent pas : il en a lu « des milliers »."
+              }
+            },
+            {
+              "q": "Pourquoi l’auteure garde-t-elle finalement le mot « invention » ?",
+              "options": [
+                "Parce que ce paysage a été matériellement fabriqué.",
+                "Parce que les brochures vantaient des lieux imaginaires.",
+                "Parce que des poètes ont changé le goût de leur époque."
+              ],
+              "points": 2,
+              "why": {
+                "en": "She takes the word as one would for a machine, « avec des plans, des ouvriers et des factures »: trees were cut down and cows were hired. The poets belong to the usual story, which she wants to go beyond.",
+                "fr": "Elle prend le mot comme on le ferait pour une machine, « avec des plans, des ouvriers et des factures » : on a abattu des arbres et loué des vaches. Les poètes appartiennent au récit habituel, qu’elle veut dépasser."
+              }
+            },
+            {
+              "q": "Pour l’auteure, le propriétaire de l’hôtel profitait de la crédulité de ses clients.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "It is the reader who is about to « crier à l’imposture », and she stops him: « Cet homme n’abusait personne ». He gave his guests the mountain that they « avait commandée ».",
+                "fr": "C’est le lecteur qui s’apprête à « crier à l’imposture », et elle l’arrête : « Cet homme n’abusait personne ». Il donnait à sa clientèle la montagne « qu’elle avait commandée »."
+              }
+            },
+            {
+              "q": "Que révèle la phrase de Félix devant les sommets ?",
+              "options": [
+                "C’est la toile peinte qui lui sert de référence.",
+                "C’est la déception qui l’emporte sur la joie.",
+                "C’est la fatigue de la route qui altère son jugement."
+              ],
+              "points": 2.5,
+              "why": {
+                "en": "In front of « les vrais sommets », he says « C’est très ressemblant »: he judges the mountain by the painting, as if the painting were the original. This proves that « l’image avait pris de l’avance ». Nothing suggests that he is disappointed.",
+                "fr": "Devant « les vrais sommets », il dit : « C’est très ressemblant ». Il juge donc la montagne d’après la peinture, comme si celle-ci était l’original : « l’image avait pris de l’avance ». Rien n’indique qu’il soit déçu."
+              }
+            },
+            {
+              "q": "Que fait comprendre Adama ?",
+              "options": [
+                "Ce décor que l’on croit intact repose sur son travail.",
+                "Ce lieu qu’il protège souffre du passage des gens.",
+                "Ce métier que l’on envie rapporte trop peu pour en vivre."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Walkers believe that « personne n’a touché » this place, and he answers: « J’y touche tous les jours ». Without his flock, « la vue se referme ». He accuses nobody of damaging it and says nothing about his income.",
+                "fr": "Les promeneurs croient que « personne n’a touché » à cet endroit, et il répond : « J’y touche tous les jours ». Sans son troupeau, « la vue se referme ». Il n’accuse personne d’abîmer les lieux et ne parle pas de ses revenus."
+              }
+            },
+            {
+              "q": "Quel rôle joue l’exemple de Montréal dans la démonstration ?",
+              "options": [
+                "Il fait dépendre la montagne du lien que l’on a avec elle.",
+                "Il rappelle qu’un relief modeste déçoit les connaisseurs.",
+                "Il montre qu’une ville menace toujours les vues qu’elle offre."
+              ],
+              "points": 2,
+              "why": {
+                "en": "People there find their way by it: « on se repère sur elle ». For the author, a mountain begins « là où l’on ne sait plus s’orienter sans elle », and not at « un certain nombre de mètres ». The climber who sees only a hill is a view that Mei rejects.",
+                "fr": "Là-bas, « on se repère sur elle » : pour l’auteure, la montagne commence « là où l’on ne sait plus s’orienter sans elle », et non à « un certain nombre de mètres ». L’alpiniste qui n’y verrait qu’une butte exprime un avis que Mei rejette."
+              }
+            },
+            {
+              "q": "Que sous-entend l’auteure à propos des pétitions ?",
+              "options": [
+                "Elles viennent de gens étrangers à la vie du lieu.",
+                "Elles bloquent des travaux que chacun juge utiles.",
+                "Elles réunissent trop peu de monde pour être entendues."
+              ],
+              "points": 2,
+              "why": {
+                "en": "They are signed « pour l’essentiel par des gens qui repartent le dimanche soir », against what reminds us that people live and work there. She does not say that the works are blocked or that signatures are lacking.",
+                "fr": "Elles sont signées « pour l’essentiel par des gens qui repartent le dimanche soir », contre ce qui rappelle « qu’on vit et qu’on travaille là-haut ». Elle ne dit ni que ces travaux sont bloqués ni que les signatures manquent."
+              }
+            },
+            {
+              "q": "La nouvelle table d’orientation est en tout point conforme à ce que Kofi Amsler a dessiné sur place.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "He had drawn « de la roche nue », but the town asked him « de remettre du blanc » and « il a cédé sur le glacier ». He only won his case for the lake.",
+                "fr": "Il avait dessiné « de la roche nue », mais la commune l’a prié « de remettre du blanc » et « il a cédé sur le glacier ». Il n’a obtenu gain de cause que pour le lac."
+              }
+            },
+            {
+              "q": "Que reproche l’auteure à notre regard actuel sur la montagne ?",
+              "options": [
+                "Il préfère un souvenir à ce qu’elle est aujourd’hui.",
+                "Il a remplacé la peur d’autrefois par de l’indifférence.",
+                "Il s’émeut du sort des glaciers sans rien faire."
+              ],
+              "points": 3,
+              "why": {
+                "en": "We want to « la retenir », as one keeps a photograph of somebody « sans plus jamais prendre de ses nouvelles ». After fear came adoration, not indifference, and she does not blame us for doing nothing.",
+                "fr": "Nous voulons « la retenir », comme on garde la photographie de quelqu’un « sans plus jamais prendre de ses nouvelles ». Après la peur est venue l’adoration, et non l’indifférence ; quant à l’inaction, elle n’en dit rien."
+              }
+            },
+            {
+              "q": "Pourquoi l’auteure voit-elle dans la feuille de Maya « le seul paysage du mur » ?",
+              "options": [
+                "Elle seule montre ce que l’élève voyait vraiment.",
+                "Elle seule évoque un monde qui disparaît.",
+                "Elle seule traduit un réel talent pour le dessin."
+              ],
+              "points": 3,
+              "why": {
+                "en": "Maya apologises because « on ne voyait rien », but her grey sheet and « l’angle du toit du gymnase » are what was in front of her that day. The fifty triangles repeat an image learnt elsewhere. Nothing is said of her talent, and a foggy day in November is not the sign of a world that is disappearing.",
+                "fr": "Maya s’excuse, car « on ne voyait rien », mais sa feuille grise et « l’angle du toit du gymnase » sont bien ce qu’elle avait devant elle ce jour-là. Les cinquante triangles, eux, répètent une image apprise. Il n’est pas question de son talent, et un jour de brouillard en novembre n’annonce la disparition de rien."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

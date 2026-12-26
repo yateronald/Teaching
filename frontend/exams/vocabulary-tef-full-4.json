@@ -1,0 +1,1001 @@
+{
+ "id": "vocabulary-tef-full-4",
+ "skill": "vocabulary",
+ "exam": "tef-full",
+ "n": 4,
+ "seconds": 1800,
+ "theme": {
+  "en": "A waterfall further than it looks, a loaf paid for a stranger, a dinner by candlelight, a fisherman without fish",
+  "fr": "Une cascade plus loin que prévu, une baguette payée pour un inconnu, un dîner à la bougie, un pêcheur sans poisson"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a pair of coral sandals standing on cream stepping stones, in front of a tall stepped waterfall made of cobalt blocks, a small melting ice cream cone in saffron and cream beside them, soft studio light. One short headline at the top in bold cream letters: \"EN SANDALES\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Vocabulary, questions 1 to 14: complete the sentence",
+    "fr": "Lexique, questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "housing",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nous cherchons une maison à ___, pas à acheter : nous restons seulement un an à Lille.",
+       "options": [
+        "louer",
+        "vendre",
+        "prêter",
+        "réserver"
+       ],
+       "point": {
+        "en": "Renting or buying",
+        "fr": "Louer ou acheter"
+       },
+       "why": {
+        "en": "« Louer » a house is to pay every month to live in it, without buying it. « Une maison à vendre » is for people who want to buy: « pas à acheter ».",
+        "fr": "« Louer » une maison, c’est payer chaque mois pour y habiter, sans l’acheter. « Une maison à vendre » est pour les gens qui achètent ; ici, c’est « pas à acheter »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cinema",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ce film est en coréen, mais il y a des ___ en français : on peut lire tout ce que disent les acteurs.",
+       "options": [
+        "sous-titres",
+        "annonces",
+        "affiches",
+        "billets"
+       ],
+       "point": {
+        "en": "Going to the cinema",
+        "fr": "Au cinéma"
+       },
+       "why": {
+        "en": "« Les sous-titres » are the words that you can read at the bottom of the screen. « Une affiche » is the poster in front of the cinema.",
+        "fr": "« Les sous-titres » sont les phrases qu’on lit en bas de l’écran. « Une affiche », c’est la grande image devant le cinéma."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "character",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Fatou est ___ : quand elle a dit non, elle ne change jamais d’avis.",
+       "options": [
+        "têtue",
+        "timide",
+        "polie",
+        "drôle"
+       ],
+       "point": {
+        "en": "Describing somebody",
+        "fr": "Le caractère"
+       },
+       "why": {
+        "en": "A person who never changes their mind is « têtu(e) »: stubborn. Somebody « timide » finds it hard to speak, and so to say no.",
+        "fr": "Une personne qui ne change jamais d’avis est « têtue ». Une personne « timide » a du mal à parler, et donc à dire non."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "wrong-number",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Allô, la pharmacie ? — Ah non, monsieur, ici c’est le dentiste. Vous vous êtes trompé de ___ !",
+       "options": [
+        "numéro",
+        "nombre",
+        "chiffre",
+        "compte"
+       ],
+       "point": {
+        "en": "On the telephone",
+        "fr": "Au téléphone"
+       },
+       "why": {
+        "en": "One speaks of « un numéro de téléphone », and « se tromper de numéro » is to call the wrong person. « Un chiffre » is one sign, from 0 to 9; « un nombre » is a quantity.",
+        "fr": "On dit « un numéro de téléphone » ; « se tromper de numéro », c’est appeler la mauvaise personne. « Un chiffre » est un signe, de 0 à 9 ; « un nombre » exprime une quantité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "allergy",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Romain a mangé des fraises, et maintenant il a des ___ : il ne peut pas s’empêcher de se gratter.",
+       "options": [
+        "démangeaisons",
+        "courbatures",
+        "nausées",
+        "vertiges"
+       ],
+       "point": {
+        "en": "Describing a symptom",
+        "fr": "Décrire un symptôme"
+       },
+       "why": {
+        "en": "« Des démangeaisons » make you want to scratch your skin, « se gratter ». « Des nausées » make you want to be sick, « des vertiges » make your head spin.",
+        "fr": "« Des démangeaisons » donnent envie de se gratter la peau. « Des nausées » donnent envie de vomir, « des vertiges » font tourner la tête."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "concert",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le public applaudissait encore, debout : les musiciens sont revenus pour un ___, avec deux chansons de plus.",
+       "options": [
+        "rappel",
+        "relais",
+        "refrain",
+        "répit"
+       ],
+       "point": {
+        "en": "At a concert",
+        "fr": "Au concert"
+       },
+       "why": {
+        "en": "« Un rappel »: the audience calls the artists back after the end, and they play again. « Un refrain » is the part of a song that comes back after each verse.",
+        "fr": "« Un rappel » : le public fait revenir les artistes après la fin, et ils jouent encore. « Un refrain » est la partie d’une chanson qui revient après chaque couplet."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "generosity",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Tomás donnerait sa chemise à un inconnu : il a vraiment le ___ sur la main.",
+       "options": [
+        "cœur",
+        "doigt",
+        "coude",
+        "nez"
+       ],
+       "point": {
+        "en": "Phrases with parts of the body",
+        "fr": "Les expressions du corps"
+       },
+       "why": {
+        "en": "« Avoir le cœur sur la main »: to be very generous, like Tomás, who « donnerait sa chemise ». « Le doigt » is used in other phrases: « se mettre le doigt dans l’œil », to be wrong.",
+        "fr": "« Avoir le cœur sur la main », c’est être très généreux, comme Tomás, qui « donnerait sa chemise ». « Le doigt » sert dans d’autres expressions : « se mettre le doigt dans l’œil », se tromper."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "shop-return",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le magasin ne rembourse pas les articles, mais il m’a fait un ___ de 40 euros, à dépenser sur place avant juin.",
+       "options": [
+        "avoir",
+        "reçu",
+        "devis",
+        "loyer"
+       ],
+       "point": {
+        "en": "Taking something back to a shop",
+        "fr": "Rapporter un article"
+       },
+       "why": {
+        "en": "« Un avoir » is the sum that a shop owes you and that you must spend there: « à dépenser sur place ». « Un reçu » only proves that you have paid.",
+        "fr": "« Un avoir » est la somme que le magasin vous doit et que vous dépenserez chez lui, « sur place ». « Un reçu » prouve seulement que vous avez payé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "debate",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Choisissez un autre exemple : celui-ci apporte de l’eau au ___ de vos adversaires.",
+       "options": [
+        "moulin",
+        "puits",
+        "bassin",
+        "fleuve"
+       ],
+       "point": {
+        "en": "A phrase used in debates",
+        "fr": "Une expression du débat"
+       },
+       "why": {
+        "en": "« Apporter de l’eau au moulin de quelqu’un »: to give them, without meaning to, an argument for their side. It is a water mill, which needs water to turn; « le puits » does not form this phrase.",
+        "fr": "« Apporter de l’eau au moulin de quelqu’un », c’est lui fournir, souvent sans le vouloir, un argument de plus. L’image est celle du moulin que l’eau fait tourner ; « le puits » ne forme pas cette expression."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "olive-oil",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La lumière et la chaleur finissent par ___ le goût de l’huile : gardez la bouteille dans un placard.",
+       "options": [
+        "altérer",
+        "évoluer",
+        "convertir",
+        "échanger"
+       ],
+       "point": {
+        "en": "Verbs that mean to change",
+        "fr": "Les nuances de changer"
+       },
+       "why": {
+        "en": "« Altérer » is to change something for the worse; that is why the bottle must stay in a cupboard. « Évoluer » takes no object: « le goût évolue ».",
+        "fr": "« Altérer », c’est changer en mal : voilà pourquoi la bouteille doit rester dans un placard. « Évoluer » n’a pas de complément direct : « le goût évolue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "late-file",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La date limite était fixée au 3 mars. Votre dossier, reçu le 5, est hors ___ : il ne sera pas examiné.",
+       "options": [
+        "délai",
+        "service",
+        "saison",
+        "sujet"
+       ],
+       "point": {
+        "en": "Set phrases with hors",
+        "fr": "Les expressions avec hors"
+       },
+       "why": {
+        "en": "« Hors délai »: after the last day allowed, here two days late. « Hors sujet » would be said of a text that does not answer the question.",
+        "fr": "« Hors délai » : après la date permise, ici avec deux jours de retard. « Hors sujet » se dirait d’un texte qui ne répond pas à la question posée."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "portrait",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Ce n’est pas la modestie qui l’___ », souffle une collègue en le voyant accrocher son propre portrait dans l’entrée.",
+       "options": [
+        "étouffe",
+        "écrase",
+        "épuise",
+        "éblouit"
+       ],
+       "point": {
+        "en": "Irony: saying less to say more",
+        "fr": "L’ironie : dire moins pour dire plus"
+       },
+       "why": {
+        "en": "« Ce n’est pas la modestie qui l’étouffe » is an ironic set phrase for a vain person: modesty never keeps him from breathing. The colleague says little and means a lot.",
+        "fr": "« Ce n’est pas la modestie qui l’étouffe » est une formule ironique : elle se dit d’une personne vaniteuse. La collègue dit peu pour faire entendre beaucoup."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "essay-review",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’essai est brillant, mais il ___ par sa longueur : trois cents pages auraient suffi.",
+       "options": [
+        "pèche",
+        "pêche",
+        "pâtit",
+        "peine"
+       ],
+       "point": {
+        "en": "A reviewer’s reservation: pécher par",
+        "fr": "La réserve d’un critique : pécher par"
+       },
+       "why": {
+        "en": "« Pécher par » something: to have it as one’s fault. With a circumflex, « il pêche » is said of a person catching fish. « Pâtir » is built with « de »: « il pâtit de sa longueur ».",
+        "fr": "« Pécher par » quelque chose, c’est avoir ce défaut. Avec un accent circonflexe, « il pêche » se dit de quelqu’un qui prend du poisson. « Pâtir » se construit avec « de » : « il pâtit de sa longueur »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "solitude",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès l’enfance, elle montra une ___ marquée pour les mathématiques et pour la solitude.",
+       "options": [
+        "inclination",
+        "inclinaison",
+        "déclinaison",
+        "incitation"
+       ],
+       "point": {
+        "en": "Learned look-alikes: inclination, inclinaison",
+        "fr": "Paronymes savants : inclination, inclinaison"
+       },
+       "why": {
+        "en": "« Une inclination pour »: a natural liking for something. « L’inclinaison » is the slope of an object: « l’inclinaison du toit ».",
+        "fr": "« Une inclination pour » quelque chose, c’est un goût naturel. « L’inclinaison » est la pente d’un objet : « l’inclinaison du toit »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Vocabulary, questions 15 to 20: complete the text",
+    "fr": "Lexique, questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "paid-bread",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Une pour vous, une pour un autre",
+      "text": "Dans la boulangerie de Fatou, on peut payer deux baguettes et n’en emporter qu’une. La seconde attend dans un panier, près de la caisse. Une personne qui a des fins de mois ____ (1) peut la demander, sans donner d’explication. « On m’avait prévenue : certains allaient en ____ (2) pour ne plus jamais payer leur pain, raconte Fatou. En deux ans, je n’ai pas vu ça une seule fois. Et hier soir, le panier était encore plein. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "difficiles",
+        "pauvres",
+        "chères",
+        "dangereuses"
+       ],
+       "point": {
+        "en": "Money that runs short",
+        "fr": "Quand l’argent manque"
+       },
+       "why": {
+        "en": "« Avoir des fins de mois difficiles »: to have almost no money left in the last days of the month. The person may be « pauvre », but this word is not said of the « fins de mois ».",
+        "fr": "« Avoir des fins de mois difficiles », c’est n’avoir presque plus d’argent les derniers jours du mois. La personne peut être « pauvre », mais on ne le dit pas des « fins de mois »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "profiter",
+        "rêver",
+        "douter",
+        "manquer"
+       ],
+       "point": {
+        "en": "Verbs with en",
+        "fr": "Les verbes avec en"
+       },
+       "why": {
+        "en": "« En profiter »: to use the situation for oneself, here « pour ne plus jamais payer ». « En manquer » is to be short of something, not to use it.",
+        "fr": "« En profiter », c’est utiliser la situation pour soi, ici « pour ne plus jamais payer ». « En manquer », c’est ne pas avoir assez de quelque chose."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "viral-photo",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le paradis en sandales",
+      "text": "Sous la photo d’une cascade, un internaute avait écrit cette ____ (1) : « Le paradis, à dix minutes du parking ». L’image a été partagée trente mille fois. Depuis, à l’office de tourisme, Romain voit passer des familles en sandales, une glace à la main. La cascade existe bien, mais il faut trois heures de marche pour l’atteindre. L’équipe a publié un message pour ____ (2) la durée annoncée, carte à l’appui. Il a été partagé onze fois."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "légende",
+        "rubrique",
+        "notice",
+        "chronique"
+       ],
+       "point": {
+        "en": "The words that go with a picture",
+        "fr": "Les mots qui accompagnent une image"
+       },
+       "why": {
+        "en": "« Une légende » is also the short text written under a picture: « sous la photo ». « Une rubrique » is a regular section of a newspaper or a site, such as « Sports ».",
+        "fr": "« Une légende », c’est aussi le petit texte placé « sous la photo ». « Une rubrique » est une partie régulière d’un journal ou d’un site, comme « Sports »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "rectifier",
+        "relayer",
+        "divulguer",
+        "recouper"
+       ],
+       "point": {
+        "en": "What one does with a piece of news",
+        "fr": "Ce que l’on fait d’une information"
+       },
+       "why": {
+        "en": "The walk takes three hours and not ten minutes: the team corrects the mistake, « rectifier ». « Relayer » would spread it even further.",
+        "fr": "La marche dure trois heures et non dix minutes : l’équipe corrige l’erreur, elle « rectifie » la durée. La « relayer », ce serait répandre encore l’erreur."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "mood-software",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le clavier qui devine",
+      "text": "À en croire la société qui le vend, ce logiciel reconnaît l’humeur d’un salarié à sa façon de taper sur un clavier. Les essais n’ont pourtant porté que sur douze volontaires, tous employés de la maison : autant dire que les résultats sont à prendre avec des ____ (1). Nadia, à qui l’on a prêté le programme pendant une semaine, demeure pour le moins ____ (2) : il l’a jugée « passionnée » l’après-midi où elle remplissait sa déclaration de revenus."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "pincettes",
+        "tenailles",
+        "baguettes",
+        "épingles"
+       ],
+       "point": {
+        "en": "Handling something with care",
+        "fr": "Se méfier d’un résultat"
+       },
+       "why": {
+        "en": "« À prendre avec des pincettes »: to be treated with great caution, because twelve people from the same company prove very little. The other nouns also hold or pick things up, but do not form this phrase.",
+        "fr": "« À prendre avec des pincettes » : à considérer avec prudence, car douze personnes de la même entreprise ne prouvent pas grand-chose. Les autres objets servent aussi à saisir ou à tenir, mais ne forment pas cette expression."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "dubitative",
+        "enthousiaste",
+        "crédule",
+        "évasive"
+       ],
+       "point": {
+        "en": "The words of doubt",
+        "fr": "Les mots du doute"
+       },
+       "why": {
+        "en": "« Dubitatif », « dubitative »: who doubts. The programme saw passion in a tax form, so Nadia does not believe in it. « Crédule » is the opposite: who believes everything.",
+        "fr": "« Dubitatif », « dubitative » : qui doute. Le programme a vu de la passion dans une déclaration de revenus, et Nadia n’y croit guère. « Crédule » dit le contraire : qui croit tout."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 21 to 34: complete the sentence",
+    "fr": "Structure, questions 21 à 34 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "directions",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Avec ce plan, vous trouverez ___ la médiathèque : elle est à deux rues d’ici.",
+       "options": [
+        "facilement",
+        "facile",
+        "faciles",
+        "facilité"
+       ],
+       "point": {
+        "en": "Adverbs in -ment",
+        "fr": "Les adverbes en -ment"
+       },
+       "why": {
+        "en": "The word tells how you will find the place: it goes with the verb, so it must be an adverb, « facilement ». « Facile » is an adjective and goes with a noun: « un plan facile ».",
+        "fr": "Le mot dit comment vous trouverez : il accompagne le verbe, il faut donc un adverbe, « facilement ». « Facile » est un adjectif et accompagne un nom : « un plan facile »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "museum-talk",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Je n’ai pas encore visité ce musée. — Moi ___, mais on m’en a dit beaucoup de bien.",
+       "options": [
+        "non plus",
+        "aussi",
+        "si",
+        "non aussi"
+       ],
+       "point": {
+        "en": "Agreeing with a negative sentence",
+        "fr": "Être d’accord avec une phrase négative"
+       },
+       "why": {
+        "en": "After a negative sentence, « je n’ai pas encore visité », one agrees with « moi non plus ». « Moi aussi » follows a positive sentence: « J’ai visité ce musée. — Moi aussi. »",
+        "fr": "Après une phrase négative, « je n’ai pas encore visité », on dit « moi non plus ». « Moi aussi » répond à une phrase affirmative : « J’ai visité ce musée. — Moi aussi. »"
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "cherries",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il y a beaucoup trop de cerises cette année : prenez-___ autant que vous voulez !",
+       "options": [
+        "en",
+        "les",
+        "y",
+        "leur"
+       ],
+       "point": {
+        "en": "The pronoun en for a quantity",
+        "fr": "Le pronom en pour une quantité"
+       },
+       "why": {
+        "en": "« En » replaces « de » + noun with a quantity: « autant de cerises » becomes « prenez-en autant ». « Prenez-les » would mean all of them, without « autant ».",
+        "fr": "« En » remplace « de » + nom avec une quantité : « autant de cerises » devient « prenez-en autant ». « Prenez-les » voudrait dire toutes les cerises, sans « autant »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "coffee",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sers-toi, le café est encore chaud : je ___ le préparer.",
+       "options": [
+        "viens de",
+        "vais",
+        "viens",
+        "dois"
+       ],
+       "point": {
+        "en": "The very recent past: venir de",
+        "fr": "Le passé récent : venir de"
+       },
+       "why": {
+        "en": "The coffee is « encore chaud »: it was made a moment ago, « je viens de le préparer ». « Je vais le préparer » would speak of the future.",
+        "fr": "Le café est « encore chaud » : on l’a fait il y a un instant, « je viens de le préparer ». « Je vais le préparer » parlerait de l’avenir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "bedtime",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les jumeaux adorent cette histoire : leur père ___ lit tous les soirs.",
+       "options": [
+        "la leur",
+        "leur la",
+        "la lui",
+        "les leur"
+       ],
+       "point": {
+        "en": "Two pronouns before the verb",
+        "fr": "Deux pronoms devant le verbe"
+       },
+       "why": {
+        "en": "« Il lit l’histoire aux jumeaux »: « la » for the story, « leur » for the twins, and « la » comes before « leur ». « La lui » would be for one child only.",
+        "fr": "« Il lit l’histoire aux jumeaux » : « la » pour l’histoire, « leur » pour les jumeaux, et « la » se place devant « leur ». « La lui » conviendrait pour un seul enfant."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "postman",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Ousmane ___ sous la douche quand le facteur a sonné : il n’a rien entendu.",
+       "options": [
+        "était",
+        "a été",
+        "avait été",
+        "serait"
+       ],
+       "point": {
+        "en": "Imparfait or passé composé",
+        "fr": "Imparfait ou passé composé"
+       },
+       "why": {
+        "en": "The shower had already begun and was still going on: this is the background, in the imparfait. The bell is the event: « a sonné », in the passé composé.",
+        "fr": "La douche avait déjà commencé et durait encore : c’est le décor, à l’imparfait. La sonnette est l’événement : « a sonné », au passé composé."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "exam-news",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mardi, Nadia m’a écrit : « J’ai réussi mon examen hier ! » J’ai donc appris mardi qu’elle l’avait réussi ___.",
+       "options": [
+        "la veille",
+        "hier",
+        "le lendemain",
+        "ce jour-là"
+       ],
+       "point": {
+        "en": "Time words in reported speech",
+        "fr": "Le temps dans le discours rapporté"
+       },
+       "why": {
+        "en": "In a story in the past, « hier » becomes « la veille », the day before: here, Monday. « Hier » would be the day before the one on which I am speaking.",
+        "fr": "Dans un récit au passé, « hier » devient « la veille », le jour d’avant : ici, le lundi. « Hier » serait le jour qui précède celui où je parle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "recipe-critics",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ les critiques, Fatou ne changera rien à sa recette de soupe à l’oignon.",
+       "options": [
+        "Quelles que soient",
+        "Quelque soient",
+        "Quels que soient",
+        "Quoi que soient"
+       ],
+       "point": {
+        "en": "Quel que soit and its agreement",
+        "fr": "Quel que soit et son accord"
+       },
+       "why": {
+        "en": "« Quel que soit » is written in three words, and « quel » agrees with the noun: « les critiques » is feminine plural. « Quelque », in one word, is never followed by « soit » or « soient ».",
+        "fr": "« Quel que soit » s’écrit en trois mots, et « quel » s’accorde avec le nom : « les critiques » est au féminin pluriel. « Quelque », en un seul mot, ne va jamais devant « soit » ou « soient »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "missed-party",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Romain ___ venir à la fête du club, mais personne ne l’avait prévenu.",
+       "options": [
+        "aurait aimé",
+        "aimerait",
+        "avait aimé",
+        "aura aimé"
+       ],
+       "point": {
+        "en": "A regret: the past conditional",
+        "fr": "Le regret : le conditionnel passé"
+       },
+       "why": {
+        "en": "The party is over and Romain was not there: a regret about the past needs the past conditional, « il aurait aimé venir ». « Il aimerait » would be a wish for now or later.",
+        "fr": "La fête est passée et Romain n’y était pas : le regret se dit au conditionnel passé, « il aurait aimé venir ». « Il aimerait » exprimerait un souhait pour maintenant ou plus tard."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "wrong-delivery",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En ouvrant la boîte, Ousmane a compris qu’on lui ___ le mauvais modèle.",
+       "options": [
+        "avait livré",
+        "livrerait",
+        "ait livré",
+        "aura livré"
+       ],
+       "point": {
+        "en": "The sequence of tenses in the past",
+        "fr": "La concordance des temps au passé"
+       },
+       "why": {
+        "en": "The delivery comes before « a compris »: a past before another past, so « avait livré ». « Livrerait » would announce a delivery still to come.",
+        "fr": "La livraison a eu lieu avant « a compris » : un passé avant un autre passé, donc « avait livré ». « Livrerait » annoncerait une livraison à venir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "unanswered-letters",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nombre de lettres ___ sans réponse, faute d’adresse lisible.",
+       "options": [
+        "sont restées",
+        "est restée",
+        "sont restés",
+        "est restées"
+       ],
+       "point": {
+        "en": "Agreement after nombre de",
+        "fr": "L’accord après nombre de"
+       },
+       "why": {
+        "en": "« Nombre de », without an article, means « beaucoup de »: the verb agrees with the noun that follows, « lettres », so « sont restées », feminine plural.",
+        "fr": "« Nombre de », sans article, veut dire « beaucoup de » : le verbe s’accorde avec le nom qui suit, « lettres », donc « sont restées », au féminin pluriel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "painter",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le peintre ___ douze ans dans ce grenier, y acheva sa plus belle toile et partit sans laisser d’adresse.",
+       "options": [
+        "vécut",
+        "vivit",
+        "vécût",
+        "vécu"
+       ],
+       "point": {
+        "en": "Irregular passé simple",
+        "fr": "Un passé simple irrégulier"
+       },
+       "why": {
+        "en": "« Acheva » and « partit » are in the passé simple: « vivre » gives « il vécut ». With an accent, « vécût » is the imperfect subjunctive, as in « bien qu’il vécût ».",
+        "fr": "« Acheva » et « partit » sont au passé simple : « vivre » donne « il vécut ». Avec un accent, « vécût » est un subjonctif imparfait, comme dans « bien qu’il vécût »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "software-launch",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il ___ de beaucoup que le logiciel soit au point : trois fonctions sur quatre ne marchent pas.",
+       "options": [
+        "s’en faut",
+        "en faut",
+        "s’y faut",
+        "se faut"
+       ],
+       "point": {
+        "en": "Far from it: il s’en faut que",
+        "fr": "Loin de là : il s’en faut que"
+       },
+       "why": {
+        "en": "« Il s’en faut de beaucoup que » + subjunctive = the software is far from being ready. The phrase keeps both « s’ » and « en », even though they replace nothing here.",
+        "fr": "« Il s’en faut de beaucoup que » + subjonctif = le logiciel est loin d’être au point. L’expression garde toujours « s’ » et « en », qui ne remplacent ici aucun mot."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "ringing-phone",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___, le téléphone de Nadia s’est mis à sonner à plein volume.",
+       "options": [
+        "Comme elle entrait en réunion",
+        "En entrant en réunion",
+        "Étant entrée en réunion",
+        "Avant même d’entrer en réunion"
+       ],
+       "point": {
+        "en": "Who does the action of the gerund?",
+        "fr": "Le gérondif et son sujet"
+       },
+       "why": {
+        "en": "The subject of the sentence is « le téléphone »: with « en entrant », the telephone itself would walk into the meeting. « Comme elle entrait » has its own subject, « elle ».",
+        "fr": "Le sujet de la phrase est « le téléphone » : avec « en entrant », c’est lui qui entrerait en réunion. « Comme elle entrait » a son propre sujet, « elle »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Structure, questions 35 to 40: complete the text",
+    "fr": "Structure, questions 35 à 40 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "blood-test",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "Objet : Votre rendez-vous de jeudi"
+      ],
+      "text": "Bonjour,\n\nVotre prise de sang est prévue jeudi à 7 h 30. La veille, dînez légèrement, puis ne mangez plus rien après 20 heures. Vous pouvez boire, ____ (1) ne prendre que de l’eau. N’oubliez pas l’ordonnance de votre médecin. Dès que nous ____ (2) l’analyse, vous recevrez un SMS et vos résultats seront disponibles sur notre site. Après la piqûre, un café et une brioche vous attendront à l’accueil.\n\nLe laboratoire des Tilleuls"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "à condition de",
+        "à force de",
+        "de peur de",
+        "afin de"
+       ],
+       "point": {
+        "en": "A condition: à condition de + infinitive",
+        "fr": "La condition : à condition de + infinitif"
+       },
+       "why": {
+        "en": "Drinking is allowed, but only water: « à condition de » sets this limit. « Afin de » would give the aim of drinking, not its limit.",
+        "fr": "Boire est permis, mais seulement de l’eau : « à condition de » fixe cette limite. « Afin de » donnerait le but, et non la limite."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "aurons terminé",
+        "aurions terminé",
+        "avions terminé",
+        "ayons terminé"
+       ],
+       "point": {
+        "en": "The future perfect after dès que",
+        "fr": "Le futur antérieur après dès que"
+       },
+       "why": {
+        "en": "Two actions to come: first the test is finished, « nous aurons terminé », then « vous recevrez » a message. « Dès que » is not followed by the subjunctive, « ayons ».",
+        "fr": "Deux actions à venir : d’abord l’analyse est finie, « nous aurons terminé », puis « vous recevrez » un message. « Dès que » n’est pas suivi du subjonctif « ayons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "power-cut",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "À la bougie",
+      "text": "Samedi soir, une panne a privé notre immeuble d’électricité pendant cinq heures. ____ (1) pouvoir réchauffer quoi que ce soit, chacun a descendu ce qu’il avait de froid dans son réfrigérateur, et l’on a dîné dans la cour, à la lueur des bougies. Des voisins qui se croisaient depuis dix ans ont enfin appris leurs prénoms. Depuis, le premier samedi du mois, tout le monde éteint la lumière et apporte un plat, ____ (2) le courant avait encore sauté."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Faute de",
+        "À force de",
+        "Au point de",
+        "Quitte à"
+       ],
+       "point": {
+        "en": "A cause that is a lack: faute de",
+        "fr": "Une cause négative : faute de"
+       },
+       "why": {
+        "en": "« Faute de pouvoir » = because one could not: without electricity, no hot meal. « À force de » gives the opposite kind of cause, something done again and again.",
+        "fr": "« Faute de pouvoir » = parce qu’on ne pouvait pas : sans électricité, pas de plat chaud. « À force de » présente une cause contraire : une action répétée."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "comme si",
+        "même si",
+        "dès que",
+        "alors que"
+       ],
+       "point": {
+        "en": "An imagined comparison: comme si",
+        "fr": "Une comparaison imaginaire : comme si"
+       },
+       "why": {
+        "en": "There is no power cut any more: the neighbours pretend that there is one, « comme si » + pluperfect. « Même si » would oppose the power cut to the dinner, although it is the reason for it.",
+        "fr": "Il n’y a plus de panne : les voisins font semblant, « comme si » + plus-que-parfait. « Même si » opposerait la panne au dîner, alors qu’elle en est l’origine."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "fishing-uncle",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le pêcheur du dimanche",
+      "text": "____ (1) mon oncle Ousmane est intarissable à table, autant il devient muet dès qu’il s’assied au bord de l’étang. Il y passe tous ses dimanches depuis trente ans. Avec sa canne, son chapeau et sa patience, il a tout du pêcheur accompli. ____ (2) nul ne l’a jamais vu rapporter un poisson. Ma tante ne pose plus de questions. Au printemps dernier, en rangeant un tiroir, elle est tombée sur une boîte d’hameçons que personne n’avait jamais ouverte."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Autant",
+        "Plus",
+        "Tant",
+        "Si"
+       ],
+       "point": {
+        "en": "A balanced contrast: autant… autant",
+        "fr": "Un contraste en deux temps : autant… autant"
+       },
+       "why": {
+        "en": "« Autant » at the beginning answers « autant il devient muet »: the two halves show two opposite sides of the uncle. « Plus » would call for « plus » or « moins » in the second half.",
+        "fr": "« Autant » annonce « autant il devient muet » : les deux moitiés montrent deux visages opposés de l’oncle. « Plus » demanderait « plus » ou « moins » dans la seconde moitié."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Toujours est-il que",
+        "Encore faut-il que",
+        "Si bien que",
+        "D’autant que"
+       ],
+       "point": {
+        "en": "The fact remains: toujours est-il que",
+        "fr": "Le fait qui demeure : toujours est-il que"
+       },
+       "why": {
+        "en": "« Toujours est-il que » sets a certain fact against all that has just been said: he looks like a perfect fisherman, but catches nothing. « Encore faut-il que » needs the subjunctive, and « si bien que » would make it a result.",
+        "fr": "« Toujours est-il que » oppose un fait certain à ce qui précède : il a tout du pêcheur, mais ne prend rien. « Encore faut-il que » demande le subjonctif, et « si bien que » en ferait une conséquence."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "vocabulary-tcf-3", "skill": "vocabulary", "exam": "tcf", "n": 3,
+  "seconds": 900,
+  "theme": { "en": "A kettle to take back, a bike to sell, a boat race, an old manor: everyday words and rare ones", "fr": "Une bouilloire à rapporter, un vélo à vendre, une régate, un vieux manoir : des mots de tous les jours et des mots rares" },
+  "cover": "A large saffron pear cut exactly in two halves, each half resting on one pan of a navy balance scale in perfect equilibrium; at the foot of the scale, a cobalt bicycle wheel and three smooth coral coins without any mark. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline at the top in bold cream letters: \"COUPER LA POIRE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez la partie où un mot est mal choisi, par son sens ou par son registre.",
+      "items": [
+        { "level": "A1", "topic": "morning", "qs": [ { "task": "situation",
+          "fr": "Il est 7 h 30. Votre fils est encore au lit, et l’école commence à 8 h. Vous lui dites :",
+          "options": ["Lève-toi vite !", "Lave-toi vite !", "Couche-toi vite !", "Assieds-toi vite !"],
+          "point": { "en": "Verbs of the morning", "fr": "Les verbes du matin" },
+          "why": {
+            "en": "To get out of bed is « se lever ». « Se laver » sounds almost the same, but it is done with water and soap. « Se coucher » is going to bed.",
+            "fr": "Pour sortir du lit, on « se lève ». « Se laver » se prononce presque pareil, mais on se lave avec de l’eau et du savon. « Se coucher », c’est aller au lit." } } ] },
+        { "level": "A1", "topic": "food", "qs": [ { "task": "gap",
+          "fr": "Dans mon assiette, le citron est jaune, la tomate est rouge et la salade est ___.",
+          "options": ["verte", "bleue", "grise", "noire"],
+          "point": { "en": "Colours", "fr": "Les couleurs" },
+          "why": {
+            "en": "Salad is « verte », like grass and leaves. « Bleue » is for the sea or the sky.",
+            "fr": "La salade est « verte », comme l’herbe et les feuilles. « Bleue », c’est pour la mer ou le ciel." } } ] },
+        { "level": "A1", "topic": "pets", "qs": [ { "task": "error",
+          "fr": "[[Camille adore les animaux :]] [[tous les matins,]] [[elle marche son chien]] [[dans le parc]].",
+          "answer": 2, "fix": "elle promène son chien",
+          "point": { "en": "Walking the dog", "fr": "Promener le chien" },
+          "why": {
+            "en": "In French, you « promenez » your dog. « Marcher » takes no object: « je marche dans le parc », « je marche avec mon chien ».",
+            "fr": "On « promène » son chien. « Marcher » n’a pas de complément direct : « je marche dans le parc », « je marche avec mon chien »." } } ] },
+
+        { "level": "A2", "topic": "wedding", "qs": [ { "task": "situation",
+          "fr": "Votre collègue Naïm se marie samedi. Sur une carte, vous lui écrivez :",
+          "options": ["Toutes mes félicitations !", "Toutes mes condoléances !", "Toutes mes excuses !", "Tous mes remerciements !"],
+          "point": { "en": "What to write on a card", "fr": "Les mots d’une carte" },
+          "why": {
+            "en": "« Félicitations » is for happy news: a wedding, a baby, an exam. « Condoléances » is only for a death: be careful with these two.",
+            "fr": "« Félicitations » s’écrit pour un événement heureux : un mariage, un bébé, un examen. « Condoléances » ne s’écrit qu’après un décès : attention à ne pas confondre." } } ] },
+        { "level": "A2", "topic": "neighbours", "qs": [ { "task": "same",
+          "fr": "Avec Gilles, notre voisin du dessus, nous **nous entendons bien**.",
+          "options": ["avons de bonnes relations", "écoutons la même musique", "parlons toujours très fort", "nous voyons tous les jours"],
+          "point": { "en": "Entendre and s’entendre", "fr": "Entendre et s’entendre" },
+          "why": {
+            "en": "« S’entendre bien avec quelqu’un »: to get on well with a person. It has nothing to do with the ears, or with noise.",
+            "fr": "« S’entendre bien avec quelqu’un », c’est avoir de bonnes relations avec lui. On ne parle ici ni d’oreilles ni de bruit." } } ] },
+        { "level": "A2", "topic": "pharmacy", "qs": [ { "task": "gap",
+          "fr": "Le médecin m’a donné une ___ : avec ce papier, je peux acheter mes médicaments.",
+          "options": ["ordonnance", "recette", "commande", "inscription"],
+          "point": { "en": "The doctor’s paper", "fr": "Le papier du médecin" },
+          "why": {
+            "en": "The doctor writes « une ordonnance » and you show it at the pharmacy. « Une recette » is for cooking: « une recette de gâteau ».",
+            "fr": "Le médecin écrit « une ordonnance », et on la montre à la pharmacie. « Une recette », c’est pour la cuisine : « une recette de gâteau »." } } ] },
+
+        { "level": "B1", "topic": "complaint", "qs": [ { "task": "situation",
+          "fr": "Vous rapportez au magasin une bouilloire qui n’a jamais fonctionné. Vous voulez récupérer votre argent. Vous dites :",
+          "options": [
+            "Bonjour, je voudrais un remboursement, s’il vous plaît.",
+            "Bonjour, je voudrais une réduction, s’il vous plaît.",
+            "Bonjour, je voudrais une réparation, s’il vous plaît.",
+            "Bonjour, rendez-moi mon fric, votre bouilloire est nulle !"],
+          "point": { "en": "Asking for your money back", "fr": "Se faire rembourser" },
+          "why": {
+            "en": "« Un remboursement »: the shop gives your money back. « Une réduction » only lowers a price. « Mon fric », for « mon argent », is familiar, and here it is rude.",
+            "fr": "« Un remboursement » : le magasin vous rend votre argent. « Une réduction » fait seulement baisser un prix. « Mon fric », pour « mon argent », est familier, et ici impoli." } } ] },
+        { "level": "B1", "topic": "flat-hunting", "qs": [ { "task": "error",
+          "fr": "[[Soraya a cherché pendant des mois ;]] [[elle a éventuellement trouvé]] [[un petit appartement]] [[près de son travail]].",
+          "answer": 1, "fix": "elle a finalement trouvé",
+          "point": { "en": "A false friend: éventuellement", "fr": "Un faux ami : éventuellement" },
+          "why": {
+            "en": "« Éventuellement » is not eventually: it means perhaps, if need be. After months of looking, she « a finalement trouvé », or « a fini par trouver ».",
+            "fr": "« Éventuellement » veut dire peut-être, si nécessaire : « je passerai éventuellement demain ». Après des mois de recherche, elle « a finalement trouvé », elle « a fini par trouver »." } } ] },
+        { "level": "B1", "topic": "salary", "qs": [ { "task": "gap",
+          "fr": "L’entreprise de transport offre au chauffeur 2 300 euros bruts par mois, soit environ 1 800 euros ___ une fois les cotisations déduites.",
+          "options": ["nets", "fixes", "pleins", "libres"],
+          "point": { "en": "Gross and net pay", "fr": "Le salaire brut et le salaire net" },
+          "why": {
+            "en": "« Brut » is the pay before the « cotisations » are taken off, « net » is the pay after them. « Un salaire fixe » does not change from month to month, but that is not the opposite of « brut ».",
+            "fr": "« Brut », c’est le salaire avant les cotisations ; « net », c’est ce qui reste quand on les a retirées. « Un salaire fixe » ne change pas d’un mois à l’autre, mais ce n’est pas le contraire de « brut »." } } ] },
+
+        { "level": "B2", "topic": "media", "qs": [ { "task": "gap",
+          "fr": "Avant de publier l’information, la journaliste l’a ___ : trois témoins, interrogés séparément, racontent la même chose.",
+          "options": ["recoupée", "relayée", "démentie", "censurée"],
+          "point": { "en": "Checking the news", "fr": "Vérifier une information" },
+          "why": {
+            "en": "« Recouper une information »: to compare several sources to be sure that it is true. « Relayer » is to pass it on, and « démentir » is to say that it is false; here, the witnesses agree.",
+            "fr": "« Recouper une information », c’est comparer plusieurs sources pour s’assurer qu’elle est vraie. « Relayer », c’est la transmettre, et « démentir », c’est dire qu’elle est fausse ; or les témoins sont d’accord." } } ] },
+        { "level": "B2", "topic": "swimming-pool", "qs": [ { "task": "same",
+          "fr": "Interrogé sur la fermeture de la piscine, le directeur **a noyé le poisson**.",
+          "options": ["a évité de répondre nettement", "a reconnu tous ses torts", "a promis une réouverture rapide", "a accusé ses employés"],
+          "point": { "en": "Phrases with animals", "fr": "Les expressions avec des animaux" },
+          "why": {
+            "en": "« Noyer le poisson »: to say a lot of things so as not to answer the question. The director spoke, but nobody knows more: he has neither admitted nor promised anything.",
+            "fr": "« Noyer le poisson », c’est parler beaucoup pour ne pas répondre à la question. Le directeur a parlé, mais on n’en sait pas plus : il n’a rien reconnu ni rien promis." } } ] },
+        { "level": "B2", "topic": "negotiation", "qs": [ { "task": "situation",
+          "fr": "Vous vendez un vélo électrique 900 euros ; l’acheteuse en offre 700. Vous êtes d’accord pour 800 euros. Vous lui dites :",
+          "options": [
+            "Je vous propose de couper la poire en deux.",
+            "Je vous propose de camper sur nos positions.",
+            "Je vous propose de jouer cartes sur table.",
+            "Je vous propose de remettre les compteurs à zéro."],
+          "point": { "en": "Finding a middle way", "fr": "Trouver un compromis" },
+          "why": {
+            "en": "800 is halfway between 900 and 700: each one gives up a half, « on coupe la poire en deux ». « Camper sur ses positions » is to refuse any change, and « jouer cartes sur table » is to hide nothing.",
+            "fr": "800 est à mi-chemin entre 900 et 700 : chacun fait la moitié de l’effort, « on coupe la poire en deux ». « Camper sur ses positions », c’est refuser de céder, et « jouer cartes sur table », c’est ne rien cacher." } } ] },
+
+        { "level": "C1", "topic": "career", "qs": [ { "task": "same",
+          "fr": "**Il ne tient qu’à Inès de** reprendre la clinique vétérinaire où elle a débuté.",
+          "options": ["Inès peut seule décider de", "Inès est seule à vouloir", "Inès n’a plus envie de", "Inès n’a pas d’autre choix que de"],
+          "point": { "en": "Il ne tient qu’à… de", "fr": "Il ne tient qu’à… de" },
+          "why": {
+            "en": "« Il ne tient qu’à elle de… »: it depends on her and on nobody else. Do not mix it up with « tenir à », to want something very much: the sentence does not say what she would like.",
+            "fr": "« Il ne tient qu’à elle de… » : cela dépend d’elle et de personne d’autre. À ne pas confondre avec « tenir à », vouloir fortement : la phrase ne dit pas ce qu’elle souhaite." } } ] },
+        { "level": "C1", "topic": "oral-exam", "qs": [ { "task": "gap",
+          "fr": "En tutoyant d’emblée la présidente du jury, le candidat a ___ un impair.",
+          "options": ["commis", "perpétré", "accompli", "fomenté"],
+          "point": { "en": "Precise verbs for faire", "fr": "Des verbes précis pour faire" },
+          "why": {
+            "en": "« Un impair » is a clumsy act, and one « commet » it, like « une erreur » or « une maladresse ». « Perpétrer » is kept for crimes, « fomenter » for plots and revolts.",
+            "fr": "« Un impair » est une maladresse, et on le « commet », comme « une erreur ». « Perpétrer » est réservé aux crimes, « fomenter » aux complots et aux révoltes." } } ] },
+        { "level": "C1", "topic": "administration", "qs": [ { "task": "error",
+          "fr": "[[Par délégation à l’article 5,]] [[le bailleur peut accepter]] [[un dépôt de garantie réduit]] [[pour les étudiants boursiers]].",
+          "answer": 0, "fix": "Par dérogation à l’article 5",
+          "point": { "en": "Dérogation or délégation", "fr": "Dérogation ou délégation" },
+          "why": {
+            "en": "« Par dérogation à un article »: as an exception to the rule that it sets. « Par délégation » says that a person signs or decides in the place of another: « par délégation du maire ».",
+            "fr": "« Par dérogation à un article » : par exception à la règle qu’il fixe. « Par délégation » signale qu’une personne signe ou décide à la place d’une autre : « par délégation du maire »." } } ] },
+
+        { "level": "C2", "topic": "heritage", "qs": [ { "task": "same",
+          "fr": "« Restaurer ce manoir, c’est **le tonneau des Danaïdes** », soupire l’héritière.",
+          "options": ["un gouffre que rien ne comble", "une affaire pleine de promesses", "un danger qui plane sur nous tous", "un trésor que l’on ignorait"],
+          "point": { "en": "Myths in everyday French", "fr": "Les mythes dans la langue courante" },
+          "why": {
+            "en": "In the myth, the Danaids must fill for ever a barrel with no bottom: the money spent on the manor disappears in the same way. The danger that hangs over a person is « l’épée de Damoclès ».",
+            "fr": "Dans le mythe, les Danaïdes remplissent sans fin un tonneau percé : l’argent mis dans le manoir disparaît de même. Le danger qui plane sur quelqu’un, c’est « l’épée de Damoclès »." } } ] },
+        { "level": "C2", "topic": "rowing", "qs": [ { "task": "error",
+          "fr": "[[Au soir de la régate,]] [[fiers de leur victoire,]] [[les rameurs du club]] [[abhorraient leur médaille]].",
+          "answer": 3, "fix": "arboraient leur médaille",
+          "point": { "en": "Arborer or abhorrer", "fr": "Arborer ou abhorrer" },
+          "why": {
+            "en": "« Arborer »: to wear or show with pride: « arborer un insigne, un large sourire ». « Abhorrer » is to hate deeply, and these rowers are « fiers de leur victoire ».",
+            "fr": "« Arborer », c’est porter ou montrer avec fierté : « arborer un insigne, un large sourire ». « Abhorrer », c’est détester profondément ; or ces rameurs sont « fiers de leur victoire »." } } ] },
+        { "level": "C2", "topic": "literature", "qs": [ { "task": "same",
+          "fr": "Les critiques ont vanté **à l’envi** le premier roman de cette inconnue.",
+          "options": ["à qui mieux mieux", "non sans jalousie", "au gré de leur humeur", "à contrecœur"],
+          "point": { "en": "À l’envi", "fr": "À l’envi" },
+          "why": {
+            "en": "« À l’envi », without an « e », comes from an old word for a challenge: each critic tried to praise the book more than the others. It has no link with « l’envie », jealousy or desire.",
+            "fr": "« À l’envi », sans « e », vient d’un vieux mot qui voulait dire défi : chaque critique rivalisait d’éloges avec les autres. Rien à voir avec « l’envie », la jalousie ou le désir." } } ] }
+      ]
+    }
+  ]
+}

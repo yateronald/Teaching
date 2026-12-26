@@ -1,0 +1,85 @@
+{
+  "id": "dictation-b1-2",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B1",
+  "n": 2,
+  "seconds": 720,
+  "theme": {
+    "en": "A story in the past: three friends play in public for the first time",
+    "fr": "Un récit au passé : trois amis jouent en public pour la première fois"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small round stage with a simple drum kit in coral and cream, a cobalt electric guitar on a stand, a tall microphone stand lying on the floor, a sea of small saffron points of light glowing in the dark in front of the stage, one switched-off spotlight above. One short headline in bold cream letters at the top: \"LE CONCERT\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le premier concert",
+  "text": "Pendant deux ans, | les trois amis | avaient répété | dans un garage glacé. | Ce soir-là, | ils jouaient devant un vrai public. | Mehdi avait mal au ventre | et Camille cherchait ses baguettes, | qu’elle tenait déjà à la main ! | Au milieu de la deuxième chanson, | les lumières se sont éteintes. | Un silence a suivi. | Puis Gilles a recommencé à chanter, | sans micro. | Peu à peu, | des dizaines de téléphones | ont éclairé la scène | et toute la salle | a repris le refrain. | Quand l’électricité est revenue, | personne n’y a fait attention. | « Nous n’aurions pas pu rêver | d’un meilleur début », | disait Camille le lendemain.",
+  "given": [
+    "Mehdi",
+    "Camille",
+    "Gilles"
+  ],
+  "traps": [
+    {
+      "word": "avaient répété",
+      "why": {
+        "en": "The subject is « les trois amis », so the verb « avoir » ends in -aient. « Répété » does not change: with « avoir », the participle does not agree with the subject.",
+        "fr": "Le sujet est « les trois amis » : le verbe « avoir » se termine par -aient. « Répété » ne change pas : avec « avoir », le participe ne s’accorde pas avec le sujet."
+      }
+    },
+    {
+      "word": "qu’elle tenait",
+      "why": {
+        "en": "« Qu’elle » is « que » + « elle », in two words: you can say « que Camille tenait ». « Quelle », in one word, goes with a noun: « quelle chanson ! ».",
+        "fr": "« Qu’elle », c’est « que » + « elle », en deux mots : on peut dire « que Camille tenait ». « Quelle », en un mot, accompagne un nom : « quelle chanson ! »."
+      }
+    },
+    {
+      "word": "éteintes",
+      "why": {
+        "en": "This is the participle of « éteindre ». It follows « se sont », so it agrees with « les lumières », feminine plural: -es. The sound is written -ein-, as in « peinte ».",
+        "fr": "C’est le participe de « éteindre ». Après « se sont », il s’accorde ici avec « les lumières », au féminin pluriel : -es. Le son s’écrit -ein-, comme dans « peinte »."
+      }
+    },
+    {
+      "word": "recommencé à chanter",
+      "why": {
+        "en": "The same sound, but two spellings. After « a », the participle: « recommencé ». After « à », the infinitive: « chanter ». Try « écrire »: « il a écrit », « il recommence à écrire ».",
+        "fr": "Le même son, mais deux orthographes. Après « a », le participe : « recommencé ». Après « à », l’infinitif : « chanter ». Essayez avec « écrire » : « il a écrit », « il recommence à écrire »."
+      }
+    },
+    {
+      "word": "dizaines",
+      "why": {
+        "en": "« Dix » ends in x, but « dizaine » is written with a z. After « des », it takes an s.",
+        "fr": "« Dix » se termine par un x, mais « dizaine » s’écrit avec un z. Après « des », il prend un s."
+      }
+    },
+    {
+      "word": "scène",
+      "why": {
+        "en": "The place where the artists play begins with sc and takes a grave accent. « La Seine », the river, sounds the same.",
+        "fr": "L’endroit où jouent les artistes commence par sc et prend un accent grave. « La Seine », le fleuve, se prononce de la même façon."
+      }
+    },
+    {
+      "word": "a repris",
+      "why": {
+        "en": "The subject is « toute la salle », a singular: « a », and not « ont », even if many people sing. « Repris », from « reprendre », ends with a silent s, as in « pris ».",
+        "fr": "Le sujet est « toute la salle », un singulier : « a », et non « ont », même si beaucoup de gens chantent. « Repris », de « reprendre », se termine par un s muet, comme « pris »."
+      }
+    },
+    {
+      "word": "n’aurions pas pu",
+      "why": {
+        "en": "« Pu » is the participle of « pouvoir »: two letters, no accent and nothing at the end. Do not mix it up with « peu », as in « peu à peu ».",
+        "fr": "« Pu » est le participe de « pouvoir » : deux lettres, sans accent et sans rien à la fin. Ne le confondez pas avec « peu », comme dans « peu à peu »."
+      }
+    },
+    {
+      "word": "meilleur",
+      "why": {
+        "en": "We do not say « plus bon », but « meilleur ». It is masculine here, like « début », so there is no e at the end. Note -eill-, as in « bouteille ».",
+        "fr": "On ne dit pas « plus bon », mais « meilleur ». Il est ici au masculin, comme « début » : pas de e à la fin. Attention à -eill-, comme dans « bouteille »."
+      }
+    }
+  ]
+}

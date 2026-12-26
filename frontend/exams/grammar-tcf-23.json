@@ -1,0 +1,328 @@
+{
+  "id": "grammar-tcf-23",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 23,
+  "seconds": 900,
+  "theme": {
+    "en": "Pronouns, consequence, rare negatives and the subjunctive, from a village cinema to a recycling plant",
+    "fr": "Pronoms, conséquence, négations rares et subjonctif, d’un cinéma de village à une usine de recyclage"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small cream village house with a coral roof beside a large cobalt film reel, a saffron cone of light falling on a blank cream screen, two blank coral tickets and a round tub of cream popcorn, soft studio light. One short headline in bold cream letters, at the top: \"CINÉMA DE VILLAGE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation, puis choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, trouvez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "contact-details",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Bonjour, Ndeye.]] [[Quelle est ton adresse]] [[et quelle est ton numéro]] [[de téléphone]] ?",
+              "answer": 2,
+              "fix": "et quel est ton numéro",
+              "point": { "en": "Quel, quelle", "fr": "Quel, quelle" },
+              "why": {
+                "en": "« Numéro » is masculine: « quel est ton numéro ». « Adresse » is feminine, so « quelle » is right; we say « ton adresse » only because the word begins with a vowel.",
+                "fr": "« Numéro » est masculin : « quel est ton numéro ». « Adresse » est féminin, donc « quelle » est juste ; on dit « ton adresse » seulement parce que le mot commence par une voyelle."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "concert",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Luis et Anaïs vont au concert. Tu viens avec ___ ?",
+              "options": ["eux", "ils", "les", "leur"],
+              "point": { "en": "Stressed pronouns after avec", "fr": "Les pronoms toniques après avec" },
+              "why": {
+                "en": "After « avec », we use « moi, toi, lui, elle, nous, vous, eux, elles ». For Luis and Anaïs, it is « eux ». « Ils » is only the subject of a verb: « ils vont ».",
+                "fr": "Après « avec », on emploie « moi, toi, lui, elle, nous, vous, eux, elles ». Pour Luis et Anaïs, c’est « eux ». « Ils » est seulement le sujet d’un verbe : « ils vont »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "health",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous avez mal aux dents et vous quittez le bureau. Vous dites à vos collègues :",
+              "options": [
+                "Je vais chez le dentiste.",
+                "Je vais au dentiste.",
+                "Je vais dans le dentiste.",
+                "Je vais chez dentiste."
+              ],
+              "point": { "en": "Chez + a person", "fr": "Chez + une personne" },
+              "why": {
+                "en": "With the name of a job, we use « chez » + article: « chez le dentiste ». « À » goes with a place: « à la pharmacie », « au bureau ».",
+                "fr": "Avec un nom de métier, on emploie « chez » + article : « chez le dentiste ». « À » va avec un lieu : « à la pharmacie », « au bureau »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "languages",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Luis parle bien français,]] [[mais il écrit lent]] [[et il fait encore]] [[quelques fautes]].",
+              "answer": 1,
+              "fix": "mais il écrit lentement",
+              "point": { "en": "Adverbs in -ment", "fr": "Les adverbes en -ment" },
+              "why": {
+                "en": "To say how he writes, we need an adverb: « lentement », made from the feminine « lente ». The adjective describes a person or a thing: « un train lent ».",
+                "fr": "Pour dire comment il écrit, il faut un adverbe : « lentement », formé sur le féminin « lente ». L’adjectif décrit une personne ou une chose : « un train lent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "cinema",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "À la sortie du cinéma, une amie vous dit : « Je n’ai pas aimé ce film. » Vous avez la même opinion. Vous répondez :",
+              "options": ["Moi non plus.", "Moi aussi.", "Moi si.", "Moi aussi non."],
+              "point": { "en": "Aussi, non plus", "fr": "Aussi, non plus" },
+              "why": {
+                "en": "The sentence is negative (« je n’ai pas aimé »): to agree, we say « moi non plus ». « Moi aussi » answers a positive sentence, and « moi si » means that you liked the film.",
+                "fr": "La phrase est négative (« je n’ai pas aimé ») : pour dire la même chose, on répond « moi non plus ». « Moi aussi » répond à une phrase positive, et « moi si » veut dire que le film vous a plu."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "tickets",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Manon a pris trois billets pour le festival ; moi, **j’ai pris deux billets**.",
+              "options": ["j’en ai pris deux", "je les ai pris deux", "j’ai en pris deux", "j’ai pris deux"],
+              "point": { "en": "En with a number", "fr": "En avec un nombre" },
+              "why": {
+                "en": "With a number, « en » replaces the noun and the number stays at the end: « j’en ai pris deux ». The pronoun comes before « ai », and we cannot leave it out.",
+                "fr": "Avec un nombre, « en » remplace le nom et le nombre reste à la fin : « j’en ai pris deux ». Le pronom se place avant « ai », et on ne peut pas le supprimer."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "childcare",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Deux éducateurs sont malades, **si bien que** la crèche ferme à midi.",
+              "options": ["c’est pourquoi", "étant donné que", "même si", "alors que"],
+              "point": { "en": "Si bien que: the consequence", "fr": "Si bien que : la conséquence" },
+              "why": {
+                "en": "« Si bien que » introduces the consequence, like « donc » or « c’est pourquoi »: the crèche closes because the staff is ill. « Étant donné que » would introduce the cause.",
+                "fr": "« Si bien que » introduit la conséquence, comme « donc » ou « c’est pourquoi » : la crèche ferme parce que des éducateurs sont malades. « Étant donné que » introduirait la cause."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "village-news",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La maire a annoncé **que le cinéma allait rouvrir**.",
+              "options": ["la réouverture du cinéma", "la rénovation du cinéma", "l’agrandissement du cinéma", "la fermeture du cinéma"],
+              "point": { "en": "From the verb to the noun", "fr": "Du verbe au nom" },
+              "why": {
+                "en": "The noun made from « rouvrir » is « la réouverture »: the cinema will be open again. « La rénovation » comes from « rénover »: the sentence says nothing of any building work.",
+                "fr": "Le nom formé sur « rouvrir » est « la réouverture » : le cinéma sera de nouveau ouvert. « La rénovation » vient de « rénover » : la phrase ne parle pas de travaux."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "factory-visit",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Le jour quand Paul a visité l’usine,]] [[les machines étaient arrêtées]] [[parce que tout le personnel]] [[était en formation]].",
+              "answer": 0,
+              "fix": "Le jour où Paul a visité l’usine",
+              "point": { "en": "Où for time", "fr": "Où pour le temps" },
+              "why": {
+                "en": "« Où » is used for a place, but also for a moment: « le jour où », « l’année où ». « Quand » cannot link « le jour » to a clause: we say « le jour où Paul a visité l’usine » or simply « quand Paul a visité l’usine ».",
+                "fr": "« Où » s’emploie pour un lieu, mais aussi pour un moment : « le jour où », « l’année où ». « Quand » ne peut pas relier « le jour » à une proposition : on dit « le jour où Paul a visité l’usine » ou simplement « quand Paul a visité l’usine »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "repairs",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre machine à laver était en panne. Un technicien est venu et elle marche de nouveau. Vous racontez :",
+              "options": [
+                "Je l’ai fait réparer hier.",
+                "Je l’ai faite réparer hier.",
+                "J’ai fait la réparer hier.",
+                "Je l’ai réparée hier."
+              ],
+              "point": { "en": "Faire + infinitive", "fr": "Faire + infinitif" },
+              "why": {
+                "en": "Somebody else did the work: « faire réparer ». The pronoun comes before « ai fait », and « fait » never agrees before an infinitive. « Je l’ai réparée » would mean that you did it yourself.",
+                "fr": "C’est une autre personne qui a fait le travail : « faire réparer ». Le pronom se place avant « ai fait », et « fait » ne s’accorde jamais devant un infinitif. « Je l’ai réparée » voudrait dire que vous l’avez fait vous-même."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "safety",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Pour des raisons de sécurité, ___ entre dans l’atelier de tri doit porter un casque.",
+              "options": ["quiconque", "n’importe qui", "chacun", "quelqu’un"],
+              "point": { "en": "Quiconque, n’importe qui", "fr": "Quiconque, n’importe qui" },
+              "why": {
+                "en": "There are two verbs, « entre » and « doit ». « Quiconque » means « toute personne qui » and links them on its own. « N’importe qui » cannot link two verbs; it is the subject of only one: « n’importe qui peut entrer ».",
+                "fr": "Il y a deux verbes, « entre » et « doit ». « Quiconque » signifie « toute personne qui » et suffit à les relier. « N’importe qui » ne peut pas relier deux verbes ; il est le sujet d’un seul : « n’importe qui peut entrer »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "studies",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Devant le jury,]] [[Anaïs a défendu son projet]] [[en donnant des exemples]] [[aussi surprenants que convainquants]].",
+              "answer": 3,
+              "fix": "aussi surprenants que convaincants",
+              "point": { "en": "Verbal adjective and present participle", "fr": "Adjectif verbal et participe présent" },
+              "why": {
+                "en": "The word describes « des exemples »: it is an adjective, « convaincant », with a c, and it agrees. « Convainquant », with qu, is the present participle and never changes: « en convainquant le jury ».",
+                "fr": "Le mot décrit « des exemples » : c’est un adjectif, « convaincant », avec un c, et il s’accorde. « Convainquant », avec qu, est le participe présent, invariable : « en convainquant le jury »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "books",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La presse **n’a guère ménagé** ce jeune romancier.",
+              "options": ["a été sévère envers", "a été indulgente envers", "n’a rien reproché à", "n’a jamais parlé de"],
+              "point": { "en": "Ne… guère", "fr": "Ne… guère" },
+              "why": {
+                "en": "« Ne… guère » means « pas beaucoup », and « ménager quelqu’un » means to treat him gently. The press was hardly gentle, so it was severe: « indulgente » is the opposite.",
+                "fr": "« Ne… guère » signifie « pas beaucoup », et « ménager quelqu’un », c’est le traiter avec douceur. La presse a montré peu de douceur, donc de la sévérité : « indulgente » dit le contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "rural-life",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Rare sont les villages]] [[qui peuvent encore s’offrir]] [[une salle de cinéma]] [[ouverte toute l’année]].",
+              "answer": 0,
+              "fix": "Rares sont les villages",
+              "point": { "en": "Rares sont…: the subject after the verb", "fr": "Rares sont… : le sujet après le verbe" },
+              "why": {
+                "en": "The order is reversed, but the subject is still « les villages »: masculine plural, so « rares ». Put the words back in the usual order: « les villages (…) sont rares ».",
+                "fr": "L’ordre est inversé, mais le sujet reste « les villages » : masculin pluriel, donc « rares ». Remettez la phrase dans l’ordre habituel : « les villages (…) sont rares »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "evening",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dès que le dernier invité ___ congé, Paul se laissa tomber dans un fauteuil.",
+              "options": ["eut pris", "eût pris", "ait pris", "aura pris"],
+              "point": { "en": "The past anterior after dès que", "fr": "Le passé antérieur après dès que" },
+              "why": {
+                "en": "« Dès que » takes the indicative, and « se laissa » is in the past historic: the action just before it is in the past anterior, « eut pris ». « Eût pris », with a circumflex, is a subjunctive.",
+                "fr": "« Dès que » demande l’indicatif, et « se laissa » est au passé simple : l’action qui précède se met au passé antérieur, « eut pris ». « Eût pris », avec un accent circonflexe, est un subjonctif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "recycling",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Tous les plastiques ne se recyclent pas, **tant s’en faut**.",
+              "options": ["loin de là", "peu s’en faut", "malgré tout", "en tout cas"],
+              "point": { "en": "Tant s’en faut", "fr": "Tant s’en faut" },
+              "why": {
+                "en": "« Tant s’en faut » means that we are very far from it: a good part of plastics is not recycled. « Peu s’en faut » says the opposite: « presque ».",
+                "fr": "« Tant s’en faut » signifie qu’on en est très loin : une bonne partie des plastiques ne se recycle pas. « Peu s’en faut » dit l’inverse : « presque »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "festival",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Soit que l’orage ___ découragé le public, soit que l’affiche manque d’éclat, le chapiteau reste presque vide ce soir.",
+              "options": ["ait", "a", "aura", "aurait"],
+              "point": { "en": "Soit que… soit que + subjunctive", "fr": "Soit que… soit que + subjonctif" },
+              "why": {
+                "en": "« Soit que… soit que » presents two possible causes without choosing, and takes the subjunctive: « ait découragé ». « Manque » is a subjunctive too, even if its form does not show it.",
+                "fr": "« Soit que… soit que » présente deux causes possibles sans trancher et demande le subjonctif : « ait découragé ». « Manque » est aussi un subjonctif, même si sa forme ne le montre pas."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "rules",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans une note au style soutenu, vous rappelez aux parents de la crèche que tous doivent connaître le règlement. Vous écrivez :",
+              "options": [
+                "Nul d’entre vous n’est censé ignorer ce règlement.",
+                "Nul d’entre vous n’êtes censés ignorer ce règlement.",
+                "Nul d’entre vous n’est pas censé ignorer ce règlement.",
+                "Nul d’entre vous est censé ignorer ce règlement."
+              ],
+              "point": { "en": "Nul… ne", "fr": "Nul… ne" },
+              "why": {
+                "en": "The subject is « nul », singular, not « vous »: the verb is « est ». « Nul » needs « ne », but never « pas »: it is already negative on its own.",
+                "fr": "Le sujet est « nul », au singulier, et non « vous » : le verbe est « est ». « Nul » s’accompagne de « ne », mais jamais de « pas » : il est déjà négatif à lui seul."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+ "id": "vocabulary-a1-1",
+ "skill": "vocabulary",
+ "exam": "level",
+ "level": "A1",
+ "n": 1,
+ "seconds": 900,
+ "theme": {
+  "en": "A free show at the theatre, a game of tennis, a coffee in town, an appointment at the bank",
+  "fr": "Un spectacle gratuit au théâtre, une partie de tennis, un café en ville, un rendez-vous à la banque"
+ },
+ "cover": "Three round open paint pots seen slightly from above, one filled with cream paint, one with coral, one with saffron; a wide cobalt paintbrush lies across them, and behind stands a small flat theatre set in painted wood: a simple house front with a door and two windows. One short headline in bold cream letters, at the top: \"POTS DE PEINTURE\". 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. No people, no logo, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 5: find the mistake",
+    "fr": "Questions 1 à 5 : trouver l’erreur"
+   },
+   "say": "Chaque phrase est divisée en quatre parties. Dans une seule partie, un mot est mal choisi. Trouvez cette partie.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "cooking at home",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Odile prépare le repas]] [[dans la salle de bains :]] [[elle coupe les légumes]] [[et elle fait une soupe]].",
+       "answer": 1,
+       "fix": "dans la cuisine",
+       "point": {
+        "en": "The rooms of the house",
+        "fr": "Les pièces de la maison"
+       },
+       "why": {
+        "en": "You prepare a meal in « la cuisine ». « La salle de bains » is the room with the shower: you wash there.",
+        "fr": "On prépare le repas dans « la cuisine ». « La salle de bains », c’est la pièce avec la douche, pour se laver."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "tennis",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[À l’association sportive,]] [[Yann joue au tennis]] [[avec un ballon jaune]] [[et une raquette]].",
+       "answer": 2,
+       "fix": "avec une balle jaune",
+       "point": {
+        "en": "Balle or ballon",
+        "fr": "Balle ou ballon"
+       },
+       "why": {
+        "en": "« Une balle » is small: you use it for tennis. « Un ballon » is big: you use it for football.",
+        "fr": "« Une balle » est petite : c’est pour le tennis. « Un ballon » est gros : c’est pour le football."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "morning",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Victor se couche]] [[à six heures et demie.]] [[Il prend son petit déjeuner,]] [[puis il part au travail]].",
+       "answer": 0,
+       "fix": "Victor se lève",
+       "point": {
+        "en": "Se lever, se coucher",
+        "fr": "Se lever, se coucher"
+       },
+       "why": {
+        "en": "It is the morning: Victor has « son petit déjeuner ». In the morning, you get up: « il se lève ». In the evening, you go to bed: « il se couche ».",
+        "fr": "C’est le matin : Victor prend « son petit déjeuner ». Le matin, « il se lève ». Le soir, « il se couche »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "languages",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Irène travaille à Madrid.]] [[À l’hôtel,]] [[avec les clients,]] [[elle parle Espagne]].",
+       "answer": 3,
+       "fix": "elle parle espagnol",
+       "point": {
+        "en": "The country and the language",
+        "fr": "Le pays et la langue"
+       },
+       "why": {
+        "en": "« L’Espagne » is the country. The language is « l’espagnol »: « elle parle espagnol ».",
+        "fr": "« L’Espagne », c’est le pays. La langue, c’est « l’espagnol » : « elle parle espagnol »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "portrait",
+     "qs": [
+      {
+       "task": "error",
+       "fr": "[[Sur la photo, Étienne est jeune.]] [[Il est mince,]] [[il a les yeux courts]] [[et il porte une chemise]].",
+       "answer": 2,
+       "fix": "il a les cheveux courts",
+       "point": {
+        "en": "Hair and eyes",
+        "fr": "Les cheveux et les yeux"
+       },
+       "why": {
+        "en": "Hair is short or long: « les cheveux courts ». For the eyes, you give the colour: « les yeux bleus ».",
+        "fr": "Les cheveux sont courts ou longs : « les cheveux courts ». Pour les yeux, on donne la couleur : « les yeux bleus »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 6 to 10: the same meaning",
+    "fr": "Questions 6 à 10 : le même sens"
+   },
+   "say": "Choisissez les mots qui peuvent remplacer les mots en gras sans changer le sens de la phrase.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "theatre",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Dimanche, au théâtre municipal, **le spectacle est gratuit**.",
+       "options": [
+        "on ne paie pas",
+        "on ne parle pas",
+        "on paie à l’entrée",
+        "on paie par carte"
+       ],
+       "point": {
+        "en": "Free or not",
+        "fr": "Gratuit ou payant"
+       },
+       "why": {
+        "en": "« Gratuit »: the price is zero, so « on ne paie pas ». If you pay, by card or at the door, it is not « gratuit ».",
+        "fr": "« Gratuit » : le prix est zéro, alors « on ne paie pas ». Quand on paie, par carte ou à l’entrée, ce n’est pas « gratuit »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "**Yann est marié avec Irène.**",
+       "options": [
+        "Irène est la femme de Yann.",
+        "Irène est la sœur de Yann.",
+        "Irène est la mère de Yann.",
+        "Irène est la fille de Yann."
+       ],
+       "point": {
+        "en": "Husband and wife",
+        "fr": "Le mari et la femme"
+       },
+       "why": {
+        "en": "Yann is « marié avec Irène »: he is « le mari », she is « la femme ». « La sœur » has the same parents as Yann.",
+        "fr": "Yann est « marié avec Irène » : il est « le mari », elle est « la femme ». « La sœur » a les mêmes parents que Yann."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "dance school",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "L’école de danse est fermée **en juillet et en août**.",
+       "options": [
+        "en été",
+        "en hiver",
+        "au printemps",
+        "en automne"
+       ],
+       "point": {
+        "en": "Months and seasons",
+        "fr": "Les mois et les saisons"
+       },
+       "why": {
+        "en": "July and August are the summer months: « en été ». In France, « l’hiver » is in December, January and February.",
+        "fr": "Juillet et août sont les mois de « l’été ». En France, « l’hiver », c’est en décembre, en janvier et en février."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "food shopping",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "Le samedi matin, Odile **fait les courses**.",
+       "options": [
+        "achète à manger",
+        "prépare à manger",
+        "court dans le parc",
+        "va à son cours"
+       ],
+       "point": {
+        "en": "Expressions with faire",
+        "fr": "Les expressions avec faire"
+       },
+       "why": {
+        "en": "« Faire les courses »: to go to the shops and buy food. It is not running, « courir », and not a lesson, « un cours ».",
+        "fr": "« Faire les courses », c’est aller au magasin et acheter à manger. Ce n’est pas « courir », et ce n’est pas « un cours »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "greetings",
+     "qs": [
+      {
+       "task": "same",
+       "fr": "« Salut, Victor ! **Ça va ?** »",
+       "options": [
+        "Comment vas-tu ?",
+        "Où est-ce que tu vas ?",
+        "Quand pars-tu ?",
+        "Tu viens avec moi ?"
+       ],
+       "point": {
+        "en": "Asking for news",
+        "fr": "Demander des nouvelles"
+       },
+       "why": {
+        "en": "« Ça va ? » and « Comment vas-tu ? » ask the same thing: are you well? « Où est-ce que tu vas ? » asks for a place.",
+        "fr": "« Ça va ? » et « Comment vas-tu ? » demandent des nouvelles de Victor. « Où est-ce que tu vas ? » demande un lieu."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 11 to 15: the right wording",
+    "fr": "Questions 11 à 15 : la bonne formulation"
+   },
+   "say": "Lisez la situation, puis choisissez la phrase qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "clothes shop",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous entrez dans un magasin de vêtements, mais vous ne voulez rien acheter. La vendeuse demande : « Je peux vous aider ? » Vous répondez :",
+       "options": [
+        "Non merci, je regarde.",
+        "Non merci, j’écoute.",
+        "Oui, je cherche une jupe.",
+        "Oui, je voudrais payer."
+       ],
+       "point": {
+        "en": "Answering a shop assistant",
+        "fr": "Répondre à une vendeuse"
+       },
+       "why": {
+        "en": "In a shop, « je regarde » means: I am looking, I am not buying now. With « je cherche une jupe », you want to buy a skirt.",
+        "fr": "Dans un magasin, « je regarde » veut dire : je n’achète pas maintenant. Avec « je cherche une jupe », vous voulez acheter une jupe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "coffee",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Vous voulez un café, mais sans lait. Vous dites au serveur :",
+       "options": [
+        "Un café noir, s’il vous plaît.",
+        "Un café crème, s’il vous plaît.",
+        "Un café au lait, s’il vous plaît.",
+        "Un verre de lait, s’il vous plaît."
+       ],
+       "point": {
+        "en": "Ordering a drink",
+        "fr": "Commander une boisson"
+       },
+       "why": {
+        "en": "« Un café noir » is coffee without milk. In « un café crème », there is milk, just as in « un café au lait ».",
+        "fr": "« Un café noir », c’est un café sans lait. Dans « un café crème », il y a du lait, comme dans « un café au lait »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "leaving work",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "C’est vendredi, il est 18 heures. Vous quittez le bureau et vous dites à vos collègues :",
+       "options": [
+        "Bon week-end !",
+        "Bon appétit !",
+        "Bonne nuit !",
+        "Bonne année !"
+       ],
+       "point": {
+        "en": "Wishes with bon and bonne",
+        "fr": "Les souhaits avec bon et bonne"
+       },
+       "why": {
+        "en": "It is Friday evening, and Saturday and Sunday are coming: « Bon week-end ! ». You say « Bonne nuit ! » when people go to bed.",
+        "fr": "C’est vendredi soir, et après, c’est samedi et dimanche : « Bon week-end ! ». On dit « Bonne nuit ! » quand on va dormir."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "winter",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "Nous sommes en janvier. Par la fenêtre, vous voyez la rue : tout est blanc. Vous dites à Yann :",
+       "options": [
+        "Mets tes bottes, il y a de la neige !",
+        "Prends ton parapluie, il y a de la pluie !",
+        "Mets ton chapeau, il y a du soleil !",
+        "Ferme la porte, il y a du vent !"
+       ],
+       "point": {
+        "en": "The weather",
+        "fr": "La météo"
+       },
+       "why": {
+        "en": "It is winter and « tout est blanc »: it is snow, « la neige ». Rain, « la pluie », does not make the street white.",
+        "fr": "C’est l’hiver et « tout est blanc » : c’est « la neige ». Avec « la pluie », la rue n’est pas blanche."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "bank",
+     "qs": [
+      {
+       "task": "situation",
+       "fr": "À la banque, l’employé demande : « Quelle est votre date de naissance ? » Vous répondez :",
+       "options": [
+        "Le 4 mai 1998.",
+        "J’ai vingt-huit ans.",
+        "À Dakar, au Sénégal.",
+        "Demain, à dix heures."
+       ],
+       "point": {
+        "en": "Date of birth and age",
+        "fr": "La date de naissance et l’âge"
+       },
+       "why": {
+        "en": "« La date de naissance » is a day, a month and a year: « le 4 mai 1998 ». « J’ai vingt-huit ans » gives your age.",
+        "fr": "« La date de naissance », c’est un jour, un mois et une année : « le 4 mai 1998 ». « J’ai vingt-huit ans » donne l’âge."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 16 to 20: complete the sentence",
+    "fr": "Questions 16 à 20 : compléter la phrase"
+   },
+   "say": "Complétez chaque phrase avec le mot qui convient.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "painting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Victor peint. Il mélange du blanc et du noir : ça fait du ___.",
+       "options": [
+        "gris",
+        "rose",
+        "marron",
+        "vert"
+       ],
+       "point": {
+        "en": "The colours",
+        "fr": "Les couleurs"
+       },
+       "why": {
+        "en": "White and black make « gris ». For « rose », you mix white and red.",
+        "fr": "Le blanc et le noir font du « gris ». Pour le « rose », on mélange du blanc et du rouge."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "animals",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le matin, dans l’arbre, un petit ___ chante.",
+       "options": [
+        "oiseau",
+        "poisson",
+        "lapin",
+        "cheval"
+       ],
+       "point": {
+        "en": "The animals",
+        "fr": "Les animaux"
+       },
+       "why": {
+        "en": "The animal that sings « dans l’arbre » is « l’oiseau ». « Le poisson » lives in the water.",
+        "fr": "L’animal qui chante « dans l’arbre », c’est « l’oiseau ». « Le poisson » est dans l’eau."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "cold hands",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Étienne a froid aux mains : il met ses ___.",
+       "options": [
+        "gants",
+        "chaussettes",
+        "lunettes",
+        "chaussures"
+       ],
+       "point": {
+        "en": "The clothes and the body",
+        "fr": "Les vêtements et le corps"
+       },
+       "why": {
+        "en": "For the hands, « les mains », you put on « des gants ». « Les chaussettes » and « les chaussures » are for the feet.",
+        "fr": "Pour « les mains », on met « des gants ». « Les chaussettes » et « les chaussures » sont pour les pieds."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "omelette",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour faire une omelette, Irène casse trois ___.",
+       "options": [
+        "œufs",
+        "pommes",
+        "tomates",
+        "carottes"
+       ],
+       "point": {
+        "en": "The food",
+        "fr": "Les aliments"
+       },
+       "why": {
+        "en": "You need eggs, « des œufs », for an omelette, and you break them: « casser un œuf ». You cut « une tomate », you do not break it.",
+        "fr": "Pour une omelette, il faut « des œufs », et on les casse : « casser un œuf ». Une tomate, on la coupe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "architect",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Odile est architecte. Avec son crayon, elle ___ une maison.",
+       "options": [
+        "dessine",
+        "écrit",
+        "lit",
+        "écoute"
+       ],
+       "point": {
+        "en": "Everyday verbs",
+        "fr": "Les verbes du quotidien"
+       },
+       "why": {
+        "en": "A house on paper is a picture: « elle dessine une maison ». « Écrire » is for words: a letter, your name.",
+        "fr": "Une maison sur le papier, c’est un dessin : « elle dessine une maison ». On « écrit » un mot, une lettre ou son nom."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

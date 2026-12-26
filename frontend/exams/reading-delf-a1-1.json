@@ -1,0 +1,283 @@
+{
+  "id": "reading-delf-a1-1",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "A1",
+  "n": 1,
+  "seconds": 1800,
+  "theme": {
+    "en": "A neighbour’s cat, a cultural centre in Cotonou, student ads, a concert at the windows",
+    "fr": "Le chat d’une voisine, un centre culturel à Cotonou, des annonces d’étudiants, un concert aux fenêtres"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small round coral cat asleep on a saffron sofa, next to it a neat stack of six short cream tins without labels and a cobalt door key, and behind them a cream window frame with closed shutters, soft studio light. One short headline in bold cream letters at the top of the picture, on the empty navy background: \"CHAT À GARDER\". The lower left corner is plain navy, with no letters near it. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: a message from a neighbour", "fr": "Exercice 1 : le message d’une voisine" },
+      "say": "Vous trouvez ce message de votre voisine sous votre porte. Lisez le message, puis répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "neighbours",
+          "doc": {
+            "kind": "text",
+            "look": "letter",
+            "title": "",
+            "text": "Bonjour !\n\nJe vais chez ma fille de vendredi à lundi. Est-ce que vous pouvez garder Pacha, mon chat ?\n\nIl mange une boîte le matin et une boîte le soir. Les six boîtes sont sur le frigo. Il aime dormir sur mon canapé, pas de problème. Mais n’ouvrez pas les fenêtres : il adore les oiseaux !\n\nLa clé est chez Moussa, le gardien.\n\nUne question ? Écrivez à ma fille, Nadia. Moi, je n’entends jamais mon téléphone !\n\nMerci,\nPaulette, 3e étage"
+          },
+          "qs": [
+            {
+              "q": "Pourquoi est-ce que Paulette vous écrit ?",
+              "options": ["Elle part quelques jours.", "Elle cherche son chat.", "Elle invite sa fille."],
+              "points": 1,
+              "why": {
+                "en": "« Je vais chez ma fille de vendredi à lundi »: Paulette is going away for a few days. Her cat is not lost, and it is Paulette who travels, not her daughter.",
+                "fr": "« Je vais chez ma fille de vendredi à lundi » : Paulette part quelques jours. Son chat n’est pas perdu, et c’est Paulette qui voyage, pas sa fille."
+              }
+            },
+            {
+              "q": "Combien de boîtes est-ce que vous donnez au chat chaque jour ?",
+              "options": ["Une.", "Deux.", "Six."],
+              "fixed": true,
+              "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Pacha eats « une boîte le matin et une boîte le soir »: that makes two a day. The « six boîtes » are for all the days, from Friday to Monday.",
+                "fr": "Pacha mange « une boîte le matin et une boîte le soir » : cela fait deux boîtes par jour. Les « six boîtes », c’est pour tous les jours, de vendredi à lundi."
+              }
+            },
+            {
+              "q": "Où est la clé de Paulette ?",
+              "options": ["Chez le gardien.", "Chez sa fille.", "Sur le frigo."],
+              "points": 1,
+              "why": {
+                "en": "« La clé est chez Moussa, le gardien. » On the fridge, there are only the cat’s tins.",
+                "fr": "« La clé est chez Moussa, le gardien. » Sur le frigo, il y a seulement les boîtes du chat."
+              }
+            },
+            {
+              "q": "Quand vous êtes chez Paulette, …",
+              "options": ["les fenêtres restent fermées.", "le canapé reste toujours libre.", "le chat reste dans la cuisine."],
+              "points": 1.5,
+              "why": {
+                "en": "Paulette writes « n’ouvrez pas les fenêtres », because of the birds. The cat may sleep on the sofa: « pas de problème ». So he does not stay in the kitchen.",
+                "fr": "Paulette écrit : « n’ouvrez pas les fenêtres », à cause des oiseaux. Le chat peut dormir sur le canapé : « pas de problème ». Il ne reste donc pas dans la cuisine."
+              }
+            },
+            {
+              "q": "Vous avez une question. Qu’est-ce que vous faites ?",
+              "options": ["Vous écrivez à Nadia.", "Vous téléphonez à Paulette.", "Vous parlez à Moussa."],
+              "points": 1.5,
+              "why": {
+                "en": "« Écrivez à ma fille, Nadia. » Do not phone Paulette: « je n’entends jamais mon téléphone ». Moussa only has the key.",
+                "fr": "« Écrivez à ma fille, Nadia. » On ne téléphone pas à Paulette : « je n’entends jamais mon téléphone ». Moussa a seulement la clé."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: a sign", "fr": "Exercice 2 : un panneau" },
+      "say": "Vous êtes à Cotonou. Vous lisez ce panneau à l’entrée d’un centre culturel. Répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "culture",
+          "doc": {
+            "kind": "text",
+            "look": "notice",
+            "title": "Centre culturel des Trois Palmiers",
+            "text": "Ouvert de 9 h à 19 h, du mardi au samedi\n\n• Rez-de-chaussée : accueil et billets\n• 1er étage : exposition de photos (1 000 F, étudiants 500 F). Le mercredi, c’est gratuit !\n• 2e étage : bibliothèque et salle de danse\n\nL’ascenseur ne marche pas : prenez l’escalier.\n\nPour aller à la salle de spectacle : sortez dans le jardin, passez devant le café, puis tournez à droite.\n\nSpectacle tous les samedis à 20 h. Ce soir-là, le café ferme à 23 h."
+          },
+          "qs": [
+            {
+              "q": "Quel jour est-ce que le centre est fermé ?",
+              "options": ["Le lundi.", "Le mardi.", "Le samedi."],
+              "points": 1,
+              "why": {
+                "en": "The centre is open « du mardi au samedi »: on Tuesday and on Saturday too. On Monday, it is closed.",
+                "fr": "Le centre est ouvert « du mardi au samedi » : le mardi et le samedi aussi. Le lundi, il est fermé."
+              }
+            },
+            {
+              "q": "Vous voulez lire un livre. Où est-ce que vous allez ?",
+              "options": ["Au rez-de-chaussée.", "Au 1er étage.", "Au 2e étage."],
+              "fixed": true,
+              "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "The books are in the « bibliothèque », on the « 2e étage ». On the first floor, you look at photos.",
+                "fr": "Les livres sont à la « bibliothèque », au « 2e étage ». Au premier étage, on regarde des photos."
+              }
+            },
+            {
+              "q": "Vous êtes étudiant. Vous visitez l’exposition un mercredi. Combien est-ce que vous payez ?",
+              "options": ["0 F.", "500 F.", "1 000 F."],
+              "fixed": true,
+              "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "« Le mercredi, c’est gratuit ! » You pay nothing. Students pay « 500 F » on the other days.",
+                "fr": "« Le mercredi, c’est gratuit ! » Vous ne payez rien. Les étudiants paient « 500 F » les autres jours."
+              }
+            },
+            {
+              "q": "Comment est-ce que vous allez à la salle de spectacle ?",
+              "options": ["Par le jardin, puis à droite.", "Par le jardin, puis à gauche.", "Par l’escalier, puis à droite."],
+              "points": 1.5,
+              "why": {
+                "en": "The sign says « sortez dans le jardin », then « tournez à droite ». The stairs go to the first and second floors.",
+                "fr": "Le panneau dit : « sortez dans le jardin », puis « tournez à droite ». L’escalier, c’est pour le premier et le deuxième étage."
+              }
+            },
+            {
+              "q": "C’est samedi, il est 21 h. Où est-ce que vous pouvez aller ?",
+              "options": ["Au café.", "À la bibliothèque.", "À l’exposition."],
+              "points": 1.5,
+              "why": {
+                "en": "On Saturday, « le café ferme à 23 h ». The library and the exhibition close with the centre, at « 19 h ».",
+                "fr": "Le samedi, « le café ferme à 23 h ». La bibliothèque et l’exposition ferment avec le centre, à « 19 h »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: small ads", "fr": "Exercice 3 : petites annonces" },
+      "say": "Vous étudiez à l’université, à Sherbrooke, au Québec. Vous lisez ces annonces dans un couloir. Répondez aux questions.",
+      "points": 6,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "studies",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              { "title": "Vélo à vendre", "text": "Vélo rouge, très bon état, avec une lampe et un panier. 90 $. Appelez-moi après 17 h, au 819-555-0142.\nNaïm" },
+              { "title": "Chambre libre", "text": "Grande chambre dans un appartement de trois étudiantes. 480 $ par mois. L’université est à dix minutes à pied. Pas d’animaux.\nSoraya" },
+              { "title": "Parlons espagnol !", "text": "Une heure en espagnol, une heure en français, et c’est gratuit. Je suis à la cafétéria tous les mardis à midi.\nTomás" },
+              { "title": "Montréal en voiture", "text": "Je pars tous les vendredis à 16 h et je rentre le dimanche soir. J’ai trois places. 12 $ le voyage.\nRomain" },
+              { "title": "Un sac noir", "text": "Il était sous ma chaise, au cours de chimie. Dans le sac, il y a des clés et un livre. Il est maintenant à l’accueil de la bibliothèque.\nAmina" },
+              { "title": "Pour le cours de maths", "text": "J’ai fini mon cours et je vends mes trois livres. 15 $ le livre. Je suis au local 214, le jeudi matin.\nAntoine" }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Où est-ce que vous pouvez parler avec Tomás ?",
+              "options": ["À la cafétéria.", "À la bibliothèque.", "Au local 214."],
+              "points": 1,
+              "why": {
+                "en": "Tomás writes « Je suis à la cafétéria tous les mardis à midi ». The black bag is at the library, and Antoine is in room 214.",
+                "fr": "Tomás écrit : « Je suis à la cafétéria tous les mardis à midi ». À la bibliothèque, il y a le sac noir, et au local 214, il y a Antoine."
+              }
+            },
+            {
+              "q": "À qui est-ce que vous pouvez acheter un livre ?",
+              "options": ["À Antoine.", "À Amina.", "À Naïm."],
+              "points": 1,
+              "why": {
+                "en": "Antoine writes « je vends mes trois livres ». Naïm sells a bike, and the book in Amina’s ad is not for sale: it is in the bag.",
+                "fr": "Antoine écrit : « je vends mes trois livres ». Naïm vend un vélo, et le livre de l’annonce d’Amina n’est pas à vendre : il est dans le sac."
+              }
+            },
+            {
+              "q": "La chambre de Soraya n’est pas pour vous. Pourquoi ?",
+              "options": ["Vous avez un chien.", "Vous êtes étudiante.", "Vous n’avez pas de voiture."],
+              "points": 1,
+              "why": {
+                "en": "Soraya writes « Pas d’animaux »: no dog, then. She lives with students, and you can walk to the university, « à dix minutes à pied ».",
+                "fr": "Soraya écrit : « Pas d’animaux », donc pas de chien. Elle habite avec des étudiantes, et l’université est « à dix minutes à pied » : la voiture n’est pas nécessaire."
+              }
+            },
+            {
+              "q": "Le vendredi, vous avez cours jusqu’à 17 h. Pourquoi est-ce que vous ne pouvez pas partir avec Romain ?",
+              "options": ["Il part trop tôt.", "Il rentre trop tard.", "Il n’a pas de place."],
+              "points": 1.5,
+              "why": {
+                "en": "Romain leaves « tous les vendredis à 16 h », and at that time you are still in class. He has room in his car: « J’ai trois places ».",
+                "fr": "Romain part « tous les vendredis à 16 h », et à cette heure-là, vous êtes encore en cours. Il a de la place dans sa voiture : « J’ai trois places »."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce qu’Amina écrit une annonce ?",
+              "options": ["Elle a trouvé un sac.", "Elle a perdu ses clés.", "Elle a acheté un livre."],
+              "points": 1.5,
+              "why": {
+                "en": "The bag « était sous ma chaise »: Amina found it, and she says where it is now. The « clés » and the « livre » are in the bag; they are not hers.",
+                "fr": "Le sac « était sous ma chaise » : Amina a trouvé ce sac, et elle dit où il est maintenant. Les « clés » et le « livre » sont dans le sac ; ils ne sont pas à elle."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 4: an article", "fr": "Exercice 4 : un article" },
+      "say": "Vous lisez cet article dans un magazine. Répondez aux questions.",
+      "points": 7,
+      "items": [
+        {
+          "level": "A1",
+          "topic": "music",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Rue des Lilas, la musique est aux fenêtres",
+            "text": "À Dijon, le 21 juin, c’est la Fête de la musique, comme dans toute la France. Mais rue des Lilas, il n’y a pas de scène : les musiciens jouent chez eux, la fenêtre ouverte !\n\nÀ 19 h, Fatou commence avec sa guitare, au premier étage. En face, Ousmane chante. Noémie, elle, joue du piano au quatrième étage. « Mon piano est trop gros pour l’escalier, dit-elle. Alors, il reste dans mon salon ! »\n\nEn bas, les voisins mettent des chaises sur le trottoir et mangent des gâteaux. Les voitures ne passent pas, alors les enfants dansent au milieu de la rue.\n\nÀ 23 h, les fenêtres se ferment et tout le monde va dormir.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Où sont les musiciens de la rue des Lilas ?",
+              "options": ["Dans leur appartement.", "Au milieu de la rue.", "Sur une grande scène."],
+              "points": 1,
+              "why": {
+                "en": "« Les musiciens jouent chez eux »: they are at home. The children are in the middle of the street, and « il n’y a pas de scène ».",
+                "fr": "« Les musiciens jouent chez eux » : ils sont dans leur appartement. Au milieu de la rue, il y a les enfants, et « il n’y a pas de scène »."
+              }
+            },
+            {
+              "q": "Qu’est-ce qu’Ousmane fait pendant la fête ?",
+              "options": ["Il chante.", "Il danse.", "Il joue du piano."],
+              "points": 1,
+              "why": {
+                "en": "« En face, Ousmane chante. » The children dance, and Noémie plays the piano.",
+                "fr": "« En face, Ousmane chante. » Les enfants dansent, et Noémie joue du piano."
+              }
+            },
+            {
+              "q": "Pourquoi est-ce que Noémie joue chez elle ?",
+              "options": ["Elle ne peut pas sortir son piano.", "Elle n’aime pas jouer dans la rue.", "Elle garde les enfants des voisins."],
+              "points": 1.5,
+              "why": {
+                "en": "Noémie says « Mon piano est trop gros pour l’escalier »: it cannot leave the flat. She does not say that she dislikes the street.",
+                "fr": "Noémie dit : « Mon piano est trop gros pour l’escalier ». Il ne peut donc pas sortir. Elle ne parle pas de la rue."
+              }
+            },
+            {
+              "q": "En bas, que font les voisins ?",
+              "options": ["Ils sont assis et ils mangent.", "Ils sont debout et ils dansent.", "Ils sont à table et ils chantent."],
+              "points": 1.5,
+              "why": {
+                "en": "The neighbours « mettent des chaises sur le trottoir et mangent des gâteaux »: they sit and eat. It is the children who dance, and Ousmane sings at his window.",
+                "fr": "Les voisins « mettent des chaises sur le trottoir et mangent des gâteaux » : ils sont donc assis et ils mangent. Ce sont les enfants qui dansent, et Ousmane chante à sa fenêtre."
+              }
+            },
+            {
+              "q": "Vous arrivez rue des Lilas à 23 h 30. Qu’est-ce que vous trouvez ?",
+              "options": ["Une rue calme.", "Un concert de guitare.", "Des enfants qui dansent."],
+              "points": 2,
+              "why": {
+                "en": "« À 23 h, les fenêtres se ferment et tout le monde va dormir »: at half past eleven, there is no more music and no more dancing.",
+                "fr": "« À 23 h, les fenêtres se ferment et tout le monde va dormir » : à 23 h 30, il n’y a plus de musique et on ne danse plus."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

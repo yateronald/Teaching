@@ -261,6 +261,7 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
     route.type === 'dictation-course' ||
     route.type === 'drills' ||
     route.type === 'drill' ||
+    route.type === 'exam-series' ||
     route.type === 'games' ||
     route.type === 'game';
 

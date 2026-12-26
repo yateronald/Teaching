@@ -1,0 +1,78 @@
+{
+  "id": "dictation-a1-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A1",
+  "n": 4,
+  "seconds": 480,
+  "theme": {
+    "en": "A little scene: eggs, salads and strawberries at the market",
+    "fr": "Une petite scène : des œufs, des salades et des fraises au marché"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a market stall with a striped coral and cream awning, a basket of large smooth coral strawberries, six smooth cream eggs in a cobalt box, two round green salads, a small old-style weighing scale, fresh morning light. One short headline in bold cream letters at the top: \"AU MARCHÉ\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Au marché",
+  "text": "Ce matin, | Martin et Mariama | sont au marché. | Ils achètent six œufs | et deux salades. | Les fraises sont belles, | mais elles sont chères. | Kofi, | le marchand, | sourit : | « Prenez une fraise, | c’est gratuit ! »",
+  "given": [
+    "Martin",
+    "Mariama",
+    "Kofi"
+  ],
+  "traps": [
+    {
+      "word": "Ce matin",
+      "why": {
+        "en": "« Matin » is masculine: « un matin », « ce matin ». Do not write « se », which goes with a verb: « il se lève ».",
+        "fr": "« Matin » est masculin : « un matin », « ce matin ». On n’écrit pas « se », qui va avec un verbe : « il se lève »."
+      }
+    },
+    {
+      "word": "sont",
+      "why": {
+        "en": "This is the verb « être » with « ils »: Martin and Mariama are at the market. Do not write « son », as in « son sac ».",
+        "fr": "C’est le verbe « être » avec « ils » : Martin et Mariama sont au marché. Il ne faut pas écrire « son », comme dans « son sac »."
+      }
+    },
+    {
+      "word": "achètent",
+      "why": {
+        "en": "With « ils », « acheter » ends in -ent, and you do not hear it. The e in the middle has a grave accent: è.",
+        "fr": "Avec « ils », « acheter » se termine par -ent, et on ne l’entend pas. Le e du milieu a un accent grave : è."
+      }
+    },
+    {
+      "word": "six œufs",
+      "why": {
+        "en": "« Œuf » begins with œ, o and e together. In the plural, write « œufs », but do not say the f or the s.",
+        "fr": "« Œuf » commence par œ, avec le o et le e collés. Au pluriel, on écrit « œufs », mais on ne prononce ni le f ni le s."
+      }
+    },
+    {
+      "word": "belles",
+      "why": {
+        "en": "« Les fraises » is feminine plural, so we write « belles », with -es. The masculine is « beau ».",
+        "fr": "« Les fraises » est un nom féminin pluriel : on écrit « belles », avec -es. Au masculin, on dit « beau »."
+      }
+    },
+    {
+      "word": "chères",
+      "why": {
+        "en": "The adjective is « cher ». For « les fraises », feminine plural, write « chères », with è and -es.",
+        "fr": "L’adjectif est « cher ». Pour « les fraises », au féminin pluriel, on écrit « chères », avec è et -es."
+      }
+    },
+    {
+      "word": "Prenez",
+      "why": {
+        "en": "Kofi speaks to two people: he uses « vous ». With « vous », the verb « prendre » ends in -ez: « prenez ».",
+        "fr": "Kofi parle à deux personnes : il dit « vous ». Avec « vous », le verbe « prendre » se termine par -ez : « prenez »."
+      }
+    },
+    {
+      "word": "c’est gratuit",
+      "why": {
+        "en": "« C’est » is « ce » + « est », with an apostrophe. « Gratuit » ends in a t that you do not hear.",
+        "fr": "« C’est » réunit « ce » et « est », avec une apostrophe. « Gratuit » se termine par un t qu’on n’entend pas."
+      }
+    }
+  ]
+}

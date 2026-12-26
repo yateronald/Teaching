@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-7",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 7,
+ "seconds": 900,
+ "theme": {
+  "en": "A publishing house, a vocational school, an insurance company and a science museum: tenses, relatives and concession",
+  "fr": "Une maison d’édition, un lycée professionnel, une compagnie d’assurances et un musée des sciences : temps, relatifs et concession"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a big coral, saffron and cobalt parrot made of simple geometric shapes standing proudly on a cracked cream telephone, a few small keys scattered around, a cream umbrella lying open beside it, soft studio light. One short headline in bold cream letters at the top: \"LE BAVARD\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "school canteen",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "À la cantine du lycée, il y a toujours ___ fraîche sur les tables.",
+       "options": [
+        "de l’eau",
+        "d’eau",
+        "l’eau",
+        "des eaux"
+       ],
+       "point": {
+        "en": "The partitive article",
+        "fr": "L’article partitif"
+       },
+       "why": {
+        "en": "For a quantity that we do not count, French uses « du », « de la » or « de l’ » before a vowel: « de l’eau ». « D’eau » comes after a quantity: « une carafe d’eau ».",
+        "fr": "Pour une quantité qu’on ne compte pas, on emploie « du », « de la » ou « de l’ » devant une voyelle : « de l’eau ». « D’eau » suit une quantité : « une carafe d’eau »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "computer",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Kofi vient d’acheter un ___ ordinateur, parce que l’autre était trop lent.",
+       "options": [
+        "nouvel",
+        "nouveau",
+        "nouvelle",
+        "nouveaux"
+       ],
+       "point": {
+        "en": "Beau, nouveau, vieux before a vowel",
+        "fr": "Beau, nouveau, vieux devant une voyelle"
+       },
+       "why": {
+        "en": "Before a masculine noun that begins with a vowel, « nouveau » becomes « nouvel »: « un nouvel ordinateur ». « Nouvelle » is feminine.",
+        "fr": "Devant un nom masculin qui commence par une voyelle, « nouveau » devient « nouvel » : « un nouvel ordinateur ». « Nouvelle » est féminin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "science museum",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Hier, au musée des sciences, nous ___ un film sur les volcans.",
+       "options": [
+        "avons regardé",
+        "sommes regardé",
+        "avons regarder",
+        "ont regardé"
+       ],
+       "point": {
+        "en": "The passé composé with avoir",
+        "fr": "Le passé composé avec avoir"
+       },
+       "why": {
+        "en": "« Regarder » makes its passé composé with « avoir » + past participle: « nous avons regardé ». The infinitive « regarder » cannot follow « avons ».",
+        "fr": "« Regarder » forme son passé composé avec « avoir » + participe passé : « nous avons regardé ». L’infinitif « regarder » ne peut pas suivre « avons »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "housing application",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès que vous ___ ce formulaire, nous étudierons votre demande de logement.",
+       "options": [
+        "aurez rempli",
+        "auriez rempli",
+        "aviez rempli",
+        "ayez rempli"
+       ],
+       "point": {
+        "en": "The future perfect",
+        "fr": "Le futur antérieur"
+       },
+       "why": {
+        "en": "The form must be finished before the next step, « nous étudierons »: future perfect, « aurez rempli ». « Dès que » takes the indicative, never the subjunctive « ayez rempli ».",
+        "fr": "Le formulaire doit être terminé avant l’étape suivante, « nous étudierons » : futur antérieur, « aurez rempli ». « Dès que » demande l’indicatif, jamais le subjonctif « ayez rempli »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "opera tickets",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Si les billets ___ moins cher, nous irions plus souvent à l’opéra.",
+       "options": [
+        "coûtaient",
+        "coûteraient",
+        "coûtent",
+        "coûteront"
+       ],
+       "point": {
+        "en": "Si + imparfait, conditional",
+        "fr": "Si + imparfait, conditionnel"
+       },
+       "why": {
+        "en": "« Nous irions » is a conditional: the « si » part is then in the imparfait, « coûtaient ». The conditional « coûteraient » never follows this « si ».",
+        "fr": "« Nous irions » est un conditionnel : la partie avec « si » est alors à l’imparfait, « coûtaient ». Le conditionnel « coûteraient » ne suit jamais ce « si »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "studying for an exam",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ la bibliothèque était fermée, Martin a révisé ses cours au café.",
+       "options": [
+        "Comme",
+        "Car",
+        "À cause de",
+        "Donc"
+       ],
+       "point": {
+        "en": "Cause at the head of a sentence",
+        "fr": "La cause en tête de phrase"
+       },
+       "why": {
+        "en": "« Comme » gives the cause first, then the result. « Car » never opens a sentence of this kind, and « à cause de » goes before a noun: « à cause de la fermeture ».",
+        "fr": "« Comme » donne d’abord la cause, puis le résultat. « Car » n’ouvre jamais une phrase de ce type, et « à cause de » se place devant un nom : « à cause de la fermeture »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "water damage",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’expert de la compagnie d’assurances m’a demandé ___ s’était passé exactement.",
+       "options": [
+        "ce qui",
+        "qu’est-ce qui",
+        "ce que",
+        "que"
+       ],
+       "point": {
+        "en": "The indirect question",
+        "fr": "L’interrogation indirecte"
+       },
+       "why": {
+        "en": "In an indirect question, « qu’est-ce qui » becomes « ce qui », the subject of « s’était passé ». « Ce que » would be the object: « ce que j’avais vu ».",
+        "fr": "Dans l’interrogation indirecte, « qu’est-ce qui » devient « ce qui », sujet de « s’était passé ». « Ce que » serait un complément : « ce que j’avais vu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "a first novel",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mariama était ___ fière de voir son nom sur la couverture du roman.",
+       "options": [
+        "toute",
+        "tout",
+        "toutes",
+        "tous"
+       ],
+       "point": {
+        "en": "Tout as an adverb",
+        "fr": "« Tout » adverbe"
+       },
+       "why": {
+        "en": "Here « tout » means « très ». It usually does not change, but it agrees before a feminine adjective that begins with a consonant: « toute fière », but « tout émue ».",
+        "fr": "Ici, « tout » veut dire « très ». Il est en principe invariable, mais s’accorde devant un adjectif féminin qui commence par une consonne : « toute fière », mais « tout émue »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "picture books",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les albums de cette maison d’édition ___ dans plus de trente pays.",
+       "options": [
+        "se vendent",
+        "vendent",
+        "ont vendu",
+        "se vend"
+       ],
+       "point": {
+        "en": "A reflexive verb with a passive meaning",
+        "fr": "Le passif pronominal"
+       },
+       "why": {
+        "en": "The books do not sell anything, somebody sells them: « se vendre » has a passive meaning here. The verb agrees with « les albums »: « se vendent ».",
+        "fr": "Les albums ne vendent rien, on les vend : « se vendre » a ici un sens passif. Le verbe s’accorde avec « les albums » : « se vendent »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "car accident",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le conducteur regrette de ___ de photos juste après l’accident : l’assureur en réclame.",
+       "options": [
+        "ne pas avoir pris",
+        "n’avoir pris pas",
+        "ne pas avoir prit",
+        "n’ayant pas pris"
+       ],
+       "point": {
+        "en": "The negative with a past infinitive",
+        "fr": "La négation à l’infinitif passé"
+       },
+       "why": {
+        "en": "With a past infinitive, « ne pas » normally stays in one piece before « avoir »: « ne pas avoir pris ». The participle of « prendre » is « pris », with an s, and « ayant pris » cannot follow « de ».",
+        "fr": "À l’infinitif passé, « ne pas » se place d’ordinaire en bloc devant « avoir » : « ne pas avoir pris ». Le participe de « prendre » est « pris », avec un s, et « ayant pris » est impossible après « de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "robot workshop",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le samedi, le musée propose un atelier au cours ___ les enfants fabriquent un petit robot.",
+       "options": [
+        "duquel",
+        "auquel",
+        "dont",
+        "lequel"
+       ],
+       "point": {
+        "en": "Auquel, duquel, dont",
+        "fr": "Auquel, duquel, dont"
+       },
+       "why": {
+        "en": "We say « au cours de l’atelier »: « de » + « lequel » gives « duquel ». « Dont » cannot be used after a group such as « au cours de ».",
+        "fr": "On dit « au cours de l’atelier » : « de » + « lequel » donne « duquel ». « Dont » est impossible après un groupe comme « au cours de »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "insurance contract",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il n’y a ___ que les juristes pour comprendre ce contrat : tous les autres lecteurs s’y perdent.",
+       "options": [
+        "guère",
+        "pas",
+        "peu",
+        "aucun"
+       ],
+       "point": {
+        "en": "Ne… guère que",
+        "fr": "Ne… guère que"
+       },
+       "why": {
+        "en": "« Ne… guère que » means « presque uniquement »: hardly anyone but lawyers understands. « Il n’y a pas que » would say the opposite, that other people understand too.",
+        "fr": "« Ne… guère que » veut dire « presque uniquement » : à part les juristes, presque personne ne comprend. « Il n’y a pas que » dirait l’inverse : d’autres comprennent aussi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "manuscript",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Dès que l’éditeur ___ la dernière page du manuscrit, il téléphona à la romancière.",
+       "options": [
+        "eut lu",
+        "eût lu",
+        "ait lu",
+        "aurait lu"
+       ],
+       "point": {
+        "en": "The passé antérieur",
+        "fr": "Le passé antérieur"
+       },
+       "why": {
+        "en": "In a story told in the passé simple (« téléphona »), the action finished just before is in the passé antérieur: « eut lu ». With a circumflex, « eût lu » is a subjunctive, impossible after « dès que ».",
+        "fr": "Dans un récit au passé simple (« téléphona »), l’action achevée juste avant se met au passé antérieur : « eut lu ». Avec un accent circonflexe, « eût lu » est un subjonctif, impossible après « dès que »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "enrolment",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La formation est gratuite ; encore ___ s’inscrire avant le 1er juin.",
+       "options": [
+        "faut-il",
+        "il faut",
+        "faut-t-il",
+        "faudra"
+       ],
+       "point": {
+        "en": "Encore faut-il",
+        "fr": "Encore faut-il"
+       },
+       "why": {
+        "en": "At the head of a clause, « encore » adds a condition and puts the subject after the verb: « encore faut-il ». The verb already ends in t, so no other t is added.",
+        "fr": "En tête de proposition, « encore » ajoute une condition et entraîne l’inversion du sujet : « encore faut-il ». Le verbe finit déjà par un t : on n’en ajoute pas d’autre."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "woodwork prize",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le menuisier du lycée",
+      "text": "À dix-sept ans, Adama apprend la menuiserie au lycée professionnel. Le mois dernier, un jury régional a donné son premier prix à une chaise en bois ____ (1) le jeune homme avait dessiné le modèle. Les juges ont aimé sa forme simple et son dossier très léger. Adama était ravi, mais surtout étonné, ____ (2) c’était son professeur qui avait envoyé la chaise au concours, sans rien lui dire."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "dont",
+        "que",
+        "qui",
+        "laquelle"
+       ],
+       "point": {
+        "en": "The relative pronoun dont",
+        "fr": "Le pronom relatif dont"
+       },
+       "why": {
+        "en": "Adama designed « le modèle de la chaise »: « dont » replaces « de la chaise ». « Que » would need a verb with no other object: « une chaise que le jeune homme avait dessinée ».",
+        "fr": "Adama a dessiné « le modèle de la chaise » : « dont » remplace « de la chaise ». « Que » demanderait un verbe sans autre complément : « une chaise que le jeune homme avait dessinée »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "car",
+        "donc",
+        "si bien que",
+        "ou bien"
+       ],
+       "point": {
+        "en": "Giving the cause: car",
+        "fr": "Donner la cause : car"
+       },
+       "why": {
+        "en": "The teacher’s secret explains the surprise: « car » introduces the cause. « Donc » and « si bien que » would introduce a result.",
+        "fr": "Le secret du professeur explique l’étonnement : « car » introduit la cause. « Donc » et « si bien que » introduiraient un résultat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "strange insurance claims",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Mon téléphone, mon perroquet et moi",
+      "text": "Un perroquet a croqué votre téléphone ? Kofi, employé d’une compagnie d’assurances, reçoit chaque semaine des demandes de ce genre. ____ (1) elles fassent parfois sourire, toutes sont étudiées avec le plus grand sérieux. Il faut d’abord comprendre ce qui s’est passé, photos à l’appui. ____ (2) les faits établis, on calcule le remboursement. Une seule histoire n’a convaincu personne : celle du poisson rouge accusé d’avoir renversé son bocal sur un ordinateur."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Quoiqu’",
+        "Quoi qu’",
+        "Puisqu’",
+        "Afin qu’"
+       ],
+       "point": {
+        "en": "Quoique or quoi que",
+        "fr": "Quoique ou quoi que"
+       },
+       "why": {
+        "en": "« Quoique », in one word, means « bien que »: the requests are funny, yet they are studied. « Quoi que », in two words, means « whatever »: « quoi qu’elles fassent » would be about what they do.",
+        "fr": "« Quoique », en un mot, veut dire « bien que » : ces demandes amusent, mais on les étudie. « Quoi que », en deux mots, veut dire « peu importe ce que » : « quoi qu’elles fassent » parlerait de leurs actes."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Une fois",
+        "Dès que",
+        "Lorsque",
+        "Pendant"
+       ],
+       "point": {
+        "en": "Une fois + participle",
+        "fr": "Une fois + participe"
+       },
+       "why": {
+        "en": "« Les faits établis » has no conjugated verb: « une fois » can come before a noun and its participle alone. « Dès que » needs a full clause: « dès que les faits sont établis ».",
+        "fr": "« Les faits établis » n’a pas de verbe conjugué : « une fois » peut précéder un nom et son participe seuls. « Dès que » demande une proposition complète : « dès que les faits sont établis »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "old calculating machines",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "La salle du fond",
+      "text": "Au bout du musée, dans une salle que peu de visiteurs atteignent, ____ (1) de vieilles machines à calculer. Le conservateur leur consacre toutes ses soirées ; ____ (2) elles vaillent cher, mais chacune garde, sous ses touches usées, la trace de milliers de gestes. Priya, qui en a réparé trois, prétend même reconnaître les comptables pressés à la profondeur des creux."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "sommeillent",
+        "sommeille",
+        "sommeillant",
+        "elles sommeillent"
+       ],
+       "point": {
+        "en": "The subject after the verb",
+        "fr": "Le sujet placé après le verbe"
+       },
+       "why": {
+        "en": "When a place opens the sentence, the noun subject can come after the verb: « sommeillent de vieilles machines ». The verb still agrees with it, in the plural, and takes no « elles ».",
+        "fr": "Quand un lieu ouvre la phrase, le sujet peut suivre le verbe : « sommeillent de vieilles machines ». Le verbe s’accorde toujours avec lui, au pluriel, et ne prend pas « elles »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "non qu’",
+        "bien qu’",
+        "afin qu’",
+        "à moins qu’"
+       ],
+       "point": {
+        "en": "Non que… mais",
+        "fr": "Non que… mais"
+       },
+       "why": {
+        "en": "« Non que » + subjunctive rejects a first reason (the price), and « mais » gives the true one (« la trace de milliers de gestes »). « Bien que » would not be followed by « mais ».",
+        "fr": "« Non que » + subjonctif écarte une première raison (le prix), et « mais » donne la vraie (« la trace de milliers de gestes »). « Bien que » ne serait pas suivi de « mais »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+  "id": "grammar-tcf-6",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 6,
+  "seconds": 900,
+  "theme": {
+    "en": "A circus, a marina, a ski resort, a call centre: age, pronouns, past tenses, careful agreement",
+    "fr": "Un cirque, un port de plaisance, une station de ski, un centre d’appels : âge, pronoms, temps du passé, accords"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a small circus tent built of coral and cream striped blocks with a saffron pennant on top, a cobalt trapeze bar hanging from two thin cream ropes, three saffron juggling balls and a coral ring on the ground, soft studio light. One short headline at the top in bold cream letters: \"TROIS BALLES\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": {
+        "en": "Questions 1 to 18",
+        "fr": "Questions 1 à 18"
+      },
+      "say": "Lisez chaque phrase ou chaque situation, puis choisissez la bonne réponse. Si la phrase est coupée en quatre parties, indiquez celle qui contient une erreur.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "circus",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "À la caisse du cirque : « Bonjour, ma fille ___ huit ans. C’est combien ? »",
+              "options": [
+                "a",
+                "est",
+                "as",
+                "ont"
+              ],
+              "point": {
+                "en": "Age with avoir",
+                "fr": "L’âge avec avoir"
+              },
+              "why": {
+                "en": "We give an age with « avoir »: « ma fille a huit ans ». « A » is the form for « elle »; « as » goes with « tu », and « ont » with « elles ».",
+                "fr": "On dit l’âge avec « avoir » : « ma fille a huit ans ». « A » est la forme de « elle » ; « as » va avec « tu », et « ont » avec « elles »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "ski-rental",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Bonjour madame,]] [[quel est votre pointure]] [[pour les chaussures]] [[de ski]] ?",
+              "answer": 1,
+              "fix": "quelle est votre pointure",
+              "point": {
+                "en": "Quel, quelle",
+                "fr": "Quel, quelle"
+              },
+              "why": {
+                "en": "« Pointure » is feminine (« une pointure »), so we write « quelle est votre pointure ». « Quel » goes with a masculine noun: « quel est votre nom ? ».",
+                "fr": "« Pointure » est un nom féminin (« une pointure ») : on écrit « quelle est votre pointure ». « Quel » va avec un nom masculin : « quel est votre nom ? »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "neighbours",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Un ami vous téléphone : « Tu es encore chez ta voisine Odile ? » Vous répondez :",
+              "options": [
+                "Oui, je suis encore chez elle.",
+                "Oui, je suis encore chez la.",
+                "Oui, je suis encore chez sa.",
+                "Oui, je suis encore chez lui."
+              ],
+              "point": {
+                "en": "Chez + moi, toi, lui, elle…",
+                "fr": "Chez + moi, toi, lui, elle…"
+              },
+              "why": {
+                "en": "After « chez », we use « moi, toi, lui, elle, nous, vous, eux, elles ». « Ta voisine » is a woman: « chez elle ». « Chez lui » would be for a man.",
+                "fr": "Après « chez », on emploie « moi, toi, lui, elle, nous, vous, eux, elles ». « Ta voisine » est une femme : « chez elle ». « Chez lui » irait pour un homme."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "marina",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Yann **vient de vendre** son vieux bateau.",
+              "options": [
+                "a récemment vendu",
+                "va bientôt vendre",
+                "voudrait vendre",
+                "n’a pas encore vendu"
+              ],
+              "point": {
+                "en": "Venir de + infinitive",
+                "fr": "Venir de + infinitif"
+              },
+              "why": {
+                "en": "« Venir de » + infinitive speaks of a very near past: the boat was sold a short time ago. For the near future, we say « il va vendre ».",
+                "fr": "« Venir de » + infinitif parle d’un passé très proche : le bateau a été vendu il y a très peu de temps. Pour le futur proche, on dit « il va vendre »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "transport",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[À cause de la grève,]] [[mes parents]] [[ont resté deux nuits]] [[à Marseille]].",
+              "answer": 2,
+              "fix": "sont restés deux nuits",
+              "point": {
+                "en": "Passé composé with être",
+                "fr": "Le passé composé avec être"
+              },
+              "why": {
+                "en": "« Rester » takes « être » in the passé composé, and the participle agrees with the subject: « mes parents sont restés ».",
+                "fr": "Au passé composé, « rester » se conjugue avec « être », et le participe s’accorde avec le sujet : « mes parents sont restés »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "mountain-restaurant",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Au restaurant des pistes, la soupe est ___ chère que la pizza : 7 euros contre 12.",
+              "options": [
+                "moins",
+                "plus",
+                "aussi",
+                "autant"
+              ],
+              "point": {
+                "en": "Plus, moins, aussi + adjective",
+                "fr": "Plus, moins, aussi + adjectif"
+              },
+              "why": {
+                "en": "7 euros is less than 12: « moins chère que ». « Aussi chère que » would mean the same price; « autant » is not used before an adjective.",
+                "fr": "7 euros, c’est moins que 12 : « moins chère que ». « Aussi chère que » indiquerait le même prix ; « autant » ne s’emploie pas devant un adjectif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "customer-service",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Au centre d’appels, une cliente voulait une copie de sa facture. Votre collègue vous demande si c’est fait. Vous répondez :",
+              "options": [
+                "Oui, je la lui ai envoyée ce matin.",
+                "Oui, je lui l’ai envoyée ce matin.",
+                "Oui, je la leur ai envoyée ce matin.",
+                "Oui, je l’y ai envoyée ce matin."
+              ],
+              "point": {
+                "en": "Two pronouns: la lui",
+                "fr": "Deux pronoms : la lui"
+              },
+              "why": {
+                "en": "« La » replaces « la copie », « lui » replaces « à la cliente », and « la » comes first: « je la lui ai envoyée ». « Leur » would mean several customers.",
+                "fr": "« La » remplace « la copie », « lui » remplace « à la cliente », et « la » se place en premier : « je la lui ai envoyée ». « Leur » désignerait plusieurs clients."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "sailing",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nous dînions tranquillement]] [[sur le pont du voilier]] [[quand, tout à coup,]] [[l’orage éclatait]].",
+              "answer": 3,
+              "fix": "l’orage a éclaté",
+              "point": {
+                "en": "Imparfait or passé composé",
+                "fr": "Imparfait ou passé composé"
+              },
+              "why": {
+                "en": "The dinner is the background, in the imparfait: « nous dînions ». The storm is a sudden event, after « tout à coup »: passé composé, « l’orage a éclaté ».",
+                "fr": "Le dîner est le décor, à l’imparfait : « nous dînions ». L’orage est un événement soudain, après « tout à coup » : passé composé, « l’orage a éclaté »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "costumes",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "En janvier, Victor a promis à votre troupe : « Vous aurez vos costumes la semaine prochaine. » En mars, vous racontez cela à une amie :",
+              "options": [
+                "Il nous a promis que nous aurions nos costumes la semaine suivante.",
+                "Il nous a promis que nous aurons nos costumes la semaine suivante.",
+                "Il nous a promis que vous auriez vos costumes la semaine suivante.",
+                "Il nous a promis que nous aurions nos costumes la semaine prochaine."
+              ],
+              "point": {
+                "en": "Reported speech in the past",
+                "fr": "Le discours rapporté au passé"
+              },
+              "why": {
+                "en": "After « il nous a promis », the future becomes a conditional: « nous aurions ». And « la semaine prochaine », said in January, becomes « la semaine suivante ».",
+                "fr": "Après « il nous a promis », le futur devient un conditionnel : « nous aurions ». Et « la semaine prochaine », dit en janvier, devient « la semaine suivante »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "mountain-safety",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "La piste noire est dangereuse ce matin, **d’autant plus qu’il a neigé** toute la nuit.",
+              "options": [
+                "et plus encore parce qu’il a neigé",
+                "mais un peu moins puisqu’il a neigé",
+                "seulement dans le cas où il a neigé",
+                "et cela bien qu’il ait neigé"
+              ],
+              "point": {
+                "en": "D’autant plus que",
+                "fr": "D’autant plus que"
+              },
+              "why": {
+                "en": "« D’autant plus que » adds a reason that makes the fact even stronger: the slope is dangerous, and the snow makes it more so. It is neither a condition nor a contrast.",
+                "fr": "« D’autant plus que » ajoute une raison qui renforce le fait : la piste est dangereuse, et la neige la rend plus dangereuse encore. Ce n’est ni une condition ni une opposition."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "recruitment",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Je crois que ce poste vous convienne,]] [[mais je ne suis pas sûre]] [[que les horaires du centre d’appels]] [[soient compatibles avec vos études]].",
+              "answer": 0,
+              "fix": "Je crois que ce poste vous conviendra",
+              "point": {
+                "en": "Verbs of opinion: indicative or subjunctive",
+                "fr": "Verbes d’opinion : indicatif ou subjonctif"
+              },
+              "why": {
+                "en": "After « je crois que » in the affirmative, the verb is in the indicative: « ce poste vous conviendra ». The doubt of « je ne suis pas sûre que » calls for the subjunctive: « soient ».",
+                "fr": "Après « je crois que » à la forme affirmative, le verbe est à l’indicatif : « ce poste vous conviendra ». Le doute de « je ne suis pas sûre que » demande le subjonctif : « soient »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "trapeze",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Ni Étienne ni Irène ___ disponibles samedi : la troupe cherche un autre trapéziste.",
+              "options": [
+                "ne sont",
+                "sont",
+                "ne sont pas",
+                "n’est"
+              ],
+              "point": {
+                "en": "Ni… ni… ne",
+                "fr": "Ni… ni… ne"
+              },
+              "why": {
+                "en": "« Ni… ni » already gives the negative meaning: the verb takes « ne », but not « pas ». « Disponibles », in the plural, goes with « sont ».",
+                "fr": "« Ni… ni » porte déjà la négation : le verbe prend « ne », mais pas « pas ». « Disponibles », au pluriel, va avec « sont »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "restaurant",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Non que ce restaurant soit** mauvais, mais on y attend beaucoup trop longtemps.",
+              "options": [
+                "Ce n’est pas que ce restaurant soit",
+                "Il ne faut pas que ce restaurant soit",
+                "Il est possible que ce restaurant soit",
+                "Il est dommage que ce restaurant soit"
+              ],
+              "point": {
+                "en": "Non que… mais",
+                "fr": "Non que… mais"
+              },
+              "why": {
+                "en": "« Non que » + subjunctive sets aside a reason one might imagine, and « mais » gives the real one: the food is not the problem, the wait is. « Ce n’est pas que » does the same in everyday French.",
+                "fr": "« Non que » + subjonctif écarte une raison qu’on pourrait imaginer, et « mais » donne la vraie : ce n’est pas la cuisine qui pose problème, c’est l’attente. « Ce n’est pas que » fait la même chose dans la langue courante."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "insurance",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Dans une lettre soignée à votre assureur, vous suggérez qu’il s’est peut-être trompé. Vous écrivez :",
+              "options": [
+                "Peut-être une erreur s’est-elle glissée dans ce décompte.",
+                "Peut-être une erreur s’est glissée dans ce décompte.",
+                "Peut-être qu’une erreur s’est-elle glissée dans ce décompte.",
+                "Peut-être une erreur se soit glissée dans ce décompte."
+              ],
+              "point": {
+                "en": "Inversion after peut-être",
+                "fr": "L’inversion après peut-être"
+              },
+              "why": {
+                "en": "In careful French, « peut-être » at the head of the sentence calls for the inversion: « une erreur s’est-elle glissée ». With « peut-être que », the usual order comes back: « peut-être qu’une erreur s’est glissée ».",
+                "fr": "Dans la langue soignée, « peut-être » en tête de phrase entraîne l’inversion : « une erreur s’est-elle glissée ». Avec « peut-être que », on retrouve l’ordre habituel : « peut-être qu’une erreur s’est glissée »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "mountain-rescue",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Les secouristes que j’ai vu descendre]] [[la piste à toute vitesse]] [[allaient porter secours]] [[à deux skieurs égarés]].",
+              "answer": 0,
+              "fix": "Les secouristes que j’ai vus descendre",
+              "point": {
+                "en": "Participle followed by an infinitive",
+                "fr": "Le participe suivi d’un infinitif"
+              },
+              "why": {
+                "en": "The participle agrees when the noun placed before it does the action of the infinitive: the rescuers themselves go down, « vus descendre ». But we write « la piste que j’ai vu préparer »: other people prepare the slope.",
+                "fr": "Le participe s’accorde si le nom placé avant fait l’action de l’infinitif : ce sont les secouristes qui descendent, « vus descendre ». Mais on écrit « la piste que j’ai vu préparer » : ce sont d’autres personnes qui préparent la piste."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "colleagues",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Les torts sont sans doute partagés ; ___ en soit, il faudra bien se remettre à travailler ensemble.",
+              "options": [
+                "quoi qu’il",
+                "quoiqu’il",
+                "quel qu’il",
+                "quoique cela"
+              ],
+              "point": {
+                "en": "Quoi qu’il or quoiqu’il",
+                "fr": "Quoi qu’il ou quoiqu’il"
+              },
+              "why": {
+                "en": "« Quoi qu’il en soit », with « quoi que » in two words, means « whatever the case may be ». « Quoiqu’il », in one word, means « bien qu’il »: « quoiqu’il soit tard ».",
+                "fr": "« Quoi qu’il en soit », avec « quoi que » en deux mots, veut dire « dans tous les cas ». « Quoiqu’il », en un mot, veut dire « bien qu’il » : « quoiqu’il soit tard »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "family",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Que n’eussions-nous fait** pour lui épargner ce chagrin !",
+              "options": [
+                "Nous aurions tout fait",
+                "Nous n’aurions rien fait",
+                "Nous avions pourtant tout fait",
+                "Nous regrettions d’avoir tout fait"
+              ],
+              "point": {
+                "en": "Que ne + literary subjunctive",
+                "fr": "Que ne + subjonctif littéraire"
+              },
+              "why": {
+                "en": "This « que ne » opens an exclamation, not a negation: there is nothing we would not have done. « Eussions fait » has here the value of « aurions fait ».",
+                "fr": "Ce « que ne » ouvre une exclamation, et non une négation : nous étions prêts à tout faire. « Eussions fait » a ici la valeur de « aurions fait »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "press-kit",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Nos acrobates répètent nu-pieds,]] [[trois demi-journées par semaine,]] [[comme le montrent]] [[les photographies ci-joint]].",
+              "answer": 3,
+              "fix": "les photographies ci-jointes",
+              "point": {
+                "en": "Agreement of ci-joint, nu, demi",
+                "fr": "L’accord de ci-joint, nu, demi"
+              },
+              "why": {
+                "en": "After the noun, « ci-joint » agrees like an adjective: « les photographies ci-jointes ». « Nu » and « demi » do not change before a noun, with a hyphen: « nu-pieds », « demi-journées ».",
+                "fr": "Après le nom, « ci-joint » s’accorde comme un adjectif : « les photographies ci-jointes ». « Nu » et « demi » restent invariables devant un nom, avec un trait d’union : « nu-pieds », « demi-journées »."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

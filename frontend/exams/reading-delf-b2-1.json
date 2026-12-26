@@ -1,0 +1,323 @@
+{
+  "id": "reading-delf-b2-1",
+  "skill": "reading",
+  "exam": "delf",
+  "level": "B2",
+  "n": 1,
+  "seconds": 3600,
+  "theme": {
+    "en": "A year of free buses that did not empty the roads, a sailmaker’s workshop closed on Fridays, three views on a single language at work",
+    "fr": "Une année de bus gratuits qui n’a pas vidé les routes, une voilerie fermée le vendredi, trois avis sur la langue unique au travail"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a rounded coral and cream city bus seen from the side with its door wide open, one saffron ticket torn in two lying on the ground in front of it, a folded cream sail with a big needle and cobalt thread, and three small blank speech bubbles in coral, saffron and cream. Soft studio light, tidy still life. One short headline at the top in bold cream letters: BUS GRATUIT. No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Exercise 1: an informative article", "fr": "Exercice 1 : un article informatif" },
+      "say": "Vous lisez cet article dans la presse. Répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "transport",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "Bus gratuits : mais qui est monté à bord ?",
+            "meta": [],
+            "text": "Pendant un an, à Trois-Rivières, les lecteurs de cartes sont restés éteints sur quatre lignes d’autobus. L’expérience, qui a pris fin en août, devait répondre à une question simple : si le trajet ne coûte plus rien, laisse-t-on sa voiture au garage ? Les résultats viennent d’être publiés, et ils déçoivent autant qu’ils surprennent.\n\nÀ première vue, le succès est indéniable : les quatre lignes ont transporté 38 % de voyageurs supplémentaires. Mais lorsque Manon, la géographe chargée du bilan, a interrogé ces nouveaux passagers, elle a découvert que la plupart se déplaçaient auparavant à pied ou à vélo. À peine un sur huit avait renoncé à son automobile. « Nous avons surtout fait monter dans le bus des gens qui ne polluaient pas », résume-t-elle. Sur les grands axes, la circulation n’a d’ailleurs pas baissé de façon sensible.\n\nPourquoi les automobilistes ont-ils boudé un service gratuit ? Parce que le prix, disent-ils, n’a jamais été leur problème. Dans le questionnaire, ils citent d’abord l’attente aux arrêts, puis les correspondances manquées. Luis, représentant de commerce, a tenu deux semaines. « Payant ou non, un bus qui passe toutes les quarante minutes, c’est un bus que je regarde partir », ironise-t-il.\n\nFaut-il pour autant parler d’échec ? Ce serait oublier ceux que personne n’attendait. Ndeye, qui accompagne des demandeurs d’emploi, a vu des candidats se présenter à des entretiens auxquels ils renonçaient jusque-là, faute de pouvoir avancer le prix des trajets. Des retraités ont repris l’habitude de sortir l’après-midi, sans but précis. Quant aux chauffeurs, ils craignaient de voir se multiplier les incivilités ; c’est l’inverse qui s’est produit. « Une dispute sur deux commençait devant le lecteur de cartes, constate Paul, au volant depuis dix-neuf ans. Maintenant, on me dit bonjour. »\n\nReste la facture. Les billets ne couvraient qu’un cinquième des dépenses du réseau, ce qui rend la mesure moins ruineuse qu’on ne l’imagine. Encore faut-il trouver cette somme chaque année, et c’est là que les avis divergent. Pour Victor, porte-parole d’une association d’usagers, chaque dollar consacré à la gratuité est un dollar de moins pour acheter des véhicules et embaucher des chauffeurs. « On nous a offert un cadeau, alors que nous réclamions un bus toutes les quinze minutes », regrette-t-il.\n\nLa Ville a fini par trancher. Tout le monde paiera de nouveau, sauf les moins de 18 ans, les aînés et les personnes sans emploi, et l’argent ainsi récupéré servira à augmenter la fréquence sur les deux lignes les plus chargées. Un compromis que Manon juge raisonnable, à une réserve près : les bénéficiaires devront désormais montrer un justificatif au chauffeur. « Quand c’était gratuit pour tous, rappelle-t-elle, personne n’avait à raconter sa vie devant une file de passagers. »",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Qu’a révélé l’enquête de Manon sur les nouveaux passagers ?",
+              "options": [
+                "Peu d’entre eux circulaient en voiture avant.",
+                "Plus d’un tiers ont délaissé leur voiture.",
+                "La majorité habitaient loin des grands axes."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« À peine un sur huit avait renoncé à son automobile »; most of them used to walk or cycle. The « 38 % » is the rise in the number of passengers, not the share of drivers.",
+                "fr": "« À peine un sur huit avait renoncé à son automobile » ; la plupart marchaient ou roulaient à vélo. Les « 38 % » sont la hausse du nombre de voyageurs, et non la part des automobilistes."
+              }
+            },
+            {
+              "q": "Du point de vue écologique, l’expérience…",
+              "options": [
+                "n’a eu pratiquement aucun effet.",
+                "a aggravé la pollution de l’air.",
+                "a donné des résultats encourageants."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The bus attracted « des gens qui ne polluaient pas », and the traffic « n’a d’ailleurs pas baissé de façon sensible »: almost nothing changed. The article does not say that the air got worse.",
+                "fr": "Le bus a attiré « des gens qui ne polluaient pas », et la circulation « n’a d’ailleurs pas baissé de façon sensible » : presque rien n’a changé. L’article ne dit pas que l’air est devenu plus mauvais."
+              }
+            },
+            {
+              "q": "Que reprochent les automobilistes au réseau de bus ?",
+              "options": [
+                "Il leur fait perdre du temps.",
+                "Il leur impose trop d’arrêts.",
+                "Il leur coûte trop cher en temps normal."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "They mention « l’attente aux arrêts, puis les correspondances manquées »: it is a matter of time. The price « n’a jamais été leur problème ».",
+                "fr": "Ils citent « l’attente aux arrêts, puis les correspondances manquées » : c’est une question de temps. Le prix « n’a jamais été leur problème »."
+              }
+            },
+            {
+              "q": "D’après l’exemple de Ndeye, la gratuité a permis…",
+              "options": [
+                "de lever un obstacle à la recherche d’emploi.",
+                "de créer des postes dans les transports publics.",
+                "de rendre les candidats beaucoup plus ponctuels."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "Some candidates gave up interviews « faute de pouvoir avancer le prix des trajets »; with free buses, they went. It is only Victor who speaks of hiring, and he regrets that it is not being done.",
+                "fr": "Des candidats renonçaient à des entretiens « faute de pouvoir avancer le prix des trajets » ; grâce au bus gratuit, ils y sont allés. Seul Victor parle d’embaucher, et il regrette justement qu’on ne le fasse pas."
+              }
+            },
+            {
+              "q": "Qu’est-ce que Paul a constaté ?",
+              "options": [
+                "Les relations avec les passagers se sont apaisées.",
+                "Les incivilités ont augmenté, comme il le craignait.",
+                "Les passagers âgés sont devenus plus exigeants."
+              ],
+              "points": 1,
+              "why": {
+                "en": "The drivers feared more trouble, but « c’est l’inverse qui s’est produit »: « Maintenant, on me dit bonjour ». Half of the arguments used to start when passengers had to pay.",
+                "fr": "Les chauffeurs craignaient les incivilités, mais « c’est l’inverse qui s’est produit » : « Maintenant, on me dit bonjour ». Avant, une dispute sur deux commençait au moment de payer."
+              }
+            },
+            {
+              "q": "Pourquoi Victor critique-t-il la gratuité ?",
+              "options": [
+                "Elle retarde des améliorations plus urgentes.",
+                "Elle coûte bien plus que ce que l’on avait annoncé.",
+                "Elle profite à des gens qui pourraient payer."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "For him, it is « un dollar de moins pour acheter des véhicules »: users wanted « un bus toutes les quinze minutes ». He does not say that the cost was a surprise, or that the wrong people benefit from it.",
+                "fr": "Pour lui, c’est « un dollar de moins pour acheter des véhicules » : les usagers voulaient « un bus toutes les quinze minutes ». Il ne dit ni que le coût a surpris, ni que la mesure profite aux mauvaises personnes."
+              }
+            },
+            {
+              "q": "Quelle réserve Manon exprime-t-elle sur la décision de la Ville ?",
+              "options": [
+                "Certains usagers devront exposer leur situation.",
+                "Certains demandeurs d’emploi perdront cet avantage.",
+                "Certaines lignes très utiles seront supprimées."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "They will have to « montrer un justificatif au chauffeur » and so « raconter sa vie devant une file de passagers ». People without a job keep free travel: what bothers her is having to prove it in public.",
+                "fr": "Il faudra « montrer un justificatif au chauffeur », donc « raconter sa vie devant une file de passagers ». Les personnes sans emploi gardent la gratuité : ce qui gêne Manon, c’est de devoir le prouver en public."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 2: an opinion article", "fr": "Exercice 2 : un article d’opinion" },
+      "say": "Vous lisez cette chronique dans un magazine. Répondez aux questions en choisissant la bonne réponse.",
+      "points": 9,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "work-week",
+          "doc": {
+            "kind": "text",
+            "look": "article",
+            "title": "La semaine de quatre jours, ou l’art de trier",
+            "meta": ["La chronique d’Élodie"],
+            "text": "J’ai longtemps pensé que la semaine de quatre jours était une idée de gens qui choisissent leurs horaires. Puis j’ai passé trois jours dans une voilerie de La Rochelle, une entreprise de trente-cinq salariés qui ferme désormais ses portes le jeudi soir, sans avoir touché aux salaires. J’en suis revenue convaincue, mais pas pour les raisons que l’on avance d’ordinaire.\n\nOn nous répète qu’un salarié reposé travaille mieux. C’est sans doute vrai, et c’est très insuffisant. Samir, le directeur, ne s’en cache pas : les premiers mois ont été catastrophiques. « J’avais supprimé un jour sans supprimer une seule tâche. Les gens avalaient leur déjeuner debout. » Anaïs, couturière, se souvient d’avoir passé ses premiers vendredis au lit, incapable de faire autre chose. « Drôle de progrès ! », lâche-t-elle.\n\nCe qui a sauvé l’expérience, ce n’est donc pas le repos, c’est l’inventaire. Pendant deux semaines, chacun a noté ce qu’il faisait, heure par heure. On s’est aperçu qu’un rapport hebdomadaire n’était lu par personne, que chaque commande était vérifiée trois fois, et que la réunion du lundi servait surtout à préparer celle du mardi. Tout cela a disparu. L’essentiel, lui, n’a pas bougé : pour coudre une voile, il faut toujours le même nombre d’heures.\n\nVoilà ce que les partisans les plus enthousiastes oublient de dire : la semaine de quatre jours n’est pas une récompense que l’on accorde, c’est un tri que l’on s’impose. Et ce tri n’est pas possible partout. Arthur, qui étudie l’organisation du travail, le rappelle à juste titre : dans un hôpital ou dans une crèche, on ne peut pas renoncer à un geste sur cinq ; il faut embaucher. « Présenter la mesure comme gratuite, c’est préparer des déceptions », prévient-il.\n\nFaut-il alors l’abandonner au nom de l’égalité, puisque tout le monde n’y aurait pas droit ? L’argument a l’apparence de la justice ; je le trouve surtout confortable. A-t-on jamais refusé un progrès sous prétexte qu’il n’arrivait pas partout le même jour ? Que les entreprises qui le peuvent commencent, et que l’on calcule honnêtement, avec les autres, ce qu’il en coûterait.\n\nReste une objection que je prends davantage au sérieux. À la voilerie, deux salariés ont voulu revenir à l’ancien rythme. Ils ne regrettaient pas le travail du vendredi, ils regrettaient les conversations. À force de chasser les minutes perdues, on avait aussi supprimé la pause de dix heures, celle où se réglaient les petits conflits et où l’on apprenait que la fille de l’un avait réussi son examen. Samir l’a rétablie. « Sur le papier, elle nous coûte deux heures par semaine, dit-il. Sur le papier seulement. »\n\nC’est peut-être la vraie leçon de cette histoire. On cherchait comment travailler moins ; on a découvert à quoi l’on tenait.",
+            "source": "Magazine Horizons"
+          },
+          "qs": [
+            {
+              "q": "Avant sa visite à La Rochelle, l’auteure considérait la semaine de quatre jours comme…",
+              "options": [
+                "un privilège.",
+                "un danger.",
+                "une évidence."
+              ],
+              "points": 1,
+              "why": {
+                "en": "For her, it was « une idée de gens qui choisissent leurs horaires »: something for a lucky few. It is only since her visit that she is « convaincue ».",
+                "fr": "Pour elle, c’était « une idée de gens qui choisissent leurs horaires » : une chance réservée à quelques-uns. Elle n’est « convaincue » que depuis sa visite."
+              }
+            },
+            {
+              "q": "Pourquoi les débuts ont-ils été difficiles à la voilerie ?",
+              "options": [
+                "La charge de travail était restée la même.",
+                "Les salariés avaient peur pour leur salaire.",
+                "Les commandes avaient brusquement augmenté."
+              ],
+              "points": 1,
+              "why": {
+                "en": "« J’avais supprimé un jour sans supprimer une seule tâche »: five days of work had to fit into four. The salaries had not been changed.",
+                "fr": "« J’avais supprimé un jour sans supprimer une seule tâche » : il fallait faire en quatre jours le travail de cinq. Les salaires, eux, n’avaient pas changé."
+              }
+            },
+            {
+              "q": "Que veut dire Anaïs lorsqu’elle s’exclame « Drôle de progrès ! » ?",
+              "options": [
+                "Elle ne profitait pas vraiment de son jour libre.",
+                "Elle s’ennuyait loin de l’atelier et de ses collègues.",
+                "Elle trouvait ses nouveaux horaires plutôt amusants."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "She spent her first Fridays « au lit, incapable de faire autre chose »: she was too tired to enjoy them. « Drôle de » is ironic here: there is nothing funny about it.",
+                "fr": "Elle passait ses premiers vendredis « au lit, incapable de faire autre chose » : elle était trop fatiguée pour se distraire. « Drôle de » est ironique : il n’y a rien d’amusant."
+              }
+            },
+            {
+              "q": "À quoi l’inventaire a-t-il servi ?",
+              "options": [
+                "À repérer les tâches inutiles.",
+                "À coudre les voiles plus vite.",
+                "À mieux préparer les réunions."
+              ],
+              "points": 1,
+              "why": {
+                "en": "People found a report « lu par personne » and checks made « trois fois »: « tout cela a disparu ». But sewing a sail still takes « le même nombre d’heures ».",
+                "fr": "On a découvert un rapport « lu par personne » et des commandes vérifiées « trois fois » : « tout cela a disparu ». Mais coudre une voile demande toujours « le même nombre d’heures »."
+              }
+            },
+            {
+              "q": "Sur quel point l’auteure est-elle d’accord avec Arthur ?",
+              "options": [
+                "Dans certains métiers, la mesure a forcément un coût.",
+                "Dans certains métiers, la mesure serait mal acceptée.",
+                "Dans certains métiers, la mesure a déjà fait ses preuves."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "In a hospital or a nursery, « il faut embaucher »: the measure is not free, and Arthur says so « à juste titre ». He speaks of disappointment if people are told that it costs nothing, not of staff who would refuse it.",
+                "fr": "Dans un hôpital ou une crèche, « il faut embaucher » : la mesure n’est pas gratuite, et Arthur le rappelle « à juste titre ». Il craint des déceptions si l’on cache le coût ; il ne parle pas d’un refus du personnel."
+              }
+            },
+            {
+              "q": "Que pense l’auteure de l’argument de l’égalité ?",
+              "options": [
+                "C’est un prétexte commode pour ne rien changer.",
+                "C’est la critique la plus solide de toutes.",
+                "C’est un moyen de convaincre les entreprises."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "It has only « l’apparence de la justice » and it is « surtout confortable »: it lets people do nothing. The objection that she takes « davantage au sérieux » is the next one, about the lost conversations.",
+                "fr": "Il n’a que « l’apparence de la justice » et il est « surtout confortable » : il permet de ne rien faire. L’objection qu’elle prend « davantage au sérieux » est la suivante, celle des conversations perdues."
+              }
+            },
+            {
+              "q": "En disant « Sur le papier seulement », Samir laisse entendre que la pause…",
+              "options": [
+                "rapporte plus qu’elle ne coûte.",
+                "n’est pas vraiment respectée.",
+                "devrait être un peu plus courte."
+              ],
+              "points": 1.5,
+              "why": {
+                "en": "The break looks like a loss of two hours, but it is the moment « où se réglaient les petits conflits »: in real life, the workshop gains from it. That is why Samir « l’a rétablie ».",
+                "fr": "La pause ressemble à une perte de deux heures, mais c’est le moment « où se réglaient les petits conflits » : en réalité, l’atelier y gagne. C’est pourquoi Samir « l’a rétablie »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Exercise 3: a forum", "fr": "Exercice 3 : un forum" },
+      "say": "Sur un forum, trois personnes répondent à la question : « Faut-il imposer une langue commune au travail ? » Lisez leurs messages. Pour chaque question, choisissez la personne qui correspond.",
+      "points": 7,
+      "items": [
+        {
+          "level": "B2",
+          "topic": "language-at-work",
+          "doc": {
+            "kind": "set",
+            "docs": [
+              {
+                "title": "Cédric",
+                "text": "Dans mon laboratoire, à Clermont-Ferrand, la direction a décidé que toutes les réunions se tiendraient en anglais, y compris lorsqu’il n’y a que des francophones autour de la table. Résultat : mon collègue le plus expérimenté, qui cherche ses mots, ne dit plus rien, et l’on suit l’avis de celui qui a passé un an à Londres. On croyait mettre tout le monde à égalité, on a seulement changé les gagnants. Et ne me dites pas qu’il suffit de prendre des cours : à cinquante-six ans, après une journée de travail, personne n’apprend une langue en claquant des doigts. Que chacun s’exprime dans celle où il réfléchit le mieux ; pour le reste, il existe d’excellents interprètes."
+              },
+              {
+                "title": "Linh",
+                "text": "Je comprends que cette idée agace, mais ceux qui la critiquent ont rarement été du mauvais côté de la table. Quand je suis arrivée dans mon agence, mes collègues passaient sans cesse du français à l’espagnol. Ils n’y mettaient aucune méchanceté : ils ne s’en rendaient même pas compte. Moi, je riais avec deux minutes de retard et j’apprenais les décisions par hasard. J’ai fini par réclamer une règle claire : du matin au soir, tout le monde parle français, même devant la machine à café. Certains ont grogné, puis ils s’y sont faits. On me répond efficacité, liberté, créativité… Pour moi, c’est d’abord une question de politesse."
+              },
+              {
+                "title": "Rokia",
+                "text": "Tout dépend de ce que l’on est en train de faire. Je dirige des chantiers où l’on entend parfois six langues dans la même matinée. Quand une grue se déplace au-dessus de nos têtes, il faut que le mot « stop » soit le même pour tous : là-dessus, je ne discute pas. En revanche, si deux maçons bavardent en portugais ou en wolof en montant un mur, où est le mal ? Ce qui me choque, ce sont les patrons qui exigent une langue sans rien offrir en échange. Chez nous, les leçons ont lieu le matin, sur les heures payées. Demander un effort aux gens, d’accord ; leur en laisser la facture, certainement pas."
+              }
+            ]
+          },
+          "qs": [
+            {
+              "q": "Qui souhaite que la règle s’applique aussi pendant les pauses ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 1,
+              "points": 1,
+              "why": {
+                "en": "Linh wants French « du matin au soir », « même devant la machine à café ». Rokia thinks the opposite: she sees nothing wrong with workers chatting in their own language.",
+                "fr": "Linh veut que l’on parle français « du matin au soir », « même devant la machine à café ». Rokia pense le contraire : pour elle, les ouvriers peuvent bavarder dans leur langue."
+              }
+            },
+            {
+              "q": "Qui constate que la langue unique prive l’équipe d’avis compétents ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "In Cédric’s laboratory, « mon collègue le plus expérimenté […] ne dit plus rien », because he has to look for his words in English.",
+                "fr": "Dans le laboratoire de Cédric, « mon collègue le plus expérimenté […] ne dit plus rien », parce qu’il doit chercher ses mots en anglais."
+              }
+            },
+            {
+              "q": "Qui estime que l’apprentissage de la langue doit être à la charge de l’employeur ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 2,
+              "points": 1,
+              "why": {
+                "en": "On Rokia’s building sites, the lessons take place « sur les heures payées », and she refuses to « laisser la facture » to the workers. Cédric also mentions lessons, but only to say that they are not enough.",
+                "fr": "Sur les chantiers de Rokia, les leçons ont lieu « sur les heures payées », et elle refuse de laisser « la facture » aux ouvriers. Cédric parle aussi de cours, mais pour dire qu’ils ne suffisent pas."
+              }
+            },
+            {
+              "q": "Qui préfère que l’on ait recours à la traduction ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 0,
+              "points": 1,
+              "why": {
+                "en": "Cédric wants each person to speak the language « où il réfléchit le mieux »; for the rest, « il existe d’excellents interprètes ».",
+                "fr": "Cédric veut que chacun parle la langue « où il réfléchit le mieux » ; pour le reste, « il existe d’excellents interprètes »."
+              }
+            },
+            {
+              "q": "Qui reconnaît que l’on peut exclure quelqu’un sans le vouloir ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "Linh’s colleagues « n’y mettaient aucune méchanceté », they « ne s’en rendaient même pas compte »; and yet she learnt about decisions « par hasard ».",
+                "fr": "Les collègues de Linh « n’y mettaient aucune méchanceté », ils « ne s’en rendaient même pas compte » ; pourtant, elle apprenait les décisions « par hasard »."
+              }
+            },
+            {
+              "q": "Selon qui l’obligation se justifie-t-elle surtout face à un danger ?",
+              "options": ["Cédric", "Linh", "Rokia"], "fixed": true, "answer": 2,
+              "points": 1.5,
+              "why": {
+                "en": "When a crane moves « au-dessus de nos têtes », everybody must understand the same word, and Rokia « ne discute pas ». The rest of the time, « où est le mal ? »",
+                "fr": "Quand une grue passe « au-dessus de nos têtes », tous doivent comprendre le même mot, et Rokia « ne discute pas ». Le reste du temps, « où est le mal ? »"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

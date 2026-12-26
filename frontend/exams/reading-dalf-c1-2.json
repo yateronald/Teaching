@@ -1,0 +1,185 @@
+{
+  "id": "reading-dalf-c1-2",
+  "skill": "reading",
+  "exam": "dalf",
+  "level": "C1",
+  "n": 2,
+  "seconds": 3000,
+  "theme": {
+    "en": "An attic that nobody deals with, questions read aloud before an operation, the ten finest villages, a grandfather’s Sunday calls",
+    "fr": "Un grenier dont personne ne s’occupe, des questions lues avant une opération, les dix plus beaux villages, les appels du dimanche d’un grand-père"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a tall cream sheet of thick paper standing upright, with a column of six empty cobalt square boxes and plain blank bars beside them, one single box holding a coral tick; next to it a big saffron pencil, a small coral rotary telephone and a tiny cobalt attic house with a little cream ladder, soft studio light. One short headline at the top in bold cream letters: \"À FAIRE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Reading a text of ideas", "fr": "Lecture d’un texte d’idées" },
+      "say": "Lisez attentivement le texte, puis répondez aux questions. Pour les affirmations, dites si elles sont vraies ou fausses d’après le texte.",
+      "points": 25,
+      "items": [
+        {
+          "level": "C1",
+          "topic": "lists",
+          "doc": {
+            "kind": "text",
+            "look": "plain",
+            "title": "Les choses à faire et les autres",
+            "meta": ["Extrait d’un recueil d’essais", "Thomas Kerléo"],
+            "text": "Mon collègue Rémi commence ses journées par une petite fraude. À peine assis, il prend une feuille, y note « se lever », « arriver à l’heure », « faire la liste », puis raye les trois d’un trait satisfait. Au bureau, on en rit, et un peu trop fort. J’y entends moins de la moquerie que de l’embarras : qui n’a jamais ajouté à sa liste une tâche déjà faite, pour le seul plaisir de la barrer ?\n\nOn tient volontiers la liste pour le degré zéro de l’écriture. Pas de verbe conjugué, pas de « donc », pas de « parce que » ; des mots posés les uns sous les autres, que personne ne songerait à signer. Je voudrais défendre ici l’idée contraire : c’est justement parce qu’elle n’explique rien que la liste en dit si long. Nos lettres savent qu’elles seront lues, et se tiennent droites. Nos listes ne se savent pas regardées.\n\n**Des moutons et des poissons**\n\nElle a pour elle l’ancienneté. Ceux qui ont déchiffré les plus vieilles tablettes d’argile espéraient des dieux et des batailles ; ils y ont trouvé des moutons, des rations d’orge et des cruches de bière, dûment comptés. L’écriture, selon toute vraisemblance, n’est pas née de l’envie de raconter, mais de la peur d’oublier qui devait quoi à qui. Très vite, pourtant, les apprentis scribes se sont mis à recopier d’autres colonnes : des noms d’arbres, de métiers, de poissons. Celles-là ne réclamaient rien à personne. Elles rangeaient le monde, pour voir s’il y tenait.\n\nLa liste a gardé ces deux humeurs. Il y a celle qui exige et celle qui rêve, et la plupart des nôtres, sous leurs airs de gestionnaires, appartiennent à la seconde espèce.\n\n**Grenier**\n\nYasmine Corlay, ergonome à Rennes, a recueilli pendant un an les listes de soixante salariés volontaires. Premier constat : quatre tâches sur dix n’ont jamais été accomplies. Second constat, plus troublant : cela n’a contrarié presque personne. « On croit écrire pour agir, dit-elle. On écrit surtout pour avoir le droit de passer à autre chose. Le papier s’inquiète à notre place. » J’ai pensé à Rémi. Tout compte fait, il est le seul du service à n’inscrire que ce qu’il est certain d’accomplir.\n\nLes lignes qui s’éternisent ne sont d’ailleurs ni les plus pénibles ni les plus longues à traiter : ce sont celles qui n’ont pas de verbe. « Rappeler le plombier » tient trois jours. « Grenier », tout court, figurait depuis quatorze mois sur les feuilles d’un comptable. Fallait-il le vider, l’isoler, y installer un neveu ? L’intéressé lui-même avait fini par l’oublier. Il recopiait pourtant le mot chaque lundi, avec une constance que ses autres projets auraient pu lui envier. On n’accomplit pas un nom.\n\n**Le droit d’interrompre**\n\nIl existe cependant des listes dont dépendent des vies. À l’hôpital de Rimouski, avant chaque opération, quelqu’un lit à voix haute une série de questions d’une simplicité presque vexante : le nom du patient, le côté à opérer, ses allergies. Des chirurgiens qui avaient trente ans de métier s’en sont d’abord offusqués : doutait-on de leur mémoire ? C’était mal comprendre l’affaire. Kadiatou Morency, infirmière au bloc, me l’a résumée en deux phrases : « La liste ne m’apprend rien. Elle me donne le droit d’interrompre. » L’équipe n’y avait pas gagné un aide-mémoire, mais une voix : celle de la personne qui, jusque-là, voyait l’erreur et cherchait comment la signaler sans froisser.\n\nJe retiens la leçon, parce qu’elle peut se lire à l’envers. Si une liste sait donner la parole, elle sait aussi bien la confisquer.\n\n**Qui tient le crayon ?**\n\n« Tu n’as qu’à me faire une liste », propose Solène, de la meilleure foi du monde. Marc a mis des années à comprendre pourquoi cette phrase l’épuisait : faire les courses prend une heure ; savoir ce qui manque prend la semaine. Celui qui reçoit la liste s’estime serviable, et il l’est. Celui qui l’écrit n’a pas été aidé, il a été promu.\n\nIl est vrai que tenir le crayon a ses avantages : on est seul à savoir ce que l’on n’a pas noté. Aïssata a dressé avec son fiancé la liste des invités de leur mariage. Elle assure en avoir plus appris sur lui ce soir-là qu’en quatre ans de vie commune, non par les noms qu’il proposait, mais par ceux qu’il ne proposait pas, et dont il a fallu s’enquérir un à un. Une liste montre toujours ce qu’elle a retenu ; elle ne montre jamais qu’elle a trié.\n\nD’autres listes s’adressent à tout le monde, et avancent plus masquées encore. Écrivez que tel village est ravissant : on vous demandera pourquoi. Écrivez « Les dix plus beaux villages » et numérotez-les : on se disputera pour savoir si le quatrième méritait d’être troisième, et ce que peut bien être un beau village, nul ne vous le demandera plus. Qui conteste son rang a déjà signé le règlement.\n\nLes plus sages ne sont pas plus innocentes. L’ordre alphabétique, cette politesse, a ses favoris. Mon ami Gaspard Zeller est passé le dernier à tous les oraux de sa scolarité ; il en a gardé beaucoup de patience, et une connaissance très sûre de ce que devient un jury après dix-huit heures. Personne ne lui voulait de mal. C’est d’ailleurs ce qu’il y a d’exaspérant avec une liste : on cherche en vain à qui se plaindre.\n\n**Ne pas parler du genou**\n\nMon grand-père Émile est mort à Brest, un mois de mars. Un homme consciencieux est venu dresser l’inventaire : « une armoire en pin, six chaises, dont une dépareillée, un lot d’outils sans valeur ». Rien ne manquait, et nous n’y avons reconnu personne. Puis ma mère, Clémence, a ouvert le carnet qui restait toujours près du téléphone. Des listes, encore, une par dimanche, le jour où il l’appelait. « Le chat des voisins. La marée de 108. Thomas et son permis. Demander pour le travail. Ne pas parler du genou. »\n\nNous avions toujours dit d’Émile qu’il téléphonait pour ne rien dire, et qu’il le faisait très bien. Ma mère est restée un long moment sans tourner la page. « Et moi qui regardais l’heure », a-t-elle fini par murmurer.\n\nL’inventaire énumérait ce que mon grand-père avait ; le carnet, ce à quoi il tenait. Et de toutes ces lignes, celle qui m’en apprend le plus sur lui est la seule qui interdise quelque chose.\n\n**Etc.**\n\nOn reproche aux listes de ne pas savoir finir. J’y verrais plutôt une élégance. Un roman doit conclure, un discours aussi ; la liste peut s’arrêter sur « etc. » et convenir, avec ces trois lettres, que le monde la déborde. Celles dont il faut se méfier sont celles qui se prétendent complètes. Ma nièce Zoé, huit ans, a punaisé au-dessus de son lit « Les choses que je sais faire ». Il y en a six, de « siffler » à « faire semblant de dormir ». La septième ligne ne comporte qu’un numéro. « C’est pour plus tard », m’a-t-elle expliqué, avec la patience que l’on réserve aux esprits lents.\n\nPour écrire ces pages, j’avais évidemment ma liste. Elle comptait onze points ; j’en ai traité cinq, et un sixième s’est invité en chemin. Les autres, je les recopierai lundi, en haut d’une feuille propre. Rémi, à qui j’ai fait lire le tout, me conseille d’y inscrire d’abord « finir l’article », et de le barrer."
+          },
+          "qs": [
+            {
+              "q": "Comment l’auteur interprète-t-il le rire des collègues de Rémi ?",
+              "options": [
+                "Il trahit une habitude qu’ils partagent sans le dire.",
+                "Il vise un homme qui se vante de travailler beaucoup.",
+                "Il cache l’agacement que provoque une manie puérile."
+              ],
+              "points": 2,
+              "why": {
+                "en": "He hears « moins de la moquerie que de l’embarras »: everybody has at some time added a task « déjà faite, pour le seul plaisir de la barrer ». They laugh « un peu trop fort » because they recognise themselves, not because Rémi annoys them.",
+                "fr": "Il y entend « moins de la moquerie que de l’embarras » : chacun a un jour noté une tâche « déjà faite, pour le seul plaisir de la barrer ». Ils rient « un peu trop fort » parce qu’ils se reconnaissent, et non parce que Rémi les agace."
+              }
+            },
+            {
+              "q": "Pourquoi, selon l’auteur, les listes sont-elles plus révélatrices que les lettres ?",
+              "options": [
+                "On les rédige sans souci de faire bonne figure.",
+                "On y consigne ce que l’on n’ose dire à personne.",
+                "On y met au clair des idées restées confuses."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Letters « savent qu’elles seront lues, et se tiennent droites », whereas lists « ne se savent pas regardées ». He does not speak of secrets, and a list « n’explique rien ».",
+                "fr": "Les lettres « savent qu’elles seront lues, et se tiennent droites », alors que les listes « ne se savent pas regardées ». Il n’est pas question de secrets, et la liste « n’explique rien » : elle n’éclaircit donc pas les idées."
+              }
+            },
+            {
+              "q": "Le contenu des plus anciennes tablettes a déjoué les attentes de ceux qui les ont déchiffrées.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "They « espéraient des dieux et des batailles » and found sheep, barley and beer, « dûment comptés »: not at all what they expected.",
+                "fr": "Ils « espéraient des dieux et des batailles » et ont trouvé des moutons, de l’orge et de la bière, « dûment comptés » : ce n’est pas du tout ce qu’ils attendaient."
+              }
+            },
+            {
+              "q": "Que révèle surtout l’enquête de Yasmine Corlay ?",
+              "options": [
+                "Noter une tâche suffit déjà à s’en sentir délivré.",
+                "Noter trop de tâches finit par décourager d’agir.",
+                "Noter ses tâches évite d’en oublier la moitié."
+              ],
+              "points": 2,
+              "why": {
+                "en": "We write « pour avoir le droit de passer à autre chose »: « Le papier s’inquiète à notre place ». Four tasks out of ten are never done, but this upsets « presque personne »: nobody is discouraged.",
+                "fr": "On écrit « pour avoir le droit de passer à autre chose » : « Le papier s’inquiète à notre place ». Quatre tâches sur dix ne sont jamais faites, mais cela ne contrarie « presque personne » : il n’y a là aucun découragement."
+              }
+            },
+            {
+              "q": "Pourquoi le mot « grenier » est-il resté si longtemps sur les feuilles du comptable ?",
+              "options": [
+                "Rien n’indiquait ce qu’il convenait d’y faire.",
+                "Le travail à accomplir lui paraissait trop pénible.",
+                "Le mot lui rappelait un neveu perdu de vue."
+              ],
+              "points": 2,
+              "why": {
+                "en": "The lines that last are those « qui n’ont pas de verbe »: empty it, insulate it? « L’intéressé lui-même avait fini par l’oublier ». The author says that such lines are not « les plus pénibles ».",
+                "fr": "Les lignes qui durent sont celles « qui n’ont pas de verbe » : fallait-il le vider, l’isoler ? « L’intéressé lui-même avait fini par l’oublier ». L’auteur précise que ces lignes ne sont pas « les plus pénibles »."
+              }
+            },
+            {
+              "q": "Qu’est-ce que les chirurgiens de Rimouski n’avaient pas compris ?",
+              "options": [
+                "La lecture autorise chacun à relever une erreur.",
+                "La lecture soulage la mémoire des plus expérimentés.",
+                "La lecture permet de savoir qui a commis une faute."
+              ],
+              "points": 2.5,
+              "why": {
+                "en": "The list gives Kadiatou « le droit d’interrompre »: the person who saw the mistake now has « une voix ». The team did not gain « un aide-mémoire »: that is exactly how the surgeons misunderstood it.",
+                "fr": "La liste donne à Kadiatou « le droit d’interrompre » : la personne qui voyait l’erreur a désormais « une voix ». L’équipe n’y a pas gagné « un aide-mémoire » : c’était justement le malentendu des chirurgiens."
+              }
+            },
+            {
+              "q": "Pourquoi la proposition de Solène épuise-t-elle Marc ?",
+              "options": [
+                "Elle lui laisse, sans le voir, le plus gros du travail.",
+                "Elle met en doute, sans le dire, son sens de l’organisation.",
+                "Elle se décharge, sans scrupule, d’une corvée."
+              ],
+              "points": 2,
+              "why": {
+                "en": "Shopping takes « une heure », but « savoir ce qui manque prend la semaine », and that part stays with Marc. Solène does not notice: she speaks « de la meilleure foi du monde », and she is ready to do the shopping.",
+                "fr": "Faire les courses prend « une heure », mais « savoir ce qui manque prend la semaine », et cette part-là reste à Marc. Solène ne s’en rend pas compte : elle parle « de la meilleure foi du monde » et veut bien faire les courses."
+              }
+            },
+            {
+              "q": "Que démontre l’exemple du classement des villages ?",
+              "options": [
+                "En discuter le détail, c’est en accepter le principe.",
+                "En établir un soi-même, c’est chercher à se distinguer.",
+                "En modifier l’ordre, c’est le rendre suspect."
+              ],
+              "points": 2,
+              "why": {
+                "en": "People argue about the fourth place, but nobody asks any more what a fine village is: « Qui conteste son rang a déjà signé le règlement ». The author speaks neither of the people who make such lists nor of changes in the order.",
+                "fr": "On se dispute sur la quatrième place, mais plus personne ne demande ce qu’est un beau village : « Qui conteste son rang a déjà signé le règlement ». L’auteur ne parle ni de ceux qui font ces classements ni d’un ordre que l’on modifierait."
+              }
+            },
+            {
+              "q": "Aux yeux de l’auteur, l’ordre alphabétique traite tout le monde de la même manière.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 1,
+              "points": 1.5,
+              "why": {
+                "en": "This order « a ses favoris »: Gaspard Zeller always came last, in front of a tired jury. Nobody wished him any harm, but the list was not neutral.",
+                "fr": "Cet ordre « a ses favoris » : Gaspard Zeller passait toujours le dernier, devant un jury fatigué. Personne ne lui voulait de mal, mais la liste n’était pas neutre pour autant."
+              }
+            },
+            {
+              "q": "Que découvre Clémence en lisant le carnet ?",
+              "options": [
+                "Les appels de son père n’avaient rien d’improvisé.",
+                "Les appels de son père le consolaient d’être seul.",
+                "Les appels de son père lui cachaient une maladie grave."
+              ],
+              "points": 3,
+              "why": {
+                "en": "Émile seemed to phone « pour ne rien dire », but he wrote a list for each Sunday. Hence her regret: « Et moi qui regardais l’heure ». What he kept quiet about was his knee (« Ne pas parler du genou »), not a serious illness, and nothing says that he felt lonely.",
+                "fr": "Émile semblait téléphoner « pour ne rien dire », alors qu’il préparait une liste chaque dimanche. D’où le regret de sa fille : « Et moi qui regardais l’heure ». Ce qu’il taisait, c’était son genou (« Ne pas parler du genou »), et non une maladie grave ; rien ne dit non plus qu’il souffrait de la solitude."
+              }
+            },
+            {
+              "q": "L’auteur trouve du mérite aux listes qui restent ouvertes.",
+              "options": ["Vrai", "Faux"],
+              "fixed": true,
+              "answer": 0,
+              "points": 1.5,
+              "why": {
+                "en": "He sees « une élégance » in the list that ends with « etc. », and he distrusts those « qui se prétendent complètes ».",
+                "fr": "Il voit « une élégance » dans la liste qui s’arrête sur « etc. », et il se méfie de celles « qui se prétendent complètes »."
+              }
+            },
+            {
+              "q": "Quelle idée se dégage de l’ensemble du texte ?",
+              "options": [
+                "Sous son air neutre, la liste révèle ceux qui l’écrivent.",
+                "Sous son air utile, la liste appauvrit notre pensée.",
+                "Sous son air banal, la liste reste le meilleur moyen d’agir."
+              ],
+              "points": 3,
+              "why": {
+                "en": "« C’est justement parce qu’elle n’explique rien que la liste en dit si long »: Rémi, Émile and Zoé all show themselves in theirs. As for action, « on croit écrire pour agir », and four tasks out of ten are never done.",
+                "fr": "« C’est justement parce qu’elle n’explique rien que la liste en dit si long » : Rémi, Émile et Zoé se dévoilent tous dans la leur. Quant à l’action, « on croit écrire pour agir », et quatre tâches sur dix ne sont jamais faites."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

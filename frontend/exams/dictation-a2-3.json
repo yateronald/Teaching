@@ -1,0 +1,85 @@
+{
+  "id": "dictation-a2-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "A2",
+  "n": 3,
+  "seconds": 600,
+  "theme": {
+    "en": "A short story: Karim’s first days in a new job",
+    "fr": "Une petite histoire : les premiers jours de Karim dans son nouveau travail"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a long bright corridor with a row of identical cream doors, a cobalt trolley with a neat pile of coral towels, a saffron wall clock, a pair of white work shoes side by side on a smooth floor, clean soft light from the right. One short headline in bold cream letters at the top: \"PREMIER JOUR\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le nouveau travail de Karim",
+  "text": "Karim est infirmier. | Depuis lundi, | il travaille dans un grand hôpital. | Le premier jour, | il s’est perdu deux fois | dans les couloirs : | toutes les portes étaient blanches ! | Maya et Théo, | de la même équipe, | l’ont beaucoup aidé, | puis ils ont déjeuné ensemble. | Karim est rentré chez lui fatigué, | mais heureux. | Demain, | il va travailler seul | pour la première fois. | Ce soir, | il va donc se coucher tôt.",
+  "given": [
+    "Karim",
+    "Maya",
+    "Théo"
+  ],
+  "traps": [
+    {
+      "word": "hôpital",
+      "why": {
+        "en": "It begins with a silent h, and the o takes a circumflex accent. This accent takes the place of an old s, which English has kept in “hospital”.",
+        "fr": "Le mot commence par un h muet, et le o prend un accent circonflexe. Cet accent remplace un ancien s, qu’on retrouve dans « hospitalier »."
+      }
+    },
+    {
+      "word": "s’est perdu",
+      "why": {
+        "en": "The verb is « se perdre »: we write « s’est », with an s, because we can say « je me suis perdu ». « C’est » means “it is”. Karim is a man, so « perdu » has no e.",
+        "fr": "Le verbe est « se perdre » : on écrit « s’est », avec un s, parce qu’on peut dire « je me suis perdu ». « C’est » veut dire « cela est ». Karim est un homme : « perdu » ne prend pas de e."
+      }
+    },
+    {
+      "word": "toutes les portes",
+      "why": {
+        "en": "« Porte » is feminine, and there are several doors: we write « toutes », with -es. It sounds the same as « toute ».",
+        "fr": "« Porte » est un nom féminin, et il y a plusieurs portes : on écrit « toutes », avec -es. On entend la même chose que dans « toute »."
+      }
+    },
+    {
+      "word": "blanches",
+      "why": {
+        "en": "« Blanc » becomes « blanche » in the feminine. « Les portes » is plural, so we add an s that you do not hear.",
+        "fr": "« Blanc » devient « blanche » au féminin. « Les portes » est au pluriel : on ajoute un s, qu’on n’entend pas."
+      }
+    },
+    {
+      "word": "l’ont",
+      "why": {
+        "en": "« L’ » is Karim, and « ont » is the verb « avoir »: they helped him. « Long », which sounds the same, is an adjective: « un long couloir ».",
+        "fr": "« L’ » remplace Karim, et « ont » est le verbe « avoir » : ils ont aidé Karim. « Long », qu’on entend de la même façon, est un adjectif : « un long couloir »."
+      }
+    },
+    {
+      "word": "beaucoup",
+      "why": {
+        "en": "This word is made of « beau » and « coup ». It always ends in p, even if you do not hear it. Before a vowel, some people make the link: « beaucoup aidé », with the sound p. The word never changes.",
+        "fr": "Ce mot est formé de « beau » et de « coup ». Il se termine toujours par un p, même quand on ne l’entend pas. Devant une voyelle, on fait parfois la liaison : « beaucoup aidé », avec le son p. Le mot ne change jamais."
+      }
+    },
+    {
+      "word": "heureux",
+      "why": {
+        "en": "In the masculine, « heureux » always ends in x, for one man or for several. In the feminine, we write « heureuse ».",
+        "fr": "Au masculin, « heureux » se termine toujours par un x, pour un homme ou pour plusieurs. Au féminin, on écrit « heureuse »."
+      }
+    },
+    {
+      "word": "travailler",
+      "why": {
+        "en": "This is the near future: after « il va », the verb is in the infinitive, in -er. Try « prendre »: « il va prendre ».",
+        "fr": "C’est le futur proche : après « il va », le verbe est à l’infinitif, en -er. Essayez avec « prendre » : « il va prendre »."
+      }
+    },
+    {
+      "word": "tôt",
+      "why": {
+        "en": "« Tôt » is the opposite of « tard ». It takes a circumflex accent and ends with a silent t.",
+        "fr": "« Tôt » est le contraire de « tard ». Il prend un accent circonflexe et se termine par un t muet."
+      }
+    }
+  ]
+}

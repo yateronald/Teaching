@@ -1,0 +1,145 @@
+{
+  "id": "vocabulary-tcf-11", "skill": "vocabulary", "exam": "tcf", "n": 11,
+  "seconds": 900,
+  "theme": { "en": "Lunch under a big tree, a school trip by coach, a lively debate and a publisher doing better at last", "fr": "Un déjeuner sous un grand arbre, une sortie scolaire en car, un débat animé et une maison d’édition qui va enfin mieux" },
+  "cover": "A big round tree made of smooth cobalt and navy spheres on a coral trunk, and under it, in a clean pool of shade, a small cream table set with a saffron jug and two plain glasses; around the shade, the ground is bright saffron under a large sun disc. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"SOUS L’ARBRE\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, une seule contient un mot mal choisi, à cause de son sens ou parce qu’il est de trop : trouvez-la.",
+      "items": [
+        { "level": "A1", "topic": "food", "qs": [ { "task": "gap",
+          "fr": "Dans son café, Margaux met un peu de lait et deux morceaux de ___.",
+          "options": ["sucre", "sel", "beurre", "poivre"],
+          "point": { "en": "On the breakfast table", "fr": "Sur la table du petit déjeuner" },
+          "why": {
+            "en": "« Le sucre » is sweet: people put it in tea or coffee. « Le sel » is white too, but it goes on meat, eggs or vegetables.",
+            "fr": "On met du « sucre » dans le thé ou le café. Le « sel » est blanc aussi, mais on le met sur la viande, les œufs ou les légumes." } } ] },
+        { "level": "A1", "topic": "home", "qs": [ { "task": "error",
+          "fr": "[[Le soir,]] [[Simon regarde la radio]] [[dans la cuisine]] [[avec son père]].",
+          "answer": 1, "fix": "Simon écoute la radio",
+          "point": { "en": "Regarder or écouter", "fr": "Regarder ou écouter" },
+          "why": {
+            "en": "You « regardez » with your eyes, and you « écoutez » with your ears: « regarder la télévision », but « écouter la radio ».",
+            "fr": "On « regarde » avec les yeux, on « écoute » avec les oreilles : « regarder la télévision », mais « écouter la radio »." } } ] },
+        { "level": "A1", "topic": "clothes", "qs": [ { "task": "situation",
+          "fr": "Dans un magasin, vous aimez une veste noire, mais vous cherchez une autre couleur. Vous demandez :",
+          "options": ["Vous l’avez en bleu ?", "Vous l’avez en coton ?", "Vous l’avez en taille 40 ?", "Vous l’avez en solde ?"],
+          "point": { "en": "Asking for a colour", "fr": "Demander une couleur" },
+          "why": {
+            "en": "« En bleu » gives the colour. « En coton » is what the jacket is made of, « en taille 40 » is the size, and « en solde » is about the price.",
+            "fr": "« En bleu » donne la couleur. « En coton » indique la matière, « en taille 40 » la taille, et « en solde » parle du prix." } } ] },
+
+        { "level": "A2", "topic": "telephone", "qs": [ { "task": "same",
+          "fr": "« Bonjour, monsieur. **Ne quittez pas**, je vous passe Brigitte, du service des contrats. »",
+          "options": ["Attendez un instant", "Rappelez-nous plus tard", "Laissez un message", "Ne vous inquiétez pas"],
+          "point": { "en": "On the phone", "fr": "Au téléphone" },
+          "why": {
+            "en": "On the phone, « ne quittez pas » means: stay on the line, wait a little. The next words say why: « je vous passe Brigitte ».",
+            "fr": "Au téléphone, « ne quittez pas » veut dire : restez en ligne, attendez un peu. La suite le montre : « je vous passe Brigitte »." } } ] },
+        { "level": "A2", "topic": "nature", "qs": [ { "task": "gap",
+          "fr": "Au soleil, il fait trop chaud : mettons la table à l’___, sous le grand arbre.",
+          "options": ["ombre", "étage", "intérieur", "horizon"],
+          "point": { "en": "Sun and shade", "fr": "Le soleil et l’ombre" },
+          "why": {
+            "en": "Under a tree, the sun does not reach you: you are « à l’ombre ». « À l’intérieur » is inside a house, not « sous le grand arbre ».",
+            "fr": "Sous un arbre, le soleil n’arrive pas : on est « à l’ombre ». « À l’intérieur », c’est dans la maison, pas « sous le grand arbre »." } } ] },
+        { "level": "A2", "topic": "transport", "qs": [ { "task": "error",
+          "fr": "[[Il y avait beaucoup de neige :]] [[ce matin,]] [[Bastien a pris une heure]] [[pour venir au bureau]].",
+          "answer": 2, "fix": "Bastien a mis une heure",
+          "point": { "en": "Mettre or prendre with a length of time", "fr": "Mettre ou prendre avec une durée" },
+          "why": {
+            "en": "For the time that a person needs, use « mettre »: « il a mis une heure pour venir ». With « prendre », the subject is the trip: « le trajet a pris une heure ». A person « prend une heure pour » do something only when he or she chooses to spend that time on it.",
+            "fr": "Pour le temps dont une personne a besoin, on dit « mettre » : « il a mis une heure pour venir ». Avec « prendre », le sujet est le trajet : « le trajet a pris une heure ». Une personne « prend une heure pour » faire quelque chose seulement quand elle choisit d’y passer ce temps." } } ] },
+
+        { "level": "B1", "topic": "health", "qs": [ { "task": "same",
+          "fr": "Dans le car qui les conduisait au musée des sciences, deux élèves **ont eu mal au cœur**.",
+          "options": ["ont eu envie de vomir", "ont eu une grosse frayeur", "ont eu beaucoup de chagrin", "ont eu un problème cardiaque"],
+          "point": { "en": "Avoir mal au cœur", "fr": "Avoir mal au cœur" },
+          "why": {
+            "en": "« Avoir mal au cœur » is about the stomach, not the heart: it happens in a car, on a boat or after a heavy meal. For the heart, doctors speak of « un problème cardiaque ».",
+            "fr": "« Avoir mal au cœur » concerne l’estomac, pas le cœur : cela arrive en voiture, en bateau ou après un repas trop lourd. Pour le cœur, on parle de « problème cardiaque »." } } ] },
+        { "level": "B1", "topic": "theatre", "qs": [ { "task": "error",
+          "fr": "[[La pièce dure trois heures :]] [[vous pourrez prendre un café]] [[au bar du théâtre]] [[pendant la récréation]].",
+          "answer": 3, "fix": "pendant l’entracte",
+          "point": { "en": "Breaks: entracte, récréation, pause", "fr": "Entracte, récréation, pause" },
+          "why": {
+            "en": "The break in the middle of a play or a concert is « l’entracte ». « La récréation » is for children at school, and « la pause » for people at work.",
+            "fr": "L’arrêt au milieu d’une pièce ou d’un concert s’appelle « l’entracte ». « La récréation » est pour les enfants à l’école, et « la pause » pour les gens au travail." } } ] },
+        { "level": "B1", "topic": "exams", "qs": [ { "task": "situation",
+          "fr": "Demain, votre amie Margaux passe l’examen du permis de conduire. Vous lui souhaitez bonne chance :",
+          "options": ["Je croise les doigts pour toi !", "Je m’en mords encore les doigts !", "Je vais te casser les pieds !", "Je donne ma langue au chat !"],
+          "point": { "en": "Phrases with parts of the body", "fr": "Les expressions du corps" },
+          "why": {
+            "en": "« Croiser les doigts » is to hope that all goes well. « S’en mordre les doigts » is to regret something, « casser les pieds à quelqu’un » is to annoy somebody, and « donner sa langue au chat » is to give up guessing.",
+            "fr": "« Croiser les doigts », c’est espérer que tout ira bien. « S’en mordre les doigts », c’est regretter, « casser les pieds à quelqu’un », c’est l’ennuyer, et « donner sa langue au chat », c’est renoncer à deviner." } } ] },
+
+        { "level": "B2", "topic": "debate", "qs": [ { "task": "situation",
+          "fr": "Lors d’un débat public, un participant vous interrompt. Vous voulez continuer, avec fermeté et courtoisie :",
+          "options": ["Laissez-moi achever mon propos, je vous prie.", "Laissez-moi vous couper la parole, je vous prie.", "Laissez-moi vous céder la parole, je vous prie.", "Laissez-moi en placer une, à la fin !"],
+          "point": { "en": "Keeping the floor", "fr": "Garder la parole" },
+          "why": {
+            "en": "« Achever son propos » is to finish what one is saying. « Couper la parole » is to interrupt, and « céder la parole » is to let the other person speak. « En placer une » is firm, but familiar and not courteous.",
+            "fr": "« Achever son propos », c’est finir ce qu’on dit. « Couper la parole », c’est interrompre, et « céder la parole », c’est laisser l’autre parler. « En placer une » est ferme, mais familier et peu courtois." } } ] },
+        { "level": "B2", "topic": "books", "qs": [ { "task": "same",
+          "fr": "Avant l’impression, l’autrice **a remanié** les trois derniers chapitres de son roman.",
+          "options": ["a retravaillé", "a retranché", "a récapitulé", "a recopié"],
+          "point": { "en": "Shades of changer", "fr": "Les nuances de changer" },
+          "why": {
+            "en": "« Remanier » a text, a plan or a team is to change it quite deeply, but to keep it. « Retrancher » the chapters would be to take them out of the book.",
+            "fr": "« Remanier » un texte, un plan ou une équipe, c’est le modifier assez profondément, mais le garder. « Retrancher » les chapitres, ce serait les enlever du livre." } } ] },
+        { "level": "B2", "topic": "insurance", "qs": [ { "task": "same",
+          "fr": "La compagnie d’assurances ouvrira **à brève échéance** une agence à Fort-de-France.",
+          "options": ["dans peu de temps", "pour peu de temps", "à une date précise", "au tout dernier moment"],
+          "point": { "en": "Speaking of dates and deadlines", "fr": "Parler des délais" },
+          "why": {
+            "en": "« À brève échéance »: soon. « Pour peu de temps » would mean that the agency will quickly close again: it tells how long, not when.",
+            "fr": "« À brève échéance » : bientôt. « Pour peu de temps » voudrait dire que l’agence fermera vite : cela indique une durée, pas un moment." } } ] },
+
+        { "level": "C1", "topic": "science", "qs": [ { "task": "gap",
+          "fr": "Obtenues par une autre équipe, ces mesures ___ les résultats de Wassila : son hypothèse en sort renforcée.",
+          "options": ["corroborent", "infirment", "extrapolent", "corrompent"],
+          "point": { "en": "The language of research", "fr": "La langue de la recherche" },
+          "why": {
+            "en": "« Corroborer » is to confirm with a new proof: that is why the hypothesis « en sort renforcée ». « Infirmer » is the opposite, to show that it is false.",
+            "fr": "« Corroborer », c’est confirmer par une preuve nouvelle : voilà pourquoi l’hypothèse « en sort renforcée ». « Infirmer », c’est le contraire : montrer qu’elle est fausse." } } ] },
+        { "level": "C1", "topic": "business", "qs": [ { "task": "situation",
+          "fr": "Après deux années de pertes, votre maison d’édition a corrigé ses erreurs et retrouve l’équilibre. Vous l’annoncez à vos associés :",
+          "options": ["Nous avons enfin redressé la barre.", "Nous avons enfin jeté l’ancre.", "Nous avons enfin mis les voiles.", "Nous avons enfin largué les amarres."],
+          "point": { "en": "Phrases from the sea", "fr": "Les expressions maritimes" },
+          "why": {
+            "en": "« Redresser la barre » is to bring the ship back on course, and so to put a bad situation right. « Jeter l’ancre » is to stop somewhere, while « mettre les voiles » and « larguer les amarres » are to leave.",
+            "fr": "« Redresser la barre », c’est remettre le navire dans la bonne direction, donc rétablir une situation. « Jeter l’ancre », c’est s’arrêter quelque part ; « mettre les voiles » et « larguer les amarres », c’est partir." } } ] },
+        { "level": "C1", "topic": "school", "qs": [ { "task": "error",
+          "fr": "[[Longtemps l’apanage exclusif des ingénieurs,]] [[l’impression en trois dimensions]] [[fait désormais partie du programme]] [[de ce lycée professionnel]].",
+          "answer": 0, "fix": "Longtemps l’apanage des ingénieurs",
+          "point": { "en": "Saying the same thing twice", "fr": "Les pléonasmes" },
+          "why": {
+            "en": "« L’apanage » of a group is what belongs to that group alone: « exclusif » is already in the word. « L’apanage exclusif » says the same thing twice.",
+            "fr": "« L’apanage » d’un groupe est ce qui n’appartient qu’à lui : l’idée d’« exclusif » est déjà dans le mot. « L’apanage exclusif » dit donc deux fois la même chose." } } ] },
+
+        { "level": "C2", "topic": "character", "qs": [ { "task": "same",
+          "fr": "D’une voix **pateline**, le visiteur jurait ne vouloir que notre bien.",
+          "options": ["doucereuse", "paternelle", "chevrotante", "gouailleuse"],
+          "point": { "en": "Words of cunning", "fr": "Les mots de la ruse" },
+          "why": {
+            "en": "« Patelin », as an adjective, is said of a sweetness that hides a trick, like « doucereux » or « mielleux ». It has nothing to do with « paternel », nor with « un patelin », a village in familiar French.",
+            "fr": "L’adjectif « patelin » se dit d’une douceur qui cache une ruse, comme « doucereux » ou « mielleux ». Rien à voir avec « paternel », ni avec « un patelin », un village en français familier." } } ] },
+        { "level": "C2", "topic": "language", "qs": [ { "task": "gap",
+          "fr": "Que de majuscules et de superlatifs pour annoncer une panne d’ascenseur ! La note du directeur est d’un style ___.",
+          "options": ["ampoulé", "lapidaire", "truculent", "châtié"],
+          "point": { "en": "Judging a style", "fr": "Juger un style" },
+          "why": {
+            "en": "A style is « ampoulé » when its words are too big for the subject: it is swollen, like a blister (« une ampoule ») on a foot. « Un style châtié » is careful and pure: that is praise. « Lapidaire » means very brief, « truculent » colourful.",
+            "fr": "Un style est « ampoulé » quand ses mots sont trop grands pour le sujet : il est gonflé, comme « une ampoule » au pied. Un style « châtié » est pur et soigné : c’est un éloge. « Lapidaire » veut dire très bref, « truculent » haut en couleur." } } ] },
+        { "level": "C2", "topic": "heritage", "qs": [ { "task": "error",
+          "fr": "[[Faute d’entretien,]] [[l’ancien observatoire]] [[tombe en déréliction]] [[depuis une trentaine d’années]].",
+          "answer": 2, "fix": "tombe en décrépitude",
+          "point": { "en": "Décrépitude or déréliction", "fr": "Décrépitude ou déréliction" },
+          "why": {
+            "en": "A building that falls to pieces « tombe en décrépitude ». In French, « la déréliction » is the state of a person who feels alone and abandoned: only the English word « dereliction » is said of buildings.",
+            "fr": "Un bâtiment qui se dégrade « tombe en décrépitude ». En français, « la déréliction » est l’état d’une personne qui se sent seule et abandonnée : c’est le mot anglais « dereliction » qui se dit des bâtiments." } } ] }
+      ]
+    }
+  ]
+}

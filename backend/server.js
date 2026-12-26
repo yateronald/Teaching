@@ -160,6 +160,8 @@ app.use('/api/admin/learn-insights', express.json({ limit: '8kb' }));
 app.use('/api/learn/points', express.json({ limit: '4kb' }));
 // Exam section of the learner's space: the answers of one test at most.
 app.use('/api/learn/exam', express.json({ limit: '64kb' }));
+// Exam series of Practice: the answers of one paper, or the text of a dictation.
+app.use('/api/learn/series', express.json({ limit: '16kb' }));
 app.use('/api/admin/learn-points', express.json({ limit: '32kb' }));
 // Support and feedback: a subject, a message, a comment. Plain text of a few thousand characters at most.
 app.use('/api/learn/support', express.json({ limit: '24kb' }));
@@ -357,6 +359,8 @@ app.use('/api/learn/habits', require('./routes/learnHabits'));
 app.use('/api/learn/points', require('./routes/learnPoints'));
 app.use('/api/learn/video', require('./routes/learnVideo'));
 app.use('/api/learn/exam', require('./routes/learnExam'));
+// Exam series of Practice: papers without their answers, marked here.
+app.use('/api/learn/series', require('./routes/learnSeries'));
 // Support (tickets) and feedback of the learner's space.
 app.use('/api/learn/support', require('./routes/learnSupport'));
 app.use('/api/learn/feedback', require('./routes/learnFeedback'));

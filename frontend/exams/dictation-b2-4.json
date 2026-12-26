@@ -1,0 +1,91 @@
+{
+  "id": "dictation-b2-4",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "B2",
+  "n": 4,
+  "seconds": 900,
+  "theme": {
+    "en": "A scene in the present: a job interview that does not go to plan",
+    "fr": "Une scène au présent : un entretien d’embauche qui sort du cadre"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: two rounded chairs, one coral and one saffron, facing each other across a smooth cream desk, a cobalt pen laid on a plain blank folder, a glass of water, a simple wall clock without numbers, a tall window with soft daylight on the right. One short headline in bold cream letters at the top: \"EN TOUTE FRANCHISE\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "L’entretien d’embauche",
+  "text": "Dans la salle d’attente, | Samir répète mentalement | les phrases qu’il a préparées. | On lui a conseillé de sourire, | de se tenir droit | et surtout de ne jamais avouer | ses faiblesses. | Pourtant, | dès la première question, | tout ce qu’il a appris s’envole. | « Pourquoi avez-vous quitté | votre dernier emploi ? » | demande Élodie, | la directrice. | Il pourrait invoquer | une restructuration ; | il admet simplement | qu’il s’y ennuyait. | Un silence s’installe. | À la grande surprise de Samir, | la directrice pose son stylo : | « Vous êtes le premier candidat | qui me réponde aussi franchement. » | L’entretien, | censé durer vingt minutes, | se prolonge au-delà d’une heure. | En sortant, | Samir ignore encore | s’il sera embauché, | mais il se sent étrangement léger.",
+  "given": [
+    "Samir",
+    "Élodie"
+  ],
+  "traps": [
+    {
+      "word": "qu’il a préparées",
+      "why": {
+        "en": "With « avoir », the participle agrees with the direct object placed before it. « Que » stands for « les phrases », feminine plural: -ées.",
+        "fr": "Avec « avoir », le participe s’accorde avec le complément direct placé avant. « Que » remplace « les phrases », au féminin pluriel : -ées."
+      }
+    },
+    {
+      "word": "avouer",
+      "why": {
+        "en": "After « de ne jamais », the verb is in the infinitive, like « sourire » and « se tenir » before it: -er.",
+        "fr": "Après « de ne jamais », le verbe est à l’infinitif, comme « sourire » et « se tenir » juste avant : -er."
+      }
+    },
+    {
+      "word": "tout ce qu’il a appris",
+      "why": {
+        "en": "« Ce » stands for the things he has learnt: it is written with a c. « Tout » stays singular, and « appris » ends in a silent s, which you hear in « apprise ».",
+        "fr": "« Ce » désigne les choses apprises : il s’écrit avec un c. « Tout » reste au singulier, et « appris » garde le s muet qu’on entend dans « apprise »."
+      }
+    },
+    {
+      "word": "invoquer",
+      "why": {
+        "en": "« Invoquer une raison » is to give it as an excuse. « Évoquer », which looks like it, only means to mention. After « pourrait », we need the infinitive.",
+        "fr": "« Invoquer une raison », c’est s’en servir pour se justifier. « Évoquer », qui lui ressemble, veut seulement dire parler de quelque chose. Après « pourrait », il faut l’infinitif."
+      }
+    },
+    {
+      "word": "s’y ennuyait",
+      "why": {
+        "en": "« S’y » is « se » + « y »: he was bored there, in that job. « Ennuyer » takes two n and, in the imparfait, keeps its y before -ait.",
+        "fr": "« S’y », c’est « se » + « y » : il s’ennuyait dans cet emploi. « Ennuyer » prend deux n et garde son y à l’imparfait, devant -ait."
+      }
+    },
+    {
+      "word": "qui me réponde",
+      "why": {
+        "en": "You hear the final d: it is the subjunctive, often used after « le premier… qui ». In the indicative, « répond », the d would be silent.",
+        "fr": "On entend le d : c’est le subjonctif, fréquent après « le premier… qui ». À l’indicatif, « répond », le d serait muet."
+      }
+    },
+    {
+      "word": "franchement",
+      "why": {
+        "en": "Many adverbs are made with the feminine adjective: « franche » + -ment. In the same way, « étrange » gives « étrangement ». These adverbs never change.",
+        "fr": "Beaucoup d’adverbes se forment sur l’adjectif au féminin : « franche » + -ment. De même, « étrange » donne « étrangement ». Ces adverbes sont invariables."
+      }
+    },
+    {
+      "word": "censé",
+      "why": {
+        "en": "« Censé », with a c, means « supposé »: the interview was supposed to last twenty minutes. « Sensé », with an s, means full of good sense.",
+        "fr": "« Censé », avec un c, veut dire « supposé » : l’entretien devait durer vingt minutes. « Sensé », avec un s, veut dire plein de bon sens."
+      }
+    },
+    {
+      "word": "au-delà",
+      "why": {
+        "en": "Two words joined by a hyphen, with a grave accent on the last a, as in « là ». The opposite is « en deçà ».",
+        "fr": "Deux mots reliés par un trait d’union, avec un accent grave sur le dernier a, comme dans « là ». Le contraire est « en deçà »."
+      }
+    },
+    {
+      "word": "s’il sera embauché",
+      "why": {
+        "en": "Here « si » means “whether”: after « ignorer si », the future is possible. The participle is masculine singular, for Samir.",
+        "fr": "Ici, « si » introduit une question : après « ignorer si », le futur est possible. Le participe est au masculin singulier, pour Samir."
+      }
+    }
+  ]
+}

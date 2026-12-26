@@ -1,0 +1,84 @@
+{
+  "id": "dictation-brevet-7",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 7,
+  "seconds": 1200,
+  "theme": {
+    "en": "A travel story: two strangers share a night on a train",
+    "fr": "Un récit de voyage : deux inconnues partagent une nuit de train"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: the side of a cobalt night train carriage with three rounded windows, one of them glowing saffron, a half-knitted coral scarf with two cream knitting needles lying on a small berth seen through the lit window, a cream crescent moon above soft geometric snowy mountains on the right, calm night light. One short headline in bold cream letters at the top: \"TRAIN DE NUIT\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Un train de nuit",
+  "text": "Le train roulait depuis deux heures | lorsque les lumières s’éteignirent. | Amina ne dormait pas. | Allongée sur sa couchette, | elle écoutait le grincement des roues | et comptait les gares endormies | qui défilaient derrière la vitre. | En face d’elle, | une vieille dame tricotait | à la lueur d’une lampe de poche. | « Moi non plus, | je ne dors jamais dans les trains », | murmura-t-elle. | Elle s’appelait Paulette | et rejoignait sa sœur, | qu’elle n’avait pas revue depuis vingt ans. | Elles partagèrent une orange | et bavardèrent à voix basse | jusqu’au milieu de la nuit. | Puis Amina s’endormit. | Quand elle rouvrit les yeux, | le jour se levait | sur des montagnes enneigées. | La couchette d’en face était vide, | mais une écharpe bleue, | à peine terminée, | l’attendait au pied du lit.",
+  "given": [
+    "Amina",
+    "Paulette"
+  ],
+  "traps": [
+    {
+      "word": "roulait",
+      "why": {
+        "en": "The train had been moving for two hours and was still moving: the imparfait sets the scene. The passé simple that follows, « s’éteignirent », tells the event that happens in it.",
+        "fr": "Le train roulait déjà et roulait encore : l’imparfait plante le décor. Le passé simple qui suit, « s’éteignirent », raconte l’événement qui s’y produit."
+      }
+    },
+    {
+      "word": "s’éteignirent",
+      "why": {
+        "en": "The subject is « les lumières »: in the passé simple, « éteindre » ends in -irent with « ils » or « elles ». Verbs in -eindre keep « ei » and take gn before a vowel: « elles s’éteignirent ».",
+        "fr": "Le sujet est « les lumières » : au passé simple, « éteindre » se termine par -irent avec « ils » ou « elles ». Les verbes en -eindre gardent « ei » et prennent gn devant une voyelle : « elles s’éteignirent »."
+      }
+    },
+    {
+      "word": "Allongée",
+      "why": {
+        "en": "Who is lying down? « Elle », that is Amina. Placed at the head of the sentence, the participle agrees with this subject: feminine singular.",
+        "fr": "Qui est allongé ? « Elle », c’est-à-dire Amina. Placé en tête de phrase, le participe s’accorde avec ce sujet : féminin singulier."
+      }
+    },
+    {
+      "word": "défilaient",
+      "why": {
+        "en": "The subject « qui » stands for « les gares endormies »: the verb is plural. The scene lasts, so we need the imparfait: -aient.",
+        "fr": "Le sujet « qui » remplace « les gares endormies » : le verbe est au pluriel. La scène dure, il faut donc l’imparfait : -aient."
+      }
+    },
+    {
+      "word": "murmura-t-elle",
+      "why": {
+        "en": "When « il », « elle » or « on » comes after a verb that ends in a vowel, a t is added between two hyphens. This t is not a pronoun: never put an apostrophe there.",
+        "fr": "Quand « il », « elle » ou « on » suit un verbe terminé par une voyelle, on ajoute un t entre deux traits d’union. Ce t n’est pas un pronom : on n’y met jamais d’apostrophe."
+      }
+    },
+    {
+      "word": "revue",
+      "why": {
+        "en": "« Qu’ » stands for « sa sœur », a direct object placed before « avait »: the participle agrees with it, feminine singular. This e is silent.",
+        "fr": "« Qu’ » remplace « sa sœur », complément d’objet direct placé avant « avait » : le participe s’accorde avec lui, au féminin singulier. Ce e ne s’entend pas."
+      }
+    },
+    {
+      "word": "partagèrent",
+      "why": {
+        "en": "One completed action, told in its turn: the passé simple. For verbs in -er, the ending with « ils » or « elles » is -èrent, with a grave accent, as in « bavardèrent ».",
+        "fr": "Une action achevée, racontée à son tour : c’est le passé simple. Pour les verbes en -er, la terminaison avec « ils » ou « elles » est -èrent, avec un accent grave, comme dans « bavardèrent »."
+      }
+    },
+    {
+      "word": "s’endormit",
+      "why": {
+        "en": "Falling asleep happens at one moment, after « puis »: the passé simple. With « il » or « elle », « s’endormir » ends in -it, with a silent t. The same goes for « rouvrit ».",
+        "fr": "On s’endort à un moment précis, annoncé par « puis » : c’est le passé simple. Avec « il » ou « elle », on écrit -it, avec un t muet. C’est aussi le cas de « rouvrit »."
+      }
+    },
+    {
+      "word": "enneigées",
+      "why": {
+        "en": "The word comes from « neige », with the prefix « en- »: hence the two n. It agrees with « des montagnes »: feminine plural.",
+        "fr": "Le mot vient de « neige », avec le préfixe « en- » : d’où les deux n. Il s’accorde avec « des montagnes » : féminin pluriel."
+      }
+    }
+  ]
+}

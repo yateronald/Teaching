@@ -1,0 +1,509 @@
+{
+ "id": "vocabulary-tef-10",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 10,
+ "seconds": 900,
+ "theme": {
+  "en": "An old bandstand under threat, a collection of telephones, a baker’s file, a job at the laboratory",
+  "fr": "Un vieux kiosque menacé, une collecte de téléphones, le dossier d’une boulangère, un poste au laboratoire"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: an old round bandstand made of simple shapes, with a coral pointed roof, eight slender cream columns and a cobalt round base with three steps, a saffron trumpet lying on the steps, two small round trees made of blocks beside it, soft studio light. One short headline at the top in bold cream letters: \"LE KIOSQUE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "office-door",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Simon entre dans le bureau de sa directrice : « ___, madame, vous avez deux minutes ? »",
+       "options": [
+        "Excusez-moi",
+        "Excuse-moi",
+        "Écoute",
+        "Dis donc"
+       ],
+       "point": {
+        "en": "Tu or vous",
+        "fr": "Tu ou vous"
+       },
+       "why": {
+        "en": "Simon says « madame » and « vous avez »: he needs the « vous » form, « excusez-moi ». « Excuse-moi », « écoute » and « dis donc » are for a person to whom one says « tu ».",
+        "fr": "Simon dit « madame » et « vous avez » : il faut la forme avec « vous », « excusez-moi ». « Excuse-moi », « écoute » et « dis donc » s’adressent à une personne à qui l’on dit « tu »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "soup",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette soupe n’a pas de goût : ajoute donc une ___ de sel !",
+       "options": [
+        "pincée",
+        "tranche",
+        "goutte",
+        "feuille"
+       ],
+       "point": {
+        "en": "Small quantities in a recipe",
+        "fr": "Les petites quantités en cuisine"
+       },
+       "why": {
+        "en": "« Une pincée »: the little salt that you can hold between two fingers. « Une goutte » is for a liquid, « une goutte d’huile », and « une tranche » for bread or ham.",
+        "fr": "« Une pincée », c’est le peu de sel que l’on prend entre deux doigts. « Une goutte » se dit d’un liquide, « une goutte d’huile », et « une tranche », du pain ou du jambon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "dress-shop",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Cette robe me plaît beaucoup. Où sont les ___, s’il vous plaît ? Je voudrais l’essayer.",
+       "options": [
+        "cabines",
+        "caisses",
+        "vitrines",
+        "étagères"
+       ],
+       "point": {
+        "en": "In a clothes shop",
+        "fr": "Dans un magasin de vêtements"
+       },
+       "why": {
+        "en": "The customer wants to try the dress on, « l’essayer »: this is done in « les cabines ». « Les caisses » are where one pays, afterwards.",
+        "fr": "La cliente veut « essayer » la robe : elle cherche « les cabines ». « Les caisses », c’est pour payer, après."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "screwdriver",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "« Je n’ai pas de tournevis ! — Ce n’est pas grave, la pointe de ce couteau fera l’___. »",
+       "options": [
+        "affaire",
+        "effet",
+        "usage",
+        "accord"
+       ],
+       "point": {
+        "en": "Good enough for the job: faire l’affaire",
+        "fr": "Convenir : faire l’affaire"
+       },
+       "why": {
+        "en": "« Faire l’affaire »: to be good enough for what you need. « Effet » is used with « faire » in another way: « faire de l’effet », to work well or to impress.",
+        "fr": "« Faire l’affaire », c’est convenir pour ce qu’on veut faire. « Effet » s’emploie autrement avec « faire » : « ce médicament fait de l’effet »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "laboratory-job",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le laboratoire d’analyses cherche une technicienne. Margaux a le diplôme demandé : elle compte ___ dès ce soir.",
+       "options": [
+        "postuler",
+        "embaucher",
+        "recruter",
+        "licencier"
+       ],
+       "point": {
+        "en": "Who does what in a job search",
+        "fr": "Qui fait quoi dans la recherche d’emploi"
+       },
+       "why": {
+        "en": "The person who wants the job « postule ». The employer « embauche » or « recrute »; « licencier » is to end somebody’s contract.",
+        "fr": "La personne qui veut le poste « postule ». C’est l’employeur qui « embauche » ou « recrute » ; « licencier », c’est mettre fin au contrat de quelqu’un."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "school-year",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Malade tout l’hiver, mon cousin a dû ___ sa dernière année de lycée : il a suivi les mêmes cours une deuxième fois.",
+       "options": [
+        "redoubler",
+        "repasser",
+        "réviser",
+        "rattraper"
+       ],
+       "point": {
+        "en": "Doing a school year again",
+        "fr": "Refaire une année d’école"
+       },
+       "why": {
+        "en": "« Redoubler »: to do the same school year again. « Repasser » is for an exam and « réviser » for lessons, not for a whole year.",
+        "fr": "« Redoubler », c’est refaire la même année d’école. On « repasse » un examen, on « révise » ses leçons, mais pas une année entière."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "night-driving",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La ___ de nuit fatigue Brigitte : dès le coucher du soleil, elle laisse le volant à son fils.",
+       "options": [
+        "conduite",
+        "conductrice",
+        "conduction",
+        "reconduite"
+       ],
+       "point": {
+        "en": "Word family: conduire",
+        "fr": "La famille de conduire"
+       },
+       "why": {
+        "en": "The noun for the action of driving is « la conduite ». « La conductrice » is the woman who drives, and « la conduction » is a word of physics, for heat or electricity.",
+        "fr": "Le nom de l’action de conduire est « la conduite ». « La conductrice » est la femme qui conduit, et « la conduction » est un mot de physique, pour la chaleur ou l’électricité."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "gala",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le soir du gala, même la directrice a mis la main à la ___ : elle a installé les chaises et servi les boissons.",
+       "options": [
+        "pâte",
+        "poche",
+        "plume",
+        "porte"
+       ],
+       "point": {
+        "en": "Helping with the work: mettre la main à la pâte",
+        "fr": "Aider soi-même : mettre la main à la pâte"
+       },
+       "why": {
+        "en": "« Mettre la main à la pâte »: to do part of the work yourself; the chairs and the drinks prove it. « Mettre la main à la poche » is to give money.",
+        "fr": "« Mettre la main à la pâte », c’est participer soi-même au travail ; les chaises et les boissons le prouvent. « Mettre la main à la poche », c’est donner de l’argent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "paint-company",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En rachetant son principal concurrent, ce fabricant de peintures a doublé ses ___ de marché.",
+       "options": [
+        "parts",
+        "actions",
+        "tranches",
+        "portions"
+       ],
+       "point": {
+        "en": "The language of business",
+        "fr": "Le vocabulaire de l’entreprise"
+       },
+       "why": {
+        "en": "« Une part de marché »: the share of all sales that goes to one company. « Une action » is a share too, but of the company itself: you buy it and sell it.",
+        "fr": "« Une part de marché », c’est la part des ventes totales qui revient à une entreprise. « Une action » est aussi une part, mais de l’entreprise elle-même : on l’achète et on la vend."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "oral-exam",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La dernière question du jury a pris la candidate au ___ : elle est restée muette plusieurs secondes.",
+       "options": [
+        "dépourvu",
+        "mot",
+        "sérieux",
+        "hasard"
+       ],
+       "point": {
+        "en": "Expressions with prendre",
+        "fr": "Les expressions avec prendre"
+       },
+       "why": {
+        "en": "« Prendre quelqu’un au dépourvu »: to surprise a person who is not ready. « Prendre au mot » is to accept at once what somebody offers, and « prendre au sérieux » is not to laugh at it.",
+        "fr": "« Prendre quelqu’un au dépourvu », c’est le surprendre sans qu’il soit prêt. « Prendre au mot », c’est accepter aussitôt ce que quelqu’un propose, et « prendre au sérieux », ne pas en rire."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "job-cuts",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quarante postes vont disparaître, mais le communiqué n’évoque, pudiquement, qu’un « ___ des effectifs ».",
+       "options": [
+        "ajustement",
+        "renforcement",
+        "recensement",
+        "rassemblement"
+       ],
+       "point": {
+        "en": "Soft words for bad news at work",
+        "fr": "Les euphémismes de l’entreprise"
+       },
+       "why": {
+        "en": "« Pudiquement » announces a soft word that hides the job cuts: « ajustement ». « Un renforcement des effectifs » would mean more staff, and « un recensement » only counts people.",
+        "fr": "« Pudiquement » annonce un mot doux qui cache les suppressions de postes : « ajustement ». « Un renforcement des effectifs », ce serait davantage de personnel, et « un recensement » ne fait que compter."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "facade-colour",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "L’architecte peut suggérer une couleur, mais c’est au propriétaire qu’il ___ de trancher.",
+       "options": [
+        "appartient",
+        "dépend",
+        "relève",
+        "concerne"
+       ],
+       "point": {
+        "en": "A formal impersonal phrase: il appartient à",
+        "fr": "Une tournure impersonnelle soutenue : il appartient à"
+       },
+       "why": {
+        "en": "« Il appartient à quelqu’un de » + infinitive: it is for this person to do it. « Dépendre » and « relever » are built with « de »: « cela dépend du propriétaire », « cela relève du propriétaire ».",
+        "fr": "« Il appartient à quelqu’un de » + infinitif : c’est à cette personne de le faire. « Dépendre » et « relever » se construisent avec « de » : « cela dépend du propriétaire », « cela relève du propriétaire »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "no-heating",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Trois hivers sans chauffage : Bastien menace d’___ un procès à l’agence qui gère son immeuble.",
+       "options": [
+        "intenter",
+        "attenter",
+        "intimer",
+        "inciter"
+       ],
+       "point": {
+        "en": "More precise than faire: intenter un procès",
+        "fr": "Plus précis que faire : intenter un procès"
+       },
+       "why": {
+        "en": "« Intenter un procès à quelqu’un »: to take somebody to court. « Attenter à » is to attack something precious, « attenter à la liberté », and « intimer » goes with an order: « intimer l’ordre de sortir ».",
+        "fr": "« Intenter un procès à quelqu’un », c’est l’attaquer en justice. « Attenter à », c’est porter un coup à une chose précieuse, « attenter à la liberté », et l’on « intime » un ordre : « intimer l’ordre de sortir »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "tea-room",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Nappes en dentelle, gramophone, pendule arrêtée : ce salon de thé a un charme ___ qui ravit les visiteurs.",
+       "options": [
+        "désuet",
+        "caduc",
+        "périmé",
+        "vétuste"
+       ],
+       "point": {
+        "en": "Old, but how? désuet",
+        "fr": "Vieux, mais comment ? désuet"
+       },
+       "why": {
+        "en": "« Désuet »: out of fashion, often in a touching way, hence « un charme désuet ». « Vétuste » is said of a building in bad condition, « caduc » of a contract that has lost its value, and « périmé » of a ticket or a yoghurt.",
+        "fr": "« Désuet » : passé de mode, souvent de façon touchante, d’où « un charme désuet ». « Vétuste » se dit d’un bâtiment en mauvais état, « caduc », d’un contrat qui n’a plus de valeur, et « périmé », d’un billet ou d’un yaourt."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez le mot qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "old-phones",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Videz vos tiroirs !",
+      "text": "Samedi prochain, de 10 h à 17 h, Radio Tilleul organise une grande ____ (1) de vieux téléphones dans la cour de ses studios. Cassés ou non, ils nous intéressent tous ! Ceux qui marchent encore seront nettoyés, puis vendus à petit prix au profit de la radio. Les autres partiront dans un centre spécialisé, où leurs métaux seront réutilisés. Surtout, ne les jetez jamais avec les ____ (2) ménagères : une batterie abîmée peut prendre feu."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "collecte",
+        "quête",
+        "levée",
+        "cueillette"
+       ],
+       "point": {
+        "en": "Collecting things: une collecte",
+        "fr": "Rassembler des objets : une collecte"
+       },
+       "why": {
+        "en": "« Une collecte »: many people bring objects, clothes or waste to one place. « Une quête » collects money, « une cueillette » fruit or flowers, and « une levée » is for the letters in a postbox.",
+        "fr": "« Une collecte » rassemble des objets, des vêtements ou des déchets. « Une quête » rassemble de l’argent, « une cueillette », des fruits ou des fleurs, et « une levée » se dit du courrier dans la boîte aux lettres."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "ordures",
+        "saletés",
+        "épluchures",
+        "poussières"
+       ],
+       "point": {
+        "en": "Household waste",
+        "fr": "Les déchets de la maison"
+       },
+       "why": {
+        "en": "« Les ordures ménagères » is the set phrase for the rubbish of a home, the bin that is emptied each week. « Les épluchures » are only the skins of vegetables and fruit.",
+        "fr": "« Les ordures ménagères » : c’est l’expression consacrée pour les déchets de la maison. « Les épluchures » ne sont que la peau des légumes et des fruits."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "bandstand",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Quatorze voix contre treize",
+      "text": "Le vieux kiosque à musique vit ses derniers mois. Jeudi, en conseil municipal, le projet de démolition a été ____ (1) de justesse, par quatorze voix contre treize. La maire veut aménager à cet endroit un parking de quarante places. Les ____ (2), eux, redoutent un défilé de voitures sous leurs fenêtres jusqu’à minuit. « On nous a prévenus par une affiche, une fois la décision prise », déplore Wassila, qui donne des cours de danse sous le kiosque chaque été. Une pétition a déjà réuni huit cents signatures."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "adopté",
+        "adapté",
+        "élu",
+        "promu"
+       ],
+       "point": {
+        "en": "The words of a vote",
+        "fr": "Les mots du vote"
+       },
+       "why": {
+        "en": "A council « adopte » a project when the vote is in favour: « quatorze voix contre treize ». One letter changes everything: « adapter » is to modify. « Élu » is said of a person.",
+        "fr": "Un conseil « adopte » un projet quand le vote est favorable : « quatorze voix contre treize ». Une lettre change tout : « adapter », c’est modifier. « Élu » se dit d’une personne."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "riverains",
+        "passants",
+        "visiteurs",
+        "contribuables"
+       ],
+       "point": {
+        "en": "The people of a street: les riverains",
+        "fr": "Les habitants d’une rue : les riverains"
+       },
+       "why": {
+        "en": "« Les riverains » live along a street, a square or a river: the clue is « sous leurs fenêtres ». « Les passants » only walk by, and « les contribuables » are all those who pay taxes.",
+        "fr": "« Les riverains » habitent au bord d’une rue, d’une place ou d’un cours d’eau : l’indice est « sous leurs fenêtres ». « Les passants » ne font que passer, et « les contribuables » sont tous ceux qui paient l’impôt."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "bakery-file",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Objet : aide à la rénovation de votre fournil"
+      ],
+      "text": "Madame,\n\nNous accusons réception de votre demande d’aide à la rénovation du fournil de votre boulangerie. Après examen du dossier, il ____ (1) que le devis du maçon n’y figure pas. Nous vous saurions gré de nous le faire parvenir avant le 30 avril, délai de ____ (2) : passé cette date, votre demande ne pourra plus être instruite. Nous attirons enfin votre attention sur le fait que les travaux ne doivent pas commencer avant notre accord écrit.\n\nLe service du commerce et de l’artisanat"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "s’avère",
+        "s’ensuit",
+        "s’impose",
+        "s’agit"
+       ],
+       "point": {
+        "en": "Stating what one has found: il s’avère que",
+        "fr": "Un constat : il s’avère que"
+       },
+       "why": {
+        "en": "« Il s’avère que »: a check has shown it, here « après examen du dossier ». « Il s’ensuit que » gives a consequence, but the missing « devis » is not the result of the examination.",
+        "fr": "« Il s’avère que » : une vérification l’a montré, ici « après examen du dossier ». « Il s’ensuit que » annonce une conséquence, or l’absence du « devis » n’est pas due à l’examen."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "rigueur",
+        "réflexion",
+        "carence",
+        "préavis"
+       ],
+       "point": {
+        "en": "A date that cannot be moved: délai de rigueur",
+        "fr": "Une date impérative : délai de rigueur"
+       },
+       "why": {
+        "en": "« Délai de rigueur »: the last possible date, with no exception; « passé cette date » the file is closed. « Un délai de réflexion » is time to think before you sign or cancel a contract.",
+        "fr": "« Délai de rigueur » : dernière limite, sans exception ; « passé cette date », il est trop tard. « Un délai de réflexion » laisse le temps de réfléchir avant de signer ou d’annuler un contrat."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

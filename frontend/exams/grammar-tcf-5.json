@@ -1,0 +1,338 @@
+{
+  "id": "grammar-tcf-5",
+  "skill": "grammar",
+  "exam": "tcf",
+  "n": 5,
+  "seconds": 900,
+  "theme": {
+    "en": "A sewing workshop, a dinner by candlelight, tools to borrow, a sea crossing",
+    "fr": "Un atelier de couture, un dîner à la bougie, des outils à emprunter, une traversée en mer"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cream dressmaker’s stand wearing a coral coat, a saffron measuring tape with no numbers curling around it, large cobalt scissors and three round cream buttons on the right, two rolls of cobalt and saffron fabric behind, soft studio light. One short headline in bold cream letters at the top: \"SUR MESURE\". No people, no logo, no exam name, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, lisez la phrase ou la situation et choisissez la bonne réponse. Si la phrase est divisée en quatre parties, une seule contient une erreur : trouvez-la.",
+      "items": [
+        {
+          "level": "A1",
+          "topic": "hairdresser",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous voulez aller chez le coiffeur lundi. Vous téléphonez et vous demandez :",
+              "options": [
+                "Est-ce que vous ouvrez le lundi ?",
+                "Est-ce vous ouvrez le lundi ?",
+                "Est-ce que ouvrez-vous le lundi ?",
+                "Que vous ouvrez le lundi ?"
+              ],
+              "point": { "en": "Questions with est-ce que", "fr": "La question avec est-ce que" },
+              "why": {
+                "en": "« Est-ce que » comes first, then the sentence keeps its usual order: « vous ouvrez ». We do not use « est-ce que » and « ouvrez-vous » together.",
+                "fr": "« Est-ce que » se place au début, puis la phrase garde son ordre habituel : « vous ouvrez ». On n’emploie pas à la fois « est-ce que » et « ouvrez-vous »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "clothes",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Paulette achète]] [[un robe rouge]] [[et une jupe noire]] [[pour sa fille]].",
+              "answer": 1,
+              "fix": "une robe rouge",
+              "point": { "en": "Un or une", "fr": "Un ou une" },
+              "why": {
+                "en": "« Robe » is a feminine noun: « une robe », « la robe ». « Un » goes with a masculine noun: « un pantalon ».",
+                "fr": "« Robe » est un nom féminin : « une robe », « la robe ». « Un » va avec un nom masculin : « un pantalon »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A1",
+          "topic": "student room",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dans ma chambre, ___ un lit, un bureau et deux chaises.",
+              "options": ["il y a", "elle est", "ils sont", "c’est"],
+              "point": { "en": "Il y a", "fr": "Il y a" },
+              "why": {
+                "en": "To say what is in a place, we use « il y a », for one thing or for several. « Il y a » never takes a plural form: we do not say « ils sont ».",
+                "fr": "Pour dire ce qui se trouve dans un lieu, on emploie « il y a », pour une ou plusieurs choses. « Il y a » ne se met jamais au pluriel : on ne dit pas « ils sont »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "weather",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Moussa vous dit : « Je n’aime pas la pluie. » Vous êtes comme lui. Vous répondez :",
+              "options": ["Moi non plus !", "Moi aussi !", "Moi, si !", "Moi, au contraire !"],
+              "point": { "en": "Moi aussi, moi non plus", "fr": "Moi aussi, moi non plus" },
+              "why": {
+                "en": "Moussa’s sentence is negative, « je n’aime pas »: to agree, we say « moi non plus ». « Moi aussi » agrees with a positive sentence, and « moi, si » says the opposite.",
+                "fr": "La phrase de Moussa est négative, « je n’aime pas » : pour dire la même chose, on répond « moi non plus ». « Moi aussi » suit une phrase positive, et « moi, si » dit le contraire."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "languages",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Excusez-moi, madame,]] [[je ne comprends pas :]] [[pouvez-vous parler]] [[plus lent]] ?",
+              "answer": 3,
+              "fix": "plus lentement",
+              "point": { "en": "Adverbs in -ment", "fr": "Les adverbes en -ment" },
+              "why": {
+                "en": "To say how someone speaks, we need an adverb: « lentement ». « Lent » is an adjective and goes with a noun: « un train lent ».",
+                "fr": "Pour dire comment une personne parle, il faut un adverbe : « lentement ». « Lent » est un adjectif et va avec un nom : « un train lent »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "A2",
+          "topic": "food",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Le riz ? **Nous mangeons deux kilos de riz** par semaine !",
+              "options": [
+                "Nous en mangeons deux kilos",
+                "Nous le mangeons deux kilos",
+                "Nous y mangeons deux kilos",
+                "Nous mangeons en deux kilos"
+              ],
+              "point": { "en": "En with a quantity", "fr": "En avec une quantité" },
+              "why": {
+                "en": "« En » replaces « de riz », and the quantity stays after the verb: « nous en mangeons deux kilos ». « Le » cannot go with a quantity.",
+                "fr": "« En » remplace « de riz », et la quantité reste après le verbe : « nous en mangeons deux kilos ». « Le » ne va pas avec une quantité."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "theatre",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Je n’oublierai jamais le jour ___ Antoine est monté sur scène pour la première fois.",
+              "options": ["où", "quand", "que", "dont"],
+              "point": { "en": "Où after a word of time", "fr": "Où après un mot de temps" },
+              "why": {
+                "en": "After a word of time such as « le jour », « le mois » or « l’année », the relative pronoun is « où »: « le jour où ». « Quand » cannot follow a noun in this way.",
+                "fr": "Après un mot de temps comme « le jour », « le mois » ou « l’année », le pronom relatif est « où » : « le jour où ». « Quand » ne peut pas suivre un nom de cette façon."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "swimming pool",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "**Dès la réouverture de la piscine**, Noémie reprendra l’entraînement.",
+              "options": [
+                "Dès que la piscine rouvrira",
+                "Avant que la piscine rouvre",
+                "Même si la piscine rouvre",
+                "Tant que la piscine sera ouverte"
+              ],
+              "point": { "en": "From a noun to a verb: la réouverture, rouvrir", "fr": "Du nom au verbe : la réouverture, rouvrir" },
+              "why": {
+                "en": "« La réouverture » is the noun of the verb « rouvrir »: « dès » + noun becomes « dès que » + verb. Noémie will start again as soon as the pool opens, not before.",
+                "fr": "« La réouverture » est le nom du verbe « rouvrir » : « dès » + nom devient « dès que » + verbe. Noémie recommencera aussitôt après l’ouverture, et non avant."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "topic": "power cut",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Hier soir, toute la rue]] [[était sans électricité,]] [[si bien nous avons dîné]] [[à la bougie]].",
+              "answer": 2,
+              "fix": "si bien que nous avons dîné",
+              "point": { "en": "Si bien que: a result", "fr": "Si bien que : la conséquence" },
+              "why": {
+                "en": "To introduce a result, the whole expression is « si bien que » + verb. « Donc » does not need « que »: « nous avons donc dîné à la bougie ».",
+                "fr": "Pour introduire une conséquence, l’expression complète est « si bien que » + verbe. « Donc » s’emploie sans « que » : « nous avons donc dîné à la bougie »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "alterations",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Votre manteau était trop long ; une couturière s’en est chargée. Vous le racontez à un ami :",
+              "options": [
+                "J’ai fait raccourcir mon manteau.",
+                "J’ai fait mon manteau raccourcir.",
+                "J’ai fait raccourci mon manteau.",
+                "J’ai eu mon manteau raccourci."
+              ],
+              "point": { "en": "Faire + infinitive", "fr": "Faire + infinitif" },
+              "why": {
+                "en": "When someone else does the work for us, we use « faire » + infinitive, and the noun comes after the two verbs: « j’ai fait raccourcir mon manteau ». « J’ai eu mon manteau raccourci » is an English sentence in French words.",
+                "fr": "Quand une autre personne fait le travail pour nous, on emploie « faire » + infinitif, et le nom vient après les deux verbes : « j’ai fait raccourcir mon manteau ». « J’ai eu mon manteau raccourci » est calqué sur l’anglais."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "moving house",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Rien n’est plus fatiguant]] [[que de porter des cartons]] [[d’un étage à l’autre]] [[par une chaleur pareille]].",
+              "answer": 0,
+              "fix": "Rien n’est plus fatigant",
+              "point": { "en": "Present participle or adjective", "fr": "Participe présent ou adjectif verbal" },
+              "why": {
+                "en": "After « est plus », we need the adjective: « fatigant », without a « u ». « Fatiguant » is the present participle of the verb: « en se fatiguant ».",
+                "fr": "Après « est plus », il faut l’adjectif : « fatigant », sans « u ». « Fatiguant » est le participe présent du verbe : « en se fatiguant »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "B2",
+          "topic": "community garage",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Le garage solidaire prête ses outils à ___ souhaite réparer sa voiture.",
+              "options": ["quiconque", "n’importe qui", "tous ceux", "quelqu’un"],
+              "point": { "en": "Quiconque, n’importe qui", "fr": "Quiconque, n’importe qui" },
+              "why": {
+                "en": "« Quiconque » means « toute personne qui »: the verb can follow at once. After « n’importe qui », « tous ceux » or « quelqu’un », the word « qui » would still be missing: « à quelqu’un qui souhaite ».",
+                "fr": "« Quiconque » veut dire « toute personne qui » : le verbe peut suivre directement. Après « n’importe qui », « tous ceux » ou « quelqu’un », il manquerait encore « qui » : « à quelqu’un qui souhaite »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "student housing",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "En trente ans, la résidence universitaire **n’a guère changé**.",
+              "options": ["a très peu changé", "n’a pas du tout changé", "a énormément changé", "n’a cessé de changer"],
+              "point": { "en": "Ne… guère", "fr": "Ne… guère" },
+              "why": {
+                "en": "« Ne… guère » means « pas beaucoup »: there were a few changes, but hardly any. « Pas du tout » goes too far; that would be « ne… nullement » in formal French.",
+                "fr": "« Ne… guère » veut dire « pas beaucoup » : il y a eu quelques changements, mais très peu. « Pas du tout » va trop loin ; ce serait « ne… nullement » en langue soutenue."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "reading",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Dès qu’elle ___ la dernière page, Amina referma le livre et éteignit la lampe.",
+              "options": ["eut tourné", "eût tourné", "a tourné", "aura tourné"],
+              "point": { "en": "The past anterior", "fr": "Le passé antérieur" },
+              "why": {
+                "en": "Just before an action in the past historic, « referma », we use the past anterior after « dès que »: « eut tourné ». With a circumflex, « eût tourné » is a subjunctive.",
+                "fr": "Juste avant une action au passé simple, « referma », on emploie le passé antérieur après « dès que » : « eut tourné ». Avec un accent circonflexe, « eût tourné » est un subjonctif."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C1",
+          "topic": "fabrics",
+          "qs": [
+            {
+              "task": "error",
+              "fr": "[[Au fond de l’atelier]] [[s’entasse depuis des années]] [[des rouleaux de tissu]] [[que personne n’a réclamés]].",
+              "answer": 1,
+              "fix": "s’entassent depuis des années",
+              "point": { "en": "Subject after the verb: agreement", "fr": "Sujet inversé : l’accord du verbe" },
+              "why": {
+                "en": "The subject comes after the verb: « des rouleaux de tissu », plural, so « s’entassent ». « Réclamés » is right: it agrees with « que », which stands for the rolls.",
+                "fr": "Le sujet est placé après le verbe : « des rouleaux de tissu », au pluriel, donc « s’entassent ». « Réclamés » est juste : il s’accorde avec « que », qui reprend « des rouleaux »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "sea",
+          "qs": [
+            {
+              "task": "same",
+              "fr": "Cette traversée n’est pas sans danger, **tant s’en faut**.",
+              "options": ["loin de là", "ou peu s’en faut", "à ce qu’on dit", "faute de mieux"],
+              "point": { "en": "Tant s’en faut", "fr": "Tant s’en faut" },
+              "why": {
+                "en": "« Tant s’en faut » strengthens a negative sentence, like « loin de là »: the crossing is very dangerous. « Peu s’en faut » says almost the opposite: « presque ».",
+                "fr": "« Tant s’en faut » renforce une phrase négative, comme « loin de là » : la traversée est très dangereuse. « Peu s’en faut » dit presque l’inverse : « il s’en faut de peu », « presque »."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "rules",
+          "qs": [
+            {
+              "task": "situation",
+              "fr": "Vous rédigez, dans un style officiel, le règlement de la bibliothèque de quartier. Vous écrivez :",
+              "options": [
+                "Nul ne peut emprunter plus de six ouvrages à la fois.",
+                "Nul peut emprunter plus de six ouvrages à la fois.",
+                "Nul ne peut pas emprunter plus de six ouvrages à la fois.",
+                "Nul ne peuvent emprunter plus de six ouvrages à la fois."
+              ],
+              "point": { "en": "Nul… ne", "fr": "Nul… ne" },
+              "why": {
+                "en": "« Nul », the formal word for « personne », is always singular and needs « ne »: « nul ne peut ». We never add « pas »: « nul » already carries the negative.",
+                "fr": "« Nul », équivalent soutenu de « personne », est toujours au singulier et demande « ne » : « nul ne peut ». On n’ajoute jamais « pas » : « nul » porte déjà la négation."
+              }
+            }
+          ]
+        },
+        {
+          "level": "C2",
+          "topic": "literature",
+          "qs": [
+            {
+              "task": "gap",
+              "fr": "Soit lassitude, soit qu’il ___ gagner du temps, le vieil homme ne répondit rien.",
+              "options": ["voulût", "voulut", "voulait", "voudrait"],
+              "point": { "en": "Soit que + subjunctive", "fr": "Soit que + subjonctif" },
+              "why": {
+                "en": "« Soit que » takes the subjunctive; in a literary story in the past, it is the imperfect subjunctive, « voulût ». Without its circumflex, « voulut » is only the past historic.",
+                "fr": "« Soit que » est suivi du subjonctif ; dans un récit littéraire au passé, c’est l’imparfait du subjonctif, « voulût ». Sans accent circonflexe, « voulut » n’est qu’un passé simple."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

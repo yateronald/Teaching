@@ -1,0 +1,801 @@
+{
+ "id": "reading-tcf-irn-1",
+ "skill": "reading",
+ "exam": "tcf-irn",
+ "n": 1,
+ "seconds": 2100,
+ "theme": {
+  "en": "A sofa in the wrong colour, a bicycle that travels without leaving the living room, a street that lights up by text message, a child’s hand deep in a cave",
+  "fr": "Un canapé de la mauvaise couleur, un vélo qui voyage sans quitter le salon, une rue qui s’allume par SMS, une main d’enfant au fond d’une grotte"
+ },
+ "cover": "Still life of 3D matte geometric blocks and objects in navy, cobalt, coral, saffron and cream: a big plump saffron yellow sofa standing proudly in the centre on a cobalt block, a tiny cream delivery van beside it, a round coral soup bowl with a spoon, a small cobalt bicycle with cream wheels standing on a stack of cream blocks, a little street lamp. One short headline at the top in bold cream letters, exactly: \"LE CANAPÉ JAUNE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 6",
+    "fr": "Questions 1 à 6"
+   },
+   "say": "Lisez ces documents très courts et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A1",
+     "topic": "lunch",
+     "doc": {
+      "kind": "table",
+      "look": "menu",
+      "title": "Café des Quais, Strasbourg : la soupe du midi",
+      "head": [
+       "Jour",
+       "Soupe"
+      ],
+      "rows": [
+       [
+        "Lundi",
+        "Poulet et riz"
+       ],
+       [
+        "Mardi",
+        "Pommes de terre et fromage"
+       ],
+       [
+        "Mercredi",
+        "Pas de soupe"
+       ],
+       [
+        "Jeudi",
+        "Tomates et carottes"
+       ],
+       [
+        "Vendredi",
+        "Bœuf et légumes"
+       ]
+      ],
+      "note": "De 12 h à 14 h. Le bol : 5 €."
+     },
+     "qs": [
+      {
+       "q": "Vous ne mangez pas de viande et vous n’aimez pas le fromage. Quel jour venez-vous manger une soupe ?",
+       "options": [
+        "Lundi",
+        "Mardi",
+        "Jeudi",
+        "Vendredi"
+       ],
+       "fixed": true,
+       "answer": 2,
+       "why": {
+        "en": "On Thursday, the soup is « Tomates et carottes »: no meat and no cheese. « Poulet » and « bœuf » are meat, and on Tuesday there is « fromage » in the soup.",
+        "fr": "Le jeudi, c’est « Tomates et carottes » : il n’y a pas de viande et pas de fromage. Le « poulet » et le « bœuf » sont des viandes, et le mardi, il y a du « fromage »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "driving lesson",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "Auto-école du Pont",
+       "Lundi, 11 h 30"
+      ],
+      "text": "Bonjour Camille,\n\nVotre professeur est malade. Il n’y a pas de leçon mardi à 14 h.\n\nLa nouvelle leçon est jeudi, à la même heure.\n\nVous avez une question ? Téléphonez-nous avant 18 h."
+     },
+     "qs": [
+      {
+       "q": "Quand est la nouvelle leçon de Camille ?",
+       "options": [
+        "Jeudi à 14 h",
+        "Mardi à 14 h",
+        "Jeudi à 18 h",
+        "Mardi à 18 h"
+       ],
+       "why": {
+        "en": "The new lesson is « jeudi, à la même heure »: at 14 h, like Tuesday’s lesson. « Avant 18 h » is only for telephoning.",
+        "fr": "La nouvelle leçon est « jeudi, à la même heure » : à 14 h, comme la leçon de mardi. « Avant 18 h », c’est seulement pour téléphoner."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "holidays",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Carte postale de Bretagne"
+      ],
+      "text": "Chère Kadiatou,\n\nJe suis en vacances en Bretagne, chez ma tante. Sa maison est petite, alors j’ai mon lit dans le jardin, dans une vieille caravane. J’adore !\n\nLa plage est à cinq minutes. Demain, nous prenons le bateau et nous visitons une île.\n\nBises,\nInès"
+     },
+     "qs": [
+      {
+       "q": "Où dort Inès ?",
+       "options": [
+        "Dans une caravane",
+        "Dans la maison",
+        "Sur un bateau",
+        "Sur une île"
+       ],
+       "why": {
+        "en": "Inès writes « j’ai mon lit dans le jardin, dans une vieille caravane », because the house « est petite ». The boat and the island are for tomorrow.",
+        "fr": "Inès écrit : « j’ai mon lit dans le jardin, dans une vieille caravane », parce que la maison « est petite ». Le bateau et l’île, c’est pour demain."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "judo",
+     "doc": {
+      "kind": "text",
+      "look": "form",
+      "title": "Judo-club des Petits Dragons : inscription",
+      "meta": [
+       "Enfant : Mehdi, 8 ans",
+       "Cours : le mercredi, à 14 h"
+      ],
+      "text": "• Kimono : le club le prête.\n• Ceinture blanche : 8 €, dans un magasin de sport.\n• Chaussures : non, jamais sur le tapis !\n• Sac : c’est un cadeau du club."
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce que la famille de Mehdi doit acheter ?",
+       "options": [
+        "Une ceinture",
+        "Un kimono",
+        "Des chaussures",
+        "Un sac"
+       ],
+       "why": {
+        "en": "Only the belt has a price: « 8 €, dans un magasin de sport ». The club lends the kimono (« le club le prête ») and gives the bag, and shoes are « jamais sur le tapis ».",
+        "fr": "Seule la ceinture a un prix : « 8 €, dans un magasin de sport ». Le club prête le kimono (« le club le prête ») et il donne le sac. Les chaussures, c’est « jamais sur le tapis »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "office badge",
+     "doc": {
+      "kind": "text",
+      "look": "sms",
+      "title": "",
+      "meta": [
+       "De : Rémi",
+       "Mardi, 8 h 50"
+      ],
+      "text": "Bonjour Nadia,\n\nJe suis dans la rue, devant le bureau. Mon badge est à la maison et la porte est fermée. Il n’y a personne à l’accueil.\n\nTu peux descendre, s’il te plaît ? Il pleut !"
+     },
+     "qs": [
+      {
+       "q": "Que doit faire Nadia ?",
+       "options": [
+        "Ouvrir la porte à Rémi",
+        "Aller chez Rémi",
+        "Travailler à l’accueil",
+        "Téléphoner à la maison de Rémi"
+       ],
+       "why": {
+        "en": "Rémi is outside, « la porte est fermée » and he has no badge: Nadia must come down and let him in. His badge is « à la maison », but he does not ask for it.",
+        "fr": "Rémi est dehors, « la porte est fermée » et il n’a pas son badge : Nadia doit descendre et ouvrir. Le badge est « à la maison », mais Rémi ne le demande pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A1",
+     "topic": "roadworks",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Rue des Lilas : travaux du 4 au 15 mai",
+      "text": "• Voitures : rue fermée.\n• Vélos : passez par la rue du Port.\n• Bus : l’arrêt est place de la Gare.\n• Piétons : marchez à gauche.\n\nLes magasins de la rue restent ouverts."
+     },
+     "qs": [
+      {
+       "q": "Rue des Lilas, qu’est-ce qu’on peut faire pendant les travaux ?",
+       "options": [
+        "Faire ses courses à pied",
+        "Passer avec sa voiture",
+        "Attendre le bus à l’arrêt",
+        "Rouler à vélo"
+       ],
+       "why": {
+        "en": "People can walk on the left, « marchez à gauche », and the shops « restent ouverts ». The bus stop is now « place de la Gare », and bicycles take another street.",
+        "fr": "Les piétons marchent « à gauche » et les magasins « restent ouverts ». L’arrêt de bus est « place de la Gare » et les vélos prennent une autre rue."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 7 to 14",
+    "fr": "Questions 7 à 14"
+   },
+   "say": "Lisez ces documents de la vie quotidienne et choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "chemist’s",
+     "doc": {
+      "kind": "text",
+      "look": "instructions",
+      "title": "Votre traitement, étape par étape",
+      "meta": [
+       "Pharmacie du Canal",
+       "Pour : Mme Soraya Mansouri"
+      ],
+      "text": "• Comprimés blancs : un le matin et un le soir, en mangeant, pendant dix jours.\n• Sirop : une cuillère avant de dormir, seulement si vous toussez.\n\nVous allez déjà mieux ? Très bien, mais finissez la boîte de comprimés !\n\nVous avez encore de la fièvre après trois jours ? Retournez voir votre médecin.\n\nAttention : ce sirop donne sommeil. Ne conduisez pas après."
+     },
+     "qs": [
+      {
+       "q": "Après trois jours, Soraya va bien : elle n’a plus de fièvre et elle ne tousse plus. Que doit-elle faire ?",
+       "options": [
+        "Continuer les comprimés",
+        "Arrêter tous ses médicaments",
+        "Prendre seulement le sirop",
+        "Retourner chez son médecin"
+       ],
+       "why": {
+        "en": "Even when one feels better, the chemist says « finissez la boîte de comprimés »: ten days in all. The doctor is only for those who still have « de la fièvre ».",
+        "fr": "Même quand on va mieux, il faut suivre ce conseil : « finissez la boîte de comprimés », dix jours en tout. On retourne chez le médecin seulement si on a encore « de la fièvre »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "launderette",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "Laverie des Tanneurs : le règlement",
+      "meta": [
+       "Ouvert de 7 h à 21 h. Dernier lavage à 20 h"
+      ],
+      "text": "• Votre machine a fini ? Videz-la tout de suite. Après quinze minutes, un autre client peut sortir votre linge et le mettre dans le panier bleu.\n• Les tapis et les couvertures des animaux sont interdits dans nos machines.\n• Vous avez oublié un vêtement hier ou la semaine dernière ? Demandez au gardien, au numéro 12 de la rue. Il garde tout pendant un mois.\n• Vous pouvez boire un café ici, mais ne posez rien sur les machines."
+     },
+     "qs": [
+      {
+       "q": "À quoi sert le panier bleu ?",
+       "options": [
+        "À poser le linge d’un client absent",
+        "À garder un mois les vêtements oubliés",
+        "À laver les couvertures des animaux",
+        "À porter son linge jusqu’à la machine"
+       ],
+       "why": {
+        "en": "If nobody empties the machine after « quinze minutes », another customer puts the washing « dans le panier bleu ». Forgotten clothes are not there: the caretaker keeps them « pendant un mois ».",
+        "fr": "Si personne ne vide la machine après « quinze minutes », un autre client met le linge « dans le panier bleu ». Les vêtements oubliés, eux, sont chez le gardien « pendant un mois »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "swimming lessons",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Le mardi soir, tous dans le petit bassin !",
+      "meta": [
+       "Piscine du Moulin, de 19 h à 20 h"
+      ],
+      "text": "Vous restez toujours au bord ? Vous n’aimez pas mettre la tête sous l’eau ? Ce cours est pour vous !\n\nIci, vous avez de l’eau jusqu’au ventre, jamais plus. Vous êtes six personnes au maximum et notre maître-nageur reste dans l’eau avec vous.\n\nVous nagez déjà ? Choisissez plutôt le club du jeudi. Et pour vos enfants, il y a l’école de natation, le mercredi.\n\nDouze séances : 96 €. La première est gratuite."
+     },
+     "qs": [
+      {
+       "q": "À qui s’adresse le cours du mardi ?",
+       "options": [
+        "À des adultes qui ont peur de l’eau",
+        "À des adultes qui veulent nager plus vite",
+        "À des parents avec leurs enfants",
+        "À de futurs maîtres-nageurs"
+       ],
+       "why": {
+        "en": "The course is for people who stay « au bord » and do not like to put « la tête sous l’eau ». Those who can swim have « le club du jeudi », and children come on Wednesday.",
+        "fr": "Le cours est pour les personnes qui restent « au bord » et n’aiment pas mettre « la tête sous l’eau ». Ceux qui savent nager ont « le club du jeudi », et les enfants viennent le mercredi."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "concert",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Yasmine",
+       "À : Thomas",
+       "Objet : Le concert de samedi"
+      ],
+      "text": "Salut Thomas,\n\nJ’ai une mauvaise nouvelle : il n’y a plus de billets pour samedi. L’église du village est petite et ils ont tout vendu en deux jours.\n\nMais ce matin, j’ai rencontré la violoniste. Elle dort chez ma voisine ! Les musiciens répètent vendredi, à 17 h, dans l’église, et la porte reste ouverte pour tout le monde. C’est gratuit ! On y va ?\n\nAprès, je t’invite à dîner chez moi. Prends un gros pull, il fait froid dans l’église.\n\nYasmine"
+     },
+     "qs": [
+      {
+       "q": "Que propose Yasmine à Thomas ?",
+       "options": [
+        "D’écouter les musiciens la veille du concert",
+        "D’acheter leurs billets à l’entrée de l’église",
+        "De dîner avec la violoniste après le concert",
+        "D’aller samedi à un concert gratuit"
+       ],
+       "why": {
+        "en": "There are no more tickets, but « les musiciens répètent vendredi » and anybody can go in: Yasmine asks « On y va ? ». The violinist sleeps at her neighbour’s; she is not invited to dinner.",
+        "fr": "Il n’y a plus de billets, mais « les musiciens répètent vendredi » et tout le monde peut entrer : « On y va ? », demande Yasmine. La violoniste dort chez la voisine, elle n’est pas invitée au dîner."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "market",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Au marché du samedi, rien à la poubelle !",
+      "meta": [
+       "Publié par l’association Le Panier partagé"
+      ],
+      "text": "À 13 h, quand le marché ferme, les vendeurs nous donnent les fruits et les légumes qu’ils n’ont pas vendus. À 15 h, des familles du quartier viennent les chercher gratuitement dans notre local, rue des Ponts.\n\nEntre les deux, il faut tout porter, et nous sommes seulement trois ! Vous avez un vélo, un grand sac ou simplement deux bras ? Rendez-vous samedi, à 13 h, devant la fontaine.\n\nLa semaine dernière, nous avons reçu 140 kilos de légumes. Merci aux vendeurs !"
+     },
+     "qs": [
+      {
+       "q": "Que cherche l’association ?",
+       "options": [
+        "De l’aide pour le transport",
+        "Des vendeurs pour le marché",
+        "De l’argent pour acheter des fruits",
+        "Un local plus près du marché"
+       ],
+       "why": {
+        "en": "« Il faut tout porter, et nous sommes seulement trois ! »: they need people with « un vélo, un grand sac » or two arms. The sellers give the fruit, so nobody has to buy it.",
+        "fr": "« Il faut tout porter, et nous sommes seulement trois ! » : il manque des gens avec « un vélo, un grand sac » ou deux bras. Les vendeurs donnent les fruits, il ne faut donc pas d’argent."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "giving blood",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Lundi, donnez un peu de votre sang",
+      "meta": [
+       "Gymnase Bellevue, de 15 h à 19 h"
+      ],
+      "text": "Vous avez entre 18 et 70 ans et vous êtes en bonne santé ? Venez !\n\n• Le jour du don, mangez normalement et buvez beaucoup d’eau.\n• N’oubliez pas votre pièce d’identité.\n• Sur place, un médecin vous pose quelques questions. Ensuite, le don dure dix minutes.\n• Après, vous vous reposez un quart d’heure avec nous. Il y a des fruits et des gâteaux !\n\nVous avez pris des médicaments cette semaine ? Téléphonez-nous d’abord."
+     },
+     "qs": [
+      {
+       "q": "Que faut-il faire avant d’aller au gymnase ?",
+       "options": [
+        "Prendre un vrai repas",
+        "Voir son médecin",
+        "Rester sans manger",
+        "Se reposer un quart d’heure"
+       ],
+       "why": {
+        "en": "The leaflet says « mangez normalement »: one must not come with an empty stomach. The doctor is there, « sur place », and the rest comes after.",
+        "fr": "Le document dit : « mangez normalement ». Il ne faut donc pas venir le ventre vide. Le médecin est là, « sur place », et le repos, c’est après."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "help with paperwork",
+     "doc": {
+      "kind": "table",
+      "look": "timetable",
+      "title": "Mairie de quartier : nous vous aidons gratuitement",
+      "head": [
+       "Vous voulez…",
+       "Jour et heure",
+       "Rendez-vous"
+      ],
+      "rows": [
+       [
+        "écrire une lettre officielle",
+        "mardi, 9 h – 12 h",
+        "non"
+       ],
+       [
+        "remplir votre déclaration d’impôts",
+        "mercredi, 14 h – 17 h",
+        "oui"
+       ],
+       [
+        "faire un dossier sur Internet",
+        "jeudi, 17 h – 19 h 30",
+        "non"
+       ],
+       [
+        "poser une question à un avocat",
+        "vendredi, 17 h – 19 h",
+        "oui"
+       ]
+      ],
+      "note": "Apportez tous vos papiers."
+     },
+     "qs": [
+      {
+       "q": "Inès travaille tous les jours de 8 h à 16 h 30. Elle doit envoyer un dossier en ligne, mais elle n’a pas d’ordinateur. Que peut-elle faire ?",
+       "options": [
+        "Venir jeudi, après son travail",
+        "Venir mardi, avant son travail",
+        "Prendre rendez-vous pour mercredi",
+        "Prendre rendez-vous pour vendredi"
+       ],
+       "why": {
+        "en": "For « un dossier sur Internet », the help is on Thursday from « 17 h », after her work, and one comes without an appointment. On Friday at the same time, it is a lawyer.",
+        "fr": "Pour « un dossier sur Internet », l’aide est le jeudi à partir de « 17 h », après son travail, et on vient sans rendez-vous. Le vendredi à la même heure, c’est un avocat."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "delivery",
+     "doc": {
+      "kind": "text",
+      "look": "email",
+      "title": "",
+      "meta": [
+       "De : Gilles Masson",
+       "À : Meubles Aubépine, service clients",
+       "Objet : La livraison de ce matin"
+      ],
+      "text": "Bonjour,\n\nCe matin, vos livreurs ont apporté mon nouveau canapé. Ils étaient à l’heure et très gentils. Il y a seulement un petit problème : j’ai commandé un canapé gris, et celui-ci est jaune !\n\nD’abord, j’ai voulu vous appeler pour faire un échange. Mais ma femme et mes enfants le trouvent magnifique. Alors, il reste chez nous !\n\nSur votre site, le modèle jaune coûte 60 € de moins que le gris. Pouvez-vous me rendre la différence ?\n\nMerci d’avance,\nGilles Masson"
+     },
+     "qs": [
+      {
+       "q": "Que veut Gilles ?",
+       "options": [
+        "Garder ce canapé et payer moins",
+        "Échanger ce canapé contre un gris",
+        "Rendre ce canapé et reprendre son argent",
+        "Recevoir aussi le canapé gris"
+       ],
+       "why": {
+        "en": "The yellow sofa « reste chez nous », but it costs « 60 € de moins »: Gilles wants this money back. He thought of an exchange « d’abord », then he changed his mind.",
+        "fr": "Le canapé jaune « reste chez nous », mais il coûte « 60 € de moins » : Gilles veut récupérer cet argent. Il a pensé à un échange au début, puis il a changé d’avis."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 21",
+    "fr": "Questions 15 à 21"
+   },
+   "say": "Lisez ces documents et choisissez la bonne réponse à chaque question.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "leaving a flat",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Naïm Chérif",
+       "À : Mme Weber, propriétaire",
+       "Limoges, le 3 avril",
+       "Objet : mon départ"
+      ],
+      "text": "Madame,\n\nJe loue votre studio de la rue du Faubourg depuis quatre ans et je m’y suis toujours senti bien. Je dois pourtant le quitter : ma compagne attend un enfant et, le 2 mai, nous emménageons ensemble dans un appartement plus grand.\n\nD’après notre contrat, je devrais vous prévenir trois mois à l’avance. Cela m’obligerait à payer deux loyers jusqu’en juillet, et mon salaire ne me le permet pas. Accepteriez-vous que je rende les clés dès la fin du mois ?\n\nJe sais que vous n’aimez pas laisser le studio vide. Une de mes collègues, sérieuse et discrète, cherche justement un logement dans le quartier. Elle pourrait s’y installer après moi, et elle est prête à vous rencontrer quand vous voulez.\n\nJe vous remercie d’avance de votre compréhension.\n\nNaïm Chérif"
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Naïm écrit-il à Mme Weber ?",
+       "options": [
+        "Pour partir plus vite que ne le prévoit le contrat",
+        "Pour partager le studio avec une de ses collègues",
+        "Pour payer un loyer moins élevé jusqu’en juillet",
+        "Pour se faire rembourser deux mois de loyer"
+       ],
+       "why": {
+        "en": "The contract asks for « trois mois », but Naïm would like to give the keys back « dès la fin du mois ». His colleague would live there « après moi », not with him.",
+        "fr": "Le contrat demande « trois mois », mais Naïm voudrait rendre les clés « dès la fin du mois ». Sa collègue s’installerait « après moi », pas avec lui."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "sharing a home",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Mon colocataire a vingt-deux ans",
+      "meta": [
+       "Témoignage de Nadia, 76 ans"
+      ],
+      "text": "Depuis ma chute dans l’escalier, mes enfants voulaient absolument que quelqu’un dorme chez moi. Moi, j’ai surtout dit oui à cause du toit : il fallait le réparer, et un petit loyer tombait bien.\n\nTomás est arrivé en septembre avec deux valises et une guitare. L’association nous avait préparé une feuille de règles : son étagère dans le réfrigérateur, les heures de douche, le bruit. Nous l’avons signée très sérieusement… et perdue au bout de deux semaines. Personne ne l’a cherchée.\n\nLe jeudi, c’est lui qui cuisine. Moi, je relis ses devoirs, et il me joue un morceau avant d’aller dormir. Je n’ai jamais aussi bien fini mes journées !\n\nUn regret ? Oui, un seul. Avant, ma fille m’appelait tous les soirs. Maintenant, elle me dit : « Tomás est là, je suis tranquille. » Et je n’entends plus sa voix que le dimanche."
+     },
+     "qs": [
+      {
+       "q": "Que regrette Nadia depuis l’arrivée de Tomás ?",
+       "options": [
+        "Sa fille lui téléphone moins souvent.",
+        "La musique la dérange dans la soirée.",
+        "Les règles de la maison sont trop strictes.",
+        "Le loyer ne suffit pas pour réparer le toit."
+       ],
+       "why": {
+        "en": "Her daughter used to call « tous les soirs »; now she only hears her « le dimanche ». The music pleases her: « Je n’ai jamais aussi bien fini mes journées ! »",
+        "fr": "Sa fille appelait « tous les soirs » ; maintenant, Nadia ne l’entend plus que « le dimanche ». La musique, elle, lui plaît : « Je n’ai jamais aussi bien fini mes journées ! »"
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "street lighting",
+     "doc": {
+      "kind": "text",
+      "look": "leaflet",
+      "title": "Éclairage : du nouveau au 1er octobre",
+      "meta": [
+       "Commune de Fontaine-le-Haut"
+      ],
+      "text": "À partir de cette date, les lampadaires seront éteints entre 23 h 30 et 5 h 30. Vous avez été nombreux à nous dire votre inquiétude : que faire quand on rentre tard, ou quand un enfant est malade ? Voici notre réponse.\n\n**Comment ça marche ?** Chaque lampadaire porte un numéro à quatre chiffres. Envoyez-le par SMS au service de nuit : les lampes de la rue se remettent aussitôt en marche, pendant dix minutes.\n\n**Faut-il s’inscrire ?** Non. N’importe quel téléphone convient, même très ancien, et cela ne coûte rien.\n\n**Et si je n’ai pas de téléphone ?** Autour de la gare et de la maison de santé, rien ne change : les lampes fonctionnent jusqu’au matin.\n\nNous ferons le point avec vous au printemps, au cours d’une réunion publique."
+     },
+     "qs": [
+      {
+       "q": "Que permet le système présenté dans ce document ?",
+       "options": [
+        "D’éclairer sa rue quand on en a besoin",
+        "De signaler un lampadaire en panne",
+        "De choisir l’heure où la lumière s’éteint",
+        "De garder sa rue éclairée toute la nuit"
+       ],
+       "why": {
+        "en": "One sends the number by text message and the lamps « se remettent aussitôt en marche, pendant dix minutes ». They stay on until morning only near the station and « la maison de santé ».",
+        "fr": "On envoie le numéro par SMS et les lampes « se remettent aussitôt en marche, pendant dix minutes ». Elles restent allumées jusqu’au matin seulement près de la gare et de « la maison de santé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "cycling through memories",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Le tour du monde sans quitter le salon",
+      "text": "À la résidence Les Glycines, à Tours, un vélo d’appartement est installé devant un grand écran. Quand on pédale, la route avance. Et cette route, chacun la choisit : le port de Sète, une rue d’Oran, le marché de Quimper, filmés sur place.\n\nBien sûr, un peu d’exercice ne fait pas de mal, et le médecin est content. Mais ce n’était pas l’idée de départ. « Nos résidents parlaient peu, explique Simon Aubry, qui anime l’atelier. Certains ont des trous de mémoire. Or M. Benali, en passant devant son ancienne école, s’est mis à raconter ses bêtises d’enfant. Nous l’avons écouté pendant une heure ! »\n\nDepuis, les familles apportent des adresses et une bénévole note les histoires dans un cahier. Personne ne compte les kilomètres. Mme Roche, 91 ans, ne pédale d’ailleurs presque pas : elle s’arrête devant chaque vitrine.",
+      "source": "Magazine Horizons, rubrique « Santé »"
+     },
+     "qs": [
+      {
+       "q": "À quoi ce vélo sert-il avant tout ?",
+       "options": [
+        "À faire parler les résidents de leur passé",
+        "À faire bouger les personnes très âgées",
+        "À préparer les résidents à un vrai voyage",
+        "À distraire les familles lors des visites"
+       ],
+       "why": {
+        "en": "The residents « parlaient peu »; in front of his old school, M. Benali began to tell his childhood, and a volunteer writes the stories down. Exercise is welcome, but « ce n’était pas l’idée de départ ».",
+        "fr": "Les résidents « parlaient peu » ; devant son ancienne école, M. Benali s’est mis à raconter son enfance, et une bénévole note les histoires. L’exercice est utile, mais « ce n’était pas l’idée de départ »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "children and food",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "« J’en veux pas ! »",
+      "text": "Vers deux ans, beaucoup d’enfants refusent soudain les légumes, même ceux qu’ils mangeaient très bien la veille. C’est normal : à cet âge, on découvre le plaisir de dire non. Voici ce qui aide… et ce qui n’aide pas.\n\n• **Ne cachez pas les légumes dans la purée.** S’il s’en aperçoit, votre enfant se méfiera aussi de la purée.\n• **Oubliez la phrase « Si tu finis, tu auras du gâteau ».** Elle lui apprend que le légume est une punition et le gâteau un trésor.\n• **N’insistez pas, mais ne renoncez pas.** Il n’en veut pas ? Retirez l’assiette sans commentaire et servez le même légume la semaine suivante. Il faut parfois dix essais avant qu’un enfant accepte un goût.\n• **Mangez-en vous-même !** Un enfant regarde ce que font ses parents bien plus qu’il n’écoute ce qu’ils disent.",
+      "source": "Site de la ville, page « Familles »"
+     },
+     "qs": [
+      {
+       "q": "Votre fils de trois ans refuse les épinards. Que conseille cet article ?",
+       "options": [
+        "De lui en proposer à nouveau quelques jours plus tard",
+        "De les mélanger discrètement à un plat qu’il aime bien",
+        "De lui promettre un dessert s’il en goûte un peu",
+        "D’attendre qu’il soit plus grand pour en refaire"
+       ],
+       "why": {
+        "en": "One takes the plate away and serves « le même légume la semaine suivante », up to « dix essais ». Hiding the vegetable or promising « du gâteau » are the mistakes the article describes.",
+        "fr": "On retire l’assiette et on sert « le même légume la semaine suivante », jusqu’à « dix essais » s’il le faut. Cacher le légume ou promettre « du gâteau », ce sont les erreurs que décrit l’article."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "diploma through experience",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Vingt ans de cuisine, et enfin un diplôme",
+      "text": "À 48 ans, Kadiatou Sylla vient d’obtenir son diplôme de cuisinière. Pourtant, elle prépare les repas d’une école de Lille depuis vingt ans !\n\nEn France, une personne qui a de l’expérience peut demander un diplôme sans suivre de cours. Elle doit remplir un gros dossier sur son travail, puis passer devant un jury.\n\n« Faire à manger devant des inconnus ? Cela ne me faisait pas peur, raconte Kadiatou. Mais ce dossier ! J’y ai passé huit mois. Comment expliquer que je sais, à l’odeur, quand une sauce est prête ? Tout ce que je fais sans réfléchir, il fallait le mettre en phrases. » Heureusement, une conseillère l’a aidée à raconter une journée ordinaire, minute par minute.\n\nSon salaire va augmenter un peu, mais ce n’est pas sa plus grande fierté : « À la fin, une dame du jury m’a demandé ma recette de lentilles. Je l’ai raconté à toute la famille ! »",
+      "source": "Magazine Métiers et parcours"
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a été le plus difficile pour Kadiatou ?",
+       "options": [
+        "Décrire par écrit ses gestes de tous les jours",
+        "Cuisiner devant un jury qu’elle ne connaissait pas",
+        "Retourner en classe après vingt ans de travail",
+        "Trouver quelqu’un pour l’aider à remplir le dossier"
+       ],
+       "why": {
+        "en": "What she does « sans réfléchir », she had to « mettre en phrases »: it took her « huit mois ». Cooking in front of strangers « ne me faisait pas peur », she says.",
+        "fr": "Ce qu’elle fait « sans réfléchir », il fallait le « mettre en phrases » : cela lui a pris « huit mois ». Cuisiner devant des inconnus « ne me faisait pas peur », dit-elle."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "first winter",
+     "doc": {
+      "kind": "text",
+      "look": "post",
+      "title": "Mon premier hiver à Chicoutimi",
+      "meta": [
+       "Blog de Mehdi, mécanicien"
+      ],
+      "text": "Avant mon départ, tout le monde m’avait parlé du froid. J’avais donc acheté un gros manteau, des bottes et trois paires de gants, et je n’ai pas été surpris. On s’habitue, et la neige sous le soleil, je ne m’en lasse pas.\n\nEn revanche, personne ne m’avait raconté ce qui m’est arrivé le 12 janvier, à six heures du matin. Ma voiture avait disparu sous la neige. J’étais là, une pelle d’enfant à la main, quand trois personnes sont arrivées. Je ne les avais jamais vues. Elles n’ont rien demandé, elles ont creusé, elles ont poussé, et dix minutes plus tard, j’étais sur la route.\n\nJ’ai voulu leur offrir un café. « Une autre fois ! On a encore deux voitures à sortir avant d’aller travailler. »\n\nDepuis, j’ai une vraie pelle dans mon coffre. Et je ne m’en sers pas seulement pour moi."
+     },
+     "qs": [
+      {
+       "q": "Qu’est-ce qui a étonné Mehdi à Chicoutimi ?",
+       "options": [
+        "Des inconnus sont venus l’aider d’eux-mêmes.",
+        "Le froid était plus dur que dans les récits.",
+        "Ses voisins ont refusé de faire sa connaissance.",
+        "Les gens partaient au travail avant six heures."
+       ],
+       "why": {
+        "en": "Three people he had « jamais vues » dug out his car and « n’ont rien demandé ». As for the cold, he had been warned: « je n’ai pas été surpris ».",
+        "fr": "Trois personnes qu’il n’avait « jamais vues » ont dégagé sa voiture et « n’ont rien demandé ». Pour le froid, on l’avait prévenu : « je n’ai pas été surpris »."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 22 to 25",
+    "fr": "Questions 22 à 25"
+   },
+   "say": "Lisez cette lettre, ces articles et ce rapport, puis choisissez la bonne réponse.",
+   "items": [
+    {
+     "level": "B2",
+     "topic": "choice of school",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Mairie de Montreval, service des écoles",
+       "Le 22 mai",
+       "Objet : inscription de votre fille Yasmine"
+      ],
+      "text": "Madame, Monsieur,\n\nVous souhaitez que votre fille soit inscrite à l’école des Cèdres, alors que votre adresse dépend de l’école du Parc. Votre dossier, complet, nous est parvenu dans les délais et la commission l’a étudié le 14 mai.\n\nÀ l’appui de votre demande, vous indiquez que vous terminez tous deux votre travail à dix-huit heures et que l’école du Parc ferme ses portes à seize heures trente. La commission ne conteste pas cette difficulté. Elle observe toutefois qu’un accueil du soir, ouvert jusqu’à dix-huit heures trente, y sera mis en place dès la rentrée, ce que vous ne pouviez pas savoir au moment où vous nous avez écrit.\n\nDans ces conditions, il ne lui a pas paru nécessaire de vous accorder une dérogation. Les quelques places qui restent à l’école des Cèdres seront réservées aux enfants dont un frère ou une sœur y est déjà inscrit.\n\nSi votre situation comportait un élément nouveau, vous pourriez demander un second examen avant le 15 juin.\n\nVeuillez agréer, Madame, Monsieur, l’expression de nos salutations distinguées.\n\nLe service des écoles"
+     },
+     "qs": [
+      {
+       "q": "Pour quelle raison la commission a-t-elle refusé cette demande ?",
+       "options": [
+        "Le problème signalé par la famille va disparaître.",
+        "L’école des Cèdres n’a plus une seule place libre.",
+        "Les horaires de travail des parents restent à prouver.",
+        "La demande a été déposée trop tard pour être étudiée."
+       ],
+       "why": {
+        "en": "The parents feared the closing time of 16:30, but « un accueil du soir » will open « dès la rentrée »: they no longer need another school. The file arrived « dans les délais », and a few places remain at Les Cèdres.",
+        "fr": "Les parents craignaient la fermeture à seize heures trente, mais « un accueil du soir » ouvrira « dès la rentrée » : une autre école n’est plus nécessaire. Le dossier est arrivé « dans les délais » et il reste des places aux Cèdres."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "television advertising",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Qui a monté le son ?",
+      "text": "Le héros murmure un secret, vous tendez l’oreille, et soudain une voix joyeuse fait trembler les vitres pour vous vanter un yaourt. Vous cherchez la télécommande, persuadé que la chaîne triche.\n\nElle ne triche pas, assure Soraya Lemaire, acousticienne. Le niveau moyen des publicités est contrôlé : il doit être le même que celui des autres programmes. « Mes appareils le confirment. Ce sont nos oreilles qui protestent, et elles ont leurs raisons. »\n\nUn film, en effet, respire. Il alterne les cris et les confidences, les explosions et les silences ; son niveau moyen se calcule sur deux heures. Or, pour ne rien perdre des dialogues à voix basse, vous avez vous-même augmenté le volume. La publicité, elle, ne chuchote jamais : pendant trente secondes, tout y est dit avec la même énergie. Elle n’est donc pas plus forte que le film. Elle est plus forte que la scène qu’elle interrompt.\n\nEt l’agacement d’être coupé au mauvais moment ? Il n’arrange rien, admet la spécialiste. « Mais j’ai fait le test avec des gens que cela ne dérangeait pas du tout. Eux aussi ont attrapé la télécommande. »",
+      "source": "Magazine Horizons, rubrique « Sciences »"
+     },
+     "qs": [
+      {
+       "q": "D’après Soraya Lemaire, pourquoi la publicité nous semble-t-elle si forte ?",
+       "options": [
+        "Elle succède à des moments où l’on parlait bas.",
+        "Elle dépasse le niveau imposé aux programmes.",
+        "Elle nous irrite en coupant une scène importante.",
+        "Elle contient plus de cris et de bruits qu’un film."
+       ],
+       "why": {
+        "en": "It is « plus forte que la scène qu’elle interrompt », not than the film: you turned the sound up for « des dialogues à voix basse ». The irritation is not the cause: people whom it « ne dérangeait pas du tout » reacted in the same way.",
+        "fr": "Elle est « plus forte que la scène qu’elle interrompt », pas que le film : vous aviez monté le son pour « des dialogues à voix basse ». L’agacement n’est pas la cause : des gens que cela « ne dérangeait pas du tout » ont réagi de la même façon."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "robots at work",
+     "doc": {
+      "kind": "text",
+      "look": "plain",
+      "title": "Un an avec les robots : bilan du service de santé au travail",
+      "meta": [
+       "Entrepôt de la zone du Rhin, 210 salariés"
+      ],
+      "text": "**Ce qui a changé.** Depuis un an, des robots apportent les étagères aux préparateurs de commandes. Ceux-ci parcouraient auparavant une douzaine de kilomètres par jour ; ils travaillent désormais debout, au même poste.\n\n**Ce que nous attendions.** Les plaintes liées au dos et aux genoux ont nettement reculé, et les accidents dus aux chariots ont presque disparu. Sur ce point, les promesses ont été tenues.\n\n**Ce que nous n’attendions pas.** Les salariés ne nous consultent pourtant pas moins qu’avant. Ils nous parlent de leurs poignets, de leurs épaules, de leurs yeux. Le même geste revient toutes les vingt secondes, alors que la marche, si elle fatiguait, offrait aussi de courtes pauses.\n\n**Ce que disent les équipes.** Presque personne ne réclame le retour des chariots. Beaucoup regrettent, en revanche, de ne plus pouvoir régler eux-mêmes leur vitesse.\n\n**Ce que nous recommandons.** Faire changer les salariés de poste toutes les deux heures, leur permettre de ralentir l’arrivée des étagères, puis refaire le point dans six mois. L’outil n’est pas en cause : c’est l’organisation du travail qui n’a pas suivi."
+     },
+     "qs": [
+      {
+       "q": "Que montre ce bilan au sujet de la santé des salariés ?",
+       "options": [
+        "Certaines douleurs en ont remplacé d’autres.",
+        "Les accidents sont devenus plus nombreux.",
+        "La fatigue des équipes a presque disparu.",
+        "L’ancien système leur convenait davantage."
+       ],
+       "why": {
+        "en": "Backs and knees are better, but people do not consult « moins qu’avant »: now they speak « de leurs poignets, de leurs épaules, de leurs yeux ». Accidents, however, « ont presque disparu », and almost nobody wants the trolleys back.",
+        "fr": "Le dos et les genoux vont mieux, mais on ne consulte pas « moins qu’avant » : on parle maintenant « de leurs poignets, de leurs épaules, de leurs yeux ». Les accidents, eux, « ont presque disparu », et presque personne ne veut revenir aux chariots."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "cave and its copy",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "La main dans la grotte",
+      "meta": [
+       "Thomas, guide, raconte"
+      ],
+      "text": "Je fais visiter une grotte qui n’en est pas une. La vraie, trois cents mètres plus haut, est fermée depuis que le souffle des visiteurs a couvert ses peintures d’un voile vert. On en a construit une copie, fidèle au millimètre : même fraîcheur, même pénombre, mêmes chevaux.\n\nLongtemps, j’ai eu un peu honte de mon métier. Dans la vraie grotte, les gens baissaient la voix sans qu’on le leur demande. Dans la copie, ils plaisantent, ils téléphonent. « De toute façon, c’est du béton », m’a lancé un monsieur, appuyé contre un bison. Et je continuais à répéter qu’il ne fallait pas toucher, comme si cela avait encore un sens.\n\nUn matin de mars, une fillette aveugle est venue avec sa classe. Sur l’une des parois, il y a l’empreinte d’une main, laissée dans l’argile il y a vingt mille ans. J’ai hésité, puis j’ai guidé la petite jusqu’au mur. Elle a posé sa paume, doucement, doigt contre doigt. « Elle est comme la mienne, a-t-elle dit. C’était un enfant. » Les savants, eux, avaient mis des années à l’établir.\n\nLà-haut, je n’aurais jamais pu offrir cela à personne. Le soir même, j’ai décroché la pancarte « Ne pas toucher »."
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Thomas voit-il maintenant la copie d’un autre œil ?",
+       "options": [
+        "Elle autorise un contact impossible avec l’original.",
+        "Elle inspire enfin du respect à la plupart des visiteurs.",
+        "Elle a permis aux savants d’en apprendre davantage.",
+        "Elle est si fidèle que l’on ne pense plus à la vraie."
+       ],
+       "why": {
+        "en": "Thanks to the copy, a blind girl laid her hand on the print; in the real cave, « je n’aurais jamais pu offrir cela à personne ». So he took down the sign « Ne pas toucher ». Most visitors still joke and telephone.",
+        "fr": "Grâce à la copie, une fillette aveugle a posé sa main sur l’empreinte ; dans la vraie grotte, « je n’aurais jamais pu offrir cela à personne ». Il a donc enlevé la pancarte « Ne pas toucher ». Les visiteurs, eux, plaisantent toujours."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

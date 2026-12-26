@@ -157,6 +157,7 @@ function kindOf(page) {
     if (!second) return 'practice';
     const drills = second === 'grammar' || second === 'vocabulary';
     if (!third) return drills ? 'drill library' : `${second} library`;
+    if (third === 'exams') return 'exam series';
     if (second === 'listening') return third === 'dialogues' ? 'dialogue' : third === 'ear-training' ? 'ear training' : 'listening';
     return drills ? 'drill' : second;
   }

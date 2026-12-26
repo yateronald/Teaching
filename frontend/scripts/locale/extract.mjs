@@ -17,6 +17,7 @@ import { scan } from './scan.mjs';
 import { unitKey } from './keys.mjs';
 import { walk } from './walk.mjs';
 import { LANGS, modulesIn, openSite, readStore, root } from './load.mjs';
+import { loose, readSource, sourceIds } from '../exams/lib.mjs';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 /** Found in the code, but not words: keys, ids, codes. */
@@ -71,6 +72,10 @@ export async function extract() {
     walk(MISSIONS.map(m => [m.title, m.summary, m.brief, m.recipient]), cat, { same: true });
     walk(LISTENING.map(e => [e.format, e.summary]), cat, { same: true });
     walk(DICTATIONS.map(d => [d.subtitle, d.theme, d.focus]), cat, { same: true });
+    // The exam series: their themes are in the lists, their headings and explanations stay on the server.
+    const series = sourceIds().map(id => JSON.parse(loose(JSON.stringify(readSource(id)))));
+    walk(series.map(s => s.theme), cat);
+    walk(series.map(({ theme, ...paper }) => paper), add('practice/exams', 9, 'exams'));
     const { DAILY_WORDS, GENDER_NOUNS, PAIR_DECKS } = await load('games/words');
     const { EPISODES } = await load('games/story');
     walk(DAILY_WORDS, cat);

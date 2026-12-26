@@ -1,0 +1,90 @@
+{
+  "id": "dictation-brevet-13",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 13,
+  "seconds": 1200,
+  "theme": {
+    "en": "A portrait: a piano teacher and his pupil over the years",
+    "fr": "Un portrait : un professeur de piano et son élève au fil des ans"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a cobalt upright piano with thick cream and navy keys, a small coral metronome and an open music book with blank pages on top of it, an empty saffron armchair on the right beside a tall window, quiet late-afternoon light. One short headline in bold cream letters at the top: \"LE PIANO\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le vieux professeur de musique",
+  "text": "Tous les mercredis, | Linh grimpait bruyamment l’escalier, | et le vieux professeur | lui ouvrait poliment la porte. | Il ne grondait jamais. | Quand l’enfant accélérait imprudemment, | son maître levait un doigt | et attendait patiemment le silence. | « Écoute d’abord, | répétait-il constamment, | tes mains suivront. » | Elle recommençait, | évidemment. | Les années passèrent. | Un soir, | le vieil homme | ne put achever un morceau : | ses doigts, | engourdis par l’âge, | ne lui obéissaient plus. | Linh prit gentiment sa place au piano | et joua, | étonnamment calme, | la mélodie entière. | Il l’écoutait, | les yeux mi-clos. | À la dernière note, | il leva un doigt, | comme autrefois. | Non pour la corriger, | cette fois, | mais pour laisser au silence | le temps de répondre.",
+  "given": [
+    "Linh"
+  ],
+  "traps": [
+    {
+      "word": "bruyamment",
+      "why": {
+        "en": "The adjective is « bruyant », in -ant: the adverb ends in -amment, with an a and two m.",
+        "fr": "L’adjectif est « bruyant », en -ant : l’adverbe se termine par -amment, avec un a et deux m."
+      }
+    },
+    {
+      "word": "poliment",
+      "why": {
+        "en": "The adjective « poli » ends in a vowel: just add -ment. Do not write the e of the feminine « polie », nor two m.",
+        "fr": "L’adjectif « poli » se termine par une voyelle : on ajoute simplement -ment. On n’écrit ni le e du féminin « polie », ni deux m."
+      }
+    },
+    {
+      "word": "imprudemment",
+      "why": {
+        "en": "You hear -amment, but the adjective is « imprudent », in -ent: write -emment.",
+        "fr": "On entend -amment, mais l’adjectif est « imprudent », en -ent : il faut écrire -emment."
+      }
+    },
+    {
+      "word": "patiemment",
+      "why": {
+        "en": "The t is read like an s, as in « patient ». This adjective ends in -ent, so the adverb is written with an e: -emment.",
+        "fr": "Le t se prononce comme un s, comme dans « patient ». Cet adjectif est en -ent, donc l’adverbe s’écrit avec un e : -emment."
+      }
+    },
+    {
+      "word": "Écoute",
+      "why": {
+        "en": "This is the imperative of a verb in -er: with « tu », it has no s. « Tu écoutes », but « Écoute ! ».",
+        "fr": "C’est l’impératif d’un verbe en -er : à la personne « tu », il ne prend pas de s. « Tu écoutes », mais « Écoute ! »."
+      }
+    },
+    {
+      "word": "constamment",
+      "why": {
+        "en": "It comes from « constant », in -ant: -amment, with two m.",
+        "fr": "Il vient de « constant », en -ant : -amment, avec deux m."
+      }
+    },
+    {
+      "word": "évidemment",
+      "why": {
+        "en": "The sound is « a », but the adjective is « évident »: the e remains, and the m is doubled.",
+        "fr": "On entend un « a », mais l’adjectif est « évident » : le e reste, et le m est doublé."
+      }
+    },
+    {
+      "word": "gentiment",
+      "why": {
+        "en": "An exception: from « gentil », the l disappears and there is only one m.",
+        "fr": "C’est une exception : on part de « gentil », mais le l disparaît et il n’y a qu’un m."
+      }
+    },
+    {
+      "word": "étonnamment",
+      "why": {
+        "en": "Two n, as in « étonner » and « étonnant ». The adjective is in -ant: -amment.",
+        "fr": "Deux n, comme dans « étonner » et « étonnant ». L’adjectif est en -ant : -amment."
+      }
+    },
+    {
+      "word": "mi-clos",
+      "why": {
+        "en": "« Mi- » never changes and is joined with a hyphen. « Clos » already ends in a silent s, in the singular as in the plural.",
+        "fr": "« Mi- » est invariable et se joint au mot par un trait d’union. « Clos » se termine déjà par un s muet, au singulier comme au pluriel."
+      }
+    }
+  ]
+}

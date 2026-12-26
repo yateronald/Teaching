@@ -1,0 +1,81 @@
+{
+  "id": "dictation-c1-3",
+  "skill": "dictation",
+  "exam": "level",
+  "level": "C1",
+  "n": 3,
+  "seconds": 1080,
+  "theme": {
+    "en": "Old letters in an archive: two plant lovers and what they never said",
+    "fr": "De vieilles lettres dans des archives : deux amateurs de plantes et ce qu’ils n’ont jamais dit"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: a large open cream album with a pressed blue gentian flower and a small green fern laid flat on its pages, a neat stack of old envelopes tied with a coral ribbon, a saffron magnifying glass, a cobalt archive box with its lid off, soft warm desk light. One short headline in bold cream letters at the top: \"L’HERBIER\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Des mousses et des lichens",
+  "text": "En dépouillant les archives | du jardin botanique, | Wassila est tombée | sur une correspondance singulière. | Pendant trente ans, | Bastien, | botaniste de son état, | et Simon, | instituteur dans les Alpes, | se sont écrit chaque mois | sans s’être jamais rencontrés. | Les lettres qu’ils se sont envoyées | ne décrivent, | en apparence, | que des mousses et des lichens. | À mesure qu’on avance, | pourtant, | ces relevés minutieux | prennent un autre sens : | une fougère qu’on croyait morte | annonce une guérison, | des semis surpris par le gel | laissent deviner un deuil. | Ni l’un ni l’autre | ne se fût permis une confidence ; | ils herborisaient, | voilà tout. | Dans la dernière enveloppe, | celle que Simon n’a jamais ouverte, | Wassila a trouvé, | en guise d’adieu, | une gentiane séchée | dont le bleu avait à peine pâli.",
+  "given": ["Wassila", "Bastien", "Simon", "Alpes"],
+  "traps": [
+    {
+      "word": "correspondance",
+      "why": {
+        "en": "Two r’s, and the ending -ance, as in « correspondant ». English writes -ence: do not let it mislead you.",
+        "fr": "Deux r, et une terminaison en -ance, comme dans « correspondant ». L’anglais, qui écrit -ence, est ici un mauvais guide."
+      }
+    },
+    {
+      "word": "se sont écrit",
+      "why": {
+        "en": "One writes « à quelqu’un »: « se » is an indirect object, so the participle does not agree. Compare with « rencontrés », a little further on.",
+        "fr": "On écrit « à quelqu’un » : « se » est un complément indirect, le participe ne s’accorde donc pas. Comparez avec « rencontrés », juste après."
+      }
+    },
+    {
+      "word": "rencontrés",
+      "why": {
+        "en": "One meets « quelqu’un »: in « s’être rencontrés », « s’ » is a direct object placed before the verb. The participle agrees with the two men: masculine plural.",
+        "fr": "On rencontre « quelqu’un » : dans « s’être rencontrés », « s’ » est un complément direct placé avant le verbe. Le participe s’accorde avec les deux hommes : masculin pluriel."
+      }
+    },
+    {
+      "word": "envoyées",
+      "why": {
+        "en": "They sent what? « Les lettres », taken up by « qu’ » before the verb. The agreement is with the letters, feminine plural, and not with « ils ».",
+        "fr": "Ils se sont envoyé quoi ? « Les lettres », reprises par « qu’ » avant le verbe. L’accord se fait avec les lettres, au féminin pluriel, et non avec « ils »."
+      }
+    },
+    {
+      "word": "lichens",
+      "why": {
+        "en": "In this word of Greek origin, ch is pronounced k, as in « orchidée » or « chœur ». It is written ch all the same.",
+        "fr": "Dans ce mot d’origine grecque, ch se prononce k, comme dans « orchidée » ou « chœur ». Il s’écrit pourtant bien ch."
+      }
+    },
+    {
+      "word": "semis",
+      "why": {
+        "en": "« Un semis », a bed of young plants, has a silent s even in the singular. « Surpris », which goes with it, also keeps its s: its feminine is « surprise ».",
+        "fr": "« Un semis », un ensemble de jeunes plants, a un s muet même au singulier. « Surpris », qui l’accompagne, garde aussi son s : son féminin est « surprise »."
+      }
+    },
+    {
+      "word": "ne se fût permis",
+      "why": {
+        "en": "This literary form means « ne se serait permis ». « Fût » takes a circumflex accent, unlike the passé simple « il fut ». « Permis » ends in s: think of « permise ».",
+        "fr": "Ce tour littéraire équivaut à « ne se serait permis ». « Fût » prend un accent circonflexe, à la différence du passé simple « il fut ». « Permis » se termine par un s : pensez à « permise »."
+      }
+    },
+    {
+      "word": "ils herborisaient",
+      "why": {
+        "en": "« Herboriser » means to gather plants to study them. Like « herbe », it begins with a silent h, and the plural of the imparfait ends in -aient.",
+        "fr": "« Herboriser », c’est recueillir des plantes pour les étudier. Comme « herbe », le verbe commence par un h muet, et le pluriel de l’imparfait se termine par -aient."
+      }
+    },
+    {
+      "word": "pâli",
+      "why": {
+        "en": "« Pâlir » comes from « pâle » and keeps its circumflex accent. With « avoir » and no direct object, the participle does not change: « pâli ».",
+        "fr": "« Pâlir » vient de « pâle » et en garde l’accent circonflexe. Avec « avoir » et sans complément direct, le participe reste invariable : « pâli »."
+      }
+    }
+  ]
+}

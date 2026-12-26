@@ -11,6 +11,11 @@ import locale from './scripts/vite-locale.mjs'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [learnAccess(), learnCounts(), react(), locale(), copyPublicWithoutLearnMedia()],
+  server: {
+    // Tens of thousands of recordings, and the voices kept between two runs: watching them blocks the
+    // development site for minutes. After new recordings, restart `npm run dev` to hear them.
+    watch: { ignored: ['**/public/learn/audio/**', '**/.cache/**'] },
+  },
   build: {
     copyPublicDir: false,
   },

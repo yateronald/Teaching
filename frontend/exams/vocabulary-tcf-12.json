@@ -1,0 +1,145 @@
+{
+  "id": "vocabulary-tcf-12", "skill": "vocabulary", "exam": "tcf", "n": 12,
+  "seconds": 900,
+  "theme": { "en": "Plants left with a neighbour, a hotel unlike its photos, a sale celebrated too early and a hero of mythology", "fr": "Des plantes confiées à une voisine, un hôtel bien différent des photos, une vente fêtée trop tôt et un héros de la mythologie" },
+  "cover": "A very small, plain hotel made of cream and navy blocks, with one coral door, standing next to a big saffron picture frame; the picture in the frame shows the same hotel as a tall cobalt palace with a pool, a coral parasol and two palm trees. 3D matte geometric blocks and objects, navy, cobalt, coral, saffron and cream. One short headline in bold cream letters: \"SUR LA PHOTO\". No people, no logo, no other text.",
+  "parts": [
+    {
+      "title": { "en": "Questions 1 to 18", "fr": "Questions 1 à 18" },
+      "say": "Pour chaque question, choisissez la bonne réponse. Quand la phrase est divisée en quatre parties, une seule contient un mot mal choisi, par son sens ou par son registre : trouvez-la.",
+      "items": [
+        { "level": "A1", "topic": "animals", "qs": [ { "task": "gap",
+          "fr": "Mon oncle a une petite ferme. Il vend le lait de ses trois ___.",
+          "options": ["vaches", "poules", "canards", "lapins"],
+          "point": { "en": "Farm animals", "fr": "Les animaux de la ferme" },
+          "why": {
+            "en": "Milk comes from « les vaches ». « Les poules » live on a farm too, but they give eggs.",
+            "fr": "Le lait vient des « vaches ». Les « poules » vivent aussi à la ferme, mais elles donnent des œufs." } } ] },
+        { "level": "A1", "topic": "clothes", "qs": [ { "task": "error",
+          "fr": "[[Ce soir, au restaurant,]] [[Julien utilise]] [[une chemise blanche]] [[et une cravate bleue]].",
+          "answer": 1, "fix": "Julien porte",
+          "point": { "en": "Verbs for clothes", "fr": "Les verbes des vêtements" },
+          "why": {
+            "en": "For clothes, say « porter » or « mettre »: « il porte une chemise blanche ». You « utilisez » an object to do something: « utiliser un téléphone ».",
+            "fr": "Pour les vêtements, on dit « porter » ou « mettre » : « il porte une chemise blanche ». On « utilise » un objet pour faire quelque chose : « utiliser un téléphone »." } } ] },
+        { "level": "A1", "topic": "free time", "qs": [ { "task": "same",
+          "fr": "Karim **adore la natation**.",
+          "options": ["aime beaucoup nager", "aime beaucoup la nature", "aime beaucoup voyager", "aime beaucoup dessiner"],
+          "point": { "en": "Sports and free time", "fr": "Les sports et les loisirs" },
+          "why": {
+            "en": "« La natation » is the sport of people who « nagent », at the pool or in the sea. « La nature » looks like it, but it means trees, fields and mountains.",
+            "fr": "« La natation » est le sport des gens qui « nagent », à la piscine ou à la mer. « La nature » lui ressemble, mais ce sont les arbres, les champs, les montagnes." } } ] },
+
+        { "level": "A2", "topic": "celebrations", "qs": [ { "task": "situation",
+          "fr": "Louise vous invite à sa fête samedi, mais ce soir-là, vous travaillez. Vous lui répondez :",
+          "options": ["C’est gentil, mais je ne suis pas libre.", "C’est gentil, mais je ne suis pas gratuit.", "C’est gentil, mais je ne suis pas occupé.", "C’est gentil, mais je ne suis pas pressé."],
+          "point": { "en": "Saying no to an invitation", "fr": "Refuser une invitation" },
+          "why": {
+            "en": "A person who has time is « libre ». « Gratuit » is about the price: you pay nothing. « Occupé » is the opposite of « libre », so « pas occupé » would mean that you can come.",
+            "fr": "Une personne qui a du temps est « libre ». « Gratuit » parle du prix : on ne paie rien. « Occupé » est le contraire de « libre » : « pas occupé » voudrait dire que vous pouvez venir." } } ] },
+        { "level": "A2", "topic": "neighbours", "qs": [ { "task": "gap",
+          "fr": "Quand je pars en voyage, ma voisine ___ mes plantes : elles ont besoin d’eau tous les deux jours.",
+          "options": ["arrose", "mouille", "verse", "remplit"],
+          "point": { "en": "Helping a neighbour", "fr": "Aider un voisin" },
+          "why": {
+            "en": "« Arroser les plantes » is to give them the water they need. « Mouiller » is only to make something wet, and you « versez » the water, not the plants.",
+            "fr": "« Arroser les plantes », c’est leur donner l’eau qu’il leur faut. « Mouiller », c’est seulement rendre humide, et on « verse » l’eau, pas les plantes." } } ] },
+        { "level": "A2", "topic": "health", "qs": [ { "task": "error",
+          "fr": "[[Colette reste au lit :]] [[depuis hier soir,]] [[elle a 39 de chaleur]] [[et mal à la gorge]].",
+          "answer": 2, "fix": "elle a 39 de fièvre",
+          "point": { "en": "When you are ill", "fr": "Quand on est malade" },
+          "why": {
+            "en": "A person who is ill has « de la fièvre »: « 39 de fièvre ». « La chaleur » is for the weather or a fire: « la chaleur de l’été ».",
+            "fr": "Une personne malade a « de la fièvre » : « 39 de fièvre ». « La chaleur », c’est pour le temps ou pour un feu : « la chaleur de l’été »." } } ] },
+
+        { "level": "B1", "topic": "travel", "qs": [ { "task": "situation",
+          "fr": "Votre hôtel ne ressemblait pas du tout aux photos. Vous téléphonez à l’agence de voyages pour le signaler, sans vous fâcher :",
+          "options": ["Bonjour, je voudrais faire une réclamation.", "Bonjour, je voudrais faire une réservation.", "Bonjour, je voudrais faire une réclame.", "Dites donc, vous vous fichez de moi ?"],
+          "point": { "en": "Complaining politely", "fr": "Se plaindre poliment" },
+          "why": {
+            "en": "« Faire une réclamation » is to tell a company that you are not satisfied. « Une réclame » is an old word for an advertisement. « Vous vous fichez de moi » shows your anger, but it is familiar and rude.",
+            "fr": "« Faire une réclamation », c’est dire à une entreprise qu’on n’est pas satisfait. « Une réclame » est un vieux mot pour une publicité. « Vous vous fichez de moi » montre la colère, mais c’est familier et impoli." } } ] },
+        { "level": "B1", "topic": "town", "qs": [ { "task": "error",
+          "fr": "[[Sa location est idéale :]] [[le nouveau magasin de Karim]] [[se trouve juste en face]] [[de la gare]].",
+          "answer": 0, "fix": "Son emplacement est idéal",
+          "point": { "en": "A false friend: location", "fr": "Un faux ami : location" },
+          "why": {
+            "en": "The place where a shop stands is « son emplacement ». In French, « la location » is the fact of renting: « une location de voiture ». It is a trap for people who know English.",
+            "fr": "L’endroit où se trouve un magasin est « son emplacement ». En français, « la location », c’est le fait de louer : « une location de voiture ». Le piège vient de l’anglais." } } ] },
+        { "level": "B1", "topic": "work", "qs": [ { "task": "gap",
+          "fr": "Après une période d’___ de deux mois, Julien a été définitivement embauché.",
+          "options": ["essai", "épreuve", "examen", "expérience"],
+          "point": { "en": "A work contract", "fr": "Le contrat de travail" },
+          "why": {
+            "en": "« La période d’essai » comes at the beginning of a contract: the employer and the employee see if they suit each other. « Une épreuve » is a part of an exam or a hard moment in life.",
+            "fr": "« La période d’essai » est le début du contrat : l’employeur et le salarié voient s’ils se conviennent. « Une épreuve » est une partie d’un examen ou un moment difficile de la vie." } } ] },
+
+        { "level": "B2", "topic": "media", "qs": [ { "task": "same",
+          "fr": "L’entreprise de transport **a démenti** la suppression de sa ligne de nuit, annoncée la veille sur les réseaux sociaux.",
+          "options": ["a nié", "a confirmé", "a regretté", "a relayé"],
+          "point": { "en": "Following the news", "fr": "Suivre l’information" },
+          "why": {
+            "en": "« Démentir » a piece of news is to say in public that it is false. « Relayer » it is to pass it on, as people did the day before.",
+            "fr": "« Démentir » une nouvelle, c’est déclarer publiquement qu’elle est fausse. La « relayer », c’est la faire circuler, comme les internautes l’ont fait la veille." } } ] },
+        { "level": "B2", "topic": "business", "qs": [ { "task": "situation",
+          "fr": "Au chantier naval, un client semble séduit par un voilier, mais il n’a rien signé. Votre associée veut déjà fêter la vente. Vous la retenez :",
+          "options": ["Ne vendons pas la peau de l’ours !", "Prenons le taureau par les cornes !", "Arrêtons de noyer le poisson !", "Évitons de chercher la petite bête !"],
+          "point": { "en": "Phrases with animals", "fr": "Les expressions animalières" },
+          "why": {
+            "en": "« Vendre la peau de l’ours avant de l’avoir tué » is to count on a success that is not certain yet. « Prendre le taureau par les cornes » is to face a problem, « noyer le poisson » is to blur a subject, « chercher la petite bête » is to look for tiny faults.",
+            "fr": "« Vendre la peau de l’ours avant de l’avoir tué », c’est compter sur un succès qui n’est pas encore sûr. « Prendre le taureau par les cornes », c’est affronter un problème, « noyer le poisson », c’est embrouiller un sujet, « chercher la petite bête », c’est chercher de minuscules défauts." } } ] },
+        { "level": "B2", "topic": "negotiation", "qs": [ { "task": "error",
+          "fr": "[[Après dix heures de discussions,]] [[la direction et les salariés]] [[sont enfin parvenus]] [[à une compromission]].",
+          "answer": 3, "fix": "à un compromis",
+          "point": { "en": "Compromis or compromission", "fr": "Compromis ou compromission" },
+          "why": {
+            "en": "« Un compromis » is an agreement in which each side gives up something. « Une compromission » is an agreement one should be ashamed of, against one’s own principles.",
+            "fr": "« Un compromis » est un accord où chacun cède un peu. « Une compromission » est un arrangement dont on devrait avoir honte, contraire à ses propres principes." } } ] },
+
+        { "level": "C1", "topic": "administration", "qs": [ { "task": "gap",
+          "fr": "Il ___ au voyageur de vérifier la validité de son passeport : l’agence décline toute responsabilité en la matière.",
+          "options": ["incombe", "s’agit", "résulte", "s’avère"],
+          "point": { "en": "Formal impersonal phrases", "fr": "Les tournures impersonnelles soutenues" },
+          "why": {
+            "en": "« Il incombe à quelqu’un de… »: it is that person’s duty. « Il s’agit de » can give an instruction too, but never with « à » and a person: « il s’agit de vérifier son passeport ».",
+            "fr": "« Il incombe à quelqu’un de… » : c’est à lui de le faire, c’est sa charge. « Il s’agit de » peut aussi donner une consigne, mais jamais avec « à » et une personne : « il s’agit de vérifier son passeport »." } } ] },
+        { "level": "C1", "topic": "crafts", "qs": [ { "task": "error",
+          "fr": "[[Depuis trois générations,]] [[ces charpentiers de marine]] [[perpètrent un savoir-faire]] [[que peu d’ateliers maîtrisent encore]].",
+          "answer": 2, "fix": "perpétuent un savoir-faire",
+          "point": { "en": "Perpétuer or perpétrer", "fr": "Perpétuer ou perpétrer" },
+          "why": {
+            "en": "« Perpétuer » is to make something last: a tradition, a memory, a skill. « Perpétrer » means to commit, and it is only said of a crime: « perpétrer un vol, un crime ».",
+            "fr": "« Perpétuer », c’est faire durer : une tradition, un souvenir, un savoir-faire. « Perpétrer » veut dire commettre, et ne se dit que d’un acte criminel : « perpétrer un vol, un crime »." } } ] },
+        { "level": "C1", "topic": "public services", "qs": [ { "task": "situation",
+          "fr": "Il manque une attestation à une demande de subvention ; l’association peut encore vous la fournir. Vous lui écrivez au nom de l’administration :",
+          "options": ["Votre dossier, incomplet, ne peut être instruit en l’état.", "Votre dossier, incomplet, a été définitivement classé sans suite.", "Votre dossier, incomplet, sera traité toutes affaires cessantes.", "Votre dossier, incomplet, nous reste sur les bras pour le moment."],
+          "point": { "en": "Administrative language", "fr": "La langue administrative" },
+          "why": {
+            "en": "« Instruire un dossier » is to examine it. « En l’état », as it is now: the missing paper can still arrive. « Classé sans suite » closes the matter, « toutes affaires cessantes » means at once, before everything else, and « rester sur les bras » is familiar.",
+            "fr": "« Instruire un dossier », c’est l’examiner. « En l’état » veut dire tel qu’il est aujourd’hui : la pièce peut encore arriver. « Classé sans suite » ferme l’affaire, « toutes affaires cessantes » signifie tout de suite, avant le reste, et « rester sur les bras » est familier." } } ] },
+
+        { "level": "C2", "topic": "mythology", "qs": [ { "task": "same",
+          "fr": "En acceptant ce poste, Idriss savait qu’il lui faudrait **nettoyer les écuries d’Augias**.",
+          "options": ["mettre fin à d’anciens abus", "vivre sous une menace constante", "recommencer sans fin la même tâche", "renflouer une caisse sans fond"],
+          "point": { "en": "Allusions to mythology", "fr": "Les allusions mythologiques" },
+          "why": {
+            "en": "Hercules had to clean stables that nobody had touched for thirty years: the phrase is said of a place full of old disorder and dishonest habits. The task that always starts again is « le rocher de Sisyphe », the constant threat « l’épée de Damoclès », the bottomless pit « le tonneau des Danaïdes ».",
+            "fr": "Hercule dut nettoyer des écuries que personne n’avait lavées depuis trente ans : l’expression vise un lieu plein de vieux désordres et de pratiques malhonnêtes. La tâche toujours recommencée, c’est « le rocher de Sisyphe », la menace constante « l’épée de Damoclès », le gouffre sans fond « le tonneau des Danaïdes »." } } ] },
+        { "level": "C2", "topic": "animal care", "qs": [ { "task": "same",
+          "fr": "À la clinique vétérinaire, Colette a trouvé comment **obvier à** cet inconvénient.",
+          "options": ["parer à", "tirer parti de", "se résigner à", "rendre compte de"],
+          "point": { "en": "Rare verbs", "fr": "Les verbes rares" },
+          "why": {
+            "en": "« Obvier à » a danger or a drawback is to take steps so that it does not happen, like « parer à ». The verb is rare, but it is still found in reports and legal texts.",
+            "fr": "« Obvier à » un danger ou à un inconvénient, c’est prendre des mesures pour qu’il ne se produise pas, comme « parer à ». Le verbe est rare, mais on le lit encore dans les rapports et les textes de droit." } } ] },
+        { "level": "C2", "topic": "economy", "qs": [ { "task": "same",
+          "fr": "En trois ans, l’entreprise de Julien s’est imposée sur le marché breton **sans coup férir**.",
+          "options": ["sans rencontrer de résistance", "au terme d’une lutte acharnée", "sans enfreindre une seule règle", "à la surprise de ses rivaux"],
+          "point": { "en": "Literary phrases", "fr": "Les locutions littéraires" },
+          "why": {
+            "en": "« Férir » is an old verb that means to strike. « Sans coup férir »: without having to strike a blow, so without a fight. « Au terme d’une lutte acharnée » says exactly the opposite.",
+            "fr": "« Férir » est un vieux verbe qui veut dire frapper. « Sans coup férir » : sans avoir à donner un seul coup, donc sans combat. « Au terme d’une lutte acharnée » dit exactement le contraire." } } ] }
+      ]
+    }
+  ]
+}

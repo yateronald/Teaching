@@ -1,0 +1,88 @@
+{
+  "id": "dictation-brevet-3",
+  "skill": "dictation",
+  "exam": "brevet",
+  "level": "B2",
+  "n": 3,
+  "seconds": 1200,
+  "theme": {
+    "en": "A family story: treasures in the attic on a rainy day",
+    "fr": "Un récit de famille : les trésors du grenier un jour de pluie"
+  },
+  "cover": "3D matte geometric blocks and objects on a deep navy background: the inside of an attic with thick cream beams forming a triangle, a round cobalt window with a few smooth raindrops on it, an open coral trunk full of a straw hat, a spinning top and rolled papers, a small toy theatre with saffron curtains on two wooden chairs, soft warm lamp light. One short headline in bold cream letters at the top: \"LE GRENIER\". The lower left corner stays empty. No people, no logo, no exam name, no other text.",
+  "title": "Le grenier",
+  "text": "La pluie battait les vitres | depuis le matin. | Privés de jardin, | Yasmine et son frère Mehdi | grimpèrent au grenier, | où leurs grands-parents | conservaient mille souvenirs. | Des jouets cassés, | des journaux froissés | et des chapeaux de paille | débordaient des vieux coffres. | Les enfants ôtèrent leurs chaussures, | puis leur curiosité fit le reste. | Derrière des tableaux retournés, | Mehdi découvrit deux marionnettes. | Leurs habits étaient troués, | mais leur sourire | séduisit aussitôt les explorateurs. | « Elles nous attendaient », | murmura Yasmine. | Un rideau, | deux chaises | et quelques ficelles | leur suffirent pour bâtir un théâtre. | D’en bas, | leur mère leur cria | que le repas était servi. | Personne ne lui répondit : | le spectacle commençait.",
+  "given": ["Yasmine", "Mehdi"],
+  "traps": [
+    {
+      "word": "Privés",
+      "why": {
+        "en": "Who cannot go into the garden? Yasmine and her brother, who are named just after. A girl and a boy together: the participle is masculine plural.",
+        "fr": "Qui est privé de jardin ? Yasmine et son frère, nommés juste après. Une fille et un garçon ensemble : le participe se met au masculin pluriel."
+      }
+    },
+    {
+      "word": "leurs grands-parents",
+      "why": {
+        "en": "« Leurs » comes before a plural noun: the grandparents of the two children. In « grands-parents », both words take an s.",
+        "fr": "« Leurs » est placé devant un nom au pluriel : ce sont les grands-parents des deux enfants. Dans « grands-parents », les deux mots prennent un s."
+      }
+    },
+    {
+      "word": "mille souvenirs",
+      "why": {
+        "en": "The number « mille » never takes an s, even when it only means “a great many”. The noun that follows is plural: « souvenirs ».",
+        "fr": "Le nombre « mille » ne prend jamais de s, même quand il veut simplement dire « beaucoup de ». Le nom qui suit, lui, est au pluriel : « souvenirs »."
+      }
+    },
+    {
+      "word": "journaux",
+      "why": {
+        "en": "Most nouns in -al have a plural in -aux, without an e: « un journal, des journaux ». Nouns in -eau, like « chapeau » and « tableau », keep their e: « des chapeaux ».",
+        "fr": "La plupart des noms en -al font leur pluriel en -aux, sans e : « un journal, des journaux ». Les noms en -eau, comme « chapeau » et « tableau », gardent leur e : « des chapeaux »."
+      }
+    },
+    {
+      "word": "débordaient",
+      "why": {
+        "en": "The verb has three subjects: « des jouets », « des journaux » and « des chapeaux ». It is plural, -aient, even if the nearest word, « paille », is singular.",
+        "fr": "Le verbe a trois sujets : « des jouets », « des journaux » et « des chapeaux ». Il est au pluriel, -aient, même si le mot le plus proche, « paille », est au singulier."
+      }
+    },
+    {
+      "word": "leur curiosité",
+      "why": {
+        "en": "Two children, but only one curiosity: « leur » has no s. The verb proves it, because « fit » is singular. With several things, you write « leurs », as in « leurs chaussures ».",
+        "fr": "Il y a deux enfants, mais une seule curiosité : « leur » ne prend pas de s. Le verbe le prouve, car « fit » est au singulier. Pour plusieurs choses, on écrit « leurs », comme dans « leurs chaussures »."
+      }
+    },
+    {
+      "word": "retournés",
+      "why": {
+        "en": "It is the paintings that are turned round: « des tableaux retournés ». The noun is masculine plural, and so is the participle.",
+        "fr": "Ce sont les tableaux qui sont retournés. Le nom est au masculin pluriel, le participe aussi."
+      }
+    },
+    {
+      "word": "Elles nous attendaient",
+      "why": {
+        "en": "Yasmine is speaking of the two puppets: « elles » and the verb are plural. « Nous » is not the subject here, it is the object: the verb does not end in -ions.",
+        "fr": "Yasmine parle des deux marionnettes : « elles » et le verbe sont au pluriel. « Nous » n’est pas le sujet, mais le complément : le verbe ne se termine donc pas par -ions."
+      }
+    },
+    {
+      "word": "leur suffirent",
+      "why": {
+        "en": "In front of a verb, « leur » means “to them” and never takes an s. Replace it with the singular: « lui suffirent ».",
+        "fr": "Devant un verbe, « leur » veut dire « à eux » et ne prend jamais de s. On peut le remplacer par le singulier : « lui suffirent »."
+      }
+    },
+    {
+      "word": "leur mère leur cria",
+      "why": {
+        "en": "The first « leur » is a possessive: there is one mother, so no s. The second one is a pronoun, “to them”: before a verb, it never changes.",
+        "fr": "Le premier « leur » est un possessif : il y a une seule mère, donc pas de s. Le second est un pronom, « à eux » : devant un verbe, il est invariable."
+      }
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+ "id": "vocabulary-tef-3",
+ "skill": "vocabulary",
+ "exam": "tef",
+ "n": 3,
+ "seconds": 900,
+ "theme": {
+  "en": "The title of a novel, a season picking tomatoes, a CV with a strange date, a request for a potter’s kiln",
+  "fr": "Le titre d’un roman, une saison de tomates, un CV à la date étrange, une demande pour un four de potier"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a thick open book of cream paper blocks standing upright, a clean rectangular gap where several pages have been taken out, the removed block of pages lying beside it tied with a coral ribbon, a cobalt pencil and a saffron eraser in front, soft studio light, all pages blank. One short headline at the top in bold cream letters: \"CHAPITRE SUPPRIMÉ\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "phone call",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Allô, bonjour ! Ne ___ pas, je vous passe le service des ressources humaines.",
+       "options": [
+        "quittez",
+        "laissez",
+        "finissez",
+        "sortez"
+       ],
+       "point": {
+        "en": "On the phone",
+        "fr": "Au téléphone"
+       },
+       "why": {
+        "en": "« Ne quittez pas » is what one says on the phone to ask somebody to wait: « je vous passe » another person. « Laisser » needs something after it: « laisser un message ».",
+        "fr": "« Ne quittez pas » : on le dit au téléphone pour demander d’attendre, avant de « passer » une autre personne. « Laisser » demande un complément : « laisser un message »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "sunset",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "En juin, on monte sur la colline vers 22 heures pour regarder le ___ du soleil.",
+       "options": [
+        "coucher",
+        "lever",
+        "départ",
+        "retour"
+       ],
+       "point": {
+        "en": "The day and the sun",
+        "fr": "La journée et le soleil"
+       },
+       "why": {
+        "en": "« Vers 22 heures », the day ends: it is « le coucher du soleil ». « Le lever du soleil » is in the morning.",
+        "fr": "« Vers 22 heures », la journée finit : c’est « le coucher du soleil ». « Le lever du soleil », c’est le matin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "dinner",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les assiettes sont dans le placard. Tomás, tu peux ___ la table, s’il te plaît ?",
+       "options": [
+        "mettre",
+        "porter",
+        "prendre",
+        "poser"
+       ],
+       "point": {
+        "en": "Everyday uses of mettre",
+        "fr": "Les emplois de mettre"
+       },
+       "why": {
+        "en": "« Mettre la table » is to put the plates, the glasses and the forks on it before the meal. « Porter la table » would be to carry it to another place.",
+        "fr": "« Mettre la table », c’est y placer les assiettes, les verres et les couverts avant le repas. « Porter la table », ce serait la déplacer."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "exam",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Romain a ___ son examen hier ; il saura dans un mois s’il est reçu.",
+       "options": [
+        "passé",
+        "réussi",
+        "raté",
+        "corrigé"
+       ],
+       "point": {
+        "en": "A false friend: passer un examen",
+        "fr": "Un faux ami : passer un examen"
+       },
+       "why": {
+        "en": "« Passer un examen » is only to take it. Romain does not know the result yet, « il saura dans un mois »: nobody can say that he « a réussi » or « a raté » it.",
+        "fr": "« Passer un examen », c’est seulement s’y présenter. Romain ne connaît pas encore le résultat, « il saura dans un mois » : on ne peut pas dire qu’il l’« a réussi » ou « raté »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "email",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Je n’arrive pas à ouvrir la pièce ___ : peux-tu me renvoyer ton courriel ?",
+       "options": [
+        "jointe",
+        "liée",
+        "ajoutée",
+        "adjointe"
+       ],
+       "point": {
+        "en": "The words of email",
+        "fr": "Les mots du courriel"
+       },
+       "why": {
+        "en": "A file sent with an email is « une pièce jointe ». « Adjointe » looks like it, but it is said of a person who helps the head: « la directrice adjointe ».",
+        "fr": "Le fichier envoyé avec un courriel s’appelle « une pièce jointe ». « Adjointe » lui ressemble, mais se dit d’une personne qui aide un responsable : « la directrice adjointe »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "family",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Mon petit frère a fini par ___ que c’était lui qui avait mangé le gâteau : « Pardon, il était trop bon ! »",
+       "options": [
+        "avouer",
+        "nier",
+        "reprocher",
+        "ordonner"
+       ],
+       "point": {
+        "en": "Verbs of speech",
+        "fr": "Les verbes de parole"
+       },
+       "why": {
+        "en": "« Avouer » is to say that one has done something wrong: his « Pardon » shows it. « Nier » is the opposite: to say « ce n’est pas moi ».",
+        "fr": "« Avouer », c’est dire que l’on a fait quelque chose de mal : son « Pardon » le montre. « Nier », c’est le contraire : dire « ce n’est pas moi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "press",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La victoire du lycée professionnel au concours de robots fait la ___ du journal régional ce matin.",
+       "options": [
+        "une",
+        "page",
+        "tête",
+        "presse"
+       ],
+       "point": {
+        "en": "The front page",
+        "fr": "La première page du journal"
+       },
+       "why": {
+        "en": "« La une » is the first page of a newspaper, page number one; « faire la une » is to be the main news. « Faire la tête » is to be in a bad mood and not speak.",
+        "fr": "« La une », c’est la première page du journal, la page numéro un ; « faire la une », c’est être la grande nouvelle du jour. « Faire la tête », c’est bouder."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "recruitment",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Une date a mis la ___ à l’oreille de la recruteuse : le diplôme était plus ancien que l’école.",
+       "options": [
+        "puce",
+        "mouche",
+        "guêpe",
+        "fourmi"
+       ],
+       "point": {
+        "en": "Expressions with animals",
+        "fr": "Les expressions avec des animaux"
+       },
+       "why": {
+        "en": "« Mettre la puce à l’oreille de quelqu’un » is to make this person suspicious. The other insects live in other expressions: « quelle mouche l’a piqué ? », « avoir des fourmis dans les jambes ».",
+        "fr": "« Mettre la puce à l’oreille de quelqu’un », c’est éveiller ses soupçons. Les autres insectes ont leurs expressions : « quelle mouche l’a piqué ? », « avoir des fourmis dans les jambes »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "two lives",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Infirmier la nuit, étudiant en droit le jour, Ousmane mène ses deux vies de ___.",
+       "options": [
+        "front",
+        "face",
+        "force",
+        "biais"
+       ],
+       "point": {
+        "en": "Expressions with mener",
+        "fr": "Les expressions avec mener"
+       },
+       "why": {
+        "en": "« Mener de front » two activities is to do both during the same period, like Ousmane. « De force » means against somebody’s will, « de biais » means at an angle.",
+        "fr": "« Mener de front » deux activités, c’est les faire pendant la même période, comme Ousmane. « De force » veut dire contre la volonté de quelqu’un, « de biais », en diagonale."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "speech",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le discours du directeur était ___ : il sautait d’un sujet à l’autre, et la salle a vite perdu le fil.",
+       "options": [
+        "décousu",
+        "ampoulé",
+        "convenu",
+        "monotone"
+       ],
+       "point": {
+        "en": "Judging a speech",
+        "fr": "Juger un discours"
+       },
+       "why": {
+        "en": "« Il sautait d’un sujet à l’autre »: a speech without links, like a garment whose seams have opened, is « décousu ». « Ampoulé » is said of a style that is too grand, « convenu » of ideas that surprise nobody.",
+        "fr": "« Il sautait d’un sujet à l’autre » : un discours sans lien, comme un vêtement dont la couture a lâché, est « décousu ». « Ampoulé » se dit d’un style trop solennel, « convenu » d’idées qui ne surprennent personne."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "plant science",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Après dix ans de croisements, une équipe a mis ___ un blé qui résiste à la sécheresse.",
+       "options": [
+        "au point",
+        "à jour",
+        "au clair",
+        "en cause"
+       ],
+       "point": {
+        "en": "Mettre au point or mettre à jour",
+        "fr": "Mettre au point ou mettre à jour"
+       },
+       "why": {
+        "en": "« Mettre au point » a method, a machine or a plant is to create it after many tries: « dix ans de croisements ». « Mettre à jour » is to bring something up to date, a list or a program.",
+        "fr": "« Mettre au point » une méthode, une machine ou une plante, c’est la créer après de nombreux essais : « dix ans de croisements ». « Mettre à jour », c’est actualiser une liste ou un logiciel."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "proofreading",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La correctrice a barré l’adjectif dans « un hasard ___ » : un hasard l’est toujours, par définition.",
+       "options": [
+        "fortuit",
+        "heureux",
+        "fâcheux",
+        "curieux"
+       ],
+       "point": {
+        "en": "Saying the same thing twice",
+        "fr": "Le pléonasme"
+       },
+       "why": {
+        "en": "« Fortuit » means « dû au hasard »: « un hasard fortuit » says the same thing twice. A « hasard » may be « heureux » or « fâcheux », but it is not always so.",
+        "fr": "« Fortuit » signifie « dû au hasard » : « un hasard fortuit » dit deux fois la même chose. Un hasard peut être « heureux » ou « fâcheux », mais il ne l’est pas toujours."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "airport",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Il s’en est ___ de peu que Nadia ne manque son avion : on refermait la porte derrière elle.",
+       "options": [
+        "fallu",
+        "tenu",
+        "passé",
+        "resté"
+       ],
+       "point": {
+        "en": "A formal impersonal phrase",
+        "fr": "Une tournure impersonnelle soutenue"
+       },
+       "why": {
+        "en": "« Il s’en est fallu de peu que… » comes from « falloir »: it almost happened. Nadia caught her plane, but only just. « S’en tenir à » exists too, with another meaning: not to go further.",
+        "fr": "« Il s’en est fallu de peu que… » vient de « falloir » : cela a failli arriver. Nadia a eu son avion, mais de justesse. « S’en tenir à » existe aussi, avec un autre sens : ne pas aller plus loin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "workshop",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sans jamais hausser le ton, la vieille menuisière ___ ses conseils aux apprentis.",
+       "options": [
+        "prodigue",
+        "promulgue",
+        "profère",
+        "perpètre"
+       ],
+       "point": {
+        "en": "A precise verb for faire or donner",
+        "fr": "Un verbe précis pour faire ou donner"
+       },
+       "why": {
+        "en": "« Prodiguer » advice or care is to give it generously. One « profère » threats or insults, « promulgue » a law and « perpètre » a crime.",
+        "fr": "« Prodiguer » des conseils ou des soins, c’est les donner généreusement. On « profère » des menaces ou des injures, on « promulgue » une loi, on « perpètre » un crime."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte en entier, puis choisissez ce qui convient à la place de chaque numéro.",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "farm work",
+     "doc": {
+      "kind": "text",
+      "look": "ad",
+      "title": "Deux saisonniers recherchés",
+      "text": "L’exploitation maraîchère du Grand Pré cherche deux personnes, du 2 mai au 30 septembre, pour la ____ (1) des tomates et des courgettes. Contrat à durée ____ (2), trente-cinq heures par semaine, du lundi au vendredi. Le travail commence à six heures, avant les grosses chaleurs. L’expérience est un plus, mais nous formons aussi les débutants. Une chambre est disponible sur place. Envoyez votre CV ou passez nous voir un matin, avant onze heures."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "récolte",
+        "recette",
+        "réserve",
+        "réduction"
+       ],
+       "point": {
+        "en": "Look-alike words: récolte, recette",
+        "fr": "Des mots qui se ressemblent : récolte, recette"
+       },
+       "why": {
+        "en": "In summer, tomatoes are ripe and must be picked: this is « la récolte ». « Une recette » tells you how to cook them.",
+        "fr": "L’été, les tomates sont mûres et il faut les ramasser : c’est « la récolte ». « Une recette » explique comment les cuisiner."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "déterminée",
+        "indéterminée",
+        "définitive",
+        "illimitée"
+       ],
+       "point": {
+        "en": "The words of a work contract",
+        "fr": "Les mots du contrat de travail"
+       },
+       "why": {
+        "en": "The job goes « du 2 mai au 30 septembre »: the end is known, so the contract is « à durée déterminée ». A contract « à durée indéterminée » has no end date.",
+        "fr": "Le travail va « du 2 mai au 30 septembre » : on connaît la fin, le contrat est donc « à durée déterminée ». Un contrat « à durée indéterminée » n’a pas de date de fin."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "publishing",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Un titre contre un chapitre",
+      "text": "Fatou tenait à son titre ; la maison d’édition le jugeait invendable. Après trois semaines d’échanges courtois mais stériles, chacune a fini par faire une ____ (1) : la romancière garde son titre et renonce à son premier chapitre. « Dans une négociation, il faut savoir ce que l’on ne cédera jamais, et lâcher du ____ (2) sur le reste », résume l’éditrice. Le livre paraîtra en mars. Quant au chapitre supprimé, les curieux pourront le lire en ligne."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "concession",
+        "confidence",
+        "convention",
+        "conclusion"
+       ],
+       "point": {
+        "en": "The words of negotiation",
+        "fr": "Les mots de la négociation"
+       },
+       "why": {
+        "en": "Each side gives up something: the publisher accepts the title, the novelist « renonce à son premier chapitre ». This is « faire une concession ». « Faire une confidence » is to tell a secret.",
+        "fr": "Chacune abandonne quelque chose : l’éditrice accepte le titre, la romancière « renonce à son premier chapitre ». C’est « faire une concession ». « Faire une confidence », c’est raconter un secret."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "lest",
+        "poids",
+        "fil",
+        "plomb"
+       ],
+       "point": {
+        "en": "Giving way a little: lâcher du lest",
+        "fr": "Céder un peu : lâcher du lest"
+       },
+       "why": {
+        "en": "« Le lest » is the weight that a balloon throws out to rise again: « lâcher du lest » is to give way on some points in order to keep the main thing. French does not say « lâcher du poids » in this sense.",
+        "fr": "« Le lest », c’est le poids qu’un ballon jette pour remonter : « lâcher du lest », c’est céder sur certains points pour garder l’essentiel. Dans ce sens, on ne dit pas « lâcher du poids »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "public aid",
+     "doc": {
+      "kind": "text",
+      "look": "letter",
+      "title": "",
+      "meta": [
+       "Objet : Aide à l’équipement des ateliers d’artisanat"
+      ],
+      "text": "Madame,\n\nVotre demande d’aide à l’achat d’un four de potier nous est parvenue le 4 mars. Nous avons le regret de vous informer qu’elle ne peut être ____ (1) en l’état, plusieurs pièces faisant défaut, notamment le devis du fournisseur et l’attestation d’assurance. Vous disposez de trente jours pour nous les adresser, le cachet de la poste faisant ____ (2). Passé ce délai, votre demande sera classée sans suite.\n\nVeuillez recevoir, Madame, nos salutations distinguées."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "instruite",
+        "statuée",
+        "délibérée",
+        "plaidée"
+       ],
+       "point": {
+        "en": "How an office deals with a request",
+        "fr": "Le traitement d’une demande"
+       },
+       "why": {
+        "en": "An office « instruit » a request: it studies the papers before it decides. « Statuer » and « délibérer » cannot be used like this: one says « statuer sur une demande », « délibérer sur une question ».",
+        "fr": "Une administration « instruit » une demande : elle en étudie les pièces avant de décider. « Statuer » et « délibérer » ne s’emploient pas ainsi : on dit « statuer sur une demande », « délibérer sur une question »."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "foi",
+        "loi",
+        "date",
+        "acte"
+       ],
+       "point": {
+        "en": "A set phrase of official letters",
+        "fr": "Une formule des courriers officiels"
+       },
+       "why": {
+        "en": "« Faire foi » is to be the proof: the date printed by the post office shows that the letter left in time. « Faire loi » is to have the force of a law, « faire date » is to mark an era.",
+        "fr": "« Faire foi », c’est servir de preuve : la date du cachet montre que le courrier est parti à temps. « Faire loi », c’est avoir la force d’une loi ; « faire date », c’est marquer son époque."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "id": "grammar-tef-11",
+ "skill": "grammar",
+ "exam": "tef",
+ "n": 11,
+ "seconds": 900,
+ "theme": {
+  "en": "A neighbourhood library, a student residence, a circus troupe and a marina: negation, pronouns, conditions and literary forms",
+  "fr": "Une bibliothèque de quartier, une résidence universitaire, une troupe de cirque et un port de plaisance : négation, pronoms, condition et tournures littéraires"
+ },
+ "cover": "3D matte geometric blocks and objects on a deep navy background: a sleek coral otter made of smooth rounded paper shapes, curled up asleep on a cream wooden pontoon, two small sailing boats with saffron and cream sails moored beside it on flat cobalt water, soft studio light. One short headline in bold cream letters at the top: \"LA LOUTRE\". No people, no logo, no exam name, no other text.",
+ "parts": [
+  {
+   "title": {
+    "en": "Questions 1 to 14: complete the sentence",
+    "fr": "Questions 1 à 14 : compléter la phrase"
+   },
+   "say": "Choisissez le mot ou le groupe de mots qui complète la phrase.",
+   "items": [
+    {
+     "level": "A2",
+     "topic": "coffee",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Rémi a arrêté le café : il n’en boit ___ depuis deux ans.",
+       "options": [
+        "plus",
+        "rien",
+        "personne",
+        "encore"
+       ],
+       "point": {
+        "en": "Ne… plus: a habit that has ended",
+        "fr": "Ne… plus : la fin d’une habitude"
+       },
+       "why": {
+        "en": "Rémi used to drink coffee, and he stopped: « ne… plus » marks the end of a habit. « Rien » stands for a thing: « il ne boit rien ».",
+        "fr": "Rémi buvait du café, et il a arrêté : « ne… plus » marque la fin d’une habitude. « Rien » remplace une chose : « il ne boit rien »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "childhood memories",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Quand elle était petite, Yasmine ___ toujours au cirque avec son grand-père.",
+       "options": [
+        "allait",
+        "est allée",
+        "va",
+        "ira"
+       ],
+       "point": {
+        "en": "The imparfait for a habit",
+        "fr": "L’imparfait d’habitude"
+       },
+       "why": {
+        "en": "« Quand elle était petite » and « toujours » speak of a habit in the past: imparfait, « allait ». « Est allée » is for one visit: « samedi, elle est allée au cirque ».",
+        "fr": "« Quand elle était petite » et « toujours » parlent d’une habitude du passé : imparfait, « allait ». « Est allée » convient pour une seule fois : « samedi, elle est allée au cirque »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "A2",
+     "topic": "day off",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le samedi, nous ___ tard : c’est notre seul jour de repos.",
+       "options": [
+        "nous levons",
+        "levons",
+        "se levons",
+        "nous lever"
+       ],
+       "point": {
+        "en": "Reflexive verbs",
+        "fr": "Les verbes pronominaux"
+       },
+       "why": {
+        "en": "The verb is « se lever », and its pronoun changes with the person: « je me lève », « nous nous levons ». The first « nous » is the subject, the second belongs to the verb.",
+        "fr": "Le verbe est « se lever », et son pronom change avec la personne : « je me lève », « nous nous levons ». Le premier « nous » est le sujet, le second fait partie du verbe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "library card",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Pour vous inscrire à la bibliothèque, il faut que vous ___ une pièce d’identité.",
+       "options": [
+        "ayez",
+        "avez",
+        "aurez",
+        "aviez"
+       ],
+       "point": {
+        "en": "Il faut que + subjunctive",
+        "fr": "Il faut que + subjonctif"
+       },
+       "why": {
+        "en": "« Il faut que » is always followed by the subjunctive. The one of « avoir » is irregular: « que vous ayez ». « Avez » is the indicative: « si vous avez une pièce d’identité ».",
+        "fr": "« Il faut que » est toujours suivi du subjonctif. Celui de « avoir » est irrégulier : « que vous ayez ». « Avez » est l’indicatif : « si vous avez une pièce d’identité »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "laundry room",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les étudiants de la résidence protestent contre la ___ de la laverie le dimanche.",
+       "options": [
+        "fermeture",
+        "fermation",
+        "fermée",
+        "fermer"
+       ],
+       "point": {
+        "en": "From the verb to the noun",
+        "fr": "Du verbe au nom"
+       },
+       "why": {
+        "en": "After « la », we need a noun. The noun for « fermer » is « la fermeture », just as « ouvrir » gives « l’ouverture »; « fermation » does not exist.",
+        "fr": "Après « la », il faut un nom. Celui de « fermer » est « la fermeture », comme « ouvrir » donne « l’ouverture » ; « fermation » n’existe pas."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "winter harbour",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Le port ___ Thomas a laissé son bateau est fermé tout l’hiver.",
+       "options": [
+        "où",
+        "que",
+        "dont",
+        "lequel"
+       ],
+       "point": {
+        "en": "The relative pronoun où",
+        "fr": "Le pronom relatif où"
+       },
+       "why": {
+        "en": "Thomas left his boat « dans ce port »: « où » replaces a place. « Que » would replace a direct object: « le port que Thomas a choisi ».",
+        "fr": "Thomas a laissé son bateau « dans ce port » : « où » remplace un lieu. « Que » remplacerait un complément direct : « le port que Thomas a choisi »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "topic": "door code",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "— Tu as le nouveau code de la porte ? — Oui, la gardienne ___ a envoyé par SMS.",
+       "options": [
+        "me l’",
+        "le m’",
+        "m’en",
+        "me les"
+       ],
+       "point": {
+        "en": "The order of two pronouns",
+        "fr": "L’ordre de deux pronoms"
+       },
+       "why": {
+        "en": "« Me » (to me) comes before « le » (the code): « elle me l’a envoyé ». With « lui », the order changes: « elle le lui a envoyé ».",
+        "fr": "« Me » (à moi) se place avant « le » (le code) : « elle me l’a envoyé ». Avec « lui », l’ordre change : « elle le lui a envoyé »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "common room",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "La salle commune est à vous chaque soir, ___ le bruit ne gêne pas les voisins.",
+       "options": [
+        "pourvu que",
+        "à moins que",
+        "bien que",
+        "de peur que"
+       ],
+       "point": {
+        "en": "Pourvu que or à moins que",
+        "fr": "Pourvu que ou à moins que"
+       },
+       "why": {
+        "en": "« Pourvu que » sets a condition: you may use the room if the neighbours are not disturbed. « À moins que » would say the reverse: « à moins que le bruit ne gêne les voisins ».",
+        "fr": "« Pourvu que » pose une condition : vous avez la salle si les voisins ne sont pas gênés. « À moins que » dirait l’inverse : « à moins que le bruit ne gêne les voisins »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "circus posters",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Les affiches que la troupe a ___ à Liège sont superbes.",
+       "options": [
+        "fait imprimer",
+        "faites imprimer",
+        "fait imprimées",
+        "faites imprimées"
+       ],
+       "point": {
+        "en": "Fait + infinitive: no agreement",
+        "fr": "Fait + infinitif : pas d’accord"
+       },
+       "why": {
+        "en": "Followed by an infinitive, the participle « fait » never agrees, even after « les affiches que ». The second verb stays in the infinitive: a printer did the work for the troupe.",
+        "fr": "Suivi d’un infinitif, le participe « fait » ne s’accorde jamais, même après « les affiches que ». Le second verbe reste à l’infinitif : un imprimeur a fait le travail pour la troupe."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "leaving a meeting",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Sous un prétexte ___, Mehdi a quitté la réunion juste avant le vote.",
+       "options": [
+        "quelconque",
+        "quiconque",
+        "n’importe quel",
+        "quelque"
+       ],
+       "point": {
+        "en": "Quelconque or quiconque",
+        "fr": "Quelconque ou quiconque"
+       },
+       "why": {
+        "en": "After the noun, « quelconque » is an adjective: some excuse or other. « Quiconque » is a pronoun and stands for a person; « n’importe quel » goes before the noun.",
+        "fr": "Placé après le nom, « quelconque » est un adjectif : un prétexte ou un autre, peu importe lequel. « Quiconque » est un pronom et désigne une personne ; « n’importe quel » se place avant le nom."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "putting up the big top",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Monter un chapiteau est un travail ___, même pour des acrobates.",
+       "options": [
+        "fatigant",
+        "fatiguant",
+        "fatigué",
+        "fatiguante"
+       ],
+       "point": {
+        "en": "Adjective or present participle",
+        "fr": "Adjectif verbal ou participe présent"
+       },
+       "why": {
+        "en": "« Fatigant », without u, is the adjective: it describes the work. « Fatiguant », with u, is the present participle of the verb: « un travail fatiguant toute l’équipe ».",
+        "fr": "« Fatigant », sans u, est l’adjectif : il décrit le travail. « Fatiguant », avec u, est le participe présent du verbe : « un travail fatiguant toute l’équipe »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "lost books",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ l’article 5 du règlement, tout livre perdu est remplacé aux frais de l’emprunteur.",
+       "options": [
+        "En vertu de",
+        "En guise de",
+        "À l’instar de",
+        "À l’insu de"
+       ],
+       "point": {
+        "en": "En vertu de: the rule behind a decision",
+        "fr": "En vertu de : la règle qui fonde une décision"
+       },
+       "why": {
+        "en": "« En vertu de » names the rule on which a decision rests: here, article 5 makes the borrower pay. « En guise de » means « à la place de, comme »: « une caisse en guise de table ».",
+        "fr": "« En vertu de » nomme la règle sur laquelle repose une décision : ici, l’article 5 fait payer l’emprunteur. « En guise de » veut dire « à la place de, comme » : « une caisse en guise de table »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "returning a room",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "Kadiatou n’a touché à rien : elle nous a rendu la chambre ___.",
+       "options": [
+        "telle quelle",
+        "telle qu’elle",
+        "tel quel",
+        "telle que"
+       ],
+       "point": {
+        "en": "Tel quel: unchanged",
+        "fr": "Tel quel : sans changement"
+       },
+       "why": {
+        "en": "« Tel quel » means « sans rien changer » and agrees with the noun: « la chambre », so « telle quelle ». « Telle qu’elle » must be followed by a verb: « telle qu’elle était ».",
+        "fr": "« Tel quel » veut dire « sans rien changer » et s’accorde avec le nom : « la chambre », donc « telle quelle ». « Telle qu’elle » doit être suivi d’un verbe : « telle qu’elle était »."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "engine trouble",
+     "qs": [
+      {
+       "task": "gap",
+       "fr": "___ y passer la nuit, Rémi trouvera la panne de ce moteur.",
+       "options": [
+        "Dût-il",
+        "Dut-il",
+        "Doit-il",
+        "Devra-t-il"
+       ],
+       "point": {
+        "en": "Dût-il: a condition in literary French",
+        "fr": "Dût-il : l’hypothèse littéraire"
+       },
+       "why": {
+        "en": "« Dût-il », the imperfect subjunctive of « devoir » with its subject after it, means « même s’il devait »: nothing will stop Rémi. « Dut-il », without the circumflex, is a passé simple.",
+        "fr": "« Dût-il », imparfait du subjonctif de « devoir » avec le sujet inversé, veut dire « même s’il devait » : rien n’arrêtera Rémi. « Dut-il », sans accent circonflexe, est un passé simple."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Questions 15 to 20: complete the text",
+    "fr": "Questions 15 à 20 : compléter le texte"
+   },
+   "say": "Lisez chaque texte, puis choisissez les mots qui conviennent aux blancs (1) et (2).",
+   "items": [
+    {
+     "level": "B1",
+     "topic": "library on wheels",
+     "doc": {
+      "kind": "text",
+      "look": "notice",
+      "title": "La bibliothèque prend la route",
+      "text": "Depuis novembre, le toit de la bibliothèque fuit. Plusieurs rayons ont pris l’eau, ____ (1) nous devons fermer la grande salle pendant les travaux. Mais rassurez-vous : une camionnette pleine de romans et de bandes dessinées s’arrêtera devant l’école chaque mercredi, de 14 h à 17 h. ____ (2) ce petit service, personne ne passera l’hiver sans lecture ! Kadiatou vous y attend avec le sourire."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "donc",
+        "car",
+        "comme",
+        "pourtant"
+       ],
+       "point": {
+        "en": "Donc: the result",
+        "fr": "Donc : la conséquence"
+       },
+       "why": {
+        "en": "The water is the cause, closing the room is the result: « donc » introduces the consequence. « Car » works the other way round and gives the cause.",
+        "fr": "L’eau est la cause, la fermeture est le résultat : « donc » introduit la conséquence. « Car » fait l’inverse et donne la cause."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Grâce à",
+        "À cause de",
+        "Malgré",
+        "Au lieu de"
+       ],
+       "point": {
+        "en": "Grâce à or à cause de",
+        "fr": "Grâce à ou à cause de"
+       },
+       "why": {
+        "en": "The result is a happy one, « personne ne passera l’hiver sans lecture »: « grâce à ». « À cause de » is used rather for a cause that brings trouble, like the leaking roof.",
+        "fr": "Le résultat est heureux, « personne ne passera l’hiver sans lecture » : « grâce à ». « À cause de » présente plutôt une cause gênante, comme la fuite du toit."
+       }
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "topic": "an otter at the marina",
+     "doc": {
+      "kind": "text",
+      "look": "article",
+      "title": "Une cliente pas comme les autres",
+      "text": "Depuis lundi, une loutre dort sur le ponton numéro trois du port de plaisance. Les propriétaires des bateaux voisins la supportent ____ (1) mieux que l’animal attire des curieux et remplit le café du quai. Mehdi, qui dirige la capitainerie, a tout de même interdit l’accès au ponton, ____ (2) décevoir les photographes : une loutre dérangée peut mordre. « Elle repartira quand elle voudra, soupire-t-il. C’est la seule cliente qui ne paie pas sa place. »"
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "d’autant",
+        "autant",
+        "beaucoup",
+        "encore"
+       ],
+       "point": {
+        "en": "D’autant mieux que: one more reason",
+        "fr": "D’autant mieux que : une raison de plus"
+       },
+       "why": {
+        "en": "« D’autant mieux que » adds a reason: the animal « attire des curieux et remplit le café », so people put up with it gladly. After « beaucoup mieux que », we would expect a comparison, for example with another animal.",
+        "fr": "« D’autant mieux que » ajoute une raison : l’animal « attire des curieux et remplit le café », alors on le supporte volontiers. Après « beaucoup mieux que », on attendrait une comparaison, par exemple avec un autre animal."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "quitte à",
+        "de façon à",
+        "faute de",
+        "à force de"
+       ],
+       "point": {
+        "en": "Quitte à: a drawback one accepts",
+        "fr": "Quitte à : un inconvénient accepté"
+       },
+       "why": {
+        "en": "Mehdi knows that he will disappoint the photographers, and he accepts it, because the otter may bite: « quitte à » introduces this drawback. « De façon à » would make it his aim.",
+        "fr": "Mehdi sait qu’il va décevoir les photographes et il l’accepte, car la loutre peut mordre : « quitte à » introduit cet inconvénient. « De façon à » en ferait son but."
+       }
+      }
+     ]
+    },
+    {
+     "level": "C1",
+     "topic": "a circus show",
+     "doc": {
+      "kind": "text",
+      "look": "review",
+      "title": "L’art de tomber",
+      "text": "La nouvelle création de la troupe surprend d’abord par sa franchise. ____ (1) dissimuler leurs chutes, les acrobates les jouent, les saluent, les recommencent. On rit, puis l’on comprend que l’équilibre est affaire d’obstination. ____ (2) la virtuosité fasse défaut, mais elle s’efface : Yasmine traverse le chapiteau sur un fil comme on traverse une rue, les mains dans les poches. Rarement l’art de tomber aura été servi avec autant de grâce."
+     },
+     "qs": [
+      {
+       "q": "(1)",
+       "options": [
+        "Loin de",
+        "À force de",
+        "Sous peine de",
+        "Au point de"
+       ],
+       "point": {
+        "en": "Loin de + infinitive",
+        "fr": "Loin de + infinitif"
+       },
+       "why": {
+        "en": "« Loin de » + infinitive says that the truth is quite the opposite: the acrobats do not hide their falls, they « les jouent, les saluent, les recommencent ». « À force de » would make the hiding a cause.",
+        "fr": "« Loin de » + infinitif dit que la vérité est tout autre : les acrobates ne cachent pas leurs chutes, ils « les jouent, les saluent, les recommencent ». « À force de » ferait de cette dissimulation une cause."
+       }
+      },
+      {
+       "q": "(2)",
+       "options": [
+        "Non que",
+        "Bien que",
+        "Sans que",
+        "De sorte que"
+       ],
+       "point": {
+        "en": "Non que… mais: ruling out a false reason",
+        "fr": "Non que… mais : écarter une fausse raison"
+       },
+       "why": {
+        "en": "« Non que… mais » rules out a wrong explanation before giving the right one: the skill is there, « mais elle s’efface ». A clause with « bien que » would not be followed by « mais ».",
+        "fr": "« Non que… mais » écarte une fausse explication avant de donner la vraie : la virtuosité est là, « mais elle s’efface ». Après une proposition avec « bien que », on n’emploierait pas « mais »."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
