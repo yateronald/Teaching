@@ -6,7 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   AppstoreOutlined, ArrowRightOutlined, BarsOutlined, CheckOutlined,
   ClockCircleOutlined, CloseOutlined, CompassOutlined,
-  DownOutlined, FileTextOutlined, ReadOutlined, SearchOutlined,
+  DownOutlined, FileDoneOutlined, FileTextOutlined, ReadOutlined, SearchOutlined,
   SoundOutlined, UpOutlined,
 } from '@ant-design/icons';
 import { itemTier } from '../../access';
@@ -23,7 +23,11 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { TEXTS, practicePath, readingPath } from '../meta';
 import { SkillTabs, TextCard } from '../parts';
+import { SERIES_COPY } from '../exams/copy';
+import { seriesCount } from '../exams/meta';
+import { SeriesFilterButton, SeriesSection } from '../exams/SeriesFilter';
 import { SeriesStrip } from '../exams/SeriesStrip';
+import { useSeriesFilter } from '../exams/useSeriesFilter';
 import { libraryJsonLd } from '../schema';
 import { textStatus } from '../stats';
 import { MISSIONS, missionCoverKey, missionPath } from '../missions';
@@ -32,7 +36,7 @@ import '../practice.css';
 import '../mission.css';
 
 type Filter = 'all' | 'starters' | 'todo' | 'review' | 'done';
-type ReadTrack = 'all' | 'missions' | 'texts';
+type ReadTrack = 'all' | 'missions' | 'texts' | 'series';
 const FILTERS: Filter[] = ['all', 'starters', 'todo', 'review', 'done'];
 const HOW_ICONS = [<SoundOutlined />, <CheckOutlined />, <FileTextOutlined />];
 const STEP_MISSIONS = 8;
@@ -50,10 +54,13 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
   const mounted = useMounted();
   const location = useLocation();
 
-  const [track, setTrack] = useState<ReadTrack>('all');
+  const [chosen, setChosen] = useState<ReadTrack>('all');
+  const [series, showSeries] = useSeriesFilter();
+  const track = series ? 'series' : chosen;
+  const setTrack = (next: ReadTrack) => { showSeries(next === 'series'); if (next !== 'series') setChosen(next); };
   useEffect(() => {
-    if (location.hash === '#missions') setTrack('missions');
-    else if (location.hash === '#texts') setTrack('texts');
+    if (location.hash === '#missions') setChosen('missions');
+    else if (location.hash === '#texts') setChosen('texts');
   }, [location.hash]);
   const [missionLevel, setMissionLevel] = useState<Level | 'all'>('all');
   const [missionQuery, setMissionQuery] = useState('');
@@ -114,7 +121,7 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
   const remainingMissions = missions.length - visibleMissions;
   const visibleTexts = Math.min(list.length, textLimit);
   const remainingTexts = list.length - visibleTexts;
-  const totalAll = MISSIONS.length + TEXTS.length;
+  const totalAll = MISSIONS.length + TEXTS.length + seriesCount('reading');
 
   const missionsHidden = mounted && track !== 'all' && track !== 'missions';
   const textsHidden = mounted && track !== 'all' && track !== 'texts';
@@ -158,7 +165,7 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
 
             <aside className="rxl-studio-panel" aria-label={lang === 'fr' ? 'Atelier de lecture' : 'Reading studio tracks'}>
               <p className="rxl-studio-k">
-                {lang === 'fr' ? `2 formats · ${totalAll} activités` : `2 formats · ${totalAll} activities`}
+                {lang === 'fr' ? `3 formats · ${totalAll} activités` : `3 formats · ${totalAll} activities`}
               </p>
               <ul>
                 <li>
@@ -189,6 +196,16 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
                       <small>{lang === 'fr' ? 'Articles, récits, courriels · A1–C1' : 'Articles, stories, emails · A1–C1'}</small>
                     </span>
                     <span className="rxl-studio-cnt">{TEXTS.length}</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" className={`rxl-studio-row${series ? ' is-on' : ''}`} aria-pressed={series} onClick={() => setTrack(series ? 'all' : 'series')}>
+                    <span className="rxl-studio-ico"><FileDoneOutlined aria-hidden /></span>
+                    <span className="rxl-studio-copy">
+                      <strong>{SERIES_COPY[lang].crumb}</strong>
+                      <small>{SERIES_COPY[lang].filterSpan}</small>
+                    </span>
+                    <span className="rxl-studio-cnt">{seriesCount('reading')}</span>
                   </button>
                 </li>
                 <li>
@@ -224,10 +241,12 @@ export default function ReadingLibraryPage({ lang }: { lang: Lang }) {
           <button type="button" className={track === 'texts' ? 'is-on' : ''} aria-pressed={track === 'texts'} onClick={() => setTrack('texts')}>
             <ReadOutlined aria-hidden /> {lang === 'fr' ? 'Textes avec audio' : 'Texts with audio'} <span>{TEXTS.length}</span>
           </button>
+          <SeriesFilterButton lang={lang} skill="reading" on={series} onSelect={() => setTrack('series')} />
         </div>
       </nav>
 
-      <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="reading" /></div>
+      {track === 'all' && <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="reading" /></div>}
+      {series && <SeriesSection lang={lang} skill="reading" />}
 
       {/* ── Section 1: Reading Missions (4-column sleek cards + pagination) ── */}
       <section id="missions" className="lp-wrap rxm-feature" aria-labelledby="rxm-feature-title" hidden={missionsHidden || undefined}>

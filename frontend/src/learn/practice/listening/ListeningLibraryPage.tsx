@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   AppstoreOutlined, ArrowRightOutlined, AudioOutlined, BarsOutlined,
-  CloseOutlined, CommentOutlined, CustomerServiceOutlined, DownOutlined,
+  CloseOutlined, CommentOutlined, CustomerServiceOutlined, DownOutlined, FileDoneOutlined,
   SearchOutlined, SoundOutlined, UpOutlined,
 } from '@ant-design/icons';
 import { itemTier } from '../../access';
@@ -16,7 +16,11 @@ import { UI } from '../../ui';
 import { practicePath } from '../meta';
 import { practiceListJsonLd } from '../schema';
 import { SkillTabs } from '../parts';
+import { SERIES_COPY } from '../exams/copy';
+import { seriesCount } from '../exams/meta';
+import { SeriesFilterButton, SeriesSection } from '../exams/SeriesFilter';
 import { SeriesStrip } from '../exams/SeriesStrip';
+import { useSeriesFilter } from '../exams/useSeriesFilter';
 import { LISTENING, exercisePath, listeningPath } from './catalog';
 import { ListeningCover } from './ListeningCover';
 import { EarSection } from '../ear/EarSection';
@@ -28,7 +32,7 @@ import type { ListeningExercise } from './types';
 import './listening.css';
 
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-type TrackId = 'all' | 'dialogues' | 'ear' | 'docs';
+type TrackId = 'all' | 'dialogues' | 'ear' | 'docs' | 'series';
 const STEP = 12;
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -37,7 +41,9 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
   const account = useAccount();
   const mounted = useMounted();
   const location = useLocation();
-  const [track, setTrack] = useState<TrackId>('all');
+  const [chosen, setChosen] = useState<TrackId>('all');
+  const [series, showSeries] = useSeriesFilter();
+  const track = series ? 'series' : chosen;
   const [level, setLevel] = useState<ListeningExercise['level'] | 'all'>('all');
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
@@ -45,9 +51,9 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
   const [limit, setLimit] = useState(baseLimit);
 
   useEffect(() => {
-    if (location.hash === '#dialogues') setTrack('dialogues');
-    else if (location.hash === '#ear') setTrack('ear');
-    else if (location.hash === '#documents') setTrack('docs');
+    if (location.hash === '#dialogues') setChosen('dialogues');
+    else if (location.hash === '#ear') setChosen('ear');
+    else if (location.hash === '#documents') setChosen('docs');
   }, [location.hash]);
 
   useEffect(() => { setLimit(track === 'docs' ? 12 : 8); }, [level, query, track]);
@@ -64,7 +70,7 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
 
   const visibleCount = Math.min(lessons.length, limit);
   const remaining = lessons.length - visibleCount;
-  const totalAll = DIALOGUES.length + EAR.length + LISTENING.length;
+  const totalAll = DIALOGUES.length + EAR.length + LISTENING.length + seriesCount('listening');
 
   const tracks: { id: Exclude<TrackId, 'all'>; num: string; title: string; meta: string; count: number; icon: React.ReactNode }[] = [
     {
@@ -91,10 +97,19 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
       count: LISTENING.length,
       icon: <SoundOutlined aria-hidden />,
     },
+    {
+      id: 'series',
+      num: '04',
+      title: SERIES_COPY[lang].crumb,
+      meta: SERIES_COPY[lang].filterSpan,
+      count: seriesCount('listening'),
+      icon: <FileDoneOutlined aria-hidden />,
+    },
   ];
 
   const selectTrack = (next: TrackId) => {
-    setTrack(next);
+    showSeries(next === 'series');
+    if (next !== 'series') setChosen(next);
   };
 
   const docsHidden = mounted && track !== 'all' && track !== 'docs';
@@ -139,9 +154,9 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
               </ol>
             </div>
 
-            <aside className="rxl-studio-panel" aria-label={lang === 'fr' ? 'Les trois ateliers d’écoute' : 'The three listening tracks'}>
+            <aside className="rxl-studio-panel" aria-label={lang === 'fr' ? 'Les ateliers d’écoute' : 'The listening tracks'}>
               <p className="rxl-studio-k">
-                {lang === 'fr' ? `3 ateliers · ${totalAll} activités` : `3 tracks · ${totalAll} activities`}
+                {lang === 'fr' ? `4 ateliers · ${totalAll} activités` : `4 tracks · ${totalAll} activities`}
               </p>
               <ul>
                 {tracks.map(t => (
@@ -173,7 +188,7 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
           <button type="button" className={track === 'all' ? 'is-on' : ''} aria-pressed={track === 'all'} onClick={() => selectTrack('all')}>
             {lang === 'fr' ? 'Tout afficher' : 'All tracks'} <span>{totalAll}</span>
           </button>
-          {tracks.map(t => (
+          {tracks.map(t => t.id === 'series' ? <SeriesFilterButton key={t.id} lang={lang} skill="listening" on={series} onSelect={() => selectTrack('series')} /> : (
             <button key={t.id} type="button" className={track === t.id ? 'is-on' : ''} aria-pressed={track === t.id} onClick={() => selectTrack(t.id)}>
               {t.icon} {t.title} <span>{t.count}</span>
             </button>
@@ -181,7 +196,8 @@ export default function ListeningLibraryPage({ lang }: { lang: Lang }) {
         </div>
       </nav>
 
-      <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="listening" /></div>
+      {track === 'all' && <div className="lp-wrap sx-strip-wrap"><SeriesStrip lang={lang} skill="listening" /></div>}
+      {series && <SeriesSection lang={lang} skill="listening" />}
 
       {/* ── Track 1: Everyday Dialogues ── */}
       <DialogueSection lang={lang} hidden={mounted && track !== 'all' && track !== 'dialogues'} />

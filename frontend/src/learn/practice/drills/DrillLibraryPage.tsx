@@ -1,7 +1,6 @@
 // /learn/practice/grammar/ and /learn/practice/vocabulary/: the list of practices, one
 // question to try at once, filters by level and by type, and what the section is based on.
-import { useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import { PremiumInfoWidget } from '../../account/PremiumWidget';
 import { chime } from '../../audio';
@@ -15,7 +14,9 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
+import { SeriesFilterBar, SeriesSection } from '../exams/SeriesFilter';
 import { SeriesStrip } from '../exams/SeriesStrip';
+import { useSeriesFilter } from '../exams/useSeriesFilter';
 import { DRILL_COPY } from './copy';
 import { DrillCard } from './DrillCard';
 import { practiceListJsonLd } from '../schema';
@@ -25,7 +26,8 @@ import type { DrillFormat, DrillMeta, DrillSkill } from './types';
 import '../practice.css';
 import './drills.css';
 
-const FORMATS: DrillFormat[] = ['workshop', 'story', 'hunt', 'exam'];
+/** The timed ones are not a type here: they have their own filter, with the exam series. */
+const FORMATS: DrillFormat[] = ['workshop', 'story', 'hunt'];
 /** With every level on the page, each one shows its first practices: one row of four,
  * two rows of three (the CSS shows six then), or two rows of two on a phone.
  * The others stay in the page (search engines follow their links), hidden by .is-short. */
@@ -65,34 +67,30 @@ function TryOne({ skill, lang }: { skill: DrillSkill; lang: Lang }) {
 export default function DrillLibraryPage({ lang, skill }: { lang: Lang; skill: DrillSkill }) {
   const c = DRILL_COPY[lang];
   const s = c.skill[skill];
-  const all = drillsOf(skill);
+  const [chosen, setChosen] = useState<'all' | 'own'>('all');
+  const [series, showSeries] = useSeriesFilter();
+  const every = drillsOf(skill);
+  const exercises = every.filter(d => d.format !== 'exam');
+  const all = chosen === 'own' ? exercises : every;
   const [level, setLevel] = useState<Level | 'all'>('all');
   const [format, setFormat] = useState<DrillFormat | 'all'>('all');
-  // …/grammar/#exam: the list already on that type.
-  const { hash } = useLocation();
-  useEffect(() => {
-    const wanted = FORMATS.find(f => `#${f}` === hash);
-    if (!wanted) return;
-    setFormat(wanted);
-    document.getElementById('dr-list-title')?.scrollIntoView({ block: 'start' });
-  }, [hash]);
   const inLevel = level === 'all' ? all : all.filter(d => drillLevels(d).includes(level));
   const shown = format === 'all' ? inLevel : inLevel.filter(d => d.format === format);
   const cards = (list: DrillMeta[], short = false) => <ul className={`dr-cards${short ? ' is-short' : ''}`}>{list.map(d => <li key={d.id}><DrillCard d={d} lang={lang} /></li>)}</ul>;
   // Level by level, then the exam series, which go through several levels.
   const groups = [
     ...LEVELS.map(lv => ({ key: lv, name: <><b>{lv}</b> {UI[lang].hub.levelNames[lv]}</>, list: shown.filter(d => !d.span && d.level === lv), total: shown.filter(d => drillLevels(d).includes(lv)).length, open: () => setLevel(lv) })),
-    { key: 'exam', name: <>{c.seriesGroup}</>, list: shown.filter(d => d.span), total: shown.filter(d => d.span).length, open: () => setFormat('exam') },
+    { key: 'exam', name: <>{c.seriesGroup}</>, list: shown.filter(d => d.span), total: shown.filter(d => d.span).length, open: () => showSeries(true) },
   ].filter(g => g.list.length);
   const seeAll = (open: () => void) => { open(); document.getElementById('dr-list-title')?.scrollIntoView({ block: 'start' }); };
   const href = drillsPath(skill, lang);
   const jsonLd = practiceListJsonLd({
-    lang, path: href, name: s.title.join(' '), description: s.metaDescription, items: all.map(d => ({ name: d.title, path: drillPath(d, lang) })),
+    lang, path: href, name: s.title.join(' '), description: s.metaDescription, items: every.map(d => ({ name: d.title, path: drillPath(d, lang) })),
     trail: [[P[lang].crumb, practicePath(lang)], [s.crumb, href]],
   });
   return (
     <LearnShell lang={lang} alternates={{ en: drillsPath(skill, 'en'), fr: drillsPath(skill, 'fr') }}
-      seo={{ title: s.metaTitle, description: s.metaDescription, path: href, jsonLd, image: absoluteMediaUrl(imageUrl(all[0].image)) }}>
+      seo={{ title: s.metaTitle, description: s.metaDescription, path: href, jsonLd, image: absoluteMediaUrl(imageUrl(every[0].image)) }}>
       <section className="rx-lib-hero" aria-labelledby="dr-lib-title">
         <div className="lp-wrap">
           <div className="rx-hero-bar">
@@ -110,9 +108,13 @@ export default function DrillLibraryPage({ lang, skill }: { lang: Lang; skill: D
         </div>
       </section>
 
-      <section className="dr-lib" aria-labelledby="dr-list-title">
+      <SeriesFilterBar lang={lang} skill={skill} others={exercises.length} value={series ? 'series' : chosen}
+        onChange={next => { showSeries(next === 'series'); if (next !== 'series') setChosen(next); }} />
+      {series && <SeriesSection lang={lang} skill={skill} />}
+
+      <section className="dr-lib" aria-labelledby="dr-list-title" hidden={series || undefined}>
         <div className="lp-wrap">
-          <SeriesStrip lang={lang} skill={skill} />
+          {chosen === 'all' && <SeriesStrip lang={lang} skill={skill} />}
           <h2 id="dr-list-title">{s.listTitle}</h2>
           <div className="rxl-toolbar">
             <div className="rxl-level-pills" role="group" aria-label={c.byLevel}>

@@ -2,9 +2,33 @@ const { Client, Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
+// Connections that ended on their own: nothing can be sent through them any more.
+const lostConnections = new WeakSet();
+
+// PostgreSQL's codes for a server that is closing the connection or not ready yet (stop, restart, crash).
+const SERVER_GONE = /^57P0/;
+
+/** What the routes receive while the database cannot be reached: a 503, and a text that is safe to show. */
+class DatabaseUnavailableError extends Error {
+    constructor(cause) {
+        super('The service is temporarily unavailable. Please try again in a moment.', { cause });
+        this.name = 'DatabaseUnavailableError';
+        this.code = 'DB_UNAVAILABLE';
+        this.status = 503;
+    }
+}
+
+/** The error to pass on when a query sent through `client` failed: its own, unless the connection is the problem. */
+function passOn(client, error) {
+    if (error instanceof DatabaseUnavailableError) return error;
+    return lostConnections.has(client) || SERVER_GONE.test(error?.code) ? new DatabaseUnavailableError(error) : error;
+}
+
 class PostgreSQLDatabase {
     constructor() {
         this.client = null;
+        this.started = false; // initialize() has finished: from then on, a lost connection is replaced
+        this.closed = false;
         this.config = this.getConfig();
     }
 
@@ -75,22 +99,72 @@ class PostgreSQLDatabase {
         // }
     }
 
-    async initialize() {
+    /** Opens a shared connection, in UTC, and watches it. */
+    async _connect() {
+        const client = new Client({
+            ...this.config,
+            connectionTimeoutMillis: 10000,
+            // An idle connection whose other side vanished without a word is noticed in seconds, not hours.
+            keepAlive: true,
+            keepAliveInitialDelayMillis: 10000,
+        });
+        // Without this listener, a lost connection stops the whole process.
+        client.on('error', (err) => {
+            if (lostConnections.has(client)) return; // pg can report the same loss twice
+            lostConnections.add(client);
+            if (client !== this.client || !this.started) return;
+            // Only a migration script holds a BEGIN here (the server uses withTransaction). On a new
+            // connection the rest of its work would be saved without its beginning: stop instead.
+            if (['T', 'E'].includes(client.getTransactionStatus?.())) throw err;
+            this._reconnect(err);
+        });
         try {
-            this.client = new Client(this.config);
-            await this.client.connect();
-
+            await client.connect();
             // Force this connection to interpret all naive timestamps as UTC
             // and have NOW() return UTC. The VPS Postgres default may be the
             // host OS zone (e.g. Europe/Berlin), which previously caused naive
             // `timestamp` columns to silently shift by the host offset. Even
             // though we use `timestamptz` everywhere, this is a defensive
-            // bottom rail.
+            // bottom rail. A connection that is not in UTC is never used.
+            await client.query("SET TIME ZONE 'UTC'");
+        } catch (error) {
+            client.end().catch(() => {});
+            throw error;
+        }
+        return client;
+    }
+
+    /**
+     * Replaces the lost shared connection: at once, then after 1 s, 2 s… and every 5 s until the
+     * database answers. Meanwhile queries fail straight away with a DatabaseUnavailableError.
+     * They are never sent again by themselves: a write could have been saved before the cut.
+     */
+    async _reconnect(reason) {
+        const since = Date.now();
+        console.error('❌ Database connection lost, reconnecting:', reason.message);
+        for (let attempt = 0; ; attempt += 1) {
+            await new Promise((resolve) => setTimeout(resolve, Math.min(attempt, 5) * 1000));
+            if (this.closed) return;
             try {
-                await this.client.query("SET TIME ZONE 'UTC'");
-            } catch (tzErr) {
-                console.warn('⚠️  Could not set session TIME ZONE to UTC:', tzErr.message);
+                const client = await this._connect();
+                if (this.closed) {
+                    client.end().catch(() => {});
+                    return;
+                }
+                if (lostConnections.has(client)) continue;
+                this.client = client;
+                console.log(`✅ Database connection restored after ${Math.round((Date.now() - since) / 1000)} s`);
+                return;
+            } catch (error) {
+                if (attempt % 12 === 0) console.error('⚠️  Database still unreachable:', error.message); // about once a minute
             }
+        }
+    }
+
+    async initialize() {
+        try {
+            this.closed = false;
+            this.client = await this._connect();
 
             console.log('✅ Connected to PostgreSQL database');
             
@@ -513,9 +587,15 @@ class PostgreSQLDatabase {
                     console.warn('⚠️  Learner progress schema check skipped:', learnProgErr.message);
                 }
             }
-            
+
+            // The checks above only warn when they fail: a start cut half way is a failed start.
+            if (lostConnections.has(this.client)) throw new Error('The connection was lost during the start');
+            this.started = true;
             return true;
         } catch (error) {
+            // Nothing stays open: calling initialize() again starts afresh.
+            this.client?.end().catch(() => {});
+            this.client = null;
             console.error('❌ Failed to initialize PostgreSQL database:', error.message);
             
             // Provide helpful error messages
@@ -536,6 +616,8 @@ class PostgreSQLDatabase {
     }
 
     async close() {
+        this.closed = true;
+        this.started = false;
         if (this.transactionPool) {
             const pool = this.transactionPool;
             this.transactionPool = null;
@@ -563,9 +645,15 @@ class PostgreSQLDatabase {
             // A connection lost while it waits in the pool: the pool drops it and opens another.
             this.transactionPool.on('error', (err) => console.warn('⚠️  Idle transaction connection lost:', err.message));
         }
-        const client = await this.transactionPool.connect();
+        let client;
+        try {
+            client = await this.transactionPool.connect();
+        } catch (error) {
+            console.error('Transaction not started:', error.message);
+            throw new DatabaseUnavailableError(error);
+        }
         let lost = null;
-        const onError = (err) => { lost = err; };
+        const onError = (err) => { lost = err; lostConnections.add(client); };
         client.on('error', onError);
         const tx = Object.create(this, { client: { value: client } });
         try {
@@ -578,58 +666,50 @@ class PostgreSQLDatabase {
             return result;
         } catch (error) {
             try { await client.query('ROLLBACK'); } catch (rollbackError) { lost = lost || rollbackError; }
-            throw error;
+            throw passOn(client, error);
         } finally {
             client.removeListener('error', onError);
             client.release(lost || undefined); // a broken connection is closed, not reused
         }
     }
 
-    // Helper method to run queries with promises
-    async run(sql, params = []) {
+    // Sends one query, for run / get / all (on the transaction's own connection inside withTransaction)
+    async _query(sql, params) {
+        const client = this.client;
         try {
             const { sql: q, params: p } = this._normalizeParams(sql, params);
-            const result = await this.client.query(q, p);
-            const insertedId = result.rows?.[0]?.id ?? null;
-            return { 
-                rowCount: result.rowCount,
-                rows: result.rows,
-                insertId: insertedId,
-                // Compatibility fields used across the codebase
-                id: insertedId,
-                lastID: insertedId
-            };
+            return await client.query(q, p);
         } catch (error) {
             console.error('Query error:', error.message);
             console.error('SQL:', sql);
-            throw error;
+            throw passOn(client, error);
         }
+    }
+
+    // Helper method to run queries with promises
+    async run(sql, params = []) {
+        const result = await this._query(sql, params);
+        const insertedId = result.rows?.[0]?.id ?? null;
+        return { 
+            rowCount: result.rowCount,
+            rows: result.rows,
+            insertId: insertedId,
+            // Compatibility fields used across the codebase
+            id: insertedId,
+            lastID: insertedId
+        };
     }
 
     // Helper method to get single row
     async get(sql, params = []) {
-        try {
-            const { sql: q, params: p } = this._normalizeParams(sql, params);
-            const result = await this.client.query(q, p);
-            return result.rows[0] || null;
-        } catch (error) {
-            console.error('Query error:', error.message);
-            console.error('SQL:', sql);
-            throw error;
-        }
+        const result = await this._query(sql, params);
+        return result.rows[0] || null;
     }
 
     // Helper method to get all rows
     async all(sql, params = []) {
-        try {
-            const { sql: q, params: p } = this._normalizeParams(sql, params);
-            const result = await this.client.query(q, p);
-            return result.rows;
-        } catch (error) {
-            console.error('Query error:', error.message);
-            console.error('SQL:', sql);
-            throw error;
-        }
+        const result = await this._query(sql, params);
+        return result.rows;
     }
 
     // Migration support methods

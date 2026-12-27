@@ -2,6 +2,7 @@
 // (/learn/practice/reading/exams/); the series is chosen by ?series=<id>.
 import { locale } from '../../../locale/core';
 import type { Lang } from '../../types';
+import { drillsOf } from '../drills/meta';
 import { SKILLS, skillPath } from '../meta';
 import type { SkillId } from '../types';
 import CATALOG from './catalog.json';
@@ -11,6 +12,9 @@ export const SERIES = CATALOG as SeriesMeta[];
 export const SERIES_SLUG: Record<Lang, string> = { en: 'exams', fr: 'examens' };
 
 export const seriesOf = (skill: SkillId) => SERIES.filter(s => s.skill === skill);
+/** Grammar and vocabulary have timed activities of their own, among the practices. */
+export const timedOf = (skill: SkillId) => (skill === 'grammar' || skill === 'vocabulary' ? drillsOf(skill).filter(d => d.format === 'exam') : []);
+export const seriesCount = (skill: SkillId) => seriesOf(skill).length + timedOf(skill).length;
 export const seriesById = (id: string | null) => SERIES.find(s => s.id === id);
 export const seriesListPath = (skill: SkillId, lang: Lang) => `${skillPath(SKILLS.find(s => s.id === skill)!, lang)}${SERIES_SLUG[lang]}/`;
 export const seriesPath = (s: SeriesMeta, lang: Lang) => `${seriesListPath(s.skill, lang)}?series=${s.id}`;

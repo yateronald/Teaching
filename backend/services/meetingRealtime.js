@@ -222,11 +222,15 @@ function attachMeetingRealtime(io, db) {
             const target = (typeof rawTarget === 'string' && rawTarget.startsWith('guest:'))
                 ? rawTarget
                 : (Number(rawTarget) || Number(me.id));
-            if (String(target) !== String(me.id)) {
-                const meeting = await db.get('SELECT teacher_id, is_public, meeting_kind FROM meetings WHERE id = $1', [id]);
-                if (!meeting || !access.isHostOrAdmin(meeting, me)) return;
+            try {
+                if (String(target) !== String(me.id)) {
+                    const meeting = await db.get('SELECT teacher_id, is_public, meeting_kind FROM meetings WHERE id = $1', [id]);
+                    if (!meeting || !access.isHostOrAdmin(meeting, me)) return;
+                }
+                io.to(access.rooms.participants(id)).emit('meeting:hand-lowered', { meetingId: id, userId: target });
+            } catch (err) {
+                console.error('[meetings] lower-hand:', err.message);
             }
-            io.to(access.rooms.participants(id)).emit('meeting:hand-lowered', { meetingId: id, userId: target });
         });
 
         socket.on('meeting:reaction', payload => {
@@ -244,9 +248,13 @@ function attachMeetingRealtime(io, db) {
             const id = Number(payload?.meetingId);
             const body = text(payload?.text, 200);
             if (!inMeeting(id) || !body) return;
-            const meeting = await db.get('SELECT teacher_id, is_public, meeting_kind FROM meetings WHERE id = $1', [id]);
-            if (!meeting || !access.isHostOrAdmin(meeting, me)) return;
-            io.to(access.rooms.participants(id)).emit('meeting:announcement', { meetingId: id, text: body });
+            try {
+                const meeting = await db.get('SELECT teacher_id, is_public, meeting_kind FROM meetings WHERE id = $1', [id]);
+                if (!meeting || !access.isHostOrAdmin(meeting, me)) return;
+                io.to(access.rooms.participants(id)).emit('meeting:announcement', { meetingId: id, text: body });
+            } catch (err) {
+                console.error('[meetings] announcement:', err.message);
+            }
         });
 
         // Host/Admin only: stop every screen share in the room (LiveKit mutes the publications).

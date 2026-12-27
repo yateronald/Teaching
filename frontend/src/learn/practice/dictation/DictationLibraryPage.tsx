@@ -24,7 +24,9 @@ import { UI } from '../../ui';
 import { P } from '../copy';
 import { practicePath } from '../meta';
 import { SkillTabs } from '../parts';
+import { SeriesFilterBar, SeriesSection } from '../exams/SeriesFilter';
 import { SeriesStrip } from '../exams/SeriesStrip';
+import { useSeriesFilter } from '../exams/useSeriesFilter';
 import { practiceListJsonLd } from '../schema';
 import { DICTATIONS, dictationCoursePath, dictationPath } from './catalog';
 import { DICT_COPY } from './copy';
@@ -75,6 +77,8 @@ export default function DictationLibraryPage({ lang }: { lang: Lang }) {
   const account = useAccount();
   const mounted = useMounted();
 
+  const [chosen, setChosen] = useState<'all' | 'own'>('all');
+  const [series, showSeries] = useSeriesFilter();
   const [level, setLevel] = useState<Level | 'all'>('all');
   const [methodFilter, setMethodFilter] = useState<DictationMethod | 'all'>('all');
   const [query, setQuery] = useState('');
@@ -166,10 +170,14 @@ export default function DictationLibraryPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <SeriesFilterBar lang={lang} skill="dictation" others={DICTATIONS.length} value={series ? 'series' : chosen}
+        onChange={next => { showSeries(next === 'series'); if (next !== 'series') setChosen(next); }} />
+      {series && <SeriesSection lang={lang} skill="dictation" />}
+
       {/* ── Sleek 4-Column Dictation Catalog (Matches Reading & Listening) ── */}
-      <section className="dx-lib-sec" aria-labelledby="dx-courses-title">
+      <section className="dx-lib-sec" aria-labelledby="dx-courses-title" hidden={series || undefined}>
         <div className="lp-wrap">
-          <SeriesStrip lang={lang} skill="dictation" />
+          {chosen === 'all' && <SeriesStrip lang={lang} skill="dictation" />}
           <header className="rxl-sec-head">
             <div className="rxl-sec-head-copy">
               <p className="rxl-sec-k">{lang === 'fr' ? 'Atelier d’orthographe' : 'Spelling studio'}</p>

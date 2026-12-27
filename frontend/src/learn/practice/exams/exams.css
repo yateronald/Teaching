@@ -5,10 +5,14 @@
 .sx-list { padding: clamp(14px, 2vw, 24px) 0 clamp(34px, 5vw, 64px); }
 .sx-list-head { max-width: 760px; margin-bottom: 20px; }
 .sx-list-head h1 { margin: 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.032em; }
+.sx-list-head h2 { margin: 0; font-size: clamp(20px, 2.1vw, 25px); letter-spacing: -0.025em; }
 .sx-list-head p { margin: 9px 0 0 !important; color: var(--text); font-size: 16px; line-height: 1.55; }
-.sx-list .dr-formats { margin: 0 0 16px -11px; }
+.sx-groups > .dr-formats { margin: 0 0 16px -11px; }
 .sx-list .dr-group-head h2 { margin: 0; font-size: 19px; }
 .sx-card-theme { font-weight: 500; }
+/* In a practice library, with the filter "Exam series". */
+.sx-in-library { padding-block: clamp(20px, 2.6vw, 32px) clamp(34px, 5vw, 64px); }
+.sx-in-library .sx-list-head p { font-size: 15px; }
 .sx-note-end { margin: 22px 0 0 !important; color: var(--muted); font-size: 14px; }
 
 /* ── The page of a series ── */

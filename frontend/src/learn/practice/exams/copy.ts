@@ -10,6 +10,11 @@ interface SeriesCopy {
   list: Record<SkillId, ListCopy>;
   strip: Record<SkillId, string>;
   stripGo: string;
+  filterLabel: string;
+  filterAll: string;
+  filterExercises: string;
+  filterDictations: string;
+  filterSpan: string;
   freeSeries: string;
   shortSeries: string;
   series: (n: number) => string;
@@ -152,6 +157,11 @@ export const SERIES_COPY: Record<Lang, SeriesCopy> = {
       vocabulary: 'Timed series: the tasks of the TCF and the TEF, or one level at a time.',
     },
     stripGo: 'See the series',
+    filterLabel: 'Kinds of activities',
+    filterAll: 'All',
+    filterExercises: 'Interactive exercises',
+    filterDictations: 'Guided dictations',
+    filterSpan: 'TCF, TEF, DELF · A1–C2',
     freeSeries: 'Free series',
     shortSeries: 'More timed series',
     series: n => `Series ${n}`,
@@ -298,6 +308,11 @@ export const SERIES_COPY: Record<Lang, SeriesCopy> = {
       vocabulary: 'Des séries chronométrées : les tâches du TCF et du TEF, ou un seul niveau à la fois.',
     },
     stripGo: 'Voir les séries',
+    filterLabel: 'Types d’activités',
+    filterAll: 'Tout afficher',
+    filterExercises: 'Exercices interactifs',
+    filterDictations: 'Dictées guidées',
+    filterSpan: 'TCF, TEF, DELF · A1–C2',
     freeSeries: 'Séries gratuites',
     shortSeries: 'D’autres séries chronométrées',
     series: n => `Série ${n}`,
