@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════════════════════════════════════
+   The welcome voucher of a new account: the line at the top of the
+   learner's pages (.wv-band) and what the two windows add to the payment
+   window they are built from (account.css, .ax-co-*).
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── The line under the top bar, until the voucher ends or is used ── */
+.ws-frame > .wv-band {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 8px clamp(20px, 3vw, 52px);
+  border-bottom: 1px solid #f0d5d9; background: #fdf4f5; color: #0c2143;
+  font: 500 14px/1.4 var(--sans);
+}
+.wv-band > .anticon { flex: none; font-size: 18px; color: #a83342; }
+.wv-band p { flex: 1 1 auto; min-width: 0; margin: 0; }
+.wv-band p strong { font-weight: 700; }
+.wv-band p span { color: #586984; white-space: nowrap; }
+.wv-band p span::before { content: '·'; margin: 0 7px; color: #b9a3a7; }
+.wv-band.is-last p span { color: #982937; font-weight: 700; }
+.ws-frame .wv-band-btn {
+  flex: none; min-height: 34px; padding: 0 16px; border: 0; border-radius: 9px;
+  background: #a83342; color: #fff; cursor: pointer;
+  font: 700 13.5px/1.2 var(--sans); white-space: nowrap;
+  transition: background-color .15s;
+}
+.ws-frame .wv-band-btn:hover { background: #8f2836; }
+.ws-frame .wv-band-btn:focus-visible { outline: 2px solid #a83342; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .ws-frame > .wv-band { gap: 10px; padding: 8px 16px; font-size: 13px; }
+  .wv-band p span { display: block; white-space: normal; }
+  .wv-band p span::before { content: none; }
+  .ws-frame .wv-band-btn { min-height: 40px; }
+}
+
+/* ── The windows ── */
+.wv-sheet.ax-co-sheet { width: min(460px, 100%); }
+.wv-sheet.is-sum.ax-co-sheet { width: min(500px, 100%); }
+/* The voucher itself: a coupon, the figure first. */
+.wv-coupon {
+  display: grid; justify-items: center; gap: 4px; padding: 18px 16px 16px;
+  border: 1.5px dashed #dba9b0; border-radius: 14px; background: #fdf6f7; text-align: center;
+}
+.wv-coupon strong {
+  font-family: var(--display); font-size: clamp(38px, 9vw, 46px); font-weight: 800; line-height: 1;
+  letter-spacing: -0.03em; color: #982937; font-variant-numeric: tabular-nums;
+}
+.wv-coupon span { font-size: 15px; font-weight: 650; color: var(--ink, #0b1733); text-wrap: balance; }
+.wv-coupon small { margin-top: 4px; font-size: 13px; color: var(--muted, #5d687d); }
+.wv-coupon.is-last small { color: #982937; font-weight: 700; }
+.wv-text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text, #33456a); }
+.wv-lines.ax-co-lines > div { font-size: 13.5px; }
+.wv-lines.ax-co-lines dt { color: var(--ink, #0b1733); }
+.wv-stays { margin: 0; text-align: center; font-size: 12.5px; color: var(--muted, #5d687d); }
+
+/* The summary: the plan, then its duration. */
+.wv-pick { display: grid; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.wv-pick legend { padding: 0; margin-bottom: 7px; font-size: 12.5px; font-weight: 700; color: var(--muted, #5d687d); }
+.wv-pick .ax-seg-bar { grid-template-columns: repeat(var(--wv-n, 3), minmax(0, 1fr)); }
+.wv-pick p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text, #33456a); }
+.wv-once { margin: -4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted, #5d687d); }
+.wv-foot-link {
+  justify-self: center; font-size: 13px; font-weight: 650; color: var(--muted, #5d687d);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.wv-foot-link:hover { color: var(--ink, #0b1733); }
+.wv-foot-row { display: flex; align-items: center; justify-content: center; gap: 6px 18px; flex-wrap: wrap; }

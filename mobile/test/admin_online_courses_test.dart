@@ -303,8 +303,51 @@ class _FakeOnlineApi extends ApiClient {
           'offer': 'Premium — Monthly',
           'premium_until': null,
         },
+        // A payment Polar took (our receipt) and one Paystack took (our invoice).
+        {
+          'id': 302,
+          'reference': 'lfwn-polar-paid-0001',
+          'provider': 'polar',
+          'amount': 2880,
+          'currency': 'USD',
+          'display_amount': 2880,
+          'display_currency': 'USD',
+          'invoice_number': 'LFWN-2026-00302',
+          'days': 90,
+          'status': 'success',
+          'status_detail': null,
+          'created_at': '2026-12-28T09:00:00Z',
+          'paid_at': '2026-12-28T09:01:00Z',
+          'renewal': false,
+          'first_name': 'Polly',
+          'last_name': 'Test',
+          'email': 'polly@example.com',
+          'offer': 'Standard — 3 Months',
+          'premium_until': '2027-03-28T09:01:00Z',
+        },
+        {
+          'id': 303,
+          'reference': 'pay_ref_paid_003',
+          'provider': 'paystack',
+          'amount': 900000,
+          'currency': 'XOF',
+          'display_amount': 1499,
+          'display_currency': 'USD',
+          'invoice_number': 'LFWN-2026-00303',
+          'days': 30,
+          'status': 'success',
+          'status_detail': null,
+          'created_at': '2026-12-20T09:00:00Z',
+          'paid_at': '2026-12-20T09:01:00Z',
+          'renewal': false,
+          'first_name': 'Ana',
+          'last_name': 'Test',
+          'email': 'ana@example.com',
+          'offer': 'Premium — Monthly',
+          'premium_until': '2027-01-20T09:01:00Z',
+        },
       ],
-      'total': 1,
+      'total': 3,
       'page': 1,
       'limit': 25,
       'summary': {
@@ -509,6 +552,31 @@ void main() {
     await tester.tap(find.text('Ask Paystack'));
     await tester.pumpAndSettle();
     expect(api.sent['/admin/learners/billing/payments/301/recheck'], isNotNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('A paid Polar payment offers our receipt, a paid Paystack payment our invoice', (tester) async {
+    final api = await _show(tester, const OnlineCoursesScreen(), size: const Size(1200, 1200));
+    await tester.tap(find.text('Plans & payments'));
+    await tester.pumpAndSettle();
+    final list = find.byType(Scrollable).first;
+
+    await tester.scrollUntilVisible(find.byKey(const Key('payment-invoice-303')), 250, scrollable: list);
+    expect(find.descendant(of: find.byKey(const Key('payment-invoice-303')), matching: find.text('Invoice PDF')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('payment-invoice-302')), matching: find.text('Receipt PDF')), findsOneWidget);
+    // A payment that is not paid has no document.
+    expect(find.byKey(const Key('payment-invoice-301')), findsNothing);
+    expect(find.text('Receipt by Polar'), findsNothing);
+
+    // The receipt is asked at the same address as an invoice; a file that does not come says so.
+    await tester.drag(list, const Offset(0, -120));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('payment-invoice-302')));
+    await tester.pumpAndSettle();
+    expect(api.queries.containsKey('/admin/learners/billing/payments/302/invoice.pdf'), isTrue);
+    expect(find.text('Could not generate the receipt PDF. Try again in a moment.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 

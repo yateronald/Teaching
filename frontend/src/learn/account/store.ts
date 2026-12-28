@@ -83,12 +83,43 @@ export interface SiteAccess {
  */
 export interface WelcomeState { pending: boolean; kind: 'new_ui' | 'first' }
 
+/** One plan the welcome voucher can be used on, with the server's prices (in cents). */
+export interface WelcomeVoucherPlan {
+  offer: string;
+  tier: 'standard' | 'exam' | 'premium';
+  period: 'monthly' | 'quarterly' | 'semiannual' | 'yearly' | null;
+  days: number;
+  name: { en: string; fr: string };
+  amount_before: number;
+  discount: number;
+  amount_after: number;
+  currency: string;
+}
+/**
+ * The welcome voucher of a new account, while it can still be used (set by an administrator in
+ * Special offers). The server gives it with every account read: nothing here is worked out on the page.
+ */
+export interface WelcomeVoucher {
+  code: string;
+  percent_off: number;
+  tiers: ('standard' | 'exam' | 'premium')[];
+  ends_at: string;
+  /** One day or less is left. */
+  last_day: boolean;
+  /** The window still to show: the welcome, the reminder of the last day, or none (already closed). */
+  popup: 'welcome' | 'last_day' | null;
+  /** The plans this person can buy with it today. */
+  plans: WelcomeVoucherPlan[];
+}
+
 export interface AccountState {
   status: 'unknown' | 'ready' | 'offline';
   user: SiteUser | null;
   portalUser: PortalUser | null;
   access: SiteAccess;
   welcome: WelcomeState | null;
+  /** The welcome voucher of a new account, until it is used or ends. */
+  welcomeVoucher: WelcomeVoucher | null;
   premiumRequest: { status: string; created_at: string } | null;
   google: boolean;
   /** Online payment (Paystack) is available. */
@@ -123,6 +154,7 @@ const INITIAL: AccountState = {
   portalUser: null,
   access: VISITOR,
   welcome: null,
+  welcomeVoucher: null,
   premiumRequest: null,
   google: true,
   payments: false,
@@ -267,6 +299,12 @@ let loading: Promise<void> | null = null;
 /** Goes up at each sign-in: an account read that began before it is out of date and is dropped. */
 let signInCount = 0;
 let welcomeClosed = false;
+/** The windows of the welcome voucher closed on this page: an answer read just before the server saved it must not open them again. */
+const voucherClosed = new Set<'welcome' | 'last_day'>();
+const withClosed = (v: WelcomeVoucher | null | undefined): WelcomeVoucher | null => {
+  if (!v || !Array.isArray(v.plans) || !v.plans.length) return null;
+  return v.popup && voucherClosed.has(v.popup) ? { ...v, popup: null } : v;
+};
 let activeEs: EventSource | null = null;
 let sseOpen = false;
 let reconnectAccessStream: (() => void) | null = null;
@@ -280,6 +318,7 @@ interface MePayload {
   portal_user?: PortalUser | null;
   access: SiteAccess;
   welcome?: WelcomeState | null;
+  welcome_voucher?: WelcomeVoucher | null;
   premium_request: AccountState['premiumRequest'];
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
@@ -351,6 +390,7 @@ export function loadAccount(force = false): Promise<void> {
         access: me.user ? (me.access || VISITOR) : VISITOR,
         // Closed on this page already: an answer read just before the server saved it must not open it again.
         welcome: me.user && me.welcome ? { ...me.welcome, pending: me.welcome.pending && !welcomeClosed } : null,
+        welcomeVoucher: me.user ? withClosed(me.welcome_voucher) : null,
         premiumRequest: me.premium_request ?? null,
         google: me.google ?? !!config?.google,
         payments: me.payments ?? !!config?.payments,
@@ -379,6 +419,7 @@ export function loadAccount(force = false): Promise<void> {
         portalUser: null,
         access: VISITOR,
         welcome: null,
+        welcomeVoucher: null,
         mode: cfg?.mode === 'free' ? 'free' : 'premium',
         examSalesEnabled: Boolean(cfg?.exam_sales_enabled),
         // Nothing answers since the page opened: the Google button would lead nowhere.
@@ -398,6 +439,7 @@ export function signedIn(data: {
   user: SiteUser;
   access: SiteAccess;
   welcome?: WelcomeState | null;
+  welcome_voucher?: WelcomeVoucher | null;
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
   google?: boolean;
@@ -408,12 +450,14 @@ export function signedIn(data: {
 }) {
   invalidateBillingCatalogCache();
   signInCount += 1;
+  voucherClosed.clear();
   applyState({
     status: 'ready',
     user: data.user,
     portalUser: null,
     access: data.access,
     welcome: data.welcome ?? null,
+    welcomeVoucher: withClosed(data.welcome_voucher),
     premiumRequest: null,
     revokedNotice: null,
     ...(data.mode ? { mode: data.mode } : {}),
@@ -440,6 +484,21 @@ export async function markWelcomeSeen(): Promise<void> {
     emit();
   }
   try { await siteApi('/site-auth/welcome', { body: {} }); } catch { /* shown again next time */ }
+}
+
+/**
+ * A window of the welcome voucher was closed, or its button used: kept on the account, so it is
+ * not shown again on any device (the line at the top of the pages stays). The reminder of the
+ * last day closes the welcome too. Closed here at once, whatever the network does.
+ */
+export async function markWelcomeVoucherSeen(which: 'welcome' | 'last_day'): Promise<void> {
+  voucherClosed.add(which);
+  if (which === 'last_day') voucherClosed.add('welcome');
+  if (state.welcomeVoucher?.popup) {
+    state = { ...state, welcomeVoucher: { ...state.welcomeVoucher, popup: null } };
+    emit();
+  }
+  try { await siteApi('/learn/billing/welcome-voucher/seen', { body: { which } }); } catch { /* shown again next time */ }
 }
 
 /** Signs out of both website and bridged portal token (so reload stays signed out). */

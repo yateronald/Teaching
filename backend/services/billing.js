@@ -40,6 +40,7 @@ const { maskEmail } = require('./emailIdentity');
 const { paymentInvoice } = require('../emails/templates/learnInvoice');
 const { sendEmail } = require('../emails/brevoService');
 const { MAIL_LANG } = require('../emails/language');
+const { hasColumn } = require('./schemaFeatures');
 
 const CURRENCIES = ['NGN', 'GHS', 'ZAR', 'KES', 'USD', 'XOF', 'EGP', 'RWF'];
 const COMPANY_ROLES = new Set(['candidate', 'org_admin']);
@@ -1189,7 +1190,8 @@ async function fulfil(db, reference, { via = 'verify' } = {}) {
  * database refuses a second, so a payment confirmed ten times grants once.
  *   source   the payment company, kept on the license ('paystack' | 'polar')
  *   save     records the confirmation on the payment row (licenseId, invoiceNumber)
- *   invoice  we issue our own invoice (not with Polar: the seller of record sends its receipt)
+ *   invoice  our own document is numbered and emailed: our invoice with Paystack, our receipt
+ *            with Polar (the seller of record, which also sends its own tax invoice)
  */
 async function grantPaid(db, payment, { source, via, paidAt, invoice, save, hold }) {
     const reference = payment.reference;
@@ -1259,6 +1261,8 @@ async function grantPaid(db, payment, { source, via, paidAt, invoice, save, hold
             await db.run("UPDATE learn_premium_requests SET status = 'done', handled_at = now() WHERE user_id = $1 AND status = 'open'", [payment.user_id]);
             require('./learnEvents').notifyUser(payment.user_id, 'premium_paid');
         }
+        // Sent once: two confirmations arriving together (the return page and the notification)
+        // both come here, and the email itself is claimed by the first (sendInvoiceEmail).
         if (invoice && (fresh || !payment.invoice_emailed_at)) {
             sendInvoiceEmail(db, payment.id).catch(err => console.error('[billing] invoice email failed:', err.message));
         }
@@ -1326,16 +1330,94 @@ async function fulfilPolar(db, payment, { via }) {
         source: 'polar',
         via,
         paidAt,
-        invoice: false,
+        invoice: true,
         hold: (detail) => db.run("UPDATE learn_payments SET status = 'review', status_detail = $2, provider_order_id = COALESCE(provider_order_id, $3), updated_at = now() WHERE id = $1 AND status <> 'success'",
             [payment.id, detail.slice(0, 200), order.id]),
-        save: (licenseId) => db.run(
-            `UPDATE learn_payments SET status = 'success', status_detail = NULL, paid_at = $2, provider_order_id = $3,
-                    customer_code = COALESCE($4, customer_code), channel = $5, license_id = $6, updated_at = now()
-              WHERE id = $1`,
-            [payment.id, paidAt, order.id, order.customer_id ? String(order.customer_id).slice(0, 60) : null,
-                String(checkout.payment_method_type || 'card').slice(0, 30), licenseId]),
+        save: async (licenseId, receiptNumber) => {
+            await db.run(
+                `UPDATE learn_payments SET status = 'success', status_detail = NULL, paid_at = $2, provider_order_id = $3,
+                        customer_code = COALESCE($4, customer_code), channel = $5, license_id = $6,
+                        invoice_number = COALESCE(invoice_number, $7), updated_at = now()
+                  WHERE id = $1`,
+                [payment.id, paidAt, order.id, order.customer_id ? String(order.customer_id).slice(0, 60) : null,
+                    String(checkout.payment_method_type || 'card').slice(0, 30), licenseId, receiptNumber]);
+            // What Polar added on top of our price, for our receipt.
+            await keepPolarFigures(db, payment.id, order);
+        },
     });
+}
+
+// ── What Polar charged, for our receipt ──
+const RECEIPT_LATER = () => new BillingError(503, 'RECEIPT_LATER', 'This receipt cannot be prepared right now. Please try again in a moment.');
+
+/** The sales tax Polar added and what the card was charged in all, as Polar's order says them. */
+function figuresOfOrder(order) {
+    const cents = (v) => (v != null && Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.round(Number(v)) : null);
+    return {
+        tax: cents(order?.tax_amount),
+        total: cents(order?.total_amount),
+        number: String(order?.invoice_number || order?.receipt_number || '').replace(/[^\w .\/#-]/g, '').trim().slice(0, 60) || null,
+    };
+}
+
+/**
+ * Keeps them with the payment (migration 058). Never stops a confirmation: when they
+ * could not be kept, the receipt asks Polar again.
+ */
+async function keepPolarFigures(db, paymentId, order) {
+    try {
+        if (!(await hasColumn(db, 'learn_payments', 'total_amount'))) return false;
+        const f = figuresOfOrder(order);
+        if (f.total == null) return false;
+        await db.run(
+            `UPDATE learn_payments SET tax_amount = $2, total_amount = $3,
+                    provider_invoice_number = COALESCE($4, provider_invoice_number)
+              WHERE id = $1 AND provider = 'polar'`,
+            [paymentId, f.tax ?? 0, f.total, f.number]);
+        return true;
+    } catch (err) {
+        console.error(`[billing] the tax and total of payment ${paymentId} were not kept:`, err.message);
+        return false;
+    }
+}
+
+/**
+ * The figures of a Polar payment for our receipt: the ones kept at its confirmation, or,
+ * for a payment confirmed before they were kept, Polar's own order asked once more.
+ * A receipt is never built on a guess: when Polar cannot answer, it is asked for later.
+ */
+async function polarFiguresFor(db, row) {
+    if (row.total_amount != null) {
+        return { tax: Number(row.tax_amount) || 0, total: Number(row.total_amount), number: row.provider_invoice_number || null };
+    }
+    if (!polar.isId(row.provider_order_id)) throw RECEIPT_LATER();
+    let order;
+    try {
+        order = await polar.getOrder(row.provider_order_id);
+    } catch (err) {
+        console.error(`[billing] receipt of payment ${row.id}: Polar could not be asked:`, err.message);
+        throw RECEIPT_LATER();
+    }
+    const f = figuresOfOrder(order);
+    // The order of this very payment, in its currency, or nothing.
+    if (!order || order.id !== row.provider_order_id || f.total == null
+        || (row.provider_checkout_id && order.checkout_id !== row.provider_checkout_id)
+        || String(order.currency || '').toUpperCase() !== String(row.currency || '').toUpperCase()) {
+        console.error(`[billing] receipt of payment ${row.id}: Polar's order does not match`);
+        throw RECEIPT_LATER();
+    }
+    await keepPolarFigures(db, row.id, order);
+    return { tax: f.tax ?? 0, total: f.total, number: f.number };
+}
+
+/** How a voucher is named on the invoice or receipt. A welcome voucher's code is not printed. */
+function voucherLine(voucher, lang) {
+    const fr = lang === 'fr';
+    const pct = voucher?.discount_type === 'percent' && Number(voucher.percent_off) > 0 ? Number(voucher.percent_off) : 0;
+    const tail = pct ? (fr ? ` (-${pct} %)` : ` (-${pct}%)`) : '';
+    if (voucher?.kind === 'welcome') return `${fr ? 'Bon de bienvenue' : 'Welcome voucher'}${tail}`;
+    if (voucher?.code) return `${fr ? 'Code' : 'Voucher'} ${voucher.code}${tail}`;
+    return fr ? 'Réduction' : 'Discount';
 }
 
 /** Ends the license, credit schedule, and portal access that a payment gave (refund, dispute). */
@@ -1548,12 +1630,17 @@ async function handlePolarWebhook(db, body, webhookId) {
     }
 }
 
-// ── Invoices (PDF generation & Brevo delivery) ──
+// ── Invoices and receipts (PDF generation & email delivery) ──
+/**
+ * The PDF of a paid payment: our invoice when Paystack took it, our receipt when Polar did
+ * (Polar is the seller of record and issues the tax invoice; ours confirms the payment with
+ * the figures Polar charged).
+ */
 async function buildInvoicePdfForPayment(db, paymentId, inLang = null) {
     const row = await db.get(
         `SELECT p.*,
                 u.first_name, u.last_name, u.email, u.country, u.whatsapp, u.preferred_lang,
-                o.name_en, o.name_fr, o.description_en, o.description_fr,
+                o.name_en, o.name_fr, o.description_en, o.description_fr, o.plan_tier,
                 l.starts_at, l.ends_at
            FROM learn_payments p
            JOIN users u ON u.id = p.user_id
@@ -1562,6 +1649,14 @@ async function buildInvoicePdfForPayment(db, paymentId, inLang = null) {
           WHERE p.id = $1 AND p.status = 'success'`,
         [paymentId]);
     if (!row) return null;
+
+    const kind = row.provider === 'polar' ? 'receipt' : 'invoice';
+    // Asked before a number is given: a receipt that cannot be built yet takes none.
+    const figures = kind === 'receipt' ? await polarFiguresFor(db, row) : null;
+    const discountAmount = Math.max(0, Number(row.discount_amount) || 0);
+    const voucher = discountAmount && row.voucher_id
+        ? await db.get('SELECT * FROM learn_vouchers WHERE id = $1', [row.voucher_id]).catch(() => null)
+        : null;
 
     let invoiceNumber = row.invoice_number || invoicePdf.formatInvoiceNumber(row.id, row.paid_at || row.created_at);
     if (!row.invoice_number) {
@@ -1581,7 +1676,24 @@ async function buildInvoicePdfForPayment(db, paymentId, inLang = null) {
     const customerName = `${row.first_name || ''} ${row.last_name || ''}`.trim() || row.email;
     const displayAmount = Number(row.display_amount ?? row.amount);
     const displayCurrency = row.display_currency || row.currency;
+    // The price before the voucher, what it took off, the tax Polar added, what was paid in all.
+    const amounts = {
+        list: discountAmount && row.list_amount != null ? Number(row.list_amount) : displayAmount + discountAmount,
+        discount: discountAmount,
+        discountLabel: discountAmount ? voucherLine(voucher, lang) : null,
+        tax: figures ? figures.tax : null,
+        total: figures ? figures.total : displayAmount,
+    };
     const buffer = await invoicePdf.generateInvoicePdf({
+        kind,
+        company: kind === 'receipt' ? 'Polar' : 'Paystack',
+        tier: row.plan_tier,
+        listAmount: amounts.list,
+        discountAmount: amounts.discount,
+        discountLabel: amounts.discountLabel,
+        taxAmount: amounts.tax,
+        totalAmount: amounts.total,
+        sellerNumber: figures?.number || null,
         invoiceNumber,
         reference: row.reference,
         providerTransactionId: row.provider_transaction_id,
@@ -1611,14 +1723,21 @@ async function buildInvoicePdfForPayment(db, paymentId, inLang = null) {
     return {
         buffer,
         invoiceNumber,
-        filename: `Invoice-${invoiceNumber}.pdf`,
+        kind,
+        filename: `${kind === 'receipt' ? 'Receipt' : 'Invoice'}-${invoiceNumber}.pdf`,
         row,
         lang,
         siteLang,
+        amounts,
     };
 }
 
-async function sendInvoiceEmail(db, paymentId) {
+/**
+ * Emails the invoice or receipt of a paid payment, once (the payment row is claimed first).
+ * A sending that fails is tried again by itself, after 1 and then 5 minutes: the mail service,
+ * or Polar asked for the tax, may only be busy. The PDF stays downloadable whatever happens.
+ */
+async function sendInvoiceEmail(db, paymentId, attempt = 1) {
     const claimed = await db.get(
         `UPDATE learn_payments SET invoice_emailed_at = now()
           WHERE id = $1 AND status = 'success' AND invoice_emailed_at IS NULL
@@ -1633,16 +1752,20 @@ async function sendInvoiceEmail(db, paymentId) {
             return { skipped: true };
         }
 
-        const { buffer, invoiceNumber, filename, row, lang, siteLang } = built;
+        const { buffer, invoiceNumber, filename, row, lang, siteLang, kind, amounts } = built;
         const base = siteBase() || 'https://www.learnfrenchwithnatives.com';
         const coursesUrl = `${base}${siteLang === 'fr' ? '/fr/apprendre/' : '/learn/'}`;
         const subscriptionUrlVal = `${base}${SUBSCRIPTION_PAGE[siteLang]}`;
         const displayCurrency = row.display_currency || row.currency;
-        const displayAmount = Number(row.display_amount ?? row.amount);
-        const formattedDisplay = invoicePdf.formatMoney(displayAmount, displayCurrency, lang);
+        // What was paid in all: with Polar, its sales tax included.
+        const displayAmount = Number(amounts.total ?? row.display_amount ?? row.amount);
+        const money = (v) => invoicePdf.formatMoney(v, displayCurrency, lang);
+        const formattedDisplay = money(displayAmount);
         const amountLabel = displayCurrency === 'USD' && !formattedDisplay.includes('USD')
             ? `${formattedDisplay} USD`
             : formattedDisplay;
+        // Shown line by line only when something changed the price (a voucher, a tax).
+        const detailed = amounts.discount > 0 || amounts.tax > 0;
         const chargedLabel = displayCurrency !== row.currency
             ? invoicePdf.formatMoney(row.amount, row.currency, lang)
             : null;
@@ -1651,6 +1774,12 @@ async function sendInvoiceEmail(db, paymentId) {
         const offerName = (lang === 'fr' ? row.name_fr : row.name_en) || row.name_en || 'Premium';
         const mail = paymentInvoice({
             lang,
+            kind,
+            company: kind === 'receipt' ? 'Polar' : 'Paystack',
+            priceLabel: detailed ? money(amounts.list) : null,
+            discountLabel: amounts.discount > 0 ? amounts.discountLabel : null,
+            discountValue: amounts.discount > 0 ? `-${money(amounts.discount)}` : null,
+            taxValue: kind === 'receipt' && detailed ? money(amounts.tax || 0) : null,
             name: row.first_name || row.email.split('@')[0],
             invoiceNumber,
             offerName,
@@ -1677,11 +1806,20 @@ async function sendInvoiceEmail(db, paymentId) {
             html: mail.html,
             text: mail.text,
             attachments: [{ filename, content: buffer }],
+            // The proof of a payment: it may use the places kept back when the day's emails are
+            // nearly all sent, and waits rather than being lost (emails/brevoService.js).
+            important: true,
         });
         return { ok: true, invoiceNumber, filename };
     } catch (err) {
         await db.run('UPDATE learn_payments SET invoice_emailed_at = NULL WHERE id = $1', [paymentId]).catch(() => {});
-        console.error(`[billing] invoice email failed for payment ${paymentId}:`, err.message);
+        console.error(`[billing] invoice email failed for payment ${paymentId} (try ${attempt} of 3):`, err.message);
+        if (attempt < 3) {
+            const again = setTimeout(() => {
+                sendInvoiceEmail(db, paymentId, attempt + 1).catch(() => {}); // logged above, at its own try
+            }, (attempt === 1 ? 60 : 300) * 1000);
+            if (typeof again.unref === 'function') again.unref();
+        }
         throw err;
     }
 }

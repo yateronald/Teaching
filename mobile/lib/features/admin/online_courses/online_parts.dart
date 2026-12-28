@@ -169,6 +169,10 @@ class TabStrip extends StatelessWidget {
                             style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()]),
                           ),
                         ],
+                        if (item.note != null) ...[
+                          const SizedBox(width: 6),
+                          Text(item.note!, style: AppTypography.caption.copyWith(color: AppColors.textSubtle, fontWeight: FontWeight.w600)),
+                        ],
                         if (item.alert > 0) ...[
                           const SizedBox(width: 6),
                           Container(
@@ -197,7 +201,10 @@ class TabStripItem {
   final String label;
   final int? count;
 
+  /// A word in the place of the count ("On", "Off"), for a tab that holds a setting and not a list.
+  final String? note;
+
   /// Something waits here: shown as a small red number.
   final int alert;
-  const TabStripItem(this.value, this.label, {this.count, this.alert = 0});
+  const TabStripItem(this.value, this.label, {this.count, this.note, this.alert = 0});
 }

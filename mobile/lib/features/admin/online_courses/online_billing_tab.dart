@@ -353,9 +353,11 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     }
   }
 
-  /// Our PDF invoice of a payment taken by Paystack (Polar sends its own receipt).
+  /// Our PDF of a paid payment: our invoice when Paystack took it, our receipt when
+  /// Polar did (Polar, the seller of record, also sends its own tax invoice).
   Future<void> _downloadInvoice(PaymentRow p) async {
     final fr = context.isFrench;
+    final receipt = p.isPolar;
     setState(() => _invoiceBusy = p.id);
     try {
       final res = await ref.read(apiClientProvider).get<dynamic>(
@@ -367,9 +369,17 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
       final bytes = data is Uint8List ? data : (data is List ? Uint8List.fromList(data.cast<int>()) : Uint8List(0));
       if (bytes.isEmpty) throw StateError('empty file');
       final name = adminFileSlug(p.invoiceNumber.isNotEmpty ? p.invoiceNumber : p.reference, fallback: '${p.id}');
-      await saveAdminFile(context, fileName: 'Invoice-$name.pdf', bytes: bytes);
+      await saveAdminFile(context, fileName: '${receipt ? 'Receipt' : 'Invoice'}-$name.pdf', bytes: bytes);
     } catch (_) {
-      if (mounted) adminToast(context, fr ? 'La facture PDF n’a pas pu être créée.' : 'Could not generate the invoice PDF.', error: true);
+      if (mounted) {
+        adminToast(
+          context,
+          receipt
+              ? (fr ? 'Le reçu PDF n’a pas pu être créé. Réessayez dans un instant.' : 'Could not generate the receipt PDF. Try again in a moment.')
+              : (fr ? 'La facture PDF n’a pas pu être créée.' : 'Could not generate the invoice PDF.'),
+          error: true,
+        );
+      }
     } finally {
       if (mounted) setState(() => _invoiceBusy = null);
     }
@@ -386,7 +396,7 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
     }
 
     final rows = <List<Object?>>[
-      const ['Date', 'Learner', 'Email', 'Offer', 'Invoice', 'Amount', 'Currency', 'Settled amount', 'Settled currency', 'Status', 'Detail', 'Reference'],
+      const ['Date', 'Learner', 'Email', 'Offer', 'Invoice or receipt', 'Amount', 'Currency', 'Settled amount', 'Settled currency', 'Status', 'Detail', 'Reference'],
       for (final p in _payments)
         [
           stamp(p.paidAt ?? p.createdAt),
@@ -499,8 +509,8 @@ class _OnlineBillingTabState extends ConsumerState<OnlineBillingTab> {
           : 'Payments already started with $other still complete, and their refunds are still followed.',
       if (which == 'polar') ...[
         fr
-            ? 'Polar encaisse vos prix en dollars américains, ajoute la taxe de vente là où elle s’applique et envoie lui-même le reçu.'
-            : 'Polar charges your US dollar prices, adds sales tax where it applies, and sends the receipt itself.',
+            ? 'Polar encaisse vos prix en dollars américains et ajoute la taxe de vente là où elle s’applique. Les apprenants reçoivent notre reçu PDF, et la facture de Polar.'
+            : 'Polar charges your US dollar prices and adds sales tax where it applies. Learners get our PDF receipt, and Polar’s own invoice.',
         fr
             ? 'Les produits de Polar sont mis à jour d’après vos forfaits tout de suite, puis après chaque changement de prix.'
             : 'Polar’s products are updated from your plans right away, and after every price change.',
@@ -1798,16 +1808,12 @@ class _PaymentCard extends StatelessWidget {
               ),
             ),
           ),
-          if (p.status == 'success' && p.isPolar)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FitPill(fr ? 'Reçu envoyé par Polar' : 'Receipt by Polar', color: AppColors.textMuted, icon: Icons.receipt_long_outlined),
-            )
-          else if (p.status == 'success')
+          if (p.status == 'success')
             Align(
               alignment: Alignment.centerLeft,
               child: AdminButton(
-                fr ? 'Facture PDF' : 'Invoice PDF',
+                // Our receipt for a payment Polar took (Polar issues the tax invoice), our invoice otherwise.
+                p.isPolar ? (fr ? 'Reçu PDF' : 'Receipt PDF') : (fr ? 'Facture PDF' : 'Invoice PDF'),
                 key: Key('payment-invoice-${p.id}'),
                 icon: Icons.download_outlined,
                 primary: false,

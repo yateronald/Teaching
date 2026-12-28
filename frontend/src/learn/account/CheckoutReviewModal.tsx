@@ -15,6 +15,7 @@ import {
 import { errorText } from './copy';
 import { usePayProvider } from './payProvider';
 import { isVoucherError, quotedFor, voucherCopy } from './voucherCopy';
+import { welcomeVoucherCopy } from './welcomeVoucherCopy';
 import './account.css';
 
 export interface CheckoutReviewModalProps {
@@ -470,7 +471,7 @@ export function CheckoutReviewModal({
           {priced ? (
             <div className="ax-co-code-ok" role="status">
               <CheckOutlined aria-hidden />
-              <span className="ax-co-code-name">{vc.applied(priced.name)}{priced.ends_at ? <small> · {vc.until(priced.ends_at)}</small> : null}</span>
+              <span className="ax-co-code-name">{vc.applied(priced.kind === 'welcome' ? welcomeVoucherCopy(lang).name : priced.name)}{priced.ends_at ? <small> · {vc.until(priced.ends_at)}</small> : null}</span>
               <button type="button" className="ax-co-code-link" disabled={busy} onClick={removeCode}>{vc.remove}</button>
             </div>
           ) : codeOpen ? (

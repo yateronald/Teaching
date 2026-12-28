@@ -40,6 +40,12 @@
  * one, the email is the standard one. Only the words and the picture change, never what is
  * given. previewEmail shows an email before it is sent, made by the same code.
  *
+ * Welcome vouchers (migration 056, services/learnWelcome.js). A voucher of kind 'welcome' is
+ * the discount offered to new accounts: nobody types it by chance, it belongs to the people
+ * who received it at sign-up (learn_welcome_vouchers), each with their own end date, and it
+ * applies to whole plans (plan_tiers) rather than to a list of durations. The payment itself
+ * is the same as with any voucher: every check below runs for it too.
+ *
  * Emails: LEARN_EMAIL_DRY_RUN=true writes them to the log instead of sending them.
  */
 const crypto = require('crypto');
@@ -88,6 +94,11 @@ const siteBase = () => String(process.env.LEARN_SITE_URL || process.env.FRONTEND
 
 async function ready(db) {
     return (await hasTable(db, 'learn_vouchers')) && (await hasTable(db, 'learn_gift_grants'));
+}
+
+/** Whether the welcome voucher of new accounts exists on this database (migration 056). */
+async function welcomeReady(db) {
+    return (await hasColumn(db, 'learn_vouchers', 'kind')) && (await hasTable(db, 'learn_welcome_vouchers'));
 }
 
 /** Whether offers can be made for an occasion on this database (migration 055). */
@@ -249,7 +260,8 @@ const discountLabel = (v, lang) => (v.discount_type === 'percent'
     ? (lang === 'fr' ? `${v.percent_off} %` : `${v.percent_off}%`)
     : invoicePdf.formatMoney(Number(v.amount_off), 'USD', lang));
 
-async function deliver(to, mail, what) {
+/** Sends one email. `headers` (optional) are added as they are: the one-click unsubscribe of the emails that have one. */
+async function deliver(to, mail, what, headers = null) {
     if (!to) return false;
     if (dryRun()) {
         console.log(`[learn-offers] (dry run) ${what} to ${maskEmail(to)}: ${mail.subject}`);
@@ -258,7 +270,8 @@ async function deliver(to, mail, what) {
     const from = process.env.EMAIL_FROM || process.env.EMAIL_USER || 'support@learnfrenchwithnatives.com';
     const fromName = process.env.EMAIL_FROM_NAME || 'Learn French with Natives';
     try {
-        await sendEmail({ from: from.includes('<') ? from : `${fromName} <${from}>`, to, subject: mail.subject, html: mail.html, text: mail.text });
+        const more = headers && Object.keys(headers).length ? { headers } : {};
+        await sendEmail({ from: from.includes('<') ? from : `${fromName} <${from}>`, to, subject: mail.subject, html: mail.html, text: mail.text, ...more });
         return true;
     } catch (err) {
         console.error(`[learn-offers] ${what} failed to ${maskEmail(to)}:`, err.message);
@@ -294,11 +307,21 @@ async function findFor(db, user, code) {
     if (!CODE_RE.test(c) || !(await ready(db))) throw invalid();
     const v = await db.get('SELECT * FROM learn_vouchers WHERE upper(code) = $1', [c]);
     if (!v) throw invalid();
-    if (v.audience === 'people') {
+    if (v.kind === 'welcome') {
+        // A welcome voucher belongs to the people who received it at sign-up, and to nobody else.
+        if (!(await welcomeEnd(db, v, user))) throw invalid();
+    } else if (v.audience === 'people') {
         const mine = await db.get('SELECT 1 AS ok FROM learn_voucher_people WHERE voucher_id = $1 AND user_id = $2', [v.id, user.id]);
         if (!mine) throw invalid();
     }
     return v;
+}
+
+/** Until when this person may use this welcome voucher: their own end date, or null when it is not theirs. */
+async function welcomeEnd(db, v, user) {
+    if (v.kind !== 'welcome' || !user?.id) return null;
+    const mine = await db.get('SELECT ends_at FROM learn_welcome_vouchers WHERE voucher_id = $1 AND user_id = $2', [v.id, user.id]);
+    return mine ? new Date(mine.ends_at) : null;
 }
 
 async function usesOf(db, voucherId, userId) {
@@ -314,9 +337,19 @@ async function checkVoucher(db, v, user, offer) {
     if (state === 'paused') throw new OfferError(409, 'VOUCHER_PAUSED', 'This code cannot be used right now.');
     if (state === 'scheduled') throw new OfferError(409, 'VOUCHER_NOT_STARTED', 'This code cannot be used yet.', { starts_at: v.starts_at });
     if (state === 'ended') throw new OfferError(410, 'VOUCHER_ENDED', 'This code has ended.');
+    if (v.kind === 'welcome') {
+        // Checked again here, under the code's lock: the person's own end date, to the second.
+        const end = await welcomeEnd(db, v, user);
+        if (!end) throw invalid();
+        if (end <= new Date()) throw new OfferError(410, 'VOUCHER_ENDED', 'This code has ended.');
+    }
     if (offer.recurring) throw new OfferError(400, 'VOUCHER_RECURRING', 'A code cannot be used with a plan that renews automatically. Choose a one-time plan.');
     const plans = Array.isArray(v.plan_codes) ? v.plan_codes : null;
     if (plans && plans.length && !plans.includes(offer.code)) throw new OfferError(400, 'VOUCHER_PLAN', 'This code does not apply to this plan.');
+    const tiers = Array.isArray(v.plan_tiers) && v.plan_tiers.length ? v.plan_tiers : null;
+    if (tiers && !tiers.includes(PLAN_TIERS.includes(offer.plan_tier) ? offer.plan_tier : 'premium')) {
+        throw new OfferError(400, 'VOUCHER_PLAN', 'This code does not apply to this plan.');
+    }
     if (v.discount_type === 'fixed' && String(offer.currency || '').toUpperCase() !== 'USD') throw new OfferError(400, 'VOUCHER_PLAN', 'This code does not apply to this plan.');
     const price = priceWith(v, offer);
     if (price.discount <= 0 || price.after < MIN_CHARGE) throw new OfferError(400, 'VOUCHER_PLAN', 'This code does not apply to this plan.');
@@ -331,6 +364,7 @@ async function checkVoucher(db, v, user, offer) {
 const publicQuote = (v, offer, price) => ({
     code: v.code,
     name: v.name,
+    kind: v.kind === 'welcome' ? 'welcome' : 'code',
     discount_type: v.discount_type,
     percent_off: v.percent_off == null ? null : Number(v.percent_off),
     amount_off: v.amount_off == null ? null : Number(v.amount_off),
@@ -348,7 +382,9 @@ async function quote(db, { user, code, offerCode }) {
     if (!offer) throw new OfferError(404, 'NO_OFFER', 'This offer is not available.');
     const v = await findFor(db, user, code);
     const price = await checkVoucher(db, v, user, offer);
-    return publicQuote(v, offer, price);
+    // A welcome voucher ends on the person's own date, not on a date of the voucher.
+    const end = await welcomeEnd(db, v, user);
+    return publicQuote(end ? { ...v, ends_at: end.toISOString() } : v, offer, price);
 }
 
 /**
@@ -619,6 +655,7 @@ async function createVoucher(db, { actorId, body }) {
 async function updateVoucher(db, { actorId, id, body }) {
     const v = await db.get('SELECT * FROM learn_vouchers WHERE id = $1', [id]);
     if (!v) throw new OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
+    if (v.kind === 'welcome') throw new OfferError(409, 'WELCOME_VOUCHER', 'The welcome voucher of new accounts is set on its own tab.');
     const b = body || {};
     const set = {};
     if (b.name !== undefined) {
@@ -665,6 +702,7 @@ async function updateVoucher(db, { actorId, id, body }) {
 async function addVoucherPeople(db, { actorId, id, people, sendEmail: send }) {
     const v = await db.get('SELECT * FROM learn_vouchers WHERE id = $1', [id]);
     if (!v) throw new OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
+    if (v.kind === 'welcome') throw new OfferError(409, 'WELCOME_VOUCHER', 'The welcome voucher of new accounts is set on its own tab.');
     if (v.audience !== 'people') throw new OfferError(400, 'FOR_EVERYONE', 'This code is for everyone: there is nobody to add.');
     const ids = await cleanPeople(db, people);
     if (!ids.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
@@ -778,10 +816,12 @@ const COUNTS_SQL = `
     (SELECT count(*) FROM learn_voucher_people p WHERE p.voucher_id = v.id AND p.emailed_at IS NOT NULL)::int AS emailed`;
 
 async function listVouchers(db, { state = 'all', q = '' } = {}) {
+    // The welcome voucher of new accounts is set, and counted, on its own tab.
+    const byHand = (await welcomeReady(db)) ? "AND v.kind <> 'welcome'" : '';
     const rows = await db.all(
         `SELECT v.*, trim(coalesce(c.first_name, '') || ' ' || coalesce(c.last_name, '')) AS created_by_name, ${COUNTS_SQL}
            FROM learn_vouchers v LEFT JOIN users c ON c.id = v.created_by
-          WHERE ($1 = '' OR upper(v.code) LIKE '%' || upper($1) || '%' OR v.name ILIKE '%' || $1 || '%')
+          WHERE ($1 = '' OR upper(v.code) LIKE '%' || upper($1) || '%' OR v.name ILIKE '%' || $1 || '%') ${byHand}
           ORDER BY v.created_at DESC LIMIT 300`, [String(q || '').trim().slice(0, 40)]);
     const list = rows.map((v) => voucherOut(v, v));
     return state === 'all' ? list : list.filter((v) => (state === 'active' ? v.state === 'active' || v.state === 'scheduled' : v.state === state));
@@ -1398,8 +1438,9 @@ async function searchPeople(db, q) {
 }
 
 async function summary(db) {
+    const byHand = (await welcomeReady(db)) ? "AND kind <> 'welcome'" : '';
     const row = await db.get(
-        `SELECT (SELECT count(*) FROM learn_vouchers WHERE status = 'active' AND (ends_at IS NULL OR ends_at > now()))::int AS active_vouchers,
+        `SELECT (SELECT count(*) FROM learn_vouchers WHERE status = 'active' AND (ends_at IS NULL OR ends_at > now()) ${byHand})::int AS active_vouchers,
                 (SELECT count(*) FROM learn_voucher_uses WHERE status = 'used')::int AS uses,
                 (SELECT COALESCE(sum(discount), 0) FROM learn_voucher_uses WHERE status = 'used')::bigint AS discount_total,
                 (SELECT count(*) FROM learn_gift_grants WHERE outcome IN ('granted', 'extended'))::int AS gifted_people,
@@ -1416,6 +1457,8 @@ async function summary(db) {
         series: (await seriesReady(db)) ? await examSeries.offerable(db) : null,
         // The days an offer can be sent for, the nearest first (null before migration 055).
         occasions: (await occasionsReady(db)) ? occasions.upcoming() : null,
+        // Whether the welcome voucher of new accounts can be set (false before migration 056).
+        welcome: await welcomeReady(db),
         plans: offers.map((o) => ({
             code: o.code, name: { en: o.name_en, fr: o.name_fr }, tier: o.plan_tier || 'premium',
             amount: Number(o.amount), currency: o.currency, recurring: !!o.recurring, active: !!o.active,
@@ -1432,4 +1475,6 @@ module.exports = {
     priceWith, planFor, halvesOf, stateOf, giftLines, giftMail, voucherMail, cleanOccasion,
     // shared with services/planNotices.js
     deliver, dateLabel, langOf, planName, creditsLabel, siteBase,
+    // shared with services/learnWelcome.js
+    welcomeReady, withLock, queuePolarSync, MIN_CHARGE, CODE_ALPHABET,
 };

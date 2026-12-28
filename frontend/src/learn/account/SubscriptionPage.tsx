@@ -1,7 +1,7 @@
 // Dedicated Academy Subscription & Plans page (/learn/subscription/ & /fr/apprendre/abonnement/).
 // Displays 4 plans (Free, Standard, Exam Simulator, Premium) across 1, 3, 6, and 12 month periods
 // synced live with Admin configuration, plus order review checkout, mobile-friendly feature cards,
-// billing FAQ, subscription controls, Exam Portal quick-launch, and downloadable PDF invoices.
+// billing FAQ, subscription controls, Exam Portal quick-launch, and downloadable PDF invoices and receipts.
 import { dateTag } from '../../locale/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -26,6 +26,7 @@ import {
   type MyVoucher, type Offer, type PaidPlanTier, type PlanCatalog, type PlanPeriodOffer,
 } from './billingApi';
 import { voucherCopy } from './voucherCopy';
+import { welcomeVoucherCopy } from './welcomeVoucherCopy';
 import { CheckoutReviewModal } from './CheckoutReviewModal';
 import { PaymentHistory } from './PaymentHistory';
 import { errorText } from './copy';
@@ -49,6 +50,8 @@ interface Payment {
   currency: string;
   invoice_number?: string | null;
   has_invoice?: boolean;
+  /** The PDF of a paid payment: our invoice (Paystack) or our receipt (Polar). */
+  document?: 'invoice' | 'receipt';
   provider?: 'paystack' | 'polar';
   days: number;
   status: string;
@@ -254,7 +257,7 @@ const COPY = {
       { key: 'secure', title: 'Secure Paystack checkout', titlePolar: 'Secure checkout', sub: 'Encrypted payment processing' },
       { key: 'flexible', title: 'Flexible 1-12 month passes', sub: 'One-time or auto-renew' },
       { key: 'guarantee', title: 'Instant activation', sub: 'Portal & credits unlocked immediately' },
-      { key: 'trusted', title: 'Official PDF invoices', titlePolar: 'Receipt by email', sub: 'After every payment' },
+      { key: 'trusted', title: 'Official PDF invoices', titlePolar: 'PDF receipt', sub: 'After every payment' },
     ],
     faqEyebrow: 'Billing & Access',
     faqTitle: 'Billing & access questions',
@@ -266,7 +269,7 @@ const COPY = {
       {
         q: 'How fast is my access unlocked after paying?',
         a: polar
-          ? 'Access activates automatically within seconds of the payment confirmation. Your courses or Exam Simulator Portal login and your initial EE/EO AI credits unlock immediately, and the receipt is sent to your email.'
+          ? 'Access activates automatically within seconds of the payment confirmation. Your courses or Exam Simulator Portal login and your initial EE/EO AI credits unlock immediately. Your PDF receipt is sent to your email and stays available to download on this page.'
           : 'Access activates automatically within seconds of Paystack confirmation. Your courses or Exam Simulator Portal login, initial EE/EO AI credits, and official PDF invoice unlock immediately.',
       },
       {
@@ -297,10 +300,11 @@ const COPY = {
     cancelConfirm: 'Stop future automatic renewals? Your plan remains active until the end of the period already paid.',
     historyTitle: 'Payment history',
     historySub: 'Your transactions and downloadable PDF invoices.',
-    historySubPolar: 'Your transactions. The receipt of each payment is sent to your email.',
+    historySubPolar: 'Your transactions and downloadable PDF receipts.',
     renewalTag: 'Renewal',
     paidUntil: (d: string) => `Access until ${d}`,
     invoiceBtn: 'Invoice PDF',
+    receiptBtn: 'Receipt PDF',
     statusLabels: {
       success: 'Paid',
       failed: 'Failed',
@@ -468,7 +472,7 @@ const COPY = {
       { key: 'secure', title: 'Paiement sécurisé Paystack', titlePolar: 'Paiement sécurisé', sub: 'Transactions chiffrées' },
       { key: 'flexible', title: 'Passes de 1 à 12 mois', sub: 'Paiement unique ou récurrent' },
       { key: 'guarantee', title: 'Activation immédiate', sub: 'Portail et crédits débloqués aussitôt' },
-      { key: 'trusted', title: 'Factures PDF officielles', titlePolar: 'Reçu par e-mail', sub: 'Après chaque paiement' },
+      { key: 'trusted', title: 'Factures PDF officielles', titlePolar: 'Reçu PDF', sub: 'Après chaque paiement' },
     ],
     faqEyebrow: 'Facturation & Accès',
     faqTitle: 'Questions fréquentes',
@@ -480,7 +484,7 @@ const COPY = {
       {
         q: 'En combien de temps mon accès est-il débloqué après paiement ?',
         a: polar
-          ? 'L’activation est automatique quelques secondes après la confirmation du paiement. Votre accès aux cours ou au Portail Examens et vos crédits IA arrivent aussitôt, et le reçu vous est envoyé par e-mail.'
+          ? 'L’activation est automatique quelques secondes après la confirmation du paiement. Votre accès aux cours ou au Portail Examens et vos crédits IA arrivent aussitôt. Votre reçu PDF vous est envoyé par e-mail et reste téléchargeable sur cette page.'
           : 'L’activation est automatique quelques secondes après la confirmation Paystack. Votre accès cours ou Portail Examens, vos crédits IA et votre facture PDF officielle arrivent aussitôt.',
       },
       {
@@ -511,10 +515,11 @@ const COPY = {
     cancelConfirm: 'Arrêter les prochains renouvellements ? Votre accès reste actif jusqu’à la fin de la période payée.',
     historyTitle: 'Historique des paiements',
     historySub: 'Vos transactions et factures PDF téléchargeables.',
-    historySubPolar: 'Vos transactions. Le reçu de chaque paiement vous est envoyé par e-mail.',
+    historySubPolar: 'Vos transactions et reçus PDF téléchargeables.',
     renewalTag: 'Renouvellement',
     paidUntil: (d: string) => `Accès jusqu’au ${d}`,
     invoiceBtn: 'Facture PDF',
+    receiptBtn: 'Reçu PDF',
     statusLabels: {
       success: 'Payé',
       failed: 'Échoué',
@@ -685,7 +690,13 @@ function PlanDetails({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!mounted || !user) return;
     let live = true;
-    fetchMyVouchers().then(v => { if (live) setMyVouchers(v); }).catch(() => { /* the plans work without them */ });
+    fetchMyVouchers().then(v => {
+      if (!live) return;
+      setMyVouchers(v);
+      // The welcome voucher of a new account is applied by itself, unless a code came with the link.
+      const welcome = v.find(x => x.kind === 'welcome');
+      if (welcome) setChosenCode(code => code ?? welcome.code);
+    }).catch(() => { /* the plans work without them */ });
     return () => { live = false; };
   }, [mounted, user]);
 
@@ -718,7 +729,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
     setInvBusy(p.reference);
     setInvError('');
     try {
-      await downloadInvoicePdf(p.reference, `Invoice-${p.invoice_number || p.reference}.pdf`);
+      await downloadInvoicePdf(p.reference, `${p.document === 'receipt' ? 'Receipt' : 'Invoice'}-${p.invoice_number || p.reference}.pdf`);
     } catch (e) {
       setInvError(errorText(lang, e as ApiError));
     } finally {
@@ -816,6 +827,10 @@ function PlanDetails({ lang }: { lang: Lang }) {
     [t, premEe, premEo, examView.activeOffer.ee_credits, examView.activeOffer.eo_credits],
   );
   const polarPay = usePayProvider() === 'polar';
+  // The sentence above the payment list says what the list holds: receipts (Polar) or invoices
+  // (Paystack). A learner who paid with one company keeps the right word after the site changes company.
+  const paidKinds = new Set((billingData?.payments ?? []).filter(p => p.has_invoice).map(p => p.document ?? 'invoice'));
+  const historyOfReceipts = paidKinds.size === 1 ? paidKinds.has('receipt') : polarPay;
   const faqs = useMemo(() => t.faqs(premEe, premEo, polarPay), [t, premEe, premEo, polarPay]);
 
   const openExamPortal = async () => {
@@ -1169,7 +1184,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
                     <li key={v.code} className={on ? 'is-on' : undefined}>
                       <div>
                         <strong className="ws-code">{v.code}</strong>
-                        {v.name && <span>{v.name}{v.discount_type ? ` · ${vc.off(v as MyVoucher)}` : ''}</span>}
+                        {v.name && <span>{v.kind === 'welcome' ? welcomeVoucherCopy(lang).name : v.name}{v.discount_type ? ` · ${vc.off(v as MyVoucher)}` : ''}</span>}
                         {v.ends_at && <small>{vc.until(v.ends_at)}</small>}
                       </div>
                       {myVouchers.length > 0 && (on
@@ -1641,7 +1656,7 @@ function PlanDetails({ lang }: { lang: Lang }) {
                 <PaymentHistory
                   payments={billingData.payments}
                   lang={lang}
-                  labels={{ title: t.historyTitle, sub: polarPay ? t.historySubPolar : t.historySub, renewal: t.renewalTag, paidUntil: t.paidUntil, invoice: t.invoiceBtn, status: t.statusLabels }}
+                  labels={{ title: t.historyTitle, sub: historyOfReceipts ? t.historySubPolar : t.historySub, renewal: t.renewalTag, paidUntil: t.paidUntil, invoice: t.invoiceBtn, receipt: t.receiptBtn, status: t.statusLabels }}
                   busyRef={invBusy}
                   error={invError}
                   onInvoice={p => void openInvoice(p as Payment)}

@@ -53,6 +53,9 @@ export interface OffersSummary {
   series?: Record<SeriesSkill, { free: number; more: number }> | null;
   /** The days an offer can be sent for (null until the database update 055 has been run). */
   occasions?: Occasion[] | null;
+  /** The welcome voucher of new accounts: can be set (database update 056 run), and on or off. */
+  welcome?: boolean;
+  welcome_on?: boolean;
   plans: OfferPlan[];
 }
 

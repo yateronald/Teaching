@@ -304,6 +304,8 @@ export interface VoucherQuote {
   amount_after: number;
   currency: string;
   ends_at: string | null;
+  /** 'welcome': the welcome voucher of a new account (its name is said in the reader's language). */
+  kind?: 'code' | 'welcome';
 }
 
 /** A code chosen for this account by the team, still usable. */
@@ -315,6 +317,9 @@ export interface MyVoucher {
   amount_off: number | null;
   plan_codes: string[] | null;
   ends_at: string | null;
+  kind?: 'code' | 'welcome';
+  /** The kinds of plan a welcome voucher applies to. */
+  plan_tiers?: PaidPlanTier[];
 }
 
 /** Codes are letters, digits and dashes: anything else is dropped before asking. */
@@ -329,14 +334,14 @@ export async function fetchMyVouchers(): Promise<MyVoucher[]> {
   return Array.isArray(res.vouchers) ? res.vouchers : [];
 }
 
-/** Downloads an official PDF invoice for a confirmed payment. */
+/** Downloads the PDF of a confirmed payment: our invoice (Paystack) or our receipt (Polar). */
 export async function downloadInvoicePdf(reference: string, filename?: string): Promise<void> {
   const res = await fetch(apiUrl(`/learn/billing/payments/${encodeURIComponent(reference)}/invoice.pdf`), {
     credentials: 'include',
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    throw { code: data.code || 'NO_INVOICE', error: data.error || '' };
+    throw { code: data.code || (res.status === 429 ? 'DOWNLOAD_WAIT' : 'NO_INVOICE'), error: data.error || '' };
   }
   const blob = await res.blob();
   const url = URL.createObjectURL(blob);

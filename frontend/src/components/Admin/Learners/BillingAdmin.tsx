@@ -94,9 +94,12 @@ interface PaymentRow {
   fx_rate?: number | null; invoice_number?: string | null; days: number; status: string; status_detail: string | null;
   created_at: string; paid_at: string | null; channel: string | null; renewal: boolean; first_name: string; last_name: string; email: string;
   offer: string | null; premium_until: string | null;
-  /** The payment company of this payment: Polar issues its own receipt, we issue no invoice for it. */
+  /** The payment company of this payment. Each paid one has our PDF: our invoice (Paystack) or our receipt (Polar). */
   provider?: 'paystack' | 'polar';
 }
+
+/** The PDF of a paid payment: with Polar, the seller of record, ours is a receipt (Polar issues the tax invoice). */
+const documentWord = (p: PaymentRow) => (p.provider === 'polar' ? 'Receipt' : 'Invoice');
 interface PaymentsSummary {
   all: number;
   success: number;
@@ -358,7 +361,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
           <li>Payments already started with {other} still complete, and their refunds are still followed.</li>
           {which === 'polar' ? (
             <>
-              <li>Polar charges your US dollar prices, adds sales tax where it applies, and sends the receipt itself.</li>
+              <li>Polar charges your US dollar prices and adds sales tax where it applies. Learners get our PDF receipt, and Polar&apos;s own invoice.</li>
               <li>Polar&apos;s products are updated from your plans right away, and after every price change.</li>
             </>
           ) : (
@@ -414,12 +417,16 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
   const downloadInvoice = async (p: PaymentRow) => {
     try {
       const res = await apiCall(`/admin/learners/billing/payments/${p.id}/invoice.pdf`);
-      if (!res.ok) throw new Error('Could not generate invoice PDF.');
+      if (!res.ok) {
+        // The server says why when it can (Polar not answering about the tax of an older payment).
+        const why = await res.json().catch(() => null) as { error?: string } | null;
+        throw new Error(why?.error || `Could not generate the ${documentWord(p).toLowerCase()} PDF.`);
+      }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Invoice-${p.invoice_number || p.reference}.pdf`;
+      a.download = `${documentWord(p)}-${p.invoice_number || p.reference}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -671,7 +678,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
   const exportPaymentsCsv = () => {
     if (!payments.length) return;
     const csvRows: (string | number)[][] = [
-      ['Date', 'Learner', 'Email', 'Offer', 'Invoice', 'Amount', 'Currency', 'Settled amount', 'Settled currency', 'Status', 'Detail', 'Reference'],
+      ['Date', 'Learner', 'Email', 'Offer', 'Invoice or receipt', 'Amount', 'Currency', 'Settled amount', 'Settled currency', 'Status', 'Detail', 'Reference'],
       ...payments.map(p => [
         dayjs(p.paid_at || p.created_at).format('YYYY-MM-DD HH:mm'),
         `${p.first_name} ${p.last_name}`.trim(),
@@ -799,7 +806,8 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
               title: 'Polar',
               points: [
                 'Card, Apple Pay and Google Pay, charged in US dollars. Polar adds sales tax where it applies.',
-                'Polar is the seller: it sends the receipt, and its products follow your plans by themselves.',
+                'Polar is the seller: it issues the tax invoice. Learners also get our PDF receipt by email and on their Subscription page.',
+                'Polar\'s products follow your plans by themselves.',
                 companyLine('polar'),
               ],
             },
@@ -1411,9 +1419,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                         {p.reference.slice(0, 16)}…
                       </Typography.Text>
                       {p.status === 'success' ? (
-                        p.provider === 'polar'
-                          ? <Tag>Receipt by Polar</Tag>
-                          : <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
+                        <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>{documentWord(p)} PDF</Button>
                       ) : ['initialized', 'review'].includes(p.status) ? (
                         <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>{p.provider === 'polar' ? 'Ask Polar' : 'Ask Paystack'}</Button>
                       ) : null}
@@ -1542,9 +1548,7 @@ export default function BillingAdmin({ learnMode, part = 'all' }: { learnMode?: 
                 align: 'right',
                 render: (_, p) => (
                   p.status === 'success' ? (
-                    p.provider === 'polar'
-                      ? <Tag>Receipt by Polar</Tag>
-                      : <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>Invoice PDF</Button>
+                    <Button icon={<DownloadOutlined />} size="small" onClick={() => void downloadInvoice(p)}>{documentWord(p)} PDF</Button>
                   ) : ['initialized', 'review'].includes(p.status) ? (
                     <Button icon={<SyncOutlined />} size="small" onClick={() => void recheck(p)}>{p.provider === 'polar' ? 'Ask Polar' : 'Ask Paystack'}</Button>
                   ) : null

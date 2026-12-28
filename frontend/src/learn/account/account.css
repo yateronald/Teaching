@@ -978,6 +978,9 @@ button.ax-inline-link { background: none; border: 0; padding: 0; cursor: pointer
 }
 
 @media (max-width: 640px) {
+  /* Both names, as above: the first one alone is weaker than `.lp.ax-co-backdrop` and the window
+     stayed in the middle of a phone screen, with the square bottom corners of a bottom sheet. */
+  .lp.ax-co-backdrop,
   .ax-co-backdrop { display: flex; align-items: flex-end; justify-content: center; padding: 0; overflow-y: hidden; }
   .ax-co-sheet {
     width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; border-bottom: 0;

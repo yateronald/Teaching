@@ -32,6 +32,7 @@ const { passwordProblem } = require('../services/passwordPolicy');
 const { validateWhatsApp, cleanFrenchLevel } = require('../services/phoneValidation');
 const access = require('../services/learnAccess');
 const trials = require('../services/learnTrials');
+const welcomeVoucher = require('../services/learnWelcome');
 const site = require('../services/siteSession');
 const google = require('../services/googleAuth');
 const billing = require('../services/billing');
@@ -286,6 +287,7 @@ async function signedIn(req, res, user, extra = {}) {
         user: await accountOf(req.db, fresh),
         access: access.publicAccess(a),
         welcome: await welcomeOf(req.db, fresh.id),
+        welcome_voucher: await welcomeVoucher.offerFor(req.db, fresh, a),
         mode,
         exam_sales_enabled: examSalesEnabled,
         google: google.config().enabled,
@@ -353,6 +355,8 @@ router.get('/me', site.siteAuth(), async (req, res) => {
         user: await accountOf(req.db, user),
         access: access.publicAccess(req.siteAccess),
         welcome: user ? await welcomeOf(req.db, user.id) : null,
+        // The welcome voucher of a new account, while it can still be used (services/learnWelcome.js).
+        welcome_voucher: user ? await welcomeVoucher.offerFor(req.db, user, req.siteAccess) : null,
         premium_request: request || null,
         mode,
         exam_sales_enabled: examSalesEnabled,
@@ -388,6 +392,7 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
                 portal_user: null,
                 access: access.publicAccess(a),
                 welcome: await welcomeOf(req.db, fresh.id),
+                welcome_voucher: await welcomeVoucher.offerFor(req.db, fresh, a),
                 portal_only: false,
                 premium_request: request || null,
                 mode,
@@ -718,6 +723,7 @@ async function completeSignup(req, res, row) {
     if (!user) return fail(res, 409, 'EMAIL_TAKEN', 'An account already uses this email. Please sign in.');
     await access.logAccess(req.db, { userId: user.id, action: 'signup', detail: { source: 'email' } });
     await trials.startFor(req.db, user, { ip: ipOf(req) });
+    await welcomeVoucher.startFor(req.db, user);
     return signedIn(req, res, user, { created: true });
 }
 
@@ -1376,6 +1382,7 @@ router.post('/google/complete', async (req, res) => {
         if (!user) return fail(res, 409, 'EMAIL_TAKEN', 'An account already exists with this email. Please sign in instead.');
         await access.logAccess(req.db, { userId: user.id, action: 'signup', detail: { source: 'google' } });
         await trials.startFor(req.db, user, { ip: ipOf(req) });
+        await welcomeVoucher.startFor(req.db, user);
         return signedIn(req, res, user, { created: true, next: g.next });
     } catch (err) {
         console.error('[site-auth] Google sign-up failed:', err.message);

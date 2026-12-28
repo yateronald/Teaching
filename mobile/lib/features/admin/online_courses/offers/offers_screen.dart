@@ -11,11 +11,13 @@ import '../online_parts.dart';
 import 'gift_panels.dart';
 import 'offers_model.dart';
 import 'voucher_panels.dart';
+import 'welcome_voucher_panel.dart';
 
 /// Online courses → Special offers, as on the web admin: vouchers (a code that
-/// lowers the price of one payment, for everyone or for chosen people) and
+/// lowers the price of one payment, for everyone or for chosen people),
 /// days offered (free access for free accounts, more days for those who have
-/// a plan). Every offer is emailed and written in the access history.
+/// a plan) and the welcome voucher of new accounts. Every offer is emailed
+/// and written in the access history.
 class SpecialOffersScreen extends ConsumerStatefulWidget {
   const SpecialOffersScreen({super.key});
 
@@ -33,6 +35,13 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   bool _notReady = false;
   String? _error;
   Timer? _follow;
+
+  /// The welcome voucher of new accounts: on or off, once the server has said
+  /// it (an older server says nothing: the tab then shows it after it is read).
+  bool? _welcomeOn;
+
+  /// Goes up when the page is refreshed: the welcome voucher is read again.
+  int _welcomeRefresh = 0;
 
   @override
   void initState() {
@@ -71,6 +80,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
         _summary = J.map(res[0].data);
         _vouchers = J.list(res[1].data, ['vouchers']);
         _gifts = J.list(res[2].data, ['gifts']);
+        if (_summary['welcome_on'] is bool) _welcomeOn = _summary['welcome_on'] as bool;
         _loading = false;
         _notReady = false;
         _error = null;
@@ -144,12 +154,17 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
 
     final shown = _vouchers.where((v) => _inFilter(v, _filter)).toList();
     return AdminPage(
-      onRefresh: () => _load(quiet: true),
+      onRefresh: () {
+        if (_tab == 'welcome') setState(() => _welcomeRefresh++);
+        return _load(quiet: true);
+      },
       children: [
         AdminHeader(
           overline: fr ? 'Cours en ligne' : 'Online courses',
           title: fr ? 'Offres spéciales' : 'Special offers',
-          subtitle: fr ? 'Des bons qui baissent un prix, et des cadeaux aux apprenants.' : 'Vouchers that lower a price, and gifts to learners.',
+          subtitle: fr
+              ? 'Des bons qui baissent un prix, des cadeaux aux apprenants, et le bon de bienvenue des nouveaux comptes.'
+              : 'Vouchers that lower a price, gifts to learners, and the welcome voucher of new accounts.',
           actions: [
             AdminButton(fr ? 'Envoyer un cadeau' : 'Send a gift', key: const Key('offers-give-days'), icon: Icons.card_giftcard_outlined, primary: false, onPressed: _newGift),
             AdminButton(fr ? 'Nouveau bon' : 'New voucher', key: const Key('offers-new-voucher'), icon: Icons.add, onPressed: _newVoucher),
@@ -173,6 +188,11 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
           items: [
             TabStripItem('vouchers', fr ? 'Bons de réduction' : 'Vouchers', count: _vouchers.length),
             TabStripItem('gifts', fr ? 'Cadeaux' : 'Gifts', count: _gifts.length),
+            TabStripItem(
+              'welcome',
+              fr ? 'Bon de bienvenue' : 'Welcome voucher',
+              note: _welcomeOn == null ? null : (_welcomeOn! ? (fr ? 'Activé' : 'On') : (fr ? 'Désactivé' : 'Off')),
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -214,7 +234,15 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
                     ],
                   ),
           ),
-        ] else
+        ] else if (_tab == 'welcome')
+          WelcomeVoucherPanel(
+            plans: _plans,
+            refresh: _welcomeRefresh,
+            onChanged: (on) {
+              if (mounted && _welcomeOn != on) setState(() => _welcomeOn = on);
+            },
+          )
+        else
           AdminCard(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             child: _gifts.isEmpty

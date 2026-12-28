@@ -248,8 +248,16 @@ export const SERVER_ERRORS: Record<string, Record<Lang, string>> = {
     fr: 'Cette référence de paiement n’est pas valide.',
   },
   NO_INVOICE: {
-    en: 'This invoice could not be found.',
-    fr: 'Cette facture est introuvable.',
+    en: 'This document could not be found.',
+    fr: 'Ce document est introuvable.',
+  },
+  DOWNLOAD_WAIT: {
+    en: 'Too many downloads. Please wait a few minutes and try again.',
+    fr: 'Trop de téléchargements. Patientez quelques minutes avant de réessayer.',
+  },
+  RECEIPT_LATER: {
+    en: 'This receipt cannot be prepared right now. Please try again in a moment.',
+    fr: 'Ce reçu ne peut pas être préparé pour l’instant. Veuillez réessayer dans un instant.',
   },
   NO_SUBSCRIPTION: {
     en: 'You have no subscription to manage.',

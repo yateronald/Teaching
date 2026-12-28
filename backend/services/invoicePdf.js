@@ -1,6 +1,9 @@
 /**
- * Generates branded, print-ready A4 PDF invoices in USD (or the offer's invoice
- * currency) for website Premium purchases using PDFKit.
+ * Generates the branded, print-ready A4 PDF of a paid plan with PDFKit, in two forms:
+ *   invoice  a payment taken by Paystack: we are the seller, this is our invoice.
+ *   receipt  a payment taken by Polar: Polar is the seller of record and issues the tax
+ *            invoice; ours confirms the payment, with what Polar really charged (its
+ *            sales tax included), and says so on the page.
  */
 const fs = require('fs');
 const path = require('path');
@@ -75,23 +78,46 @@ function formatInvoiceNumber(paymentId, dateValue = new Date()) {
     return `LFWN-${year}-${String(paymentId).padStart(5, '0')}`;
 }
 
-function channelLabel(channel, lang = 'en') {
+function channelLabel(channel, lang = 'en', company = 'Paystack') {
     const fr = lang === 'fr';
-    const c = String(channel || '').toLowerCase();
-    if (!c) return 'Paystack';
-    if (c === 'card') return fr ? 'Paystack (Carte bancaire)' : 'Paystack (Card)';
-    if (c === 'mobile_money') return 'Paystack (Mobile Money)';
-    if (c === 'bank' || c === 'bank_transfer') return fr ? 'Paystack (Virement bancaire)' : 'Paystack (Bank Transfer)';
-    return `Paystack (${c})`;
+    const c = String(channel || '').toLowerCase().replace(/[^a-z0-9_ -]/g, '').slice(0, 24);
+    if (!c) return company;
+    if (c === 'card') return fr ? `${company} (Carte bancaire)` : `${company} (Card)`;
+    if (c === 'mobile_money') return `${company} (Mobile Money)`;
+    if (c === 'bank' || c === 'bank_transfer') return fr ? `${company} (Virement bancaire)` : `${company} (Bank Transfer)`;
+    return `${company} (${c.replace(/_/g, ' ')})`;
 }
 
+/** What each plan gives, in a few lines that stay true when the catalogue grows. */
+const PLAN_PERKS = {
+    standard: {
+        en: ['All guided French courses, A1 to C2', 'Practice, listening and dictation workshops', 'Progress tracking on every course', 'Learning path certificates'],
+        fr: ['Tous les cours de français guidés, de A1 à C2', 'Ateliers de pratique, d’écoute et de dictée', 'Suivi de vos progrès dans chaque cours', 'Certificats de parcours'],
+    },
+    exam: {
+        en: ['TCF Exam Simulator portal (CE, CO, EE, EO)', 'Timed comprehension series (CE and CO)', 'Writing and Speaking practice with AI feedback', 'Scores and detailed corrections'],
+        fr: ['Portail du simulateur d’examen TCF (CE, CO, EE, EO)', 'Séries de compréhension chronométrées (CE et CO)', 'Expression écrite et orale avec correction par IA', 'Notes et corrections détaillées'],
+    },
+    premium: {
+        en: ['All guided French courses, A1 to C2', 'Full TCF Exam Simulator portal', 'AI credits for Writing and Speaking', 'Certificates and priority support'],
+        fr: ['Tous les cours de français guidés, de A1 à C2', 'Portail complet du simulateur d’examen TCF', 'Crédits IA pour l’expression écrite et orale', 'Certificats et assistance prioritaire'],
+    },
+};
+
 /**
- * Generates an A4 PDF buffer for a paid Premium invoice.
+ * Generates the A4 PDF buffer of a paid plan: our invoice, or our receipt (data.kind).
+ *   listAmount      the price before a voucher (defaults to the amount paid)
+ *   discountAmount  what the voucher took off, with discountLabel
+ *   taxAmount       the sales tax the payment company added (receipt), with totalAmount
+ *   sellerNumber    the number of the payment company's own invoice (receipt)
  */
 function generateInvoicePdf(data) {
     return new Promise((resolve, reject) => {
         const lang = data.lang === 'fr' ? 'fr' : 'en';
         const fr = lang === 'fr';
+        const receipt = data.kind === 'receipt';
+        const company = cleanWinAnsi(data.company || 'Paystack');
+        const docWord = receipt ? (fr ? 'Reçu' : 'Receipt') : (fr ? 'Facture' : 'Invoice');
         const pageW = 595.28;
         const pageH = 841.89;
         const M = 48;
@@ -101,7 +127,7 @@ function generateInvoicePdf(data) {
             size: 'A4',
             margins: { top: M, left: M, right: M, bottom: 24 },
             info: {
-                Title: `${fr ? 'Facture' : 'Invoice'} ${data.invoiceNumber}`,
+                Title: `${docWord} ${data.invoiceNumber}`,
                 Author: 'Learn French with Natives',
                 Subject: `${data.offer?.name || 'Premium'} (${data.displayCurrency || 'USD'})`,
             },
@@ -118,10 +144,23 @@ function generateInvoicePdf(data) {
         const chargeSubunits = Number(data.chargeAmount ?? displaySubunits);
         const converted = displayCur !== chargeCur;
 
-        const priceText = formatMoney(displaySubunits, displayCur, lang);
+        // The price of the plan, what a voucher took off, the tax the payment company added, and
+        // what was paid in all. Without a voucher or a tax, the four are the same figure.
+        const discountSubunits = Math.max(0, Math.round(Number(data.discountAmount) || 0));
+        const listSubunits = Number.isFinite(Number(data.listAmount)) && Number(data.listAmount) > 0
+            ? Math.round(Number(data.listAmount))
+            : displaySubunits + discountSubunits;
+        const taxKnown = data.taxAmount != null && Number.isFinite(Number(data.taxAmount));
+        const taxSubunits = taxKnown ? Math.max(0, Math.round(Number(data.taxAmount))) : 0;
+        const totalSubunits = data.totalAmount != null && Number.isFinite(Number(data.totalAmount))
+            ? Math.round(Number(data.totalAmount))
+            : displaySubunits + taxSubunits;
+
+        const priceText = formatMoney(listSubunits, displayCur, lang);
+        const paidText = formatMoney(totalSubunits, displayCur, lang);
         const totalBadgeText = converted && displayCur === 'USD'
-            ? (/USD|\$US/i.test(priceText) ? priceText : `${priceText} USD`)
-            : priceText;
+            ? (/USD|\$US/i.test(paidText) ? paidText : `${paidText} USD`)
+            : paidText;
         const chargeText = formatMoney(chargeSubunits, chargeCur, lang);
         const zeroText = formatMoney(0, displayCur, lang);
 
@@ -161,7 +200,7 @@ function generateInvoicePdf(data) {
         // Header: Right Invoice Title + Paid Badge + Numbers
         const rightColX = pageW - M - 205;
         doc.fillColor(BRAND_NAVY).font('Helvetica-Bold').fontSize(23)
-            .text(fr ? 'FACTURE' : 'INVOICE', rightColX, 26, { width: 205, align: 'right' });
+            .text(docWord.toUpperCase(), rightColX, 26, { width: 205, align: 'right' });
 
         // Paid pill with vector checkmark
         const pillW = 76;
@@ -172,18 +211,21 @@ function generateInvoicePdf(data) {
             .lineWidth(1.6).strokeColor(GREEN_FG).stroke();
         doc.restore();
         doc.fillColor(GREEN_FG).font('Helvetica-Bold').fontSize(8.5)
-            .text(fr ? 'PAYÉE' : 'PAID', pillX + 26, 61.5, { width: pillW - 32, align: 'left' });
+            .text(fr ? (receipt ? 'PAYÉ' : 'PAYÉE') : 'PAID', pillX + 26, 61.5, { width: pillW - 32, align: 'left' });
 
         const metaY = 86;
         const metaRows = [
-            [fr ? 'Facture N° :' : 'Invoice No.:', data.invoiceNumber],
+            [fr ? `${docWord} N° :` : `${docWord} No.:`, data.invoiceNumber],
             [fr ? 'Date d’émission :' : 'Issue Date:', issueDateText],
-            [fr ? 'Référence :' : 'Reference:', cleanWinAnsi(data.reference || '-').slice(0, 30)],
+            // Whole, never cut: it is what support asks for. Long ones take two short lines.
+            [fr ? 'Référence :' : 'Reference:', cleanWinAnsi(data.reference || '-').slice(0, 64)],
         ];
         metaRows.forEach(([lbl, val], idx) => {
             const ry = metaY + idx * 14;
+            const long = idx === 2 && val.length > 22;
             doc.fillColor(TEXT_MUTED).font('Helvetica').fontSize(8.5).text(lbl, rightColX, ry, { width: 88, align: 'left' });
-            doc.fillColor(BRAND_NAVY).font('Helvetica-Bold').fontSize(8.5).text(val, rightColX + 86, ry, { width: 119, align: 'right' });
+            doc.fillColor(BRAND_NAVY).font('Helvetica-Bold').fontSize(long ? 7.5 : 8.5)
+                .text(val, rightColX + 60, long ? ry + 0.8 : ry, { width: 145, align: 'right', lineGap: long ? -0.5 : 0 });
         });
 
         // Header Billed-To & Payment Details rounded paper card
@@ -224,7 +266,7 @@ function generateInvoicePdf(data) {
             .text(fr ? 'DÉTAILS DU PAIEMENT' : 'PAYMENT DETAILS', rightBoxX, cardY + 14, { width: boxW });
         const detailRows = [
             [fr ? 'Statut' : 'Status', fr ? 'Payé intégralement' : 'Paid in full'],
-            [fr ? 'Méthode' : 'Method', cleanWinAnsi(channelLabel(data.channel, lang))],
+            [fr ? 'Méthode' : 'Method', cleanWinAnsi(channelLabel(data.channel, lang, company))],
             [fr ? 'Période' : 'Access', `${startText} - ${endText}`],
             [fr ? 'Devise' : 'Currency', `${displayCur}${displayCur === 'USD' ? ' ($)' : ''}`],
         ];
@@ -252,8 +294,8 @@ function generateInvoicePdf(data) {
 
         const offerTitle = cleanWinAnsi(data.offer?.name || 'Learn French with Natives Premium');
         const defaultDesc = fr
-            ? 'Accès illimité aux 464+ cours guidés (A1-C2), 186 dictées studio, ateliers d’écoute et préparations TCF/TEF.'
-            : 'Unlimited access to 464+ guided French courses (A1-C2), 186 studio dictations, listening labs & TCF/TEF prep.';
+            ? 'Accès à Learn French with Natives pendant la période indiquée.'
+            : 'Access to Learn French with Natives for the period shown.';
         const offerDesc = cleanWinAnsi(data.offer?.description || defaultDesc);
 
         doc.fillColor(BRAND_NAVY).font('Helvetica-Bold').fontSize(10.5)
@@ -271,60 +313,87 @@ function generateInvoicePdf(data) {
         // Lower Two-Column Summary: Left Included Features, Right Totals Box
         const sumY = rowY + rowH + 22;
 
+        // Right-hand figures: the price, then what changed it, then what was paid.
+        const figureRows = [[fr ? 'Sous-total' : 'Subtotal', priceText, true]];
+        if (discountSubunits > 0) {
+            figureRows.push([
+                cleanWinAnsi(data.discountLabel || (fr ? 'Réduction' : 'Discount')),
+                `-${formatMoney(discountSubunits, displayCur, lang)}`,
+                true,
+            ]);
+        }
+        figureRows.push(receipt
+            ? [fr ? 'Taxe de vente' : 'Sales tax', taxKnown ? formatMoney(taxSubunits, displayCur, lang) : zeroText, false]
+            : [fr ? 'Taxe / TVA (0 %)' : 'Tax / VAT (0%)', zeroText, false]);
+        const lineY = sumY + 6 + figureRows.length * 20;
+        const sumH = lineY - sumY + 46;
+
         // Left: Included Benefits Box
         const benW = 244;
-        doc.roundedRect(M, sumY, benW, 92, 8).fillAndStroke(PAPER_BG, LINE_WARM);
+        doc.roundedRect(M, sumY, benW, sumH, 8).fillAndStroke(PAPER_BG, LINE_WARM);
         doc.fillColor(BRAND_BLUE).font('Helvetica-Bold').fontSize(8)
             .text(fr ? 'INCLUS DANS VOTRE ACCÈS' : 'INCLUDED IN YOUR ACCESS', M + 14, sumY + 12, { width: benW - 28 });
-        const perks = fr
-            ? ['464+ cours complets de A1 à C2', '186 dictées studio notées /20', 'Ateliers d’écoute, lecture & dialogues', 'Certificats et entraînements TCF / TEF']
-            : ['464+ full guided courses (A1 to C2)', '186 studio dictations graded /20', 'Listening, reading & ear-training labs', 'TCF / TEF tracks & completion certificates'];
+        const perks = (PLAN_PERKS[data.tier] || PLAN_PERKS.premium)[lang];
         perks.forEach((line, i) => {
             const py = sumY + 30 + i * 14;
             doc.save();
             doc.moveTo(M + 14, py + 4).lineTo(M + 17, py + 7).lineTo(M + 22, py + 1.5)
                 .lineWidth(1.3).strokeColor(GREEN_FG).stroke();
             doc.restore();
-            doc.fillColor(TEXT_BODY).font('Helvetica').fontSize(8.5).text(line, M + 27, py, { width: benW - 38 });
+            doc.fillColor(TEXT_BODY).font('Helvetica').fontSize(8.5).text(line, M + 27, py, { width: benW - 38, lineBreak: false });
         });
 
         // Right: Totals
         const totX = M + W - 235;
         const totW = 235;
-        doc.fillColor(TEXT_MUTED).font('Helvetica').fontSize(9.5)
-            .text(fr ? 'Sous-total' : 'Subtotal', totX + 8, sumY + 6, { width: 110 });
-        doc.fillColor(BRAND_NAVY).font('Helvetica-Bold').fontSize(9.5)
-            .text(priceText, totX + 115, sumY + 6, { width: totW - 123, align: 'right' });
+        figureRows.forEach(([label, value, strong], i) => {
+            const ry = sumY + 6 + i * 20;
+            doc.fillColor(TEXT_MUTED).font('Helvetica').fontSize(9.5)
+                .text(label, totX + 8, ry, { width: 142, lineBreak: false, ellipsis: true });
+            doc.fillColor(BRAND_NAVY).font(strong ? 'Helvetica-Bold' : 'Helvetica').fontSize(9.5)
+                .text(value, totX + 152, ry, { width: totW - 160, align: 'right', lineBreak: false });
+        });
 
-        doc.fillColor(TEXT_MUTED).font('Helvetica').fontSize(9.5)
-            .text(fr ? 'Taxe / TVA (0 %)' : 'Tax / VAT (0%)', totX + 8, sumY + 26, { width: 110 });
-        doc.fillColor(BRAND_NAVY).font('Helvetica').fontSize(9.5)
-            .text(zeroText, totX + 115, sumY + 26, { width: totW - 123, align: 'right' });
+        doc.moveTo(totX, lineY).lineTo(totX + totW, lineY).lineWidth(0.75).strokeColor(LINE_WARM).stroke();
 
-        doc.moveTo(totX, sumY + 46).lineTo(totX + totW, sumY + 46).lineWidth(0.75).strokeColor(LINE_WARM).stroke();
-
-        doc.roundedRect(totX, sumY + 54, totW, 38, 7).fill(BRAND_NAVY);
+        doc.roundedRect(totX, lineY + 8, totW, 38, 7).fill(BRAND_NAVY);
         doc.fillColor('#dbeafe').font('Helvetica-Bold').fontSize(8.5)
-            .text(fr ? `TOTAL PAYÉ (${displayCur})` : `TOTAL PAID (${displayCur})`, totX + 12, sumY + 68, { width: 105 });
+            .text(fr ? `TOTAL PAYÉ (${displayCur})` : `TOTAL PAID (${displayCur})`, totX + 12, lineY + 22, { width: 105 });
         doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(12)
-            .text(totalBadgeText, totX + 112, sumY + 66, { width: totW - 124, align: 'right' });
+            .text(totalBadgeText, totX + 112, lineY + 20, { width: totW - 124, align: 'right' });
 
-        // FX Settlement Footnote (when invoiced in USD and settled in XOF)
-        if (converted) {
-            const fxY = sumY + 112;
+        // A note under the figures: who sold it (receipt), or how it was settled (another currency).
+        const note = (title, text) => {
+            const noteY = sumY + sumH + 20;
+            doc.font('Helvetica').fontSize(8.5);
+            const textH = doc.heightOfString(cleanWinAnsi(text), { width: W - 28, lineGap: 2 });
+            doc.roundedRect(M, noteY, W, textH + 36, 8).fillAndStroke(SLATE_BG, LINE_COOL);
+            doc.fillColor(BRAND_BLUE).font('Helvetica-Bold').fontSize(8).text(title, M + 14, noteY + 11, { width: W - 28 });
+            doc.fillColor(TEXT_BODY).font('Helvetica').fontSize(8.5).text(cleanWinAnsi(text), M + 14, noteY + 25, { width: W - 28, lineGap: 2 });
+        };
+        if (receipt) {
+            const theirs = data.sellerNumber
+                ? (fr ? ` (n° ${cleanWinAnsi(data.sellerNumber)})` : ` (No. ${cleanWinAnsi(data.sellerNumber)})`)
+                : '';
+            note(
+                fr ? 'À PROPOS DE CE REÇU' : 'ABOUT THIS RECEIPT',
+                fr
+                    ? `Cet achat a été vendu et encaissé par ${company}, notre partenaire de paiement et vendeur officiel. La facture de ${company}${theirs}, avec le détail des taxes, vous a été envoyée par e-mail par ${company}. Ce reçu de Learn French with Natives confirme votre paiement et votre accès.`
+                    : `This purchase was sold and charged by ${company}, our payment partner and the seller of record. ${company}'s own invoice${theirs}, with the tax details, was sent to you by email by ${company}. This receipt from Learn French with Natives confirms your payment and your access.`,
+            );
+        } else if (converted) {
+            // Invoiced in USD and settled in XOF.
             const rateNum = Number(data.fxRate || 0);
             const rateTxt = rateNum > 0
                 ? (fr ? rateNum.toFixed(2).replace('.', ',') : rateNum.toFixed(2))
                 : '';
             const txPart = data.providerTransactionId ? ` (Tx #${data.providerTransactionId})` : '';
-            const fxTitle = fr ? 'NOTE DE RÈGLEMENT PAYSTACK' : 'PAYMENT SETTLEMENT REFERENCE';
-            const fxNote = fr
-                ? `Facture établie en ${displayCur} (${totalBadgeText}). Le règlement sécurisé via Paystack a été traité en Francs CFA pour un montant de ${chargeText}${rateTxt ? ` au taux appliqué de 1 ${displayCur} = ${rateTxt} ${chargeCur}` : ''}${txPart}.`
-                : `Invoice issued in ${displayCur} (${totalBadgeText}). Online checkout via Paystack settled the equivalent charge of ${chargeText}${rateTxt ? ` at 1 ${displayCur} = ${rateTxt} ${chargeCur}` : ''}${txPart}.`;
-
-            doc.roundedRect(M, fxY, W, 56, 8).fillAndStroke(SLATE_BG, LINE_COOL);
-            doc.fillColor(BRAND_BLUE).font('Helvetica-Bold').fontSize(8).text(fxTitle, M + 14, fxY + 11, { width: W - 28 });
-            doc.fillColor(TEXT_BODY).font('Helvetica').fontSize(8.5).text(cleanWinAnsi(fxNote), M + 14, fxY + 25, { width: W - 28, lineGap: 2 });
+            note(
+                fr ? 'NOTE DE RÈGLEMENT PAYSTACK' : 'PAYMENT SETTLEMENT REFERENCE',
+                fr
+                    ? `Facture établie en ${displayCur} (${totalBadgeText}). Le règlement sécurisé via Paystack a été traité en Francs CFA pour un montant de ${chargeText}${rateTxt ? ` au taux appliqué de 1 ${displayCur} = ${rateTxt} ${chargeCur}` : ''}${txPart}.`
+                    : `Invoice issued in ${displayCur} (${totalBadgeText}). Online checkout via Paystack settled the equivalent charge of ${chargeText}${rateTxt ? ` at 1 ${displayCur} = ${rateTxt} ${chargeCur}` : ''}${txPart}.`,
+            );
         }
 
         // Bottom Footer (pinned near bottom of A4 without creating a second page)
@@ -337,9 +406,13 @@ function generateInvoicePdf(data) {
             );
         doc.fillColor(TEXT_MUTED).font('Helvetica').fontSize(8.2)
             .text(
-                fr
-                    ? 'Ce document constitue votre facture officielle acquittée. Pour toute question : support@learnfrenchwithnatives.com'
-                    : 'This document is your official paid invoice. Questions? Write to support@learnfrenchwithnatives.com',
+                receipt
+                    ? (fr
+                        ? 'Ce reçu confirme votre paiement. Pour toute question : support@learnfrenchwithnatives.com'
+                        : 'This receipt confirms your payment. Questions? Write to support@learnfrenchwithnatives.com')
+                    : (fr
+                        ? 'Ce document constitue votre facture officielle acquittée. Pour toute question : support@learnfrenchwithnatives.com'
+                        : 'This document is your official paid invoice. Questions? Write to support@learnfrenchwithnatives.com'),
                 M, footY + 28, { width: W, align: 'center', lineBreak: false },
             );
         doc.fillColor('#94a3b8').font('Helvetica').fontSize(8)

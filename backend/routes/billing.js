@@ -9,6 +9,7 @@
  *   GET  /api/learn/billing/callback            where Paystack or Polar sends the browser back
  *   POST /api/learn/billing/webhook/paystack    Paystack's signed notifications
  *   POST /api/learn/billing/webhook/polar       Polar's signed notifications
+ *   POST /api/learn/billing/welcome-voucher/seen   a window of the welcome voucher was closed
  *
  * One payment company serves the checkout at a time (chosen by an administrator);
  * earlier payments keep the company they were made with.
@@ -21,10 +22,12 @@ const paystack = require('../services/paystack');
 const polar = require('../services/polar');
 const billing = require('../services/billing');
 const offers = require('../services/learnOffers');
+const welcomeVoucher = require('../services/learnWelcome');
 const rateLimit = require('express-rate-limit');
 const learnMode = require('../services/learnMode');
 const aiCredits = require('../services/aiCreditService');
 const creditRenewals = require('../services/creditRenewalService');
+const { hasColumn } = require('../services/schemaFeatures');
 
 const router = express.Router();
 const noStore = (req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); };
@@ -69,12 +72,14 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
         const uid = req.siteUser.id;
         const canPay = !['candidate', 'org_admin', 'admin', 'teacher'].includes(req.siteUser.role);
         await creditRenewals.syncUserCredits(req.db, uid).catch(() => []);
+        // What a Polar payment cost in all, its sales tax included (kept since migration 058).
+        const totalCol = (await hasColumn(req.db, 'learn_payments', 'total_amount')) ? 'p.total_amount' : 'NULL::bigint AS total_amount';
         const [rawOffers, catalog, payments, sub, creditSchedule, balance] = await Promise.all([
             checkoutEnabled ? billing.activeOffers(req.db, { coursesFree: mode === 'free', examSalesEnabled }) : Promise.resolve([]),
             billing.getPlanCatalog(req.db, { includeInactive: false }),
             req.db.all(
                 `SELECT p.reference, p.provider, p.amount, p.currency, p.display_amount, p.display_currency, p.invoice_number,
-                        p.days, p.status, p.created_at, p.paid_at, p.renewal,
+                        p.days, p.status, p.created_at, p.paid_at, p.renewal, ${totalCol},
                         o.name_en, o.name_fr, o.plan_tier, o.billing_period, l.ends_at AS premium_until
                    FROM learn_payments p LEFT JOIN learn_offers o ON o.id = p.offer_id LEFT JOIN learn_licenses l ON l.id = p.license_id
                   WHERE p.user_id = $1
@@ -100,12 +105,14 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
             credit_schedule: creditSchedule,
             payments: payments.map(p => ({
                 reference: p.reference,
-                // The price of the plan, in the currency it is sold in (US dollars).
-                amount: Number(p.display_amount ?? p.amount),
+                // What was paid, in the currency the plan is sold in (US dollars): with Polar, its sales tax included.
+                amount: Number(p.total_amount ?? p.display_amount ?? p.amount),
                 currency: p.display_currency || p.currency,
                 invoice_number: p.invoice_number || null,
-                // With Polar, the seller of record, the receipt comes from Polar by email: we issue none.
-                has_invoice: p.status === 'success' && p.provider !== 'polar',
+                // Every paid payment has our PDF: our invoice with Paystack, our receipt with Polar
+                // (the seller of record, which also emails its own tax invoice).
+                has_invoice: p.status === 'success',
+                document: p.provider === 'polar' ? 'receipt' : 'invoice',
                 provider: p.provider === 'polar' ? 'polar' : 'paystack',
                 days: p.days,
                 status: p.status,
@@ -129,13 +136,14 @@ router.get('/me', noStore, site.siteAuth({ required: true }), async (req, res) =
     } catch (err) { fail(res, err); }
 });
 
-// ── Download invoice PDF ──
+// ── Download the PDF of a payment: our invoice (Paystack) or our receipt (Polar) ──
+// Only the signed-in person's own paid payments: any other reference answers "not found".
 router.get('/payments/:reference/invoice.pdf', noStore, site.siteAuth({ required: true }), async (req, res) => {
     try {
         const reference = String(req.params.reference || '');
         if (!REF_RE.test(reference)) return res.status(400).json({ error: 'Invalid reference.', code: 'BAD_REF' });
         const row = await req.db.get(
-            "SELECT id FROM learn_payments WHERE reference = $1 AND user_id = $2 AND status = 'success' AND provider <> 'polar'",
+            "SELECT id FROM learn_payments WHERE reference = $1 AND user_id = $2 AND status = 'success'",
             [reference, req.siteUser.id]);
         if (!row) return res.status(404).json({ error: 'Invoice not found.', code: 'NO_INVOICE' });
         const doc = await billing.buildInvoicePdfForPayment(req.db, row.id);
@@ -180,7 +188,24 @@ router.post('/voucher', noStore, site.siteWriteGuard, site.siteAuth({ required: 
 /** The vouchers chosen for this person, still usable: shown on their Subscription page. */
 router.get('/vouchers', noStore, site.siteAuth({ required: true }), async (req, res) => {
     try {
-        res.json({ vouchers: await offers.myVouchers(req.db, { id: req.siteUser.id }) });
+        const [welcome, mine] = await Promise.all([
+            welcomeVoucher.asMyVoucher(req.db, req.siteUser.id),
+            offers.myVouchers(req.db, { id: req.siteUser.id }),
+        ]);
+        // The welcome voucher of a new account comes first: it is the one applied by itself.
+        res.json({ vouchers: welcome ? [welcome, ...mine] : mine });
+    } catch (err) { fail(res, err); }
+});
+
+/**
+ * The welcome voucher's window (the welcome, or the last day) was closed, or its button used:
+ * kept on the account, so it is not shown again on another device. The voucher itself, its
+ * price and its end are never taken from the page: see services/learnWelcome.js.
+ */
+router.post('/welcome-voucher/seen', noStore, site.siteWriteGuard, site.siteAuth({ required: true }), async (req, res) => {
+    try {
+        const which = req.body?.which === 'last_day' ? 'last_day' : 'welcome';
+        res.json({ ok: true, stored: await welcomeVoucher.markSeen(req.db, req.siteUser.id, which) });
     } catch (err) { fail(res, err); }
 });
 

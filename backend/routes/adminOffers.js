@@ -16,6 +16,9 @@
  *   POST   /gifts                   send a gift of days (handled in the background)
  *   GET    /gifts/:id               one gift, person by person
  *   POST   /gifts/:id/people/:userId/end-series   closes the exam series this gift opened for one person
+ *   GET    /welcome                 the welcome voucher of new accounts: settings and figures
+ *   PUT    /welcome                 saves its settings
+ *   POST   /welcome/end             stops the welcome vouchers already given
  *
  * Administrators only; anyone else gets "not found", as on the Learners pages. Every change
  * is written in the access history (learn_access_log).
@@ -24,6 +27,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { authenticateToken } = require('../middleware/auth');
 const offers = require('../services/learnOffers');
+const welcomeVoucher = require('../services/learnWelcome');
 
 const router = express.Router();
 
@@ -56,6 +60,7 @@ const sends = rateLimit({
 const idOf = (v) => (/^\d{1,9}$/.test(String(v || '')) ? Number(v) : null);
 const fail = (res, err) => {
     if (err instanceof offers.OfferError) return res.status(err.status).json({ error: err.message, code: err.code, ...err.extra });
+    if (err instanceof welcomeVoucher.WelcomeError) return res.status(err.status).json({ error: err.message, code: err.code });
     console.error('[admin-offers]', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.', code: 'FAILED' });
 };
@@ -63,7 +68,11 @@ const handle = (fn) => async (req, res) => {
     try { res.json(await fn(req, res)); } catch (err) { fail(res, err); }
 };
 
-router.get('/summary', handle((req) => offers.summary(req.db)));
+router.get('/summary', handle(async (req) => {
+    const [summary, isReady, config] = await Promise.all([offers.summary(req.db), welcomeVoucher.ready(req.db), welcomeVoucher.getConfig(req.db)]);
+    // The welcome voucher of new accounts: on or off, shown on its tab.
+    return { ...summary, welcome_on: isReady && config.on };
+}));
 router.get('/people', handle(async (req) => ({ people: await offers.searchPeople(req.db, req.query.q) })));
 
 router.get('/vouchers', handle(async (req) => ({
@@ -116,6 +125,17 @@ router.post('/gifts/:id/people/:userId/end-series', handle((req) => {
     const userId = idOf(req.params.userId);
     if (!giftId || !userId) throw new offers.OfferError(404, 'NOT_FOUND', 'This person is not in this gift.');
     return offers.endGiftSeries(req.db, { actorId: req.user.id, giftId, userId });
+}));
+
+// ── The welcome voucher of new accounts (services/learnWelcome.js) ──
+router.get('/welcome', handle((req) => welcomeVoucher.adminPage(req.db)));
+router.put('/welcome', handle(async (req) => {
+    await welcomeVoucher.saveConfig(req.db, req.body, req.user.id);
+    return welcomeVoucher.adminPage(req.db);
+}));
+router.post('/welcome/end', sends, handle(async (req) => {
+    const out = await welcomeVoucher.endGiven(req.db, req.user.id);
+    return { ...(await welcomeVoucher.adminPage(req.db)), ended: out.ended };
 }));
 
 module.exports = router;

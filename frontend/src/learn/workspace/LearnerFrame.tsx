@@ -13,7 +13,9 @@ import { resolveUserBadge } from '../account/identity';
 import { UserMenu } from '../account/UserMenu';
 import { accountPath } from '../account/paths';
 import { platformHint, platformName, switchLabel, switchToPortalFromMenu } from '../account/platforms';
-import { holdsCourses, markWelcomeSeen, runningTrial, useAccount } from '../account/store';
+import { holdsCourses, loadAccount, markWelcomeSeen, markWelcomeVoucherSeen, runningTrial, useAccount } from '../account/store';
+import { WelcomeVoucherBand } from '../account/WelcomeVoucherBand';
+import type { VoucherWindow } from '../account/WelcomeVoucherWindows';
 import { trialCopy, trialDaysLeft } from '../account/trialCopy';
 import { GlobalSearchModal } from '../components/AcademyBar';
 import { useFeedbackPrompt } from '../feedback/usePrompt';
@@ -33,6 +35,13 @@ import './member.css';
 const WelcomeTour = lazy(() => import('../welcome/WelcomeTour'));
 // The window that asks for feedback, now and then: downloaded only when shown.
 const FeedbackPrompt = lazy(() => import('../feedback/FeedbackPrompt'));
+// The windows of the welcome voucher of a new account: downloaded only when shown.
+const WelcomeVoucherWindows = lazy(() => import('../account/WelcomeVoucherWindows'));
+
+// Pages where the learner is at work (a lesson, a test, an exercise, a game): the line of the
+// welcome voucher is left out there, and comes back on the next page.
+const AT_WORK = new Set(['lesson', 'final', 'module-assessment', 'path-assessment', 'placement', 'game', 'text', 'reading-mission',
+  'listening-exercise', 'ear-course', 'dialogue', 'dictation-course', 'drill']);
 
 /** One line of the menu: where it goes, its name, its picture, and how many things wait there (in red when someone is waiting for the learner to read: `alert` says what the number counts). */
 interface Entry { key: string; to: string; label: string; icon: ReactNode; count?: number; alert?: string; plan?: { name: string; kind: string } }
@@ -165,11 +174,38 @@ export function LearnerFrame({ lang, alternates, children }: {
   const calm = route.type === 'hub' || route.type === 'progress' || route.type === 'library' || route.type === 'games'
     || (route.type === 'habit' && (route.page === 'examPractice' || route.page === 'examDashboard' || route.page === 'points'));
   const welcomeDue = !!account.welcome?.pending && calm;
+  // The welcome voucher of a new account (set by an administrator in Special offers): its window
+  // opens once, on a calm page, before the guided tour; closed, the offer stays in a line under
+  // the top bar until it ends, and a second window says so when one day is left.
+  const voucher = account.user ? account.welcomeVoucher : null;
+  const [voucherWin, setVoucherWin] = useState<VoucherWindow | null>(null);
+  const voucherPopup = voucher?.popup ?? null;
+  // Its first page is the one a new learner lands on after the sign-up (the three questions).
+  const voucherDue = !!voucherPopup && (calm || (route.type === 'habit' && route.page === 'welcome'));
   useEffect(() => {
-    if (!welcomeDue) return;
+    if (!voucherDue || !voucherPopup || guide || voucherWin) return;
+    const timer = window.setTimeout(() => setVoucherWin(w => w ?? voucherPopup), 600);
+    return () => window.clearTimeout(timer);
+  }, [voucherDue, voucherPopup, guide, voucherWin]);
+  // Used or ended while a window was open: nothing left to show.
+  useEffect(() => { if (!voucher) setVoucherWin(null); }, [voucher]);
+  const redeemVoucher = () => {
+    // From the welcome or the reminder: that window is seen, the summary takes its place.
+    if (voucherWin === 'welcome' || voucherWin === 'last_day') void markWelcomeVoucherSeen(voucherWin);
+    drawer.current?.close();
+    setVoucherWin('redeem');
+  };
+  const closeVoucher = (gone: boolean) => {
+    if (voucherWin === 'welcome' || voucherWin === 'last_day') void markWelcomeVoucherSeen(voucherWin);
+    setVoucherWin(null);
+    // The server refused it at the payment (ended, used): the account says what is still true.
+    if (gone) void loadAccount(true);
+  };
+  useEffect(() => {
+    if (!welcomeDue || voucherDue || voucherWin) return;
     const timer = window.setTimeout(() => setGuide(g => g ?? 'welcome'), 700);
     return () => window.clearTimeout(timer);
-  }, [welcomeDue]);
+  }, [welcomeDue, voucherDue, voucherWin]);
   const closeGuide = () => {
     setGuide(null);
     // Seen: finished or closed, it is not shown again.
@@ -181,7 +217,7 @@ export function LearnerFrame({ lang, alternates, children }: {
   const pause = route.type === 'hub' || route.type === 'progress' || route.type === 'course' || route.type === 'library'
     || route.type === 'category' || route.type === 'level' || (route.type === 'habit' && route.page === 'points');
   const ask = useFeedbackPrompt({
-    userId: account.user?.id, role: account.user?.role, calm: pause, blocked: !!guide || welcomeDue || search,
+    userId: account.user?.id, role: account.user?.role, calm: pause, blocked: !!guide || welcomeDue || search || voucherDue || !!voucherWin,
   });
   // While courses are sold, a learner without a paid plan sees where the plans are (with the days left of a free trial).
   const sells = account.mode === 'premium' && !holdsCourses(account.access) && !account.access.staff;
@@ -283,6 +319,10 @@ export function LearnerFrame({ lang, alternates, children }: {
           <UserMenu lang={lang} variant="header" />
         </div>
       </header>
+      {/* The welcome voucher, until it is used or ends: not while its own window is due, nor on a page where the learner is at work. */}
+      {voucher && !voucherDue && voucherWin !== 'welcome' && voucherWin !== 'last_day' && !AT_WORK.has(route.type) && (
+        <WelcomeVoucherBand lang={lang} voucher={voucher} onRedeem={redeemVoucher} />
+      )}
       {children}
       {/* On a phone: the four places used most, and the rest of the menu behind « More ». */}
       <nav className="ws-bottom" aria-label={c.menu}>
@@ -294,6 +334,11 @@ export function LearnerFrame({ lang, alternates, children }: {
       </nav>
       {search && <GlobalSearchModal lang={lang} open onClose={() => setSearch(false)} />}
       {ask.open && <Suspense fallback={null}><FeedbackPrompt lang={lang} onClose={ask.close} /></Suspense>}
+      {voucher && voucherWin && (
+        <Suspense fallback={null}>
+          <WelcomeVoucherWindows lang={lang} voucher={voucher} view={voucherWin} onRedeem={redeemVoucher} onClose={closeVoucher} />
+        </Suspense>
+      )}
       {guide && account.user && (
         <Suspense fallback={null}>
           <WelcomeTour

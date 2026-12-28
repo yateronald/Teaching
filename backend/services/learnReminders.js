@@ -253,6 +253,12 @@ function start(db) {
         } catch (err) {
             console.error('[learn-points] pass failed:', err.message);
         }
+        // The welcome voucher and unfinished payment emails (each has its own switch, off until turned on).
+        try {
+            await require('./learnOfferEmails').runOnce(db);
+        } catch (err) {
+            console.error('[offer-emails] pass failed:', err.message);
+        }
         // Free trials that are over are closed, then the "ending soon" emails (their own settings).
         try {
             await require('./learnTrials').sweep(db);
@@ -286,4 +292,4 @@ async function savePrefs(db, userId, { reminders, weekly, tz } = {}) {
     return db.get('SELECT reminders, weekly, tz FROM learn_reminder_prefs WHERE user_id = $1', [userId]);
 }
 
-module.exports = { start, runOnce, savePrefs, tokenFor, userFromToken, prefsUrl, localClock };
+module.exports = { start, runOnce, savePrefs, tokenFor, userFromToken, prefsUrl, unsubscribeHeaders, localClock };

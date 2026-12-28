@@ -1,11 +1,12 @@
 // Admin → Online courses → Offers: vouchers (a code that lowers the price of one
-// payment, for everyone or for chosen people) and days offered (free access for free
-// accounts, more days for those with a plan). Server: backend/routes/adminOffers.js.
+// payment, for everyone or for chosen people), days offered (free access for free
+// accounts, more days for those with a plan) and the welcome voucher of new accounts.
+// Server: backend/routes/adminOffers.js.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Button, ConfigProvider, Input, Segmented, Skeleton, Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { GiftOutlined, PlusOutlined, ReloadOutlined, SearchOutlined, TagOutlined } from '@ant-design/icons';
+import { GiftOutlined, PlusOutlined, ReloadOutlined, SearchOutlined, TagOutlined, UserAddOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../../contexts/AuthContext';
 import useResponsive from '../../../../hooks/useResponsive';
 import { ApiError, call } from '../../../Org/orgModel';
@@ -13,6 +14,7 @@ import OnlineCoursesNav from '../OnlineCoursesNav';
 import { GiftDrawer, NewGiftDrawer } from './GiftPanels';
 import { StateLabel } from './parts';
 import { NewVoucherDrawer, VoucherDrawer } from './VoucherPanels';
+import WelcomeVoucherPanel from './WelcomeVoucherPanel';
 import {
   AUDIENCE_LABEL, discountText, fmtDate, money, offerError, plansText, plural,
   type Gift, type OffersSummary, type Voucher,
@@ -20,14 +22,14 @@ import {
 import '../OnlineLearners.css';
 import './offers.css';
 
-type Tab = 'vouchers' | 'gifts';
+type Tab = 'vouchers' | 'gifts' | 'welcome';
 type StateFilter = 'active' | 'paused' | 'ended' | 'all';
 
 export default function SpecialOffers() {
   const { apiCall } = useAuth();
   const r = useResponsive();
   const [params, setParams] = useSearchParams();
-  const tab: Tab = params.get('tab') === 'gifts' ? 'gifts' : 'vouchers';
+  const tab: Tab = params.get('tab') === 'gifts' ? 'gifts' : params.get('tab') === 'welcome' ? 'welcome' : 'vouchers';
   const openVoucher = Number(params.get('voucher')) || null;
   const openGift = Number(params.get('gift')) || null;
   const patch = useCallback((changes: Record<string, string | null>) => {
@@ -48,6 +50,8 @@ export default function SpecialOffers() {
   const [q, setQ] = useState('');
   const [newVoucher, setNewVoucher] = useState(false);
   const [newGift, setNewGift] = useState(false);
+  /** The welcome voucher of new accounts: on or off, once its tab has been read. */
+  const [welcomeOn, setWelcomeOn] = useState<boolean | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -57,6 +61,7 @@ export default function SpecialOffers() {
         call<{ gifts: Gift[] }>(apiCall, '/admin/offers/gifts'),
       ]);
       setSummary(s); setVouchers(v.vouchers); setGifts(g.gifts); setState('ready');
+      if (typeof s.welcome_on === 'boolean') setWelcomeOn(s.welcome_on);
     } catch (e) {
       if (e instanceof ApiError && e.code === 'NOT_READY') { setState('notReady'); return; }
       setError(offerError(e)); setState('error');
@@ -139,7 +144,7 @@ export default function SpecialOffers() {
           <div>
             <div className="ol-overline">Online courses</div>
             <h1 className="ol-title">Special offers</h1>
-            <p className="ol-subtitle">Vouchers that lower a price, and gifts to learners. Every offer is emailed and recorded.</p>
+            <p className="ol-subtitle">Vouchers that lower a price, gifts to learners, and the welcome voucher of new accounts. Every offer is recorded.</p>
           </div>
           <div className="ol-header-actions">
             <OnlineCoursesNav current="offers" />
@@ -189,11 +194,16 @@ export default function SpecialOffers() {
                 <button type="button" role="tab" aria-selected={tab === 'gifts'} className={`ol-nav-tab${tab === 'gifts' ? ' is-active' : ''}`} onClick={() => setParam('tab', 'gifts')}>
                   <GiftOutlined /><span>Gifts</span>{gifts && <span className="ol-nav-count">{gifts.length}</span>}
                 </button>
+                <button type="button" role="tab" aria-selected={tab === 'welcome'} className={`ol-nav-tab${tab === 'welcome' ? ' is-active' : ''}`} onClick={() => setParam('tab', 'welcome')}>
+                  <UserAddOutlined /><span>Welcome voucher</span>{welcomeOn !== null && <span className="ol-nav-count">{welcomeOn ? 'On' : 'Off'}</span>}
+                </button>
               </div>
               <Button icon={<ReloadOutlined />} onClick={() => void load()}>Refresh</Button>
             </div>
 
-            {tab === 'vouchers' ? (
+            {tab === 'welcome' ? (
+              <WelcomeVoucherPanel apiCall={apiCall} plans={plans} onChanged={setWelcomeOn} />
+            ) : tab === 'vouchers' ? (
               <section className="ol-panel" aria-label="Vouchers">
                 <div className="ol-toolbar">
                   <Segmented value={filter} onChange={v => setFilter(v as StateFilter)}

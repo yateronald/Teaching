@@ -281,6 +281,8 @@ app.post('/api/learn/billing/checkout', limiter(60, 20, 'Too many payment attemp
 // Voucher codes: a person types a few; anyone trying many codes is stopped early (per address here, per account in the route).
 app.post('/api/learn/billing/voucher', limiter(15, 20, 'Too many codes tried. Please wait 15 minutes and try again.'));
 app.use('/api/learn/billing/callback', limiter(15, 60, 'Too many requests. Please wait a moment.'));
+// Invoices and receipts: each download builds a PDF (and may ask Polar for the tax of an older payment).
+app.use('/api/learn/billing/payments', limiter(15, 40, 'Too many downloads. Please wait a few minutes and try again.'));
 app.use('/api/learn/billing/webhook', limiter(5, 1000, 'Too many requests'));
 
 // Every API request is timed for the monitoring space (route pattern only —

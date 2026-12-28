@@ -657,13 +657,13 @@ router.get('/billing/payments', async (req, res) => {
     }
 });
 
-// Download PDF invoice for any paid transaction
+// Download the PDF of any paid transaction: our invoice (Paystack) or our receipt (Polar,
+// the seller of record, which issues the tax invoice itself).
 router.get('/billing/payments/:id/invoice.pdf', async (req, res) => {
     try {
         if (!(await billingReady(req, res))) return;
         const id = intParam(req.params.id);
-        // Our own invoice exists for Paystack payments only: with Polar, the seller of record, Polar issues the receipt.
-        const p = id && await req.db.get("SELECT id FROM learn_payments WHERE id = $1 AND status = 'success' AND provider <> 'polar'", [id]);
+        const p = id && await req.db.get("SELECT id FROM learn_payments WHERE id = $1 AND status = 'success'", [id]);
         if (!p) return notFound(res);
         const doc = await billing.buildInvoicePdfForPayment(req.db, id);
         if (!doc) return notFound(res);
@@ -672,6 +672,8 @@ router.get('/billing/payments/:id/invoice.pdf', async (req, res) => {
         res.setHeader('Cache-Control', 'private, no-store');
         res.send(doc.buffer);
     } catch (err) {
+        // Polar could not be asked for the tax of an older payment: say so, it works a moment later.
+        if (err instanceof billing.BillingError) return res.status(err.status).json({ error: err.message, code: err.code });
         console.error('[admin-learners] invoice pdf failed:', err.message);
         res.status(500).json({ error: 'Could not generate invoice PDF.' });
     }

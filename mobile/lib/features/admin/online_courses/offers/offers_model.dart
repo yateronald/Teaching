@@ -6,8 +6,9 @@ import '../../../../core/constants/app_typography.dart';
 import '../../common/admin_kit.dart';
 
 /// Special offers (Online courses → Special offers), as on the web admin:
-/// vouchers that lower the price of one payment, and gifts to learners (days of a
-/// plan, reading and listening series of the exam).
+/// vouchers that lower the price of one payment, gifts to learners (days of a
+/// plan, reading and listening series of the exam), and the welcome voucher of
+/// new accounts (welcome_voucher_panel.dart).
 /// Server: /api/admin/offers (backend/routes/adminOffers.js). Prices in US
 /// dollars, amounts in cents as the server sends them.
 class OfferWords {

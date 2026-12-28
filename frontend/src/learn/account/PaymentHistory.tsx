@@ -1,9 +1,10 @@
 // Payment history on the subscription page: a billing table that stays tidy with many
 // payments (newest first, 8 per page). Completed payments are shown first; failed or
-// abandoned checkouts sit in their own tab. Each paid row offers its PDF invoice.
+// abandoned checkouts sit in their own tab. Each paid row offers its PDF: our invoice
+// (payment taken by Paystack) or our receipt (payment taken by Polar).
 import { dateTag } from '../../locale/core';
 import { useMemo, useRef, useState } from 'react';
-import { DownloadOutlined, LeftOutlined, LoadingOutlined, MailOutlined, RightOutlined } from '@ant-design/icons';
+import { DownloadOutlined, LeftOutlined, LoadingOutlined, RightOutlined } from '@ant-design/icons';
 import type { Lang } from '../types';
 import { formatPrice } from './billingApi';
 import './payment-history.css';
@@ -14,7 +15,8 @@ export interface HistoryPayment {
   currency: string;
   invoice_number?: string | null;
   has_invoice?: boolean;
-  /** The payment company: with Polar the receipt comes from Polar by email, we issue no invoice. */
+  /** Which PDF a paid row offers: our invoice (Paystack) or our receipt (Polar, the seller, also emails its own). */
+  document?: 'invoice' | 'receipt';
   provider?: 'paystack' | 'polar';
   status: string;
   created_at: string;
@@ -31,6 +33,7 @@ export interface HistoryLabels {
   renewal: string;
   paidUntil: (date: string) => string;
   invoice: string;
+  receipt: string;
   status: Record<string, string>;
 }
 
@@ -43,24 +46,26 @@ const COPY = {
     completed: 'Completed', other: 'Incomplete', all: 'All',
     totalPaid: 'Total paid',
     payments: (n: number) => `${n} payment${n === 1 ? '' : 's'}`,
-    date: 'Date', item: 'Description', amount: 'Amount', status: 'Status', invoice: 'Invoice',
-    noInvoice: 'No invoice', receiptByEmail: 'Receipt sent by email', pending: 'Pending',
+    date: 'Date', item: 'Description', amount: 'Amount', status: 'Status', invoice: 'Invoice', receipt: 'Receipt', document: 'Document',
+    noInvoice: 'No invoice', noReceipt: 'No receipt', pending: 'Pending',
     shown: (a: number, b: number, n: number) => `${a}–${b} of ${n}`,
     prev: 'Previous page', next: 'Next page', page: (p: number, n: number) => `Page ${p} of ${n}`,
     empty: 'Nothing here.',
     download: (n: string) => `Download invoice ${n}`,
+    downloadReceipt: (n: string) => `Download receipt ${n}`,
     filter: 'Show payments',
   },
   fr: {
     completed: 'Effectués', other: 'Non aboutis', all: 'Tous',
     totalPaid: 'Total payé',
     payments: (n: number) => `${n} paiement${n > 1 ? 's' : ''}`,
-    date: 'Date', item: 'Description', amount: 'Montant', status: 'Statut', invoice: 'Facture',
-    noInvoice: 'Pas de facture', receiptByEmail: 'Reçu envoyé par e-mail', pending: 'En attente',
+    date: 'Date', item: 'Description', amount: 'Montant', status: 'Statut', invoice: 'Facture', receipt: 'Reçu', document: 'Document',
+    noInvoice: 'Pas de facture', noReceipt: 'Pas de reçu', pending: 'En attente',
     shown: (a: number, b: number, n: number) => `${a}–${b} sur ${n}`,
     prev: 'Page précédente', next: 'Page suivante', page: (p: number, n: number) => `Page ${p} sur ${n}`,
     empty: 'Rien ici.',
     download: (n: string) => `Télécharger la facture ${n}`,
+    downloadReceipt: (n: string) => `Télécharger le reçu ${n}`,
     filter: 'Afficher les paiements',
   },
 } as const;
@@ -113,6 +118,12 @@ export function PaymentHistory({ payments, lang, labels, busyRef, error, onInvoi
     if (top < 80) box.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   const statusText = (s: string) => labels.status[s] || (s === 'pending' ? c.pending : s);
+  const isReceipt = (p: HistoryPayment) => (p.document ?? (p.provider === 'polar' ? 'receipt' : 'invoice')) === 'receipt';
+  // The last column is named after what it holds: invoices, receipts, or both.
+  const withFile = sorted.filter(p => p.has_invoice);
+  const lastColumn = withFile.length === 0 ? (sorted.some(isReceipt) ? c.receipt : c.invoice)
+    : withFile.every(isReceipt) ? c.receipt
+      : withFile.some(isReceipt) ? c.document : c.invoice;
 
   return (
     <section id="billing-history" className="ax-sub-box ph" ref={box}>
@@ -139,12 +150,14 @@ export function PaymentHistory({ payments, lang, labels, busyRef, error, onInvoi
         <table className="ph-table">
           <thead>
             <tr><th scope="col">{c.date}</th><th scope="col">{c.item}</th><th scope="col" className="ph-num">{c.amount}</th>
-              <th scope="col">{c.status}</th><th scope="col" className="ph-end">{c.invoice}</th></tr>
+              <th scope="col">{c.status}</th><th scope="col" className="ph-end">{lastColumn}</th></tr>
           </thead>
           <tbody>
             {shown.map(p => {
               const done = COMPLETED.has(p.status);
               const date = p.paid_at || p.created_at;
+              const receipt = isReceipt(p);
+              const fileLabel = (receipt ? c.downloadReceipt : c.download)(p.invoice_number || p.reference);
               return <tr key={p.reference} className={done ? undefined : 'is-muted'}>
                 <td className="ph-date"><time dateTime={date} title={longDate(date, lang)}>{shortDate(date, lang)}</time></td>
                 <td className="ph-item">
@@ -159,13 +172,11 @@ export function PaymentHistory({ payments, lang, labels, busyRef, error, onInvoi
                 <td className="ph-end">
                   {p.has_invoice
                     ? <button type="button" className="ph-pdf" disabled={busyRef === p.reference}
-                        aria-label={c.download(p.invoice_number || p.reference)} title={c.download(p.invoice_number || p.reference)}
+                        aria-label={fileLabel} title={fileLabel}
                         onClick={() => onInvoice(p)}>
-                        {busyRef === p.reference ? <LoadingOutlined /> : <DownloadOutlined />}<span>{labels.invoice}</span>
+                        {busyRef === p.reference ? <LoadingOutlined /> : <DownloadOutlined />}<span>{receipt ? labels.receipt : labels.invoice}</span>
                       </button>
-                    : p.provider === 'polar' && p.status === 'success'
-                      ? <span className="ph-none" title={c.receiptByEmail} aria-label={c.receiptByEmail}><MailOutlined aria-hidden /></span>
-                      : <span className="ph-none" title={c.noInvoice} aria-label={c.noInvoice}>—</span>}
+                    : <span className="ph-none" title={receipt ? c.noReceipt : c.noInvoice} aria-label={receipt ? c.noReceipt : c.noInvoice}>—</span>}
                 </td>
               </tr>;
             })}
