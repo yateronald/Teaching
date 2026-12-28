@@ -323,7 +323,21 @@ export interface MyVoucher {
 }
 
 /** Codes are letters, digits and dashes: anything else is dropped before asking. */
-export const cleanVoucherCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+export const cleanVoucherCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
+
+/**
+ * What the code box shows as the learner types. The codes we make read XXXX-XXXX, so the dash
+ * comes by itself after the fourth character (and in a code of up to eight characters pasted
+ * without it). A dash the learner typed, a longer code and a deletion are left as they are:
+ * the dash can be removed again. The server reads a code with or without its dashes, so a code
+ * that has none (NEWYEAR25) still works when the box has added one.
+ */
+export function typeVoucherCode(next: string, previous = ''): string {
+  // No dash before the first character, and never two in a row (the box added one, the learner types theirs).
+  const v = cleanVoucherCode(next).replace(/^-+/, '').replace(/-{2,}/g, '-');
+  if (v.length < previous.length || v.includes('-') || v.length < 4 || v.length > 8) return v;
+  return `${v.slice(0, 4)}-${v.slice(4)}`;
+}
 
 export function quoteVoucher(code: string, offer: string): Promise<VoucherQuote> {
   return siteApi<VoucherQuote>('/learn/billing/voucher', { body: { code: cleanVoucherCode(code), offer } });

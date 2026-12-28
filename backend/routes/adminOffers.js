@@ -10,6 +10,7 @@
  *   POST   /vouchers/:id/people     more people (emailed unless send_email is false)
  *   DELETE /vouchers/:id/people/:userId
  *   POST   /vouchers/:id/email      the email again to the people not told yet (resend: all of them)
+ *   POST   /groups/preview          how many learners a group holds now, before a voucher is made for it
  *   POST   /email-preview           the email of a voucher or a gift being prepared, for somebody made up
  *   POST   /gifts/preview           what a gift of days would do, before sending it
  *   GET    /gifts                   the gifts sent
@@ -74,6 +75,8 @@ router.get('/summary', handle(async (req) => {
     return { ...summary, welcome_on: isReady && config.on };
 }));
 router.get('/people', handle(async (req) => ({ people: await offers.searchPeople(req.db, req.query.q) })));
+// How many learners a group holds now, before a voucher is made for it: nothing is written.
+router.post('/groups/preview', handle((req) => offers.previewGroup(req.db, req.body)));
 
 router.get('/vouchers', handle(async (req) => ({
     vouchers: await offers.listVouchers(req.db, { state: String(req.query.state || 'all'), q: String(req.query.q || '') }),

@@ -1,11 +1,69 @@
 // Special offers (Admin → Online courses → Offers): what the server answers
 // (backend/routes/adminOffers.js) and the words used to show it.
+import type { Dayjs } from 'dayjs';
 
 export type VoucherState = 'active' | 'scheduled' | 'paused' | 'ended';
 export type PlanTier = 'standard' | 'exam' | 'premium';
 /** What a person holds today. */
 export type HeldPlan = 'free' | 'trial' | PlanTier;
 export type GiftAudience = 'people' | 'free' | 'paid' | 'everyone';
+/** How lately a learner of a group was on the website: anyone, seen in the last days, or not seen in them. */
+export type GroupSeen = 'any' | 'active' | 'quiet';
+/** The group a voucher is made for: the server finds its people when the voucher is created. */
+export interface VoucherGroup {
+  /** What the account holds today (at least one). */
+  plans: HeldPlan[];
+  /** The account was made between these two moments (either may be open). */
+  signed_from: string | null;
+  signed_to: string | null;
+  seen: GroupSeen;
+  seen_days: number | null;
+  /** On a voucher: how many people the group held when it was made, and when. */
+  people?: number;
+  at?: string | null;
+}
+/** How many learners a group holds now (POST /admin/offers/groups/preview). */
+export interface GroupCount {
+  total: number;
+  /** More people than one voucher may hold: the group must be made smaller. */
+  over_limit: boolean;
+  limit: number;
+  by_plan: Record<HeldPlan, number>;
+  /** How many of them the email can go to (their own email choices, blocked addresses). */
+  emailable: number;
+  names: string[];
+}
+export const GROUP_PLANS: HeldPlan[] = ['free', 'trial', 'standard', 'exam', 'premium'];
+export const GROUP_DAYS = [7, 14, 30, 60, 90];
+
+/** What the form holds. */
+export interface GroupDraft {
+  plans: HeldPlan[];
+  signedFrom: Dayjs | null;
+  signedTo: Dayjs | null;
+  seen: GroupSeen;
+  days: number;
+}
+export const EMPTY_GROUP: GroupDraft = { plans: ['free'], signedFrom: null, signedTo: null, seen: 'any', days: 30 };
+
+/** What is sent: whole days of the administrator's own clock, from their first second to their last. */
+export const groupBody = (g: GroupDraft): VoucherGroup => ({
+  plans: GROUP_PLANS.filter(p => g.plans.includes(p)),
+  signed_from: g.signedFrom ? g.signedFrom.startOf('day').toISOString() : null,
+  signed_to: g.signedTo ? g.signedTo.endOf('day').toISOString() : null,
+  seen: g.seen,
+  seen_days: g.seen === 'any' ? null : g.days,
+});
+
+/** What stops the group from being used, or null. */
+export function groupProblem(g: GroupDraft, count: GroupCount | null): string | null {
+  if (!g.plans.length) return 'Choose at least one kind of account for the group.';
+  if (g.signedFrom && g.signedTo && g.signedTo.isBefore(g.signedFrom, 'day')) return 'The last sign-up day must come after the first.';
+  if (!count) return 'The group is still being counted. Try again in a moment.';
+  if (count.over_limit) return `This group has more than ${count.limit.toLocaleString('en-US')} people. Make it smaller with the sign-up dates or the visits.`;
+  if (!count.total) return 'Nobody is in this group right now.';
+  return null;
+}
 export type GiftScope = 'courses' | 'exam' | 'both';
 /** What a free account gets: a plan, or none (the exam series only). */
 export type GiftPlan = PlanTier | 'none';
@@ -56,6 +114,8 @@ export interface OffersSummary {
   /** The welcome voucher of new accounts: can be set (database update 056 run), and on or off. */
   welcome?: boolean;
   welcome_on?: boolean;
+  /** A voucher can be given to a group of learners (database update 059 run). */
+  groups?: boolean;
   plans: OfferPlan[];
 }
 
@@ -71,6 +131,8 @@ export interface Voucher {
   amount_off: number | null;
   plan_codes: string[] | null;
   audience: 'everyone' | 'people';
+  /** The group its people were found with (null: chosen by hand, or a code for anyone). */
+  group?: VoucherGroup | null;
   max_uses: number | null;
   per_person: number;
   starts_at: string;
@@ -89,7 +151,9 @@ export interface Voucher {
 }
 
 export interface VoucherDetail extends Voucher {
-  recipients: { id: number; name: string; email: string; role: string; added_at: string; emailed_at: string | null; used: number }[];
+  /** Of the people not emailed yet: how many get no email (they stopped these emails, or cannot be written to). */
+  no_email?: number;
+  recipients: { id: number; name: string; email: string; role: string; added_at: string; emailed_at: string | null; used: number; by_group?: boolean; no_email?: boolean }[];
   uses: {
     id: number; user_id: number; name: string; email: string; offer: string | null; provider: string | null;
     amount_before: number; discount: number; amount_after: number;
@@ -226,6 +290,25 @@ export const occasionText = (x: { occasion: string | null; occasion_greeting: st
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
+/** The kinds of account of a group, as the form names them. */
+export const GROUP_PLAN_LABEL: Record<HeldPlan, string> = {
+  free: 'Free plan', trial: 'Free trial', standard: 'Standard', exam: 'Exam Simulator', premium: 'Premium',
+};
+const listOf = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+/** A group in words: "Free plan and Free trial · signed up from 1 Dec 2026 · seen in the last 30 days". */
+export function groupText(g: VoucherGroup): string {
+  const parts = [g.plans.length === GROUP_PLANS.length ? 'Every learner' : listOf(g.plans.map(p => GROUP_PLAN_LABEL[p]))];
+  if (g.signed_from && g.signed_to) parts.push(`signed up ${fmtDate(g.signed_from)} – ${fmtDate(g.signed_to)}`);
+  else if (g.signed_from) parts.push(`signed up from ${fmtDate(g.signed_from)}`);
+  else if (g.signed_to) parts.push(`signed up until ${fmtDate(g.signed_to)}`);
+  if (g.seen === 'active') parts.push(`seen in the last ${g.seen_days} days`);
+  if (g.seen === 'quiet') parts.push(`not seen for ${g.seen_days} days`);
+  return parts.join(' · ');
+}
+/** Who a voucher is for, in a few words (the lists). */
+export const voucherFor = (v: Pick<Voucher, 'audience' | 'people' | 'group'>) =>
+  (v.audience !== 'people' ? 'Anyone with the code' : v.group ? `Group · ${plural(v.people, 'person', 'people')}` : plural(v.people, 'person', 'people'));
+
 /** The plans a voucher can lower: one-time plans (a plan that renews by itself keeps its price). */
 export const voucherPlans = (plans: OfferPlan[]) => plans.filter(p => !p.recurring && p.active);
 
@@ -239,5 +322,6 @@ export const plansText = (codes: string[] | null, plans: OfferPlan[]) => {
 export function offerError(err: unknown): string {
   const e = err as { message?: string; code?: string } | null;
   if (e?.code === 'NOT_READY') return 'The database update for special offers (052) has not been run yet.';
+  if (e?.code === 'GROUPS_NOT_READY') return 'The database update for voucher groups (059) has not been run yet.';
   return e?.message || 'Something went wrong. Check your connection and try again.';
 }

@@ -57,6 +57,14 @@ function dressed(occasion, { what, after = '', name, subject, standard }) {
 const footnote = (text) => `
       <p style="margin:0 0 10px; font-family:${SANS}; font-size:13px; line-height:1.6; color:${BRAND.textMuted}; text-align:center;">${text}</p>`;
 
+/** Why the person receives an offer sent to many people, and where they stop these emails (their own choices). */
+const stopLine = (fr, prefsUrl) => (prefsUrl ? `
+      <p style="margin:18px 0 0; font-family:${SANS}; font-size:12px; line-height:1.6; color:${BRAND.textMuted}; text-align:center;">
+        ${fr ? 'Vous recevez cet e-mail car vous avez un compte sur Learn French with Natives.' : 'You receive this email because you have an account on Learn French with Natives.'}
+        <a href="${escapeHtml(prefsUrl)}" style="color:${BRAND.textMuted};">${fr ? 'Gérer ou arrêter ces e-mails' : 'Manage or stop these emails'}</a>.
+      </p>` : '');
+const stopText = (fr, prefsUrl) => (prefsUrl ? `\n\n${fr ? 'Gérer ou arrêter ces e-mails' : 'Manage or stop these emails'}${fr ? ' :' : ':'} ${prefsUrl}` : '');
+
 /** The code itself, large and easy to copy. */
 const codeBlock = (fr, code) => `
       <table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" style="margin: 0 0 22px;">
@@ -73,8 +81,9 @@ const codeBlock = (fr, code) => `
  *   discountLabel  "20 %" or "US$10.00"
  *   plansLabel     the plans it applies to ("every plan" when all)
  *   untilLabel     its last day, or null
+ *   prefsUrl       for an offer sent to a whole group: the person's page of email choices
  */
-function voucher({ lang, name, title, message, code, discountLabel, plansLabel, untilLabel, uses, applyUrl, occasion = null }) {
+function voucher({ lang, name, title, message, code, discountLabel, plansLabel, untilLabel, uses, applyUrl, occasion = null, prefsUrl = null }) {
     const fr = lang === 'fr';
     const look = dressed(fr ? null : occasion, {
         name: title,
@@ -110,10 +119,11 @@ function voucher({ lang, name, title, message, code, discountLabel, plansLabel, 
       ${ctaButton({ label: fr ? 'Utiliser mon code' : 'Use my code', href: applyUrl })}
       ${footnote(fr
         ? 'Ce code est lié à votre compte : connectez-vous avec cette adresse email pour l’utiliser.'
-        : 'This code is linked to your account: sign in with this email address to use it.')}`;
-    const text = fr
+        : 'This code is linked to your account: sign in with this email address to use it.')}
+      ${stopLine(fr, prefsUrl)}`;
+    const text = (fr
         ? `Bonjour ${name || ''},\n\nNous avons une offre spéciale pour vous : ${discountLabel} de réduction.\n\nVotre code : ${code}\nValable sur : ${plansLabel}${untilLabel ? `\nJusqu’au : ${untilLabel}` : ''}${message ? `\n\n${message}` : ''}\n\nUtiliser mon code : ${applyUrl}`
-        : `Hi ${name || 'there'},\n\n${look.text}We have a special offer for you: ${discountLabel} off.\n\nYour code: ${code}\nValid on: ${plansLabel}${untilLabel ? `\nValid until: ${untilLabel}` : ''}${message ? `\n\n${message}` : ''}\n\nUse my code: ${applyUrl}`;
+        : `Hi ${name || 'there'},\n\n${look.text}We have a special offer for you: ${discountLabel} off.\n\nYour code: ${code}\nValid on: ${plansLabel}${untilLabel ? `\nValid until: ${untilLabel}` : ''}${message ? `\n\n${message}` : ''}\n\nUse my code: ${applyUrl}`) + stopText(fr, prefsUrl);
     return {
         subject,
         html: baseHtml({ subject, preheader, eyebrow: look.eyebrow, title: look.title, bodyHtml, lang, picture: look.picture }),

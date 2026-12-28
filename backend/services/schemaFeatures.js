@@ -39,6 +39,7 @@ const MIGRATION_HINT = {
   learn_welcome_vouchers: 'backend/database/run-welcome-voucher-migration.js',
   learn_offer_emails: 'backend/database/run-offer-emails-migration.js',
   'learn_payments.total_amount': 'backend/database/run-payment-receipts-migration.js',
+  'learn_vouchers.group_rule': 'backend/database/run-voucher-groups-migration.js',
 };
 
 async function probe(db, key, sql, params, hint) {

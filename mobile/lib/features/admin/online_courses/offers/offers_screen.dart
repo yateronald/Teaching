@@ -107,7 +107,7 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   }
 
   Future<void> _newVoucher() async {
-    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans, occasions: _occasions));
+    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans, occasions: _occasions, groups: _summary['groups'] == true));
     if (!mounted) return;
     if (made != null && made['id'] != null) {
       adminToast(context, context.isFrench ? 'Bon ${J.s(made['code'])} créé' : 'Voucher ${J.s(made['code'])} created');
@@ -295,7 +295,9 @@ class _VoucherRow extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               [
-                forPeople ? OfferWords.count(J.i(v['people']), fr ? 'personne' : 'person', fr ? 'personnes' : 'people') : (fr ? 'Tout le monde' : 'Anyone with the code'),
+                forPeople
+                    ? '${v['group'] is Map ? (fr ? 'Groupe · ' : 'Group · ') : ''}${OfferWords.count(J.i(v['people']), fr ? 'personne' : 'person', fr ? 'personnes' : 'people')}'
+                    : (fr ? 'Tout le monde' : 'Anyone with the code'),
                 fr ? '$used utilisé(s)' : '$used used',
                 OfferWords.plans(v['plan_codes'], plans, fr),
                 if (v['ends_at'] != null) '${fr ? 'jusqu’au' : 'until'} ${AdminFmt.day(context, J.date(v['ends_at']))}',

@@ -26,6 +26,9 @@ class _FakeOffersApi extends ApiClient {
   final patched = <String, dynamic>{};
   bool withSeries = true;
   bool withOccasions = true;
+  // Voucher groups (database update 059), and how many learners the stand-in counts in any group.
+  bool withGroups = true;
+  int groupTotal = 3;
 
   static final _occasions = [
     {'key': 'christmas', 'name': 'Christmas', 'date': '2026-12-25', 'around': false, 'custom': false, 'greeting': 'Merry Christmas', 'picture': 'christmas'},
@@ -101,7 +104,7 @@ class _FakeOffersApi extends ApiClient {
   Future<Response<T>> get<T>(String path, {Map<String, dynamic>? queryParameters, Options? options}) async {
     switch (path) {
       case '/admin/offers/summary':
-        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
+        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withGroups) 'groups': true, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
       case '/admin/offers/vouchers':
         return _ok<T>(path, {
           'vouchers': [_voucher(1, 'K7QP-M2XD', 'active', audience: 'people'), _voucher(2, 'SUMMER25', 'ended')],
@@ -135,6 +138,17 @@ class _FakeOffersApi extends ApiClient {
   Future<Response<T>> post<T>(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options, ProgressCallback? onSendProgress}) async {
     sent[path] = data;
     if (path == '/admin/offers/vouchers') return _ok<T>(path, {..._voucher(9, 'NEWYEAR25', 'active'), 'recipients': [], 'uses': []});
+    if (path == '/admin/offers/groups/preview') {
+      return _ok<T>(path, {
+        'group': (data as Map)['group'],
+        'total': groupTotal,
+        'over_limit': false,
+        'limit': 5000,
+        'by_plan': {'free': groupTotal == 0 ? 0 : groupTotal - 1, 'trial': groupTotal == 0 ? 0 : 1, 'standard': 0, 'exam': 0, 'premium': 0},
+        'emailable': groupTotal == 0 ? 0 : groupTotal - 1,
+        'names': groupTotal == 0 ? <String>[] : ['Olivera Diallo', 'Tahera Bashar', 'Kofi Mensah'],
+      });
+    }
     if (path == '/admin/offers/gifts/preview') {
       return _ok<T>(path, {
         'counts': {'total': 3, 'granted': 2, 'extended': 0, 'skipped': 1, 'series': 2, 'only_series': 2, 'by_plan': {'free': 2, 'standard': 0, 'exam': 0, 'premium': 1}, 'skipped_by': {'has_series': 1}},
@@ -159,13 +173,14 @@ class _FakeOffersApi extends ApiClient {
   }
 }
 
-Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true}) async {
+Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true, bool withGroups = true}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final api = _FakeOffersApi()
     ..withSeries = withSeries
-    ..withOccasions = withOccasions;
+    ..withOccasions = withOccasions
+    ..withGroups = withGroups;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -430,6 +445,119 @@ void main() {
     await tester.pumpAndSettle();
     expect((api.sent['/admin/offers/vouchers'] as Map).containsKey('occasion'), isFalse);
     expect(tester.takeException(), isNull);
+  });
+
+  /// Lets the form's short wait pass, so the group is counted.
+  Future<void> counted(WidgetTester tester) async {
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a voucher for a group of learners: counted, confirmed with its number, and only its description is sent', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1800));
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    // The group the form opens with: the free plan, any sign-up date, any visit.
+    Map group() => (api.sent['/admin/offers/groups/preview'] as Map)['group'] as Map;
+    expect(group()['plans'], ['free']);
+    expect([group()['signed_from'], group()['signed_to'], group()['seen'], group()['seen_days']], [null, null, 'any', null]);
+    expect(find.text('In this group today'), findsOneWidget);
+    expect(find.textContaining('2 of them can be emailed'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('group-plan-trial')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('group-plan-trial')));
+    await counted(tester);
+    expect(group()['plans'], ['free', 'trial']);
+    await choose(tester, 'Visits to the website', 'Active: came in the last days');
+    await counted(tester);
+    expect([group()['seen'], group()['seen_days']], ['active', 30]);
+    await tester.ensureVisible(find.text('Last 30 days'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Last 30 days'));
+    await counted(tester);
+    expect(group()['signed_from'], isNotNull);
+    expect(group()['signed_to'], isNull);
+
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Create this voucher?'), findsOneWidget);
+    expect(find.textContaining('the 3 learners of this group'), findsOneWidget);
+    expect(find.textContaining('someone who joins it later is not added'), findsOneWidget);
+    expect(find.textContaining('2 of them receive the code by email now.'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    final body = api.sent['/admin/offers/vouchers'] as Map;
+    expect(body['audience'], 'group');
+    // No list of people leaves the phone: the server finds them from the description.
+    expect(body['people'], isEmpty);
+    final sent = body['group'] as Map;
+    expect(sent['plans'], ['free', 'trial']);
+    expect([sent['seen'], sent['seen_days']], ['active', 30]);
+    expect(sent['signed_from'], isNotNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a group with nobody in it, or with no kind of account, is stopped before anything is sent', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1800));
+    api.groupTotal = 0;
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Nobody is in this group right now.'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('group-plan-free')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('group-plan-free')));
+    await counted(tester);
+    expect(find.text('Choose at least one kind of account.'), findsOneWidget);
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Choose at least one kind of account for the group.'), findsOneWidget);
+    expect(api.sent.containsKey('/admin/offers/vouchers'), isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('before the database update 059, a voucher has no group choice', (tester) async {
+    await _show(tester, size: const Size(1200, 1400), withGroups: false);
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('For').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('For').last, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Chosen people only'), findsWidgets);
+    expect(find.text('A group of learners'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the group form fits a small phone in French', (tester) async {
+    await _show(tester, size: const Size(360, 780), lang: 'fr');
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    // The form is long on a phone: its fields are built as they come on screen.
+    final form = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.text('Pour'), 200, scrollable: form);
+    await choose(tester, 'Pour', 'Un groupe d’apprenants');
+    await counted(tester);
+    await tester.scrollUntilVisible(find.text('Visites sur le site'), 200, scrollable: form);
+    await choose(tester, 'Visites sur le site', 'Absents');
+    await counted(tester);
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(find.text('Dans ce groupe aujourd’hui'), 200, scrollable: form);
+    expect(find.text('Formule gratuite'), findsWidgets);
+    for (var i = 0; i < 6; i++) {
+      await tester.drag(find.byType(ListView).last, const Offset(0, -300), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('before the database update 053, the form gives days only', (tester) async {

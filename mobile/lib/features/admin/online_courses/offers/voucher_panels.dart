@@ -10,6 +10,7 @@ import '../online_parts.dart';
 import 'occasion_parts.dart';
 import 'offer_people.dart';
 import 'offers_model.dart';
+import 'voucher_group.dart';
 
 /// A plain hint under a form part.
 class OfferHelp extends StatelessWidget {
@@ -72,7 +73,10 @@ class NewVoucherPanel extends ConsumerStatefulWidget {
 
   /// The occasions of the email (null: not available yet).
   final List<Map<String, dynamic>>? occasions;
-  const NewVoucherPanel({super.key, required this.plans, this.occasions});
+
+  /// A voucher can be given to a group of learners (false until the database update 059 has been run).
+  final bool groups;
+  const NewVoucherPanel({super.key, required this.plans, this.occasions, this.groups = false});
 
   @override
   ConsumerState<NewVoucherPanel> createState() => _NewVoucherPanelState();
@@ -91,6 +95,9 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
   final Set<String> _plans = {};
   String _audience = 'everyone';
   final List<Map<String, dynamic>> _people = [];
+  // A group of learners: its description, and how many the server counts in it now (null while it counts).
+  final _group = VoucherGroupDraft();
+  Map<String, dynamic>? _groupCount;
   bool _email = true;
   bool _ownCode = false;
   DateTime? _ends;
@@ -114,6 +121,10 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
     if (_type == 'fixed' && (v == null || v < 1)) return fr ? 'Le montant doit être d’au moins 1 US\$.' : 'The amount must be at least US\$1.';
     if (_somePlans && _plans.isEmpty) return fr ? 'Choisissez au moins une formule.' : 'Choose at least one plan.';
     if (_audience == 'people' && _people.isEmpty) return fr ? 'Choisissez au moins une personne.' : 'Choose at least one person.';
+    if (_audience == 'group') {
+      final g = _group.problem(_groupCount, fr);
+      if (g != null) return g;
+    }
     if (_ownCode && !RegExp(r'^[A-Z0-9][A-Z0-9-]{3,23}$').hasMatch(_code.text)) {
       return fr ? 'Un code compte de 4 à 24 lettres, chiffres ou tirets.' : 'A code has 4 to 24 letters, digits or dashes.';
     }
@@ -135,6 +146,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
       'plan_codes': _somePlans ? _plans.toList() : null,
       'audience': _audience,
       'people': _audience == 'people' ? [for (final p in _people) J.i(p['id'])] : <int>[],
+      if (_audience == 'group') 'group': _group.body,
       'send_email': _email,
       'code': _ownCode ? _code.text : null,
       'ends_at': _ends?.toUtc().toIso8601String(),
@@ -153,14 +165,38 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
     setState(() => _error = null);
     final v = num.parse(_value.text.replaceAll(',', '.'));
     final what = _type == 'percent' ? (fr ? '-${v.round()} %' : '${v.round()}% off') : (fr ? '-${OfferWords.money(v * 100)}' : '${OfferWords.money(v * 100)} off');
-    final who = _audience == 'people'
+    final inGroup = _audience == 'group' ? _groupCount : null;
+    final who = inGroup != null
+        ? (fr ? 'les ${VoucherGroupWords.learners(J.i(inGroup['total']), true)} de ce groupe' : 'the ${VoucherGroupWords.learners(J.i(inGroup['total']), false)} of this group')
+        : _audience == 'people'
         ? OfferWords.count(_people.length, fr ? 'personne choisie' : 'chosen person', fr ? 'personnes choisies' : 'chosen people')
         : (fr ? 'toute personne qui a le code' : 'anyone with the code');
+    // What the group is, and who is written to: said before anything is sent.
+    String groupLines() {
+      final total = J.i(inGroup!['total']);
+      final mail = J.i(inGroup['emailable']);
+      return [
+        fr
+            ? 'Groupe : ${VoucherGroupWords.text(context, _group.body, true)}. Ce sont les apprenants qui en font partie maintenant : ceux qui le rejoignent ensuite ne sont pas ajoutés.'
+            : 'Group: ${VoucherGroupWords.text(context, _group.body, false)}. It is the learners in it now: someone who joins it later is not added.',
+        if (!_email)
+          fr ? 'Personne n’est prévenu par e-mail : ils trouvent le code sur leur page des formules.' : 'Nobody is emailed: they find the code on their plans page.'
+        else if (mail == total)
+          fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.'
+        else
+          fr ? '$mail d’entre eux reçoivent le code par e-mail maintenant.' : '$mail of them receive the code by email now.',
+        if (_email && mail > 100)
+          fr
+              ? 'Les e-mails partent l’un après l’autre, en quelques minutes, et comptent dans les e-mails que l’école peut envoyer aujourd’hui.'
+              : 'The emails leave one after the other, over a few minutes, and count in the emails the school can send today.',
+      ].join('\n');
+    }
+
     final ok = await confirmAdmin(
       context,
       title: fr ? 'Créer ce bon de réduction ?' : 'Create this voucher?',
       message: '$what · ${_somePlans ? OfferWords.plans(_plans.toList(), widget.plans, fr) : OfferWords.plans(null, widget.plans, fr)} · $who.\n'
-          '${_audience == 'people' ? (_email ? (fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.') : (fr ? 'Personne n’est prévenu par e-mail.' : 'Nobody is emailed.')) : (fr ? 'Personne n’est prévenu : partagez le code vous-même.' : 'Nobody is emailed: share the code yourself.')}',
+          '${inGroup != null ? groupLines() : _audience == 'people' ? (_email ? (fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.') : (fr ? 'Personne n’est prévenu par e-mail.' : 'Nobody is emailed.')) : (fr ? 'Personne n’est prévenu : partagez le code vous-même.' : 'Nobody is emailed: share the code yourself.')}',
       confirmLabel: fr ? 'Créer' : 'Create voucher',
       danger: false,
     );
@@ -196,11 +232,11 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
         OccasionField(
           choice: _occasion,
           onChanged: () => setState(() => _occasion.suggest(_name, 'offer')),
-          note: _audience == 'people'
+          note: _audience != 'everyone'
               ? null
               : (fr
-                  ? 'L’occasion sert à l’e-mail. Un code pour tous n’est pas envoyé : sous « Qui peut l’utiliser », choisissez les personnes à prévenir.'
-                  : 'The occasion is for the email. A code for anyone is not emailed: under “Who can use it”, choose the people to send it to.'),
+                  ? 'L’occasion sert à l’e-mail. Un code pour tous n’est pas envoyé : sous « Qui peut l’utiliser », choisissez les personnes ou le groupe à prévenir.'
+                  : 'The occasion is for the email. A code for anyone is not emailed: under “Who can use it”, choose the people or the group to send it to.'),
         ),
         AdminField(key: const Key('voucher-name'), label: fr ? 'Nom (vu par les apprenants)' : 'Name (people see it)', controller: _name, hint: fr ? 'Offre de fin d’année' : 'End of year offer'),
         AdminField(label: fr ? 'Message (facultatif)' : 'Message (optional)', controller: _message, maxLines: 3),
@@ -243,9 +279,31 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
         AdminSelect<String>(
           label: fr ? 'Pour' : 'For',
           value: _audience,
-          options: [FilterOption('everyone', fr ? 'Toute personne qui a le code' : 'Anyone who has the code'), FilterOption('people', fr ? 'Personnes choisies seulement' : 'Chosen people only')],
+          options: [
+            FilterOption('everyone', fr ? 'Toute personne qui a le code' : 'Anyone who has the code'),
+            FilterOption('people', fr ? 'Personnes choisies seulement' : 'Chosen people only'),
+            if (widget.groups) FilterOption('group', fr ? 'Un groupe d’apprenants' : 'A group of learners'),
+          ],
           onChanged: (v) => setState(() => _audience = v ?? 'everyone'),
         ),
+        if (_audience == 'group') ...[
+          VoucherGroupField(
+            draft: _group,
+            onChanged: () => setState(() {}),
+            onCount: (c) => setState(() => _groupCount = c),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            activeThumbColor: AppColors.adminAccent,
+            value: _email,
+            title: Text(fr ? 'Leur envoyer le code par e-mail maintenant' : 'Email the code to them now', style: AppTypography.bodySmall.copyWith(color: AppColors.ink)),
+            onChanged: (v) => setState(() => _email = v),
+          ),
+          if (_email) EmailPreviewLink(choice: _occasion, body: () => {..._body(), 'kind': 'voucher'}),
+          OfferHelp(fr
+              ? 'Apprenants du site seulement : les élèves de l’école se choisissent par leur nom, et les comptes d’entreprise sont gérés par leur entreprise. Le groupe, ce sont les apprenants qui en font partie à la création du bon ; vous pouvez ensuite ajouter ou retirer des personnes. Seuls ces comptes peuvent utiliser le code, une fois connectés.'
+              : 'Website learners only: school students are chosen by name, and company accounts are managed by their company. The group is the learners in it when the voucher is created; you can add or remove people afterwards. Only these accounts can use the code, signed in.'),
+        ],
         if (_audience == 'people') ...[
           OfferPeoplePicker(
             chosen: {for (final p in _people) J.i(p['id'])},
@@ -378,7 +436,8 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
     final people = J.list(v['recipients']);
     final uses = J.list(v['uses']);
     final polar = v['polar'] is Map ? J.map(v['polar']) : null;
-    final emailedAll = J.i(v['emailed']) >= J.i(v['people']);
+    // The people of a group who stopped these emails are not waited for.
+    final emailedAll = J.i(v['emailed']) + J.i(v['no_email']) >= J.i(v['people']);
 
     return AdminPanel(
       title: J.s(v['code']),
@@ -437,6 +496,12 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
         }),
         PanelSection(fr ? 'Offre' : 'Offer'),
         OfferFact(fr ? 'Réduction' : 'Discount', OfferWords.discount(v, fr)),
+        if (v['group'] is Map)
+          OfferFact(
+            fr ? 'Groupe' : 'Group',
+            '${VoucherGroupWords.text(context, J.map(v['group']), fr)}'
+                '${J.i(J.map(v['group'])['people']) > 0 ? ' · ${VoucherGroupWords.learners(J.i(J.map(v['group'])['people']), fr)} ${fr ? 'à sa création' : 'when it was made'}' : ''}',
+          ),
         if (OccasionWords.of(v, widget.occasions, fr).isNotEmpty) OfferFact('Occasion', OccasionWords.of(v, widget.occasions, fr)),
         OfferFact(fr ? 'Formules' : 'Plans', OfferWords.plans(v['plan_codes'], widget.plans, fr)),
         OfferFact(fr ? 'Pour' : 'For', forPeople ? OfferWords.count(J.i(v['people']), fr ? 'personne choisie' : 'chosen person', fr ? 'personnes choisies' : 'chosen people') : (fr ? 'Toute personne qui a le code' : 'Anyone with the code')),
@@ -513,6 +578,8 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
                   ? (fr ? 'Utilisé ${J.i(p['used'])} fois' : 'Used ${J.i(p['used'])}×')
                   : p['emailed_at'] != null
                       ? (fr ? 'Prévenu le ${AdminFmt.day(context, J.date(p['emailed_at']))}' : 'Emailed ${AdminFmt.day(context, J.date(p['emailed_at']))}')
+                      : p['no_email'] == true
+                      ? (fr ? 'Ne reçoit pas d’e-mail' : 'Gets no email')
                       : (fr ? 'Pas encore prévenu' : 'Not emailed yet'),
               trailing: ended
                   ? null

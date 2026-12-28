@@ -9,7 +9,7 @@ import {
 import type { Lang } from '../types';
 import type { ApiError } from './api';
 import {
-  PERIOD_MONTHS, cleanVoucherCode, formatPeriodMeta, formatPrice, quoteVoucher, specialOfferCopy, startCheckout,
+  PERIOD_MONTHS, cleanVoucherCode, formatPeriodMeta, formatPrice, quoteVoucher, specialOfferCopy, startCheckout, typeVoucherCode,
   type BillingPeriod, type PaidPlanTier, type PlanPeriodOffer, type PlanSpecialOffer, type VoucherQuote,
 } from './billingApi';
 import { errorText } from './copy';
@@ -484,12 +484,12 @@ export function CheckoutReviewModal({
                 <input
                   id="ax-co-code-input"
                   value={codeInput}
-                  onChange={(e) => { setCodeInput(cleanVoucherCode(e.target.value)); setCodeError(''); }}
+                  onChange={(e) => { const typed = e.target.value; setCodeInput(shown => typeVoucherCode(typed, shown)); setCodeError(''); }}
                   placeholder={vc.codePlaceholder}
                   autoComplete="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  maxLength={24}
+                  maxLength={32}
                   disabled={busy}
                   aria-invalid={codeError ? true : undefined}
                   aria-describedby={codeError ? 'ax-co-code-error' : undefined}

@@ -92,6 +92,15 @@
 .so-code-input input, .so-code-input { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 0.05em; }
 
 .so-plan-list { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 0 2px; }
+/* A voucher for a group of learners: the form, and how many learners it holds today */
+.so-group { display: flex; flex-direction: column; gap: 14px; }
+.so-group-plans { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.so-group-quick { display: flex; flex-wrap: wrap; gap: 0 4px; margin-left: -7px; }
+.so-group-quick .ant-btn-link { color: var(--ol-accent); font-size: 12.5px; }
+.so-group-quick .ant-btn-link:hover { color: var(--ol-ink) !important; }
+.so-group-count { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--ol-line); border-radius: 10px; background: var(--ol-soft); }
+.so-group-total { margin: 0; font-size: 13.5px; color: var(--ol-text); }
+.so-group-total strong { color: var(--ol-ink); font-variant-numeric: tabular-nums; }
 .so-plan-opt { display: inline-flex; gap: 8px; align-items: baseline; }
 .so-plan-opt small { color: var(--ol-muted); font-variant-numeric: tabular-nums; }
 

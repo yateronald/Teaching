@@ -65,6 +65,8 @@ const { maskEmail } = require('./emailIdentity');
 
 // billing.js loads this file: it is read when needed, not at the top.
 const billing = () => require('./billing');
+// learnReminders.js loads the offer emails, which load this file: read when needed too.
+const reminders = () => require('./learnReminders');
 
 class OfferError extends Error {
     constructor(status, code, message, extra = {}) { super(message); this.status = status; this.code = code; this.extra = extra; }
@@ -82,9 +84,20 @@ const SCOPES = ['courses', 'exam', 'both'];
 const AUDIENCES = ['people', 'free', 'paid', 'everyone'];
 const GIFT_ROLES = ['learner', 'student'];
 const MAX_PEOPLE = 500;
+// A voucher for a group of learners (migration 059): what an account holds today, how lately it
+// was seen on the website, and how many people one group may hold.
+const GROUP_PLANS = ['free', 'trial', 'standard', 'exam', 'premium'];
+const GROUP_SEEN = ['any', 'active', 'quiet'];
+const GROUP_DAYS = [7, 14, 30, 60, 90];
+const MAX_GROUP = 5000;
 const EMAIL_GAP_MS = 250;
 
 const normCode = (s) => String(s || '').trim().toUpperCase().replace(/[\s_]+/g, '').slice(0, 40);
+// A code without its dashes: how a typed code is matched. The code box adds a dash after the
+// fourth character and a person may leave one out, so K7QPM2XD is K7QP-M2XD and NEWY-EAR25 is NEWYEAR25.
+const codeKey = (s) => normCode(s).replace(/-/g, '');
+// What a person may type: the letters and digits of a code, with dashes anywhere or none.
+const TYPED_RE = /^[A-Z0-9-]{4,40}$/;
 const int = (v) => (Number.isInteger(Number(v)) ? Number(v) : NaN);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const langOf = (u) => (u?.preferred_lang === 'fr' ? 'fr' : 'en');
@@ -99,6 +112,11 @@ async function ready(db) {
 /** Whether the welcome voucher of new accounts exists on this database (migration 056). */
 async function welcomeReady(db) {
     return (await hasColumn(db, 'learn_vouchers', 'kind')) && (await hasTable(db, 'learn_welcome_vouchers'));
+}
+
+/** Whether a voucher can be given to a group of learners on this database (migration 059). */
+async function groupsReady(db) {
+    return (await hasColumn(db, 'learn_vouchers', 'group_rule')) && (await hasColumn(db, 'learn_voucher_people', 'by_group'));
 }
 
 /** Whether offers can be made for an occasion on this database (migration 055). */
@@ -303,9 +321,18 @@ function priceWith(v, offer) {
 
 /** The voucher of this code, when this account may use it. Anything else: the same "not valid". */
 async function findFor(db, user, code) {
-    const c = normCode(code);
-    if (!CODE_RE.test(c) || !(await ready(db))) throw invalid();
-    const v = await db.get('SELECT * FROM learn_vouchers WHERE upper(code) = $1', [c]);
+    // Text only: a list or an object sent in place of the code is not read as one.
+    const c = typeof code === 'string' ? normCode(code) : '';
+    const key = codeKey(c);
+    if (!TYPED_RE.test(c) || !key || key.length > 24 || !(await ready(db))) throw invalid();
+    // The code as it is written; if there is none, the same letters and digits whatever the dashes.
+    // Two vouchers that would share their letters and digits are refused when they are made
+    // (createVoucher); if two ever did, neither is guessed: "not valid".
+    let v = await db.get('SELECT * FROM learn_vouchers WHERE upper(code) = $1', [c]);
+    if (!v) {
+        const same = await db.all("SELECT * FROM learn_vouchers WHERE replace(upper(code), '-', '') = $1 ORDER BY id LIMIT 2", [key]);
+        v = same.length === 1 ? same[0] : null;
+    }
     if (!v) throw invalid();
     if (v.kind === 'welcome') {
         // A welcome voucher belongs to the people who received it at sign-up, and to nobody else.
@@ -600,6 +627,136 @@ async function cleanPlans(db, codes) {
     return list;
 }
 
+// ── A voucher for a group of learners ──
+// The administrator describes a group; the server finds its people, at that moment, and writes
+// them down as the voucher's people. Nothing the page sends is a list of people: only the rule.
+
+/**
+ * The rule of a group, checked: { plans, signed_from, signed_to, seen, seen_days }.
+ *   plans        what the account holds today, at least one of GROUP_PLANS
+ *   signed_from  the account was made on or after this moment (optional)
+ *   signed_to    … and on or before this one (optional)
+ *   seen         'any' | 'active' (on the website in the last seen_days) | 'quiet' (not seen in them)
+ * Anything this server does not know is refused, never replaced by a wider group.
+ */
+function cleanGroup(g) {
+    const bad = (message) => new OfferError(400, 'BAD_GROUP', message);
+    if (!g || typeof g !== 'object' || Array.isArray(g)) throw bad('Choose the group.');
+    const asked = Array.isArray(g.plans) ? g.plans : [];
+    if (asked.some((x) => typeof x !== 'string' || !GROUP_PLANS.includes(x))) throw bad('One of the kinds of account chosen is not known.');
+    const plans = GROUP_PLANS.filter((x) => asked.includes(x));
+    if (!plans.length) throw bad('Choose at least one kind of account.');
+    const from = dateOrNull(g.signed_from, 'first sign-up');
+    const to = dateOrNull(g.signed_to, 'last sign-up');
+    const sane = (d) => !d || (d.getTime() >= Date.UTC(2015, 0, 1) && d.getTime() <= Date.now() + 2 * 864e5);
+    if (!sane(from) || !sane(to)) throw new OfferError(400, 'BAD_DATE', 'The sign-up dates are not valid.');
+    if (from && to && to < from) throw new OfferError(400, 'BAD_DATE', 'The last sign-up day must come after the first.');
+    const seen = g.seen === undefined || g.seen === null || g.seen === '' ? 'any' : g.seen;
+    if (!GROUP_SEEN.includes(seen)) throw bad('Unknown choice for the visits.');
+    const days = seen === 'any' ? null : int(g.seen_days);
+    if (seen !== 'any' && !GROUP_DAYS.includes(days)) throw bad(`The number of days must be one of ${GROUP_DAYS.join(', ')}.`);
+    return { plans, signed_from: from ? from.toISOString() : null, signed_to: to ? to.toISOString() : null, seen, seen_days: days };
+}
+
+/**
+ * Who an offer sent to many people may be emailed to: the rule of the other offer emails
+ * (services/learnOfferEmails.js). Not an address that bounced, complained or unsubscribed, not a
+ * learner who turned the learning emails off, not a locked or unconfirmed account.
+ * { join, ok }: a join on users u, and the condition.
+ */
+async function mailRules(db) {
+    const prefs = await hasTable(db, 'learn_reminder_prefs');
+    const blocked = await hasTable(db, 'email_suppressions');
+    return {
+        join: prefs ? 'LEFT JOIN learn_reminder_prefs r ON r.user_id = u.id' : '',
+        ok: `(u.email LIKE '%_@_%'
+              AND ${prefs ? 'COALESCE(r.reminders, TRUE)' : 'TRUE'}
+              AND NOT ${blocked ? 'EXISTS (SELECT 1 FROM email_suppressions s WHERE s.email = lower(u.email))' : 'FALSE'}
+              AND NOT (u.account_locked_until IS NOT NULL AND u.account_locked_until > now())
+              AND (u.signup_source IS NULL OR u.email_verified_at IS NOT NULL))`,
+    };
+}
+
+const HOLDS = (tiers) => `EXISTS (SELECT 1 FROM learn_licenses l WHERE l.user_id = u.id AND l.revoked_at IS NULL
+                AND (l.ends_at IS NULL OR l.ends_at > now()) AND l.tier IN (${tiers}))`;
+
+/**
+ * The people of a group, now: website learners only (not school students, not company or team
+ * accounts), each with what they hold (the same words as the people list: holdingWord) and
+ * whether an offer may be emailed to them. One more than MAX_GROUP at most: the sign of a group too large.
+ */
+async function groupPeople(db, rule) {
+    const args = [rule.plans];
+    const where = [];
+    if (rule.signed_from) { args.push(rule.signed_from); where.push(`u.created_at >= $${args.length}::timestamptz`); }
+    if (rule.signed_to) { args.push(rule.signed_to); where.push(`u.created_at <= $${args.length}::timestamptz`); }
+    if (rule.seen !== 'any') {
+        args.push(rule.seen_days);
+        const seen = `EXISTS (SELECT 1 FROM user_sessions s WHERE s.user_id = u.id AND s.door = 'website'
+                AND s.last_seen_at > now() - make_interval(days => $${args.length}::int))`;
+        where.push(rule.seen === 'active' ? seen : `NOT ${seen}`);
+    }
+    const onTrial = (await hasTable(db, 'learn_trials'))
+        ? 'EXISTS (SELECT 1 FROM learn_trials t WHERE t.user_id = u.id AND t.revoked_at IS NULL AND t.ends_at > now())'
+        : 'FALSE';
+    const mail = await mailRules(db);
+    const courses = HOLDS("'standard', 'premium'");
+    const exam = HOLDS("'exam', 'premium'");
+    return db.all(
+        `SELECT x.id, x.first_name, x.last_name, x.email, x.plan, x.may_email FROM (
+            SELECT u.id, u.first_name, u.last_name, u.email, ${mail.ok} AS may_email,
+                   CASE WHEN ${courses} AND ${exam} THEN 'premium'
+                        WHEN ${courses} THEN 'standard'
+                        WHEN ${exam} THEN 'exam'
+                        WHEN ${onTrial} THEN 'trial'
+                        ELSE 'free' END AS plan
+              FROM users u ${mail.join}
+             WHERE u.role = 'learner' AND u.is_active = true AND u.organization_id IS NULL${where.map((w) => `\n               AND ${w}`).join('')}) x
+          WHERE x.plan = ANY($1::text[]) ORDER BY x.id LIMIT ${MAX_GROUP + 1}`, args);
+}
+
+const GROUPS_NOT_READY = () => new OfferError(503, 'GROUPS_NOT_READY', 'Run the voucher groups migration first (backend/database/run-voucher-groups-migration.js).');
+const GROUP_TOO_LARGE = () => new OfferError(400, 'GROUP_TOO_LARGE', `This group has more than ${MAX_GROUP.toLocaleString('en-US')} people. Make it smaller with the sign-up dates or the visits.`);
+
+/** How many people a group holds now, before the voucher is made: nothing is written. */
+async function previewGroup(db, body) {
+    if (!(await ready(db))) throw new OfferError(503, 'NOT_READY', 'Run the special offers migration first (backend/database/run-special-offers-migration.js).');
+    if (!(await groupsReady(db))) throw GROUPS_NOT_READY();
+    const rule = cleanGroup((body || {}).group);
+    const found = await groupPeople(db, rule);
+    const over = found.length > MAX_GROUP;
+    const people = over ? found.slice(0, MAX_GROUP) : found;
+    const byPlan = Object.fromEntries(GROUP_PLANS.map((x) => [x, 0]));
+    for (const u of people) byPlan[u.plan] += 1;
+    return {
+        group: rule,
+        total: people.length,
+        over_limit: over,
+        limit: MAX_GROUP,
+        by_plan: byPlan,
+        // How many of them the email can go to (their own email choices, blocked addresses).
+        emailable: people.filter((u) => u.may_email).length,
+        names: people.slice(0, 6).map((u) => nameOf(u) || u.email),
+    };
+}
+
+/** The rule a voucher was made with, for the pages (null: made for everyone, or for people chosen by hand). */
+function groupOut(g) {
+    if (!g) return null;
+    try {
+        const r = typeof g === 'string' ? JSON.parse(g) : g;
+        return {
+            plans: GROUP_PLANS.filter((x) => Array.isArray(r.plans) && r.plans.includes(x)),
+            signed_from: r.signed_from || null,
+            signed_to: r.signed_to || null,
+            seen: GROUP_SEEN.includes(r.seen) ? r.seen : 'any',
+            seen_days: r.seen_days == null ? null : Number(r.seen_days),
+            people: Number(r.people) || 0,
+            at: r.at || null,
+        };
+    } catch { return null; }
+}
+
 async function createVoucher(db, { actorId, body }) {
     if (!(await ready(db))) throw new OfferError(503, 'NOT_READY', 'Run the special offers migration first (backend/database/run-special-offers-migration.js).');
     const b = body || {};
@@ -611,9 +768,22 @@ async function createVoucher(db, { actorId, body }) {
     const amount = type === 'fixed' ? Math.round(Number(b.amount_off)) : null;
     if (type === 'percent' && !(percent >= 1 && percent <= 95)) throw new OfferError(400, 'BAD_DISCOUNT', 'The percentage must be between 1 and 95.');
     if (type === 'fixed' && !(amount >= 100 && amount <= 100000000)) throw new OfferError(400, 'BAD_DISCOUNT', 'The amount must be at least US$1.');
-    const audience = b.audience === 'people' ? 'people' : 'everyone';
-    const people = audience === 'people' ? await cleanPeople(db, b.people) : [];
-    if (audience === 'people' && !people.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+    // A group is found here, by the server, and kept as the voucher's people: 'group' is how the
+    // people were chosen, not a third kind of voucher.
+    const byGroup = b.audience === 'group';
+    if (byGroup && !(await groupsReady(db))) throw GROUPS_NOT_READY();
+    const rule = byGroup ? cleanGroup(b.group) : null;
+    const audience = byGroup || b.audience === 'people' ? 'people' : 'everyone';
+    let people = [];
+    if (byGroup) {
+        const found = await groupPeople(db, rule);
+        if (found.length > MAX_GROUP) throw GROUP_TOO_LARGE();
+        if (!found.length) throw new OfferError(400, 'GROUP_EMPTY', 'Nobody is in this group right now.');
+        people = found.map((u) => u.id);
+    } else if (audience === 'people') {
+        people = await cleanPeople(db, b.people);
+        if (!people.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+    }
     const plans = await cleanPlans(db, b.plan_codes);
     const maxUses = b.max_uses === null || b.max_uses === undefined || b.max_uses === '' ? null : int(b.max_uses);
     if (maxUses !== null && !(maxUses >= 1 && maxUses <= 1000000)) throw new OfferError(400, 'BAD_LIMIT', 'The number of uses must be at least 1.');
@@ -626,27 +796,36 @@ async function createVoucher(db, { actorId, body }) {
     // The occasion is only for the email: a code for everyone is not emailed.
     const chosen = audience === 'people' ? cleanOccasion(b) : cleanOccasion(null);
     await checkOccasion(db, chosen);
-    const extra = chosen.occasion ? [chosen.occasion, chosen.occasion_greeting] : [];
+    // The columns that exist only after their own migration, each with its value.
+    const extra = [];
+    if (chosen.occasion) extra.push(['occasion', chosen.occasion], ['occasion_greeting', chosen.occasion_greeting]);
+    if (rule) extra.push(['group_rule', JSON.stringify({ ...rule, people: people.length, at: new Date().toISOString() })]);
 
     let code = b.code ? normCode(b.code) : null;
     if (code && !CODE_RE.test(code)) throw new OfferError(400, 'BAD_CODE', 'A code has 4 to 24 letters, digits or dashes, and starts with a letter or a digit.');
     let v = null;
     for (let attempt = 0; attempt < 5 && !v; attempt++) {
         const tryCode = code || newCode();
-        v = await db.get(
-            `INSERT INTO learn_vouchers (code, name, message, discount_type, percent_off, amount_off, plan_codes, audience, max_uses, per_person, starts_at, ends_at, created_by, updated_by${extra.length ? ', occasion, occasion_greeting' : ''})
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13${extra.length ? ', $14, $15' : ''})
-             ON CONFLICT ((upper(code))) DO NOTHING RETURNING *`,
-            [tryCode, name, message, type, percent, amount, plans, audience, maxUses, perPerson, startsAt.toISOString(), endsAt ? endsAt.toISOString() : null, actorId, ...extra]);
-        if (!v && code) throw new OfferError(409, 'CODE_TAKEN', 'This code is already used by another offer.');
+        // One code at a time, and never two codes with the same letters and digits (NEWYEAR25 and
+        // NEW-YEAR25): a typed code is matched without its dashes, so it must name one voucher.
+        v = await withLock('voucher-code', async () => {
+            const twin = await db.get("SELECT 1 AS ok FROM learn_vouchers WHERE replace(upper(code), '-', '') = $1 LIMIT 1", [codeKey(tryCode)]);
+            if (twin) return null;
+            return db.get(
+                `INSERT INTO learn_vouchers (code, name, message, discount_type, percent_off, amount_off, plan_codes, audience, max_uses, per_person, starts_at, ends_at, created_by, updated_by${extra.map(([column]) => `, ${column}`).join('')})
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13${extra.map(([column], i) => `, $${14 + i}${column === 'group_rule' ? '::jsonb' : ''}`).join('')})
+                 ON CONFLICT ((upper(code))) DO NOTHING RETURNING *`,
+                [tryCode, name, message, type, percent, amount, plans, audience, maxUses, perPerson, startsAt.toISOString(), endsAt ? endsAt.toISOString() : null, actorId, ...extra.map(([, value]) => value)]);
+        });
+        if (!v && code) throw new OfferError(409, 'CODE_TAKEN', 'This code is already used by another offer. Dashes do not count: NEW-YEAR and NEWYEAR are the same code.');
     }
     if (!v) throw new OfferError(500, 'FAILED', 'A code could not be made. Please try again.');
     if (people.length) {
         await db.run(
-            `INSERT INTO learn_voucher_people (voucher_id, user_id, added_by)
-             SELECT $1, unnest($2::int[]), $3 ON CONFLICT DO NOTHING`, [v.id, people, actorId]);
+            `INSERT INTO learn_voucher_people (voucher_id, user_id, added_by${rule ? ', by_group' : ''})
+             SELECT $1, unnest($2::int[]), $3${rule ? ', TRUE' : ''} ON CONFLICT DO NOTHING`, [v.id, people, actorId]);
     }
-    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans, ...(chosen.occasion ? { occasion: chosen.occasion } : {}) } });
+    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans, ...(rule ? { group: rule } : {}), ...(chosen.occasion ? { occasion: chosen.occasion } : {}) } });
     queuePolarSync(db, v.id);
     if (people.length && b.send_email !== false) queueVoucherEmails(db, v.id);
     return voucherDetail(db, v.id);
@@ -737,6 +916,11 @@ function voucherMail(v, u, offers) {
         uses: Number(v.per_person),
         applyUrl: billing().subscriptionUrl(langOf(u), `voucher=${encodeURIComponent(v.code)}`).replace(/^\/+/, `${siteBase()}/`),
         occasion: occasions.forEmail(v),
+        // An offer sent to a whole group says where to stop these emails (the person's own choices).
+        // (The sample person of the preview has no account: the line is shown with the page's plain address.)
+        prefsUrl: !u.by_group ? null
+            : u.id ? reminders().prefsUrl(u.id, langOf(u) === 'fr')
+                : `${siteBase()}/${langOf(u) === 'fr' ? 'fr/apprendre/preferences-email' : 'learn/email-preferences'}/`,
     });
 }
 
@@ -753,15 +937,21 @@ function queueVoucherEmails(db, id, { resend = false } = {}) {
         try {
             const v = await db.get('SELECT * FROM learn_vouchers WHERE id = $1', [id]);
             if (!v || stateOf(v) === 'ended') return;
+            const rules = (await groupsReady(db)) ? await mailRules(db) : null;
             const people = await db.all(
-                `SELECT u.id, u.email, u.first_name, u.last_name, u.preferred_lang, u.timezone
-                   FROM learn_voucher_people p JOIN users u ON u.id = p.user_id
+                `SELECT u.id, u.email, u.first_name, u.last_name, u.preferred_lang, u.timezone,
+                        ${rules ? `p.by_group, ${rules.ok} AS may_email` : 'FALSE AS by_group, TRUE AS may_email'}
+                   FROM learn_voucher_people p JOIN users u ON u.id = p.user_id ${rules ? rules.join : ''}
                   WHERE p.voucher_id = $1 AND u.is_active = true ${resend ? '' : 'AND p.emailed_at IS NULL'}
-                  ORDER BY p.added_at`, [id]);
+                  ORDER BY p.added_at, u.id`, [id]);
             const offers = await plansOf(db, v.plan_codes);
             for (const u of people) {
+                // An offer sent to a whole group follows each person's own email choices, read just
+                // now: the code stays on their plans page. A person chosen by name is written to.
+                if (u.by_group && !u.may_email) continue;
                 const mail = voucherMail(v, u, offers);
-                if (await deliver(u.email, mail, `voucher ${v.id}`)) {
+                const headers = u.by_group ? reminders().unsubscribeHeaders(u.id) : null;
+                if (await deliver(u.email, mail, `voucher ${v.id}`, headers)) {
                     await db.run('UPDATE learn_voucher_people SET emailed_at = now() WHERE voucher_id = $1 AND user_id = $2', [id, u.id]);
                 }
                 await pause(EMAIL_GAP_MS);
@@ -788,6 +978,8 @@ const voucherOut = (v, n = {}) => ({
     amount_off: v.amount_off == null ? null : Number(v.amount_off),
     plan_codes: Array.isArray(v.plan_codes) && v.plan_codes.length ? v.plan_codes : null,
     audience: v.audience,
+    // The group its people were found with (null: chosen by hand, or for everyone).
+    group: groupOut(v.group_rule),
     max_uses: v.max_uses == null ? null : Number(v.max_uses),
     per_person: Number(v.per_person),
     starts_at: v.starts_at,
@@ -832,12 +1024,21 @@ async function voucherDetail(db, id) {
         `SELECT v.*, trim(coalesce(c.first_name, '') || ' ' || coalesce(c.last_name, '')) AS created_by_name, ${COUNTS_SQL}
            FROM learn_vouchers v LEFT JOIN users c ON c.id = v.created_by WHERE v.id = $1`, [id]);
     if (!v) throw new OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
+    // People who came through a group are written to only if they accept such emails: the page
+    // says who gets none, so "not emailed yet" never waits for an email that will not leave.
+    const rules = (await groupsReady(db)) ? await mailRules(db) : null;
+    const quiet = rules ? `(p.by_group AND NOT ${rules.ok})` : 'FALSE';
+    const noEmail = rules
+        ? (await db.get(
+            `SELECT count(*)::int AS n FROM learn_voucher_people p JOIN users u ON u.id = p.user_id ${rules.join}
+              WHERE p.voucher_id = $1 AND p.emailed_at IS NULL AND ${quiet}`, [id])).n
+        : 0;
     const [people, uses] = await Promise.all([
         db.all(
-            `SELECT u.id, u.first_name, u.last_name, u.email, u.role, p.added_at, p.emailed_at,
+            `SELECT u.id, u.first_name, u.last_name, u.email, u.role, p.added_at, p.emailed_at, ${rules ? 'p.by_group' : 'FALSE AS by_group'}, ${quiet} AS no_email,
                     (SELECT count(*) FROM learn_voucher_uses x WHERE x.voucher_id = p.voucher_id AND x.user_id = u.id AND x.status = 'used')::int AS used
-               FROM learn_voucher_people p JOIN users u ON u.id = p.user_id
-              WHERE p.voucher_id = $1 ORDER BY p.added_at DESC LIMIT 500`, [id]),
+               FROM learn_voucher_people p JOIN users u ON u.id = p.user_id ${rules ? rules.join : ''}
+              WHERE p.voucher_id = $1 ORDER BY p.added_at DESC, u.id LIMIT 500`, [id]),
         db.all(
             `SELECT x.id, x.user_id, u.first_name, u.last_name, u.email, x.offer_code, x.provider, x.amount_before, x.discount, x.amount_after,
                     CASE WHEN x.status = 'reserved' AND x.expires_at <= now() THEN 'released' ELSE x.status END AS status,
@@ -847,7 +1048,9 @@ async function voucherDetail(db, id) {
     ]);
     return {
         ...voucherOut(v, v),
-        recipients: people.map((p) => ({ id: p.id, name: nameOf(p) || p.email, email: p.email, role: p.role, added_at: p.added_at, emailed_at: p.emailed_at, used: p.used })),
+        // Of the people not emailed yet: how many get no email (they stopped these emails, or cannot be written to).
+        no_email: noEmail,
+        recipients: people.map((p) => ({ id: p.id, name: nameOf(p) || p.email, email: p.email, role: p.role, added_at: p.added_at, emailed_at: p.emailed_at, used: p.used, by_group: !!p.by_group, no_email: !!p.no_email && !p.emailed_at })),
         uses: uses.map((x) => ({
             id: x.id, user_id: x.user_id, name: nameOf(x) || x.email, email: x.email, offer: x.offer_code, provider: x.provider,
             amount_before: Number(x.amount_before), discount: Number(x.discount), amount_after: Number(x.amount_after),
@@ -1354,7 +1557,8 @@ async function previewEmail(db, body) {
             ends_at: dateOrNull(b.ends_at, 'end'),
             ...cleanOccasion(b),
         };
-        const mail = voucherMail(v, SAMPLE, await plansOf(db, await cleanPlans(db, b.plan_codes)));
+        // A voucher for a group: its email carries the line that says where to stop these emails.
+        const mail = voucherMail(v, b.audience === 'group' ? { ...SAMPLE, by_group: true } : SAMPLE, await plansOf(db, await cleanPlans(db, b.plan_codes)));
         return { emails: [{ key: 'voucher', subject: mail.subject, html: mail.html, text: mail.text }] };
     }
     if (b.kind !== 'gift') throw new OfferError(400, 'BAD_KIND', 'Choose a voucher or a gift.');
@@ -1459,6 +1663,8 @@ async function summary(db) {
         occasions: (await occasionsReady(db)) ? occasions.upcoming() : null,
         // Whether the welcome voucher of new accounts can be set (false before migration 056).
         welcome: await welcomeReady(db),
+        // Whether a voucher can be given to a group of learners (false before migration 059).
+        groups: await groupsReady(db),
         plans: offers.map((o) => ({
             code: o.code, name: { en: o.name_en, fr: o.name_fr }, tier: o.plan_tier || 'premium',
             amount: Number(o.amount), currency: o.currency, recurring: !!o.recurring, active: !!o.active,
@@ -1469,10 +1675,11 @@ async function summary(db) {
 module.exports = {
     OfferError, ready, normCode, quote, reserve, adjustHeld, release, claimUse, myVouchers, polarDiscountFor,
     createVoucher, updateVoucher, addVoucherPeople, removeVoucherPerson, queueVoucherEmails, listVouchers, voucherDetail,
+    previewGroup, groupsReady,
     previewGift, previewEmail, createGift, listGifts, giftDetail, resumeGifts, searchPeople, summary,
     seriesOf, endSeries, endGiftSeries,
     // for the tests
-    priceWith, planFor, halvesOf, stateOf, giftLines, giftMail, voucherMail, cleanOccasion,
+    priceWith, planFor, halvesOf, stateOf, giftLines, giftMail, voucherMail, cleanOccasion, cleanGroup, codeKey,
     // shared with services/planNotices.js
     deliver, dateLabel, langOf, planName, creditsLabel, siteBase,
     // shared with services/learnWelcome.js

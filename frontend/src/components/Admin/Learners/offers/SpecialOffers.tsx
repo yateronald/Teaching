@@ -16,7 +16,7 @@ import { StateLabel } from './parts';
 import { NewVoucherDrawer, VoucherDrawer } from './VoucherPanels';
 import WelcomeVoucherPanel from './WelcomeVoucherPanel';
 import {
-  AUDIENCE_LABEL, discountText, fmtDate, money, offerError, plansText, plural,
+  AUDIENCE_LABEL, discountText, fmtDate, money, offerError, plansText, plural, voucherFor,
   type Gift, type OffersSummary, type Voucher,
 } from './offersModel';
 import '../OnlineLearners.css';
@@ -96,7 +96,7 @@ export default function SpecialOffers() {
     },
     { title: 'Discount', key: 'd', render: (_, v) => <strong className="so-num">{discountText(v)}</strong> },
     { title: 'Plans', key: 'p', render: (_, v) => <span className="so-muted-cell">{plansText(v.plan_codes, plans)}</span> },
-    { title: 'For', key: 'a', render: (_, v) => (v.audience === 'people' ? plural(v.people, 'person', 'people') : 'Anyone with the code') },
+    { title: 'For', key: 'a', render: (_, v) => voucherFor(v) },
     {
       title: 'Used', key: 'u', align: 'right', render: (_, v) => (
         <span className="so-num">{v.used}{v.max_uses ? <span className="so-muted-cell"> / {v.max_uses}</span> : null}</span>
@@ -223,7 +223,7 @@ export default function SpecialOffers() {
                           <button key={v.id} type="button" className="ol-card so-card" onClick={() => setParam('voucher', String(v.id))}>
                             <span className="so-card-top"><span className="so-code">{v.code}</span><StateLabel state={v.state} /></span>
                             <strong>{discountText(v)} · {v.name}</strong>
-                            <small>{v.audience === 'people' ? plural(v.people, 'person', 'people') : 'Anyone with the code'} · {v.used}{v.max_uses ? `/${v.max_uses}` : ''} used{v.ends_at ? ` · until ${fmtDate(v.ends_at)}` : ''}</small>
+                            <small>{voucherFor(v)} · {v.used}{v.max_uses ? `/${v.max_uses}` : ''} used{v.ends_at ? ` · until ${fmtDate(v.ends_at)}` : ''}</small>
                           </button>
                         ))}
                       </div>
@@ -260,7 +260,7 @@ export default function SpecialOffers() {
           </>
         )}
 
-        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null}
+        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} groups={summary?.groups === true}
           onCreated={v => { setNewVoucher(false); void load(); setParam('voucher', String(v.id)); }} />
         <VoucherDrawer id={openVoucher} onClose={() => setParam('voucher', null)} onChanged={() => void load()} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} />
         <NewGiftDrawer open={newGift} onClose={() => setNewGift(false)} apiCall={apiCall} isMobile={r.isMobile} there={summary?.series ?? null} occasions={summary?.occasions ?? null}
