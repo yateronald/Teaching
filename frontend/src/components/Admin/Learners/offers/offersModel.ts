@@ -20,6 +20,8 @@ export interface VoucherGroup {
   seen_days: number | null;
   /** On a voucher: how many people the group held when it was made, and when. */
   people?: number;
+  /** On a voucher: members left out when it was made, their welcome voucher was still running. */
+  left_out?: number;
   at?: string | null;
 }
 /** How many learners a group holds now (POST /admin/offers/groups/preview). */
@@ -29,10 +31,18 @@ export interface GroupCount {
   over_limit: boolean;
   limit: number;
   by_plan: Record<HeldPlan, number>;
-  /** How many of them the email can go to (their own email choices, blocked addresses). */
+  /** Members whose welcome voucher is still running: left out, unless asked otherwise. */
+  welcome?: number;
+  /** How many people the voucher goes to. */
+  receive?: number;
+  /** How many of those the email can go to (their own email choices, blocked addresses). */
   emailable: number;
   names: string[];
 }
+/** How many people of a counted group get the voucher. */
+export const groupReceives = (c: GroupCount) => c.receive ?? c.total;
+/** Who did not get a voucher because their welcome voucher is still running (said once, in the server's answer). */
+export interface LeftOut { count: number; names: string[] }
 export const GROUP_PLANS: HeldPlan[] = ['free', 'trial', 'standard', 'exam', 'premium'];
 export const GROUP_DAYS = [7, 14, 30, 60, 90];
 
@@ -62,6 +72,7 @@ export function groupProblem(g: GroupDraft, count: GroupCount | null): string | 
   if (!count) return 'The group is still being counted. Try again in a moment.';
   if (count.over_limit) return `This group has more than ${count.limit.toLocaleString('en-US')} people. Make it smaller with the sign-up dates or the visits.`;
   if (!count.total) return 'Nobody is in this group right now.';
+  if (!groupReceives(count)) return 'Everyone in this group still has their welcome voucher, so nobody would receive this one.';
   return null;
 }
 export type GiftScope = 'courses' | 'exam' | 'both';
@@ -114,6 +125,8 @@ export interface OffersSummary {
   /** The welcome voucher of new accounts: can be set (database update 056 run), and on or off. */
   welcome?: boolean;
   welcome_on?: boolean;
+  /** How many learners have a welcome voucher still running: a voucher given to people leaves them out. */
+  welcome_running?: number;
   /** A voucher can be given to a group of learners (database update 059 run). */
   groups?: boolean;
   plans: OfferPlan[];
@@ -151,6 +164,8 @@ export interface Voucher {
 }
 
 export interface VoucherDetail extends Voucher {
+  /** In the answer to a creation or to people added: who was left out, their welcome voucher is still running. */
+  left_out?: LeftOut;
   /** Of the people not emailed yet: how many get no email (they stopped these emails, or cannot be written to). */
   no_email?: number;
   recipients: { id: number; name: string; email: string; role: string; added_at: string; emailed_at: string | null; used: number; by_group?: boolean; no_email?: boolean }[];
@@ -212,6 +227,8 @@ export interface GiftPreview {
 
 export interface OfferPerson {
   id: number; name: string; email: string; role: string; plan: HeldPlan; until: string | null; no_end: boolean;
+  /** Their welcome voucher is still running until then. */
+  welcome_until?: string | null;
 }
 
 // ── Words ──
@@ -289,6 +306,13 @@ export const occasionText = (x: { occasion: string | null; occasion_greeting: st
 };
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+
+/** "2 people were left out, their welcome voucher is still running: Maya D., Li W." — or null when nobody was. */
+export const leftOutText = (l: LeftOut | null | undefined): string | null => {
+  if (!l || !l.count) return null;
+  const more = l.count - l.names.length;
+  return `${plural(l.count, 'person was', 'people were')} left out, their welcome voucher is still running: ${l.names.join(', ')}${more > 0 ? ` and ${plural(more, 'other')}` : ''}.`;
+};
 
 /** The kinds of account of a group, as the form names them. */
 export const GROUP_PLAN_LABEL: Record<HeldPlan, string> = {

@@ -112,6 +112,29 @@ export interface WelcomeVoucher {
   plans: WelcomeVoucherPlan[];
 }
 
+/**
+ * A voucher the team gave this learner (chosen by name, or as a member of a group), kept in a
+ * line at the top of their pages while they can use it. The server sends it only when there is
+ * no welcome voucher to show: one offer at a time.
+ */
+export interface OfferVoucher {
+  kind: 'offer';
+  code: string;
+  /** The name the team gave the offer. */
+  name: string;
+  discount_type: 'percent' | 'fixed';
+  percent_off: number | null;
+  /** In cents, for a voucher of a fixed amount. */
+  amount_off: number | null;
+  currency: string;
+  /** The kinds of plan this person can buy with it today. */
+  tiers: ('standard' | 'exam' | 'premium')[];
+  /** Null: no end date. */
+  ends_at: string | null;
+  last_day: boolean;
+  plans: WelcomeVoucherPlan[];
+}
+
 export interface AccountState {
   status: 'unknown' | 'ready' | 'offline';
   user: SiteUser | null;
@@ -120,6 +143,8 @@ export interface AccountState {
   welcome: WelcomeState | null;
   /** The welcome voucher of a new account, until it is used or ends. */
   welcomeVoucher: WelcomeVoucher | null;
+  /** A voucher the team gave this learner, while there is no welcome voucher to show. */
+  offerVoucher: OfferVoucher | null;
   premiumRequest: { status: string; created_at: string } | null;
   google: boolean;
   /** Online payment (Paystack) is available. */
@@ -155,6 +180,7 @@ const INITIAL: AccountState = {
   access: VISITOR,
   welcome: null,
   welcomeVoucher: null,
+  offerVoucher: null,
   premiumRequest: null,
   google: true,
   payments: false,
@@ -305,6 +331,9 @@ const withClosed = (v: WelcomeVoucher | null | undefined): WelcomeVoucher | null
   if (!v || !Array.isArray(v.plans) || !v.plans.length) return null;
   return v.popup && voucherClosed.has(v.popup) ? { ...v, popup: null } : v;
 };
+/** Only an offer with something to buy is kept. */
+const givenOffer = (v: OfferVoucher | null | undefined): OfferVoucher | null =>
+  (v && v.kind === 'offer' && typeof v.code === 'string' && Array.isArray(v.plans) && v.plans.length ? v : null);
 let activeEs: EventSource | null = null;
 let sseOpen = false;
 let reconnectAccessStream: (() => void) | null = null;
@@ -319,6 +348,7 @@ interface MePayload {
   access: SiteAccess;
   welcome?: WelcomeState | null;
   welcome_voucher?: WelcomeVoucher | null;
+  offer_voucher?: OfferVoucher | null;
   premium_request: AccountState['premiumRequest'];
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
@@ -391,6 +421,7 @@ export function loadAccount(force = false): Promise<void> {
         // Closed on this page already: an answer read just before the server saved it must not open it again.
         welcome: me.user && me.welcome ? { ...me.welcome, pending: me.welcome.pending && !welcomeClosed } : null,
         welcomeVoucher: me.user ? withClosed(me.welcome_voucher) : null,
+        offerVoucher: me.user ? givenOffer(me.offer_voucher) : null,
         premiumRequest: me.premium_request ?? null,
         google: me.google ?? !!config?.google,
         payments: me.payments ?? !!config?.payments,
@@ -420,6 +451,7 @@ export function loadAccount(force = false): Promise<void> {
         access: VISITOR,
         welcome: null,
         welcomeVoucher: null,
+        offerVoucher: null,
         mode: cfg?.mode === 'free' ? 'free' : 'premium',
         examSalesEnabled: Boolean(cfg?.exam_sales_enabled),
         // Nothing answers since the page opened: the Google button would lead nowhere.
@@ -440,6 +472,7 @@ export function signedIn(data: {
   access: SiteAccess;
   welcome?: WelcomeState | null;
   welcome_voucher?: WelcomeVoucher | null;
+  offer_voucher?: OfferVoucher | null;
   mode?: 'free' | 'premium';
   exam_sales_enabled?: boolean;
   google?: boolean;
@@ -458,6 +491,7 @@ export function signedIn(data: {
     access: data.access,
     welcome: data.welcome ?? null,
     welcomeVoucher: withClosed(data.welcome_voucher),
+    offerVoucher: givenOffer(data.offer_voucher),
     premiumRequest: null,
     revokedNotice: null,
     ...(data.mode ? { mode: data.mode } : {}),

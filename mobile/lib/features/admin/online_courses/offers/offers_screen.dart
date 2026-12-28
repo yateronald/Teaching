@@ -107,17 +107,19 @@ class _SpecialOffersScreenState extends ConsumerState<SpecialOffersScreen> {
   }
 
   Future<void> _newVoucher() async {
-    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans, occasions: _occasions, groups: _summary['groups'] == true));
+    final made = await showAdminPanel<Map<String, dynamic>>(context, tabletWidth: 560, builder: (_) => NewVoucherPanel(plans: _plans, occasions: _occasions, groups: _summary['groups'] == true, welcomeRunning: J.i(_summary['welcome_running'])));
     if (!mounted) return;
     if (made != null && made['id'] != null) {
-      adminToast(context, context.isFrench ? 'Bon ${J.s(made['code'])} créé' : 'Voucher ${J.s(made['code'])} created');
+      // Said once, here: who was left out because their welcome voucher is still running.
+      final left = OfferWords.leftOut(made['left_out'], context.isFrench);
+      adminToast(context, '${context.isFrench ? 'Bon ${J.s(made['code'])} créé' : 'Voucher ${J.s(made['code'])} created'}${left.isEmpty ? '' : ' · $left'}');
       await _load(quiet: true);
       if (mounted) await _openVoucher(J.i(made['id']));
     }
   }
 
   Future<void> _openVoucher(int id) async {
-    await showAdminPanel<void>(context, tabletWidth: 600, builder: (_) => VoucherPanel(id: id, plans: _plans, occasions: _occasions));
+    await showAdminPanel<void>(context, tabletWidth: 600, builder: (_) => VoucherPanel(id: id, plans: _plans, occasions: _occasions, welcomeRunning: J.i(_summary['welcome_running'])));
     if (mounted) _load(quiet: true);
   }
 

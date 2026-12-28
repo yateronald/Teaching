@@ -4,13 +4,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Select, Spin } from 'antd';
 import { call } from '../../../Org/orgModel';
-import { planLine, type OfferPerson } from './offersModel';
+import { fmtDate, planLine, type OfferPerson } from './offersModel';
 
 type ApiCall = (path: string, init?: RequestInit) => Promise<Response>;
 export interface PickedOfferPerson { value: number; label: string }
 
-export function OfferPeoplePicker({ apiCall, value, onChange, exclude = [], placeholder }: {
+export function OfferPeoplePicker({ apiCall, value, onChange, exclude = [], placeholder, welcomeNote = false }: {
   apiCall: ApiCall; value?: PickedOfferPerson[]; onChange?: (v: PickedOfferPerson[]) => void; exclude?: number[]; placeholder?: string;
+  /** For a voucher: says who still has a welcome voucher running (they are left out unless asked otherwise). */
+  welcomeNote?: boolean;
 }) {
   const [options, setOptions] = useState<OfferPerson[]>([]);
   const [busy, setBusy] = useState(false);
@@ -51,7 +53,7 @@ export function OfferPeoplePicker({ apiCall, value, onChange, exclude = [], plac
         label: (
           <span className="so-person-opt">
             <span className="so-person-opt-name">{p.name}<small>{p.email}</small></span>
-            <span className="so-person-opt-plan">{planLine(p)}</span>
+            <span className="so-person-opt-plan">{planLine(p)}{welcomeNote && p.welcome_until ? ` · welcome voucher until ${fmtDate(p.welcome_until)}` : ''}</span>
           </span>
         ),
       }))}

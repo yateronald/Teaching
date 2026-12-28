@@ -126,6 +126,35 @@ class OfferWords {
 
   static String count(num n, String one, String many) => '${n.toInt()} ${n == 1 ? one : many}';
 
+  /// Who did not get a voucher because their welcome voucher is still running, as the server says it
+  /// after a creation or after people were added ({count, names}); empty when nobody was left out.
+  static String leftOut(dynamic leftOut, bool fr) {
+    final l = J.map(leftOut);
+    final n = J.i(l['count']);
+    if (n < 1) return '';
+    final names = l['names'] is List ? [for (final x in l['names'] as List) '$x'] : const <String>[];
+    final more = n - names.length;
+    final who = names.isEmpty
+        ? ''
+        : ' : ${names.join(', ')}${more > 0 ? ' ${fr ? 'et' : 'and'} ${count(more, fr ? 'autre' : 'other', fr ? 'autres' : 'others')}' : ''}';
+    return fr
+        ? '${count(n, 'personne exclue', 'personnes exclues')}, bon de bienvenue encore valable$who.'
+        : '${count(n, 'person', 'people')} left out, welcome voucher still running${who.replaceFirst(' :', ':')}.';
+  }
+
+  /// Nobody would receive the voucher: every person asked for still has a welcome voucher running.
+  static String? welcomeOnly(Object error, bool fr, {required bool group}) {
+    if (code(error) != 'WELCOME_ONLY') return null;
+    if (group) {
+      return fr
+          ? 'Tous les apprenants de ce groupe ont encore leur bon de bienvenue : personne ne recevrait celui-ci.'
+          : 'Everyone in this group still has their welcome voucher, so nobody would receive this one.';
+    }
+    return fr
+        ? 'Toutes les personnes choisies ont encore leur bon de bienvenue : personne ne recevrait celui-ci.'
+        : 'Everyone you chose still has their welcome voucher, so nobody would receive this one.';
+  }
+
   /// What one person received from a gift, one line for each part, with its last day (or why nothing).
   static String received(BuildContext context, Map<String, dynamic> x, int count, bool fr, {required dynamic planEnd}) {
     final o = J.s(x['outcome']);

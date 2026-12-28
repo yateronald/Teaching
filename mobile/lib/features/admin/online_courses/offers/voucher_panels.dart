@@ -76,7 +76,10 @@ class NewVoucherPanel extends ConsumerStatefulWidget {
 
   /// A voucher can be given to a group of learners (false until the database update 059 has been run).
   final bool groups;
-  const NewVoucherPanel({super.key, required this.plans, this.occasions, this.groups = false});
+
+  /// How many learners have a welcome voucher still running (they are left out unless asked otherwise).
+  final int welcomeRunning;
+  const NewVoucherPanel({super.key, required this.plans, this.occasions, this.groups = false, this.welcomeRunning = 0});
 
   @override
   ConsumerState<NewVoucherPanel> createState() => _NewVoucherPanelState();
@@ -99,6 +102,8 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
   final _group = VoucherGroupDraft();
   Map<String, dynamic>? _groupCount;
   bool _email = true;
+  // One offer at a time: people whose welcome voucher is still running are left out.
+  bool _skipWelcome = true;
   bool _ownCode = false;
   DateTime? _ends;
   bool _busy = false;
@@ -147,6 +152,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
       'audience': _audience,
       'people': _audience == 'people' ? [for (final p in _people) J.i(p['id'])] : <int>[],
       if (_audience == 'group') 'group': _group.body,
+      if (_audience != 'everyone') 'skip_welcome': _skipWelcome,
       'send_email': _email,
       'code': _ownCode ? _code.text : null,
       'ends_at': _ends?.toUtc().toIso8601String(),
@@ -166,21 +172,37 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
     final v = num.parse(_value.text.replaceAll(',', '.'));
     final what = _type == 'percent' ? (fr ? '-${v.round()} %' : '${v.round()}% off') : (fr ? '-${OfferWords.money(v * 100)}' : '${OfferWords.money(v * 100)} off');
     final inGroup = _audience == 'group' ? _groupCount : null;
+    final receive = inGroup == null ? 0 : VoucherGroupDraft.receives(inGroup);
+    final held = J.i(inGroup?['welcome']);
+    final seen = fr
+        ? 'Ils voient aussi l’offre en haut de leurs pages, jusqu’à ce qu’ils l’utilisent ou qu’elle se termine.'
+        : 'They also see the offer at the top of their pages, until they use it or it ends.';
     final who = inGroup != null
-        ? (fr ? 'les ${VoucherGroupWords.learners(J.i(inGroup['total']), true)} de ce groupe' : 'the ${VoucherGroupWords.learners(J.i(inGroup['total']), false)} of this group')
+        ? (receive == J.i(inGroup['total'])
+              ? (fr ? 'les ${VoucherGroupWords.learners(receive, true)} de ce groupe' : 'the ${VoucherGroupWords.learners(receive, false)} of this group')
+              : (fr ? '${VoucherGroupWords.learners(receive, true)} de ce groupe' : '${VoucherGroupWords.learners(receive, false)} of this group'))
         : _audience == 'people'
         ? OfferWords.count(_people.length, fr ? 'personne choisie' : 'chosen person', fr ? 'personnes choisies' : 'chosen people')
         : (fr ? 'toute personne qui a le code' : 'anyone with the code');
     // What the group is, and who is written to: said before anything is sent.
     String groupLines() {
-      final total = J.i(inGroup!['total']);
-      final mail = J.i(inGroup['emailable']);
+      final total = receive;
+      final mail = J.i(inGroup!['emailable']);
       return [
         fr
             ? 'Groupe : ${VoucherGroupWords.text(context, _group.body, true)}. Ce sont les apprenants qui en font partie maintenant : ceux qui le rejoignent ensuite ne sont pas ajoutés.'
             : 'Group: ${VoucherGroupWords.text(context, _group.body, false)}. It is the learners in it now: someone who joins it later is not added.',
+        if (held > 0 && _skipWelcome)
+          fr
+              ? '$held ${held > 1 ? 'membres ont encore leur bon de bienvenue et sont exclus' : 'membre a encore son bon de bienvenue et est exclu'}.'
+              : '$held ${held == 1 ? 'member still has a welcome voucher running and is' : 'members still have a welcome voucher running and are'} left out.',
+        if (held > 0 && !_skipWelcome)
+          fr
+              ? '$held ${held > 1 ? 'membres ont encore leur bon de bienvenue et reçoivent' : 'membre a encore son bon de bienvenue et reçoit'} celui-ci aussi.'
+              : '$held ${held == 1 ? 'member still has a welcome voucher running and receives' : 'members still have a welcome voucher running and receive'} this one as well.',
+        seen,
         if (!_email)
-          fr ? 'Personne n’est prévenu par e-mail : ils trouvent le code sur leur page des formules.' : 'Nobody is emailed: they find the code on their plans page.'
+          fr ? 'Personne n’est prévenu par e-mail.' : 'Nobody is emailed.'
         else if (mail == total)
           fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.'
         else
@@ -196,7 +218,7 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
       context,
       title: fr ? 'Créer ce bon de réduction ?' : 'Create this voucher?',
       message: '$what · ${_somePlans ? OfferWords.plans(_plans.toList(), widget.plans, fr) : OfferWords.plans(null, widget.plans, fr)} · $who.\n'
-          '${inGroup != null ? groupLines() : _audience == 'people' ? (_email ? (fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.') : (fr ? 'Personne n’est prévenu par e-mail.' : 'Nobody is emailed.')) : (fr ? 'Personne n’est prévenu : partagez le code vous-même.' : 'Nobody is emailed: share the code yourself.')}',
+          '${inGroup != null ? groupLines() : _audience == 'people' ? '${widget.welcomeRunning > 0 && _skipWelcome ? '${fr ? 'Ceux dont le bon de bienvenue est encore valable sont exclus : vous verrez lesquels.' : 'Anyone among them whose welcome voucher is still running is left out: you are told who.'}\n' : ''}$seen\n${_email ? (fr ? 'Chacun reçoit le code par e-mail maintenant.' : 'Each of them receives the code by email now.') : (fr ? 'Personne n’est prévenu par e-mail.' : 'Nobody is emailed.')}' : (fr ? 'Personne n’est prévenu : partagez le code vous-même.' : 'Nobody is emailed: share the code yourself.')}',
       confirmLabel: fr ? 'Créer' : 'Create voucher',
       danger: false,
     );
@@ -210,10 +232,29 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = apiErrorText(context, e);
+        _error = OfferWords.welcomeOnly(e, fr, group: _audience == 'group') ?? apiErrorText(context, e);
       });
     }
   }
+
+  /// The rule on welcome vouchers, shown only while some learner has one running.
+  Widget _welcomeSwitch(bool fr, {required bool group}) => SwitchListTile(
+    key: const Key('skip-welcome'),
+    contentPadding: EdgeInsets.zero,
+    activeThumbColor: AppColors.adminAccent,
+    value: _skipWelcome,
+    title: Text(
+      group
+          ? (fr ? 'Exclure les apprenants dont le bon de bienvenue est encore valable' : 'Leave out learners whose welcome voucher is still running')
+          : (fr ? 'Exclure les personnes dont le bon de bienvenue est encore valable' : 'Leave out people whose welcome voucher is still running'),
+      style: AppTypography.bodySmall.copyWith(color: AppColors.ink),
+    ),
+    onChanged: (v) => setState(() {
+      _skipWelcome = v;
+      // The group is counted again with the new rule.
+      if (group) _groupCount = null;
+    }),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +332,9 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
             draft: _group,
             onChanged: () => setState(() {}),
             onCount: (c) => setState(() => _groupCount = c),
+            skipWelcome: _skipWelcome,
           ),
+          if (widget.welcomeRunning > 0) _welcomeSwitch(fr, group: true),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             activeThumbColor: AppColors.adminAccent,
@@ -308,17 +351,19 @@ class _NewVoucherPanelState extends ConsumerState<NewVoucherPanel> {
           OfferPeoplePicker(
             chosen: {for (final p in _people) J.i(p['id'])},
             onPick: (p) => setState(() => _people.add(p)),
+            welcomeNote: true,
           ),
           for (final p in _people)
             OfferPersonLine(
               name: J.s(p['name']),
-              line: J.s(p['email']),
+              line: '${J.s(p['email'])}${offerWelcomeNote(context, p)}',
               trailing: IconButton(
                 tooltip: fr ? 'Retirer' : 'Remove',
                 icon: const Icon(Icons.close, size: 18, color: AppColors.textMuted),
                 onPressed: () => setState(() => _people.remove(p)),
               ),
             ),
+          if (widget.welcomeRunning > 0) _welcomeSwitch(fr, group: false),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             activeThumbColor: AppColors.adminAccent,
@@ -366,7 +411,10 @@ class VoucherPanel extends ConsumerStatefulWidget {
   final int id;
   final List<Map<String, dynamic>> plans;
   final List<Map<String, dynamic>>? occasions;
-  const VoucherPanel({super.key, required this.id, required this.plans, this.occasions});
+
+  /// How many learners have a welcome voucher still running (they are left out unless asked otherwise).
+  final int welcomeRunning;
+  const VoucherPanel({super.key, required this.id, required this.plans, this.occasions, this.welcomeRunning = 0});
 
   @override
   ConsumerState<VoucherPanel> createState() => _VoucherPanelState();
@@ -378,6 +426,8 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
   bool _busy = false;
   bool _editing = false;
   final List<Map<String, dynamic>> _adding = [];
+  // People added afterwards follow the same rule: not while their welcome voucher is running.
+  bool _skipWelcome = true;
 
   @override
   void initState() {
@@ -414,6 +464,29 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
       if (!mounted) return;
       setState(() => _busy = false);
       adminToast(context, apiErrorText(context, e), error: true);
+    }
+  }
+
+  /// People added afterwards: the same rule as at the creation, and who was left out is said.
+  Future<void> _addPeople() async {
+    final fr = context.isFrench;
+    final ids = [for (final p in _adding) J.i(p['id'])];
+    setState(() => _busy = true);
+    try {
+      final res = await ref.read(apiClientProvider).post('/admin/offers/vouchers/${widget.id}/people', data: {'people': ids, 'send_email': true, 'skip_welcome': _skipWelcome});
+      if (!mounted) return;
+      final data = J.map(res.data);
+      final left = OfferWords.leftOut(data['left_out'], fr);
+      setState(() {
+        if (data['code'] != null && data['id'] != null) _v = data;
+        _busy = false;
+        _adding.clear();
+      });
+      adminToast(context, '${fr ? 'Ajouté(s) et prévenu(s)' : 'Added and emailed'}${left.isEmpty ? '' : ' · $left'}');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      adminToast(context, OfferWords.welcomeOnly(e, fr, group: false) ?? apiErrorText(context, e), error: true);
     }
   }
 
@@ -500,7 +573,8 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
           OfferFact(
             fr ? 'Groupe' : 'Group',
             '${VoucherGroupWords.text(context, J.map(v['group']), fr)}'
-                '${J.i(J.map(v['group'])['people']) > 0 ? ' · ${VoucherGroupWords.learners(J.i(J.map(v['group'])['people']), fr)} ${fr ? 'à sa création' : 'when it was made'}' : ''}',
+                '${J.i(J.map(v['group'])['people']) > 0 ? ' · ${VoucherGroupWords.learners(J.i(J.map(v['group'])['people']), fr)} ${fr ? 'à sa création' : 'when it was made'}' : ''}'
+                '${J.i(J.map(v['group'])['left_out']) > 0 ? ' · ${fr ? OfferWords.count(J.i(J.map(v['group'])['left_out']), 'membre exclu', 'membres exclus') : '${OfferWords.count(J.i(J.map(v['group'])['left_out']), 'member', 'members')} left out'} (${fr ? 'bon de bienvenue encore valable' : 'welcome voucher still running'})' : ''}',
           ),
         if (OccasionWords.of(v, widget.occasions, fr).isNotEmpty) OfferFact('Occasion', OccasionWords.of(v, widget.occasions, fr)),
         OfferFact(fr ? 'Formules' : 'Plans', OfferWords.plans(v['plan_codes'], widget.plans, fr)),
@@ -549,12 +623,24 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
                   ),
           ),
           if (!ended) ...[
-            OfferPeoplePicker(chosen: {for (final p in [...people, ..._adding]) J.i(p['id'])}, onPick: (p) => setState(() => _adding.add(p))),
+            OfferPeoplePicker(chosen: {for (final p in [...people, ..._adding]) J.i(p['id'])}, onPick: (p) => setState(() => _adding.add(p)), welcomeNote: true),
             for (final p in _adding)
               OfferPersonLine(
                 name: J.s(p['name']),
-                line: J.s(p['email']),
+                line: '${J.s(p['email'])}${offerWelcomeNote(context, p)}',
                 trailing: IconButton(icon: const Icon(Icons.close, size: 18, color: AppColors.textMuted), onPressed: () => setState(() => _adding.remove(p))),
+              ),
+            if (_adding.isNotEmpty && widget.welcomeRunning > 0)
+              SwitchListTile(
+                key: const Key('skip-welcome-add'),
+                contentPadding: EdgeInsets.zero,
+                activeThumbColor: AppColors.adminAccent,
+                value: _skipWelcome,
+                title: Text(
+                  fr ? 'Exclure les personnes dont le bon de bienvenue est encore valable' : 'Leave out people whose welcome voucher is still running',
+                  style: AppTypography.bodySmall.copyWith(color: AppColors.ink),
+                ),
+                onChanged: (v) => setState(() => _skipWelcome = v),
               ),
             if (_adding.isNotEmpty)
               Padding(
@@ -563,11 +649,7 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
                   fr ? 'Ajouter et prévenir (${_adding.length})' : 'Add and email (${_adding.length})',
                   icon: Icons.person_add_alt_outlined,
                   busy: _busy,
-                  onPressed: () async {
-                    final ids = [for (final p in _adding) J.i(p['id'])];
-                    await _act((api) => api.post('/admin/offers/vouchers/${widget.id}/people', data: {'people': ids, 'send_email': true}), fr ? 'Ajouté(s) et prévenu(s)' : 'Added and emailed');
-                    if (mounted) setState(() => _adding.clear());
-                  },
+                  onPressed: _addPeople,
                 ),
               ),
           ],

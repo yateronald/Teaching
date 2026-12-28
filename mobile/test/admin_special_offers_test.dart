@@ -29,6 +29,11 @@ class _FakeOffersApi extends ApiClient {
   // Voucher groups (database update 059), and how many learners the stand-in counts in any group.
   bool withGroups = true;
   int groupTotal = 3;
+  // Welcome vouchers still running: among all learners (the summary), and among the members of any group.
+  int welcomeRunning = 0;
+  int groupWelcome = 0;
+  // Who the stand-in says was left out when a voucher is made.
+  Map<String, dynamic>? leftOut;
 
   static final _occasions = [
     {'key': 'christmas', 'name': 'Christmas', 'date': '2026-12-25', 'around': false, 'custom': false, 'greeting': 'Merry Christmas', 'picture': 'christmas'},
@@ -104,7 +109,7 @@ class _FakeOffersApi extends ApiClient {
   Future<Response<T>> get<T>(String path, {Map<String, dynamic>? queryParameters, Options? options}) async {
     switch (path) {
       case '/admin/offers/summary':
-        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withGroups) 'groups': true, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
+        return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withGroups) 'groups': true, if (welcomeRunning > 0) 'welcome_running': welcomeRunning, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
       case '/admin/offers/vouchers':
         return _ok<T>(path, {
           'vouchers': [_voucher(1, 'K7QP-M2XD', 'active', audience: 'people'), _voucher(2, 'SUMMER25', 'ended')],
@@ -137,16 +142,22 @@ class _FakeOffersApi extends ApiClient {
   @override
   Future<Response<T>> post<T>(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options, ProgressCallback? onSendProgress}) async {
     sent[path] = data;
-    if (path == '/admin/offers/vouchers') return _ok<T>(path, {..._voucher(9, 'NEWYEAR25', 'active'), 'recipients': [], 'uses': []});
+    if (path == '/admin/offers/vouchers') return _ok<T>(path, {..._voucher(9, 'NEWYEAR25', 'active'), 'recipients': [], 'uses': [], if (leftOut != null) 'left_out': leftOut});
     if (path == '/admin/offers/groups/preview') {
+      // The members whose welcome voucher is still running are left out, unless asked otherwise.
+      final skip = (data as Map)['skip_welcome'] != false;
+      final receive = skip ? groupTotal - groupWelcome : groupTotal;
       return _ok<T>(path, {
-        'group': (data as Map)['group'],
+        'group': data['group'],
         'total': groupTotal,
         'over_limit': false,
         'limit': 5000,
         'by_plan': {'free': groupTotal == 0 ? 0 : groupTotal - 1, 'trial': groupTotal == 0 ? 0 : 1, 'standard': 0, 'exam': 0, 'premium': 0},
-        'emailable': groupTotal == 0 ? 0 : groupTotal - 1,
-        'names': groupTotal == 0 ? <String>[] : ['Olivera Diallo', 'Tahera Bashar', 'Kofi Mensah'],
+        'welcome': groupWelcome,
+        'skip_welcome': skip,
+        'receive': receive,
+        'emailable': receive == 0 ? 0 : receive - 1,
+        'names': receive == 0 ? <String>[] : ['Olivera Diallo', 'Tahera Bashar', 'Kofi Mensah'],
       });
     }
     if (path == '/admin/offers/gifts/preview') {
@@ -173,14 +184,17 @@ class _FakeOffersApi extends ApiClient {
   }
 }
 
-Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true, bool withGroups = true}) async {
+Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true, bool withGroups = true, int welcomeRunning = 0, int groupTotal = 3, int groupWelcome = 0}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final api = _FakeOffersApi()
     ..withSeries = withSeries
     ..withOccasions = withOccasions
-    ..withGroups = withGroups;
+    ..withGroups = withGroups
+    ..welcomeRunning = welcomeRunning
+    ..groupTotal = groupTotal
+    ..groupWelcome = groupWelcome;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -523,6 +537,94 @@ void main() {
     expect(find.text('Choose at least one kind of account for the group.'), findsOneWidget);
     expect(api.sent.containsKey('/admin/offers/vouchers'), isFalse);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a group leaves out the members whose welcome voucher is still running, unless the team says otherwise', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1800), welcomeRunning: 4, groupTotal: 5, groupWelcome: 2)
+      ..leftOut = {'count': 2, 'names': ['Maya D.', 'Li W.']};
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    Map asked() => api.sent['/admin/offers/groups/preview'] as Map;
+    expect(asked()['skip_welcome'], isTrue);
+    expect(find.text('2 of them still have a welcome voucher running and are left out: 3 learners receive this voucher.'), findsOneWidget);
+    // Written to 2 of the 3 who receive it, not of the 5 in the group.
+    expect(find.textContaining('2 of them can be emailed'), findsOneWidget);
+
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3 learners of this group'), findsOneWidget);
+    expect(find.textContaining('2 members still have a welcome voucher running and are left out.'), findsOneWidget);
+    expect(find.textContaining('They also see the offer at the top of their pages'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    expect((api.sent['/admin/offers/vouchers'] as Map)['skip_welcome'], isTrue);
+    // Said once, after the creation: who was left out.
+    expect(find.textContaining('2 people left out, welcome voucher still running: Maya D., Li W.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the team can give a group voucher to the holders of a welcome voucher as well', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1800), welcomeRunning: 4, groupTotal: 5, groupWelcome: 2);
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    await tester.ensureVisible(find.byKey(const Key('skip-welcome')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('skip-welcome')));
+    await counted(tester);
+    expect((api.sent['/admin/offers/groups/preview'] as Map)['skip_welcome'], isFalse);
+    expect(find.text('2 of them still have a welcome voucher running and receive this one as well.'), findsOneWidget);
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('the 5 learners of this group'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    expect((api.sent['/admin/offers/vouchers'] as Map)['skip_welcome'], isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a group where everybody still has a welcome voucher is stopped before anything is sent', (tester) async {
+    final api = await _show(tester, size: const Size(1200, 1800), welcomeRunning: 2, groupTotal: 2, groupWelcome: 2);
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Everyone in this group still has their welcome voucher, so nobody would receive this one.'), findsOneWidget);
+    expect(api.sent.containsKey('/admin/offers/vouchers'), isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('with no welcome voucher running anywhere, there is nothing to choose and the rule is still sent', (tester) async {
+    final quiet = await _show(tester, size: const Size(1200, 1800));
+    await tester.tap(find.byKey(const Key('offers-new-voucher')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('voucher-name')), 'Come back');
+    await choose(tester, 'For', 'A group of learners');
+    await counted(tester);
+    expect(find.byKey(const Key('skip-welcome')), findsNothing);
+    expect(find.byKey(const Key('group-welcome')), findsNothing);
+    await tester.tap(find.text('Create voucher').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Create voucher').last);
+    await tester.pumpAndSettle();
+    expect((quiet.sent['/admin/offers/vouchers'] as Map)['skip_welcome'], isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('words: who was left out, in English and French', () {
+    expect(OfferWords.leftOut(null, false), '');
+    expect(OfferWords.leftOut({'count': 0, 'names': []}, false), '');
+    expect(OfferWords.leftOut({'count': 1, 'names': ['Maya D.']}, false), '1 person left out, welcome voucher still running: Maya D..');
+    expect(OfferWords.leftOut({'count': 8, 'names': ['Maya D.', 'Li W.']}, false), '8 people left out, welcome voucher still running: Maya D., Li W. and 6 others.');
+    expect(OfferWords.leftOut({'count': 3, 'names': ['Maya D.', 'Li W.']}, true), '3 personnes exclues, bon de bienvenue encore valable : Maya D., Li W. et 1 autre.');
   });
 
   testWidgets('before the database update 059, a voucher has no group choice', (tester) async {

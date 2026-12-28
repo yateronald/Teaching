@@ -15,7 +15,7 @@ import { formatPrice, startCheckout, type PaidPlanTier } from './billingApi';
 import { errorText } from './copy';
 import { accountPath } from './paths';
 import { usePayProvider } from './payProvider';
-import type { WelcomeVoucher, WelcomeVoucherPlan } from './store';
+import type { OfferVoucher, WelcomeVoucher, WelcomeVoucherPlan } from './store';
 import { isVoucherError, voucherCopy } from './voucherCopy';
 import { welcomeVoucherCopy } from './welcomeVoucherCopy';
 import './account.css';
@@ -93,8 +93,10 @@ function Gift({ lang, voucher, last, onRedeem, onClose }: {
   );
 }
 
-function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVoucher; onClose: (gone: boolean) => void }) {
+function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVoucher | OfferVoucher; onClose: (gone: boolean) => void }) {
   const c = welcomeVoucherCopy(lang);
+  // A voucher given by the team: its own name, and a percentage or an amount.
+  const given = 'kind' in voucher ? voucher : null;
   const provider = usePayProvider();
   const tiers = useMemo(() => TIER_ORDER.filter(t => voucher.plans.some(p => p.tier === t)), [voucher.plans]);
   // The plan most people choose first, when the voucher covers it.
@@ -135,6 +137,9 @@ function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVouch
 
   if (!plan) return null;
   const price = (n: number) => formatPrice(n, plan.currency, lang);
+  const offText = given
+    ? (given.percent_off != null ? c.off(given.percent_off) : c.offAmount(formatPrice(given.amount_off ?? 0, given.currency, lang)))
+    : c.off((voucher as WelcomeVoucher).percent_off);
   return createPortal(
     <div className="lp ax-co-backdrop" role="dialog" aria-modal="true" aria-labelledby="wv-sum-title"
       onClick={e => { if (e.target === e.currentTarget) close(); }}>
@@ -142,8 +147,8 @@ function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVouch
         <div className="ax-co-grab" aria-hidden />
         <header className="ax-co-head">
           <div>
-            <h2 id="wv-sum-title">{c.sumTitle}</h2>
-            <p>{c.off(voucher.percent_off)} · {c.when(voucher)}</p>
+            <h2 id="wv-sum-title">{given ? given.name : c.sumTitle}</h2>
+            <p>{given ? c.offerWhen(offText, given) : `${offText} · ${c.when(voucher as WelcomeVoucher)}`}</p>
           </div>
           <button type="button" className="ax-co-close" aria-label={c.close} disabled={busy} onClick={close}><CloseOutlined aria-hidden /></button>
         </header>
@@ -189,7 +194,7 @@ function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVouch
               <dd>{price(plan.amount_before)}</dd>
             </div>
             <div className="is-savings">
-              <dt>{c.lineVoucher(voucher.percent_off)}</dt>
+              <dt>{given ? c.offerLine(given.percent_off, formatPrice(given.amount_off ?? 0, given.currency, lang)) : c.lineVoucher((voucher as WelcomeVoucher).percent_off)}</dt>
               <dd>-{price(plan.discount)}</dd>
             </div>
             <div className="is-total">
@@ -226,7 +231,8 @@ function Summary({ lang, voucher, onClose }: { lang: Lang; voucher: WelcomeVouch
 
 export default function WelcomeVoucherWindows({ lang, voucher, view, onRedeem, onClose }: {
   lang: Lang;
-  voucher: WelcomeVoucher;
+  /** The welcome voucher, or a voucher the team gave this learner (the summary only). */
+  voucher: WelcomeVoucher | OfferVoucher;
   view: VoucherWindow;
   /** « Redeem » of the welcome or of the reminder: the summary takes its place. */
   onRedeem: () => void;
@@ -234,6 +240,6 @@ export default function WelcomeVoucherWindows({ lang, voucher, view, onRedeem, o
   onClose: (gone: boolean) => void;
 }) {
   if (typeof document === 'undefined') return null;
-  if (view === 'redeem') return <Summary lang={lang} voucher={voucher} onClose={onClose} />;
+  if (view === 'redeem' || 'kind' in voucher) return <Summary lang={lang} voucher={voucher} onClose={onClose} />;
   return <Gift lang={lang} voucher={voucher} last={view === 'last_day'} onRedeem={onRedeem} onClose={() => onClose(false)} />;
 }

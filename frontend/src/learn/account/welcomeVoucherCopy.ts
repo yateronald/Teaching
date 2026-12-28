@@ -91,6 +91,26 @@ export function welcomeVoucherCopy(lang: Lang) {
       : t(`until ${day(v.ends_at)}`, `jusqu’au ${day(v.ends_at)}`, `${day(v.ends_at)} तक`, `${day(v.ends_at)} ਤੱਕ`)),
     bannerRedeem: t('Redeem', 'En profiter', 'इस्तेमाल करें', 'ਵਰਤੋ'),
 
+    // ── A voucher given by the team (by name, or to a group): the same line and the same summary ──
+    offerLabel: t('Your offer', 'Votre offre', 'आपका ऑफ़र', 'ਤੁਹਾਡਾ ਆਫ਼ਰ'),
+    /** « $5 off », for a voucher of a fixed amount (the amount already written as a price). */
+    offAmount: (amount: string) => t(`${amount} off`, `-${amount}`, `${amount} की छूट`, `${amount} ਛੋਟ`),
+    /** « New Year offer: 20% off Standard or Premium » — the name is the one the team gave. */
+    offerBanner: (name: string, offText: string, tiers: PaidPlanTier[]) => t(
+      `${name}: ${offText} ${plans(tiers)}`,
+      `${name} : ${offText} sur ${plans(tiers)}`,
+      `${name}: ${plans(tiers)} पर ${offText}`,
+      `${name}: ${plans(tiers)} ਉੱਤੇ ${offText}`),
+    /** Under the title of the summary: « 20% off · Valid until 4 January 2027 · 7 days left », or the discount alone when it has no end date. */
+    offerWhen: (offText: string, v: { ends_at: string | null; last_day: boolean }) => (v.ends_at
+      ? `${offText} · ${v.last_day ? endsAt(v.ends_at) : `${validUntil(v.ends_at)} · ${left(voucherDaysLeft({ ends_at: v.ends_at }))}`}`
+      : offText),
+    /** The line of the discount in the summary: « Offer code (−20%) », « Offer code (−$5) ». */
+    offerLine: (p: number | null, amount: string) => {
+      const minus = p == null ? `−${amount}` : t(`−${p}%`, `-${p} %`, `−${p}%`, `−${p}%`);
+      return t(`Offer code (${minus})`, `Code de réduction (${minus})`, `ऑफ़र कोड (${minus})`, `ਆਫ਼ਰ ਕੋਡ (${minus})`);
+    },
+
     // ── The summary before the payment ──
     sumTitle: t('Your welcome voucher', 'Votre bon de bienvenue', 'आपका वेलकम वाउचर', 'ਤੁਹਾਡਾ ਵੈਲਕਮ ਵਾਊਚਰ'),
     choosePlan: t('Choose your plan', 'Choisissez votre formule', 'अपना प्लान चुनें', 'ਆਪਣਾ ਪਲਾਨ ਚੁਣੋ'),

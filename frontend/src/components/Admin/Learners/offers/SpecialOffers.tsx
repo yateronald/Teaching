@@ -260,9 +260,9 @@ export default function SpecialOffers() {
           </>
         )}
 
-        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} groups={summary?.groups === true}
+        <NewVoucherDrawer open={newVoucher} onClose={() => setNewVoucher(false)} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} groups={summary?.groups === true} welcomeRunning={summary?.welcome_running ?? 0}
           onCreated={v => { setNewVoucher(false); void load(); setParam('voucher', String(v.id)); }} />
-        <VoucherDrawer id={openVoucher} onClose={() => setParam('voucher', null)} onChanged={() => void load()} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} />
+        <VoucherDrawer id={openVoucher} onClose={() => setParam('voucher', null)} onChanged={() => void load()} apiCall={apiCall} plans={plans} isMobile={r.isMobile} occasions={summary?.occasions ?? null} welcomeRunning={summary?.welcome_running ?? 0} />
         <NewGiftDrawer open={newGift} onClose={() => setNewGift(false)} apiCall={apiCall} isMobile={r.isMobile} there={summary?.series ?? null} occasions={summary?.occasions ?? null}
           onSent={g => { setNewGift(false); void load(); patch({ tab: 'gifts', gift: String(g.id) }); }} />
         <GiftDrawer id={openGift} onClose={() => setParam('gift', null)} apiCall={apiCall} isMobile={r.isMobile} occasions={summary?.occasions ?? null} />

@@ -19,6 +19,14 @@ String offerPlanLine(BuildContext context, Map<String, dynamic> p) {
   return until == null ? OfferWords.plan(plan, fr) : '${OfferWords.plan(plan, fr)} ${fr ? 'jusqu’au' : 'until'} ${AdminFmt.day(context, until)}';
 }
 
+/// " · welcome voucher until 3 Jan" for a person whose welcome voucher is still running (a voucher
+/// given to people leaves them out unless asked otherwise); empty for everybody else.
+String offerWelcomeNote(BuildContext context, Map<String, dynamic> p) {
+  final until = J.date(p['welcome_until']);
+  if (until == null) return '';
+  return ' · ${context.isFrench ? 'bon de bienvenue jusqu’au' : 'welcome voucher until'} ${AdminFmt.day(context, until)}';
+}
+
 /// One person of an offer: initials, name, and a line under it.
 class OfferPersonLine extends StatelessWidget {
   final String name;
@@ -65,7 +73,10 @@ class OfferPersonLine extends StatelessWidget {
 class OfferPeoplePicker extends ConsumerStatefulWidget {
   final Set<int> chosen;
   final ValueChanged<Map<String, dynamic>> onPick;
-  const OfferPeoplePicker({super.key, required this.chosen, required this.onPick});
+
+  /// For a voucher: says who still has a welcome voucher running.
+  final bool welcomeNote;
+  const OfferPeoplePicker({super.key, required this.chosen, required this.onPick, this.welcomeNote = false});
 
   @override
   ConsumerState<OfferPeoplePicker> createState() => _OfferPeoplePickerState();
@@ -173,7 +184,7 @@ class _OfferPeoplePickerState extends ConsumerState<OfferPeoplePicker> {
       onTap: taken ? null : () => widget.onPick(p),
       child: OfferPersonLine(
         name: J.s(p['name']),
-        line: '${J.s(p['email'])} · ${offerPlanLine(context, p)}',
+        line: '${J.s(p['email'])} · ${offerPlanLine(context, p)}${widget.welcomeNote ? offerWelcomeNote(context, p) : ''}',
         trailing: taken
             ? Text(fr ? 'Ajouté' : 'Added', style: AppTypography.caption.copyWith(color: AppColors.good, fontWeight: FontWeight.w700))
             : Icon(Icons.add_circle_outline, color: AppColors.adminAccent, size: 22, semanticLabel: fr ? 'Ajouter' : 'Add'),

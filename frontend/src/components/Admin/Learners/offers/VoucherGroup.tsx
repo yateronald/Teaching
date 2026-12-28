@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import { call } from '../../../Org/orgModel';
 import { Field } from './parts';
 import {
-  GROUP_DAYS, GROUP_PLANS, GROUP_PLAN_LABEL, groupBody, offerError, plural,
+  GROUP_DAYS, GROUP_PLANS, GROUP_PLAN_LABEL, groupBody, groupReceives, offerError, plural,
   type GroupCount, type GroupDraft, type HeldPlan, type VoucherGroup,
 } from './offersModel';
 
@@ -16,8 +16,10 @@ type ApiCall = (path: string, init?: RequestInit) => Promise<Response>;
 
 const SIGNED_PRESETS = [7, 30, 90];
 
-export function VoucherGroupField({ apiCall, value, onChange, onCount }: {
+export function VoucherGroupField({ apiCall, value, onChange, onCount, skipWelcome = true }: {
   apiCall: ApiCall; value: GroupDraft; onChange: (g: GroupDraft) => void;
+  /** Members whose welcome voucher is still running are left out (the server's rule unless told otherwise). */
+  skipWelcome?: boolean;
   /** The count of the group as it is described now; null while it is being counted, or when it cannot be. */
   onCount: (c: GroupCount | null) => void;
 }) {
@@ -30,17 +32,18 @@ export function VoucherGroupField({ apiCall, value, onChange, onCount }: {
   const set = <K extends keyof GroupDraft>(k: K, v: GroupDraft[K]) => onChange({ ...value, [k]: v });
 
   // Counted again a moment after the last change; an older answer never replaces a newer one.
-  const key = JSON.stringify(groupBody(value));
+  const key = JSON.stringify({ group: groupBody(value), skip_welcome: skipWelcome });
   useEffect(() => {
     const mine = ++seq.current;
-    const group = JSON.parse(key) as VoucherGroup;
+    const asked = JSON.parse(key) as { group: VoucherGroup; skip_welcome: boolean };
+    const group = asked.group;
     setError('');
     told.current(null);
     if (!group.plans.length) { setCount(null); setBusy(false); return undefined; }
     setBusy(true);
     const timer = window.setTimeout(async () => {
       try {
-        const out = await call<GroupCount>(apiCall, '/admin/offers/groups/preview', 'POST', { group });
+        const out = await call<GroupCount>(apiCall, '/admin/offers/groups/preview', 'POST', asked);
         if (mine !== seq.current) return;
         setCount(out);
         told.current(out);
@@ -57,7 +60,9 @@ export function VoucherGroupField({ apiCall, value, onChange, onCount }: {
 
   const signedLast = (days: number) => onChange({ ...value, signedFrom: dayjs().subtract(days, 'day'), signedTo: null });
   const chosen = GROUP_PLANS.filter(p => value.plans.includes(p));
-  const others = count ? count.total - count.names.length : 0;
+  const receive = count ? groupReceives(count) : 0;
+  const held = count?.welcome ?? 0;
+  const others = count ? receive - count.names.length : 0;
 
   return (
     <div className="so-group">
@@ -111,10 +116,17 @@ export function VoucherGroupField({ apiCall, value, onChange, onCount }: {
                       </tbody>
                     </table>
                   )}
+                  {held > 0 && (
+                    <p className="so-help">
+                      {skipWelcome
+                        ? <>{plural(held, 'of them still has', 'of them still have')} a welcome voucher running and {held === 1 ? 'is' : 'are'} left out: <strong>{plural(receive, 'learner receives', 'learners receive')}</strong> this voucher.</>
+                        : <>{plural(held, 'of them still has', 'of them still have')} a welcome voucher running and {held === 1 ? 'receives' : 'receive'} this one as well.</>}
+                    </p>
+                  )}
                   {count.names.length > 0 && (
                     <p className="so-help">{count.names.join(', ')}{others > 0 ? ` and ${plural(others, 'other')}` : ''}.</p>
                   )}
-                  {count.total > 0 && count.emailable < count.total && (
+                  {receive > 0 && count.emailable < receive && (
                     <p className="so-help">{plural(count.emailable, 'of them can', 'of them can')} be emailed: the others stopped these emails or have an address that cannot be written to. They still find the code on their plans page.</p>
                   )}
                 </>

@@ -11,7 +11,7 @@ import { Field, PanelHead, Section, StateLabel } from './parts';
 import { EmailPreviewButton, OccasionField, occasionTitle } from './OccasionParts';
 import { VoucherGroupField } from './VoucherGroup';
 import {
-  EMPTY_GROUP, NO_OCCASION, discountText, fmtDate, groupBody, groupProblem, groupText, money, occasionBody, occasionText, offerError, plansText, plural, voucherPlans,
+  EMPTY_GROUP, NO_OCCASION, discountText, fmtDate, groupBody, groupProblem, groupReceives, groupText, leftOutText, money, occasionBody, occasionText, offerError, plansText, plural, voucherPlans,
   type GroupCount, type GroupDraft, type Occasion, type OccasionChoice, type OfferPlan, type Voucher, type VoucherDetail,
 } from './offersModel';
 
@@ -28,21 +28,25 @@ interface Draft {
   plansMode: 'all' | 'some'; plans: string[];
   /** group: the server finds the people of a group, and keeps them as the voucher's people. */
   audience: 'everyone' | 'people' | 'group'; people: PickedOfferPerson[]; group: GroupDraft; email: boolean;
+  /** One offer at a time: people whose welcome voucher is still running are left out. */
+  skipWelcome: boolean;
   codeMode: 'auto' | 'own'; code: string;
   start: Dayjs | null; end: Dayjs | null; maxUses: number | null; perPerson: number;
 }
 const EMPTY: Draft = {
   occasion: NO_OCCASION, name: '', message: '', type: 'percent', percent: 20, amount: null, plansMode: 'all', plans: [],
-  audience: 'everyone', people: [], group: EMPTY_GROUP, email: true, codeMode: 'auto', code: '',
+  audience: 'everyone', people: [], group: EMPTY_GROUP, email: true, skipWelcome: true, codeMode: 'auto', code: '',
   start: null, end: null, maxUses: null, perPerson: 1,
 };
 
-export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isMobile, occasions, groups }: {
+export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isMobile, occasions, groups, welcomeRunning = 0 }: {
   open: boolean; onClose: () => void; onCreated: (v: VoucherDetail) => void; apiCall: ApiCall; plans: OfferPlan[]; isMobile: boolean;
   /** The days a voucher can be sent for; null: not available yet. */
   occasions: Occasion[] | null;
   /** A voucher can be given to a group of learners (false until the database update 059 has been run). */
   groups: boolean;
+  /** How many learners have a welcome voucher still running (they are left out unless asked otherwise). */
+  welcomeRunning?: number;
 }) {
   const { message, modal } = App.useApp();
   const [d, setD] = useState<Draft>(EMPTY);
@@ -71,6 +75,7 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
     audience: d.audience,
     people: d.audience === 'people' ? d.people.map(x => x.value) : [],
     ...(d.audience === 'group' ? { group: groupBody(d.group) } : {}),
+    ...(d.audience !== 'everyone' ? { skip_welcome: d.skipWelcome } : {}),
     send_email: d.email,
     code: d.codeMode === 'own' ? d.code : null,
     starts_at: d.start ? d.start.toISOString() : null,
@@ -108,7 +113,9 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
     if (p) { setError(p); return; }
     setError('');
     const inGroup = d.audience === 'group' && groupCount ? groupCount : null;
-    const who = inGroup ? `the ${plural(inGroup.total, 'learner')} of this group`
+    const receive = inGroup ? groupReceives(inGroup) : 0;
+    const held = inGroup?.welcome ?? 0;
+    const who = inGroup ? (receive === inGroup.total ? `the ${plural(inGroup.total, 'learner')} of this group` : `${plural(receive, 'learner')} of this group`)
       : d.audience === 'people' ? plural(d.people.length, 'chosen person', 'chosen people') : 'anyone with the code';
     const occasionWords = d.occasion.occasion ? `, with the email of the occasion: ${occasionText({ occasion: d.occasion.occasion, occasion_greeting: d.occasion.greeting.trim() }, occasions)}` : '';
     modal.confirm({
@@ -119,8 +126,13 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
           <p><strong>{d.type === 'percent' ? `${d.percent}% off` : `${money(Math.round((d.amount || 0) * 100))} off`}</strong> {d.plansMode === 'all' ? 'every one-time plan' : plansText(d.plans, plans)}, for {who}.</p>
           {d.audience === 'people' && d.email && <p>Each of them receives the code by email now{d.occasion.occasion ? `, with the email of the occasion: ${occasionText({ occasion: d.occasion.occasion, occasion_greeting: d.occasion.greeting.trim() }, occasions)}` : ''}.</p>}
           {inGroup && <p>Group: {groupText(groupBody(d.group))}. It is the learners in it now: someone who joins it later is not added.</p>}
-          {inGroup && d.email && <p>{inGroup.emailable === inGroup.total ? 'Each of them receives' : `${plural(inGroup.emailable, 'of them receives', 'of them receive')}`} the code by email now{occasionWords}.{inGroup.emailable > 100 ? ' The emails leave one after the other, over a few minutes, and count in the emails the school can send today.' : ''}</p>}
-          {inGroup && !d.email && <p>Nobody is emailed: they find the code on their plans page.</p>}
+          {inGroup && held > 0 && (d.skipWelcome
+            ? <p>{plural(held, 'member still has', 'members still have')} a welcome voucher running and {held === 1 ? 'is' : 'are'} left out.</p>
+            : <p>{plural(held, 'member still has', 'members still have')} a welcome voucher running and {held === 1 ? 'receives' : 'receive'} this one as well.</p>)}
+          {d.audience === 'people' && welcomeRunning > 0 && d.skipWelcome && <p>Anyone among them whose welcome voucher is still running is left out: you are told who.</p>}
+          {d.audience !== 'everyone' && <p>They also see the offer at the top of their pages, until they use it or it ends.</p>}
+          {inGroup && d.email && <p>{inGroup.emailable === receive ? 'Each of them receives' : `${plural(inGroup.emailable, 'of them receives', 'of them receive')}`} the code by email now{occasionWords}.{inGroup.emailable > 100 ? ' The emails leave one after the other, over a few minutes, and count in the emails the school can send today.' : ''}</p>}
+          {inGroup && !d.email && <p>Nobody is emailed.</p>}
           {d.audience === 'everyone' && <p>Nobody is emailed: share the code yourself.</p>}
         </div>
       ),
@@ -130,6 +142,8 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
         try {
           const out = await call<VoucherDetail>(apiCall, '/admin/offers/vouchers', 'POST', body());
           message.success(`Voucher ${out.code} created`);
+          const left = leftOutText(out.left_out);
+          if (left) message.info(left, 10);
           onCreated(out);
         } catch (e) {
           setError(offerError(e));
@@ -206,7 +220,8 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
             ]} />
           {d.audience === 'group' && (
             <>
-              <VoucherGroupField apiCall={apiCall} value={d.group} onChange={v => set('group', v)} onCount={setGroupCount} />
+              <VoucherGroupField apiCall={apiCall} value={d.group} onChange={v => set('group', v)} onCount={setGroupCount} skipWelcome={d.skipWelcome} />
+              {welcomeRunning > 0 && <Checkbox checked={d.skipWelcome} onChange={e => set('skipWelcome', e.target.checked)}>Leave out learners whose welcome voucher is still running</Checkbox>}
               <Checkbox checked={d.email} onChange={e => set('email', e.target.checked)}>Email the code to them now</Checkbox>
               <EmailPreviewButton apiCall={apiCall} isMobile={isMobile} body={() => ({ kind: 'voucher', ...body() })} />
               <p className="so-help">Website learners only: school students are chosen by name, and company accounts are managed by their company. The group is the learners in it when the voucher is created; you can add or remove people afterwards. Only these accounts can use the code, signed in.</p>
@@ -214,7 +229,8 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
           )}
           {d.audience === 'people' && (
             <>
-              <OfferPeoplePicker apiCall={apiCall} value={d.people} onChange={v => set('people', v)} />
+              <OfferPeoplePicker apiCall={apiCall} value={d.people} onChange={v => set('people', v)} welcomeNote />
+              {welcomeRunning > 0 && <Checkbox checked={d.skipWelcome} onChange={e => set('skipWelcome', e.target.checked)}>Leave out people whose welcome voucher is still running</Checkbox>}
               <Checkbox checked={d.email} onChange={e => set('email', e.target.checked)}>Email the code to them now</Checkbox>
               <EmailPreviewButton apiCall={apiCall} isMobile={isMobile} body={() => ({ kind: 'voucher', ...body(), people: [] })} />
               <p className="so-help">Only these accounts can use the code, signed in. With Polar, the discount has no code of its own on Polar: it is added by our server to the payments of these people only.</p>
@@ -257,8 +273,10 @@ export function NewVoucherDrawer({ open, onClose, onCreated, apiCall, plans, isM
 // ═══ One voucher ═══
 const USE_STATUS: Record<VoucherDetail['uses'][number]['status'], string> = { used: 'Paid', reserved: 'Payment open', released: 'Not paid' };
 
-export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile, occasions }: {
+export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile, occasions, welcomeRunning = 0 }: {
   id: number | null; onClose: () => void; onChanged: () => void; apiCall: ApiCall; plans: OfferPlan[]; isMobile: boolean; occasions: Occasion[] | null;
+  /** How many learners have a welcome voucher still running (they are left out unless asked otherwise). */
+  welcomeRunning?: number;
 }) {
   const { message, modal } = App.useApp();
   const [v, setV] = useState<VoucherDetail | null>(null);
@@ -266,9 +284,10 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState<PickedOfferPerson[]>([]);
+  const [skipWelcome, setSkipWelcome] = useState(true);
 
   useEffect(() => {
-    setV(null); setError(''); setEditing(false); setAdding([]);
+    setV(null); setError(''); setEditing(false); setAdding([]); setSkipWelcome(true);
     if (!id) return;
     let live = true;
     call<VoucherDetail>(apiCall, `/admin/offers/vouchers/${id}`)
@@ -283,6 +302,25 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
       const out = await fn();
       if (out) setV(out);
       if (done) message.success(done);
+      onChanged();
+    } catch (e) {
+      message.error(offerError(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  // People added afterwards: the same rule as at the creation, and who was left out is said.
+  const addPeople = async () => {
+    if (!v || !adding.length) return;
+    setBusy(true);
+    try {
+      const out = await call<VoucherDetail>(apiCall, `/admin/offers/vouchers/${v.id}/people`, 'POST', { people: adding.map(a => a.value), send_email: true, skip_welcome: skipWelcome });
+      const left = out.left_out?.count ?? 0;
+      setV(out);
+      setAdding([]);
+      message.success(`${plural(adding.length - left, 'person', 'people')} added and emailed`);
+      const text = leftOutText(out.left_out);
+      if (text) message.info(text, 10);
       onChanged();
     } catch (e) {
       message.error(offerError(e));
@@ -359,7 +397,7 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
                 <dt>Discount</dt><dd><strong>{discountText(v)}</strong></dd>
                 <dt>Plans</dt><dd>{plansText(v.plan_codes, plans)}</dd>
                 <dt>For</dt><dd>{v.audience !== 'people' ? 'Anyone who has the code' : v.group ? plural(v.people, 'person', 'people') : plural(v.people, 'chosen person', 'chosen people')}</dd>
-                {v.group && <><dt>Group</dt><dd>{groupText(v.group)}{v.group.people ? ` · ${plural(v.group.people, 'learner')} when it was made${v.group.at ? `, ${fmtDate(v.group.at)}` : ''}` : ''}</dd></>}
+                {v.group && <><dt>Group</dt><dd>{groupText(v.group)}{v.group.people ? ` · ${plural(v.group.people, 'learner')} when it was made${v.group.at ? `, ${fmtDate(v.group.at)}` : ''}` : ''}{v.group.left_out ? ` · ${plural(v.group.left_out, 'member')} left out (welcome voucher still running)` : ''}</dd></>}
                 <dt>Valid</dt><dd>{fmtDate(v.starts_at, true)} – {v.ends_at ? fmtDate(v.ends_at, true) : 'no end date'}</dd>
                 <dt>Uses</dt><dd>{v.used}{v.max_uses ? ` of ${v.max_uses}` : ''} paid{v.held ? `, ${v.held} payment page${v.held > 1 ? 's' : ''} open` : ''} · {v.per_person} per person</dd>
                 <dt>Discount given</dt><dd>{money(v.discount_total)}</dd>
@@ -384,12 +422,14 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
               <Section title={`People (${v.people})`} aside={<span className="so-muted">{v.emailed} emailed{v.no_email ? ` · ${v.no_email} get no email` : ''}</span>}>
                 {v.state !== 'ended' && (
                   <div className="so-add">
-                    <OfferPeoplePicker apiCall={apiCall} value={adding} onChange={setAdding} exclude={v.recipients.map(r => r.id)} placeholder="Add people" />
-                    <Button type="primary" icon={<UserAddOutlined />} disabled={!adding.length} loading={busy}
-                      onClick={() => void act(() => call<VoucherDetail>(apiCall, `/admin/offers/vouchers/${v.id}/people`, 'POST', { people: adding.map(a => a.value), send_email: true }), `${plural(adding.length, 'person', 'people')} added and emailed`).then(() => setAdding([]))}>
+                    <OfferPeoplePicker apiCall={apiCall} value={adding} onChange={setAdding} exclude={v.recipients.map(r => r.id)} placeholder="Add people" welcomeNote />
+                    <Button type="primary" icon={<UserAddOutlined />} disabled={!adding.length} loading={busy} onClick={() => void addPeople()}>
                       Add and email
                     </Button>
                   </div>
+                )}
+                {v.state !== 'ended' && welcomeRunning > 0 && adding.length > 0 && (
+                  <Checkbox checked={skipWelcome} onChange={e => setSkipWelcome(e.target.checked)}>Leave out people whose welcome voucher is still running</Checkbox>
                 )}
                 <ul className="so-people">
                   {v.recipients.map(r => (

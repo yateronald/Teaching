@@ -76,6 +76,10 @@ class VoucherGroupDraft {
     'seen_days': seen == 'any' ? null : days,
   };
 
+  /// How many people of a counted group get the voucher (the members whose welcome voucher is still
+  /// running are left out, unless asked otherwise).
+  static int receives(Map<String, dynamic> count) => count['receive'] == null ? J.i(count['total']) : J.i(count['receive']);
+
   /// What stops the group from being used, or null. [count]: the server's count of the group as it is now.
   String? problem(Map<String, dynamic>? count, bool fr) {
     if (plans.isEmpty) return fr ? 'Choisissez au moins un type de compte pour le groupe.' : 'Choose at least one kind of account for the group.';
@@ -89,6 +93,11 @@ class VoucherGroupDraft {
           : 'This group has more than ${J.i(count['limit'])} people. Make it smaller with the sign-up dates or the visits.';
     }
     if (J.i(count['total']) == 0) return fr ? 'Personne ne fait partie de ce groupe pour l’instant.' : 'Nobody is in this group right now.';
+    if (receives(count) == 0) {
+      return fr
+          ? 'Tous les apprenants de ce groupe ont encore leur bon de bienvenue : personne ne recevrait celui-ci.'
+          : 'Everyone in this group still has their welcome voucher, so nobody would receive this one.';
+    }
     return null;
   }
 }
@@ -101,7 +110,11 @@ class VoucherGroupField extends ConsumerStatefulWidget {
 
   /// The count of the group as it is described now; null while it is being counted, or when it cannot be.
   final ValueChanged<Map<String, dynamic>?> onCount;
-  const VoucherGroupField({super.key, required this.draft, required this.onChanged, required this.onCount});
+
+  /// Members whose welcome voucher is still running are left out. When it changes, the panel has
+  /// already forgotten the old count: the group is counted again.
+  final bool skipWelcome;
+  const VoucherGroupField({super.key, required this.draft, required this.onChanged, required this.onCount, this.skipWelcome = true});
 
   @override
   ConsumerState<VoucherGroupField> createState() => _VoucherGroupFieldState();
@@ -123,16 +136,32 @@ class _VoucherGroupFieldState extends ConsumerState<VoucherGroupField> {
   }
 
   @override
+  void didUpdateWidget(VoucherGroupField old) {
+    super.didUpdateWidget(old);
+    if (old.skipWelcome == widget.skipWelcome) return;
+    // The rule moved: the old count no longer says who receives the voucher.
+    _debounce?.cancel();
+    _request++;
+    _count = null;
+    _error = null;
+    _busy = widget.draft.plans.isNotEmpty;
+    if (widget.draft.plans.isNotEmpty) _debounce = Timer(const Duration(milliseconds: 350), _ask);
+  }
+
+  @override
   void dispose() {
     _debounce?.cancel();
     super.dispose();
   }
 
+  /// What the server is asked: the group, and the rule on welcome vouchers.
+  Map<String, dynamic> get _question => {'group': widget.draft.body, 'skip_welcome': widget.skipWelcome};
+
   /// A choice moved: the count is asked again a moment later.
   void _set(VoidCallback change) {
     change();
     widget.onChanged();
-    final key = jsonEncode(widget.draft.body);
+    final key = jsonEncode(_question);
     if (key == _asked && _count != null) return;
     _debounce?.cancel();
     _request++;
@@ -148,11 +177,11 @@ class _VoucherGroupFieldState extends ConsumerState<VoucherGroupField> {
   Future<void> _ask() async {
     if (!mounted) return;
     final request = ++_request;
-    final group = widget.draft.body;
-    final key = jsonEncode(group);
+    final question = _question;
+    final key = jsonEncode(question);
     setState(() => _busy = true);
     try {
-      final res = await ref.read(apiClientProvider).post('/admin/offers/groups/preview', data: {'group': group});
+      final res = await ref.read(apiClientProvider).post('/admin/offers/groups/preview', data: question);
       // An older answer never replaces a newer one.
       if (!mounted || request != _request) return;
       final count = J.map(res.data);
@@ -184,6 +213,9 @@ class _VoucherGroupFieldState extends ConsumerState<VoucherGroupField> {
     final total = J.i(count?['total']);
     final over = count?['over_limit'] == true;
     final names = count?['names'] is List ? [for (final n in count!['names'] as List) '$n'] : const <String>[];
+    // Members whose welcome voucher is still running, and how many people the voucher goes to.
+    final held = J.i(count?['welcome']);
+    final receive = count == null ? 0 : VoucherGroupDraft.receives(count);
     final today = DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -274,9 +306,20 @@ class _VoucherGroupFieldState extends ConsumerState<VoucherGroupField> {
           if (total > 0)
             for (final p in VoucherGroupWords.plans)
               if (d.plans.contains(p)) OfferFact(VoucherGroupWords.plan(p, fr), '${J.i(byPlan[p])}'),
+          if (held > 0)
+            OfferHelp(
+              widget.skipWelcome
+                  ? (fr
+                        ? '$held ${held > 1 ? 'ont encore leur bon de bienvenue et sont exclus' : 'a encore son bon de bienvenue et est exclu'} : ${VoucherGroupWords.learners(receive, true)} ${receive > 1 ? 'reçoivent' : 'reçoit'} ce bon.'
+                        : '$held of them still ${held == 1 ? 'has' : 'have'} a welcome voucher running and ${held == 1 ? 'is' : 'are'} left out: ${VoucherGroupWords.learners(receive, false)} ${receive == 1 ? 'receives' : 'receive'} this voucher.')
+                  : (fr
+                        ? '$held ${held > 1 ? 'ont encore leur bon de bienvenue et reçoivent' : 'a encore son bon de bienvenue et reçoit'} celui-ci aussi.'
+                        : '$held of them still ${held == 1 ? 'has' : 'have'} a welcome voucher running and ${held == 1 ? 'receives' : 'receive'} this one as well.'),
+              key: const Key('group-welcome'),
+            ),
           if (names.isNotEmpty)
-            OfferHelp('${names.join(', ')}${total > names.length ? ' ${fr ? 'et' : 'and'} ${OfferWords.count(total - names.length, fr ? 'autre' : 'other', fr ? 'autres' : 'others')}' : ''}.'),
-          if (total > 0 && J.i(count['emailable']) < total)
+            OfferHelp('${names.join(', ')}${receive > names.length ? ' ${fr ? 'et' : 'and'} ${OfferWords.count(receive - names.length, fr ? 'autre' : 'other', fr ? 'autres' : 'others')}' : ''}.'),
+          if (receive > 0 && J.i(count['emailable']) < receive)
             OfferHelp(fr
                 ? '${J.i(count['emailable'])} peuvent recevoir l’e-mail : les autres ont arrêté ces e-mails ou ont une adresse à laquelle on ne peut pas écrire. Ils trouvent quand même le code sur leur page des formules.'
                 : '${J.i(count['emailable'])} of them can be emailed: the others stopped these emails or have an address that cannot be written to. They still find the code on their plans page.'),

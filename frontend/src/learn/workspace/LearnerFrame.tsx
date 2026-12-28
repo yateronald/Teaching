@@ -14,7 +14,7 @@ import { UserMenu } from '../account/UserMenu';
 import { accountPath } from '../account/paths';
 import { platformHint, platformName, switchLabel, switchToPortalFromMenu } from '../account/platforms';
 import { holdsCourses, loadAccount, markWelcomeSeen, markWelcomeVoucherSeen, runningTrial, useAccount } from '../account/store';
-import { WelcomeVoucherBand } from '../account/WelcomeVoucherBand';
+import { OfferVoucherBand, WelcomeVoucherBand } from '../account/WelcomeVoucherBand';
 import type { VoucherWindow } from '../account/WelcomeVoucherWindows';
 import { trialCopy, trialDaysLeft } from '../account/trialCopy';
 import { GlobalSearchModal } from '../components/AcademyBar';
@@ -189,6 +189,16 @@ export function LearnerFrame({ lang, alternates, children }: {
   }, [voucherDue, voucherPopup, guide, voucherWin]);
   // Used or ended while a window was open: nothing left to show.
   useEffect(() => { if (!voucher) setVoucherWin(null); }, [voucher]);
+  // A voucher the team gave this learner (by name, or to a group): the same line, so that
+  // whoever missed the email sees it here. One offer at a time: the welcome voucher first.
+  const given = account.user && !voucher ? account.offerVoucher : null;
+  const [givenWin, setGivenWin] = useState(false);
+  useEffect(() => { if (!given) setGivenWin(false); }, [given]);
+  const closeGiven = (gone: boolean) => {
+    setGivenWin(false);
+    // The server refused it at the payment (ended, used): the account says what is still true.
+    if (gone) void loadAccount(true);
+  };
   const redeemVoucher = () => {
     // From the welcome or the reminder: that window is seen, the summary takes its place.
     if (voucherWin === 'welcome' || voucherWin === 'last_day') void markWelcomeVoucherSeen(voucherWin);
@@ -217,7 +227,7 @@ export function LearnerFrame({ lang, alternates, children }: {
   const pause = route.type === 'hub' || route.type === 'progress' || route.type === 'course' || route.type === 'library'
     || route.type === 'category' || route.type === 'level' || (route.type === 'habit' && route.page === 'points');
   const ask = useFeedbackPrompt({
-    userId: account.user?.id, role: account.user?.role, calm: pause, blocked: !!guide || welcomeDue || search || voucherDue || !!voucherWin,
+    userId: account.user?.id, role: account.user?.role, calm: pause, blocked: !!guide || welcomeDue || search || voucherDue || !!voucherWin || givenWin,
   });
   // While courses are sold, a learner without a paid plan sees where the plans are (with the days left of a free trial).
   const sells = account.mode === 'premium' && !holdsCourses(account.access) && !account.access.staff;
@@ -323,6 +333,9 @@ export function LearnerFrame({ lang, alternates, children }: {
       {voucher && !voucherDue && voucherWin !== 'welcome' && voucherWin !== 'last_day' && !AT_WORK.has(route.type) && (
         <WelcomeVoucherBand lang={lang} voucher={voucher} onRedeem={redeemVoucher} />
       )}
+      {given && !AT_WORK.has(route.type) && (
+        <OfferVoucherBand lang={lang} voucher={given} onOpen={() => { drawer.current?.close(); setGivenWin(true); }} />
+      )}
       {children}
       {/* On a phone: the four places used most, and the rest of the menu behind « More ». */}
       <nav className="ws-bottom" aria-label={c.menu}>
@@ -337,6 +350,11 @@ export function LearnerFrame({ lang, alternates, children }: {
       {voucher && voucherWin && (
         <Suspense fallback={null}>
           <WelcomeVoucherWindows lang={lang} voucher={voucher} view={voucherWin} onRedeem={redeemVoucher} onClose={closeVoucher} />
+        </Suspense>
+      )}
+      {given && givenWin && (
+        <Suspense fallback={null}>
+          <WelcomeVoucherWindows lang={lang} voucher={given} view="redeem" onRedeem={() => undefined} onClose={closeGiven} />
         </Suspense>
       )}
       {guide && account.user && (

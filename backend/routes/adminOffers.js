@@ -95,7 +95,7 @@ router.patch('/vouchers/:id', handle((req) => {
 router.post('/vouchers/:id/people', sends, handle((req) => {
     const id = idOf(req.params.id);
     if (!id) throw new offers.OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
-    return offers.addVoucherPeople(req.db, { actorId: req.user.id, id, people: req.body?.people, sendEmail: req.body?.send_email });
+    return offers.addVoucherPeople(req.db, { actorId: req.user.id, id, people: req.body?.people, sendEmail: req.body?.send_email, skipWelcome: req.body?.skip_welcome !== false });
 }));
 router.delete('/vouchers/:id/people/:userId', handle((req) => {
     const id = idOf(req.params.id);

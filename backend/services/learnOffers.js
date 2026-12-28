@@ -319,6 +319,22 @@ function priceWith(v, offer) {
     return { before, discount, after: before - discount };
 }
 
+/**
+ * The price of this plan with this voucher, or null when the voucher does not apply to it:
+ * the plan rules of checkVoucher (which is what a payment goes through), without the person.
+ * Used to list what a voucher can buy; it gives no right by itself.
+ */
+function planPrice(v, offer) {
+    if (offer.recurring) return null;
+    const plans = Array.isArray(v.plan_codes) && v.plan_codes.length ? v.plan_codes : null;
+    if (plans && !plans.includes(offer.code)) return null;
+    const tiers = Array.isArray(v.plan_tiers) && v.plan_tiers.length ? v.plan_tiers : null;
+    if (tiers && !tiers.includes(PLAN_TIERS.includes(offer.plan_tier) ? offer.plan_tier : 'premium')) return null;
+    if (v.discount_type === 'fixed' && String(offer.currency || '').toUpperCase() !== 'USD') return null;
+    const price = priceWith(v, offer);
+    return price.discount <= 0 || price.after < MIN_CHARGE ? null : price;
+}
+
 /** The voucher of this code, when this account may use it. Anything else: the same "not valid". */
 async function findFor(db, user, code) {
     // Text only: a list or an object sent in place of the code is not read as one.
@@ -506,15 +522,20 @@ async function claimUse(db, payment) {
 }
 
 /** The vouchers chosen for this person that they can still use (their Subscription page). */
-async function myVouchers(db, user) {
-    if (!user || !(await ready(db))) return [];
-    const rows = await db.all(
-        `SELECT v.* FROM learn_vouchers v JOIN learn_voucher_people p ON p.voucher_id = v.id AND p.user_id = $1
+/** The vouchers given to this person that they can still use, each with the day it was given. */
+async function givenTo(db, userId, limit = 5) {
+    if (!userId || !(await ready(db))) return [];
+    return db.all(
+        `SELECT v.*, p.added_at AS given_at FROM learn_vouchers v JOIN learn_voucher_people p ON p.voucher_id = v.id AND p.user_id = $1
           WHERE v.status = 'active' AND v.starts_at <= now() AND (v.ends_at IS NULL OR v.ends_at > now())
             AND (SELECT count(*) FROM learn_voucher_uses u WHERE u.voucher_id = v.id AND u.user_id = $1 AND u.status = 'used') < v.per_person
             AND (v.max_uses IS NULL OR (SELECT count(*) FROM learn_voucher_uses u WHERE u.voucher_id = v.id
                    AND (u.status = 'used' OR (u.status = 'reserved' AND u.expires_at > now() AND u.user_id <> $1))) < v.max_uses)
-          ORDER BY v.ends_at NULLS LAST, v.id DESC LIMIT 5`, [user.id]);
+          ORDER BY v.ends_at NULLS LAST, v.id DESC LIMIT $2`, [userId, limit]);
+}
+
+async function myVouchers(db, user) {
+    const rows = await givenTo(db, user?.id);
     return rows.map((v) => ({
         code: v.code,
         name: v.name,
@@ -681,6 +702,39 @@ const HOLDS = (tiers) => `EXISTS (SELECT 1 FROM learn_licenses l WHERE l.user_id
                 AND (l.ends_at IS NULL OR l.ends_at > now()) AND l.tier IN (${tiers}))`;
 
 /**
+ * A learner whose welcome voucher can still be used: not ended, not used, not stopped by the
+ * team (the same test as learnWelcome.liveRow, which decides what the learner sees). They
+ * already have an offer in front of them, so another voucher is not given to them meanwhile.
+ */
+const WELCOME_RUNNING = (id) => `EXISTS (SELECT 1 FROM learn_welcome_vouchers ww JOIN learn_vouchers wv ON wv.id = ww.voucher_id
+                WHERE ww.user_id = ${id} AND ww.ends_at > now() AND wv.kind = 'welcome' AND wv.status = 'active'
+                  AND NOT EXISTS (SELECT 1 FROM learn_voucher_uses wu WHERE wu.voucher_id = wv.id AND wu.user_id = ww.user_id AND wu.status = 'used'))`;
+
+/** Among these people, those whose welcome voucher is still running: their id, and when it ends. */
+async function welcomeRunning(db, ids) {
+    const list = [...new Set((Array.isArray(ids) ? ids : []).map(int).filter((n) => n > 0))];
+    if (!list.length || !(await welcomeReady(db))) return new Map();
+    const rows = await db.all(
+        `SELECT ww.user_id, max(ww.ends_at) AS ends_at FROM learn_welcome_vouchers ww JOIN learn_vouchers wv ON wv.id = ww.voucher_id
+          WHERE ww.user_id = ANY($1::int[]) AND ww.ends_at > now() AND wv.kind = 'welcome' AND wv.status = 'active'
+            AND NOT EXISTS (SELECT 1 FROM learn_voucher_uses wu WHERE wu.voucher_id = wv.id AND wu.user_id = ww.user_id AND wu.status = 'used')
+          GROUP BY ww.user_id`, [list]);
+    return new Map(rows.map((r) => [r.user_id, new Date(r.ends_at)]));
+}
+
+/** Whether people with a running welcome voucher are left out: yes, unless the administrator said otherwise. */
+const skipsWelcome = (b) => (b || {}).skip_welcome !== false;
+const WELCOME_ONLY = (group) => new OfferError(400, 'WELCOME_ONLY', group
+    ? 'Everyone in this group still has their welcome voucher, so nobody would receive this one.'
+    : 'Everyone you chose still has their welcome voucher, so nobody would receive this one.');
+/** The first people left out, by name, for the page: no email address. */
+async function namesOf(db, ids, max = 6) {
+    if (!ids.length) return [];
+    const rows = await db.all('SELECT id, first_name, last_name FROM users WHERE id = ANY($1::int[]) ORDER BY id LIMIT $2', [ids, max]);
+    return rows.map((u) => nameOf(u) || `#${u.id}`);
+}
+
+/**
  * The people of a group, now: website learners only (not school students, not company or team
  * accounts), each with what they hold (the same words as the people list: holdingWord) and
  * whether an offer may be emailed to them. One more than MAX_GROUP at most: the sign of a group too large.
@@ -702,9 +756,10 @@ async function groupPeople(db, rule) {
     const mail = await mailRules(db);
     const courses = HOLDS("'standard', 'premium'");
     const exam = HOLDS("'exam', 'premium'");
+    const welcome = (await welcomeReady(db)) ? WELCOME_RUNNING('u.id') : 'FALSE';
     return db.all(
-        `SELECT x.id, x.first_name, x.last_name, x.email, x.plan, x.may_email FROM (
-            SELECT u.id, u.first_name, u.last_name, u.email, ${mail.ok} AS may_email,
+        `SELECT x.id, x.first_name, x.last_name, x.email, x.plan, x.may_email, x.welcome FROM (
+            SELECT u.id, u.first_name, u.last_name, u.email, ${mail.ok} AS may_email, ${welcome} AS welcome,
                    CASE WHEN ${courses} AND ${exam} THEN 'premium'
                         WHEN ${courses} THEN 'standard'
                         WHEN ${exam} THEN 'exam'
@@ -728,15 +783,23 @@ async function previewGroup(db, body) {
     const people = over ? found.slice(0, MAX_GROUP) : found;
     const byPlan = Object.fromEntries(GROUP_PLANS.map((x) => [x, 0]));
     for (const u of people) byPlan[u.plan] += 1;
+    // Those whose welcome voucher is still running are left out, unless the administrator said otherwise.
+    const skip = skipsWelcome(body);
+    const held = people.filter((u) => u.welcome);
+    const get = skip ? people.filter((u) => !u.welcome) : people;
     return {
         group: rule,
         total: people.length,
         over_limit: over,
         limit: MAX_GROUP,
         by_plan: byPlan,
+        // Members whose welcome voucher is still running, and how many people the voucher would go to.
+        welcome: held.length,
+        skip_welcome: skip,
+        receive: get.length,
         // How many of them the email can go to (their own email choices, blocked addresses).
-        emailable: people.filter((u) => u.may_email).length,
-        names: people.slice(0, 6).map((u) => nameOf(u) || u.email),
+        emailable: get.filter((u) => u.may_email).length,
+        names: get.slice(0, 6).map((u) => nameOf(u) || u.email),
     };
 }
 
@@ -752,6 +815,8 @@ function groupOut(g) {
             seen: GROUP_SEEN.includes(r.seen) ? r.seen : 'any',
             seen_days: r.seen_days == null ? null : Number(r.seen_days),
             people: Number(r.people) || 0,
+            // Members left out when it was made: their welcome voucher was still running.
+            left_out: Number(r.left_out) || 0,
             at: r.at || null,
         };
     } catch { return null; }
@@ -775,14 +840,24 @@ async function createVoucher(db, { actorId, body }) {
     const rule = byGroup ? cleanGroup(b.group) : null;
     const audience = byGroup || b.audience === 'people' ? 'people' : 'everyone';
     let people = [];
+    // One offer at a time: a learner whose welcome voucher is still running is left out of a
+    // voucher given to people, unless the administrator asked to give it to them as well.
+    const skipWelcome = audience === 'people' && skipsWelcome(b);
+    let leftOut = [];
     if (byGroup) {
         const found = await groupPeople(db, rule);
         if (found.length > MAX_GROUP) throw GROUP_TOO_LARGE();
         if (!found.length) throw new OfferError(400, 'GROUP_EMPTY', 'Nobody is in this group right now.');
-        people = found.map((u) => u.id);
+        leftOut = skipWelcome ? found.filter((u) => u.welcome).map((u) => u.id) : [];
+        people = found.filter((u) => !(skipWelcome && u.welcome)).map((u) => u.id);
+        if (!people.length) throw WELCOME_ONLY(true);
     } else if (audience === 'people') {
-        people = await cleanPeople(db, b.people);
-        if (!people.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+        const chosenPeople = await cleanPeople(db, b.people);
+        if (!chosenPeople.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+        const running = skipWelcome ? await welcomeRunning(db, chosenPeople) : new Map();
+        leftOut = chosenPeople.filter((id) => running.has(id));
+        people = chosenPeople.filter((id) => !running.has(id));
+        if (!people.length) throw WELCOME_ONLY(false);
     }
     const plans = await cleanPlans(db, b.plan_codes);
     const maxUses = b.max_uses === null || b.max_uses === undefined || b.max_uses === '' ? null : int(b.max_uses);
@@ -799,7 +874,7 @@ async function createVoucher(db, { actorId, body }) {
     // The columns that exist only after their own migration, each with its value.
     const extra = [];
     if (chosen.occasion) extra.push(['occasion', chosen.occasion], ['occasion_greeting', chosen.occasion_greeting]);
-    if (rule) extra.push(['group_rule', JSON.stringify({ ...rule, people: people.length, at: new Date().toISOString() })]);
+    if (rule) extra.push(['group_rule', JSON.stringify({ ...rule, people: people.length, left_out: leftOut.length, at: new Date().toISOString() })]);
 
     let code = b.code ? normCode(b.code) : null;
     if (code && !CODE_RE.test(code)) throw new OfferError(400, 'BAD_CODE', 'A code has 4 to 24 letters, digits or dashes, and starts with a letter or a digit.');
@@ -825,10 +900,11 @@ async function createVoucher(db, { actorId, body }) {
             `INSERT INTO learn_voucher_people (voucher_id, user_id, added_by${rule ? ', by_group' : ''})
              SELECT $1, unnest($2::int[]), $3${rule ? ', TRUE' : ''} ON CONFLICT DO NOTHING`, [v.id, people, actorId]);
     }
-    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans, ...(rule ? { group: rule } : {}), ...(chosen.occasion ? { occasion: chosen.occasion } : {}) } });
+    await access.logAccess(db, { actorId, action: 'voucher_created', detail: { voucher: v.id, code: v.code, type, percent, amount, audience, people: people.length, plans, ...(leftOut.length ? { left_out: leftOut.length, why: 'welcome voucher running' } : {}), ...(rule ? { group: rule } : {}), ...(chosen.occasion ? { occasion: chosen.occasion } : {}) } });
     queuePolarSync(db, v.id);
     if (people.length && b.send_email !== false) queueVoucherEmails(db, v.id);
-    return voucherDetail(db, v.id);
+    // Said once, in the answer: who did not get it, and why.
+    return { ...(await voucherDetail(db, v.id)), left_out: { count: leftOut.length, names: await namesOf(db, leftOut) } };
 }
 
 async function updateVoucher(db, { actorId, id, body }) {
@@ -878,19 +954,24 @@ async function updateVoucher(db, { actorId, id, body }) {
     return voucherDetail(db, id);
 }
 
-async function addVoucherPeople(db, { actorId, id, people, sendEmail: send }) {
+async function addVoucherPeople(db, { actorId, id, people, sendEmail: send, skipWelcome = true }) {
     const v = await db.get('SELECT * FROM learn_vouchers WHERE id = $1', [id]);
     if (!v) throw new OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
     if (v.kind === 'welcome') throw new OfferError(409, 'WELCOME_VOUCHER', 'The welcome voucher of new accounts is set on its own tab.');
     if (v.audience !== 'people') throw new OfferError(400, 'FOR_EVERYONE', 'This code is for everyone: there is nobody to add.');
-    const ids = await cleanPeople(db, people);
-    if (!ids.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+    const asked = await cleanPeople(db, people);
+    if (!asked.length) throw new OfferError(400, 'PEOPLE_REQUIRED', 'Choose at least one person.');
+    // The same rule as when the voucher is made: not while their welcome voucher is running.
+    const running = skipWelcome !== false ? await welcomeRunning(db, asked) : new Map();
+    const leftOut = asked.filter((x) => running.has(x));
+    const ids = asked.filter((x) => !running.has(x));
+    if (!ids.length) throw WELCOME_ONLY(false);
     await db.run(
         `INSERT INTO learn_voucher_people (voucher_id, user_id, added_by) SELECT $1, unnest($2::int[]), $3 ON CONFLICT DO NOTHING`,
         [id, ids, actorId]);
-    await access.logAccess(db, { actorId, action: 'voucher_people_added', detail: { voucher: id, code: v.code, people: ids.length } });
+    await access.logAccess(db, { actorId, action: 'voucher_people_added', detail: { voucher: id, code: v.code, people: ids.length, ...(leftOut.length ? { left_out: leftOut.length, why: 'welcome voucher running' } : {}) } });
     if (send !== false && stateOf(v) !== 'ended') queueVoucherEmails(db, id);
-    return voucherDetail(db, id);
+    return { ...(await voucherDetail(db, id)), left_out: { count: leftOut.length, names: await namesOf(db, leftOut) } };
 }
 
 async function removeVoucherPerson(db, { actorId, id, userId }) {
@@ -1629,6 +1710,7 @@ async function searchPeople(db, q) {
           ORDER BY u.first_name, u.last_name, u.id LIMIT 30`, [term, GIFT_ROLES]);
     const ids = rows.map((r) => r.id);
     const [lic, trying] = [await licensesOf(db, ids), await trials.runningMany(db, ids)];
+    const welcome = await welcomeRunning(db, ids);
     return rows.map((r) => {
         const h = halvesOf(lic.get(r.id) || []);
         const word = holdingWord(h, trying.get(r.id));
@@ -1637,6 +1719,8 @@ async function searchPeople(db, q) {
             id: r.id, name: nameOf(r) || r.email, email: r.email, role: r.role, plan: word,
             until: ends.length ? new Date(Math.max(...ends)).toISOString() : null,
             no_end: !!((h.courses && !h.courses.end) || (h.exam && !h.exam.end)),
+            // Their welcome voucher is still running until then: a voucher given to people leaves them out.
+            welcome_until: welcome.has(r.id) ? welcome.get(r.id).toISOString() : null,
         };
     });
 }
@@ -1650,6 +1734,9 @@ async function summary(db) {
                 (SELECT count(*) FROM learn_gift_grants WHERE outcome IN ('granted', 'extended'))::int AS gifted_people,
                 (SELECT count(*) FROM learn_gifts WHERE status = 'sending')::int AS gifts_sending`);
     const offers = await db.all("SELECT code, name_en, name_fr, plan_tier, amount, currency, recurring, active FROM learn_offers ORDER BY sort, id");
+    const running = (await welcomeReady(db))
+        ? await db.get(`SELECT count(*)::int AS n FROM users u WHERE u.is_active = true AND ${WELCOME_RUNNING('u.id')}`)
+        : null;
     return {
         active_vouchers: Number(row.active_vouchers) || 0,
         uses: Number(row.uses) || 0,
@@ -1663,6 +1750,8 @@ async function summary(db) {
         occasions: (await occasionsReady(db)) ? occasions.upcoming() : null,
         // Whether the welcome voucher of new accounts can be set (false before migration 056).
         welcome: await welcomeReady(db),
+        // How many learners have a welcome voucher still running: a voucher given to people leaves them out.
+        welcome_running: Number(running?.n) || 0,
         // Whether a voucher can be given to a group of learners (false before migration 059).
         groups: await groupsReady(db),
         plans: offers.map((o) => ({
@@ -1675,7 +1764,7 @@ async function summary(db) {
 module.exports = {
     OfferError, ready, normCode, quote, reserve, adjustHeld, release, claimUse, myVouchers, polarDiscountFor,
     createVoucher, updateVoucher, addVoucherPeople, removeVoucherPerson, queueVoucherEmails, listVouchers, voucherDetail,
-    previewGroup, groupsReady,
+    previewGroup, groupsReady, welcomeRunning, givenTo, planPrice,
     previewGift, previewEmail, createGift, listGifts, giftDetail, resumeGifts, searchPeople, summary,
     seriesOf, endSeries, endGiftSeries,
     // for the tests

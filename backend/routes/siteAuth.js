@@ -33,6 +33,7 @@ const { validateWhatsApp, cleanFrenchLevel } = require('../services/phoneValidat
 const access = require('../services/learnAccess');
 const trials = require('../services/learnTrials');
 const welcomeVoucher = require('../services/learnWelcome');
+const offerBand = require('../services/learnOfferBand');
 const site = require('../services/siteSession');
 const google = require('../services/googleAuth');
 const billing = require('../services/billing');
@@ -241,6 +242,17 @@ async function newDesignLaunch(db) {
  * made between the migration and the deploy still counts as an existing one.
  * Null until the migration has run: nothing is shown then.
  */
+/**
+ * The offer kept in a line at the top of the learner's pages, one at a time: the welcome
+ * voucher of a new account while it can still be used (services/learnWelcome.js), otherwise
+ * a voucher the team gave this person (services/learnOfferBand.js).
+ */
+async function topOffers(db, user, a) {
+    if (!user) return { welcome_voucher: null, offer_voucher: null };
+    const welcome = await welcomeVoucher.offerFor(db, user, a);
+    return { welcome_voucher: welcome, offer_voucher: welcome ? null : await offerBand.givenOfferFor(db, user, a) };
+}
+
 async function welcomeOf(db, userId) {
     try {
         if (!userId || !(await hasColumn(db, 'users', 'learn_welcome'))) return null;
@@ -287,7 +299,7 @@ async function signedIn(req, res, user, extra = {}) {
         user: await accountOf(req.db, fresh),
         access: access.publicAccess(a),
         welcome: await welcomeOf(req.db, fresh.id),
-        welcome_voucher: await welcomeVoucher.offerFor(req.db, fresh, a),
+        ...(await topOffers(req.db, fresh, a)),
         mode,
         exam_sales_enabled: examSalesEnabled,
         google: google.config().enabled,
@@ -355,8 +367,8 @@ router.get('/me', site.siteAuth(), async (req, res) => {
         user: await accountOf(req.db, user),
         access: access.publicAccess(req.siteAccess),
         welcome: user ? await welcomeOf(req.db, user.id) : null,
-        // The welcome voucher of a new account, while it can still be used (services/learnWelcome.js).
-        welcome_voucher: user ? await welcomeVoucher.offerFor(req.db, user, req.siteAccess) : null,
+        // The offer kept at the top of the learner's pages: see topOffers.
+        ...(await topOffers(req.db, user, req.siteAccess)),
         premium_request: request || null,
         mode,
         exam_sales_enabled: examSalesEnabled,
@@ -392,7 +404,7 @@ router.post('/portal-sync', authenticateToken, async (req, res) => {
                 portal_user: null,
                 access: access.publicAccess(a),
                 welcome: await welcomeOf(req.db, fresh.id),
-                welcome_voucher: await welcomeVoucher.offerFor(req.db, fresh, a),
+                ...(await topOffers(req.db, fresh, a)),
                 portal_only: false,
                 premium_request: request || null,
                 mode,
