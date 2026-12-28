@@ -21,7 +21,11 @@ class OnlineConfigPanel extends ConsumerStatefulWidget {
   /// Opens a tab of the Online courses screen (`payments`, `certificates`, `points`).
   final ValueChanged<String> onOpenTab;
 
-  const OnlineConfigPanel({super.key, required this.info, required this.onChanged, required this.onOpenTab});
+  /// Shown as the menu's "Configuration" screen and not as a side panel: no
+  /// title bar and no close button, the frame of the space already names it.
+  final bool asPage;
+
+  const OnlineConfigPanel({super.key, required this.info, required this.onChanged, required this.onOpenTab, this.asPage = false});
 
   @override
   ConsumerState<OnlineConfigPanel> createState() => _OnlineConfigPanelState();
@@ -203,10 +207,8 @@ class _OnlineConfigPanelState extends ConsumerState<OnlineConfigPanel> {
     final failed = sentKinds.fold<int>(0, (a, e) => a + J.i(e['failed']));
     final emailsOn = J.s(J.map(insights?['settings'])['reminders']) == 'on';
 
-    return AdminPanel(
-      title: 'Configuration',
-      subtitle: fr ? 'Le fonctionnement de l’académie en ligne' : 'How the website academy works',
-      children: [
+    final subtitle = fr ? 'Le fonctionnement de l’académie en ligne' : 'How the website academy works';
+    final children = <Widget>[
         PanelSection(fr ? 'Accès et vente' : 'Access & sales'),
         Text(
           fr
@@ -350,8 +352,18 @@ class _OnlineConfigPanelState extends ConsumerState<OnlineConfigPanel> {
             ],
           ),
         ),
-      ],
-    );
+    ];
+    if (widget.asPage) {
+      return AdminPage(
+        maxWidth: 720,
+        onRefresh: () async {
+          await _loadMode();
+          await _loadEmails();
+        },
+        children: [AdminHeader(title: 'Configuration', subtitle: subtitle), ...children],
+      );
+    }
+    return AdminPanel(title: 'Configuration', subtitle: subtitle, children: children);
   }
 }
 

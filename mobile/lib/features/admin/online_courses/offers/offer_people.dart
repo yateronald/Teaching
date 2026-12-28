@@ -33,7 +33,11 @@ class OfferPersonLine extends StatelessWidget {
   final String line;
   final Widget? trailing;
   final bool muted;
-  const OfferPersonLine({super.key, required this.name, required this.line, this.trailing, this.muted = false});
+
+  /// A second small line under [line] (what happened to this person), in [noteColor] when given.
+  final String? note;
+  final Color? noteColor;
+  const OfferPersonLine({super.key, required this.name, required this.line, this.trailing, this.muted = false, this.note, this.noteColor});
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +61,11 @@ class OfferPersonLine extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(line, maxLines: line.contains('\n') ? 8 : 2, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: AppColors.textMuted)),
+                  ),
+                if (note != null && note!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(note!, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTypography.caption.copyWith(color: noteColor ?? AppColors.textMuted, fontWeight: noteColor == null ? null : FontWeight.w600)),
                   ),
               ],
             ),

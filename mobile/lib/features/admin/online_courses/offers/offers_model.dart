@@ -14,6 +14,23 @@ import '../../common/admin_kit.dart';
 class OfferWords {
   OfferWords._();
 
+  /// Why the voucher email is not sent to a person who came in through a group, as the server
+  /// names it: the address is on file, the email is held back ("Not emailed: unsubscribed").
+  static String noEmail(String why, bool fr) {
+    final reason = switch (why) {
+      'unsubscribed' => fr ? 'désabonné' : 'unsubscribed',
+      'bounced' => fr ? 'adresse en erreur' : 'address bounced',
+      'complaint' => fr ? 'nous a signalés comme spam' : 'marked us as spam',
+      'blocked' => fr ? 'adresse bloquée' : 'address blocked',
+      'stopped' => fr ? 'rappels désactivés' : 'reminders turned off',
+      'locked' => fr ? 'compte verrouillé' : 'account locked',
+      'unconfirmed' => fr ? 'adresse non confirmée' : 'address not confirmed',
+      'address' => fr ? 'adresse invalide' : 'no valid address',
+      _ => fr ? 'a arrêté ces e-mails' : 'stopped these emails',
+    };
+    return fr ? 'Pas d’e-mail : $reason' : 'Not emailed: $reason';
+  }
+
   /// The code the server put on a refusal ('' when none).
   static String code(Object error) {
     if (error is ApiException && error.details is Map) return J.s((error.details as Map)['code']);

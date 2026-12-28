@@ -84,6 +84,14 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   @override
   void initState() {
     super.initState();
+    // Opened from the Configuration screen for one of its tabs.
+    final asked = ref.read(onlineTabRequestProvider);
+    if (asked != null) {
+      _tab = asked;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(onlineTabRequestProvider.notifier).state = null;
+      });
+    }
     _loadMode();
     _loadPeople(reset: true);
   }
@@ -218,6 +226,9 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
   }
 
   Future<void> _openConfig() async {
+    // Inside the admin space, the configuration is a screen of the menu.
+    final navigate = widget.onNavigate;
+    if (navigate != null) return navigate(AdminTab.onlineConfig);
     await showAdminPanel<void>(
       context,
       tabletWidth: 560,
@@ -453,6 +464,14 @@ class _OnlineCoursesScreenState extends ConsumerState<OnlineCoursesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // The Configuration screen sends here for prices, certificates and points…
+    ref.listen<String?>(onlineTabRequestProvider, (_, tab) {
+      if (tab == null) return;
+      _selectTab(tab);
+      ref.read(onlineTabRequestProvider.notifier).state = null;
+    });
+    // …and what it changes (free or plans, the store) shows here at once.
+    ref.listen<int>(learnModePulseProvider, (_, _) => _loadMode());
     final fr = context.isFrench;
     final s = _stats;
     final supportUnread = ref.watch(supportUnreadProvider);

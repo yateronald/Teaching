@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mobile/core/api/api_client.dart';
 import 'package:mobile/core/auth/token_storage.dart';
+import 'package:mobile/features/admin/common/admin_kit.dart';
 import 'package:mobile/features/admin/online_courses/offers/offers_model.dart';
 import 'package:mobile/features/admin/online_courses/offers/offers_screen.dart';
 
@@ -17,6 +18,9 @@ class _NoSession extends TokenStorage {
   @override
   Future<void> clearSession() async {}
 }
+
+/// The list a side panel scrolls (its rows are built as they come into view).
+Finder _panelList() => find.descendant(of: find.byType(AdminPanel), matching: find.byType(Scrollable)).first;
 
 /// Answers like backend/routes/adminOffers.js, without a network.
 class _FakeOffersApi extends ApiClient {
@@ -34,6 +38,43 @@ class _FakeOffersApi extends ApiClient {
   int groupWelcome = 0;
   // Who the stand-in says was left out when a voucher is made.
   Map<String, dynamic>? leftOut;
+  // The people of voucher 1: one who paid, one who unsubscribed, then as many more as a test asks for.
+  int peopleExtra = 0;
+  // What the panel asked the people list for, in order.
+  final peopleAsked = <Map<String, dynamic>>[];
+
+  List<Map<String, dynamic>> get _voucherPeople => [
+        {'id': 11, 'name': 'Olivera Diallo', 'email': 'olivera@example.com', 'role': 'learner', 'added_at': '2026-12-01T00:00:00Z', 'emailed_at': '2026-12-01T00:01:00Z', 'used': 1},
+        // Came in through a group and unsubscribed from our emails: on the list, not written to.
+        {'id': 12, 'name': 'Kemi Lawson', 'email': 'kemi@example.com', 'role': 'learner', 'added_at': '2026-12-01T00:00:00Z', 'emailed_at': null, 'used': 0, 'by_group': true, 'no_email': true, 'no_email_why': 'unsubscribed'},
+        for (var i = 1; i <= peopleExtra; i++)
+          {'id': 100 + i, 'name': 'Person ${i.toString().padLeft(2, '0')}', 'email': 'person$i@example.com', 'role': 'learner', 'added_at': '2026-12-01T00:00:00Z', 'emailed_at': '2026-12-02T00:00:00Z', 'used': 0, 'by_group': true},
+      ];
+
+  /// The people of voucher 1, a page at a time, as the server answers (filter, search, pages).
+  Map<String, dynamic> _peoplePage(Map<String, dynamic> ask) {
+    bool keep(Map<String, dynamic> p) => switch (ask['status']) {
+          'emailed' => p['emailed_at'] != null,
+          'no_email' => p['emailed_at'] == null && p['no_email'] == true,
+          'waiting' => p['emailed_at'] == null && p['no_email'] != true,
+          'used' => (p['used'] as int) > 0,
+          _ => true,
+        };
+    final all = _voucherPeople;
+    final q = '${ask['q'] ?? ''}'.toLowerCase();
+    final found = all.where(keep).where((p) => q.isEmpty || '${p['name']} ${p['email']}'.toLowerCase().contains(q)).toList();
+    final size = (ask['size'] as int?) ?? 10;
+    final page = (ask['page'] as int?) ?? 1;
+    return {
+      'counts': {'all': all.length, 'emailed': all.length - 1, 'no_email': 1, 'waiting': 0, 'used': 1},
+      'filter': ask['status'] ?? 'all',
+      'q': q,
+      'total': found.length,
+      'page': page,
+      'size': size,
+      'people': found.skip((page - 1) * size).take(size).toList(),
+    };
+  }
 
   static final _occasions = [
     {'key': 'christmas', 'name': 'Christmas', 'date': '2026-12-25', 'around': false, 'custom': false, 'greeting': 'Merry Christmas', 'picture': 'christmas'},
@@ -107,6 +148,10 @@ class _FakeOffersApi extends ApiClient {
 
   @override
   Future<Response<T>> get<T>(String path, {Map<String, dynamic>? queryParameters, Options? options}) async {
+    if (path == '/admin/offers/vouchers/1/people') {
+      peopleAsked.add(queryParameters ?? const {});
+      return _ok<T>(path, _peoplePage(queryParameters ?? const {}));
+    }
     switch (path) {
       case '/admin/offers/summary':
         return _ok<T>(path, {'active_vouchers': 1, 'uses': 3, 'discount_total': 1740, 'gifted_people': 10, 'gifts_sending': 0, 'polar': {'mode': 'test'}, 'plans': _plans, if (withGroups) 'groups': true, if (welcomeRunning > 0) 'welcome_running': welcomeRunning, if (withOccasions) 'occasions': _occasions else 'occasions': null, if (withSeries) 'series': {'ce': {'free': 2, 'more': 38}, 'co': {'free': 2, 'more': 0}}});
@@ -119,9 +164,10 @@ class _FakeOffersApi extends ApiClient {
       case '/admin/offers/vouchers/1':
         return _ok<T>(path, {
           ..._voucher(1, 'K7QP-M2XD', 'active', audience: 'people'),
-          'recipients': [
-            {'id': 11, 'name': 'Olivera Diallo', 'email': 'olivera@example.com', 'role': 'learner', 'added_at': '2026-12-01T00:00:00Z', 'emailed_at': '2026-12-01T00:01:00Z', 'used': 1},
-          ],
+          'people': _voucherPeople.length,
+          'emailed': _voucherPeople.length - 1,
+          'no_email': 1,
+          'recipients': _voucherPeople,
           'uses': [
             {'id': 1, 'user_id': 11, 'name': 'Olivera Diallo', 'email': 'olivera@example.com', 'offer': 'premium-monthly', 'provider': 'polar', 'amount_before': 2900, 'discount': 580, 'amount_after': 2320, 'status': 'used', 'over_limit': false, 'created_at': '2026-12-02T00:00:00Z', 'used_at': '2026-12-02T00:05:00Z'},
           ],
@@ -184,7 +230,7 @@ class _FakeOffersApi extends ApiClient {
   }
 }
 
-Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true, bool withGroups = true, int welcomeRunning = 0, int groupTotal = 3, int groupWelcome = 0}) async {
+Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 780), String lang = 'en', bool withSeries = true, bool withOccasions = true, bool withGroups = true, int welcomeRunning = 0, int groupTotal = 3, int groupWelcome = 0, int peopleExtra = 0}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -194,7 +240,8 @@ Future<_FakeOffersApi> _show(WidgetTester tester, {Size size = const Size(360, 7
     ..withGroups = withGroups
     ..welcomeRunning = welcomeRunning
     ..groupTotal = groupTotal
-    ..groupWelcome = groupWelcome;
+    ..groupWelcome = groupWelcome
+    ..peopleExtra = peopleExtra;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -232,6 +279,13 @@ void main() {
     expect(OfferWords.series(5, 999, false), '5 reading series and every listening series');
     expect(OfferWords.series(1, 0, true), '1 série de compréhension écrite');
     expect(OfferWords.series(0, 0, true), '');
+    expect(OfferWords.noEmail('unsubscribed', false), 'Not emailed: unsubscribed');
+    expect(OfferWords.noEmail('bounced', false), 'Not emailed: address bounced');
+    expect(OfferWords.noEmail('stopped', true), 'Pas d’e-mail : rappels désactivés');
+    expect(OfferWords.noEmail('unconfirmed', true), 'Pas d’e-mail : adresse non confirmée');
+    // A reason this version of the app does not know, or none at all (an older server).
+    expect(OfferWords.noEmail('', false), 'Not emailed: stopped these emails');
+    expect(OfferWords.noEmail('something-new', true), 'Pas d’e-mail : a arrêté ces e-mails');
   });
 
   testWidgets('the list fits a small phone and a tablet, in English and French', (tester) async {
@@ -254,6 +308,17 @@ void main() {
     expect(find.text('Paid with this code'), findsOneWidget);
     expect(find.text('Olivera Diallo'), findsWidgets);
     expect(find.text(r'$17.40'), findsWidgets);
+    // A short list is shown at once. The address is on file; the line says why the email is not sent to it.
+    await tester.scrollUntilVisible(find.text('2 of 2'), 200, scrollable: _panelList());
+    expect(find.text('PEOPLE (2)'), findsOneWidget);
+    expect(find.text('Hide the list'), findsOneWidget);
+    expect(find.text('Kemi Lawson'), findsOneWidget);
+    expect(find.text('kemi@example.com'), findsOneWidget);
+    expect(find.text('Not emailed: unsubscribed'), findsOneWidget);
+    expect(find.text('Gets no email'), findsNothing);
+    expect(find.textContaining('Used 1×'), findsOneWidget);
+    expect(find.text('2 of 2'), findsOneWidget);
+    expect(find.byKey(const Key('people-more')), findsNothing);
     await tester.tap(find.text('Pause'));
     await tester.pumpAndSettle();
     expect(api.patched['/admin/offers/vouchers/1'], {'status': 'paused'});
@@ -627,6 +692,82 @@ void main() {
     expect(OfferWords.leftOut({'count': 3, 'names': ['Maya D.', 'Li W.']}, true), '3 personnes exclues, bon de bienvenue encore valable : Maya D., Li W. et 1 autre.');
   });
 
+  testWidgets('a long list of people is folded: a figure opens it on the people it counts, with a search and ten at a time', (tester) async {
+    final api = await _show(tester, size: const Size(360, 780), lang: 'fr', peopleExtra: 23);
+    await tester.scrollUntilVisible(find.text('K7QP-M2XD'), 250, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('K7QP-M2XD'));
+    await tester.pumpAndSettle();
+    Future<void> reach(Finder f, {bool up = false}) async {
+      await tester.scrollUntilVisible(f, up ? -200 : 200, scrollable: _panelList());
+      await tester.pumpAndSettle();
+    }
+
+    // 25 people: the figures, and the list waits behind its button.
+    await reach(find.byKey(const Key('people-fold')));
+    expect(find.text('PERSONNES (25)'), findsOneWidget);
+    expect(find.text('Afficher la liste'), findsOneWidget);
+    expect(find.text('Sur la liste'), findsOneWidget);
+    expect(find.text('E-mail envoyé'), findsOneWidget);
+    expect(find.text('Pas d’e-mail'), findsOneWidget);
+    expect(find.text('E-mail en attente'), findsOneWidget);
+    expect(find.text('Code utilisé'), findsOneWidget);
+    expect(find.text('Kemi Lawson'), findsNothing);
+    expect(find.byKey(const Key('people-search')), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    // A figure opens the list on the people it counts.
+    await tester.tap(find.byKey(const Key('people-fig-no_email')));
+    await tester.pumpAndSettle();
+    expect(api.peopleAsked.last['status'], 'no_email');
+    expect(find.text('Masquer la liste'), findsOneWidget);
+    expect(find.text('Kemi Lawson'), findsOneWidget);
+    expect(find.text('Pas d’e-mail : désabonné'), findsOneWidget);
+    expect(find.text('Person 01'), findsNothing);
+    expect(find.text('1 sur 1'), findsOneWidget);
+
+    // Everyone: ten at a time.
+    await reach(find.byKey(const Key('people-fig-all')), up: true);
+    await tester.tap(find.byKey(const Key('people-fig-all')));
+    await tester.pumpAndSettle();
+    expect(api.peopleAsked.last['status'], 'all');
+    await reach(find.byKey(const Key('people-more')));
+    expect(find.text('10 sur 25'), findsOneWidget);
+    expect(find.text('Afficher 10 de plus'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('people-more')));
+    await tester.pumpAndSettle();
+    expect(api.peopleAsked.last['page'], 2);
+    await reach(find.byKey(const Key('people-more')));
+    expect(find.text('20 sur 25'), findsOneWidget);
+    expect(find.text('Afficher 5 de plus'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('people-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('25 sur 25'), findsOneWidget);
+    expect(find.byKey(const Key('people-more')), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    // The search is done by the server, from the first page again.
+    await reach(find.byKey(const Key('people-search')), up: true);
+    await tester.enterText(find.byKey(const Key('people-search')), 'Kemi');
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    expect(api.peopleAsked.last['q'], 'Kemi');
+    expect(api.peopleAsked.last['page'], 1);
+    expect(find.text('Kemi Lawson'), findsOneWidget);
+    expect(find.text('Person 01'), findsNothing);
+    await tester.enterText(find.byKey(const Key('people-search')), 'zzz');
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    expect(find.text('Personne ne correspond à « zzz ».'), findsOneWidget);
+
+    // Folded again.
+    await reach(find.byKey(const Key('people-fold')), up: true);
+    await tester.tap(find.byKey(const Key('people-fold')));
+    await tester.pumpAndSettle();
+    expect(find.text('Afficher la liste'), findsOneWidget);
+    expect(find.byKey(const Key('people-search')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('before the database update 059, a voucher has no group choice', (tester) async {
     await _show(tester, size: const Size(1200, 1400), withGroups: false);
     await tester.tap(find.byKey(const Key('offers-new-voucher')));
@@ -677,7 +818,7 @@ void main() {
     await tester.tap(find.text('K7QP-M2XD'));
     await tester.pumpAndSettle();
     expect(find.text('Payés avec ce code'), findsOneWidget);
-    await tester.scrollUntilVisible(find.textContaining('au lieu de'), 250, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(find.textContaining('au lieu de'), 250, scrollable: _panelList());
     expect(tester.takeException(), isNull);
     await tester.tap(find.byTooltip('Fermer'));
     await tester.pumpAndSettle();

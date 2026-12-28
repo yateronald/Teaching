@@ -24,6 +24,7 @@ import '../meetings/admin_meetings_screen.dart';
 import '../monitoring/monitoring_screen.dart';
 import '../online_courses/feedback_screen.dart';
 import '../online_courses/offers/offers_screen.dart';
+import '../online_courses/online_config_screen.dart';
 import '../online_courses/online_courses_screen.dart';
 import '../online_courses/support_screen.dart';
 import '../resources/admin_resources_screen.dart';
@@ -32,6 +33,10 @@ import '../timetable/timetable_screen.dart';
 import '../users/users_screen.dart';
 
 Localized _t(String fr, String en) => (lang) => lang == 'en' ? en : fr;
+
+/// The live link to the server that moves the menu's counts. Tests, which
+/// have no network, put a link that never connects in its place.
+final adminSocketProvider = Provider<SocketService>((ref) => SocketService());
 
 /// The admin space: the same screens as the web admin console, grouped the
 /// same way (Management, Content, System), plus the profile.
@@ -51,6 +56,11 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     SpaceSection('account', (lang) => AppTranslations.tr('nav_account', lang: lang)),
   ];
 
+  /// "Online courses" folds its five screens under one name, as on the website.
+  static final _groups = [
+    SpaceNavGroup('online', icon: Icons.workspace_premium_outlined, label: _t('Cours en ligne', 'Online courses')),
+  ];
+
   static final _items = [
     SpaceNavItem(
       section: 'management',
@@ -65,6 +75,8 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       icon: Icons.workspace_premium_outlined,
       label: _t('Cours en ligne', 'Online courses'),
       shortLabel: _t('Apprenants', 'Learners'),
+      group: 'online',
+      menuLabel: _t('Apprenants', 'Learners'),
       badge: (ref) => ref.watch(openOnlineRequestsProvider),
     ),
     SpaceNavItem(
@@ -72,12 +84,16 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       icon: Icons.confirmation_number_outlined,
       label: _t('Support apprenants', 'Learner support'),
       shortLabel: _t('Support', 'Support'),
+      group: 'online',
+      menuLabel: _t('Support', 'Support'),
       badge: (ref) => ref.watch(supportUnreadProvider),
     ),
     SpaceNavItem(
       section: 'management',
       icon: Icons.rate_review_outlined,
       label: _t('Avis des apprenants', 'Learner feedback'),
+      group: 'online',
+      menuLabel: _t('Avis', 'Feedback'),
       badge: (ref) => ref.watch(feedbackWaitingProvider),
     ),
     SpaceNavItem(
@@ -85,6 +101,13 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       icon: Icons.local_offer_outlined,
       label: _t('Offres spéciales', 'Special offers'),
       shortLabel: _t('Offres', 'Offers'),
+      group: 'online',
+    ),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.tune_outlined,
+      label: _t('Configuration', 'Configuration'),
+      group: 'online',
     ),
     SpaceNavItem(section: 'management', icon: Icons.groups_outlined, label: _t('Promotions', 'Batches')),
     SpaceNavItem(
@@ -124,11 +147,12 @@ class _AdminShellState extends ConsumerState<AdminShell> {
   ];
 
   Timer? _badgeTimer;
-  final _socket = SocketService();
+  late final SocketService _socket;
 
   @override
   void initState() {
     super.initState();
+    _socket = ref.read(adminSocketProvider);
     // The menu badges are right from the first screen, whichever it is.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -209,6 +233,7 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       accent: AppColors.adminAccent,
       accentBg: AppColors.adminAccentBg,
       sections: _sections,
+      groups: _groups,
       items: _items,
       profileIndex: AdminTab.profile,
       initialTab: widget.initialTab,
@@ -223,20 +248,21 @@ class _AdminShellState extends ConsumerState<AdminShell> {
         const SupportScreen(), // 4
         const FeedbackScreen(), // 5
         const SpecialOffersScreen(), // 6
-        const BatchesScreen(), // 7
-        const DemoRequestsScreen(), // 8
-        const AdminMeetingsScreen(), // 9
-        const AdminCalendarScreen(), // 10
-        const MarketingScreen(), // 11
-        const EmailsScreen(), // 12
-        TimetableScreen(onNavigate: navigate), // 13
-        const AttendanceScreen(), // 14
-        const AdminResourcesScreen(), // 15
-        const AdminExamPrepScreen(), // 16
-        const MonitoringScreen(), // 17, only reachable with the monitoring key
-        const AiEngineScreen(), // 18
-        const AdminSettingsScreen(), // 19
-        const ProfileSettingsScreen(), // 20
+        OnlineConfigScreen(onNavigate: navigate), // 7
+        const BatchesScreen(), // 8
+        const DemoRequestsScreen(), // 9
+        const AdminMeetingsScreen(), // 10
+        const AdminCalendarScreen(), // 11
+        const MarketingScreen(), // 12
+        const EmailsScreen(), // 13
+        TimetableScreen(onNavigate: navigate), // 14
+        const AttendanceScreen(), // 15
+        const AdminResourcesScreen(), // 16
+        const AdminExamPrepScreen(), // 17
+        const MonitoringScreen(), // 18, only reachable with the monitoring key
+        const AiEngineScreen(), // 19
+        const AdminSettingsScreen(), // 20
+        const ProfileSettingsScreen(), // 21
       ],
     );
   }

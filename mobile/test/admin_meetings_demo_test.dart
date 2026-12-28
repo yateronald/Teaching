@@ -90,6 +90,7 @@ void main() {
         AdminTab.support,
         AdminTab.feedback,
         AdminTab.specialOffers,
+        AdminTab.onlineConfig,
         AdminTab.batches,
         AdminTab.demoRequests,
         AdminTab.meetings,
@@ -107,11 +108,12 @@ void main() {
       ];
 
       expect(AdminTab.specialOffers, 6);
-      expect(AdminTab.demoRequests, 8);
-      expect(AdminTab.meetings, 9);
-      expect(AdminTab.calendar, 10);
-      expect(AdminTab.profile, 20);
-      expect(indices.toSet().length, 21);
+      expect(AdminTab.onlineConfig, 7);
+      expect(AdminTab.demoRequests, 9);
+      expect(AdminTab.meetings, 10);
+      expect(AdminTab.calendar, 11);
+      expect(AdminTab.profile, 21);
+      expect(indices.toSet().length, 22);
       for (var i = 0; i < indices.length; i++) {
         expect(indices[i], i);
       }

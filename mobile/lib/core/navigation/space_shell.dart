@@ -34,11 +34,27 @@ class SpaceSection {
   const SpaceSection(this.id, this.label);
 }
 
+/// Screens listed under one name that folds, as "Online courses" in the
+/// website's menu. The screens themselves are [SpaceNavItem]s carrying its id.
+class SpaceNavGroup {
+  final String id;
+  final IconData icon;
+  final Localized label;
+  const SpaceNavGroup(this.id, {required this.icon, required this.label});
+}
+
 /// One screen of a space, as listed in its navigation.
 class SpaceNavItem {
   final String section;
   final IconData icon;
   final Localized label;
+
+  /// The [SpaceNavGroup] this screen is listed under (null: on its own).
+  final String? group;
+
+  /// Its name under its group ("Support" under "Online courses"); the bar
+  /// above the screen keeps [label].
+  final Localized? menuLabel;
 
   /// A number shown beside the entry (e.g. new demo requests); 0 hides it.
   final int Function(WidgetRef ref)? badge;
@@ -56,6 +72,8 @@ class SpaceNavItem {
     this.badge,
     this.visible,
     this.shortLabel,
+    this.group,
+    this.menuLabel,
   });
 }
 
@@ -68,6 +86,9 @@ class SpaceShell extends ConsumerStatefulWidget {
   final Color accentBg;
   final List<SpaceSection> sections;
   final List<SpaceNavItem> items;
+
+  /// The names some screens are folded under (see [SpaceNavItem.group]).
+  final List<SpaceNavGroup> groups;
 
   /// Builds the screens, in the order of [items]. `navigate` switches screen.
   final List<Widget> Function(void Function(int index) navigate) pages;
@@ -96,6 +117,7 @@ class SpaceShell extends ConsumerStatefulWidget {
     required this.fallbackName,
     this.initialTab = 0,
     this.quickTabs = const [],
+    this.groups = const [],
   });
 
   @override
@@ -111,6 +133,12 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
   /// Screens are built the first time they are opened, then kept alive, so
   /// signing in does not load every screen's data at once.
   final Set<int> _opened = {};
+
+  /// The groups the person opened or closed by hand; the others are open
+  /// while the screen shown is one of theirs.
+  final Map<String, bool> _groupOpen = {};
+
+  bool _isGroupOpen(String id) => _groupOpen[id] ?? widget.items[_currentIndex].group == id;
 
   @override
   void initState() {
@@ -128,6 +156,9 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
     setState(() {
       _currentIndex = idx;
       _opened.add(idx);
+      // Going to a screen of a group shows where it is in the menu.
+      final group = widget.items[idx].group;
+      if (group != null) _groupOpen[group] = true;
     });
     if (_scaffoldKey.currentState?.isDrawerOpen == true) {
       _scaffoldKey.currentState?.closeDrawer();
@@ -503,9 +534,133 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
       if (entries.isEmpty) continue;
       if (children.isNotEmpty) children.add(SizedBox(height: gap));
       if (expanded) children.add(_buildSectionHeader(section.label(lang)));
-      children.addAll(entries.map((i) => _buildNavItem(i, lang, expanded: expanded)));
+      final listed = <String>{};
+      for (final i in entries) {
+        // The narrow rail of a tablet has no room for names: each screen keeps its own icon there.
+        final id = expanded ? widget.items[i].group : null;
+        final group = id == null ? null : widget.groups.where((g) => g.id == id).firstOrNull;
+        if (group == null) {
+          children.add(_buildNavItem(i, lang, expanded: expanded));
+        } else if (listed.add(group.id)) {
+          children.add(_buildNavGroup(group, [for (final j in entries) if (widget.items[j].group == group.id) j], lang));
+        }
+      }
     }
     return children;
+  }
+
+  Widget _countPill(int count) => Container(
+        constraints: const BoxConstraints(minWidth: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+        decoration: BoxDecoration(color: AppColors.frenchRed, borderRadius: BorderRadius.circular(10)),
+        child: Text(
+          count > 99 ? '99+' : '$count',
+          textAlign: TextAlign.center,
+          style: AppTypography.caption.copyWith(color: AppColors.pureWhite, fontWeight: FontWeight.w800, fontSize: 11),
+        ),
+      );
+
+  /// A name that folds, then its screens under a thin line, as on the website.
+  Widget _buildNavGroup(SpaceNavGroup group, List<int> members, String lang) {
+    final open = _isGroupOpen(group.id);
+    final inside = members.contains(_currentIndex);
+    var waiting = 0;
+    for (final i in members) {
+      waiting += widget.items[i].badge?.call(ref) ?? 0;
+    }
+    final label = group.label(lang);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          child: Semantics(
+            button: true,
+            expanded: open,
+            child: InkWell(
+              key: Key('nav-group-${group.id}'),
+              onTap: () => setState(() => _groupOpen[group.id] = !open),
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Row(
+                  children: [
+                    Icon(group.icon, size: 18, color: inside ? widget.accent : AppColors.textMuted),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: AppTypography.bodySmall.copyWith(
+                          fontWeight: inside ? FontWeight.w700 : FontWeight.w500,
+                          color: inside ? widget.accent : AppColors.text,
+                        ),
+                      ),
+                    ),
+                    // Folded, the name carries what waits in its screens.
+                    if (!open && waiting > 0) ...[_countPill(waiting), const SizedBox(width: 6)],
+                    Icon(open ? Icons.expand_less : Icons.expand_more, size: 18, color: AppColors.textSubtle),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (open)
+          Padding(
+            // The line falls under the middle of the group's icon.
+            padding: const EdgeInsets.only(left: 32, right: 12, bottom: 2),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final i in members) _buildGroupChild(i, lang)],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildGroupChild(int idx, String lang) {
+    final item = widget.items[idx];
+    final selected = _currentIndex == idx;
+    final count = item.badge?.call(ref) ?? 0;
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: selected ? widget.accent : AppColors.border, width: 2)),
+      ),
+      padding: const EdgeInsets.only(left: 8, top: 1, bottom: 1),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: InkWell(
+          key: Key('nav-child-$idx'),
+          onTap: () => _onTabSelected(idx),
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 38),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: selected ? widget.accentBg : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    (item.menuLabel ?? item.label)(lang),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodySmall.copyWith(
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      color: selected ? widget.accent : AppColors.textMuted,
+                    ),
+                  ),
+                ),
+                if (count > 0) _countPill(count),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildSidebar(dynamic user, String lang, bool expanded) {
@@ -672,18 +827,26 @@ class _SpaceShellState extends ConsumerState<SpaceShell> {
               child: Row(
                 children: [
                   const LanguageSwitcherButton(),
-                  const Spacer(),
-                  TextButton.icon(
-                    onPressed: () async {
-                      Navigator.pop(context);
-                      await ref.read(authNotifierProvider.notifier).logout();
-                      // The app returns to the sign-in screen on its own (main.dart).
-                    },
-                    style: TextButton.styleFrom(foregroundColor: AppColors.bad, minimumSize: const Size(0, 44)),
-                    icon: const Icon(Icons.logout, size: 18),
-                    label: Text(
-                      AppTranslations.tr('logout', lang: lang),
-                      style: AppTypography.bodySmall.copyWith(color: AppColors.bad, fontWeight: FontWeight.w700),
+                  const SizedBox(width: 8),
+                  // Takes the room left: with large text the word is cut, the line never overflows.
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () async {
+                          Navigator.pop(context);
+                          await ref.read(authNotifierProvider.notifier).logout();
+                          // The app returns to the sign-in screen on its own (main.dart).
+                        },
+                        style: TextButton.styleFrom(foregroundColor: AppColors.bad, minimumSize: const Size(0, 44)),
+                        icon: const Icon(Icons.logout, size: 18),
+                        label: Text(
+                          AppTranslations.tr('logout', lang: lang),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.bodySmall.copyWith(color: AppColors.bad, fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ),
                   ),
                 ],

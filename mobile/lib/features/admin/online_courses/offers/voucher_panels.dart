@@ -11,6 +11,7 @@ import 'occasion_parts.dart';
 import 'offer_people.dart';
 import 'offers_model.dart';
 import 'voucher_group.dart';
+import 'voucher_people.dart';
 
 /// A plain hint under a form part.
 class OfferHelp extends StatelessWidget {
@@ -611,7 +612,7 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
         ],
         if (forPeople) ...[
           PanelSection(
-            fr ? 'Personnes (${people.length})' : 'People (${people.length})',
+            fr ? 'Personnes (${J.i(v['people'])})' : 'People (${J.i(v['people'])})',
             trailing: ended
                 ? null
                 : AdminLink(
@@ -653,32 +654,20 @@ class _VoucherPanelState extends ConsumerState<VoucherPanel> {
                 ),
               ),
           ],
-          for (final p in people)
-            OfferPersonLine(
-              name: J.s(p['name']),
-              line: J.i(p['used']) > 0
-                  ? (fr ? 'Utilisé ${J.i(p['used'])} fois' : 'Used ${J.i(p['used'])}×')
-                  : p['emailed_at'] != null
-                      ? (fr ? 'Prévenu le ${AdminFmt.day(context, J.date(p['emailed_at']))}' : 'Emailed ${AdminFmt.day(context, J.date(p['emailed_at']))}')
-                      : p['no_email'] == true
-                      ? (fr ? 'Ne reçoit pas d’e-mail' : 'Gets no email')
-                      : (fr ? 'Pas encore prévenu' : 'Not emailed yet'),
-              trailing: ended
-                  ? null
-                  : IconButton(
-                      tooltip: fr ? 'Retirer de la liste' : 'Take off the list',
-                      icon: const Icon(Icons.person_remove_outlined, size: 20, color: AppColors.textMuted),
-                      onPressed: () async {
-                        final ok = await confirmAdmin(
-                          context,
-                          title: fr ? 'Retirer ${J.s(p['name'])} ?' : 'Remove ${J.s(p['name'])}?',
-                          message: fr ? 'Cette personne ne pourra plus utiliser le code.' : 'They can no longer use the code.',
-                          confirmLabel: fr ? 'Retirer' : 'Remove',
-                        );
-                        if (ok && mounted) await _act((api) => api.delete('/admin/offers/vouchers/${widget.id}/people/${J.i(p['id'])}'), fr ? 'Retiré de la liste' : 'Removed from the list');
-                      },
-                    ),
-            ),
+          VoucherPeopleList(
+            voucher: v,
+            onRemove: ended
+                ? null
+                : (p) async {
+                    final ok = await confirmAdmin(
+                      context,
+                      title: fr ? 'Retirer ${J.s(p['name'])} ?' : 'Remove ${J.s(p['name'])}?',
+                      message: fr ? 'Cette personne ne pourra plus utiliser le code.' : 'They can no longer use the code.',
+                      confirmLabel: fr ? 'Retirer' : 'Remove',
+                    );
+                    if (ok && mounted) await _act((api) => api.delete('/admin/offers/vouchers/${widget.id}/people/${J.i(p['id'])}'), fr ? 'Retiré de la liste' : 'Removed from the list');
+                  },
+          ),
         ],
         PanelSection(fr ? 'Paiements (${uses.length})' : 'Payments (${uses.length})'),
         if (uses.isEmpty)

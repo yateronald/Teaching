@@ -1,15 +1,16 @@
 // Vouchers: the side panel to make one, and the side panel of one voucher
 // (its figures, its people, its payments; pause, end, edit, email again).
 import { useEffect, useMemo, useState } from 'react';
-import { App, Button, Checkbox, DatePicker, Drawer, Input, InputNumber, Popconfirm, Radio, Skeleton, Table, Tooltip } from 'antd';
+import { App, Button, Checkbox, DatePicker, Drawer, Input, InputNumber, Radio, Skeleton, Table, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { CopyOutlined, DeleteOutlined, EditOutlined, MailOutlined, PauseCircleOutlined, PlayCircleOutlined, StopOutlined, UserAddOutlined } from '@ant-design/icons';
+import { CopyOutlined, EditOutlined, MailOutlined, PauseCircleOutlined, PlayCircleOutlined, StopOutlined, UserAddOutlined } from '@ant-design/icons';
 import dayjs, { type Dayjs } from 'dayjs';
 import { call } from '../../../Org/orgModel';
 import { OfferPeoplePicker, type PickedOfferPerson } from './OfferPeople';
 import { Field, PanelHead, Section, StateLabel } from './parts';
 import { EmailPreviewButton, OccasionField, occasionTitle } from './OccasionParts';
 import { VoucherGroupField } from './VoucherGroup';
+import { VoucherPeople } from './VoucherPeople';
 import {
   EMPTY_GROUP, NO_OCCASION, discountText, fmtDate, groupBody, groupProblem, groupReceives, groupText, leftOutText, money, occasionBody, occasionText, offerError, plansText, plural, voucherPlans,
   type GroupCount, type GroupDraft, type Occasion, type OccasionChoice, type OfferPlan, type Voucher, type VoucherDetail,
@@ -419,7 +420,8 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
             )}
 
             {v.audience === 'people' && (
-              <Section title={`People (${v.people})`} aside={<span className="so-muted">{v.emailed} emailed{v.no_email ? ` · ${v.no_email} get no email` : ''}</span>}>
+              <VoucherPeople apiCall={apiCall} voucher={v} canEdit={v.state !== 'ended'} isMobile={isMobile}
+                onRemove={r => void act(() => call<VoucherDetail>(apiCall, `/admin/offers/vouchers/${v.id}/people/${r.id}`, 'DELETE'), 'Removed from the list')}>
                 {v.state !== 'ended' && (
                   <div className="so-add">
                     <OfferPeoplePicker apiCall={apiCall} value={adding} onChange={setAdding} exclude={v.recipients.map(r => r.id)} placeholder="Add people" welcomeNote />
@@ -431,21 +433,7 @@ export function VoucherDrawer({ id, onClose, onChanged, apiCall, plans, isMobile
                 {v.state !== 'ended' && welcomeRunning > 0 && adding.length > 0 && (
                   <Checkbox checked={skipWelcome} onChange={e => setSkipWelcome(e.target.checked)}>Leave out people whose welcome voucher is still running</Checkbox>
                 )}
-                <ul className="so-people">
-                  {v.recipients.map(r => (
-                    <li key={r.id}>
-                      <span className="so-person"><strong>{r.name}</strong><small>{r.email}</small></span>
-                      <span className="so-muted">{r.used ? `Used ${r.used}×` : r.emailed_at ? `Emailed ${fmtDate(r.emailed_at)}` : r.no_email ? <Tooltip title="This learner stopped these emails, or their address cannot be written to. They find the code on their plans page.">Gets no email</Tooltip> : 'Not emailed yet'}</span>
-                      {v.state !== 'ended' && (
-                        <Popconfirm title="Take this person off the list?" description="They can no longer use the code." okText="Remove" okButtonProps={{ danger: true }}
-                          onConfirm={() => act(() => call<VoucherDetail>(apiCall, `/admin/offers/vouchers/${v.id}/people/${r.id}`, 'DELETE'), 'Removed from the list')}>
-                          <button type="button" className="so-icon-btn" aria-label={`Remove ${r.name}`}><DeleteOutlined /></button>
-                        </Popconfirm>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
+              </VoucherPeople>
             )}
 
             <Section title={`Payments (${v.uses.length})`}>

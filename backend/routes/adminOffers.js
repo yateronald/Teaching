@@ -92,6 +92,13 @@ router.patch('/vouchers/:id', handle((req) => {
     if (!id) throw new offers.OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
     return offers.updateVoucher(req.db, { actorId: req.user.id, id, body: req.body });
 }));
+// The people of one voucher, a page at a time (search, filter).
+router.get('/vouchers/:id/people', handle((req) => {
+    const id = idOf(req.params.id);
+    if (!id) throw new offers.OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
+    const { q, status, page, size } = req.query || {};
+    return offers.voucherPeople(req.db, id, { q, status, page, size });
+}));
 router.post('/vouchers/:id/people', sends, handle((req) => {
     const id = idOf(req.params.id);
     if (!id) throw new offers.OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');

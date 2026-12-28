@@ -695,8 +695,20 @@ async function mailRules(db) {
               AND NOT ${blocked ? 'EXISTS (SELECT 1 FROM email_suppressions s WHERE s.email = lower(u.email))' : 'FALSE'}
               AND NOT (u.account_locked_until IS NOT NULL AND u.account_locked_until > now())
               AND (u.signup_source IS NULL OR u.email_verified_at IS NOT NULL))`,
+        // Why not, in one word, for the page that lists a voucher's people (the first reason that holds).
+        why: `CASE WHEN u.email NOT LIKE '%_@_%' THEN 'address'
+                   ${blocked ? `WHEN EXISTS (SELECT 1 FROM email_suppressions s WHERE s.email = lower(u.email))
+                        THEN COALESCE((SELECT s.reason FROM email_suppressions s WHERE s.email = lower(u.email) LIMIT 1), 'blocked')` : ''}
+                   ${prefs ? "WHEN NOT COALESCE(r.reminders, TRUE) THEN 'stopped'" : ''}
+                   WHEN u.account_locked_until IS NOT NULL AND u.account_locked_until > now() THEN 'locked'
+                   WHEN NOT (u.signup_source IS NULL OR u.email_verified_at IS NOT NULL) THEN 'unconfirmed'
+                   ELSE NULL END`,
     };
 }
+
+/** The reasons the page knows how to say; anything else an address list may hold is "blocked". */
+const NO_EMAIL_WHY = new Set(['unsubscribed', 'bounced', 'complaint', 'blocked', 'stopped', 'locked', 'unconfirmed', 'address']);
+const noEmailWhy = (v) => (NO_EMAIL_WHY.has(v) ? v : 'blocked');
 
 const HOLDS = (tiers) => `EXISTS (SELECT 1 FROM learn_licenses l WHERE l.user_id = u.id AND l.revoked_at IS NULL
                 AND (l.ends_at IS NULL OR l.ends_at > now()) AND l.tier IN (${tiers}))`;
@@ -1100,6 +1112,55 @@ async function listVouchers(db, { state = 'all', q = '' } = {}) {
     return state === 'all' ? list : list.filter((v) => (state === 'active' ? v.state === 'active' || v.state === 'scheduled' : v.state === state));
 }
 
+/** One person of a voucher's list, as the team's panel shows them. */
+const recipientOut = (p) => ({
+    id: p.id, name: nameOf(p) || p.email, email: p.email, role: p.role, added_at: p.added_at, emailed_at: p.emailed_at, used: p.used,
+    by_group: !!p.by_group, no_email: !!p.no_email && !p.emailed_at,
+    // Why the email is not sent to them (they still see the offer on the website).
+    ...(p.no_email && !p.emailed_at ? { no_email_why: noEmailWhy(p.no_email_why) } : {}),
+});
+
+/**
+ * The people of a voucher, a page at a time, for the team's panel. A list may hold thousands of
+ * people, so the search (name or email), the filter and the pages are done here:
+ *   all · emailed · no_email (not written to: unsubscribed, blocked…) · waiting (email not left yet) · used.
+ * The figures count the whole list, whatever is searched.
+ */
+const PEOPLE_FILTERS = ['all', 'emailed', 'no_email', 'waiting', 'used'];
+async function voucherPeople(db, id, { q, status, page, size } = {}) {
+    if (!(await db.get('SELECT id FROM learn_vouchers WHERE id = $1', [id]))) throw new OfferError(404, 'NOT_FOUND', 'This offer no longer exists.');
+    const rules = (await groupsReady(db)) ? await mailRules(db) : null;
+    const quiet = rules ? `(p.by_group AND NOT ${rules.ok})` : 'FALSE';
+    const used = "(SELECT count(*) FROM learn_voucher_uses x WHERE x.voucher_id = p.voucher_id AND x.user_id = u.id AND x.status = 'used')";
+    const is = {
+        all: 'TRUE',
+        emailed: 'p.emailed_at IS NOT NULL',
+        no_email: `(p.emailed_at IS NULL AND ${quiet})`,
+        waiting: `(p.emailed_at IS NULL AND NOT ${quiet})`,
+        used: `${used} > 0`,
+    };
+    const filter = PEOPLE_FILTERS.includes(status) ? status : 'all';
+    const words = String(q || '').trim().slice(0, 80);
+    const per = Math.min(Math.max(parseInt(size, 10) || 10, 5), 50);
+    const from = `FROM learn_voucher_people p JOIN users u ON u.id = p.user_id ${rules ? rules.join : ''} WHERE p.voucher_id = $1`;
+    const full = "trim(coalesce(u.first_name, '') || ' ' || coalesce(u.last_name, ''))";
+    // The words are looked for as typed: % and _ are letters like the others.
+    const match = `($2 = '' OR u.email ILIKE $3 OR ${full} ILIKE $3)`;
+    const args = [id, words, `%${words.replace(/[\\%_]/g, '\\$&')}%`];
+
+    const n = await db.get(
+        `SELECT ${PEOPLE_FILTERS.map((f) => `count(*) FILTER (WHERE ${is[f]})::int AS n_${f}`).join(', ')} ${from}`, [id]);
+    const counts = Object.fromEntries(PEOPLE_FILTERS.map((f) => [f, n[`n_${f}`]]));
+    const total = words ? (await db.get(`SELECT count(*)::int AS n ${from} AND ${is[filter]} AND ${match}`, args)).n : counts[filter];
+    const at = Math.min(Math.max(parseInt(page, 10) || 1, 1), Math.max(1, Math.ceil(total / per)));
+    const rows = total === 0 ? [] : await db.all(
+        `SELECT u.id, u.first_name, u.last_name, u.email, u.role, p.added_at, p.emailed_at, ${rules ? 'p.by_group' : 'FALSE AS by_group'}, ${quiet} AS no_email,
+                ${rules ? rules.why : 'NULL'} AS no_email_why, ${used}::int AS used
+           ${from} AND ${is[filter]} AND ${match}
+          ORDER BY p.added_at DESC, lower(${full}), u.id LIMIT ${per} OFFSET ${(at - 1) * per}`, args);
+    return { counts, filter, q: words, total, page: at, size: per, people: rows.map(recipientOut) };
+}
+
 async function voucherDetail(db, id) {
     const v = await db.get(
         `SELECT v.*, trim(coalesce(c.first_name, '') || ' ' || coalesce(c.last_name, '')) AS created_by_name, ${COUNTS_SQL}
@@ -1116,7 +1177,7 @@ async function voucherDetail(db, id) {
         : 0;
     const [people, uses] = await Promise.all([
         db.all(
-            `SELECT u.id, u.first_name, u.last_name, u.email, u.role, p.added_at, p.emailed_at, ${rules ? 'p.by_group' : 'FALSE AS by_group'}, ${quiet} AS no_email,
+            `SELECT u.id, u.first_name, u.last_name, u.email, u.role, p.added_at, p.emailed_at, ${rules ? 'p.by_group' : 'FALSE AS by_group'}, ${quiet} AS no_email, ${rules ? rules.why : 'NULL'} AS no_email_why,
                     (SELECT count(*) FROM learn_voucher_uses x WHERE x.voucher_id = p.voucher_id AND x.user_id = u.id AND x.status = 'used')::int AS used
                FROM learn_voucher_people p JOIN users u ON u.id = p.user_id ${rules ? rules.join : ''}
               WHERE p.voucher_id = $1 ORDER BY p.added_at DESC, u.id LIMIT 500`, [id]),
@@ -1131,7 +1192,7 @@ async function voucherDetail(db, id) {
         ...voucherOut(v, v),
         // Of the people not emailed yet: how many get no email (they stopped these emails, or cannot be written to).
         no_email: noEmail,
-        recipients: people.map((p) => ({ id: p.id, name: nameOf(p) || p.email, email: p.email, role: p.role, added_at: p.added_at, emailed_at: p.emailed_at, used: p.used, by_group: !!p.by_group, no_email: !!p.no_email && !p.emailed_at })),
+        recipients: people.map(recipientOut),
         uses: uses.map((x) => ({
             id: x.id, user_id: x.user_id, name: nameOf(x) || x.email, email: x.email, offer: x.offer_code, provider: x.provider,
             amount_before: Number(x.amount_before), discount: Number(x.discount), amount_after: Number(x.amount_after),
@@ -1763,7 +1824,7 @@ async function summary(db) {
 
 module.exports = {
     OfferError, ready, normCode, quote, reserve, adjustHeld, release, claimUse, myVouchers, polarDiscountFor,
-    createVoucher, updateVoucher, addVoucherPeople, removeVoucherPerson, queueVoucherEmails, listVouchers, voucherDetail,
+    createVoucher, updateVoucher, addVoucherPeople, removeVoucherPerson, queueVoucherEmails, listVouchers, voucherDetail, voucherPeople,
     previewGroup, groupsReady, welcomeRunning, givenTo, planPrice,
     previewGift, previewEmail, createGift, listGifts, giftDetail, resumeGifts, searchPeople, summary,
     seriesOf, endSeries, endGiftSeries,

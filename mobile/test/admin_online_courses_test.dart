@@ -6,8 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mobile/core/api/api_client.dart';
 import 'package:mobile/core/auth/token_storage.dart';
+import 'package:mobile/features/admin/common/admin_nav.dart';
 import 'package:mobile/features/admin/demo_requests/demo_detail_panel.dart';
 import 'package:mobile/features/admin/online_courses/free_trial_panel.dart';
+import 'package:mobile/features/admin/online_courses/online_config_screen.dart';
+import 'package:mobile/features/admin/online_courses/online_certificates_tab.dart';
+import 'package:mobile/features/admin/online_courses/online_points_tab.dart';
 import 'package:mobile/features/admin/online_courses/online_courses_model.dart';
 import 'package:mobile/features/admin/online_courses/online_courses_screen.dart';
 
@@ -470,6 +474,81 @@ void main() {
     await tester.tap(find.text('Turn on paid plans'));
     await tester.pumpAndSettle();
     expect(api.sent['/admin/learners/mode'], {'mode': 'premium'});
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Configuration is a screen of the menu: same settings, no side panel, and it leads to the tabs', (tester) async {
+    for (final lang in ['en', 'fr']) {
+      final went = <int>[];
+      final api = await _show(tester, OnlineConfigScreen(onNavigate: went.add), lang: lang);
+      final fr = lang == 'fr';
+      // The same settings as the panel, without its title bar and close button.
+      expect(find.text('Configuration'), findsOneWidget);
+      expect(find.byIcon(Icons.close), findsNothing);
+      expect(find.text(fr ? 'Forfaits payants' : 'Paid plans'), findsWidgets);
+      expect(tester.takeException(), isNull, reason: 'fits a 360px phone ($lang)');
+
+      // The access mode is changed here, after the same confirmation.
+      if (!fr) {
+        await tester.tap(find.text('Paid plans').last);
+        await tester.pumpAndSettle();
+        expect(find.text('Turn on paid plans?'), findsOneWidget);
+        await tester.tap(find.text('Turn on paid plans'));
+        await tester.pumpAndSettle();
+        expect(api.sent['/admin/learners/mode'], {'mode': 'premium'});
+      }
+
+      // "Plans & pricing" lives in a tab of the Online courses screen: the menu goes there.
+      final link = find.text(fr ? 'Forfaits et tarifs' : 'Plans & pricing');
+      await tester.scrollUntilVisible(link, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(went, [AdminTab.onlineCourses]);
+      final scope = ProviderScope.containerOf(tester.element(find.byType(OnlineConfigScreen)));
+      expect(scope.read(onlineTabRequestProvider), 'payments');
+      expect(tester.takeException(), isNull);
+      // The next language starts from a fresh screen, at its top.
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('Inside the admin space, "Configure" opens the Configuration screen, and a tab asked for from there is shown', (tester) async {
+    final went = <int>[];
+    await _show(tester, OnlineCoursesScreen(onNavigate: went.add), size: const Size(1200, 900));
+    await tester.tap(find.textContaining('Configure').first);
+    await tester.pumpAndSettle();
+    expect(went, [AdminTab.onlineConfig]);
+    expect(find.text('Access & sales'.toUpperCase()), findsNothing, reason: 'no side panel over the screen');
+
+    // The Configuration screen asks for the certificates tab.
+    final scope = ProviderScope.containerOf(tester.element(find.byType(OnlineCoursesScreen)));
+    scope.read(onlineTabRequestProvider.notifier).state = 'certificates';
+    await tester.pumpAndSettle();
+    expect(scope.read(onlineTabRequestProvider), isNull, reason: 'the request is taken once');
+    expect(find.byType(OnlineCertificatesTab), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('A tab asked for before the Online courses screen was ever opened is shown when it opens', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          apiClientProvider.overrideWithValue(_FakeOnlineApi()),
+          tokenStorageProvider.overrideWithValue(_NoSession()),
+          onlineTabRequestProvider.overrideWith((ref) => 'points'),
+        ],
+        child: const MaterialApp(home: Scaffold(body: OnlineCoursesScreen())),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(OnlinePointsTab), findsOneWidget);
+    final scope = ProviderScope.containerOf(tester.element(find.byType(OnlineCoursesScreen)));
+    expect(scope.read(onlineTabRequestProvider), isNull);
     expect(tester.takeException(), isNull);
   });
 

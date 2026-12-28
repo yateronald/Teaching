@@ -168,7 +168,7 @@ export interface VoucherDetail extends Voucher {
   left_out?: LeftOut;
   /** Of the people not emailed yet: how many get no email (they stopped these emails, or cannot be written to). */
   no_email?: number;
-  recipients: { id: number; name: string; email: string; role: string; added_at: string; emailed_at: string | null; used: number; by_group?: boolean; no_email?: boolean }[];
+  recipients: { id: number; name: string; email: string; role: string; added_at: string; emailed_at: string | null; used: number; by_group?: boolean; no_email?: boolean; no_email_why?: string }[];
   uses: {
     id: number; user_id: number; name: string; email: string; offer: string | null; provider: string | null;
     amount_before: number; discount: number; amount_after: number;
@@ -313,6 +313,46 @@ export const leftOutText = (l: LeftOut | null | undefined): string | null => {
   const more = l.count - l.names.length;
   return `${plural(l.count, 'person was', 'people were')} left out, their welcome voucher is still running: ${l.names.join(', ')}${more > 0 ? ` and ${plural(more, 'other')}` : ''}.`;
 };
+
+/**
+ * Why the voucher email is not sent to a person who came in through a group: [short reason, full
+ * sentence]. The address is on file; the email is held back because of the person's own choice
+ * or the state of their address.
+ */
+const NO_EMAIL: Record<string, [string, string]> = {
+  unsubscribed: ['unsubscribed', 'They clicked “unsubscribe” in one of our emails, so offer emails are no longer sent to this address.'],
+  bounced: ['address bounced', 'An earlier email to this address came back, so nothing more is sent to it.'],
+  complaint: ['marked us as spam', 'They marked one of our emails as spam, so nothing more is sent to this address.'],
+  blocked: ['address blocked', 'This address is on the “do not email” list of Email campaigns.'],
+  stopped: ['reminders turned off', 'They turned off reminder and offer emails in their settings.'],
+  locked: ['account locked', 'Their account is locked for the moment.'],
+  unconfirmed: ['address not confirmed', 'They signed up but never confirmed this email address.'],
+  address: ['no valid address', 'The address on file cannot be written to.'],
+};
+const NO_EMAIL_STILL = 'They still see the offer at the top of their pages and under “Your offer codes”.';
+/** "Not emailed: unsubscribed" */
+export const noEmailLabel = (why?: string): string => `Not emailed: ${(NO_EMAIL[why || ''] || ['stopped these emails'])[0]}`;
+/** The full sentence behind the label, with what the person still sees. */
+export const noEmailHelp = (why?: string): string =>
+  `${(NO_EMAIL[why || ''] || ['', 'They stopped these emails, or their address cannot be written to.'])[1]} ${NO_EMAIL_STILL}`;
+
+/** The people of a voucher, a page at a time (GET /admin/offers/vouchers/:id/people). */
+export type PeopleFilter = 'all' | 'emailed' | 'no_email' | 'waiting' | 'used';
+export type VoucherPerson = VoucherDetail['recipients'][number];
+export interface VoucherPeoplePage {
+  /** Over the whole list, whatever is searched. */
+  counts: Record<PeopleFilter, number>;
+  filter: PeopleFilter; q: string; total: number; page: number; size: number;
+  people: VoucherPerson[];
+}
+/** The figures of the list, in the order shown; each one is also the filter of the list. */
+export const PEOPLE_FILTERS: { value: PeopleFilter; label: string; help: string }[] = [
+  { value: 'all', label: 'On the list', help: 'Everyone who can use this code.' },
+  { value: 'emailed', label: 'Emailed', help: 'The voucher email was sent to them.' },
+  { value: 'no_email', label: 'Not emailed', help: 'They unsubscribed, or their address cannot be written to. They still see the offer on the website.' },
+  { value: 'waiting', label: 'Not sent yet', help: 'Their email has not left yet.' },
+  { value: 'used', label: 'Used the code', help: 'They paid with this code.' },
+];
 
 /** The kinds of account of a group, as the form names them. */
 export const GROUP_PLAN_LABEL: Record<HeldPlan, string> = {
