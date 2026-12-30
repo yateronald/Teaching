@@ -1,7 +1,6 @@
 // No import here: the main bundle reads it too (the admin menu), and must not take the courses with it.
 /**
- * « Books » is a sample that waits for the owner's validation (2026-12-29): it is
- * on the development site only. A normal build has no page of it, only its unused font file.
- * `VITE_BOOKS_SAMPLE=1` puts it in a build, to try it.
+ * « Books » is open to everyone since 2026-12-30 (it was on the development site only before).
+ * `VITE_BOOKS_SAMPLE=0` in a build takes it out: no page of it, no link to it, only its unused files.
  */
-export const BOOKS_SAMPLE: boolean = import.meta.env.DEV || import.meta.env.VITE_BOOKS_SAMPLE === '1';
+export const BOOKS_SAMPLE: boolean = import.meta.env.VITE_BOOKS_SAMPLE !== '0';

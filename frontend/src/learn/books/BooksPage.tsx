@@ -1,6 +1,6 @@
 // The books: the library and « Book progress », inside the learner space, or one book, on the whole screen.
 //
-// Only on the development site for now: see sample.ts.
+// Open to everyone; sample.ts can take it out of a build.
 import { useState } from 'react';
 import { crumbs, graph, ORG_REF, pageList, absUrl } from '../absUrl';
 import MissingPage from '../pages/MissingPage';

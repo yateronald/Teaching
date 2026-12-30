@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
@@ -7,9 +6,9 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/localization/translations.dart';
 import '../common/admin_kit.dart';
 
-/// The books are not on the website yet (`src/learn/books/sample.ts` there): their
-/// line is in the menu of a test build only, or with `--dart-define=BOOKS_SAMPLE=true`.
-const booksSample = kDebugMode || bool.fromEnvironment('BOOKS_SAMPLE');
+/// The books are on the website (`src/learn/books/sample.ts` there has the same switch).
+/// `--dart-define=BOOKS_SAMPLE=false` takes their line out of the menu.
+const booksSample = bool.fromEnvironment('BOOKS_SAMPLE', defaultValue: true);
 
 const _path = '/admin/learners/books';
 
