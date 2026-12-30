@@ -1,0 +1,28 @@
+/* Admin → Online courses → Books. The cards and the rows come from OnlineCoursesSettings.css. */
+.ob .ob-note { border-top: 0; border-bottom: 1px solid var(--ol-line-soft); background: var(--ol-soft); }
+.ob .oc-rows { background: var(--ol-soft); border-bottom: 1px solid var(--ol-line); }
+.ob-find { width: 220px; }
+.ob-books { list-style: none; margin: 0; padding: 0 20px; }
+.ob-book { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; padding: 18px 0; }
+.ob-book + .ob-book { border-top: 1px solid var(--ol-line-soft); }
+/* The cover is drawn in em: 30.75 wide, 43.5 high */
+.ob-cover { position: relative; display: block; overflow: hidden; width: 30.75em; height: 43.5em; font-size: 2.3px; border-radius: 1px 3px 3px 1px; background: var(--cloth, var(--ol-line)); box-shadow: 0 3px 8px #0f172a33; }
+.ob-text { min-width: 0; }
+.ob-text h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ol-ink); }
+.ob-text p { margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--ol-text); }
+.ob-text .ob-facts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--ol-muted); }
+.ob-text .ob-facts a { color: var(--ol-accent); font-weight: 600; }
+.ob-text .ob-result { margin-top: 8px; font-weight: 600; color: var(--ol-ink); }
+.ob .ob-select { width: 262px; }
+@container ol (max-width: 860px) {
+  .ob-book { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .ob-book .oc-row-set { grid-column: 1 / -1; }
+  .ob .oc-row { flex-direction: column; align-items: stretch; }
+  .ob .oc-row-set { justify-content: flex-start; }
+}
+@container ol (max-width: 520px) {
+  .ob-cover { font-size: 1.7px; }
+  .ob-book { gap: 12px 14px; }
+  .ob .ob-select { width: 100%; order: -1; }
+  .ob .oc-row-set { width: 100%; justify-content: flex-end; }
+}

@@ -483,6 +483,9 @@ body:has(.lp) { min-width: 0; }
 .lp-nav a[data-item='faq'] { display: none; } /* in the phone menu only */
 @media (max-width: 1240px) { .lp-nav a[data-item='reviews'] { display: none; } }
 @media (max-width: 1080px) { .lp-nav a[data-item='pricing'] { display: none; } }
+/* With the books in the menu, its links stand closer together on narrow screens. */
+@media (max-width: 1100px) { .lp-nav:has(a[data-item='books']) a { padding-inline: 6px; } .lp-nav:has(a[data-item='books']) a.is-active::after { left: 6px; right: 6px; } }
+@media (max-width: 1030px) { .lp-nav:has(a[data-item='books']) a { padding-inline: 5px; font-size: 13.5px; } }
 
 /* The footer's links to these pages */
 .lp-footer-legal { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }

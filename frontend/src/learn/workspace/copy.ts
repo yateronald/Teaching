@@ -11,6 +11,8 @@ export function workspaceCopy(lang: Lang) {
     courses: t('Courses', 'Cours', 'कोर्स', 'ਕੋਰਸ'),
     practice: t('Practice', 'Pratique', 'अभ्यास', 'ਅਭਿਆਸ'),
     games: t('Games', 'Jeux', 'खेल', 'ਖੇਡਾਂ'),
+    books: t('Books', 'Livres', 'किताबें', 'ਕਿਤਾਬਾਂ'),
+    bookProgress: t('Book progress', 'Suivi de lecture', 'किताबों की प्रगति', 'ਕਿਤਾਬਾਂ ਦੀ ਪ੍ਰਗਤੀ'),
     review: t('Review', 'Révisions', 'दोहराएँ', 'ਦੁਹਰਾਓ'),
     words: t('My words', 'Mes mots', 'मेरे शब्द', 'ਮੇਰੇ ਸ਼ਬਦ'),
     mistakes: t('My mistakes', 'Mes erreurs', 'मेरी गलतियाँ', 'ਮੇਰੀਆਂ ਗ਼ਲਤੀਆਂ'),

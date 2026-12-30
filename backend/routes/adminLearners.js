@@ -333,6 +333,7 @@ router.get('/certificates/:id/pdf', async (req, res) => {
     }
 });
 const learnMode = require('../services/learnMode');
+const bookPages = require('../services/learnBookPages');
 
 router.get('/mode', async (req, res) => {
     res.json(await learnMode.modeInfo(req.db));
@@ -362,6 +363,33 @@ router.put('/exam-sales', async (req, res) => {
         });
     }
     res.json(await learnMode.modeInfo(req.db));
+});
+
+// ── The books: how many chapters of each one are free ──
+router.get('/books', async (req, res) => {
+    res.json(await bookPages.info(req.db));
+});
+
+// The books that have no setting of their own.
+router.put('/books', async (req, res) => {
+    const free = req.body?.free;
+    if (!bookPages.isCount(free)) return res.status(400).json({ error: `Choose a whole number from 0 to ${bookPages.MAX_FREE}.` });
+    const before = (await bookPages.getSettings(req.db)).usual;
+    await bookPages.setUsual(req.db, free, req.user.id);
+    if (before !== free) await access.logAccess(req.db, { actorId: req.user.id, action: 'books_free', detail: { from: before, to: free } });
+    res.json(await bookPages.info(req.db));
+});
+
+// One book: a number, or null to follow the others again.
+router.put('/books/:id', async (req, res) => {
+    const id = String(req.params.id || '');
+    const free = req.body?.free;
+    if (free !== null && !bookPages.isCount(free)) return res.status(400).json({ error: `Choose a whole number from 0 to ${bookPages.MAX_FREE}.` });
+    if (!bookPages.load(id)) return res.status(404).json({ error: 'There is no such book.' });
+    const before = (await bookPages.getSettings(req.db)).own.get(id) ?? null;
+    await bookPages.setOwn(req.db, id, free, req.user.id);
+    if (before !== free) await access.logAccess(req.db, { actorId: req.user.id, action: 'books_free', detail: { book: id, from: before, to: free } });
+    res.json(await bookPages.info(req.db));
 });
 
 // ── The free trial of new accounts, and the emails sent before something ends ──

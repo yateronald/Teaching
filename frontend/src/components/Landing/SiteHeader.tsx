@@ -9,6 +9,8 @@ import { EXAM_SIMULATOR_PATHS } from './sitePages';
 import { LanguageMenu, LanguageNotice, LanguageRow } from './LanguageMenu';
 import { publicAddress } from '../../locale/addresses';
 import { LEARN_HOME } from '../../learn/entry';
+import { BOOKS_HOME, booksLabel } from '../../learn/books/menu';
+import { BOOKS_SAMPLE } from '../../learn/books/sample';
 import { launchExamPortalWithConfirm } from '../../learn/account/billingApi';
 import { UserMenu } from '../../learn/account/UserMenu';
 import { resolveUserBadge } from '../../learn/account/identity';
@@ -71,10 +73,15 @@ const SiteHeader: React.FC<Props> = ({ lang, alternates, sectionBase = '', activ
   }, [menuOpen]);
 
   const demo = () => { setMenuOpen(false); onDemo(); };
-  const learnActive = typeof alternates[lang] === 'string' && alternates[lang].startsWith(LEARN_HOME[lang]);
+  const here = typeof alternates[lang] === 'string' ? alternates[lang] : '';
+  const booksActive = BOOKS_SAMPLE && here.startsWith(BOOKS_HOME[lang]);
+  const learnActive = !booksActive && here.startsWith(LEARN_HOME[lang]);
   // The online courses and the simulator have their own space; the rest are sections of the home page.
   const pages: Partial<Record<(typeof SECTIONS)[number], string>> = { online: LEARN_HOME[lang], simulator: EXAM_SIMULATOR_PATHS[lang] };
-  const navItems = SECTIONS.map(id => ({ id, label: c.nav[id], page: pages[id], href: publicAddress(`${sectionBase}#${id}`), on: active === id || (id === 'online' && learnActive) }));
+  const navItems = SECTIONS.flatMap(id => {
+    const item = { id: id as string, label: c.nav[id], page: pages[id], href: publicAddress(`${sectionBase}#${id}`), on: active === id || (id === 'online' && learnActive) };
+    return id === 'online' && BOOKS_SAMPLE ? [item, { id: 'books', label: booksLabel(lang), page: BOOKS_HOME[lang], href: BOOKS_HOME[lang], on: booksActive }] : [item];
+  });
 
   const mobileAccount = () => {
     if (!identity) {

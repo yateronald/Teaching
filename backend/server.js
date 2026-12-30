@@ -168,6 +168,8 @@ app.use('/api/learn/support', express.json({ limit: '24kb' }));
 app.use('/api/learn/feedback', express.json({ limit: '16kb' }));
 // Meeting requests of the learner's space: a subject, a time, a short message.
 app.use('/api/learn/meetings', express.json({ limit: '8kb' }));
+// The interactive books: the answers and the texts the learner leaves in one of them.
+app.use('/api/learn/books', express.json({ limit: '700kb' }));
 app.use('/api/admin/learn-support', express.json({ limit: '24kb' }));
 app.use('/api/admin/learn-feedback', express.json({ limit: '16kb' }));
 // Short-lived file links: a list of file addresses, nothing more.
@@ -368,6 +370,8 @@ app.use('/api/learn/support', require('./routes/learnSupport'));
 app.use('/api/learn/feedback', require('./routes/learnFeedback'));
 // Live meetings of the learner's space: the ones they were added to, and their requests.
 app.use('/api/learn/meetings', require('./routes/learnMeetings'));
+// What the learner does in the interactive books, and the figures of « Book progress ».
+app.use('/api/learn/books', require('./routes/learnBooks'));
 app.use('/api/learn', require('./routes/learnContent'));
 // The language of a visitor's region (Hindi, Punjabi or English).
 app.use('/api/public/language', require('./routes/publicLanguage'));

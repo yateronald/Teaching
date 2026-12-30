@@ -1,0 +1,74 @@
+/* The library: books standing on oak shelves, on the light wall of the learner space. */
+.bk-lib { container: bk-lib / inline-size; } .bk-lib:has(> .bk-lib-head) { padding-bottom: 64px; }
+.bk-lib-head { position: relative; padding-top: 26px; margin-bottom: 30px; } .lx .bk-lib-head h1 { max-width: 560px; margin: 26px 0 0; font: 800 clamp(30px, 3.5vw, 46px)/1.14 var(--display); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+.bk-lib-head > img { position: absolute; right: 0; bottom: 8px; width: min(41%, 442px); height: auto; filter: drop-shadow(0 16px 22px #0c21433d); } .bk-lib-head > p { max-width: 520px; margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.lx .bk-lib .bk-lib-join { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; } .lx .bk-lib-head > .bk-lib-account { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+.lx .bk-lib-find { width: 260px; max-width: 100%; min-height: 42px; padding: 0 14px; border: 1px solid var(--ws-line-2, #cfd9e8); border-radius: 11px; background: #fff; color: var(--ink); font: 500 14.5px/1.2 var(--sans); }
+.bk-lib-head .bk-lib-find { margin-top: 14px; }
+.lx .bk-lib-find:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.bk-lib-wall { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(#fff, #f3f6fb); box-shadow: var(--shadow-sm); }
+.bk-lib-wall + .bk-lib-wall { margin-top: 20px; }
+.lx .bk-lib-wall h2 { margin: 0; padding: 22px 30px 0; font: 800 19px/1.3 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.bk-lib-none { margin: 0; padding: 34px 30px; color: var(--muted); }
+
+/* A shelf: rows of the same height (--zone, then --foot under the board), so that the boards are one drawing repeated from row to row */
+.lx .bk-lib-shelf { position: relative; list-style: none; margin: 0; padding: 40px 0 var(--foot); display: grid; grid-auto-rows: var(--zone); row-gap: var(--foot); }
+.bk-lib-shelf::before { content: ''; position: absolute; inset: 40px 0 0;
+  background: linear-gradient(#0000 calc(var(--zone) - 9px), #e8cfa6 calc(var(--zone) - 9px), #d8b684 calc(var(--zone) + 9px), #f0dab6 calc(var(--zone) + 9px), #c99f67 calc(var(--zone) + 11px), #b3854c calc(var(--zone) + 22px), #0c214321 calc(var(--zone) + 22px), #0c214300 calc(var(--zone) + 46px)) 0 0 / 100% calc(var(--zone) + var(--foot)); }
+.bk-lib-shelf li { position: relative; min-width: 0; margin: 0; }
+.lx .bk-lib-shelf a { color: inherit; text-decoration: none; }
+.bk-lib-book { display: block; border-radius: 6px; } .bk-lib-book:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
+
+/* The book itself */
+.bk-stand { position: relative; display: block; width: 34em; height: 43.5em; perspective: 130em; perspective-origin: 50% 40%; }
+.bk-stand::before { content: ''; position: absolute; left: 9em; right: -2.5em; top: 2.5em; bottom: .4em; background: #0c21432e; filter: blur(1.7em); }
+.bk-stand::after { content: ''; position: absolute; left: .4em; right: -.6em; bottom: -1.1em; height: 2.6em; background: radial-gradient(closest-side, #3a2008b8, #3a200800); }
+.bk-stand-in { position: absolute; z-index: 1; left: 1.6em; bottom: 0; width: 30.75em; height: 43.5em; transform-style: preserve-3d; transform: rotateY(27deg); transition: transform .5s cubic-bezier(.3, .8, .3, 1); }
+li:is(:hover, :focus-within) .bk-stand-in { transform: rotateY(12deg) translateZ(2.4em); }
+.bk-stand-cover { position: absolute; inset: 0; border-radius: 0 .5em .5em 0; overflow: hidden; transform: translateZ(calc(var(--thick) / 2)); background: linear-gradient(90deg, #0005 0, #fff2 1.1%, #0000 2.4%, #0004 4.6%, #ffffff14 5.4%, #0000 8%), var(--linen), radial-gradient(130% 90% at 24% 12%, var(--cloth-lit) 0, var(--cloth) 46%, var(--cloth-dark) 100%); }
+.bk-stand .bk-spine { left: 0; top: 0; bottom: 0; width: var(--thick); transform: rotateY(-90deg) translateZ(calc(var(--thick) / 2)); transform-origin: 50% 50%; }
+
+/* Large: the description stands beside the book */
+.bk-lib-shelf.is-large { --zone: 352px; --foot: 66px; grid-template-columns: 1fr 1fr; }
+.bk-lib-shelf.is-large > li:only-child { grid-column: 1 / -1; }
+.is-large > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px; align-items: end; padding: 0 26px 0 30px; }
+.is-large .bk-stand { font-size: 8px; }
+.bk-lib-text { align-self: center; max-width: 430px; }
+.lx .bk-lib-text h3 { margin: 0; font: 400 28px/1.12 var(--bk-display); color: var(--ink); letter-spacing: 0; } .bk-lib-text h3 small { display: block; font-size: .7em; line-height: 1.3; color: var(--cloth); }
+.lx .bk-lib-text p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.lx .bk-lib-text .bk-lib-facts { font-size: 13.5px; color: var(--muted); }
+.lx .bk-lib-text .bk-lib-free { margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--cloth-text, var(--cloth)); }
+.bk-lib-done i { display: block; height: 6px; margin-top: 7px; border-radius: 3px; background: #dfe6f0; overflow: hidden; } .bk-lib-done b { display: block; height: 100%; background: var(--cloth); }
+.lx .bk-lib-shelf a.bk-lib-go { display: inline-flex; align-items: center; min-height: 42px; margin-top: 16px; padding: 0 18px; white-space: nowrap; border-radius: 11px; background: var(--cloth); color: var(--on-cloth, #fff); font: 700 14.5px/1.2 var(--sans); transition: background .15s; }
+.lx .bk-lib-shelf a.bk-lib-go:hover { background: var(--cloth-dark); } .bk-lib-go:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Small: many books, their title under the board */
+.bk-lib-shelf.is-small { --zone: 236px; --foot: 126px; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); padding-inline: 14px; }
+.is-small .bk-stand { font-size: 5.1px; margin: 0 auto; top: 14px; }
+.bk-lib-label { position: absolute; left: 8px; right: 8px; top: calc(var(--zone) + 32px); text-align: center; }
+.bk-lib-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 14.5px/1.3 var(--sans); color: var(--ink); } .bk-lib-label strong small { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
+.bk-lib-label > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.is-small a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* For a visitor, under the shelves: what the pages look like, then the way to an account */
+.lx :is(.bk-lib-inside, .bk-lib-start) h2 { margin: 0; font: 800 clamp(24px, 2.6vw, 32px)/1.2 var(--display); letter-spacing: -.03em; color: var(--ink); }
+.bk-lib-inside { margin-top: 64px; } .lx .bk-lib-inside ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; } .bk-lib-inside li { margin: 0; }
+.bk-lib-inside img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.lx .bk-lib-inside h3 { margin: 18px 0 0; font: 750 18px/1.35 var(--display); color: var(--ink); } .lx .bk-lib-inside li p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.bk-lib-start { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); } .lx .bk-lib-start div p { max-width: 600px; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; } .lx .bk-lib .bk-lib-start > .bk-lib-join { flex: none; margin: 0; }
+@container bk-lib (max-width: 900px) { .bk-lib-head > img { display: none; } .bk-lib-head > p, .lx .bk-lib-head h1 { max-width: 640px; } .lx .bk-lib-inside ul { grid-template-columns: 1fr; max-width: 560px; } .bk-lib-start { display: block; } .lx .bk-lib .bk-lib-start > .bk-lib-join { margin-top: 20px; } }
+@container bk-lib (max-width: 520px) { .bk-lib-inside, .bk-lib-start { margin-top: 44px; } .bk-lib-start { padding-top: 32px; } .bk-lib-join .lp-btn { width: 100%; } }
+
+@container bk-lib (min-width: 1000.1px) and (max-width: 1100px) { .bk-lib-shelf.is-large { --zone: 312px; } .is-large > li { gap: 18px; padding: 0 16px 0 24px; } .is-large .bk-stand { font-size: 7px; } .lx .bk-lib-text h3 { font-size: 26px; } }
+@container bk-lib (max-width: 1000px) { .bk-lib-shelf.is-large { grid-template-columns: 1fr; } }
+/* A phone: a smaller book, its title and its button beside it */
+@container bk-lib (max-width: 520px) {
+  .lx .bk-lib-wall h2 { padding: 18px 18px 0; font-size: 18px; }
+  .bk-lib-shelf.is-large { --zone: 196px; --foot: 48px; padding-top: 12px; } .is-large::before { top: 12px; }
+  .is-large > li { gap: 16px; padding: 0 16px 0 18px; }
+  .is-large .bk-stand { font-size: 4.1px; }
+  .lx .is-large .bk-lib-text { padding-bottom: 12px; } .lx .is-large .bk-lib-text h3 { font-size: 22px; } .lx .is-large .bk-lib-text > p:not(.bk-lib-facts, .bk-lib-free) { display: none; }
+  .lx .bk-lib-shelf a.bk-lib-go { min-height: 44px; margin-top: 12px; padding: 0 14px; }
+  .bk-lib-shelf.is-small { --zone: 190px; --foot: 122px; padding-top: 22px; grid-template-columns: 1fr 1fr; padding-inline: 6px; } .is-small::before { top: 22px; } .is-small .bk-stand { font-size: 4.2px; top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-stand-in { transition: none; } }

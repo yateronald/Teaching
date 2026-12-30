@@ -8,6 +8,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const site = require('../services/siteSession');
 const certificates = require('../services/learnPathCertificates');
+const books = require('../services/learnBooks');
 const {
     EMPTY_PROGRESS,
     EMPTY_PRACTICE,
@@ -410,6 +411,7 @@ router.delete('/', syncLimit, async (req, res) => {
         await withUserLock(userId, async () => {
             await req.db.run('DELETE FROM learn_user_progress WHERE user_id = $1', [userId]);
             await req.db.run('DELETE FROM learn_activity_events WHERE user_id = $1', [userId]);
+            await books.clear(req.db, userId);
         });
         res.json({ ok: true, progress: EMPTY_PROGRESS, practice: EMPTY_PRACTICE });
     } catch (err) {

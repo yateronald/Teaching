@@ -763,7 +763,12 @@ export function resetProgress() {
   state = EMPTY;
   loadedForKey = k;
   if (k && typeof window !== 'undefined') {
-    try { localStorage.removeItem(k); } catch { /* ignore */ }
+    try {
+      localStorage.removeItem(k);
+      // What this learner left in the books (books/store.ts): the server erases its copy with the progress.
+      const books = `lfwn:book:u${signedInUserId()}:`;
+      Object.keys(localStorage).filter(key => key.startsWith(books)).forEach(key => localStorage.removeItem(key));
+    } catch { /* ignore */ }
   }
   listeners.forEach(l => l());
   notifyProgressReset();

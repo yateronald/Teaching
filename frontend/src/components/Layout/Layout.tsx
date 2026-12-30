@@ -57,6 +57,7 @@ import OrgStateBanner from '../Org/OrgStateBanner';
 import { useTr } from '../../utils/useTr';
 import { apiAsset } from '../../utils/apiAsset';
 import { normalizePortalBranding, portalAntdTheme, shellAccentVars } from '../../utils/portalTheme';
+import { BOOKS_SAMPLE } from '../../learn/books/sample';
 import useMenuFit, { PAGE_RATIO } from './useMenuFit';
 import './Layout.css';
 
@@ -120,6 +121,8 @@ const NAV: Record<Role, NavGroup[]> = {
                 {
                     key: 'folder:online-courses', icon: <CrownOutlined />, label: 'Online courses', children: [
                         { key: '/app/online-courses', icon: <TeamOutlined />, label: 'Learners' },
+                        // With the books themselves (learn/books/sample.ts).
+                        ...(BOOKS_SAMPLE ? [{ key: '/app/online-courses/books', icon: <ReadOutlined />, label: 'Books' }] : []),
                         { key: '/app/online-courses/support', icon: <CustomerServiceOutlined />, label: 'Support', counter: 'support' },
                         { key: '/app/online-courses/feedback', icon: <CommentOutlined />, label: 'Feedback', counter: 'feedback' },
                         { key: '/app/online-courses/offers', icon: <GiftOutlined />, label: 'Special offers' },
@@ -352,6 +355,7 @@ const pageInfo = (pathname: string, role: Role, tr: Tr): PageInfo => {
             return { title: t, ...(parent ? { parent } : {}) };
         }
     }
+    if (p === '/online-courses/books') return { title: 'Books', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (p === '/online-courses/settings') return { title: 'Configuration', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (p === '/online-courses/support') return { title: 'Support', parent: { label: 'Online courses', to: '/app/online-courses' } };
     if (p === '/online-courses/feedback') return { title: 'Feedback', parent: { label: 'Online courses', to: '/app/online-courses' } };

@@ -16,6 +16,7 @@
 //   public/...                   stripped public outlines + filtered audio-manifest/text-audio
 //                                (a lesson: its summary points and words; a practice item: a short introduction)
 //   exams/<id>.json              exam series of Practice (backend/routes/learnSeries.js)
+//   books/<id>.json              the chapters of the interactive books (backend/services/learnBookPages.js)
 //   course-videos.json           which video each course plays (backend/routes/learnVideo.js)
 //   leak-samples.json            sentences of locked courses & practice items checked in dist/
 import fs from 'node:fs';
@@ -25,6 +26,7 @@ import { createServer } from 'vite';
 import { canadaExamQuestions } from './canada-exam-questions.mjs';
 import { createLocalePacks } from './locale/pack.mjs';
 import { packSeries } from './exams/pack.mjs';
+import { packBooks } from './books/pack.mjs';
 
 /** Points that give the answer of an exercise in other words (found by reading them all, 2026-12-25). */
 const GIVEN_IN_OTHER_WORDS = {
@@ -337,6 +339,10 @@ try {
 
   // 4b3. Exam series: the papers go to the server, the site only has their list
   const seriesCount = packSeries(TMP, addSamples);
+
+  // 4b4. The books: every chapter goes to the server, which knows how many are free
+  const books = await packBooks(vite, root, TMP, addSamples);
+  books.voices.forEach(k => lockedKeys.add(k));
 
   // 4c. Dialogues (grouped per theme file)
   const dialogueThemes = fs.readdirSync(path.join(root, 'src/learn/practice/dialogues/content')).filter(f => f.endsWith('.ts')).map(f => f.slice(0, -3));
@@ -727,7 +733,7 @@ try {
   removeDir(`${OUT}.old`);
 
   console.log(`✓ Learn access: ${counts.visitor} lessons open to visitors, ${counts.free} with a free account, ${counts.premium} Premium`);
-  console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${seriesCount} exam series; ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+  console.log(`  Practice: ${practiceCounts.visitor} visitor, ${practiceCounts.free} free, ${practiceCounts.premium} Premium; ${seriesCount} exam series; ${books.books} books (${books.chapters} chapters); ${hidden.size} recordings kept off the public list; ${finalSamples.length} leak samples (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   console.log(`  Summaries: ${noteCounts.points} points shown on ${noteCounts.lessons} locked lessons, ${noteCounts.kept} that give an exercise away kept with the lesson; ${noteCounts.none.length} lessons without a public point${without ? `; ${without} locked items without a sample` : ''}`);
   console.log(`  ${localeReport}`);
 } finally {
@@ -953,6 +959,7 @@ function publicSourceText(visitorLists, rootDir) {
       if (pm && !visitorLists.items.has(`drill:${pm[1]}`)) continue;
       if (/^learn\/practice\/dialogues\/content\/.+\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/(missions|missionSeries[^/]*)\.ts$/.test(rel)) continue;
+      if (/^learn\/books\/[^/]+\/pages\//.test(rel)) continue;
       // The sentences of the verb courses, and the workings of the TCF labs and of the scenes: only locked courses use them.
       if (/^learn\/content\/(verbs\/.+|tcfLab|situation)\.ts$/.test(rel)) continue;
       if (/^learn\/practice\/dictation\/data.*\.ts$/.test(rel)) continue;

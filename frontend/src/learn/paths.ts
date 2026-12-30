@@ -9,6 +9,8 @@
 //   /learn/games/                             /fr/apprendre/jeux/
 //   /learn/games/le-or-la/                    /fr/apprendre/jeux/le-ou-la/
 //   /learn/tcf-canada/level-b2/               /fr/apprendre/tcf-canada/niveau-b2/
+import { BOOKS_HOME, BOOKS_SLUG } from './books/menu';
+import { BOOKS_SAMPLE } from './books/sample';
 import { CATEGORIES, LEARN_BASE, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
 import { collectionBySlug, type LibraryCollection } from './libraryCatalog';
@@ -45,6 +47,11 @@ export const LIBRARY_SLUG: Record<Lang, string> = { en: 'library', fr: 'biblioth
  * back, set both to true.
  */
 export const AI_PARTNER_ENABLED: boolean = false;
+export { BOOKS_SAMPLE };
+export const booksPath = (lang: Lang, book?: string) => `${BOOKS_HOME[lang]}${book ? `${book}/` : ''}`;
+/** « Book progress », beside the books. */
+export const BOOK_PROGRESS_SLUG: Record<Lang, string> = { en: 'progress', fr: 'suivi' };
+export const bookProgressPath = (lang: Lang) => booksPath(lang, BOOK_PROGRESS_SLUG[lang]);
 /** The learner pages that exist right now. */
 export const habitPages = () => (Object.keys(HABIT_SLUG) as HabitPage[]).filter(k => k !== 'conversation' || AI_PARTNER_ENABLED);
 
@@ -96,6 +103,7 @@ export type LearnRoute =
   | { type: 'drills'; lang: Lang; skill: DrillSkill }
   | { type: 'drill'; lang: Lang; drill: DrillMeta }
   | { type: 'exam-series'; lang: Lang; skill: SkillId }
+  | { type: 'books'; lang: Lang; book?: string }
   | { type: 'account'; lang: Lang; page: AccountPage }
   | { type: 'none'; lang: Lang };
 
@@ -106,6 +114,7 @@ export function resolveLearnPath(pathname: string): LearnRoute {
   if (rest.length === 0) return { type: 'hub', lang };
   if (rest.length === 1 && rest[0] === PLACEMENT_SLUG[lang]) return { type: 'placement', lang };
   if (rest.length === 1 && rest[0] === PROGRESS_SLUG[lang]) return { type: 'progress', lang };
+  if (BOOKS_SAMPLE && rest.length <= 2 && rest[0] === BOOKS_SLUG[lang]) return { type: 'books', lang, book: rest[1] };
   if (rest.length === 1) {
     const habit = habitPages().find(k => HABIT_SLUG[k][lang] === rest[0]);
     if (habit) return { type: 'habit', lang, page: habit };

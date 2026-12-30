@@ -145,6 +145,9 @@ async function readTemplate() {
   return kept;
 }
 
+/** Few pages, with a stylesheet of their own: each one has its own critical CSS. */
+const BOOKS = 'books';
+
 /** The kind of a learning page, from its English address: the pages of a kind share their critical CSS. */
 function kindOf(page) {
   const [first, second, third] = page.alternates.en.split('/').filter(Boolean).slice(1);
@@ -152,6 +155,7 @@ function kindOf(page) {
   if (first === 'library') return second ? 'collection' : 'library';
   if (first === 'games') return second ? 'game' : 'games';
   if (first === 'french-level-test') return 'level test';
+  if (first === 'books') return BOOKS;
   if (first === 'path-assessment' || first === 'module-assessment') return 'assessment';
   if (first === 'practice') {
     if (!second) return 'practice';
@@ -413,9 +417,14 @@ async function main() {
   const assets = sheet.length === 1 ? await learnAssets(template) : { css: [], js: [] };
   const links = sheet.length === 1 ? [sheet[0][0], ...assets.css.map(file => sheet[0][0].replace(sheet[0][1], `/${file}`))] : [];
   const scripts = assets.js.map(file => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}">`).join('\n    ');
-  const learnTemplate = links.length
-    ? template.replace(sheet[0][0], () => [scripts, ...links].filter(Boolean).join('\n    '))
-    : template;
+  const templateWith = more => (links.length
+    ? template.replace(sheet[0][0], () => [scripts, ...links, ...more].filter(Boolean).join('\n    '))
+    : template);
+  const learnTemplate = templateWith([]);
+  // The books are a download of their own inside the learning space.
+  const booksTemplate = learn.some(page => kindOf(page) === BOOKS)
+    ? templateWith((await fs.readdir(path.join(dist, 'assets'))).filter(f => /^BooksPage-[\w-]+\.css$/.test(f)).map(f => sheet[0][0].replace(sheet[0][1], `/assets/${f}`)))
+    : learnTemplate;
 
   const fullBeasties = process.env.PRERENDER_FULL_BEASTIES === '1' || !links.length;
   const kinds = new Map();
@@ -428,6 +437,7 @@ async function main() {
     // Every page of a kind counts, also when only some are rendered: a test gives the pages of a real build.
     for (const page of allLearn) {
       const name = kindOf(page);
+      if (name === BOOKS) continue;
       if (!kinds.has(name)) kinds.set(name, new LearnKind(name));
       kinds.get(name).pages.push(page);
     }
@@ -447,7 +457,7 @@ async function main() {
   });
   const learnJobs = learn.map(page => ({ path: page.path, file: fileFor(page.path), page }));
   /** A learning page whose kind has no template: its own critical CSS, computed like a public page's. */
-  const alone = job => ({ ...job, make: () => toHtml(learnTemplate, splitHead(draw(job.page)), job.page, job.path) });
+  const alone = job => ({ ...job, make: () => toHtml(kindOf(job.page) === BOOKS ? booksTemplate : learnTemplate, splitHead(draw(job.page)), job.page, job.path) });
 
   const allJobs = [...publicJobs, ...learnJobs];
   const total = allJobs.length;
@@ -537,8 +547,8 @@ async function main() {
     await writeAlone(fullBeasties ? [...publicJobs, ...learnJobs.map(alone)] : publicJobs);
     await templates;
     if (!fullBeasties) {
-      const own = learnJobs.filter(job => !kinds.get(kindOf(job.page)).template);
-      let left = learnJobs.filter(job => kinds.get(kindOf(job.page)).template);
+      const own = learnJobs.filter(job => !kinds.get(kindOf(job.page))?.template);
+      let left = learnJobs.filter(job => kinds.get(kindOf(job.page))?.template);
       left = await writeLearn(left);
       // The few pages with something of their own became models too: their kind is computed again for them.
       if (left.length) {

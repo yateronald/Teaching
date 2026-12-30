@@ -14,6 +14,7 @@ const site = require('../services/siteSession');
 const { reaches } = require('../services/learnAccess');
 const { getMode } = require('../services/learnMode');
 const texts = require('../services/learnTexts');
+const bookPages = require('../services/learnBookPages');
 
 const router = express.Router();
 
@@ -131,6 +132,32 @@ router.get('/content/practice/:kind/:id', site.siteAuth(), perAccount, async (re
         textAudio: item.textAudio || null,
         ...(language ? { texts: texts.practiceTexts(readPack, language, kind, id) } : {}),
     });
+});
+
+// The interactive books: how many chapters of each one are free.
+router.get('/content/books', async (req, res) => {
+    setPrivateHeaders(res, await getMode(req.db, { fresh: true }));
+    return res.json(await bookPages.publicFree(req.db));
+});
+
+// One book: the chapters this reader may open, and what may be said of the others. Nobody
+// reads without an account, not even a free chapter: a visitor has the description page.
+router.get('/content/books/:id', site.siteAuth({ required: true }), perAccount, async (req, res) => {
+    const [mode, settings] = await Promise.all([getMode(req.db, { fresh: true }), bookPages.getSettings(req.db)]);
+    setPrivateHeaders(res, mode);
+    const id = String(req.params.id || '');
+    let book;
+    try {
+        book = bookPages.load(id);
+    } catch (err) {
+        console.error('[learn-content] a book is unreadable:', err.message);
+        return res.status(503).json({ error: 'Please try again in a moment.', code: 'UNAVAILABLE' });
+    }
+    if (!book) return res.status(404).json({ error: 'Not found', code: 'NOT_FOUND' });
+    req.db.run('INSERT INTO learn_content_log (user_id, item) VALUES ($1, $2)', [req.siteUser.id, `book:${id}`])
+        .catch(err => console.error('[learn-content] log failed:', err.message));
+    const level = mode === 'free' ? 'premium' : req.siteAccess.level;
+    return res.json(bookPages.forReader(book, { free: bookPages.freeOf(settings, id), all: reaches(level, 'premium') }));
 });
 
 // The words of a review and the questions of a quiz come from many lessons at

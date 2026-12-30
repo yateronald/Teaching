@@ -161,8 +161,14 @@
   .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
   .ws-nav-label:first-child { display: none; }
 }
+/* With the group « Books » (two lines and a name more), the names give way sooner, and the lines may get a little thinner. */
+@container ws-nav (max-height: 735px) {
+  .ws-nav:has(> [data-tour=books]) > .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
+  .ws-nav:has(> [data-tour=books]) > .ws-nav-label:first-child { display: none; }
+}
 /* 15 lines since « Certificates » has its own (2026-12-21): they may get a little thinner, so the list still fits down to about 520 px. */
 @media (max-height: 720px) { .ws-frame > .ws-side { --ws-item-min: clamp(21px, 6dvh - 12px, 28px); --ws-item-gap: 1px; } }
+@media (max-height: 760px) { .ws-frame > .ws-side:has([data-tour=books]) { --ws-item-min: 20px; } }
 /* 3. With both cards, the way to the other platform becomes a square button beside the paid plans. */
 @media (max-height: 680px) {
   :is(.ws-frame:not(.is-mini) > .ws-side, .ws-drawer .ws-side) .ws-side-cards:has(.ws-upgrade):has(.ws-switch) { grid-template-columns: auto minmax(0, 1fr); }
@@ -273,6 +279,10 @@
   .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
   .ws-nav-label:first-child { display: none; }
 }
+@container ws-drawer-nav (max-height: 780px) {
+  .ws-nav:has(> [data-tour=books]) > .ws-nav-label { height: 1px; margin: var(--ws-div-gap) 12px; padding: 0; background: var(--ws-line); font-size: 0; line-height: 0; }
+  .ws-nav:has(> [data-tour=books]) > .ws-nav-label:first-child { display: none; }
+}
 .ws-frame .ws-drawer .ws-side .ws-foot > :is(a,button) { height: 46px; }
 /* 15 lines since « Certificates » has its own (2026-12-21): on the shorter phones they may go a little under 32 px, so the drawer still fits. */
 @media (max-height: 800px) {
@@ -282,6 +292,7 @@
   .ws-drawer .ws-side .ws-side-cards:has(.ws-upgrade) .ws-switch { width: auto; padding: 5px; }
   .ws-drawer .ws-side .ws-side-cards:has(.ws-upgrade) .ws-switch-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+@media (max-height: 900px) { .ws-drawer .ws-side:has([data-tour=books]) { --ws-item-min: 19px; } }
 /* A phone held sideways: the whole drawer scrolls, as one page. */
 @media (max-height: 480px) {
   .ws-drawer .ws-side { display: block; overflow-y: auto; }

@@ -38,8 +38,12 @@ export default function learnAccess() {
       if (!enabled) config.logger.warn('[learn-access] learn-private/ not found: every lesson is open in this dev server. Run `node scripts/learn-pack.mjs` to see the locks.');
     },
     load(id) {
-      if (!enabled) return null;
       const file = id.split('?')[0].replace(/\\/g, '/');
+      // The chapters of the books come from the server only (scripts/books/pack.mjs).
+      if (/\/src\/learn\/books\/[^/]+\/pages\//.test(file)) {
+        throw new Error(`${file} is a chapter of a book: the website must not import it, or everyone could download it.`);
+      }
+      if (!enabled) return null;
 
       const course = /\/src\/learn\/content\/courses\/([a-z0-9-]+)\.ts$/.exec(file);
       if (course) {

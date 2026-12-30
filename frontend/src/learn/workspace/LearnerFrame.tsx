@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   BarChartOutlined, BookOutlined, CloseOutlined, CommentOutlined, CompassOutlined, CreditCardOutlined, CrownFilled,
   CustomerServiceOutlined, DashboardOutlined, EllipsisOutlined, FileDoneOutlined, FireFilled, GlobalOutlined, HomeOutlined,
-  LeftOutlined, LoadingOutlined, MenuOutlined, QuestionCircleOutlined, ReloadOutlined, SafetyCertificateOutlined, SearchOutlined,
+  LeftOutlined, LineChartOutlined, LoadingOutlined, MenuOutlined, QuestionCircleOutlined, ReadOutlined, ReloadOutlined, SafetyCertificateOutlined, SearchOutlined,
   SettingOutlined, StarOutlined, SwapOutlined, TrophyOutlined, VideoCameraOutlined,
 } from '@ant-design/icons';
 import { BRAND_LOGO, LANDING, PATHS } from '../../components/Landing/landingContent';
@@ -21,7 +21,7 @@ import { GlobalSearchModal } from '../components/AcademyBar';
 import { useFeedbackPrompt } from '../feedback/usePrompt';
 import { gamesPath } from '../games/meta';
 import { useHabits } from '../habits/store';
-import { habitPath, hubPath, progressPath, resolveLearnPath } from '../paths';
+import { BOOKS_SAMPLE, BOOK_PROGRESS_SLUG, bookProgressPath, booksPath, habitPath, hubPath, progressPath, resolveLearnPath } from '../paths';
 import { practicePath } from '../practice/meta';
 import { OPEN_SEARCH_EVENT } from '../studyPath/searchIndex';
 import { useMeetingSummary } from '../meetings/store';
@@ -118,6 +118,11 @@ export function LearnerFrame({ lang, alternates, children }: {
     { key: 'practice', to: practicePath(lang), label: c.practice, icon: <CustomerServiceOutlined /> },
     { key: 'games', to: gamesPath(lang), label: c.games, icon: <TrophyOutlined /> },
   ];
+  // The books: the library, and what the learner has read and written in them.
+  const books: Entry[] = BOOKS_SAMPLE ? [
+    { key: 'books', to: booksPath(lang), label: c.books, icon: <ReadOutlined /> },
+    { key: 'bookProgress', to: bookProgressPath(lang), label: c.bookProgress, icon: <LineChartOutlined /> },
+  ] : [];
   // The exam (TCF): practice in the four skills, and the learner's exam dashboard.
   const exam: Entry[] = [
     { key: 'examPractice', to: habitPath('examPractice', lang), label: c.examPractice, icon: <FileDoneOutlined /> },
@@ -152,6 +157,7 @@ export function LearnerFrame({ lang, alternates, children }: {
       case 'library': case 'library-collection': case 'category': case 'level': case 'course': case 'lesson': case 'final': return 'courses';
       case 'module-assessment': case 'path-assessment': case 'placement': return 'path';
       case 'game': case 'games': return 'games';
+      case 'books': return route.book === BOOK_PROGRESS_SLUG[lang] ? 'bookProgress' : 'books';
       case 'account': return route.page === 'subscription' ? 'subscription' : 'settings';
       case 'progress': return hash === '#certificates' ? 'certificates' : 'progress';
       case 'habit': return ['points', 'examPractice', 'examDashboard', 'support', 'feedback', 'meetings'].includes(route.page) ? route.page
@@ -271,6 +277,8 @@ export function LearnerFrame({ lang, alternates, children }: {
       <nav className="ws-nav" aria-label={c.menu}>
         <p className="ws-nav-label">{c.learnGroup}</p>
         {learn.map(item)}
+        {books.length > 0 && <p className="ws-nav-label">{c.books}</p>}
+        {books.map(item)}
         <p className="ws-nav-label">{c.examGroup}</p>
         {exam.map(item)}
         <p className="ws-nav-label">{c.myGroup}</p>

@@ -13,6 +13,7 @@ import LegalEntry from './legal/entry';
 // The free courses (/learn/, /fr/apprendre/): a doorway here, the space itself
 // downloads on demand (src/learn/entry.tsx).
 import LearnEntry from './learn/entry';
+import { BOOKS_SAMPLE } from './learn/books/sample';
 // The offers page (live campaigns): pre-rendered like the other public pages.
 import OffersPage from './promo/OffersPage';
 import EmailFormPage from './promo/EmailFormPage';
@@ -76,6 +77,7 @@ const Companies = lazy(() => import('./components/Admin/Companies/Companies'));
 // The website's courses: website learners, website access and Premium (activated by hand)
 const OnlineLearners = lazy(() => import('./components/Admin/Learners/OnlineLearners'));
 const OnlineCoursesSettings = lazy(() => import('./components/Admin/Learners/OnlineCoursesSettings'));
+const BooksAdmin = BOOKS_SAMPLE ? lazy(() => import('./components/Admin/Learners/BooksAdmin')) : null;
 // The learners' tickets and their feedback on the platform
 const SupportDesk = lazy(() => import('./components/Admin/Learners/help/SupportDesk'));
 const FeedbackInbox = lazy(() => import('./components/Admin/Learners/help/FeedbackInbox'));
@@ -255,6 +257,7 @@ export function SiteRoutes() {
 
                 <Route path="companies" element={<ProtectedRoute requiredRole="admin"><Companies /></ProtectedRoute>} />
                 <Route path="online-courses" element={<ProtectedRoute requiredRole="admin"><OnlineLearners /></ProtectedRoute>} />
+                {BooksAdmin && <Route path="online-courses/books" element={<ProtectedRoute requiredRole="admin"><BooksAdmin /></ProtectedRoute>} />}
                 <Route path="online-courses/settings" element={<ProtectedRoute requiredRole="admin"><OnlineCoursesSettings /></ProtectedRoute>} />
                 <Route path="online-courses/support" element={<ProtectedRoute requiredRole="admin"><SupportDesk /></ProtectedRoute>} />
                 <Route path="online-courses/feedback" element={<ProtectedRoute requiredRole="admin"><FeedbackInbox /></ProtectedRoute>} />

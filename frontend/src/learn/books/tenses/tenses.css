@@ -1,0 +1,50 @@
+/* The scenes that only « Un temps pour tout » has (scenes.tsx). In em, the unit of the page. */
+.bk-scene-box > .bk-tabs { padding: .45em 0 .1em; }
+.bk-scene-text { text-align: center; padding: .35em 0 0; } .bk-scene-text > p:first-child { font-size: 1.24em; line-height: 1.3; }
+
+.bk-plate-hand text, .bk-first-then .bk-hand { font-family: var(--bk-hand); font-weight: 600; }
+.bk-station { display: block; width: 100%; }
+.bk-station-train { transition: transform 1.1s cubic-bezier(.5, 0, .6, 1); } .bk-station-wind, .bk-station-left { opacity: 0; transition: opacity .4s .5s; }
+.bk-station.is-going .bk-station-train { transform: translateX(118px); } .bk-station.is-going .bk-station-wind { opacity: .8; }
+.bk-station.is-gone .bk-station-train { transform: translateX(350px); } .bk-station.is-gone .bk-station-left { opacity: 1; }
+.bk-first-then { display: block; width: 76%; margin: .4em auto 0; }
+
+.bk-oldpage { background: #fffbf0; border: 1px solid #dccba0; box-shadow: 0 .12em .5em #3a240c1a; padding: 1em 1.2em .8em; }
+.bk-oldpage > div p { font-size: 1.12em; line-height: 1.72; } .bk-oldpage > div p + p { padding-top: .5em !important; }
+.bk-room .bk-oldpage .bk-verb.is-said { color: var(--now); border-bottom-color: var(--now); background: none; }
+.bk-oldpage-foot { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .2em 1em; border-top: 1px solid #dccba0; margin-top: .8em !important; padding-top: .55em !important; } .bk-oldpage-foot > span { font-size: .86em; color: var(--ink-2); }
+
+.bk-soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .9em; }
+.bk-room .bk-soon > button { display: block; text-align: center; font: 400 1em/1.3 var(--bk-serif); color: var(--ink); } .bk-soon > button > span { display: block; } .bk-soon svg { display: block; width: 100%; }
+.bk-soon small { display: block; font-style: italic; color: var(--ink-2); padding: .4em 0 .1em; } .bk-soon .bk-en { padding-top: .1em; }
+.bk-soon > button:hover .bk-frame-art { border-color: var(--tone); box-shadow: 0 0 0 1px var(--tone); }
+
+.bk-saturday-at { display: flex; align-items: center; justify-content: center; gap: .8em; padding: .7em 0 .5em; } .bk-saturday-at svg { width: 5em; } .bk-saturday-at p { font-size: 1.3em; }
+.bk-saturday ul { list-style: none; border-top: 1px solid var(--rule); }
+.bk-saturday li { display: grid; grid-template-columns: 1.5em 1fr; gap: .6em; padding: .34em 0; border-bottom: 1px solid #d9c9a2; line-height: 1.3; } .bk-saturday li > svg { width: 1.5em; overflow: visible; margin-top: .1em; }
+.bk-saturday li small { display: block; color: var(--ink-2); } .bk-saturday li:not(.is-done) b { color: var(--ink-2); font-weight: 400; }
+
+.bk-ifs-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .8em; }
+.bk-room .bk-ifs-doors button { text-align: center; font: 400 .98em/1.4 var(--bk-serif); color: var(--ink-2); padding: .4em 0 .3em; border-bottom: 2px solid #0000; } .bk-ifs-doors svg { display: block; width: 5.6em; margin: 0 auto .3em; opacity: .5; transition: opacity .2s; }
+.bk-room .bk-ifs-doors button:is(:hover, [aria-pressed='true']) { color: var(--ink); } .bk-room .bk-ifs-doors [aria-pressed='true'] { border-bottom-color: var(--ink); } .bk-ifs-doors button:is(:hover, [aria-pressed='true']) svg { opacity: 1; }
+.bk-ifs-text { background: #fffbf0; border: 1px solid #dccba0; padding: .7em 1em .6em; margin: .7em 0 .4em; } .bk-ifs-text > p:not(.bk-en) { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 1.22em; line-height: 1.45; } .bk-ifs-text small { font-size: .66em; font-style: italic; color: var(--ink-2); white-space: nowrap; } .bk-ifs-text .bk-en { padding-top: .3em !important; }
+
+.bk-que { display: grid; grid-template-columns: minmax(0, 1fr) 7.8em; gap: .4em 1em; align-items: center; } .bk-que-door { width: 100%; display: block; }
+.bk-que-list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+.bk-room .bk-que-list button { font: 400 .97em/2 var(--bk-serif); color: var(--ink); border-bottom: 1px solid #d9c9a2; padding: 0 .3em; white-space: nowrap; } .bk-room .bk-que-list button:not([aria-pressed='true']):hover { background: #fff8; } .bk-room .bk-que-list [aria-pressed='true'] { background: var(--tone); color: #fff; }
+.bk-que-text { grid-column: 1 / -1; text-align: center; } .bk-que-text > p:first-child { font-size: 1.4em; line-height: 1.35; } .bk-que-text .bk-scene-say { padding-top: .2em !important; }
+
+.bk-every-verbs { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; gap: 0 .3em; } .bk-room .bk-every-verbs button { font: italic .96em/1.75 var(--bk-serif); color: var(--ink-2); border-bottom: 2px solid #0000; text-align: center; } .bk-room .bk-every-verbs button:hover { color: var(--ink); } .bk-room .bk-every-verbs [aria-pressed='true'] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+.bk-every table { width: 100%; border-collapse: collapse; margin-top: .3em !important; } .bk-every :is(td, th) { border-bottom: 1px solid #e2d5b0; padding: .2em 0 !important; line-height: 1.3; text-align: left; } .bk-every tr:last-child > * { border-bottom: 0; }
+.bk-every td:first-child { width: 2.4em; font: 400 .86em/1.3 var(--bk-display); color: var(--tone); } .bk-every th { font-weight: 400; font-size: .9em; color: var(--ink-2); padding-right: .6em !important; } .bk-every td:last-child { width: 58%; }
+
+.bk-hour:has(path[stroke='currentColor']) { color: #8f8263; } .bk-hour.is-lit:has(path[stroke='currentColor']) h3 { color: var(--ink); } .bk-hour.is-lit svg:has(path[stroke='currentColor']) { color: var(--now); }
+
+.bk-room .is-spread .bk-toc-line { line-height: 1.52; }
+
+/* One page at a time */
+.is-single .bk-soon { gap: 0 .5em; font-size: .92em; }
+.is-single .bk-que { grid-template-columns: 1fr 6.4em; gap: .4em .7em; } .is-single .bk-que-list { grid-template-columns: 1fr; } .is-single .bk-que-list button { line-height: 1.72; }
+.is-single .bk-ifs-doors svg { width: 4.6em; } .is-single .bk-ifs-doors button { font-size: .88em; } .is-single .bk-ifs-text > p:not(.bk-en) { font-size: 1.1em; flex-wrap: wrap; gap: 0 .8em; }
+.is-single .bk-every-verbs { grid-template-columns: repeat(5, auto); } .is-single .bk-every th { font-size: .83em; } .is-single .bk-every :is(td, th) { padding: .13em 0 !important; }
+@media (prefers-reduced-motion: reduce) { .bk-station-train { transition: none; } }

@@ -9,6 +9,7 @@ import 'package:mobile/core/auth/token_storage.dart';
 import 'package:mobile/features/admin/common/admin_nav.dart';
 import 'package:mobile/features/admin/demo_requests/demo_detail_panel.dart';
 import 'package:mobile/features/admin/online_courses/free_trial_panel.dart';
+import 'package:mobile/features/admin/online_courses/books_screen.dart';
 import 'package:mobile/features/admin/online_courses/online_config_screen.dart';
 import 'package:mobile/features/admin/online_courses/online_certificates_tab.dart';
 import 'package:mobile/features/admin/online_courses/online_points_tab.dart';
@@ -368,6 +369,34 @@ class _FakeOnlineApi extends ApiClient {
     },
   };
 
+  /// The usual number of free chapters, and the books that have their own.
+  int _usualFree = 1;
+  final Map<String, int> _ownFree = {};
+
+  Map<String, dynamic> _books() {
+    Map<String, dynamic> book(String id, String title, int exercises, List<String> names) => {
+          'id': id,
+          'title': title,
+          'exercises': exercises,
+          'chapters': [
+            for (final (i, name) in names.indexed) {'id': '$id$i', 'mark': '${i + 1}', 'name': name},
+          ],
+          'own': _ownFree[id],
+          'free': _ownFree[id] ?? _usualFree,
+          'updated_at': _ownFree.containsKey(id) ? '2026-12-30T10:00:00Z' : null,
+          'updated_by': _ownFree.containsKey(id) ? 'Yao Maxime' : null,
+        };
+    return {
+      'mode': _mode,
+      'max': 99,
+      'usual': {'free': _usualFree, 'updated_at': null, 'updated_by': null},
+      'books': [
+        book('un-temps-pour-tout', 'Un temps pour tout', 46, ['Le présent', 'Le passé récent', 'Le passé composé', 'L’imparfait', 'Le plus-que-parfait']),
+        book('tcf-canada-ecrit', 'TCF Canada, Expression écrite', 97, ['The test at a glance', 'The method', 'Twelve messages']),
+      ],
+    };
+  }
+
   Response<T> _ok<T>(String path, dynamic data) => Response<T>(requestOptions: RequestOptions(path: path), statusCode: 200, data: data as T);
 
   @override
@@ -380,6 +409,7 @@ class _FakeOnlineApi extends ApiClient {
     if (bare == '/admin/learners/billing') {
       return _ok<T>(path, _billing());
     }
+    if (bare == '/admin/learners/books') return _ok<T>(path, _books());
     return _ok<T>(path, _routes[bare] ?? <String, dynamic>{});
   }
 
@@ -396,6 +426,18 @@ class _FakeOnlineApi extends ApiClient {
     if (path == '/admin/learners/mode' && data is Map) {
       _mode = '${data['mode']}';
       return _ok<T>(path, {'mode': _mode, 'updated_at': '2026-11-24T12:30:00Z', 'updated_by': 'Yao Maxime'});
+    }
+    if (path.startsWith('/admin/learners/books') && data is Map) {
+      final free = data['free'] as int?;
+      final id = path.substring('/admin/learners/books'.length).replaceFirst('/', '');
+      if (id.isEmpty) {
+        _usualFree = free!;
+      } else if (free == null) {
+        _ownFree.remove(id);
+      } else {
+        _ownFree[id] = free;
+      }
+      return _ok<T>(path, _books());
     }
     if (path == '/admin/learners/trial' && data is Map) {
       return _ok<T>(path, {..._trial, 'config': data, 'updated_at': '2026-12-21T10:00:00Z', 'updated_by': 'Yao Maxime'});
@@ -476,6 +518,66 @@ void main() {
     expect(api.sent['/admin/learners/mode'], {'mode': 'premium'});
     expect(tester.takeException(), isNull);
   });
+
+  for (final size in [const Size(360, 780), const Size(1200, 900)]) {
+    for (final lang in ['en', 'fr']) {
+      testWidgets('Books: each book is given its own setting, or follows the usual one ($lang, ${size.width.round()})', (tester) async {
+        final fr = lang == 'fr';
+        final api = await _show(tester, const OnlineBooksScreen(), size: size, lang: lang);
+        final usual = fr ? 'Habituel (premier chapitre gratuit)' : 'Usual setting (first chapter free)';
+        final one = fr ? 'Premier chapitre gratuit' : 'First chapter free';
+        final two = fr ? '2 premiers chapitres gratuits' : 'First 2 chapters free';
+        final whole = fr ? 'Livre entier gratuit' : 'Whole book free';
+        final save = fr ? 'Enregistrer' : 'Save';
+
+        Future<void> press(Finder f) async {
+          await tester.ensureVisible(f);
+          await tester.pumpAndSettle();
+          await tester.tap(f);
+          await tester.pumpAndSettle();
+        }
+
+        Future<void> choose(Finder list, String option) async {
+          await press(list);
+          await press(find.text(option).last);
+        }
+
+        final scroll = find.byType(Scrollable).first;
+        await tester.scrollUntilVisible(find.text(fr ? 'Gratuit : Le présent. 4 chapitres avec un forfait.' : 'Free: Le présent. 4 chapters with a plan.'), 120, scrollable: scroll);
+
+        // The first book, whole: shown at once, sent only with Save.
+        await choose(find.text(usual).first, whole);
+        expect(find.text(fr ? 'Les 5 chapitres sont ouverts à tous les comptes, sans forfait.' : 'Every account can read all 5 chapters, without a plan.'), findsOneWidget);
+        expect(api.sent.keys.where((k) => k.startsWith('/admin/learners/books')), isEmpty);
+        await press(find.text(fr ? 'Annuler' : 'Cancel'));
+        expect(find.text(save), findsNothing);
+        expect(find.text(whole), findsNothing);
+
+        await choose(find.text(usual).first, whole);
+        await press(find.text(save));
+        expect(api.sent['/admin/learners/books/un-temps-pour-tout'], {'free': 99});
+        expect(find.text(save), findsNothing);
+        expect(find.textContaining('Yao Maxime'), findsOneWidget);
+
+        // The other one still follows the usual setting, which changes for it alone.
+        await tester.pump(const Duration(seconds: 6));
+        await tester.drag(scroll, const Offset(0, 2000));
+        await tester.pumpAndSettle();
+        await choose(find.text(one).first, two);
+        await press(find.text(save));
+        expect(api.sent['/admin/learners/books'], {'free': 2});
+        await tester.scrollUntilVisible(find.text(fr ? 'Gratuit : The test at a glance, The method. 1 chapitre avec un forfait.' : 'Free: The test at a glance, The method. 1 chapter with a plan.'), 120, scrollable: scroll);
+
+        // Back to the usual setting: null is sent.
+        await tester.pump(const Duration(seconds: 6));
+        await choose(find.text(whole).first, fr ? 'Habituel (2 premiers chapitres gratuits)' : 'Usual setting (first 2 chapters free)');
+        await press(find.text(save));
+        expect(api.sent['/admin/learners/books/un-temps-pour-tout'], {'free': null});
+        expect(tester.takeException(), isNull);
+        await tester.pump(const Duration(seconds: 6));
+      });
+    }
+  }
 
   testWidgets('Configuration is a screen of the menu: same settings, no side panel, and it leads to the tabs', (tester) async {
     for (final lang in ['en', 'fr']) {

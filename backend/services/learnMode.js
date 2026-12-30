@@ -122,6 +122,6 @@ async function modeInfo(db) {
 }
 
 module.exports = {
-    MODES, DEFAULT_MODE, getMode, isFreeForAll, contentLevel, setMode,
+    MODES, DEFAULT_MODE, ensureTable, getMode, isFreeForAll, contentLevel, setMode,
     getExamSalesEnabled, setExamSalesEnabled, modeInfo,
 };

@@ -9,6 +9,7 @@ import 'package:mobile/core/auth/token_storage.dart';
 import 'package:mobile/core/localization/app_locale_notifier.dart';
 import 'package:mobile/core/realtime/socket_service.dart';
 import 'package:mobile/features/admin/common/admin_nav.dart';
+import 'package:mobile/features/admin/online_courses/books_screen.dart';
 import 'package:mobile/features/admin/online_courses/feedback_screen.dart';
 import 'package:mobile/features/admin/online_courses/offers/offers_screen.dart';
 import 'package:mobile/features/admin/online_courses/online_billing_tab.dart';
@@ -97,10 +98,11 @@ Widget _shown(WidgetTester tester) {
 
 int _shownIndex(WidgetTester tester) => tester.widget<IndexedStack>(find.byType(IndexedStack).first).index!;
 
-/// The five lines under "Online courses", in the order of the website's menu:
+/// The six lines under "Online courses", in the order of the website's menu:
 /// position, name in the menu (en, fr), name in the bar above the screen (en, fr), the screen.
 final _lines = <(int, String, String, String, String, bool Function(Widget))>[
   (AdminTab.onlineCourses, 'Learners', 'Apprenants', 'Online courses', 'Cours en ligne', (w) => w is OnlineCoursesScreen),
+  (AdminTab.onlineBooks, 'Books', 'Livres', 'Books', 'Livres', (w) => w is OnlineBooksScreen),
   (AdminTab.support, 'Support', 'Support', 'Learner support', 'Support apprenants', (w) => w is SupportScreen),
   (AdminTab.feedback, 'Feedback', 'Avis', 'Learner feedback', 'Avis des apprenants', (w) => w is FeedbackScreen),
   (AdminTab.specialOffers, 'Special offers', 'Offres spéciales', 'Special offers', 'Offres spéciales', (w) => w is SpecialOffersScreen),
@@ -147,7 +149,7 @@ void main() {
     });
   }
 
-  testWidgets('on a phone, the five lines come in the order of the website, under the name that folds', (tester) async {
+  testWidgets('on a phone, the six lines come in the order of the website, under the name that folds', (tester) async {
     await _admin(tester, const Size(360, 780));
     await tester.tap(find.text('Menu'));
     await tester.pumpAndSettle();

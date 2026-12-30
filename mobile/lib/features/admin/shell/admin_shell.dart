@@ -22,6 +22,7 @@ import '../exam_prep/exam_prep_screen.dart';
 import '../marketing/marketing_screen.dart';
 import '../meetings/admin_meetings_screen.dart';
 import '../monitoring/monitoring_screen.dart';
+import '../online_courses/books_screen.dart';
 import '../online_courses/feedback_screen.dart';
 import '../online_courses/offers/offers_screen.dart';
 import '../online_courses/online_config_screen.dart';
@@ -56,7 +57,7 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     SpaceSection('account', (lang) => AppTranslations.tr('nav_account', lang: lang)),
   ];
 
-  /// "Online courses" folds its five screens under one name, as on the website.
+  /// "Online courses" folds its six screens under one name, as on the website.
   static final _groups = [
     SpaceNavGroup('online', icon: Icons.workspace_premium_outlined, label: _t('Cours en ligne', 'Online courses')),
   ];
@@ -78,6 +79,13 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       group: 'online',
       menuLabel: _t('Apprenants', 'Learners'),
       badge: (ref) => ref.watch(openOnlineRequestsProvider),
+    ),
+    SpaceNavItem(
+      section: 'management',
+      icon: Icons.menu_book_outlined,
+      label: _t('Livres', 'Books'),
+      group: 'online',
+      visible: (ref) => booksSample,
     ),
     SpaceNavItem(
       section: 'management',
@@ -245,24 +253,25 @@ class _AdminShellState extends ConsumerState<AdminShell> {
         const UsersScreen(), // 1
         const CompaniesScreen(), // 2
         OnlineCoursesScreen(onNavigate: navigate), // 3
-        const SupportScreen(), // 4
-        const FeedbackScreen(), // 5
-        const SpecialOffersScreen(), // 6
-        OnlineConfigScreen(onNavigate: navigate), // 7
-        const BatchesScreen(), // 8
-        const DemoRequestsScreen(), // 9
-        const AdminMeetingsScreen(), // 10
-        const AdminCalendarScreen(), // 11
-        const MarketingScreen(), // 12
-        const EmailsScreen(), // 13
-        TimetableScreen(onNavigate: navigate), // 14
-        const AttendanceScreen(), // 15
-        const AdminResourcesScreen(), // 16
-        const AdminExamPrepScreen(), // 17
-        const MonitoringScreen(), // 18, only reachable with the monitoring key
-        const AiEngineScreen(), // 19
-        const AdminSettingsScreen(), // 20
-        const ProfileSettingsScreen(), // 21
+        const OnlineBooksScreen(), // 4
+        const SupportScreen(), // 5
+        const FeedbackScreen(), // 6
+        const SpecialOffersScreen(), // 7
+        OnlineConfigScreen(onNavigate: navigate), // 8
+        const BatchesScreen(), // 9
+        const DemoRequestsScreen(), // 10
+        const AdminMeetingsScreen(), // 11
+        const AdminCalendarScreen(), // 12
+        const MarketingScreen(), // 13
+        const EmailsScreen(), // 14
+        TimetableScreen(onNavigate: navigate), // 15
+        const AttendanceScreen(), // 16
+        const AdminResourcesScreen(), // 17
+        const AdminExamPrepScreen(), // 18
+        const MonitoringScreen(), // 19, only reachable with the monitoring key
+        const AiEngineScreen(), // 20
+        const AdminSettingsScreen(), // 21
+        const ProfileSettingsScreen(), // 22
       ],
     );
   }

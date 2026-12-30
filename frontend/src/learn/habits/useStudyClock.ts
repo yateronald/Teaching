@@ -56,11 +56,15 @@ function claim(now: number): boolean {
   return true;
 }
 
+const hearers = new Set<(seconds: number) => void>();
+/** Also told of each piece of study time that is counted: an open book adds it to its own (books/store.ts). */
+export function onStudied(fn: (seconds: number) => void) { hearers.add(fn); }
+
 function flush() {
   const s = Math.floor(pending);
   if (s <= 0) return;
   pending -= s;
-  try { addStudySeconds(s); } catch { /* never break the page */ }
+  try { addStudySeconds(s); hearers.forEach(fn => fn(s)); } catch { /* never break the page */ }
 }
 
 function tick() {

@@ -2,12 +2,15 @@
 // registered up front, and the list of learning pages is produced for the
 // pre-render and the sitemap.
 import LearnApp from './LearnApp';
+import BooksPage from './books/BooksPage';
+import { bookPath, CATALOG } from './books/catalog';
+import { books } from './books/load';
 import { setLearnApp } from './entry';
 import { registerLessons, registerPlacement } from './content/registry';
 import { PLACEMENT } from './content/placement';
 import { CATEGORIES, categoryPath } from './categories';
 import { COURSES, coursePath } from './catalog';
-import { finalPath, habitPages, habitPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, moduleAssessmentPath, pathAssessmentPath, placementPath, progressPath } from './paths';
+import { BOOKS_SAMPLE, bookProgressPath, booksPath, finalPath, habitPages, habitPath, hubPath, lessonPath, libraryCollectionPath, libraryPath, moduleAssessmentPath, pathAssessmentPath, placementPath, progressPath } from './paths';
 import { canadaExamModules } from './studyPath/canadaExamTracks';
 import { STUDY_GOALS } from './studyPath/types';
 import { ALL_LIBRARY_COLLECTIONS } from './libraryCatalog';
@@ -52,6 +55,7 @@ export interface LearnPage { path: string; lang: Lang; alternates: Record<Lang, 
 
 export function prepareLearn(): string[] {
   setLearnApp(LearnApp);
+  books.Page = BooksPage;
   registerPlacement(PLACEMENT);
   const warnings: string[] = [];
   for (const [file, mod] of Object.entries(modules)) {
@@ -175,5 +179,11 @@ export function learnPages(): LearnPage[] {
   (['grammar', 'vocabulary'] as const).forEach(skill => both(l => drillsPath(skill, l), '0.8'));
   DRILLS.forEach(d => both(l => drillPath(d, l), '0.7'));
   SKILLS.forEach(s => both(l => seriesListPath(s.id, l), '0.7'));
+  // The books: their descriptions. What a learner has read in them is their own space.
+  if (BOOKS_SAMPLE) {
+    both(booksPath, '0.8');
+    CATALOG.forEach(b => both(l => bookPath(l, b), '0.8'));
+    both(bookProgressPath, '0.1', false, true);
+  }
   return pages;
 }

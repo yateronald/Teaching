@@ -1,0 +1,622 @@
+// Task 3: ten debates, and the example of the method. The French comes from the guide « TCF Canada, Expression écrite ».
+import type { Debate, Theme } from '../../types';
+
+export const EXAMPLE: Debate = {
+  id: 't3-0', n: 0, title: ['La semaine de quatre jours', 'The four-day week'],
+  question: ['La semaine de quatre jours : faut-il la généraliser ?', 'The four-day week: should it become the rule?'],
+  docs: [
+    { text: [
+      ['« Depuis que mon entreprise est passée à la semaine de quatre jours, ma vie a changé.', '“Since my company moved to a four-day week, my life has changed.'],
+      ['J’ai un vrai week-end de trois jours pour ma famille et mes loisirs, et je reviens au travail reposée et motivée.', 'I have a real three-day weekend for my family and my hobbies, and I go back to work rested and motivated.'],
+      ['Mes collègues aussi sont plus efficaces : nous faisons le même travail en moins de temps. »', 'My colleagues are more efficient too: we do the same work in less time.”'],
+    ], who: ['Sophie, 38 ans, comptable', 'Sophie, 38, accountant'] },
+    { text: [
+      ['« La semaine de quatre jours est une fausse bonne idée.', '“The four-day week sounds like a good idea, but it isn’t one.'],
+      ['Pour garder le même salaire, il faut travailler presque dix heures par jour : on rentre épuisé.', 'To keep the same salary, you have to work almost ten hours a day: you come home exhausted.'],
+      ['De plus, dans les hôpitaux ou les commerces, les clients ont besoin de nous cinq ou six jours par semaine. »', 'What is more, in hospitals or shops, customers need us five or six days a week.”'],
+    ], who: ['Marc, 45 ans, infirmier', 'Marc, 45, nurse'] },
+  ],
+  heading: ['La semaine de quatre jours : progrès ou piège ?', 'The four-day week: progress or trap?'],
+  part1: [
+    ['La semaine de quatre jours divise les salariés.', 'The four-day week divides employees.'],
+    ['**Selon** Sophie, elle améliore l’équilibre entre vie professionnelle et vie privée, **tout en** rendant les équipes plus efficaces.', 'According to Sophie, it improves the balance between work and private life, while making teams more efficient.'],
+    ['**En revanche**, Marc **estime qu’**elle impose des journées épuisantes et qu’elle est impossible à appliquer dans les métiers où le public doit être servi chaque jour.', 'On the other hand, Marc believes that it means exhausting days and that it is impossible to apply in jobs where the public has to be served every day.'],
+  ],
+  part2: [
+    ['**Pour ma part**, je suis plutôt favorable à cette organisation, **à condition qu’**elle reste un choix.', 'For my part, I am rather in favour of this arrangement, provided that it remains a choice.'],
+    ['**Tout d’abord**, trois jours de repos permettent de mieux récupérer : on est moins stressé et **donc** plus productif.', 'First of all, three days of rest let people recover better: they are less stressed and therefore more productive.'],
+    ['**Par exemple**, mon frère, qui travaille ainsi depuis un an, n’est presque plus jamais malade.', 'For example, my brother, who has worked this way for a year, is now almost never ill.'],
+    ['**De plus**, ce jour libre profite aux familles.', 'What is more, this free day benefits families.'],
+    ['**Certes**, Marc a raison : ce modèle ne convient pas à tous les métiers.', 'Admittedly, Marc is right: this model does not suit every job.'],
+    ['**Néanmoins**, on pourrait l’adapter, en organisant des rotations dans les équipes.', 'Nevertheless, it could be adapted, by organising shifts within teams.'],
+    ['**En définitive**, la semaine de quatre jours me semble une piste d’avenir, **pourvu qu’**on l’applique avec souplesse.', 'All in all, the four-day week seems to me a promising way forward, as long as it is applied flexibly.'],
+  ],
+  words: [52, 98],
+};
+
+export const DEBATES: Theme[] = [
+  {
+    id: 't3-1', n: 1, title: ['Le télétravail', 'Remote work'],
+    index: { theme: ['Travail', 'Work'], question: ['Le télétravail est-il bon pour les salariés ?', 'Is remote work good for employees?'] },
+    question: ['Le télétravail est-il bon pour les salariés ?', 'Is remote work good for employees?'],
+    docs: [
+      { text: [
+        ['« Depuis que je travaille de chez moi trois jours par semaine, je gagne deux heures de transport par jour.', '“Since I started working from home three days a week, I save two hours of travel a day.'],
+        ['Je suis plus concentré, car je ne suis plus dérangé toutes les cinq minutes.', 'I concentrate better, because I am no longer disturbed every five minutes.'],
+        ['Et je peux enfin aller chercher mes enfants à l’école !', 'And at last I can pick up my children from school!'],
+        ['Pour moi, le télétravail est un vrai progrès. »', 'For me, remote work is real progress.”'],
+      ], who: ['Julien, 41 ans, analyste', 'Julien, 41, analyst'] },
+      { text: [
+        ['« Le télétravail m’a rendue malheureuse.', '“Remote work made me unhappy.'],
+        ['Seule devant mon ordinateur, je ne voyais plus personne et je travaillais jusqu’à 21 heures, car je n’arrivais plus à séparer ma vie privée et mon travail.', 'Alone in front of my computer, I no longer saw anyone and I worked until 9 p.m., because I could no longer separate my private life and my work.'],
+        ['J’ai demandé à revenir au bureau : les échanges avec mes collègues me manquaient trop. »', 'I asked to come back to the office: I missed talking with my colleagues too much.”'],
+      ], who: ['Nadia, 29 ans, graphiste', 'Nadia, 29, graphic designer'] },
+    ],
+    heading: ['Le télétravail, liberté ou solitude ?', 'Remote work, freedom or loneliness?'],
+    part1: [
+      ['Le télétravail ne fait pas l’unanimité.', 'Not everyone agrees about remote work.'],
+      ['**Selon** Julien, il permet de gagner du temps, d’être plus concentré et de mieux concilier travail et vie de famille.', 'According to Julien, it lets you save time, concentrate better and combine work and family life more easily.'],
+      ['**En revanche**, Nadia **déplore** l’isolement qu’il provoque et la difficulté à fixer une limite entre vie professionnelle et vie privée.', 'On the other hand, Nadia deplores the isolation it causes and the difficulty of setting a limit between work and private life.'],
+    ],
+    part2: [
+      ['**Pour ma part**, je pense que le télétravail est bénéfique, **à condition de** ne pas l’imposer tous les jours.', 'For my part, I think that remote work is beneficial, provided that it is not imposed every day.'],
+      ['**Tout d’abord**, supprimer les trajets réduit la fatigue et la pollution.', 'First of all, doing away with commuting reduces tiredness and pollution.'],
+      ['**Par exemple**, ma sœur économise près de dix heures par semaine depuis qu’elle travaille chez elle deux jours.', 'For example, my sister has been saving almost ten hours a week since she started working from home two days a week.'],
+      ['**Cependant**, Nadia soulève un vrai problème : sans contacts, on perd la motivation et l’esprit d’équipe.', 'However, Nadia raises a real problem: without contact, people lose motivation and team spirit.'],
+      ['**C’est pourquoi** la formule hybride me semble idéale : deux ou trois jours à la maison, et le reste au bureau.', 'That is why the hybrid arrangement seems ideal to me: two or three days at home, and the rest at the office.'],
+      ['**En définitive**, le télétravail est un bon outil, **pourvu que** chacun garde le droit de se déconnecter.', 'All in all, remote work is a good tool, as long as everyone keeps the right to disconnect.'],
+    ],
+    words: [46, 100],
+    ideas: [
+      { head: ['Pour', 'For'], rows: [
+        ['Moins de stress lié aux transports', 'Less stress linked to transport'],
+        ['Économies d’essence ou de transport', 'Savings on petrol or fares'],
+        ['Possibilité de vivre loin des grandes villes', 'The chance to live far from big cities'],
+      ] },
+      { head: ['Contre', 'Against'], rows: [
+        ['Risque d’isolement et de sédentarité', 'Risk of isolation and of sitting all day'],
+        ['Frontière floue entre travail et vie privée', 'Blurred line between work and private life'],
+        ['Tous les métiers ne s’y prêtent pas', 'Not all jobs lend themselves to it'],
+      ] },
+    ],
+    vocab: [
+      ['le télétravail', 'remote work'],
+      ['la formule hybride', 'the hybrid arrangement'],
+      ['les trajets quotidiens', 'daily commuting'],
+      ['concilier vie professionnelle et vie privée', 'to balance work and private life'],
+      ['l’isolement', 'isolation'],
+      ['le droit à la déconnexion', 'the right to disconnect'],
+    ],
+    similar: [
+      ['la semaine de quatre jours', 'the four-day week'],
+      ['les horaires de travail flexibles', 'flexible working hours'],
+      ['le travail le dimanche', 'working on Sundays'],
+    ],
+  },
+  {
+    id: 't3-2', n: 2, title: ['Le téléphone portable à l’école', 'Mobile phones at school'],
+    index: { theme: ['École et numérique', 'School and digital life'], question: ['Faut-il interdire le téléphone portable à l’école ?', 'Should mobile phones be banned at school?'] },
+    question: ['Faut-il interdire le téléphone portable à l’école ?', 'Should mobile phones be banned at school?'],
+    docs: [
+      { text: [
+        ['« Dans mon collège, les téléphones sont interdits depuis la rentrée, et c’est une réussite.', '“In my school, phones have been banned since September, and it is a success.'],
+        ['Les élèves se parlent de nouveau pendant les récréations, ils sont plus attentifs en classe et les cas de harcèlement en ligne ont diminué.', 'Pupils talk to one another again at break time, they are more attentive in class and cases of online bullying have gone down.'],
+        ['L’école doit rester un lieu protégé des écrans. »', 'School must remain a place protected from screens.”'],
+      ], who: ['Hélène, 52 ans, directrice d’école', 'Hélène, 52, head teacher'] },
+      { text: [
+        ['« Interdire le téléphone, c’est refuser de vivre avec son temps.', '“Banning phones means refusing to live in our own time.'],
+        ['Bien utilisé, c’est un formidable outil : on peut chercher une définition, filmer une expérience ou réviser avec une application.', 'Used well, the phone is a wonderful tool: you can look up a definition, film an experiment or revise with an app.'],
+        ['De plus, beaucoup de parents veulent pouvoir joindre leur enfant en cas de problème.', 'What is more, many parents want to be able to reach their child if there is a problem.'],
+        ['Il faut éduquer, pas interdire. »', 'We must educate, not ban.”'],
+      ], who: ['Thomas, 34 ans, professeur de sciences', 'Thomas, 34, science teacher'] },
+    ],
+    heading: ['Le téléphone à l’école : ennemi ou allié ?', 'Phones at school: enemy or ally?'],
+    part1: [
+      ['La place du téléphone portable à l’école fait aujourd’hui l’objet d’un vif débat.', 'The place of mobile phones at school is hotly debated today.'],
+      ['**D’après** Hélène, son interdiction favorise les échanges entre élèves, améliore l’attention et réduit le harcèlement.', 'According to Hélène, banning them encourages pupils to talk to one another, improves attention and reduces bullying.'],
+      ['**Au contraire**, Thomas **y voit** un outil pédagogique précieux et **rappelle** que les parents ont besoin de joindre leurs enfants.', 'On the contrary, Thomas sees them as a valuable teaching tool and points out that parents need to be able to reach their children.'],
+    ],
+    part2: [
+      ['**Personnellement**, je suis favorable à une interdiction, **mais** pas totale.', 'Personally, I am in favour of a ban, but not a total one.'],
+      ['**D’une part**, les adolescents passent déjà plusieurs heures par jour devant un écran : l’école doit leur offrir une pause.', 'For one thing, teenagers already spend several hours a day in front of a screen: school should offer them a break.'],
+      ['**Ainsi**, dans l’école de mon fils, les élèves jouent de nouveau au ballon pendant la récréation.', 'At my son’s school, for instance, pupils play ball games again at break time.'],
+      ['**D’autre part**, les téléphones distraient même lorsqu’ils sont éteints dans un sac.', 'For another, phones are a distraction even when they are switched off in a bag.'],
+      ['**Il n’en reste pas moins que** Thomas a raison sur un point : le numérique fait partie de l’apprentissage.', 'The fact remains that Thomas is right on one point: digital tools are part of learning.'],
+      ['**C’est pourquoi** l’école pourrait prêter des tablettes pour certains cours.', 'That is why schools could lend tablets for certain classes.'],
+      ['**En somme**, il faut éduquer au numérique, sans laisser les téléphones envahir la classe.', 'In short, we should teach pupils to use digital tools, without letting phones take over the classroom.'],
+    ],
+    words: [48, 99],
+    ideas: [
+      { head: ['Pour l’interdiction', 'For the ban'], rows: [
+        ['Moins de triche pendant les contrôles', 'Less cheating during tests'],
+        ['Meilleure qualité du sommeil et de l’attention', 'Better sleep and better attention'],
+        ['Égalité entre élèves, quel que soit leur téléphone', 'Equality between pupils, whatever phone they have'],
+      ] },
+      { head: ['Contre l’interdiction', 'Against the ban'], rows: [
+        ['Difficile à faire respecter', 'Hard to enforce'],
+        ['Outil utile pour les élèves en difficulté (traduction, lecture)', 'A useful tool for pupils who struggle (translation, reading)'],
+        ['Sécurité sur le trajet de l’école', 'Safety on the way to school'],
+      ] },
+    ],
+    vocab: [
+      ['l’interdiction', 'the ban'],
+      ['un outil pédagogique', 'an educational tool'],
+      ['le harcèlement en ligne', 'online bullying'],
+      ['la concentration', 'concentration'],
+      ['l’éducation au numérique', 'learning to use digital tools'],
+      ['joindre quelqu’un', 'to reach someone'],
+    ],
+    similar: [
+      ['les tablettes à l’école primaire', 'tablets in primary school'],
+      ['les cours en ligne', 'online classes'],
+      ['l’âge minimum pour avoir un téléphone', 'the minimum age for having a phone'],
+    ],
+  },
+  {
+    id: 't3-3', n: 3, title: ['Les voitures en centre-ville', 'Cars in city centres'],
+    index: { theme: ['Ville et environnement', 'City and environment'], question: ['Faut-il interdire les voitures en centre-ville ?', 'Should cars be banned from city centres?'] },
+    question: ['Faut-il interdire les voitures en centre-ville ?', 'Should cars be banned from city centres?'],
+    docs: [
+      { text: [
+        ['« Depuis que notre centre-ville est piéton, on respire mieux et on entend de nouveau les oiseaux !', '“Since our city centre became pedestrian, we can breathe better and hear the birds again!'],
+        ['Les familles se promènent, les terrasses se sont multipliées et les enfants peuvent jouer sans danger.', 'Families go for walks, there are more and more café terraces and children can play safely.'],
+        ['Les grandes villes doivent suivre cet exemple pour lutter contre la pollution. »', 'Big cities must follow this example to fight pollution.”'],
+      ], who: ['Claire, 36 ans, habitante du centre', 'Claire, 36, lives in the centre'] },
+      { text: [
+        ['« Je suis artisan : sans ma camionnette, je ne peux pas transporter mes outils chez mes clients.', '“I am a tradesman: without my van, I cannot carry my tools to my customers.'],
+        ['Et ma mère, qui a du mal à marcher, ne peut plus aller chez son médecin.', 'And my mother, who has trouble walking, can no longer get to her doctor.'],
+        ['Interdire les voitures, c’est oublier tous ceux qui n’ont pas le choix. »', 'Banning cars means forgetting all those who have no choice.”'],
+      ], who: ['Patrick, 50 ans, plombier', 'Patrick, 50, plumber'] },
+    ],
+    heading: ['Des villes sans voitures ?', 'Cities without cars?'],
+    part1: [
+      ['Faut-il fermer les centres-villes aux voitures ?', 'Should city centres be closed to cars?'],
+      ['**Pour** Claire, cette mesure améliore la qualité de l’air, la sécurité des piétons et la convivialité des rues.', 'For Claire, this measure improves air quality, pedestrian safety and the friendliness of the streets.'],
+      ['**En revanche**, Patrick **s’y oppose** fermement, car elle pénalise les professionnels et les personnes à mobilité réduite, qui dépendent entièrement de leur véhicule.', 'On the other hand, Patrick is firmly opposed to it, because it penalises tradespeople and people with reduced mobility, who depend entirely on their vehicles.'],
+    ],
+    part2: [
+      ['**À mon avis**, les deux points de vue se défendent, **mais** la santé publique doit passer en premier.', 'In my opinion, there is something to be said for both points of view, but public health must come first.'],
+      ['**Certes**, la pollution de l’air provoque de nombreuses maladies, surtout chez les enfants.', 'Admittedly, air pollution causes many illnesses, especially in children.'],
+      ['**Néanmoins**, une interdiction totale serait injuste pour les artisans, les livreurs ou les personnes âgées.', 'Nevertheless, a total ban would be unfair to tradespeople, delivery drivers or elderly people.'],
+      ['**Il faudrait donc** fermer le centre aux voitures particulières, tout en autorisant les véhicules professionnels et les taxis adaptés.', 'We should therefore close the centre to private cars, while allowing work vehicles and adapted taxis.'],
+      ['**Par exemple**, plusieurs villes européennes ont créé des zones piétonnes avec des horaires de livraison, et leurs commerces fonctionnent très bien.', 'For example, several European cities have created pedestrian areas with set delivery times, and their shops are doing very well.'],
+      ['**En somme, tout dépend de** l’organisation : une ville sans voitures est possible, **à condition que** personne ne soit laissé de côté.', 'In short, it all depends on how it is organised: a city without cars is possible, provided that no one is left behind.'],
+    ],
+    words: [47, 107],
+    ideas: [
+      { head: ['Pour', 'For'], rows: [
+        ['Moins de bruit et d’accidents', 'Less noise and fewer accidents'],
+        ['Plus d’espace pour les vélos et les piétons', 'More space for bicycles and pedestrians'],
+        ['Incite à utiliser les transports en commun', 'Encourages people to use public transport'],
+      ] },
+      { head: ['Contre', 'Against'], rows: [
+        ['Commerces du centre moins accessibles', 'Shops in the centre are harder to reach'],
+        ['Transports en commun parfois insuffisants', 'Public transport is sometimes not good enough'],
+        ['Problème pour les habitants des banlieues', 'A problem for people who live in the suburbs'],
+      ] },
+    ],
+    vocab: [
+      ['une zone piétonne', 'a pedestrian area'],
+      ['la qualité de l’air', 'air quality'],
+      ['les personnes à mobilité réduite', 'people with reduced mobility'],
+      ['les transports en commun', 'public transport'],
+      ['la mobilité douce', 'walking, cycling and other clean ways to travel'],
+      ['les embouteillages', 'traffic jams'],
+    ],
+    similar: [
+      ['la gratuité des transports en commun', 'free public transport'],
+      ['les péages urbains', 'city tolls'],
+      ['le vélo comme moyen de transport principal', 'the bicycle as the main means of transport'],
+    ],
+  },
+  {
+    id: 't3-4', n: 4, title: ['Achats en ligne ou commerces de proximité', 'Online shopping or local shops'],
+    index: { theme: ['Consommation', 'Shopping'], question: ['Achats en ligne ou commerces de proximité ?', 'Online shopping or local shops?'] },
+    question: ['Faut-il privilégier les achats en ligne ou les commerces de proximité ?', 'Is it better to shop online or in local shops?'],
+    docs: [
+      { text: [
+        ['« Je commande presque tout sur Internet.', '“I order almost everything on the Internet.'],
+        ['Je compare les prix en quelques clics, je lis les avis des autres clients et je suis livrée chez moi, même le dimanche.', 'I compare prices in a few clicks, I read other customers’ reviews and I get deliveries at home, even on Sundays.'],
+        ['Avec mon travail et mes deux enfants, c’est un gain de temps énorme.', 'With my job and my two children, it saves me a huge amount of time.'],
+        ['Pourquoi perdre une heure dans un magasin ? »', 'Why waste an hour in a shop?”'],
+      ], who: ['Émilie, 35 ans, avocate', 'Émilie, 35, lawyer'] },
+      { text: [
+        ['« Dans ma boutique, je connais mes clients par leur prénom et je leur donne de vrais conseils.', '“In my shop, I know my customers by their first names and I give them real advice.'],
+        ['Chaque fois qu’on achète en ligne, un petit commerce ferme et une rue perd de sa vie.', 'Every time someone buys online, a small shop closes and a street loses some of its life.'],
+        ['Sans compter les camions de livraison qui polluent et les emballages qui s’accumulent. »', 'Not to mention the delivery lorries that pollute and the packaging that piles up.”'],
+      ], who: ['Marcel, 58 ans, libraire', 'Marcel, 58, bookseller'] },
+    ],
+    heading: ['Acheter en un clic ou chez le voisin ?', 'Buying in one click, or next door?'],
+    part1: [
+      ['Les achats en ligne séduisent de plus en plus de consommateurs.', 'Online shopping appeals to more and more consumers.'],
+      ['**Émilie en souligne** la rapidité, la comparaison facile des prix et le confort de la livraison.', 'Émilie stresses how quick it is, how easy it is to compare prices and how convenient delivery is.'],
+      ['**Au contraire**, Marcel **défend** les commerces de proximité, qui offrent des conseils personnalisés et font vivre les quartiers, **tout en** polluant moins.', 'On the contrary, Marcel defends local shops, which offer personal advice and keep neighbourhoods alive, while polluting less.'],
+    ],
+    part2: [
+      ['**Pour ma part, je rejoins l’avis de** Marcel, **même si** j’achète parfois en ligne.', 'For my part, I share Marcel’s view, even if I sometimes buy online.'],
+      ['**Tout d’abord**, les petits commerces créent du lien social.', 'First of all, small shops bring people together.'],
+      ['**Ainsi**, dans mon quartier, la boulangère prend des nouvelles des personnes âgées qui vivent seules.', 'In my neighbourhood, for instance, the baker asks after the elderly people who live alone.'],
+      ['**De plus**, la livraison rapide a un coût caché : des camions plus nombreux et des milliers d’emballages jetés chaque jour.', 'What is more, fast delivery has a hidden cost: more lorries and thousands of packages thrown away every day.'],
+      ['**Certes**, Internet est pratique pour les produits introuvables près de chez soi.', 'Admittedly, the Internet is practical for products that cannot be found nearby.'],
+      ['**Néanmoins**, pour les achats du quotidien, se déplacer à pied ne prend pas tant de temps.', 'Nevertheless, for everyday shopping, going on foot does not take that much time.'],
+      ['**En définitive**, je pense qu’il faut réserver les achats en ligne aux cas où l’on n’a pas le choix.', 'All in all, I think that online shopping should be kept for cases where there is no other choice.'],
+    ],
+    words: [49, 105],
+    ideas: [
+      { head: ['Pour les achats en ligne', 'For online shopping'], rows: [
+        ['Choix immense, disponible jour et nuit', 'Huge choice, available day and night'],
+        ['Pratique pour les personnes qui ne peuvent pas se déplacer', 'Practical for people who cannot get around'],
+        ['Prix souvent plus bas', 'Prices are often lower'],
+      ] },
+      { head: ['Pour les commerces de proximité', 'For local shops'], rows: [
+        ['On voit et on essaie le produit avant de l’acheter', 'You see and try the product before buying it'],
+        ['Emplois locaux et centres-villes animés', 'Local jobs and lively town centres'],
+        ['Moins de retours et d’emballages', 'Fewer returns and less packaging'],
+      ] },
+    ],
+    vocab: [
+      ['le commerce de proximité', 'the local shop'],
+      ['la livraison à domicile', 'home delivery'],
+      ['comparer les prix', 'to compare prices'],
+      ['le lien social', 'social ties'],
+      ['les emballages', 'packaging'],
+      ['un achat impulsif', 'an impulse purchase'],
+    ],
+    similar: [
+      ['les soldes et la surconsommation', 'sales and overconsumption'],
+      ['l’achat d’objets d’occasion', 'buying second-hand'],
+      ['la publicité ciblée sur Internet', 'targeted advertising on the Internet'],
+    ],
+  },
+  {
+    id: 't3-5', n: 5, title: ['Vivre en ville ou à la campagne', 'City or countryside'],
+    index: { theme: ['Logement', 'Housing'], question: ['Vaut-il mieux vivre en ville ou à la campagne ?', 'Is it better to live in the city or in the country?'] },
+    question: ['Vaut-il mieux vivre en ville ou à la campagne ?', 'Is it better to live in the city or in the country?'],
+    docs: [
+      { text: [
+        ['« J’ai quitté la ville il y a trois ans et je ne le regrette pas.', '“I left the city three years ago and I do not regret it.'],
+        ['Ici, ma maison coûte deux fois moins cher que mon ancien appartement, mes enfants jouent dans le jardin et je connais tous mes voisins.', 'Here, my house costs half as much as my old flat, my children play in the garden and I know all my neighbours.'],
+        ['Grâce au télétravail, je n’ai même plus besoin de faire de longs trajets. »', 'Thanks to remote work, I do not even need to make long journeys any more.”'],
+      ], who: ['Isabelle, 44 ans, traductrice', 'Isabelle, 44, translator'] },
+      { text: [
+        ['« Moi, je ne pourrais pas vivre loin de tout.', '“I couldn’t live far from everything.'],
+        ['En ville, je vais au travail à pied, j’ai un hôpital à dix minutes et des dizaines de cinémas, de restaurants et de musées.', 'In the city, I walk to work, I have a hospital ten minutes away and dozens of cinemas, restaurants and museums.'],
+        ['À la campagne, on dépend de sa voiture pour tout, et les jeunes s’ennuient. »', 'In the country, you depend on your car for everything, and young people get bored.”'],
+      ], who: ['Samuel, 26 ans, infirmier', 'Samuel, 26, nurse'] },
+    ],
+    heading: ['Ville ou campagne : où vit-on le mieux ?', 'City or country: where is life better?'],
+    part1: [
+      ['Le choix du lieu de vie partage les opinions.', 'Opinions are divided on where to live.'],
+      ['**Selon** Isabelle, la campagne offre un logement moins cher, un cadre agréable pour les enfants et des relations de voisinage chaleureuses.', 'According to Isabelle, the country offers cheaper housing, a pleasant setting for children and warm relations between neighbours.'],
+      ['**Pour** Samuel, **au contraire**, la ville reste plus pratique, grâce à la proximité des services, des loisirs et du travail.', 'For Samuel, on the contrary, the city is more practical, because services, leisure and work are close by.'],
+    ],
+    part2: [
+      ['**À mon avis**, il n’existe pas de réponse unique : **tout dépend de** l’âge et de la situation de chacun.', 'In my opinion, there is no single answer: it all depends on each person’s age and situation.'],
+      ['**D’une part**, la ville convient mieux aux étudiants et aux jeunes actifs, qui ont besoin d’emplois et de sorties.', 'On the one hand, the city suits students and young workers better, as they need jobs and places to go out.'],
+      ['**D’autre part**, la campagne attire de plus en plus de familles, **car** les loyers urbains sont devenus très élevés.', 'On the other hand, the country attracts more and more families, because city rents have become very high.'],
+      ['**Par exemple**, deux de mes collègues ont acheté une maison à une heure de Montréal depuis qu’ils peuvent travailler à distance.', 'For example, two of my colleagues have bought a house an hour from Montreal since they have been able to work remotely.'],
+      ['**Cependant**, vivre loin de tout exige une voiture, ce qui coûte cher et pollue.', 'However, living far from everything requires a car, which is expensive and pollutes.'],
+      ['**En somme**, l’idéal serait peut-être une petite ville bien desservie par les transports en commun.', 'In short, the ideal might be a small town with good public transport.'],
+    ],
+    words: [50, 107],
+    ideas: [
+      { head: ['Pour la ville', 'For the city'], rows: [
+        ['Offre d’emplois plus large', 'More jobs to choose from'],
+        ['Transports en commun développés', 'Well-developed public transport'],
+        ['Diversité culturelle et loisirs', 'Cultural diversity and leisure'],
+      ] },
+      { head: ['Pour la campagne', 'For the country'], rows: [
+        ['Air pur, calme, nature', 'Clean air, quiet, nature'],
+        ['Plus d’espace pour le même prix', 'More space for the same price'],
+        ['Vie de quartier et entraide', 'Neighbourhood life and mutual help'],
+      ] },
+    ],
+    vocab: [
+      ['le cadre de vie', 'the living environment'],
+      ['le coût de la vie', 'the cost of living'],
+      ['les services de proximité', 'local services'],
+      ['un quartier animé', 'a lively neighbourhood'],
+      ['l’exode rural', 'the drift from the country to the city'],
+      ['être bien desservi', 'to have good transport links'],
+    ],
+    similar: [
+      ['la colocation chez les jeunes adultes', 'young adults sharing flats'],
+      ['devenir propriétaire ou rester locataire', 'becoming an owner or remaining a tenant'],
+      ['les grandes villes et la crise du logement', 'big cities and the housing crisis'],
+    ],
+  },
+  {
+    id: 't3-6', n: 6, title: ['Manger bio et local', 'Eating organic and local'],
+    index: { theme: ['Alimentation', 'Food'], question: ['Faut-il manger bio et local ?', 'Should we eat organic and local?'] },
+    question: ['Faut-il manger bio et local ?', 'Should we eat organic and local food?'],
+    docs: [
+      { text: [
+        ['« Depuis deux ans, j’achète mes fruits et légumes directement chez un producteur de ma région.', '“For two years, I have been buying my fruit and vegetables directly from a producer in my region.'],
+        ['Ils ont plus de goût, ils ne contiennent pas de pesticides et ils n’ont pas traversé la moitié de la planète en avion.', 'They have more taste, they contain no pesticides and they have not crossed half the planet by plane.'],
+        ['En plus, mon argent aide un agriculteur de chez nous à vivre de son travail. »', 'On top of that, my money helps a local farmer to make a living from his work.”'],
+      ], who: ['Sarah, 32 ans, enseignante', 'Sarah, 32, teacher'] },
+      { text: [
+        ['« Manger bio, c’est bien quand on a les moyens.', '“Eating organic is fine when you can afford it.'],
+        ['Avec trois enfants et un seul salaire, je n’ai pas le choix : je compare les prix et j’achète au supermarché.', 'With three children and only one salary, I have no choice: I compare prices and I buy at the supermarket.'],
+        ['Les produits bio coûtent parfois deux fois plus cher.', 'Organic products sometimes cost twice as much.'],
+        ['On culpabilise les familles modestes au lieu de les aider. »', 'Families on low incomes are made to feel guilty instead of being helped.”'],
+      ], who: ['Karim, 39 ans, chauffeur', 'Karim, 39, driver'] },
+    ],
+    heading: ['Le bio et le local, un luxe ?', 'Organic and local, a luxury?'],
+    part1: [
+      ['Manger bio et local est-il un choix accessible à tous ?', 'Can everyone choose to eat organic and local food?'],
+      ['**Pour** Sarah, ces produits sont plus savoureux, plus sains et meilleurs pour l’environnement comme pour l’économie régionale.', 'For Sarah, these products taste better, are healthier and are better for the environment as well as for the regional economy.'],
+      ['**En revanche**, Karim, père de trois enfants, **souligne** leur prix élevé et **regrette** que les familles modestes soient montrées du doigt.', 'On the other hand, Karim, a father of three, stresses their high price and regrets that families on low incomes are blamed.'],
+    ],
+    part2: [
+      ['**Personnellement, je suis convaincu que** manger local est une bonne chose, **mais** qu’il faut le rendre abordable.', 'Personally, I am convinced that eating local food is a good thing, but that it has to be made affordable.'],
+      ['**En effet**, les produits qui voyagent moins polluent moins et restent plus frais.', 'Indeed, products that travel less pollute less and stay fresher.'],
+      ['**Par exemple**, les pommes du Québec, achetées en saison, sont souvent moins chères que les fruits importés.', 'For example, Quebec apples, bought in season, are often cheaper than imported fruit.'],
+      ['**Cependant**, Karim a raison : le bio reste trop cher pour de nombreuses familles.', 'However, Karim is right: organic food is still too expensive for many families.'],
+      ['**C’est pourquoi** les pouvoirs publics devraient aider les agriculteurs locaux et développer les marchés dans les quartiers populaires.', 'That is why the authorities should help local farmers and develop markets in working-class areas.'],
+      ['**Il faudrait aussi** proposer davantage de produits bio dans les cantines scolaires.', 'More organic products should also be offered in school canteens.'],
+      ['**En définitive**, bien manger ne devrait pas être un privilège.', 'All in all, eating well should not be a privilege.'],
+    ],
+    words: [48, 100],
+    ideas: [
+      { head: ['Pour', 'For'], rows: [
+        ['Moins de pesticides dans l’alimentation', 'Fewer pesticides in our food'],
+        ['Soutien à l’agriculture de sa région', 'Support for the farmers of your region'],
+        ['Moins de transport, donc moins de pollution', 'Less transport, therefore less pollution'],
+      ] },
+      { head: ['Contre', 'Against'], rows: [
+        ['Choix limité selon les saisons', 'Limited choice, depending on the season'],
+        ['Labels parfois trompeurs', 'Labels are sometimes misleading'],
+        ['Rendements plus faibles pour nourrir tout le monde', 'Lower yields to feed everyone'],
+      ] },
+    ],
+    vocab: [
+      ['les produits de saison', 'seasonal produce'],
+      ['un producteur local', 'a local producer'],
+      ['les pesticides', 'pesticides'],
+      ['le pouvoir d’achat', 'purchasing power'],
+      ['les circuits courts', 'short supply chains'],
+      ['une alimentation saine', 'a healthy diet'],
+    ],
+    similar: [
+      ['le végétarisme', 'vegetarianism'],
+      ['le gaspillage alimentaire', 'food waste'],
+      ['la malbouffe dans les cantines', 'junk food in canteens'],
+    ],
+  },
+  {
+    id: 't3-7', n: 7, title: ['Apprendre la langue avant d’immigrer', 'Learning the language before emigrating'],
+    index: { theme: ['Immigration', 'Immigration'], question: ['Faut-il apprendre la langue avant d’immigrer ?', 'Should you learn the language before you emigrate?'] },
+    question: ['Faut-il bien parler la langue avant d’immigrer ?', 'Should you speak the language well before you emigrate?'],
+    docs: [
+      { text: [
+        ['« J’ai étudié le français pendant deux ans avant de venir au Québec.', '“I studied French for two years before coming to Quebec.'],
+        ['Dès mon arrivée, j’ai pu faire mes démarches seul, passer des entretiens et me faire des amis.', 'As soon as I arrived, I was able to deal with the paperwork on my own, go to interviews and make friends.'],
+        ['Arriver sans parler la langue, c’est se condamner à l’isolement et aux petits boulots. »', 'Arriving without speaking the language means condemning yourself to isolation and to low-paid jobs.”'],
+      ], who: ['Andrés, 33 ans, ingénieur', 'Andrés, 33, engineer'] },
+      { text: [
+        ['« Je suis arrivée avec quelques mots de français seulement.', '“I arrived with only a few words of French.'],
+        ['J’ai suivi des cours gratuits de francisation et, au bout d’un an, je parlais couramment.', 'I took free French classes for newcomers and, after a year, I spoke fluently.'],
+        ['On apprend beaucoup plus vite sur place, en parlant avec les gens tous les jours.', 'You learn much faster on the spot, by talking to people every day.'],
+        ['Exiger un niveau élevé avant le départ décourage beaucoup de talents. »', 'Demanding a high level before departure discourages many talented people.”'],
+      ], who: ['Mei, 30 ans, cuisinière', 'Mei, 30, cook'] },
+    ],
+    heading: ['Parler la langue avant de partir ?', 'Speaking the language before you leave?'],
+    part1: [
+      ['Faut-il maîtriser la langue du pays d’accueil avant d’immigrer ?', 'Do you have to master the language of the host country before you emigrate?'],
+      ['**Selon** Andrés, c’est indispensable pour être autonome dès l’arrivée, trouver un emploi qualifié et éviter l’isolement.', 'According to Andrés, it is essential in order to be independent on arrival, find a skilled job and avoid isolation.'],
+      ['**Mei, au contraire, estime qu’**on apprend plus rapidement sur place, grâce à l’immersion quotidienne et aux cours gratuits proposés aux nouveaux arrivants.', 'Mei, on the contrary, believes that you learn faster on the spot, thanks to daily immersion and the free classes offered to newcomers.'],
+    ],
+    part2: [
+      ['**Pour ma part**, je pense qu’il faut commencer à apprendre la langue avant le départ, sans attendre d’avoir un niveau parfait.', 'For my part, I think that you should start learning the language before you leave, without waiting until you have a perfect level.'],
+      ['**Tout d’abord**, les premières semaines sont remplies de démarches : logement, banque, assurance maladie.', 'First of all, the first few weeks are full of formalities: housing, bank, health insurance.'],
+      ['Les comprendre soi-même évite bien des erreurs.', 'Understanding them yourself saves you from many mistakes.'],
+      ['**De plus**, un niveau intermédiaire permet de trouver plus vite un emploi dans son domaine.', 'What is more, an intermediate level helps you find a job in your field more quickly.'],
+      ['**Certes**, l’immersion accélère énormément les progrès, **comme le montre** l’exemple de Mei.', 'Admittedly, immersion speeds up progress enormously, as Mei’s example shows.'],
+      ['**Néanmoins**, elle est beaucoup plus efficace quand on possède déjà les bases.', 'Nevertheless, it is much more effective when you already know the basics.'],
+      ['**En définitive**, apprendre avant et continuer après me semble la meilleure stratégie.', 'All in all, learning before and carrying on after seems to me the best strategy.'],
+    ],
+    words: [47, 92],
+    ideas: [
+      { head: ['Apprendre avant', 'Learning before'], rows: [
+        ['Meilleure préparation aux entretiens d’embauche', 'Better preparation for job interviews'],
+        ['Moins de stress à l’arrivée', 'Less stress on arrival'],
+        ['Intégration sociale plus rapide', 'Faster social integration'],
+      ] },
+      { head: ['Apprendre sur place', 'Learning once there'], rows: [
+        ['Accès aux cours gratuits de francisation', 'Access to free French classes for newcomers'],
+        ['Pratique quotidienne et authentique', 'Real, daily practice'],
+        ['On apprend la langue réelle et l’accent local', 'You learn the real language and the local accent'],
+      ] },
+    ],
+    vocab: [
+      ['la francisation', 'learning French as a newcomer'],
+      ['l’immersion', 'immersion'],
+      ['les démarches administratives', 'formalities, paperwork'],
+      ['l’intégration', 'integration'],
+      ['un nouvel arrivant', 'a newcomer'],
+      ['la reconnaissance des diplômes', 'the recognition of qualifications'],
+    ],
+    similar: [
+      ['conserver sa langue maternelle dans le pays d’accueil', 'keeping your mother tongue in the host country'],
+      ['étudier à l’étranger', 'studying abroad'],
+      ['l’intérêt d’une expérience professionnelle à l’étranger', 'what a period of work abroad can bring you'],
+    ],
+  },
+  {
+    id: 't3-8', n: 8, title: ['Le tourisme de masse', 'Mass tourism'],
+    index: { theme: ['Voyages', 'Travel'], question: ['Le tourisme de masse est-il une menace ?', 'Is mass tourism a threat?'] },
+    question: ['Le tourisme de masse est-il une menace pour les villes et les sites naturels ?', 'Is mass tourism a threat to cities and natural sites?'],
+    docs: [
+      { text: [
+        ['« Dans mon quartier, les appartements sont tous loués aux touristes.', '“In my neighbourhood, the flats are all rented to tourists.'],
+        ['Les loyers ont doublé, les habitants partent et les boutiques de souvenirs remplacent les boulangeries.', 'Rents have doubled, the residents are leaving and souvenir shops are replacing the bakeries.'],
+        ['L’été, on ne peut plus marcher dans les rues.', 'In summer, you can no longer walk in the streets.'],
+        ['Il faut limiter le nombre de visiteurs avant qu’il ne soit trop tard. »', 'We must limit the number of visitors before it is too late.”'],
+      ], who: ['Lucia, 47 ans, habitante de Venise', 'Lucia, 47, lives in Venice'] },
+      { text: [
+        ['« Le tourisme fait vivre ma famille et des milliers de personnes dans ma région : hôtels, restaurants, guides, artisans.', '“Tourism supports my family and thousands of people in my region: hotels, restaurants, guides, craftspeople.'],
+        ['Sans les visiteurs, beaucoup de villages seraient déjà vides.', 'Without visitors, many villages would already be empty.'],
+        ['Plutôt que de fermer les portes, il faut mieux organiser l’accueil et répartir les touristes sur toute l’année. »', 'Rather than closing the doors, we should organise things better and spread tourists over the whole year.”'],
+      ], who: ['Ahmed, 40 ans, guide touristique', 'Ahmed, 40, tour guide'] },
+    ],
+    heading: ['Le tourisme de masse, richesse ou danger ?', 'Mass tourism, wealth or danger?'],
+    part1: [
+      ['Le tourisme de masse suscite des réactions opposées.', 'Mass tourism brings out opposite reactions.'],
+      ['**Lucia le rend responsable de** la hausse des loyers, du départ des habitants et de la disparition des commerces locaux.', 'Lucia blames it for rising rents, for the departure of residents and for the disappearance of local shops.'],
+      ['**Ahmed, lui, le considère comme** une source d’emplois indispensable et préfère **plaider pour** une meilleure organisation plutôt que pour des restrictions.', 'Ahmed, on the other hand, sees it as an essential source of jobs and prefers to argue for better organisation rather than for restrictions.'],
+    ],
+    part2: [
+      ['**À mon avis**, le tourisme est une richesse, **mais** il devient une menace lorsqu’il n’est pas contrôlé.', 'In my opinion, tourism is an asset, but it becomes a threat when it is not controlled.'],
+      ['**D’une part**, il crée des emplois et fait connaître les cultures locales.', 'On the one hand, it creates jobs and makes local cultures known.'],
+      ['**D’autre part**, certains lieux célèbres étouffent sous la foule.', 'On the other hand, some famous places are suffocating under the crowds.'],
+      ['**Ainsi**, des plages et des parcs nationaux ont dû être fermés pour permettre à la nature de se régénérer.', 'For instance, some beaches and national parks have had to be closed to let nature recover.'],
+      ['**Il faudrait donc** limiter les locations touristiques dans les centres historiques et instaurer des quotas sur les sites fragiles.', 'We should therefore limit holiday lets in historic centres and introduce quotas at fragile sites.'],
+      ['**Par ailleurs**, chaque voyageur peut choisir des destinations moins connues ou partir hors saison.', 'In addition, every traveller can choose less well-known destinations or travel out of season.'],
+      ['**En somme**, voyager reste un droit, **à condition de** respecter ceux qui vivent sur place.', 'In short, travelling remains a right, provided that we respect those who live there.'],
+    ],
+    words: [49, 105],
+    ideas: [
+      { head: ['Pour le tourisme', 'For tourism'], rows: [
+        ['Ouverture culturelle et échanges', 'Openness to other cultures and exchanges'],
+        ['Financement de la protection du patrimoine', 'Funding for the protection of heritage'],
+        ['Développement des infrastructures', 'Development of infrastructure'],
+      ] },
+      { head: ['Contre le tourisme de masse', 'Against mass tourism'], rows: [
+        ['Pollution (avions, déchets)', 'Pollution (planes, waste)'],
+        ['Perte d’authenticité des lieux', 'Places lose their authenticity'],
+        ['Emplois souvent saisonniers et précaires', 'Jobs that are often seasonal and insecure'],
+      ] },
+    ],
+    vocab: [
+      ['le tourisme de masse', 'mass tourism'],
+      ['le patrimoine', 'heritage'],
+      ['un site fragile', 'a fragile site'],
+      ['la haute saison', 'the high season'],
+      ['les locations de courte durée', 'short-term lets'],
+      ['l’économie locale', 'the local economy'],
+    ],
+    similar: [
+      ['l’avion et le réchauffement climatique', 'flying and global warming'],
+      ['voyager seul ou en groupe', 'travelling alone or in a group'],
+      ['le tourisme responsable', 'responsible tourism'],
+    ],
+  },
+  {
+    id: 't3-9', n: 9, title: ['Les devoirs à la maison', 'Homework'],
+    index: { theme: ['Éducation', 'Education'], question: ['Faut-il supprimer les devoirs à la maison ?', 'Should homework be abolished?'] },
+    question: ['Faut-il supprimer les devoirs à la maison ?', 'Should homework be abolished?'],
+    docs: [
+      { text: [
+        ['« Les devoirs creusent les inégalités.', '“Homework widens inequalities.'],
+        ['Certains enfants sont aidés par des parents diplômés ou par des cours particuliers ; d’autres sont seuls, dans un logement bruyant.', 'Some children are helped by educated parents or by private lessons; others are on their own, in a noisy home.'],
+        ['Après six heures de classe, les enfants ont besoin de jouer, de faire du sport et de se reposer.', 'After six hours of school, children need to play, do sport and rest.'],
+        ['Le travail doit se faire à l’école. »', 'Work should be done at school.”'],
+      ], who: ['Valérie, 43 ans, mère de trois enfants', 'Valérie, 43, mother of three'] },
+      { text: [
+        ['« Sans devoirs, les élèves oublient la moitié de ce qu’ils ont appris.', '“Without homework, pupils forget half of what they have learned.'],
+        ['Refaire un exercice seul, c’est la meilleure façon de vérifier qu’on a compris.', 'Doing an exercise again on your own is the best way to check that you have understood.'],
+        ['Les devoirs apprennent aussi l’autonomie et l’organisation, qui seront indispensables à l’université et au travail. »', 'Homework also teaches independence and organisation, which will be essential at university and at work.”'],
+      ], who: ['Bernard, 56 ans, professeur de mathématiques', 'Bernard, 56, maths teacher'] },
+    ],
+    heading: ['Les devoirs, utiles ou injustes ?', 'Homework, useful or unfair?'],
+    part1: [
+      ['La question des devoirs à la maison divise parents et enseignants.', 'The question of homework divides parents and teachers.'],
+      ['**D’après** Valérie, mère de famille, ils renforcent les inégalités entre élèves et privent les enfants d’un temps libre nécessaire.', 'According to Valérie, a mother, it increases inequalities between pupils and deprives children of the free time they need.'],
+      ['**À l’inverse**, Bernard, professeur de mathématiques, **les juge** indispensables pour consolider les connaissances et développer l’autonomie des élèves.', 'Conversely, Bernard, a maths teacher, considers it essential for consolidating knowledge and developing pupils’ independence.'],
+    ],
+    part2: [
+      ['**Personnellement, je ne suis pas favorable à** la suppression des devoirs, **mais** je pense qu’il faut les transformer.', 'Personally, I am not in favour of abolishing homework, but I think that it needs to change.'],
+      ['**En effet**, s’entraîner seul reste nécessaire pour mémoriser une règle ou une méthode.', 'Indeed, practising on your own is still necessary to memorise a rule or a method.'],
+      ['**Toutefois**, Valérie a raison : tous les enfants ne sont pas égaux devant les devoirs.', 'However, Valérie is right: not all children are equal when it comes to homework.'],
+      ['**C’est pourquoi** les écoles pourraient proposer des études surveillées après les cours, où chacun recevrait de l’aide.', 'That is why schools could offer supervised study after class, where everyone would get help.'],
+      ['**Par exemple**, dans l’école de ma nièce, les élèves font leurs exercices avec un enseignant de 16 h à 17 h, puis rentrent libres.', 'For example, at my niece’s school, pupils do their exercises with a teacher from 4 to 5 p.m., then go home free.'],
+      ['**En définitive**, des devoirs courts, faits à l’école, me semblent le meilleur compromis.', 'All in all, short homework, done at school, seems to me the best compromise.'],
+    ],
+    words: [48, 99],
+    ideas: [
+      { head: ['Pour les devoirs', 'For homework'], rows: [
+        ['Les parents suivent la progression de l’enfant', 'Parents can follow their child’s progress'],
+        ['Préparation au rythme du secondaire', 'Preparation for the pace of secondary school'],
+        ['Répétition nécessaire pour mémoriser', 'Repetition is needed to memorise'],
+      ] },
+      { head: ['Contre les devoirs', 'Against homework'], rows: [
+        ['Conflits à la maison', 'Arguments at home'],
+        ['Fatigue et stress', 'Tiredness and stress'],
+        ['Moins de temps pour les loisirs et le sommeil', 'Less time for leisure and sleep'],
+      ] },
+    ],
+    vocab: [
+      ['les devoirs à la maison', 'homework'],
+      ['l’égalité des chances', 'equal opportunities'],
+      ['l’autonomie', 'independence'],
+      ['consolider ses connaissances', 'to consolidate one’s knowledge'],
+      ['une étude surveillée', 'supervised study'],
+      ['les cours particuliers', 'private lessons'],
+    ],
+    similar: [
+      ['l’uniforme scolaire', 'school uniforms'],
+      ['la semaine de quatre jours à l’école', 'the four-day school week'],
+      ['les notes à l’école primaire', 'marks in primary school'],
+    ],
+  },
+  {
+    id: 't3-10', n: 10, title: ['L’intelligence artificielle et les études', 'AI and studying'],
+    index: { theme: ['Technologie', 'Technology'], question: ['Faut-il autoriser l’intelligence artificielle pour les études ?', 'Should artificial intelligence be allowed for studying?'] },
+    question: ['Faut-il autoriser les étudiants à utiliser l’intelligence artificielle ?', 'Should students be allowed to use artificial intelligence?'],
+    docs: [
+      { text: [
+        ['« L’intelligence artificielle est un assistant formidable.', '“Artificial intelligence is a wonderful assistant.'],
+        ['Elle m’explique les notions que je n’ai pas comprises, corrige mes fautes et m’aide à organiser mes idées.', 'It explains ideas I have not understood, corrects my mistakes and helps me organise my thoughts.'],
+        ['L’interdire, c’est comme interdire la calculatrice il y a cinquante ans.', 'Banning it is like banning the calculator fifty years ago.'],
+        ['Les étudiants doivent apprendre à l’utiliser, car ils s’en serviront au travail. »', 'Students must learn to use it, because they will use it at work.”'],
+      ], who: ['Léo, 21 ans, étudiant en économie', 'Léo, 21, economics student'] },
+      { text: [
+        ['« Beaucoup d’étudiants font rédiger leurs devoirs par une machine sans même les relire.', '“Many students have their homework written by a machine without even reading it through.'],
+        ['Ils ne réfléchissent plus, ne cherchent plus et n’apprennent plus à écrire.', 'They no longer think, no longer search and no longer learn to write.'],
+        ['Un diplôme obtenu ainsi n’a plus aucune valeur.', 'A degree obtained this way is worth nothing any more.'],
+        ['Il faut revenir aux examens écrits à la main, en classe. »', 'We must go back to exams written by hand, in class.”'],
+      ], who: ['Françoise, 60 ans, professeure de philosophie', 'Françoise, 60, philosophy teacher'] },
+    ],
+    heading: ['L’IA à l’université : tricherie ou progrès ?', 'AI at university: cheating or progress?'],
+    part1: [
+      ['L’usage de l’intelligence artificielle par les étudiants fait débat.', 'Students’ use of artificial intelligence is controversial.'],
+      ['**Pour** Léo, c’est un outil précieux pour comprendre, corriger et s’organiser, qu’il faut apprendre à maîtriser.', 'For Léo, it is a valuable tool for understanding, correcting and getting organised, one that people must learn to master.'],
+      ['**Au contraire**, Françoise **dénonce** une pratique qui empêche les étudiants de réfléchir et d’écrire par eux-mêmes, et qui **dévalorise** les diplômes.', 'On the contrary, Françoise denounces a practice that stops students from thinking and writing for themselves, and that devalues degrees.'],
+    ],
+    part2: [
+      ['**À mon avis**, interdire l’intelligence artificielle serait inutile, **mais** son usage doit être encadré.', 'In my opinion, banning artificial intelligence would be pointless, but its use must be supervised.'],
+      ['**D’une part**, ces outils font désormais partie du monde professionnel : les étudiants doivent savoir s’en servir intelligemment.', 'On the one hand, these tools are now part of the professional world: students must know how to use them intelligently.'],
+      ['**Par exemple**, demander une explication à une IA peut aider un étudiant timide à progresser.', 'For example, asking an AI for an explanation can help a shy student to make progress.'],
+      ['**D’autre part**, Françoise a raison de s’inquiéter : copier un texte sans le comprendre n’apprend rien.', 'On the other hand, Françoise is right to be worried: copying a text without understanding it teaches nothing.'],
+      ['**Il faudrait donc** combiner les deux approches : autoriser l’IA pour la recherche et la révision, et évaluer les connaissances lors d’examens oraux ou écrits en classe.', 'We should therefore combine the two approaches: allow AI for research and revision, and assess knowledge in oral or written exams in class.'],
+      ['**En somme**, l’outil n’est ni bon ni mauvais : **tout dépend de** l’usage qu’on en fait.', 'In short, the tool is neither good nor bad: it all depends on how it is used.'],
+    ],
+    words: [46, 102],
+    ideas: [
+      { head: ['Pour', 'For'], rows: [
+        ['Aide personnalisée, disponible à toute heure', 'Personalised help, available at any time'],
+        ['Gain de temps pour les tâches répétitives', 'Saves time on repetitive tasks'],
+        ['Préparation au monde du travail', 'Preparation for the world of work'],
+      ] },
+      { head: ['Contre', 'Against'], rows: [
+        ['Erreurs et informations inventées', 'Mistakes and invented information'],
+        ['Dépendance et perte d’esprit critique', 'Dependence and loss of critical thinking'],
+        ['Inégalité entre étudiants selon les outils payants', 'Inequality between students, because some tools must be paid for'],
+      ] },
+    ],
+    vocab: [
+      ['l’intelligence artificielle', 'artificial intelligence'],
+      ['encadrer un usage', 'to set rules for how something is used'],
+      ['l’esprit critique', 'critical thinking'],
+      ['la triche', 'cheating'],
+      ['un outil numérique', 'a digital tool'],
+      ['évaluer les connaissances', 'to assess knowledge'],
+    ],
+    similar: [
+      ['les cours en ligne', 'online classes'],
+      ['les robots au travail', 'robots at work'],
+      ['les réseaux sociaux chez les adolescents', 'teenagers and social media'],
+    ],
+  },
+];

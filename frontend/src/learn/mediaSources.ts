@@ -25,6 +25,7 @@ import type { Lesson, Step, Voice } from './types';
 const modules = import.meta.glob<{ default: Lesson[] }>('./content/courses/*.ts', { eager: true });
 const textModules = import.meta.glob<{ default: ReadingText }>('./practice/texts/*.ts', { eager: true });
 const earModules = import.meta.glob<{ default: EarCourse }>('./practice/ear/courses/*.ts', { eager: true });
+const bookModules = import.meta.glob<{ RECORDED: [string, Voice][] }>('./books/*/pages/recorded.ts', { eager: true });
 const dialogueModules = import.meta.glob<{ default: Record<string, Dialogue> }>('./practice/dialogues/content/*.ts', { eager: true });
 
 /** `sealed`: a practice recording, stored scrambled (not offered for download, sealedAudio.ts). */
@@ -154,5 +155,7 @@ export function collectMedia({ courses = true }: { courses?: boolean } = {}) {
     mod.default.glossary.forEach(g => add(g.fr));
     mod.default.focus.examples.forEach(e => add(e.fr));
   }
+  // The books: they are made of the recordings above, and of a few lines of their own.
+  for (const mod of Object.values(bookModules)) mod.RECORDED.forEach(([text, voice]) => add(text, voice));
   return { audio: [...audio.values()], images: [...images] };
 }

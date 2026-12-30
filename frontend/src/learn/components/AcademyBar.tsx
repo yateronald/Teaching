@@ -14,7 +14,7 @@ import { COURSES } from '../catalog';
 import { GAMES, gamesPath } from '../games/meta';
 import { THEME_COLLECTIONS } from '../libraryCatalog';
 import { LEVEL_COPY, levelPath } from '../levels';
-import { hubPath, libraryCollectionPath, libraryPath, placementPath, progressPath, resolveLearnPath } from '../paths';
+import { BOOKS_SAMPLE, booksPath, hubPath, libraryCollectionPath, libraryPath, placementPath, progressPath, resolveLearnPath } from '../paths';
 import { TEXTS, practicePath, readingPath, skillById } from '../practice/meta';
 import { MISSIONS } from '../practice/missions';
 import { DIALOGUES } from '../practice/dialogues/meta';
@@ -40,6 +40,7 @@ import {
 import { accountPath } from '../account/paths';
 import { openPremiumModal } from '../account/premiumModal';
 import { isTierLocked, useAccount } from '../account/store';
+import { workspaceCopy } from '../workspace/copy';
 import { AcademySearchResults } from './AcademySearch';
 import './academy.css';
 
@@ -484,6 +485,11 @@ export function AcademyBar({ lang, mounted }: { lang: Lang; mounted: boolean }) 
                     <Link to={gamesPath(lang)} className="ac-games-pill" onClick={() => setMenu(null)}>
                       <TrophyOutlined /> {c.libraryGames} ({GAMES.length}) <ArrowRightOutlined />
                     </Link>
+                    {BOOKS_SAMPLE && (
+                      <Link to={booksPath(lang)} className="ac-games-pill" onClick={() => setMenu(null)}>
+                        <ReadOutlined /> {workspaceCopy(lang).books} <ArrowRightOutlined />
+                      </Link>
+                    )}
                     <Link to={practicePath(lang)} className="ac-all-link" onClick={() => setMenu(null)}>
                       {c.allPractice} →
                     </Link>

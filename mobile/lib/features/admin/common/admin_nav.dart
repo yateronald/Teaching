@@ -7,24 +7,25 @@ class AdminTab {
   static const users = 1;
   static const companies = 2;
   static const onlineCourses = 3;
-  static const support = 4;
-  static const feedback = 5;
-  static const specialOffers = 6;
-  static const onlineConfig = 7;
-  static const batches = 8;
-  static const demoRequests = 9;
-  static const meetings = 10;
-  static const calendar = 11;
-  static const marketing = 12;
-  static const emails = 13;
-  static const timetable = 14;
-  static const attendance = 15;
-  static const resources = 16;
-  static const examPrep = 17;
-  static const monitoring = 18;
-  static const aiEngine = 19;
-  static const settings = 20;
-  static const profile = 21;
+  static const onlineBooks = 4;
+  static const support = 5;
+  static const feedback = 6;
+  static const specialOffers = 7;
+  static const onlineConfig = 8;
+  static const batches = 9;
+  static const demoRequests = 10;
+  static const meetings = 11;
+  static const calendar = 12;
+  static const marketing = 13;
+  static const emails = 14;
+  static const timetable = 15;
+  static const attendance = 16;
+  static const resources = 17;
+  static const examPrep = 18;
+  static const monitoring = 19;
+  static const aiEngine = 20;
+  static const settings = 21;
+  static const profile = 22;
 }
 
 /// Something another screen asked to open once its tab is shown, e.g. the

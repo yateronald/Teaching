@@ -7,6 +7,8 @@ import { EXAM_SIMULATOR_PATHS, OFFERS_PATHS, TOPIC_PATHS, type TopicId } from '.
 import { TOPICS } from './topicContent';
 import { LEGAL_PATHS } from '../../legal/paths';
 import { publicAddress } from '../../locale/addresses';
+import { BOOKS_HOME, booksLabel } from '../../learn/books/menu';
+import { BOOKS_SAMPLE } from '../../learn/books/sample';
 
 const LEARN_LINKS: Record<Lang, [string, string][]> = {
   en: [['All online courses', '/learn/'], ['Free level test', '/learn/french-level-test/'], ['French games', '/learn/games/']],
@@ -63,6 +65,7 @@ const SiteFooter: React.FC<Props> = ({ lang, sectionBase = '', onDemo }) => {
             <p className="lp-footer-title">{f.online}</p>
             <ul>
               {LEARN_LINKS[lang].map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+              {BOOKS_SAMPLE && <li><Link to={BOOKS_HOME[lang]}>{booksLabel(lang)}</Link></li>}
               {f.onlineLinks.map(x => <li key={x.label}><a href={href(x.href)}>{x.label}</a></li>)}
             </ul>
           </nav>

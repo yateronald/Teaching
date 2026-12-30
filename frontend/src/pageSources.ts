@@ -37,6 +37,7 @@ function learnSources(path: string): PageSources {
     case 'listening': return list(`${PRACTICE}/listening/catalog.ts`, `${PRACTICE}/ear/meta.ts`, `${PRACTICE}/dialogues/meta.ts`);
     case 'dictation': return list(`${PRACTICE}/dictation/catalog.ts`);
     case 'drills': return list(`${PRACTICE}/drills/meta.ts`);
+    case 'books': return page(`${LEARN}/books/catalog.ts`, `${LEARN}/books/descriptions.ts`);
     case 'text': return item(`texts/${route.text.id}`);
     case 'ear-course': return item(`ear/courses/${route.ear.id}`);
     case 'dialogue': return item(`dialogues/content/${route.dialogue.theme}`);

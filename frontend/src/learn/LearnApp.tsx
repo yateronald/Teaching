@@ -1,7 +1,9 @@
 // The learning space, downloaded on demand: picks the page for the address.
+import { lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { loadLessons, loadPlacement } from './content/registry';
 import { coursesOnPage } from './content/onPage';
+import { books, loadBooks } from './books/load';
 import { resolveLearnPath } from './paths';
 import type { Lang } from './types';
 
@@ -63,6 +65,8 @@ import SupportPage from './support/SupportPage';
 import MeetingsPage from './meetings/MeetingsPage';
 import FeedbackPage from './feedback/FeedbackPage';
 import { useStudyClock } from './habits/useStudyClock';
+
+const BooksPage = loadBooks && lazy(loadBooks);
 
 /** Pages where time counts as study time (lessons count inside their player). */
 const STUDY_ROUTES = new Set<string>([
@@ -135,6 +139,10 @@ function LearnPage({ lang, route }: { lang: Lang; route: ReturnType<typeof resol
     case 'dictation-course': return gate(`dictation:${route.dictation.id}`, route.dictation.title, both(route.dictation, dictationCoursePath), <DictationCoursePage key={route.dictation.id} lang={route.lang} course={route.dictation} />, route.dictation.image);
     case 'drills': return <DrillLibraryPage key={route.skill} lang={route.lang} skill={route.skill} />;
     case 'drill': return gate(`drill:${route.drill.id}`, route.drill.title, both(route.drill, drillPath), <DrillPage key={route.drill.id} lang={route.lang} meta={route.drill} />, route.drill.image);
+    case 'books': {
+      const Page = books.Page ?? BooksPage;
+      return Page ? <Suspense fallback={null}><Page lang={route.lang} slug={route.book} /></Suspense> : <MissingPage lang={lang} />;
+    }
     case 'exam-series': return <SeriesListPage key={route.skill} lang={route.lang} skill={route.skill} />;
     default: return <MissingPage lang={lang} />;
   }
@@ -154,5 +162,6 @@ export async function prepareForPath(pathname: string) {
     case 'dialogue': await item('dialogue', route.dialogue.id, () => loadDialogue(route.dialogue.id, route.dialogue.theme)); break;
     case 'listening-exercise': await item('doc', route.exercise.id, async () => { if (route.exercise.lazy) await loadAdvanced(route.exercise.level); }); break;
     case 'dictation-course': await item('dictation', route.dictation.id, async () => {}); break;
+    case 'books': if (loadBooks) books.Page = (await loadBooks()).default; break;
   }
 }
