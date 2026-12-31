@@ -1,0 +1,13 @@
+/* « Parler sans hésiter »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-fluide {
+  --cloth: #2338d8; --cloth-dark: #1725a0; --cloth-light: #3b50ea; --cloth-lit: #4257ee;
+  --ribbon: #ffd23e; --ribbon-dark: #c79200;
+}
+.bk-room, .bk-progress { --f1: #2338d8; --f2: #c43a0c; --f3: #0b7447; --f4: #b51b63; --f5: #6b33cc; --f6: #8a5a00; }
+/* White paper, black ink, nothing in cream */
+.bk-room.is-fluide {
+  --paper: #fff; --paper-lit: #fff; --paper-low: #f7f7f5; --card: #fff; --slot: #fbfbfa; --edge: #fafaf8; --edge-low: #cfcfca;
+  --line: #dededa; --line-2: #d2d2cd; --line-3: #b9b9b3; --rule: #c6c6c0; --folio: #5d6068;
+  --ink: #15171d; --ink-2: #555962; --pencil: #555962; --now: #c4260c;
+}
+.fl-cover-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -.045em; }

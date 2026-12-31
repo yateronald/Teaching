@@ -1,6 +1,5 @@
 // The pages of a topic: its top, the index of a chapter, the sheet of paper to
 // write on, and the pages left free for notes.
-import { useEffect, useState } from 'react';
 import { Accents } from '../../inside/Exercises';
 import { useNav } from '../../inside/nav';
 import { Rich, Sentences } from '../../inside/Text';
@@ -11,7 +10,7 @@ import { Icon } from '../art/Icons';
 import { countOf, readOver } from '../check';
 import { useTopics } from './useTopics';
 import { messageOf, storyOf, themeOf, topicsOf } from './look';
-import { Tabs } from './method';
+import { Clock, PromptEnglish, Tabs } from './shared';
 
 export function TopicTop({ arg }: { arg: string }) {
   const theme = themeOf(arg);
@@ -53,24 +52,6 @@ export function Index({ arg, part = 0 }: { arg: string; part?: number }) {
 }
 
 /* ── The sheet of paper ───────────────────────────────────────────────────── */
-
-const two = (n: number) => String(n).padStart(2, '0');
-/** What is left of the time, and the button that starts it. `start`: when it was started. */
-export function Clock({ minutes, start, set }: { minutes: number; start: string; set: (v: string) => void }) {
-  const [now, tick] = useState(() => Date.now());
-  useEffect(() => {
-    if (!start) return;
-    const id = window.setInterval(() => tick(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [start]);
-  const left = Math.max(0, minutes * 60 - (start ? Math.max(0, Math.floor((now - Number(start)) / 1000)) : 0));
-  return (
-    <span className={`bk-clock${start && left < 120 ? ' is-short' : ''}`}>
-      <b role="timer">{Math.floor(left / 60)}:{two(left % 60)}</b>
-      <button type="button" className="bk-link" onClick={() => set(start ? '' : String(Date.now()))}>{!start ? 'Start the clock' : left ? 'Stop' : 'Time is up. Reset'}</button>
-    </span>
-  );
-}
 
 interface Range { min: number; max: number }
 const RANGES: Record<string, Range> = { 1: { min: 60, max: 120 }, 2: { min: 120, max: 150 }, 31: { min: 40, max: 60 }, 32: { min: 80, max: 120 } };
@@ -152,22 +133,5 @@ function Paper({ id, place, mock }: { id: string; place: string; mock: boolean }
         </>
       )}
     </div>
-  );
-}
-
-function PromptEnglish({ id, rows }: { id: string; rows: Pair[] }) {
-  const [open] = useDraft(id, '');
-  const row = open ? rows[Number(open.split('.')[2])] : null;
-  return <p className="bk-small bk-write-en" role="status">{row ? typo(row[1]) : 'Touch a sentence to read it in English.'}</p>;
-}
-
-/** The left page that a chapter leaves free. */
-export function Notes({ arg }: { arg: string }) {
-  const [text, write] = useNote(`notes:${arg}`);
-  return (
-    <label className="bk-notes">
-      <span>Notes</span>
-      <textarea value={text} onChange={e => write(e.target.value)} spellCheck={false} placeholder="A page for you" />
-    </label>
   );
 }

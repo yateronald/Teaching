@@ -1,20 +1,13 @@
 // The drawn and interactive pieces of the method chapters. What the reader does
 // goes to the store, so that a page that turns shows the same thing as the page.
 // Their words come with the page (../pages/words.ts).
-import { useBook } from '../../inside/book';
 import { useNav } from '../../inside/nav';
-import { stateOf } from '../../inside/results';
 import { Rich } from '../../inside/Text';
 import type { Given, Ink, Pair } from '../../inside/types';
 import { typo } from '../../inside/typo';
-import { useDraft, useKept } from '../../store';
-import type { Template } from '../types';
+import { useDraft } from '../../store';
 import { wordsOf } from './look';
-
-/** A choice between two or three things: one is always on. */
-export function Tabs({ name, options, at, set, fr }: { name: string; options: [string, string][]; at: string; set: (v: string) => void; fr?: true }) {
-  return <div className="bk-tabs" role="group" aria-label={name}>{options.map(([id, text]) => <button key={id} type="button" aria-pressed={id === at} onClick={() => set(id)} lang={fr ? 'fr' : undefined}>{typo(text)}</button>)}</div>;
-}
+import { Tabs } from './shared';
 
 export interface TaskText { ink: Ink; name: Pair; what: string; words: string; time: string; level: string }
 export function Tasks({ data }: Given) {
@@ -31,8 +24,6 @@ export function Tasks({ data }: Given) {
     ))}</ol>
   );
 }
-export const SourcesNote = ({ data }: Given) => <p className="bk-small">{data as string}</p>;
-
 export function Counter({ data }: Given) {
   const sentences = data as [string, string][];
   const [text, write] = useDraft('counter', sentences[2][0]);
@@ -78,37 +69,6 @@ export function Scene({ data }: Given) {
   );
 }
 
-export function TemplateView({ arg, data }: Given) {
-  const t = data as Template;
-  const [full, fill] = useDraft(`template/${arg}`, '');
-  const page = (filled: boolean) => (
-    <div className="bk-template-page" aria-hidden={filled !== !!full}>
-      {t.parts.map((p, i) => (
-        <p key={i} lang="fr">
-          {t.parts.length > 1 && <small>{p.label![0]}</small>}
-          {p.text.split(/(\{\d\})/).map((x, k) => {
-            const m = /^\{(\d)\}$/.exec(x);
-            if (!m) return <Rich key={k} text={x} />;
-            const box = t.boxes[Number(m[1])];
-            return filled ? <span key={k} className="bk-template-fill">{typo(box.fill)}</span> : <span key={k} className="bk-template-box" title={box.name[1]}>{typo(box.name[0])}</span>;
-          })}
-        </p>
-      ))}
-      <p className="bk-small">{filled ? typo(t.en) : <>In the boxes: {t.boxes.map((b, i) => <span key={i}>{i > 0 && ' · '}{b.name[1]}</span>)}.</>}</p>
-    </div>
-  );
-  return (
-    <section className="bk-template">
-      <header>
-        <span className="bk-template-id" aria-hidden="true">{t.id}</span>
-        <div><h4><span lang="fr">{t.name[0]}</span> <small>{t.name[1]}</small></h4><p><Rich text={t.use} /></p></div>
-        <button type="button" className="bk-link" aria-pressed={!!full} onClick={() => fill(full ? '' : '1')}>{full ? 'Empty the boxes' : 'See an example'}</button>
-      </header>
-      <div className="bk-template-pages">{page(false)}{page(true)}</div>
-    </section>
-  );
-}
-
 /** `name`: the name of its template. */
 export interface Side { id: string; label: string; tilt: number; sheet: string; name: string; first: Pair; say: string }
 export function Scales({ data }: Given) {
@@ -137,23 +97,5 @@ export function Scales({ data }: Given) {
         <button type="button" className="bk-link" onClick={() => go(s.sheet)}>See the template, p. {pageOf(s.sheet) ?? '…'}</button>
       </div>
     </div>
-  );
-}
-
-export interface Drawer { id: string; title: Pair; size: number }
-export function Drawers({ data }: Given) {
-  const { go, pageOf } = useNav();
-  const book = useBook();
-  const answers = useKept(k => k.answers);
-  const { list } = stateOf(book, ['lexicon'], answers);
-  return (
-    <ol className="bk-drawers">{(data as Drawer[]).map((w, i) => {
-      const r = list.find(e => e.ex.id === w.id)?.result;
-      return (
-        <li key={w.id}><button type="button" className="bk-toc-line" onClick={() => go(w.id)}>
-          <span className="bk-toc-num">{i + 1}</span><span><span lang="fr">{typo(w.title[0])}</span><small>{typo(w.title[1])}{r && r.done === r.total ? `, ${r.right} right out of ${r.total}` : `, ${w.size} expressions`}</small></span><i aria-hidden="true" /><b>{pageOf(w.id)}</b>
-        </button></li>
-      );
-    })}</ol>
   );
 }

@@ -1,6 +1,7 @@
 // The pieces that the pages call by name.
 import type { Book } from '../inside/types';
 import { AboutTo, EveryVerb, Ifs, OldPage, Platform, QueDoor, Saturday } from './scenes';
+import '../inside/pages.css';
 import './tenses.css';
 import { Bookplate, Builder, Colophon, Contents, House, Inks, LineOfTime, Since, StreetScene, TitlePage, TurnTheHand, TwelveHours, Wheel } from './views';
 

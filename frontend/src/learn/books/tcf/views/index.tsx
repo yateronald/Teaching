@@ -1,11 +1,13 @@
 // The pieces that only this book has, by the name its pages call them.
 import type { Book } from '../../inside/types';
+import '../../inside/pages.css';
 import '../tcf.css';
 import { Colophon } from './ends';
 import { Bookplate, Contents, Guide, Inks, TitlePage } from './front';
-import { Checklist, Clock60, Mock, Plan, SelfGrid, Sources } from './kit';
-import { Counter, Drawers, Letter, Scales, Scene, SourcesNote, Tasks, TemplateView } from './method';
-import { Index, Notes, TopicTop, Write } from './topic';
+import { Clock60, Mock, Plan } from './kit';
+import { Counter, Letter, Scales, Scene, Tasks } from './method';
+import { Checklist, Drawers, Notes, SelfGrid, Sources, SourcesNote, TemplateView } from './shared';
+import { Index, TopicTop, Write } from './topic';
 
 export const VIEWS: Book['views'] = {
   bookplate: Bookplate, title: TitlePage, contents: Contents, guide: Guide, inks: Inks,

@@ -38,7 +38,7 @@ export const slipOf = (pieces: Piece[]): 'ex' | 'text' | null =>
 const holdsNext = (p: Piece) => p.block.k === 'head' || p.block.k === 'sub' || p.part === 'head' || p.part === 'accents';
 
 /** Pieces that belong together sit closer than two different things. */
-const isTight = (p: Piece) => p.part !== undefined && p.part !== 'head' && p.block.k !== 'ex' && !(p.block.k === 'text' && p.block.look !== 'model');
+const isTight = (p: Piece) => p.part !== undefined && p.part !== 'head' && p.block.k !== 'ex' && !(p.block.k === 'text' && p.block.look !== 'model' && p.block.look !== 'list');
 
 /** The class of a piece on the page, and while it is measured. */
 export const pieceClass = (p: Piece) => `bk-piece${isTight(p) ? ` is-tight is-${p.block.k}` : ''}`;
@@ -65,7 +65,7 @@ export function makePages({ sheets, views }: Book, heights: Heights, room: Room)
     const under = (i: number) => (isTight(pieces[i]) && pieces[i + 1] && isTight(pieces[i + 1]) ? 0 : room.gap);
     // A sheet that is meant for one page, and is a little too long for it, is printed smaller (useFit).
     const all = pieces.reduce((n, _, i) => n + (h[i] ?? 0), 0) - under(pieces.length - 1);
-    if (sheet.one && all > max && all <= max * (room.spread ? 1.36 : 1.12)) { pages.push({ sheet, part: 0, pieces, long: Math.floor(Math.sqrt(max / all) * 100) / 100 }); continue; }
+    if (sheet.one && all > max && all <= max * (!room.spread ? 1.12 : low ? 1.2 : 1.36)) { pages.push({ sheet, part: 0, pieces, long: Math.floor(Math.sqrt(max / all) * 100) / 100 }); continue; }
     let page: Piece[] = [];
     let used = 0;
     let part = 0;

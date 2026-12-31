@@ -1,0 +1,143 @@
+// 10. Le ou la ? The same word, the same sound, and another meaning with the other article.
+import { chapter, done, ex, flip, game, l, m, plate, rows, s, scene, test, text } from './make';
+
+export const GENRE = chapter('genre', 'f2', [
+  { spot: 'a', fr: 'la vieille **tour**', en: 'the old tower' },
+  { spot: 'b', fr: 'le **tour** de la tour', en: 'the way round the tower' },
+  { spot: 'c', fr: 'la **voile** du bateau', en: 'the sail of the boat' },
+  { spot: 'd', fr: 'le **voile** de la mariée', en: 'the bride’s veil' },
+  { spot: 'e', fr: 'le **poêle** à bois', en: 'the wood stove' },
+  { spot: 'f', fr: 'la **poêle** et son œuf', en: 'the pan and its egg' },
+],
+  plate('Le voile sous la voile, la poêle sur le poêle.', 'The veil under the sail, the pan on the stove. One small word in front, and everything changes.'),
+  flip({ id: 'livre', name: 'Livre', ipa: 'livʁ', sign: 'book', tone: 'r', members: [
+    m('livre', 'le', 'book', 'masculine', 'book', s('J’ai lu ce **livre** deux fois.', 'I’ve read this book twice.', 'm')),
+    m('livre', 'la', 'pound', 'feminine', 'pound: half a kilo; the British money', s('une **livre** de cerises', 'a pound of cherries', 'f')),
+  ], trick: 'The pound goes on *la balance* (the scales). Both are feminine.' },
+  { id: 'tour', name: 'Tour', ipa: 'tuʁ', sign: 'path', tone: 'b', members: [
+    m('tour', 'le', 'turn', 'masculine', 'turn; way round', s('On fait le **tour** de l’île ?', 'Shall we go round the island?', 'f2')),
+    m('tour', 'la', 'tower', 'feminine', 'tower', s('Cette **tour** a cent marches.', 'This tower has a hundred steps.', 'm2')),
+  ], trick: '*Le tour* goes round. *La tour* goes up, like *la tour Eiffel*.' }),
+  flip({ id: 'voile', name: 'Voile', ipa: 'vwal', sign: 'wave', tone: 'v', members: [
+    m('voile', 'le', 'veil', 'masculine', 'veil', s('La mariée a perdu son **voile**.', 'The bride has lost her veil.', 'f')),
+    m('voile', 'la', 'sail', 'feminine', 'sail; sailing', s('Elle fait de la **voile**.', 'She sails.', 'm')),
+  ], trick: 'Once the same piece of cloth. The one that moves the boat is feminine, like *la mer*.' },
+  { id: 'poele', name: 'Poêle', ipa: 'pwal', sign: 'plate', tone: 'k', members: [
+    m('poêle', 'le', 'stove', 'masculine', 'stove', s('Mets du bois dans le **poêle**.', 'Put some wood in the stove.', 'm2')),
+    m('poêle', 'la', 'pan', 'feminine', 'frying pan', s('La **poêle** est brûlante !', 'The pan’s red-hot!', 'f2')),
+  ], trick: '*Le poêle* does the work of *le feu*. *La poêle* is a cousin of *la casserole*. For both, say [pwal].' }),
+  flip({ id: 'moule', name: 'Moule', ipa: 'mul', sign: 'cup', tone: 'b', members: [
+    m('moule', 'le', 'mould', 'masculine', 'mould, baking tin', s('Verse la pâte dans le **moule**.', 'Pour the batter into the tin.', 'f')),
+    m('moule', 'la', 'mussel', 'feminine', 'mussel', s('des **moules** et des frites', 'mussels and chips', 'm')),
+  ], trick: '*La moule* lives in *la mer*. *Le moule* gives its shape to *le gâteau*.' },
+  { id: 'mode', name: 'Mode', ipa: 'mɔd', sign: 'star', tone: 'r', members: [
+    m('mode', 'le', 'mode', 'masculine', 'mode, way', s('Passe en **mode** avion.', 'Switch to flight mode.', 'm2')),
+    m('mode', 'la', 'fashion', 'feminine', 'fashion', s('Les moustaches sont à la **mode**.', 'Moustaches are in fashion.', 'f2')),
+  ], trick: '*Le mode d’emploi* tells how it works: it is masculine. *La mode* tells what *la robe* should look like.' }),
+  flip({ id: 'vase', name: 'Vase', ipa: 'vaz', sign: 'bottle', tone: 'g', members: [
+    m('vase', 'le', 'vase', 'masculine', 'vase', s('Il a cassé le **vase** de mamie.', 'He has broken Granny’s vase.', 'm')),
+    m('vase', 'la', 'silt', 'feminine', 'silt, mud', s('Ma botte est restée dans la **vase**.', 'My boot stayed in the mud.', 'f')),
+  ], trick: '*La vase* is *la boue* of the seaside: both are feminine, and both keep your boots.' },
+  { id: 'manche', name: 'Manche', ipa: 'mɑ̃ʃ', sign: 'hand', tone: 'v', members: [
+    m('manche', 'le', 'handle', 'masculine', 'handle', s('le **manche** du balai', 'the broom handle', 'f2')),
+    m('manche', 'la', 'sleeve', 'feminine', 'sleeve', s('Il me tire par la **manche**.', 'He’s pulling at my sleeve.', 'm2')),
+  ], trick: '*La main* comes out of *la manche*. And *la Manche* is the English Channel: a sleeve of sea.' }),
+  flip({ id: 'poste', name: 'Poste', ipa: 'pɔst', sign: 'point', tone: 'y', members: [
+    m('poste', 'le', 'job', 'masculine', 'job, position; police station', s('Elle a trouvé un **poste** à Brest.', 'She has found a job in Brest.', 'f')),
+    m('poste', 'la', 'post', 'feminine', 'post office, post', s('La **poste** ferme à midi.', 'The post office closes at noon.', 'm')),
+  ], trick: '*La poste* takes care of *la lettre*. *Le poste* is *le travail*.' },
+  { id: 'memoire', name: 'Mémoire', ipa: 'memwaʁ', sign: 'eye', tone: 't', members: [
+    m('mémoire', 'le', 'thesis', 'masculine', 'thesis', s('Elle a rendu son **mémoire**.', 'She has handed in her thesis.', 'm2')),
+    m('mémoire', 'la', 'memory', 'feminine', 'memory', s('J’ai une **mémoire** d’éléphant.', 'I have a memory like an elephant’s.', 'f2')),
+  ], trick: '*La mémoire* is in *la tête*. *Le mémoire* is a pile of *papier*, masculine as well.' }),
+  flip({ id: 'mousse', name: 'Mousse', ipa: 'mus', sign: 'anchor', tone: 'b', members: [
+    m('mousse', 'le', 'shipboy', 'masculine', 'ship’s boy', s('Le **mousse** lave le pont.', 'The ship’s boy is washing the deck.', 'm')),
+    m('mousse', 'la', 'mousse', 'feminine', 'mousse, foam, moss', s('une **mousse** au chocolat', 'a chocolate mousse', 'f')),
+  ], trick: 'The boy is masculine: easy. All that is soft and light is feminine.' },
+  { id: 'chevre', name: 'Chèvre', ipa: 'ʃɛvʁ', sign: 'milk', tone: 'g', members: [
+    m('chèvre', 'le', 'cheese', 'masculine', 'goat’s cheese', s('du **chèvre** sur du pain', 'goat’s cheese on bread', 'f2')),
+    m('chèvre', 'la', 'goat', 'feminine', 'goat', s('La **chèvre** a mangé la liste.', 'The goat has eaten the list.', 'm2')),
+  ], trick: '*Le chèvre* is short for *le fromage de chèvre*. It has kept the article of the cheese.' }),
+  text('encore',
+    { k: 'head', kicker: 'More cards with two ends', text: 'Encore six mots' },
+    { k: 'grid', cols: ['', 'le, un', 'la, une'], widths: '5.6em 1fr 1fr', rows: [
+      ['*page*', 'a boy at court', 'a page of a book'],
+      ['*somme*', 'a nap', 'a sum'],
+      ['*pendule*', 'a pendulum', 'a clock'],
+      ['*crêpe*', 'a fabric', 'a pancake'],
+      ['*physique*', 'somebody’s looks', 'physics'],
+      ['*critique*', 'a critic', 'a review'],
+    ] },
+    { k: 'sub', text: 'Why is that?' },
+    { k: 'p', text: 'Often by accident. In Latin, a book was *liber* and a pound was *libra*: time has worn them down to the same sound, and only the article remembers. Others are one word that has split in two: *le voile* and *la voile* were once the same cloth.' },
+    { k: 'note', text: 'A woman who writes reviews is *une critique* too: the same article for the review and for its author.' }),
+  test('t-genre', { fr: 'Un roman de tomates', en: 'Put another word of the same gender in its place. Does the sentence still make sense?', tone: 'b', word: 'Learn a word with its article, always: *le vase*, not *vase*. It is the only thing that tells them apart.', rows: [
+    ...rows(['un livre', 'une livre'], 'un roman', 0, ['J’ai fini ', 0, ' hier soir.', 'I finished a book last night.', 'A novel: it stands.'], ['Achète ', 1, ' de tomates.', 'Buy a pound of tomatoes.', 'A novel made of tomatoes? It falls down.']),
+    ...rows(['le tour', 'la tour'], 'la maison', 1, ['On voit ', 1, ' de loin.', 'You can see the tower from afar.', 'Another building: it stands.']),
+    ...rows(['le poste', 'la poste'], 'la banque', 1, ['Je passe à ', 1, ' demain.', 'I’m going to the post office tomorrow.', 'Another place in town: it stands.']),
+    ...rows(['le poêle', 'la poêle'], 'la casserole', 1, ['Il faut allumer ', 0, '.', 'We must light the stove.', 'Nobody lights a saucepan: it falls down.']),
+  ] }),
+  scene('crepes', { fr: 'La poêle ou le poêle ?', en: 'It is raining on Port-Avel: a good day for pancakes.', art: 'genre', lines: [
+    l('odette', 'Bruno, apporte-moi la **poêle** !', 'Bruno, bring me the pan!'),
+    l('bruno', 'Le **poêle** ? Il pèse cent kilos !', 'The stove? It weighs a hundred kilos!'),
+    l('odette', '**La** poêle ! Pour les crêpes !', 'The pan! For the pancakes!'),
+    l('sami', 'Elle est dans le placard, avec le **moule**.', 'It’s in the cupboard, with the cake tin.'),
+    l('bruno', 'Une **moule** ? Dans le placard ?', 'A mussel? In the cupboard?'),
+    l('nadia', 'Bruno, lave-toi les oreilles !', 'Bruno, wash your ears!'),
+  ], end: 'With these words, everything hangs on *le* and *la*. French people hear them very well, except Bruno.' }),
+  ex('choisir', { kind: 'choose', title: 'Du bon côté', how: 'Choose the word that makes sense, with its article.', items: [
+    { q: 'Du haut de ___, on voit le port.', fr: true, options: [{ text: 'le tour', why: '*Le tour* goes round. One cannot climb it.' }, { text: 'la tour', ok: true, why: 'The tower: *la tour*.' }, { text: 'le retour', why: 'It is the way back.' }] },
+    { q: 'Je voudrais ___ de fraises.', fr: true, options: [{ text: 'un livre', why: 'A book about strawberries is *un livre sur les fraises*.' }, { text: 'un litre', why: 'It is for milk, not for strawberries.' }, { text: 'une livre', ok: true, why: 'Half a kilo: *une livre*.' }] },
+    { q: 'Mets ces roses dans ___.', fr: true, options: [{ text: 'le vase', ok: true, why: 'For flowers: *le vase*.' }, { text: 'la vase', why: '*La vase* is mud. Poor roses.' }, { text: 'le visage', why: 'It is the face.' }] },
+    { q: 'J’ai taché ___ de ma chemise.', fr: true, options: [{ text: 'le manche', why: 'A shirt has no handle.' }, { text: 'la Manche', why: 'With a capital, it is the sea between France and England.' }, { text: 'la manche', ok: true, why: 'The sleeve: *la manche*.' }] },
+    { q: 'Pour ce gâteau, il faut ___ rond.', fr: true, options: [{ text: 'une moule', why: 'A mussel is not round, and *rond* is masculine.' }, { text: 'un moule', ok: true, why: 'A tin: *un moule*.' }, { text: 'une mode', why: 'It is a fashion.' }] },
+  ] }),
+  ex('sens', { kind: 'match', title: 'Chacun son sens', how: 'Tie each word to its meaning.', start: 'Begin on the left: touch a word, then its meaning.', en: true, wide: true, pairs: [
+    { left: 'un page', right: 'a boy at court', why: 'He carried letters, and sometimes swords.' },
+    { left: 'une page', right: 'part of a book', why: 'You are reading one.' },
+    { left: 'un somme', right: 'a nap', why: '*Faire un somme*: to have a nap, like *le sommeil* (sleep).' },
+    { left: 'une somme', right: 'a total', why: '*Une addition* gives *une somme*.' },
+    { left: 'le physique', right: 'somebody’s looks', why: 'What one sees of a person.' },
+    { left: 'la physique', right: 'a science', why: 'Like *la chimie*, *la biologie*: sciences are feminine.' },
+  ] }),
+  ex('barrer', { kind: 'cross', title: 'L’article de trop', how: 'Touch the article that does not belong.', items: [
+    'Faites [le|la|The way round: *le tour*.] tour du jardin.',
+    'Casse deux œufs dans [la|le|The pan: *la poêle*.] poêle.',
+    'Le bateau a perdu [sa|son|The sail: *la voile*.] voile.',
+    'Elle travaille dans [la|le|Fashion: *la mode*.] mode.',
+    'Il cherche [un|une|A job: *un poste*.] poste de professeur.',
+    'On a marché dans [la|le|The mud: *la vase*.] vase.',
+    'Encore un peu [de|du|After *un peu*, always *de*.] mousse ?',
+  ] }),
+  ex('ecrire', { kind: 'type', title: 'Avec son article', how: 'Write the small word and the noun. The English is there to help.', items: [
+    { q: 'Achète ___ de beurre.', verb: 'a pound', answers: ['une livre'], why: 'Half a kilo: feminine, like *la balance*.' },
+    { q: 'J’ai froid : allume ___ !', verb: 'the stove', answers: ['le poêle'], why: 'Masculine, like *le feu*.' },
+    { q: 'Le balai a perdu ___.', verb: 'its handle', answers: ['son manche'], why: 'Masculine: *le manche*, *son manche*.' },
+    { q: 'Va à ___ acheter un timbre.', verb: 'the post office', answers: ['la poste'], why: 'Feminine, like *la lettre*.' },
+    { q: 'Cette robe est très à ___.', verb: 'in fashion', answers: ['la mode'], why: '*À la mode*: feminine.' },
+    { q: 'Il a perdu ___.', verb: 'his memory', answers: ['la mémoire', 'sa mémoire'], why: 'One says *perdre la mémoire*: the French prefer *la* to *his*.' },
+  ] }),
+  ex('ordre', { kind: 'order', title: 'Le mousse et sa mousse', how: 'Put the words in order. The articles will help you.', items: [
+    { words: ['Le mousse', 'mange', 'sa mousse', 'au lit.'], en: 'The ship’s boy is eating his mousse in bed.', why: 'He is masculine, his dessert is feminine.' },
+    { words: ['Elle range', 'la poêle', 'sous', 'le poêle.'], en: 'She puts the pan away under the stove.', why: '*La poêle* for the eggs, *le poêle* for the wood.' },
+    { words: ['Le tour', 'de la tour', 'prend', 'une heure.'], en: 'Going round the tower takes an hour.', why: '*Le tour* of something: its *de* says so.' },
+  ] }),
+  ex('carnet', { kind: 'spot', title: 'Le carnet du mousse', how: 'The ship’s boy keeps a diary, and mixes up his articles. Find the six mistakes.', mistakes: 6, miss: 'This word is right. Look at the articles, and ask what they announce.', text: [
+    'Lundi. On a fait [la=>le|The way round: *le tour*.] tour de (l’île|*L’* hides the gender: *une île*. Nothing wrong here.).',
+    'Mardi. Le vent a déchiré [le=>la|The sail: *la voile*.] voile.',
+    'Mercredi. Je suis tombé dans [le=>la|The mud: *la vase*. He is not a flower.] vase.',
+    'Jeudi. Le cuisinier a brûlé [le=>la|The pan: *la poêle*. *Le poêle* is there to burn.] poêle.',
+    'Vendredi. J’ai fait [une=>un|A nap: *un somme*. *Une somme* is an amount.] somme sous (la|Under the table: it is right.) table.',
+    'Samedi. Le capitaine m’a promis [une=>un|A job: *un poste*. *La poste* is for letters.] poste de pilote !',
+  ] }),
+  game('bascule', 'bascule', 'La bascule', 'The card lies on its side. Choose the small word that makes it fall on the right end.', 8, { rounds: [
+    { q: 'On fait ___ tour du lac à vélo ?', en: 'Shall we cycle round the lake?', w: 'tour', pics: ['turn', 'tower'], pick: ['le', 'la'], ok: 0, why: '*Le tour du lac*: the way round it.', not: '*La tour* is the tower. Try the other end.' },
+    { q: 'Il y a ___ mousse sur ton nez.', en: 'There’s foam on your nose.', w: 'mousse', pics: ['shipboy', 'mousse'], pick: ['du', 'de la'], ok: 1, why: '*La mousse*: foam, or chocolate.', not: 'A ship’s boy on a nose? Try the other end.' },
+    { q: 'Elle a déchiré ___ manche.', en: 'She has torn her sleeve.', w: 'manche', pics: ['handle', 'sleeve'], pick: ['son', 'sa'], ok: 1, why: '*La manche*: the sleeve.', not: 'One does not tear a handle. Try the other end.' },
+    { q: 'Remets du bois dans ___ poêle.', en: 'Put some more wood in the stove.', w: 'poêle', pics: ['stove', 'pan'], pick: ['le', 'la'], ok: 0, why: '*Le poêle* heats the room.', not: 'Wood in the frying pan? Try the other end.' },
+    { q: 'Baissez ___ voile, il y a trop de vent !', en: 'Lower the sail, it’s too windy!', w: 'voile', pics: ['veil', 'sail'], pick: ['le', 'la'], ok: 1, why: '*La voile* moves the boat.', not: 'The bride keeps her veil. Try the other end.' },
+    { q: 'Avant le dessert, on prend ___ chèvre.', en: 'Before dessert, we have goat’s cheese.', w: 'chèvre', pics: ['cheese', 'goat'], pick: ['du', 'de la'], ok: 0, why: '*Le chèvre*: the cheese.', not: 'Leave the animal in its field. Try the other end.' },
+    { q: 'Elle suit ___ mode de près.', en: 'She follows fashion closely.', w: 'mode', pics: ['mode', 'fashion'], pick: ['le', 'la'], ok: 1, why: '*La mode*: fashion.', not: 'One says *le mode d’emploi*. Try the other end.' },
+    { q: 'Beurre bien ___ moule !', en: 'Butter the tin well!', w: 'moule', pics: ['mould', 'mussel'], pick: ['le', 'la'], ok: 0, why: '*Le moule*: for the cake.', not: 'The mussel would slip away. Try the other end.' },
+  ] }),
+  done);

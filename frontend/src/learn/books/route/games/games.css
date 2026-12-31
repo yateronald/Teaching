@@ -1,0 +1,76 @@
+/* The games. */
+.bk-room .bk-sheet .cg-game .cg-lead { margin-top: -.25em; }
+.bk-sheet .cg-dashes { list-style: none; display: flex; gap: .5em; margin-top: auto; } .cg-dashes li { flex: 1; height: .42em; border-radius: .1em; background: var(--line); } .cg-dashes .is-done { background: var(--ink); }
+.cg-over { flex: 1 1 auto !important; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.1em; } .cg-bravo { line-height: 1.45; } .cg-bravo b { display: block; font-size: 1.9em; line-height: 1.1; letter-spacing: -.03em; color: var(--ink) !important; }
+.cg-lit { min-height: 5.55em; box-sizing: border-box; padding: .62em 1.05em .68em !important; font-size: .95em; line-height: 1.42; } .cg-lit:not(.is-right, .is-wrong) { color: #c9cdd2; }
+/* The sentence, on its board */
+.cg-board { padding: .8em 1.2em .85em; border-radius: .5em; background: #fff; box-shadow: inset 0 0 0 .14em var(--ink), inset 0 0 0 .3em #fff, inset 0 0 0 .36em var(--ink); text-align: center; } .cg-board p { font-weight: 800; font-size: 1.24em; line-height: 1.3; letter-spacing: -.015em; text-wrap: balance; } .cg-board small { display: block; margin-top: .15em; color: var(--ink-2); } .cg-board i { display: inline-block; width: 3.6em; height: .95em; margin: 0 .1em; vertical-align: -.1em; border-bottom: .13em solid var(--ink); background: #fff1bd; } .cg-board b { color: var(--good) !important; }
+
+/* 1. Three lanes */
+.cg-voies-road { position: relative; flex: 1 1 0 !important; min-height: 15em; margin: 0 -2.5em; overflow: hidden; } .is-single .cg-voies-road { margin: 0 -1.4em; } .cg-voies-road > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cg-voies-road > div { position: absolute; left: 7%; right: 7%; bottom: 38%; height: 28%; display: grid; }
+.bk-room .cg-voies-road button { display: grid; place-items: center; color: #fff; font: 800 1.36em/1 var(--bk-display); letter-spacing: -.02em; text-align: center; } .cg-voies-road button span { display: block; transform: perspective(9em) rotateX(38deg) scaleY(1.35); padding: .2em .3em; } @media (hover: hover) { .bk-room .cg-voies-road button:hover span { color: var(--sun); } } .bk-room .cg-voies-road .is-ok span { color: var(--sun); } .bk-room .cg-voies-road .is-bad span { color: #aeb3ba; text-decoration: line-through; text-decoration-color: #ff8d80; text-decoration-thickness: .16em; } .bk-room .is-single .cg-voies-road button { font-size: 1.16em; }
+.cg-voies-car { position: absolute; bottom: 1.5%; width: 7em; margin-left: -3.5em; transition: left .45s cubic-bezier(.4, 0, .2, 1), transform .7s .3s cubic-bezier(.5, 0, .8, .6); } .cg-voies-car.is-gone { transform: translateY(-3.2em) scale(.7); } .is-still .cg-voies-car { transition: none; }
+.cg-voies-end { align-self: stretch; margin: 0 -2.5em; } .is-single .cg-voies-end { margin: 0 -1.4em; } .cg-voies-end svg { display: block; width: 100%; }
+
+/* A drawing that goes across the page, and the buttons that look like boards */
+.cg-stage { position: relative; overflow: hidden; margin: 0 -2.5em; } .is-single .cg-stage { margin: 0 -1.4em; } .cg-stage > svg { display: block; width: 100%; } .cg-over > .cg-stage { align-self: stretch; }
+.bk-room .cg-game .cg-plates { display: grid; gap: .55em; } .bk-room .bk-sheet .cg-plates button { min-height: 2.7em; padding: .4em .6em .46em; border-radius: .36em; background: var(--g1); box-shadow: inset 0 0 0 .1em var(--g1), inset 0 0 0 .2em #fff; color: #fff; font: 800 1.12em/1.2 var(--bk-display); text-align: center; } @media (hover: hover) { .bk-room .bk-sheet .cg-plates button:hover { background: #093f83; } }
+.bk-room .bk-sheet .cg-plates .is-ok { background: var(--good); } .bk-room .bk-sheet .cg-plates .is-bad { background: #6b727c; text-decoration: line-through; box-shadow: none; }
+
+/* 2. The pump */
+.cg-needle { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); } .is-still .cg-needle { transition: none; }
+.cg-nozzles { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5em; } .bk-room .bk-sheet .cg-nozzles button { display: grid; justify-items: center; gap: .3em; padding: .55em .1em .5em; border: .13em solid var(--ink); border-radius: .4em; background: #fff; font: 800 1.12em/1.1 var(--bk-display); } .cg-nozzles svg { width: 2.2em; } @media (hover: hover) { .bk-room .bk-sheet .cg-nozzles button:hover { background: #fff1bd; } }
+.bk-room .bk-sheet .cg-nozzles .is-ok { background: var(--sun); } .bk-room .bk-sheet .cg-nozzles .is-bad { color: #5d626b; border-color: #aab0b6; text-decoration: line-through; } .cg-nozzles .is-bad svg { opacity: .35; } .is-single .cg-nozzles { grid-template-columns: repeat(3, 1fr); } .is-single .cg-nozzles button { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: .5em !important; }
+
+/* 3. The roundabout */
+.bk-room .bk-sheet .cg-exit-plate { position: absolute; translate: -50% -50%; min-width: 3.3em; padding: .44em .5em .5em; border-radius: .34em; background: var(--g1); box-shadow: inset 0 0 0 .1em var(--g1), inset 0 0 0 .19em #fff; color: #fff; font: 800 1.2em/1.1 var(--bk-display); text-align: center; } @media (hover: hover) { .bk-room .bk-sheet .cg-exit-plate:hover { background: #093f83; } } .bk-room .bk-sheet .cg-exit-plate.is-ok { background: var(--good); } .bk-room .bk-sheet .cg-exit-plate.is-bad { background: #6b727c; box-shadow: none; text-decoration: line-through; }
+.cg-orbit { transition: transform 1s cubic-bezier(.4, 0, .3, 1); } .is-still .cg-orbit { transition: none; }
+
+/* 4. The tow truck */
+.bk-room .bk-sheet .cg-ask { font: 800 1.3em/1.3 var(--bk-display); text-wrap: balance; }
+.cg-tow-row { min-height: 3em; box-sizing: border-box; } .bk-room .bk-sheet .cg-tow-row { font-size: 1.18em; gap: .25em .2em; } .bk-room .bk-sheet .cg-tow-row.is-won { color: var(--sun); }
+.bk-room .bk-sheet .cg-tow-row button { width: 1.9em; height: 2.1em; border-radius: .26em; border: .13em dashed #ffffff8c; } .bk-room .bk-sheet .cg-tow-row button:disabled { border-color: #0000; width: .5em; } .bk-room .bk-sheet .cg-tow-row button:not(:disabled) { background: #ffc40033; border-color: var(--sun); } @media (hover: hover) { .bk-room .bk-sheet .cg-tow-row button:hover:not(:disabled) { background: var(--sun); } } .bk-room .bk-sheet .cg-tow-row .is-bad { border-color: #ff8d80; background: #0000; }
+.cg-tow-words { grid-template-columns: 1fr 1fr; } .bk-room .bk-sheet .cg-tow-words button { font-size: 1.5em; } .bk-room .bk-sheet .cg-tow-words button:disabled:not(.is-ok) { opacity: .4; }
+
+/* 5. The caravan */
+.cg-wagon { transition: transform .6s cubic-bezier(.4, 0, .2, 1); } .is-still .cg-wagon { transition: none; } .cg-attel-words { grid-template-columns: repeat(4, 1fr); } .bk-room .bk-sheet .cg-attel-words button { font-size: 1.3em; padding-inline: .2em; }
+
+/* 6. The level crossing */
+.cg-arm, .cg-roll { transition: transform .7s cubic-bezier(.4, 0, .3, 1); } .is-still :is(.cg-arm, .cg-roll) { transition: none; }
+.cg-wagons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em .5em; padding-bottom: .5em !important; } .bk-room .bk-sheet .cg-wagons button { position: relative; min-height: 2.9em; padding: .1em .2em .2em; border-radius: .4em .4em .16em .16em; background: linear-gradient(#7d1f16 0 .26em, #f6e9cb .26em 40%, #c23a2b 40%); font: 800 1.12em/1 var(--bk-display); color: #fff; text-align: center; } .cg-wagons button span { display: block; margin-top: 1em; }
+.cg-wagons button::before, .cg-wagons button::after { content: ''; position: absolute; bottom: -.42em; width: .9em; height: .9em; border-radius: 50%; background: var(--tar); box-shadow: inset 0 0 0 .2em var(--ink); } .cg-wagons button::before { left: 16%; } .cg-wagons button::after { right: 16%; } @media (hover: hover) { .bk-room .bk-sheet .cg-wagons button:hover span { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .2em; } }
+.bk-room .bk-sheet .cg-wagons .is-ok { background: linear-gradient(#063f2a 0 .26em, #f6e9cb .26em 40%, var(--good) 40%); } .bk-room .bk-sheet .cg-wagons .is-bad { background: linear-gradient(#4a4f57 0 .26em, #dfe2e5 .26em 40%, #6b727c 40%); } .cg-wagons .is-bad span { text-decoration: line-through; }
+
+/* 7. The GPS */
+.cg-gps-words { grid-template-columns: repeat(6, 1fr); } .is-single .cg-gps-words { grid-template-columns: repeat(3, 1fr); } .bk-room .bk-sheet .cg-gps-words button { font-size: 1.24em; padding-inline: .1em; min-height: 2.3em; }
+
+/* 8. The hairpins */
+.cg-epin-words { grid-template-columns: repeat(4, 1fr); } .bk-room .bk-sheet .cg-epin-words button { font-size: 1.3em; } .cg-epin .cg-board i { width: 1.7em; }
+
+/* 9. The two barriers */
+.bk-room .bk-sheet .cg-shut-ask { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .55em; } .cg-shut-ask small { font: 400 .74em/1.35 var(--bk-body, inherit); color: var(--ink-2); }
+.cg-shut-ask span { padding: .16em .6em .22em; border: solid var(--red, #cf1f2b); border-width: .2em 0; background: #fff; box-shadow: 0 0 0 .09em var(--ink); } .cg-shut-ask .is-down { opacity: .32; }
+.cg-shut .cg-tow-row .is-ok { width: auto !important; padding-inline: .3em; background: var(--sun) !important; color: var(--ink); border-style: solid !important; font-weight: 800; }
+
+/* 10. The fog */
+.cg-veil { transition: opacity .7s, transform .9s; } .cg-veil.is-up { opacity: 0; transform: translateY(-30px); } .is-still .cg-veil { transition: none; } .cg-mist-words { grid-template-columns: repeat(3, 1fr); } .bk-room .bk-sheet .cg-mist-words button { font-size: 1.24em; padding-inline: .2em; }
+
+/* 11. The parking space */
+.bk-room .bk-sheet .cg-bay { display: grid; place-items: center; padding: 0; position: absolute; top: 11%; width: 30%; height: 38%; border: .16em dashed #fff; border-radius: .5em; background: #ffffff1f; color: #fff; font: 800 2.1em/1 var(--bk-display); } .bk-room .bk-sheet .cg-bay.is-av { left: 2%; } .bk-room .bk-sheet .cg-bay.is-ap { right: 2%; }
+@media (hover: hover) { .bk-room .bk-sheet .cg-bay:hover { background: #ffffff4d; } } .bk-room .bk-sheet .cg-bay.is-ok { border-color: #0000; background: #0000; } .bk-room .bk-sheet .cg-bay.is-bad { border-color: #ff8d80; background: #0000004d; text-decoration: line-through; }
+
+/* 12. The mirror */
+.bk-room .bk-sheet .cg-mir-say { position: absolute; left: 38.500%; right: 11%; top: 16%; height: 56%; display: grid; place-items: center; text-align: center; color: var(--ink); font: 800 1.42em/1.22 var(--bk-display); letter-spacing: -.02em; text-wrap: balance; } .cg-mir .cg-mist-words button { font-size: 1.12em !important; }
+
+/* 13. The exam */
+.cg-climb { transition: transform .5s ease; } .is-still .cg-climb { transition: none; }
+.bk-room .bk-sheet .cg-serie-top { display: flex; align-items: center; gap: .9em; } .cg-serie-top > b { font: 800 1.1em/1.3 var(--bk-display); color: var(--ink) !important; } .cg-serie-top > .bk-link { margin-left: auto; }
+.cg-fuse { position: relative; flex: 0 1 9.500em; height: 1.5em; border-radius: .3em; background: #e4e7ea; box-shadow: inset 0 0 0 .12em var(--ink); overflow: hidden; } .cg-fuse i { position: absolute; inset: 0 auto 0 0; background: var(--sun); box-shadow: inset 0 0 0 .12em var(--ink); transition: width 1s linear; } .is-still .cg-fuse i { transition: none; } .cg-fuse em { position: relative; display: block; text-align: center; font: 800 .92em/1.63 var(--bk-display) !important; color: var(--ink) !important; font-variant-numeric: tabular-nums; } .cg-fuse.is-short i { background: #ff9c8f; }
+.cg-serie-words { grid-template-columns: repeat(3, 1fr); } .cg-serie .cg-lit { min-height: 0; } .bk-room .bk-sheet .cg-serie-words button { min-height: 3.1em; } .cg-serie .cg-board { padding-block: 1.3em 1.35em; } .cg-serie .cg-board p { font-size: 1.4em; }
+.cg-serie-start { display: flex; flex-direction: column; align-items: stretch; gap: .8em; } .bk-room .cg-serie-start .cg-btn { align-self: stretch; text-align: center; font-size: 1.1em; } .bk-room .bk-sheet .cg-btn.is-plain { background: #fff; color: var(--g1); box-shadow: inset 0 0 0 .13em var(--g1); }
+.cg-serie-sum { line-height: 1.4; } .cg-serie-sum b { float: left; margin-right: .5em; font: 800 2.1em/1.24 var(--bk-display); letter-spacing: -.03em; color: var(--ink) !important; }
+.bk-room .bk-sheet .cg-marks { list-style: none; margin: 0; padding: 0; border-top: .1em solid var(--line); } .cg-marks li { border-bottom: .1em solid var(--line); } .bk-room .bk-sheet .cg-marks button { width: 100%; display: grid; grid-template-columns: 1.5em 1fr; align-items: baseline; text-align: left; padding: .3em .3em .34em; font: 500 .98em/1.3 var(--bk-display); color: var(--ink); } .cg-marks i { font: 800 1em/1 var(--bk-display); } .cg-marks .is-ok i, .cg-marks .is-ok b { color: var(--good) !important; } .cg-marks .is-bad i { color: var(--bad); } .cg-marks .is-bad b { color: var(--g1); }
+.cg-marks small { margin-left: .6em; font: 500 .86em/1.3 var(--bk-serif); color: var(--ink-2); white-space: nowrap; } .bk-room .bk-sheet .cg-marks .is-open { background: #fff1bd; }
+.cg-serie .cg-why { min-height: 4.7em; display: flex; flex-direction: column; align-items: flex-start; gap: .1em; } .bk-room.is-route .cg-why .bk-link { color: #9ecbff; font-size: 1em; font-weight: 700; padding: .1em 0; }
+.bk-room .bk-sheet .cg-serie-foot { display: flex; align-items: center; gap: 1.4em; } .cg-serie-foot .cg-btn { align-self: center; }

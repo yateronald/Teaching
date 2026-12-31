@@ -1,0 +1,14 @@
+/* « Poser un lapin »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-lapin {
+  --cloth: #e34a2f; --cloth-dark: #a72c17; --cloth-light: #ee6a50; --cloth-lit: #f3796180;
+  --ribbon: #16203a; --ribbon-dark: #0a1122;
+  /* The inks of the drawings: the ones of the first chapter; the others are in lapin.css. */
+  --xk: #16203a; --xp: #fff; --xg: #d3d8e2; --xc: #ff9a86; --xm: #d59a5b; --xr: #d8402a; --xu: #3a9a50; --xv: #3d86d6;
+  --s1: #ffe0cb; --s2: #f0bf98; --s3: #bd8055; --s4: #8a583c;
+  --xa: #d0321a; --xal: #ffd8cd; --xb: #ffc42e; --xbl: #fff0c0;
+}
+.bk-room.is-lapin {
+  --paper: #fdfdfb; --paper-lit: #fff; --paper-low: #f5f5f1; --card: #fff; --line: #d8dbe3; --line-2: #c9cdd8; --line-3: #16203a; --folio: #56607a;
+  --slot: #fbfbf8; --edge: #fdfdfb; --edge-low: #c4c8d2; --ink: #16203a; --ink-2: #4a546e; --rule: #c9cdd8; --pencil: #4a546e;
+}
+.bk-room, .bk-progress { --x1: #d0321a; --x2: #00708a; --x3: #1d7a46; --x4: #c0266a; --x5: #3f45b0; --x6: #94590a; }

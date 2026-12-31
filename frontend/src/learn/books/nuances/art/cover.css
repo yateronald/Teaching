@@ -1,0 +1,14 @@
+/* « Toutes les nuances »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-nuances {
+  --cloth: #f8f7f4; --cloth-dark: #d3d1ca; --cloth-light: #ffffff; --cloth-lit: #ffffff;
+  --ribbon: #fe4157; --ribbon-dark: #ae0025;
+  --on-cloth: #1b1e26; --cloth-text: #ae0025;
+}
+.bk-room, .bk-progress { --n1: #ae0025; --n2: #547001; --n3: #a23369; --n4: #9a6803; --n5: #036a7e; --n6: #7b1782; }
+/* This book has one colour for each of its thirteen chapters: the last seven, only here. */
+:is(.bk-room, .bk-now, .bk-mine > li).is-nuances { --g1: #9e4601; --g2: #0642ac; --g3: #006739; --g4: #623caf; --g5: #864601; --g6: #4f5762; --c1: #4c5665; }
+.bk-room.is-nuances {
+  --paper: #ffffff; --paper-lit: #ffffff; --paper-low: #fbfbfa; --card: #ffffff; --line: #e3e3e0; --line-2: #d6d6d2; --line-3: #bfc0bd; --folio: #5d6068;
+  --slot: #eeeeec; --edge: #ffffff; --edge-low: #d9d9d6; --ink: #1b1e26; --ink-2: #4d515c; --rule: #c9cac7; --pencil: #4d515c;
+}
+.nu-cover-line { font: 700 21px 'Inter', 'Plus Jakarta Sans', sans-serif; letter-spacing: .01em; }

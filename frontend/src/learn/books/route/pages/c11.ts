@@ -1,0 +1,187 @@
+// Point 11. Bon, bien, meilleur, mieux, and the place of the adjective: the old town, ten to seven.
+import { art, article, brief, cafe, chapter, danger, ex, f, f2, game, grid, info, l, lane, lanes, m, m2, must, p, park, plate, point, scene, signs } from './make';
+
+export const C11 = chapter('adjectif',
+  plate('« C’est un grand homme, jeune homme. Pas un homme grand. »', 'Ten to seven, an old town in the evening sun, and one parking space. Before the noun or after it? For a car or an adjective, half the art is the place.'),
+  brief({
+    time: '18 h 50.', text: 'An English adjective nearly always parks in front. A French one usually parks **behind** the noun, except for a few old residents who have their own space. And some change their meaning when they change places.',
+    skids: [
+      { bad: 'Il conduit bon.', good: f2('Il conduit **bien**.', 'He drives well.') },
+      { bad: 'Ce pain est plus bon.', good: m2('Ce pain est **meilleur**.', 'This bread is better.') },
+      { bad: 'une rouge voiture', good: m('une voiture **rouge**', 'a red car') },
+      { bad: 'Tout les jours', good: f('**Tous** les jours', 'Every day') },
+    ],
+    stops: [['11-1', '*Bon ou bien*', 'bon'], ['11-2', '*Meilleur ou mieux*', 'mieux'], ['11-3', '*Avant ou après*', 'place'], ['11-4', '*Un bel endroit*', 'bel'], ['11-5', '*Un grand homme*', 'sens'], ['11-6', '*Tout, tous, toute*', 'tout'], ['', 'Game: parking', 'jeu-creneau']],
+  }),
+  article('bon', '11-1', 'Bon ou bien',
+    p('*Bon* describes a **thing or a person**, and agrees. *Bien* says **how** one does something, and never changes.'),
+    lanes(
+      lane('C’est un | **bon** | conducteur.', f2('C’est un bon conducteur.', 'He is a good driver.')),
+      lane('Il conduit | **bien.**', f2('Il conduit bien.', 'He drives well.')),
+    ),
+    signs(
+      must('*C’est bon*: the taste, or “that will do”. *C’est bien*: well done, a good thing.', undefined, m2('Goûtez, c’est **bon** !', 'Taste it, it is good!'), f2('Vous avez freiné, c’est **bien**.', 'You braked, well done.')),
+      info('*Être bien*: to be comfortable. *Je suis **bien** ici.*'),
+      info('A few adjectives work as adverbs, and freeze: *sentir **bon**, coûter **cher**, parler **fort***.'),
+    )),
+  ex('bon', {
+    kind: 'cross', title: 'À table !', how: 'The word on the plate, or the way one does it? Cross out the wrong one.',
+    items: [
+      'Ce gâteau est vraiment [bon|bien|It is the taste: *bon*.].',
+      'Elle chante [bien|bon|How does she sing? *Bien*.].',
+      'Nous avons passé une [bonne|bien|It describes *soirée*: an adjective, and it agrees.] soirée.',
+      'Ça sent [bon|bien|*Sentir **bon***: a frozen pair.] dans la cuisine.',
+      'Tu as [bien|bon|How did you sleep? *Bien*.] dormi ?',
+      'Restez assis, on est [bien|bon|Comfortable: *être bien*.] dans ce fauteuil.',
+      'Tu as aidé ta sœur ? C’est très [bien|bon|Well done: *c’est bien*.].',
+    ],
+  }),
+  article('mieux', '11-2', 'Meilleur ou mieux',
+    p('English has one “better” for both. French keeps them apart: *bon* becomes **meilleur**, *bien* becomes **mieux**.'),
+    grid(['', '+', '+ + +'], '1fr 1.2fr 1.3fr', [['*bon, bonne*', '*meilleur, meilleure*', '*le meilleur, la meilleure*'], ['*bien*', '*mieux*', '*le mieux*'], ['*mauvais*', '*pire, plus mauvais*', '*le pire, le plus mauvais*'], ['*mal*', '*plus mal*', '*le plus mal*']]),
+    signs(
+      danger('Never ~plus bon~, never ~plus bien~.', undefined, m2('Mon pain est **meilleur** que le vôtre.', 'My bread is better than yours.'), m('Je conduis **mieux** qu’hier.', 'I drive better than yesterday.')),
+      must('*Meilleur* agrees, *mieux* never does: *les **meilleures** routes*.'),
+      info('*Tant mieux !* so much the better. *Tant pis !* too bad.'),
+    )),
+  ex('mieux', {
+    kind: 'type', title: 'Encore mieux', how: 'Write *meilleur* or *mieux*. Does it agree?',
+    items: [
+      { q: 'Nils se gare ___ que ce matin.', verb: 'bien', answers: ['mieux'], why: 'How does he park? *Bien* → *mieux*.' },
+      { q: 'Cette soupe est ___ que l’autre.', verb: 'bon', answers: ['meilleure'], why: '*La soupe*: *bonne* → *meilleure*.' },
+      { q: 'Je me sens ___, merci.', verb: 'bien', answers: ['mieux'], why: '*Se sentir bien* → *mieux*.' },
+      { q: 'Voici mes ___ amis.', verb: 'bon', answers: ['meilleurs'], why: '*Amis*, masculine plural: *meilleurs*.' },
+      { q: 'Il vaut ___ attendre un peu.', verb: 'bien', answers: ['mieux'], why: 'A fixed expression: *il vaut mieux*.' },
+      { q: 'C’est la ___ idée de la journée !', verb: 'bon', answers: ['meilleure'], why: '*Une bonne idée* → *la meilleure idée*.' },
+    ],
+  }),
+  article('place', '11-3', 'Avant ou après',
+    p('In doubt, park the adjective **after** the noun.'),
+    art('places'),
+    park({ cols: 2, bays: [
+      { head: 'before', items: [['beau, joli', 'beautiful, pretty'], ['bon, mauvais', 'good, bad'], ['grand, petit, gros', 'big, small, large'], ['jeune, vieux, nouveau', 'young, old, new'], ['premier, deuxième', 'first, second']] },
+      { head: 'after', items: [['rouge, bleu', 'the colours'], ['français, suédois', 'the nationalities'], ['rond, carré', 'the shapes'], ['fermé, étonnant', 'from a verb'], ['facile à faire', 'with words behind it']] },
+    ] }),
+    signs(
+      must('Two adjectives: each keeps its own space.', undefined, m('une **petite** voiture **orange**', 'a small orange car')),
+    )),
+  ex('place', {
+    kind: 'sort', title: 'Où se garer ?', how: 'Where does the adjective park?', trays: ['before the noun', 'after the noun'], fr: true,
+    cards: [
+      { front: 'une porte + bleue', back: 'une porte **bleue**', tray: 1, why: 'A colour: after.' },
+      { front: 'un jardin + petit', back: 'un **petit** jardin', tray: 0, why: '*Petit* is one of the old residents: before.' },
+      { front: 'une rue + fermée', back: 'une rue **fermée**', tray: 1, why: 'It comes from a verb, *fermer*: after.' },
+      { front: 'une journée + mauvaise', back: 'une **mauvaise** journée', tray: 0, why: '*Bon* and *mauvais*: before.' },
+      { front: 'un film + japonais', back: 'un film **japonais**', tray: 1, why: 'A nationality: after, and with a small letter.' },
+      { front: 'l’étage + troisième', back: 'le **troisième** étage', tray: 0, why: 'A number: before.' },
+      { front: 'une table + ronde', back: 'une table **ronde**', tray: 1, why: 'A shape: after.' },
+    ],
+  }),
+  scene('statue', {
+    art: 'statue', fr: 'La meilleure place', en: 'One space is left on the square, between a wall and a very important person.',
+    lines: [
+      l('solange', 'Voilà une bonne place, devant la vieille mairie.', 'Here is a good space, in front of the old town hall.', 'smile'),
+      l('nils', 'Elle est minuscule ! Il y a mieux plus loin.', 'It is tiny! There is something better further on.', 'worry'),
+      l('solange', 'C’est la meilleure de la ville. Reculez doucement.', 'It is the best in town. Back in slowly.', 'calm'),
+      l('ines', 'Stop ! Tu vas toucher la statue !', 'Stop! You are going to hit the statue!', 'oh'),
+      l('farid', 'Attention, c’est un grand homme !', 'Careful, he is a great man!', 'stern'),
+      l('nils', 'Grand ? Il fait un mètre soixante !', 'Tall? He is one metre sixty!', 'talk'),
+      l('farid', 'Un grand homme, Nils. Pas un homme grand.', 'A great man, Nils. Not a tall man.', 'proud'),
+    ],
+  }),
+  ex('statue', {
+    kind: 'order', title: 'Chacun sa place', how: 'Put the pieces in order, the capital first.',
+    items: [
+      { words: ['Une', 'vieille', 'maison', 'blanche'], en: 'An old white house', why: '*Vieille* before, the colour after.' },
+      { words: ['Le', 'premier', 'film', 'muet'], en: 'The first silent film', why: 'The number before, *muet* after.' },
+      { words: ['De jolies', 'rues', 'très', 'étroites'], en: 'Pretty and very narrow streets', why: '*Jolies* before. *Étroit* is not one of the short ones that go first: after.' },
+      { words: ['Un', 'gros', 'chat', 'noir'], en: 'A big black cat', why: '*Gros* before, the colour after.' },
+    ],
+  }),
+  article('bel', '11-4', 'Un bel endroit',
+    p('*Beau, nouveau* and *vieux* do not like to bump into a vowel. They have a second masculine, that sounds **like the feminine**.'),
+    grid(['un', 'un + vowel', 'une'], '1fr 1fr 1fr', [['*beau* pont', '***bel** endroit*', '*belle* ville'], ['*nouveau* pneu', '***nouvel** ami*', '*nouvelle* idée'], ['*vieux* mur', '***vieil** hôtel*', '*vieille* tour'], ['*fou* rire', '***fol** espoir*', '*folle* journée']]),
+    signs(
+      must('Only in the singular, and only **right before** the noun.', undefined, f('Quel **bel** endroit !', 'What a beautiful place!'), f('Cet endroit est **beau**.', 'This place is beautiful.')),
+      info('Some *h* count as a wall: *un **vieux** hibou, un **beau** héros*.'),
+    )),
+  ex('bel', {
+    kind: 'pick', title: 'Devant une voyelle', how: 'Look at the next word, and at its gender.', same: true,
+    cards: [
+      { front: 'Regarde ce ___ arbre !', options: ['beau', 'bel', 'belle'], ok: 1, why: '*Arbre*, masculine, begins with a vowel: *bel*.' },
+      { front: 'J’ai une ___ adresse.', options: ['nouveau', 'nouvel', 'nouvelle'], ok: 2, why: '*Adresse* is feminine: *nouvelle*.' },
+      { front: 'C’est un ___ ami de mon père.', options: ['vieux', 'vieil', 'vieille'], ok: 1, why: '*Ami*, a vowel: *vieil*.' },
+      { front: 'Cet hôtel est vraiment ___.', options: ['beau', 'bel', 'belle'], ok: 0, why: 'It is not before the noun: *beau*.' },
+      { front: 'Il a acheté un ___ vélo.', options: ['nouveau', 'nouvel', 'nouvelle'], ok: 0, why: '*Vélo* begins with a consonant: *nouveau*.' },
+      { front: 'Il parle à ses ___ amis.', options: ['vieux', 'vieil', 'vieils'], ok: 0, why: 'In the plural, always *vieux*.' },
+    ],
+  }),
+  article('sens', '11-5', 'Un grand homme',
+    p('A few own two spaces. **Before**: a feeling, a rank. **After**: the plain sense, the one that can be measured.'),
+    art('grandhomme'),
+    grid(['', 'before', 'after'], '1fr 1.1fr 1.2fr', [['*ancien*', 'former', 'very old'], ['*cher*', 'dear to me', 'expensive'], ['*propre*', 'my own', 'clean'], ['*pauvre*', 'to be pitied', 'with no money'], ['*seul*', 'only one', 'alone']]),
+    signs(
+      must('*Dernier* and time: *la semaine **dernière*** has just gone, *la **dernière** semaine* ends a series.', undefined, m('la **dernière** semaine des vacances', 'the last week of the holidays')),
+    )),
+  ex('sens', {
+    kind: 'match', title: 'Deux places, deux sens', how: 'Which meaning goes with which?', start: 'Begin with the bicycle.', en: true, wide: true,
+    pairs: [
+      { left: 'un vélo cher', right: 'It costs a lot.', why: 'After: the price.' },
+      { left: 'mon cher cousin', right: 'I am fond of him.', why: 'Before: the feeling.' },
+      { left: 'sa propre chambre', right: 'Nobody shares it.', why: 'Before: “own”.' },
+      { left: 'une chambre propre', right: 'Somebody has washed the floor.', why: 'After: “clean”.' },
+      { left: 'son ancienne école', right: 'She does not go there any more.', why: 'Before: “former”.' },
+      { left: 'la semaine dernière', right: 'Seven days ago.', why: 'After, with time: the one that has just gone.' },
+    ],
+  }),
+  article('tout', '11-6', 'Tout, tous, toute',
+    p('Like an adjective, it agrees with its noun.'),
+    grid(['', 'one', 'several'], '.7fr 1.2fr 1.4fr', [['*le*', '***tout** le pain*', '***tous** les jours*'], ['*la*', '***toute** la nuit*', '***toutes** les routes*']]),
+    signs(
+      must('Alone, *tout*: “everything”. *Tous*: “all of them”, and its *s* is heard.', undefined, m2('J’ai **tout** mangé.', 'I ate everything.')),
+      must('Before an adjective, *tout* means “quite”: *il est **tout** petit*, *elle est **toute** petite*.'),
+      info('***Tout** le monde* is one person for the verb: *tout le monde **est** là*.'),
+      info('*Tous les jours*, every day. *Toute la journée*, all day.'),
+    )),
+  ex('tout', {
+    kind: 'fill', title: 'La faim de Farid', how: 'Choose a gap, then a word.',
+    items: [{
+      text: ['À midi, Farid a mangé [tout] le fromage, puis [toute] la tarte. Les prunes aussi, il les a mangées [toutes].', 'Il fait cela [tous] les dimanches. Ensuite, il dit qu’il a mal au ventre [toute] la soirée, et [tout] le monde rit.'],
+      en: ['*Le fromage*: “At noon, Farid ate all the cheese”.', '*La tarte*: “then the whole tart”.', '*Les prunes*, feminine plural: “The plums too, he ate them all”.', '*Les dimanches*, masculine plural: “He does it every Sunday”.', '*La soirée*: “Then he says his stomach aches the whole evening”.', '*Le monde*: “and everybody laughs”.'],
+      extra: ['touts'],
+    }],
+  }),
+  cafe({
+    en: 'On the square, the chairs are still warm from the sun. This cousin of Mado’s has the best terrace of them all.',
+    rows: [
+      { say: f('C’est tout bon !', 'All good!'), full: 'Tout va bien.', reg: 'everywhere', d: 'Here is the *tout* that means “quite”. The space is found, the engine is off: *c’est tout bon*.' },
+      { say: m2('Ça ne mange pas de pain.', 'It can’t do any harm.'), full: 'Cela ne coûte rien d’essayer.', reg: 'everywhere', d: 'A baker’s favourite: “it eats no bread”.' },
+      { say: f('Grave !', 'Totally!'), full: 'Tout à fait !', reg: 'very familiar', d: 'An adjective that has become a yes.' },
+      { say: m('C’est pas terrible.', 'It’s not great.'), full: 'Ce n’est pas très bon.', reg: 'everywhere', d: 'Careful: *c’est terrible !* may well mean that it is wonderful.' },
+    ],
+    note: 'A noun wants **bon, meilleur**; a verb wants **bien, mieux**. If you do not know where to park an adjective: **after**.',
+  }),
+  ex('carte', {
+    kind: 'spot', title: 'La carte postale de Nils', how: 'His parents read French. Correct six words before he finds a stamp.', mistakes: 6, miss: 'This is right. Look at the place of the adjectives, and at *bon* and *bien*.',
+    text: [
+      'Chers parents, nous sommes dans une [blanche ville=>ville blanche|A colour goes after the noun.] au bord d’une (petite rivière|Right: *petite* goes before.). Il y a un [beau=>bel|Before a vowel: *bel hôtel*.] hôtel et une vieille tour.',
+      'Le pain est [plus bon=>meilleur|Never *plus bon*: *meilleur*.] qu’à la maison, et on mange très [bon=>bien|How does one eat? *Bien*.]. [Tout=>Tous|*Les gens*, masculine plural: *tous*.] les gens parlent vite.',
+      'Je conduis [meilleur=>mieux|*Bien* becomes *mieux*.] qu’hier. La semaine (dernière|Right: with time, it is the one that has just gone.), je ne savais pas me garer. Bises, Nils',
+    ],
+  }),
+  game('creneau', 'Le créneau', 'The noun is already parked. Read the English, then park the adjective: before it, or after it?', 10, {
+    rounds: [
+      { q: 'grand', un: 'un', nom: 'homme', ok: 'av', ...m2('un grand homme', 'a great man, with a statue'), why: 'Before: he did great things.' },
+      { q: 'grand', un: 'un', nom: 'homme', ok: 'ap', ...m('un homme grand', 'a man who is one metre ninety-five'), why: 'After: one can measure him.' },
+      { q: 'rouge', un: 'une', nom: 'voiture', ok: 'ap', ...f('une voiture rouge', 'a red car'), why: 'A colour: always after.' },
+      { q: 'propre', un: 'ma', nom: 'chambre', ok: 'av', ...f('ma propre chambre', 'my own room'), why: 'Before: “own”.' },
+      { q: 'propre', un: 'une', nom: 'chambre', ok: 'ap', ...f2('une chambre propre', 'a clean room'), why: 'After: “clean”.' },
+      { q: 'mauvaise', un: 'une', nom: 'idée', ok: 'av', ...m('une mauvaise idée', 'a bad idea'), why: '*Bon* and *mauvais*: before.' },
+      { q: 'ancien', un: 'mon', nom: 'métier', ok: 'av', ...m2('mon ancien métier', 'the job I used to do'), why: 'Before: “former”.' },
+      { q: 'cher', un: 'un', nom: 'repas', ok: 'ap', ...f2('un repas cher', 'a meal that costs a lot'), why: 'After: the price.' },
+      { q: 'dernière', un: 'l’', nom: 'année', ok: 'ap', ...f2('l’année dernière', 'last year'), why: 'After, with time: the one that has just gone.' },
+      { q: 'dernière', un: 'la', nom: 'minute', ok: 'av', ...f('la dernière minute', 'the last minute, just before the end'), why: 'Before: the last one of a series.' },
+    ],
+  }),
+  point,
+);

@@ -1,0 +1,156 @@
+// 5. Ouvrir et fermer: the verbs, and the small word that follows them.
+import { au, chapter, duets, duo, ex, fin, game, grid, h, nb, notes, open, p, pair, poster, s, sa, sub, text, two, words } from './make';
+
+export const ouvrir = chapter('ouvrir',
+  open('Le jour, on ouvre. La nuit, on ferme.', 'By day one opens. By night one closes.', [
+    'Twelve pairs of verbs: *allumer* and *éteindre*',
+    'Two people, two verbs: *prêter* and *emprunter*',
+    'The small word that changes: *penser à*, *oublier de*',
+  ]),
+  words(['Faire', 'et le contraire'], [
+    pair('ouvrir', 'to open', 'fermer', 'to close', '*J’ouvre* and *je ferme*, but *j’ai ouvert* and *j’ai fermé*.'),
+    pair('allumer', 'to switch on, to light', 'éteindre', 'to switch off, to put out', 'For a lamp, a fire, a computer: *j’éteins, nous éteignons*, *j’ai éteint*.'),
+    pair('entrer', 'to go in', 'sortir', 'to go out', 'With *être* in the past: *elle est entrée*, *elle est sortie*.'),
+    pair('mettre', 'to put on', 'enlever', 'to take off', 'For clothes, shoes and glasses: *mets ton manteau*, *enlève tes chaussures*.'),
+    pair('pousser', 'to push', 'tirer', 'to pull', 'Written on doors: *Poussez*, *Tirez*. Everybody gets it wrong once.'),
+    pair('commencer', 'to begin', 'finir', 'to finish', 'Before a verb: *commencer à lire*, *finir de lire*.'),
+    pair('acheter', 'to buy', 'vendre', 'to sell', 'On a house: *à vendre*. A few weeks later: *vendu*.'),
+    pair('prêter', 'to lend', 'emprunter', 'to borrow', 'The one who gives, *prête*. The one who takes, *emprunte*.'),
+    pair('gagner', 'to win', 'perdre', 'to lose', 'Also for time and for money: *gagner du temps*, *perdre du temps*.'),
+    pair('réussir', 'to succeed', 'rater', 'to fail, to miss', '*Rater* is for everyday talk: an exam, a cake, a bus. In careful French: *échouer à*, *manquer*.'),
+    pair('se souvenir', 'to remember', 'oublier', 'to forget', '*Je me souviens de lui*, but *j’ai oublié son nom*: no *de* before a noun.'),
+    pair('accepter', 'to accept', 'refuser', 'to refuse', 'Both take *de* before a verb: *il accepte de venir*, *il refuse de venir*.'),
+  ]),
+  duo('duo', { fr: 'Avant et après le geste', en: 'What one does, and what undoes it. Touch a side.', items: [
+    { pic: 'porte', ...two('On **ouvre**.', 'One opens.', 'On **ferme**.', 'One closes.') },
+    { pic: 'lampe', ...two('On **allume**.', 'One switches on.', 'On **éteint**.', 'One switches off.') },
+    { pic: 'chapeau', ...two('Je le **mets**.', 'I put it on.', 'Je l’**enlève**.', 'I take it off.') },
+    { pic: 'escalier', ...two('Il **monte**.', 'He goes up.', 'Il **descend**.', 'He goes down.') },
+    { pic: 'gateau', ...two('J’ai **réussi** mon gâteau.', 'My cake is a success.', 'J’ai **raté** mon gâteau.', 'My cake is a failure.') },
+    { pic: 'pousser', ...two('Il faut **pousser**.', 'You have to push.', 'Il faut **tirer**.', 'You have to pull.') },
+  ] }),
+  ex('defaire', { kind: 'match', title: 'What undoes it', how: 'Tie each action to the one that undoes it.', start: 'Start with an action on the left. What brings everything back as it was?', pairs: [
+    { left: 'mettre son manteau', right: 'l’enlever', why: '*Mettre* and *enlever*, for clothes.' },
+    { left: 'allumer la télé', right: 'l’éteindre', why: '*Allumer* and *éteindre*, for what gives light.' },
+    { left: 'emprunter un livre', right: 'le rendre', why: 'What has been borrowed is given back: *rendre*.' },
+    { left: 'perdre ses clés', right: 'les retrouver', why: 'What was lost is found again: *retrouver*.' },
+    { left: 's’endormir', right: 'se réveiller', why: 'To fall asleep, to wake up.' },
+    { left: 'monter sur le toit', right: 'en redescendre', why: '*En* stands for *du toit*: to come down from it.' },
+  ] }),
+  text('sens', h('One action, two people'),
+    p('Nothing is undone here. The same thing is seen from two sides, and each side has its verb.'),
+    duets([
+      two('Lin **vend** du pain à Rose.', 'Lin sells bread to Rose.', 'Rose **achète** du pain à Lin.', 'Rose buys bread from Lin.'),
+      two('Paul **prête** son vélo à Hugo.', 'Paul lends Hugo his bike.', 'Hugo **emprunte** le vélo de Paul.', 'Hugo borrows Paul’s bike.'),
+      two('Awa **donne** une lettre à Marcel.', 'Awa gives Marcel a letter.', 'Marcel **reçoit** une lettre d’Awa.', 'Marcel gets a letter from Awa.'),
+    ], ['The one who gives', 'The one who takes']),
+    sub('*À* in both directions'),
+    p('*Acheter **à** quelqu’un*, *emprunter **à** quelqu’un*: here *à* means **from**. *J’ai emprunté dix euros **à** ma sœur*: she lent them to me, and I owe her ten euros.'),
+    p('*J’ai acheté des fleurs **à** ma mère* can mean *for* her or *from* her. If she is a florist, ask.')),
+  ex('sens', { kind: 'choose', title: 'Who gives, who takes?', how: 'Choose the verb that fits.', items: [
+    { q: 'Tu peux me ___ ton stylo ? Je te le rends tout de suite.', fr: true, options: [
+      { text: 'emprunter', why: 'The one who takes, *emprunte*. Here **you** give.' }, { text: 'prêter', ok: true, why: 'You give it to me for a moment: *prêter*.' }, { text: 'vendre', why: 'I am going to give it back: nothing is sold.' }] },
+    { q: 'Je n’ai plus d’argent. Je vais ___ vingt euros à mon frère.', fr: true, options: [
+      { text: 'emprunter', ok: true, why: 'I take them from him: *emprunter à*.' }, { text: 'prêter', why: 'Without any money, I cannot lend any.' }, { text: 'rendre', why: 'Give back? I have nothing left.' }] },
+    { q: 'La banque nous a ___ l’argent de la maison.', fr: true, options: [
+      { text: 'emprunté', why: 'It is the contrary: **we** borrowed from the bank.' }, { text: 'reçu', why: 'The bank gives here.' }, { text: 'prêté', ok: true, why: 'The bank gives, we give back: *prêter*.' }] },
+    { q: 'Elle a ___ un message de son fils ce matin.', fr: true, options: [
+      { text: 'reçu', ok: true, why: 'It comes from him, *de son fils*: she got it.' }, { text: 'donné', why: 'With *de son fils*, the message comes to her.' }, { text: 'vendu', why: 'One does not sell a message.' }] },
+  ] }),
+  notes(
+    { pic: 'ouvrir-a', fr: 'Il y a un fantôme', en: 'Pinned next to the window of the stairs', sign: 'Aurore', ask: 'Three verbs in red. The ghost has written back, with the three contrary verbs.', lines: [
+      au('Tous les matins, j’**ouvre** la fenêtre de l’escalier.', 'Every morning I **open** the window of the staircase.'),
+      au('J’**allume** la lampe de l’entrée, et je pars au travail.', 'I **switch on** the lamp in the hall, and I go to work.'),
+      au('Le lendemain, tout est à refaire. Il y a un fantôme !', 'The next day it all has to be done again. There is a ghost!'),
+      au('Je n’ai pas peur, mais je **commence** à avoir une idée…', 'I’m not afraid, but I’m **beginning** to have an idea…'),
+    ] },
+    { pic: 'ouvrir-s', fr: 'Le fantôme, c’est moi', en: 'Pinned to the same place, that night', sign: 'Samir', ask: 'Who is right, the one who opens or the one who closes? It depends on the hour.', lines: [
+      sa('Le fantôme, c’est moi. Pardon !', 'The ghost is me. Sorry!'),
+      sa('Le soir, je **ferme** la fenêtre : il gèle dans l’escalier.', 'In the evening I **close** the window: it’s freezing on the stairs.'),
+      sa('Et j’**éteins** la lampe : elle brûle depuis cinq heures du matin.', 'And I **switch off** the lamp: it’s been burning since five in the morning.'),
+      sa('Je **finis** au petit matin. Laissez un croissant au fantôme !', 'I **finish** in the early morning. Leave a croissant for the ghost!'),
+    ] },
+  ),
+  text('petit', h('The small word that follows'),
+    p('In front of another verb, French puts *à*, *de* or nothing. Two contraries do not always take the same one: learn them together.'),
+    grid(['', 'And the contrary'], '1fr 1fr',
+      [['Il commence **à** pleuvoir.', 'It’s starting to rain.'], ['Il cesse **de** pleuvoir.', 'It’s ceasing to rain.']],
+      [['J’ai pensé **à** fermer.', 'I remembered to close.'], ['J’ai oublié **de** fermer.', 'I forgot to close.']],
+      [['Il accepte **de** venir.', 'He agrees to come.'], ['Il refuse **de** venir.', 'He refuses to come.']],
+      [['Elle aide **à** ranger.', 'She helps to tidy up.'], ['Elle empêche **de** ranger.', 'She stops us tidying up.']],
+      [['J’adore danser.', 'I love dancing.'], ['Je déteste danser.', 'I hate dancing.']]),
+    sub('Before a noun'),
+    duets([
+      two('Je me souviens **de** son nom.', 'I remember his name.', 'J’ai oublié son nom.', 'I have forgotten his name.'),
+      two('J’ai réussi l’examen.', 'I passed the exam.', 'J’ai raté l’examen.', 'I failed the exam.'),
+    ]),
+    nb('*Passer un examen* is only to sit it. To pass it is *réussir*.')),
+  ex('petit', { kind: 'pick', same: true, title: 'À, de, or nothing', how: 'What stands between the two verbs?', cards: [
+    { front: 'N’oublie pas ___ fermer la porte !', options: ['à', 'de', 'nothing'], ok: 1, why: '*Oublier **de** faire*.' },
+    { front: 'Tu as pensé ___ éteindre le four ?', options: ['à', 'de', 'nothing'], ok: 0, why: '*Penser **à** faire*: to remember to do.' },
+    { front: 'Il refuse ___ répondre.', options: ['à', 'de', 'nothing'], ok: 1, why: '*Refuser **de*** and *accepter **de***.' },
+    { front: 'Elle a commencé ___ lire à cinq ans.', options: ['à', 'de', 'nothing'], ok: 0, why: '*Commencer **à** faire*.' },
+    { front: 'Je déteste ___ attendre.', options: ['à', 'de', 'nothing'], ok: 2, why: '*Aimer, adorer, détester*: the next verb comes at once.' },
+    { front: 'Le bruit m’empêche ___ dormir.', options: ['à', 'de', 'nothing'], ok: 1, why: '*Empêcher quelqu’un **de** faire*.' },
+    { front: 'Vous m’aidez ___ porter ce sac ?', options: ['à', 'de', 'nothing'], ok: 0, why: '*Aider quelqu’un **à** faire*.' },
+  ] }),
+  poster('manquer', { pic: 'manquer', big: ['tu **me** manques', 'je **te** manque'], top: s('tu me manques', 'I miss you'), low: s('je te manque', 'you miss me', 'm'), more: [
+    'Word for word: you are lacking to me. The one who is far away comes first, the one who is sad comes second.',
+    'French and English look at it from two contrary sides. On the phone, do not say *je te manque* unless you are very sure of yourself.',
+  ] }),
+  ex('manquer', { kind: 'choose', title: 'Who misses whom?', how: 'Choose the translation. Look for the one who is far away.', items: [
+    { q: 'Ma sœur me manque.', options: [
+      { text: 'My sister misses me.', why: 'The contrary: *je manque à ma sœur*.' }, { text: 'I miss my sister.', ok: true, why: 'She is far away: she comes first in French.' }, { text: 'My sister missed the train.', why: 'That is *ma sœur a raté le train*.' }] },
+    { q: 'Est-ce que je te manque ?', options: [
+      { text: 'Do you miss me?', ok: true, why: '**I** am far away: *je*. **You** are sad: *te*.' }, { text: 'Do I miss you?', why: 'That would be *est-ce que tu me manques ?*, a strange question.' }, { text: 'Did I miss you?', why: 'That is about the past.' }] },
+    { q: 'Le soleil lui manque.', options: [
+      { text: 'The sun misses her.', why: 'The sun has no such feelings.' }, { text: 'She has no hat for the sun.', why: 'No: she would like to see it again.' }, { text: 'She misses the sun.', ok: true, why: '*Lui*: to her, or to him. The sun is far away.' }] },
+    { q: 'Vous allez nous manquer.', options: [
+      { text: 'We are going to miss you.', ok: true, why: 'Said to somebody who leaves. **We** stay, and are sad: *nous*.' }, { text: 'You are going to miss us.', why: 'The contrary: *nous allons vous manquer*.' }, { text: 'You are going to miss the bus.', why: 'That is *vous allez rater le bus*.' }] },
+  ] }),
+  text('mettre', h('The contrary of *mettre*'),
+    p('*Mettre* and *prendre* do a hundred jobs. To find the contrary, look at what follows them.'),
+    grid(['', 'And the contrary'], '1fr 1fr',
+      [['mettre un manteau', 'to put on a coat'], ['**enlever** un manteau', 'to take it off']],
+      [['mettre la table', 'to lay the table'], ['**débarrasser** la table', 'to clear it']],
+      [['mettre la radio', 'to put the radio on'], ['**éteindre** la radio', 'to switch it off']],
+      [['prendre du poids', 'to put on weight'], ['**perdre** du poids', 'to lose weight']],
+      [['prendre la parole', 'to begin to speak'], ['**se taire**', 'to be silent']],
+      [['prendre le train', 'to take the train'], ['**rater** le train', 'to miss the train']]),
+    p('*Se taire*: *je me tais, il se tait*. To a child, *tais-toi*. To anybody else it is rude: ask for *un peu de silence, s’il vous plaît*.')),
+  ex('histoire', { kind: 'cross', story: true, title: 'A bad day', how: 'Everything goes wrong for Hugo. Cross out what does not fit.', items: [
+    'Hier, Hugo a [oublié|pensé|He did not hear the alarm: it was off.] de mettre son réveil. Il a [raté|pris|He came one hour late.] le train de huit heures et il est arrivé avec une heure de retard.',
+    'À midi, il a [renversé|réussi|There was coffee on the shirt.] son café. Il a [enlevé|mis|It was dirty.] sa chemise et il a [emprunté|prêté|He had no other one with him.] celle de Paul.',
+    'Le soir, il a [perdu|retrouvé|He waited on the stairs.] ses clés et il a attendu deux heures dans l’escalier. Rose l’a vu et lui a [ouvert|fermé|She was kind.] sa porte.',
+  ] }),
+  text('fait', h('Once it is done'),
+    p('When the action is over, the verb describes the thing, and agrees with it.'),
+    duets([
+      two('La porte est **ouverte**.', 'The door is open.', 'La porte est **fermée**.', 'The door is closed.'),
+      two('Les lampes sont **allumées**.', 'The lamps are on.', 'Les lampes sont **éteintes**.', 'The lamps are off.'),
+      two('Le match est **gagné**.', 'The match is won.', 'Le match est **perdu**.', 'The match is lost.'),
+      two('Tout est **permis**.', 'Everything is allowed.', 'Tout est **interdit**.', 'Everything is forbidden.'),
+    ]),
+    sub('On a shop door'),
+    p('A shop is *ouvert* or *fermé*: *fermé le lundi*, closed on Mondays. *Ouvert non-stop* means that it does not close at lunchtime. And *fermeture exceptionnelle* means that you have come for nothing.')),
+  game('film', 'Le film à l’envers', 'This film is running backwards: from picture 1 to picture 2. Read what happened when it was made. What do you see now?', 8, {
+    rounds: [
+      { pic: 'porte', from: 0, was: 'Lin ouvre la porte.', options: ['Lin ferme la porte.', 'Lin peint la porte.', 'Lin pousse la porte.'], ok: 0, say: s('Lin ferme la porte.', '', 'm') },
+      { pic: 'escalier', from: 0, was: 'Hugo monte l’escalier.', options: ['Hugo entre dans l’escalier.', 'Hugo descend l’escalier.', 'Hugo oublie l’escalier.'], ok: 1, say: s('Hugo descend l’escalier.', '', 'm') },
+      { pic: 'lampe', from: 1, was: 'Paul éteint la lampe.', options: ['Paul vend la lampe.', 'Paul perd la lampe.', 'Paul allume la lampe.'], ok: 2, say: s('Paul allume la lampe.', '', 'm') },
+      { pic: 'verre', from: 1, was: 'Rose vide son verre.', options: ['Rose casse son verre.', 'Rose remplit son verre.', 'Rose lave son verre.'], ok: 1, say: s('Rose remplit son verre.', '', 'm') },
+      { pic: 'chapeau', from: 0, was: 'Awa met son chapeau.', options: ['Awa enlève son chapeau.', 'Awa achète un chapeau.', 'Awa prête son chapeau.'], ok: 0, say: s('Awa enlève son chapeau.', '', 'm') },
+      { pic: 'carton', from: 0, was: 'Le chat entre dans le carton.', options: ['Le chat ferme le carton.', 'Le chat monte sur le carton.', 'Le chat sort du carton.'], ok: 2, say: s('Le chat sort du carton.', '', 'm') },
+      { pic: 'neige', from: 1, was: 'Le bonhomme de neige fond.', options: ['Le bonhomme de neige tombe.', 'Le bonhomme de neige se forme.', 'Le bonhomme de neige sort.'], ok: 1, say: s('Le bonhomme de neige se forme.', '', 'm') },
+      { pic: 'oeuf', from: 0, was: 'Le poussin sort de l’œuf.', options: ['Le poussin rentre dans l’œuf !', 'Le poussin casse l’œuf !', 'Le poussin mange l’œuf !'], ok: 0, say: s('Le poussin rentre dans l’œuf !', '', 'm') },
+    ],
+  }),
+  ex('frigo', { kind: 'spot', title: 'A note on the fridge', how: 'Paul left in a hurry: five words are wrong. Touch them.', mistakes: 5, miss: 'This word is right. Look at the small words after the verbs, and at the endings.', text: [
+    'J’ai [éteindu=>éteint|*Éteindre*: *j’ai éteint*.] la radio et (fermé|*Fermer*: *j’ai fermé*.) les volets.',
+    'N’oublie pas [à=>de|*Oublier **de** faire*.] descendre la poubelle, et pense (à|*Penser **à** faire*.) acheter du pain.',
+    'J’ai [prêté=>emprunté|He took it: *emprunter*.] le parapluie de la voisine : je le lui rends ce soir.',
+    'La fenêtre de la cuisine est [ouvert=>ouverte|*La fenêtre*: feminine.].',
+    'À ce soir ! [Je te manque=>Tu me manques|He is sad to leave: *tu me manques*.] déjà.',
+  ] }),
+  fin,
+);

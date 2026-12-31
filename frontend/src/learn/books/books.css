@@ -20,6 +20,10 @@
   --cloth: #0b5a45; --cloth-dark: #063527; --cloth-light: #15705a; --cloth-lit: #178066;
   --ribbon: #e2604b; --ribbon-dark: #a93524;
 }
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-oral {
+  --cloth: #4f1f47; --cloth-dark: #301029; --cloth-light: #6d325f; --cloth-lit: #7b3a6d;
+  --ribbon: #e9a320; --ribbon-dark: #a86c08;
+}
 :is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-montreal {
   --cloth: #22365f; --cloth-dark: #14233f; --cloth-light: #3b5a8c; --cloth-lit: #31497b;
   --ribbon: #e4674a; --ribbon-dark: #a8440f;
@@ -126,7 +130,7 @@
 .bk-half.is-left { left: -100%; width: 100%; transform-origin: 100% 50%; }
 .bk-half.is-right { transform-origin: 0 50%; }
 /* An open slot takes the clicks, the rest of the object does not */
-.bk-slot { position: absolute; inset: 0; background: #efe4c9; overflow: hidden; }
+.bk-slot { position: absolute; inset: 0; background: var(--slot, #efe4c9); overflow: hidden; }
 .bk-slot.is-right { border-radius: .1em .55em .55em .1em; }
 .bk-slot.is-left { border-radius: .55em .1em .1em .55em; }
 .bk-board { position: absolute; background: var(--linen), linear-gradient(120deg, var(--cloth-light), var(--cloth) 45%, var(--cloth-dark)); }
@@ -145,14 +149,14 @@
   position: absolute; left: 0; top: -.75em; bottom: -.75em; transform-origin: 0 50%;
   background: linear-gradient(90deg, #0006 0, #0000 22%, #ffffff2b 48%, #0000 72%, #0005 100%), var(--linen), var(--cloth);
 }
-.bk-block-foot { position: absolute; left: .1em; right: 0; top: 100%; transform-origin: 0 0; background: linear-gradient(90deg, #0005, #0000 8% 92%, #0002), repeating-linear-gradient(0deg, #f3e8cd 0 1.4px, #cdbd96 1.4px 2.2px); }
-.bk-block-edge { position: absolute; left: 100%; top: 0; bottom: 0; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, #f3e8cd 0 1.4px, #cdbd96 1.4px 2.2px); }
+.bk-block-foot { position: absolute; left: .1em; right: 0; top: 100%; transform-origin: 0 0; background: linear-gradient(90deg, #0005, #0000 8% 92%, #0002), repeating-linear-gradient(0deg, var(--edge, #f3e8cd) 0 1.4px, var(--edge-low, #cdbd96) 1.4px 2.2px); }
+.bk-block-edge { position: absolute; left: 100%; top: 0; bottom: 0; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, var(--edge, #f3e8cd) 0 1.4px, var(--edge-low, #cdbd96) 1.4px 2.2px); }
 .is-open :is(.bk-block-foot, .bk-block-edge, .bk-spine) { visibility: hidden; }
 .bk-shadow { position: absolute; inset: 0 -.6em -.6em 0; transform-origin: 100% 50%; background: #0c214370; border-radius: 1em; filter: blur(1.5em); }
 .bk-tail { position: absolute; left: 46%; top: calc(100% - .2em); width: 3.6em; transform: translateZ(2em); pointer-events: none; filter: drop-shadow(.15em .3em .25em #0c214359); }
 .bk-tail svg { display: block; width: 100%; } .bk-tail .is-under { fill: var(--ribbon-dark); } .bk-tail .is-over { fill: var(--ribbon); }
 /* The edges of the pages already read, and of those that are left */
-.bk-pile { position: absolute; top: .12em; bottom: .12em; width: .5em; transform: translateZ(-.04em); background: repeating-linear-gradient(90deg, #efe3c6 0 1.5px, #bba981 1.5px 2.4px); }
+.bk-pile { position: absolute; top: .12em; bottom: .12em; width: .5em; transform: translateZ(-.04em); background: repeating-linear-gradient(90deg, var(--edge, #efe3c6) 0 1.5px, var(--edge-low, #bba981) 1.5px 2.4px); }
 .bk-pile.is-right { left: 100%; border-radius: 0 .3em .3em 0; }
 .bk-pile.is-left { right: 100%; border-radius: .3em 0 0 .3em; }
 .bk-stuck { animation: bk-stuck 2.4s infinite; }
@@ -161,7 +165,7 @@
 /* ── A leaf that turns (leaf.ts) ──────────────────────────────────────────── */
 .bk-leaf { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
 .bk-strip { position: absolute; left: 0; top: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
-.bk-strip-face { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; background: #f1e6cc; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bk-strip-face { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; background: var(--slot, #f1e6cc); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .bk-strip-face.is-back { transform: rotateY(180deg); }
 .bk-strip-shade { position: absolute; inset: 0; background: #2b1a08; opacity: 0; }
 .bk-cast { position: absolute; inset: 0; opacity: 0; pointer-events: none; --reach: 0%; }

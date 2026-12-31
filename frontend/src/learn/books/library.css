@@ -46,7 +46,7 @@ li:is(:hover, :focus-within) .bk-stand-in { transform: rotateY(12deg) translateZ
 .bk-lib-shelf.is-small { --zone: 236px; --foot: 126px; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); padding-inline: 14px; }
 .is-small .bk-stand { font-size: 5.1px; margin: 0 auto; top: 14px; }
 .bk-lib-label { position: absolute; left: 8px; right: 8px; top: calc(var(--zone) + 32px); text-align: center; }
-.bk-lib-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 14.5px/1.3 var(--sans); color: var(--ink); } .bk-lib-label strong small { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
+.bk-lib-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font: 700 14.5px/1.3 var(--sans); color: var(--ink); } .bk-lib-label strong small { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
 .bk-lib-label > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted); }
 .is-small a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -69,6 +69,6 @@ li:is(:hover, :focus-within) .bk-stand-in { transform: rotateY(12deg) translateZ
   .is-large .bk-stand { font-size: 4.1px; }
   .lx .is-large .bk-lib-text { padding-bottom: 12px; } .lx .is-large .bk-lib-text h3 { font-size: 22px; } .lx .is-large .bk-lib-text > p:not(.bk-lib-facts, .bk-lib-free) { display: none; }
   .lx .bk-lib-shelf a.bk-lib-go { min-height: 44px; margin-top: 12px; padding: 0 14px; }
-  .bk-lib-shelf.is-small { --zone: 190px; --foot: 122px; padding-top: 22px; grid-template-columns: 1fr 1fr; padding-inline: 6px; } .is-small::before { top: 22px; } .is-small .bk-stand { font-size: 4.2px; top: 7px; }
+  .bk-lib-shelf.is-small { --zone: 190px; --foot: 136px; padding-top: 22px; grid-template-columns: 1fr 1fr; padding-inline: 6px; } .is-small::before { top: 22px; } .is-small .bk-stand { font-size: 4.2px; top: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-stand-in { transition: none; } }

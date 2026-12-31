@@ -1,0 +1,211 @@
+// Point 9. La négation: road closed at both ends, twenty past four, and it pours.
+import { abreast, art, article, bis, brief, cafe, chapter, danger, ex, f, f2, game, grid, info, l, lane, lanes, m, m2, must, p, park, plate, point, scene, signs } from './make';
+
+export const C09 = chapter('negation',
+  plate('« Personne n’avance, rien ne bouge, et il ne reste que deux sandwichs. »', 'Twenty past four, it pours, the road is closed. Just the weather for a negation: a road with a barrier at each end.'),
+  brief({
+    time: '16 h 20.', text: 'English says no once: “I see **nothing**”. French closes the road twice, before the verb and behind it: *je **ne** vois **rien***. In everyday speech, the first barrier has often been taken away. The second one stays.',
+    skids: [
+      { bad: 'Je n’ai pas rien vu.', good: m('Je n’ai **rien** vu.', 'I saw nothing.') },
+      { bad: 'Personne est venu.', good: f('Personne **n’**est venu.', 'Nobody came.') },
+      { bad: 'Il a promis de ne crier pas.', good: f2('Il a promis de **ne pas** crier.', 'He promised not to shout.') },
+      { bad: 'Tu ne viens pas ? – Oui, je viens !', good: m2('Tu ne viens pas ? – **Si**, je viens !', 'Aren’t you coming? Yes, I am!') },
+    ],
+    stops: [['9-1', '*Deux barrières*', 'deux'], ['9-2', '*Plus, jamais, rien*', 'plus'], ['9-3', '*Je n’ai vu personne*', 'place'], ['9-4', '*Ni pluie ni vent*', 'ni'], ['9-5', '*Ne… que*', 'que'], ['9-6', '*Si ! Moi non plus.*', 'si'], ['9-7', '*Le « ne » fantôme*', 'fantome'], ['', 'Game: the barriers', 'jeu-barrieres']],
+  }),
+  article('deux', '9-1', 'Deux barrières',
+    p('*Ne* stands before the verb, *pas* behind it. If the verb has two parts, only the first one is closed in: *être* or *avoir*.'),
+    art('deux'),
+    lanes(
+      lane('Je | **ne** | vois | **pas.**', m('Je ne vois pas.', 'I cannot see.')),
+      lane('Je | **n’** | ai | **pas** | vu.', m('Je n’ai pas vu.', 'I have not seen.')),
+    ),
+    signs(
+      must('The little pronouns stay inside, with the verb.', undefined, f2('Je **ne** le lui ai **pas** dit.', 'I did not tell him.')),
+      must('Before an infinitive, both barriers stand together.', undefined, m('J’essaie de **ne pas** freiner.', 'I am trying not to brake.')),
+    )),
+  ex('deux', {
+    kind: 'order', title: 'On ferme', how: 'Put the pieces in order, the capital first.',
+    items: [
+      { words: ['Je', 'ne la', 'connais', 'pas.'], en: 'I do not know her.', why: '*Ne*, the pronoun, the verb, *pas*.' },
+      { words: ['Ils', 'n’ont', 'pas', 'répondu.'], en: 'They have not answered.', why: 'Only the first part, *ont*, is closed in.' },
+      { words: ['Essaie', 'de', 'ne pas', 'glisser.'], en: 'Try not to slip.', why: 'An infinitive: *ne pas* together, before it.' },
+      { words: ['Tu ne', 'lui', 'as pas', 'écrit ?'], en: 'Have you not written to him?', why: '*Ne*, the pronoun, *as*, *pas*, and the participle at the end.' },
+    ],
+  }),
+  article('plus', '9-2', 'Plus, jamais, rien',
+    p('*Pas* gives its place to a more exact word. Its place: one does not say both, ~pas rien, pas jamais~.'),
+    grid(['if not…', 'then…', ''], '1.1fr 1.25fr .9fr', [['*encore, toujours*', '*ne… **plus***', 'no longer'], ['*déjà*', '*ne… **pas encore***', 'not yet'], ['*souvent, toujours*', '*ne… **jamais***', 'never'], ['*quelque chose*', '*ne… **rien***', 'nothing'], ['*quelqu’un*', '*ne… **personne***', 'nobody'], ['*quelque part*', '*ne… **nulle part***', 'nowhere']]),
+    signs(
+      must('Without *pas*, they get on very well together.', undefined, m2('Il ne dit **plus jamais rien**.', 'He never says anything any more.')),
+      bis('*J’en veux plus*: with a silent *s*, “no more”. If you hear the *s*, “more”.'),
+    )),
+  ex('plus', {
+    kind: 'match', title: 'Que des non', how: 'Every question gets its “no”. Match them.', start: 'Begin with the cigarettes.', wide: true,
+    pairs: [
+      { left: 'Tu fumes encore ?', right: 'Non, je ne fume plus.', why: '*Encore* → *ne… **plus***.' },
+      { left: 'Le train est déjà parti ?', right: 'Non, pas encore.', why: '*Déjà* → *pas encore*. The verb is not said again, so *ne* goes with it.' },
+      { left: 'Tu entends quelque chose ?', right: 'Non, je n’entends rien.', why: '*Quelque chose* → *ne… **rien***.' },
+      { left: 'Vous attendez quelqu’un ?', right: 'Non, je n’attends personne.', why: '*Quelqu’un* → *ne… **personne***.' },
+      { left: 'Tu l’as vu quelque part ?', right: 'Non, nulle part.', why: '*Quelque part* → *nulle part*.' },
+      { left: 'Vous venez souvent ici ?', right: 'Non, jamais.', why: '*Souvent* → *jamais*.' },
+    ],
+  }),
+  article('place', '9-3', 'Je n’ai vu personne',
+    p('With two verbs, most of these words stand **in the middle**. Three of them go **to the end**.'),
+    lanes(
+      lane('Je n’ai | **rien** | vu.', m('Je n’ai rien vu.', 'I saw nothing.')),
+      lane('Je n’ai vu | **personne.**', m('Je n’ai vu personne.', 'I saw nobody.')),
+    ),
+    signs(
+      must('In the middle: *pas, plus, jamais, rien*. At the end: *personne, aucun, nulle part*.'),
+      must('The same with an infinitive: *ne **rien** dire*, but *ne voir **personne***.'),
+      must('They can open the sentence. *Ne* stays, *pas* never comes.', undefined, f('**Personne n’**a klaxonné.', 'Nobody hooted.'), m2('**Rien n’**est perdu.', 'Nothing is lost.')),
+    )),
+  ex('place', {
+    kind: 'cross', title: 'Au milieu, au bout', how: 'Same words, two orders. Cross out the wrong one.',
+    items: [
+      'Désolé, je n’ai [rien compris|compris rien|*Rien* stands in the middle.].',
+      'Nous n’avons [rencontré personne|personne rencontré|*Personne* goes to the end.].',
+      '[Personne ne|Personne|It opens the sentence, and *ne* stays.] me parle, ici.',
+      'Elle a décidé de [ne rien dire|ne dire rien|Before an infinitive, *rien* goes in front too.].',
+      'On n’a [jamais vu|vu jamais|*Jamais* stands in the middle.] autant de pluie.',
+      'Il préfère [ne voir personne|ne personne voir|*Personne* goes to the end, here too.].',
+      'Rien [ne marche|marche|It opens the sentence, and *ne* stays.] dans cette voiture.',
+    ],
+  }),
+  scene('chantier', {
+    art: 'chantier', fr: 'Route barrée', en: 'A man in yellow makes a sign: nobody goes through. It has been twenty minutes.',
+    lines: [
+      l('solange', 'Personne n’avance. On ne passera pas avant cinq heures.', 'Nobody is moving. We won’t get through before five.', 'calm'),
+      l('nils', 'Je ne vois plus rien, avec cette pluie.', 'I can’t see anything any more, with this rain.', 'worry'),
+      l('ines', 'Moi, je n’ai ni réseau ni batterie. Ma vie est finie.', 'I have no signal and no battery. My life is over.', 'worry'),
+      l('farid', 'Il ne reste que deux sandwichs. Je n’ai jamais vu ça !', 'There are only two sandwiches left. I have never seen that!', 'oh'),
+      l('solange', 'Rien n’est perdu : j’ai une carte.', 'Nothing is lost: I have a map.', 'smile'),
+      l('ines', 'Une carte de quoi ? Je ne vois aucune carte.', 'What sort of card? I can’t see any card.', 'calm'),
+      l('solange', 'En papier, Inès. Ça ne tombe jamais en panne.', 'A paper one, Inès. It never breaks down.', 'proud'),
+    ],
+  }),
+  ex('contraire', {
+    kind: 'type', title: 'Tout va mal', how: 'Say no, with the exact word.',
+    items: [
+      { q: 'Tout est ouvert ? Non, ___ n’est ouvert.', verb: 'nothing', answers: ['rien'], why: '*Tout* → *rien*, and it opens the sentence.' },
+      { q: 'Il pleut encore ? Non, il ne pleut ___.', verb: 'not any more', answers: ['plus'], why: '*Encore* → *ne… plus*.' },
+      { q: 'Vous avez une idée ? Non, ___.', verb: 'none', answers: ['aucune'], why: '*Une idée*, feminine: *aucune*.' },
+      { q: 'Tout le monde dort ? Non, ___ ne dort.', verb: 'nobody', answers: ['personne'], why: '*Tout le monde* → *personne*. The verb stays in the singular.' },
+      { q: 'Elle est déjà là ? Non, pas ___.', verb: 'not yet', answers: ['encore'], why: '*Déjà* → *pas encore*.' },
+      { q: 'Il est toujours à l’heure ? Non, ___ !', verb: 'never', answers: ['jamais'], why: '*Toujours* → *jamais*.' },
+    ],
+  }),
+  article('ni', '9-4', 'Ni pluie ni vent',
+    p('To close several roads at once: *aucun*, “not a single one”, and *ni… ni*, “neither… nor”.'),
+    lanes(
+      lane('Je n’ai | **aucune** | nouvelle.', f('Je n’ai aucune nouvelle.', 'I have no news at all.')),
+      lane('Il n’a | **ni** | frère | **ni** | sœur.', m2('Il n’a ni frère ni sœur.', 'He has neither brother nor sister.')),
+    ),
+    signs(
+      must('*Aucun* agrees with its noun, stays in the singular, and can open the sentence.', undefined, f2('**Aucune** voiture **ne** passe.', 'Not one car goes by.')),
+      danger('After *ni*, the articles *un, du, des* go. *Le, la, mon* stay.', undefined, m('Je ne prends **ni lait ni** sucre.', 'I take neither milk nor sugar.'), m('Je n’aime **ni le** lait **ni le** sucre.', 'I like neither milk nor sugar.')),
+      must('As a subject too: *Ni Nils ni Farid **ne** dorment*.'),
+    )),
+  ex('ni', {
+    kind: 'fill', title: 'Une étoile sur cinq', how: 'What a guest wrote about a hotel. Choose a gap, then a word.',
+    items: [{
+      text: ['Nous n’avons trouvé [aucune] serviette dans la chambre. Il n’y avait [ni] savon [ni] eau chaude.', 'La nuit, [personne] n’a répondu au téléphone. Au petit déjeuner, il ne restait [rien]. Et le chat ? On ne l’a vu [nulle part].'],
+      en: ['*Une serviette*, feminine: “We did not find a single towel in the room”.', '“There was neither soap…”: no article after *ni*.', '“…nor hot water”.', 'It opens the sentence: “At night, nobody answered the telephone”.', '“At breakfast, there was nothing left”.', 'At the end of the sentence: “And the cat? We saw it nowhere”.'],
+      extra: ['pas', 'du'],
+    }],
+  }),
+  article('que', '9-5', 'Ne… que : seulement',
+    p('*Ne… que* denies nothing. The whole road is closed **except one lane**, and *que* stands right in front of it: “only”.'),
+    art('que'),
+    abreast(m('Je n’ai **que** dix euros.', 'I have only ten euros.'), f2('Il ne travaille **que** le matin.', 'He works only in the morning.')),
+    signs(
+      must('It is not a “no”: so *du* and *des* do not change. *Elle ne boit **que du** thé.*'),
+      info('*Ne… pas que*: not only.', undefined, f('Il n’y a **pas que** toi sur la route !', 'You are not the only one on the road!')),
+      info('*Ne faire que*: to do nothing else. *Il **ne fait que** parler.*'),
+    )),
+  ex('que', {
+    kind: 'choose', title: 'Une seule voie', how: 'What does it mean?',
+    items: [
+      { q: '*Il ne mange que du poisson.*', options: [{ text: 'He does not eat fish.', why: 'That is *il ne mange pas de poisson*.' }, { text: 'He eats only fish.', ok: true, why: '*Ne… que*: all is closed, except fish.' }] },
+      { q: '*On n’a plus que cinq minutes.*', options: [{ text: 'We have only five minutes left.', ok: true, why: '*Plus* and *que* together: “only… left”.' }, { text: 'We have more than five minutes.', why: 'That is *on a plus de cinq minutes*, without *ne*.' }] },
+      { q: '*Je ne l’ai vue qu’une fois.*', options: [{ text: 'I saw her only once.', ok: true, why: '*Que* stands before what remains: *une fois*.' }, { text: 'I did not see her once.', why: 'That is *je ne l’ai pas vue une seule fois*.' }] },
+      { q: '*Il n’y a pas que des touristes.*', options: [{ text: 'There are no tourists.', why: 'That is *il n’y a pas de touristes*.' }, { text: 'There are not only tourists.', ok: true, why: '*Pas que*: not only. Some other people as well.' }] },
+      { q: '*Elle ne fait que passer.*', options: [{ text: 'She never comes by.', why: 'That is *elle ne passe jamais*.' }, { text: 'She is only passing through.', ok: true, why: '*Ne faire que*: that, and nothing else.' }] },
+    ],
+  }),
+  article('si', '9-6', 'Si ! Moi non plus.',
+    p('To a question that says “no”, *oui* is not an answer. French has a third word: **si**.'),
+    abreast(m2('– Tu viens ? – **Oui** !', 'Are you coming? Yes!'), m2('– Tu ne viens pas ? – **Si** !', 'Aren’t you coming? Yes, I am!')),
+    park({ cols: 2, bays: [
+      { head: 'J’aime ça.', items: [['Moi aussi.', 'So do I.'], ['Pas moi.', 'I don’t.']] },
+      { head: 'Je n’aime pas ça.', items: [['Moi non plus.', 'Neither do I.'], ['Moi, si.', 'I do.']] },
+    ] }),
+    signs(
+      danger('~Moi aussi~ never answers a “no”.', undefined, f('– Je n’ai pas froid. – Moi **non plus**.', 'I am not cold. Neither am I.')),
+      info('A “no” has its weight: *pas vraiment* (not really), *pas du tout* (not at all).'),
+    )),
+  ex('si', {
+    kind: 'pick', title: 'Du tac au tac', how: 'Answer at once. One word is missing.', same: true,
+    cards: [
+      { front: '– Tu n’as pas faim ? – ___, très faim !', options: ['oui', 'si', 'non'], ok: 1, why: 'The question says “no”, you say yes: *si*.' },
+      { front: '– Je ne conduis pas la nuit. – Moi ___.', options: ['aussi', 'non plus', 'oui'], ok: 1, why: 'Two “no” together: *moi non plus*.' },
+      { front: '– Vous êtes prêts ? – ___, on arrive !', options: ['oui', 'si', 'non'], ok: 0, why: 'The question does not say “no”: *oui*.' },
+      { front: '– J’adore la pluie. – Pas ___ !', options: ['aussi', 'je', 'moi'], ok: 2, why: 'You answer the contrary: *pas moi*.' },
+      { front: '– Elle n’aime pas le fromage. – Moi, ___ !', options: ['si', 'aussi', 'pas'], ok: 0, why: 'She does not, you do: *moi, si*.' },
+      { front: '– J’ai froid. – Moi ___.', options: ['si', 'non plus', 'aussi'], ok: 2, why: 'No “no” anywhere: *moi aussi*.' },
+    ],
+  }),
+  article('fantome', '9-7', 'Le « ne » fantôme',
+    p('There are two ghosts on this road: a *ne* that has gone, though it says no, and a *ne* that is there, and says nothing.'),
+    signs(
+      bis('Everyday speech drops *ne*. The second barrier is enough. On paper, both.', undefined, f('Je sais **pas**.', 'I don’t know.')),
+      danger('After *on*, nobody hears the difference: *on a, on **n’**a*. Look for a *rien*, a *pas*, a *jamais*, and write it.'),
+      info('After *avant que, avoir peur que, à moins que*, and after *plus… que*, careful French likes a *ne* that denies nothing.', undefined, f2('Partons avant qu’il **ne** soit trop tard.', 'Let us leave before it is too late.')),
+      info('Alone, with *savoir, pouvoir, oser, cesser*: a real “no”, very elegant.', undefined, m2('Je **n’**ose le dire.', 'I dare not say it.')),
+    )),
+  ex('fantome', {
+    kind: 'sort', title: 'Chasse aux fantômes', how: 'Does this *ne* say no?', trays: ['It says no', 'It says nothing'], fr: true,
+    cards: [
+      { front: 'Il n’a aucun ami ici.', back: 'Il n’a **aucun** ami ici.', tray: 0, why: '“He has no friend here”: with *aucun*, a real “no”.' },
+      { front: 'J’ai peur qu’il ne tombe.', back: 'J’ai peur qu’il ne tombe.', tray: 1, why: '“I am afraid he will fall”. Take *ne* away: nothing changes.' },
+      { front: 'J’ai peur qu’il ne vienne pas.', back: 'J’ai peur qu’il ne vienne **pas**.', tray: 0, why: '“I am afraid he will not come”: there is a *pas*.' },
+      { front: 'C’est plus loin que je ne pensais.', back: 'C’est plus loin que je ne pensais.', tray: 1, why: '“It is further than I thought”: after *plus… que*, it denies nothing.' },
+      { front: 'On n’entend rien.', back: 'On n’entend **rien**.', tray: 0, why: '“We cannot hear a thing”: with *rien*, a real “no”.' },
+      { front: 'Rentrons avant qu’il ne pleuve.', back: 'Rentrons avant qu’il ne pleuve.', tray: 1, why: '“Let us go in before it rains”: after *avant que*, it denies nothing.' },
+      { front: 'Je n’ose lui parler.', back: 'Je **n’**ose lui parler.', tray: 0, why: '“I dare not speak to her”: alone with *oser*, it says no by itself.' },
+    ],
+  }),
+  cafe({
+    en: 'In a hut beside the road works, a niece of Mado’s has lit the stove. She is there for the week.',
+    rows: [
+      { say: f('Bouge pas, j’arrive !', 'Don’t move, I’m coming!'), full: 'Ne bouge pas, j’arrive !', reg: 'everywhere', d: 'The first barrier has gone. The second one does all the work.' },
+      { say: m('Y a pas de souci.', 'No problem.'), full: 'Il n’y a pas de problème.', reg: 'everywhere' },
+      { say: m2('C’est pas la mer à boire.', 'It’s not that hard.'), full: 'Ce n’est pas si difficile.', reg: 'everywhere', d: 'Nobody is asking you to drink the whole sea.' },
+      { say: f('Y en a plus !', 'There is none left!'), full: 'Il n’y en a plus.', reg: 'everywhere', d: 'Here the *s* of *plus* is always silent.' },
+    ],
+    note: 'The ear loses the first barrier, the pen never does: **ne**, and behind it *pas, plus, jamais, rien, personne, aucun*. One of them is enough.',
+  }),
+  ex('carnet', {
+    kind: 'spot', title: 'Le carnet de Nils', how: 'He writes to pass the time. Six of his negations are badly closed.', mistakes: 6, miss: 'This one is right. Look for the two barriers: is one missing, or in the wrong place?',
+    text: [
+      'Personne n’avance, et [rien marche=>rien ne marche|*Rien* opens the sentence, and *ne* stays.] dans la voiture. Je n’ai [vu pas=>pas vu|*Pas* stands in the middle, right after *ai*.] le panneau.',
+      'Je n’ai [pas aucune=>aucune|*Aucune* already says no.] idée de l’heure. Farid n’a plus [ni du pain=>ni pain|After *ni*, *du* goes.] ni fromage, il (n’a que|Right: “only”, and nothing else is needed.) des pommes.',
+      'J’essaie de [ne dormir pas=>ne pas dormir|Before an infinitive, the two barriers stand together.]. « Tu ne dors pas, Nils ? » « [Oui=>Si|The question says “no”: *si*.], Inès, je dors. »',
+    ],
+  }),
+  game('barrieres', 'Les barrières', 'Close the road twice. First the place of *ne*, then the place of the second word.', 8, {
+    rounds: [
+      { q: 'Je vois la route.', b: 'plus', row: ['Je', 'vois', 'la route.'], ok: ['s1', 's2'], ...m('Je ne vois plus la route.', 'I can no longer see the road.'), why: 'The verb between its two barriers.' },
+      { q: 'Ils ont freiné.', b: 'pas', row: ['Ils', 'ont', 'freiné.'], ok: ['s1', 's2'], ...f2('Ils n’ont pas freiné.', 'They did not brake.'), why: 'Only *ont* is closed in.' },
+      { q: 'On a rencontré…', b: 'personne', row: ['On', 'a', 'rencontré'], ok: ['s1', 's3'], ...f('On n’a rencontré personne.', 'We met nobody.'), why: '*Personne* goes to the end.' },
+      { q: 'Il a dit…', b: 'rien', row: ['Il', 'a', 'dit'], ok: ['s1', 's2'], ...m2('Il n’a rien dit.', 'He said nothing.'), why: '*Rien* stands in the middle.' },
+      { q: 'Elle boit du thé.', b: 'que', row: ['Elle', 'boit', 'du thé.'], ok: ['s1', 's2'], ...f2('Elle ne boit que du thé.', 'She drinks only tea.'), why: '*Que* stands before the lane that stays open.' },
+      { q: 'Je lui ai parlé.', b: 'jamais', row: ['Je', 'lui', 'ai', 'parlé.'], ok: ['s1', 's3'], ...m('Je ne lui ai jamais parlé.', 'I have never spoken to him.'), why: 'The pronoun stays inside, and *jamais* comes after *ai*.' },
+      { q: 'J’ai promis de courir.', b: 'pas', row: ['J’ai', 'promis de', 'courir.'], ok: ['s2', 's2'], ...f('J’ai promis de ne pas courir.', 'I promised not to run.'), why: 'Before an infinitive, both at the same place.' },
+      { q: 'Je l’ai vu.', b: 'nulle part', row: ['Je', 'l’ai', 'vu'], ok: ['s1', 's3'], ...m2('Je ne l’ai vu nulle part.', 'I have not seen it anywhere.'), why: '*Nulle part* goes to the end.' },
+    ],
+  }),
+  point,
+);

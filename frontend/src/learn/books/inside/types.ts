@@ -14,8 +14,15 @@ import type { ComponentType } from 'react';
  * The inks. For the tenses: before, now, after, and a fourth for what is only
  * imagined. For the TCF: one for each task, and one for the reference pages. k1 to
  * k6: the bright ones of the children's book. m1 to m4: the seasons of the year in Montréal.
+ * v1 to v6: the travel book. x1 to x6: the expressions. f1 to f6: the book on speaking.
+ * g1 to g6: the code of grammar. n1 to n6: the synonyms. c1 to c6: the opposites. h1 to h6: the homonyms.
  */
-export type Ink = 'past' | 'now' | 'next' | 'if' | 't1' | 't2' | 't3' | 'ref' | 'k1' | 'k2' | 'k3' | 'k4' | 'k5' | 'k6' | 'm1' | 'm2' | 'm3' | 'm4';
+export type Ink = 'past' | 'now' | 'next' | 'if' | 't1' | 't2' | 't3' | 'ref' | 'k1' | 'k2' | 'k3' | 'k4' | 'k5' | 'k6' | 'm1' | 'm2' | 'm3' | 'm4'
+  | 'v1' | 'v2' | 'v3' | 'v4' | 'v5' | 'v6' | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6' | 'f1' | 'f2' | 'f3' | 'f4' | 'f5' | 'f6'
+  | 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6'
+  | 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6'
+  | 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6'
+  | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 export interface Chapter {
   id: string;
@@ -79,7 +86,7 @@ export type Block =
   | { k: 'english'; text: string }
   /** French to read, sentence by sentence: a sentence that is touched is given in English at the foot of the page. */
   /** `veil`: hidden until the reader asks to see it (the key under which that is kept). `foot`: its number of words. */
-  | { k: 'text'; look: 'prompt' | 'doc' | 'model'; paras: Pair[][]; label?: string; who?: Pair; veil?: string; foot?: string }
+  | { k: 'text'; look: 'prompt' | 'doc' | 'model' | /** One line for each, with its number, counted `from`. */ 'list'; paras: Pair[][]; label?: string; who?: Pair; veil?: string; foot?: string; from?: number }
   /** Two tenses side by side. */
   | { k: 'versus'; heads: [string, string]; inks: [Ink, Ink]; rows: { a: Pair; b: Pair }[] }
   /** In a cell, start|ending|rest: the ending is what one looks at. */

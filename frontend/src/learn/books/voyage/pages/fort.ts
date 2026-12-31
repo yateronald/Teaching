@@ -1,0 +1,168 @@
+// 8. Fort-de-France: what one goes to see, on foot, in a museum or under water; and the weather.
+import { at, chapter, ex, fact, facts, game, l, paper, picture, poster, s, said, scene, stage, talk, text, visa, w, words } from './make';
+
+export const FORT = chapter('fort-de-france',
+  poster('Le vent, la mer et le volcan.', 'Three days in Martinique: a museum, a volcano, and boats with sails as big as houses. Maya has made a programme, hour by hour. Joseph has made one too. His says: sit down, and look.'),
+  stage({
+    cells: [['Country', 'la France', 'Martinique, an island'], ['Money', 'l’euro', '€'], ['Time', '5 h de moins', 'than in Paris, in winter']],
+    can: ['Ask what there is to see, and visit it with a guide.', 'Describe a place: *une île qui…, que…, où…*', 'Understand the weather report, and say *demain, il fera beau*.', 'Read the signs on a beach and on a path.'],
+    here: [['une yole', 'a long wooden sailing boat', 'The crew leans out over the water.'], ['le carême', 'the dry season', 'It begins about the turn of the year.'], ['un carbet', 'a roof on posts, by the beach'], ['Sa ou fè ?', 'How are you?', 'In Creole, the other language here.']],
+    note: ['La montagne était dans les nuages. Au bout d’une heure, moi aussi.', 'The mountain was in the clouds. After an hour, so was I.'],
+  }),
+  picture('sentier', {
+    art: 'sentier', fr: 'Sur le sentier', en: 'An hour up, an hour down. Joseph has discovered that shoes have a personality.',
+    spots: [at(20, 124, 'le panneau', 'sign'), at(44, 40, 'le soleil', 'sun'), at(120, 30, 'le nuage', 'cloud'), at(76, 104, 'le voilier', 'sailing boat'), at(134, 124, 'la mer', 'sea'), at(280, 114, 'la montagne', 'mountain'), at(76, 220, 'le rocher', 'rock'), at(200, 212, 'le sentier', 'path'), at(228, 126, 'la guide', 'guide')],
+  }),
+  scene('montee', {
+    fr: 'C’est encore loin ?', en: 'On the side of Montagne Pelée, a volcano of nearly 1,400 metres.',
+    lines: [
+      l('guide', 'Regardez : c’est la baie où les yoles s’entraînent.', 'Look: that is the bay where the yoles train.'),
+      l('maya', 'C’est magnifique ! Et le sommet, on le verra ?', 'It is splendid! And the top, will we see it?'),
+      l('guide', 'Oui, quand le nuage qui est devant partira.', 'Yes, when the cloud in front of it goes away.'),
+      l('joseph', 'C’est encore loin ?', 'Is it still far?'),
+      l('guide', 'Une petite heure, monsieur.', 'A little less than an hour, sir.'),
+      l('joseph', 'Alors, moi, je garderai les chaussures.', 'Then I shall look after the shoes.'),
+      l('maya', 'Papi, ce sont celles que tu as aux pieds !', 'Grandpa, they are the ones you have on your feet!'),
+      l('joseph', 'Justement. Elles sont très fatiguées.', 'Exactly. They are very tired.'),
+    ],
+  }),
+  words('voir', {
+    fr: 'Ce qu’il y a à voir', en: 'Half of it is on every map. The other half, you have to look for.',
+    words: [
+      w('la plage', 'beach', 'plage'), w('la vague', 'wave', 'vague'), w('le voilier', 'sailing boat', 'yole'), w('le masque', 'diving mask', 'masque'),
+      w('la tortue', 'turtle', 'tortue'), w('le coquillage', 'shell', 'coquillage'), w('l’île', 'island', 'ile'), w('le phare', 'lighthouse', 'phare'),
+      w('le volcan', 'volcano', 'volcan'), w('le sentier', 'path', 'sentier'), w('la forêt', 'forest', 'foret'), w('la cascade', 'waterfall', 'cascade'),
+      w('le fort', 'fort', 'fort'), w('la statue', 'statue', 'statue'), w('le tableau', 'painting', 'tableau'), w('les jumelles', 'binoculars', 'jumelles'),
+    ],
+  }),
+  ex('ou', {
+    kind: 'sort', title: 'En bas ou là-haut ?', how: 'Where do you hear or read this: on the beach, or on the mountain?', trays: ['À la plage', 'En montagne'], fr: true,
+    cards: [
+      { front: 'Attention aux vagues !', back: 'Mind the waves!', tray: 0, why: '*La vague* belongs to the sea.' },
+      { front: 'Restez bien sur le sentier.', back: 'Do stay on the path.', tray: 1, why: 'Off the path, one gets lost, and one walks on rare plants.' },
+      { front: 'Baignade surveillée de 9 h à 17 h', back: 'Lifeguard on duty from nine to five', tray: 0, why: '*La baignade* is bathing. *Surveillée*: somebody is watching.' },
+      { front: 'Le sommet est à deux heures de marche.', back: 'The top is two hours away on foot.', tray: 1, why: '*Le sommet* is the top, *la marche* is walking.' },
+      { front: 'Le drapeau est rouge.', back: 'The flag is red.', tray: 0, why: 'Green: swim. Yellow: be careful. Red: stay out of the water.' },
+      { front: 'Faites demi-tour en cas de brouillard.', back: 'Turn back if there is fog.', tray: 1, why: '*Le brouillard* is a cloud that has sat down on the path.' },
+      { front: 'On loue des masques et des palmes.', back: 'Masks and flippers for hire', tray: 0, why: '*Louer* is to hire, *les palmes* are flippers. Not much use on a volcano.' },
+      { front: 'Prenez une veste, il fait froid là-haut.', back: 'Take a jacket, it is cold up there.', tray: 1, why: '*Là-haut* is up there. Even here, one is cold at the top.' },
+    ],
+  }),
+  text('relatifs',
+    { k: 'head', kicker: 'Grammar', text: 'Une île *qui*, *que*, *où*…' },
+    { k: 'p', text: 'A guide speaks in long sentences, and three small words hold them together. They always come right after the thing they speak of.' },
+    { k: 'grid', cols: ['Word', 'What comes next', 'For example'], widths: '3.2em 7em 1fr', rows: [
+      [['*qui*', ''], 'a verb', ['une île *qui* a un volcan', 'an island that has a volcano']],
+      [['*que*', ''], 'a person, then a verb', ['le sentier *que* nous prenons', 'the path that we are taking']],
+      [['*où*', ''], 'a place, or a time', ['la plage *où* on se baigne', 'the beach where we swim']],
+    ] },
+    said(s('C’est un musée **qui** ouvre le dimanche.', 'It is a museum that opens on Sundays.'), s('C’est le tableau **que** je préfère.', 'It is the painting I like best.'), s('C’est le jour **où** il a plu.', 'It was the day when it rained.')),
+    { k: 'keep', items: ['English can drop the word: “the path we are taking”. French never does.', '*Que* becomes *qu’* before a vowel: *la photo qu’il a prise*. *Qui* never changes.'] }),
+  ex('relatifs', {
+    kind: 'order', title: 'Les phrases du guide', how: 'Put the words in order. *Qui, que* and *où* come right after the thing.',
+    items: [
+      { words: ['Voilà un musée', 'qui', 'ouvre', 'le dimanche.'], en: 'Here is a museum that opens on Sundays.', why: 'After *qui*, a verb: *qui ouvre*.' },
+      { words: ['C’est une plage', 'que', 'personne', 'ne connaît.'], en: 'It is a beach that nobody knows.', why: 'After *que*, somebody (here nobody!), then the verb: *que personne ne connaît*.' },
+      { words: ['C’est le village', 'où', 'la guide', 'est née.'], en: 'It is the village where the guide was born.', why: '*Où* follows the place: *le village où…*' },
+      { words: ['Le sentier', 'que', 'vous cherchez', 'est fermé.'], en: 'The path you are looking for is closed.', why: 'The small sentence stands in the middle of the big one: *Le sentier est fermé*.' },
+    ],
+  }),
+  talk('musee', {
+    fr: 'Au musée', en: 'Inside it is cool, and there are chairs. Joseph loves museums.',
+    rows: [
+      { you: s('Deux billets, s’il vous plaît.', 'Two tickets, please.'), they: s('Plein tarif ou tarif réduit ?', 'Full price or reduced price?') },
+      { you: s('C’est à partir de quel âge ?', 'From what age is it?'), they: s('À partir de soixante-cinq ans.', 'From sixty-five.') },
+      { you: s('Il y a une visite guidée ?', 'Is there a guided tour?'), they: s('Oui, dans dix minutes, devant l’entrée.', 'Yes, in ten minutes, in front of the entrance.') },
+      { you: s('On peut prendre des photos ?', 'May we take photographs?'), they: s('Oui, mais sans flash.', 'Yes, but without flash.') },
+      { you: s('Qu’est-ce qu’il faut voir absolument ?', 'What must we see at all costs?'), they: s('La salle du premier étage.', 'The room on the first floor.') },
+      { you: s('Vous fermez à quelle heure ?', 'What time do you close?'), they: s('À dix-sept heures. Dernière entrée à seize heures.', 'At five. Last entry at four.') },
+    ],
+  }),
+  ex('guide', {
+    kind: 'fill', title: 'Suivez le guide', how: 'The tour begins. Choose a gap, then the words that go in it.',
+    items: [{
+      text: ['Bonjour et bienvenue ! La visite, [qui dure une heure], commence dans cette salle.', 'Voici le tableau [que tout le monde connaît]. Il montre le port [où les bateaux arrivaient]. Regardez, mais [ne touchez pas] : il a deux cents ans !', 'À la fin de la visite, [vous pourrez poser] toutes vos questions. Et maintenant, par ici, s’il vous plaît.'],
+      en: ['Hello and welcome! The tour, which lasts an hour, begins in this room.', 'Here is the painting that everybody knows. It shows the harbour where the ships used to arrive. Look, but do not touch: it is two hundred years old!', 'At the end of the tour, you will be able to ask all your questions. And now, this way, please.'],
+      extra: ['il fait beau'],
+    }],
+  }),
+  text('futur',
+    { k: 'head', kicker: 'Grammar', text: 'Demain, il *fera* beau' },
+    { k: 'p', text: 'Weather reports, guides and timetables use the simple future. Take the infinitive, and add the endings of *avoir*. The *r* is what you hear.' },
+    { k: 'grid', cols: ['', 'partir', 'être', 'aller'], widths: '4em 1fr 1fr 1fr', rows: [
+      [['je', ''], ['partir*ai*', ''], ['ser*ai*', ''], ['ir*ai*', '']],
+      [['il, on', ''], ['partir*a*', ''], ['ser*a*', ''], ['ir*a*', '']],
+      [['nous', ''], ['partir*ons*', ''], ['ser*ons*', ''], ['ir*ons*', '']],
+      [['vous', ''], ['partir*ez*', ''], ['ser*ez*', ''], ['ir*ez*', '']],
+    ] },
+    { k: 'p', text: 'A few very common verbs change before the *r*: *il fera* (faire), *il y aura* (avoir), *on verra* (voir), *on pourra* (pouvoir), *il faudra* (falloir), *il pleuvra* (pleuvoir).' },
+    said(s('S’il fait beau, on ira à la plage.', 'If the weather is good, we’ll go to the beach.', 'm')),
+    { k: 'keep', items: ['After *si*, never the future: *S’il **pleut**, on **ira** au musée.*', 'After *quand*, use it, unlike English: *Quand il **fera** beau…*'] }),
+  ex('futur', {
+    kind: 'type', title: 'Le programme de demain', how: 'Write the verb in the simple future.',
+    items: [
+      { q: 'Demain matin, il ___ beau sur toute l’île.', verb: 'faire', answers: ['fera'], why: '*Faire* becomes *fer-*: *il fera beau*.' },
+      { q: 'Nous ___ à sept heures, avant la chaleur.', verb: 'partir', answers: ['partirons'], why: 'The whole infinitive, and *-ons*: *nous partirons*.' },
+      { q: 'Il y ___ du vent sur la mer.', verb: 'avoir', answers: ['aura'], why: '*Il y a* today, *il y aura* tomorrow.' },
+      { q: 'Vous ___ la baie du haut du volcan.', verb: 'voir', answers: ['verrez'], why: '*Voir* becomes *verr-*, with two *r*: *vous verrez*.' },
+      { q: 'S’il fait trop chaud, on ___ au musée.', verb: 'aller', answers: ['ira'], why: '*Aller* becomes *ir-*: *on ira*. And after *si*, the present: *s’il fait*.' },
+      { q: 'Et moi, je ___ à l’ombre avec un jus de fruits.', verb: 'être', answers: ['serai'], why: '*Être* becomes *ser-*: *je serai*. Joseph has a plan too.' },
+    ],
+  }),
+  paper('bulletin', {
+    look: 'bulletin', fr: 'La météo de l’île', en: 'Four days, and three warnings below. Touch a line to read it in English.',
+    parts: {
+      d: [['Martinique, 5 décembre', 'Martinique, the fifth of December']],
+      j0: [['Dimanche', 'Sunday'], ['29°', '29 degrees'], ['Du soleil toute la journée', 'Sunny all day']],
+      j1: [['Lundi', 'Monday'], ['28°', '28 degrees'], ['Nuages le matin, averses le soir', 'Clouds in the morning, showers in the evening']],
+      j2: [['Mardi', 'Tuesday'], ['26°', '26 degrees'], ['Pluie, vent fort', 'Rain, strong wind']],
+      j3: [['Mercredi', 'Wednesday'], ['27°', '27 degrees'], ['Retour du beau temps', 'Good weather returns']],
+      mer: [['En mer', 'At sea'], ['Fortes vagues mardi : baignade interdite.', 'High waves on Tuesday: no swimming.']],
+      mont: [['En montagne', 'In the mountains'], ['Brouillard tous les jours après 11 h.', 'Fog every day after eleven.']],
+      sol: [['Soleil', 'Sun'], ['Il se lève à 6 h 15 et se couche à 17 h 35.', 'It rises at a quarter past six and sets at 5:35 p.m.']],
+    },
+  }),
+  ex('bulletin', {
+    kind: 'choose', title: 'Quel temps fera-t-il ?', how: 'Read the weather report, then make your plans.',
+    items: [
+      { q: 'Pour voir le sommet du volcan, vous partirez…', options: [{ text: 'dimanche à midi.', why: 'After eleven there is fog, every day.' }, { text: 'mercredi à sept heures.', ok: true, why: 'Good weather, and you arrive before the fog.' }, { text: 'mardi à sept heures.', why: '*Pluie, vent fort*: not on a volcano.' }], fr: true },
+      { q: 'Lundi, vous prendrez un parapluie…', options: [{ text: 'pour la soirée.', ok: true, why: '*Des averses* are showers: short, and warm here.' }, { text: 'pour le petit-déjeuner.', why: 'In the morning there are only clouds.' }, { text: 'pour toute la journée.', why: 'It will be dry until the evening.' }], fr: true },
+      { q: 'Mardi, il est interdit…', options: [{ text: 'de sortir.', why: 'One may go out. One will be wet.' }, { text: 'd’aller au musée.', why: 'It is the perfect day for the museum.' }, { text: 'de se baigner.', ok: true, why: '*Baignade interdite*: the flag will be red.' }], fr: true },
+      { q: 'Pour la photo du coucher de soleil, venez…', options: [{ text: 'à 6 h 15.', why: 'That is when it rises: *le lever du soleil*.' }, { text: 'vers 20 h.', why: 'At eight, it has been dark for two hours.' }, { text: 'vers 17 h 15.', ok: true, why: '*Il se couche à 17 h 35*. Near the equator, night falls fast.' }], fr: true },
+    ],
+  }),
+  facts('regles', {
+    fr: 'Regarder sans abîmer', en: 'An island is small, and it has many visitors. Five things to know.',
+    items: [
+      fact('tortue', 'Gardez vos distances !', 'Keep your distance!', 'You may swim near a turtle, but never touch it, feed it or follow it. It is also the law.'),
+      fact('foret', 'le mancenillier', 'the manchineel tree', 'On beaches of the Caribbean, a red mark on a trunk means danger: do not touch the tree, nor shelter under it when it rains.'),
+      fact('tableau', 'le premier dimanche du mois', 'the first Sunday of the month', 'In France, many museums are free that day. Ask: *C’est gratuit aujourd’hui ?*'),
+      fact('yole', 'le Tour des yoles', 'the race round Martinique', 'Every summer, about a week at sea around the island. The shores are full of people, music and coolboxes.'),
+      fact('volcan', 'le 8 mai 1902', 'the eighth of May 1902', 'Montagne Pelée destroyed the town of Saint-Pierre in a few minutes. Its ruins, by the sea, can be visited.'),
+    ],
+  }),
+  ex('panneaux', {
+    kind: 'match', title: 'Écrit sur un panneau', how: 'Join each sign to its meaning.', start: 'Start with the sign on the left.', wide: true,
+    pairs: [
+      { left: 'Baignade interdite', right: 'No swimming', why: '*Interdit* is forbidden. With *la baignade*, it takes an *e*.' },
+      { left: 'Eau non potable', right: 'Do not drink this water', why: '*Potable* is “good to drink”. You may wash your hands with it.' },
+      { left: 'Entrée libre', right: 'Go in, it is free', why: '*Libre* means that nobody will ask you for a ticket.' },
+      { left: 'Dernière entrée à 16 h', right: 'After four, you are too late', why: '*Dernière entrée* is not closing time: it is often an hour before.' },
+      { left: 'Chute de pierres', right: 'Stones may fall here', why: '*Une chute* is a fall, *une pierre* is a stone. Do not have your picnic here.' },
+      { left: 'Chiens admis en laisse', right: 'Dogs on a lead are welcome', why: '*Admis* is allowed, *une laisse* is a lead.' },
+    ],
+  }),
+  game('programme', 'Une journée bien remplie', 'Seven people talk about your day. Touch the hour that each of them means.', 7, {
+    hours: [7, 9, 11, 13, 15, 17, 19],
+    rounds: [
+      { who: 'guide', pic: 'volcan', name: 'le volcan', fr: 'Pour le volcan, on partira très tôt, avant la chaleur.', en: 'For the volcano, we will leave very early, before the heat.', ok: 7, word: 'Rendez-vous à sept heures !' },
+      { who: 'serveur', pic: 'poisson', name: 'le déjeuner', fr: 'Je vous garderai une table à treize heures.', en: 'I will keep a table for you at one.', ok: 13, word: 'Du poisson pour tout le monde.' },
+      { who: 'agent', pic: 'tableau', name: 'le musée', fr: 'Le musée ferme à midi, et la visite dure deux heures.', en: 'The museum closes at noon, and the visit takes two hours.', ok: 9, word: 'De neuf heures à onze heures.' },
+      { who: 'marchand', pic: 'yole', name: 'le bateau', fr: 'Le bateau partira deux heures après votre déjeuner.', en: 'The boat will leave two hours after your lunch.', ok: 15, word: 'Quinze heures, au port.' },
+      { who: 'awa', pic: 'concert', name: 'le concert', fr: 'Le concert commencera quand il fera nuit.', en: 'The concert will begin when it is dark.', ok: 19, word: 'Dix-neuf heures, sur la place.' },
+      { who: 'maya', pic: 'appareil', name: 'la photo', fr: 'Le soleil se couchera à 17 h 35. Je veux être là juste avant !', en: 'The sun will set at 5:35. I want to be there just before!', ok: 17, word: 'Dix-sept heures, face à la mer.' },
+      { who: 'joseph', pic: 'plage', name: 'la plage', fr: 'Il reste un trou avant le déjeuner. J’irai à la plage !', en: 'There is a gap left before lunch. I will go to the beach!', ok: 11, word: 'Onze heures : à l’ombre, bien sûr.' },
+    ],
+  }),
+  visa,
+);

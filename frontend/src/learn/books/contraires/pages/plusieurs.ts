@@ -1,0 +1,162 @@
+// 8. Un mot, plusieurs contraires: the contrary depends on the noun.
+import { au, chapter, duets, duo, ex, fin, game, grid, h, nb, notes, open, p, pair, poster, s, sa, text, two, words } from './make';
+
+/** A plank of the bridge: a phrase, the noun with its true contrary, and three words that are all contraries of the adjective, for one thing or another. */
+const plank = (fr: string, en: string, b: string, bEn: string, ...three: (string | [string, string])[]) => {
+  const ok = three.findIndex(x => typeof x === 'string');
+  return { fr, en, bEn, ok, options: three.map(x => (typeof x === 'string' ? x : x[0])), no: three.map(x => (typeof x === 'string' ? '' : x[1])), say: two(fr, '', b, '') };
+};
+
+export const plusieurs = chapter('plusieurs',
+  open('« Sec », c’est le contraire de quoi ?', '“Dry” is the contrary of what?', [
+    'One word, several contraries: it depends on the noun',
+    'The big ones: *sec, clair, doux, léger, juste, libre*',
+    'New, but how? *neuf, nouveau* and *jeune*',
+  ]),
+  words(['Un nom', 'et tout change'], [
+    pair('un linge sec', 'a dry cloth', 'un linge mouillé', 'a wet cloth', 'For what has been in water: *mouillé*. For the air: *humide*.'),
+    pair('un vin sec', 'a dry wine', 'un vin doux', 'a sweet wine', 'Wine that is not sweet is dry, as in English. A cake or a coffee is *sucré*.'),
+    pair('un ton sec', 'a curt tone', 'un ton aimable', 'a friendly tone', 'A dry voice, and few words: somebody is cross.'),
+    pair('un bleu clair', 'a light blue', 'un bleu foncé', 'a dark blue', '*Des chemises bleu clair*: with two words for one colour, nothing agrees.'),
+    pair('une idée claire', 'a clear idea', 'une idée confuse', 'a confused idea', 'For what one understands, or does not.'),
+    pair('une voix douce', 'a soft voice', 'une voix forte', 'a loud voice', '*Doux, douce*. *Parlez plus fort*: here *fort* does not change.'),
+    pair('une peau douce', 'soft skin', 'une peau rêche', 'rough skin', '*Rêche* is for what scratches a little: skin, a jumper, a towel.'),
+    pair('un café léger', 'a weak coffee', 'un café fort', 'a strong coffee', 'In a café one also asks for *un café allongé*, with more water.'),
+    pair('un repas léger', 'a light meal', 'un repas copieux', 'a big meal', '*Copieux, copieuse*: there is plenty of it.'),
+    pair('une réponse juste', 'a right answer', 'une réponse fausse', 'a wrong answer', '*Faux, fausse*. For a judge or a teacher, the contrary of *juste* is *injuste*.'),
+    pair('une place libre', 'a free seat', 'une place occupée', 'a taken seat', 'On a train: *Cette place est libre ?*'),
+    pair('une vieille table', 'an old table', 'une table neuve', 'a new table', 'A thing is *neuve*, a person is *jeune*.'),
+  ]),
+  duo('duo', { fr: 'Le contraire dépend du nom', en: 'Say the thing first, then find the contrary. Touch a side.', items: [
+    { pic: 'linge', ...two('Il est **sec**.', 'It’s dry.', 'Il est **mouillé**.', 'It’s wet.') },
+    { pic: 'voiture', ...two('une **vieille** voiture', 'an old car', 'une voiture **neuve**', 'a new car') },
+    { pic: 'bleu', ...two('du bleu **clair**', 'light blue', 'du bleu **foncé**', 'dark blue') },
+    { pic: 'repas', ...two('un repas **léger**', 'a light meal', 'un repas **copieux**', 'a big meal') },
+    { pic: 'place', ...two('La place est **libre**.', 'The seat is free.', 'La place est **occupée**.', 'The seat is taken.') },
+    { pic: 'musique', ...two('une musique **douce**', 'soft music', 'une musique **forte**', 'loud music') },
+  ] }),
+  ex('noms', { kind: 'match', title: 'The same thing, turned round', how: 'Tie each thing to the word that turns it round.', start: 'Start on the left. Look at the thing first, and at its ending.', pairs: [
+    { left: 'une serviette sèche', right: 'mouillée', why: '*Une serviette*: feminine, and it has been in water.' },
+    { left: 'des cheveux clairs', right: 'foncés', why: 'For a colour: *clair* and *foncé*. Several hairs: **-s**.' },
+    { left: 'une musique douce', right: 'forte', why: 'For a sound: *douce* and *forte*.' },
+    { left: 'un repas léger', right: 'copieux', why: 'For a meal: *léger* and *copieux*.' },
+    { left: 'un taxi libre', right: 'occupé', why: 'Somebody is in it already: *occupé*.' },
+    { left: 'un calcul juste', right: 'faux', why: 'For a sum: *juste* and *faux*.' },
+  ] }),
+  text('sec', h('*Sec*, for what?'),
+    p('A dictionary gives a word and its contrary. Life gives a word, a noun, and the contrary of both together. Look at *sec, sèche*:'),
+    grid(['', 'The contrary', 'Because it is about'], '1fr 1.1fr 1.1fr',
+      [['un linge sec', 'a dry cloth'], ['**mouillé**', 'wet'], 'water'],
+      [['un air sec', 'dry air'], ['**humide**', 'damp'], 'the weather'],
+      [['un vin sec', 'dry wine'], ['**doux**', 'sweet'], 'sugar'],
+      [['une peau sèche', 'dry skin'], ['**grasse**', 'greasy'], 'skin, hair'],
+      [['un gâteau trop sec', 'a cake that is too dry'], ['**moelleux**', 'soft'], 'the mouth'],
+      [['un ton sec', 'a curt tone'], ['**aimable**', 'friendly'], 'feelings']),
+    p('So do not ask *what is the contrary of sec?* Ask *of what?* And learn the adjective with its noun, not alone.'),
+    nb('*Moelleux* is said *mwa-leu*. It comes from *la moelle*, the marrow of a bone: *mwal*.')),
+  ex('sec', { kind: 'type', title: 'Not dry at all', how: 'Write the contrary that suits the thing. Mind the ending.', items: [
+    { q: 'Ce vin n’est pas sec. Il est ___.', verb: 'sec', answers: ['doux', 'moelleux'], why: 'For wine: *sec* and *doux*. A sweet white wine is also *moelleux*.' },
+    { q: 'Son gâteau n’est pas sec. Il est ___ !', verb: 'sec', answers: ['moelleux'], why: 'For a cake: *sec* and *moelleux*.' },
+    { q: 'Les draps ne sont pas secs. Ils sont encore ___.', verb: 'sec', answers: ['mouillés', 'humides'], why: 'For washing: *mouillé*. Several sheets: **-s**. If they are only a little wet: *humides*.' },
+    { q: 'Ma peau n’est pas sèche. Elle est ___.', verb: 'sec', answers: ['grasse'], why: 'For skin: *sèche* and *grasse*. *Gras, grasse*.' },
+    { q: 'Son ton n’est pas sec. Il est très ___.', verb: 'sec', answers: ['aimable', 'gentil', 'doux', 'chaleureux'], why: 'For a tone of voice: *sec* and *aimable*.' },
+    { q: 'Ici, l’air n’est pas sec. Il est ___.', verb: 'sec', answers: ['humide'], why: 'For the air: *sec* and *humide*.' },
+  ] }),
+  notes(
+    { pic: 'plusieurs-a', fr: 'Un gâteau pour ce soir', en: 'On a plate, in front of the third floor', sign: 'Aurore', ask: 'Three adjectives in red. Look for their contraries, and see that they suit the cake, the coffee and the cups.', lines: [
+      au('J’ai fait un gâteau pour vous. Il est un peu **sec**, non ?', 'I’ve made a cake for you. It’s a bit **dry**, isn’t it?'),
+      au('Et mon café est toujours trop **léger**.', 'And my coffee is always too **weak**.'),
+      au('Ne regardez pas mes **vieilles** tasses…', 'Don’t look at my **old** cups…'),
+      au('Vous pouvez tout laisser : le chat aime les gâteaux.', 'You can leave everything: the cat likes cakes.'),
+    ] },
+    { pic: 'plusieurs-s', fr: 'L’assiette est vide', en: 'With the plate, washed and dried', sign: 'Samir', ask: 'What do you think, was the cake good? He does not say no…', lines: [
+      sa('Dans le café, votre gâteau devient très **moelleux**.', 'In coffee, your cake becomes very **soft**.'),
+      sa('Un café bien **fort** : je n’ai pas dormi de la journée !', 'A good **strong** coffee: I haven’t slept all day!'),
+      sa('Voici deux tasses **neuves**. Mais gardez les autres, elles sont jolies.', 'Here are two **new** cups. But keep the others, they’re pretty.'),
+      sa('Le chat a mangé avec moi. Il a pris deux parts.', 'The cat ate with me. It had two slices.'),
+    ] },
+  ),
+  text('trois', h('*Clair, doux, léger*'),
+    p('Three other words that change their contrary with the noun.'),
+    grid(['', 'When you speak of', 'The contrary'], '.8fr 1.35fr 1fr',
+      [['**clair**', ''], 'une couleur', '*foncée*'], ['', 'une pièce', '*sombre*'], ['', 'une explication', '*confuse*'], ['', 'une soupe', '*épaisse*'],
+      [['**doux**', ''], 'une voix', '*forte*'], ['', 'un pull, une peau', '*rêche*'], ['', 'un hiver', '*froid, rude*'], ['', 'de l’eau', '*salée*'],
+      [['**léger**', ''], 'un sac', '*lourd*'], ['', 'un café', '*fort*'], ['', 'un repas', '*copieux*'], ['', 'une blessure', '*grave*']),
+    p('*L’eau douce* is the water of rivers and lakes; *l’eau salée*, that of the sea. A fish knows the difference.'),
+    nb('One noun can take two: *un sommeil léger* has for contrary *un sommeil profond* or *un sommeil lourd*.')),
+  ex('trois', { kind: 'pick', title: 'Find the right contrary', how: 'All three words are contraries, but of what?', cards: [
+    { front: 'une chambre claire', options: ['une chambre épaisse', 'une chambre sombre', 'une chambre foncée'], ok: 1, why: 'For light in a room: *sombre*. *Foncé* is for colours.' },
+    { front: 'un hiver doux', options: ['un hiver froid', 'un hiver salé', 'un hiver fort'], ok: 0, why: 'For the weather: *doux* and *froid*.' },
+    { front: 'une valise légère', options: ['une valise forte', 'une valise grave', 'une valise lourde'], ok: 2, why: 'For a weight: *léger* and *lourd*.' },
+    { front: 'un pull doux', options: ['un pull salé', 'un pull rêche', 'un pull fort'], ok: 1, why: 'For what one touches: *doux* and *rêche*.' },
+    { front: 'une soupe claire', options: ['une soupe épaisse', 'une soupe confuse', 'une soupe foncée'], ok: 0, why: 'With a clear soup one sees the plate: the contrary is *épaisse*.' },
+    { front: 'une blessure légère', options: ['une blessure copieuse', 'une blessure lourde', 'une blessure grave'], ok: 2, why: 'For an injury or an accident: *léger* and *grave*.' },
+    { front: 'une réponse claire', options: ['une réponse sombre', 'une réponse confuse', 'une réponse épaisse'], ok: 1, why: 'For what one tries to understand: *confus*.' },
+  ] }),
+  text('neuf', h('Old, but how? New, but how?'),
+    p('*Vieux* has three contraries. *Jeune* is for the living, *neuf* for what nobody has used, *nouveau* for what has just come.'),
+    duets([
+      two('un **vieux** chien', 'an old dog', 'un **jeune** chien', 'a young dog'),
+      two('de **vieilles** chaussures', 'old shoes', 'des chaussures **neuves**', 'new shoes'),
+      two('mon **ancienne** adresse', 'my old address', 'ma **nouvelle** adresse', 'my new address'),
+      two('un meuble **ancien**', 'an antique', 'un meuble **moderne**', 'a modern piece of furniture'),
+    ]),
+    p('*Neuf* always comes after the noun; *vieux, jeune* and *nouveau* before it. *Ancien* moves: before, it means *former*; after, *very old*.'),
+    p('In front of a vowel: *un **vieil** ami, un **nouvel** ami*. In the feminine: *vieille, nouvelle, neuve*.'),
+    nb('*Un vieil ami* may be twenty years old: what is old is the friendship.')),
+  ex('neuf', { kind: 'sort', title: 'Neuf or nouveau?', how: 'Never used, or just come? Send each card to its side.', trays: ['neuf', 'nouveau'], cards: [
+    { front: 'Le magasin vend des vélos ___.', back: 'des vélos **neufs**', tray: 0, why: 'Nobody has ridden them yet.' },
+    { front: 'Vous connaissez le ___ voisin ?', back: 'le **nouveau** voisin', tray: 1, why: 'He has just come. And he may be eighty.' },
+    { front: 'Elle a une ___ coiffure.', back: 'une **nouvelle** coiffure', tray: 1, why: 'It has changed: it comes in the place of another.' },
+    { front: 'Mes chaussures ___ me font mal.', back: 'mes chaussures **neuves**', tray: 0, why: 'They have never been worn: they are still hard.' },
+    { front: 'J’ai commencé un ___ livre.', back: 'un **nouveau** livre', tray: 1, why: 'Another one, after the last. It may be a very old book.' },
+    { front: 'Dans la boîte, il y a une ampoule ___.', back: 'une ampoule **neuve**', tray: 0, why: 'It has never been used.' },
+    { front: 'Le ___ directeur arrive lundi.', back: 'le **nouveau** directeur', tray: 1, why: 'He takes the place of another.' },
+  ], fr: true }),
+  poster('neuve', { pic: 'neuve', big: ['une **nouvelle** voiture', 'une voiture **neuve**'], top: s('J’ai une nouvelle voiture !', 'I’ve got another car!'), low: s('J’ai une voiture neuve !', 'I’ve got a brand new car!', 'm'), more: [
+    'It is new **to me**. Before, I had another. This one may be thirty years old, and make a noise like a drum.',
+    'It is new for everybody: it has come straight from the factory, and nobody has eaten crisps in it yet.',
+  ] }),
+  ex('place', { kind: 'choose', title: 'Before or after?', how: 'What does the sentence say?', items: [
+    { q: '« Voici mon ancien appartement. »', options: [
+      { text: 'It is where I used to live.', ok: true, why: 'Before the noun, *ancien* means *former*.' }, { text: 'It is a very old flat.', why: 'For that: *un appartement ancien*.' }, { text: 'It is where I live now.', why: 'No longer: *ancien* comes first.' }] },
+    { q: '« Il a acheté un appartement ancien. »', options: [
+      { text: 'He bought back the flat he used to live in.', why: 'For that: *son ancien appartement*.' }, { text: 'He bought a flat nobody has lived in.', why: 'For that: *un appartement neuf*.' }, { text: 'He bought a flat in an old building.', ok: true, why: 'After the noun: from another time.' }] },
+    { q: '« J’ai mis une nouvelle chemise. »', options: [
+      { text: 'I put on a shirt for the first time ever.', why: 'Not sure: that would be *une chemise neuve*.' }, { text: 'I changed my shirt.', ok: true, why: 'Another shirt than before. It may be an old one.' }, { text: 'I washed my shirt.', why: 'Nothing is said about washing.' }] },
+    { q: '« C’est un très vieil ami. »', options: [
+      { text: 'We have been friends for a long time.', ok: true, why: 'What is old is the friendship.' }, { text: 'My friend is at least eighty.', why: 'Perhaps, but the sentence does not say so.' }, { text: 'We are no longer friends.', why: 'For that: *un ancien ami*.' }] },
+  ] }),
+  text('autres', h('*Juste, libre, bon, cher*'),
+    p('Four words you use every day, and that nobody turns round in one way only.'),
+    duets([
+      two('une réponse **juste**', 'a right answer', 'une réponse **fausse**', 'a wrong answer'),
+      two('un professeur **juste**', 'a fair teacher', 'un professeur **injuste**', 'an unfair teacher'),
+      two('une entrée **libre**', 'free entry', 'une entrée **payante**', 'an entry you pay for'),
+      two('un **bon** film', 'a good film', 'un **mauvais** film', 'a bad film'),
+      two('un homme **bon**', 'a kind man', 'un homme **méchant**', 'an unkind man'),
+      two('un hôtel **cher**', 'an expensive hotel', 'un hôtel **bon marché**', 'a cheap hotel'),
+    ]),
+    p('*Bon marché* never changes: *des hôtels bon marché*. In everyday talk one says simply *pas cher*.'),
+    nb('*Ce pantalon est un peu juste*: it is a bit tight. The contrary is *trop grand*, or *large*.')),
+  game('pont', 'Le pont entre deux mots', 'The three planks are all contraries, but only one suits this noun. Build the bridge, and the cat will cross.', 9, {
+    rounds: [
+      plank('du linge sec', 'dry washing', 'du linge mouillé', 'wet washing', ['doux', '*Doux* is for a wine.'], 'mouillé', ['aimable', '*Aimable* is for a tone of voice. Washing never says a word.']),
+      plank('un vin sec', 'a dry wine', 'un vin doux', 'a sweet wine', ['humide', '*Humide* is for the air. All wine is wet!'], ['gras', '*Gras* is for skin and hair.'], 'doux'),
+      plank('une couleur claire', 'a light colour', 'une couleur foncée', 'a dark colour', 'foncée', ['confuse', '*Confuse* is for an explanation.'], ['épaisse', '*Épaisse* is for a soup.']),
+      plank('une explication claire', 'a clear explanation', 'une explication confuse', 'a confused explanation', ['foncée', '*Foncée* is for a colour.'], 'confuse', ['salée', '*Salée* is for water, when it comes from the sea.']),
+      plank('un sac léger', 'a light bag', 'un sac lourd', 'a heavy bag', ['grave', '*Grave* is for an injury.'], ['copieux', '*Copieux* is for a meal.'], 'lourd'),
+      plank('de l’eau douce', 'fresh water', 'de l’eau salée', 'salt water', 'salée', ['forte', '*Forte* is for a voice.'], ['rêche', '*Rêche* is for skin, or a jumper.']),
+      plank('une vieille voiture', 'an old car', 'une voiture neuve', 'a new car', ['jeune', '*Jeune* is for people and animals.'], 'neuve', ['sombre', '*Sombre* is for a room.']),
+      plank('une décision juste', 'a fair decision', 'une décision injuste', 'an unfair decision', ['large', '*Large* is for trousers.'], ['neuve', '*Neuve* is for a thing nobody has used.'], 'injuste'),
+      plank('un homme bon', 'a kind man', 'un homme méchant', 'an unkind man', 'méchant', ['faux', '*Faux* is the contrary of *juste*, or of *vrai*.'], ['payant', '*Payant* is for an entry that is not free.']),
+    ],
+  }),
+  ex('annonces', { kind: 'spot', title: 'Small ads', how: 'A machine has turned these ads round, word by word. Five contraries do not suit their noun: touch them.', mistakes: 5, miss: 'This word suits its noun. Ask yourself: of what is it the contrary?', text: [
+    'À vendre : canapé presque [jeune=>neuf|A thing is *neuf*, a person is *jeune*.], couleur (foncée|*Une couleur foncée* is right.), très confortable.',
+    'À louer : chambre [foncée=>sombre|For a room without light: *sombre*.] mais calme, très (bon marché|*Bon marché* never changes: it is right.).',
+    'Je cherche des plats [profonds=>copieux|For a meal: *copieux*.], car j’ai toujours faim, et du café bien [lourd=>fort|For coffee: *fort*.].',
+    'Entrée [occupée=>payante|A seat is *occupée*. An entry is *payante*.] : cinq euros. Enfants : gratuit.',
+  ] }),
+  fin,
+);

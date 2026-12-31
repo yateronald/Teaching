@@ -1,0 +1,167 @@
+// Key 7: ask, react, keep the ball in play.
+import { art, head, maker, note, o, p, r, rows, s, x } from './make';
+
+const c = maker('balle');
+
+export const BALLE = c.chapter(
+  { line: 'Et toi, alors ?', en: 'And what about you?' },
+  {
+    head: 'A conversation is played by two',
+    fr: 'Une question, et ça repart.', en: 'One question, and off it goes again.',
+    text: ['“Did you have a good weekend?” “Yes.” The ball is on the floor. It is not a problem of French: nobody sent it back.', 'Good news for those who speak slowly: the person who asks good questions speaks half as much, and everybody finds the conversation excellent.'],
+    todo: '**At the end of this key**: an answer in three beats, questions that open doors, and the small signs that say “I am listening”.',
+  },
+  c.page('trois-temps',
+    head('Answer, add, send back'),
+    p('Never the answer alone. One detail gives the other person something to catch, and a question gives them the floor.'),
+    rows(
+      r('Oui, / très bon, / merci.', 'Yes, very good, thanks.', 'the answer'),
+      r('On est allés / chez ma sœur, / à la campagne.', 'We went to my sister’s, in the country.', 'a detail'),
+      r('Et toi, / tu as fait quoi ?', 'And you, what did you do?', 'the return'),
+    ),
+    p('The detail matters most. “In the country” can lead to the weather, the train, the sister. “Yes” leads nowhere.'),
+    rows(
+      r('Et toi ? / Et vous ?', 'And you?', 'no idea?', 'f', 'Et toi ?|Et vous ?'),
+      r('Et chez vous, / ça se passe comment ?', 'And where you’re from, how does it work?', 'other countries'),
+    ),
+  ),
+  c.ex('retour', { kind: 'choose', title: 'Which answer comes back?', how: 'One of these three keeps the ball in play.', items: [
+    { q: 'Tu habites ici depuis longtemps ?', fr: true, options: [
+      x('Depuis trois ans.', 'Correct, and dead. There is nothing to catch.'),
+      o('Trois ans. Avant, j’étais à Dakar. Et toi, tu es d’ici ?', 'The answer, a detail, a question: three beats.'),
+      x('Pourquoi ?', 'Alone, it sounds suspicious, as if the question were not allowed.')] },
+    { q: 'Vous faites quoi, dans la vie ?', fr: true, options: [
+      o('Je suis infirmière, de nuit. Et vous, vous travaillez le jour ?', '*De nuit* is the detail everybody will ask about.'),
+      x('Infirmière.', 'One word. The other person has to do all the work.'),
+      x('C’est compliqué.', 'Without the rest, it closes the door.')] },
+    { q: 'Ça te plaît, le quartier ?', fr: true, options: [
+      x('Oui, ça va.', 'Polite, and finished.'),
+      x('Je ne sais pas.', 'If you do not know, say why: *je viens d’arriver*.'),
+      o('Beaucoup, surtout le marché. Tu connais une bonne boulangerie ?', 'You ask for advice: nobody can resist that.')] },
+  ] }),
+  c.page('porte',
+    head('Open the door'),
+    p('A closed question gets *oui* or *non*. An open one gets a story. The difference is in the first word.'),
+    art('porte'),
+    rows(
+      r('Tu as aimé le film ?', 'Did you like the film?', 'closed'),
+      r('Qu’est-ce que / tu as aimé, / dans ce film ?', 'What did you like in the film?', 'open'),
+      r('C’était comment, / Lisbonne ?', 'What was Lisbon like?', 'open'),
+    ),
+    p('The easiest of all: *c’était comment ?* It opens a trip, an interview, a dinner, a first day at school.'),
+  ),
+  c.ex('ouvrir', { kind: 'pick', title: 'Open it', how: 'Find the piece that makes them tell a story.', cards: [
+    { front: 'C’était ___, ton entretien ?', hint: 'What was your interview like?', options: ['comment', 'quand', 'où'], ok: 0, why: '*C’était comment ?*: the answer cannot be yes or no.' },
+    { front: '___ tu fais, le dimanche ?', hint: 'What do you do on Sundays?', options: ['Est-ce que', 'Quand est-ce que', 'Qu’est-ce que'], ok: 2, why: '*Qu’est-ce que* asks for a thing: they have to tell you. With *est-ce que*, they would only say yes.' },
+    { front: '___ tu as choisi ce métier ?', hint: 'Why did you choose this job?', options: ['Pourquoi', 'Quand', 'Est-ce que'], ok: 0, why: 'A *why* always has a story behind it. Say it softly: it is curiosity, not an exam.' },
+    { front: '___ ça s’est passé, ton premier jour ?', hint: 'How did your first day go?', options: ['Est-ce que', 'Comment', 'Combien'], ok: 1, why: '*Comment ça s’est passé ?*: for anything that has a beginning and an end.' },
+    { front: 'Et alors, ___ t’a dit quoi ?', hint: 'So what did he say to you?', options: ['lui', 'le', 'il'], ok: 2, why: '*Et alors, il t’a dit quoi ?* The perfect question in the middle of somebody’s story.' },
+    { front: 'Ça ___ fait quoi, de revenir ?', hint: 'How does it feel to be back?', options: ['te', 'toi', 'tu'], ok: 0, why: '*Ça te fait quoi ?* asks for a feeling. Between friends.' },
+  ] }),
+  c.page('signes',
+    head('Show you are there'),
+    p('French people make small noises while you speak. They are not interrupting: they are saying “go on”.'),
+    art('oreille'),
+    rows(
+      r('Ah bon ?', 'Really?', 'interest', 'f'),
+      r('C’est vrai ?', 'Is that so?', 'surprise', 'f'),
+      r('C’est pas vrai !', 'You’re kidding!', 'big surprise', 'f'),
+      r('Tant mieux !', 'Good, I’m glad!', 'good news', 'f'),
+      r('Oh, / dommage…', 'Oh, what a shame…', 'bad news'),
+    ),
+    p('*Ah bon ?* does not mean “good”: it means “I am listening”.'),
+  ),
+  c.ex('reagir', { kind: 'match', title: 'What do you say to that?', how: 'Each piece of news has its small word.', start: 'Choose a piece of news first.', pairs: [
+    { left: 'J’ai eu le poste !', right: 'Bravo, félicitations !', why: '*Le poste*: the job. Success gets *félicitations*.' },
+    { left: 'Le concert est annulé.', right: 'Oh, dommage…', why: '*Dommage*: a pity. For small disappointments only.' },
+    { left: 'Mon grand-père est mort hier.', right: 'Je suis vraiment désolé.', why: 'For something serious, a whole sentence, slowly. A woman writes *désolée*: it sounds the same.' },
+    { left: 'Finalement, je n’ai rien de cassé.', right: 'Ouf, tant mieux !', why: '*Tant mieux*: so much the better. Not to be confused with *tant pis*, “too bad”.' },
+    { left: 'Demain, j’ai mon permis.', right: 'Bon courage !', why: 'Before a test or a hard moment: *bon courage*. For pure luck: *bonne chance*.' },
+    { left: 'Je pars vivre au Pérou.', right: 'C’est pas vrai ! Quand ?', why: 'Surprise, then a question. The ball is already back.' },
+  ] }),
+  c.page('echo',
+    head('Catch one word'),
+    note('Astuce', 'Nothing to say? Repeat.'),
+    p('You did not follow everything, or you have no idea what to ask? Take one of their words, and say it again with your voice going up. They will explain.'),
+    rows(
+      r('Je rentre du Pérou. / — Du Pérou ?', 'I’m just back from Peru. — From Peru?', 'the place'),
+      r('J’élève des abeilles. / — Des abeilles ?', 'I keep bees. — Bees?', 'the thing'),
+      r('On a tout perdu. / — Tout ?', 'We lost everything. — Everything?', 'the strong word'),
+      r('J’ai mal dormi. / — Ah, mal dormi ?', 'I slept badly. — Oh, badly?', 'the detail'),
+    ),
+    p('Keep the small word in front: ***du** Pérou*, ***des** abeilles*. And only one echo per conversation, or it becomes a parrot.'),
+    p('A step further, ask for the rest: *C’est-à-dire ?* (“meaning?”), *Comment ça ?* (“how do you mean?”), *Et du coup ?* (“and so?”).'),
+  ),
+  c.ex('perroquet', { kind: 'type', title: 'Send the word back', how: 'Repeat the place or the thing, with its small word.', items: [
+    { q: '— Je reviens du marché. — ___ ?', verb: 'place', answers: ['Du marché'], why: '*Revenir de* + *le*: *du*. Voice up: *du marché ?*' },
+    { q: '— On vit au Sénégal. — ___ ?', verb: 'place', answers: ['Au Sénégal'], why: '*Le Sénégal*, so *au Sénégal*.' },
+    { q: '— J’ai trouvé une clé. — ___ ?', verb: 'thing', answers: ['Une clé', 'Une clef'], why: '*Une clé ?* And you will hear which door.' },
+    { q: '— Je travaille avec des chevaux. — ___ ?', verb: 'thing', answers: ['Des chevaux', 'Avec des chevaux'], why: '*Un cheval, des chevaux*. *Avec des chevaux ?* is just as good.' },
+    { q: '— Elle est partie à minuit. — ___ ?', verb: 'time', answers: ['À minuit', 'A minuit'], why: '*À minuit ?*, eyebrows up.' },
+    { q: '— Il a peur des papillons. — ___ ?', verb: 'thing', answers: ['Des papillons'], why: '*Avoir peur **de*** + *les*: *des papillons*.' },
+  ] }),
+  c.page('inconnu',
+    head('With somebody new'),
+    note('Astuce', 'Talk about what you both see.'),
+    p('The first sentence does not need to be clever. It needs to be about here and now: the place, the queue, the weather, the food.'),
+    rows(
+      r('Vous venez souvent ici ?', 'Do you come here often?', 'a class, a park'),
+      r('Quel temps, / hein !', 'What weather!', 'anywhere'),
+      r('Vous connaissez / beaucoup de monde ?', 'Do you know many people?', 'a party'),
+      r('C’est la première fois / que je viens.', 'It’s my first time here.', 'you need help'),
+      r('Ça a l’air bon, / c’est quoi ?', 'That looks good, what is it?', 'near a plate'),
+    ),
+    p('In France, *vous faites quoi dans la vie ?* can wait a little. Money, religion and age wait much longer. In Quebec and in Belgium, *tu* comes sooner.'),
+  ),
+  c.play('echange', 'ball', 'Keep the ball in play', 'Rosa has just sat down next to you. Choose what you say, and see where it takes you.', { who: 'Rosa', rounds: [
+    { they: s('Ouf, quelle journée !', 'Phew, what a day!'), options: [
+      { fr: 'Ah bon ? Qu’est-ce qui s’est passé ?', en: 'Really? What happened?', ok: true, then: 'Rosa takes off her coat: “J’ai perdu mes clés, et devine où elles étaient…” You have ten minutes of conversation.' },
+      { fr: 'Oui.', en: 'Yes.', then: 'She waits. You wait. She takes out her phone.' },
+      { fr: 'Moi aussi, je suis fatigué.', en: 'I’m tired too.', then: 'She wanted to tell you something, and now you are talking about yourself.' }] },
+    { they: s('Je les cherchais partout, et elles étaient dans le frigo.', 'I was looking for them everywhere, and they were in the fridge.'), options: [
+      { fr: 'C’est bien.', en: 'That’s good.', then: '“Euh… oui.” She wonders whether you have understood.' },
+      { fr: 'Dans le frigo ?', en: 'In the fridge?', ok: true, then: 'One word sent back, and she laughs: “Oui, à côté du beurre !” And she tells you the whole morning.' },
+      { fr: 'Vous avez un grand frigo ?', en: 'Do you have a big fridge?', then: '“Euh, normal.” It is a question, but it leaves the story.' }] },
+    { they: s('Du coup, je suis arrivée en retard au travail.', 'So I was late for work.'), options: [
+      { fr: 'Il ne faut pas être en retard.', en: 'One mustn’t be late.', then: 'She did not ask for a lesson. Silence.' },
+      { fr: 'À quelle heure ?', en: 'At what time?', then: '“À neuf heures dix.” One figure, and the ball stops.' },
+      { fr: 'Aïe. Et ils ont dit quoi ?', en: 'Ouch. And what did they say?', ok: true, then: '“Rien ! Mon chef était encore plus en retard que moi.” You both laugh.' }] },
+    { they: s('Et vous, vous travaillez dans le quartier ?', 'And you, do you work around here?'), options: [
+      { fr: 'Oui, à la boulangerie. Je commence à quatre heures !', en: 'Yes, at the bakery. I start at four!', ok: true, then: '“Quatre heures ? Du matin ?” You gave a detail: she catches it at once.' },
+      { fr: 'Oui.', en: 'Yes.', then: 'She was giving you the ball. It rolls under the bench.' },
+      { fr: 'Pourquoi cette question ?', en: 'Why do you ask?', then: 'She was being kind. Now she apologises.' }] },
+    { they: s('Et vous n’êtes pas trop fatigué, le soir ?', 'And aren’t you too tired in the evening?'), options: [
+      { fr: 'Non.', en: 'No.', then: 'It is true, and it is the end.' },
+      { fr: 'Un peu, mais j’ai mes après-midi. Et vous, vous finissez tard ?', en: 'A little, but I have my afternoons. And you, do you finish late?', ok: true, then: 'The answer, a detail, a question. “Vers dix-huit heures. Après, j’ai la chorale.” A new subject has arrived.' },
+      { fr: 'Je me couche à vingt heures.', en: 'I go to bed at eight.', then: '“Ah.” You can almost see her thinking that you want to go home.' }] },
+    { they: s('Je chante dans une chorale, le jeudi.', 'I sing in a choir on Thursdays.'), options: [
+      { fr: 'Je n’aime pas les chorales.', en: 'I don’t like choirs.', then: 'Honest. And the subject is dead.' },
+      { fr: 'D’accord.', en: 'OK.', then: '*D’accord* accepts a proposal. After a piece of news, it sounds like “noted”.' },
+      { fr: 'C’est vrai ? Vous chantez quoi ?', en: 'Really? What do you sing?', ok: true, then: '“Un peu de tout. On cherche des voix graves, d’ailleurs…”' }] },
+    { they: s('Vous devriez venir, un jeudi !', 'You should come one Thursday!'), options: [
+      { fr: 'Pourquoi pas ! Ça commence à quelle heure ?', en: 'Why not! What time does it start?', ok: true, then: '“À dix-neuf heures trente. Je vous garde une chaise ?” There you are: you have a choir.' },
+      { fr: 'Peut-être.', en: 'Maybe.', then: 'Said alone, *peut-être* very often means no. She understands no.' },
+      { fr: 'Je ne chante pas.', en: 'I don’t sing.', then: 'Add *mais je peux venir écouter ?* and everything changes.' }] },
+  ] }),
+  c.page('partir',
+    head('Leave without running away'),
+    p('Ending is an art, and it takes several steps: a signal, a reason, a kind word, and the next time.'),
+    rows(
+      r('Bon, / je vais y aller.', 'Right, I’d better go.', 'the signal'),
+      r('Il faut que je file, / j’ai un train.', 'I must dash, I have a train.', 'the reason (familier)'),
+      r('Ça m’a fait plaisir / de discuter avec vous.', 'It was nice talking to you.', 'the kind word'),
+      r('On se rappelle ?', 'Shall we call each other?', 'next time'),
+      r('Allez, / bonne soirée !', 'Right then, have a good evening!', 'the door'),
+    ),
+    p('On the phone, *allez, je te laisse* (“I’ll let you go”) is the magic sentence. It is polite: you give them their freedom.'),
+  ),
+  c.ex('au-revoir', { kind: 'fill', title: 'Five steps to the door', how: 'Samir has to go, and Lucie likes talking. Put the pieces back.', items: [
+    { text: ['— Et après, on a repeint toute la cuisine, en jaune !', '— En jaune ? J’aimerais bien voir ça. [Bon], il faut que j’y aille, [j’ai rendez-vous] à six heures.', '— Déjà ? Je ne t’ai pas raconté pour la salle de bains !', '— Tu me raconteras. [Ça m’a fait plaisir] de te voir.', '— Moi aussi. On [se rappelle] cette semaine ?', '— Oui, jeudi. [Allez], bonne soirée, Lucie !', '— Bonne soirée !'],
+      en: ['— And then we repainted the whole kitchen yellow!', '— Yellow? I’d love to see that. Right, I must go, I have an appointment at six.', '— Already? I haven’t told you about the bathroom!', '— You’ll tell me. It was nice to see you.', '— You too. Shall we call each other this week?', '— Yes, on Thursday. Right, have a good evening, Lucie!', '— Have a good evening!'], extra: ['je suis rendez-vous'] },
+  ] }),
+  c.mine('mes-questions', { head: 'Three questions to keep', how: 'Write three real questions, for three real people. Ask one of them today.', lines: [
+    { ask: 'To somebody at work or in class', start: 'Comment…', eg: 'Comment tu as appris à dessiner ?' },
+    { ask: 'To somebody older than you', start: 'C’était comment…', eg: 'C’était comment, le quartier, quand vous étiez petit ?' },
+    { ask: 'To somebody you do not know yet', start: 'Vous…', eg: 'Vous connaissez un bon marché, par ici ?' },
+  ] }),
+);

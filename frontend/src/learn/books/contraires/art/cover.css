@@ -1,0 +1,10 @@
+/* « Le jour et la nuit »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-contraires {
+  --cloth: #10163a; --cloth-dark: #070a20; --cloth-light: #222a5e; --cloth-lit: #2a3470;
+  --ribbon: #ffc629; --ribbon-dark: #c78f00;
+}
+.bk-room, .bk-progress { --c1: #c4341a; --c2: #00707c; --c3: #6a44b8; --c4: #bb2465; --c5: #1a7440; --c6: #1f5fc4; }
+.bk-room.is-contraires {
+  --paper: #fffdf7; --paper-lit: #fffefa; --paper-low: #f8f5ec; --card: #fff; --line: #d9ddec; --line-2: #c5cce2; --line-3: #10163a; --folio: #4a5480;
+  --slot: #fbf9f2; --edge: #fdfbf4; --edge-low: #c3c7d8; --ink: #10163a; --ink-2: #46507a; --rule: #c5cce2; --pencil: #46507a;
+}

@@ -1,0 +1,128 @@
+// 9. Aimer, aimé, aimez: the endings that the ear cannot tell apart, and the verbs that sound like something else (geai/jet/j’ai/j’aie, prix/pris/prie, lit, temps/tant/tend/t’en, vent/vend, dort/d’or).
+import { chapter, done, duo, ex, fam, game, l, m, plate, rows, s, scene, test } from './make';
+
+export const AIMER = chapter('aimer', 'f', [
+  { spot: 'a', fr: 'Il faut **aimer**.', en: 'one must love' },
+  { spot: 'b', fr: 'J’ai **aimé**.', en: 'I loved' },
+  { spot: 'c', fr: 'Vous **aimez** ?', en: 'do you love?' },
+  { spot: 'd', fr: 'J’**aimais**…', en: 'I used to love' },
+  { spot: 'e', fr: 'Il **aimait**…', en: 'he used to love' },
+  { spot: 'f', fr: 'la **scène**', en: 'the stage' },
+],
+  plate('Cinq masques pour une seule voix, ou presque.', 'Five masks for a single voice, or almost. Only the last letters tell the actors apart.'),
+  fam({ id: 'aimer', name: 'Aimer', ipa: 'eme', sign: 'mask', tone: 'v', look: 'rows', members: [
+    m('aimer', '', 'toLove', 'infinitive', 'to love, to like', s('On peut **aimer** la pluie.', 'One can love the rain.', 'f')),
+    m('aimé', '', 'loved', 'past participle', 'loved, liked', s('J’ai bien **aimé** ce film.', 'I liked that film.', 'm')),
+    m('aimez', 'vous', 'youLove', 'with *vous*', 'you love, you like', s('Vous **aimez** les huîtres ?', 'Do you like oysters?', 'f2')),
+  ], trick: 'Put *vendre* in its place: it does not sound the same in *on peut vendre*, *j’ai vendu* and *vous vendez*. So: -⁠*er*, -⁠*é*, -⁠*ez*.', note: 'The past takes silent letters, like an adjective: *aimée, aimés, aimées*. All the verbs in -⁠*er* do the same.' }),
+  test('t-aimer', { fr: 'Vendre la mèche', en: '*To sell the wick*: to give the secret away. Here it is: *vendre* has a voice for each ending.', tone: 'v', word: '*Vendre* stands: -⁠*er*. *Vendu* stands: -⁠*é*. *Vendez* stands: -⁠*ez*. It never fails.', rows: [
+    ...rows(['visiter', 'visité'], 'vendre', 0, ['On peut ', 0, ' la maison ?', 'Can we visit the house?', '*Vendre* stands: write -⁠*er*.'], ['Ils ont ', 1, ' la maison.', 'They have visited the house.', '*Vendre* falls down: not -⁠*er*.']),
+    ...rows(['trouver', 'trouvé'], 'vendu', 1, ['J’ai ', 1, ' mon vélo.', 'I’ve found my bike.', '*Vendu* stands: write -⁠*é*.'], ['Il faut ', 0, ' un vélo.', 'We need to find a bike.', '*Vendu* falls down: not -⁠*é*.']),
+    ...rows(['oubliez', 'oublier'], 'vendez', 0, ['Vous ', 0, ' tout !', 'You forget everything!', '*Vendez* stands: write -⁠*ez*.']),
+  ] }),
+  fam({ id: 'aimait', name: 'Aimait', ipa: 'emɛ', sign: 'mask', tone: 'b', look: 'rows', members: [
+    m('aimais', 'j’', 'usedI', 'with *je* and *tu*', 'I used to love', s('J’**aimais** bien cette plage.', 'I used to like that beach.', 'm2')),
+    m('aimait', 'elle', 'usedHe', 'with *il*, *elle*, *on*', 'she used to love', s('Elle **aimait** danser.', 'She used to love dancing.', 'f')),
+    m('aimaient', 'ils', 'usedThey', 'with *ils* and *elles*', 'they used to love', s('Ils **aimaient** trop le vin.', 'They were too fond of wine.', 'm')),
+  ], trick: 'Look at who is on the stage. *Je* and *tu*: an *s*. *Il*, *elle* and *on*: a *t*. *Ils* and *elles*: -⁠*ent*, and nobody hears it.', note: 'Careful speakers open -⁠*ais* [ɛ] and close -⁠*é* [e]. In the south of France, and in many mouths elsewhere, *aimait* and *aimé* sound the same.' }),
+  duo({ id: 'aimerai', name: 'Aimerai', ipa: 'emʁe', sign: 'clock', tone: 'r', members: [
+    m('aimerai', 'j’', 'willLove', 'future', 'I will love', s('Je t’**aimerai** toujours.', 'I’ll always love you.', 'm2')),
+    m('aimerais', 'j’', 'wouldLove', 'conditional', 'I would like', s('J’**aimerais** un café.', 'I’d like a coffee.', 'f2')),
+  ], trick: 'Say it with *nous*: *nous aimerons* (one day) or *nous aimerions* (if we could). Careful speakers open the second one, [ʁɛ].' },
+  { id: 'fini', name: 'Fini', ipa: 'fini', sign: 'stop', tone: 'g', members: [
+    m('fini', '', 'over', 'past participle', 'finished', s('C’est **fini** !', 'It’s over!', 'm')),
+    m('finis', 'je', '', 'with *je* and *tu*', 'I finish', s('Je **finis** à six heures.', 'I finish at six.', 'f')),
+    m('finit', 'elle', '', 'with *il*, *elle*, *on*', 'she finishes', s('Tout est bien qui **finit** bien.', 'All’s well that ends well.', 'f2')),
+  ], trick: 'After *avoir* or *être*, ask the feminine: *finie* hides nothing. But *prise* shows the *s* of *pris*, and *dite* the *t* of *dit*.' }),
+  fam({ id: 'geai', name: 'Geai', ipa: 'ʒɛ', sign: 'eye', tone: 't', look: 'rows', members: [
+    m('geai', 'le', 'jay', 'masculine', 'jay', s('Un **geai** crie dans le chêne.', 'A jay is screeching in the oak.', 'm2')),
+    m('jet', 'le', 'jet', 'masculine', 'jet, spray', s('un **jet** d’eau', 'a fountain', 'm')),
+    m('j’ai', '', '', '*avoir*, with *je*', 'I have', s('**J’ai** une idée !', 'I’ve got an idea!', 'f')),
+    m('j’aie', 'que', '', '*avoir*, after *que*', 'that I have', s('Il faut que **j’aie** le temps.', 'I must have the time.', 'f2')),
+  ], trick: 'Put *être* in its place. *Il faut que je sois*: *il faut que j’aie*. *Je sais que je suis*: *je sais que j’ai*. A *que* in front is not enough.', note: 'Careful speakers close *j’ai*: [ʒe]. The plane is an English word: *un jet* [dʒɛt].' }),
+  duo({ id: 'prix', name: 'Prix', ipa: 'pʁi', sign: 'star', tone: 'y', members: [
+    m('prix', 'le', 'prize', 'masculine', 'price; prize', s('Elle a eu le premier **prix**.', 'She got first prize.', 'm')),
+    m('pris', '', 'taken', 'past of *prendre*', 'taken', s('Vous avez **pris** ma place.', 'You’ve taken my seat.', 'f2')),
+    m('prie', 'je', 'begs', 'verb *prier*', 'I pray, I beg', s('Je vous en **prie**.', 'You’re welcome.', 'f')),
+  ], trick: 'A price has an *x*, even alone. *Prise* shows the *s* of *pris*. *Prier* leaves its *e*.' },
+  { id: 'lit', name: 'Lit', ipa: 'li', sign: 'book', tone: 'b', members: [
+    m('lit', 'le', 'bed', 'masculine', 'bed', s('Il est encore au **lit**.', 'He’s still in bed.', 'm2')),
+    m('lit', 'elle', 'reads', 'verb *lire*', 'she reads', s('Elle **lit** au **lit**.', 'She reads in bed.', 'm')),
+  ], trick: 'Same letters for both! With *je* and *tu*, reading takes an *s*: *je lis*. The bed takes one only when there are several.' }),
+  fam({ id: 'temps', name: 'Temps', ipa: 'tɑ̃', sign: 'clock', tone: 'g', look: 'rows', members: [
+    m('temps', 'le', 'weather', 'masculine', 'time; weather', s('Quel **temps** fait-il ?', 'What’s the weather like?', 'f')),
+    m('tant', '', 'somuch', 'adverb', 'so much', s('**Tant** pis pour toi !', 'Too bad for you!', 'f2')),
+    m('tend', 'elle', 'stretches', 'verb *tendre*', 'she holds out', s('Elle me **tend** la main.', 'She holds out her hand to me.', 'm')),
+    m('t’en', '', '', '*te* + *en*', 'you… of it', s('Ne **t’en** fais pas.', 'Don’t worry.', 'm2')),
+  ], trick: '*Temps* always has its *p* and its *s*, even for one minute. *Tant* rhymes on paper with *autant*. For *t’en*, change the person: *tu t’en vas, je m’en vais*.' }),
+  duo({ id: 'vent', name: 'Vent', ipa: 'vɑ̃', sign: 'path', tone: 'b', members: [
+    m('vent', 'le', 'wind', 'masculine', 'wind', s('Il y a trop de **vent**.', 'It’s too windy.', 'f2')),
+    m('vend', 'il', 'sells', 'verb *vendre*', 'he sells', s('Il **vend** sa maison.', 'He’s selling his house.', 'f')),
+  ], trick: 'The wind blows its *t* in *ventilateur* (a fan). *Vendre* keeps its *d*: *il vend*.' },
+  { id: 'dort', name: 'Dort', ipa: 'dɔʁ', sign: 'star', tone: 'y', members: [
+    m('dort', 'il', 'sleeps', 'verb *dormir*', 'he sleeps', s('Chut, le chat **dort**.', 'Shh, the cat’s asleep.', 'm2')),
+    m('d’or', '', 'golden', '*de* + *or*', 'golden, of gold', s('une médaille **d’or**', 'a gold medal', 'm')),
+  ], trick: 'Change the metal: *une médaille d’argent*. If it stands, write *d’or*. If somebody is snoring, *dort*.' }),
+  scene('discours', { fr: 'Le discours du maire', en: 'Bruno has written a speech for the party of the port.', art: 'aimer', lines: [
+    l('bruno', 'J’ai **préparé** un petit discours.', 'I’ve prepared a little speech.'),
+    l('odette', 'Tu vas encore **parler** une heure ?', 'Are you going to talk for an hour again?'),
+    l('bruno', 'Vous **exagérez** !', 'You’re exaggerating!'),
+    l('sami', 'L’an dernier, tout le monde **dormait**.', 'Last year, everybody was asleep.'),
+    l('nadia', 'Moi, j’**écoutais** !', 'I was listening!'),
+    l('odette', 'Toi, ma chérie, tu **ronflais**.', 'You, my dear, were snoring.'),
+  ], end: 'Six sentences, six verbs, and five different endings: -⁠*é*, -⁠*er*, -⁠*ez*, -⁠*ait* and -⁠*ais*.' }),
+  ex('choisir', { kind: 'choose', title: 'Répétition générale', how: 'The dress rehearsal: the actors have lost their endings.', items: [
+    { q: 'Il faut ___ les lumières.', fr: true, options: [{ text: 'allumé', why: '*Il faut vendu* does not stand.' }, { text: 'allumer', ok: true, why: '*Il faut vendre*: -⁠*er*.' }, { text: 'allumez', why: '*Il faut vendez* does not stand.' }] },
+    { q: 'Vous ___ trop bas !', fr: true, options: [{ text: 'parlez', ok: true, why: '*Vous vendez*: -⁠*ez*.' }, { text: 'parler', why: '*Vous vendre* does not stand.' }, { text: 'parlé', why: '*Vous vendu* does not stand.' }] },
+    { q: 'Le public a ___ « Bravo ! »', fr: true, options: [{ text: 'crier', why: '*A vendre* does not stand.' }, { text: 'criait', why: 'After *a*, no other tense.' }, { text: 'crié', ok: true, why: '*A vendu*: -⁠*é*.' }] },
+    { q: 'Avant, je ___ dans ma chambre.', fr: true, options: [{ text: 'dansé', why: 'It needs *j’ai* before it.' }, { text: 'dansais', ok: true, why: '*Avant*: a habit in the past. With *je*, an *s*.' }, { text: 'dansait', why: 'The *t* is for *il*, *elle* and *on*.' }] },
+    { q: 'La pièce ___ à minuit.', fr: true, options: [{ text: 'fini', why: 'It needs *a* or *est* before it.' }, { text: 'finis', why: 'The *s* is for *je* and *tu*.' }, { text: 'finit', ok: true, why: '*Elle finit*: a *t*.' }] },
+  ] }),
+  ex('affiche', { kind: 'spot', title: 'L’affiche', how: 'The poster was printed too quickly. Find the six mistakes.', mistakes: 6, miss: 'This word is right. Try *vendre* on the verbs, and look for who is doing what.', text: [
+    '— Samedi, au Théâtre du Port —',
+    'Vous [aimer=>aimez|*Vous vendez*: -⁠*ez*.] rire ? (Venez|An order to *vous*: -⁠*ez*. It is right.) !',
+    'La troupe a [jouer=>joué|*A vendu*: -⁠*é*.] dans toute la France.',
+    'Sa vedette [chantais=>chantait|She: a *t*. The *s* is for *je* and *tu*.] déjà à dix ans.',
+    'Il faut [réservé=>réserver|*Il faut vendre*: -⁠*er*.] avant vendredi.',
+    'Un seul [pris=>prix|A price always has an *x*.] : dix euros.',
+    'Le spectacle [fini=>finit|It ends: a *t*.] à minuit. (Tant|So much: it is right.) mieux !',
+  ] }),
+  ex('vendre', { kind: 'pick', title: 'Vendre, vendu, vendez', how: 'Say the sentence in your head with *vendre*. Then choose the ending.', same: true, cards: [
+    { front: 'Je voudrais dans___.', hint: 'I would like to dance.', options: ['er', 'é', 'ez'], ok: 0, why: '*Je voudrais vendre*: -⁠*er*.' },
+    { front: 'Nous avons mang___.', hint: 'We have eaten.', options: ['er', 'é', 'ez'], ok: 1, why: '*Nous avons vendu*: -⁠*é*.' },
+    { front: 'Vous cherch___ quoi ?', hint: 'What are you looking for?', options: ['er', 'é', 'ez'], ok: 2, why: '*Vous vendez*: -⁠*ez*.' },
+    { front: 'Merci de ferm___ la porte.', hint: 'Please close the door.', options: ['er', 'é', 'ez'], ok: 0, why: '*Merci de vendre*. After *de*, *à*, *pour* and *sans*: -⁠*er*.' },
+    { front: 'Le train est arriv___.', hint: 'The train has arrived.', options: ['er', 'é', 'ez'], ok: 1, why: '*Le train est vendu*: -⁠*é*.' },
+    { front: 'Ne touch___ à rien, madame !', hint: 'Don’t touch anything, madam!', options: ['er', 'é', 'ez'], ok: 2, why: 'An order to *vous*: *ne vendez rien*.' },
+  ] }),
+  ex('ecrire', { kind: 'type', title: 'Le souffleur', how: 'Be the prompter: write the word that the actor has forgotten.', items: [
+    { q: 'Il fait un ___ magnifique.', verb: 'weather', answers: ['temps'], why: 'Always with its *p* and its *s*.' },
+    { q: 'Je t’aime ___ !', verb: 'so much', answers: ['tant'], why: 'As in *autant*.' },
+    { q: 'Chut ! Le bébé ___.', verb: 'is sleeping', answers: ['dort'], why: '*Il dort*: a *t*.' },
+    { q: 'Elle ___ des fleurs au marché.', verb: 'sells', answers: ['vend'], why: 'The *d* of *vendre*.' },
+    { q: '— Merci ! — Je vous en ___.', verb: 'you’re welcome', answers: ['prie'], why: 'The verb *prier*: an *e*.' },
+    { q: 'Il faut que ___ un masque.', verb: 'I have', answers: ['j’aie', "j'aie"], why: 'After *il faut que*, *j’aie*.' },
+  ] }),
+  ex('trier', { kind: 'sort', title: 'Rendez-vous ou rêve ?', how: 'Something that will happen, or something that would? The last letter knows.', fr: true, trays: ['-rai', '-rais'], cards: [
+    { front: 'Demain, je t’appelle___.', back: 'Demain, je t’appelle**rai**.', tray: 0, why: 'A promise: *nous t’appellerons*.' },
+    { front: 'J’aime___ un thé, s’il vous plaît.', back: 'J’aime**rais** un thé, s’il vous plaît.', tray: 1, why: 'A polite wish: *nous aimerions*.' },
+    { front: 'Je fini___ ça ce soir.', back: 'Je fini**rai** ça ce soir.', tray: 0, why: 'A plan: *nous finirons*.' },
+    { front: 'Si j’étais riche, j’achète___ un phare.', back: 'Si j’étais riche, j’achète**rais** un phare.', tray: 1, why: 'A dream, after *si j’étais*: *nous achèterions*.' },
+    { front: 'À ta place, je reste___ au lit.', back: 'À ta place, je reste**rais** au lit.', tray: 1, why: 'Advice: what one would do.' },
+    { front: 'Quand il fera beau, je sorti___.', back: 'Quand il fera beau, je sorti**rai**.', tray: 0, why: 'After *quand il fera*, one more future: *nous sortirons*.' },
+    { front: 'Je voud___ une chambre.', back: 'Je voud**rais** une chambre.', tray: 1, why: 'To ask politely, always *je voudrais*.' },
+  ] }),
+  ex('trous', { kind: 'fill', title: 'Une soirée au théâtre', how: 'Put the eight words back into the review.', items: [
+    { text: ['Hier, nous avons [regardé] une pièce sans [payer] : ma tante travaille au théâtre.', 'Les acteurs [portaient] tous le même masque. L’un d’eux [avait] perdu sa voix. Au fond, un enfant [dormait].', '« Vous [aimez] ? », m’a demandé mon voisin. Je n’ai rien dit : je voulais [écouter] la fin. [Tant] pis pour lui !'], en: ['Yesterday we watched', 'a play without paying: my aunt works at the theatre.', 'The actors all wore the same mask.', 'One of them had lost his voice.', 'At the back, a child was sleeping.', '“Do you like it?” my neighbour asked.', 'I said nothing: I wanted to hear the end.', 'Too bad for him!'] },
+  ] }),
+  game('machine', 'machine', 'La machine à vendre', 'Pull the lever of the form that could stand in the gap: the machine gives its ending to the other verb.', 8, { pick: ['vendre', 'vendu', 'vendez', 'vendait'], ends: ['-er', '-é', '-ez', '-ait'], rounds: [
+    { q: 'Il faut ___ la porte.', verb: 'fermer', out: 'fermer', en: 'You have to close the door.', ok: 0, why: '*Il faut vendre* gives *il faut fermer*.' },
+    { q: 'Elle a ___ sa voiture.', verb: 'laver', out: 'lavé', en: 'She has washed her car.', ok: 1, why: '*Elle a vendu* gives *elle a lavé*.' },
+    { q: 'Avant, il ___ des roses.', verb: 'planter', out: 'plantait', en: 'He used to plant roses.', ok: 3, why: '*Il vendait* gives *il plantait*.' },
+    { q: 'Vous ___ trop vite.', verb: 'parler', out: 'parlez', en: 'You speak too fast.', ok: 2, why: '*Vous vendez* gives *vous parlez*.' },
+    { q: 'Le gâteau est déjà ___.', verb: 'manger', out: 'mangé', en: 'The cake has already been eaten.', ok: 1, why: '*Est vendu* gives *est mangé*.' },
+    { q: 'On va ___ les pommes.', verb: 'ramasser', out: 'ramasser', en: 'We’re going to pick up the apples.', ok: 0, why: '*On va vendre* gives *on va ramasser*.' },
+    { q: '___-moi ce tableau !', verb: 'donner', out: 'Donnez', en: 'Give me that painting!', ok: 2, why: '*Vendez-moi* gives *donnez-moi*.' },
+    { q: 'Petite, elle ___ ses dessins.', verb: 'cacher', out: 'cachait', en: 'As a child, she used to hide her drawings.', ok: 3, why: '*Elle vendait* gives *elle cachait*.' },
+  ] }),
+  done);

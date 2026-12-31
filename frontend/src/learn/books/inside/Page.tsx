@@ -120,7 +120,7 @@ function Paragraph({ block: b, part, sheet, at }: { block: Of<'text'>; part: 'he
     </button>
   );
   return (
-    <div className={`bk-text is-${b.look}${part === 0 ? ' is-first' : ''}${last ? ' is-last' : ''}`} lang="fr">
+    <div className={`bk-text is-${b.look}${part === 0 ? ' is-first' : ''}${last ? ' is-last' : ''}`} lang="fr" data-n={b.look === 'list' ? (b.from ?? 1) + part : undefined}>
       <p><Sentences id={`${sheet}/read`} at={`${at}.${part}`} rows={b.paras[part]} /></p>
       {last && b.who && <p className="bk-text-who"><Sentences id={`${sheet}/read`} at={`${at}.who`} rows={[b.who]} /></p>}
     </div>

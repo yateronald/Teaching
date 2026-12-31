@@ -1,0 +1,59 @@
+/* The pages of the common engine (texts, tables, exercises), in the look of this book. */
+.is-contraires .bk-body { font-size: .95em; }
+.is-contraires .bk-body[data-more] { background: linear-gradient(#0000, var(--paper) 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#10163a00, #10163a38) 0 100% / 100% 1.3em no-repeat; }
+.is-contraires .bk-running { left: 3.7em; right: 3.7em; top: 1.5em; text-align: left; font: 400 .92em/1.3 var(--bk-display); letter-spacing: .01em; color: var(--ink-2); }
+.is-contraires .bk-running [lang=fr] { font-family: inherit !important; }
+.is-contraires .is-right > .bk-running { text-align: right; } .is-contraires .is-single .bk-running { left: 2.2em; right: 2em; top: 1em; text-align: left; font-size: .86em; }
+.is-contraires .bk-sheet em { font-style: italic; font-family: var(--bk-serif); color: var(--tone); }
+.is-contraires .bk-sheet b { font-weight: 700; }
+.is-contraires .bk-kicker { display: none; }
+.is-contraires .bk-head h3 { font-size: 2.05em; line-height: 1.06; } .bk-room.is-contraires .bk-sheet .bk-head h3 em { font: inherit; }
+.is-contraires .bk-p { line-height: 1.5; font-size: .97em; }
+.bk-room.is-contraires .bk-sheet .bk-sub { font: 400 1.32em/1.2 var(--bk-display); } .is-contraires .bk-sub small { font: 500 .66em/1.4 'Inter', sans-serif; }
+.bk-room.is-contraires .bk-link { font: 600 .84em/1.4 'Plus Jakarta Sans', sans-serif; }
+.is-contraires .bk-note { font: 500 1.32em/1.14 var(--bk-hand); color: #2c3872; } .bk-room.is-contraires .bk-sheet .bk-note em { font: inherit; font-weight: 700; color: inherit; }
+
+/* Lists of French with its English */
+.is-contraires .bk-lines dl { padding: 0 !important; gap: 0; } .is-contraires .bk-lines dl > div { padding: .36em 0 .42em; border-top: 1px solid var(--line-2); } .is-contraires .bk-lines dl > div:last-child { border-bottom: 1px solid var(--line-2); }
+.is-contraires .bk-lines:is(.is-side-2, .is-side-3) dl { gap: 0 1.1em; } .is-contraires .bk-lines dt { font-size: 1.04em; } .is-contraires .bk-lines dt b { text-decoration: none; } .is-contraires .bk-lines h4 { font: 700 .88em/1.4 'Plus Jakarta Sans', sans-serif; color: var(--tone); }
+/* A table is cut in two like the rest: the head is the night, the first column the day */
+.is-contraires .bk-grid { padding: .34em .7em .4em; margin: 0 -.35em; border-bottom: 1px solid var(--line-2); } .is-contraires .bk-grid [lang=fr] { font-size: 1.06em; }
+.is-contraires .bk-grid.is-head { background: var(--deep); border: 0; padding: .42em .7em .46em; align-items: baseline; } .is-contraires .bk-grid.is-head > span { font: 700 .82em/1.35 'Plus Jakarta Sans', sans-serif; color: #fff; } .bk-room.is-contraires .bk-grid.is-head .bk-link { color: var(--sun); }
+.is-contraires .bk-piece:has(> .bk-grid.is-head) { padding-bottom: 0; }
+.is-contraires .bk-versus th { font: 700 .82em/1.35 'Plus Jakarta Sans', sans-serif; padding: .45em .8em !important; border: 0; background: #fff; color: var(--deep); box-shadow: inset 0 0 0 1px var(--line-2); } .is-contraires .bk-versus th + th { background: var(--deep); color: #fff; box-shadow: none; }
+.is-contraires .bk-versus td { padding: .45em .8em .5em !important; border-bottom: 1px solid var(--line-2); } .is-contraires .bk-versus td + td { background: color-mix(in srgb, var(--deep) 6%, #0000); } .is-contraires .bk-versus b { text-decoration: none; color: var(--tone); }
+.is-contraires .bk-table { font-family: var(--bk-serif); } .is-contraires .bk-table thead th { font: 700 .82em/1.3 'Plus Jakarta Sans', sans-serif; color: var(--tone); }
+.is-contraires .bk-keep li::before { color: var(--tone); font-size: 1.75em; top: -.22em; } .is-contraires .bk-point.is-number > span { font-size: 1.5em; }
+.is-contraires .bk-point { grid-template-columns: 1.7em 1fr; } .is-contraires .bk-point p { font-size: .97em; }
+.is-contraires .bk-text p { font-family: var(--bk-serif); }
+
+/* ── Exercises ── */
+.is-contraires .bk-ex-head { border: 0; padding: 0 0 .15em; } .is-contraires .bk-ex-head h3 { font-size: 1.85em; line-height: 1.06; margin: 0 !important; padding-right: 3.4em; text-wrap: balance; }
+.bk-room.is-contraires .bk-sheet .bk-ex-how { font-size: .9em; line-height: 1.4; margin-top: .4em !important; color: var(--ink-2); }
+.bk-room.is-contraires .bk-sheet .bk-ex-score { top: .35em; font: 600 .74em/1.5 'Plus Jakarta Sans', sans-serif; flex-direction: column; gap: 0; align-items: flex-end; }
+.is-contraires .bk-n { font: 400 1.18em/1 var(--bk-display); }
+.is-contraires .bk-slip { background: var(--deep); color: #eef1ff; border: 0; box-shadow: none; border-radius: .2em; line-height: 1.42; font-size: .9em; height: 6.3em; }
+.is-contraires .bk-slip > span { color: #b9c4ee; font-style: normal; } .is-contraires .bk-slip em, .is-contraires .bk-slip b { color: #fff; } .is-contraires .bk-slip .is-right { color: #8ff0b5; } .is-contraires .bk-slip .is-wrong { color: #ffab98; } .is-contraires .bk-slip s { color: #b9c4ee; }
+.is-contraires .is-single .bk-slip { margin: .3em 0 0; }
+.bk-room.is-contraires .bk-option { font: 500 .93em/1.38 'Inter', sans-serif; padding: .16em .4em .16em 1.6em; } .bk-room.is-contraires .bk-option:is([lang=fr], :has([lang=fr])) { font: 400 1em/1.36 var(--bk-serif); }
+.is-contraires .bk-option::before { top: .34em; border-radius: 50%; border: 1.5px solid var(--deep); background: linear-gradient(90deg, #fff 50%, #10163a 50%); } .bk-room.is-contraires .bk-option:hover::before { background: var(--sun); }
+.is-contraires .bk-option.is-right::before { background: var(--sun); } .is-contraires .bk-option:is(.is-wrong, .is-out)::before { background: #fff; }
+.is-contraires .bk-option:is(.is-right, .is-wrong)::after { top: -.16em; } .is-contraires .bk-option.is-right::after { color: var(--deep); } .bk-room.is-contraires .bk-option.is-right { color: var(--good); font-weight: 700; }
+.is-contraires .bk-choose > p { font: 400 1.05em/1.38 var(--bk-serif); } .is-contraires .bk-choose > p [lang=en] { font-family: 'Inter', sans-serif; }
+.is-contraires .bk-choose > div { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.is-contraires .bk-type { font-size: 1.02em; } .is-contraires .bk-type input { font: 700 1.04em/1.3 var(--bk-serif); color: #1c50b0; background: #fff; } .bk-room.is-contraires .bk-typed { font: 700 1.04em/1 var(--bk-serif); } .is-contraires .bk-typed b { color: var(--good); }
+.bk-room.is-contraires .bk-accents button { font: 400 1.05em/1.9 var(--bk-serif); border-color: var(--line-2); }
+.bk-room.is-contraires .bk-order-line button { font: 700 1.12em/1.3 var(--bk-serif); color: #1c50b0; } .bk-room.is-contraires .bk-order-line.is-done button { color: var(--good); } .is-contraires .bk-order-line { min-height: 2.1em; }
+.bk-room.is-contraires :is(.bk-order-tray, .bk-bank, .bk-steps-left) button { font: 400 1em/1.28 var(--bk-serif); background: #fff; border: 1px solid var(--line-2); border-radius: .2em; box-shadow: 0 .12em 0 #10163a26; } .bk-room.is-contraires :is(.bk-order-tray, .bk-bank, .bk-steps-left) button:hover:not(:disabled) { background: #fff3c9; }
+/* To match: the day on the left, the night on the right */
+.bk-room.is-contraires .bk-match button { font: 400 1.06em/1.22 var(--bk-serif); padding-inline: .5em; border: 1px solid var(--line-2); border-radius: .2em; background: #fff; } .bk-room.is-contraires .bk-match > div:last-of-type button { background: var(--deep); color: #fff; border-color: var(--deep); } .bk-room.is-contraires .bk-match button[aria-pressed=true] { background: var(--sun); }
+.bk-room.is-contraires .bk-match > div:last-of-type button:not(:disabled):hover { background: #2a3470; } .bk-room.is-contraires .bk-match.is-wide button { font-size: .95em; } .is-contraires .bk-match button::after { background: var(--sun); box-shadow: 0 0 0 1.5px var(--deep); }
+.is-contraires .bk-spot { font: 400 1.03em/1.55 var(--bk-serif); color: var(--ink); rotate: none; background: #fff; border-color: var(--line-2); box-shadow: 0 .12em .6em #10163a1c; } .bk-room.is-contraires .bk-spot button:hover { background: #fff3c9; }
+.is-contraires .bk-card-in > p, .is-contraires .bk-pick-card { box-shadow: 0 .15em .7em #10163a22 !important; border-color: var(--line-2) !important; background: #fff; } .is-contraires .bk-card-back { background: var(--deep) !important; color: #fff; } .is-contraires .bk-card-back :is(small, b, em) { color: #fff; } .is-contraires .bk-card-back.is-right small { color: #8ff0b5; } .is-contraires .bk-card-back.is-wrong small { color: #ffab98; }
+.is-contraires .bk-pick-card b { color: var(--tone); } .is-contraires .bk-pick-card > p[lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-contraires .bk-trays button { font: 700 .98em/1.3 'Plus Jakarta Sans', sans-serif; color: var(--deep); background: #fff; border: 1.5px solid var(--deep); border-radius: .2em 0 0 .2em; } .bk-room.is-contraires .bk-trays button + button { background: var(--deep); color: #fff; border-radius: 0 .2em .2em 0; } .bk-room.is-contraires .bk-trays button small { color: inherit; opacity: .85; font-weight: 500; } .bk-room.is-contraires .bk-link:disabled { color: #68729c; } .bk-room.is-contraires .bk-trays button:hover:not(:disabled) { background: #fff3c9; color: var(--deep); } .bk-room.is-contraires .bk-trays button.is-right { background: var(--sun); color: var(--deep); }
+.is-contraires .bk-steps-done { font: 400 1.02em/1.5 var(--bk-serif); color: var(--ink); }
+.bk-room.is-contraires .bk-pair button { color: #1c50b0; border-bottom-color: #1c50b0; } .bk-room.is-contraires .bk-pair.is-right .is-kept { color: var(--good); border-color: var(--good); }
+.is-contraires .bk-cross { font-family: var(--bk-serif); } .is-contraires .bk-fill-text { font-family: var(--bk-serif); }
+.is-contraires .bk-closed h2 { font-size: 2em; }
+.is-contraires .is-single .bk-match button { padding-inline: .2em !important; }

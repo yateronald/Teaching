@@ -41,7 +41,9 @@ export function booksCopy(lang: Lang) {
     subjects: {
       exam: t('TCF Canada', 'TCF Canada', 'TCF Canada', 'TCF Canada'),
       beginner: t('For beginners', 'Pour débuter', 'शुरुआत के लिए', 'ਸ਼ੁਰੂਆਤ ਲਈ'),
+      everyday: t('Everyday French', 'Le français de tous les jours', 'रोज़मर्रा की फ़्रेंच', 'ਰੋਜ਼ਾਨਾ ਦੀ ਫ਼ਰਾਂਸੀਸੀ'),
       grammar: t('Grammar', 'Grammaire', 'व्याकरण', 'ਵਿਆਕਰਨ'),
+      words: t('Words', 'Les mots', 'शब्द', 'ਸ਼ਬਦ'),
       kids: t('For children', 'Pour les enfants', 'बच्चों के लिए', 'ਬੱਚਿਆਂ ਲਈ'),
     },
     chapters: (n: number) => t(`${n} chapters`, `${n} chapitres`, `${n} अध्याय`, `${n} ਅਧਿਆਇ`),

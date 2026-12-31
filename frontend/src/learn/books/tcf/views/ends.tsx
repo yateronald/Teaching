@@ -1,5 +1,4 @@
 // The opening page of a chapter, its end, and the last page of the book.
-import { gear, rosette } from '../../art/geometry';
 import { useBook } from '../../inside/book';
 import { useNav } from '../../inside/nav';
 import { stateOf } from '../../inside/results';
@@ -9,6 +8,7 @@ import { useKept } from '../../store';
 import { Icon } from '../art/Icons';
 import { Plate } from '../art/Plates';
 import { topicsOf } from './look';
+import { Seal } from './shared';
 import { useTopics } from './useTopics';
 
 export function PlatePage({ chapter, line, en }: { chapter: Chapter; line: string; en: string }) {
@@ -26,16 +26,6 @@ export function PlatePage({ chapter, line, en }: { chapter: Chapter; line: strin
 const TASK_OF: Record<string, 1 | 2 | 3> = { 'task-1': 1, 'topics-1': 1, 'task-2': 2, 'topics-2': 2, 'task-3': 3, 'topics-3': 3 };
 const COLOURS = ['', '#0c6850', '#b57708', '#c8412f'];
 
-/** The seal of a task: the one on the cover. */
-function Seal({ n, gold }: { n: 1 | 2 | 3; gold: boolean }) {
-  return (
-    <svg className="bk-seal" viewBox="0 0 80 80" aria-hidden="true">
-      <path d={gear(40, 40, 37, 28, 2.6)} fill={gold ? '#d9a02c' : COLOURS[n]} /><path d={rosette(40, 40, 27, { waves: 12, lines: 4, depth: 0.24, points: 96 })} fill="none" stroke={gold ? '#fff3c9' : '#fbf4e2'} strokeWidth=".5" opacity=".7" />
-      <circle cx="40" cy="40" r="17" fill={gold ? '#fff3c9' : '#fbf4e2'} /><text x="40" y="49" textAnchor="middle" fontSize="25" className="bk-cover-serif" fill={gold ? '#8a5f1d' : COLOURS[n]}>{n}</text>
-    </svg>
-  );
-}
-
 export function Done({ chapter }: { chapter: string }) {
   const book = useBook();
   const answers = useKept(k => k.answers);
@@ -48,7 +38,7 @@ export function Done({ chapter }: { chapter: string }) {
   return (
     <div className="bk-done">
       <header>
-        {n && <Seal n={n} gold={!!task?.lit} />}
+        {n && <Seal n={n} gold={!!task?.lit} ink={COLOURS[n]} />}
         <div>
           <h4>{lit ? 'This chapter is finished' : `${done} of ${total} exercises finished`}</h4>
           {n && <p className="bk-small">{task!.lit ? `Both chapters of Task ${n} are finished: its seal is gold.` : `The seal of Task ${n} turns to gold when chapters ${n * 2} and ${n * 2 + 1} are finished: ${task!.done} of ${task!.total} exercises so far.`}</p>}
@@ -76,7 +66,7 @@ export function Colophon() {
   const count = won.filter(Boolean).length;
   return (
     <div className="bk-colophon is-tcf">
-      <div className="bk-colophon-seals">{([1, 2, 3] as const).map(n => <Seal key={n} n={n} gold={won[n - 1]} />)}</div>
+      <div className="bk-colophon-seals">{([1, 2, 3] as const).map(n => <Seal key={n} n={n} gold={won[n - 1]} ink={COLOURS[n]} />)}</div>
       <h2>{count === 3 ? 'Three seals of gold' : 'Good luck'}</h2>
       <p>{count === 3 ? 'You have done every exercise of the three tasks. Close the book and look at its cover.' : count ? `${count} of the three seals ${count === 1 ? 'is' : 'are'} gold. Finish the exercises of a task and its seal follows, here and on the cover.` : 'Finish the exercises of a task and its seal turns to gold, here and on the cover.'}</p>
       <p lang="fr"><i>Vous savez ce qu’on attend de vous. Maintenant, écrivez.</i></p>

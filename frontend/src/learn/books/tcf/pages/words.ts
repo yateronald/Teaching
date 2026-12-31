@@ -1,8 +1,9 @@
 // The words of the drawn and interactive pieces (../views): they go with the
 // pages, and not with the drawings that everyone downloads.
 import type { Pair } from '../../inside/types';
-import type { Grid, Slot, SourcesText, Week } from '../views/kit';
-import type { Drawer, LetterBlock, Moment, Side, TaskText } from '../views/method';
+import type { Slot, Week } from '../views/kit';
+import type { LetterBlock, Moment, Side, TaskText } from '../views/method';
+import type { Drawer, Grid, SourcesText } from '../views/shared';
 import { TEMPLATES } from './content/templates';
 import { WORDS } from './content/words';
 

@@ -1,0 +1,12 @@
+/* « Un ver dans un verre »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-homonymes {
+  --cloth: #0f8248; --cloth-dark: #0a5a31; --cloth-light: #1a9d5b; --cloth-lit: #24ad68;
+  --ribbon: #df3239; --ribbon-dark: #9b1a25;
+}
+.bk-room, .bk-progress { --h1: #0c7039; --h2: #bb222d; --h3: #1f51a8; --h4: #8f5600; --h5: #6b3a9a; --h6: #0b6f7e; }
+.bk-room.is-homonymes {
+  --paper: #f2f8f2; --paper-lit: #f7fbf7; --paper-low: #e8f1e9; --card: #fff; --line: #cfdcd1; --line-2: #bfcfc2; --line-3: #15171c; --folio: #4f5d54;
+  --slot: #e3ece4; --edge: #f5faf5; --edge-low: #bccabf; --ink: #15171c; --ink-2: #48524c; --rule: #a9bbad; --pencil: #48524c;
+}
+.hm-serif { font-family: var(--bk-display, 'Bk Display', Georgia, serif); }
+.hm-sans { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; }

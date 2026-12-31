@@ -1,0 +1,215 @@
+// Point 10. Le subjonctif, when and not how: in the fog, five and twenty to six.
+import { abreast, art, article, bis, brief, cafe, chapter, danger, ex, f, f2, game, grid, info, l, lane, lanes, m, m2, must, p, park, plate, point, scene, signs } from './make';
+
+export const C10 = chapter('subjonctif',
+  plate('« J’ai peur qu’il y ait un loup. » « Je ne crois pas qu’il ait son permis. »', 'Twenty-five to six, and no road any more. What you know, you say in the indicative. What you wish or fear is in the fog.'),
+  brief({
+    time: '17 h 35.', text: 'This chapter does not teach how the subjunctive is made, but **when** it is wanted. The indicative switches on the headlights: *je sais qu’il **est** là*. The subjunctive drives in the fog: *je veux, j’ai peur, je doute qu’il **soit** là*.',
+    skids: [
+      { bad: 'Il faut que j’y vais.', good: f('Il faut que j’y **aille**.', 'I must go.') },
+      { bad: 'J’espère que tu ailles bien.', good: m('J’espère que tu **vas** bien.', 'I hope you are well.') },
+      { bad: 'Je veux que je dorme.', good: m2('Je veux **dormir**.', 'I want to sleep.') },
+      { bad: 'Je veux toi venir.', good: f2('Je veux que tu **viennes**.', 'I want you to come.') },
+    ],
+    stops: [['10-1', '*Il faut que*', 'falloir'], ['10-2', '*Vouloir, craindre, juger*', 'sentir'], ['10-3', '*Espérer que*', 'esperer'], ['10-4', '*Je ne pense pas que*', 'penser'], ['10-5', '*Avant que, pour que*', 'mots'], ['10-6', '*Partir, ou que tu partes*', 'meme'], ['10-7', '*Dans la boîte à gants*', 'boite'], ['', 'Game: the fog', 'jeu-brouillard']],
+  }),
+  article('falloir', '10-1', 'Il faut que',
+    p('Is it a **fact**, said as a fact? Indicative. Is it needed, wished, feared, doubted? It is in the fog: **subjunctive**.'),
+    art('phares'),
+    abreast(m('Je vois qu’il **est** là.', 'I can see that he is there.'), m('Il faut qu’il **soit** là.', 'He has to be there.')),
+    signs(
+      must('*Il faut que, il vaut mieux que, il est important que*: a need, so the fog.', undefined, f2('Il vaut mieux qu’on **attende**.', 'We had better wait.')),
+      must('Two people, and *que* between them. No *que*, no subjunctive.', undefined, f2('Il faut **attendre**.', 'One must wait.')),
+    )),
+  ex('falloir', {
+    kind: 'sort', title: 'Phares ou brouillard ?', how: 'Look at the beginning only. Which one does it call?', trays: ['indicative', 'subjunctive'], fr: true,
+    cards: [
+      { front: 'Il faut que tu…', back: 'Il faut que tu **viennes**.', tray: 1, why: 'A need: subjunctive.' },
+      { front: 'Je sais que tu…', back: 'Je sais que tu **viens**.', tray: 0, why: 'A fact, and you know it: indicative.' },
+      { front: 'Il est important que vous…', back: 'Il est important que vous **soyez** là.', tray: 1, why: 'A need: subjunctive.' },
+      { front: 'On m’a dit que vous…', back: 'On m’a dit que vous **êtes** là.', tray: 0, why: '*Dire que* passes on a fact: indicative.' },
+      { front: 'Il vaut mieux qu’il…', back: 'Il vaut mieux qu’il **parte**.', tray: 1, why: 'It would be better: it is not done yet. Subjunctive.' },
+      { front: 'Il est certain qu’elle…', back: 'Il est certain qu’elle **viendra**.', tray: 0, why: 'Certain, so stated: indicative.' },
+      { front: 'Je remarque que tu…', back: 'Je remarque que tu **as** froid.', tray: 0, why: 'You can see it: indicative.' },
+    ],
+  }),
+  article('sentir', '10-2', 'Vouloir, craindre, juger',
+    p('Three families send you into the fog. It does not matter if the thing is true: what counts is that somebody **wants**, **feels** or **judges**.'),
+    park({ cols: 3, bays: [
+      { head: 'vouloir', items: [['je veux que', 'I want'], ['j’aimerais que', 'I would like'], ['je préfère que', 'I prefer'], ['j’attends que', 'I am waiting for']] },
+      { head: 'sentir', items: [['j’ai peur que', 'I am afraid'], ['je suis content que', 'I am glad'], ['je regrette que', 'I am sorry'], ['ça m’étonne que', 'I am surprised']] },
+      { head: 'juger', items: [['c’est dommage que', 'it is a pity'], ['c’est normal que', 'it is normal'], ['c’est bizarre que', 'it is odd'], ['c’est bien que', 'it is good']] },
+    ] }),
+    signs(
+      danger('English says “I want **you to** come”. French needs *que*, and a new subject.', undefined, m('Je veux **que tu** viennes.', 'I want you to come.')),
+      info('He is here, it is a fact, and yet: *je suis content qu’il **soit** là*. The feeling comes first.'),
+    )),
+  ex('sentir', {
+    kind: 'cross', title: 'Le cœur parle', how: 'Want, fear, joy… or a plain fact? Cross out the wrong form.',
+    items: [
+      'Je suis contente que tu [sois|es|A feeling: subjunctive.] venu.',
+      'Il est clair que nous [avons|ayons|*Il est clair que* states a fact: indicative.] perdu.',
+      'J’aimerais que vous me [disiez|dites|A wish: subjunctive.] la vérité.',
+      'C’est dommage qu’il [fasse|fait|A judgement: subjunctive.] si froid.',
+      'Je vois que tu [sais|saches|A fact, before your eyes: indicative.] nager !',
+      'Ça m’étonne qu’elle [dorme|dort|A surprise is a feeling: subjunctive.] encore.',
+      'On attend que le brouillard [parte|part|*Attendre que*: it has not happened yet.].',
+    ],
+  }),
+  scene('loup', {
+    art: 'loup', fr: 'Il y a quelqu’un ?', en: 'They have stopped. In front of the bonnet, something is breathing.',
+    lines: [
+      l('solange', 'Il faut qu’on s’arrête. On ne voit pas à dix mètres.', 'We have to stop. We can’t see ten metres ahead.', 'calm'),
+      l('nils', 'J’ai peur qu’il y ait un loup.', 'I am afraid there is a wolf.', 'worry'),
+      l('ines', 'Un loup ? Je ne crois pas qu’il ait son permis.', 'A wolf? I don’t think it has its licence.', 'smile'),
+      l('nils', 'Il vaut mieux que quelqu’un descende voir.', 'Somebody had better get out and see.', 'worry'),
+      l('ines', 'Je veux bien qu’on descende. Mais pas moi.', 'I don’t mind if we get out. But not me.', 'calm'),
+      l('farid', 'Voulez-vous que je lui donne un sandwich ?', 'Do you want me to give it a sandwich?', 'smile'),
+      l('solange', 'C’est une vache. Attendons qu’elle nous laisse passer.', 'It is a cow. Let us wait for her to let us through.', 'proud'),
+    ],
+  }),
+  ex('loup', {
+    kind: 'order', title: 'À voix basse', how: 'Put the pieces in order, the capital first.',
+    items: [
+      { words: ['Je veux', 'que', 'tu', 'restes.'], en: 'I want you to stay.', why: '*Vouloir que*, then the new subject, then its verb.' },
+      { words: ['J’ai', 'peur', 'qu’elle', 'se perde.'], en: 'I am afraid she will get lost.', why: '*Avoir peur que*: the subjunctive also speaks of the future.' },
+      { words: ['Il faut', 'qu’on', 'y', 'aille.'], en: 'We have to go.', why: '*Il faut que*, and *aller* gives *aille*.' },
+      { words: ['Attends', 'que je', 'te', 'le dise.'], en: 'Wait for me to tell you.', why: '*Attendre que*, and *dire* gives *dise*.' },
+    ],
+  }),
+  article('esperer', '10-3', 'Espérer que : phares allumés',
+    p('The great trap. To hope, for a French ear, is to see already: **indicative**, very often the future.'),
+    lanes(
+      lane('J’espère que tu | **viendras.**', f('J’espère que tu viendras.', 'I hope you will come.')),
+      lane('Je souhaite que tu | **viennes.**', f2('Je souhaite que tu viennes.', 'I wish for you to come.')),
+    ),
+    signs(
+      must('Indicative too: *penser, croire, trouver, savoir, dire, être sûr*, when they say yes.', undefined, m('Je pense qu’il **a** raison.', 'I think he is right.')),
+      must('*Il paraît que, on dirait que*: you report. Indicative.', undefined, m2('On dirait qu’il **pleut**.', 'It looks as if it is raining.')),
+      danger('*Il me semble que* has its lights on: *il me semble qu’il **dort***. *Il semble que* often has not: *il semble qu’il **dorme***.'),
+    )),
+  ex('esperer', {
+    kind: 'fill', title: 'Nils écrit à sa mère', how: 'Choose a gap, then a verb. Two of them are left over.',
+    items: [{
+      text: ['J’espère que tu [vas] bien. Ici, on dirait que la route [a] disparu. Je crois que nous [arriverons] vers neuf heures.', 'Il faut que je [dorme] un peu avant l’examen. J’aimerais que tu [sois] là, avec tes gâteaux à la cannelle.'],
+      en: ['*Espérer que*: indicative. “I hope you are well”.', '*On dirait que*: indicative. “It looks as if the road has disappeared”.', '*Croire que*, with a yes: “I think we will arrive around nine”.', 'A need: “I must sleep a little before the exam”.', 'A wish: “I would like you to be here, with your cinnamon cakes”.'],
+      extra: ['ailles', 'ait'],
+    }],
+  }),
+  article('penser', '10-4', 'Je ne pense pas que',
+    p('Say **no** to *penser*, *croire*, *trouver* or *être sûr*, and the lights go out: you no longer state, you doubt.'),
+    lanes(
+      lane('Je pense qu’il | **est** | loin.', m('Je pense qu’il est loin.', 'I think he is far away.')),
+      lane('Je ne pense pas qu’il | **soit** | loin.', m('Je ne pense pas qu’il soit loin.', 'I don’t think he is far away.')),
+    ),
+    signs(
+      must('*Douter que, il est possible que, il se peut que*: always the fog.', undefined, f2('Il est possible qu’elle **ait** oublié.', 'She may have forgotten.')),
+      info('*Il est probable que* takes the indicative: more than one chance in two, and French switches the lights on.'),
+      bis('*Je pense pas qu’il est là* is heard every day. On paper: *qu’il **soit** là*.'),
+      info('After *le seul, le plus… que*, careful French likes it: *le plus beau col que je **connaisse***.'),
+    )),
+  ex('penser', {
+    kind: 'pick', title: 'Oui, non, peut-être', how: 'Sure, or not sure?', same: true,
+    cards: [
+      { front: 'Je crois qu’elle ___ malade.', options: ['est', 'soit'], ok: 0, why: '*Croire que*, with a yes: indicative.' },
+      { front: 'Je ne crois pas qu’elle ___ malade.', options: ['est', 'soit'], ok: 1, why: '*Ne pas croire que*: the lights are out.' },
+      { front: 'Je doute qu’il ___ la réponse.', options: ['sait', 'sache'], ok: 1, why: 'A doubt: subjunctive.' },
+      { front: 'Il est probable qu’il ___ ce soir.', options: ['pleuvra', 'pleuve'], ok: 0, why: '*Probable*: French counts it as almost sure.' },
+      { front: 'Il est possible qu’il ___ ce soir.', options: ['pleuvra', 'pleuve'], ok: 1, why: '*Possible*: perhaps yes, perhaps no.' },
+      { front: 'Tu es sûr qu’on ___ à gauche ?', options: ['va', 'aille'], ok: 0, why: '*Être sûr que*, with no *ne… pas*: indicative.' },
+      { front: 'Je ne suis pas sûr qu’il ___ compris.', options: ['a', 'ait'], ok: 1, why: 'Not sure: subjunctive.' },
+    ],
+  }),
+  article('mots', '10-5', 'Avant que, pour que',
+    p('Some little words carry the fog with them. The others keep their headlights on.'),
+    park({ cols: 2, bays: [
+      { head: 'subjonctif', items: [['avant que', 'before'], ['pour que', 'so that'], ['bien que', 'although'], ['jusqu’à ce que', 'until'], ['sans que', 'without …ing'], ['à condition que', 'provided that']] },
+      { head: 'indicatif', items: [['après que', 'after'], ['parce que', 'because'], ['pendant que', 'while'], ['dès que', 'as soon as'], ['puisque', 'since, as'], ['alors que', 'whereas']] },
+    ] }),
+    signs(
+      must('**Before**, nothing has happened yet. **After**, it is done.', undefined, f2('Pars avant qu’il **soit** trop tard.', 'Leave before it is too late.'), f2('Il a plu après que tu **es** parti.', 'It rained after you left.')),
+    )),
+  ex('mots', {
+    kind: 'match', title: 'Le bout de la phrase', how: 'Every beginning has its end.', start: 'Begin with the soup.', wide: true,
+    pairs: [
+      { left: 'Goûte la soupe', right: 'avant qu’elle soit froide.', why: '*Avant que*: it is still hot. Subjunctive.' },
+      { left: 'Parle plus fort', right: 'pour que je t’entende.', why: '*Pour que*: an aim, not yet reached.' },
+      { left: 'Il a lu le panneau', right: 'bien qu’il n’ait pas ses lunettes.', why: '*Bien que*: although. Always the subjunctive.' },
+      { left: 'Attends-moi ici', right: 'jusqu’à ce que je revienne.', why: '*Jusqu’à ce que*: I am not back yet.' },
+      { left: 'Elle est partie', right: 'sans que personne l’entende.', why: '*Sans que*: something that did not happen.' },
+      { left: 'Prends la voiture', right: 'à condition que tu fasses le plein.', why: '*À condition que*: only if you do it.' },
+    ],
+  }),
+  article('meme', '10-6', 'Partir, ou que tu partes',
+    p('Two people, *que* and the subjunctive. **One person, the infinitive**: it is shorter, and there is no choice.'),
+    lanes(
+      lane('**Je** | veux | **partir.**', m('Je veux partir.', 'I want to leave.')),
+      lane('**Je** | veux que | **tu partes.**', m('Je veux que tu partes.', 'I want you to leave.')),
+    ),
+    grid(['two people', 'one person'], '1fr 1fr', [['*avant que* tu partes', '*avant de* partir'], ['*pour que* tu comprennes', '*pour* comprendre'], ['*sans que* tu le voies', '*sans* le voir'], ['content *que* tu sois là', 'content *d’*être là']]),
+    signs(
+      danger('Never ~je veux que je parte~.'),
+      info('*Bien que, jusqu’à ce que* have no infinitive: *bien que je **sois** fatigué, je conduis*.'),
+    )),
+  ex('meme', {
+    kind: 'choose', title: 'Un ou deux ?', how: 'How many people are in the sentence? Choose the French for it.',
+    items: [
+      { q: 'I want you to eat something.', fr: true, options: [{ text: 'Je veux que tu manges quelque chose.', ok: true, why: 'I want, you eat: two people, so *que*.' }, { text: 'Je te veux manger quelque chose.', why: 'English does it, French cannot. This sounds as if you were on the menu.' }] },
+      { q: 'She is happy to be here.', fr: true, options: [{ text: 'Elle est contente qu’elle soit ici.', why: 'Two people: she is happy that another woman is here.' }, { text: 'Elle est contente d’être ici.', ok: true, why: 'One person: the infinitive, with *de*.' }] },
+      { q: 'Call me before you go out.', fr: true, options: [{ text: 'Appelle-moi avant de sortir.', ok: true, why: 'You call, you go out: one person.' }, { text: 'Appelle-moi avant que tu sortes.', why: 'It is understood, but the same *you* does both: infinitive.' }] },
+      { q: 'I am waiting for them to answer.', fr: true, options: [{ text: 'Je les attends répondre.', why: '*Attendre* cannot do this.' }, { text: 'J’attends qu’ils répondent.', ok: true, why: 'I wait, they answer: *attendre que*.' }] },
+    ],
+  }),
+  article('boite', '10-7', 'Dans la boîte à gants',
+    p('Eight verbs do almost all the work. Keep this page in the glove compartment.'),
+    grid(['', 'que je', 'que nous'], '1fr 1fr 1.15fr', [['*être*', '*sois*', '*soyons*'], ['*avoir*', '*aie*', '*ayons*'], ['*aller*', '*aille*', '*allions*'], ['*faire*', '*fasse*', '*fassions*'], ['*pouvoir*', '*puisse*', '*puissions*'], ['*savoir*', '*sache*', '*sachions*'], ['*prendre*', '*prenne*', '*prenions*'], ['*venir*', '*vienne*', '*venions*']]),
+    signs(
+      info('For almost all the others: *ils **boiv**ent* → *que je **boiv**e*; *ils **finiss**ent* → *que je **finiss**e*.'),
+      info('With *-er* verbs, *je, tu, il, ils* do not change at all: *il faut que je **parle***.'),
+    )),
+  ex('boite', {
+    kind: 'type', title: 'Avant de repartir', how: 'Write the verb in the subjunctive.',
+    items: [
+      { q: 'Il faut que je ___ de l’essence.', verb: 'prendre', answers: ['prenne'], why: '*Que je **prenne***, with two *n*.' },
+      { q: 'Je voudrais que tu ___ attention.', verb: 'faire', answers: ['fasses'], why: '*Que tu **fasses***.' },
+      { q: 'Il est tard, il faut qu’on y ___ !', verb: 'aller', answers: ['aille'], why: '*Qu’on y **aille***.' },
+      { q: 'C’est bien que vous ___ là.', verb: 'être', answers: ['soyez'], why: '*Que vous **soyez***, with no *i* after the *y*.' },
+      { q: 'J’ai peur qu’il ___ froid.', verb: 'avoir', answers: ['ait'], why: '*Qu’il **ait***, with a *t*.' },
+      { q: 'Appelle-la pour qu’elle ___ nous rejoindre.', verb: 'pouvoir', answers: ['puisse'], why: '*Qu’elle **puisse***.' },
+      { q: 'Je ne pense pas qu’ils ___ conduire.', verb: 'savoir', answers: ['sachent'], why: '*Qu’ils **sachent***.' },
+    ],
+  }),
+  cafe({
+    en: 'A light in the fog, a door, a stove. “Another one of you?” says Nils. Mado’s great-aunt’s granddaughter says yes.',
+    rows: [
+      { say: f('Faut que j’y aille !', 'I must be off!'), full: 'Il faut que j’y aille.', reg: 'everywhere', d: 'The most useful subjunctive of all: it ends a party in one second.' },
+      { say: m('Ça m’étonnerait qu’il vienne.', 'I doubt he’ll come.'), full: 'Je doute qu’il vienne.', reg: 'everywhere' },
+      { say: m2('Qu’il se débrouille !', 'Let him sort it out!'), full: 'Il doit se débrouiller seul.', reg: 'everywhere', d: '*Que* and a subjunctive: an order to somebody who is not there.' },
+      { say: f('Après qu’il soit parti, j’ai ri.', 'After he left, I laughed.'), full: 'Après qu’il est parti, j’ai ri.', reg: 'careful', d: 'Almost everybody says *soit* here, on the radio too. The rule still says *est*.' },
+    ],
+    note: 'A fact, said as a fact: **indicative**. A wish, a feeling, a judgement, a doubt: **subjunctive**. Only one person: **infinitive**.',
+  }),
+  ex('message', {
+    kind: 'spot', title: 'Inès n’a plus de batterie', how: 'Her last message, on Nils’s phone. Six verbs are wrong.', mistakes: 6, miss: 'This verb is right. What stands before *que*: a fact, or some fog?',
+    text: [
+      'Salut Léa ! J’espère que tu [ailles=>vas|*Espérer que*: indicative.] bien. Il faut que je te [dis=>dise|A need: subjunctive.] tout. On est dans le brouillard, et Nils a peur qu’il y [a=>ait|A fear: subjunctive.] des loups.',
+      'Moi, je pense qu’il (a|Right: *penser que*, with a yes.) faim. Je ne crois pas qu’on [est=>soit|*Ne pas croire que*: subjunctive.] perdus, mais je veux [que j’arrive=>arriver|One person: the infinitive.] avant la nuit.',
+      'On attend que la vache [part=>parte|*Attendre que*: subjunctive.]. Je t’appelle dès que je (peux|Right: *dès que* keeps its lights on.). Bises',
+    ],
+  }),
+  game('brouillard', 'Le brouillard', 'Ten veils of fog. Each right verb lifts one of them. What is behind?', 10, {
+    rounds: [
+      { q: 'Il faut que tu ___ attention.', opts: ['fais', 'fasses', 'faire'], ok: 'fasses', ...f2('Il faut que tu fasses attention.', 'You must be careful.'), why: 'A need, and *que*.' },
+      { q: 'Je sais qu’il ___ tard.', opts: ['est', 'soit', 'être'], ok: 'est', ...m('Je sais qu’il est tard.', 'I know it is late.'), why: 'A fact.' },
+      { q: 'J’ai peur qu’on ___ en retard.', opts: ['est', 'être', 'soit'], ok: 'soit', ...f('J’ai peur qu’on soit en retard.', 'I am afraid we will be late.'), why: 'A fear.' },
+      { q: 'Nous voulons ___ avant la nuit.', opts: ['arrivions', 'arriver', 'arrivons'], ok: 'arriver', ...m2('Nous voulons arriver avant la nuit.', 'We want to arrive before night.'), why: 'One person, no *que*: the infinitive.' },
+      { q: 'J’espère qu’elle ___ bientôt.', opts: ['viendra', 'vienne', 'venir'], ok: 'viendra', ...m('J’espère qu’elle viendra bientôt.', 'I hope she will come soon.'), why: '*Espérer que* has its lights on.' },
+      { q: 'Je ne crois pas qu’il ___ raison.', opts: ['a', 'avoir', 'ait'], ok: 'ait', ...f('Je ne crois pas qu’il ait raison.', 'I don’t think he is right.'), why: '*Ne pas croire que*: a doubt.' },
+      { q: 'Mange quelque chose avant de ___.', opts: ['pars', 'partes', 'partir'], ok: 'partir', ...m2('Mange quelque chose avant de partir.', 'Eat something before you leave.'), why: 'One person: *avant de* and the infinitive.' },
+      { q: 'Reste là jusqu’à ce que je ___.', opts: ['revienne', 'reviens', 'revenir'], ok: 'revienne', ...f2('Reste là jusqu’à ce que je revienne.', 'Stay there until I come back.'), why: 'I am not back yet.' },
+      { q: 'On part dès que tu ___ prêt.', opts: ['sois', 'es', 'être'], ok: 'es', ...f('On part dès que tu es prêt.', 'We leave as soon as you are ready.'), why: '*Dès que* keeps its lights on.' },
+      { q: 'C’est dommage que vous ne ___ pas rester.', opts: ['pouvez', 'pouvoir', 'puissiez'], ok: 'puissiez', ...m2('C’est dommage que vous ne puissiez pas rester.', 'It is a pity you cannot stay.'), why: 'A judgement.' },
+    ],
+  }),
+  point,
+);

@@ -1,0 +1,11 @@
+/* « Le code de la grammaire »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-route {
+  --cloth: #45464a; --cloth-dark: #2b2c30; --cloth-light: #5e6066; --cloth-lit: #66686e;
+  --ribbon: #ffc400; --ribbon-dark: #8a5a00;
+}
+.bk-room, .bk-progress { --g1: #0b4ea2; --g2: #b5121b; --g3: #00663f; --g4: #8a4b00; --g5: #5b2d8f; --g6: #2c2f36; }
+.bk-room.is-route {
+  --paper: #fff; --paper-lit: #fff; --paper-low: #f4f5f5; --card: #fff; --line: #d5d9dc; --line-2: #d5d9dc; --line-3: #aab0b6; --folio: #4a4f57;
+  --slot: #f1f2f2; --edge: #fafafa; --edge-low: #c6cacd; --ink: #17191d; --ink-2: #4a4f57; --rule: #aab0b6; --pencil: #4a4f57;
+}
+.cg-sign-t { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.02em; }

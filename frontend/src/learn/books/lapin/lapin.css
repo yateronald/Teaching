@@ -1,0 +1,197 @@
+/* « Poser un lapin »: what only this book has. Prefix: xp-. The cloth, the paper and the six
+   inks are in art/cover.css. */
+
+/* ── The inks of each chapter: the one that leads, and the one that answers ── */
+.xp-c1 { --xa: #d0321a; --xal: #ffd8cd; --xb: #ffc42e; --xbl: #fff0c0; }
+.xp-c2 { --xa: #1d7a46; --xal: #cdead3; --xb: #ffb938; --xbl: #ffeec8; }
+.xp-c3 { --xa: #3f45b0; --xal: #d9dcf8; --xb: #ff9a3d; --xbl: #ffe5c9; }
+.xp-c4 { --xa: #c0266a; --xal: #fbd5e4; --xb: #7fcbe6; --xbl: #dbf1f9; }
+.xp-c5 { --xa: #00708a; --xal: #c9e7ee; --xb: #ffd13b; --xbl: #fff3c6; }
+.xp-c6 { --xa: #94590a; --xal: #f4e3c5; --xb: #ffc42e; --xbl: #fff0c0; }
+/* In the chapter of the colours, every expression has its own. */
+.xp-n51 { --xa: #2c3566; --xal: #dde2f2; --xb: #fff0b8; --xbl: #f1f3fa; } .xp-n52 { --xa: #363d4d; --xal: #d5d9e1; --xb: #aab2c1; --xbl: #ebedf1; }
+.xp-n53 { --xa: #8f5d00; --xal: #fff0a8; --xb: #ffd21f; --xbl: #fff8d6; } .xp-n54 { --xa: #c8201c; --xal: #ffd3cb; --xb: #ff8d78; --xbl: #ffe9e4; }
+.xp-n55 { --xa: #1f5fbf; --xal: #cfe2fb; --xb: #8fcaf5; --xbl: #e9f4fd; } .xp-n56 { --xa: #c4316f; --xal: #ffd7e6; --xb: #ff9dc0; --xbl: #ffeef5; }
+.xp-n57 { --xa: #2c7d32; --xal: #d2edce; --xb: #bfe063; --xbl: #eff8dc; } .xp-n58 { --xa: #56617a; --xal: #e4e8f0; --xb: #bfcadd; --xbl: #f6f7fa; }
+.xp-n59 { --xa: #5d6676; --xal: #dfe3e9; --xb: #aeb6c3; --xbl: #f0f2f5; } .xp-n60 { --xa: #7a3fa0; --xal: #ecdcf6; --xb: #ffc42e; --xbl: #fff0c0; }
+.xp-c7 { --xa: #d0321a; --xal: #ffd8cd; --xb: #86cfcf; --xbl: #dcf2f1; }
+.xp-c8 { --xa: #1d7a46; --xal: #cdead3; --xb: #ff9c89; --xbl: #ffe2db; }
+.xp-c9 { --xa: #3f45b0; --xal: #d9dcf8; --xb: #ff9fb5; --xbl: #ffe4eb; }
+.xp-c10 { --xa: #c0266a; --xal: #fbd5e4; --xb: #ffb52e; --xbl: #ffecc6; }
+.xp-c11 { --xa: #00708a; --xal: #c9e7ee; --xb: #ff8f73; --xbl: #ffe1d8; }
+
+/* The skins stay skins when a drawing has lost its inks: only the line is left. */
+.xp-print.is-line, .is-line > .xp-print { --xa: #fff; --xal: #fff; --xb: #fff; --xbl: #fff; --xg: #fff; --xc: #fff; --xm: #fff; --xr: #fff; --xu: #fff; --xv: #fff; --s1: #fff; --s2: #fff; --s3: #fff; --s4: #fff; }
+
+/* ── The page ─────────────────────────────────────────────────────────────── */
+.xp-page {
+  --soft: #4a546e; --fill: transparent; --serif: Georgia, 'Noto Serif', serif;
+  position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; container-type: size;
+  display: flex; flex-direction: column; gap: .9em; padding: 0 2em 2.9em;
+  color: var(--xk); background: var(--xp); font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; line-height: 1.42;
+}
+.xp-page.on-a { background: var(--xa); color: #fff; --soft: #fff; } .xp-page.on-al { background: var(--xal); } .xp-page.on-b { background: var(--xb); --soft: #2b3552; } .xp-page.on-bl { background: var(--xbl); }
+.is-single .xp-page { padding: 0 1.15em 2.4em; gap: .7em; }
+.xp-print { display: block; width: 100%; height: 100%; overflow: visible; }
+.xp-page :is(svg.xp-lapin, svg.xp-ear) { display: inline-block; }
+.bk-room .xp-page :is(b, em, i) { color: inherit; font-style: normal; } .bk-room .xp-page b { font-weight: 700; } .bk-room .xp-page em { font-weight: 700; } .bk-room .xp-page i { font-weight: inherit; }
+.bk-room .xp-page :is(ul, ol) { list-style: none; }
+.bk-room .xp-page s { text-decoration-thickness: .12em; text-decoration-color: var(--xa); }
+.xp-page button { touch-action: manipulation; }
+.xp-page button:focus-visible { outline: .2em solid currentColor; outline-offset: .12em; }
+.bk-sheet:has(.xp-page) > .bk-folio { color: var(--xk); font: 700 .86em 'Plus Jakarta Sans', sans-serif; z-index: 1; }
+.bk-sheet:has(.on-a, .is-dark) > .bk-folio { color: #fff; } .bk-sheet:has(.xp-expr.is-light) > .bk-folio { color: var(--xk); }
+/* On a phone the number stands in the middle, often on the drawing: it has an edge of its own. */
+.is-single .bk-sheet:has(.xp-expr.is-foot) > .bk-folio { color: var(--xk); -webkit-text-stroke: .34em #fff; paint-order: stroke fill; } .bk-sheet:has(.xp-bookplate, .xp-is-foot-dark) > .bk-folio { display: none; }
+.xp-soft { color: var(--soft); }
+.bk-room .xp-btn { flex: none; align-self: flex-start; min-height: 2.75em; padding: .55em 1.4em; background: var(--xk); color: #fff; font-weight: 700; font-size: 1.02em; text-align: center; transition: background .15s; }
+.bk-room .xp-btn.is-plain { background: transparent; color: var(--xk); box-shadow: inset 0 0 0 .15em var(--xk); }
+.bk-room .xp-btn:disabled { opacity: .45; }
+@media (hover: hover) { .bk-room .xp-btn:not(:disabled):hover { background: var(--xa); color: #fff; box-shadow: none; } }
+.xp-buttons { display: flex; flex-wrap: wrap; gap: .6em; }
+.bk-room .xp-link { color: inherit; font-weight: 600; font-size: .96em; line-height: 1.3; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: .09em; padding: .5em 0; text-align: left; }
+.bk-room .xp-say { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; vertical-align: -.36em; color: inherit; }
+.xp-ear { width: 1em; height: 1em; } .bk-room .xp-say .xp-ear { width: .9em; height: .9em; }
+.is-on > .xp-ear .xp-ear-far { animation: xp-ear .5s infinite alternate; } @keyframes xp-ear { from { opacity: .1; } }
+/* The big figures: their ink has slipped a little. */
+.xp-no { position: relative; font-weight: 800; letter-spacing: -.055em; line-height: .8; color: transparent; -webkit-text-stroke: .035em var(--xk); text-shadow: .035em .03em 0 var(--xno, var(--xa)); font-feature-settings: 'lnum'; }
+.on-b .xp-no { --xno: var(--xp); } .on-a .xp-no { --xno: var(--xb); }
+
+/* ── An expression ────────────────────────────────────────────────────────── */
+.xp-expr { gap: 0; padding: 0 !important; }
+.xp-art { flex: 1 1 0; min-height: 13em; overflow: hidden; }
+.xp-text { flex: none; padding: 1.1em 2.2em 0; display: flex; flex-direction: column; gap: .72em; }
+.is-left .xp-text { padding-right: 2.4em; } .is-right .xp-text { padding-left: 2.4em; }
+.xp-expr.is-top .xp-text, .xp-expr.is-band .xp-text:last-child { padding-bottom: 2.9em; } .xp-expr.is-foot .xp-text { padding-top: 1.9em; padding-bottom: .6em; }
+.is-single .xp-text { padding: .85em 1.2em 0; gap: .6em; } .is-single .xp-expr.is-top .xp-text { padding-bottom: 2.4em; } .is-single .xp-expr.is-foot .xp-text { padding-top: 2em; } .is-single .xp-art { min-height: 11em; }
+.xp-title { display: flex; align-items: flex-start; gap: .95em; } .xp-title > div { flex: 1; min-width: 0; }
+.xp-title .xp-no { font-size: 4.5em; min-width: .62em; }
+.xp-page.xp-page h3 { font-family: inherit; font-weight: 800; letter-spacing: -.03em; font-size: 2.1em; line-height: 1.04; color: inherit; text-wrap: balance; }
+.xp-whole { white-space: nowrap; } .xp-page h3 small { margin-left: .3em; font-size: .5em; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.xp-page h3 .xp-say { font-size: .62em; }
+.bk-room .xp-page .xp-lit { margin-top: .38em; font-size: .98em; color: var(--soft); line-height: 1.35; } .xp-lit b { margin-right: .6em; }
+.bk-room .xp-page .xp-lit b { display: inline-block; font-size: .94em; padding: .05em .5em; background: var(--xk); color: #fff; }
+.xp-mean { display: block; font-size: 1.2em; font-weight: 700; line-height: 1.32; text-wrap: pretty; }
+.bk-room .xp-veil { position: relative; width: 100%; text-align: left; color: var(--xk); overflow: hidden; min-height: 2.8em; }
+.xp-veil > span { visibility: hidden; } .bk-room .xp-page .xp-veil em { position: absolute; inset: 0; display: grid; place-items: center start; padding-left: .9em; font-weight: 700; background: radial-gradient(circle, var(--xk) .09em, #0000 .11em) 0 0 / .5em .5em, var(--xp); }
+.bk-room .xp-page .xp-veil em { box-shadow: inset 0 0 0 .13em var(--xk); text-decoration: underline; text-underline-offset: .2em; background: var(--xp); }
+.xp-ex { display: flex; flex-direction: column; gap: .5em; }
+.xp-ex :is(li > span, li > button) { display: block; font-family: var(--serif); font-size: 1.17em; line-height: 1.3; font-weight: 500; text-align: left; color: inherit; }
+/* The button takes the room kept after the last word: it never goes to a line of its own. */ .xp-ex button > span { padding-right: 1.25em; } .xp-ex .xp-ear { vertical-align: -.12em; width: .85em; height: .85em; margin-left: -.85em; } .xp-ex small { display: block; font-size: .95em; color: var(--soft); line-height: 1.35; }
+.xp-ex button:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .06em; }
+.xp-notes { display: flex; flex-direction: column; gap: .35em; font-size: .93em; line-height: 1.42; } .bk-room .xp-page .xp-notes em { font-family: var(--serif); font-size: 1.08em; font-weight: 600; } .bk-room .xp-page .xp-notes em b { font-weight: 700; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .16em; } .xp-notes strong { font-weight: 800; }
+.xp-tools { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.bk-room .xp-know { display: inline-flex; align-items: center; gap: .5em; min-height: 2.6em; font-weight: 700; color: inherit; }
+.xp-lapin { width: 1.65em; height: 2em; } .xp-lapin.is-on { --fill: var(--xb); } .on-b .xp-lapin.is-on, .on-a .xp-lapin.is-on { --fill: #fff; } .on-a .xp-lapin.is-on { color: var(--xk); }
+.xp-know .xp-lapin { flex: none; transition: transform .25s; } .xp-know.is-on .xp-lapin { transform: rotate(-8deg) scale(1.12); }
+
+/* ── The opening picture ──────────────────────────────────────────────────── */
+.xp-plate { padding: 0 !important; gap: 0; }
+.xp-plate-art { flex: 1 1 0; min-height: 0; overflow: hidden; border-bottom: .22em solid var(--xk); }
+.xp-plate-text { flex: none; display: flex; gap: 1.1em; align-items: flex-start; padding: 1.3em 2em 2.9em; } .is-single .xp-plate-text { padding: 1em 1.2em 2.3em; }
+.xp-plate-text .xp-no { font-size: 7em; } .is-single .xp-plate-text .xp-no { font-size: 5.4em; }
+.xp-page.xp-page h2 { font-family: inherit; font-weight: 800; letter-spacing: -.035em; font-size: 2.7em; line-height: 1; color: inherit; } .is-single .xp-page h2 { font-size: 2.25em; }
+.xp-plate-text p[lang] { margin-top: .55em; font-family: var(--serif); font-size: 1.15em; line-height: 1.3; } .bk-room .xp-plate-text p.xp-soft { margin-top: .3em; font-size: .96em; }
+
+/* ── The games ────────────────────────────────────────────────────────────── */
+.xp-game { gap: .75em; }
+.xp-head { flex: none; padding-top: 1.7em; } .is-single .xp-head { padding-top: 1.05em; }
+.xp-page.xp-page .xp-head h3 { font-size: 1.9em; } .bk-room .xp-page .xp-head p { margin-top: .25em; color: var(--soft); line-height: 1.38; }
+.xp-frame { flex: 1 1 0; min-height: 10em; margin: 0 -2.4em; overflow: hidden; border-block: .2em solid var(--xk); } .is-single .xp-frame { margin: 0 -1.2em; min-height: 9em; }
+.bk-room .xp-page .xp-ask { flex: none; font-size: 1.35em; font-weight: 700; line-height: 1.24; min-height: 1.3em; } .xp-ask small { display: block; font-size: .72em; font-weight: 500; color: var(--soft); }
+.xp-ask u { text-decoration: none; border-bottom: .12em solid var(--xk); } .xp-ask u.is-set { border: 0; box-shadow: inset 0 -.4em 0 var(--xb); }
+.bk-room .xp-page .xp-why { min-height: 2.7em; font-size: .97em; line-height: 1.38; }
+.xp-answers { flex: none; display: grid; gap: .5em; }
+.bk-room .xp-answers button { min-height: 2.75em; padding: .5em .9em; text-align: left; font-weight: 600; font-size: 1.04em; line-height: 1.28; color: var(--xk); background: var(--xp); box-shadow: inset 0 0 0 .14em var(--xk); }
+.bk-room .xp-answers.is-close button { min-height: 2.6em; font-size: .98em; } .xp-answers.is-close { gap: .4em; }
+@media (hover: hover) { .bk-room .xp-answers button:not(:disabled):hover { background: var(--xbl); } }
+.bk-room .xp-page .is-good:is(button, div) { background: var(--xb); color: var(--xk); } .bk-room .xp-answers button.is-good { font-weight: 800; }
+.bk-room .xp-page button.is-bad { color: var(--soft); box-shadow: inset 0 0 0 .1em var(--line-2, #c9cdd8); text-decoration: line-through; }
+.xp-foot { flex: none; } .xp-warren { display: flex; gap: .3em; } .xp-warren .xp-lapin { width: 1.45em; height: 1.75em; } .xp-warren .xp-lapin.is-on { animation: xp-pop .35s; } @keyframes xp-pop { 40% { transform: translateY(-.35em) rotate(-8deg); } }
+.is-right .xp-foot { padding-left: 0; } .is-left .xp-foot { padding-left: 1.6em; }
+.xp-over { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 1em; justify-content: center; }
+.bk-room .xp-bravo { font-size: 1.15em; } .bk-room .xp-page .xp-bravo b { font-size: 1.5em; font-weight: 800; margin-right: .3em; }
+.xp-gallery { flex: 0 1 auto; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: .9em .8em; } .xp-gallery div { aspect-ratio: 1.25; overflow: hidden; box-shadow: 0 0 0 .14em var(--xk); } .xp-gallery span { display: block; margin-top: .5em; font-weight: 700; font-size: .95em; line-height: 1.22; }
+
+.xp-scene { flex: 1 1 0; min-height: 0; margin: 0 -2.4em; overflow: hidden; border-block: .2em solid var(--xk); container-type: size; display: grid; place-items: center; } .is-single .xp-scene { margin: 0 -1.2em; }
+.xp-scene-in { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+.bk-room .xp-spot { position: absolute; border-radius: 50%; background: none; } .bk-room button.xp-spot.is-bad { box-shadow: none; }
+@media (hover: hover) { .bk-room button.xp-spot:not(:disabled):hover { box-shadow: 0 0 0 .16em var(--xk); } }
+.xp-spot.is-found { box-shadow: 0 0 0 .3em #fff, 0 0 0 .5em var(--xk); animation: xp-ring .4s; } @keyframes xp-ring { from { transform: scale(1.35); } }
+.xp-find .xp-ask { min-height: 2.6em; }
+
+.xp-cards { flex: 1 1 0; min-height: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: .6em; } .xp-cards :is(div, button) { width: 100%; height: 100%; overflow: hidden; box-shadow: 0 0 0 .16em var(--xk); } .xp-cards li { min-height: 0; }
+.bk-room .xp-cards button { display: grid; place-items: center; background: var(--xb); color: var(--xk); } .xp-cards .xp-lapin { width: 2.6em; height: 3.1em; --fill: #fff; } .xp-cards div.is-bad .xp-print { opacity: .35; } .xp-cards div.is-good { box-shadow: 0 0 0 .4em var(--xk); }
+
+.xp-strip { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: .6em; } .xp-strip li { min-height: 0; display: flex; flex-direction: column; box-shadow: 0 0 0 .14em var(--xk); background: var(--xp); } .xp-strip li > div { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.xp-strip p { flex: none; padding: .4em .6em; min-height: 2.6em; font-weight: 600; font-size: .92em; line-height: 1.25; border-top: .14em solid var(--xk); } .xp-strip small { display: none; } .is-over .xp-strip small { display: block; font-weight: 500; color: var(--soft); }
+.xp-film { flex: none; display: flex; gap: .4em; } .xp-film li { flex: 1; height: 2.9em; overflow: hidden; box-shadow: 0 0 0 .1em var(--xk); } .xp-film .is-now { box-shadow: 0 0 0 .26em var(--xk); }
+.bk-room .xp-page .xp-before { flex: none; min-height: 1.35em; font-family: var(--serif); font-size: 1.02em; line-height: 1.3; color: var(--soft); }
+
+.xp-paint .is-poured .xp-print { --xa: var(--p1); --xal: var(--p2); --xb: var(--p1); --xbl: var(--p2); --s1: #fff; --s2: #fff; --s3: #fff; --s4: #fff; --xc: #fff; --xr: var(--p1); --xu: var(--p1); --xv: var(--p1); --xm: var(--p2); }
+.xp-things, .xp-pots { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(5em, 1fr)); gap: .6em; }
+.bk-room :is(.xp-things, .xp-pots) button { display: grid; justify-items: center; gap: .2em; padding: .5em .3em .55em; font-weight: 700; font-size: .98em; line-height: 1.15; color: var(--xk); background: var(--xp); box-shadow: inset 0 0 0 .14em var(--xk); } .xp-things .xp-print { width: 4.4em; height: 4.4em; } .xp-pots svg { width: 3.4em; height: 3.1em; }
+.xp-solved { display: grid; gap: .8em; } .bk-room .xp-page .xp-solved b { display: block; font-size: 1.12em; font-weight: 800; }
+/* Ten answers on the page of a phone: closer together, and in French only on a low one. */
+@media (max-width: 600px) { .xp-solved { gap: .42em; } .bk-room .xp-page .xp-solved b { font-size: 1em; line-height: 1.2; } .xp-solved small { display: block; line-height: 1.25; } }
+@media (max-width: 600px) and (max-height: 765px) { .xp-solved { gap: .6em; } .xp-solved small { display: none; } }
+.xp-reels { flex: none; display: grid; grid-template-columns: 1.2fr .8fr 1.2fr; box-shadow: 0 0 0 .18em var(--xk); } .bk-room .xp-reels button { padding: .5em .2em; text-align: center; color: var(--xk); background: var(--xp); line-height: 1.3; } .xp-reels button + button { border-left: .18em solid var(--xk); }
+.bk-room .xp-page .xp-reels b { display: block; font-size: 1.3em; font-weight: 800; padding: .25em 0; } .xp-reels i { display: block; font-size: .92em; color: var(--soft); opacity: .75; }
+
+/* ── The end of a chapter ─────────────────────────────────────────────────── */
+.xp-sheet { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: .55em; } .xp-sheet li { min-height: 0; } .xp-sheet li:nth-child(10) { grid-column: 2; } .is-single .xp-sheet { grid-template-columns: 1fr 1fr; } .is-single .xp-sheet li:nth-child(10) { grid-column: auto; }
+.bk-room .xp-sheet button { position: relative; width: 100%; height: 100%; min-height: 0; display: block; overflow: hidden; text-align: left; box-shadow: inset 0 0 0 .13em var(--xk); color: var(--xk); }
+.xp-sheet svg { overflow: hidden; position: absolute; inset: .13em; width: calc(100% - .26em); height: calc(100% - .26em); } .bk-room .xp-page .xp-sheet b { position: absolute; left: 0; top: 0; min-width: 1.6em; padding: .1em .35em; font-weight: 800; text-align: center; background: var(--xk); color: #fff; }
+.xp-todo ul { display: flex; flex-wrap: wrap; gap: 0 1.2em; } .bk-room .xp-page .xp-todo p { font-weight: 700; }
+
+/* ── The first pages, and the last one ────────────────────────────────────── */
+.xp-bookplate { padding: 0 !important; } .xp-bookplate > svg { position: absolute; inset: 0; } .xp-bookplate label { position: absolute; left: 12%; right: 12%; bottom: 13%; display: grid; gap: .5em; padding: 1.3em 1.4em 1.2em; background: var(--xp); box-shadow: 0 0 0 .2em var(--xk); }
+.xp-bookplate label span { font-weight: 800; font-size: 1.5em; letter-spacing: -.02em; } .bk-room .xp-bookplate input { width: 100%; font: 500 1.4em/1.3 var(--serif); color: var(--xk); background: none; border: 0; border-bottom: .1em solid var(--xk); padding: .2em 0; outline: none; } .xp-bookplate input::placeholder { color: #6a7389; } .xp-bookplate input:focus { border-bottom-width: .2em; } .xp-bookplate small { font-size: 1.04em; color: var(--soft); }
+/* On a phone the card would hide the face: the rabbit looks over it. */
+.is-single .xp-bookplate > svg { inset: auto 0 21%; height: 79%; } .is-single .xp-bookplate label { bottom: 9%; }
+.xp-titlepage { padding: 0 !important; } .xp-titlepage > div:first-child { flex: none; padding: 3em 2.4em 0; display: grid; gap: .8em; } .is-single .xp-titlepage > div:first-child { padding: 1.6em 1.3em 0; }
+.xp-page.xp-titlepage h2 { font-size: 5.6em; line-height: .88; letter-spacing: -.055em; color: var(--xa); } .is-single .xp-titlepage h2 { font-size: 4.3em; } .xp-titlepage h2 span { display: block; white-space: nowrap; }
+.xp-under { font-weight: 800; font-size: 1.3em; line-height: 1.2; }
+.xp-low { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.xp-contents { padding: 0 !important; } .xp-contents nav { height: 100%; display: flex; flex-direction: column; } .xp-contents .xp-head { padding: 1.7em 2.2em 1em; } .is-single .xp-contents .xp-head { padding: 1em 1.2em .8em; }
+.xp-contents nav { padding-bottom: 2.1em; box-sizing: border-box; } .xp-contents li:last-child { border-bottom: .16em solid var(--xk); } .xp-contents ol { flex: 1 1 0; min-height: 0; display: grid; grid-auto-rows: 1fr; padding-bottom: 0 !important; } .xp-contents li { background: var(--xal); border-top: .16em solid var(--xk); } .xp-contents li.is-b { background: var(--xb); }
+.bk-room .xp-contents button { width: 100%; height: 100%; min-height: 0; display: flex; align-items: center; gap: .9em; padding: 0 2.2em; text-align: left; color: var(--xk); } .is-single .xp-contents button { padding: 0 1.2em; }
+.xp-contents strong { width: 1.35em; font-weight: 800; font-size: 1.9em; letter-spacing: -.05em; line-height: 1; } .xp-contents button > span:first-of-type { flex: 1; min-width: 0; line-height: 1.2; } .bk-room .xp-page.xp-contents b { display: block; font-weight: 800; font-size: 1.14em; letter-spacing: -.01em; } .xp-contents small { font-size: .92em; } .xp-contents em { min-width: 2em; text-align: right; } .xp-contents .xp-lapin { width: 1.3em; height: 1.6em; --fill: #fff; }
+.bk-sheet:has(.xp-contents) > .bk-folio { display: none; }
+@media (hover: hover) { .xp-contents button:hover b { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .18em; } }
+.xp-guide li p { font-size: .94em; line-height: 1.36; } .xp-guide ul { flex: 1 1 0; min-height: 0; display: grid; grid-auto-rows: 1fr; gap: .8em; } .xp-guide li { min-height: 0; display: flex; gap: 1em; align-items: center; } .xp-guide li > div { flex: none; width: 7.6em; height: 100%; overflow: hidden; box-shadow: 0 0 0 .16em var(--xk); } .is-single .xp-guide li > div { width: 6em; } .bk-room .xp-page.xp-guide li b { display: block; font-size: 1.2em; font-weight: 800; }
+.xp-guide dl { flex: none; display: grid; gap: .3em; font-size: .94em; padding-top: .8em !important; border-top: .16em solid var(--xk); } .xp-guide dl > div { display: grid; grid-template-columns: 9.2em 1fr; gap: .6em; } .xp-guide dt { font-weight: 800; } .is-single .xp-guide dl > div { grid-template-columns: 7.6em 1fr; font-size: .95em; }
+.xp-colophon { padding: 0 !important; } .xp-colophon > div:first-child { padding: 3.4em 2.4em 0; display: grid; gap: 1.1em; } .is-single .xp-colophon > div:first-child { padding: 1.8em 1.3em 0; } .xp-page.xp-colophon h2 { font-size: 5em; } .bk-room .xp-colophon p { font-size: 1.1em; } .bk-room .xp-colophon p.xp-small { font-size: .92em; }
+
+/* ── The paper, its corners and its hollow: white, not cream ──────────────── */
+.is-lapin .bk-sheet.is-left::after { background: linear-gradient(270deg, #16203a4d 0, #16203a1f 3%, #16203a0a 8%, #0000 14%); } .is-lapin .bk-sheet.is-right::after { background: linear-gradient(90deg, #16203a4d 0, #16203a1f 3%, #16203a0a 8%, #0000 14%); }
+.is-lapin .bk-corner.is-right::before { background: linear-gradient(315deg, #aeb4c4 0 49%, #5c667f77 50%, #0000 60%), linear-gradient(135deg, #fff, #dfe2ea); } .is-lapin .bk-corner.is-left::before { background: linear-gradient(225deg, #fff 20%, #cfd3de 48%, #7a839a 50%); }
+.is-lapin .bk-corner::after { background: #e4e7ee; } .is-lapin .bk-corner.is-right::after { background: linear-gradient(135deg, #5c667f 49%, #dfe2ea 72%); }
+/* The pages of the exercises, in the letters of this book. */
+.is-lapin .bk-sheet:not(.is-full) { --wash: #fff0ea; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 500; line-height: 1.4; background: #fff; }
+.is-lapin .bk-sheet:not(.is-full, .has-slip) { background: var(--wash); } .is-lapin .bk-sheet.is-x2 { --wash: #e4f3f6; } .is-lapin .bk-sheet.is-x3 { --wash: #e6f5e9; } .is-lapin .bk-sheet.is-x4 { --wash: #fdebf2; } .is-lapin .bk-sheet.is-x5 { --wash: #eaecfc; } .is-lapin .bk-sheet.is-x6 { --wash: #faf1df; }
+.is-lapin .bk-sheet:not(.is-full) .bk-body { font-size: .965em; } .is-lapin .bk-sheet:not(.is-full) .bk-body [lang=fr]:not(h2, h3) { font-family: Georgia, 'Noto Serif', serif; font-size: 1.04em; } .is-lapin .bk-sheet:not(.is-full) .bk-body [lang=fr] [lang=fr] { font-size: 1em; }
+.is-lapin .bk-sheet:not(.is-full) .bk-running { display: none; }
+.bk-room.is-lapin .bk-sheet:not(.is-full) :is(h2, h3) { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.028em; }
+/* Exercises of one page: short answers go on one line, words to put in order sit close together. */
+.is-lapin .is-spread .bk-choose > div { display: flex; flex-wrap: wrap; gap: 0 1.3em; } .is-lapin .is-spread .bk-order-line { min-height: 1.95em; padding: 0 0 .1em; margin-bottom: .3em; } .is-lapin .is-spread .bk-order-tray button { padding-block: .26em; }
+/* The cards, the trays, the words and the correction: a line and flat ink, no shadow. */
+.is-lapin .bk-sheet .bk-slip { background: var(--wash); border: 0; border-top: .16em solid var(--xk); box-shadow: none; } .is-lapin .bk-slip > span { color: var(--ink-2); font-style: normal; }
+.bk-room.is-lapin .bk-sheet .bk-card-in > p { border: .16em solid var(--xk); box-shadow: none; } .bk-room.is-lapin .bk-trays button { border: .16em solid var(--xk); background: var(--wash); box-shadow: none; }
+.bk-room.is-lapin .bk-bank button, .bk-room.is-lapin .bk-order-tray button { border: .11em solid var(--xk); box-shadow: none; }
+/* Three drawings at the head of an exercise. */
+.xp-band { display: grid; grid-template-columns: repeat(3, 1fr); height: 7.6em; margin: -3.3em -3em .3em; border-bottom: .2em solid var(--xk); } .xp-band > div { overflow: hidden; min-width: 0; } .xp-band > div + div { border-left: .2em solid var(--xk); }
+.is-lapin .bk-body:has(.xp-band) { overflow: visible; } .is-lapin .is-single .bk-piece:has(> .xp-band) { display: none; }
+
+/* ── What moves ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .xp-page:not(.is-still) .xp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: xp-flame 1.6s ease-in-out infinite alternate; }
+  .xp-page:not(.is-still) .xp-bob { animation: xp-bob 3.4s ease-in-out infinite alternate; }
+  .xp-page:not(.is-still) .xp-turn { transform-box: fill-box; transform-origin: 50% 50%; animation: xp-turn 60s linear infinite; }
+  .xp-page:not(.is-still) .xp-twirl { animation: xp-twirl 1.5s linear infinite; } .xp-page:not(.is-still) .xp-twirl.is-back { animation-delay: -.75s; }
+  .xp-page:not(.is-still) .xp-beat { transform-box: fill-box; transform-origin: 50% 55%; animation: xp-beat 1.8s ease-in-out infinite; }
+  .xp-page:not(.is-still) .xp-hug { animation: xp-bob 2.4s ease-in-out infinite alternate; }
+}
+@keyframes xp-twirl { 0%, 100% { transform: none; } 25% { transform: translate(3px, -3px); } 50% { transform: translate(0, -6px); } 75% { transform: translate(-3px, -3px); } } @keyframes xp-beat { 30% { transform: scale(1.07); } 60% { transform: none; } }
+@keyframes xp-flame { from { transform: scale(1, .92) skewX(-3deg); } to { transform: scale(.94, 1.06) skewX(3deg); } } @keyframes xp-bob { to { transform: translateY(4px); } } @keyframes xp-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .xp-page * { animation: none !important; transition: none !important; } }

@@ -1,13 +1,14 @@
 // The toolkit: the hour of the test, the list, the grid, the plan, the mock test.
 import { ticks } from '../../art/geometry';
 import { useNav } from '../../inside/nav';
-import type { Given, Ink, Pair } from '../../inside/types';
+import type { Given, Ink } from '../../inside/types';
 import { typo } from '../../inside/typo';
 import { clearNotes, useDraft, useKept, useNote } from '../../store';
 import { Icon } from '../art/Icons';
 import { slice } from '../art/slice';
 import { messageOf, storyOf, themeOf, topicsOf } from './look';
-import { Clock, DRAWN, STARTED } from './topic';
+import { Clock } from './shared';
+import { DRAWN, STARTED } from './topic';
 
 export interface Slot { name: string; min: number; ink: Ink; fill: string; parts: [number, string][]; what?: string }
 
@@ -34,42 +35,6 @@ export function Clock60({ data }: Given) {
         {s.parts.length > 0 && <div className="bk-hour60-parts">{s.parts.map(([m, what]) => <span key={what} style={{ flexGrow: m }}><b>{m} min</b><small>{what}</small></span>)}</div>}
       </div>
     </div>
-  );
-}
-
-/** Five lines of the list: `arg` says which. */
-export function Checklist({ arg, data }: Given) {
-  const checks = data as Pair[];
-  const [ticked, tick] = useNote('checklist');
-  const on = ticked.split(' ').filter(Boolean);
-  const from = Number(arg) * 5;
-  return (
-    <div className="bk-checks">
-      <ul>{checks.slice(from, from + 5).map(([fr, en], k) => {
-        const id = String(from + k);
-        const is = on.includes(id);
-        return <li key={id}><button type="button" role="checkbox" aria-checked={is} onClick={() => tick((is ? on.filter(x => x !== id) : [...on, id]).join(' '))}><span lang="fr">{typo(fr)}</span><small>{typo(en)}</small></button></li>;
-      })}</ul>
-      {arg === '1' && <p className="bk-small">{on.length} of {checks.length} ticked. <button type="button" className="bk-link" disabled={!on.length} onClick={() => tick('')}>Clear the list for the next text</button></p>}
-    </div>
-  );
-}
-
-const LEVELS: Pair[] = [['acquis', 'mastered'], ['en cours', 'on the way'], ['à travailler', 'to work on']];
-export interface Grid { ink: Ink; name: string; rows: Pair[] }
-export function SelfGrid({ arg, data }: Given) {
-  const g = data as Grid;
-  const [marks, mark] = useNote(`self:${arg}`);
-  const at = marks.split(',');
-  return (
-    <table className={`bk-self is-${g.ink}`}>
-      <thead><tr><th scope="col">{g.name}</th>{LEVELS.map(([fr]) => <th key={fr} scope="col" lang="fr">{fr}</th>)}</tr></thead>
-      <tbody>{g.rows.map(([fr, en], r) => (
-        <tr key={fr}><th scope="row"><span lang="fr">{typo(fr)}</span><small>{typo(en)}</small></th>
-          {LEVELS.map(([level, word], k) => <td key={level}><button type="button" aria-pressed={at[r] === String(k)} aria-label={`${en}: ${word}`} onClick={() => mark([0, 1, 2].map(i => (i === r ? (at[r] === String(k) ? '' : String(k)) : at[i] ?? '')).join(','))} /></td>)}
-        </tr>
-      ))}</tbody>
-    </table>
   );
 }
 
@@ -121,16 +86,6 @@ export function Mock() {
       <p><button type="button" className="bk-link" onClick={draw}>{sure ? 'Yes, wipe my three texts and draw again' : ids.length ? 'Draw three other topics' : 'Draw three topics'}</button>{sure && <button type="button" className="bk-link" onClick={() => setSure('')}>Keep them</button>}</p>
       {ids.length > 0 && <Clock minutes={60} start={start} set={setStart} />}
       <p className="bk-small">Read the three prompts first: 2 minutes. Then 10, 18 and 25 minutes, and 5 to read everything again. When you have finished, mark yourself with the grid of this chapter.</p>
-    </div>
-  );
-}
-export interface SourcesText { list: string[]; note: string }
-export function Sources({ data }: Given) {
-  const { list, note } = data as SourcesText;
-  return (
-    <div className="bk-sources">
-      <ul lang="fr">{list.map(x => <li key={x}>{x}</li>)}</ul>
-      <p className="bk-small">{note}</p>
     </div>
   );
 }

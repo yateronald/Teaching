@@ -1,0 +1,167 @@
+// 5. Nice: a room, and what does not work in it.
+import { at, chapter, ex, fact, facts, game, l, paper, picture, poster, s, said, scene, stage, talk, text, visa, w, words } from './make';
+
+export const NICE = chapter('nice',
+  poster('Une chambre avec vue.', 'In August, everybody wants the same thing: a bed near the sea. Maya booked in June, by e-mail. Joseph has only one wish: to sit on a blue chair and look at the water, as on his poster.'),
+  stage({
+    cells: [['Country', 'la France', 'France'], ['Money', 'l’euro', '€'], ['Check-in', 'à partir de 15 h', 'from three o’clock']],
+    can: ['Choose a place to stay, and book it by e-mail.', 'Compare two rooms: *plus calme, moins chère, la meilleure*.', 'Say that something does not work, and stay polite.', 'Understand the reception desk, and the signs on the doors.'],
+    here: [['le cagnard', 'the burning sun', '*En plein cagnard* is right out in it.'], ['Ça pègue !', 'It’s sticky!', 'In the south only. Elsewhere: *Ça colle !*'], ['la socca', 'a pancake made of chickpea flour'], ['la Prom’', 'the long road beside the sea']],
+    note: ['Je suis assis sur la chaise bleue. Ne me cherchez pas avant ce soir.', 'I am sitting on the blue chair. Do not look for me before tonight.'],
+  }),
+  paper('annonces', {
+    look: 'sejours', fr: 'Où dormir ?', en: 'Three places to stay for the eighteenth of August. Read the small lines: that is where the difference is.',
+    parts: {
+      a: [['Hôtel du Petit-Port', 'Little Harbour Hotel'], ['118 €', '118 euros a night'], ['la nuit, pour deux', 'a night, for two'], ['Chambre double, vue sur la mer', 'Double room with a view of the sea'], ['Climatisation, troisième étage sans ascenseur', 'Air conditioning, third floor without a lift'], ['Petit-déjeuner : 12 € par personne', 'Breakfast: 12 euros a person']],
+      b: [['Chambre d’hôtes Les Citronniers', 'Guest house The Lemon Trees: rooms in somebody’s home'], ['86 €', '86 euros a night'], ['la nuit, petit-déjeuner compris', 'a night, breakfast included'], ['Au calme, dans un jardin sur la colline', 'In a quiet place, in a garden on the hill'], ['Parking gratuit, 30 minutes à pied de la mer', 'Free parking, thirty minutes on foot from the sea'], ['Pas de climatisation', 'No air conditioning']],
+      c: [['Appartement rue Haute', 'Flat, rue Haute'], ['95 €', '95 euros a night'], ['la nuit, trois nuits minimum', 'a night, three nights at least'], ['Cuisine équipée, lave-linge, lit bébé', 'Fitted kitchen, washing machine, baby’s bed'], ['Arrivée à partir de 16 h', 'Arrival from four o’clock'], ['Ménage : 45 € en plus', 'Cleaning: 45 euros more']],
+    },
+  }),
+  ex('annonces', {
+    kind: 'choose', title: 'À chacun son lit', how: 'Four travellers, three places. Send each of them to the right one.',
+    items: [
+      { q: '« On a un bébé, et on fait la cuisine. »', options: [{ text: 'L’hôtel du Petit-Port.', why: 'There is a view, but no kitchen.' }, { text: 'L’appartement rue Haute.', ok: true, why: '*Cuisine équipée, lit bébé*: both are there.' }, { text: 'Les Citronniers.', why: 'Breakfast is included, but you do not cook in somebody else’s home.' }], fr: true },
+      { q: '« J’ai une voiture, et je veux dormir au calme. »', options: [{ text: 'Les Citronniers.', ok: true, why: '*Au calme* and *parking gratuit*. With a car, the hill is no problem.' }, { text: 'L’appartement rue Haute.', why: 'It says nothing about parking, nor about quiet.' }, { text: 'L’hôtel du Petit-Port.', why: 'The harbour is a lively place, and there is no parking in the list.' }], fr: true },
+      { q: '« Je reste une nuit, et je veux voir la mer de mon lit. »', options: [{ text: 'L’appartement rue Haute.', why: '*Trois nuits minimum*: one night is not possible.' }, { text: 'Les Citronniers.', why: 'The sea is half an hour away on foot.' }, { text: 'L’hôtel du Petit-Port.', ok: true, why: '*Vue sur la mer*, and you may stay for one night. The stairs keep you fit.' }], fr: true },
+      { q: '« Trois nuits dans l’appartement, ça fait combien ? »', options: [{ text: '285 euros.', why: 'Three times 95, yes. But read the last line.' }, { text: '330 euros.', ok: true, why: 'Three times 95 is 285, and *le ménage* adds 45.' }, { text: '140 euros.', why: 'That is one night and the cleaning, and one night is not possible.' }], fr: true },
+    ],
+  }),
+  ex('courriel', {
+    kind: 'fill', title: 'Le courriel de Maya', how: 'She books by e-mail. Choose a gap, then the words that go in it.',
+    items: [{
+      text: ['Madame, Monsieur,', 'Je voudrais [réserver une chambre] pour trois nuits, [du 18 au 21 août]. Nous sommes deux, mon grand-père et moi : nous préférons [deux petits lits].', 'Est-ce que le petit-déjeuner [est compris dans le prix] ? Nous arriverons tard, [vers vingt-deux heures].', 'Merci d’avance pour votre réponse. Cordialement, Maya Peeters'],
+      en: ['Dear Sir or Madam,', 'I would like to book a room for three nights, from the 18th to the 21st of August. There are two of us, my grandfather and I: we prefer two single beds.', 'Is breakfast included in the price? We will arrive late, at about ten in the evening.', 'Thank you in advance for your answer. Kind regards, Maya Peeters'],
+      extra: ['depuis trois jours'],
+    }],
+  }),
+  talk('reception', {
+    fr: 'À la réception', en: 'Ten in the evening, two suitcases, one hat. Six questions, and you can go to bed.',
+    rows: [
+      { you: s('Bonsoir, j’ai une réservation au nom de Peeters.', 'Good evening, I have a booking under the name of Peeters.'), they: s('Pour trois nuits, c’est bien ça ?', 'For three nights, is that right?') },
+      { you: s('Oui. C’est à quel étage ?', 'Yes. Which floor is it on?'), they: s('Au troisième, chambre 12.', 'On the third, room 12.') },
+      { you: s('Le petit-déjeuner est compris ?', 'Is breakfast included?', 'f'), they: s('Non, il est à douze euros.', 'No, it is twelve euros.') },
+      { you: s('Le petit-déjeuner est servi à quelle heure ?', 'What time is breakfast served?'), they: s('De sept heures à dix heures.', 'From seven to ten.') },
+      { you: s('Quel est le mot de passe du wifi ?', 'What is the wifi password?'), they: s('Il est au dos de la clé.', 'It is on the back of the key.') },
+      { you: s('On doit libérer la chambre à quelle heure ?', 'What time do we have to leave the room?'), they: s('Avant onze heures, s’il vous plaît.', 'Before eleven, please.') },
+    ],
+  }),
+  words('chambre', {
+    fr: 'Dans la chambre', en: 'What should be there. If it is not, you will need its name.', look: 'tags',
+    words: [
+      w('le lit', 'bed', 'lit'), w('le drap', 'sheet', 'drap'), w('la lampe', 'lamp', 'lampe'), w('la prise', 'socket', 'prise'),
+      w('le cintre', 'coat hanger', 'cintre'), w('la clé', 'key', 'cle'), w('le coffre-fort', 'safe', 'coffre'), w('le volet', 'shutter', 'volet'),
+      w('le balcon', 'balcony', 'balcon'), w('la douche', 'shower', 'douche'), w('le lavabo', 'washbasin', 'lavabo'), w('le robinet', 'tap', 'robinet'),
+      w('la serviette', 'towel', 'serviette'), w('le savon', 'soap', 'savon'), w('le petit-déjeuner', 'breakfast', 'petitdej'),
+    ],
+  }),
+  ex('pieces', {
+    kind: 'sort', title: 'Chambre, ou salle de bains ?', how: 'You are looking for these things. In which room do they belong?', trays: ['Dans la chambre', 'Dans la salle de bains'], fr: true,
+    cards: [
+      { front: 'l’oreiller', back: 'pillow', tray: 0, why: '*L’oreiller* has *oreille*, the ear, in it: you put your ear on it.' },
+      { front: 'le savon', back: 'soap', tray: 1, why: '*Le savon* waits beside the washbasin. One washes one’s hands with it.' },
+      { front: 'la couverture', back: 'blanket', tray: 0, why: '*La couverture* covers you in bed: *couvrir* is to cover.' },
+      { front: 'le lavabo', back: 'washbasin', tray: 1, why: 'In the bathroom *le lavabo*, in the kitchen *l’évier*. Both have a tap.' },
+      { front: 'le cintre', back: 'coat hanger', tray: 0, why: '*Le cintre* hangs in the wardrobe, *l’armoire*, with your shirt on it.' },
+      { front: 'la douche', back: 'shower', tray: 1, why: 'And one says *prendre une douche*, to take a shower.' },
+      { front: 'le coffre-fort', back: 'safe', tray: 0, why: '*Fort* is strong. It is often inside the wardrobe: your passport is happy there.' },
+      { front: 'la serviette de toilette', back: 'towel', tray: 1, why: 'On the table, *une serviette* is a napkin. Say *de toilette* or *de bain* for a towel.' },
+    ],
+  }),
+  text('comparer',
+    { k: 'head', kicker: 'Grammar', text: '*Plus* calme, *moins* cher' },
+    { k: 'p', text: 'To compare two rooms, put a small word before the adjective, and *que* before the second room.' },
+    { k: 'grid', cols: ['', 'Say', 'For example'], widths: '2.4em 6.6em 1fr', rows: [
+      [['+', ''], ['*plus… que*', 'more than'], ['La 12 est *plus* grande *que* la 14.', 'Number 12 is bigger than number 14.']],
+      [['–', ''], ['*moins… que*', 'less than'], ['Elle est *moins* chère *que* l’hôtel.', 'It is cheaper than the hotel.']],
+      [['=', ''], ['*aussi… que*', 'as… as'], ['Le lit est *aussi* dur *que* le mien.', 'The bed is as hard as mine.']],
+      [['1', ''], ['*le plus…*', 'the most'], ['C’est la chambre *la plus* calme.', 'It is the quietest room.']],
+    ] },
+    { k: 'p', text: 'Two words do not play the game. *Bon* becomes *meilleur*, and *bien* becomes *mieux*:' },
+    said(s('Le café est **meilleur** ici.', 'The coffee is better here.'), s('On dort **mieux** sans la télé.', 'One sleeps better without the TV.')),
+    { k: 'keep', items: ['To count things, say *plus de* and *moins de*: *plus de lumière, moins de bruit*.', '*Moins cher* is the everyday “cheaper”. French has no single word for it.'] }),
+  ex('comparer', {
+    kind: 'type', title: 'La 12 ou la 14 ?', how: 'Write one word: *plus, moins, aussi, meilleur, mieux…*',
+    items: [
+      { q: 'La 14 est petite. La 12 est ___ grande.', verb: 'more', answers: ['plus'], why: 'One is small, the other *plus grande*, bigger.' },
+      { q: 'Elle coûte 80 euros, pas 118 : elle est ___ chère.', verb: 'less', answers: ['moins'], why: '80 is less than 118: *moins chère*, cheaper.' },
+      { q: 'Le lit est ___ dur que chez moi : pareil !', verb: 'as', answers: ['aussi'], why: '*Pareil* is “the same”, so *aussi dur que*.' },
+      { q: 'Le café du port est bon, celui-ci est ___.', verb: 'bon, but more', answers: ['meilleur'], why: '*Bon* has its own form: *meilleur*. Nobody says *plus bon*.' },
+      { q: 'On entend la mer : je dors ___ qu’à Paris.', verb: 'bien, but more', answers: ['mieux'], why: '*Mieux* goes with a verb: *je dors bien, je dors mieux*.' },
+      { q: 'De ce balcon, on a la ___ belle vue de la ville.', verb: 'more than all', answers: ['plus'], why: '*La plus belle*: with *la* before it, it beats all the others.' },
+    ],
+  }),
+  picture('vue', {
+    art: 'chambre', fr: 'La chambre 12', en: 'It looks perfect. Joseph has not touched anything yet.',
+    spots: [at(12, 84, 'le volet', 'shutter'), at(66, 98, 'la mer', 'sea'), at(44, 140, 'la télévision', 'television'), at(91, 124, 'la lampe', 'lamp'), at(154, 32, 'la climatisation', 'air conditioning'), at(134, 200, 'le lit', 'bed'), at(262, 76, 'le miroir', 'mirror'), at(262, 146, 'le lavabo', 'washbasin'), at(238, 190, 'la serviette', 'towel')],
+  }),
+  scene('panne', {
+    fr: 'Allô, la réception ?', en: 'Room 12, half past ten in the evening.',
+    lines: [
+      l('hotel', 'Réception, bonsoir.', 'Reception, good evening.'),
+      l('maya', 'Bonsoir. La climatisation ne marche pas.', 'Good evening. The air conditioning does not work.'),
+      l('hotel', 'Vous avez appuyé sur le bouton vert ?', 'Did you press the green button?'),
+      l('maya', 'Oui. Et la lampe ne s’allume plus.', 'Yes. And the lamp no longer comes on.'),
+      l('joseph', 'Et le robinet fuit ! On entend la mer partout.', 'And the tap is leaking! One hears the sea everywhere.'),
+      l('hotel', 'Je suis désolée. Vous voulez une autre chambre ?', 'I am sorry. Would you like another room?'),
+      l('joseph', 'Ah non ! Celle-ci a la meilleure vue.', 'Oh no! This one has the best view.'),
+      l('hotel', 'Alors, je vous envoie quelqu’un tout de suite.', 'Then I’ll send somebody up right away.'),
+    ],
+  }),
+  text('plaintes',
+    { k: 'head', kicker: 'Grammar', text: 'Ça *ne* marche *plus*' },
+    { k: 'p', text: 'You know *ne… pas*: *la douche ne marche pas*. Change the second part, and the “no” changes too.' },
+    { k: 'grid', cols: ['Say', 'It means', 'In room 12'], widths: '5.6em 5.4em 1fr', rows: [
+      [['*ne… plus*', ''], 'no longer', ['La lampe *ne* s’allume *plus*.', 'The lamp no longer comes on.']],
+      [['*pas de*', ''], 'no, not any', ['Il *n’*y a *pas de* savon.', 'There is no soap.']],
+      [['*plus de*', ''], 'no more', ['Il *n’*y a *plus d’*eau chaude.', 'There is no hot water left.']],
+      [['*ne… que*', ''], 'only', ['Il *n’*y a *qu’*un oreiller.', 'There is only one pillow.']],
+    ] },
+    { k: 'p', text: 'To complain and still be loved, say what is wrong, then ask with *pourriez*:' },
+    said(s('Excusez-moi, il y a un problème avec la douche.', 'Excuse me, there is a problem with the shower.'), s('Est-ce que vous pourriez venir voir ?', 'Could you come and have a look?')),
+    { k: 'keep', items: ['*Il manque une serviette*: one towel is missing. The thing comes after the verb.'] }),
+  ex('plaintes', {
+    kind: 'pick', title: 'Il y a un petit problème', how: 'Say exactly what is wrong. Choose the words that finish the sentence.',
+    cards: [
+      { front: 'La boîte est vide : il n’y a ___ savon.', hint: 'there was some', options: ['plus de', 'pas le', 'que du'], ok: 0, why: '*Plus de*: there was some, and it is finished.' },
+      { front: 'Nous sommes deux, et il n’y a ___ une serviette.', hint: 'one, no more', options: ['pas', 'qu’', 'plus'], ok: 1, why: '*Ne… que* is “only”: *il n’y a qu’une serviette*.' },
+      { front: 'Hier la télé marchait. Ce soir, elle ne marche ___.', hint: 'it did before', options: ['pas de', 'que', 'plus'], ok: 2, why: 'It worked yesterday, so *ne… plus*: no longer.' },
+      { front: 'Il fait froid. Est-ce qu’il ___ une couverture ?', hint: 'one is not here', options: ['manque', 'fuit', 'marche'], ok: 0, why: '*Il manque une couverture*: it should be here, and it is not.' },
+      { front: 'Il y a de l’eau partout : le robinet ___.', hint: 'drip, drip', options: ['s’allume', 'fuit', 'sonne'], ok: 1, why: '*Fuir* is to leak, and also to run away. Here, the water runs away.' },
+      { front: 'Est-ce que vous ___ changer les draps, s’il vous plaît ?', hint: 'could you', options: ['pouviez', 'pourriez', 'pourrez'], ok: 1, why: '*Vous pourriez* is “could you”, the polite form for asking.' },
+    ],
+  }),
+  facts('usages', {
+    fr: 'Ce que la clé ne dit pas', en: 'Hotels and flats have rules of their own. Here are the five that surprise people.',
+    items: [
+      fact('escalier', 'C’est au premier étage.', 'It is on the first floor.', 'One floor up! The floor of the street is *le rez-de-chaussée*. In Québec, though, *le premier étage* is often the street floor.'),
+      fact('addition', 'la taxe de séjour', 'the tourist tax', 'A small sum for each person and each night. It is often not in the price you saw, and you pay it at the desk.'),
+      fact('cle', 'la caution', 'the deposit', 'In a rented flat, some money is kept until you leave. If nothing is broken, you get it back: *on vous rend la caution*.'),
+      fact('volet', 'Fermez les volets !', 'Close the shutters!', 'In the south, in summer, the shutters stay closed by day. It is not sad, it is cool: *on garde la fraîcheur*.'),
+      fact('petitdej', 'Vous êtes en demi-pension ?', 'Are you on half board?', 'Breakfast and one meal are in the price. With *pension complète*, both meals are.'),
+    ],
+  }),
+  ex('panneaux', {
+    kind: 'match', title: 'Sur les portes', how: 'Small signs, big misunderstandings. Join each sign to what it means.', start: 'Start with the sign on the left.', wide: true,
+    pairs: [
+      { left: 'Complet', right: 'No rooms left', why: '*Complet* is full: a hotel, a car park or a theatre.' },
+      { left: 'Ne pas déranger', right: 'Do not disturb', why: 'Signs give orders in the infinitive: *ne pas* stays in one piece, before the verb.' },
+      { left: 'Hors service', right: 'Out of order', why: '*Hors* is outside. The lift is “outside of service”: take the stairs.' },
+      { left: 'Réservé à la clientèle', right: 'For guests only', why: '*La clientèle* is all the guests together. The others may not come in.' },
+      { left: 'Sonnez après 23 h', right: 'Ring the bell after eleven', why: '*Sonner* is to ring. After eleven the door is locked, but somebody is there.' },
+      { left: 'Faire la chambre, SVP', right: 'Please clean the room', why: '*Faire la chambre* is to clean it. SVP is *s’il vous plaît*.' },
+    ],
+  }),
+  game('chambre', 'La chambre 12', 'Eight things do not work. Touch what Joseph talks about, or choose what to say on the phone.', 8, {
+    rounds: [
+      { who: 'joseph', fr: 'Tu entends ? Ça goutte, ça goutte… Le robinet fuit !', en: 'Do you hear? Drip, drip… The tap is leaking!', at: 'robinet', word: 'Le robinet ne fuit plus.' },
+      { who: 'hotel', fr: 'Réception, bonsoir. Quel est le problème ?', en: 'Reception, good evening. What is the problem?', at: 'lampe', word: 'Voilà, la lampe s’allume.', pick: ['La lampe est trop chère.', 'La lampe ne s’allume pas.', 'Il manque une lampe.'], ok: 1 },
+      { who: 'joseph', fr: 'Je vois seulement de la neige. Et on est en août !', en: 'All I can see is snow. And it is August!', at: 'tele', word: 'La télé marche.' },
+      { who: 'hotel', fr: 'Il y a un souci dans la salle de bains ?', en: 'Is something wrong in the bathroom?', at: 'serviette', word: 'Voilà une serviette propre.', pick: ['Il manque une serviette.', 'Il y a trop de serviettes.', 'La serviette ne marche pas.'], ok: 0 },
+      { who: 'joseph', fr: 'Trente degrés ! Et cette machine fait du bruit, mais pas de froid.', en: 'Thirty degrees! And this machine makes noise, but no cold air.', at: 'clim', word: 'Ah, de l’air frais !' },
+      { who: 'hotel', fr: 'Vous n’êtes pas content du lit ?', en: 'Are you not happy with the bed?', at: 'drap', word: 'Les draps sont propres.', pick: ['Le lit est cassé.', 'Il n’y a pas de draps.', 'Les draps ne sont pas propres.'], ok: 2 },
+      { who: 'joseph', fr: 'Moi, je dors avec deux oreillers. Il n’y en a qu’un !', en: 'I sleep with two pillows. There is only one!', at: 'oreiller', word: 'Et voilà, deux oreillers.' },
+      { who: 'hotel', fr: 'Et à la fenêtre, qu’est-ce qui se passe ?', en: 'And what is happening at the window?', at: 'volet', word: 'Le volet est réparé.', pick: ['Le volet est cassé.', 'La fenêtre est trop petite.', 'Il n’y a plus de volets.'], ok: 0 },
+    ],
+  }),
+  visa,
+);

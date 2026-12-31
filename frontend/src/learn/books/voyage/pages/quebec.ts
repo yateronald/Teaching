@@ -1,0 +1,167 @@
+// 10. Québec: the body, the doctor, the chemist, and the words of the country.
+import { at, chapter, ex, fact, facts, game, l, paper, picture, poster, s, said, scene, stage, talk, text, visa, w, words } from './make';
+
+export const QUEBEC = chapter('quebec',
+  poster('Du froid, des lumières, un escalier.', 'The oldest part of Québec has a staircase called Casse-Cou, “break-neck”. Joseph found the name very funny. That was at the top. At the bottom, he needed the words of this chapter.'),
+  stage({
+    cells: [['Country', 'le Canada', 'province of Québec'], ['Money', 'le dollar', 'canadien, $'], ['Help', '911 et 811', 'danger, or advice']],
+    can: ['Say what hurts, where, and since when.', 'Ask a chemist for something, and mention an allergy.', 'Understand a doctor’s orders: *ne marchez pas, prenez-en deux*.', 'Read a prescription without a mistake.'],
+    here: [['Allô !', 'Hi!', 'In the street too, not only on the telephone.'], ['Bienvenue !', 'You’re welcome!', 'It answers *merci*.'], ['Il fait frette !', 'It’s freezing!', 'Familiar. Colder than *froid*.'], ['une débarbouillette', 'a face cloth', 'For a hot forehead, for example.']],
+    note: ['J’ai descendu l’escalier Casse-Cou en trois secondes. C’est un record.', 'I came down the Break-Neck Stairs in three seconds. It is a record.'],
+  }),
+  picture('clinique', {
+    art: 'clinique', fr: 'À la clinique', en: 'Three people, nine parts of the body. Joseph is keeping his woolly hat on: his head is fine.',
+    spots: [at(252, 60, 'la tête', 'head'), at(46, 106, 'l’épaule', 'shoulder'), at(127, 122, 'la gorge', 'throat'), at(106, 150, 'le dos', 'back'), at(145, 168, 'la main', 'hand'), at(256, 176, 'le ventre', 'stomach'), at(171, 180, 'le genou', 'knee'), at(160, 212, 'la cheville', 'ankle'), at(178, 228, 'le pied', 'foot')],
+  }),
+  scene('casse-cou', {
+    fr: 'Ça fait mal ?', en: 'The doctor sees three people a day who have come down those stairs too fast.',
+    lines: [
+      l('medecin', 'Où est-ce que vous avez mal ?', 'Where does it hurt?'),
+      l('joseph', 'Partout ! Mais surtout à la cheville.', 'Everywhere! But above all my ankle.'),
+      l('medecin', 'Comment est-ce arrivé ?', 'How did it happen?'),
+      l('maya', 'Il a glissé dans l’escalier Casse-Cou.', 'He slipped on the Casse-Cou stairs.'),
+      l('medecin', 'Il porte bien son nom. Ça fait mal, ici ?', 'It deserves its name. Does it hurt here?'),
+      l('joseph', 'Aïe ! Oui, docteure. Et là. Et là aussi.', 'Ouch! Yes, doctor. And there. And there too.'),
+      l('medecin', 'Rien de cassé. Ne marchez pas pendant trois jours.', 'Nothing broken. Do not walk for three days.'),
+      l('joseph', 'Et le chocolat ? J’ai le droit ?', 'And chocolate? Am I allowed?'),
+    ],
+  }),
+  words('soins', {
+    fr: 'À la pharmacie', en: 'Half of these are in Joseph’s bag. He says that a man of seventy-two must be ready for everything.', look: 'shelf',
+    words: [
+      w('le thermomètre', 'thermometer', 'thermometre'), w('le comprimé', 'tablet', 'comprimes'), w('le sirop', 'cough syrup', 'sirop'), w('les gouttes', 'drops', 'gouttes'),
+      w('le pansement', 'plaster', 'pansement'), w('la bande', 'bandage', 'bande'), w('la crème', 'cream', 'creme'), w('la glace', 'ice', 'glace'),
+      w('la piqûre', 'injection', 'piqure'), w('les mouchoirs', 'tissues', 'mouchoirs'), w('l’ordonnance', 'prescription', 'ordonnance'), w('les béquilles', 'crutches', 'bequilles'),
+      w('le mal de dents', 'toothache', 'dent'), w('le coup de soleil', 'sunburn', 'coupsoleil'), w('la tuque', 'woolly hat', 'tuque'), w('les mitaines', 'mittens', 'mitaines'),
+    ],
+  }),
+  ex('remedes', {
+    kind: 'match', title: 'Contre quoi ?', how: 'Join each trouble to what helps.', start: 'Start with the trouble, on the left.', wide: true,
+    pairs: [
+      { left: 'Je tousse la nuit.', right: 'un sirop', why: '*Tousser* is to cough. *Un sirop contre la toux*: against the cough.' },
+      { left: 'Je me suis coupé le doigt.', right: 'un pansement', why: '*Se couper* is to cut oneself. A clean cut, a plaster.' },
+      { left: 'J’ai le nez qui coule.', right: 'des mouchoirs', why: '“I have the nose that runs”: that is the French for a runny nose.' },
+      { left: 'J’ai les yeux très secs.', right: 'des gouttes', why: '*Sec* is dry. *Des gouttes pour les yeux*: eye drops.' },
+      { left: 'Ma cheville est gonflée.', right: 'de la glace', why: '*Gonflé* is swollen. Ice, through a cloth, never straight on the skin.' },
+      { left: 'J’ai un coup de soleil.', right: 'une crème', why: '*Un coup de soleil*: “a blow from the sun”.' },
+    ],
+  }),
+  text('mal',
+    { k: 'head', kicker: 'Grammar', text: 'J’ai mal *au* dos' },
+    { k: 'p', text: 'In French, one *has pain at* a part of the body. The body does not need *mon* or *ma*: everybody knows whose back it is.' },
+    { k: 'grid', cols: ['J’ai mal…', 'Because we say', 'For example'], widths: '4.6em 6.4em 1fr', rows: [
+      [['*au*', ''], ['*le* dos', ''], ['J’ai mal *au* genou.', 'My knee hurts.']],
+      [['*à la*', ''], ['*la* tête', ''], ['J’ai mal *à la* gorge.', 'I have a sore throat.']],
+      [['*à l’*', ''], ['*l’*épaule', ''], ['J’ai mal *à l’*oreille.', 'My ear hurts.']],
+      [['*aux*', ''], ['*les* dents', ''], ['J’ai mal *aux* yeux.', 'My eyes hurt.']],
+    ] },
+    said(s('J’ai mal à la tête depuis ce matin.', 'I have had a headache since this morning.', 'f'), s('J’ai de la fièvre.', 'I have a temperature.', 'f')),
+    { k: 'keep', items: ['*Depuis* goes with the present: *J’ai mal **depuis** deux jours*. English says “I have had”.', '*Ça fait mal* is “it hurts”. *J’ai mal au cœur* is not about the heart: it is “I feel sick”.'] }),
+  ex('message', {
+    kind: 'spot', title: 'Des nouvelles de Québec', how: 'Maya writes to her mother, too fast. Six words are wrong: touch them.', mistakes: 6, miss: 'This word is fine. Look at the small words after *mal*, at *depuis*, and at the verbs.',
+    text: [
+      'Maman,',
+      'Ne t’inquiète pas ! Papi a glissé [ce=>cet|*Après-midi* begins with a vowel: *cet après-midi*.] après-midi. Il a mal [à le=>au|*À* and *le* always melt: *au genou*.] genou et (à la|*La* cheville, so *à la*: this one is right.) cheville.',
+      'Il n’a pas mal [à les=>aux|*À* and *les* melt too: *aux dents*.] dents : il mange du chocolat [pour=>depuis|It began an hour ago and it goes on: *depuis une heure*.] une heure.',
+      'La docteure dit qu’il [est=>a|In French one *has* a temperature: *il a un peu de fièvre*.] un peu de fièvre, mais rien de (cassé|*Rien de* and an adjective: right.). Il ne doit pas [marche=>marcher|After *doit*, the infinitive: *il ne doit pas marcher*.] pendant trois jours.',
+      'Bisous de nous deux !',
+    ],
+  }),
+  talk('pharmacie', {
+    fr: 'Vous auriez quelque chose ?', en: 'For small troubles, ask the chemist first. The advice is free, and there is no waiting room.',
+    rows: [
+      { you: s('Bonjour. J’ai mal à la gorge.', 'Hello. I have a sore throat.'), they: s('Depuis quand ?', 'Since when?') },
+      { you: s('Depuis deux jours. Et je tousse.', 'For two days. And I have a cough.'), they: s('Vous avez de la fièvre ?', 'Do you have a temperature?') },
+      { you: s('Un peu, oui. Trente-huit.', 'A little, yes. Thirty-eight.'), they: s('Vous prenez des médicaments ?', 'Do you take any medicine?') },
+      { you: s('Non, mais je suis allergique à la pénicilline.', 'No, but I am allergic to penicillin.'), they: s('C’est noté. Voici un sirop.', 'I have made a note. Here is a syrup.') },
+      { you: s('J’en prends combien de fois par jour ?', 'How many times a day do I take it?'), they: s('Trois fois, après les repas.', 'Three times, after meals.') },
+      { you: s('Et si ça ne va pas mieux ?', 'And if I am no better?'), they: s('Alors, il faudra voir un médecin.', 'Then you must see a doctor.') },
+    ],
+  }),
+  ex('811', {
+    kind: 'fill', title: 'Info-Santé, bonjour !', how: 'Maya has dialled 811, where a nurse gives advice. Choose a gap, then the words that go in it.',
+    items: [{
+      text: ['— Info-Santé, bonjour ! [Qu’est-ce qui ne va pas] ?', '— Mon grand-père est tombé. Il a très [mal à la cheville].', '— [Depuis combien de temps] ?', '— Une heure. Elle est rouge et [toute gonflée].', '— Il peut marcher ?', '— Non, [pas du tout].', '— Alors, mettez de la glace et allez à la clinique. Et surtout, [ne le laissez pas] marcher !'],
+      en: ['Info-Santé, hello! What is the matter?', 'My grandfather has had a fall. His ankle hurts a lot.', 'For how long?', 'An hour. It is red and very swollen.', 'Can he walk?', 'No, not at all.', 'Then put some ice on it and go to the clinic. And above all, don’t let him walk!'],
+      extra: ['à bientôt'],
+    }],
+  }),
+  text('ordres',
+    { k: 'head', kicker: 'Grammar', text: '*Prenez-en* deux, *ne* conduisez *pas*' },
+    { k: 'p', text: 'A doctor gives orders all day long. The small word (*le, la, les, en*) jumps from one side of the verb to the other.' },
+    { k: 'grid', cols: ['Do it', 'Do not do it', 'English'], widths: '1fr 1.2fr 1fr', rows: [
+      [['Prenez-*le*.', ''], ['Ne *le* prenez pas.', ''], 'Take it.'],
+      [['Mettez-*en*.', ''], ['N’*en* mettez pas.', ''], 'Put some on.'],
+      [['Reposez-*vous*.', ''], ['Ne *vous* levez pas.', ''], 'Rest. Don’t get up.'],
+    ] },
+    said(s('Trois fois par jour, pendant les repas.', 'Three times a day, with meals.'), s('Une cuillère toutes les six heures.', 'One spoonful every six hours.'), s('Un comprimé le matin, à jeun.', 'One tablet in the morning, on an empty stomach.')),
+    { k: 'keep', items: ['*Il ne faut pas* + infinitive says “you must not”: *Il ne faut pas conduire.*', '*Avant, pendant, après* les repas: before, during, after. *Au coucher*: at bedtime.'] }),
+  ex('conseils', {
+    kind: 'pick', title: 'Que dit la docteure ?', how: 'Choose the order that makes sense, and that is well built.',
+    cards: [
+      { front: 'Votre cheville est gonflée : ___ de la glace.', hint: 'do it', options: ['mettez-y', 'ne mettez pas', 'mettre-y'], ok: 0, why: '*Y* is “on it”: *mettez-y de la glace*.' },
+      { front: 'Ce sirop fait dormir. ___ après.', hint: 'it makes you sleepy', options: ['Conduisez', 'Ne conduisez pas', 'Ne conduire pas'], ok: 1, why: '*Ne* before, *pas* after: *Ne conduisez pas*.' },
+      { front: 'Cette crème ? ___ deux fois par jour.', hint: 'the cream', options: ['En mettez', 'Mettez-la pas', 'Mettez-en'], ok: 2, why: '*De la crème* becomes *en*. In an order, it comes after the verb: *Mettez-en*.' },
+      { front: 'Ces comprimés sont périmés. ___ !', hint: 'too old', options: ['Prenez-les', 'Ne les prenez pas', 'Ne prenez-les pas'], ok: 1, why: '*Périmé*: past its date. With *ne… pas*, *les* goes back before the verb.' },
+      { front: 'Vous êtes très fatigué : ___.', hint: 'rest', options: ['reposez-vous', 'vous reposez', 'ne vous reposez pas'], ok: 0, why: '*Se reposer* is to rest. An order: *reposez-vous*.' },
+      { front: 'Vous avez une allergie ? ___ le dire !', hint: 'don’t forget', options: ['Oubliez de', 'N’oublier pas de', 'N’oubliez pas de'], ok: 2, why: '*Ne pas oublier de*: not to forget to. In an order, *n’oubliez pas de…*' },
+    ],
+  }),
+  paper('ordonnance', {
+    look: 'ordonnance', fr: 'L’ordonnance', en: 'The writing is easy to read, which proves that it is only a drawing. Touch a line to read it in English.',
+    parts: {
+      top: [['Clinique du Cap', 'Clinic of the Cape'], ['Dre Nadia Tremblay, médecin', 'Dr Nadia Tremblay, physician']],
+      who: [['M. Joseph Peeters, 72 ans', 'Mr Joseph Peeters, aged 72'], ['Québec, le 11 février 2028', 'Québec, the 11th of February 2028']],
+      a: [['Comprimés contre la douleur', 'Tablets against the pain'], ['1 comprimé matin, midi et soir, pendant les repas, pendant 5 jours', 'One tablet in the morning, at noon and in the evening, with meals, for five days']],
+      b: [['Crème pour la cheville', 'Cream for the ankle'], ['2 fois par jour, matin et soir. Ne pas mettre sur une plaie.', 'Twice a day, morning and evening. Do not put on a wound.']],
+      c: [['Glace', 'Ice'], ['15 minutes toutes les 4 heures, le premier jour seulement', 'Fifteen minutes every four hours, on the first day only']],
+      d: [['Repos complet : 3 jours', 'Complete rest: three days'], ['Revenir si la douleur continue après une semaine.', 'Come back if the pain goes on after a week.']],
+      sig: [['Chocolat autorisé.', 'Chocolate allowed.']],
+    },
+  }),
+  ex('ordonnance', {
+    kind: 'choose', title: 'Lisez bien avant d’avaler', how: 'Read the prescription, then answer the chemist’s questions.',
+    items: [
+      { q: 'Combien de comprimés par jour ?', options: [{ text: 'Un seul.', why: 'One each time, and there are three times: *matin, midi et soir*.' }, { text: 'Cinq.', why: 'Five is the number of days.' }, { text: 'Trois.', ok: true, why: '*Matin, midi et soir*: three, always with a meal.' }], fr: true },
+      { q: 'La crème, c’est quand ?', options: [{ text: 'Avant et après la nuit.', ok: true, why: '*Matin et soir*: when you get up, and before bed.' }, { text: 'Toutes les deux heures.', why: '*Deux fois par jour* is twice a day, not every two hours.' }, { text: 'Seulement s’il y a une plaie.', why: 'The opposite: never on a wound, *une plaie*.' }], fr: true },
+      { q: 'Et la glace ?', options: [{ text: 'Pendant cinq jours.', why: 'That is for the tablets.' }, { text: 'Aujourd’hui seulement.', ok: true, why: '*Le premier jour seulement*: today, and tomorrow no more.' }, { text: 'Quatre heures sans arrêt.', why: '*Toutes les 4 heures*: every four hours, and for a quarter of an hour.' }], fr: true },
+      { q: 'Il a encore mal dans dix jours. Alors ?', options: [{ text: 'Il attend un mois.', why: 'After a week, one does not wait.' }, { text: 'Il double les comprimés.', why: 'Never without asking. And they were for five days.' }, { text: 'Il revient à la clinique.', ok: true, why: '*Revenir si la douleur continue après une semaine.*' }], fr: true },
+    ],
+  }),
+  facts('ici', {
+    fr: 'Le français d’ici', en: 'Everyone will understand your French. These five help you to understand theirs.',
+    items: [
+      fact('cafe', 'déjeuner, dîner, souper', 'breakfast, lunch, dinner', 'As in Belgium and Switzerland. In Paris: *petit-déjeuner, déjeuner, dîner*.'),
+      fact('coucou', '— Merci ! — Bienvenue !', 'Thank you! You’re welcome!', 'In France, people say *Je vous en prie*, or *De rien*.'),
+      fact('calendrier', 'magasiner en fin de semaine', 'to go shopping at the weekend', 'In France: *faire du shopping le week-end*. Which of the two sounds more French?'),
+      fact('depanneur', 'le dépanneur', 'the corner shop', 'Open late, sells a little of everything. In France, *le dépanneur* repairs your car.'),
+      fact('tuque', 'la tuque et les mitaines', 'woolly hat and mittens', 'In France: *le bonnet* and *les moufles*. Here in February, minus twenty is nothing special.'),
+    ],
+  }),
+  ex('quebec', {
+    kind: 'sort', title: 'Québec ou Paris ?', how: 'The same things, said on two sides of an ocean. Who says it?', trays: ['À Québec', 'À Paris'], fr: true,
+    cards: [
+      { front: 'On soupe à dix-huit heures.', back: 'We have dinner at six.', tray: 0, why: '*Souper* is the evening meal. In Paris: *on dîne*, and rather at eight.' },
+      { front: 'J’ai perdu mon bonnet.', back: 'I have lost my woolly hat.', tray: 1, why: 'In Québec it would be *ma tuque*.' },
+      { front: 'Je t’appelle ce week-end.', back: 'I’ll call you this weekend.', tray: 1, why: 'In Québec: *en fin de semaine*.' },
+      { front: 'Il y a un dépanneur au coin.', back: 'There is a corner shop just there.', tray: 0, why: 'In Paris: *une épicerie*. A *dépanneur* there would bring a tow truck.' },
+      { front: '— Merci ! — De rien.', back: 'Thanks! You’re welcome.', tray: 1, why: 'In Québec, one often hears *Bienvenue !*' },
+      { front: 'On a magasiné tout l’après-midi.', back: 'We went shopping all afternoon.', tray: 0, why: '*Magasiner*, from *magasin*. In Paris: *on a fait les magasins*.' },
+      { front: 'Mets tes mitaines !', back: 'Put on your mittens!', tray: 0, why: 'In Paris, *des moufles*. *Des mitaines*, there, have no fingertips: not much use at minus twenty.' },
+      { front: 'Le petit-déjeuner est servi.', back: 'Breakfast is ready.', tray: 1, why: 'In Québec, *le déjeuner* is enough: it is the first meal.' },
+    ],
+  }),
+  game('pilulier', 'Matin, midi et soir', 'The chemist explains, you put each pill in the right boxes. Then close the lid.', 7, {
+    boxes: ['le matin', 'le midi', 'le soir', 'au coucher'],
+    rounds: [
+      { who: 'pharmacien', ink: '#ffffff', fr: 'Le blanc : un comprimé matin et soir.', en: 'The white one: one tablet, morning and evening.', ok: [0, 2], word: 'Matin et soir, parfait.' },
+      { who: 'pharmacien', ink: '#d63f2c', fr: 'Le rouge : trois fois par jour, pendant les repas.', en: 'The red one: three times a day, with meals.', ok: [0, 1, 2], word: 'Trois repas, trois comprimés.' },
+      { who: 'pharmacien', ink: '#2a7ab0', fr: 'Le bleu fait dormir : prenez-le juste avant la nuit.', en: 'The blue one makes you sleep: take it just before the night.', ok: [3], word: 'Au coucher, et bonne nuit !' },
+      { who: 'pharmacien', ink: '#f2b632', fr: 'Le jaune se prend à jeun, une seule fois.', en: 'The yellow one is taken on an empty stomach, once only.', ok: [0], word: 'Avant le premier repas de la journée.' },
+      { who: 'medecin', ink: '#3f9a5f', fr: 'Le vert, c’est après le dîner. Vous êtes à Québec !', en: 'The green one is after « dîner ». You are in Québec!', ok: [1], word: 'Ici, on dîne à midi.' },
+      { who: 'pharmacien', ink: '#ef7d2c', fr: 'L’orange : au souper, puis au coucher.', en: 'The orange one: at supper, then at bedtime.', ok: [2, 3], word: 'Le souper, c’est le soir.' },
+      { who: 'medecin', ink: '#8a5a9c', fr: 'Le violet est périmé : n’en prenez pas !', en: 'The purple one is past its date: do not take any!', ok: [], word: 'Bravo : on ferme, sans rien mettre.' },
+    ],
+  }),
+  visa,
+);

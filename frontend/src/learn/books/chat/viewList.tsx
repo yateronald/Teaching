@@ -1,3 +1,4 @@
+import '../inside/pages.css';
 import './chat.css';
 import type { ComponentType } from 'react';
 import type { Given } from '../inside/types';

@@ -1,0 +1,13 @@
+/* « Bon voyage ! »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-voyage {
+  --cloth: #1d4a70; --cloth-dark: #12304c; --cloth-light: #2a6590; --cloth-lit: #2f6f9c;
+  --ribbon: #e9782d; --ribbon-dark: #a94d12;
+}
+.bk-room, .bk-progress { --v1: #1a5a86; --v2: #b23a1c; --v3: #1f6b4e; --v4: #96305a; --v5: #4f449c; --v6: #855a00; }
+.bk-room.is-voyage {
+  --paper: #f3f8fa; --paper-lit: #fbfdfe; --paper-low: #e6eff3; --card: #ffffff; --line: #c8d6de; --line-2: #c8d6de; --line-3: #a9bcc7; --folio: #54697a;
+  --slot: #dfe9ee; --edge: #f2f6f8; --edge-low: #c2d0d8; --ink: #12263a; --ink-2: #46596b; --rule: #a9bcc7; --pencil: #46596b;
+}
+.vy-poster { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.03em; }
+.vy-line { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 600; }
+.vy-caps { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: .06em; }

@@ -1,0 +1,74 @@
+/* « Toutes les nuances »: a colour chart. White paper without a cream in it, words set large in the
+   colours, small grotesque labels. This file dresses the pages that the books share; what is drawn is
+   in views/views.css and games/games.css; the colours are in inks.css. */
+.is-nuances .bk-sheet {
+  --bk-serif: 'Inter', system-ui, sans-serif; --good: #17693f; --bad: #b3182f; --now: #b3182f;
+  --deep: var(--r8, var(--tone)); --mid: var(--r6, var(--tone)); --wash: var(--r1, #f4f4f2); --soft: var(--r2, #ecece8);
+  background: #fff; line-height: 1.42;
+}
+.bk-room.is-nuances .bk-sheet { --tone: var(--r7, var(--n1)); }
+/* The seven tones of the chapter, along the top edge of its pages */
+.is-nuances .bk-sheet:not(:has(.nu-plate, .nu-scene, .nu-bookplate))::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: .85em; background: linear-gradient(90deg, var(--r2) 14.28%, var(--r3) 0 28.57%, var(--r4) 0 42.85%, var(--r5) 0 57.14%, var(--r6) 0 71.42%, var(--r7) 0 85.71%, var(--r8) 0); }
+.is-nuances .bk-sheet.is-left::after { background: linear-gradient(270deg, #1b1e2640 0, #1b1e261a 3%, #1b1e260a 8%, #0000 15%); }
+.is-nuances .bk-sheet.is-right::after { background: linear-gradient(90deg, #1b1e2640 0, #1b1e261a 3%, #1b1e260a 8%, #0000 15%); }
+.is-nuances .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #1b1e2626 0, #1b1e260d 3%, #0000 7%); }
+.is-nuances .bk-corner.is-right::before { background: linear-gradient(135deg, #fff 20%, #d9dadc 48%, #8f929a 50%); } .is-nuances .bk-corner.is-left::before { background: linear-gradient(225deg, #fff 20%, #d9dadc 48%, #8f929a 50%); }
+.is-nuances .bk-corner.is-right::after { background: linear-gradient(135deg, #6a6d75 49%, #e6e7e9 72%); } .is-nuances .bk-corner.is-left::after { background: linear-gradient(225deg, #6a6d75 49%, #e6e7e9 72%); }
+/* The colours go from edge to edge of the page: the body is wider than it, whatever the size of the letters. */
+.is-nuances .bk-sheet { overflow: hidden; }
+.is-nuances .bk-body, .is-nuances .is-single .bk-sheet .bk-body { font-size: .94em; margin: 0 -4em; padding: 0 4em; }
+.is-nuances .bk-body[data-more] { background: linear-gradient(#fff0, #fff 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#1b1e2600, #1b1e2633) 0 100% / 100% 1.3em no-repeat; }
+
+.is-nuances .bk-running { top: 1.85em; left: 3.65em; right: 3.65em; text-align: left; font: 500 .7em/1.3 var(--bk-serif); letter-spacing: 0; color: var(--folio); }
+.is-nuances .is-right > .bk-running { text-align: right; } .is-nuances .is-single .bk-running { top: 1.5em; left: 2.3em; right: 2em; text-align: left; }
+.is-nuances .bk-folio { font: 500 .74em/1.3 var(--bk-serif); font-variant-numeric: tabular-nums; }
+
+.bk-room.is-nuances .bk-sheet :is(h2, h3) { font-family: var(--bk-display); font-weight: 400; letter-spacing: -.005em; }
+.is-nuances .bk-sheet em { font-style: normal; font-weight: 600; color: var(--tone); }
+.is-nuances .bk-sheet b { font-weight: 700; }
+.is-nuances .bk-kicker { font: 500 .72em/1.4 var(--bk-serif); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.is-nuances .bk-head h3 { font-size: 1.9em; line-height: 1.06; } .is-nuances .bk-head h3 em { font-weight: 400; color: inherit; }
+.is-nuances .bk-p { line-height: 1.5; }
+.bk-room.is-nuances .bk-sheet .bk-sub { font: 400 1.36em/1.2 var(--bk-display); } .is-nuances .bk-sub small { font: 400 .62em/1.3 var(--bk-serif); font-style: normal; }
+.is-nuances .bk-sheet s { color: #5d6068; text-decoration-color: var(--bad); }
+
+/* Examples */
+.is-nuances .bk-lines dl { padding: 0 !important; gap: 0; } .is-nuances .bk-lines dl > div { padding: .38em 0 .44em; border-top: 1px solid var(--line); }
+.is-nuances .bk-lines dt { font-weight: 600; font-size: 1em; } .is-nuances .bk-lines dt b { text-decoration: none; }
+.is-nuances .bk-lines h4 { font: 600 .86em/1.4 var(--bk-serif); color: var(--tone); }
+.is-nuances .bk-grid { border-bottom-color: var(--line); padding: .4em 0 .44em; } .is-nuances .bk-grid.is-head { border-bottom: 1.5px solid var(--ink); } .is-nuances .bk-grid.is-head > span { font: 600 .74em/1.4 var(--bk-serif); color: var(--ink-2); }
+.is-nuances .bk-point { padding: .34em 0; } .is-nuances .bk-point.is-cross > span { font: 700 1.2em/1.15 var(--bk-serif); color: var(--bad); }
+.is-nuances .bk-keep li::before { color: var(--mid); }
+.is-nuances .bk-text p { line-height: 1.55; } .is-nuances .bk-text.is-doc, .is-nuances .bk-text.is-prompt { background: var(--wash); border: 0; box-shadow: none; padding: .9em 1.1em; }
+.is-nuances .bk-text.is-model { background: var(--wash); border: 0; } .is-nuances .bk-text.is-veiled span { background-image: linear-gradient(#0000 28%, var(--r3, #ddd) 28% 74%, #0000 74%); } .is-nuances .bk-text.is-veiled:hover span { background-image: linear-gradient(#0000 28%, var(--r4, #ccc) 28% 74%, #0000 74%); }
+.bk-room.is-nuances .bk-sheet .bk-text-label { font: 600 .8em/1.5 var(--bk-serif); } .bk-room.is-nuances .bk-sentence:hover { background: var(--soft); }
+
+/* ── Exercises: a card of samples to choose from ──────────────────────────── */
+.is-nuances .bk-ex-head { border: 0; padding-bottom: .25em; } .is-nuances .bk-ex-head h3 { font-size: 1.7em; line-height: 1.08; margin-top: .1em !important; padding-right: 0; }
+.bk-room.is-nuances .bk-sheet .bk-ex-how { font-size: .92em; padding-top: .3em !important; } .bk-room.is-nuances .bk-sheet .bk-ex-score { font: 500 .76em/1.5 var(--bk-serif); }
+.is-nuances .bk-n { font: 400 1.18em/1 var(--bk-display); color: var(--mid); min-width: 1.15em; }
+.is-nuances .bk-slip { background: var(--soft); border: 0; box-shadow: none; margin: .4em 0 0; padding: .75em 1em; font-size: .9em; line-height: 1.42; } .is-nuances .bk-slip > span { color: var(--ink-2); font-style: normal; } .is-nuances .bk-slip .is-right { color: var(--good); } .is-nuances .bk-slip .is-wrong { color: var(--bad); } .is-nuances .bk-slip em { color: var(--ink); }
+.bk-room.is-nuances .bk-option { font: 400 .97em/1.34 var(--bk-serif); padding-left: 1.7em; } .is-nuances .bk-option::before { top: .27em; width: .86em; height: .86em; border: 0; background: var(--r3, #d8d8d4); } .is-nuances .bk-option:hover::before { background: var(--r5, #999); } .bk-room.is-nuances .bk-option:hover { background: var(--wash); }
+.is-nuances .bk-option.is-right::before { background: var(--good); } .is-nuances .bk-option.is-wrong::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--bad); }
+.is-nuances .bk-option:is(.is-right, .is-wrong)::after { left: .32em; top: .1em; font: 700 .86em/1.4 var(--bk-serif); color: #fff; } .is-nuances .bk-option.is-right::after { color: #fff; left: .34em; top: .2em; font-size: .8em; line-height: 1.34; } .is-nuances .bk-option.is-wrong::after { color: var(--bad); left: .38em; top: .2em; font-size: .8em; line-height: 1.34; }
+.bk-room.is-nuances .bk-option.is-right { color: var(--good); } .bk-room.is-nuances .bk-option.is-out { color: #666a73; } .bk-room.is-nuances .bk-option.is-wrong { text-decoration-color: var(--bad); }
+.bk-room.is-nuances .bk-accents button { border: 0; background: var(--soft); font: 500 1em/2 var(--bk-serif); border-radius: 0; } .bk-room.is-nuances .bk-accents button:hover { background: var(--r3); }
+.is-nuances .bk-type input { background: var(--wash); border: 0; border-bottom: 1.5px solid var(--ink); font: 600 1em/1.35 var(--bk-serif); color: var(--tone); } .bk-room.is-nuances .bk-typed { font: 700 1em/1 var(--bk-serif); } .is-nuances .bk-typed b { color: var(--good); } .is-nuances .bk-typed.is-wrong b { color: var(--bad); } .is-nuances .bk-typed s { color: #666a73; }
+.is-nuances .bk-type small { font-style: normal; } .bk-room.is-nuances .bk-field button { border-radius: 0; box-shadow: none; }
+.is-nuances .bk-cross { font-size: 1em; } .is-nuances .bk-pair i { color: #8a8d94; }
+.bk-room.is-nuances .bk-pair button { color: var(--ink); padding: .1em .32em; border: 0; background: var(--soft); -webkit-box-decoration-break: clone; box-decoration-break: clone; } .bk-room.is-nuances .bk-pair button:hover { background: var(--r3); }
+.bk-room.is-nuances .bk-pair.is-right .is-kept { color: #fff; background: var(--good); font-weight: 600; } .bk-room.is-nuances .bk-pair.is-wrong .is-kept { color: #fff; background: var(--bad); font-weight: 600; } .bk-room.is-nuances .bk-pair .is-struck { color: #666a73; background: none; text-decoration: line-through; text-decoration-color: var(--bad); }
+.is-nuances .bk-order-line { border-bottom: 1.5px solid var(--ink); } .bk-room.is-nuances .bk-order-line button { font: 600 1.06em/1.5 var(--bk-serif); color: var(--tone); padding: 0 .1em; } .bk-room.is-nuances .bk-order-line.is-done button { color: var(--good); } .bk-room.is-nuances .bk-order-line .is-off-place { color: var(--bad); }
+.bk-room.is-nuances :is(.bk-order-tray, .bk-bank, .bk-steps-left) button { font: 500 .95em/1.3 var(--bk-serif); background: var(--soft); border: 0; box-shadow: none; border-radius: 0; padding: .42em .7em; } .bk-room.is-nuances :is(.bk-order-tray, .bk-bank, .bk-steps-left) button:hover:not(:disabled) { background: var(--r3); }
+.is-nuances .bk-steps-done { background: none; border: 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 500 1em/1.5 var(--bk-serif); color: var(--good); padding: .5em 0 .6em; }
+.is-nuances .bk-match path { stroke: var(--r5, var(--tone)); stroke-width: 5; stroke-linecap: butt; } .bk-room.is-nuances .bk-match button { font: 500 .98em/1.25 var(--bk-serif); background: var(--soft); border: 0; } .is-nuances .bk-match button::after { display: none; }
+.bk-room.is-nuances .bk-match button:hover:not(:disabled) { background: var(--r3); } .bk-room.is-nuances .bk-match [aria-pressed='true'] { background: var(--tone); color: #fff; } .bk-room.is-nuances .bk-match .is-tied { background: var(--r3); color: var(--r9); font-weight: 600; } .bk-room.is-nuances .bk-match .is-tied:disabled { opacity: 1; }
+.bk-room.is-nuances .bk-match.is-wide button { padding: .55em .7em; } .bk-room.is-nuances .bk-match.is-wide .is-tied { font-weight: 500; }
+.is-nuances .bk-spot { background: var(--wash); border: 0; box-shadow: none; rotate: none; font: 400 1.02em/1.7 var(--bk-serif); color: var(--ink); padding: 1em 1.1em; } .bk-room.is-nuances .bk-spot button:hover { background: var(--r3); } .is-nuances .bk-spot .is-fixed b { color: var(--good); }
+.bk-room.is-nuances .bk-sheet .bk-card-in > p { border: 0; box-shadow: none; background: var(--soft); color: var(--r9, var(--ink)); font-size: 1.12em; } .bk-room.is-nuances .bk-sheet .bk-card-in > .bk-card-back { background: var(--tone); color: #fff; } .bk-room.is-nuances .bk-card-back b, .bk-room.is-nuances .bk-card-back em { color: #fff; } .is-nuances .bk-card-back:is(.is-right, .is-wrong) small { color: #fff; } .is-nuances .bk-card-front small { color: var(--r9, var(--ink-2)); } .is-nuances .bk-card-front b { color: inherit; }
+.bk-room.is-nuances .bk-trays button { border: 0; background: var(--soft); padding: .9em .4em .8em; } .bk-room.is-nuances .bk-trays button:hover:not(:disabled) { background: var(--r3); } .bk-room.is-nuances .bk-trays .is-right { background: var(--good); color: #fff; } .is-nuances .bk-trays .is-right small { color: #fff; } .is-nuances .bk-trays span { font-weight: 600; font-size: 1em; }
+.is-nuances .bk-fill { font-size: .96em; } .is-nuances .bk-fill .is-right { color: var(--good); } .is-nuances .bk-fill .is-helped { color: #865000; } .bk-room.is-nuances .bk-gap { background: var(--soft); border-bottom: 1.5px solid var(--ink); } .bk-room.is-nuances .bk-gap[aria-pressed='true'] { background: var(--r4); box-shadow: none; border-bottom-color: var(--r9); }
+.is-nuances .bk-pick-card { background: var(--soft); border: 0; box-shadow: none; } .is-nuances .bk-pick-card > small { color: var(--r9, var(--ink-2)); font-weight: 500; } .is-nuances .bk-pick-card > p { color: var(--r9, var(--ink)); font-weight: 500; } .bk-room.is-nuances .bk-sheet .bk-pick-hint { color: var(--r9, var(--ink-2)); font-weight: 400; } .is-nuances .bk-pick-card b { color: var(--r9); background: #fff; padding: 0 .25em; }
+.bk-room.is-nuances .bk-link:disabled { color: #6d7079; }
+.is-nuances .bk-closed h2 { font-size: 2.3em; } .bk-room.is-nuances .bk-cut { font-family: var(--bk-serif); border-radius: 0; }
+.is-nuances .bk-shut { color: inherit; opacity: .7; }

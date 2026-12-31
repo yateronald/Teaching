@@ -1,0 +1,92 @@
+/* « Le jour et la nuit »: what is printed inside. Everything in em, the unit of the page. */
+
+/* ── The two lights: every name of a colour (art/kit.tsx) has a value by day and one by night ── */
+.bk-room.is-contraires { --sun: #ffc629; --deep: #10163a; --pale: #e8ecfd; --good: #14663a; --soft: #5a648f; }
+.is-contraires .is-c1 { --d1: #f0573a; --d2: #ffc9bb; --d3: #b8341a; --n1: #cf4329; --n2: #8d3324; --n3: #7c2414; --lit: #ff9b83; }
+.is-contraires .is-c2 { --d1: #14a49c; --d2: #b8e8e2; --d3: #0a6e70; --n1: #12908d; --n2: #1a5862; --n3: #0d4c55; --lit: #6fd8cf; }
+.is-contraires .is-c3 { --d1: #8c67da; --d2: #dfd2f8; --d3: #5c38a6; --n1: #7a57c6; --n2: #4a3591; --n3: #392780; --lit: #c0a8f5; }
+.is-contraires .is-c4 { --d1: #ec5590; --d2: #ffd1e1; --d3: #b3265f; --n1: #cf4a7e; --n2: #7f2e59; --n3: #6b2149; --lit: #ff9dc2; }
+.is-contraires .is-c5 { --d1: #2fa866; --d2: #c6edcf; --d3: #176a3d; --n1: #27905a; --n2: #1b5a46; --n3: #114934; --lit: #7fdca6; }
+.is-contraires .is-c6 { --d1: #3b82f0; --d2: #cbdffd; --d3: #1c50b0; --n1: #3a77d8; --n2: #274a95; --n3: #1c3778; --lit: #8fbaff; }
+.jn-day {
+  --jp: #fffdf7; --jk: #10163a; --ja: #e6eaf6; --jb: #bcc6e4; --jc: #7683b6; --jd: #10163a; --je: #1a2250; --jw: #ffffff; --jh: #cfd4e6; --jy: #ffc629; --jl: #7683b6; --jg: #fff3c9;
+  --s1: #ffd6b5; --s2: #e0a273; --s3: #a8683f; --s4: #6d422b; --jr: #c98f55;
+  --jt: var(--d1, #f0573a); --ju: var(--d2, #ffc9bb); --jv: var(--d3, #b8341a); --word: var(--tone, #c4341a);
+  color: #10163a;
+}
+.jn-night {
+  --jp: #10163a; --jk: #e8ecfd; --ja: #1c2456; --jb: #303b7c; --jc: #5563a8; --jd: #060920; --je: #283170; --jw: #e8ecfd; --jh: #aeb8de; --jy: #ffcf45; --jl: #ffcf45; --jg: #ffcf4538;
+  --s1: #e9b795; --s2: #bd8259; --s3: #84502f; --s4: #55321f; --jr: #7d5433;
+  --jt: var(--n1, #cf4329); --ju: var(--n2, #8d3324); --jv: var(--n3, #7c2414); --word: var(--lit, #ff9b83);
+  color: #e8ecfd;
+}
+.jn-pic { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* ── The paper: white by day, the blue of the evening on the other page ── */
+.is-contraires .bk-sheet { font-family: 'Inter', sans-serif; font-size: .985em; line-height: 1.46; background: var(--paper); }
+.is-contraires .is-spread .bk-sheet.is-right { --paper: #eef2fc; --paper-lit: #f3f6fe; --card: #fff; --line: #d2daf0; --line-2: #bcc7e6; --rule: #bcc7e6; background: var(--paper); }
+.is-contraires .bk-sheet.is-left::after { background: linear-gradient(270deg, #0b103059 0, #0b103021 3%, #0b10300b 9%, #0000 16%); }
+.is-contraires .bk-sheet.is-right::after { background: linear-gradient(90deg, #0b103059 0, #0b103021 3%, #0b10300b 9%, #0000 16%); }
+.is-contraires .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #0b103030 0, #0b10300e 3%, #0000 8%); }
+.is-contraires .bk-corner.is-right::before { background: linear-gradient(135deg, #fbfcff 20%, #cfd6ec 48%, #7782ad 50%); } .is-contraires .bk-corner.is-left::before { background: linear-gradient(225deg, #fbfcff 20%, #dfe3ee 48%, #9aa1bd 50%); }
+.is-contraires .bk-corner.is-right::after { background: linear-gradient(135deg, #4c5788 49%, #dde3f4 72%); } .is-contraires .bk-corner.is-left::after { background: linear-gradient(225deg, #6c7499 49%, #f3f3ee 72%); }
+
+/* My own pages take all the paper, to its edges */
+.jn-sheet { position: absolute; inset: 0; overflow: hidden; background: var(--jp); }
+.jn-sheet.is-plain { background: var(--paper); }
+.jn-page { position: absolute; inset: 0; box-sizing: border-box; padding: 2.6em 2.5em 3.3em; display: flex; flex-direction: column; overflow: hidden; }
+.is-single .jn-page { padding: 1.7em 1.5em 2.9em; }
+.jn-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The number of the page: a sun on one side, a moon on the other */
+.is-contraires .bk-sheet > .bk-folio { bottom: 1em; width: 2.5em; min-width: 0; height: 2.5em; padding: 0 !important; border-radius: 50%; background: var(--sun); color: var(--deep); text-align: center; font: 700 .8em/2.5em 'Plus Jakarta Sans', sans-serif; font-variant-numeric: tabular-nums; z-index: 2; }
+.is-contraires .bk-sheet.is-right > .bk-folio { background: #cdd6f6; }
+.is-contraires .is-left > .bk-folio { left: 2.6em; } .is-contraires .is-right > .bk-folio { right: 2.6em; }
+.is-contraires .is-single .bk-sheet > .bk-folio { left: 50%; right: auto; translate: -50% 0; bottom: .35em; }
+
+/* ── What comes back on every page ── */
+.is-contraires :is(.bk-sheet, .jn-page) [lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-contraires .bk-sheet :is(h2, h3) { font-family: var(--bk-display); font-weight: 400; letter-spacing: -.005em; color: inherit; }
+.bk-room.is-contraires .bk-sheet .jn-page em, .is-contraires .jn-page em { font: inherit; font-family: var(--bk-serif); font-style: italic; color: inherit; }
+.is-contraires .jn-page b { color: inherit; }
+.jn-head h3 { font-size: 2.15em; line-height: 1.04; } .jn-head p { font-size: .92em; line-height: 1.42; margin-top: .4em !important; text-wrap: pretty; opacity: .86; }
+.bk-room .jn-btn { align-self: center; padding: .62em 1.35em .66em; background: var(--deep); color: #fff; font: 700 .92em/1.25 'Plus Jakarta Sans', sans-serif; border-radius: .16em; text-align: center; box-shadow: 0 0 0 1px #ffffff40; }
+.bk-room .jn-btn:hover { background: #28327a; } .bk-room .jn-btn [lang=fr] { font: inherit; }
+.bk-room .jn-night .jn-btn { background: var(--sun); color: var(--deep); } .bk-room .jn-night .jn-btn:hover { background: #ffe08a; }
+.bk-room .jn-link { font: 600 .84em/1.4 'Plus Jakarta Sans', sans-serif; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; padding: .4em 0; }
+.jn-buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em 1.4em; }
+.bk-room .jn-say { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; margin: -.55em -.1em -.55em .12em; padding: 0; color: var(--word, var(--tone)); border-radius: 50%; vertical-align: middle; }
+.jn-ear { width: 1.16em; height: 1.16em; display: block; } .bk-room .jn-say:hover { background: color-mix(in srgb, currentColor 16%, #0000); } .jn-say.is-on .jn-ear-far { animation: jn-ear .7s infinite alternate; } @keyframes jn-ear { to { opacity: .2; } }
+.is-single .jn-say { width: 2.6em; height: 2.6em; margin: -.9em -.35em -.9em -.1em; } .is-single .jn-ear { width: 1.24em; height: 1.24em; }
+.jn-hold { white-space: nowrap; }
+.is-contraires button:focus-visible, .is-contraires input:focus-visible { outline: 2.5px solid #2f6bff; outline-offset: 2px; } .is-contraires .jn-night button:focus-visible { outline-color: var(--sun); }
+
+/* Two opposites, side by side */
+.jn-duets { display: grid; gap: .5em; margin: 0 -.35em; }
+.jn-duets-heads { display: grid; grid-template-columns: 1fr 1fr; font: 700 .78em/1.3 'Plus Jakarta Sans', sans-serif; color: var(--tone); margin-bottom: -.15em; } .jn-duets-heads span { padding: 0 2em 0 1em; } .jn-duets-heads span + span { padding: 0 1em 0 2em; }
+.jn-duet { position: relative; display: grid; grid-template-columns: 1fr 1fr; line-height: 1.3; }
+.bk-room.is-contraires .bk-sheet .jn-duet > p { padding: .55em 1.55em .6em .85em; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); display: flex; flex-direction: column; justify-content: center; border-radius: .2em 0 0 .2em; min-width: 0; }
+.bk-room.is-contraires .bk-sheet .jn-duet > .jn-night { padding: .55em .8em .6em 1.6em; background: #10163a; box-shadow: none; border-radius: 0 .2em .2em 0; }
+.jn-duet span { font-size: 1.02em; text-wrap: pretty; } .jn-duet b { color: var(--word) !important; font-weight: 700; } .jn-duet small { font-size: .8em; line-height: 1.32; margin-top: .15em; opacity: .8; }
+.bk-room .jn-duet > .jn-say, .bk-room .jn-words li > .jn-say, .bk-room .jn-duo-text > .jn-say { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; width: 2em; height: 2em; background: var(--sun); color: var(--deep); z-index: 1; }
+.bk-room .jn-duet > .jn-say:hover, .bk-room .jn-words li > .jn-say:hover, .bk-room .jn-duo-text > .jn-say:hover { background: #ffdc7c; }
+.is-single :is(.jn-duet, .jn-words li, .jn-duo-text) > .jn-say::before { content: ''; position: absolute; inset: -.45em; }
+.is-single :is(.jn-duet, .jn-words li, .jn-duo-text) > .jn-say .jn-ear { width: 1.12em; height: 1.12em; }
+
+/* Examples, with the loudspeaker */
+.jn-said > div { padding: .38em 0 .42em; border-top: 1px solid var(--line-2); } .jn-said > div:last-child { border-bottom: 1px solid var(--line-2); }
+.jn-said dt { font-size: 1.05em; line-height: 1.34; } .jn-said dt b { color: var(--tone); } .jn-said dd { font-size: .84em; line-height: 1.36; color: var(--ink-2); }
+
+/* The light: sun and moon */
+.jn-light { display: inline-grid; grid-template-columns: 1fr 1fr; box-shadow: 0 0 0 1.5px var(--deep); border-radius: .2em; overflow: hidden; }
+.bk-room .jn-light button { display: flex; align-items: center; justify-content: center; gap: .45em; padding: .4em .95em .45em .75em; font: 700 .92em/1.3 'Plus Jakarta Sans', sans-serif; background: #fff; color: #5a648f; } .bk-room .jn-light button + button { background: #2a3470; color: #b9c4ee; }
+.jn-light span[lang] { font: inherit !important; } .jn-light svg { width: 1.2em; height: 1.2em; }
+.bk-room .jn-light button[aria-pressed=true] { background: var(--sun); color: var(--deep); } .bk-room .jn-light button + button[aria-pressed=true] { background: var(--deep); color: var(--sun); }
+.is-single .jn-light button { padding-top: .62em; padding-bottom: .66em; }
+
+/* A game */
+.jn-panes { list-style: none; display: flex; justify-content: center; gap: .32em; position: absolute; left: 0; right: 0; bottom: 1.35em; padding: 0 !important; }
+.jn-panes li { width: .72em; height: 1em; background: #10163a; opacity: .26; } .jn-panes .is-lit { background: var(--sun); opacity: 1; box-shadow: 0 0 0 1px #10163a; } .jn-night .jn-panes li:not(.is-lit) { background: #7f8cc9; opacity: .55; }
+.is-single .jn-panes { bottom: 2.75em; } .is-single .jn-game { padding-bottom: 4.6em; }
+.jn-over { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; text-align: center; min-height: 0; }
+.jn-bravo b { display: block; font: 400 2.6em/1.1 var(--bk-display) !important; }

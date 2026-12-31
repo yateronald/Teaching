@@ -1,0 +1,109 @@
+/* « Bon voyage ! »: the papers of a journey. White paper under a clear sky, the letters of a
+   poster for the French, thin lines, and exercises filled in like a form at a counter.
+   This file dresses the pages the books share; the drawn pages are in views/ and games/. */
+.is-voyage .bk-sheet {
+  --bk-serif: 'Inter', system-ui, sans-serif; --bk-display: 'Plus Jakarta Sans', 'Inter', sans-serif; --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sheet: var(--paper-lit); --wash: color-mix(in srgb, var(--tone) 9%, #fff); --good: #1c6b4c; --bad: #b3301f; --soft: var(--ink-2); --now: #b3301f;
+  background: linear-gradient(90deg, var(--paper-lit), var(--paper)); line-height: 1.42;
+}
+.is-voyage .bk-sheet.is-right { background: linear-gradient(270deg, var(--paper-lit), var(--paper)); }
+.is-voyage .bk-sheet.is-left::after { background: linear-gradient(270deg, #17324c4d 0, #17324c1f 3%, #17324c0b 9%, #0000 16%); }
+.is-voyage .bk-sheet.is-right::after { background: linear-gradient(90deg, #17324c4d 0, #17324c1f 3%, #17324c0b 9%, #0000 16%); }
+.is-voyage .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #17324c33 0, #17324c10 3%, #0000 8%); }
+.is-voyage .bk-corner.is-right::before { background: linear-gradient(135deg, #fbfdfe 20%, #cddae1 48%, #7d92a0 50%); } .is-voyage .bk-corner.is-left::before { background: linear-gradient(225deg, #fbfdfe 20%, #cddae1 48%, #7d92a0 50%); }
+.is-voyage .bk-corner.is-right::after { background: linear-gradient(135deg, #5c7384 49%, #dce6eb 72%); } .is-voyage .bk-corner.is-left::after { background: linear-gradient(225deg, #5c7384 49%, #dce6eb 72%); }
+.is-voyage .bk-body { font-size: .95em; }
+.is-voyage .bk-body[data-more] { background: linear-gradient(#0000, var(--paper) 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#17324c00, #17324c40) 0 100% / 100% 1.3em no-repeat; }
+
+/* The head of the page is that of a timetable: a line across, the name of the chapter on it. */
+.is-voyage .bk-running { left: 3.65em; right: 3.65em; top: 1.25em; padding-bottom: .42em; border-bottom: 1px solid var(--rule); text-align: left; font: 700 .72em/1.3 var(--bk-display); letter-spacing: .02em; color: var(--tone); }
+.is-voyage .is-right > .bk-running { text-align: right; }
+.is-voyage .is-single .bk-running { left: 2.2em; right: 2em; top: 1em; text-align: left; }
+.is-voyage .bk-folio { bottom: 1.05em; min-width: 1.9em; width: auto; padding: .16em .4em .18em !important; box-sizing: border-box; background: var(--tone); color: #fff; text-align: center; font: 700 .76em/1.3 var(--bk-display); font-variant-numeric: tabular-nums; border-radius: .16em; z-index: 1; }
+.is-voyage .is-left > .bk-folio { left: 3.55em; } .is-voyage .is-right > .bk-folio { right: 3.55em; }
+.is-voyage .is-single .bk-sheet > .bk-folio { left: 50%; right: auto; translate: -50% 0; bottom: .75em; }
+
+.bk-room.is-voyage .bk-sheet :is(h2, h3) { font-family: var(--bk-display); font-weight: 800; letter-spacing: -.02em; }
+.is-voyage .bk-sheet [lang=fr] { font-family: var(--bk-display); }
+.is-voyage .bk-sheet em { font-style: normal; font-family: var(--bk-display); font-weight: 700; color: var(--tone); }
+.is-voyage .bk-sheet b { font-weight: 800; }
+.is-voyage .bk-kicker, .is-voyage .vy-kicker { font: 700 .72em/1.4 var(--bk-display); letter-spacing: 0; text-transform: none; color: var(--tone); }
+.is-voyage .bk-head h3 { font-size: 1.6em; line-height: 1.14; } .is-voyage .bk-head h3 em { font-weight: 800; }
+.is-voyage .bk-room .bk-link, .is-voyage .bk-sheet .bk-link { font: 600 .84em/1.4 var(--bk-serif); }
+.is-voyage .bk-p { line-height: 1.46; }
+.bk-room.is-voyage .bk-sheet .bk-sub { font: 800 1.06em/1.3 var(--bk-display); } .is-voyage .bk-sub small { font-style: normal; font-weight: 500; }
+.is-voyage .bk-note { font-size: 1.28em; line-height: 1.12; } .is-voyage .bk-note em { font: inherit; font-weight: 700; color: #14507e; }
+.is-voyage .bk-piece:has(> .bk-grid.is-head) { padding-bottom: 0; }
+
+/* Examples: French in the letters of the poster, English under it */
+.is-voyage .bk-lines dl { padding: 0 !important; gap: 0; } .is-voyage .bk-lines dl > div { padding: .34em 0 .4em; border-top: 1px solid var(--line); } .is-voyage .bk-lines dl > div:last-child { border-bottom: 1px solid var(--line); }
+.is-voyage .bk-lines dt { font-weight: 600; font-size: 1em; } .is-voyage .bk-lines dt b { font-weight: 800; text-decoration: none; } .is-voyage .bk-lines h4 { font: 700 .86em/1.4 var(--bk-display); color: var(--tone); }
+.is-voyage .bk-lines:is(.is-side-2, .is-side-3) dl { gap: 0 1em; }
+.is-voyage .bk-versus th, .is-voyage .bk-grid.is-head > span { font: 700 .8em/1.35 var(--bk-display); color: #fff; background: var(--tone); padding: .38em .6em !important; border: 0; }
+.is-voyage .bk-versus td { padding: .42em .6em !important; } .is-voyage .bk-versus td [lang=fr] { font-weight: 600; } .is-voyage .bk-versus b { text-decoration: none; } .is-voyage .bk-versus tr:nth-child(even) td { background: var(--wash); }
+.is-voyage .bk-grid { padding: .3em 0 .34em; } .is-voyage .bk-grid [lang=fr] { font-weight: 600; }
+.is-voyage .bk-grid.is-head { padding: 0; border: 0; background: var(--tone); align-items: center; }
+.is-voyage .bk-grid.is-head .bk-link { color: #fff; }
+.is-voyage .bk-table { font-family: var(--bk-display); } .is-voyage .bk-table thead th { font: 700 .82em/1.3 var(--bk-display); color: var(--tone); } .is-voyage .bk-table tbody th { font-family: var(--bk-serif); }
+.is-voyage .bk-keep li::before { font-weight: 800; font-size: 1.3em; top: -.06em; } .is-voyage .bk-point.is-number > span { font-weight: 800; font-size: 1.1em; }
+.is-voyage .bk-text p { font-size: .96em; } .is-voyage .bk-text.is-doc { box-shadow: 0 .1em .5em #17324c1a; } .is-voyage .bk-text [lang=fr] { font-weight: 500; }
+.is-voyage .bk-text.is-veiled span { background-image: linear-gradient(#0000 28%, #cfdde5 28% 74%, #0000 74%); }
+
+/* An exercise is a form: its title and its score in boxes, squares to tick, a slip for the answer */
+.is-voyage .bk-ex-head { border: 1.5px solid var(--ink); background: var(--card); padding: 0 0 .5em; }
+.is-voyage .bk-ex-head > .bk-kicker { display: block; padding: .42em .95em .4em; border-bottom: 1px solid var(--line); }
+.is-voyage .bk-ex-head h3 { font-size: 1.32em; padding: 0 .55em; margin-top: .36em !important; }
+.bk-room.is-voyage .bk-sheet .bk-ex-how { padding: .12em .78em 0; font-size: .9em; line-height: 1.36; }
+.bk-room.is-voyage .bk-sheet .bk-ex-score { right: .8em; top: .4em; font-size: .72em; }
+.is-voyage .bk-n { font: 800 .95em/1 var(--bk-display); }
+.is-voyage .is-spread .bk-slip { height: 5.7em; }
+.is-voyage .bk-slip { background: var(--wash); border: 0; box-shadow: none; padding-top: .95em; margin: .3em 0 0; -webkit-mask: radial-gradient(circle at .42em 0, #0000 .22em, #000 .25em) 0 0 / .84em 100% repeat-x; mask: radial-gradient(circle at .42em 0, #0000 .22em, #000 .25em) 0 0 / .84em 100% repeat-x; }
+.is-voyage .bk-slip > span { color: var(--soft); font-style: normal; } .is-voyage .bk-slip .is-right { color: var(--good); }
+.is-voyage .is-single .bk-slip { margin: .3em 0 0; }
+.bk-room.is-voyage .bk-option { font: 500 .95em/1.36 var(--bk-serif); padding: .13em .4em .13em 1.6em; } .bk-room.is-voyage .bk-option:is([lang=fr], :has([lang=fr])) { font-family: var(--bk-display); font-weight: 600; }
+.is-voyage .bk-option::before { top: .3em; border-width: 1.5px; border-radius: .08em; }
+.bk-room.is-voyage .bk-option:hover::before { background: color-mix(in srgb, var(--tone) 25%, #fff); }
+.is-voyage .bk-option.is-right::after { color: var(--good); } .bk-room.is-voyage .bk-option.is-right { color: var(--good); }
+.is-voyage .bk-choose > p { font-weight: 600; }
+.is-voyage .is-spread .bk-choose.is-short > div { display: flex; flex-wrap: wrap; gap: 0 1.3em; }
+.is-voyage .bk-type input { font: 700 1.02em/1.3 var(--bk-display); color: #14507e; }
+.bk-room.is-voyage .bk-typed { font: 700 1.02em/1 var(--bk-display); } .is-voyage .bk-typed b { color: var(--good); }
+.bk-room.is-voyage .bk-accents button { font: 600 .98em/1.9 var(--bk-display); }
+.bk-room.is-voyage .bk-order-line button { font: 700 1.1em/1.3 var(--bk-display); color: #14507e; } .bk-room.is-voyage .bk-order-line.is-done button { color: var(--good); } .is-voyage .bk-order-line { min-height: 2.1em; }
+.bk-room.is-voyage :is(.bk-order-tray, .bk-bank, .bk-steps-left) button { font: 600 .95em/1.25 var(--bk-display); box-shadow: 0 .1em .14em #17324c2b; border-radius: .12em; }
+.bk-room.is-voyage .bk-match button { font: 600 1em/1.22 var(--bk-display); border-radius: .12em; } .bk-room.is-voyage .bk-match.is-wide button { font-size: .9em; } .is-voyage .bk-match button::after { background: var(--line-3); }
+.is-voyage .bk-spot { font: 600 1.02em/1.5 var(--bk-display); color: var(--ink); rotate: none; box-shadow: 0 .1em .5em #17324c1a; } .bk-room.is-voyage .bk-spot button:hover { background: var(--wash); }
+.is-voyage .bk-card-in > p, .is-voyage .bk-pick-card { box-shadow: 0 .2em .6em #17324c21 !important; border-color: var(--line-3) !important; } .is-voyage .bk-card-front, .is-voyage .bk-pick-card > p { font-weight: 600; }
+.is-voyage .bk-pick-card b { color: var(--good); }
+.bk-room.is-voyage .bk-trays button { border: 1.5px solid var(--tone); border-top-width: 0; background: var(--wash); } .bk-room.is-voyage .bk-trays button:hover:not(:disabled) { background: color-mix(in srgb, var(--tone) 20%, #fff); } .bk-room.is-voyage .bk-trays .is-right { border-color: var(--good); background: #1c6b4c26; }
+.is-voyage .bk-steps-done { font: 600 1em/1.45 var(--bk-display); color: var(--ink); }
+.bk-room.is-voyage .bk-pair button { color: #14507e; border-bottom-color: #14507e; } .bk-room.is-voyage .bk-pair.is-right .is-kept { color: var(--good); border-color: var(--good); }
+.is-voyage .bk-fill-text { font-family: var(--bk-display); font-weight: 500; }
+.is-voyage .bk-closed h2 { font-size: 1.8em; }
+
+/* ── The drawn pages ──────────────────────────────────────────────────────── */
+.vy-page { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; container-type: size; display: flex; flex-direction: column; gap: .8em; padding: 1.75em 2.5em 3.1em; font-family: 'Inter', system-ui, sans-serif; line-height: 1.38; color: var(--ink); }
+.is-left > .bk-full > .vy-page { padding-right: 2.7em; } .is-right > .bk-full > .vy-page { padding-left: 2.7em; }
+.is-single .vy-page { padding: 1.15em 1.25em 2.7em !important; gap: .6em; }
+.vy-page > * { position: relative; flex: none; } .vy-page svg { display: block; }
+.bk-room .vy-page :is(ul, ol) { list-style: none; }
+.bk-room .vy-page :is(b, em, i) { font-style: normal; color: inherit; font-weight: 700; } .bk-room .vy-page i { font-weight: inherit; }
+.vy-page small { font-size: .84em; line-height: 1.32; color: var(--soft); }
+.vy-page button { touch-action: manipulation; } .vy-page :is(button, [role=button], input, textarea):focus-visible { outline: .17em solid var(--ink); outline-offset: .12em; }
+.vy-hide { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bk-room .bk-sheet .vy-head h3 { font-size: 1.62em; line-height: 1.12; } .bk-room .bk-sheet .vy-head > p:not(.vy-kicker) { font-size: .94em; line-height: 1.38; color: var(--soft); margin-top: .22em; max-width: 34em; }
+.is-single .vy-head h3 { font-size: 1.46em !important; }
+.vy-ear { width: 1.2em; height: 1.2em; } .is-on > .vy-ear .vy-ear-far { animation: vy-ear .5s infinite alternate; } @keyframes vy-ear { from { opacity: .1; } }
+.bk-room .vy-say { flex: none; display: inline-grid; place-items: center; width: 2em; height: 2em; color: var(--tone); border-radius: .2em; } .bk-room .vy-say.is-on { background: var(--tone); color: #fff; }
+@media (hover: hover) { .bk-room .vy-say:not(.is-on):hover { background: color-mix(in srgb, var(--tone) 15%, #fff); } }
+.bk-room .vy-btn { flex: none; align-self: flex-start; min-height: 2.7em; padding: .55em 1.25em; background: var(--tone); color: #fff; font: 700 1em/1.3 'Plus Jakarta Sans', sans-serif; text-align: center; border-radius: .2em; }
+.bk-room .vy-btn:disabled { opacity: .4; } @media (hover: hover) { .bk-room .vy-btn:not(:disabled):hover { background: color-mix(in srgb, var(--tone) 82%, #000); } }
+.vy-buttons { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1em 1.4em; }
+.bk-room .vy-link { color: var(--tone); font: 600 .9em/1.4 'Inter', sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; padding: .5em 0; } .bk-room .vy-link:hover { text-decoration-thickness: 2px; }
+/* A line to touch */
+.bk-room .vy-t { font: inherit; color: inherit; text-align: inherit; border-radius: .12em; cursor: pointer; transition: background .15s; } .bk-room .vy-t[aria-pressed='true'] { background: #f7bb3e66; box-shadow: 0 0 0 .16em #f7bb3e66; } @media (hover: hover) { .bk-room .vy-t:not([aria-pressed='true']):hover { background: #f7bb3e30; } }
+.bk-room .bk-sheet .vy-gloss { min-height: 3.3em; box-sizing: border-box; padding: .55em .85em; background: var(--wash); font-size: .95em; line-height: 1.35; color: var(--soft); } .vy-gloss.is-on { color: var(--ink) !important; }
+.is-voyage .bk-cross.is-story { font-size: 1em; line-height: 1.86; } .is-voyage .is-single .bk-cross.is-story { line-height: 1.72; }
+
+/* White paper on white paper: every drawn object has a thin edge, as if it had been cut out. */
+.vy-thing { filter: drop-shadow(.4px 0 0 #6d8796) drop-shadow(-.4px 0 0 #6d8796) drop-shadow(0 .4px 0 #6d8796) drop-shadow(0 -.4px 0 #6d8796); }

@@ -1,0 +1,24 @@
+/* The colours of « Toutes les nuances »: nine tones for each chapter, from pale to deep (--r1 to --r9), and the ink that reads on each of the seven bands (--t1 to --t7). Made by a script: a band never falls where neither white nor the deepest tone would read (4.5:1). */
+.nu-c1, .is-nuances .bk-sheet.is-n1 { --r1: #fef1f1; --r2: #ffd8d9; --r3: #feafb0; --r4: #ff8085; --r5: #fe4157; --r6: #df1239; --r7: #ae0025; --r8: #7e0016; --r9: #4d0007; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c2, .is-nuances .bk-sheet.is-n2 { --r1: #f6f9ea; --r2: #e8f1c6; --r3: #d5e797; --r4: #bfdb60; --r5: #a1c505; --r6: #7ea000; --r7: #547001; --r8: #384f01; --r9: #1f3100; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: var(--r9); --t6: #fff; --t7: #fff; }
+.nu-c3, .is-nuances .bk-sheet.is-n3 { --r1: #fef2f4; --r2: #fedfe5; --r3: #ffc3d2; --r4: #ff9ebc; --r5: #f575a6; --r6: #c3487e; --r7: #a23369; --r8: #721e4b; --r9: #43122d; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c4, .is-nuances .bk-sheet.is-n4 { --r1: #fbf8ea; --r2: #faefc5; --r3: #fde193; --r4: #ffcf59; --r5: #f8b80c; --r6: #ce9202; --r7: #9a6803; --r8: #6f4600; --r9: #472800; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: var(--r9); --t6: #fff; --t7: #fff; }
+.nu-c5, .is-nuances .bk-sheet.is-n5 { --r1: #ebf8f9; --r2: #c7eff3; --r3: #94e2eb; --r4: #52d0e2; --r5: #0db2c8; --r6: #068094; --r7: #036a7e; --r8: #014b5b; --r9: #002d3a; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c6, .is-nuances .bk-sheet.is-n6 { --r1: #fdf0fa; --r2: #fad4f2; --r3: #f1b0e8; --r4: #e186da; --r5: #c759c4; --r6: #9f35a2; --r7: #7b1782; --r8: #580c5f; --r9: #310738; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c7, .is-nuances .bk-sheet.is-g1 { --r1: #fff4e9; --r2: #ffe2c8; --r3: #feca9e; --r4: #feab69; --r5: #fd8400; --r6: #e16e05; --r7: #9e4601; --r8: #732c00; --r9: #4a1500; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: var(--r9); --t6: #fff; --t7: #fff; }
+.nu-c8, .is-nuances .bk-sheet.is-g2 { --r1: #ebf5ff; --r2: #cce4ff; --r3: #a5cefe; --r4: #73b1ff; --r5: #348bfe; --r6: #1765d7; --r7: #0642ac; --r8: #08287b; --r9: #071547; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c9, .is-nuances .bk-sheet.is-g3 { --r1: #eff7ee; --r2: #d2ebd1; --r3: #abdbae; --r4: #7ac688; --r5: #3da961; --r6: #038747; --r7: #006739; --r8: #004729; --r9: #002b19; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c10, .is-nuances .bk-sheet.is-g4 { --r1: #f6f2fe; --r2: #e8deff; --r3: #d4c3fe; --r4: #bda1ff; --r5: #a379fa; --r6: #8259d7; --r7: #623caf; --r8: #43267e; --r9: #25164b; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c11, .is-nuances .bk-sheet.is-g5 { --r1: #faf3eb; --r2: #f3dfc9; --r3: #ecc69e; --r4: #e2a96f; --r5: #d0873e; --r6: #ac6317; --r7: #864601; --r8: #5f2e00; --r9: #391802; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c12, .is-nuances .bk-sheet.is-g6 { --r1: #f3f4f6; --r2: #e1e5e9; --r3: #cad0d7; --r4: #aeb7c1; --r5: #8f99a6; --r6: #6c7682; --r7: #4f5762; --r8: #353b43; --r9: #1d2126; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+.nu-c13, .is-nuances .bk-sheet.is-c1 { --r1: #f4f6f8; --r2: #e4e8ee; --r3: #cdd5df; --r4: #b0bcca; --r5: #8f9dae; --r6: #6a7687; --r7: #4c5665; --r8: #313844; --r9: #1a1e25; --t1: var(--r9); --t2: var(--r9); --t3: var(--r9); --t4: var(--r9); --t5: #fff; --t6: #fff; --t7: #fff; }
+/* A band: the tone behind, and the ink that reads on it. */
+.nu-k1, .bk-room .bk-sheet button.nu-k1 { background-color: var(--r2); color: var(--t1); }
+.nu-k2, .bk-room .bk-sheet button.nu-k2 { background-color: var(--r3); color: var(--t2); }
+.nu-k3, .bk-room .bk-sheet button.nu-k3 { background-color: var(--r4); color: var(--t3); }
+.nu-k4, .bk-room .bk-sheet button.nu-k4 { background-color: var(--r5); color: var(--t4); }
+.nu-k5, .bk-room .bk-sheet button.nu-k5 { background-color: var(--r6); color: var(--t5); }
+.nu-k6, .bk-room .bk-sheet button.nu-k6 { background-color: var(--r7); color: var(--t6); }
+.nu-k7, .bk-room .bk-sheet button.nu-k7 { background-color: var(--r8); color: var(--t7); }
+/* Basile, who says « bon » for everything. */
+.nu-grey { --r1: #f4f3f1; --r2: #e3e1dd; --r3: #cfccc7; --r4: #b6b2ac; --r5: #98948e; --r6: #7a7670; --r7: #5e5a55; --r8: #45423e; --r9: #2b2926; }

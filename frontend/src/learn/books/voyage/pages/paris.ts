@@ -1,0 +1,165 @@
+// 4. Paris: finding one's way in a town.
+import { at, chapter, ex, fact, facts, game, l, paper, picture, poster, s, said, scene, stage, talk, text, visa, w, words } from './make';
+
+export const PARIS = chapter('paris',
+  poster('Toute la ville au-dessus des toits.', 'Joseph printed this poster in 1974, with a metro that flies over the street. He has kept the map of that year too. Maya has a telephone. The battery is at four per cent.'),
+  stage({
+    cells: [['Country', 'la France', 'France'], ['Money', 'l’euro', '€'], ['Time', 'l’heure de Paris', 'GMT + 1, + 2 in summer']],
+    can: ['Ask the way, and understand the answer.', 'Say where a thing is: *en face du parc, au coin de la rue*.', 'Say how you get there: *j’y vais à pied*.', 'Take the metro in the right direction.'],
+    here: [['C’est à deux pas.', 'It is very near.', 'Word for word, two steps away.'], ['le onzième', 'the eleventh', 'Paris has twenty *arrondissements*, and people say the number.'], ['Ça bouchonne.', 'The traffic is jammed.'], ['Pardon !', 'Excuse me!', 'To get off the metro.']],
+    note: ['Mon plan de 1974 est excellent. C’est la ville qui a changé.', 'My map of 1974 is excellent. It is the town that has changed.'],
+  }),
+  picture('vue', {
+    art: 'rue', fr: 'Au coin de la rue', en: 'One map, one phone without a battery, and somebody who lives here.',
+    spots: [at(178, 78, 'le feu', 'traffic lights'), at(152, 206, 'le passage piéton', 'pedestrian crossing'), at(276, 106, 'le métro', 'metro'), at(28, 124, 'la boulangerie', 'bakery'), at(84, 126, 'le plan', 'map of a town'), at(150, 98, 'le pont', 'bridge'), at(236, 46, 'l’immeuble', 'apartment building'), at(66, 212, 'le trottoir', 'pavement, sidewalk'), at(222, 144, 'la passante', 'passer-by')],
+  }),
+  scene('chemin', {
+    fr: 'Le plan de 1974', en: 'Paris, the sixth of July, on the pavement.',
+    lines: [
+      l('maya', 'Excusez-moi, madame. On cherche le musée de l’Affiche.', 'Excuse me, madam. We are looking for the poster museum.'),
+      l('dame', 'C’est tout près ! Vous avez un plan ?', 'It is very near! Do you have a map?'),
+      l('joseph', 'Oui, de 1974. Il est très beau.', 'Yes, from 1974. It is very beautiful.'),
+      l('dame', 'Il est surtout à l’envers, monsieur.', 'Above all, it is upside down, sir.'),
+      l('maya', 'On peut y aller à pied ?', 'Can we walk there?'),
+      l('dame', 'Bien sûr. Prenez la rue à côté du métro.', 'Of course. Take the street beside the metro.'),
+      l('joseph', 'Et le musée est au bout de la rue ?', 'And the museum is at the end of the street?'),
+      l('dame', 'Non, au coin, en face de la boulangerie.', 'No, on the corner, opposite the bakery.'),
+    ],
+  }),
+  words('ville', {
+    fr: 'Dans la rue', en: 'What people name when they tell you the way.',
+    words: [
+      w('le métro', 'metro', 'metro'), w('le bus', 'bus', 'bus'), w('l’arrêt', 'stop', 'arret'), w('la trottinette', 'scooter', 'trottinette'),
+      w('le feu', 'traffic lights', 'feu'), w('le passage piéton', 'pedestrian crossing', 'passage'), w('le rond-point', 'roundabout', 'rondpoint'), w('le pont', 'bridge', 'pont'),
+      w('le plan', 'map (of a town)', 'plan'), w('le kiosque', 'newsstand', 'kiosque'), w('la boulangerie', 'bakery', 'boulangerie'), w('la pharmacie', 'chemist’s, pharmacy', 'pharmacie'),
+      w('la poste', 'post office', 'poste'), w('le parc', 'park', 'parc'), w('l’église', 'church', 'eglise'), w('l’escalier', 'stairs', 'escalier'),
+    ],
+  }),
+  ex('promenade', {
+    kind: 'cross', story: true, title: 'La promenade de Joseph', how: 'He tells his morning. Cross out the word that does not fit.',
+    items: [
+      'Je suis monté dans le mauvais [bus|pont|You get on *un bus*. You cross *un pont*.], alors je suis descendu au premier [arrêt|kiosque|*Un arrêt* is where the bus stops.]. ',
+      'J’ai acheté le journal au [kiosque|feu|Newspapers come from *le kiosque*. At *le feu* you only wait.] ',
+      'et un croissant à la [boulangerie|pharmacie|*Le boulanger* makes the bread, and the croissants. *Le pharmacien* sells medicines.]. ',
+      'Pour passer sur l’autre rive, j’ai pris le [pont|rond-point|*La rive* is the bank of a river: you need *un pont*.]. ',
+      'Là, j’ai mangé sur un banc, dans un joli [parc|escalier|*Un banc* is a bench, and there are benches in *un parc*.]. ',
+      'Et maintenant, je suis perdu. Où est mon [plan|trottoir|*Un plan* is the map of a town. The map of a country is *une carte*.] ?',
+    ],
+  }),
+  talk('pardon', {
+    fr: 'Pardon, madame…', en: 'In the street, begin with *Pardon* or *Excusez-moi*. The question comes after, never before.',
+    rows: [
+      { you: s('Excusez-moi, où est le métro, s’il vous plaît ?', 'Excuse me, where is the metro, please?', 'f'), they: s('Continuez tout droit.', 'Go straight on.', 'f') },
+      { you: s('C’est loin d’ici ?', 'Is it far from here?'), they: s('Non, cinq minutes à pied.', 'No, five minutes on foot.') },
+      { you: s('Et après, à gauche ou à droite ?', 'And then, left or right?'), they: s('Prenez la deuxième rue à droite.', 'Take the second street on the right.', 'f') },
+      { you: s('Pour la gare du Nord, c’est quelle ligne ?', 'Which line is it for the Gare du Nord?'), they: s('Vous prenez la ligne 1 et vous changez à Châtelet.', 'You take line 1 and change at Châtelet.', 'f') },
+      { you: s('Pardon, vous pouvez répéter ?', 'Sorry, can you say that again?'), they: s('Ligne 1, puis ligne 4.', 'Line 1, then line 4.') },
+      { you: s('Merci beaucoup, bonne journée !', 'Thank you very much, have a nice day!'), they: s('Je vous en prie.', 'You are welcome.') },
+    ],
+  }),
+  ex('itineraire', {
+    kind: 'steps', title: 'De l’hôtel au musée', how: 'The hotel wrote the way down on six pieces of paper. Put them in order.',
+    lines: [
+      { text: 'En sortant de l’hôtel, prenez à gauche.', why: '*En sortant*: as you go out. The walk begins at the door.' },
+      { text: 'Marchez tout droit jusqu’au rond-point.', why: '*Jusqu’au* tells you where to stop: at the roundabout.' },
+      { text: 'Au rond-point, prenez la deuxième rue à droite.', why: 'You have reached the roundabout: now you choose a street.' },
+      { text: 'Dans cette rue, vous allez voir une église.', why: '*Cette rue* is the street you have just taken.' },
+      { text: 'Juste après l’église, il y a un escalier.', why: 'The church has been named already, so it is *l’église* now.' },
+      { text: 'Montez-le : le musée est en haut.', why: '*Le* is the stairs, *l’escalier*. And the museum is at the top.' },
+    ],
+  }),
+  text('coin',
+    { k: 'head', kicker: 'Grammar', text: '*Au* coin *du* boulevard' },
+    { k: 'p', text: 'Nearly all directions end in *à* or *de*. Then comes the place, with its own small word, and two of them melt together: *à* and *le* make *au*, *de* and *le* make *du*.' },
+    { k: 'table', cols: ['', 'le parc', 'la gare', 'l’église', 'les quais'], ink: 'v4', rows: [['à', 'au| parc', 'à la| gare', 'à l’|église', 'aux| quais'], ['de', 'du| parc', 'de la| gare', 'de l’|église', 'des| quais']] },
+    { k: 'grid', cols: ['With de', 'With à', 'With nothing'], widths: '1.1fr 1.1fr 1fr', rows: [
+      [['en face *du* parc', 'opposite'], ['jusqu’*au* feu', 'as far as'], ['devant la gare', 'in front of']],
+      [['à côté *de la* poste', 'beside'], ['*Au* feu, à gauche.', 'at the lights'], ['derrière l’église', 'behind']],
+      [['au bout *de la* rue', 'at the end of'], ['*À la* poste, à droite.', 'at the post office'], ['après le pont', 'after']],
+    ] },
+    { k: 'keep', items: ['*Premier, deuxième, troisième*: from two on, add *-ième* to the number. *La deuxième à droite* is enough, without *rue*.', '*Droite* has a *t* you can hear: to the right. In *tout droit* you do not hear it: straight on.'] }),
+  ex('coin', {
+    kind: 'type', title: 'C’est où, exactement ?', how: 'Write the small words that are missing: *au, à la, du, de la, des…*',
+    items: [
+      { q: 'La pharmacie est en face ___ kiosque.', verb: 'de + le kiosque', answers: ['du'], why: '*En face de*, and *le* kiosque: *du kiosque*.' },
+      { q: 'Allez jusqu’___ feu, puis tournez à droite.', verb: 'à + le feu', answers: ['au'], why: '*Jusqu’à* and *le* feu: *jusqu’au feu*.' },
+      { q: 'C’est au bout ___ rue, sur votre gauche.', verb: 'de + la rue', answers: ['de la'], why: '*La* rue: *de la* stays in two words.' },
+      { q: '___ poste, prenez la première à gauche.', verb: 'à + la poste', answers: ['À la', 'A la'], why: '*À la poste*: when you are at the post office. *La* does not melt with *à*.' },
+      { q: 'L’hôtel est tout près ___ grands magasins.', verb: 'de + les magasins', answers: ['des'], why: '*Près de*, and *les* magasins: *des*.' },
+      { q: 'On se retrouve à côté ___ église ?', verb: 'de + l’église', answers: ['de l’', 'de l'], why: 'Before a vowel, *de l’*: *à côté de l’église*.' },
+    ],
+  }),
+  paper('metro', {
+    look: 'metro', fr: 'Sur le quai du métro', en: 'The line, and the notice beside it. A direction is the name of the last station.',
+    parts: {
+      line: [['Ligne 19', 'Line 19']],
+      stops: [['Place du Phare', 'The last station on this side: « direction Place du Phare »'], ['Canal', 'Canal'], ['Marché-Couvert', 'Covered market'], ['Pont-Rouge', 'Red bridge: closed at the moment'], ['Grand-Théâtre', 'Here you can change to lines 4 and 7'], ['Jardin-Public', 'Park'], ['Gare du Sud', 'Here you can change to line 2, and to the trains'], ['Stade', 'The last station on this side: « direction Stade »']],
+      works: [['Travaux', 'Works'], ['La station Pont-Rouge est fermée jusqu’au 31 août.', 'Pont-Rouge station is closed until the 31st of August.'], ['Descendez à Marché-Couvert.', 'Get off at Marché-Couvert.']],
+      ticket: [['Votre ticket', 'Your ticket'], ['Un voyage, correspondances comprises.', 'One journey, changes of line included.'], ['Gardez-le jusqu’à la sortie.', 'Keep it until the exit.']],
+      hours: [['Derniers métros', 'Last trains'], ['du dimanche au jeudi : 0 h 40', 'from Sunday to Thursday: twenty to one in the morning'], ['vendredi et samedi : 1 h 40', 'Friday and Saturday: twenty to two in the morning']],
+    },
+  }),
+  ex('metro', {
+    kind: 'choose', title: 'Quelle direction ?', how: 'It is the sixth of July. Use the line and the notice.',
+    items: [
+      { q: 'Vous êtes à Gare du Sud. Vous allez à Canal.', options: [{ text: 'Je prends la direction Stade.', why: 'That is the other way: after *Stade* there is nothing, and no *Canal*.' }, { text: 'Je prends la direction Place du Phare.', ok: true, why: '*Canal* is on the way to *Place du Phare*, the last station on that side.' }, { text: 'Je prends la direction Canal.', why: 'No train says so: a direction is always the name of the last station.' }], fr: true },
+      { q: 'Votre hôtel est juste à côté de Pont-Rouge.', options: [{ text: 'On descend à Marché-Couvert et on marche.', ok: true, why: 'The notice says it: *descendez à Marché-Couvert*. The other station is closed all summer.' }, { text: 'On descend à Pont-Rouge.', why: '*Fermée jusqu’au 31 août*: the train goes through without stopping.' }, { text: 'On attend la fin des travaux.', why: 'Until the 31st of August? The hotel will not wait.' }], fr: true },
+      { q: 'Vous devez prendre la ligne 7.', options: [{ text: 'Je change à Gare du Sud.', why: 'There you find line 2, and the trains.' }, { text: 'Il faut un autre ticket.', why: '*Correspondances comprises*: the same ticket is good for the next line.' }, { text: 'Je change à Grand-Théâtre.', ok: true, why: 'Lines 4 and 7 stop at *Grand-Théâtre*, and the ticket is still valid.' }], fr: true },
+      { q: 'C’est samedi, il est une heure du matin.', options: [{ text: 'C’est trop tard : on rentre en taxi.', why: 'Not yet: on Fridays and Saturdays the last trains run at 1 h 40.' }, { text: 'Vite, il y a encore un métro !', ok: true, why: '*Vendredi et samedi : 1 h 40*. You have forty minutes.' }, { text: 'Le dernier métro est à 0 h 40.', why: 'That is from Sunday to Thursday.' }], fr: true },
+    ],
+  }),
+  text('y',
+    { k: 'head', kicker: 'Grammar', text: 'J’*y* vais *à pied*' },
+    { k: 'p', text: 'You have named the place once: that is enough. The next time, put *y* before the verb. It means “there”, and French does not leave it out as English does.' },
+    said(s('Tu vas au musée ? – Oui, j’**y** vais.', 'Are you going to the museum? – Yes, I am.'), s('On **y** va ?', 'Shall we go?')),
+    { k: 'p', text: 'How do you go? *En* when you are inside something, *à* when you sit on it, or when it is only your legs.' },
+    { k: 'grid', cols: ['En', 'À', 'With prendre'], widths: '1fr 1fr 1.2fr', rows: [
+      [['en métro, en bus', 'by metro, by bus'], ['à pied', 'on foot'], ['prendre *le* métro', 'to take the metro']],
+      [['en voiture, en taxi', 'by car, by taxi'], ['à vélo', 'by bike'], ['prendre *un* taxi', 'to take a taxi']],
+      [['en train, en avion', 'by train, by plane'], ['à moto', 'by motorbike'], ['prendre *son* vélo', 'to take one’s bike']],
+    ] },
+    { k: 'keep', items: ['With a second verb, *y* stands before that one: *On peut y aller à pied*.', 'Three you hear every day: *Allez-y !* (go ahead), *On y va !* (let’s go), *On y est !* (we are there).'] }),
+  ex('y', {
+    kind: 'order', title: 'On y va ?', how: 'Put the words in order. Look for the verb first: *y* is just before it.',
+    items: [
+      { words: ['Le musée ?', 'On', 'y', 'va', 'demain.'], en: 'The museum? We are going there tomorrow.', why: '*Y* replaces *au musée*, and stands before *va*.' },
+      { words: ['Vous', 'pouvez', 'y aller', 'à pied.'], en: 'You can walk there.', why: 'Two verbs: *y* stands before the second one, *aller*.' },
+      { words: ['Je', 'n’y vais', 'jamais', 'en voiture.'], en: 'I never go there by car.', why: '*Ne* and *y* both stand before the verb, in that order: *je n’y vais jamais*.' },
+      { words: ['On', 'va', 'y passer', 'toute', 'la journée.'], en: 'We are going to spend the whole day there.', why: '*Passer* is the verb that needs a place: *y passer*.' },
+    ],
+  }),
+  facts('usages', {
+    fr: 'Comme les gens d’ici', en: 'Five habits that nobody writes on a sign.',
+    items: [
+      fact('metro', 'Laissez descendre !', 'Let people get off!', 'First the people who get off, then you. On an escalator, stand on the right: the left is for those who walk.'),
+      fact('bus', 'faire signe au chauffeur', 'to wave to the driver', 'At a bus stop, raise your hand, or the bus may go past. And one says *bonjour* when one gets on.'),
+      fact('velo', 'la piste cyclable', 'the cycle lane', 'You walk on *le trottoir*, never on *la piste*: the bikes come fast, and not always from the side you expect.'),
+      fact('taxi', 'Vous êtes libre ?', 'Are you free?', 'In Paris the light on the roof answers: green, the taxi is free; red, somebody is in it.'),
+      fact('pieds', 'On se retrouve où ?', 'Where shall we meet?', 'Give a place that nobody can miss: *devant la pharmacie*, *à la sortie du métro*. Not *au café*: there are ten.'),
+    ],
+  }),
+  ex('message', {
+    kind: 'spot', title: 'Le message de Joseph', how: 'He types with one finger. Five small words are wrong: touch them.', mistakes: 5, miss: 'This word is fine. Look at the small ones: *à* and *de* with their article, *en* or *à*, and *y*.',
+    text: [
+      'Maya,',
+      'Je suis sorti [de le=>du|*De* and *le* always melt: *du parc*.] parc et j’ai tourné à gauche. J’ai pris un café (au|*Au* is right: *le coin*, so *au coin*.) coin d’une petite rue.',
+      'Maintenant, je suis en face [du=>de la|*La* boulangerie: *en face de la boulangerie*.] boulangerie. Le pont ? [Je y=>J’y|Before *y*, *je* loses its *e*: *j’y suis passé*.] suis déjà passé deux fois.',
+      'Le métro est fermé, alors je rentre [en=>à|You are not inside your feet: *à pied*.] pied. Viens me chercher [à le=>au|*À* and *le* always melt: *au kiosque*.] kiosque, s’il te plaît !',
+      'Papi',
+    ],
+  }),
+  game('marche', 'Par ici, par là', 'Follow what people tell you, from the metro to the hotel. Touch the corner where you stop.', 8, {
+    start: 'C5',
+    rounds: [
+      { who: 'dame', fr: 'Traversez le pont et continuez jusqu’au feu.', en: 'Cross the bridge and go on as far as the traffic lights.', ok: 'C3', word: 'Le feu est rouge : attendez !' },
+      { who: 'policier', fr: 'Au feu, tournez à gauche. Arrêtez-vous à la pharmacie.', en: 'At the lights, turn left. Stop at the pharmacy.', ok: 'B3', word: 'Voilà la pharmacie.' },
+      { who: 'cycliste', fr: 'Prenez à droite, et allez jusqu’au bout de la rue.', en: 'Turn right, and go to the end of the street.', ok: 'B1', word: 'Le parc est en face.' },
+      { who: 'serveur', fr: 'Encore à droite, puis marchez jusqu’à l’église.', en: 'Right again, then walk as far as the church.', ok: 'D1', word: 'Quelle jolie église !' },
+      { who: 'enfant', fr: 'Prenez la rue à droite. Le bus s’arrête au deuxième carrefour.', en: 'Take the street on the right. The bus stops at the second crossroads.', ok: 'D3', word: 'Pas de bus… On marche.' },
+      { who: 'voyageur', fr: 'Vous êtes allés trop loin ! Revenez jusqu’à la boulangerie.', en: 'You have gone too far! Go back to the bakery.', ok: 'D2', word: 'Ça sent bon le pain chaud.' },
+      { who: 'dame', fr: 'Prenez la rue en face de la boulangerie, tout droit jusqu’à la place.', en: 'Take the street opposite the bakery, straight on to the square.', ok: 'A2', word: 'La place, et sa fontaine.' },
+      { who: 'hotel', fr: 'De la place, descendez vers la rivière. L’hôtel est au dernier coin, avant le quai.', en: 'From the square, go down towards the river. The hotel is on the last corner, before the quay.', ok: 'A4', word: 'On y est !' },
+    ],
+  }),
+  visa,
+);

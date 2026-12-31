@@ -1,0 +1,19 @@
+// 11. A sentence in two halves: what is on one side, what is on the other.
+import { At, Cat, L, O, P, R } from '../kit';
+import { CAST, HeadOf, Person } from '../people';
+import type { Two } from '.';
+
+const floor = <R x={-60} y={78} w={240} h={30} f="b" />;
+const Cup = ({ f, hot }: { f: string; hot?: boolean }) => <><R x={-60} y={76} w={240} h={40} f="r" /><O x={60} y={78} r={34} ry={6} f="w" /><P d="M36 34H84L80 74Q60 80 40 74Z" f={f} /><L d="M84 42q13 0 10 11t-13 9" s={f} w={5} /><O x={60} y={35} r={24} ry={4.6} f={hot ? '#5a3a22' : '#e0a94c'} />{hot ? <L d="M48 24q-6 -8 0 -15M60 22q6 -9 0 -18M73 24q-6 -8 0 -15" s="w" w={3} /> : <><R x={48} y={26} w={10} h={10} r={2} f="#dff0fd" /><R x={61} y={28} w={9} h={9} r={2} f="#dff0fd" /></>}</>;
+export const COTE: Record<string, Two> = {
+  mer: n => (n
+    ? <><P d="M-60 90L10 34L34 54L74 6L112 52L136 34L190 90Z" f="b" /><P d="M74 6L54 30L66 27L76 34L86 26L94 30Z" f="w" /><P d="M10 34L-4 46L8 44L18 48L26 46Z" f="w" /><R x={-60} y={84} w={240} h={20} f="c" /><Person who="paul" x={92} y={88} s={0.56} flip mood="smile" t={0.6} rh={[18, -56]} held={<L d="M18 -66V0" s="r" w={2.4} />} /></>
+    : <><R x={-60} y={46} w={240} h={30} f="#6fb7ec" /><P d="M-60 74Q20 66 60 74T180 72V110H-60Z" f="#f3d9a2" /><O x={26} y={18} r={11} f="y" /><P d="M70 48h22l-5 7h-13ZM80 46V24L92 44Z" f="w" /><L d="M12 58q6 -4 12 0t12 0" s="w" w={2} /><Person who="rose" x={42} y={92} s={0.56} mood="laugh" t={0.4} lh={[-22, -84]} rh={[22, -84]} le={-1} re={1} /></>),
+  bus: n => (n
+    ? <><R x={-60} y={80} w={240} h={30} f="c" /><Person who="paul" x={78} y={90} s={0.84} mood="laugh" t={1} lean={6} lh={[-18, -48]} rh={[17, -52]} lf={[-18, -5]} rf={[15, 0]} lk={1} rk={-1} /></>
+    : <><R x={-60} y={80} w={240} h={30} f="c" /><R x={-24} y={14} w={112} h={62} r={7} f="t" /><R x={-24} y={60} w={112} h={6} f="v" />{[-14, 12, 38].map(x => <R key={x} x={x} y={24} w={21} h={22} r={3} f="#dff0fd" />)}<R x={66} y={24} w={18} h={46} r={2} f="#dff0fd" /><At x={48.5} y={74} s={0.42}><HeadOf look={CAST.lin} mood="smile" t={0.6} /></At><R x={-24} y={46} w={88} h={14} f="t" /><O x={4} y={78} r={9} f="d" /><O x={4} y={78} r={3.6} f="b" /><O x={56} y={78} r={9} f="d" /><O x={56} y={78} r={3.6} f="b" /></>),
+  tasse: n => <Cup f={n ? 't' : 'u'} hot={!!n} />,
+  sieste: n => <>{floor}{n ? <><Cat x={72} y={52} s={1.05} side="d" /><O x={102} y={62} r={6} f="t" /><L d="M52 64q-10 8 -22 8M58 72q-6 8 -14 10" s="w" w={2} o={0.7} /></> : <><O x={52} y={86} r={48} ry={8} f="u" /><P d="M12 82Q10 56 40 56Q66 54 76 66Q80 58 90 60Q104 62 102 76Q100 84 88 84H22Q14 86 12 82Z" f="#c98f55" /><P d="M78 62Q72 60 70 70Q70 80 76 80Q80 74 82 66Z" f="#8a5a2c" /><L d="M88 72q3 2 6 0" s="d" w={1.8} /><O x={102} y={74} r={2.6} f="d" /><L d="M14 74Q2 72 4 62" s="#c98f55" w={5} /></>}</>,
+  pluie2: n => <><R x={-60} y={82} w={240} h={30} f="c" />{Array.from({ length: 13 }, (_, i) => <L key={i} d={`M${(i * 37) % 128 - 2} ${2 + ((i * 29) % 62)}l-4 12`} s={n ? '#aebcf2' : 't'} w={2} />)}{n ? <Person who="hugo" x={74} y={92} s={0.88} mood="laugh" t={0.8} lh={[-16, -52]} rh={[16, -52]} lf={[-10, 0]} rf={[12, 0]} /> : <><P d="M14 24Q12 8 30 10Q38 -6 56 4Q76 -4 78 14Q92 14 88 26Z" f="#aab6cf" /><At x={50} y={82}><P d="M-24 0L-18 -30H18L24 0Z" f="n" /></At><O x={38} y={88} r={26} ry={4} f="#6fb7ec" /></>}</>,
+  ascenseur: n => <>{floor}{n ? <><P d="M20 100V84H42V70H64V56H86V42H140V110H20Z" f="r" /><Person who="ines" x={74} y={64} s={0.66} mood="smile" t={1} lh={[-14, -48]} rh={[16, -52]} lf={[-9, 10]} rf={[12, -10]} rk={-1} /></> : <><R x={14} y={-10} w={74} h={90} f="b" /><R x={20} y={-4} w={30} h={84} f="c" /><R x={52} y={-4} w={30} h={84} f="c" /><R x={49.6} y={-4} w={2.8} h={84} f="d" /><R x={94} y={34} w={14} h={24} r={3} f="w" /><P d="M101 38l4 6h-8ZM101 54l4 -6h-8Z" f="t" /></>}</>,
+};

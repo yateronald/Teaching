@@ -8,6 +8,7 @@ import { Rich } from '../../inside/Text';
 import type { Ink } from '../../inside/types';
 import { typo } from '../../inside/typo';
 import { setName, useKept } from '../../store';
+import { PageLink } from './shared';
 
 const LEAF = rosette(30, 30, 25, { waves: 8, lines: 4, depth: 0.42, points: 72 });
 
@@ -92,19 +93,13 @@ export function Contents() {
   );
 }
 
-/** A page of the book, as a link inside a sentence. */
-export function PageLink({ to, children }: { to: string; children: string }) {
-  const { go, pageOf } = useNav();
-  return <button type="button" className="bk-link is-inline" onClick={() => go(to)}>{children}, p. {pageOf(to) ?? '…'}</button>;
-}
-
 export function Guide() {
   return (
     <div className="bk-guide">
-      <section className="is-t1"><h4><span lang="fr">Tâche 1</span></h4><p>Learn the message in five blocks (<PageLink to="task-1">chapter 2</PageLink>). Then write one topic a day, in 10 minutes by the clock (<PageLink to="topics-1">chapter 3</PageLink>), and compare with the model.</p></section>
-      <section className="is-t2"><h4><span lang="fr">Tâche 2</span></h4><p>Master the plan and the past tenses (<PageLink to="task-2">chapter 4</PageLink>), then write the topics, 20 minutes each (<PageLink to="topics-2">chapter 5</PageLink>).</p></section>
-      <section className="is-t3"><h4><span lang="fr">Tâche 3</span></h4><p>Learn the templates (<PageLink to="task-3">chapter 6</PageLink>), then take one theme a day, 25 minutes each (<PageLink to="topics-3">chapter 7</PageLink>).</p></section>
-      <section className="is-ref"><h4>Every day</h4><p>Learn ten expressions (<PageLink to="lexicon">chapter 8</PageLink>), and read your texts again with the list of the last chapter (<PageLink to="kit-check">chapter 9</PageLink>).</p></section>
+      <section className="is-t1"><h4><span lang="fr">Tâche 1</span></h4><p>Learn the message in five blocks <PageLink to="task-1">chapter 2</PageLink>. Then write one topic a day, in 10 minutes by the clock <PageLink to="topics-1">chapter 3</PageLink>, and compare with the model.</p></section>
+      <section className="is-t2"><h4><span lang="fr">Tâche 2</span></h4><p>Master the plan and the past tenses <PageLink to="task-2">chapter 4</PageLink>, then write the topics, 20 minutes each <PageLink to="topics-2">chapter 5</PageLink>.</p></section>
+      <section className="is-t3"><h4><span lang="fr">Tâche 3</span></h4><p>Learn the templates <PageLink to="task-3">chapter 6</PageLink>, then take one theme a day, 25 minutes each <PageLink to="topics-3">chapter 7</PageLink>.</p></section>
+      <section className="is-ref"><h4>Every day</h4><p>Learn ten expressions <PageLink to="lexicon">chapter 8</PageLink>, and read your texts again with the list of the last chapter <PageLink to="kit-check">chapter 9</PageLink>.</p></section>
     </div>
   );
 }

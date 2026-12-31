@@ -1,0 +1,195 @@
+// Point 8. L'accord du participe passé: hairpins, three o'clock, the storm is coming.
+import { abreast, art, article, ban, brief, cafe, chapter, danger, ex, f, f2, game, grid, info, l, lane, lanes, m, m2, must, p, park, plate, point, scene, signs } from './make';
+
+export const C08 = chapter('accord',
+  plate('« La valise que j’ai mise sur le toit n’est pas restée sur le toit. »', 'Three o’clock, twenty hairpins, and the storm behind them. “Mis” or “mise”? In French, you must look in the mirror to know.'),
+  brief({
+    time: '15 h.', text: 'One letter at the end of a word, and most of the time nobody can hear it. French people hesitate as well. Yet there are only three bends to learn: the verbs with *être*, the verbs with *avoir*, the verbs with *se*.',
+    skids: [
+      { bad: 'Les filles sont parti.', good: f2('Les filles sont parti**es**.', 'The girls have left.') },
+      { bad: 'Elle a mangée.', good: f('Elle a mang**é**.', 'She has eaten.') },
+      { bad: 'La photo que j’ai pris', good: m('La photo que j’ai pris**e**', 'The photo I took') },
+      { bad: 'Elle s’est lavée les mains.', good: m2('Elle s’est lav**é** les mains.', 'She washed her hands.') },
+    ],
+    stops: [['8-1', '*Elle est partie*', 'etre'], ['8-2', '*Elle a mangé*', 'avoir'], ['8-3', '*Dans le rétroviseur*', 'retro'], ['8-4', '*Mis, mise*', 'oreille'], ['8-5', '*Elle s’est lavée*', 'se'], ['8-6', '*Trois qui ne bougent pas*', 'jamais'], ['', 'Game: the hairpins', 'jeu-epingle']],
+  }),
+  article('etre', '8-1', 'Elle est partie',
+    p('With **être**, the participle behaves like an adjective: it looks at the subject. *-e* for a feminine, *-s* for a plural.'),
+    lanes(
+      lane('Nils est | **parti.**', m('Nils est parti.', 'Nils has left.')),
+      lane('Les filles sont | **parties.**', f2('Les filles sont parties.', 'The girls have left.')),
+    ),
+    park({ cols: 2, bays: [
+      { head: 'être', items: [['aller, venir', 'to go, to come'], ['arriver, partir', 'to arrive, to leave'], ['entrer, sortir', 'to go in, to go out'], ['monter, descendre', 'to go up, to go down']] },
+      { head: 'être aussi', items: [['naître, mourir', 'to be born, to die'], ['rester, tomber', 'to stay, to fall'], ['passer, retourner', 'to go by, to go back'], ['revenir, devenir…', 'to come back, to become']] },
+    ] }),
+    signs(
+      info('*On* that means “we” usually takes the *-s*.', undefined, f('On est arrivé**s** !', 'We have arrived!')),
+    )),
+  ex('etre', {
+    kind: 'type', title: 'Regardez le sujet', how: 'Write the participle, and look at who has moved.',
+    items: [
+      { q: 'Inès est ___ sans son sac.', verb: 'partir', answers: ['partie'], why: '*Inès*, a girl: *-e*.' },
+      { q: 'Les valises sont ___ du toit.', verb: 'tomber', answers: ['tombées'], why: '*Les valises*, feminine plural: *-es*.' },
+      { q: 'Nos voisins sont ___ hier.', verb: 'arriver', answers: ['arrivés'], why: '*Nos voisins*, masculine plural: *-s*.' },
+      { q: 'Ma grand-mère est ___ à Fès.', verb: 'naître', answers: ['née'], why: '*Ma grand-mère*: *-e*.' },
+      { q: 'Solange et Inès sont ___ dans la voiture.', verb: 'rester', answers: ['restées'], why: 'Two women: *-es*.' },
+      { q: 'Nils et Inès sont ___ à pied.', verb: 'descendre', answers: ['descendus'], why: 'A man in the group, and the masculine wins: *-s*.' },
+    ],
+  }),
+  article('avoir', '8-2', 'Elle a mangé',
+    p('With **avoir**, the participle never looks at the subject. Most of the time, it does not move at all.'),
+    lanes(
+      lane('Elle a | **mangé.**', f('Elle a mangé.', 'She has eaten.')),
+      lane('Elles ont | **mangé** | la tarte.', f2('Elles ont mangé la tarte.', 'They have eaten the tart.')),
+    ),
+    signs(
+      danger('Six verbs with *être* go over to *avoir* as soon as they have an object: *monter, descendre, sortir, rentrer, passer, retourner*.', undefined, f2('Elle **est descendue**.', 'She went down.'), f2('Elle **a descendu** la valise.', 'She took the suitcase down.')),
+      info('*Être* itself is said with *avoir*: *elle a **été** malade*. So is *avoir*: *elle a **eu** peur*.'),
+    )),
+  ex('avoir', {
+    kind: 'cross', title: 'Avec ou sans bagage', how: 'Does the verb carry an object? Cross out the wrong word.',
+    items: [
+      'Elle [est|a|She went down, and carried nothing: *être*.] descendue à la cave.',
+      'Elle [a|est|An object, *les poubelles*: *avoir*.] descendu les poubelles.',
+      'Ils [ont|sont|An object, *l’escalier*: *avoir*.] monté l’escalier en courant.',
+      'Les voisins [sont|ont|No object: *être*, and the *-s* of the subject.] sortis hier soir.',
+      'On [a|est|An object, *le chien*: *avoir*.] sorti le chien deux fois.',
+      'Nous [avons|sommes|An object, *la frontière*: *avoir*.] passé la frontière à midi.',
+      'Ma mère [a|est|*Être* is always said with *avoir*.] été infirmière.',
+    ],
+  }),
+  article('retro', '8-3', 'Dans le rétroviseur',
+    p('With *avoir*, one question: where is the **object**? Still ahead: the participle has not seen it. Already behind, in the mirror: it **agrees**.'),
+    art('retro'),
+    abreast(m('J’ai **mis** la valise sur le toit.', 'I put the suitcase on the roof.'), m('la valise que j’ai mis**e** sur le toit', 'the suitcase I put on the roof')),
+    signs(
+      must('Three things bring the object in front: *que*, a pronoun, a question.', undefined, f('Je **l’**ai perdu**e**.', 'I have lost it (the key).'), f2('Quelle route avez-vous pris**e** ?', 'Which road did you take?')),
+      danger('*Que* and *l’* do not show their gender. Ask yourself: which word do they stand for?'),
+    )),
+  ex('retro', {
+    kind: 'fill', title: 'Farid parle de sa tarte', how: 'Choose a gap, then a participle. Two of them are left over.',
+    items: [{
+      text: ['Voici la tarte que j’ai [faite] hier. J’ai [pris] des pommes du jardin, et je les ai [coupées] très fin.', 'La crème ? Je l’ai [laissée] au frais toute la nuit. J’ai [ajouté] un peu de cannelle, celle que Solange m’a [offerte].'],
+      en: ['In the mirror: *la tarte*. “Here is the tart I made yesterday”.', 'The object is still ahead: *des pommes*. “I took some apples”.', '*Les*: the apples, already seen. “and I cut them very thin”.', '*L’*: the cream. “I left it in the cool all night”.', 'The object is still ahead: *un peu de cannelle*. “I added a little cinnamon”.', '*Celle que*: the cinnamon. “the one Solange gave me”.'],
+      extra: ['fait', 'coupés'],
+    }],
+  }),
+  scene('valise', {
+    art: 'valise', fr: 'Où l’avez-vous mise ?', en: 'Seventh hairpin. Something has just gone past the window, on its way down.',
+    lines: [
+      l('solange', 'Nils, la valise de Farid, où l’avez-vous mise ?', 'Nils, Farid’s suitcase, where did you put it?', 'calm'),
+      l('nils', 'Je l’ai mise sur le toit, avec la mienne.', 'I put it on the roof, with mine.', 'smile'),
+      l('solange', 'Et vous l’avez attachée ?', 'And did you tie it down?', 'stern'),
+      l('nils', 'Attachée… Non. Je l’ai seulement posée.', 'Tied it down… No. I only laid it there.', 'worry'),
+      l('ines', 'Ah ! C’est pour ça qu’on l’a vue passer.', 'Oh! So that is why we saw it go by.', 'smile'),
+      l('farid', 'La tarte que j’ai faite hier est dedans !', 'The tart I made yesterday is inside!', 'oh'),
+      l('solange', 'Elle est tombée, elle n’est pas perdue. Demi-tour !', 'It has fallen, it is not lost. We are turning round!', 'calm'),
+    ],
+  }),
+  ex('chute', {
+    kind: 'steps', title: 'Histoire d’une valise', how: 'Put the story back in order. The endings help you.',
+    lines: [
+      { text: 'Hier soir, Farid a préparé sa valise.', why: 'The suitcase is still ahead of the verb: *a préparé*, nothing at the end.' },
+      { text: 'Ce matin, Nils l’a posée sur le toit.', why: 'It has been packed, and somebody has now **put** it somewhere: *l’a posée*.' },
+      { text: 'Il ne l’a pas attachée.', why: 'What was not done, once it was up there: *attachée*.' },
+      { text: 'Au septième virage, elle est tombée.', why: 'What happens then to something that is not tied: *est tombée*.' },
+      { text: 'Elle s’est ouverte en chemin.', why: 'On its way down, something happened to its lock: *s’est ouverte*.' },
+      { text: 'Un renard a mangé la tarte.', why: 'It was open. Somebody took advantage of it, and he has four legs.' },
+    ],
+  }),
+  article('oreille', '8-4', 'Mis, mise : ça s’entend',
+    p('Behind *-é, -i, -u*, the *-e* is silent: *aimé, aimée*. But some participles end in a consonant, and the *-e* **wakes it up**.'),
+    grid(['', 'le / les', 'la / les'], '1.05fr 1fr 1.15fr', [['*mettre*', 'mi(s)', 'mi**z**'], ['*prendre*', 'pri(s)', 'pri**z**'], ['*faire*', 'fai(t)', 'fai**t**'], ['*ouvrir, offrir*', 'ouver(t)', 'ouver**t**'], ['*écrire, dire*', 'écri(t)', 'écri**t**']]),
+    signs(
+      info('The third column is written *mise, prise, faite, ouverte, écrite*. What you see here is what you hear.'),
+      must('So here the mistake is heard. Learn the pair as two songs.', undefined, f2('Le sac ? Je l’ai mis là.', 'The bag? I put it there.'), f2('La clé ? Je l’ai mise là.', 'The key? I put it there.')),
+    )),
+  ex('oreille', {
+    kind: 'pick', title: 'Dites-le tout haut', how: 'Say each sentence aloud before you choose.', same: true,
+    cards: [
+      { front: 'La table est ___ : venez manger !', options: ['mis', 'mise', 'mises'], ok: 1, why: '*Être*, and *la table*: *mise*, with its *z*.' },
+      { front: 'Cette lettre, qui l’a ___ ?', options: ['écrit', 'écrite', 'écrites'], ok: 1, why: '*L’* is *la lettre*, before *avoir*: *écrite*.' },
+      { front: 'J’ai ___ une erreur.', options: ['fait', 'faite', 'faites'], ok: 0, why: 'The object is still ahead: *fait*.' },
+      { front: 'Toutes les fenêtres sont ___.', options: ['ouvert', 'ouverte', 'ouvertes'], ok: 2, why: '*Être*, and *les fenêtres*: *ouvertes*.' },
+      { front: 'Les photos que tu as ___ sont floues.', options: ['pris', 'prise', 'prises'], ok: 2, why: '*Que* is *les photos*, before *avoir*: *prises*.' },
+      { front: 'Elle a ___ la vérité.', options: ['dit', 'dite', 'dites'], ok: 0, why: 'The object is still ahead: *dit*.' },
+    ],
+  }),
+  article('se', '8-5', 'Elle s’est lavée',
+    p('The verbs with **se** take *être*, and the participle agrees with the subject. Except in two cases.'),
+    lanes(
+      lane('Elle s’est | **lavée.**', f('Elle s’est lavée.', 'She washed.')),
+      lane('Elle s’est | **lavé** | les mains.', f('Elle s’est lavé les mains.', 'She washed her hands.')),
+      lane('Elles se sont | **parlé.**', f2('Elles se sont parlé.', 'They talked to each other.')),
+    ),
+    signs(
+      danger('An object comes **after**: *les mains, le bras, une robe*. Nothing.', undefined, m('Elle s’est cassé le bras.', 'She broke her arm.')),
+      danger('The verb says ***à** quelqu’un*: *se parler, se téléphoner, s’écrire*. Nothing either.'),
+    )),
+  ex('se', {
+    kind: 'choose', title: 'Devant la glace', how: 'Which one is written correctly?',
+    items: [
+      { q: 'She got up at six.', fr: true, options: [{ text: 'Elle s’est levée à six heures.', ok: true, why: 'No object after it, no *à* in it: it agrees with *elle*.' }, { text: 'Elle s’est levé à six heures.', why: '*À six heures* is only the time. Nothing stops the agreement.' }] },
+      { q: 'She brushed her teeth.', fr: true, options: [{ text: 'Elle s’est brossée les dents.', why: 'The object comes after: *les dents*.' }, { text: 'Elle s’est brossé les dents.', ok: true, why: 'The object comes after: nothing.' }] },
+      { q: 'The two sisters phoned each other.', fr: true, options: [{ text: 'Les deux sœurs se sont téléphoné.', ok: true, why: '*Téléphoner **à** quelqu’un*: nothing.' }, { text: 'Les deux sœurs se sont téléphonées.', why: 'One phones **à** somebody: the participle does not move.' }] },
+      { q: 'We got lost, all four of us.', fr: true, options: [{ text: 'Nous nous sommes perdu.', why: 'Four people, and nothing stops the agreement: *-s*.' }, { text: 'Nous nous sommes perdus.', ok: true, why: 'It agrees with *nous*: *-s*.' }] },
+      { q: 'They (two women) wrote to each other for years.', fr: true, options: [{ text: 'Elles se sont écrites pendant des années.', why: 'One writes **à** somebody.' }, { text: 'Elles se sont écrit pendant des années.', ok: true, why: '*Écrire **à** quelqu’un*: nothing.' }] },
+    ],
+  }),
+  article('jamais', '8-6', 'Trois qui ne bougent pas',
+    p('Even in front, even in the mirror, these three leave the participle as it is.'),
+    signs(
+      ban('-es', 'After *en*: it stands for a part, not for the thing itself.', undefined, m2('Des cerises ? J’en ai **mangé** un kilo !', 'Cherries? I have eaten a kilo of them!')),
+      ban('-es', 'For *lui, leur*, and all that means “**to** somebody”: they are not the object.', undefined, f2('Les voisins ? Je leur ai **parlé**.', 'The neighbours? I have spoken to them.')),
+      ban('-es', 'At the end of *fait*, before an infinitive.', undefined, f('les clés que j’ai **fait** refaire', 'the keys I had made again')),
+      info('*Il a **fait** froid*: when *il* is nobody, nothing moves either. *Les orages qu’il y a **eu**.*'),
+      info('*Laissé* with an infinitive may now do the same: *je les ai **laissé** partir*.'),
+    )),
+  ex('jamais', {
+    kind: 'sort', title: 'Et là, ça bouge ?', how: 'Look at what stands before *avoir*: does it wake the participle up?', trays: ['+ es', '(nothing)'], fr: true,
+    cards: [
+      { front: 'Les fraises que j’ai mangé…', back: 'Les fraises que j’ai mangé**es**', tray: 0, why: '*Que* is *les fraises*: it agrees.' },
+      { front: 'Des fraises ? J’en ai mangé…', back: 'Des fraises ? J’en ai **mangé**.', tray: 1, why: '*En*: a part. Nothing.' },
+      { front: 'Les filles ? Je les ai vu…', back: 'Les filles ? Je les ai vu**es**.', tray: 0, why: '*Voir quelqu’un*: *les* is the object. It agrees.' },
+      { front: 'Les filles ? Je leur ai écrit…', back: 'Les filles ? Je leur ai **écrit**.', tray: 1, why: '*Écrire **à** quelqu’un*: nothing.' },
+      { front: 'Combien de tartes as-tu acheté… ?', back: 'Combien de tartes as-tu acheté**es** ?', tray: 0, why: 'A question brings the object in front: it agrees.' },
+      { front: 'Les robes qu’elle a fait… faire', back: 'Les robes qu’elle a **fait** faire', tray: 1, why: '*Fait* with an infinitive: nothing.' },
+      { front: 'Les routes que nous avons pris…', back: 'Les routes que nous avons pris**es**', tray: 0, why: '*Que* is *les routes*: it agrees, and one hears it.' },
+    ],
+  }),
+  cafe({
+    en: 'At the ninth hairpin, a second cousin of Mado’s keeps the umbrellas that people forget.',
+    rows: [
+      { say: f('La tarte, elle l’a fait hier.', 'The tart, she made it yesterday.'), full: 'La tarte, elle l’a **faite** hier.', reg: 'careful, written', d: 'In conversation, many people let this *-e* go. On paper, everybody sees it.' },
+      { say: m('J’ai pas fait exprès !', 'I didn’t do it on purpose!'), full: 'Je ne l’ai pas fait exprès !', reg: 'careful' },
+      { say: m2('Je me suis planté.', 'I got it wrong.'), full: 'Je me suis trompé.', reg: 'everywhere', d: '*Se planter* is also what a car does in a field. A woman writes *plantée*, and says the same.' },
+      { say: f('Laisse tomber, c’est mort.', 'Forget it, no chance.'), full: 'N’y pensons plus, c’est impossible.', reg: 'careful', d: 'The participle of *mourir*, for a plan, a party, a train that has left.' },
+    ],
+    note: '*Être*: look at the subject. *Avoir*: look in the mirror. The object is there, it agrees. It is still ahead, nothing.',
+  }),
+  ex('assurance', {
+    kind: 'spot', title: 'Lettre à l’assurance', how: 'Nils is honest, but his endings are not. Find six of them.', mistakes: 6, miss: 'This ending is right. Look for a participle, then for its *être* or its *avoir*.',
+    text: [
+      'Madame, Monsieur, la valise de mon ami est [tombé=>tombée|*Être*: look at the subject, *la valise*.] du toit de notre voiture. Je l’avais [posé=>posée|*L’* is *la valise*, and it stands before *avoir*.] là, mais je ne l’avais pas (attachée|Right: *l’* is *la valise*.).',
+      'Nous avons [faits=>fait|*Avoir* never looks at the subject, and the object comes after.] demi-tour. Les affaires que nous avons [retrouvé=>retrouvées|*Que* is *les affaires*, before *avoir*.] étaient mouillées.',
+      'Mon amie Inès s’est [lavée=>lavé|The object comes after: *les mains*.] les mains trois fois, à cause du fromage. La tarte, un renard l’a [mangé=>mangée|*L’* is *la tarte*, before *avoir*.]. (Nous avons aussi perdu|Right: the object comes after.) deux chaussettes.',
+    ],
+  }),
+  game('epingle', 'Les épingles', 'Ten bends down to the valley. At each one, choose the end of the participle.', 10, {
+    words: ['–', 'e', 's', 'es'],
+    rounds: [
+      { q: 'La tarte que j’ai fait___ est encore chaude.', ok: 'e', ...m2('La tarte que j’ai faite est encore chaude.', 'The tart I made is still warm.'), why: '*La tarte* is in the mirror.' },
+      { q: 'J’ai pris___ la mauvaise route.', ok: '–', ...m('J’ai pris la mauvaise route.', 'I took the wrong road.'), why: 'The object is still ahead.' },
+      { q: 'Les filles sont parti___ à la plage.', ok: 'es', ...f2('Les filles sont parties à la plage.', 'The girls have gone to the beach.'), why: '*Être*: look at *les filles*.' },
+      { q: 'Tes clés ? Je les ai mis___ dans ton sac.', ok: 'es', ...f('Tes clés ? Je les ai mises dans ton sac.', 'Your keys? I put them in your bag.'), why: '*Les*, the keys, stands before *avoir*.' },
+      { q: 'Elle a ouvert___ la fenêtre.', ok: '–', ...f2('Elle a ouvert la fenêtre.', 'She opened the window.'), why: '*Avoir* never looks at the subject, and the object is ahead.' },
+      { q: 'Nils et moi, nous sommes arrivé___ trop tard.', ok: 's', ...m2('Nils et moi, nous sommes arrivés trop tard.', 'Nils and I arrived too late.'), why: '*Être*: two men, *-s*.' },
+      { q: 'La photo que tu as pris___ est floue.', ok: 'e', ...f('La photo que tu as prise est floue.', 'The photo you took is blurred.'), why: '*La photo* is in the mirror, and one hears it.' },
+      { q: 'Des pommes ? J’en ai mangé___ trois.', ok: '–', ...m('Des pommes ? J’en ai mangé trois.', 'Apples? I have eaten three.'), why: '*En* never wakes a participle.' },
+      { q: 'Elles se sont téléphoné___ toute la nuit.', ok: '–', ...f2('Elles se sont téléphoné toute la nuit.', 'They phoned each other all night.'), why: '*Téléphoner **à** quelqu’un*: nothing.' },
+      { q: 'Les virages ? Je les ai compté___.', ok: 's', ...m('Les virages ? Je les ai comptés.', 'The bends? I have counted them.'), why: '*Les*, masculine, stands before *avoir*: *-s*.' },
+    ],
+  }),
+  point,
+);

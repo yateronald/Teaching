@@ -18,7 +18,7 @@ export const TASK1: Sheet[] = [
     id: 't1m-tu', chapter, blocks: [
       { k: 'head', text: '*Tu* or *vous*?' },
       { k: 'p', text: '*Tu* for one friend or someone in the family. *Vous* for several people, for anyone you do not know well, for companies. The greeting and the closing must match, and the register never changes.' },
-      { k: 'grid', cols: ['Reader', 'Register', 'To start', 'To finish'], widths: '5.6em 3.6em 1fr 1.15fr', rows: [
+      { k: 'grid', cols: ['Reader', 'Register', 'To start', 'To finish'], widths: '4.5em 3.3em 1fr 1.32fr', rows: [
         ['A friend, someone in the family', '*tu*', ['Salut Marc,\nCoucou Léa !\nCher Paul,', 'Hi Marc, / Hey Léa! / Dear Paul,'], ['Bises,\nÀ bientôt !\nJe t’embrasse,', 'Kisses, / See you soon! / Love,']],
         ['Several friends', '*vous*, plural and friendly', ['Salut tout le monde !\nChers amis,', 'Hi everyone! / Dear friends,'], ['À très vite !\nAmitiés,', 'See you very soon! / Best wishes,']],
         ['Colleagues', '*vous*, plural', ['Bonjour à tous,\nChers collègues,', 'Hello all, / Dear colleagues,'], ['Bonne journée,\nAu plaisir,', 'Have a good day, / Looking forward to it,']],

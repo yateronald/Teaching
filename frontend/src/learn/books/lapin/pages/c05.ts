@@ -1,0 +1,101 @@
+// 5. Entre ciel et terre: the weather and the fields.
+import { chapter, play, x } from './make';
+
+export const LIST05 = [
+  x(41, 'il pleut des cordes', 'it’s raining ropes', 'It is raining very hard.',
+    [['Il pleut des cordes, on reste à la maison !', 'It’s pouring with rain, we’re staying at home!'], ['Il pleuvait des cordes, et je n’avais pas de parapluie.', 'It was pouring, and I had no umbrella.']],
+    'Everyday French, always with *il*.', { near: 'it’s raining cats and dogs', more: ['Elsewhere:', 'in Belgium, *il drache*; in Québec, *il mouille à siaux*, it rains by the bucket.'] }),
+  x(42, 'un froid de canard', 'a duck’s cold', 'Very cold weather.',
+    [['Il fait un froid de canard !', 'It’s freezing!'], ['Mets un bonnet : il fait un froid de canard dehors.', 'Put a hat on: it’s bitterly cold outside.']],
+    'Informal, nearly always after *il fait*.', { near: 'it’s freezing cold', more: ['Where it comes from:', 'perhaps from the hunters, who wait for the ducks in the middle of winter, without moving.'] }),
+  x(43, 'être dans la lune', 'to be in the moon', 'To be daydreaming.',
+    [['Allô ? Tu es dans la lune ?', 'Hello? Are you daydreaming?'], ['Pardon, j’étais dans la lune.', 'Sorry, I was miles away.']],
+    'Everyday French, and rather tender. It is ***dans** la lune*, *in* it, as if it had rooms.', { near: 'to have your head in the clouds' }),
+  x(44, 'avoir le coup de foudre', 'to have the stroke of lightning', 'To fall in love at first sight.',
+    [['Ils ont eu le coup de foudre dès leur premier voyage à Bordeaux.', 'It was love at first sight, on their very first trip to Bordeaux.'], ['J’ai eu le coup de foudre pour cette maison.', 'I fell in love with this house at once.']],
+    'Everyday French, for a person, a town, a house. What you love comes after *pour*.', { plus: 'pour quelqu’un', near: 'love at first sight' }),
+  x(45, 'parler de la pluie et du beau temps', 'to talk about the rain and the fine weather', 'To make small talk.',
+    [['Dans l’ascenseur, on parle de la pluie et du beau temps.', 'In the lift, people make small talk.'], ['Nous avons parlé de la pluie et du beau temps.', 'We talked about this and that.']],
+    'Everyday French. It may well be about the traffic or the cat: what counts is that it does not matter.', { near: 'to make small talk' }),
+  x(46, 'la goutte d’eau qui fait déborder le vase', 'the drop of water that makes the vase overflow', 'One small thing too many, after a lot of others.',
+    [['Encore en retard ! C’est la goutte d’eau qui fait déborder le vase.', 'Late again! That’s the last straw.'], ['Cette facture, c’est la goutte d’eau…', 'This bill is the last straw…']],
+    'Everyday French, after *c’est*. People often stop at *la goutte d’eau*: everybody knows the end.', { near: 'the last straw' }),
+  x(47, 'ce n’est pas la mer à boire', 'it’s not the sea to drink', 'It is not so difficult.',
+    [['Dix lignes à écrire, ce n’est pas la mer à boire !', 'Ten lines to write, it’s no big deal!'], ['Allez, trois étages, c’est pas la mer à boire !', 'Come on, three floors, it won’t kill you!']],
+    'Everyday French, only in the negative. When people speak, the *ne* often falls: *c’est pas la mer à boire*.', { near: 'it’s no big deal' }),
+  x(48, 'envoyer quelqu’un sur les roses', 'to send somebody onto the roses', 'To send somebody away, rudely.',
+    [['Je lui ai demandé un service, il m’a envoyé sur les roses.', 'I asked him a favour, he told me where to go.'], ['Elle l’a envoyé sur les roses !', 'She sent him packing!']],
+    'Informal. Roses sound sweet, but think of the thorns. The person is *me, te, le, la, les*: *il **les** envoie sur les roses*.', { near: 'to send somebody packing', say: 'envoyer sur les roses' }),
+  x(49, 'chercher une aiguille dans une botte de foin', 'to look for a needle in a bundle of hay', 'To look for something nearly impossible to find.',
+    [['Tes clés, sur cette plage ? Autant chercher une aiguille dans une botte de foin.', 'Your keys, on this beach? You might as well look for a needle in a haystack.']],
+    'Everyday French, the same picture as in English. It often comes after *c’est* or *autant*.', { near: 'a needle in a haystack' }),
+  x(50, 'ne pas être né de la dernière pluie', 'not to be born of the last rain', 'Not to be easy to fool.',
+    [['Inutile de lui servir ce prétexte : elle n’est pas née de la dernière pluie.', 'No use giving her that excuse: she wasn’t born yesterday.'], ['Je ne suis pas né de la dernière pluie !', 'I wasn’t born yesterday!']],
+    'Everyday French, only in the negative. *Né* agrees: *elle n’est pas **née** de la dernière pluie*.', { near: 'not to be born yesterday' }),
+];
+
+export const CIEL = chapter('ciel', {
+  line: 'Des cordes, des roses et la mer à boire.',
+  en: 'Strange weather today: ropes in the west, moonlight in the east.',
+  guess: play('guess', 'Quel temps fait-il ?', 'Look at the sky, and guess what it really means.', { rounds: [
+    { n: 43, fr: 'être dans la lune', options: ['to be daydreaming', 'to be very happy', 'to travel a lot'] },
+    { n: 48, fr: 'envoyer quelqu’un sur les roses', options: ['to send somebody away rudely', 'to give somebody flowers', 'to ask somebody to marry you'] },
+    { n: 47, fr: 'ce n’est pas la mer à boire', options: ['it is not so difficult', 'the water is not good', 'the holidays are over'] },
+    { n: 44, fr: 'avoir le coup de foudre', options: ['to fall in love at once', 'to be afraid of storms', 'to have bad luck'] },
+    { n: 50, fr: 'ne pas être né de la dernière pluie', options: ['not to be easy to fool', 'to hate the rain', 'to be very young'] },
+  ] }),
+  list: LIST05,
+  lesson: [
+    { k: 'head', kicker: 'Using an expression', text: 'When the answer is no' },
+    { k: 'p', text: 'Some expressions live only in the negative. Here are three of them. Take *ne… pas* away, and nobody understands you.' },
+    { k: 'lines', rows: [
+      ['Ce **n’**est **pas** la mer à boire.', 'It’s no big deal.'],
+      ['Elle **n’**est **pas** née de la dernière pluie.', 'She wasn’t born yesterday.'],
+      ['Je **ne** suis **pas** dans mon assiette.', 'I’m not feeling well.'],
+    ] },
+    { k: 'p', text: 'You can put the others in the negative too. Then look at the article: *un, une, des* become *de*; *le, la, les* do not move.' },
+    { k: 'versus', heads: ['des → de', 'le, la, les'], inks: ['x2', 'x2'], rows: [
+      { a: ['Il n’a pas pris **de** gants.', 'He was blunt.'], b: ['Je n’ai pas eu **le** coup de foudre.', 'It wasn’t love at first sight.'] },
+      { a: ['Ne raconte pas **de** salades !', 'Don’t make things up!'], b: ['Il n’a pas **la** pêche.', 'He’s not on form.'] },
+    ] },
+    { k: 'note', text: 'In conversation, *ne* often falls: *c’est pas la mer à boire*. When you write, put it back.' },
+  ],
+  ex: [
+    { kind: 'order', title: 'Dites non', how: 'Touch the words in the right order. Every sentence is negative.', items: [
+      { words: ['Ce', 'n’est', 'pas', 'la mer', 'à boire.'], en: 'It’s no big deal.', why: '*N’* before the verb, *pas* after it.' },
+      { words: ['Nous', 'n’avons', 'pas', 'eu', 'le coup de foudre.'], en: 'It wasn’t love at first sight.', why: 'In the past, *pas* stands before *eu*. *Le* does not move.' },
+      { words: ['Il', 'ne', 'm’a pas', 'envoyé', 'sur les roses.'], en: 'He didn’t send me packing.', why: '*Ne* comes before the pronoun *m’*.' },
+      { words: ['Elles', 'ne sont pas', 'nées', 'de la dernière', 'pluie.'], en: 'They weren’t born yesterday.', why: '*Elles… nées*: the word agrees with them.' },
+    ] },
+    { kind: 'choose', title: 'Parlons du temps', how: 'Read the situation, then choose what one says.', items: [
+      { q: 'It is minus twelve, and you are waiting for a bus.', fr: true, options: [{ text: 'Il fait un froid de canard !', ok: true, why: 'The duck is the one who feels the cold.' }, { text: 'Il pleut des cordes !', why: 'That is for heavy rain.' }, { text: 'C’est la goutte d’eau !', why: 'That is for the last of many problems.' }] },
+      { q: 'Your bus is late for the fifth time this week.', fr: true, options: [{ text: 'J’ai eu le coup de foudre.', why: 'For a bus?' }, { text: 'C’est la goutte d’eau qui fait déborder le vase !', ok: true, why: 'One time too many: the vase is full.' }, { text: 'Ce n’est pas la mer à boire.', why: 'That would mean that it is easy.' }] },
+      { q: 'A colleague is afraid of a very short form to fill in.', fr: true, options: [{ text: 'Tu n’es pas né de la dernière pluie.', why: 'That means that nobody can fool them.' }, { text: 'Tu es dans la lune.', why: 'They are worried, not dreaming.' }, { text: 'Ce n’est pas la mer à boire.', ok: true, why: 'Two minutes, and it is done.' }] },
+      { q: 'You stay ten minutes in a lift with a neighbour you hardly know.', fr: true, options: [{ text: 'On cherche une aiguille dans une botte de foin.', why: 'Nobody has lost anything.' }, { text: 'On parle de la pluie et du beau temps.', ok: true, why: 'Small talk, as everywhere in the world.' }, { text: 'On s’envoie sur les roses.', why: 'After ten minutes? That would be quick.' }] },
+    ] },
+    { pics: [42, 44, 49], kind: 'spot', title: 'Une carte postale', how: 'Léo is writing from Brittany. Five words are wrong: touch them.', mistakes: 5, miss: 'Nothing wrong with this one. Look at the small words, and at the animals.', text: [
+      'Chers tous ! Ici, il fait un froid de [poulet=>canard|In this block, the bird is a duck: *un froid de canard*.], et il pleut des [ficelles=>cordes|String is too thin for this rain: *des cordes*.].',
+      'Mais j’ai eu [un=>le|*Avoir **le** coup de foudre*: the article is always *le*.] coup de foudre pour ce village. Hier, j’ai perdu mon téléphone sur la plage : autant chercher une (aiguille|This one is right: the needle is in the hay.) dans une botte de [paille=>foin|Straw is not hay: the block says *foin*.].',
+      'Bon, ce n’est pas la mer [de=>à|*La mer **à** boire*: the sea that one would have to drink.] boire : j’en achèterai un autre.',
+    ] },
+    { kind: 'type', title: 'Le journal d’une semaine', how: 'Write the verb. Everything has already happened.', items: [
+      { q: 'Lundi, il ___ des cordes toute la journée.', verb: 'pleuvoir', answers: ['a plu', 'pleuvait'], why: 'A whole day, and it is over: *il a plu*. *Il pleuvait* describes the scene: right too.' },
+      { q: 'Mardi, Mei et Samuel ___ le coup de foudre dans le bus.', verb: 'avoir', answers: ['ont eu'], why: 'Lightning falls once: the *passé composé*, *ont eu*.' },
+      { q: 'Mercredi, pendant la réunion, j’___ dans la lune.', verb: 'être', answers: ['étais'], why: 'You were in the middle of a dream: the *imparfait*.' },
+      { q: 'Jeudi, j’ai demandé une augmentation : on m’___ sur les roses.', verb: 'envoyer', answers: ['a envoyé'], why: 'One answer, one flight: *on m’a envoyé*.' },
+      { q: 'Vendredi, le café froid ___ la goutte d’eau.', verb: 'être', answers: ['a été', 'était'], why: 'The moment when the vase overflows: *a été*. *Était*, for the scene, is right too.' },
+    ] },
+    { kind: 'fill', title: 'Le premier rendez-vous', how: 'Six expressions are missing. Choose a gap, then the words that go in it.', items: [
+      { text: ['Quand Karim a vu Valérie sous son parapluie, il a eu [le coup de foudre]. Il [pleuvait des cordes], mais il a vu un grand soleil.', 'Il n’a pas osé le dire. Pendant une heure, ils ont parlé [de la pluie et du beau temps].'], en: ['When Karim saw Valérie under her umbrella, it was love at first sight. It was pouring, but he saw bright sunshine.', 'He did not dare to say so. For an hour, they made small talk.'] },
+      { text: ['Puis Valérie a dit : « Tu ne m’écoutes pas. Tu es [dans la lune] ? — Euh… non, je pense à toi. »', 'Elle a ri : « Je ne suis pas née [de la dernière pluie] ! Mais demande-moi mon numéro : ce n’est pas [la mer à boire] ! »'], en: ['Then Valérie said: “You’re not listening. Are you daydreaming?” “Er… no, I’m thinking about you.”', 'She laughed: “I wasn’t born yesterday! But ask me for my number: it’s no big deal!”'] },
+    ] },
+  ],
+  game: play('strip', 'Les vacances de Julien', 'Julien has drawn his holidays, and the captions have fallen off. Put them back, one picture after the other.', { rounds: [
+    { n: 41, fr: 'Le premier jour, il a plu des cordes.', en: 'On the first day, it poured.' },
+    { n: 45, fr: 'À l’hôtel, on a parlé de la pluie et du beau temps.', en: 'At the hotel, people made small talk.' },
+    { n: 47, fr: 'J’ai nagé. Dix minutes, ce n’est pas la mer à boire !', en: 'I went for a swim. Ten minutes, it’s no big deal!' },
+    { n: 49, fr: 'J’ai perdu ma clé : une aiguille dans une botte de foin.', en: 'I lost my key: a needle in a haystack.' },
+    { n: 46, fr: 'Pour l’hôtel, c’était la goutte d’eau.', en: 'For the hotel, it was the last straw.' },
+    { n: 48, fr: 'Ils m’ont envoyé sur les roses.', en: 'They sent me packing.' },
+  ], extra: ['Il faisait un froid de canard, et j’ai bien ri.', 'J’étais dans la lune.'] }),
+});
