@@ -221,5 +221,5 @@
 .mt-lit { animation: mt-lit 7s ease-in-out infinite alternate; } @keyframes mt-lit { 0%, 80% { opacity: 1; } 100% { opacity: .82; } }
 .mt-ache { animation: mt-ache .8s ease-in-out infinite alternate; } @keyframes mt-ache { from { opacity: .35; } }
 .mt-burst { animation: mt-lit 1.6s ease-in-out infinite alternate; }
-.is-still *, .bk-sheet[inert] .mt-page * { animation: none !important; transition: none !important; }
+:where(.mt-page).is-still *, .bk-sheet[inert] .mt-page * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mt-page *, .mt-cover * { animation: none !important; } }

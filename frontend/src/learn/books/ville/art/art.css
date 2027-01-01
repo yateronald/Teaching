@@ -1,0 +1,32 @@
+/* The line and the paint of the town. A thing is white (its three whites) until it has found its word. */
+.mv-ax { display: block; width: 100%; height: 100%; overflow: hidden; }
+.mv-ax path, .mv-ax ellipse, .mv-ax circle, .mv-ax rect { stroke: #1b2a5c; stroke-width: calc(.85px * var(--k, 1)); stroke-linejoin: round; stroke-linecap: round; }
+.mv-ax :is(.n, .s) { stroke: none; }
+.mv-ax .o { fill: none; stroke-width: calc(1.5px * var(--k, 1)); }
+.mv-ax .u { fill: none; stroke-width: calc(2.9px * var(--k, 1)); }
+.mv-ax .l { fill: none; stroke-width: calc(.6px * var(--k, 1)); }
+.mv-ax .b { fill: none; }
+.mv-ax .k { fill: #1b2a5c; stroke: #1b2a5c; }
+.mv-ax .s { fill: #1b2a5c; fill-opacity: .13; }
+.mv-ax .q { stroke-width: .5; }
+.mv-ax .ro { stroke: #1b2a5c; }
+.mv-ax text { stroke: none; }
+.mv-paint { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+.mv-drawer { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; stroke: none !important; }
+.mv-paint.is-serif { font-family: 'Bk Display', Georgia, serif; font-weight: 400; }
+.mv-paint.is-hand { font-family: 'Caveat', cursive; font-weight: 700; }
+/* White. The colour of a bar is in its style: !important is needed. */
+.w :is(.o, .u):not(.rd, .q, .b) { stroke: #1b2a5c !important; } .w :is(.t, .f) { fill: #fff; } .w .r { fill: #e2eaf3; } .w .q { stroke: #fff !important; } .w .r.q { stroke: #e2eaf3 !important; } .w .rd { stroke: #fff !important; } .w .s { fill-opacity: .1; } .w .mv-paint { fill: #fff; } .w .l { stroke: #1b2a5c !important; } .w .b { stroke: #dbe4ef !important; } .w .is-far .l, .is-far .w .l { stroke: #8ea6cb !important; }
+/* Chalk on a board: white until it is found. */
+.mv-ax .ch { fill: none; stroke-width: 3.6px; } .w .ch { stroke: #fff !important; } .mv-ax .is-chalk .w .mv-paint { fill: #fff; }
+/* Far away: the line is pale, so that the house stands out. */
+.mv-ax .is-far :is(path, ellipse, circle, rect) { stroke: #8ea6cb; stroke-width: .7; }
+.mv-ax .is-far .o { stroke-width: 1; } .mv-ax .is-far .u { stroke-width: 1.8; } .mv-ax .is-far .l { stroke-width: .45; }
+.mv-ax .is-cloud path { stroke: #8ea6cb; }
+/* A thing alone: its line stays the same, whatever its size. */
+.mv-thing { overflow: visible; --net: #5f6fa3; } .mv-thing :is(path, ellipse, circle, rect):not(.ro, .rd) { vector-effect: non-scaling-stroke; stroke-width: .95px; } .mv-thing .o { stroke-width: 1.5px; } .mv-thing .u { stroke-width: 2.9px; } .mv-thing .l { stroke-width: .65px !important; }
+.mv-earth { fill: none; stroke: #5b6ea6 !important; stroke-width: 1 !important; }
+/* Big letters: only their line, until the colours wake. */
+.mv-letters .mv-paint { stroke: #1b2a5c !important; stroke-width: 2.6px; paint-order: stroke fill; stroke-linejoin: round; transition: fill .6s; } .mv-letters:not(.is-on) > .mv-paint { fill: #fff; }
+/* A white line on dark blue: what the light goes through, and the town at night. */
+.is-night .w :is(path, ellipse, circle, rect) { stroke: #dfe8ff; } .is-night .w :is(.o, .u):not(.rd, .q, .b), .is-night .w .l { stroke: #dfe8ff !important; } .is-night .w :is(.t, .f) { fill: #1b2a5c; } .is-night .w .r { fill: #141f49; } .is-night .w .k { fill: #dfe8ff; stroke: #dfe8ff; } .is-night .w :is(.n, .s) { stroke: none; } .is-night .w .s { fill: #0b1230; fill-opacity: .4; } .is-night .w :is(.q, .rd) { stroke: #1b2a5c !important; } .is-night .w .r.q { stroke: #141f49 !important; } .is-night .w .mv-paint { fill: #dfe8ff; }

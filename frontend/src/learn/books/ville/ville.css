@@ -1,0 +1,58 @@
+/* « La ville aux mille mots »: what is printed inside. Everything in em, the unit of the page. */
+.bk-room.is-ville { --navy: #1b2a5c; --sky: #bfe4f2; --pale: #e8f4fa; --coral: #f0644b; --sun: #ffc83d; --blue: #1d4f9c; --good: #1c6b3f; --sans: 'Plus Jakarta Sans', sans-serif; }
+
+/* ── The paper: white, and blue in the fold ── */
+.is-ville .bk-sheet { font-family: 'Inter', sans-serif; line-height: 1.46; background: var(--paper); color: var(--ink); }
+.is-ville .bk-sheet.is-left::after { background: linear-gradient(270deg, #14204a4d 0, #14204a1c 3%, #14204a0a 8%, #0000 14%); }
+.is-ville .bk-sheet.is-right::after { background: linear-gradient(90deg, #14204a4d 0, #14204a1c 3%, #14204a0a 8%, #0000 14%); }
+.is-ville .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #14204a2b 0, #14204a0c 3%, #0000 8%); }
+.is-ville .bk-corner.is-right::before { background: linear-gradient(135deg, #fff 20%, #d3e0ec 48%, #7f93b8 50%); } .is-ville .bk-corner.is-left::before { background: linear-gradient(225deg, #fff 20%, #dfe8f0 48%, #94a5c4 50%); }
+.is-ville .bk-corner.is-right::after { background: linear-gradient(135deg, #5a6c96 49%, #e2eaf3 72%); } .is-ville .bk-corner.is-left::after { background: linear-gradient(225deg, #6f7fa3 49%, #f2f6fa 72%); }
+
+.is-ville :is(.mv-sheet, .bk-sheet) :is(ul, ol) { list-style: none; }
+.mv-sheet { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.mv-page { position: absolute; inset: 0; box-sizing: border-box; padding: 2.5em 2.5em 3.5em; display: flex; flex-direction: column; overflow: hidden; }
+.is-single .mv-page { padding: 1.6em 1.4em 2.9em; }
+.mv-hide { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The number of the page: the plate of a house */
+.is-ville .bk-sheet > .bk-folio { bottom: 1.1em; width: auto; min-width: 2.5em; height: auto; padding: .3em .55em .34em !important; border-radius: .22em; background: var(--blue); color: #fff; box-shadow: inset 0 0 0 .1em var(--blue), inset 0 0 0 .18em #ffffffd9; text-align: center; font: 800 .8em/1.35 var(--sans); font-variant-numeric: tabular-nums; z-index: 3; }
+.is-ville .is-left > .bk-folio { left: 2.9em; } .is-ville .is-right > .bk-folio { right: 2.9em; }
+.is-ville .is-single .bk-sheet > .bk-folio { left: 50%; right: auto; translate: -50% 0; bottom: .45em; }
+
+/* ── The letters ── */
+.is-ville :is(.bk-sheet, .mv-page) [lang=fr] { font-family: inherit; }
+.bk-room.is-ville .bk-sheet :is(h2, h3) { font-family: var(--sans); font-weight: 800; letter-spacing: -.022em; color: inherit; }
+.bk-room.is-ville .bk-sheet em { font: inherit; font-weight: 700; color: var(--tone, #b0381f); }
+.is-ville .bk-sheet b { font-weight: 700; }
+.mv-plates-head h3 { font-size: 1.7em !important; } .mv-head h3 { font-size: 2.1em; line-height: 1.08; text-wrap: balance; } .mv-head p { font-size: .94em; line-height: 1.45; margin-top: .45em !important; color: var(--ink-2); text-wrap: pretty; }
+.bk-room .mv-btn { align-self: center; padding: .62em 1.3em .66em; background: var(--navy); color: #fff; font: 700 .94em/1.25 var(--sans); border-radius: .22em; text-align: center; }
+.bk-room .mv-btn:hover { background: #2c4187; }
+.bk-room .mv-link { font: 600 .86em/1.4 var(--sans); color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; padding: .4em 0; }
+.bk-room .mv-say { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; margin: -.55em -.1em -.55em .15em; padding: 0; color: var(--tone, #b0381f); border-radius: 50%; vertical-align: middle; }
+.mv-ear { width: 1.16em; height: 1.16em; display: block; } .bk-room .mv-say:hover { background: color-mix(in srgb, currentColor 14%, #0000); } .mv-say.is-on .mv-ear-far { animation: mv-ear .7s infinite alternate; } @keyframes mv-ear { to { opacity: .2; } }
+.is-single .mv-say { width: 2.6em; height: 2.6em; margin: -.9em -.3em -.9em -.05em; } .is-single .mv-ear { width: 1.24em; height: 1.24em; }
+.is-spread .mv-single { display: none; }
+.mv-hold { white-space: nowrap; }
+.is-ville :is(button, input, [role=button]):focus-visible { outline: 2.5px solid #2f6bff; outline-offset: 2px; }
+
+/* ── The enamel plates: le is straight and blue, la is oval and white ── */
+.mv-plaque { display: inline-block; font: 800 1em/1.2 var(--sans); letter-spacing: -.005em; white-space: nowrap; vertical-align: baseline; }
+.mv-plaque.is-le { padding: .28em .62em .34em; border-radius: .16em; background: var(--blue); color: #fff; box-shadow: inset 0 0 0 .09em var(--blue), inset 0 0 0 .15em #ffffffd9; }
+.mv-plaque.is-la { padding: .3em 1.15em .36em; border-radius: 50%; background: #fff; color: #17428a; box-shadow: inset 0 0 0 .12em var(--blue), inset 0 0 0 .24em #fff, inset 0 0 0 .29em #1d4f9c80; }
+.is-ville .mv-plaque [lang=fr], .is-ville .bk-sheet .mv-plaque { font-family: var(--sans); }
+
+/* ── The ground, under a picture ── */
+.mv-gloss { position: absolute; left: 0; right: 0; bottom: 0; height: 7.5em; box-sizing: border-box; padding: .38em 2.9em 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: flex-start; gap: .28em; }
+.mv-gloss-word { display: flex; align-items: center; flex-wrap: wrap; gap: .1em .5em; } .mv-gloss-word .mv-plaque { font-size: 1.36em; } .mv-gloss-word .mv-plaque.is-le { box-shadow: inset 0 0 0 .09em var(--blue), inset 0 0 0 .15em #fff, 0 0 0 .05em #ffffff40; } .mv-gloss-en { font-size: 1.02em; color: #dce9f8; }
+.bk-room .mv-gloss .mv-say { color: var(--sun); margin: -.3em 0; } .mv-gloss-ph { font-size: .98em; line-height: 1.4; } .mv-gloss-ph [lang=fr] { font-weight: 600; } .mv-gloss-ph small { font-size: .9em; color: #b9cbe8; }
+.mv-gloss-tip { font-size: .84em; line-height: 1.38; color: #b9cbe8; } .bk-room.is-ville .bk-sheet .mv-gloss em { color: #ffd873; } .mv-gloss-how { font-size: .95em; line-height: 1.45; max-width: 25em; margin: .5em 0 0 !important; color: #dce9f8; }
+.is-left .mv-gloss { padding-bottom: 0; } .is-spread .is-left .mv-gloss { padding-left: 2.9em; }
+.is-single .mv-gloss { height: 8.6em; padding: .75em 1.3em 0; }
+/* ── The end of a chapter ── */
+.mv-done-list { margin-top: 1em !important; border-top: 1.5px solid var(--navy); } .mv-done-list li { border-bottom: 1px solid var(--line-2); } .bk-room .mv-done-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; width: 100%; padding: .55em .2em .6em; text-align: left; font: 700 1.04em/1.3 var(--sans); color: var(--ink); } .bk-room .mv-done-list button:hover { background: var(--pale); } .mv-done-list small { font: 600 .82em/1.3 'Inter', sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; } .bk-room .mv-done-list .is-done { color: var(--good); } .mv-done-list .is-done small { color: inherit; }
+.mv-done-letter { position: relative; margin: .9em 0 0; height: 10.3em; flex: 0 1 auto; min-height: 4.4em; } .mv-done-letter > svg:first-child { position: absolute; z-index: 1; right: 2em; bottom: -.1em; height: min(9em, 100%); } .mv-done-list.is-long :is(button, li button) { padding-block: .36em .4em !important; } .mv-done-letter > svg { pointer-events: none; } .mv-done-letter > .mv-ax { position: absolute; left: 0; bottom: 0; width: 100%; height: min(5em, 74%); overflow: visible; }
+.mv-done .mv-btn { margin-top: 1.4em; align-self: flex-start; }
+/* ── The first page of a chapter: the picture stands on the ground ── */
+.mv-open > svg { position: absolute; inset: 0 0 6.4em; width: 100%; height: calc(100% - 6.4em); } .bk-room .mv-open-wake { position: absolute; inset: 0 0 6.4em; width: 100%; padding: 0; background: none; } .bk-room .mv-open-wake:focus-visible { outline-offset: -5px; }
+.mv-open-line { position: absolute; left: 0; right: 0; bottom: 0; height: 6.4em; box-sizing: border-box; padding: .72em 2.9em 0; background: var(--navy); color: #fff; } .mv-open-line p { font: 700 1.2em/1.25 var(--sans); } .mv-open-line small { display: block; font-size: .92em; margin-top: .2em; color: #c9d8f2; } .is-single .mv-open-line { padding: .8em 1.4em 0; height: 7.4em; } .is-single .mv-open-line p { font-size: 1.1em; } .is-single .mv-open > svg { height: calc(100% - 7.4em); bottom: 7.4em; } .is-single .mv-open .mv-open-wake { bottom: 7.4em; }

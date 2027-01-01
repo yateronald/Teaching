@@ -1,0 +1,59 @@
+/* « À table ! »: what is printed inside. Everything in em, the unit of the page.
+   The light of the pictures is also the light of the page: every card throws one sharp shadow. */
+.bk-room.is-table { --night: #241a4d; --cast: #241a4d45; --yolk: #f7c22f; --good: #2f6a1c; --bad: #bf2f18; --cobalt: #1f4fb0; }
+
+@property --rc-u { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+/* ── The paper ── */
+.is-table .bk-sheet { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .985em; line-height: 1.46; background: var(--paper); }
+.is-table .bk-sheet.is-left::after { background: linear-gradient(270deg, #241a4d42 0, #241a4d1c 3%, #241a4d0a 8%, #0000 14%); }
+.is-table .bk-sheet.is-right::after { background: linear-gradient(90deg, #241a4d42 0, #241a4d1c 3%, #241a4d0a 8%, #0000 14%); }
+.is-table .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #241a4d26 0, #241a4d0c 3%, #0000 7%); }
+.is-table .bk-corner.is-right::before { background: linear-gradient(135deg, #fffefa 20%, #e3e0ea 48%, #8d88a8 50%); } .is-table .bk-corner.is-left::before { background: linear-gradient(225deg, #fffefa 20%, #e9e6ee 48%, #a29dba 50%); }
+.is-table .bk-corner.is-right::after { background: linear-gradient(135deg, #5b557c 49%, #e8e5f0 72%); } .is-table .bk-corner.is-left::after { background: linear-gradient(225deg, #77719a 49%, #f1eff5 72%); }
+
+/* A strip of the cloth, along the outer edge of the page */
+.rc-edge { position: absolute; z-index: 0; top: 0; bottom: 0; width: 1.4em; overflow: hidden; }
+.rc-edge svg { display: block; width: 100%; height: 100%; }
+.is-left .rc-edge { left: 0; border-right: 1px solid #241a4d40; } .is-right .rc-edge { right: 0; box-shadow: inset .22em 0 0 #241a4d45; }
+.is-single .rc-edge { left: 0; right: 0; width: auto; height: .62em; bottom: auto; border: 0; box-shadow: inset 0 -.12em 0 #241a4d38; }
+.bk-piece:has(> .rc-edge) { padding: 0 !important; }
+.is-table .is-spread .bk-sheet.is-left:has(.rc-edge) { padding-left: 3.4em; } .is-table .is-spread .bk-sheet.is-right:has(.rc-edge) { padding-right: 3.4em; }
+
+/* My own pages take all the paper, to its edges */
+.rc-sheet { --rc-u: 1em; position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.rc-page { position: absolute; inset: 0; box-sizing: border-box; padding: calc(var(--rc-u) * 2.4) calc(var(--rc-u) * 2.7) calc(var(--rc-u) * 3.3); display: flex; flex-direction: column; overflow: hidden; }
+.is-spread .is-left .rc-sheet:not(.is-table-top) > .rc-page { padding-left: calc(var(--rc-u) * 3.5); } .is-spread .is-right .rc-sheet:not(.is-table-top) > .rc-page { padding-right: calc(var(--rc-u) * 3.5); }
+.is-single .rc-page { padding: calc(var(--rc-u) * 1.8) calc(var(--rc-u) * 1.5) calc(var(--rc-u) * 2.7); }
+.rc-full, .rc-top { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rc-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rc-pic { display: block; width: 100%; height: auto; overflow: hidden; }
+
+/* The number of the page: a round of white china */
+.is-table .bk-sheet > .bk-folio { bottom: .95em; width: 2.5em; min-width: 0; height: 2.5em; padding: 0 !important; border-radius: 50%; background: #fffefa; color: var(--ink); box-shadow: inset 0 0 0 .14em var(--tone, var(--cobalt)), inset 0 0 0 .3em #fffefa; text-align: center; font: 700 max(.8em, 11.5px)/2.5em 'Plus Jakarta Sans', sans-serif; font-variant-numeric: tabular-nums; }
+.is-table .is-left > .bk-folio { left: 2.7em; } .is-table .is-right > .bk-folio { right: 2.7em; }
+.is-table .is-single .bk-sheet > .bk-folio { left: 50%; right: auto; translate: -50% 0; bottom: .3em; }
+
+/* ── What comes back on every page ── */
+.is-table :is(.bk-sheet, .rc-page) [lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-table .bk-sheet :is(h2, h3, h4) { font-family: var(--bk-display); font-weight: 400; letter-spacing: 0; color: var(--ink); }
+.bk-room.is-table .bk-sheet .rc-page em { font: inherit; font-family: var(--bk-serif); font-style: italic; color: var(--tone, var(--cobalt)); }
+.rc-painted { display: block; height: 3.1em; width: auto; max-width: 100%; color: var(--tone, var(--cobalt)); overflow: visible; }
+.rc-head .rc-painted { height: 3em; margin-left: -.1em; } .rc-head > p { font-size: max(.92em, 11.5px); line-height: 1.42; margin-top: .1em !important; color: var(--ink-2); text-wrap: pretty; }
+.bk-room.is-table .bk-sheet .rc-head h3 { font-size: 1em; } .bk-room.is-table .bk-sheet .rc-head h3:not(:has(svg)) { font-size: 2.05em; line-height: 1.08; }
+.bk-room .rc-btn { align-self: center; padding: .62em 1.3em .66em; background: var(--cobalt); color: #fff; font: 700 max(.94em, 11.5px)/1.25 'Plus Jakarta Sans', sans-serif; border-radius: .22em; text-align: center; box-shadow: .22em .22em 0 var(--cast); }
+.bk-room .rc-btn:hover:not(:disabled) { background: #173f8c; } .bk-room .rc-btn:active:not(:disabled) { translate: .12em .12em; box-shadow: .1em .1em 0 var(--cast); } .bk-room.is-table .rc-btn [lang=fr] { font: inherit; } .rc-btn small { display: block; font-weight: 500; font-size: max(.8em, 11.5px); opacity: .92; }
+.bk-room .rc-btn.is-light { background: #fffefa; color: var(--ink); } .bk-room .rc-btn.is-light:hover:not(:disabled) { background: #fff3c9; }
+.bk-room .rc-link { font: 600 max(.86em, 11.5px)/1.4 'Plus Jakarta Sans', sans-serif; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; padding: .4em 0; }
+.rc-buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em 1.4em; }
+.rc-card { background: #fffefa; box-shadow: .26em .26em 0 var(--cast); }
+.bk-room .rc-say { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; margin: -.55em -.1em -.55em .1em; padding: 0; color: var(--tone, var(--cobalt)); border-radius: 50%; vertical-align: middle; }
+.rc-ear { width: 1.14em; height: 1.14em; display: block; } .bk-room .rc-say:hover { background: color-mix(in srgb, currentColor 15%, #0000); } .rc-say.is-on .rc-ear-far { animation: rc-ear .7s infinite alternate; } @keyframes rc-ear { to { opacity: .2; } }
+.is-single .rc-say { width: 2.6em; height: 2.6em; margin: -.9em -.35em -.9em -.1em; } .is-single .rc-ear { width: 1.24em; height: 1.24em; }
+.rc-hold { white-space: nowrap; }
+.is-table button:focus-visible, .is-table input:focus-visible { outline: 2.5px solid #d9391f; outline-offset: 2px; }
+.rc-line > span { display: block; font-size: max(1.02em, 11.5px); line-height: 1.34; text-wrap: pretty; } .rc-line b { color: var(--tone, var(--cobalt)) !important; } .rc-line small { display: block; font-size: max(.8em, 11.5px); line-height: 1.36; color: var(--ink-2); margin-top: .1em; text-wrap: pretty; }
+.rc-foot { font-size: max(.86em, 11.5px); line-height: 1.42; color: var(--ink-2); }
+/* Written by hand in the notebook */
+.rc-hand > span, .bk-room.is-table .bk-sheet .rc-hand > span { font: 600 1.42em/1.12 var(--bk-hand); color: var(--pencil); } .rc-hand small { display: block; font-size: max(.8em, 11.5px); color: var(--ink-2); line-height: 1.36; margin-top: .15em; }
+.bk-room.is-table .is-still * { animation: none !important; transition: none !important; }

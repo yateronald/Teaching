@@ -1,0 +1,10 @@
+/* « TCF Canada », Compréhension: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-comprendre {
+  --cloth: #12426f; --cloth-dark: #08233d; --cloth-light: #1f5a90; --cloth-lit: #2467a3;
+  --ribbon: #e0a63a; --ribbon-dark: #9a6512;
+}
+.bk-room, .bk-progress { --e1: #14477a; --e2: #8a5a00; --e3: #0b6670; --e4: #b0301d; --e5: #54408f; --e6: #2c2f38; }
+.bk-room.is-comprendre {
+  --paper: #f8f6ef; --paper-lit: #fbfaf5; --paper-low: #f0ede2; --card: #fffefa; --line: #d6d3c6; --line-2: #c4c4ba; --line-3: #8f97a1; --folio: #4d5866;
+  --slot: #f4f1e8; --edge: #f5f2e9; --edge-low: #b9b8ae; --ink: #14233a; --ink-2: #47525f; --rule: #b9bcb8; --pencil: #47525f;
+}

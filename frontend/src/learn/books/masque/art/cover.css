@@ -1,0 +1,11 @@
+/* « Sous le masque »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-masque {
+  --cloth: #e2447c; --cloth-dark: #a5265a; --cloth-light: #ee6d9b; --cloth-lit: #f07fa8;
+  --ribbon: #2a1538; --ribbon-dark: #160c1f;
+}
+/* Teal is not among them: in this book it is only for the truth. */
+.bk-room, .bk-progress { --q1: #b3174f; --q2: #5d2a8c; --q3: #87500a; --q4: #274796; --q5: #7d1f45; --q6: #33204a; }
+.bk-room.is-masque {
+  --paper: #fdf6ea; --paper-lit: #fdf6ea; --paper-low: #fdf6ea; --card: #fffdf8; --line: #ecdcc4; --line-2: #dfcaa9; --line-3: #cdb48c; --folio: #5a4668;
+  --slot: #f7ecd9; --edge: #fff8ea; --edge-low: #d8c2a0; --ink: #231231; --ink-2: #574665; --rule: #dfcaa9; --pencil: #574665;
+}

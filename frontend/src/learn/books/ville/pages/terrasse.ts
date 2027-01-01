@@ -1,0 +1,135 @@
+// 10. Une table en terrasse: the café, the menu, ordering, liking, the small words.
+import { adj, by, chapter, ex, fin, game, la, le, open, placed, s, scene, small, talk, verb } from './make';
+
+const GAUCHE = [
+  la('terrasse', 'la terrasse', 'terrace, outdoor tables', ['On déjeune en terrasse.', 'We’re having lunch outside.']),
+  le('parasol', 'le parasol', 'sunshade', ['Mettez-vous sous le parasol.', 'Sit under the sunshade.'], '*Un parasol* for the sun, *un parapluie* for the rain.'),
+  la('cliente', 'la cliente', 'customer (woman)', ['La cliente attend une amie.', 'The customer is waiting for a friend.']),
+  le('client', 'le client', 'customer (man)', ['Le client est roi.', 'The customer is king.']),
+  le('journal', 'le journal', 'newspaper; diary', ['Paul lit le journal tous les midis.', 'Paul reads the paper every lunchtime.'], 'Several: *des journaux*.'),
+  le('serveur', 'le serveur', 'waiter', ['Le serveur a deux mains et six assiettes.', 'The waiter has two hands and six plates.'], 'To call him: *Monsieur, s’il vous plaît !* No longer *Garçon !*'),
+  la('paille', 'la paille', 'straw', ['Une limonade avec une paille.', 'A lemonade with a straw.'], 'Horses sleep on *la paille* too.'),
+  le('chien', 'le chien', 'dog', ['Le chien attend une frite.', 'The dog is waiting for a chip.'], 'A female: *une chienne*. *Un temps de chien*: awful weather.'),
+  la('ardoise', 'l’ardoise', 'slate, menu board', ['Le menu est écrit sur l’ardoise.', 'The menu is written on the board.'], 'The plate is oval: *une ardoise*.'),
+];
+const DROITE = [
+  le('cuisinier', 'le cuisinier', 'cook', ['Le cuisinier sourit : tout va bien.', 'The cook is smiling: all is well.'], 'For a woman: *la cuisinière*. The cooker has the same name!'),
+  le('couple', 'le couple', 'couple', ['Un couple fête quelque chose.', 'A couple is celebrating something.']),
+  le('dessert', 'le dessert', 'dessert', ['Et comme dessert ?', 'And for dessert?'], 'Two *s*. With one, *le désert* is all sand.'),
+  la('addition', 'l’addition', 'bill; addition', ['L’addition, s’il vous plaît !', 'The bill, please!'], 'The plate is oval: *une addition*.'),
+  la('serveuse', 'la serveuse', 'waitress', ['La serveuse note la commande.', 'The waitress is writing down the order.']),
+  le('musicien', 'le musicien', 'musician', ['Le musicien joue une valse.', 'The musician is playing a waltz.'], 'For a woman: *la musicienne*.'),
+  le('accordeon', 'l’accordéon', 'accordion', ['On dirait que l’accordéon respire.', 'The accordion seems to be breathing.'], 'The plate is straight: *un accordéon*.'),
+  la('poussette', 'la poussette', 'pushchair', ['Le bébé dort dans la poussette.', 'The baby is asleep in the pushchair.']),
+  le('pourboire', 'le pourboire', 'tip', ['On laisse un petit pourboire.', 'One leaves a small tip.'], '“For drinking”. Service is included in France: the tip is a kindness.'),
+];
+const CARTE = [
+  la('soupe', 'la soupe', 'soup', ['La soupe est trop chaude.', 'The soup is too hot.']),
+  la('quiche', 'la quiche', 'quiche', ['La quiche vient de Lorraine.', 'Quiche comes from Lorraine.']),
+  le('sandwich', 'le sandwich', 'sandwich', ['Un sandwich au fromage.', 'A cheese sandwich.'], 'An English word that has taken a French article.'),
+  la('omelette', 'l’omelette', 'omelette', ['Une omelette aux champignons.', 'A mushroom omelette.'], 'The plate is oval: *une omelette*.'),
+  la('frites', 'les frites', 'chips', ['Un steak avec des frites.', 'Steak and chips.'], 'Feminine: *une frite*. In French, *les chips* come in a packet.'),
+  le('vin', 'le vin', 'wine', ['Un verre de vin rouge.', 'A glass of red wine.'], 'It sounds like *vingt*.'),
+  la('biere', 'la bière', 'beer', ['Une bière bien fraîche.', 'A nice cold beer.']),
+  la('eau', 'l’eau minérale', 'mineral water', ['Une eau minérale ou une carafe d’eau ?', 'Mineral water or a jug of tap water?'], '*Une carafe d’eau* is free in French restaurants.'),
+  la('limonade', 'la limonade', 'lemonade', ['Une limonade avec des glaçons.', 'A lemonade with ice.']),
+  le('plat', 'le plat', 'dish, main course', ['Quel est le plat du jour ?', 'What is today’s special?']),
+  le('steak', 'le steak', 'steak', ['Le steak, saignant ou bien cuit ?', 'Your steak, rare or well done?']),
+  la('pizza', 'la pizza', 'pizza', ['Une pizza pour deux.', 'One pizza for two.']),
+  le('hamburger', 'le hamburger', 'hamburger', ['Un hamburger sans oignon.', 'A hamburger without onion.'], 'No link: *le hamburger*, not *l’hamburger*.'),
+  le('menu', 'le menu', 'set menu', ['Je prends le menu à quatorze euros.', 'I’ll have the fourteen-euro set menu.'], 'The whole list of dishes is *la carte*.'),
+  la('tarte', 'la tarte', 'tart, pie', ['Une part de tarte aux fraises.', 'A piece of strawberry tart.']),
+  la('glace', 'la glace', 'ice cream; ice', ['Une glace, trois boules.', 'An ice cream, three scoops.'], 'Also ice, and in everyday French a mirror.'),
+];
+const SERVICE = [
+  verb('reserver', 'réserver', 'to book', ['Je voudrais réserver une table pour quatre.', 'I’d like to book a table for four.']),
+  verb('commander', 'commander', 'to order', ['Vous êtes prêts à commander ?', 'Are you ready to order?']),
+  verb('partager', 'partager', 'to share', ['On partage une pizza ?', 'Shall we share a pizza?']),
+  verb('aimer', 'aimer', 'to like, to love', ['Mamie aime beaucoup la tarte.', 'Mamie likes tart very much.'], '*J’aime bien*, I like; *j’aime*, I love. The small *bien* makes it weaker!'),
+  verb('detester', 'détester', 'to hate', ['Noé déteste la soupe.', 'Noé hates soup.']),
+  verb('hesiter', 'hésiter', 'to hesitate', ['J’hésite entre les deux.', 'I can’t choose between the two.']),
+  verb('trinquer', 'trinquer', 'to clink glasses', ['Trinquons ! À la vôtre !', 'Let’s drink to it! Cheers!'], 'One says *Santé !*, and looks into the other person’s eyes.'),
+];
+const PETITS = [
+  small('avec', 'avec', 'with', 'f', ['Un café avec du lait.', 'A coffee with milk.']),
+  small('sans', 'sans', 'without', 'f', ['Un café sans lait.', 'A coffee without milk.'], 'After *sans*, no *du, de la, des*: *sans lait*.'),
+  small('et', 'et', 'and', 'f', ['Un hamburger et des frites.', 'A hamburger and chips.'], 'The *t* is never heard.'),
+  small('ou', 'ou', 'or', 'f', ['Fromage ou dessert ?', 'Cheese or dessert?'], 'Without an accent. *Où ?*, with one, means “where?”'),
+  small('tres', 'très', 'very', 'f', ['La soupe est très épicée.', 'The soup is very spicy.'], '*Très* before an adjective, *beaucoup* after a verb.'),
+  small('peutetre', 'peut-être', 'perhaps', 'f', ['C’est peut-être du poulet.', 'Perhaps it’s chicken.']),
+  small('encore', 'encore', 'again, more, still', 'f', ['Encore un dessert ?', 'Another dessert?']),
+  small('aussi', 'aussi', 'too, also', 'f', ['Moi aussi, je prends une bière.', 'I’ll have a beer too.'], 'I don’t either: *moi non plus*.'),
+];
+const AVIS = [
+  adj('bon', 'bon', 'good', ['C’est bon !', 'It’s good!'], 'Feminine: *bonne*.'),
+  adj('delicieux', 'délicieux', 'delicious', ['Hum, c’est délicieux !', 'Mmm, it’s delicious!'], 'Feminine: *délicieuse*.'),
+  adj('epice', 'épicé', 'spicy, hot', ['Au secours, c’est épicé !', 'Help, it’s hot!'], '*Chaud* is hot because of the oven, *épicé* because of the chilli.'),
+  adj('acide', 'acide', 'sour', ['Le citron est acide.', 'Lemon is sour.']),
+  adj('amer', 'amer', 'bitter', ['Sans sucre, le café est amer.', 'Without sugar, coffee is bitter.'], 'One hears the *r*. Feminine: *amère*.'),
+  adj('mauvais', 'mauvais', 'bad', ['Ce n’est pas bon : c’est mauvais.', 'It isn’t good: it’s bad.'], 'Feminine: *mauvaise*. The polite way: *C’est spécial…*'),
+];
+const its = placed({ terrasse: [...GAUCHE, ...DROITE], carte: CARTE, service: SERVICE, petitsmots: PETITS, avis: AVIS });
+const guest = (pic: string, name: string, v: 'f' | 'm', id: string, fr: string, en: string) => ({ name, pic: ['voisins', pic] as [string, string], id, ...s(fr, en, v) });
+
+export const terrasse = chapter('terrasse',
+  open('Midi et demi. Vous avez réservé ?', 'Half past twelve. Have you booked?'),
+  talk('histoire', {
+    title: ['Une table pour trois', 'A table for three'], pic: 'terrasse', box: '252 306 248 162', lit: ['serveur', 'ardoise', 'terrasse'],
+    intro: 'Zélie, Lucien and Inès are hungry. The café is full, or nearly.',
+    lines: [
+      by('Lucien', 'm2', 'Bonjour ! Une table pour trois, s’il vous plaît.', 'Hello! A table for three, please.'),
+      by('Serveur', 'm', 'En terrasse ou à l’intérieur ?', 'Outside or inside?'),
+      by('Zélie', 'f2', 'En terrasse, bien sûr ! Il fait si beau.', 'Outside, of course! The weather is so lovely.'),
+      by('Serveur', 'm', 'Voici la carte. Le plat du jour, c’est la quiche.', 'Here is the menu. Today’s special is quiche.'),
+      by('Zélie', 'f2', 'Alors trois quiches, et une carafe d’eau.', 'Three quiches then, and a jug of water.'),
+      by('Lucien', 'm2', 'Et une frite pour le chien !', 'And a chip for the dog!'),
+    ],
+    note: 'To order: *Je voudrais…* (I’d like), *Je prends…* (I’ll have), *Pour moi, …* (for me). And always *s’il vous plaît*.',
+  }),
+  scene('terrasse', { scene: 'terrasse', half: 'l', title: ['En terrasse', 'Take a seat, and look'], words: GAUCHE, hint: 'Someone reads, someone runs, someone waits under the table.' }),
+  scene('terrasse-2', { scene: 'terrasse', half: 'r', title: ['', ''], words: DROITE, hint: 'Music, a dessert, a bill. And a cook who has just opened the window.' }),
+  scene('carte', { scene: 'carte', title: ['À la carte', 'Choose with your finger'], words: CARTE, hint: 'Sixteen things on one menu. What will you have?' }),
+  ex('plateaux', { kind: 'sort', title: 'Salé ou sucré ?', how: 'In the kitchen, the cook needs a hand. Where does each dish go?', trays: ['Salé', 'Sucré'], cards: [
+    { front: 'la tarte aux fraises', back: 'strawberry tart', tray: 1, why: 'Fruit and sugar: a dessert.' },
+    { front: 'la quiche', back: 'quiche', tray: 0, why: 'Eggs, cream and ham: savoury.' },
+    { front: 'la soupe de légumes', back: 'vegetable soup', tray: 0, why: 'Vegetables and salt: one begins with it.' },
+    { front: 'la glace au chocolat', back: 'chocolate ice cream', tray: 1, why: 'Sweet, and cold.' },
+    { front: 'l’omelette', back: 'omelette', tray: 0, why: 'Eggs with salt and pepper.' },
+    { front: 'la crêpe à la confiture', back: 'pancake with jam', tray: 1, why: 'With jam, it is sweet. With ham and cheese it would be savoury.' },
+    { front: 'les frites', back: 'chips', tray: 0, why: 'With a lot of salt.' },
+    { front: 'le yaourt au miel', back: 'yoghurt with honey', tray: 1, why: 'Honey is sweet.' },
+  ] }),
+  scene('service', { scene: 'service', title: ['Au restaurant', 'From the telephone to the toast'], words: SERVICE, hint: 'Seven verbs at seven tables. One of them is not happy at all.', lit: ['partager', 'aimer'] }),
+  game('servir', 'Trois tables à servir', 'Touch each person to listen, then bring the dish.', 3, 'servir', { shelf: its('soupe', 'quiche', 'steak', 'pizza', 'frites', 'glace', 'tarte', 'limonade'), tables: [
+    [guest('awa', 'Awa', 'f', 'soupe', 'Pour moi, une soupe bien chaude.', 'For me, a nice hot soup.'), guest('paul', 'Paul', 'm', 'steak', 'Je voudrais un steak, bien cuit.', 'I’d like a steak, well done.'), guest('jade', 'Jade', 'f', 'limonade', 'Je n’ai pas faim, seulement soif !', 'I’m not hungry, only thirsty!')],
+    [guest('tom', 'Tom', 'm', 'pizza', 'Moi, je prends une pizza sans olives.', 'I’ll have a pizza without olives.'), guest('nour', 'Nour', 'f', 'quiche', 'La même chose que Zélie : le plat du jour.', 'The same as Zélie: today’s special.'), guest('hugo', 'Hugo', 'm', 'frites', 'Juste des frites, avec beaucoup de sel.', 'Just chips, with a lot of salt.')],
+    [guest('rosa', 'Rosa', 'f', 'tarte', 'Un dessert pour moi, mais pas de glace.', 'A dessert for me, but no ice cream.'), guest('sam', 'Sam', 'm', 'glace', 'Moi, un dessert très froid !', 'A very cold dessert for me!'), guest('lin', 'Lin', 'f', 'soupe', 'Des légumes, mais avec une cuillère.', 'Vegetables, but with a spoon.')],
+  ] }),
+  scene('petits', { scene: 'petitsmots', title: ['Huit petits mots', 'Small, and useful at every meal'], words: PETITS, hint: 'Compare the coffees, the plates, the glasses. What changes?' }),
+  ex('petits', { kind: 'pick', title: 'Avec ou sans ?', how: 'Which small word is missing?', cards: [
+    { front: 'Un thé ___ sucre, merci : je n’aime pas le sucre.', options: ['avec', 'sans', 'et'], ok: 1, why: 'No sugar for somebody who does not like it: *sans sucre*.' },
+    { front: 'Vous prenez le menu ___ la carte ?', options: ['ou', 'très', 'encore'], ok: 0, why: 'One of the two: *ou*.' },
+    { front: 'La glace est ___ froide.', options: ['avec', 'ou', 'très'], ok: 2, why: '*Très* makes an adjective stronger.' },
+    { front: 'Un steak ___ des frites, s’il vous plaît.', options: ['avec', 'sans', 'peut-être'], ok: 0, why: 'Before *des*: *avec*. *Sans* would take no article: *sans frites*.' },
+    { front: 'C’est délicieux ! ___ un peu ?', options: ['Très', 'Encore', 'Et'], ok: 1, why: '*Encore un peu ?*, a little more?' },
+    { front: 'Karim prend une bière. Inès ___.', options: ['avec', 'encore', 'aussi'], ok: 2, why: 'She does the same: *aussi*.' },
+    { front: 'Il viendra ___, il n’est pas sûr.', options: ['peut-être', 'très', 'sans'], ok: 0, why: 'He is not sure: *peut-être*.' },
+  ] }),
+  scene('avis', { scene: 'avis', title: ['La première bouchée', 'The first mouthful'], words: AVIS, hint: 'One look at their faces is enough.' }),
+  ex('dialogue', { kind: 'fill', title: 'Au téléphone et à table', how: 'Put the words back in their place.', items: [
+    { text: ['— Bonjour, je voudrais [réserver] une table.', '— Oui, pour combien de [personnes] ?', '— Quatre, et un bébé dans sa [poussette].'], en: ['Hello, I’d like to book a table.', 'Yes, for how many people?', 'Four, and a baby in a pushchair.'], extra: ['additions'] },
+    { text: ['— Vous avez [choisi] ?', '— Oui, je [prends] le plat du jour.', '— Et comme [boisson] ?', '— Une carafe d’eau.'], en: ['Have you chosen?', 'Yes, I’ll have today’s special.', 'And to drink?', 'A jug of water.'], extra: ['détesté'] },
+    { text: ['— C’était [bon] ?', '— Délicieux ! [L’addition], s’il vous plaît.', '— Vous payez par [carte] ?'], en: ['Was it good?', 'Delicious! The bill, please.', 'Are you paying by card?'], extra: ['le parasol'] },
+  ] }),
+  game('oreille', 'Ouvrez l’œil !', 'Listen, and touch it.', 8, 'cherche', { scene: 'terrasse', half: 'l', words: GAUCHE, ear: true, asks: ['chien', 'ardoise', 'journal', 'paille', 'parasol', 'serveur', 'cliente', 'client'] }),
+  ex('aimer', { kind: 'match', wide: true, title: 'Du cœur à la grimace', how: 'Put each sentence with its meaning.', start: 'Touch the French sentence on the left first.', pairs: [
+    { left: 'J’adore ça !', right: 'I love it!', why: '*Adorer* is stronger than *aimer*.' },
+    { left: 'J’aime bien.', right: 'I quite like it.', why: '*Bien* makes *aimer* a little weaker.' },
+    { left: 'Ça m’est égal.', right: 'I don’t mind.', why: '“It is equal to me”: choose what you like.' },
+    { left: 'Je n’aime pas trop.', right: 'I’m not very keen.', why: 'A polite way of saying no.' },
+    { left: 'J’ai horreur de ça !', right: 'I can’t stand it!', why: '*Avoir horreur de*, even stronger than *détester*.' },
+    { left: 'J’ai envie d’une glace.', right: 'I fancy an ice cream.', why: '*Avoir envie de*: something one would like now.' },
+  ] }),
+  game('manque', 'Qui a mangé quoi ?', 'Look well. Close your eyes… What is missing?', 6, 'manque', { rounds: ['tarte soupe vin quiche steak glace', 'frites biere omelette pizza limonade menu', 'sandwich eau tarte hamburger glace vin', 'glace quiche frites plat biere soupe', 'omelette steak limonade tarte sandwich menu', 'eau pizza vin glace frites hamburger'].map(r => its(...r.split(' '))) }),
+  fin,
+);

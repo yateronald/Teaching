@@ -1,0 +1,11 @@
+/* « La ville aux mille mots »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-ville {
+  --cloth: #bfe4f2; --cloth-dark: #86bdd3; --cloth-light: #d6eff8; --cloth-lit: #e2f5fb;
+  --ribbon: #f0644b; --ribbon-dark: #b93f2a;
+  --on-cloth: #1d2433; --cloth-text: #0f6280;
+}
+.bk-room, .bk-progress { --w1: #0f6280; --w2: #b0381f; --w3: #1f6b3c; --w4: #8a5200; --w5: #6b3f93; --w6: #a02860; }
+.bk-room.is-ville {
+  --paper: #fff; --paper-lit: #fff; --paper-low: #f1f6fa; --card: #fff; --line: #d5e0ea; --line-2: #bccbdb; --line-3: #1b2a5c; --folio: #43547f;
+  --slot: #f1f6fa; --edge: #fdfeff; --edge-low: #bccbdb; --ink: #1b2a5c; --ink-2: #43547f; --rule: #bccbdb; --pencil: #43547f;
+}

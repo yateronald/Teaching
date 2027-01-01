@@ -1,0 +1,28 @@
+// What falls from the sky, and what stays in it.
+import { C, INK, n1, seeded } from './axo';
+import { f } from './clothes';
+import { G, line } from './solid';
+
+export const cloud = (x: number, y: number, k: number, c = '#ffffff') => <path transform={`translate(${x} ${y}) scale(${k})`} d="M-46 14A15 15 0 0 1 -40 -14A20 20 0 0 1 -6 -25A17 17 0 0 1 27 -14A14 14 0 0 1 44 14Z" className="f" fill={c} />;
+export const rain = (x: number, y: number, w: number, h: number, n: number, seed = 3, k = 1) => { const r = seeded(seed * 37); return <path d={Array.from({ length: n }, () => `M${n1(x + r() * w)} ${n1(y + r() * h)}l${-3 * k} ${11 * k}`).join('')} className="o" style={{ strokeWidth: 2.2 * k, stroke: C.sea }} />; };
+/** A snow crystal: six branches. */
+export const flake = (x: number, y: number, r: number, turn = 0, w = 2.2) => <path key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${turn})`} d={Array.from({ length: 6 }, (_, i) => { const a = (i * Math.PI) / 3, c = Math.cos(a), s = Math.sin(a), at = (q: number, t: number) => `${n1(q * c - t * s)} ${n1(q * s + t * c)}`; return `M0 0L${at(r, 0)}M${at(r * 0.62, 0)}L${at(r * 0.86, r * 0.24)}M${at(r * 0.62, 0)}L${at(r * 0.86, -r * 0.24)}M${at(r * 0.34, 0)}L${at(r * 0.5, r * 0.17)}M${at(r * 0.34, 0)}L${at(r * 0.5, -r * 0.17)}`; }).join('')} className="o" style={{ strokeWidth: w }} />;
+export const snow = (x: number, y: number, w: number, h: number, n: number, seed = 5, c = '#ffffff') => { const r = seeded(seed * 53); return G(...Array.from({ length: n }, (_, i) => <circle key={i} cx={n1(x + r() * w)} cy={n1(y + r() * h)} r={n1(2 + r() * 2)} className="f" fill={c} style={{ strokeWidth: 1 }} />)); };
+export const sunny = (x: number, y: number, r: number, c: string = C.sun) => G(...Array.from({ length: 12 }, (_, i) => <path key={i} transform={`translate(${x} ${y}) rotate(${i * 30})`} d={`M0 ${-r * 1.24}V${-r * 1.56}`} className="o" style={{ strokeWidth: r * 0.13 }} />), <circle cx={x} cy={y} r={r} className="f" fill={c} />);
+export const bolt = (x: number, y: number, k: number) => <path transform={`translate(${x} ${y}) scale(${k})`} d="M6 0L-14 34L-2 32L-12 66L16 24L4 26L14 0Z" className="f" fill={C.sun} />;
+export const gust = (x: number, y: number, k: number, w = 2.4) => <path transform={`translate(${x} ${y}) scale(${k})`} d="M0 0H62Q80 0 80 -13Q80 -25 68 -25Q58 -25 58 -16M10 14H96Q112 14 112 26Q112 37 102 37Q94 37 94 29M-6 28H52Q64 28 64 38Q64 46 56 46" className="o" style={{ strokeWidth: w / k }} />;
+export const brolly = (x: number, y: number, k: number, c: string = C.coral, turn = 0) => <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${k})`}><path d="M0 -44V34Q0 43 8 43Q15 43 15 35" className="o" style={{ strokeWidth: 3.4 / k }} />{f('M-50 0Q-48 -44 0 -46Q48 -44 50 0Q42 -9 33 0Q25 -9 17 0Q8 -9 0 0Q-8 -9 -17 0Q-25 -9 -33 0Q-42 -9 -50 0Z', c)}<path d="M0 -46Q-16 -30 -17 0M0 -46Q16 -30 17 0M0 -46V-54" className="l" style={{ strokeWidth: 1.6 }} /></g>;
+export const leafOf = (x: number, y: number, k: number, c: string, r = 0) => <g key={`${x}.${y}`} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><path d="M0 9Q-10 4 -8 -5Q-3 -7 0 -13Q3 -7 8 -5Q10 4 0 9Z" className="f" fill={c} /><path d="M0 14V-6" className="l" /></g>;
+export const pool = (x: number, y: number, rx: number, ry: number, c = '#7cc4e4') => G(<path d={`M${x - rx} ${y}Q${x - rx * 0.9} ${y - ry} ${x - rx * 0.2} ${y - ry * 0.86}T${x + rx * 0.8} ${y - ry * 0.7}Q${x + rx * 1.1} ${y + ry * 0.2} ${x + rx * 0.5} ${y + ry * 0.7}T${x - rx * 0.5} ${y + ry * 0.9}Q${x - rx * 1.1} ${y + ry * 0.7} ${x - rx} ${y}Z`} className="f" fill={c} />, line(`M${x - rx * 0.4} ${y + ry * 0.2}q${rx * 0.2} ${-ry * 0.4} ${rx * 0.4} 0`, 1.6));
+/** `melt`: 0, just made; 1, nothing but water. */
+export function snowman(x: number, y: number, k: number, melt = 0, flip = false) {
+  const W = '#ffffff';
+  return <g transform={`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`}>
+    {melt === 1 ? G(<g>{pool(0, -4, 46, 12)}</g>, f('M-26 -12L-4 -18L-2 -12L-24 -6Z', C.coral), f('M10 -10L30 -16L28 -8Z', '#f7913d'), f('M8 -30L30 -26L24 -8L4 -12Z', INK, 'k'), f('M0 -14L32 -7L31 -3L-1 -10Z', INK, 'k')) : melt ? G(
+      <g>{pool(0, 0, 50, 10)}</g>, <path d="M-32 0Q-36 -34 -6 -40Q30 -40 34 0Z" className="f" fill={W} />, <ellipse cx="4" cy="-50" rx="17" ry="15" className="f" fill={W} />, <path d="M-24 -20L-50 -8M28 -20L50 -6" className="o" style={{ strokeWidth: 3 / k }} />,
+      <circle cx="0" cy="-52" r="2" className="k" />, <circle cx="12" cy="-52" r="2" className="k" />, f('M8 -48L28 -40L10 -43Z', '#f7913d'), line('M2 -42Q8 -46 12 -40', 1.6), f('M-12 -38L20 -36L18 -29L-12 -31Z', C.coral), f('M-14 -62L16 -66L12 -84L-14 -80Z', INK, 'k'), f('M-22 -58L24 -64L24 -68L-22 -62Z', INK, 'k')) : G(
+      <circle cx="0" cy="-30" r="31" className="f" fill={W} />, <circle cx="0" cy="-76" r="22" className="f" fill={W} />, <path d="M-20 -82L-46 -104M-38 -97L-46 -94M20 -82L44 -98M36 -93L42 -88" className="o" style={{ strokeWidth: 3 / k }} />, <circle cx="1" cy="-108" r="16" className="f" fill={W} />,
+      <circle cx="-3" cy="-112" r="2" className="k" />, <circle cx="8" cy="-112" r="2" className="k" />, f('M4 -108L28 -104L4 -102Z', '#f7913d'), line('M-4 -101Q3 -95 9 -100', 1.8), <circle cx="2" cy="-80" r="2.6" className="k" />, <circle cx="2" cy="-68" r="2.6" className="k" />, <circle cx="2" cy="-36" r="2.6" className="k" />,
+      f('M-16 -98Q0 -90 17 -98L18 -90Q0 -82 -17 -90Z', C.coral), f('M-14 -90L-22 -66L-12 -64L-6 -86Z', C.coral), f('M-13 -122H15V-146H-13Z', INK, 'k'), f('M-22 -126H24V-120H-22Z', INK, 'k'), f('M-13 -132H15V-126H-13Z', C.coral))}
+  </g>;
+}

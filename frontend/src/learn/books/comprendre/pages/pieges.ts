@@ -1,0 +1,191 @@
+// 11. The eight traps: where they are, two at a time, then all together.
+import type { DuoData, TagData, TrapData, VerdictData } from '../types';
+import { board, by, chapter, ex, exam, f, f2, m, mute, no, paper, plate, play, point, sound, text, view, yes } from './make';
+
+export const PIEGES = chapter('pieges',
+  plate('Quatre chemins. Un seul sort du bois.', 'Four paths. Only one of them leaves the wood.'),
+  board('Avis aux marcheurs', 'Every wrong answer of this book bears the name of its trap. Here are all eight.',
+    ['The map of the wood', 'bois'], ['Words one knows', 'mots'], ['Too wide, too narrow', 'taille'], ['The wrong way round', 'envers'], ['Too late, and half', 'moitie'], ['Your own traps', 'miens']),
+
+  view('bois', 'bois', {
+    title: 'Un bois, huit pièges', lead: 'A wrong answer is not there by chance: somebody has set it.', hint: 'Touch the picture: two cliffs, a nest, a net, a pond…',
+    more: {
+      echo: 'The call comes back from the cliff, but it is no longer the same voice.', intrus: 'One of the eggs was laid by somebody else. It is pretty, and it does not belong here.', filet: 'It has been stretched between two trees to catch everything.', miette: 'She who follows the crumbs forgets where she was going.',
+      miroir: 'In the pond, the fox goes the other way, upside down.', voisin: 'Two houses, two doors. The letter is for the blue one.', calendrier: 'It still says the 17th. It was the 17th, when somebody came by.', lune: 'It is bright on the left. Look at the right-hand side, too.',
+    },
+  }),
+  play('x-nommer', 'nommer', 'piege', 'Quel piège ?', 'The answer in red is wrong. Which trap is it?', 8, { rounds: [
+    { doc: ['« La piscine ferme l’été : l’été, tout le monde est au lac. »', '“The pool closes in summer: in summer, everybody is at the lake.”'], q: ['Quand la piscine ferme-t-elle ?', ''], bad: 'En hiver.', opts: ['filet', 'miroir', 'voisin', 'miette'], at: 'miroir', why: 'The very opposite of what was said.' },
+    { doc: ['« Karim a perdu ses clés. C’est sa sœur qui les a retrouvées, dans le frigo. »', '“Karim lost his keys. It was his sister who found them, in the fridge.”'], q: ['Qui a retrouvé les clés ?', ''], bad: 'Karim.', opts: ['calendrier', 'echo', 'filet', 'voisin'], at: 'voisin', why: 'Right keys, wrong person.' },
+    { doc: ['« Nous habitions à Lyon. Depuis mars, nous vivons à Laval. »', '“We used to live in Lyon. Since March we have been living in Laval.”'], q: ['Où habitent-ils ?', ''], bad: 'À Lyon.', opts: ['calendrier', 'intrus', 'filet', 'miette'], at: 'calendrier', why: '*Habitions*: that was before March.' },
+    { doc: ['« Le vol est annulé à cause du brouillard. Un café est offert aux voyageurs. »', '“The flight is cancelled because of the fog. Travellers are offered a coffee.”'], q: ['Quelle est la nouvelle ?', ''], bad: 'Le café est offert.', opts: ['miroir', 'intrus', 'miette', 'calendrier'], at: 'miette', why: 'It is true. It is not the news.' },
+    { doc: ['« Deux cafés du centre ne prennent plus de réservations. »', '“Two cafés in the centre no longer take bookings.”'], q: ['Qu’apprend-on ?', ''], bad: 'On ne peut plus réserver nulle part.', opts: ['voisin', 'filet', 'calendrier', 'echo'], at: 'filet', why: 'Two cafés have become the whole world.' },
+    { doc: ['« Je vais chez l’avocat pour la vente de la maison. »', '“I am going to the lawyer’s about the sale of the house.”'], q: ['Que va-t-il faire ?', ''], bad: 'Acheter un avocat bien mûr.', opts: ['echo', 'miroir', 'calendrier', 'filet'], at: 'echo', why: '*Un avocat*: a lawyer, or an avocado. The word has come back, not its meaning.' },
+    { doc: ['« Le spectacle commence à vingt heures, place du Marché. »', '“The show starts at eight in the evening, on the market square.”'], q: ['Que sait-on du spectacle ?', ''], bad: 'Il est gratuit.', opts: ['miroir', 'voisin', 'miette', 'intrus'], at: 'intrus', why: 'Perhaps it is. Nobody has said so.' },
+    { doc: ['« Le musée est gratuit le dimanche, mais il faut réserver. »', '“The museum is free on Sundays, but one has to book.”'], q: ['Comment entre-t-on le dimanche ?', ''], bad: 'Gratuitement, et sans réserver.', opts: ['voisin', 'calendrier', 'lune', 'echo'], at: 'lune', why: 'The first half is right. The second is not.' },
+  ] } satisfies TrapData),
+
+  view('mots', 'duo', {
+    title: 'Des mots que l’on connaît', lead: 'These two count on your haste.',
+    two: [
+      { trap: 'echo', s: f2('Le facteur a laissé un avis : le colis est à la poste.', 'The postman has left a notice: the parcel is at the post office.'), q: 'Qu’a laissé le facteur ?', bad: 'Son opinion.', why: '*Un avis*: here a notice, elsewhere an opinion.', sign: 'The very word of the document, in an answer that speaks of something else.' },
+      { trap: 'intrus', s: m('Notre boulangère ouvre à six heures, même le dimanche.', 'Our baker opens at six, even on Sundays.'), q: 'Que sait-on d’elle ?', bad: 'Elle est fatiguée.', why: 'Very likely. But nobody said it.', sign: 'You think it, but no word of the document says it.' },
+    ],
+  } satisfies DuoData),
+  ex('sens', {
+    kind: 'pick', title: 'Un mot, deux vies', how: 'The word in the sentence has several meanings. Which one is it here?',
+    cards: [
+      { front: 'La grève dure depuis lundi.', options: ['une plage de cailloux', 'un arrêt de travail', 'une pluie de glace'], ok: 1, why: '*Une grève* is a strike; also, in books, a shore.' },
+      { front: 'Elle a touché son premier salaire.', options: ['Elle l’a reçu.', 'Elle l’a effleuré.', 'Elle l’a dépensé.'], ok: 0, why: '*Toucher* money: to be paid.' },
+      { front: 'La pièce a duré trois heures.', options: ['une chambre', 'de la monnaie', 'un spectacle'], ok: 2, why: '*Une pièce*: a room, a coin, a play. Only the last one lasts.' },
+      { front: 'Le ministre a essuyé des critiques.', options: ['Il en a reçu.', 'Il en a effacé.', 'Il en a écrit.'], ok: 0, why: '*Essuyer*: to wipe. With *des critiques*, *un échec*, *un refus*: to suffer them.' },
+      { front: 'Après l’échec, on a remercié le directeur.', options: ['On lui a dit merci.', 'On l’a renvoyé.', 'On l’a excusé.'], ok: 1, why: '*Remercier* somebody, politely: to dismiss them.' },
+      { front: 'Ce roman m’a laissé froid.', options: ['Je l’ai lu en hiver.', 'J’ai pris froid.', 'Il ne m’a pas ému.'], ok: 2, why: '*Laisser froid*: to leave somebody cold, unmoved.' },
+    ],
+  }, 'renard'),
+
+  view('taille', 'duo', {
+    title: 'Trop large, trop étroit', lead: 'Nothing is quite false here. It is a question of size.',
+    two: [
+      { trap: 'filet', s: exam('Le lundi, de nombreux musées sont fermés.', 'On Mondays, many museums are closed.'), q: 'Que dit-on des musées ?', bad: 'Ils sont tous fermés le lundi.', why: '*De nombreux* musées: many, not all of them.', sign: '*Tous, toujours, jamais, partout*: a big word that the document did not use.' },
+      { trap: 'miette', s: exam('Quarante vols sont annulés ; les boutiques de l’aéroport restent ouvertes.', 'Forty flights are cancelled; the airport shops remain open.'), q: 'Quelle est la nouvelle ?', bad: 'Les boutiques sont ouvertes.', why: 'True, word for word. But nobody interrupts the news for a shop.', sign: 'The question is about the whole, the answer about a corner.' },
+    ],
+  } satisfies DuoData),
+  play('x-cle', 'cle', 'verdict', 'La bonne clé', 'A piece of news, then a summary. Is it the right size?', 10, {
+    art: 'cle', labels: [['Trop large', 'the net'], ['Trop étroit', 'the crumb'], ['Juste', 'it fits']],
+    rounds: [
+      { see: 'La bibliothèque prête aussi des outils et des raquettes.', s: mute('On n’y emprunte pas que des livres.', 'Books are not the only thing one can borrow there.'), at: 2, why: 'Tools, snowshoes: more than books, and that is the news.' },
+      { see: 'Le vendredi, la cantine sert un repas sans viande.', s: mute('La cantine ne sert plus de viande.', 'The canteen no longer serves meat.'), at: 0, why: 'One day has become every day.' },
+      { see: 'Tempête : écoles fermées, routes coupées, un arbre tombé rue Dubé.', s: mute('Un arbre est tombé rue Dubé.', 'A tree has fallen in Dubé Street.'), at: 1, why: 'The storm is the news; the tree is one of its details.' },
+      { see: 'Un client sur trois paie encore en espèces.', s: mute('Les clients paient en espèces.', 'Customers pay in cash.'), at: 0, why: 'One in three, not all of them.' },
+      { see: 'À soixante-dix ans, elle apprend le piano, le chinois et la menuiserie.', s: mute('Elle apprend le chinois.', 'She is learning Chinese.'), at: 1, why: 'Only one of three. The news is that she is learning everything at seventy.' },
+      { see: 'Le marché, le port, la gare : tout a changé en dix ans.', s: mute('La ville s’est transformée.', 'The town has been transformed.'), at: 2, why: 'Three examples, one idea.' },
+      { see: 'Il pleuvra ce soir sur la côte. Ailleurs, le ciel sera clair.', s: mute('Il fera mauvais dans tout le pays.', 'The weather will be bad all over the country.'), at: 0, why: 'Only on the coast.' },
+      { see: 'Quatre des onze joueurs sont blessés.', s: mute('Une partie de l’équipe est blessée.', 'Part of the team is injured.'), at: 2, why: 'Four out of eleven: a part.' },
+      { see: 'Le roman raconte une guerre, une amitié et, page douze, une recette de soupe.', s: mute('On y trouve une recette de soupe.', 'There is a recipe for soup in it.'), at: 1, why: 'True, on page twelve. It is not what the book is about.' },
+      { see: 'Le nouveau pont évite une heure de route aux habitants de l’île.', s: mute('Le pont leur fait gagner du temps.', 'The bridge saves them time.'), at: 2, why: 'An hour less on the road: said in other words, and the right size.' },
+    ],
+  } satisfies VerdictData),
+
+  view('envers', 'duo', {
+    title: 'À l’envers, à côté', lead: 'Every word is right. Only the order of things is not.',
+    two: [
+      { trap: 'miroir', s: f('Ce restaurant n’est pas mauvais du tout, loin de là !', 'This restaurant isn’t bad at all, far from it!'), q: 'Que pense-t-elle du restaurant ?', bad: 'Il est mauvais.', why: 'One word has been lost on the way: *pas*.', sign: 'Look for the small words that turn everything round: *ne… pas, sans, sauf, à peine, loin de*.' },
+      { trap: 'voisin', s: exam('Mon frère cuisine, ma sœur met la table, et moi, je mange.', 'My brother cooks, my sister lays the table, and I eat.'), q: 'Que fait cet homme ?', bad: 'La cuisine.', why: 'It is his brother who cooks. He only eats.', sign: 'Several people, several actions: the answer has mixed up the pairs.' },
+    ],
+  } satisfies DuoData),
+  ex('resume', {
+    kind: 'spot', title: 'Un résumé qui ment', how: 'Read what is said about Rosalie, then how a friend tells it. Five of his words are wrong: touch them.', mistakes: 5, miss: 'That one is right.',
+    text: [
+      '« Depuis qu’elle a quitté la banque, Rosalie répare des vélos. Elle n’en vend pas : le samedi, dans sa cour, elle montre aux enfants comment faire. Son fils trouvait cela ridicule ; maintenant, il vient l’aider. »',
+      'Rosalie [vend=>répare|*Elle n’en vend pas*: the mirror.] des (vélos|Yes, bicycles.).',
+      'Elle ne travaille plus à la (banque|Right: she has left it.).',
+      'Les [adultes=>enfants|*Elle montre aux enfants*: the neighbour, once more.] viennent le [dimanche=>samedi|*Le samedi*: right yard, wrong day.] dans sa (cour|Yes, in her yard.).',
+      'Son [mari=>fils|It was her son: right words, wrong person.] trouvait cela (ridicule|He did, before.).',
+      'Aujourd’hui, il [se moque=>l’aide|That was before. The calendar has turned.].',
+    ],
+  }),
+
+  view('moitie', 'duo', {
+    title: 'Trop tard, et à moitié', lead: 'It was true. Or it is true, up to the comma.',
+    two: [
+      { trap: 'calendrier', s: f2('Avant, je prenais l’autobus ; maintenant, je viens à pied.', 'I used to take the bus; now I come on foot.'), q: 'Comment vient-elle ?', bad: 'En autobus.', why: 'It was so, before.', sign: 'Two moments in one sentence: *avant, autrefois, prévu, reporté*.' },
+      { trap: 'lune', s: m('Rendez-vous samedi à dix heures, devant la gare.', 'Let’s meet on Saturday at ten, in front of the station.'), q: 'Quel est le rendez-vous ?', bad: 'Samedi à dix heures, dans le train.', why: 'Right day, right hour, and off to Québec City.', sign: 'It begins well. Read it to its last word.' },
+    ],
+  } satisfies DuoData),
+  play('x-lune', 'lune', 'verdict', 'Pleine lune, demi-lune', 'Compare the two sentences. How much of the second one is true?', 8, {
+    art: 'croissant', labels: [['Tout vrai', 'all of it'], ['À moitié', 'half of it'], ['Tout faux', 'none of it']],
+    rounds: [
+      { see: 'Réunion lundi à midi, chez Nadia.', s: mute('On se retrouve lundi soir, chez Nadia.', 'We are meeting on Monday evening at Nadia’s.'), at: 1, why: 'The place is right, the hour is not.' },
+      { see: 'Ce gâteau se fait sans œufs et sans beurre.', s: mute('Il n’y a ni beurre ni œufs dedans.', 'There is neither butter nor egg in it.'), at: 0, why: '*Sans… et sans…* is *ni… ni…*.' },
+      { see: 'L’hôtel est complet, mais le restaurant reste ouvert.', s: mute('On peut y dormir, pas y dîner.', 'One can sleep there, but not have dinner.'), at: 2, why: 'It is the other way round, twice.' },
+      { see: 'Elle joue du violon depuis l’enfance, jamais en public.', s: mute('Elle a commencé petite et donne des concerts.', 'She began as a child, and gives concerts.'), at: 1, why: 'She began early, yes. Concerts: never.' },
+      { see: 'Il a écrit son premier roman à soixante ans, en trois semaines.', s: mute('Il a commencé tard et travaillé vite.', 'He started late, and worked fast.'), at: 0, why: 'Sixty: late. Three weeks: fast. Not one word in common, and all is true.' },
+      { see: 'Le vol de Lyon arrive à l’heure.', s: mute('L’avion pour Lyon partira en retard.', 'The plane to Lyon will leave late.'), at: 2, why: 'It comes *from* Lyon, it arrives, and it is on time.' },
+      { see: 'Le sentier est interdit aux vélos, pas aux chiens.', s: mute('On peut venir avec son chien et son vélo.', 'One may come with one’s dog and one’s bicycle.'), at: 1, why: 'The dog may come. The bicycle stays behind.' },
+      { see: 'Les travaux commenceront en mai et dureront un an.', s: mute('Ils finiront au printemps suivant.', 'They will finish the following spring.'), at: 0, why: 'May, plus one year: spring again.' },
+    ],
+  } satisfies VerdictData),
+
+  paper('voix', 'Quatre voix', 'Before you answer, give each wrong answer its name.', 'ear',
+    sound([14, 'B1', 'Un message', 'tel'], [by('f', 'Salut Marc, c’est Inès. Pour le pique-nique de dimanche, oublie le lac : on annonce trop de vent. On ira au parc. Moi, je fais les salades, et Sonia apporte les boissons. Toi, tu pourrais passer prendre grand-père ? Il n’a plus de voiture. Bisous, à dimanche !')],
+      { q: ['Que demande-t-on à Marc ?', 'What is Marc asked to do?'], gist: 'The picnic moves from the lake to the park. Inès makes the salads, Sonia brings the drinks, Marc fetches grandfather.', proof: 'Toi, tu pourrais passer prendre grand-père ?', words: [['passer prendre', 'to pick up'], ['oublie', 'forget'], ['une boisson', 'a drink']] },
+      no('voisin', 'D’apporter à boire.', 'The drinks are Sonia’s job.'),
+      no('calendrier', 'D’aller jusqu’au lac.', 'That was the first plan: *oublie le lac*.'),
+      yes('De conduire un parent.', 'Grandfather has no car any more: Marc fetches him.'),
+      no('intrus', 'De prévenir Sonia.', 'Nobody asks him that.')),
+    sound([18, 'B1', 'Une annonce', 'salle'], [by('m2', 'Mesdames et Messieurs, bonsoir. La représentation commencera avec quinze minutes de retard : le camion du décor a été bloqué par la neige. Le bar du premier étage reste ouvert. Après le spectacle, les comédiens seront heureux de vous retrouver dans le hall.')],
+      { q: ['Pourquoi le spectacle commence-t-il en retard ?', 'Why does the show start late?'], gist: 'The show will start a quarter of an hour late: the lorry with the scenery was held up by the snow.', proof: 'le camion du décor a été bloqué par la neige', words: [['une représentation', 'a performance'], ['le décor', 'the scenery'], ['un comédien', 'an actor']] },
+      yes('Le décor a tardé à arriver.', 'The lorry was stuck in the snow, and the scenery in it.'),
+      no('calendrier', 'Les comédiens sont dans le hall.', 'They will be there *après le spectacle*.'),
+      no('miette', 'Le bar est encore ouvert.', 'It is, and it is not the reason.'),
+      no('intrus', 'Un acteur est tombé malade.', 'It happens in theatres. Not tonight.')),
+    sound([23, 'B2', 'Un entretien', 'radio'], [by('m', 'Vous fabriquez un seul violon par an ?'), by('f2', 'Un seul, et ce n’est pas de la paresse ! Le bois doit sécher ; c’est lui qui me dit quand il est prêt. Des confrères m’ont conseillé une machine : elle va plus vite, c’est vrai, mais elle n’écoute pas.'), by('m', 'Et vos clients patientent ?'), by('f2', 'Au début, ils se plaignaient. Maintenant, ils passent à l’atelier voir pousser leur violon.')],
+      { q: ['Que dit-elle de ses clients ?', 'What does she say of her customers?'], gist: 'A violin maker produces one instrument a year. Her customers used to complain; now they come and watch.', proof: 'Maintenant, ils passent à l’atelier voir pousser leur violon', words: [['sécher', 'to dry'], ['un confrère', 'a fellow craftsman'], ['patienter', 'to be patient']] },
+      no('voisin', 'Ils lui conseillent une machine.', 'It was her *confrères* who did.'),
+      no('calendrier', 'Ils se plaignent de l’attente.', '*Au début*: they no longer do.'),
+      no('intrus', 'Ils commandent plusieurs violons.', 'Not a word about that.'),
+      yes('Ils ont pris goût à l’attente.', 'They come to see their violin “grow”: waiting has become a pleasure.')),
+    sound([28, 'B2', 'Une chronique', 'radio'], [by('m2', 'On accuse les pigeons de salir nos statues. C’est vrai. On oublie qu’ils ont longtemps porté nos lettres, et que c’est nous qui les avons fait venir en ville. Certaines mairies les chassent. La plupart, aujourd’hui, leur construisent des maisons, loin des monuments. Les pigeons s’y plaisent. Les statues aussi.')],
+      { q: ['Que font la plupart des mairies ?', 'What do most town halls do?'], gist: 'Pigeons are blamed for dirty statues. Most towns now build them houses, away from the monuments.', proof: 'La plupart, aujourd’hui, leur construisent des maisons, loin des monuments', words: [['salir', 'to dirty'], ['chasser', 'to drive away'], ['s’y plaire', 'to like it there']] },
+      no('voisin', 'Elles chassent les pigeons.', '*Certaines* do. *La plupart* do something else.'),
+      yes('Elles les logent plus loin.', '*Des maisons, loin des monuments*.'),
+      no('calendrier', 'Elles leur confient du courrier.', 'That was long ago.'),
+      no('echo', 'Elles installent des statues.', 'The word comes back; the statues were there already.'))),
+  paper('pages', 'Quatre pages', 'Before you answer, give each wrong answer its name.', 'eye',
+    text([16, 'B1', 'Une annonce'], { look: 'annonce', head: 'La chorale recrute', text: ['Il nous manque des voix graves ! Inutile de savoir lire la musique : nous apprenons à l’oreille. Répétitions le mardi à 19 h. Le concert de juin est complet ; celui de décembre reste à préparer.'], foot: 'Premier essai sans inscription.' },
+      { q: ['Qui la chorale cherche-t-elle ?', 'Whom is the choir looking for?'], gist: 'A choir needs low voices, for its December concert. One need not read music.', proof: 'Il nous manque des voix graves', words: [['une chorale', 'a choir'], ['une voix grave', 'a low voice'], ['une répétition', 'a rehearsal']] },
+      no('miroir', 'Des gens qui lisent la musique.', '*Inutile de savoir lire la musique.*'),
+      no('echo', 'Des personnes à l’air grave.', '*Grave*: low, for a voice; serious, for a face.'),
+      no('calendrier', 'Un public pour juin.', 'June is sold out already.'),
+      yes('Des chanteurs à la voix basse.', '*Des voix graves*: low voices.')),
+    text([19, 'B1', 'Un courriel'], { look: 'courriel', from: 'Refuge des Quatre Pattes', to: 'Léo Martel', subject: 'Biscuit', text: ['Bonjour Léo,', 'Merci d’avoir gardé Biscuit trois semaines. Vous demandez si vous pouvez l’adopter : nous n’attendions que cela ! Le vaccin est fait. Il ne manque que la signature de votre propriétaire.', 'Biscuit, lui, a déjà signé : il dort sur votre manteau.'] },
+      { q: ['Que faut-il encore pour l’adoption ?', 'What is still needed for the adoption?'], gist: 'Léo may adopt the animal that he has been looking after. Only the landlord’s signature is missing.', proof: 'Il ne manque que la signature de votre propriétaire', words: [['garder', 'to look after'], ['ne… que', 'only'], ['un propriétaire', 'a landlord, an owner']] },
+      yes('L’accord du propriétaire.', 'His signature: he must agree to an animal in the flat.'),
+      no('calendrier', 'Un vaccin pour l’animal.', '*Le vaccin est fait.*'),
+      no('calendrier', 'Trois semaines d’essai.', 'They are over: *merci d’avoir gardé Biscuit*.'),
+      no('intrus', 'Une visite du refuge.', 'No visit is mentioned.')),
+    text([22, 'B2', 'Un article'], { look: 'presse', paper: 'Le Matin des régions', head: 'Le carrefour débranché', text: ['À Dornac, on a coupé les feux du carrefour central. Contre toute attente, les accrochages ont baissé d’un tiers. « Quand rien ne vous dit de passer, vous regardez », résume un chauffeur d’autobus.', 'Les cyclistes applaudissent. Les piétons âgés, eux, font un détour ; la mairie leur promet un passage surélevé.'] },
+      { q: ['Comment explique-t-on ce bon résultat ?', 'How is this good result explained?'], gist: 'A town has turned off its traffic lights, and there are fewer bumps: without lights, people look.', proof: 'Quand rien ne vous dit de passer, vous regardez', words: [['un carrefour', 'a crossroads'], ['un accrochage', 'a bump']] },
+      no('calendrier', 'Le passage a été surélevé.', 'It has only been promised.'),
+      yes('Chacun est plus attentif.', '*Vous regardez*: without a light, one has to use one’s eyes.'),
+      no('voisin', 'Tout le monde fait un détour.', 'Only the older pedestrians do.'),
+      no('intrus', 'La vitesse y est limitée.', 'It would be a good reason. It is not in the text.')),
+    text([33, 'C1', 'Un essai'], { look: 'page', from: 'Le Voyageur en avance', text: ['On raconte que l’horloge de cette gare avance de deux minutes, pour que personne ne manque son train. Les habitués le savent, et partent donc de chez eux deux minutes plus tard.', 'Ainsi va la prudence : elle ne protège que ceux qui ignorent qu’on les protège.'] },
+      { q: ['Que pense l’auteur de cette précaution ?', 'What does the author think of this precaution?'], gist: 'A station clock is kept two minutes fast. Those who know it leave two minutes later, and nothing is gained.', proof: 'elle ne protège que ceux qui ignorent qu’on les protège', words: [['avancer', 'to be fast (a clock)'], ['un habitué', 'a regular'], ['ignorer', 'not to know']] },
+      no('miroir', 'Elle rend les habitués prudents.', 'On the contrary: they leave later.'),
+      no('filet', 'La prudence est toujours inutile.', 'It still protects those who do not know. *Toujours* is too wide.'),
+      yes('Elle n’agit plus une fois connue.', 'It works only for those who are unaware of it.'),
+      no('miette', 'Elle est l’affaire de deux minutes.', 'True, and beside the point.'))),
+
+  view('miens', 'miens', {
+    title: 'Vos pièges à vous', lead: 'Nobody falls into all eight. Answer the questions of the book, and this page will tell you which ones wait for you.',
+    cure: {
+      echo: 'Do not trust a word because it comes back.', intrus: 'Point at the words that say it. No words, no answer.', filet: 'Beware of *tous*, *toujours*, *jamais*.', miette: 'Ask: is that what the question is about?',
+      miroir: 'Hunt for *ne… pas*, *sans*, *sauf*, *mais*.', voisin: 'Who does what? One line for each person.', calendrier: 'Before, now, later: put a date on each answer.', lune: 'Read the answer to its last word.',
+    },
+    to: { echo: 'pieges-mots', intrus: 'pieges-mots', filet: 'pieges-taille', miette: 'pieges-taille', miroir: 'pieges-envers', voisin: 'pieges-envers', calendrier: 'pieges-moitie', lune: 'pieges-moitie' },
+  }),
+  play('x-pister', 'pister', 'piege', 'La piste du soir', 'Finer traps, as in the second half of the paper.', 8, { rounds: [
+    { doc: ['« Le directeur a pris la parole, et l’a gardée une heure. »', '“The director took the floor, and kept it for an hour.”'], q: ['Qu’a fait le directeur ?', ''], bad: 'Il a tenu parole.', opts: ['miette', 'calendrier', 'echo', 'filet'], at: 'echo', why: '*Prendre la parole*: to speak. *Tenir parole*: to keep a promise.' },
+    { doc: ['« La marche fait du bien au cœur, si elle est quotidienne. »', '“Walking is good for the heart, if it is done every day.”'], q: ['Que dit la cardiologue ?', ''], bad: 'La marche, même rare, protège le cœur.', opts: ['lune', 'voisin', 'intrus', 'calendrier'], at: 'lune', why: 'Walking protects, yes; *même rare*, no.' },
+    { doc: ['« Le maire avait promis un tramway. Il inaugure aujourd’hui une ligne d’autobus. »', '“The mayor had promised a tramway. Today he is opening a bus line.”'], q: ['Que se passe-t-il aujourd’hui ?', ''], bad: 'Le maire promet un tramway.', opts: ['voisin', 'miette', 'echo', 'calendrier'], at: 'calendrier', why: '*Avait promis*: the promise is behind him.' },
+    { doc: ['« Les critiques ont adoré le film. Le public, lui, est parti avant la fin. »', '“The critics loved the film. The audience left before the end.”'], q: ['Qu’en a pensé le public ?', ''], bad: 'Il l’a adoré.', opts: ['intrus', 'voisin', 'filet', 'calendrier'], at: 'voisin', why: 'It was the critics who loved it.' },
+    { doc: ['« Dans cette ville, trois classes sur dix essaient la dictée sans note. »', '“In this town, three classes out of ten are trying out dictation without marks.”'], q: ['Que fait-on dans cette ville ?', ''], bad: 'On a supprimé les notes à l’école.', opts: ['calendrier', 'voisin', 'miroir', 'filet'], at: 'filet', why: 'Three classes, one exercise, a trial: the net has caught the whole school.' },
+    { doc: ['« La romancière vit sur une île et n’écrit qu’à la main. »', '“The novelist lives on an island and writes only by hand.”'], q: ['Que sait-on d’elle ?', ''], bad: 'Elle déteste les ordinateurs.', opts: ['intrus', 'miroir', 'voisin', 'echo'], at: 'intrus', why: 'One would bet on it. She may simply have no power on her island.' },
+    { doc: ['« L’usine emploie deux cents personnes, fabrique des skis, et fermera cet été si personne ne la rachète. »', '“The factory employs two hundred people, makes skis, and will close this summer if nobody buys it.”'], q: ['Pourquoi parle-t-on de cette usine ?', ''], bad: 'Parce qu’elle fabrique des skis.', opts: ['miroir', 'voisin', 'miette', 'calendrier'], at: 'miette', why: 'The skis are a detail; the news is that it may close.' },
+    { doc: ['« On aurait tort de croire que les adolescents ne lisent plus. »', '“It would be wrong to think that teenagers no longer read.”'], q: ['Que pense l’auteur ?', ''], bad: 'Les adolescents ne lisent plus.', opts: ['miette', 'miroir', 'voisin', 'intrus'], at: 'miroir', why: '*On aurait tort de croire*: he thinks the opposite of what follows.' },
+  ] } satisfies TrapData),
+
+  view('emporter', 'tag', {
+    art: 'clairiere', items: [
+      ['Give it a name.', 'A wrong answer that has a name no longer tempts.'],
+      ['Strike two out.', 'Two answers are often easy to cross out. Compare the other two word for word.'],
+      ['Mind the big words:', '*tous*, *toujours*, *jamais*, *seulement*.'],
+      ['Show me where.', 'If you cannot point at the words, it is the intruder.'],
+      ['No answer?', 'Then tick one all the same: a wrong answer takes no point away.'],
+    ],
+    line: f('Je ne me suis pas perdue : j’ai visité.', 'I did not get lost: I went sightseeing.'),
+  } satisfies TagData),
+  point,
+);

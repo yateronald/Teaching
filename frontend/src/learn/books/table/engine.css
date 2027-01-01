@@ -1,0 +1,77 @@
+/* The pages of the common engine (texts, tables, exercises), in the look of this book. */
+.is-table .bk-body { font-size: .95em; }
+.is-table .bk-body[data-more] { background: linear-gradient(#0000, var(--paper) 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#241a4d00, #241a4d33) 0 100% / 100% 1.3em no-repeat; }
+.is-table .bk-running { left: 3.6em; right: 3.6em; top: 1.5em; text-align: left; font: 400 max(.92em, 11.5px)/1.3 var(--bk-display); letter-spacing: .01em; color: var(--ink-2); }
+.is-table .bk-running [lang=fr] { font-family: inherit !important; }
+.is-table .is-right > .bk-running { text-align: right; } .is-table .is-single .bk-running { left: 2.2em; right: 2em; top: 1.25em; text-align: left; font-size: max(.86em, 11.5px); }
+.is-table .bk-sheet em { font-style: italic; font-family: var(--bk-serif); color: var(--tone); } .is-table .bk-sheet b { font-weight: 700; }
+.is-table .bk-kicker { display: none; }
+.is-table .bk-head h3 { font-size: 2.05em; line-height: 1.08; } .bk-room.is-table .bk-sheet .bk-head h3 em { font: inherit; }
+.is-table .bk-p { line-height: 1.5; font-size: .96em; }
+.bk-room.is-table .bk-link { font: 600 max(.84em, 11.5px)/1.4 'Plus Jakarta Sans', sans-serif; } .bk-room.is-table .bk-link:disabled { color: #6b6884; }
+.is-table .bk-note { font: 600 1.36em/1.14 var(--bk-hand); color: var(--pencil); } .bk-room.is-table .bk-sheet .bk-note em { font: inherit; font-weight: 700; color: inherit; }
+
+/* Lists of French with its English */
+.is-table .bk-lines dl { padding: 0 !important; gap: 0; } .is-table .bk-lines dl > div { padding: .34em 0 .4em; border-top: 1px solid var(--line-2); } .is-table .bk-lines dl > div:last-child { border-bottom: 1px solid var(--line-2); }
+.is-table .bk-lines dt { font-size: 1.03em; } .is-table .bk-lines dt b { text-decoration: none; color: var(--tone); } .is-table .bk-lines h4 { font: 700 max(.88em, 11.5px)/1.4 'Plus Jakarta Sans', sans-serif; color: var(--tone); }
+/* A table has the two lines of the plates around it */
+.is-table .bk-grid { padding: .32em .15em .38em; border-bottom: 1px solid var(--line-2); } .is-table .bk-grid [lang=fr] { font-size: 1.06em; } .is-table .bk-grid b { color: var(--tone); }
+.is-table .bk-grid.is-head { border-top: .2em solid var(--tone); border-bottom: .1em solid var(--yolk); padding: .42em .15em .4em; align-items: baseline; } .is-table .bk-grid.is-head > span { font: 700 max(.84em, 11.5px)/1.35 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+.is-table .bk-piece:has(> .bk-grid.is-head) { padding-bottom: 0; }
+.is-table .bk-versus th { font: 700 max(.84em, 11.5px)/1.35 'Plus Jakarta Sans', sans-serif; padding: .45em .1em !important; border-top: .2em solid var(--tone); border-bottom: .1em solid var(--yolk); color: var(--ink); }
+.is-table .bk-versus td { border-bottom: 1px solid var(--line-2); } .is-table .bk-versus b { text-decoration: none; color: var(--tone); }
+.is-table .bk-table { font-family: var(--bk-serif); } .is-table .bk-table thead th { font: 700 max(.84em, 11.5px)/1.3 'Plus Jakarta Sans', sans-serif; color: var(--ink); border-bottom: .1em solid var(--yolk); }
+.is-table .bk-keep li::before { color: var(--tone); font-size: 1.75em; top: -.22em; } .is-table .bk-point { grid-template-columns: 1.7em 1fr; } .is-table .bk-point p { font-size: .97em; } .is-table .bk-point.is-number > span { font-size: 1.5em; }
+
+/* ── Exercises ── */
+.is-table .bk-ex-head { border: 0; padding: 0 0 .15em; } .is-table .bk-ex-head h3 { font-size: 1.95em; line-height: 1.06; margin: 0 !important; padding-right: 3.2em; text-wrap: balance; }
+.bk-room.is-table .bk-sheet .bk-ex-how { font-size: .9em; line-height: 1.42; margin-top: .4em !important; color: var(--ink-2); }
+.bk-room.is-table .bk-sheet .bk-ex-score { top: .35em; font: 600 max(.74em, 11.5px)/1.5 'Plus Jakarta Sans', sans-serif; flex-direction: column; gap: 0; align-items: flex-end; }
+.is-table .bk-n { font: 400 1.18em/1 var(--bk-display); color: var(--tone); }
+/* The answer comes on an order ticket, torn along its holes */
+.is-table .bk-slip { background: #fff3c4; color: var(--ink); border: 0; border-top: .17em dotted var(--paper); border-radius: 0; box-shadow: .24em .24em 0 var(--cast); line-height: 1.42; font-size: .9em; height: 6.3em; }
+.is-table .bk-slip > span { color: #6a5a2a; font-style: normal; } .is-table .bk-slip .is-right { color: var(--good); } .is-table .bk-slip .is-wrong { color: var(--bad); } .is-table .bk-slip em, .is-table .bk-slip b { color: #1b3f8f; } .is-table .bk-slip s { color: #6a5a2a; }
+.is-table .is-single .bk-slip { margin: .3em 0 0; }
+/* Each answer has its plate; the right one gets an egg */
+.bk-room.is-table .bk-option { font: 500 max(.93em, 11.5px)/1.38 'Plus Jakarta Sans', sans-serif; padding: .16em .4em .16em 1.75em; } .bk-room.is-table .bk-option:is([lang=fr], :has([lang=fr])) { font: 400 1.01em/1.36 var(--bk-serif); }
+.is-table .bk-option::before { top: .26em; width: 1.05em; height: 1.05em; border-radius: 50%; border: .13em solid var(--tone); background: #fff; box-shadow: .1em .1em 0 var(--cast); } .bk-room.is-table .bk-option:hover::before { background: #dfe9f8; }
+.is-table .bk-option.is-right::before { background: radial-gradient(circle, #f8ab1f 38%, #fff8e0 42%); } .is-table .bk-option:is(.is-wrong, .is-out)::before { background: #fff; border-color: #a7a3ba; }
+.is-table .bk-option.is-right::after { content: none; } .is-table .bk-option.is-wrong::after { top: -.1em; left: .16em; color: var(--bad); } .bk-room.is-table .bk-option.is-right { color: var(--good); font-weight: 700; }
+.is-table .bk-choose > p { font: 400 1.06em/1.38 var(--bk-serif); } .is-table .bk-choose > p [lang=en] { font-family: 'Plus Jakarta Sans', sans-serif; }
+.is-table .bk-choose > div { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.is-table .bk-type { font-size: 1.02em; } .is-table .bk-type input { font: 700 1.04em/1.3 var(--bk-serif); color: #1b3f8f; background: #fff; } .bk-room.is-table .bk-typed { font: 700 1.04em/1 var(--bk-serif); } .is-table .bk-typed b { color: var(--good); }
+.bk-room.is-table .bk-accents button { font: 400 1.05em/1.9 var(--bk-serif); border-color: var(--line-3); background: #fff; }
+.bk-room.is-table .bk-order-line button { font: 700 1.1em/1.3 var(--bk-serif); color: #1b3f8f; } .bk-room.is-table .bk-order-line.is-done button { color: var(--good); } .is-table .bk-order-line { min-height: 2.1em; }
+/* Words to move are labels cut out of paper */
+.bk-room.is-table :is(.bk-order-tray, .bk-bank, .bk-steps-left, .bk-match) button { font: 400 1.02em/1.28 var(--bk-serif); background: #fff; border: 1px solid var(--line-3); border-radius: 0; box-shadow: .16em .16em 0 #241a4d26; }
+.bk-room.is-table :is(.bk-order-tray, .bk-bank, .bk-steps-left, .bk-match) button:hover:not(:disabled) { background: #fff3c4; } .bk-room.is-table .bk-match button[aria-pressed=true] { background: var(--yolk); border-color: #8a6500; }
+.is-table .is-single .bk-match button { padding-inline: .3em !important; }
+.is-table .bk-spot { font: 400 1.03em/1.62 var(--bk-serif); color: var(--ink); rotate: none; background: #fff; border-color: var(--line-2); box-shadow: .26em .26em 0 #241a4d2e; } .bk-room.is-table .bk-spot button:hover { background: #fff3c4; }
+.is-table .bk-card-in > p, .is-table .bk-pick-card { border-radius: 0 !important; box-shadow: .3em .3em 0 #241a4d30 !important; border-color: var(--line-2) !important; background: #fff; } .is-table .bk-card-back { background: #fff3c4 !important; }
+.is-table .bk-pick-card b { color: var(--tone); } .is-table .bk-pick-card > p[lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-table .bk-trays button { font: 700 max(.98em, 11.5px)/1.3 'Plus Jakarta Sans', sans-serif; color: var(--ink); background: #fff; border: .16em solid var(--tone); border-radius: .3em; box-shadow: .22em .22em 0 var(--cast); } .bk-room.is-table .bk-trays button small { color: var(--ink-2); font-weight: 500; } .bk-room.is-table .bk-trays button:hover:not(:disabled) { background: #fff3c4; } .bk-room.is-table .bk-trays button.is-right { background: var(--yolk); }
+.is-table .bk-steps-done { font: 400 1.02em/1.5 var(--bk-serif); color: var(--ink); }
+.bk-room.is-table .bk-pair button { color: #1b3f8f; border-bottom-color: #1b3f8f; } .bk-room.is-table .bk-pair.is-right .is-kept { color: var(--good); border-color: var(--good); }
+.is-table .bk-cross, .is-table .bk-fill-text, .is-table .bk-text p { font-family: var(--bk-serif); }
+.is-table .bk-closed h2 { font-size: 2em; }
+
+/* ── What lies on the page of an exercise ── */
+.is-table .bk-sheet { isolation: isolate; } .bk-piece:has(> .rc-lay) { padding: 0 !important; height: 0; } .rc-lay { position: absolute; z-index: -1; inset: 0; pointer-events: none; overflow: hidden; } .rc-lay-cloth { position: absolute; overflow: hidden; } .rc-lay-cloth svg { display: block; width: 100%; height: 100%; } .rc-lay-one { position: absolute; display: grid; } .rc-lay .rc-pic { width: 100%; overflow: visible; } .rc-lay-one.is-after .rc-pic { animation: rc-put .4s ease-out; } @keyframes rc-put { from { scale: .82; rotate: -7deg; } }
+.bk-sheet:has(.rc-lay:not(.is-corner, .is-foot)) .rc-edge { display: none; }
+/* Along the outer side */
+.rc-lay.is-side { display: flex; flex-direction: column; justify-content: space-evenly; padding: 2.6em 0 2.2em; } .is-side .rc-lay-cloth { inset: 0 auto 0 0; width: 5.8em; box-shadow: .22em 0 0 var(--cast); } .is-right .is-side .rc-lay-cloth { inset: 0 0 0 auto; box-shadow: -.12em 0 0 #241a4d59; } .is-side .rc-lay-one { position: relative; width: 8.2em; margin-left: -.5em; } .is-side .rc-lay-one:nth-child(odd) { rotate: 7deg; margin-left: -1.5em; } .is-right .is-side .rc-lay-one { align-self: flex-end; margin-left: 0; margin-right: -.5em; } .is-right .is-side .rc-lay-one:nth-child(odd) { margin-right: -1.5em; }
+.is-table .is-spread .bk-sheet.is-left:has(.rc-lay.is-side) { padding-left: 8.6em; } .is-table .is-spread .bk-sheet.is-right:has(.rc-lay.is-side) { padding-right: 8.6em; } .is-table .is-spread .is-left:has(.rc-lay.is-side) > .bk-running { left: 8.8em; } .is-table .is-spread .is-right:has(.rc-lay.is-side) > .bk-running { right: 8.8em; }
+/* Across the top */
+.rc-lay.is-band { display: flex; justify-content: space-evenly; padding: 2.4em 1em 0; } .is-band .rc-lay-cloth { inset: 0 0 auto; height: 8.4em; box-shadow: 0 .22em 0 var(--cast); } .is-band .rc-lay-one { position: relative; width: 9.2em; flex: 0 1 9.2em; align-self: start; margin: 0 -.6em; } .is-band .rc-lay-one:nth-child(odd) { margin-top: -1em; rotate: -6deg; }
+.is-table .is-spread .bk-sheet:has(.rc-lay.is-band) { padding: 12em 2.7em 3.3em; } .bk-sheet:has(.rc-lay.is-band) > .bk-running { display: none; }
+/* One big thing in a corner, cut by the edge, half under the ticket */
+.rc-lay.is-foot { display: flex; justify-content: space-evenly; align-items: flex-end; padding: 0 1.6em .4em; } .is-foot .rc-lay-cloth { inset: auto 0 0; height: 6.8em; box-shadow: 0 -.12em 0 #241a4d59; } .is-foot .rc-lay-one { position: relative; width: 9.4em; flex: 0 1 9.4em; margin: 0 -.5em; } .is-foot .rc-lay-one:nth-child(odd) { rotate: 7deg; margin-bottom: 1em; }
+.is-table .is-spread .bk-sheet:has(.rc-lay.is-foot) { padding-bottom: 9.8em; } .is-single .rc-lay.is-foot { display: none; }
+.is-corner .rc-lay-one { width: 17em; right: -3em; bottom: -2.6em; rotate: -8deg; } .is-left .is-corner .rc-lay-one { right: auto; left: -3em; rotate: 9deg; } .is-single .is-corner .rc-lay-one { width: 12em; right: -3em; bottom: -2em; left: auto; }
+/* The paper is laid on the table, and things lie around it */
+.is-desk .rc-lay-cloth { inset: 0; } .is-desk::after { content: ''; position: absolute; inset: 4.2em 2.2em 3.2em; background: var(--paper); box-shadow: .4em .4em 0 var(--cast); rotate: -.6deg; } .is-desk .rc-lay-one { width: 9em; z-index: 1; } .is-desk .rc-lay-one:nth-child(2) { left: -2.8em; top: -2.2em; rotate: -14deg; } .is-desk .rc-lay-one:nth-child(3) { right: -3.3em; top: -3.5em; width: 10em; rotate: 9deg; } .is-desk .rc-lay-one:nth-child(4) { left: -3.4em; bottom: 5.2em; rotate: 12deg; } .is-desk .rc-lay-one:nth-child(5) { right: -2.6em; bottom: -.4em; rotate: -10deg; width: 9.4em; }
+.is-table .is-spread .bk-sheet:has(.rc-lay.is-desk) { padding: 5.6em 4.2em 4.4em 4.4em; } .bk-sheet:has(.rc-lay.is-desk) > .bk-running { display: none; } .bk-sheet:has(.rc-lay.is-desk) > .bk-folio { z-index: 2; }
+/* On a telephone, a strip of table at the top */
+.is-single .rc-lay:is(.is-side, .is-desk, .is-band) { display: flex; flex-direction: row; justify-content: space-evenly; align-items: flex-start; padding: .1em .4em 0; inset: 0 0 auto; height: 6em; } .is-single .rc-lay .rc-lay-cloth { inset: 0 0 auto; width: 100%; height: 3.6em; box-shadow: 0 .18em 0 var(--cast); } .is-single .rc-lay:is(.is-side, .is-desk, .is-band) .rc-lay-one { position: relative; inset: auto; width: 4.7em; flex: 0 1 4.7em; margin: 0; align-self: start; } .is-single .is-desk::after { content: none; }
+.is-table .is-single .bk-sheet:has(.rc-lay:not(.is-corner, .is-foot)) { padding-top: 5.5em; } .is-single .bk-sheet:has(.rc-lay:not(.is-corner, .is-foot)) > .bk-running { display: none; }
+@media (max-height: 700px) { .is-single .rc-lay:is(.is-side, .is-desk, .is-band) { display: none; } .is-table .is-single .bk-sheet:has(.rc-lay:not(.is-corner)) { padding-top: 2.5em; } .is-single .bk-sheet:has(.rc-lay:not(.is-corner)) .rc-edge { display: block; } .is-single .bk-sheet:has(.rc-lay:not(.is-corner)) > .bk-running { display: block; } }

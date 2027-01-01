@@ -1,0 +1,106 @@
+/* « Premier jour »: the page and the pieces that the books share. A page is a room seen from the front:
+   the slab of the floor above, with its name; the slab one walks on, with its number; along the outer
+   edge, the shaft of the lift, and its cabin at the floor of the chapter. An exercise stands under a
+   lamp. What is said is in the letters of a novel, what is explained in those of the signs on the doors. */
+@property --slab { syntax: '<length>'; inherits: true; initial-value: 0px; } @property --sole { syntax: '<length>'; inherits: true; initial-value: 0px; } @property --shaft { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.bk-room.is-bureau .bk-sheet {
+  --bk-serif: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; --bk-display: 'Plus Jakarta Sans', 'Inter', sans-serif; --bk-hand: 'Plus Jakarta Sans', 'Inter', sans-serif; --novel: Georgia, 'Times New Roman', serif;
+  --dark: #12302a; --dusk: #2f6257; --deep: #5b9b86; --cel: #9bc9b4; --cel-1: #c6e2d4; --cel-0: #e4f1ea; --coral: #ee6a4c; --lamp: #ffcb45; --lamp-l: #ffe8a3; --good: #17604a; --bad: #b03a1e; --now: #b03a1e; --slab: 2.2em; --sole: 1.75em; --shaft: 1.5em;
+  background: linear-gradient(var(--dark) 0 0) 0 0 / 100% var(--slab) no-repeat, linear-gradient(var(--cel) 0 0) 0 calc(100% - var(--sole)) / 100% .14em no-repeat, linear-gradient(var(--dark) 0 0) 0 100% / 100% var(--sole) no-repeat, var(--paper);
+  line-height: 1.46; padding: 3.75em 2.5em 2.9em;
+}
+.bk-room.is-bureau .bk-sheet.is-left { padding-left: calc(2.3em + var(--shaft)); padding-right: 2.7em; } .bk-room.is-bureau .bk-sheet.is-right { padding-right: calc(2.3em + var(--shaft)); padding-left: 2.7em; }
+.is-bureau .bk-sheet:not(.is-j1, .is-j2, .is-j3, .is-j4, .is-j5, .is-j6) { --tone: var(--j1); }
+.bk-room.is-bureau .is-single .bk-sheet { --slab: 1.95em; --sole: 1.6em; padding: 3.05em 1.4em 2.5em; }
+.is-bureau .bk-sheet.is-left::after { background: linear-gradient(270deg, #0b1f1b40 0, #0b1f1b1c 3%, #0b1f1b0a 8%, #0000 15%); } .is-bureau .bk-sheet.is-right::after { background: linear-gradient(90deg, #0b1f1b40 0, #0b1f1b1c 3%, #0b1f1b0a 8%, #0000 15%); }
+.is-bureau .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #0b1f1b26 0, #0b1f1b0b 3%, #0000 8%); }
+.is-bureau .bk-corner.is-right::before { background: linear-gradient(135deg, #fdfcf8 18%, #d5e2da 46%, #7f9d90 50%); } .is-bureau .bk-corner.is-left::before { background: linear-gradient(225deg, #fdfcf8 18%, #d5e2da 46%, #7f9d90 50%); }
+.is-bureau .bk-corner.is-right::after { background: linear-gradient(135deg, #5f7f72 49%, #e4ece7 72%); } .is-bureau .bk-corner.is-left::after { background: linear-gradient(225deg, #5f7f72 49%, #e4ece7 72%); }
+.is-bureau .bk-body[data-more] { background: linear-gradient(#fbfaf500, #fbfaf5 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#0b1f1b00, #0b1f1b40) 0 100% / 100% 1.3em no-repeat; }
+
+/* The slabs: the name of the chapter, the number of the page */
+.is-bureau .bk-running { top: .74em; left: 3.2em; right: 3.2em; text-align: left; font: 700 .8em/1.4 var(--bk-display); letter-spacing: -.005em; color: var(--cel-1); } .is-bureau .is-right .bk-running { text-align: right; }
+.is-bureau .is-single .bk-sheet .bk-running { top: .55em; left: 1.75em; right: 1.75em; text-align: left; }
+.is-bureau .bk-folio { z-index: 1; bottom: .34em; font: 800 .82em/1.3 var(--bk-display); letter-spacing: 0; color: #fff; font-variant-numeric: tabular-nums; } .is-bureau .is-left > .bk-folio { left: 3.1em; } .is-bureau .is-right > .bk-folio { right: 3.1em; }
+.is-bureau .is-single .bk-sheet > .bk-folio { left: 0; right: 0; bottom: .28em; }
+/* The lift */
+.bk-piece:has(> .bu-rail) { padding: 0 !important; }
+.bk-room.is-bureau .bk-sheet:not(:has(.is-bleed))::before { content: ''; position: absolute; top: var(--slab); bottom: var(--sole); width: var(--shaft); background: repeating-linear-gradient(#0000 0 calc(100% / 7 - .16em), var(--dark) calc(100% / 7 - .16em) calc(100% / 7)), linear-gradient(90deg, #0000 47%, var(--cel) 47% 53%, #0000 53%), var(--shaft-c); pointer-events: none; } .is-bureau .bk-sheet.is-left::before { left: 0; } .is-bureau .bk-sheet.is-right::before { right: 0; } .bk-room.is-bureau .is-single .bk-sheet::before { display: none; }
+.bu-rail { position: absolute; top: var(--slab); bottom: var(--sole); width: var(--shaft); pointer-events: none; } .is-left .bu-rail { left: 0; } .is-right .bu-rail { right: 0; } .is-single .bu-rail { display: none; }
+.bu-rail i { position: absolute; left: .16em; right: .16em; height: calc(100% / 7 - 1.1em); margin-bottom: .16em; background: linear-gradient(90deg, #0000 46%, var(--dark) 46% 54%, #0000 54%), var(--lamp-l); box-shadow: 0 0 0 .14em var(--lamp); }
+
+/* The letters: French in those of a novel, everything else in those of the doors */
+.bk-room.is-bureau .bk-sheet :is(h2, h3, h4) { font-family: var(--bk-display); font-weight: 800; letter-spacing: -.035em; }
+.is-bureau .bk-sheet em { font: 700 1.03em/1.2 var(--novel); font-style: normal; color: var(--tone); } .is-bureau .bk-sheet :is(h2, h3, h4) em { font: inherit; }
+.is-bureau .bk-sheet b { font-weight: 800; color: var(--tone); } .is-bureau .bk-sheet em b { font-weight: 700; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .16em; }
+.is-bureau .bk-sheet s { color: #5b6b64; text-decoration-color: var(--bad); text-decoration-thickness: .12em; }
+.bk-room.is-bureau .bk-link { font: 600 .84em/1.4 var(--bk-serif); }
+.is-bureau .bk-p { line-height: 1.46; } .is-bureau .bk-piece:not(.is-tight) { padding-bottom: .85em; }
+.is-bureau .bk-head { padding: 0; border: 0; } .bk-room.is-bureau .bk-sheet .bk-head h3 { font-size: 2.12em; line-height: 1.02; } .is-bureau .bk-piece:has(> .bk-head) { padding-bottom: .75em; } .bk-room.is-bureau .is-single .bk-sheet .bk-head h3 { font-size: 1.8em; }
+.bk-room.is-bureau .bk-sheet .bk-sub { font: 800 1.16em/1.25 var(--bk-display); letter-spacing: -.02em; } .is-bureau .bk-piece:has(> .bk-sub) { padding-bottom: .15em; } .is-bureau .bk-piece:has(> .bk-sub) + .bk-piece { padding-top: 0 !important; } .is-bureau .bk-sub small { font-style: normal; font-weight: 500; }
+
+/* A grid, points to keep */
+.is-bureau .bk-grid { padding: .34em 0 .38em; border-color: var(--line); } .is-bureau .bk-grid [lang=fr] { font: 700 1em/1.35 var(--novel); } .is-bureau .bk-grid small:empty { display: none; }
+.is-bureau .bk-piece:has(> .bk-grid.is-head) { padding-bottom: 0; } .is-bureau .bk-grid.is-head { padding: .1em 0 .3em; border: 0; border-bottom: .16em solid var(--dark); } .is-bureau .bk-grid.is-head > span { font: 800 .9em/1.35 var(--bk-display); letter-spacing: -.01em; color: var(--ink); text-transform: none; }
+.is-bureau .bk-keep li::before { color: var(--tone); }
+
+/* The hour of each chapter: its walls, the light on them, its paper, the shaft of the lift, the ink of the slabs */
+.bk-room.is-bureau .bk-sheet { --wall: #bcdccc; --half: #dcece3; --lit: #fbfaf5; --shaft-c: #2f6257; --cabin: #ffe8a3; }
+.bk-room.is-bureau .bk-sheet.is-h-cv { --wall: #bfd0ea; --half: #dce6f4; --lit: #fdfcf8; --paper: #fafbfd; --shaft-c: #2f4f8a; --dark: #14264d; --cel: #8fb0e0; --cel-1: #cddcf2; --cel-0: #e8effa; --dusk: #2f4f8a; --line: #ccd8ea; }
+.bk-room.is-bureau .bk-sheet.is-h-entretien { --wall: #dbe7ea; --half: #ecf3f3; --lit: #fffefa; --paper: #fdfefd; --shaft-c: #86a9b0; --cel-1: #d3e2e2; --cel-0: #ecf3f3; --line: #d3dfe0; }
+.bk-room.is-bureau .bk-sheet.is-h-arrivee { --wall: #f8cfc4; --half: #fde6dc; --lit: #fffcf6; --paper: #fffbf6; --shaft-c: #5b9b86; --cel-1: #f9dcd1; --cel-0: #fdefe8; --cel: #ef9f92; --line: #f0d8cd; }
+.bk-room.is-bureau .bk-sheet.is-h-courriels { --wall: #b9d9ee; --half: #d8eaf5; --lit: #fdfdf9; --paper: #fafcfd; --shaft-c: #3f7ba3; --cel-1: #c8e1f1; --cel-0: #e6f2f9; --cel: #7fb8dc; --line: #cfe0ea; }
+.bk-room.is-bureau .bk-sheet.is-h-telephone { --wall: #ffd77a; --half: #ffe9b0; --lit: #fffdf3; --paper: #fffdf5; --shaft-c: #d9694a; --cel-1: #ffe3a0; --cel-0: #fff3d3; --cel: #f3b04e; --line: #f0dfb4; }
+.bk-room.is-bureau .bk-sheet.is-h-reunion { --wall: #f2b8b4; --half: #fad9d0; --lit: #fffaf5; --paper: #fffaf7; --shaft-c: #8a4f74; --dark: #3a2146; --cel-1: #f7cfc8; --cel-0: #fdeae5; --cel: #e88e86; --dusk: #7a4569; --line: #efd2cd; }
+.bk-room.is-bureau .bk-sheet.is-h-expliquer { --wall: #f5c35c; --half: #fbdf9f; --lit: #fffbef; --paper: #fffbf1; --shaft-c: #9b5a33; --dark: #3a2016; --cel-1: #fbd98d; --cel-0: #fdf0cd; --cel: #e79a3f; --dusk: #8a4f2c; --line: #efdcb4; }
+.bk-room.is-bureau .bk-sheet.is-h-cafe { --wall: #e6c6a0; --half: #f3e0c6; --lit: #fffdf7; --paper: #fefaf2; --shaft-c: #9b673f; --cel-1: #f0d6b6; --cel-0: #f9ecda; --cel: #cd935d; --line: #e8d8c1; }
+.bk-room.is-bureau .bk-sheet.is-h-tempete { --wall: #bfc1e2; --half: #dcddf0; --lit: #fcfbfa; --paper: #fbfbfd; --shaft-c: #55588f; --dark: #23244a; --cel-1: #d3d5ee; --cel-0: #ebecf8; --cel: #9a9dd0; --dusk: #4a4d86; --line: #d6d7ea; }
+.bk-room.is-bureau .bk-sheet.is-h-bilan { --wall: #c3d5e8; --half: #e0eaf3; --lit: #fffdf8; --paper: #fcfcfb; --shaft-c: #a9713f; --dark: #22384f; --cel-1: #f0dcc2; --cel-0: #f9efe2; --cel: #dba56e; --dusk: #35597d; --line: #d9e0e6; }
+.bk-room.is-bureau .bk-sheet.is-h-toit { --wall: #ffc48f; --half: #ffe0bf; --lit: #fffbf3; --paper: #fffaf3; --shaft-c: #b8608f; --dark: #3b2350; --cel-1: #ffd5ae; --cel-0: #ffecd8; --cel: #f58c6e; --dusk: #7b4a78; --line: #f3d9c2; }
+.bk-room.is-bureau .bk-sheet.is-h-classeur { --wall: #a9cfbd; --half: #cfe5da; --lit: #fbfaf5; --shaft-c: #1e463d; }
+.is-bureau .bk-sheet:is(.is-h-reunion, .is-h-toit, .is-h-tempete, .is-h-cv, .is-h-bilan, .is-h-expliquer) { --ink: var(--dark); }
+
+/* An exercise: a small room hangs from the slab, and its light falls on the questions */
+.bk-room.is-bureau .bk-sheet:has(.bu-light) { isolation: isolate; background: linear-gradient(var(--dark) 0 0) 0 0 / 100% var(--slab) no-repeat, linear-gradient(var(--cel) 0 0) 0 calc(100% - var(--sole)) / 100% .14em no-repeat, linear-gradient(var(--dark) 0 0) 0 100% / 100% var(--sole) no-repeat, var(--wall); }
+.bu-light { position: absolute; z-index: -1; left: 0; top: var(--slab); width: 100%; height: calc(100% - var(--slab) - var(--sole) - .14em); pointer-events: none; } .bu-light .is-half { fill: var(--half); } .bu-light .is-full { fill: var(--lit); }
+.bu-niche { position: absolute; top: calc(var(--slab) - 2px); right: 2.7em; width: 9.3em; height: 6.2em; pointer-events: none; } .is-right .bu-niche { right: calc(2.3em + var(--shaft)); } .is-single .bu-niche { right: 1.4em; width: 7.2em; height: 4.8em; }
+.is-bureau :is(.bk-ex-head, .bu-write, .bk-piece:has(> .bu-niche) + .bk-piece > .bk-head)::before { content: ''; float: right; width: 9.9em; height: 4.95em; } .is-bureau .is-single :is(.bk-ex-head, .bu-write, .bk-piece:has(> .bu-niche) + .bk-piece > .bk-head)::before { width: 7.7em; height: 3.95em; } .bu-write .bu-own { clear: both; }
+.is-bureau .bk-ex-head { border: 0; padding: 0; } .is-bureau .bk-ex-head > .bk-kicker { display: none; }
+.bk-room.is-bureau .bk-sheet .bk-ex-head h3 { font-size: 1.86em; line-height: 1.04; margin: 0 !important; } .bk-room.is-bureau .is-single .bk-sheet .bk-ex-head h3 { font-size: 1.56em; }
+.bk-room.is-bureau .bk-sheet .bk-ex-how { font-size: .95em; line-height: 1.4; margin-top: .4em; color: var(--ink); }
+.bk-room.is-bureau .bk-sheet .bk-ex-score { position: static; font: 700 .8em/1.5 var(--bk-display); margin-top: .3em; color: var(--ink); gap: .9em; }
+.is-bureau .bk-piece:has(> .bk-ex-head) { padding-bottom: .7em; }
+
+/* The questions */
+.is-bureau .bk-n { font: 800 1em/1 var(--bk-display); color: var(--tone); }
+.is-bureau .bk-choose > p { font-weight: 700; line-height: 1.36; } .is-bureau .bk-choose > p em { font-weight: 700; }
+.bk-room.is-bureau .bk-option { font: 500 .98em/1.36 var(--bk-serif); padding: .2em .1em .2em 1.5em; } .bk-room.is-bureau .bk-option[lang=fr] { font: 400 1.02em/1.32 var(--novel); }
+.is-bureau .bk-choose > div { display: flex; flex-wrap: wrap; gap: 0 .55em; margin-left: 0; padding-left: 0; } .is-bureau .bk-piece:has(> .bk-choose) { padding-bottom: .55em; }
+.is-bureau .bk-option::before { left: .1em; top: .36em; width: .95em; height: .95em; border: .13em solid var(--ink); border-radius: 50%; background: #fff; }
+.bk-room.is-bureau .bk-option:hover { background: none; } @media (hover: hover) { .is-bureau .bk-option:hover::before { background: var(--lamp); } }
+.is-bureau .bk-option:is(.is-right, .is-wrong)::before { border-color: #0000; background: none; } .is-bureau .bk-option.is-right::before { background: var(--lamp); border-color: var(--ink); } .is-bureau .bk-option.is-right::after { content: none; } .is-bureau .bk-option.is-wrong::after { left: .05em; top: -.02em; font: 800 1.2em/1.36 var(--bk-display); color: var(--bad); }
+.bk-room.is-bureau .bk-option.is-right { color: var(--good); font-weight: 700; } .bk-room.is-bureau .bk-option.is-out { color: #586a62; }
+.is-bureau .bk-type { line-height: 1.75; font-family: var(--novel); } .is-bureau .is-single .bk-type { line-height: 1.6; } .is-bureau .bk-type small { font: 500 .8em/1 var(--bk-serif); } .is-bureau .bk-type input { font: 700 1em/1.35 var(--novel); color: var(--ink); background: var(--lamp-l); border-bottom: .13em solid var(--ink); }
+.bk-room.is-bureau .bk-field button { font: 700 .74em/1 var(--bk-display); border-radius: 0; background: var(--ink); color: #fff; } .is-bureau .bk-typed b { color: var(--good); } .is-bureau .bk-typed.is-wrong b { color: var(--bad); } .bk-room.is-bureau .bk-typed { font: 700 1em/1 var(--novel); }
+.bk-room.is-bureau .bk-accents button { font: 700 1em/1.9 var(--novel); border: .1em solid var(--ink); border-radius: 0; background: #fff; }
+.is-bureau .bk-cross { font: 400 1.02em/1.62 var(--novel); } .is-bureau .bk-piece:has(> .bk-cross) { padding-bottom: .55em; } .is-bureau .is-single .bk-cross { line-height: 1.55; } .bk-room.is-bureau .bk-pair button { font: inherit; font-weight: 700; color: var(--ink); border: 0; padding: .1em .26em; background: var(--lamp-l); } @media (hover: hover) { .bk-room.is-bureau .bk-pair button:hover { background: var(--lamp); } }
+.bk-room.is-bureau .bk-pair .is-kept { background: none; border-bottom: .12em solid var(--good); color: var(--good); } .bk-room.is-bureau .bk-pair .is-struck { color: #5b6b64; font-weight: 400; background: linear-gradient(177deg, #0000 45%, var(--bad) 46% 54%, #0000 55%); }
+.is-bureau .bk-order > p { font-weight: 600; line-height: 1.3; } .is-bureau .bk-order-line { min-height: 1.55em; margin-left: 0; margin-bottom: .36em; padding: .1em .1em .2em; gap: .1em .42em; border: 0; border-bottom: .13em solid var(--ink); border-radius: 0; background: none; }
+.bk-room.is-bureau .bk-order-line button { font: 700 1.06em/1.4 var(--novel); color: var(--ink); } .bk-room.is-bureau .bk-order-line .is-off-place { color: var(--bad); text-decoration: underline wavy .1em; } .bk-room.is-bureau .bk-order-line.is-done button { color: var(--good); }
+.is-bureau .bk-order-tray { margin-left: 0; gap: .42em; } .is-bureau .bk-piece:has(> .bk-order) { padding-bottom: .32em; }
+.bk-room.is-bureau :is(.bk-order-tray, .bk-bank, .bk-steps-left) button { font: 700 .96em/1.25 var(--novel); padding: .32em .5em .36em; border: 0; border-radius: 0; box-shadow: none; background: var(--cel-1); color: var(--ink); } @media (hover: hover) { .bk-room.is-bureau :is(.bk-order-tray, .bk-bank, .bk-steps-left) button:hover:not(:disabled) { background: var(--lamp); } }
+.bk-room.is-bureau :is(.bk-order-tray, .bk-bank) button:disabled { opacity: 1; color: #0000; background: var(--cel-0); }
+.is-bureau .bk-fill-text { font: 400 1.06em/1.7 var(--novel); } .is-bureau .bk-fill .is-right { color: var(--good); } .is-bureau .bk-fill .is-helped { color: var(--j4); } .bk-room.is-bureau .bk-gap { background: var(--cel-1); border-radius: 0; border-bottom: .13em solid var(--ink); } .bk-room.is-bureau .bk-gap[aria-pressed='true'] { background: var(--lamp); border-color: var(--ink); box-shadow: none; }
+.bk-room.is-bureau .bk-match button { font: 700 .96em/1.2 var(--novel); padding-inline: .62em; border: 0; border-radius: 0; background: var(--cel-1); color: var(--ink); } .bk-room.is-bureau .is-single .bk-match button { font-size: .92em; } @media (hover: hover) { .bk-room.is-bureau .bk-match button:hover:not(:disabled) { background: var(--lamp-l); } } .bk-room.is-bureau .bk-match [aria-pressed='true'] { background: var(--lamp); color: var(--ink); } .bk-room.is-bureau .bk-match .is-tied { background: var(--dark); color: #fff; } .is-bureau .bk-match button::after { background: var(--dark); } .is-bureau .bk-match path { stroke: var(--dark); stroke-width: 3; }
+.is-bureau .bk-spot { font: 400 1.04em/1.66 var(--novel); color: var(--ink); rotate: none; border: 0; border-radius: 0; background: #fff; box-shadow: .22em .22em 0 var(--cel); padding: .9em 1.1em; } @media (hover: hover) { .bk-room.is-bureau .bk-spot button:hover { background: var(--lamp-l); } } .is-bureau .bk-spot .is-fixed b { color: var(--good); }
+/* The cards: a file, and the two trays of the desk */
+.bk-room.is-bureau .bk-sheet .bk-card-in > p { border: 0; border-radius: 0; background: #fff; box-shadow: .26em .26em 0 var(--cel), 0 0 0 .08em var(--cel); font: 700 1.3em/1.3 var(--novel); } .bk-room.is-bureau .bk-card-in small { font: 700 .62em/1.3 var(--bk-display); letter-spacing: 0; text-transform: none; } .is-bureau .bk-card-back.is-right :is(small, b) { color: var(--good); } .is-bureau .bk-card-back.is-wrong :is(small, b) { color: var(--bad); }
+.bk-room.is-bureau .bk-trays button { border: 0; border-radius: 0; background: linear-gradient(#0000 calc(100% - .5em), var(--dark) 0) , linear-gradient(90deg, var(--dark) .4em, #0000 .4em calc(100% - .4em), var(--dark) 0), var(--cel-1); color: var(--ink); box-shadow: none; } .is-bureau .bk-trays span { font: 800 1.16em/1.2 var(--bk-display); letter-spacing: -.02em; } .is-bureau .bk-trays small { color: var(--ink-2); font-weight: 600; } @media (hover: hover) { .bk-room.is-bureau .bk-trays button:hover:not(:disabled) { background-color: var(--lamp-l); } } .bk-room.is-bureau .bk-trays .is-right { background-color: var(--lamp); }
+.bk-room.is-bureau .bk-trays button:disabled:not(.is-right) { background-color: var(--cel-0); } .bk-room.is-bureau .bk-next { font: 700 .92em/1.4 var(--bk-display); }
+.is-bureau .bk-pick-card { border: 0; border-radius: 0; background: #fff; box-shadow: .26em .26em 0 var(--cel); } .is-bureau .bk-pick-card > p { font: 700 1.2em/1.3 var(--novel); } .is-bureau .bk-pick-card > small { font: 700 .74em/1.3 var(--bk-display); }
+.is-bureau .bk-steps-done { border: 0; border-radius: 0; background: #fff; box-shadow: .22em .22em 0 var(--cel); font: 400 1.02em/1.5 var(--novel); }
+
+/* The yellow note: the correction */
+.is-bureau .bk-slip, .bu-postit { background: linear-gradient(225deg, var(--paper) 1.02em, #e8c874 1.04em 1.5em, #0000 1.52em) 100% 0 / 2.2em 2.2em no-repeat, linear-gradient(225deg, #0000 1.5em, #ffe9a8 1.52em); border: 0; border-radius: 0; box-shadow: none; color: var(--ink); }
+.is-bureau .bk-slip { height: 5.5em; margin: .5em 0 0; padding: .65em 2em .45em 1.1em; font-size: .95em; line-height: 1.42; } .is-bureau .is-single .bk-slip { height: 6.9em; margin: .35em -.2em 0; }
+.is-bureau :is(.bk-slip, .bu-postit) > span { color: #55502f; font-style: normal; } .is-bureau :is(.bk-slip, .bu-postit) em { color: var(--ink); } .is-bureau :is(.bk-slip, .bu-postit) b { color: var(--ink); } .is-bureau .bk-slip .is-right, .bu-postit.is-right > b { color: var(--good) !important; } .is-bureau .bk-slip .is-wrong, .bu-postit.is-wrong > b { color: var(--bad) !important; }

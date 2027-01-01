@@ -1,0 +1,14 @@
+/* Each room of the house has its own light: its ink, the hem of its border, its paper, its darkest cloth. */
+.bk-room.is-masque { --stage: #2a1538; --stage-2: #5b2a6b; --night-a: #42204f; --night-c: #1d1029; --hem: #f6c964; --tab: #f7e6cf; }
+.is-masque .bk-sheet:has([data-room=vestiaire]) { --tone: #86500a; --hem: #f6c964; --paper: #fdf5e3; --stage: #3b2309; --stage-2: #64400f; --night-a: #6b430f; --night-c: #2a1805; }
+.is-masque .bk-sheet:has([data-room=buffet]) { --tone: #b5370f; --hem: #ffc49a; --paper: #fff5ea; --stage: #42160d; --stage-2: #712a18; --night-a: #7a2a17; --night-c: #2f0f09; }
+.is-masque .bk-sheet:has([data-room=salon]) { --tone: #8a1c73; --hem: #ffb0da; --paper: #fdf4f1; --stage: #3d1138; --stage-2: #6b2362; --night-a: #69205f; --night-c: #2a0b27; }
+.is-masque .bk-sheet:has([data-room=bureau]) { --tone: #565a0c; --hem: #f2d76a; --paper: #f9f6e4; --stage: #272b0a; --stage-2: #4b5014; --night-a: #4c5114; --night-c: #181b05; --tab: #ecebc8; }
+.is-masque .bk-sheet:has([data-room=bal]) { --tone: #a80f52; --band: #160c1f; --hem: #ee3f7f; --paper: #fdf4ef; --stage: #160c1f; --stage-2: #4a1f55; --night-a: #3a2046; --night-c: #0d0713; }
+.is-masque .bk-sheet:has([data-room=temps]) { --tone: #473ca3; --hem: #f6c964; --paper: #f8f5f4; --stage: #1f1a52; --stage-2: #3b3486; --night-a: #3d3590; --night-c: #15113b; --tab: #e6e2f3; }
+.is-masque .bk-sheet:has([data-room=galerie]) { --tone: #3d4c67; --hem: #c6d2e8; --paper: #f6f5f1; --stage: #1b2434; --stage-2: #3d4c67; --night-a: #3d4c67; --night-c: #121926; --tab: #e2e6ec; }
+.is-masque .bk-sheet:has([data-room=miroir]) { --tone: #115e82; --hem: #ff97b0; --paper: #f1f7f8; --stage: #0b3042; --stage-2: #1b5872; --night-a: #1b5872; --night-c: #07222f; --tab: #d9eaf0; }
+.is-masque .bk-sheet:has([data-room=rive]) { --tone: #143f88; --hem: #ffb454; --paper: #f3f5f9; --stage: #0a1f44; --stage-2: #1d427f; --night-a: #1d427f; --night-c: #061430; --tab: #dce5f3; }
+.is-masque .bk-sheet:has([data-room=minuit]) { --tone: #31218a; --hem: #ffe27a; --paper: #f6f3f8; --stage: #150f3f; --stage-2: #352a78; --night-a: #2f2570; --night-c: #0d0929; --tab: #e4def2; }
+.is-masque .bk-sheet:has([data-room=dernier]) { --tone: #9c3553; --hem: #ffbf85; --paper: #fff4ec; --stage: #431c33; --stage-2: #743553; --night-a: #743553; --night-c: #2e1123; --tab: #ffe3d1; }
+.is-masque .bk-sheet:has([data-room=registre]) { --tone: #33204a; --hem: #e0b34d; --paper: #fdf9ef; }

@@ -1,0 +1,65 @@
+// 10. L'autre rive: ten boats that go from one bank to the other. On the white sail, what the word says
+// in France; on the blue one, what it says in Québec. 120 by 130, the picture around 60 48.
+import type { ReactNode } from 'react';
+import { Folk, FolkHead } from '../folk';
+import { At, C, Clip, dots, O, P, S, star } from '../kit';
+import { Tag } from '../letters';
+import type { RoomArt } from './kit';
+
+const Steam = ({ x, y, f = 'k' }: { x: number; y: number; f?: string }) => <path d={`M${x} ${y}q-5 -6 0 -11q5 -5 0 -11M${x + 9} ${y}q-5 -6 0 -11q5 -5 0 -11`} fill="none" stroke={C[f as 'k'] ?? f} strokeWidth="2.400" strokeLinecap="round" />;
+const Week = ({ on }: { on: number[] }) => <><S d="M-36 -26H36V30H-36Z" f="#fff" sh={2} /><P d="M-36 -26H36V-12H-36Z" f="h" />{[-24, 0, 24].map(x => <P key={x} d={`M${x - 2} -32h4v11h-4Z`} f="p" />)}{['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => { const x = -30.500 + i * 10.200, hot = on.includes(i); return <g key={i}><P d={`M${x - 4.4} -7h8.800v31h-8.800Z`} f={hot ? 'l' : '#e6ebf4'} /><Tag t={d} x={x} y={-3} h={8.500} f={hot ? C.w : '#8b9ab5'} />{hot && <P d={star(x, 15, 5, 5)} f="r" />}</g>; })}</>;
+const FR: Record<string, () => ReactNode> = {
+  blonde: () => <><g transform="translate(-4 2) scale(1.08)"><P d="M-32 46Q-30 24 0 22Q30 24 32 46Z" f="h" /><FolkHead skin="a" hair="long" hc="l" look="smile" /></g></>,
+  bienvenue: () => <><S d="M-20 -34H20V26H-20Z" f="d" sh={0} /><P d="M-15 -29H15V26H-15Z" f="l" /><S d="M-15 -29L-32 -36V32L-15 26Z" f="r" sh={0} /><O x={-28} y={0} r={2} f="l" /><S d="M-34 26H34L38 36H-38Z" f="md" sh={1} /><Tag t="BIENVENUE" x={0} y={28} h={6.500} f={C.i} /></>,
+  breuvage: () => <><path d="M-20 26L-26 36M20 26L26 36" stroke={C.n} strokeWidth="4" /><S d="M-34 -8H34Q36 28 0 30Q-36 28 -34 -8Z" f="n" sh={2} /><P d="M0 -8H34Q36 28 0 30Z" f="p" /><S d="M-38 -14H38V-6H-38Z" f="q" sh={0} /><P d="M-32 -14Q-24 -24 -14 -17Q-4 -28 8 -18Q20 -26 32 -14Z" f="m" /><O x={-14} y={-28} r={4} f="m" /><O x={6} y={-32} r={5.500} f="ml" /><O x={18} y={-26} r={3} f="m" /><path d="M20 -14L36 -36" stroke={C.d} strokeWidth="4" strokeLinecap="round" /></>,
+  depanneur: () => <><At x={4} y={98} s={0.42}><Folk legs={false} skin="c" hair="crop" top="y" look="smile" l={[[-50, -220], [-58, -262]]} lh="hold" r={[[44, -190], [24, -160]]} rh="flat"><P d="M-24 -290Q-24 -308 0 -308Q24 -308 24 -290H36V-285H-24Z" f="l" /><P d="M-20 -214H20V-132H-20Z" f="p" /></Folk></At><g transform="translate(-22 -14) rotate(-28)"><P d="M-4 -8H4V26H-4Z" f="#8b9ab5" /><path d="M-10 -20Q-12 -8 0 -6Q12 -8 10 -20L5 -14H-5Z" fill="#8b9ab5" /></g></>,
+  dejeuner: () => <><O x={0} y={8} r={26} f="#dfe6f2" sh={2} /><O x={0} y={8} r={18} f="#fff" /><P d="M-12 8Q-10 -4 2 -3Q14 -1 12 10Q4 18 -6 16Q-14 14 -12 8Z" f="d" /><O x={6} y={13} r={4} f="m" /><P d="M-38 -14V28H-34V-14ZM-41 -14H-39V0H-33V-14H-31V4H-41Z" f="#8b9ab5" /><P d="M33 -14Q40 -4 37 8H36V28H33Z" f="#8b9ab5" /><O x={0} y={-26} r={11} f="x" sh={1} /><O x={0} y={-26} r={8.500} f="i" /><path d="M0 -26V-33M0 -26L1 -32" stroke={C.n} strokeWidth="2" /></>,
+  gomme: () => <><P d="M-36 22H36V25H-36Z" f="#c3cee0" /><g transform="rotate(-18)"><S d="M-26 -10H8V14H-26Z" f="y" sh={2} /><P d="M-26 -10H-14V14H-26ZM-10 -4H4V8H-10Z" f="i" /><S d="M8 -10H22Q28 -9 28 2Q28 13 22 14H8Z" f="b" sh={2} /></g><path d="M30 12q4 2 2 6M36 4q5 2 4 6M24 20q4 0 5 4" stroke={C.b} strokeWidth="2.600" fill="none" strokeLinecap="round" /></>,
+  liqueur: () => <><S d="M-24 34V-2Q-24 -12 -14 -16V-30H-2V-16Q8 -12 8 -2V34Z" f="w" sh={2} /><P d="M-8 -30H-2V-16Q8 -12 8 -2V34H-8Z" f="#5e0f38" /><P d="M-16 -36H0V-30H-16Z" f="x" /><P d="M-20 4H4V22H-20Z" f="i" /><P d={star(-8, 13, 6, 5)} f="r" /><path d="M16 4H34L31 18Q30 22 27 22V30H31V34H19V30H23V22Q20 22 19 18Z" fill="#fff" stroke="#8b9ab5" strokeWidth="1.500" /><P d="M18.500 10H31.800L30 18Q29 21 25 21Q21 21 20.300 18Z" f="r" /></>,
+  plate: () => <><P d="M-38 24H38V27H-38Z" f="#c3cee0" /><S d="M-34 20Q-38 2 -26 -4Q-18 2 -4 4Q18 8 32 12Q38 16 36 20Z" f="h" sh={2} /><P d="M-26 -4Q-18 2 -4 4L-8 10Q-22 8 -28 2Z" f="w" /><P d="M-34 20H36V24H-34Z" f="n" /><g transform="translate(6 6)"><P d="M0 0L-7 -5V5ZM0 0L7 -5V5Z" f="l" /></g><path d="M-30 -20H28M28 -20l-5 -4M28 -20l-5 4M-30 -20l5 -4M-30 -20l5 4" stroke={C.y} strokeWidth="2.200" fill="none" /></>,
+  bas: () => <><Clip d="M-40 -40H40V38H-40Z"><path d="M-10 -46L-14 6L-10 24" fill="none" stroke="#e2a37e" strokeWidth="17" strokeLinejoin="round" /><path d="M-13 -14L-14 6L-10 24" fill="none" stroke={C.n} strokeWidth="18" strokeLinejoin="round" opacity=".85" /><P d="M-23 -22H-3V-13H-22Z" f="r" /><S d="M-18 20H-1L14 32V37H-4L-8 32L-16 37H-19Z" f="h" sh={0} /></Clip><Clip d="M-40 -40H40V38H-40Z"><g transform="translate(26 -4)"><path d="M-10 -46L-14 6L-10 24" fill="none" stroke="#e2a37e" strokeWidth="17" strokeLinejoin="round" /><path d="M-13 -14L-14 6L-10 24" fill="none" stroke={C.n} strokeWidth="18" strokeLinejoin="round" opacity=".85" /><P d="M-23 -22H-3V-13H-22Z" f="r" /><S d="M-18 20H-1L14 32V37H-4L-8 32L-16 37H-19Z" f="h" sh={0} /></g></Clip></>,
+  semaine: () => <Week on={[3, 4]} />,
+};
+const QC: Record<string, () => ReactNode> = {
+  blonde: () => <><g transform="translate(-17 8) scale(.8)"><P d="M-32 46Q-30 24 0 22Q30 24 32 46Z" f="y" /><FolkHead skin="a" hair="crop" hc="d" look="smile" /></g><g transform="translate(18 10) scale(.8)"><P d="M-32 44Q-30 24 0 22Q30 24 32 44Z" f="h" /><FolkHead skin="b" hair="long" hc="n" look="smile" /></g><P d="M0 -22Q-14 -32 -8 -39Q-3 -42 0 -35Q3 -42 8 -39Q14 -32 0 -22Z" f="h" /></>,
+  bienvenue: () => <><S d="M-22 -4H16V14Q14 26 2 27H-8Q-20 26 -22 14Z" f="i" sh={2} /><path d="M16 2Q30 0 28 10Q25 18 14 16" fill="none" stroke={C.i} strokeWidth="4.500" /><P d="M-22 -4H16V1H-22Z" f="d" /><S d="M-32 28H26Q22 34 14 34H-20Q-28 34 -32 28Z" f="h" sh={1} /><Steam x={-7} y={-9} f="i" /><S d="M4 -38H38V-22H4Z" f="l" sh={1} /><Tag t="MERCI !" x={21} y={-34.500} h={8.500} f={C.w} /></>,
+  breuvage: () => <><S d="M-28 -16H4L0 34H-24Z" f="#dff2f8" sh={2} /><P d="M-26.500 -4H2.500L-0.500 31H-23.500Z" f="x" /><P d="M-20 0H-10V10H-20ZM-14 13H-4V23H-14Z" f="#ffe9b8" /><path d="M-10 -4L-2 -36H8" fill="none" stroke={C.h} strokeWidth="4" /><S d="M12 8H34V24Q34 32 26 32H20Q12 32 12 24Z" f="h" sh={2} /><path d="M34 12Q43 12 41 19Q39 25 33 24" fill="none" stroke={C.h} strokeWidth="3.500" /><Steam x={18} y={2} f="i" /></>,
+  depanneur: () => <><S d="M-34 -20H34V34H-34Z" f="i" sh={0} /><P d="M-28 -2H2V26H-28Z" f="l" /><P d="M8 -2H26V34H8Z" f="#1d427f" /><O x={12} y={16} r={1.800} f="l" />{[-24, -14, -4].map((x, i) => <P key={x} d={`M${x} ${10}h7v16h-7ZM${x + 2} 5h3v6h-3Z`} f={['#fff', 'h', 'm'][i]} />)}<P d="M-28 16H2V17.500H-28Z" f="d" />{[0, 1, 2, 3, 4, 5].map(i => <P key={i} d={`M${-38 + i * 12.700} -20h12.700v12a6.350 6.350 0 0 1 -12.700 0Z`} f={i % 2 ? 'i' : 'h'} />)}<S d="M-38 -34H38V-20H-38Z" f="p" sh={0} /><Tag t="DÉPANNEUR" x={0} y={-31} h={8.500} f={C.l} /></>,
+  dejeuner: () => <><P d="M-34 8A34 34 0 0 1 34 8Z" f="l" />{[-60, -30, 0, 30, 60].map(a => <path key={a} transform={`rotate(${a} 0 8)`} d="M0 -30V-38" stroke={C.x} strokeWidth="3.500" strokeLinecap="round" />)}<S d="M-38 8H38V14H-38Z" f="d" sh={1} /><g transform="translate(-14 2)"><S d="M-15 4V-12Q-20 -20 -8 -20H8Q20 -20 15 -12V4Z" f="k" sh={0} /><P d="M-11 4V-10Q-14 -16 -6 -16H6Q14 -16 11 -10V4Z" f="i" /><O x={0} y={-6} r={5} f="x" /></g><S d="M10 -14H28V0Q28 8 19 8Q10 8 10 0Z" f="h" sh={1} /><path d="M28 -10Q35 -10 34 -4Q32 1 27 0" fill="none" stroke={C.h} strokeWidth="3" /><Steam x={15} y={-18} f="w" /></>,
+  gomme: () => <><g transform="translate(-10 6) scale(1.02)"><P d="M-30 46Q-30 24 0 22Q30 24 30 46Z" f="m" /><FolkHead skin="d" hair="curly" look="oh" /></g><O x={10} y={20} r={16} f="b" sh={1} /><O x={5} y={14} r={4} f="#fff" o={0.8} /></>,
+  liqueur: () => <><S d="M-20 34V0Q-20 -10 -12 -16V-34H0V-16Q8 -10 8 0V34Z" f="h" sh={2} /><P d="M-6 -34H0V-16Q8 -10 8 0V34H-6Z" f="r" /><P d="M-14 -38H2V-33H-14Z" f="i" /><P d="M-20 4H8V20H-20Z" f="i" /><Tag t="FRAISE" x={-6} y={8.500} h={7} f={C.r} /><path d="M-4 -34L12 -44" stroke={C.l} strokeWidth="4" />{[[20, 20, 5], [30, 8, 4], [22, -4, 3], [32, -14, 5], [22, -22, 3]].map(([x, y, r]) => <O key={`${x}${y}`} x={x} y={y} r={r} f="b" />)}</>,
+  plate: () => <><g transform="translate(0 6) scale(1.12)"><P d="M-32 46Q-30 24 0 22Q30 24 32 46Z" f="x" /><FolkHead skin="c" hair="bun" look="shut" /><O x={0} y={13} r={6} ry={8} f="w" /><O x={0} y={16} r={3.500} ry={3} f="h" /></g><Tag t="Z" x={26} y={-32} h={12} f={C.i} /><Tag t="Z" x={35} y={-18} h={8} f={C.i} /></>,
+  bas: () => <>{[-17, 13].map((x, i) => <g key={x} transform={`translate(${x} 0) rotate(${i ? 6 : -4})`}><S d="M-10 -36H10V8Q12 14 22 18Q28 22 24 30H-2Q-10 28 -10 20Z" f="i" sh={2} /><P d="M-10 -36H10V-28H-10ZM-10 -23H10V-19H-10ZM-10 -14H10V-10H-10Z" f="h" /><P d="M12 14.500Q28 20 24 30H12Z" f="h" /><P d="M-10 14L0 20L-3 30Q-10 27 -10 20Z" f="h" /></g>)}</>,
+  semaine: () => <Week on={[5, 6]} />,
+};
+const LOOKS = ['h', 'x', 'z', 'r', 'l', 'x', 'h', 'l', 'z', 'r'];
+const SAIL = 'M14 8Q60 -2 106 8Q100 46 106 86Q60 96 14 86Q20 46 14 8Z';
+/** A boat, and the two sides of its sail. */
+export const Boat = ({ id, far, k = 0 }: { id: string; far?: boolean; k?: number }) => {
+  const D = (far ? QC : FR)[id];
+  return (
+    <>
+      <P d="M57 -2H63V104H57Z" f="d" /><S d={far ? 'M60 -10H80L74 -5L80 0H60Z' : 'M60 -10H67V0H60Z'} f="#2f62b8" sh={0} />{far ? <P d={star(67, -5, 3.500, 6, 0.35)} f="#fff" /> : <><P d="M67 -10H74V0H67Z" f="#fff" /><P d="M74 -10H81V0H74Z" f="r" /></>}
+      <S d={SAIL} f={far ? '#4f86cf' : '#fffaf0'} sh={4} /><P d="M60 3Q83 3 106 8Q100 46 106 86Q83 91 60 91Z" f="n" o={0.08} /><path d="M18 14Q60 5 102 14M18 80Q60 89 102 80" fill="none" stroke={far ? '#fff' : C.k} strokeWidth="1.200" strokeDasharray="4 3" opacity=".8" />
+      <At x={60} y={47} s={0.92}><D /></At>
+      <S d="M8 98H112Q106 122 88 124H32Q14 122 8 98Z" f={LOOKS[k % 10]} sh={3} /><P d="M60 98H112Q106 122 88 124H60Z" f="n" o={0.18} /><P d="M8 98H112L111 103H9Z" f="i" /><path d="M104 98V86H112" fill="none" stroke={C.d} strokeWidth="2.500" /><O x={112} y={92} r={9} f="#ffb454" o={0.4} /><S d="M108 87H116V98H108Z" f="#ffb454" sh={0} />
+    </>
+  );
+};
+const IDS = ['blonde', 'bienvenue', 'breuvage', 'depanneur', 'dejeuner', 'gomme', 'liqueur', 'plate', 'bas', 'semaine'];
+const spots: [number, number, number, number][] = [[16, 76, 138, 150], [231, 66, 138, 150], [446, 76, 138, 150], [122, 226, 138, 150], [342, 226, 138, 150]];
+const wave = (y: number, n: number, x0: number, gap: number) => Array.from({ length: n }, (_, i) => `M${x0 + i * gap} ${y}q9 -6 18 0q9 6 18 0`).join('');
+/** The two towns, at night. */
+export const Paris = ({ f = '#1d3f7c', g = '#ffb454' }: { f?: string; g?: string }) => <><P d="M-20 100V62H20V50H60V70H92V44L110 34L128 44V74H150V100H-20Z" f={f} /><P d="M196 100L212 60L219 12L221 -14H223L225 12L232 60L248 100H238Q236 82 222 82Q208 82 206 100ZM206 62H238V66H206ZM214 32H230V35H214Z" f={f} /><P d="M280 100V70H300V60H340V74H372V54Q390 34 408 54V74H440V62H476V72H520V56H560V70H620V100Z" f={f} /><P d={[[0, 72], [32, 60], [44, 74], [104, 54], [118, 66], [308, 70], [324, 82], [384, 64], [396, 78], [448, 72], [462, 84], [532, 66], [546, 80], [590, 80]].map(([x, y]) => `M${x} ${y}h5v7h-5Z`).join('')} f={g} /></>;
+export const Quebec = ({ f = '#1d3f7c', g = '#ffb454' }: { f?: string; g?: string }) => <><P d="M-20 100V74H30V66H70V78H120L170 50H440L500 76H560V68H620V100Z" f={f} /><P d="M196 52V18L206 2L216 18V26H236V8L250 -14L264 8V26H282V-18L302 -52L322 -18V26H342V8L356 -14L370 8V26H390V18L400 2L410 18V52Z" f={f} /><P d="M282 -18L302 -52L322 -18ZM236 8L250 -14L264 8ZM342 8L356 -14L370 8ZM196 18L206 2L216 18ZM390 18L400 2L410 18Z" f="#dbe6fa" o={0.75} /><P d={[[300, -8], [300, 8], [290, 8], [310, 8], [246, 16], [356, 16], [204, 32], [398, 32], [228, 36], [270, 36], [330, 36], [376, 36], [12, 82], [46, 74], [98, 86], [520, 84], [586, 78]].map(([x, y]) => `M${x} ${y}h5v7h-5Z`).join('')} f={g} /></>;
+export const RIVE: RoomArt = {
+  box: [600, 404], view: '0 -10 120 136', at: [spots, spots],
+  back: side => (
+    <>
+      <P d="M-10 -10H610V420H-10Z" f="#0f2f66" /><P d={dots(0, 6, 600, 60, 46, 1.300)} f="#dbe6fa" o={0.7} /><g transform="translate(0 22)">{side ? <Quebec /> : <Paris />}</g><P d="M-10 120H610V420H-10Z" f="#1a4f9c" /><P d="M-10 120H610V123H-10Z" f="#ffb454" o={0.8} />
+      <path d={wave(150, 9, 10, 72) + wave(196, 9, -20, 72) + wave(246, 9, 10, 72) + wave(300, 9, -20, 72) + wave(352, 9, 10, 72)} fill="none" stroke="#4a7fcb" strokeWidth="2.500" strokeLinecap="round" /><P d={[[70, 128], [180, 126], [330, 130], [470, 126], [560, 132]].map(([x, y]) => `M${x} ${y}h26v3h-26ZM${x + 5} ${y + 8}h16v3h-16ZM${x + 9} ${y + 16}h8v3h-8Z`).join('')} f="#ffb454" o={0.75} />
+      <P d="M-10 392H610V420H-10Z" f="#0a1f44" /><P d="M-10 392H610V395H-10Z" f="#ffb454" />
+    </>
+  ),
+  things: Object.fromEntries(IDS.map((id, k) => [id, { a: () => <Boat id={id} k={k} />, b: () => <Boat id={id} k={k} far /> }])),
+};

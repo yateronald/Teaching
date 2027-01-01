@@ -1,0 +1,62 @@
+/* The pages of the common engine (texts, tables, exercises), in the look of this book. */
+.is-masque .bk-sheet:not(.is-full) { padding-top: 3.75em; } .is-masque .is-single .bk-sheet:not(.is-full) { padding-top: 3.45em; }
+.is-masque .bk-body { font-size: .95em; }
+.is-masque .bk-body[data-more] { background: linear-gradient(#0000, var(--paper) 65%) 0 100% / 100% 3em no-repeat local, linear-gradient(#2a153800, #2a153838) 0 100% / 100% 1.3em no-repeat; }
+.is-masque .bk-running { z-index: 2; left: 2.7em; right: 2.7em; top: .54em; text-align: left; font: 400 .92em/1.3 var(--bk-display); letter-spacing: .015em; color: var(--ivory); }
+.is-masque .bk-running [lang=fr] { font-family: inherit !important; } .is-masque .is-right > .bk-running { text-align: right; } .is-masque .is-single .bk-running { left: 2.7em; text-align: left; }
+.is-masque .bk-sheet em { font-style: italic; font-family: var(--bk-serif); color: var(--tone); } .is-masque .bk-sheet b { font-weight: 700; }
+.is-masque .bk-kicker { display: none; }
+.is-masque .bk-head h3 { font-size: 2.05em; line-height: 1.06; } .bk-room.is-masque .bk-sheet .bk-head h3 em { font: inherit; }
+.is-masque .bk-p { line-height: 1.5; font-size: .97em; }
+.bk-room.is-masque .bk-sheet .bk-sub { font: 400 1.32em/1.2 var(--bk-display); } .is-masque .bk-sub small { font: 500 .66em/1.4 'Inter', sans-serif; }
+.bk-room.is-masque .bk-link { font: 600 .84em/1.4 'Plus Jakarta Sans', sans-serif; }
+.is-masque .bk-note { font: 500 1.34em/1.14 var(--bk-hand); color: #5b2a6b; } .bk-room.is-masque .bk-sheet .bk-note em { font: inherit; font-weight: 700; color: inherit; }
+.is-masque .bk-lines dl { padding: 0 !important; gap: 0; } .is-masque .bk-lines dl > div { padding: .36em 0 .42em; border-top: 1px solid var(--line-2); } .is-masque .bk-lines dl > div:last-child { border-bottom: 1px solid var(--line-2); } .is-masque .bk-lines dt b { text-decoration: none; }
+.is-masque .bk-grid { padding: .4em .1em .44em; border-bottom: 1px solid var(--line-2); } .is-masque .bk-grid [lang=fr] { font-size: 1.1em; }
+.is-masque .bk-grid.is-head { border-bottom: 2px solid var(--stage); padding: .2em .1em .3em; align-items: baseline; } .is-masque .bk-grid.is-head > span { font: 700 .84em/1.35 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+.is-masque .bk-piece:has(> .bk-grid.is-head) { padding-bottom: 0; }
+/* French on the right, under its curtain */
+.is-masque .bk-grid > div:last-child:not(:first-child) b { color: var(--true); }
+.is-masque .bk-versus th { font: 700 .84em/1.35 'Plus Jakarta Sans', sans-serif; border-bottom: 2px solid var(--stage); } .is-masque .bk-versus td { border-bottom: 1px solid var(--line-2); } .is-masque .bk-versus b { text-decoration: none; color: var(--tone); }
+.is-masque .bk-keep li::before { color: var(--tone); font-size: 1.75em; top: -.22em; } .is-masque .bk-point.is-number > span { font-size: 1.6em; }
+.is-masque .bk-point { grid-template-columns: 1.7em 1fr; } .is-masque .bk-point p { font-size: .97em; } .is-masque .bk-point b { color: var(--ink); }
+.is-masque .bk-text p { font-family: var(--bk-serif); }
+
+/* ── Exercises ── */
+.is-masque .bk-ex-head { border: 0; padding: 0 0 .15em; } .is-masque .bk-ex-head h3 { font-size: 1.85em; line-height: 1.06; margin: 0 !important; padding-right: 3.4em; text-wrap: balance; }
+.bk-room.is-masque .bk-sheet .bk-ex-how { font-size: .9em; line-height: 1.4; margin-top: .4em !important; color: var(--ink-2); }
+.bk-room.is-masque .bk-sheet .bk-ex-score { top: .35em; font: 600 .74em/1.5 'Plus Jakarta Sans', sans-serif; flex-direction: column; gap: 0; align-items: flex-end; }
+.is-masque .bk-n { font: 400 1.18em/1 var(--bk-display); color: var(--tone); }
+/* What is said of an answer: a piece of the night, and the truth in green */
+.is-masque .bk-slip { background: var(--stage); color: #f3e6f2; border: 0; box-shadow: none; border-radius: 0; line-height: 1.42; font-size: .9em; height: 6.3em;
+  clip-path: polygon(.6em 0, calc(100% - .6em) 0, 100% .6em, 100% calc(100% - .6em), calc(100% - .6em) 100%, .6em 100%, 0 calc(100% - .6em), 0 .6em); }
+.is-masque .bk-slip > span { color: #d9c4de; font-style: normal; } .is-masque .bk-slip em, .is-masque .bk-slip b { color: #fff; } .is-masque .bk-slip .is-right { color: var(--true-lit); } .is-masque .bk-slip .is-wrong { color: #ffb0c2; } .is-masque .bk-slip s { color: #d9c4de; }
+.is-masque .is-single .bk-slip { margin: .3em 0 0; }
+.bk-room.is-masque .bk-option { font: 500 .93em/1.38 'Inter', sans-serif; padding: .16em .4em .16em 2.05em; } .bk-room.is-masque .bk-option:is([lang=fr], :has([lang=fr])) { font: 400 1.02em/1.36 var(--bk-serif); }
+.is-masque .bk-option::before { left: 0; top: .42em; width: 1.5em; height: .84em; border: 0; border-radius: 0; box-shadow: none; --mask: #b9a1bd; } .bk-room.is-masque .bk-option:hover:not(:disabled)::before { --mask: var(--hot); }
+.is-masque .bk-option.is-right::before { --mask: var(--true); } .is-masque .bk-option.is-wrong::before { --mask: var(--stage); } .is-masque .bk-option.is-out::before { --mask: #ddcdb6; }
+.is-masque .bk-option:is(.is-right, .is-wrong)::after { display: none; } .bk-room.is-masque .bk-option.is-right { color: var(--true); font-weight: 700; } .bk-room.is-masque .bk-option.is-wrong { text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 1.5px; }
+.is-masque .bk-choose > p { font: 400 1.05em/1.38 var(--bk-serif); padding-left: 1.32em; } .is-masque .bk-choose > p > .bk-n { margin-left: -1.12em; } .is-masque .bk-choose > p [lang=en] { font-family: 'Inter', sans-serif; }
+.is-masque .bk-choose > div:has([lang=fr]) { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.is-masque .bk-type { font-size: 1.02em; } .is-masque .bk-type input { font: 700 1.04em/1.3 var(--bk-serif); color: #5b2a6b; background: #fffdf8; } .bk-room.is-masque .bk-typed { font: 700 1.04em/1 var(--bk-serif); } .is-masque .bk-typed b { color: var(--true); }
+.bk-room.is-masque .bk-accents button { font: 400 1.05em/1.9 var(--bk-serif); border-color: var(--line-2); }
+.bk-room.is-masque .bk-order-line button { font: 700 1.12em/1.3 var(--bk-serif); color: #5b2a6b; } .bk-room.is-masque .bk-order-line.is-done button { color: var(--true); } .is-masque .bk-order-line { min-height: 2.1em; }
+/* Labels, with one corner cut */
+.bk-room.is-masque :is(.bk-order-tray, .bk-bank, .bk-steps-left) button { font: 400 1em/1.28 var(--bk-serif); background: #ffe9d2; border: 0; border-radius: 0; box-shadow: none; padding-left: .95em; clip-path: polygon(.5em 0, 100% 0, 100% 100%, .5em 100%, 0 50%); } .bk-room.is-masque :is(.bk-order-tray, .bk-bank, .bk-steps-left) button:hover:not(:disabled) { background: #ffc9cf; }
+.bk-room.is-masque .bk-match button { font: 400 1.05em/1.22 var(--bk-serif); padding-inline: .6em; border: 0; border-radius: 0; background: var(--tab); } .bk-room.is-masque .bk-match button:not(:disabled):hover { background: #ffd9d6; } .bk-room.is-masque .bk-match > div:last-of-type button { background: var(--stage); color: var(--ivory); } .bk-room.is-masque .bk-match button[aria-pressed=true] { background: var(--gold); color: #2a1538; }
+.bk-room.is-masque .bk-match > div:last-of-type button:not(:disabled):hover { background: var(--stage-2); } .bk-room.is-masque .bk-match.is-wide button { font-size: .95em; } .bk-room.is-masque .bk-match > div:last-of-type button:is([lang=en], :not([lang])) { font: 500 .93em/1.28 'Inter', sans-serif; } .is-masque .bk-match button::after { background: var(--hot); box-shadow: 0 0 0 1.5px var(--ivory); }
+.is-masque .bk-spot { font: 400 1.03em/1.55 var(--bk-serif); color: var(--ink); rotate: none; background: #fffdf8; border-color: var(--line-2); box-shadow: 0 .12em .6em #2a15381c; } .bk-room.is-masque .bk-spot button:hover { background: #ffe0dd; }
+.is-masque .bk-card-in > p, .is-masque .bk-pick-card { box-shadow: 0 .15em .7em #2a153822 !important; border-color: var(--line-2) !important; border-radius: 0 !important; background: #fffdf8; } .is-masque .bk-card-back { background: var(--stage) !important; color: var(--ivory); } .is-masque .bk-card-back :is(small, b, em) { color: #fff; } .is-masque .bk-card-back.is-right small { color: var(--true-lit); } .is-masque .bk-card-back.is-wrong small { color: #ffb0c2; }
+.is-masque .bk-pick-card b { color: var(--tone); } .is-masque .bk-pick-card > p[lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-masque .bk-trays button { font: 700 .98em/1.3 'Plus Jakarta Sans', sans-serif; color: var(--ink); background: var(--tab); border: 0; border-radius: 0; } .bk-room.is-masque .bk-trays button + button { background: var(--stage); color: var(--ivory); } .bk-room.is-masque .bk-trays button small { color: inherit; opacity: .85; font-weight: 500; } .bk-room.is-masque .bk-trays button:hover:not(:disabled) { background: var(--gold); color: #2a1538; } .bk-room.is-masque .bk-trays button.is-right { background: var(--true); color: #fff; }
+.is-masque .bk-steps-done { font: 400 1.02em/1.5 var(--bk-serif); color: var(--ink); }
+.bk-room.is-masque .bk-pair button { color: #5b2a6b; border-bottom-color: #5b2a6b; } .bk-room.is-masque .bk-pair.is-right .is-kept { color: var(--true); border-color: var(--true); }
+.is-masque :is(.bk-cross, .bk-fill-text) { font-family: var(--bk-serif); }
+.is-masque .bk-closed h2 { font-size: 2em; }
+.is-masque .is-single .bk-match button { padding-inline: .75em !important; font-size: .94em !important; }
+
+/* ── The little scene at the foot of the page, on the edge of the stage ── */
+.mq-band { height: 0; } .is-masque .bk-piece:has(> .mq-band) { padding: 0; } .is-masque .bk-piece:has(+ .bk-piece > .mq-band) { padding-bottom: 0; }
+.mq-band svg { position: absolute; left: 1.2em; right: 1.2em; width: calc(100% - 2.4em); overflow: hidden; pointer-events: none; } .is-single .mq-band svg { left: .6em; right: .6em; width: calc(100% - 1.2em); }
+.mq-go { transition: transform .8s cubic-bezier(.3, .8, .4, 1); } .is-still .mq-go { transition: none; }
+.is-masque .bk-sheet:has(.mq-band svg) > .bk-folio { z-index: 3; }

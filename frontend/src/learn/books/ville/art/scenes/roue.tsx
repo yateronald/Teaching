@@ -1,0 +1,31 @@
+// Chapter 13: the wheel of the year, twelve slices, and what each month is known for. 500 x 700.
+import type { ReactNode } from 'react';
+import { C, INK, n1 } from '../axo';
+import { f } from '../clothes';
+import { It } from '../it';
+import { brolly, leafOf, rain, sunny } from '../sky';
+import { G, line } from '../solid';
+import { fir, tulip } from '../greens';
+
+const W = '#ffffff', X = 250, Y = 337, R1 = 236, R0 = 84, at = (r: number, a: number) => `${n1(X + r * Math.sin((a * Math.PI) / 180))} ${n1(Y - r * Math.cos((a * Math.PI) / 180))}`;
+const slice = (i: number, c: string) => <path d={`M${at(R0, i * 30)}L${at(R1, i * 30)}A${R1} ${R1} 0 0 1 ${at(R1, i * 30 + 30)}L${at(R0, i * 30 + 30)}A${R0} ${R0} 0 0 0 ${at(R0, i * 30)}Z`} className="f" fill={c} />;
+const spark = (x: number, y: number, r: number, c: string) => <path key={`${x}${y}`} d={Array.from({ length: 12 }, (_, i) => `M${n1(x + r * 0.34 * Math.cos(i * 0.5236))} ${n1(y + r * 0.34 * Math.sin(i * 0.5236))}L${n1(x + r * Math.cos(i * 0.5236))} ${n1(y + r * Math.sin(i * 0.5236))}`).join('')} className="o" style={{ strokeWidth: 3.2, stroke: c }} />;
+const ICON: [string, string, () => ReactNode][] = [
+  ['janvier', '#cfe2f3', () => G(<ellipse cx="0" cy="14" rx="36" ry="17" className="f" fill="#d99a45" />, <ellipse cx="0" cy="9" rx="36" ry="17" className="f" fill="#f0b95c" />, line('M-24 6Q-8 -4 0 9T24 12M-14 18Q-4 8 8 -4M10 22Q6 10 24 2'), f('M-22 -2L-27 -30L-14 -18L-7 -34L0 -18L8 -34L14 -18L27 -30L22 -2Q0 8 -22 -2Z', C.sun), <circle cx="0" cy="-8" r="3.4" className="f" fill={C.coral} />, <circle cx="-13" cy="-7" r="2.8" className="f" fill={C.sea} />, <circle cx="13" cy="-7" r="2.8" className="f" fill={C.sea} />)],
+  ['fevrier', '#cfe2f3', () => G(f('M-30 12H24Q22 26 8 26H-14Q-28 26 -30 12Z', INK, 'k'), <path d="M22 14L44 4" className="o" style={{ strokeWidth: 6 }} />, <ellipse cx="-2" cy="-20" rx="32" ry="10" transform="rotate(-12 -2 -20)" className="f" fill="#f3c877" />, <path d="M-22 -14l.1 0M-10 -24l.1 0M4 -18l.1 0M14 -27l.1 0M-4 -15l.1 0" className="o rd" style={{ strokeWidth: 4, stroke: '#c98645' }} />, line('M-14 4q-3 -3 0 -6M6 6q-3 -3 0 -6', 2))],
+  ['mars', '#d8efc2', () => G(tulip(-16, 32, 26, 0.72, C.sun), tulip(14, 32, 34, 0.78, '#b9a1dc'), f('M-34 30H34V35H-34Z', C.oak), line('M-2 30q-2 -12 -6 -14M30 30q0 -8 4 -12'))],
+  ['avril', '#d8efc2', () => G(f('M-38 -2Q-14 -28 16 -6L34 -22Q32 0 36 20L16 6Q-14 26 -38 -2Z', C.sea), <circle cx="-22" cy="-5" r="4" className="f" fill={W} />, <circle cx="-23" cy="-5" r="1.6" className="k" />, line('M-10 -10q6 9 0 18M0 -10q6 9 0 18M10 -6q4 6 0 12M-34 2q5 2 8 0'), f('M-4 -40H10V-18H-4Z', '#ffe9a3'))],
+  ['mai', '#d8efc2', () => G(f('M-6 36Q-40 10 -22 -32Q-2 -8 -6 36Z', C.leaf), f('M-2 36Q34 16 32 -24Q4 -10 -2 36Z', '#5cb97c'), <path d="M-3 36Q-2 -10 22 -36" className="o" style={{ strokeWidth: 2.4 }} />, ...[[6, -18], [14, -28], [24, -33], [0, -4]].map(([x, y], i) => <g key={i}>{line(`M${x} ${y}q${i % 2 ? 8 : -8} -2 ${i % 2 ? 9 : -9} 5`)}<path transform={`translate(${x + (i % 2 ? 9 : -9)} ${y + 5})`} d="M-7 11Q-7 0 0 0Q7 0 7 11L3.4 8.6L0 11.4L-3.4 8.6Z" className="f" fill={W} /></g>))],
+  ['juin', '#ffe39a', () => G(f('M-10 2Q-34 2 -32 22Q-30 38 -12 34Q-2 32 2 20Q14 14 8 2Q2 -8 -10 2Z', C.brick), <circle cx="-9" cy="14" r="6" className="f" fill={INK} />, <path d="M0 4L30 -30M26 -34L36 -26" className="o" style={{ strokeWidth: 6 }} />, line('M-16 20L28 -30', 1.6), <g><path d="M-20 -14V-34L-6 -38V-18" className="o" style={{ strokeWidth: 2.6 }} /><ellipse cx="-24" cy="-13" rx="4.6" ry="3.6" className="k" /><ellipse cx="-10" cy="-17" rx="4.6" ry="3.6" className="k" /></g>)],
+  ['juillet', '#ffe39a', () => G(spark(-14, -14, 21, C.sea), spark(16, -20, 17, C.coral), spark(8, 10, 15, '#8d6fc4'), line('M-14 10Q-12 24 -8 36M16 0Q12 20 2 36M8 26L0 36', 2))],
+  ['aout', '#ffe39a', () => G(sunny(20, -24, 9), f('M-38 30Q-30 22 -28 30V6H-20V-2H-12V6H-4V-8H4V6H12V-2H20V6H26V30H34L36 36H-38Z', '#f0d08a'), f('M-3 30V18Q0 12 4 18V30Z', INK, 'k'), line('M0 -8V-26', 2), f('M0 -26L14 -21L0 -16Z', C.coral), line('M-24 14h6M14 14h6'))],
+  ['septembre', '#f7c792', () => G(f('M-28 -14Q-28 -26 -16 -26H16Q28 -26 28 -14V30H-28Z', C.coral), f('M-28 -8H28V10Q0 18 -28 10Z', '#d9482f'), f('M-8 6H8V20H-8Z', C.sun), <path d="M-10 -26Q-10 -38 0 -38Q10 -38 10 -26" className="o" style={{ strokeWidth: 4 }} />, f('M-18 16H-12V30H-18ZM12 16H18V30H12Z', W))],
+  ['octobre', '#f7c792', () => G(f('M0 -18Q-16 -26 -28 -10Q-36 12 -20 28Q-8 34 0 28Q8 34 20 28Q36 12 28 -10Q16 -26 0 -18Z', '#f0862f'), line('M0 -18Q-12 4 0 28M0 -18Q12 4 0 28M-14 -19Q-28 4 -12 30M14 -19Q28 4 12 30'), f('M-4 -18Q-4 -30 -10 -34L2 -36Q4 -28 5 -18Z', C.leaf), f('M-16 0L-6 2L-12 8ZM16 0L6 2L12 8ZM-16 14Q0 24 16 14Q12 26 0 26Q-12 26 -16 14Z', INK, 'k'))],
+  ['novembre', '#f7c792', () => G(rain(-34, -36, 70, 20, 9, 7), brolly(0, 8, 0.66, C.lilac, -8), leafOf(-26, 28, 1, '#e0663a', 40), leafOf(26, 30, 0.9, '#f2c94c', -30))],
+  ['decembre', '#cfe2f3', () => G(fir(0, 36, 76, '#3d8f63'), ...[[-8, -8, C.coral], [7, 2, C.sun], [-12, 16, C.sea], [12, 20, C.coral], [0, 12, C.sun]].map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="3.8" className="f" fill={c as string} />), <path d="M0 -48L3.6 -40L12 -39L6 -33L7.6 -25L0 -29L-7.6 -25L-6 -33L-12 -39L-3.6 -40Z" className="f" fill={C.sun} />)],
+];
+export const Roue = () => G(
+  ...ICON.map(([id, c, art], i) => { const a = ((i * 30 + 15) * Math.PI) / 180; return <It key={id} id={id}>{slice(i, c)}<g transform={`translate(${n1(X + 176 * Math.sin(a))} ${n1(Y - 176 * Math.cos(a))}) scale(.96)`}>{art()}</g></It>; }),
+  <It id="annee"><circle cx={X} cy={Y} r={R0 - 6} className="f" fill={W} />{[[0, '#8fb8dc'], [1, '#8fcf6e'], [2, C.sun], [3, '#ee8a35']].map(([q, c]) => { const a = -30 + +q * 90; return <path key={q} d={`M${at(50, a)}L${at(70, a)}A70 70 0 0 1 ${at(70, a + 90)}L${at(50, a + 90)}A50 50 0 0 0 ${at(50, a)}Z`} className="f" fill={c as string} />; })}<circle cx={X} cy={Y} r="50" className="f" fill="#fff3d9" />{line(Array.from({ length: 12 }, (_, i) => `M${at(42, i * 30)}L${at(47, i * 30)}`).join(''), 2)}</It>,
+  <It id="mois"><path d={`M${at(-20, 135)}L${at(11, 52)}L${at(96, 135)}L${at(11, 218)}Z`} className="f" fill={C.coral} /><circle cx={X} cy={Y} r="8" className="f" fill={W} /></It>,
+);

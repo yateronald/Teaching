@@ -1,0 +1,79 @@
+/* ── A room: a picture under the border, up to both edges, and a label under it ── */
+.mq-page.mq-room { padding-top: 0 !important; }
+.mq-room-art { flex: none; position: relative; margin: 0 -2.5em; overflow: hidden; background: var(--stage); } .is-single .mq-room-art { margin: 0 -1.5em; }
+.mq-room-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bk-room .mq-thing { position: absolute; padding: 0; background: none; display: block; color: #2a1538; }
+.mq-thing > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+/* It turns round: the front gets as thin as a sheet of paper, then the back comes */
+.mq-thing .mq-side { transform-box: view-box; transform-origin: 50% 0; transition: transform .17s ease-in; } .mq-thing .is-b { transform: scaleX(0); } .mq-thing .is-a { transition: transform .17s ease-out .17s; }
+.mq-thing.is-turned .is-a { transform: scaleX(0); transition: transform .17s ease-in; } .mq-thing.is-turned .is-b { transform: none; transition: transform .17s ease-out .17s; }
+.is-still .mq-thing .mq-side { transition: none !important; }
+.mq-thing > span { position: absolute; z-index: 1; left: 50%; bottom: 0; translate: -50% 0; box-sizing: border-box; padding: .1em .55em .18em .75em; background: var(--ivory); font: 700 .78em/1.35 var(--bk-serif) !important; white-space: nowrap; clip-path: polygon(.4em 0, 100% 0, 100% 100%, .4em 100%, 0 50%); }
+/* Five names side by side: every second one hangs a little lower */
+.mq-room-art .mq-thing:nth-of-type(even) > span { bottom: -1.55em; }
+.mq-thing.is-turned > span { background: #b5efe0; color: #0b4d45; } .bk-room .mq-thing:hover > span { background: var(--blush); } .bk-room .mq-thing.is-turned:hover > span { background: #d9fff5; }
+.mq-thing.is-here > span { outline: 2px solid var(--ivory); outline-offset: 0; clip-path: none; }
+.mq-room-foot { flex: 1; min-height: 0; padding-top: .9em; display: flex; flex-direction: column; }
+/* Nobody has touched anything yet */
+.mq-room-ask { flex: 1; display: grid; grid-template-columns: 1fr 9.6em; grid-template-rows: auto auto 1fr; column-gap: 1em; min-height: 0; margin-bottom: -3.3em; } .is-single .mq-room-ask { margin-bottom: -2.9em; grid-template-columns: 1fr 7.4em; }
+.mq-room-ask h3 { font-size: 1.95em; line-height: 1.05; grid-column: 1; } .mq-room-en { grid-column: 1; font-size: .92em; line-height: 1.42; margin-top: .4em !important; color: var(--ink-2); text-wrap: pretty; }
+.mq-room-touch { grid-column: 1; grid-row: 3; margin-top: .75em !important; font: 500 1.4em/1.12 var(--bk-hand) !important; color: var(--tone); text-wrap: balance; }
+.mq-room-ask .mq-bust { grid-column: 2; grid-row: 1 / 4; align-self: end; width: 118%; margin: 0 -18% 0 0; display: block; } .is-left .mq-room-ask .mq-bust { margin-right: -10%; }
+/* On a phone: the text over the whole width, and somebody large under it */
+.is-single .mq-room-ask { grid-template-columns: 1fr 13em; column-gap: .4em; } .is-single .mq-room-ask :is(h3, .mq-room-en) { grid-column: 1 / -1; } .is-single .mq-room-ask .mq-bust { grid-row: 3; width: 104%; max-height: 100%; margin: 0 -4% 0 0; } .is-single .mq-room-touch { margin-top: 1.3em !important; }
+.is-single .mq-room .is-edge-l > span { translate: calc(-50% + .75em) 0; } .is-single .mq-room .is-edge-r > span { translate: calc(-50% - .6em) 0; }
+/* The label of a word, as in a museum */
+.mq-label h4 { font-size: 1.9em; line-height: 1.08; } .mq-label .mq-word-like { margin-top: .3em !important; }
+.mq-label .mq-word-means { margin-bottom: .35em !important; } .mq-label-other { margin-top: .6em; }
+.mq-label .mq-word-note { margin-top: .5em !important; }
+@media (prefers-reduced-motion: no-preference) { .mq-label { animation: mq-label .26s ease-out; } } @keyframes mq-label { from { transform: translateY(.6em); } }
+
+/* ── A page for one word ── */
+.mq-page.mq-poster { padding-top: 0 !important; }
+.mq-poster-art { flex: 1 1 auto; min-height: 13em; position: relative; margin: 0 -2.5em; background: var(--stage); overflow: hidden; } .is-single .mq-poster-art { margin: 0 -1.5em; }
+/* As wide as the page, standing on the foot of its frame: what is too high goes under the border */
+.mq-poster-art svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; overflow: visible; }
+.mq-poster-big { position: absolute; left: 2em; right: 2em; top: 3.3em; height: 3.6em; display: grid; place-items: center; pointer-events: none; } .mq-poster-big svg { height: 100%; width: auto; max-width: 100%; display: block; overflow: visible; }
+.mq-poster-text { flex: none; padding-top: .8em; } .mq-poster-text h4 { font-size: 1.7em; line-height: 1.08; } .mq-poster-text .mq-word-like { margin-top: .2em !important; } .mq-poster-text .mq-word-other { margin-top: .5em !important; padding-top: .45em !important; border-top: 1px dashed var(--line-3); } .mq-poster-text .mq-word-note { margin-top: .4em !important; }
+
+/* ── The small words, each with its small mask ── */
+.mq-list ul { list-style: none; margin-top: .7em; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.mq-list li { display: grid; grid-template-columns: 2.5em 1.25fr 1fr; column-gap: .7em; padding: .42em 0 .44em; border-top: 1px solid var(--line-2); } .mq-list li:first-child { border-top: 2px solid var(--stage); }
+.mq-list .mq-sign { width: 2.6em; margin-top: .1em; } .mq-list h4 { font-size: 1.2em; line-height: 1.12; } .mq-list h4 .mq-say { font-size: .78em; }
+.bk-room .mq-list-means { font: 700 .88em/1.3 'Plus Jakarta Sans', sans-serif !important; color: var(--true); } .mq-list-ex { font-size: .82em; line-height: 1.36; color: var(--ink-2); margin-top: .12em !important; text-wrap: pretty; } .mq-list-ex i { font-size: 1.06em; color: var(--ink); }
+.mq-list-other > i { display: block; font: italic 400 .88em/1.3 var(--bk-serif); color: var(--tone); } .mq-list-other > b { display: block; font: 700 1em/1.22 var(--bk-serif) !important; } .mq-list-other small { display: block; font-size: .78em; line-height: 1.36; color: var(--ink-2); margin-top: .22em; text-wrap: pretty; }
+.is-single .mq-list li { grid-template-columns: 2.2em 1.2fr 1fr; column-gap: .55em; } .is-single .mq-list .mq-sign { width: 2.3em; }
+
+/* The other half, with its mask on a stick */
+.mq-back .mq-head { position: relative; padding-right: 5.4em; } .mq-back-pic { position: absolute; right: 0; top: -.5em; width: 4.9em; height: 5.9em; }
+
+/* The buffet: the cloche goes up, and stays in the air */
+.is-cloches .mq-thing .mq-side.is-b { transform: none; } .is-cloches .mq-thing .mq-side.is-a { transition: transform .45s cubic-bezier(.3, .9, .4, 1.15); } .is-cloches .mq-thing.is-turned .mq-side.is-a { transform: translateY(-74px); }
+.bk-room .is-cloches .mq-thing > span { background: var(--tone); color: #fff4e6; bottom: -.9em; } .bk-room .is-cloches .mq-thing:nth-of-type(even) > span { bottom: -2.5em; } .bk-room .is-cloches .mq-thing:hover > span { background: var(--stage); } .bk-room .is-cloches .mq-thing.is-turned > span { background: #0b6a5f; color: #fff; }
+
+/* The study: the front of the drawer folds down on its hinge */
+.is-drawers .mq-thing .mq-side.is-b { transform: none; } .is-drawers .mq-thing .mq-side.is-a { transform-origin: 50% 97%; transition: transform .38s cubic-bezier(.4, 0, .3, 1); } .is-drawers .mq-thing.is-turned .mq-side.is-a { transform: scaleY(.09); }
+.bk-room .is-drawers .mq-thing > span, .bk-room .is-drawers .mq-thing:nth-of-type(even) > span { bottom: -1.15em; }
+
+/* The ball: a skirt turns, and stops on the truth */
+.bk-room .is-dance .mq-thing > span, .bk-room .is-dance .mq-thing:nth-of-type(even) > span { bottom: .2em; }
+.is-dance .mq-thing .mq-side { transform-origin: 50% 50%; } .is-dance .mq-thing .is-b { transform: rotate(-150deg) scale(0); } .is-dance .mq-thing.is-turned .is-a { transform: rotate(150deg) scale(0); } .is-dance .mq-thing.is-turned .is-b { transform: none; }
+.bk-room .is-clocks .mq-thing > span, .bk-room .is-clocks .mq-thing:nth-of-type(even) > span { bottom: -.2em; }
+
+/* The gallery: two halves on one label, the friend and the mask */
+.bk-room .is-medals .mq-thing > span, .bk-room .is-medals .mq-thing:nth-of-type(even) > span { bottom: -.35em; }
+.mq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3em; margin-top: .6em; } .mq-two > div { padding-top: .45em; border-top: .2em solid #7e93ab; } .mq-two > .is-mask { border-color: #c2245f; }
+.mq-two .mq-two-h { font: 500 1.16em/1 var(--bk-hand) !important; color: #44566f; } .mq-two .is-mask .mq-two-h { color: #a81a50; } .bk-room .mq-two .mq-word-means { font-size: 1.02em !important; margin: .28em 0 .3em !important; color: #3a4b63; } .bk-room .mq-two .is-mask .mq-word-means { color: var(--true); }
+/* The hall of mirrors */
+.bk-room .is-mirrors .mq-thing > span, .bk-room .is-mirrors .mq-thing:nth-of-type(even) > span { bottom: -.3em; }
+
+/* The river: ten boats, two flags */
+.bk-room .is-boats .mq-thing > span, .bk-room .is-boats .mq-thing:nth-of-type(even) > span { bottom: -.55em; }
+.bk-room .mq-two.is-banks > div { border-color: #ffb454; } .bk-room .mq-two.is-banks > .is-mask { border-color: #2f62b8; } .bk-room .mq-two.is-banks .mq-two-h { color: #8a4b05; } .bk-room .mq-two.is-banks .is-mask .mq-two-h { color: #1d4d9e; }
+
+/* The windows of midnight: the blind goes up */
+.is-windows .mq-thing .mq-side { transform-origin: 50% 8%; } .is-windows .mq-thing .mq-side.is-b { transform: none; visibility: hidden; } .is-windows .mq-thing.is-turned .mq-side.is-b { visibility: visible; } .is-windows .mq-thing.is-turned .mq-side.is-a { transform: scaleY(0); transition: transform .32s cubic-bezier(.5, 0, .3, 1); }
+.bk-room .is-windows .mq-thing > span, .bk-room .is-windows .mq-thing:nth-of-type(even) > span { bottom: -.7em; }
+
+/* The true friends, on the shelf and on the table of the breakfast */
+.bk-room .is-friends .mq-thing > span, .bk-room .is-friends .mq-thing:nth-of-type(even) > span { bottom: -.9em; }

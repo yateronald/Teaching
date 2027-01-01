@@ -1,0 +1,117 @@
+// 6. La salle des verbes.
+import { back, by, chapter, ex, fin, game, list, open, poster, room, s, scene, t, w } from './make';
+
+export const bal = chapter('bal',
+  open('Dans la salle des verbes, on se trompe de partenaire.', 'In the hall of verbs, everybody has the wrong partner.', [
+    'Verbs that lie: *prétendre, crier, user*…',
+    'The right partners: *faire semblant, pleurer*…',
+    'Why *passer un examen* is not enough',
+  ]),
+  room('valse-1', {
+    kind: 'dance', side: 0, who: 'fatou', fr: 'Vu du plafond', en: 'From up here, one sees who dances with whom. In the middle of each skirt, there is what the English eye expects.',
+    ask: 'Touch a skirt to make it turn.',
+    list: [
+      w('pretendre', 'prétendre', 'to pretend', 'to claim', s('Il **prétend** parler huit langues.', 'He claims to speak eight languages.', 'm'), 'to pretend', 'faire semblant', t('Elle **fait semblant** de dormir.', 'She’s pretending to be asleep.'), 'It says: he says so, and I have my doubts. *Un prétendant* claims a throne, or a hand.'),
+      w('supporter', 'supporter', 'to support', 'to bear, to put up with', s('Je ne **supporte** pas le bruit.', 'I can’t stand noise.'), 'to support', 'soutenir', t('Ses amis l’ont **soutenue**.', 'Her friends supported her.'), 'A wall *supporte* a roof, and fans *supportent* a team: there, it is a friend.', { kind: 'half', v: 'm' }),
+      w('achever', 'achever', 'to achieve', 'to finish, to complete', s('Les maçons **achèvent** le toit.', 'The builders are finishing the roof.'), 'to achieve', 'réussir, atteindre', t('Elle a **atteint** son but.', 'She has achieved her goal.'), 'Careful: *achever* an animal is to finish it off.'),
+      w('introduire', 'introduire', 'to introduce', 'to insert, to put in', s('**Introduisez** une pièce dans la fente.', 'Insert a coin in the slot.', 'm'), 'to introduce somebody', 'présenter', t('Je vous **présente** ma sœur.', 'Let me introduce my sister.'), 'With a law, a fashion or an idea, it is a friend. With your sister, it is not.', { kind: 'half' }),
+      w('realiser', 'réaliser', 'to realize', 'to make, to carry out', s('Elle a **réalisé** trois films.', 'She has directed three films.'), 'to realize', 'se rendre compte', t('Je me suis **rendu compte** de mon erreur.', 'I realized my mistake.'), 'For to realize, *réaliser* is in the dictionaries now. Careful writers still avoid it.', { kind: 'half', v: 'm' }),
+    ],
+  }),
+  room('valse-2', {
+    kind: 'dance', side: 1, who: 'olive', fr: 'Les danseurs fatigués', en: 'These five have been dancing with the wrong partner for years. Nobody has dared to tell them.',
+    ask: 'Tell them.',
+    list: [
+      w('ignorer', 'ignorer', 'to ignore', 'not to know', s('J’**ignore** son nom.', 'I don’t know his name.', 'm'), 'to ignore advice', 'ne pas tenir compte de', t('Il n’a pas **tenu compte** de mes conseils.', 'He ignored my advice.'), 'To ignore a person is the same in both languages: *Elle m’a ignoré toute la soirée.*', { kind: 'half' }),
+      w('crier', 'crier', 'to cry', 'to shout', s('Ne **criez** pas, le bébé dort !', 'Don’t shout, the baby’s asleep!'), 'to cry', 'pleurer', t('Pourquoi est-ce que tu **pleures** ?', 'Why are you crying?'), 'English has kept the old sense too: a cry for help.', { kind: 'half', v: 'm' }),
+      w('quitter', 'quitter', 'to quit', 'to leave', s('Elle a **quitté** Paris hier soir.', 'She left Paris last night.', 'm'), 'to quit smoking', 'arrêter de fumer', t('J’ai **arrêté** de fumer.', 'I’ve quit smoking.'), 'It needs a place or a person after it, except on the phone: *Ne quittez pas !*, hold the line. To quit a job is *quitter son travail*.', { kind: 'half' }),
+      w('user', 'user', 'to use', 'to wear out', s('Il **use** deux paires de chaussures par an.', 'He wears out two pairs of shoes a year.'), 'to use', 'utiliser', t('Je peux **utiliser** ton téléphone ?', 'Can I use your phone?'), 'With *de*, it is a friend in evening dress: *user de son charme*.', { kind: 'half', v: 'm' }),
+      w('travailler', 'travailler', 'to travel', 'to work', s('Ils **travaillent** même le dimanche.', 'They even work on Sundays.'), 'to travel', 'voyager', t('J’aimerais **voyager** en Asie.', 'I’d like to travel in Asia.'), 'The two were one word. In the Middle Ages, a journey was hard work.', { v: 'm' }),
+    ],
+  }),
+  poster('concours', '', w('passer', 'passer un examen', 'to pass an exam', 'to take an exam', s('Elle **passe** son examen demain matin.', 'She’s taking her exam tomorrow morning.', 'm'), 'to pass an exam', 'réussir', t('J’ai **réussi** mon examen !', 'I’ve passed my exam!'), 'To fail is *rater*, or *échouer à*. Salt and time, on the other hand, one does pass: *Passe-moi le sel.*')),
+  ex('message', 'shout', { kind: 'spot', title: 'Olive’s postcard', how: 'Olive writes in French, and thinks in English. Four verbs have the wrong partner: touch them.', mistakes: 4, miss: 'Four verbs do not say what Olive means.', text: [
+    'Chère Rose, quel bal ! Barnabé m’a [introduite=>présentée|To introduce a person: *présenter*. *Introduire* is for coins and keys.] à tous ses amis.',
+    'Le colonel (prétend|It is right: he claims it, and she does not believe him.) qu’il sait danser. C’est faux : il a (usé|It is right: he has worn them out.) mes chaussures en une soirée.',
+    'M. Renard n’aime pas danser. Il a [prétendu=>fait semblant|To pretend: *faire semblant*. *Prétendre* is to claim.] de dormir.',
+    'Et quelqu’un [criait=>pleurait|With so many handkerchiefs, he was crying: *pleurer*. *Crier* is to shout.] derrière un rideau, avec trois mouchoirs.',
+    'Je t’embrasse. Je [travaille=>voyage|On a night train, she travels: *voyager*. *Travailler* is to work.] demain par le train de nuit.',
+  ] }),
+  scene('danse', { fr: 'Je ne le supporte plus', en: 'Olive has left the dance floor, with one shoe in her hand. Somebody is listening.', pic: 'danse', lines: [
+    by('fatou', 'Vous ne dansez plus avec Barnabé ?', 'Aren’t you dancing with Barnabé any more?', 'smile'),
+    by('olive', 'Non ! Je ne le **supporte** plus.', 'No! I can’t support him any longer.', 'doubt'),
+    by('fatou', 'Oh ! Qu’est-ce qu’il vous a fait ?', 'Oh! What has he done to you?', 'oh'),
+    by('olive', 'Rien. Il s’est endormi sur mon épaule. Il est lourd !', 'Nothing. He fell asleep on my shoulder. He’s heavy!', 'smile'),
+    by('fatou', 'Ah ! Vous ne pouvez plus le **porter**. Supporter, c’est autre chose.', 'Oh! You can’t hold him up any more. “Supporter” is another thing.', 'laugh'),
+    by('barnabe', 'Et moi qui **pleurais** derrière le rideau !', 'And there was I, crying behind the curtain!', 'oh'),
+  ] }),
+  ex('farandole', 'conga', { kind: 'match', title: 'Everybody in line', how: 'Tie each verb to its true partner.', en: true, start: 'Start on the left, with the French.', pairs: [
+    { left: 'prétendre', right: 'to claim', why: 'To pretend is *faire semblant*.' },
+    { left: 'achever', right: 'to finish', why: 'To achieve is *réussir*, or *atteindre un but*.' },
+    { left: 'crier', right: 'to shout', why: 'To cry is *pleurer*.' },
+    { left: 'user', right: 'to wear out', why: 'To use is *utiliser*.' },
+    { left: 'supporter', right: 'to put up with', why: 'To support is *soutenir*.' },
+    { left: 'décevoir', right: 'to disappoint', why: 'To deceive is *tromper*.' },
+  ] }),
+  list('banquette', 'Sur la banquette', 'Seven more verbs, waiting for somebody to ask them to dance.',
+    w('decevoir', 'décevoir', 'to deceive', 'to disappoint', t('Le film nous a **déçus**.', 'The film disappointed us.'), 'to deceive', 'tromper', undefined, 'He is disappointed: *il est déçu*.', { v: 'm' }),
+    w('blesser', 'blesser', 'to bless', 'to hurt, to injure', t('Il s’est **blessé** au genou.', 'He has hurt his knee.'), 'to bless', 'bénir', undefined, 'Feelings too: *ses mots m’ont blessé*.'),
+    w('controler', 'contrôler', 'to control', 'to check', t('On **contrôle** les billets.', 'They’re checking the tickets.'), 'to control', 'maîtriser', undefined, 'For to control, it is heard more and more.', { kind: 'half', v: 'm' }),
+    w('dresser', 'dresser', 'to dress', 'to train; to put up', t('Elle **dresse** des chiens.', 'She trains dogs.'), 'to dress', 's’habiller', undefined, '*Dresser la table* is to lay it, with care.'),
+    w('hurler', 'hurler', 'to hurl', 'to yell, to howl', t('Le vent **hurlait** dans la nuit.', 'The wind was howling in the night.'), 'to hurl', 'lancer', undefined, '', { v: 'm' }),
+    w('disposer', 'disposer de', 'to dispose of', 'to have, at one’s disposal', t('Vous **disposez** d’une heure.', 'You have an hour.'), 'to dispose of', 'se débarrasser de', undefined, 'The opposite, or nearly.'),
+    w('labourer', 'labourer', 'to labour', 'to plough', t('Le tracteur **laboure** le champ.', 'The tractor is ploughing the field.'), 'to labour', 'peiner', undefined, '', { v: 'm' }),
+  ),
+  ex('film', 'film', { kind: 'order', title: 'Scene three, take four', how: 'Touch the words in the right order.', items: [
+    { words: ['Elle', 'a', 'réalisé', 'son', 'premier', 'film.'], en: 'She has directed her first film.', why: '*Réaliser un film*: to direct it.' },
+    { words: ['Il', 'fait', 'semblant', 'de', 'dormir.'], en: 'He’s pretending to be asleep.', why: '*Faire semblant de*, and the verb in the infinitive.' },
+    { words: ['Je', 'ne', 'supporte', 'plus', 'ce', 'bruit.'], en: 'I can’t stand this noise any more.', why: '*Ne… plus* goes round the verb.' },
+  ] }),
+  ex('telephone', 'leave', { kind: 'fill', title: 'Hold the line', how: 'Put the words back where they belong. Some are not needed.', items: [
+    { text: ['— Allô ? Je voudrais parler à Mme Citron.', '— Ne [quittez] pas, je regarde… Désolé, elle est déjà [partie].', '— Vous savez où elle est ?', '— Je l’[ignore], monsieur.', '— C’est très urgent !', '— Ne [criez] pas, je vous entends très bien.'], en: ['Hello? I’d like to speak to Mrs Citron.', 'Hold the line, I’ll have a look… I’m sorry, she has already left.', 'Do you know where she is?', 'I don’t know, sir.', 'It’s very urgent!', 'Don’t shout, I can hear you very well.'], extra: ['pleurez'] },
+    { text: ['— Regarde mes chaussures : elles sont [usées].', '— Normal, tu [travailles] debout. Va voir le cordonnier !'], en: ['Look at my shoes: they’re worn out.', 'Of course, you work standing up. Go and see the shoemaker!'], extra: ['voyages', 'utilisées'] },
+  ] }),
+  back('retour', { fr: 'Le bon partenaire', en: 'The English verb is looking for its French partner.', pic: 'coeur', rows: [
+    ['to pretend', 'faire semblant'], ['to support', 'soutenir'], ['to introduce somebody', 'présenter'], ['to realize', 'se rendre compte'], ['to cry', 'pleurer'],
+    ['to use', 'utiliser'], ['to travel', 'voyager'], ['to deceive', 'tromper'], ['to bless', 'bénir'], ['to pass an exam', 'réussir un examen'],
+  ] }),
+  game('partenaires', 'swap', 'Changez de partenaire !', 'Four sentences, and the verbs have all moved. Touch two couples: they exchange their verbs.', 4, { rounds: [
+    { start: [1, 0, 3, 2], items: [
+      { fr: 'Elle ___ dans une banque, du lundi au vendredi.', verb: 'travaille', why: '*Travailler*: to work.' },
+      { fr: 'Il ___ en Italie, avec une petite valise.', verb: 'voyage', why: '*Voyager*: to travel.' },
+      { fr: 'Le bébé ___, il a perdu son ours.', verb: 'pleure', why: '*Pleurer*: to cry.' },
+      { fr: 'Elle ___ « Au feu ! » par la fenêtre.', verb: 'crie', why: '*Crier*: to shout.' },
+    ] },
+    { start: [2, 3, 1, 0], items: [
+      { fr: 'Il ne ___ pas le bruit.', verb: 'supporte', why: '*Supporter*: to put up with.' },
+      { fr: 'Sa famille le ___ dans ses projets.', verb: 'soutient', why: '*Soutenir*: to support.' },
+      { fr: 'Elle ___ de fumer lundi.', verb: 'arrête', why: '*Arrêter de*: to quit, to stop.' },
+      { fr: 'Le train ___ la gare à midi.', verb: 'quitte', why: '*Quitter*: to leave, with a place after it.' },
+    ] },
+    { start: [1, 2, 3, 0], items: [
+      { fr: 'Elle ___ avoir cent ans. Personne ne la croit.', verb: 'prétend', why: '*Prétendre*: to claim.' },
+      { fr: 'Il ___ de dormir, mais il écoute.', verb: 'fait semblant', why: '*Faire semblant de*: to pretend.' },
+      { fr: 'Elle ___ son troisième film.', verb: 'réalise', why: '*Réaliser*: to direct, to make.' },
+      { fr: 'Il se ___ de son erreur.', verb: 'rend compte', why: '*Se rendre compte de*: to realize.' },
+    ] },
+    { start: [3, 0, 1, 2], items: [
+      { fr: 'À force de danser, il ___ ses chaussures.', verb: 'use', why: '*User*: to wear out.' },
+      { fr: 'Pour écrire, elle ___ un crayon rose.', verb: 'utilise', why: '*Utiliser*: to use.' },
+      { fr: 'Barnabé ___ Olive à ses amis.', verb: 'présente', why: '*Présenter*: to introduce somebody.' },
+      { fr: 'Elle ___ la clé dans la serrure.', verb: 'introduit', why: '*Introduire*: to insert.' },
+    ] },
+  ] }),
+  ex('mur', 'bricks', { kind: 'type', title: 'The last bricks', how: 'Complete with the French verb for the word in brackets.', items: [
+    { q: 'Ma sœur ___ : on lui a volé son vélo.', verb: 'is crying', answers: ['pleure'], why: '*Pleurer*. *Crier* would wake up the street.' },
+    { q: 'Je peux ___ ton ordinateur ?', verb: 'use', answers: ['utiliser'], why: '*Utiliser*. *User* would wear it out.' },
+    { q: 'Je voudrais ___ autour du monde.', verb: 'travel', answers: ['voyager'], why: '*Voyager*. *Travailler* is less fun.' },
+    { q: 'Le bébé dort, ne ___ pas !', verb: 'shout, with vous', answers: ['criez'], why: '*Crier*, with *vous*: *ne criez pas*.' },
+    { q: 'Bravo, tu as ___ ton examen !', verb: 'passed', answers: ['réussi', 'eu'], why: '*Réussir*. *Passé* would only say that it is over.' },
+  ] }),
+  ex('cordonnier', 'shoes', { kind: 'choose', title: 'At the shoemaker’s', how: 'He talks while he works. What is he saying?', items: [
+    { q: '« Mon fils passe son permis demain. »', options: [{ text: 'His son has passed his driving test.', why: 'Not yet. That would be *il a eu son permis*.' }, { text: 'His son is taking his driving test.', why: '*Passer* is to take. We shall know tomorrow.', ok: true }, { text: 'His son is giving back his licence.', why: 'That would be *il rend son permis*.' }] },
+    { q: '« Sa réponse m’a déçu. »', options: [{ text: 'He expected something better.', why: '*Décevoir*: to disappoint.', ok: true }, { text: 'Somebody has lied to him.', why: 'That would be *m’a trompé*.' }, { text: 'He has not received an answer.', why: 'He has, and he does not like it.' }] },
+    { q: '« J’ignore d’où vient ce trou. »', options: [{ text: 'He does not know where the hole comes from.', why: '*Ignorer*: not to know.', ok: true }, { text: 'He does not want to speak of the hole.', why: 'He would, if he knew.' }, { text: 'He does not think that the hole matters.', why: 'It does. That is why he is mending it.' }] },
+  ] }),
+  fin,
+);

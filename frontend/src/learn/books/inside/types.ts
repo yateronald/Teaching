@@ -16,13 +16,19 @@ import type { ComponentType } from 'react';
  * k6: the bright ones of the children's book. m1 to m4: the seasons of the year in Montréal.
  * v1 to v6: the travel book. x1 to x6: the expressions. f1 to f6: the book on speaking.
  * g1 to g6: the code of grammar. n1 to n6: the synonyms. c1 to c6: the opposites. h1 to h6: the homonyms.
+ * e1 to e6: listening and reading for the TCF. q1 to q6: the false friends. w1 to w6: the thousand words. j1 to j6: the office. o1 to o6: the kitchen.
  */
 export type Ink = 'past' | 'now' | 'next' | 'if' | 't1' | 't2' | 't3' | 'ref' | 'k1' | 'k2' | 'k3' | 'k4' | 'k5' | 'k6' | 'm1' | 'm2' | 'm3' | 'm4'
   | 'v1' | 'v2' | 'v3' | 'v4' | 'v5' | 'v6' | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6' | 'f1' | 'f2' | 'f3' | 'f4' | 'f5' | 'f6'
   | 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6'
   | 'n1' | 'n2' | 'n3' | 'n4' | 'n5' | 'n6'
   | 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6'
-  | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  | 'e1' | 'e2' | 'e3' | 'e4' | 'e5' | 'e6'
+  | 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'q6'
+  | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6'
+  | 'j1' | 'j2' | 'j3' | 'j4' | 'j5' | 'j6'
+  | 'o1' | 'o2' | 'o3' | 'o4' | 'o5' | 'o6';
 
 export interface Chapter {
   id: string;

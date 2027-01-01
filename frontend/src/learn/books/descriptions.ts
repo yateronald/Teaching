@@ -22,12 +22,298 @@ export const ABOUT_ID = 'about';
 export const LIBRARY_SEO: Pick<BookAbout, 'title' | 'description'> = {
   title: { en: 'French books to read online: interactive, with exercises', fr: 'Livres interactifs pour apprendre le français en ligne' },
   description: {
-    en: 'Interactive books to learn French online: beginners, travel, grammar, synonyms, opposites, homonyms, the tenses, speaking, TCF Canada and a book for children.',
-    fr: 'Livres interactifs pour apprendre le français en ligne : débutants, voyage, grammaire, synonymes, contraires, homonymes, temps, oral, TCF Canada, enfants.',
+    en: 'Interactive books to learn French online: first words, travel, work, cooking, grammar, false friends, the tenses, speaking, TCF Canada and children.',
+    fr: 'Livres interactifs pour apprendre le français en ligne : premiers mots, voyage, travail, cuisine, grammaire, faux amis, temps, oral, TCF Canada, enfants.',
   },
 };
 
 export const ABOUT: Record<string, BookAbout> = {
+  'tcf-canada-comprehension': {
+    title: {
+      en: 'TCF Canada listening and reading book, with mock tests',
+      fr: 'TCF Canada : compréhension orale et écrite, examens blancs',
+    },
+    description: {
+      en: 'Prepare for the TCF Canada listening and reading tests: 188 questions, every answer explained, eight traps to avoid, two full mock tests, a 30-day plan.',
+      fr: 'Préparez la compréhension orale et écrite du TCF Canada : 188 questions expliquées, huit pièges à éviter, deux examens blancs et un programme de 30 jours.',
+    },
+    level: ['A2 to C1', 'A2 à C1', 'A2 से C1', 'A2 ਤੋਂ C1'],
+    text: [
+      [
+        'The listening test lasts thirty-five minutes and the reading test sixty. Each has thirty-nine questions, which grow harder as they go; there are four answers to choose from, and only one is right. Each recording is heard once. A wrong answer takes no points away. The book begins with these rules, and with the table that turns a score into an NCLC level, as the Government of Canada showed it in October 2026.',
+        'La compréhension orale dure trente-cinq minutes, la compréhension écrite soixante. Chacune compte trente-neuf questions, de plus en plus difficiles, avec quatre réponses dont une seule est bonne. Chaque enregistrement ne s’entend qu’une fois. Une mauvaise réponse ne retire aucun point. Le livre commence par ces règles, et par le tableau qui transforme un score en niveau NCLC, tel que le gouvernement du Canada le présentait en octobre 2026.',
+        'सुनने की परीक्षा पैंतीस मिनट की होती है और पढ़ने की साठ मिनट की। हर एक में उनतालीस सवाल होते हैं, जो आगे बढ़ते-बढ़ते कठिन होते जाते हैं; चार जवाबों में से चुनना होता है, और सही बस एक होता है। हर रिकॉर्डिंग एक ही बार सुनाई जाती है। ग़लत जवाब पर कोई अंक नहीं कटता। किताब इन्हीं नियमों से शुरू होती है, और उस तालिका से जो अंकों को NCLC स्तर में बदलती है, जैसी कनाडा सरकार ने अक्टूबर 2026 में दिखाई थी।',
+        'ਸੁਣਨ ਦੀ ਪ੍ਰੀਖਿਆ ਪੈਂਤੀ ਮਿੰਟਾਂ ਦੀ ਹੁੰਦੀ ਹੈ ਅਤੇ ਪੜ੍ਹਨ ਦੀ ਸੱਠ ਮਿੰਟਾਂ ਦੀ। ਹਰ ਇੱਕ ਵਿੱਚ ਉਨਤਾਲੀ ਸਵਾਲ ਹੁੰਦੇ ਹਨ, ਜੋ ਅੱਗੇ ਵਧਦੇ-ਵਧਦੇ ਔਖੇ ਹੁੰਦੇ ਜਾਂਦੇ ਹਨ; ਚਾਰ ਜਵਾਬਾਂ ਵਿੱਚੋਂ ਚੁਣਨਾ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਸਹੀ ਸਿਰਫ਼ ਇੱਕ ਹੁੰਦਾ ਹੈ। ਹਰ ਰਿਕਾਰਡਿੰਗ ਇੱਕੋ ਵਾਰ ਸੁਣਾਈ ਜਾਂਦੀ ਹੈ। ਗ਼ਲਤ ਜਵਾਬ ਉੱਤੇ ਕੋਈ ਅੰਕ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ। ਕਿਤਾਬ ਇਨ੍ਹਾਂ ਹੀ ਨਿਯਮਾਂ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਉਸ ਸਾਰਣੀ ਨਾਲ ਜੋ ਅੰਕਾਂ ਨੂੰ NCLC ਪੱਧਰ ਵਿੱਚ ਬਦਲਦੀ ਹੈ, ਜਿਵੇਂ ਕੈਨੇਡਾ ਸਰਕਾਰ ਨੇ ਅਕਤੂਬਰ 2026 ਵਿੱਚ ਦਿਖਾਈ ਸੀ।',
+      ],
+      [
+        'Then you train, one kind of document after the other: pictures and short replies, announcements, conversations, the radio, debates; signs, letters, articles, essays. You listen once before you answer, as on the day, and as often as you like afterwards, with the text in front of you. The proof is underlined in the document. And each wrong answer is given its name: the echo that repeats a word, the calendar that gets the day wrong, the half-moon that is only half true. You soon know which of them catches you most often.',
+        'Ensuite, on s’entraîne, un genre de document après l’autre : les images et les répliques, les annonces, les conversations, la radio, les débats ; puis les pancartes, les lettres, les articles, les essais. On écoute une fois avant de répondre, comme le jour de l’examen, puis autant de fois que l’on veut, avec le texte sous les yeux. La preuve est soulignée dans le document. Et chaque mauvaise réponse porte un nom : l’écho, qui répète un mot, le calendrier, qui se trompe de jour, la demi-lune, qui n’est vraie qu’à moitié. On sait vite dans lequel de ces pièges on tombe le plus souvent.',
+        'फिर आप एक-एक तरह के दस्तावेज़ पर अभ्यास करते हैं: तस्वीरें और छोटे जवाब, घोषणाएँ, बातचीत, रेडियो, बहसें; फिर सूचना-पट्ट, चिट्ठियाँ, लेख, निबंध। जवाब देने से पहले आप परीक्षा के दिन की तरह एक ही बार सुनते हैं, और उसके बाद जितनी बार चाहें, लिखे हुए पाठ के साथ। सबूत दस्तावेज़ में रेखांकित होता है। और हर ग़लत जवाब का एक नाम है: गूँज, जो एक शब्द दोहराती है; कैलेंडर, जो दिन ग़लत बताता है; आधा चाँद, जो बस आधा सच है। आप जल्दी जान जाते हैं कि इनमें से किस जाल में आप सबसे ज़्यादा फँसते हैं।',
+        'ਫਿਰ ਤੁਸੀਂ ਇੱਕ-ਇੱਕ ਤਰ੍ਹਾਂ ਦੇ ਦਸਤਾਵੇਜ਼ ਉੱਤੇ ਅਭਿਆਸ ਕਰਦੇ ਹੋ: ਤਸਵੀਰਾਂ ਅਤੇ ਛੋਟੇ ਜਵਾਬ, ਐਲਾਨ, ਗੱਲਬਾਤ, ਰੇਡੀਓ, ਬਹਿਸਾਂ; ਫਿਰ ਸੂਚਨਾ-ਫੱਟੇ, ਚਿੱਠੀਆਂ, ਲੇਖ, ਨਿਬੰਧ। ਜਵਾਬ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਪ੍ਰੀਖਿਆ ਵਾਲੇ ਦਿਨ ਵਾਂਗ ਇੱਕੋ ਵਾਰ ਸੁਣਦੇ ਹੋ, ਅਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਜਿੰਨੀ ਵਾਰ ਚਾਹੋ, ਲਿਖੇ ਹੋਏ ਪਾਠ ਨਾਲ। ਸਬੂਤ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਰੇਖਾਂਕਿਤ ਹੁੰਦਾ ਹੈ। ਅਤੇ ਹਰ ਗ਼ਲਤ ਜਵਾਬ ਦਾ ਇੱਕ ਨਾਂ ਹੈ: ਗੂੰਜ, ਜੋ ਇੱਕ ਸ਼ਬਦ ਦੁਹਰਾਉਂਦੀ ਹੈ; ਕੈਲੰਡਰ, ਜੋ ਦਿਨ ਗ਼ਲਤ ਦੱਸਦਾ ਹੈ; ਅੱਧਾ ਚੰਦ, ਜੋ ਸਿਰਫ਼ ਅੱਧਾ ਸੱਚ ਹੈ। ਤੁਸੀਂ ਛੇਤੀ ਜਾਣ ਜਾਂਦੇ ਹੋ ਕਿ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕਿਸ ਜਾਲ ਵਿੱਚ ਤੁਸੀਂ ਸਭ ਤੋਂ ਵੱਧ ਫਸਦੇ ਹੋ।',
+      ],
+      [
+        'The book ends with a complete mock test of each kind, at full length, to take as an exam or at your own pace, and with a programme of thirty days. The estimates are ours and not official scores; no book can promise a result. The pictures were engraved for this one: where somebody speaks, the lines of the drawing become waves; where somebody reads, they lie straight. And a gold scarf, forgotten on a train on the first page, travels from picture to picture until it comes home.',
+        'Le livre se termine par un examen blanc complet pour chaque épreuve, en conditions réelles ou à votre rythme, et par un programme de trente jours. Les estimations sont les nôtres, pas des scores officiels ; aucun livre ne peut promettre un résultat. Les images ont été gravées pour celui-ci : là où quelqu’un parle, les traits du dessin deviennent des ondes ; là où on lit, ils sont droits. Et une écharpe dorée, oubliée dans un train à la première page, voyage d’image en image jusqu’à ce qu’elle rentre chez elle.',
+        'किताब के अंत में दोनों परीक्षाओं की एक-एक पूरी अभ्यास परीक्षा है, जिसे आप असली परीक्षा की तरह या अपनी रफ़्तार से दे सकते हैं, और तीस दिनों का एक कार्यक्रम भी। अनुमान हमारे अपने हैं, आधिकारिक अंक नहीं; कोई किताब नतीजे का वादा नहीं कर सकती। तस्वीरें इसी किताब के लिए उकेरी गई हैं: जहाँ कोई बोलता है, वहाँ चित्र की रेखाएँ लहरें बन जाती हैं; जहाँ कोई पढ़ता है, वहाँ वे सीधी रहती हैं। और पहले पन्ने पर ट्रेन में भूला हुआ एक सुनहरा स्कार्फ़ तस्वीर-दर-तस्वीर सफ़र करता है, जब तक वह घर नहीं लौट आता।',
+        'ਕਿਤਾਬ ਦੇ ਅੰਤ ਵਿੱਚ ਦੋਵਾਂ ਪ੍ਰੀਖਿਆਵਾਂ ਦੀ ਇੱਕ-ਇੱਕ ਪੂਰੀ ਅਭਿਆਸ ਪ੍ਰੀਖਿਆ ਹੈ, ਜੋ ਤੁਸੀਂ ਅਸਲੀ ਪ੍ਰੀਖਿਆ ਵਾਂਗ ਜਾਂ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਦੇ ਸਕਦੇ ਹੋ, ਅਤੇ ਤੀਹ ਦਿਨਾਂ ਦਾ ਇੱਕ ਪ੍ਰੋਗਰਾਮ ਵੀ। ਅੰਦਾਜ਼ੇ ਸਾਡੇ ਆਪਣੇ ਹਨ, ਸਰਕਾਰੀ ਅੰਕ ਨਹੀਂ; ਕੋਈ ਕਿਤਾਬ ਨਤੀਜੇ ਦਾ ਵਾਅਦਾ ਨਹੀਂ ਕਰ ਸਕਦੀ। ਤਸਵੀਰਾਂ ਇਸੇ ਕਿਤਾਬ ਲਈ ਉੱਕਰੀਆਂ ਗਈਆਂ ਹਨ: ਜਿੱਥੇ ਕੋਈ ਬੋਲਦਾ ਹੈ, ਉੱਥੇ ਚਿੱਤਰ ਦੀਆਂ ਲਕੀਰਾਂ ਲਹਿਰਾਂ ਬਣ ਜਾਂਦੀਆਂ ਹਨ; ਜਿੱਥੇ ਕੋਈ ਪੜ੍ਹਦਾ ਹੈ, ਉੱਥੇ ਉਹ ਸਿੱਧੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ। ਅਤੇ ਪਹਿਲੇ ਪੰਨੇ ਉੱਤੇ ਰੇਲਗੱਡੀ ਵਿੱਚ ਭੁੱਲਿਆ ਇੱਕ ਸੁਨਹਿਰੀ ਸਕਾਰਫ਼ ਤਸਵੀਰ-ਦਰ-ਤਸਵੀਰ ਸਫ਼ਰ ਕਰਦਾ ਹੈ, ਜਦੋਂ ਤੱਕ ਉਹ ਘਰ ਨਹੀਂ ਮੁੜ ਆਉਂਦਾ।',
+      ],
+    ],
+    parts: [
+      {
+        name: ['The two tests', 'Les deux épreuves', 'दोनों परीक्षाएँ', 'ਦੋਵੇਂ ਪ੍ਰੀਖਿਆਵਾਂ'],
+        what: ['How each one goes, five rules that cost nothing, what the questions ask, the NCLC levels, and a first test of ten questions.', 'Leur déroulement, cinq règles qui ne coûtent rien, ce que demandent les questions, les niveaux NCLC et un premier test de dix questions.', 'हर एक कैसे होती है, पाँच नियम जो कुछ नहीं माँगते, सवाल क्या पूछते हैं, NCLC के स्तर, और दस सवालों की पहली जाँच।', 'ਹਰ ਇੱਕ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ, ਪੰਜ ਨਿਯਮ ਜੋ ਕੁਝ ਨਹੀਂ ਮੰਗਦੇ, ਸਵਾਲ ਕੀ ਪੁੱਛਦੇ ਹਨ, NCLC ਦੇ ਪੱਧਰ, ਅਤੇ ਦਸ ਸਵਾਲਾਂ ਦੀ ਪਹਿਲੀ ਜਾਂਚ।'],
+      },
+      {
+        name: ['Listening', 'Écouter', 'सुनना', 'ਸੁਣਨਾ'],
+        what: ['Five chapters, from the picture to the debate: the reply that fits, figures heard once, the moment when somebody changes their mind, news and interviews, irony and what is left unsaid.', 'Cinq chapitres, de l’image au débat : la réplique qui convient, les chiffres entendus une fois, le moment où l’on change d’avis, les informations et les entretiens, l’ironie et les sous-entendus.', 'पाँच अध्याय, तस्वीर से बहस तक: सही जवाब, एक बार सुने गए अंक, वह पल जब कोई अपनी राय बदलता है, समाचार और साक्षात्कार, व्यंग्य और अनकही बातें।', 'ਪੰਜ ਅਧਿਆਇ, ਤਸਵੀਰ ਤੋਂ ਬਹਿਸ ਤੱਕ: ਢੁਕਵਾਂ ਜਵਾਬ, ਇੱਕ ਵਾਰ ਸੁਣੇ ਅੰਕ, ਉਹ ਪਲ ਜਦੋਂ ਕੋਈ ਆਪਣੀ ਰਾਇ ਬਦਲਦਾ ਹੈ, ਖ਼ਬਰਾਂ ਅਤੇ ਇੰਟਰਵਿਊ, ਵਿਅੰਗ ਅਤੇ ਅਣਕਹੀਆਂ ਗੱਲਾਂ।'],
+      },
+      {
+        name: ['Reading', 'Lire', 'पढ़ना', 'ਪੜ੍ਹਨਾ'],
+        what: ['Four chapters, from the sign to the novel: find one fact fast, follow the order of a letter, know who is speaking in an article, spot the word that gives an opinion away.', 'Quatre chapitres, de la pancarte au roman : trouver vite un renseignement, suivre l’ordre d’une lettre, savoir qui parle dans un article, repérer le mot qui trahit une opinion.', 'चार अध्याय, सूचना-पट्ट से उपन्यास तक: जल्दी से एक जानकारी ढूँढना, चिट्ठी का क्रम समझना, लेख में कौन बोल रहा है यह जानना, और वह शब्द पकड़ना जो राय खोल देता है।', 'ਚਾਰ ਅਧਿਆਇ, ਸੂਚਨਾ-ਫੱਟੇ ਤੋਂ ਨਾਵਲ ਤੱਕ: ਛੇਤੀ ਇੱਕ ਜਾਣਕਾਰੀ ਲੱਭਣੀ, ਚਿੱਠੀ ਦਾ ਕ੍ਰਮ ਸਮਝਣਾ, ਲੇਖ ਵਿੱਚ ਕੌਣ ਬੋਲ ਰਿਹਾ ਹੈ ਇਹ ਜਾਣਨਾ, ਅਤੇ ਉਹ ਸ਼ਬਦ ਫੜਨਾ ਜੋ ਰਾਇ ਖੋਲ੍ਹ ਦਿੰਦਾ ਹੈ।'],
+      },
+      {
+        name: ['The eight traps', 'Les huit pièges', 'आठ जाल', 'ਅੱਠ ਜਾਲ'],
+        what: ['Why a wrong answer looks right, how to tell the eight of them apart, and a page that counts your own.', 'Pourquoi une mauvaise réponse a l’air bonne, comment reconnaître les huit pièges, et une page qui compte les vôtres.', 'ग़लत जवाब सही क्यों लगता है, आठों को अलग-अलग कैसे पहचानें, और एक पन्ना जो आपके अपने जाल गिनता है।', 'ਗ਼ਲਤ ਜਵਾਬ ਸਹੀ ਕਿਉਂ ਲੱਗਦਾ ਹੈ, ਅੱਠਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਕਿਵੇਂ ਪਛਾਣੀਏ, ਅਤੇ ਇੱਕ ਪੰਨਾ ਜੋ ਤੁਹਾਡੇ ਆਪਣੇ ਜਾਲ ਗਿਣਦਾ ਹੈ।'],
+      },
+      {
+        name: ['The mock tests', 'Les examens blancs', 'अभ्यास परीक्षाएँ', 'ਅਭਿਆਸ ਪ੍ਰੀਖਿਆਵਾਂ'],
+        what: ['Thirty-nine recordings in thirty-five minutes, thirty-nine documents in sixty, every answer explained, and an estimate from our own scale.', 'Trente-neuf enregistrements en trente-cinq minutes, trente-neuf documents en soixante, toutes les réponses expliquées et une estimation selon notre propre barème.', 'पैंतीस मिनट में उनतालीस रिकॉर्डिंग, साठ मिनट में उनतालीस दस्तावेज़, हर जवाब समझाया हुआ, और हमारे अपने पैमाने से एक अनुमान।', 'ਪੈਂਤੀ ਮਿੰਟਾਂ ਵਿੱਚ ਉਨਤਾਲੀ ਰਿਕਾਰਡਿੰਗਾਂ, ਸੱਠ ਮਿੰਟਾਂ ਵਿੱਚ ਉਨਤਾਲੀ ਦਸਤਾਵੇਜ਼, ਹਰ ਜਵਾਬ ਸਮਝਾਇਆ ਹੋਇਆ, ਅਤੇ ਸਾਡੇ ਆਪਣੇ ਪੈਮਾਨੇ ਨਾਲ ਇੱਕ ਅੰਦਾਜ਼ਾ।'],
+      },
+      {
+        name: ['Thirty days', 'Trente jours', 'तीस दिन', 'ਤੀਹ ਦਿਨ'],
+        what: ['A programme for the last month, the evening before, the morning of the exam, and the distance left to your goal.', 'Le programme du dernier mois, la veille, le matin de l’examen et la distance qui reste jusqu’à votre objectif.', 'आख़िरी महीने का कार्यक्रम, एक शाम पहले, परीक्षा की सुबह, और आपके लक्ष्य तक बची दूरी।', 'ਆਖ਼ਰੀ ਮਹੀਨੇ ਦਾ ਪ੍ਰੋਗਰਾਮ, ਇੱਕ ਸ਼ਾਮ ਪਹਿਲਾਂ, ਪ੍ਰੀਖਿਆ ਦੀ ਸਵੇਰ, ਅਤੇ ਤੁਹਾਡੇ ਟੀਚੇ ਤੱਕ ਬਚੀ ਦੂਰੀ।'],
+      },
+    ],
+    subjects: ['TCF Canada', 'Compréhension orale', 'Compréhension écrite', 'French listening comprehension', 'French reading comprehension'],
+  },
+  'sous-le-masque': {
+    title: {
+      en: 'French false friends: an interactive book of 207 words',
+      fr: 'Faux amis anglais-français : un livre interactif de 207 mots',
+    },
+    description: {
+      en: 'Learn 207 French false friends with pictures, a detective story and 87 exercises and games: librairie, actuellement, assister, and what to say instead.',
+      fr: '207 faux amis anglais-français expliqués en images, avec une enquête et 87 exercices et jeux : librairie, actuellement, assister, et le mot juste.',
+    },
+    level: ['A2 to B2', 'A2 à B2', 'A2 से B2', 'A2 ਤੋਂ B2'],
+    text: [
+      [
+        'Library is not librairie, a lecture is not une lecture, and the French who “assistent” at a concert are not helping anybody. English and French share thousands of words, and most of them can be trusted. The others are a trap precisely because one never thinks of looking them up. This book takes 207 of them and shows each one twice: with its mask, as you imagine it, then without it, as the French see it. And each time it gives you the other half: the right word for what you wanted to say.',
+        '« Library » n’est pas une librairie, « a lecture » n’est pas une lecture, et ceux qui assistent à un concert n’aident personne. L’anglais et le français partagent des milliers de mots, et l’on peut se fier à la plupart. Les autres sont redoutables, justement parce qu’on ne pense pas à les vérifier. Ce livre en a choisi 207 et les montre deux fois : avec leur masque, tels qu’on les imagine, puis sans masque, tels que les Français les comprennent. Et il donne chaque fois l’autre moitié : le mot juste pour ce que vous vouliez dire.',
+        'Library का मतलब librairie नहीं है, lecture का मतलब une lecture नहीं है, और जो फ़्रांसीसी किसी कॉन्सर्ट में “assistent” करते हैं, वे किसी की मदद नहीं कर रहे होते। अंग्रेज़ी और फ़्रेंच में हज़ारों शब्द मिलते-जुलते हैं, और ज़्यादातर पर भरोसा किया जा सकता है। बाक़ी ख़तरनाक हैं, ठीक इसलिए कि हम उन्हें जाँचने की सोचते ही नहीं। यह किताब ऐसे 207 शब्द लेती है और हर एक को दो बार दिखाती है: मुखौटे के साथ, जैसा आप सोचते हैं, और मुखौटे के बिना, जैसा फ़्रांसीसी समझते हैं। और हर बार दूसरा हिस्सा भी देती है: आप जो कहना चाहते थे, उसके लिए सही शब्द।',
+        'Library ਦਾ ਮਤਲਬ librairie ਨਹੀਂ ਹੈ, lecture ਦਾ ਮਤਲਬ une lecture ਨਹੀਂ ਹੈ, ਅਤੇ ਜਿਹੜੇ ਫ਼ਰਾਂਸੀਸੀ ਕਿਸੇ ਕੰਸਰਟ ਵਿੱਚ “assistent” ਕਰਦੇ ਹਨ, ਉਹ ਕਿਸੇ ਦੀ ਮਦਦ ਨਹੀਂ ਕਰ ਰਹੇ ਹੁੰਦੇ। ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਜ਼ਾਰਾਂ ਸ਼ਬਦ ਮਿਲਦੇ-ਜੁਲਦੇ ਹਨ, ਅਤੇ ਬਹੁਤਿਆਂ ਉੱਤੇ ਭਰੋਸਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਬਾਕੀ ਖ਼ਤਰਨਾਕ ਹਨ, ਠੀਕ ਇਸ ਲਈ ਕਿ ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਜਾਂਚਣ ਬਾਰੇ ਸੋਚਦੇ ਹੀ ਨਹੀਂ। ਇਹ ਕਿਤਾਬ ਅਜਿਹੇ 207 ਸ਼ਬਦ ਲੈਂਦੀ ਹੈ ਅਤੇ ਹਰ ਇੱਕ ਨੂੰ ਦੋ ਵਾਰ ਵਿਖਾਉਂਦੀ ਹੈ: ਮੁਖੌਟੇ ਨਾਲ, ਜਿਵੇਂ ਤੁਸੀਂ ਸੋਚਦੇ ਹੋ, ਅਤੇ ਮੁਖੌਟੇ ਤੋਂ ਬਿਨਾਂ, ਜਿਵੇਂ ਫ਼ਰਾਂਸੀਸੀ ਲੋਕ ਸਮਝਦੇ ਹਨ। ਅਤੇ ਹਰ ਵਾਰ ਦੂਜਾ ਹਿੱਸਾ ਵੀ ਦਿੰਦੀ ਹੈ: ਤੁਸੀਂ ਜੋ ਕਹਿਣਾ ਚਾਹੁੰਦੇ ਸੀ, ਉਸ ਲਈ ਸਹੀ ਸ਼ਬਦ।',
+      ],
+      [
+        'It is also a story. One night, in a grand town house where somebody keeps moving the labels, you follow Olive, who takes everything literally, Barnabé, whose house it is, and Fatou, who knows everything. Every room has its subject: clothes, food, people, work, verbs, time and place, English words made in France, words that change between France and Québec. The words, the scenes and most of the examples are read aloud.',
+        'C’est aussi une histoire. Une nuit, dans un hôtel particulier où quelqu’un déplace les étiquettes, vous suivez Olive, qui prend tout au pied de la lettre, Barnabé, le maître de maison, et Fatou, qui sait tout. Chaque pièce a son sujet : les vêtements, la table, les gens, le travail, les verbes, le temps et les lieux, les mots anglais fabriqués en France, ceux qui changent de sens entre la France et le Québec. Les mots, les scènes et la plupart des exemples sont lus à voix haute.',
+        'यह एक कहानी भी है। एक रात, एक आलीशान हवेली में, जहाँ कोई बार-बार पर्चियाँ इधर-उधर कर देता है, आप ऑलिव के साथ चलते हैं, जो हर बात को शब्दशः लेती है, घर के मालिक बार्नाबे के साथ, और फ़ातू के साथ, जिसे सब पता है। हर कमरे का अपना विषय है: कपड़े, खाना, लोग, काम, क्रियाएँ, समय और जगह, फ़्रांस में बने अंग्रेज़ी शब्द, और वे शब्द जिनका मतलब फ़्रांस और क्यूबेक में बदल जाता है। शब्द, दृश्य और ज़्यादातर मिसालें बोलकर सुनाई जाती हैं।',
+        'ਇਹ ਇੱਕ ਕਹਾਣੀ ਵੀ ਹੈ। ਇੱਕ ਰਾਤ, ਇੱਕ ਸ਼ਾਨਦਾਰ ਹਵੇਲੀ ਵਿੱਚ, ਜਿੱਥੇ ਕੋਈ ਵਾਰ-ਵਾਰ ਪਰਚੀਆਂ ਇੱਧਰ-ਉੱਧਰ ਕਰ ਦਿੰਦਾ ਹੈ, ਤੁਸੀਂ ਔਲਿਵ ਦੇ ਨਾਲ ਤੁਰਦੇ ਹੋ, ਜੋ ਹਰ ਗੱਲ ਨੂੰ ਸ਼ਬਦ-ਬ-ਸ਼ਬਦ ਲੈਂਦੀ ਹੈ, ਘਰ ਦੇ ਮਾਲਕ ਬਾਰਨਾਬੇ ਦੇ ਨਾਲ, ਅਤੇ ਫ਼ਾਤੂ ਦੇ ਨਾਲ, ਜਿਸ ਨੂੰ ਸਭ ਪਤਾ ਹੈ। ਹਰ ਕਮਰੇ ਦਾ ਆਪਣਾ ਵਿਸ਼ਾ ਹੈ: ਕੱਪੜੇ, ਖਾਣਾ, ਲੋਕ, ਕੰਮ, ਕਿਰਿਆਵਾਂ, ਸਮਾਂ ਅਤੇ ਥਾਂ, ਫ਼ਰਾਂਸ ਵਿੱਚ ਬਣੇ ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ, ਅਤੇ ਉਹ ਸ਼ਬਦ ਜਿਨ੍ਹਾਂ ਦਾ ਮਤਲਬ ਫ਼ਰਾਂਸ ਅਤੇ ਕਿਊਬੈਕ ਵਿੱਚ ਬਦਲ ਜਾਂਦਾ ਹੈ। ਸ਼ਬਦ, ਦ੍ਰਿਸ਼ ਅਤੇ ਬਹੁਤੀਆਂ ਉਦਾਹਰਣਾਂ ਬੋਲ ਕੇ ਸੁਣਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।',
+      ],
+      [
+        'The book does not say “never” when the truth is “not often”. A small sign tells you whether a word always lies, lies half the time, or can be trusted, and notes point out what is said in Britain, in America or in Québec. In between come 87 exercises, 20 of them games: give the guests their coats back, serve the right dish, send the last ferry to the right bank. The last chapter is an index in both directions.',
+        'Le livre ne dit pas « jamais » quand il faut dire « rarement ». Un petit signe indique si un mot ment toujours, s’il ment un jour sur deux ou si l’on peut lui faire confiance, et des notes signalent l’usage britannique, américain ou québécois. Entre les pages, 87 exercices, dont 20 jeux : rendre leur manteau aux invités, servir le bon plat, envoyer le dernier traversier sur la bonne rive. Le dernier chapitre est un index dans les deux sens.',
+        'जहाँ सच “कम ही” है, वहाँ यह किताब “कभी नहीं” नहीं कहती। एक छोटा-सा निशान बताता है कि शब्द हमेशा धोखा देता है, कभी-कभी देता है, या उस पर भरोसा किया जा सकता है, और टिप्पणियाँ बताती हैं कि ब्रिटेन, अमेरिका या क्यूबेक में क्या कहा जाता है। बीच-बीच में 87 अभ्यास हैं, जिनमें 20 खेल हैं: मेहमानों को उनके कोट लौटाइए, सही पकवान परोसिए, आख़िरी नाव को सही किनारे भेजिए। आख़िरी अध्याय दोनों दिशाओं में शब्द-सूची है।',
+        'ਜਿੱਥੇ ਸੱਚ “ਘੱਟ ਹੀ” ਹੈ, ਉੱਥੇ ਇਹ ਕਿਤਾਬ “ਕਦੇ ਨਹੀਂ” ਨਹੀਂ ਕਹਿੰਦੀ। ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਨਿਸ਼ਾਨ ਦੱਸਦਾ ਹੈ ਕਿ ਸ਼ਬਦ ਹਮੇਸ਼ਾ ਧੋਖਾ ਦਿੰਦਾ ਹੈ, ਕਦੇ-ਕਦੇ ਦਿੰਦਾ ਹੈ, ਜਾਂ ਉਸ ਉੱਤੇ ਭਰੋਸਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਅਤੇ ਟਿੱਪਣੀਆਂ ਦੱਸਦੀਆਂ ਹਨ ਕਿ ਬ੍ਰਿਟੇਨ, ਅਮਰੀਕਾ ਜਾਂ ਕਿਊਬੈਕ ਵਿੱਚ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ। ਵਿਚਕਾਰ 87 ਅਭਿਆਸ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ 20 ਖੇਡਾਂ ਹਨ: ਮਹਿਮਾਨਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਕੋਟ ਮੋੜੋ, ਸਹੀ ਪਕਵਾਨ ਪਰੋਸੋ, ਆਖ਼ਰੀ ਬੇੜੀ ਨੂੰ ਸਹੀ ਕੰਢੇ ਭੇਜੋ। ਆਖ਼ਰੀ ਅਧਿਆਇ ਦੋਵਾਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਸ਼ਬਦ-ਸੂਚੀ ਹੈ।',
+      ],
+    ],
+    parts: [
+      {
+        name: ['The first traps', 'Les premiers pièges', 'पहले जाल', 'ਪਹਿਲੇ ਜਾਲ'],
+        what: ['Actuellement, librairie, assister, attendre: the twelve that everybody falls for, and three questions to unmask a word.', 'Actuellement, librairie, assister, attendre : les douze mots qui trompent tout le monde, et trois questions pour démasquer les autres.', 'Actuellement, librairie, assister, attendre: वे बारह शब्द जिनसे हर कोई धोखा खाता है, और किसी भी शब्द का मुखौटा उतारने के तीन सवाल।', 'Actuellement, librairie, assister, attendre: ਉਹ ਬਾਰਾਂ ਸ਼ਬਦ ਜਿਨ੍ਹਾਂ ਤੋਂ ਹਰ ਕੋਈ ਧੋਖਾ ਖਾਂਦਾ ਹੈ, ਅਤੇ ਕਿਸੇ ਵੀ ਸ਼ਬਦ ਦਾ ਮੁਖੌਟਾ ਲਾਹੁਣ ਦੇ ਤਿੰਨ ਸਵਾਲ।'],
+      },
+      {
+        name: ['Clothes, food, people', 'Les vêtements, la table, les gens', 'कपड़े, खाना, लोग', 'ਕੱਪੜੇ, ਖਾਣਾ, ਲੋਕ'],
+        what: ['The cloakroom, the buffet and the great room: une veste, des baskets, des chips, une prune, sympathique, formidable.', 'Le vestiaire, le buffet et le grand salon : une veste, des baskets, des chips, une prune, sympathique, formidable.', 'कोट का कमरा, खाने की मेज़ और बड़ा हॉल: une veste, des baskets, des chips, une prune, sympathique, formidable।', 'ਕੋਟਾਂ ਵਾਲਾ ਕਮਰਾ, ਖਾਣੇ ਦੀ ਮੇਜ਼ ਅਤੇ ਵੱਡਾ ਹਾਲ: une veste, des baskets, des chips, une prune, sympathique, formidable।'],
+      },
+      {
+        name: ['Work, verbs, time and place', 'Le travail, les verbes, le temps et les lieux', 'काम, क्रियाएँ, समय और जगह', 'ਕੰਮ, ਕਿਰਿਆਵਾਂ, ਸਮਾਂ ਅਤੇ ਥਾਂ'],
+        what: ['Un stage, un collège, passer un examen, prétendre, éventuellement, le premier étage: everyday words that change a whole sentence.', 'Un stage, un collège, passer un examen, prétendre, éventuellement, le premier étage : les mots de tous les jours qui changent une phrase.', 'Un stage, un collège, passer un examen, prétendre, éventuellement, le premier étage: रोज़ के वे शब्द जो पूरे वाक्य का मतलब बदल देते हैं।', 'Un stage, un collège, passer un examen, prétendre, éventuellement, le premier étage: ਰੋਜ਼ ਦੇ ਉਹ ਸ਼ਬਦ ਜੋ ਪੂਰੇ ਵਾਕ ਦਾ ਮਤਲਬ ਬਦਲ ਦਿੰਦੇ ਹਨ।'],
+      },
+      {
+        name: ['True here, false there', 'Vrais ici, faux là-bas', 'यहाँ सच, वहाँ झूठ', 'ਇੱਥੇ ਸੱਚ, ਉੱਥੇ ਝੂਠ'],
+        what: ['Words that lie half the time, like important and grave, English made in France, like un smoking, and French on both sides of the ocean.', 'Les mots qui mentent un jour sur deux, comme important et grave, l’anglais fabriqué en France, comme un smoking, et le français des deux rives de l’océan.', 'कभी-कभी धोखा देने वाले शब्द, जैसे important और grave, फ़्रांस में बनी अंग्रेज़ी, जैसे un smoking, और महासागर के दोनों किनारों की फ़्रेंच।', 'ਕਦੇ-ਕਦੇ ਧੋਖਾ ਦੇਣ ਵਾਲੇ ਸ਼ਬਦ, ਜਿਵੇਂ important ਅਤੇ grave, ਫ਼ਰਾਂਸ ਵਿੱਚ ਬਣੀ ਅੰਗਰੇਜ਼ੀ, ਜਿਵੇਂ un smoking, ਅਤੇ ਮਹਾਂਸਾਗਰ ਦੇ ਦੋਵਾਂ ਕੰਢਿਆਂ ਦੀ ਫ਼ਰਾਂਸੀਸੀ।'],
+      },
+      {
+        name: ['Midnight and the thief', 'Minuit et le voleur', 'आधी रात और चोर', 'ਅੱਧੀ ਰਾਤ ਅਤੇ ਚੋਰ'],
+        what: ['At the doctor’s, in love, by email, in court. Then the thief is named, and the true friends come out: how to guess a French word from an English one.', 'Chez le médecin, en amour, dans un mail, au tribunal. Puis on nomme le voleur, et les vrais amis se montrent : comment deviner un mot français à partir de l’anglais.', 'डॉक्टर के यहाँ, प्यार में, ईमेल में, अदालत में। फिर चोर का नाम खुलता है, और सच्चे दोस्त सामने आते हैं: अंग्रेज़ी शब्द से फ़्रेंच शब्द का अंदाज़ा कैसे लगाएँ।', 'ਡਾਕਟਰ ਕੋਲ, ਪਿਆਰ ਵਿੱਚ, ਈਮੇਲ ਵਿੱਚ, ਅਦਾਲਤ ਵਿੱਚ। ਫਿਰ ਚੋਰ ਦਾ ਨਾਂ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਅਤੇ ਸੱਚੇ ਦੋਸਤ ਸਾਹਮਣੇ ਆਉਂਦੇ ਹਨ: ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ ਤੋਂ ਫ਼ਰਾਂਸੀਸੀ ਸ਼ਬਦ ਦਾ ਅੰਦਾਜ਼ਾ ਕਿਵੇਂ ਲਾਈਏ।'],
+      },
+      {
+        name: ['The guest book', 'Le registre des invités', 'मेहमानों का रजिस्टर', 'ਮਹਿਮਾਨਾਂ ਦਾ ਰਜਿਸਟਰ'],
+        what: ['All 207 false friends from A to Z, the way back from English to French, a search in both languages, and a word at random.', 'Les 207 faux amis de A à Z, le chemin inverse de l’anglais au français, une recherche dans les deux langues, et un mot au hasard.', 'A से Z तक सारे 207 झूठे दोस्त, अंग्रेज़ी से फ़्रेंच तक वापसी का रास्ता, दोनों भाषाओं में खोज, और बीच-बीच में कोई भी एक शब्द।', 'A ਤੋਂ Z ਤੱਕ ਸਾਰੇ 207 ਝੂਠੇ ਦੋਸਤ, ਅੰਗਰੇਜ਼ੀ ਤੋਂ ਫ਼ਰਾਂਸੀਸੀ ਤੱਕ ਵਾਪਸੀ ਦਾ ਰਾਹ, ਦੋਵਾਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜ, ਅਤੇ ਕੋਈ ਵੀ ਇੱਕ ਸ਼ਬਦ।'],
+      },
+    ],
+    subjects: ['French false friends', 'Faux amis', 'French vocabulary'],
+  },
+  'la-ville-aux-mille-mots': {
+    title: {
+      en: 'First 1,000 French words: interactive picture dictionary',
+      fr: 'Les 1 000 premiers mots de français, en images et avec l’audio',
+    },
+    description: {
+      en: 'Learn your first 1,000 French words in a town that you colour by touching it: le or la, audio, example sentences, 109 exercises and a picture dictionary.',
+      fr: 'Apprenez vos 1 000 premiers mots de français dans une ville à colorier : le ou la, l’audio, des phrases, 109 exercices et jeux, et un dictionnaire.',
+    },
+    level: ['A1 to A2', 'A1 à A2', 'A1 से A2', 'A1 ਤੋਂ A2'],
+    text: [
+      [
+        'Most word books are lists with small pictures. This one is a town. Every chapter opens on great scenes to explore: a house cut in two, a breakfast table seen from above, a wardrobe wide open like a stage, a building with a life behind each window, a station with its trains, one square in four seasons. Everything is white at first. You touch the kettle, the postman or the knee of the giant; the French name appears, a voice says it, and the colour comes back for good. The next time you open the book, your town is as you left it.',
+        'La plupart des livres de vocabulaire sont des listes avec de petites images. Celui-ci est une ville. Chaque chapitre s’ouvre sur de grandes scènes à explorer : une maison coupée en deux, un petit déjeuner vu d’en haut, une armoire grande ouverte comme un théâtre, un immeuble avec une vie derrière chaque fenêtre, une gare et ses trains, une même place en quatre saisons. Au début, tout est blanc. Vous touchez la bouilloire, le facteur ou le genou du géant ; son nom apparaît, une voix le dit, et la couleur revient pour de bon. Quand vous rouvrez le livre, votre ville est comme vous l’avez laissée.',
+        'शब्दों की ज़्यादातर किताबें छोटी तस्वीरों वाली सूचियाँ होती हैं। यह किताब एक शहर है। हर अध्याय बड़े-बड़े दृश्यों से खुलता है, जिन्हें आप घूमकर देखते हैं: बीच से कटा एक घर, ऊपर से देखी नाश्ते की मेज़, मंच की तरह पूरी खुली अलमारी, एक इमारत जिसकी हर खिड़की के पीछे एक ज़िंदगी है, अपनी ट्रेनों वाला एक स्टेशन, चार मौसमों में एक ही चौक। शुरू में सब कुछ सफ़ेद है। आप केतली, डाकिये या दैत्य के घुटने को छूते हैं; फ़्रेंच नाम दिखता है, एक आवाज़ उसे बोलती है, और रंग हमेशा के लिए लौट आता है। अगली बार किताब खोलने पर आपका शहर वैसा ही मिलता है जैसा आपने छोड़ा था।',
+        'ਸ਼ਬਦਾਂ ਦੀਆਂ ਬਹੁਤੀਆਂ ਕਿਤਾਬਾਂ ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸੂਚੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਇਹ ਕਿਤਾਬ ਇੱਕ ਸ਼ਹਿਰ ਹੈ। ਹਰ ਅਧਿਆਇ ਵੱਡੇ-ਵੱਡੇ ਦ੍ਰਿਸ਼ਾਂ ਨਾਲ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਘੁੰਮ ਕੇ ਵੇਖਦੇ ਹੋ: ਵਿਚਕਾਰੋਂ ਕੱਟਿਆ ਇੱਕ ਘਰ, ਉੱਪਰੋਂ ਵੇਖੀ ਨਾਸ਼ਤੇ ਦੀ ਮੇਜ਼, ਮੰਚ ਵਾਂਗ ਪੂਰੀ ਖੁੱਲ੍ਹੀ ਅਲਮਾਰੀ, ਇੱਕ ਇਮਾਰਤ ਜਿਸ ਦੀ ਹਰ ਖਿੜਕੀ ਪਿੱਛੇ ਇੱਕ ਜ਼ਿੰਦਗੀ ਹੈ, ਆਪਣੀਆਂ ਰੇਲਗੱਡੀਆਂ ਵਾਲਾ ਇੱਕ ਸਟੇਸ਼ਨ, ਚਾਰ ਰੁੱਤਾਂ ਵਿੱਚ ਇੱਕੋ ਚੌਕ। ਸ਼ੁਰੂ ਵਿੱਚ ਸਭ ਕੁਝ ਚਿੱਟਾ ਹੈ। ਤੁਸੀਂ ਕੇਤਲੀ, ਡਾਕੀਏ ਜਾਂ ਦੈਂਤ ਦੇ ਗੋਡੇ ਨੂੰ ਛੂੰਹਦੇ ਹੋ; ਫ਼ਰਾਂਸੀਸੀ ਨਾਂ ਦਿਸਦਾ ਹੈ, ਇੱਕ ਆਵਾਜ਼ ਉਸ ਨੂੰ ਬੋਲਦੀ ਹੈ, ਅਤੇ ਰੰਗ ਹਮੇਸ਼ਾ ਲਈ ਮੁੜ ਆਉਂਦਾ ਹੈ। ਅਗਲੀ ਵਾਰ ਕਿਤਾਬ ਖੋਲ੍ਹਣ ਉੱਤੇ ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਉਵੇਂ ਹੀ ਮਿਲਦਾ ਹੈ ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ।',
+      ],
+      [
+        'A French noun never goes out without its article, so each one comes on a street plate: straight and blue for le, oval and white for la. A man’s voice says the first, a woman’s voice the second, and after a few pages the ear begins to know. Nearly every word has a short sentence that people really say, with its translation, and a note when there is a trap: the l of sourcil that nobody pronounces, la librairie that is not a library, six that is said in three ways. Explanations are in simple English.',
+        'En français, un nom ne sort jamais sans son article : chacun est donc écrit sur une plaque de rue, droite et bleue pour « le », ovale et blanche pour « la ». Une voix d’homme dit les premiers, une voix de femme les seconds, et au bout de quelques pages l’oreille commence à savoir. Presque chaque mot a sa petite phrase, une phrase que l’on dit vraiment, avec sa traduction, et une remarque quand il y a un piège : le « l » de « sourcil » que personne ne prononce, « la librairie » où l’on achète des livres, « six » qui se dit de trois façons. Les explications sont en anglais simple.',
+        'फ़्रेंच संज्ञा अपने आर्टिकल के बिना कभी बाहर नहीं निकलती, इसलिए हर शब्द सड़क की एक पट्टी पर लिखा है: le के लिए सीधी और नीली, la के लिए अंडाकार और सफ़ेद। पहली को एक पुरुष की आवाज़ बोलती है, दूसरी को एक महिला की, और कुछ ही पन्नों के बाद कान पहचानने लगता है। लगभग हर शब्द के साथ एक छोटा वाक्य है, जो लोग सचमुच बोलते हैं, उसका अनुवाद है, और जहाँ कोई जाल हो वहाँ एक टिप्पणी: sourcil का l जिसे कोई नहीं बोलता, la librairie जो पुस्तकालय नहीं है, six जो तीन तरह से बोला जाता है। समझाना सरल अंग्रेज़ी में है।',
+        'ਫ਼ਰਾਂਸੀਸੀ ਨਾਂਵ ਆਪਣੇ ਆਰਟੀਕਲ ਤੋਂ ਬਿਨਾਂ ਕਦੇ ਬਾਹਰ ਨਹੀਂ ਨਿਕਲਦਾ, ਇਸ ਲਈ ਹਰ ਸ਼ਬਦ ਸੜਕ ਦੀ ਇੱਕ ਪੱਟੀ ਉੱਤੇ ਲਿਖਿਆ ਹੈ: le ਲਈ ਸਿੱਧੀ ਅਤੇ ਨੀਲੀ, la ਲਈ ਅੰਡਾਕਾਰ ਅਤੇ ਚਿੱਟੀ। ਪਹਿਲੀ ਨੂੰ ਇੱਕ ਮਰਦ ਦੀ ਆਵਾਜ਼ ਬੋਲਦੀ ਹੈ, ਦੂਜੀ ਨੂੰ ਇੱਕ ਔਰਤ ਦੀ, ਅਤੇ ਕੁਝ ਹੀ ਪੰਨਿਆਂ ਬਾਅਦ ਕੰਨ ਪਛਾਣਨ ਲੱਗਦਾ ਹੈ। ਲਗਭਗ ਹਰ ਸ਼ਬਦ ਨਾਲ ਇੱਕ ਛੋਟਾ ਵਾਕ ਹੈ, ਜੋ ਲੋਕ ਸੱਚਮੁੱਚ ਬੋਲਦੇ ਹਨ, ਉਸ ਦਾ ਅਨੁਵਾਦ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਕੋਈ ਜਾਲ ਹੋਵੇ ਉੱਥੇ ਇੱਕ ਟਿੱਪਣੀ: sourcil ਦਾ l ਜਿਸ ਨੂੰ ਕੋਈ ਨਹੀਂ ਬੋਲਦਾ, la librairie ਜੋ ਲਾਇਬ੍ਰੇਰੀ ਨਹੀਂ ਹੈ, six ਜੋ ਤਿੰਨ ਤਰ੍ਹਾਂ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ। ਸਮਝਾਉਣਾ ਸੌਖੀ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।',
+      ],
+      [
+        'Between two scenes you play with what you have learned, and there are 109 exercises, all corrected. You fill the basket as Inès dictates, drive a taxi by ear, pay the exact price at the market, serve three tables, obey “Jacques a dit”, find out who is singing in the shower. What you listen to can also be read. The last chapter is a dictionary in your own colours: the words from A to Z and place by place, those that are still white, and a town of fourteen towers where one window lights up for each word you know.',
+        'Entre deux scènes, vous jouez avec ce que vous venez d’apprendre : 109 exercices, tous corrigés. Vous remplissez le panier sous la dictée d’Inès, vous conduisez un taxi à l’oreille, vous payez le prix exact au marché, vous servez trois tables, vous obéissez à « Jacques a dit », vous cherchez qui chante sous la douche. Ce qui s’écoute peut aussi se lire. Le dernier chapitre est un dictionnaire à vos couleurs : les mots de A à Z et lieu par lieu, ceux qui sont encore blancs, et une ville de quatorze tours où une fenêtre s’allume pour chaque mot que vous connaissez.',
+        'दो दृश्यों के बीच आप अभी-अभी सीखी बातों से खेलते हैं: 109 अभ्यास, सब सुधार के साथ। आप इनेस की बोली हुई सूची से टोकरी भरते हैं, सुनकर टैक्सी चलाते हैं, बाज़ार में ठीक-ठीक पैसे देते हैं, तीन मेज़ों पर परोसते हैं, « Jacques a dit » का कहा मानते हैं, और पता लगाते हैं कि नहाते हुए कौन गा रहा है। जो सुनना है, उसे पढ़ा भी जा सकता है। आख़िरी अध्याय आपके अपने रंगों वाला शब्दकोश है: A से Z तक और जगह-जगह के हिसाब से सारे शब्द, वे जो अभी भी सफ़ेद हैं, और चौदह मीनारों वाला एक शहर जहाँ आपके जाने हर शब्द के लिए एक खिड़की जल उठती है।',
+        'ਦੋ ਦ੍ਰਿਸ਼ਾਂ ਦੇ ਵਿਚਕਾਰ ਤੁਸੀਂ ਹੁਣੇ-ਹੁਣੇ ਸਿੱਖੀਆਂ ਗੱਲਾਂ ਨਾਲ ਖੇਡਦੇ ਹੋ: 109 ਅਭਿਆਸ, ਸਾਰੇ ਸੁਧਾਰ ਸਮੇਤ। ਤੁਸੀਂ ਇਨੇਸ ਦੀ ਬੋਲੀ ਹੋਈ ਸੂਚੀ ਨਾਲ ਟੋਕਰੀ ਭਰਦੇ ਹੋ, ਸੁਣ ਕੇ ਟੈਕਸੀ ਚਲਾਉਂਦੇ ਹੋ, ਬਜ਼ਾਰ ਵਿੱਚ ਪੂਰੇ-ਪੂਰੇ ਪੈਸੇ ਦਿੰਦੇ ਹੋ, ਤਿੰਨ ਮੇਜ਼ਾਂ ਉੱਤੇ ਪਰੋਸਦੇ ਹੋ, « Jacques a dit » ਦਾ ਕਿਹਾ ਮੰਨਦੇ ਹੋ, ਅਤੇ ਪਤਾ ਲਾਉਂਦੇ ਹੋ ਕਿ ਨਹਾਉਂਦੇ ਹੋਏ ਕੌਣ ਗਾ ਰਿਹਾ ਹੈ। ਜੋ ਸੁਣਨਾ ਹੈ, ਉਹ ਪੜ੍ਹਿਆ ਵੀ ਜਾ ਸਕਦਾ ਹੈ। ਆਖ਼ਰੀ ਅਧਿਆਇ ਤੁਹਾਡੇ ਆਪਣੇ ਰੰਗਾਂ ਵਾਲਾ ਸ਼ਬਦਕੋਸ਼ ਹੈ: A ਤੋਂ Z ਤੱਕ ਅਤੇ ਥਾਂ-ਥਾਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਸਾਰੇ ਸ਼ਬਦ, ਉਹ ਜੋ ਅਜੇ ਵੀ ਚਿੱਟੇ ਹਨ, ਅਤੇ ਚੌਦਾਂ ਬੁਰਜਾਂ ਵਾਲਾ ਇੱਕ ਸ਼ਹਿਰ ਜਿੱਥੇ ਤੁਹਾਡੇ ਜਾਣੇ ਹਰ ਸ਼ਬਦ ਲਈ ਇੱਕ ਖਿੜਕੀ ਜਗ ਪੈਂਦੀ ਹੈ।',
+      ],
+    ],
+    parts: [
+      {
+        name: ['Morning at home', 'Le matin à la maison', 'घर में सुबह', 'ਘਰ ਵਿੱਚ ਸਵੇਰ'],
+        what: ['The house from the attic to the cellar, breakfast and the kitchen, the body and the bathroom, clothes and colours; say hello, and say where things are.', 'La maison du grenier à la cave, le petit déjeuner et la cuisine, le corps et la salle de bains, les vêtements et les couleurs ; dire bonjour, et dire où sont les choses.', 'अटारी से तहख़ाने तक घर, नाश्ता और रसोई, शरीर और स्नानघर, कपड़े और रंग; नमस्ते कहना, और बताना कि चीज़ें कहाँ हैं।', 'ਚੁਬਾਰੇ ਤੋਂ ਤਹਿਖ਼ਾਨੇ ਤੱਕ ਘਰ, ਨਾਸ਼ਤਾ ਅਤੇ ਰਸੋਈ, ਸਰੀਰ ਅਤੇ ਗੁਸਲਖ਼ਾਨਾ, ਕੱਪੜੇ ਅਤੇ ਰੰਗ; ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਹਿਣਾ, ਅਤੇ ਦੱਸਣਾ ਕਿ ਚੀਜ਼ਾਂ ਕਿੱਥੇ ਹਨ।'],
+      },
+      {
+        name: ['Out of the door', 'On sort', 'घर से बाहर', 'ਘਰੋਂ ਬਾਹਰ'],
+        what: ['The neighbours, the family and their moods, the street and the way to the post office, the market, its prices and its numbers, the classroom and the office.', 'Les voisins, la famille et leurs humeurs, la rue et le chemin de la poste, le marché, ses prix et ses nombres, la classe et le bureau.', 'पड़ोसी, परिवार और उनके मिज़ाज, सड़क और डाकघर का रास्ता, बाज़ार, उसके दाम और उसकी गिनती, कक्षा और दफ़्तर।', 'ਗੁਆਂਢੀ, ਪਰਿਵਾਰ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਮਿਜ਼ਾਜ, ਸੜਕ ਅਤੇ ਡਾਕਖ਼ਾਨੇ ਦਾ ਰਾਹ, ਬਜ਼ਾਰ, ਉਸ ਦੇ ਭਾਅ ਅਤੇ ਉਸ ਦੀ ਗਿਣਤੀ, ਜਮਾਤ ਅਤੇ ਦਫ਼ਤਰ।'],
+      },
+      {
+        name: ['From noon to train time', 'De midi à l’heure du train', 'दोपहर से ट्रेन के वक़्त तक', 'ਦੁਪਹਿਰ ਤੋਂ ਰੇਲਗੱਡੀ ਦੇ ਵੇਲੇ ਤੱਕ'],
+        what: ['What hurts and what helps, a table outside a café and a menu, the station, the port, a suitcase and the map of France.', 'Où l’on a mal et ce qui soigne, une table en terrasse et une carte, la gare, le port, une valise et la carte de France.', 'कहाँ दर्द है और किससे आराम मिलता है, कैफ़े के बाहर एक मेज़ और एक मेन्यू, स्टेशन, बंदरगाह, एक सूटकेस और फ़्रांस का नक़्शा।', 'ਕਿੱਥੇ ਦਰਦ ਹੈ ਅਤੇ ਕਿਸ ਨਾਲ ਆਰਾਮ ਮਿਲਦਾ ਹੈ, ਕੈਫ਼ੇ ਦੇ ਬਾਹਰ ਇੱਕ ਮੇਜ਼ ਅਤੇ ਇੱਕ ਮੇਨੂ, ਸਟੇਸ਼ਨ, ਬੰਦਰਗਾਹ, ਇੱਕ ਸੂਟਕੇਸ ਅਤੇ ਫ਼ਰਾਂਸ ਦਾ ਨਕਸ਼ਾ।'],
+      },
+      {
+        name: ['In the open air', 'Au grand air', 'खुली हवा में', 'ਖੁੱਲ੍ਹੀ ਹਵਾ ਵਿੱਚ'],
+        what: ['The park, the farm, the forest and the animals of the merry-go-round; then a whole year on the same square: weather, days, months and sports.', 'Le parc, la ferme, la forêt et les animaux du manège ; puis toute une année sur la même place : le temps, les jours, les mois et les sports.', 'पार्क, खेत, जंगल और हिंडोले के जानवर; फिर उसी चौक पर पूरा एक साल: मौसम, दिन, महीने और खेल।', 'ਪਾਰਕ, ਖੇਤ, ਜੰਗਲ ਅਤੇ ਚੰਡੋਲ ਦੇ ਜਾਨਵਰ; ਫਿਰ ਉਸੇ ਚੌਕ ਉੱਤੇ ਪੂਰਾ ਇੱਕ ਸਾਲ: ਮੌਸਮ, ਦਿਨ, ਮਹੀਨੇ ਅਤੇ ਖੇਡਾਂ।'],
+      },
+      {
+        name: ['Night falls', 'La nuit tombe', 'रात होती है', 'ਰਾਤ ਪੈਂਦੀ ਹੈ'],
+        what: ['White lines on dark blue: the carnival, the concert, the sky, the words for asking questions, and the last thing in the town that still has no name.', 'Des lignes blanches sur du bleu nuit : le carnaval, le concert, le ciel, les mots pour poser des questions, et la dernière chose de la ville qui n’a pas encore de nom.', 'गहरे नीले पर सफ़ेद रेखाएँ: कार्निवल, संगीत, आसमान, सवाल पूछने के शब्द, और शहर की आख़िरी चीज़ जिसका अब तक कोई नाम नहीं।', 'ਗੂੜ੍ਹੇ ਨੀਲੇ ਉੱਤੇ ਚਿੱਟੀਆਂ ਲਕੀਰਾਂ: ਕਾਰਨੀਵਾਲ, ਸੰਗੀਤ, ਅਸਮਾਨ, ਸਵਾਲ ਪੁੱਛਣ ਦੇ ਸ਼ਬਦ, ਅਤੇ ਸ਼ਹਿਰ ਦੀ ਆਖ਼ਰੀ ਚੀਜ਼ ਜਿਸ ਦਾ ਅਜੇ ਤੱਕ ਕੋਈ ਨਾਂ ਨਹੀਂ।'],
+      },
+      {
+        name: ['The dictionary', 'Le dictionnaire', 'शब्दकोश', 'ਸ਼ਬਦਕੋਸ਼'],
+        what: ['All the words from A to Z and place by place, the endings that tell le from la, ten words drawn at random, and five ways of keeping them.', 'Tous les mots de A à Z et lieu par lieu, les terminaisons qui annoncent « le » ou « la », dix mots tirés au hasard, et cinq façons de les garder.', 'A से Z तक और जगह-जगह के हिसाब से सारे शब्द, वे अंत जो le और la में फ़र्क़ बताते हैं, यूँ ही चुने दस शब्द, और उन्हें याद रखने के पाँच तरीक़े।', 'A ਤੋਂ Z ਤੱਕ ਅਤੇ ਥਾਂ-ਥਾਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਸਾਰੇ ਸ਼ਬਦ, ਉਹ ਅੰਤ ਜੋ le ਅਤੇ la ਵਿੱਚ ਫ਼ਰਕ ਦੱਸਦੇ ਹਨ, ਐਵੇਂ ਚੁਣੇ ਦਸ ਸ਼ਬਦ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਯਾਦ ਰੱਖਣ ਦੇ ਪੰਜ ਤਰੀਕੇ।'],
+      },
+    ],
+    subjects: ['French vocabulary', 'First 1000 French words', 'French picture dictionary', 'French noun gender'],
+  },
+  'premier-jour': {
+    title: {
+      en: 'French for work: an interactive business French book',
+      fr: 'Le français au travail : un livre interactif',
+    },
+    description: {
+      en: 'Learn French for work: CV, job interview, emails, phone calls, meetings, small talk, pay. An interactive book with 87 exercises and 40 models to copy.',
+      fr: 'Le français au travail : CV, entretien, mails, téléphone, réunions, machine à café, salaire. Un livre interactif, 87 exercices et 40 modèles à copier.',
+    },
+    level: ['A2 to B2', 'A2 à B2', 'A2 से B2', 'A2 ਤੋਂ B2'],
+    text: [
+      [
+        'At work, knowing the words is not enough. You also need to know when to say vous, how to remind a customer without annoying them, and what “on verra” really means. In this book you follow Priya, who comes from Kochi, through a whole year in a French firm. Each chapter is a room of the building, with its season, its light, and people whom you end up knowing.',
+        'Au travail, il ne suffit pas de connaître les mots. Il faut aussi savoir quand dire « vous », comment relancer un client sans l’agacer, et ce que « on verra » veut dire en réalité. Dans ce livre, vous suivez Priya, venue de Kochi, pendant toute une année dans une entreprise française. Chaque chapitre est une pièce de la maison, avec sa saison, sa lumière, et des gens que l’on finit par connaître.',
+        'काम की जगह पर सिर्फ़ शब्द जानना काफ़ी नहीं होता। यह भी जानना पड़ता है कि vous कब कहना है, ग्राहक को नाराज़ किए बिना याद कैसे दिलाना है, और “on verra” का असली मतलब क्या है। इस किताब में आप कोच्चि से आई प्रिया के साथ एक फ़्रांसीसी कंपनी में पूरा एक साल बिताते हैं। हर अध्याय इमारत का एक कमरा है, जिसका अपना मौसम है, अपनी रोशनी है, और ऐसे लोग हैं जिन्हें आप धीरे-धीरे पहचानने लगते हैं।',
+        'ਕੰਮ ਦੀ ਥਾਂ ਉੱਤੇ ਸਿਰਫ਼ ਸ਼ਬਦ ਜਾਣਨਾ ਕਾਫ਼ੀ ਨਹੀਂ ਹੁੰਦਾ। ਇਹ ਵੀ ਜਾਣਨਾ ਪੈਂਦਾ ਹੈ ਕਿ vous ਕਦੋਂ ਕਹਿਣਾ ਹੈ, ਗਾਹਕ ਨੂੰ ਨਾਰਾਜ਼ ਕੀਤੇ ਬਿਨਾਂ ਯਾਦ ਕਿਵੇਂ ਕਰਵਾਉਣਾ ਹੈ, ਅਤੇ “on verra” ਦਾ ਅਸਲੀ ਮਤਲਬ ਕੀ ਹੈ। ਇਸ ਕਿਤਾਬ ਵਿੱਚ ਤੁਸੀਂ ਕੋਚੀ ਤੋਂ ਆਈ ਪ੍ਰਿਆ ਦੇ ਨਾਲ ਇੱਕ ਫ਼ਰਾਂਸੀਸੀ ਕੰਪਨੀ ਵਿੱਚ ਪੂਰਾ ਇੱਕ ਸਾਲ ਬਿਤਾਉਂਦੇ ਹੋ। ਹਰ ਅਧਿਆਇ ਇਮਾਰਤ ਦਾ ਇੱਕ ਕਮਰਾ ਹੈ, ਜਿਸ ਦਾ ਆਪਣਾ ਮੌਸਮ ਹੈ, ਆਪਣੀ ਰੌਸ਼ਨੀ ਹੈ, ਅਤੇ ਅਜਿਹੇ ਲੋਕ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਹੌਲੀ-ਹੌਲੀ ਪਛਾਣਨ ਲੱਗਦੇ ਹੋ।',
+      ],
+      [
+        'The papers are on the page, and you read them line by line: the advert, the CV, the letter, the email, the minutes of a meeting, the payslip. Then it is your turn: 87 exercises with their corrections, twelve games, and, in most chapters, a page where you write your own introduction, your own apology, your own request for a pay rise. The scenes and the useful sentences are read aloud.',
+        'Les documents sont dans la page, et vous les lisez ligne par ligne : l’annonce, le CV, la lettre, le mail, le compte rendu, la fiche de paie. Puis c’est à vous : 87 exercices corrigés, douze jeux et, dans la plupart des chapitres, une page où vous écrivez votre présentation, vos excuses, votre demande d’augmentation. Les scènes et les phrases utiles sont lues à voix haute.',
+        'दस्तावेज़ पन्ने पर ही हैं, और आप उन्हें एक-एक पंक्ति करके पढ़ते हैं: विज्ञापन, सीवी, चिट्ठी, ईमेल, मीटिंग का ब्योरा, तनख़्वाह की पर्ची। फिर आपकी बारी आती है: सुधार के साथ 87 अभ्यास, बारह खेल, और ज़्यादातर अध्यायों में एक पन्ना जहाँ आप अपना परिचय, अपनी माफ़ी या तनख़्वाह बढ़ाने की अपनी माँग ख़ुद लिखते हैं। दृश्य और काम के वाक्य बोलकर सुनाए जाते हैं।',
+        'ਦਸਤਾਵੇਜ਼ ਪੰਨੇ ਉੱਤੇ ਹੀ ਹਨ, ਅਤੇ ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਇੱਕ-ਇੱਕ ਸਤਰ ਕਰਕੇ ਪੜ੍ਹਦੇ ਹੋ: ਇਸ਼ਤਿਹਾਰ, ਸੀਵੀ, ਚਿੱਠੀ, ਈਮੇਲ, ਮੀਟਿੰਗ ਦਾ ਵੇਰਵਾ, ਤਨਖ਼ਾਹ ਦੀ ਪਰਚੀ। ਫਿਰ ਤੁਹਾਡੀ ਵਾਰੀ ਆਉਂਦੀ ਹੈ: ਸੁਧਾਰ ਸਮੇਤ 87 ਅਭਿਆਸ, ਬਾਰਾਂ ਖੇਡਾਂ, ਅਤੇ ਬਹੁਤੇ ਅਧਿਆਵਾਂ ਵਿੱਚ ਇੱਕ ਪੰਨਾ ਜਿੱਥੇ ਤੁਸੀਂ ਆਪਣੀ ਜਾਣ-ਪਛਾਣ, ਆਪਣੀ ਮਾਫ਼ੀ ਜਾਂ ਤਨਖ਼ਾਹ ਵਧਾਉਣ ਦੀ ਆਪਣੀ ਮੰਗ ਆਪ ਲਿਖਦੇ ਹੋ। ਦ੍ਰਿਸ਼ ਅਤੇ ਕੰਮ ਦੇ ਵਾਕ ਬੋਲ ਕੇ ਸੁਣਾਏ ਜਾਂਦੇ ਹਨ।',
+      ],
+      [
+        'The last chapter is under the street, in the archives: ten drawers and forty models ready to copy, from “Je me permets de revenir vers vous” to the letter of resignation, with the words that change between France and Québec.',
+        'Le dernier chapitre est sous la rue, aux archives : dix tiroirs et quarante modèles prêts à copier, de « Je me permets de revenir vers vous » à la lettre de démission, avec les mots qui changent entre la France et le Québec.',
+        'आख़िरी अध्याय सड़क के नीचे, अभिलेख-कक्ष में है: दस दराज़ें और नक़ल के लिए तैयार चालीस नमूने, “Je me permets de revenir vers vous” से लेकर इस्तीफ़े की चिट्ठी तक, और वे शब्द जो फ़्रांस और क्यूबेक में अलग हैं।',
+        'ਆਖ਼ਰੀ ਅਧਿਆਇ ਸੜਕ ਦੇ ਹੇਠਾਂ, ਪੁਰਾਣੇ ਕਾਗ਼ਜ਼ਾਂ ਦੇ ਕਮਰੇ ਵਿੱਚ ਹੈ: ਦਸ ਦਰਾਜ਼ ਅਤੇ ਨਕਲ ਲਈ ਤਿਆਰ ਚਾਲੀ ਨਮੂਨੇ, “Je me permets de revenir vers vous” ਤੋਂ ਲੈ ਕੇ ਅਸਤੀਫ਼ੇ ਦੀ ਚਿੱਠੀ ਤੱਕ, ਅਤੇ ਉਹ ਸ਼ਬਦ ਜੋ ਫ਼ਰਾਂਸ ਅਤੇ ਕਿਊਬੈਕ ਵਿੱਚ ਵੱਖਰੇ ਹਨ।',
+      ],
+    ],
+    parts: [
+      {
+        name: ['Getting the job', 'Décrocher le poste', 'नौकरी पाना', 'ਨੌਕਰੀ ਲੈਣੀ'],
+        what: ['Read an advert, write a CV and a letter, and answer the ten questions of an interview.', 'Lire une annonce, écrire un CV et une lettre, et répondre aux dix questions d’un entretien.', 'विज्ञापन पढ़ना, सीवी और चिट्ठी लिखना, और इंटरव्यू के दस सवालों के जवाब देना।', 'ਇਸ਼ਤਿਹਾਰ ਪੜ੍ਹਨਾ, ਸੀਵੀ ਅਤੇ ਚਿੱਠੀ ਲਿਖਣੀ, ਅਤੇ ਇੰਟਰਵਿਊ ਦੇ ਦਸ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇਣੇ।'],
+      },
+      {
+        name: ['The first weeks', 'Les premières semaines', 'पहले कुछ हफ़्ते', 'ਪਹਿਲੇ ਕੁਝ ਹਫ਼ਤੇ'],
+        what: ['Introduce yourself, choose between tu and vous, write emails and answer the telephone.', 'Se présenter, choisir entre « tu » et « vous », écrire des mails et répondre au téléphone.', 'अपना परिचय देना, tu और vous में से चुनना, ईमेल लिखना और फ़ोन उठाना।', 'ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਦੇਣੀ, tu ਅਤੇ vous ਵਿੱਚੋਂ ਚੁਣਨਾ, ਈਮੇਲ ਲਿਖਣੀ ਅਤੇ ਫ਼ੋਨ ਚੁੱਕਣਾ।'],
+      },
+      {
+        name: ['Working together', 'Travailler ensemble', 'साथ मिलकर काम करना', 'ਮਿਲ ਕੇ ਕੰਮ ਕਰਨਾ'],
+        what: ['Speak in a meeting, disagree politely, explain a process and present figures.', 'Prendre la parole en réunion, exprimer un désaccord avec politesse, expliquer un procédé et présenter des chiffres.', 'मीटिंग में बोलना, विनम्रता से असहमति जताना, कोई प्रक्रिया समझाना और आँकड़े पेश करना।', 'ਮੀਟਿੰਗ ਵਿੱਚ ਬੋਲਣਾ, ਨਿਮਰਤਾ ਨਾਲ ਅਸਹਿਮਤੀ ਦੱਸਣੀ, ਕੋਈ ਪ੍ਰਕਿਰਿਆ ਸਮਝਾਉਣੀ ਅਤੇ ਅੰਕੜੇ ਪੇਸ਼ ਕਰਨੇ।'],
+      },
+      {
+        name: ['Around the coffee machine', 'Autour de la machine à café', 'कॉफ़ी मशीन के पास', 'ਕੌਫ਼ੀ ਮਸ਼ੀਨ ਦੇ ਕੋਲ'],
+        what: ['Small talk, office slang, invitations, and the questions nobody asks.', 'Parler de tout et de rien, comprendre l’argot du bureau, inviter, et savoir ce qui ne se demande pas.', 'हल्की-फुल्की बातचीत, दफ़्तर की बोलचाल, न्योता देना, और वे सवाल जो नहीं पूछे जाते।', 'ਹਲਕੀ-ਫੁਲਕੀ ਗੱਲਬਾਤ, ਦਫ਼ਤਰ ਦੀ ਬੋਲਚਾਲ, ਸੱਦਾ ਦੇਣਾ, ਅਤੇ ਉਹ ਸਵਾਲ ਜੋ ਪੁੱਛੇ ਨਹੀਂ ਜਾਂਦੇ।'],
+      },
+      {
+        name: ['Good days and bad days', 'Les bons et les mauvais jours', 'अच्छे दिन और बुरे दिन', 'ਚੰਗੇ ਦਿਨ ਅਤੇ ਮਾੜੇ ਦਿਨ'],
+        what: ['Own up to a mistake, say no, ask for help, for training or for a pay rise, and give a speech.', 'Reconnaître une erreur, dire non, demander de l’aide, une formation ou une augmentation, et faire un discours.', 'ग़लती मानना, मना करना, मदद, ट्रेनिंग या ज़्यादा तनख़्वाह माँगना, और भाषण देना।', 'ਗ਼ਲਤੀ ਮੰਨਣੀ, ਨਾਂਹ ਕਹਿਣੀ, ਮਦਦ, ਸਿਖਲਾਈ ਜਾਂ ਵੱਧ ਤਨਖ਼ਾਹ ਮੰਗਣੀ, ਅਤੇ ਭਾਸ਼ਣ ਦੇਣਾ।'],
+      },
+      {
+        name: ['Forty models to copy', 'Quarante modèles à copier', 'नक़ल के लिए चालीस नमूने', 'ਨਕਲ ਲਈ ਚਾਲੀ ਨਮੂਨੇ'],
+        what: ['Emails, calls, meetings, absences, resignation, with a glossary of France and Québec.', 'Mails, appels, réunions, absences, démission, avec un lexique France et Québec.', 'ईमेल, फ़ोन, मीटिंग, छुट्टी, इस्तीफ़ा, और साथ में फ़्रांस और क्यूबेक की शब्द-सूची।', 'ਈਮੇਲ, ਫ਼ੋਨ, ਮੀਟਿੰਗ, ਛੁੱਟੀ, ਅਸਤੀਫ਼ਾ, ਅਤੇ ਨਾਲ ਫ਼ਰਾਂਸ ਅਤੇ ਕਿਊਬੈਕ ਦੀ ਸ਼ਬਦ-ਸੂਚੀ।'],
+      },
+    ],
+    subjects: ['French for work', 'Business French', 'French job interview', 'French emails'],
+  },
+  'a-table': {
+    title: {
+      en: 'Learn French with recipes: an interactive French cookbook',
+      fr: 'Apprendre le français avec des recettes : livre interactif',
+    },
+    description: {
+      en: 'Learn French by cooking: twelve real recipes from France, Africa, Québec and beyond, food vocabulary, table manners, audio and 93 exercises with answers.',
+      fr: 'Apprenez le français en cuisine : douze vraies recettes de France, d’Afrique, du Québec et d’ailleurs, les mots de la table, l’audio et 93 exercices.',
+    },
+    level: ['A2 to B1', 'A2 à B1', 'A2 से B1', 'A2 ਤੋਂ B1'],
+    text: [
+      [
+        'Odile kept a canteen on the quays of Le Havre. Guests who had no money paid with a recipe, and left a cloth for the big table. Today the notebook goes to Gabin, who is twenty-four and has never cooked anything but pasta. With Lou, the seven-year-old from next door, he calls or visits the twelve cooks, one after the other: a retired sailor in Dakar, a schoolteacher in Casablanca, a plumber in Québec, a couple from Grenoble who have been arguing about cheese for forty years. One year later, they all sit at the same table.',
+        'Odile tenait une cantine sur les quais du Havre. Ceux qui n’avaient pas d’argent payaient avec une recette, et laissaient une nappe pour la grande table. Aujourd’hui, le cahier revient à Gabin, vingt-quatre ans, qui n’a jamais cuisiné que des pâtes. Avec Lou, sept ans, la petite voisine, il appelle ou va voir, l’un après l’autre, les douze auteurs des recettes : un ancien marin de Dakar, une institutrice de Casablanca, un plombier de Québec, un couple de Grenoble qui se dispute depuis quarante ans à propos du fromage. Un an plus tard, tout le monde est assis à la même table.',
+        'ओदील ल आव्र के बंदरगाह पर एक कैंटीन चलाती थीं। जिन मेहमानों के पास पैसे नहीं होते थे, वे एक व्यंजन की विधि देकर हिसाब चुकाते थे, और बड़ी मेज़ के लिए एक मेज़पोश छोड़ जाते थे। आज वह कॉपी गाबैं को मिलती है, जो चौबीस साल का है और जिसने पास्ता के सिवा कभी कुछ नहीं पकाया। पड़ोस की सात साल की लू के साथ वह बारहों रसोइयों को बारी-बारी से फ़ोन करता है या उनसे मिलने जाता है: डकार का एक पुराना नाविक, कासाब्लांका की एक स्कूल टीचर, क्यूबेक का एक प्लंबर, और ग्रेनोबल का एक जोड़ा जो चालीस साल से पनीर पर झगड़ रहा है। एक साल बाद सब एक ही मेज़ पर बैठे हैं।',
+        'ਓਦੀਲ ਲ ਆਵਰ ਦੀ ਬੰਦਰਗਾਹ ਉੱਤੇ ਇੱਕ ਕੰਟੀਨ ਚਲਾਉਂਦੀ ਸੀ। ਜਿਨ੍ਹਾਂ ਮਹਿਮਾਨਾਂ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹੁੰਦੇ ਸਨ, ਉਹ ਇੱਕ ਪਕਵਾਨ ਦੀ ਵਿਧੀ ਦੇ ਕੇ ਹਿਸਾਬ ਚੁਕਾਉਂਦੇ ਸਨ, ਅਤੇ ਵੱਡੀ ਮੇਜ਼ ਲਈ ਇੱਕ ਮੇਜ਼ਪੋਸ਼ ਛੱਡ ਜਾਂਦੇ ਸਨ। ਅੱਜ ਉਹ ਕਾਪੀ ਗਾਬੈਂ ਨੂੰ ਮਿਲਦੀ ਹੈ, ਜੋ ਚੌਵੀ ਸਾਲ ਦਾ ਹੈ ਅਤੇ ਜਿਸ ਨੇ ਪਾਸਤੇ ਤੋਂ ਬਿਨਾਂ ਕਦੇ ਕੁਝ ਨਹੀਂ ਪਕਾਇਆ। ਗੁਆਂਢ ਦੀ ਸੱਤ ਸਾਲਾਂ ਦੀ ਲੂ ਦੇ ਨਾਲ ਉਹ ਬਾਰਾਂ ਰਸੋਈਆਂ ਨੂੰ ਵਾਰੋ-ਵਾਰੀ ਫ਼ੋਨ ਕਰਦਾ ਹੈ ਜਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਮਿਲਣ ਜਾਂਦਾ ਹੈ: ਡਕਾਰ ਦਾ ਇੱਕ ਪੁਰਾਣਾ ਮਲਾਹ, ਕਾਸਾਬਲਾਂਕਾ ਦੀ ਇੱਕ ਸਕੂਲ ਅਧਿਆਪਕਾ, ਕਿਊਬੈਕ ਦਾ ਇੱਕ ਪਲੰਬਰ, ਅਤੇ ਗ੍ਰੇਨੋਬਲ ਦਾ ਇੱਕ ਜੋੜਾ ਜੋ ਚਾਲੀ ਸਾਲਾਂ ਤੋਂ ਪਨੀਰ ਉੱਤੇ ਝਗੜ ਰਿਹਾ ਹੈ। ਇੱਕ ਸਾਲ ਬਾਅਦ ਸਾਰੇ ਇੱਕੋ ਮੇਜ਼ ਉੱਤੇ ਬੈਠੇ ਹਨ।',
+      ],
+      [
+        'The recipes are real, with quantities for two, four or eight, times, temperatures and advice on allergies and safety. The French arrives when you need it: du, de la, des in front of the flour, the imperative at the stove, en at the market, il faut in Casablanca, jusqu’à ce que while the gratin turns golden. Grammar is explained in English, in half a page.',
+        'Les recettes sont vraies, avec les quantités pour deux, quatre ou huit personnes, les temps, les températures, les allergies et la sécurité. Le français arrive au moment où l’on en a besoin : « du, de la, des » devant la farine, l’impératif devant les casseroles, « en » au marché, « il faut » à Casablanca, « jusqu’à ce que » pendant que le gratin dore. La grammaire est expliquée en anglais, en une demi-page.',
+        'विधियाँ असली हैं: दो, चार या आठ लोगों के लिए मात्राएँ, समय, तापमान, और एलर्जी व सुरक्षा की सलाह। फ़्रेंच ठीक तब आती है जब उसकी ज़रूरत होती है: आटे के सामने du, de la, des, चूल्हे के पास आज्ञार्थक, बाज़ार में en, कासाब्लांका में il faut, और जब ग्रातैं सुनहरा हो रहा हो तब jusqu’à ce que। व्याकरण अंग्रेज़ी में समझाया गया है, आधे पन्ने में।',
+        'ਵਿਧੀਆਂ ਅਸਲੀ ਹਨ: ਦੋ, ਚਾਰ ਜਾਂ ਅੱਠ ਲੋਕਾਂ ਲਈ ਮਾਤਰਾਵਾਂ, ਸਮਾਂ, ਤਾਪਮਾਨ, ਅਤੇ ਐਲਰਜੀ ਤੇ ਸੁਰੱਖਿਆ ਦੀ ਸਲਾਹ। ਫ਼ਰਾਂਸੀਸੀ ਠੀਕ ਉਦੋਂ ਆਉਂਦੀ ਹੈ ਜਦੋਂ ਉਸ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ: ਆਟੇ ਦੇ ਸਾਹਮਣੇ du, de la, des, ਚੁੱਲ੍ਹੇ ਕੋਲ ਹੁਕਮੀ ਰੂਪ, ਬਜ਼ਾਰ ਵਿੱਚ en, ਕਾਸਾਬਲਾਂਕਾ ਵਿੱਚ il faut, ਅਤੇ ਜਦੋਂ ਗ੍ਰਾਤੈਂ ਸੁਨਹਿਰਾ ਹੋ ਰਿਹਾ ਹੋਵੇ ਉਦੋਂ jusqu’à ce que। ਵਿਆਕਰਨ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸਮਝਾਇਆ ਗਿਆ ਹੈ, ਅੱਧੇ ਪੰਨੇ ਵਿੱਚ।',
+      ],
+      [
+        'There are 93 exercises with their corrections. For each recipe, one is a dish to cook: the cook speaks, and you choose, count, and stop the pan at the right moment. Another takes place at table: lay it, seat the guests, serve a customer, pay the bill, or turn down a third helping without hurting anybody. The useful lines are read aloud, and each cook has a voice. The pictures were drawn for this book, most of them seen from above, as one sees a table when one is hungry.',
+        'Il y a 93 exercices corrigés. Pour chaque recette, l’un d’eux est un plat à cuisiner : on vous parle, et vous choisissez, vous comptez, vous arrêtez la cuisson au bon moment. Un autre se passe à table : il faut la mettre, placer les invités, servir un client, payer l’addition, ou refuser une troisième assiette sans vexer personne. Les phrases utiles sont lues à voix haute, et chaque personnage a sa voix. Les dessins ont été faits pour ce livre, presque tous vus d’en haut, comme on voit une table quand on a faim.',
+        'सुधार के साथ 93 अभ्यास हैं। हर विधि के साथ एक अभ्यास पकवान बनाने का है: रसोइया बोलता है, और आप चुनते हैं, गिनते हैं, और सही पल पर आँच रोक देते हैं। दूसरा मेज़ पर होता है: मेज़ सजाना, मेहमानों को बिठाना, ग्राहक को परोसना, बिल चुकाना, या किसी का दिल दुखाए बिना तीसरी बार लेने से मना करना। काम के वाक्य बोलकर सुनाए जाते हैं, और हर रसोइए की अपनी आवाज़ है। तस्वीरें इसी किताब के लिए बनाई गई हैं, ज़्यादातर ऊपर से देखी हुई, जैसे भूख लगने पर मेज़ दिखती है।',
+        'ਸੁਧਾਰ ਸਮੇਤ 93 ਅਭਿਆਸ ਹਨ। ਹਰ ਵਿਧੀ ਦੇ ਨਾਲ ਇੱਕ ਅਭਿਆਸ ਪਕਵਾਨ ਬਣਾਉਣ ਦਾ ਹੈ: ਰਸੋਈਆ ਬੋਲਦਾ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਚੁਣਦੇ ਹੋ, ਗਿਣਦੇ ਹੋ, ਅਤੇ ਸਹੀ ਪਲ ਉੱਤੇ ਅੱਗ ਬੰਦ ਕਰ ਦਿੰਦੇ ਹੋ। ਦੂਜਾ ਮੇਜ਼ ਉੱਤੇ ਹੁੰਦਾ ਹੈ: ਮੇਜ਼ ਸਜਾਉਣੀ, ਮਹਿਮਾਨਾਂ ਨੂੰ ਬਿਠਾਉਣਾ, ਗਾਹਕ ਨੂੰ ਪਰੋਸਣਾ, ਬਿੱਲ ਚੁਕਾਉਣਾ, ਜਾਂ ਕਿਸੇ ਦਾ ਦਿਲ ਦੁਖਾਏ ਬਿਨਾਂ ਤੀਜੀ ਵਾਰ ਲੈਣ ਤੋਂ ਨਾਂਹ ਕਰਨੀ। ਕੰਮ ਦੇ ਵਾਕ ਬੋਲ ਕੇ ਸੁਣਾਏ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਹਰ ਰਸੋਈਏ ਦੀ ਆਪਣੀ ਆਵਾਜ਼ ਹੈ। ਤਸਵੀਰਾਂ ਇਸੇ ਕਿਤਾਬ ਲਈ ਬਣਾਈਆਂ ਗਈਆਂ ਹਨ, ਬਹੁਤੀਆਂ ਉੱਪਰੋਂ ਵੇਖੀਆਂ ਹੋਈਆਂ, ਜਿਵੇਂ ਭੁੱਖ ਲੱਗਣ ਉੱਤੇ ਮੇਜ਼ ਦਿਸਦੀ ਹੈ।',
+      ],
+    ],
+    parts: [
+      {
+        name: ['Winter and spring: from Brittany to Dakar', 'Hiver et printemps : de la Bretagne à Dakar', 'सर्दी और बसंत: ब्रिटनी से डकार तक', 'ਸਰਦੀ ਅਤੇ ਬਸੰਤ: ਬ੍ਰਿਟਨੀ ਤੋਂ ਡਕਾਰ ਤੱਕ'],
+        what: ['Crêpes, onion soup, alloco and chicken yassa: quantities, the verbs of cooking, trop and assez, the day before and the day after.', 'Les crêpes, la soupe à l’oignon, l’alloco et le poulet yassa : les quantités, les verbes de la cuisine, « trop » et « assez », la veille et le lendemain.', 'क्रेप, प्याज़ का सूप, आलोको और चिकन यासा: मात्राएँ, पकाने की क्रियाएँ, trop और assez, एक दिन पहले और एक दिन बाद।', 'ਕਰੇਪ, ਪਿਆਜ਼ ਦਾ ਸੂਪ, ਆਲੋਕੋ ਅਤੇ ਚਿਕਨ ਯਾਸਾ: ਮਾਤਰਾਵਾਂ, ਪਕਾਉਣ ਦੀਆਂ ਕਿਰਿਆਵਾਂ, trop ਅਤੇ assez, ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਅਤੇ ਇੱਕ ਦਿਨ ਬਾਅਦ।'],
+      },
+      {
+        name: ['Summer: from Casablanca to Guadeloupe', 'L’été : de Casablanca à la Guadeloupe', 'गर्मी: कासाब्लांका से ग्वादलूप तक', 'ਗਰਮੀ: ਕਾਸਾਬਲਾਂਕਾ ਤੋਂ ਗੁਆਡਲੂਪ ਤੱਕ'],
+        what: ['Couscous, ratatouille and colombo: what is missing and what is left, shopping at the market, naming tastes and spices.', 'Le couscous, la ratatouille et le colombo : ce qui manque et ce qui reste, faire son marché, nommer les goûts et les épices.', 'कूसकूस, रातातूई और कोलोंबो: क्या कम है और क्या बचा है, बाज़ार से ख़रीदारी, स्वाद और मसालों के नाम।', 'ਕੂਸਕੂਸ, ਰਾਤਾਤੂਈ ਅਤੇ ਕੋਲੋਂਬੋ: ਕੀ ਘੱਟ ਹੈ ਅਤੇ ਕੀ ਬਚਿਆ ਹੈ, ਬਜ਼ਾਰ ਤੋਂ ਖ਼ਰੀਦਦਾਰੀ, ਸੁਆਦ ਅਤੇ ਮਸਾਲਿਆਂ ਦੇ ਨਾਂ।'],
+      },
+      {
+        name: ['Autumn: Grenoble and Liège', 'L’automne : Grenoble et Liège', 'पतझड़: ग्रेनोबल और लिएज', 'ਪਤਝੜ: ਗ੍ਰੇਨੋਬਲ ਅਤੇ ਲੀਏਜ'],
+        what: ['Gratin dauphinois and waffles: tell a recipe in order, disagree at table, order and pay, count as people do in Belgium.', 'Le gratin dauphinois et les gaufres : raconter dans l’ordre, ne pas être d’accord à table, commander et payer, compter comme en Belgique.', 'ग्रातैं दोफ़िनुआ और वॉफ़ल: विधि क्रम से बताना, खाने की मेज़ पर असहमत होना, ऑर्डर देना और पैसे चुकाना, बेल्जियम की तरह गिनना।', 'ਗ੍ਰਾਤੈਂ ਦੋਫ਼ਿਨੁਆ ਅਤੇ ਵੈਫ਼ਲ: ਵਿਧੀ ਤਰਤੀਬ ਨਾਲ ਦੱਸਣੀ, ਖਾਣੇ ਦੀ ਮੇਜ਼ ਉੱਤੇ ਅਸਹਿਮਤ ਹੋਣਾ, ਆਰਡਰ ਦੇਣਾ ਅਤੇ ਪੈਸੇ ਚੁਕਾਉਣੇ, ਬੈਲਜੀਅਮ ਵਾਂਗ ਗਿਣਨਾ।'],
+      },
+      {
+        name: ['The feasts: Québec, Fribourg, Le Havre', 'Les fêtes : Québec, Fribourg, Le Havre', 'दावतें: क्यूबेक, फ़्रीबूर, ल आव्र', 'ਦਾਅਵਤਾਂ: ਕਿਊਬੈਕ, ਫ਼ਰੀਬੂਰ, ਲ ਆਵਰ'],
+        what: ['Tourtière, fondue and tarte Tatin: the names of meals on both sides of the ocean, table manners, how to invite, toast and thank.', 'La tourtière, la fondue et la tarte Tatin : le nom des repas des deux côtés de l’océan, les règles d’une table, inviter, trinquer et remercier.', 'तूर्तियेर, फ़ोंड्यू और तार्त तातैं: महासागर के दोनों ओर खाने के वक़्तों के नाम, मेज़ के क़ायदे, न्योता देना, जाम टकराना और शुक्रिया कहना।', 'ਤੂਰਤੀਏਰ, ਫ਼ੋਂਡਿਊ ਅਤੇ ਤਾਰਤ ਤਾਤੈਂ: ਮਹਾਂਸਾਗਰ ਦੇ ਦੋਵੇਂ ਪਾਸੇ ਖਾਣੇ ਦੇ ਵੇਲਿਆਂ ਦੇ ਨਾਂ, ਮੇਜ਼ ਦੇ ਕਾਇਦੇ, ਸੱਦਾ ਦੇਣਾ, ਜਾਮ ਟਕਰਾਉਣਾ ਅਤੇ ਧੰਨਵਾਦ ਕਰਨਾ।'],
+      },
+      {
+        name: ['The pantry', 'L’office', 'भंडार', 'ਭੰਡਾਰ'],
+        what: ['Cups and grams, the oven in °C and °F, tools and ways of cutting, a menu to read, a table at the restaurant, and the twelve recipes on cards.', 'Les tasses et les grammes, le four en °C et en °F, les ustensiles et les façons de couper, une carte à lire, une table au restaurant et les douze recettes sur des fiches.', 'कप और ग्राम, °C और °F में ओवन, बर्तन और काटने के तरीक़े, पढ़ने के लिए एक मेन्यू, रेस्तराँ की एक मेज़, और बारहों विधियाँ कार्ड पर।', 'ਕੱਪ ਅਤੇ ਗ੍ਰਾਮ, °C ਅਤੇ °F ਵਿੱਚ ਓਵਨ, ਭਾਂਡੇ ਅਤੇ ਕੱਟਣ ਦੇ ਤਰੀਕੇ, ਪੜ੍ਹਨ ਲਈ ਇੱਕ ਮੇਨੂ, ਰੈਸਟੋਰੈਂਟ ਦੀ ਇੱਕ ਮੇਜ਼, ਅਤੇ ਬਾਰਾਂ ਵਿਧੀਆਂ ਕਾਰਡਾਂ ਉੱਤੇ।'],
+      },
+    ],
+    subjects: ['French food vocabulary', 'French recipes', 'French table manners', 'French at the restaurant'],
+  },
   'code-de-la-grammaire': {
     title: {
       en: 'Special French grammar points: an interactive book, A2 to B2',

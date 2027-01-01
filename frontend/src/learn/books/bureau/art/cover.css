@@ -1,0 +1,12 @@
+/* « Premier jour »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-bureau {
+  --cloth: #9bc9b4; --cloth-dark: #6fa68f; --cloth-light: #b4dac8; --cloth-lit: #b9ddcc;
+  --ribbon: #ee6a4c; --ribbon-dark: #b5432a;
+  --on-cloth: #12302a; --cloth-text: #1f6b52;
+}
+.bk-room, .bk-progress { --j1: #17604a; --j2: #b03a1e; --j3: #1f5a74; --j4: #7d4f00; --j5: #6b4a2c; --j6: #12302a; }
+.bk-room.is-bureau {
+  --paper: #fbfaf5; --paper-lit: #fdfcf8; --paper-low: #f3f1e8; --card: #ffffff; --line: #d3ddd5; --line-2: #d3ddd5; --line-3: #a9bdb2; --folio: #45625a;
+  --slot: #eef3ee; --edge: #faf8f0; --edge-low: #c3cfc6; --ink: #12302a; --ink-2: #40594f; --rule: #a9bdb2; --pencil: #45625a;
+}
+.bu-cover-t { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.02em; }

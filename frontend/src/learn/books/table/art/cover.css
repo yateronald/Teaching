@@ -1,0 +1,10 @@
+/* « À table ! »: its cloth, its ribbon, its paper and its inks. Loaded with the cover, so also in the library and in « Book progress ». */
+:is(.bk-room, .bk-lib-shelf > li, .bk-now, .bk-mine > li, .bk-tiny).is-table {
+  --cloth: #2458b6; --cloth-dark: #173f8c; --cloth-light: #4a80d8; --cloth-lit: #5b90e2;
+  --ribbon: #f7c22f; --ribbon-dark: #b98608;
+}
+.bk-room, .bk-progress { --o1: #1f4fb0; --o2: #bf2f18; --o3: #3f6b1f; --o4: #9c4a00; --o5: #7a2f63; --o6: #6b3f1d; }
+.bk-room.is-table {
+  --paper: #fffefa; --paper-lit: #fffefa; --paper-low: #fbf9f2; --card: #fff; --line: #e4e2ea; --line-2: #d5d2df; --line-3: #c4c0d2; --rule: #d5d2df;
+  --folio: #5c5975; --slot: #f3f1ea; --edge: #efece2; --edge-low: #d8d4c6; --ink: #22203f; --ink-2: #55526c; --pencil: #3c4f86;
+}

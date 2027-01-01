@@ -24,6 +24,16 @@ import { CoverArt as DayNightCover, SpineArt as DayNightSpine } from './contrair
 import { WINS as DAY_WINS } from './contraires/chapters';
 import { CoverArt as FamiliesCover, SpineArt as FamiliesSpine } from './homonymes/art/CoverArt';
 import { WINS as FAMILY_WINS } from './homonymes/chapters';
+import { CoverArt as ListenCover, SpineArt as ListenSpine } from './comprendre/art/CoverArt';
+import { WINS as LISTEN_WINS } from './comprendre/chapters';
+import { CoverArt as MaskCover, SpineArt as MaskSpine } from './masque/art/CoverArt';
+import { WINS as MASK_WINS } from './masque/chapters';
+import { CoverArt as TownCover, SpineArt as TownSpine } from './ville/art/CoverArt';
+import { WINS as TOWN_WINS } from './ville/chapters';
+import { CoverArt as OfficeCover, SpineArt as OfficeSpine } from './bureau/art/CoverArt';
+import { WINS as OFFICE_WINS } from './bureau/chapters';
+import { CoverArt as KitchenCover, SpineArt as KitchenSpine } from './table/art/CoverArt';
+import { WINS as KITCHEN_WINS } from './table/chapters';
 
 export interface BookArt {
   Cover: ComponentType<{ won: boolean[] }>;
@@ -112,6 +122,31 @@ export const CATALOG: CatalogBook[] = [
     art: { Cover: OralCover, Spine: OralSpine },
     wins: [['ask', 'scenes'], ['argue', 'themes']],
     load: () => import('./oral/book').then(m => m.SHELL),
+  },
+  {
+    id: 'tcf-canada-comprehension', slug: { en: 'tcf-canada-reading-listening', fr: 'tcf-canada-comprehension' }, title: 'TCF Canada', more: 'Compréhension orale et écrite', look: 'is-comprendre', thick: 4.6, subject: 'exam', chapters: 14, exercises: 93,
+    sub: [
+      'The two listening and reading tests of the TCF Canada: how they work, the traps in the answers, and a complete mock test of each.',
+      'Les deux épreuves de compréhension du TCF Canada : leur déroulement, les pièges des réponses, et un examen blanc complet pour chacune.',
+      'TCF Canada की सुनने और पढ़ने की दोनों परीक्षाएँ: वे कैसे होती हैं, जवाबों में छिपे जाल, और हर एक की एक पूरी अभ्यास परीक्षा।',
+      'TCF Canada ਦੀਆਂ ਸੁਣਨ ਅਤੇ ਪੜ੍ਹਨ ਦੀਆਂ ਦੋਵੇਂ ਪ੍ਰੀਖਿਆਵਾਂ: ਉਹ ਕਿਵੇਂ ਹੁੰਦੀਆਂ ਹਨ, ਜਵਾਬਾਂ ਵਿੱਚ ਲੁਕੇ ਜਾਲ, ਅਤੇ ਹਰ ਇੱਕ ਦੀ ਇੱਕ ਪੂਰੀ ਅਭਿਆਸ ਪ੍ਰੀਖਿਆ।',
+    ],
+    about: [
+      'Thirty-nine recordings, each heard once, then thirty-nine documents in sixty minutes: you can prepare for these two tests. The book follows their order, from the picture of question 1 to the essay of question 39, with 106 recordings and 82 documents written for it. Every correction says why the right answer is right, and which of eight traps hides in each of the others. Two mock tests end with an estimate of your level, from our own scale.',
+      'Trente-neuf enregistrements entendus une seule fois, puis trente-neuf documents en soixante minutes : ces deux épreuves se préparent. Le livre suit leur ordre, de l’image de la question 1 à l’essai de la question 39, avec 106 enregistrements et 82 documents écrits pour lui. Chaque corrigé dit pourquoi la bonne réponse est bonne, et lequel des huit pièges se cache dans chacune des autres. Deux examens blancs se terminent par une estimation de votre niveau, selon notre propre barème.',
+      'उनतालीस रिकॉर्डिंग, हर एक बस एक बार सुनी जाती है, फिर साठ मिनट में उनतालीस दस्तावेज़: इन दोनों परीक्षाओं की तैयारी की जा सकती है। किताब इन्हीं के क्रम में चलती है, सवाल 1 की तस्वीर से सवाल 39 के निबंध तक, इसी के लिए लिखी गई 106 रिकॉर्डिंग और 82 दस्तावेज़ों के साथ। हर सुधार बताता है कि सही जवाब सही क्यों है, और बाक़ी हर जवाब में आठ में से कौन-सा जाल छिपा है। दोनों अभ्यास परीक्षाओं के अंत में हमारे अपने पैमाने से आपके स्तर का अनुमान मिलता है।',
+      'ਉਨਤਾਲੀ ਰਿਕਾਰਡਿੰਗਾਂ, ਹਰ ਇੱਕ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਸੁਣੀ ਜਾਂਦੀ ਹੈ, ਫਿਰ ਸੱਠ ਮਿੰਟਾਂ ਵਿੱਚ ਉਨਤਾਲੀ ਦਸਤਾਵੇਜ਼: ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਪ੍ਰੀਖਿਆਵਾਂ ਦੀ ਤਿਆਰੀ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਕਿਤਾਬ ਇਨ੍ਹਾਂ ਦੇ ਹੀ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੀ ਹੈ, ਸਵਾਲ 1 ਦੀ ਤਸਵੀਰ ਤੋਂ ਸਵਾਲ 39 ਦੇ ਲੇਖ ਤੱਕ, ਇਸੇ ਲਈ ਲਿਖੀਆਂ 106 ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ 82 ਦਸਤਾਵੇਜ਼ਾਂ ਨਾਲ। ਹਰ ਸੁਧਾਰ ਦੱਸਦਾ ਹੈ ਕਿ ਸਹੀ ਜਵਾਬ ਸਹੀ ਕਿਉਂ ਹੈ, ਅਤੇ ਬਾਕੀ ਹਰ ਜਵਾਬ ਵਿੱਚ ਅੱਠਾਂ ਵਿੱਚੋਂ ਕਿਹੜਾ ਜਾਲ ਲੁਕਿਆ ਹੈ। ਦੋਵਾਂ ਅਭਿਆਸ ਪ੍ਰੀਖਿਆਵਾਂ ਦੇ ਅੰਤ ਵਿੱਚ ਸਾਡੇ ਆਪਣੇ ਪੈਮਾਨੇ ਨਾਲ ਤੁਹਾਡੇ ਪੱਧਰ ਦਾ ਅੰਦਾਜ਼ਾ ਮਿਲਦਾ ਹੈ।',
+    ],
+    note: [
+      'Explanations in English. All the examples are in French.',
+      'Les explications sont en anglais pour le moment. Tous les exemples sont en français.',
+      'समझाइश अभी अंग्रेज़ी में है। सारी मिसालें फ़्रेंच में हैं।',
+      'ਸਮਝਾਉਣੀ ਹਾਲੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਨ।',
+    ],
+    related: 'tcf',
+    art: { Cover: ListenCover, Spine: ListenSpine },
+    wins: LISTEN_WINS,
+    load: () => import('./comprendre/book').then(m => m.SHELL),
   },
   {
     id: 'bonjour-montreal', slug: { en: 'french-for-beginners', fr: 'francais-pour-debutants' }, title: 'Bonjour, Montréal !', look: 'is-montreal', thick: 4.4, subject: 'beginner', chapters: 12, exercises: 60,
@@ -337,6 +372,106 @@ export const CATALOG: CatalogBook[] = [
     art: { Cover: FamiliesCover, Spine: FamiliesSpine },
     wins: FAMILY_WINS,
     load: () => import('./homonymes/book').then(m => m.SHELL),
+  },
+  {
+    id: 'sous-le-masque', slug: { en: 'french-false-friends', fr: 'faux-amis-anglais-francais' }, title: 'Sous le masque', more: 'Les Faux Amis', look: 'is-masque', thick: 4.6, subject: 'words', chapters: 13, exercises: 87,
+    sub: [
+      'French words that look like English ones and mean something else: 207 false friends, met in one night at a masked ball.',
+      'Des mots français qui ressemblent à l’anglais et disent autre chose : 207 faux amis à démasquer en une nuit de bal.',
+      'फ़्रेंच के वे शब्द जो अंग्रेज़ी जैसे दिखते हैं पर मतलब कुछ और होता है: मुखौटों वाली एक रात में 207 झूठे दोस्त।',
+      'ਫ਼ਰਾਂਸੀਸੀ ਦੇ ਉਹ ਸ਼ਬਦ ਜੋ ਅੰਗਰੇਜ਼ੀ ਵਰਗੇ ਦਿਸਦੇ ਹਨ ਪਰ ਮਤਲਬ ਕੁਝ ਹੋਰ ਹੁੰਦਾ ਹੈ: ਮੁਖੌਟਿਆਂ ਵਾਲੀ ਇੱਕ ਰਾਤ ਵਿੱਚ 207 ਝੂਠੇ ਦੋਸਤ।',
+    ],
+    about: [
+      'Olive, a journalist from Leeds, is invited to a masked ball in France. She has read the invitation twice and got it all wrong. Every word there wears a mask: the English word that you think you see. You take it off, the picture changes, and you see what the French really says. From the cloakroom to the roof, you go through the house hour by hour, with eight guests, one thief and seven clues, each of them built on a false friend. Finish a chapter, and a feather lights up on the cover.',
+      'Olive, journaliste à Leeds, est invitée à un bal masqué en France. Elle a lu l’invitation deux fois, et elle a tout compris de travers. Là-bas, chaque mot porte un masque : le mot anglais que l’on croit reconnaître. Vous l’enlevez, l’image change, et vous voyez ce que le français dit vraiment. Du vestiaire jusqu’aux toits, vous traversez la maison heure par heure, avec huit invités, un voleur et sept indices, qui cachent chacun un faux ami. Un chapitre terminé, et une plume s’allume sur la couverture.',
+      'लीड्स की पत्रकार ऑलिव को फ़्रांस में मुखौटों वाली एक दावत का न्योता मिलता है। उसने न्योता दो बार पढ़ा, और सब कुछ उल्टा समझ लिया। वहाँ हर शब्द मुखौटा पहने है: वह अंग्रेज़ी शब्द जो आपको लगता है कि आप देख रहे हैं। आप मुखौटा हटाते हैं, तस्वीर बदल जाती है, और पता चलता है कि फ़्रेंच असल में क्या कह रही है। कोट रखने के कमरे से लेकर छत तक, आप घंटे दर घंटे पूरा घर घूमते हैं: आठ मेहमान, एक चोर और सात सुराग, और हर सुराग में एक झूठा दोस्त छिपा है। एक अध्याय पूरा कीजिए, और किताब के कवर पर एक पंख चमक उठता है।',
+      'ਲੀਡਜ਼ ਦੀ ਪੱਤਰਕਾਰ ਔਲਿਵ ਨੂੰ ਫ਼ਰਾਂਸ ਵਿੱਚ ਮੁਖੌਟਿਆਂ ਵਾਲੀ ਇੱਕ ਦਾਅਵਤ ਦਾ ਸੱਦਾ ਮਿਲਦਾ ਹੈ। ਉਸ ਨੇ ਸੱਦਾ ਦੋ ਵਾਰ ਪੜ੍ਹਿਆ, ਅਤੇ ਸਭ ਕੁਝ ਉਲਟਾ ਸਮਝ ਲਿਆ। ਉੱਥੇ ਹਰ ਸ਼ਬਦ ਨੇ ਮੁਖੌਟਾ ਪਾਇਆ ਹੋਇਆ ਹੈ: ਉਹ ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ ਜੋ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਵੇਖ ਰਹੇ ਹੋ। ਤੁਸੀਂ ਮੁਖੌਟਾ ਲਾਹੁੰਦੇ ਹੋ, ਤਸਵੀਰ ਬਦਲ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਫ਼ਰਾਂਸੀਸੀ ਅਸਲ ਵਿੱਚ ਕੀ ਕਹਿ ਰਹੀ ਹੈ। ਕੋਟ ਰੱਖਣ ਵਾਲੇ ਕਮਰੇ ਤੋਂ ਛੱਤ ਤੱਕ, ਤੁਸੀਂ ਘੰਟਾ-ਘੰਟਾ ਕਰਕੇ ਪੂਰਾ ਘਰ ਘੁੰਮਦੇ ਹੋ: ਅੱਠ ਮਹਿਮਾਨ, ਇੱਕ ਚੋਰ ਅਤੇ ਸੱਤ ਸੁਰਾਗ਼, ਅਤੇ ਹਰ ਸੁਰਾਗ਼ ਵਿੱਚ ਇੱਕ ਝੂਠਾ ਦੋਸਤ ਲੁਕਿਆ ਹੈ। ਇੱਕ ਅਧਿਆਇ ਪੂਰਾ ਕਰੋ, ਅਤੇ ਕਿਤਾਬ ਦੇ ਕਵਰ ਉੱਤੇ ਇੱਕ ਖੰਭ ਚਮਕ ਪੈਂਦਾ ਹੈ।',
+    ],
+    note: [
+      'Explanations in English. All the examples are in French.',
+      'Les explications sont en anglais pour le moment. Tous les exemples sont en français.',
+      'समझाइश अभी अंग्रेज़ी में है। सारी मिसालें फ़्रेंच में हैं।',
+      'ਸਮਝਾਉਣੀ ਹਾਲੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਨ।',
+    ],
+    related: 'expressions',
+    art: { Cover: MaskCover, Spine: MaskSpine },
+    wins: MASK_WINS,
+    load: () => import('./masque/book').then(m => m.SHELL),
+  },
+  {
+    id: 'la-ville-aux-mille-mots', slug: { en: 'first-1000-french-words', fr: 'mille-premiers-mots-francais' }, title: 'La ville aux mille mots', more: 'Les 1 000 premiers mots', look: 'is-ville', thick: 4.6, subject: 'beginner', chapters: 15, exercises: 109,
+    sub: [
+      'The first 1,000 words of French, in a town drawn in white. Find a word, and the thing gets its colour back.',
+      'Les 1 000 premiers mots du français, dans une ville toute blanche. Trouvez un mot, et la chose reprend sa couleur.',
+      'फ़्रेंच के पहले 1,000 शब्द, एक बिल्कुल सफ़ेद शहर में। एक शब्द ढूँढिए, और उस चीज़ का रंग लौट आता है।',
+      'ਫ਼ਰਾਂਸੀਸੀ ਦੇ ਪਹਿਲੇ 1,000 ਸ਼ਬਦ, ਇੱਕ ਬਿਲਕੁਲ ਚਿੱਟੇ ਸ਼ਹਿਰ ਵਿੱਚ। ਇੱਕ ਸ਼ਬਦ ਲੱਭੋ, ਅਤੇ ਉਸ ਚੀਜ਼ ਦਾ ਰੰਗ ਮੁੜ ਆਉਂਦਾ ਹੈ।',
+    ],
+    about: [
+      'This morning the town woke up white: it has lost its words, and its colours have gone with them. Zélie has just got off the night train; Lucien, who paints the shop signs, needs help. You spend a whole day with them, from the bedroom to the carnival, by way of the kitchen, the market, the hospital and the station. You touch a thing, you hear its name, and it gets its colour back. By midnight you have painted the whole town, and learned 1,076 words.',
+      'Ce matin, la ville s’est réveillée toute blanche : elle a perdu ses mots, et ses couleurs sont parties avec eux. Zélie descend du train de nuit ; Lucien, qui peint les enseignes, a besoin d’aide. Vous passez toute une journée avec eux, de la chambre au carnaval, en passant par la cuisine, le marché, l’hôpital et la gare. Vous touchez une chose, vous entendez son nom, et elle reprend sa couleur. À minuit, vous avez repeint toute la ville, et appris 1 076 mots.',
+      'आज सुबह शहर जागा तो पूरा सफ़ेद था: उसके शब्द खो गए हैं, और उनके साथ रंग भी चले गए हैं। ज़ेली अभी-अभी रात की ट्रेन से उतरी है; लूसिएँ, जो दुकानों के नाम रंगते हैं, उन्हें मदद चाहिए। आप उनके साथ पूरा एक दिन बिताते हैं, सोने के कमरे से कार्निवल तक, रसोई, बाज़ार, अस्पताल और स्टेशन से होते हुए। आप किसी चीज़ को छूते हैं, उसका नाम सुनते हैं, और उसका रंग लौट आता है। आधी रात तक आप पूरा शहर रंग चुके होते हैं, और 1,076 शब्द सीख चुके होते हैं।',
+      'ਅੱਜ ਸਵੇਰੇ ਸ਼ਹਿਰ ਜਾਗਿਆ ਤਾਂ ਪੂਰਾ ਚਿੱਟਾ ਸੀ: ਉਸ ਦੇ ਸ਼ਬਦ ਗੁਆਚ ਗਏ ਹਨ, ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਨਾਲ ਰੰਗ ਵੀ ਚਲੇ ਗਏ ਹਨ। ਜ਼ੇਲੀ ਹੁਣੇ-ਹੁਣੇ ਰਾਤ ਦੀ ਰੇਲਗੱਡੀ ਤੋਂ ਉੱਤਰੀ ਹੈ; ਲੂਸੀਐਂ, ਜੋ ਦੁਕਾਨਾਂ ਦੇ ਨਾਂ ਰੰਗਦਾ ਹੈ, ਨੂੰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ। ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਨਾਲ ਪੂਰਾ ਇੱਕ ਦਿਨ ਬਿਤਾਉਂਦੇ ਹੋ, ਸੌਣ ਵਾਲੇ ਕਮਰੇ ਤੋਂ ਕਾਰਨੀਵਾਲ ਤੱਕ, ਰਸੋਈ, ਬਜ਼ਾਰ, ਹਸਪਤਾਲ ਅਤੇ ਸਟੇਸ਼ਨ ਤੋਂ ਹੁੰਦੇ ਹੋਏ। ਤੁਸੀਂ ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਛੂੰਹਦੇ ਹੋ, ਉਸ ਦਾ ਨਾਂ ਸੁਣਦੇ ਹੋ, ਅਤੇ ਉਸ ਦਾ ਰੰਗ ਮੁੜ ਆਉਂਦਾ ਹੈ। ਅੱਧੀ ਰਾਤ ਤੱਕ ਤੁਸੀਂ ਪੂਰਾ ਸ਼ਹਿਰ ਰੰਗ ਚੁੱਕੇ ਹੁੰਦੇ ਹੋ, ਅਤੇ 1,076 ਸ਼ਬਦ ਸਿੱਖ ਚੁੱਕੇ ਹੁੰਦੇ ਹੋ।',
+    ],
+    note: [
+      'Explanations in English. All the examples are in French.',
+      'Les explications sont en anglais pour le moment. Tous les exemples sont en français.',
+      'समझाइश अभी अंग्रेज़ी में है। सारी मिसालें फ़्रेंच में हैं।',
+      'ਸਮਝਾਉਣੀ ਹਾਲੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਨ।',
+    ],
+    related: 'beginner',
+    art: { Cover: TownCover, Spine: TownSpine },
+    wins: TOWN_WINS,
+    load: () => import('./ville/book').then(m => m.SHELL),
+  },
+  {
+    id: 'premier-jour', slug: { en: 'french-for-work', fr: 'francais-au-travail' }, title: 'Premier jour', more: 'Le français au travail', look: 'is-bureau', thick: 4.6, subject: 'everyday', chapters: 13, exercises: 87,
+    sub: [
+      'The French of the office, from the job advert to the farewell speech: one building, and one whole year.',
+      'Le français du bureau, de l’annonce d’emploi au discours de départ : une seule maison, et toute une année.',
+      'दफ़्तर की फ़्रेंच, नौकरी के विज्ञापन से लेकर विदाई के भाषण तक: एक ही इमारत, और पूरा एक साल।',
+      'ਦਫ਼ਤਰ ਦੀ ਫ਼ਰਾਂਸੀਸੀ, ਨੌਕਰੀ ਦੇ ਇਸ਼ਤਿਹਾਰ ਤੋਂ ਵਿਦਾਇਗੀ ਦੇ ਭਾਸ਼ਣ ਤੱਕ: ਇੱਕੋ ਇਮਾਰਤ, ਅਤੇ ਪੂਰਾ ਇੱਕ ਸਾਲ।',
+    ],
+    about: [
+      'On a rainy evening in Lyon, Priya reads a job advert in the window of a small lamp maker’s. A year later, she gives a speech on its roof. In between, twelve rooms: the CV, the interview, the first day, the emails, the calls, the meetings, the coffee machine, the day when everything goes wrong. You learn what is said, what is written and what is only hinted at. Finish the exercises of a room, and its lamps come on.',
+      'Un soir de pluie, à Lyon, Priya lit une annonce d’emploi dans la vitrine d’une petite fabrique de lampes. Un an plus tard, elle fait un discours sur le toit. Entre les deux, douze pièces : le CV, l’entretien, le premier jour, les mails, le téléphone, les réunions, la machine à café, le jour où tout va mal. Vous apprenez ce qui se dit, ce qui s’écrit et ce qu’on laisse entendre. Terminez les exercices d’une pièce, et ses lampes s’allument.',
+      'लियों की एक बरसाती शाम, प्रिया लैंप बनाने वाली एक छोटी कंपनी की खिड़की पर नौकरी का विज्ञापन पढ़ती है। एक साल बाद वह उसी इमारत की छत पर भाषण देती है। इन दोनों के बीच बारह कमरे हैं: सीवी, इंटरव्यू, पहला दिन, ईमेल, फ़ोन, मीटिंग, कॉफ़ी मशीन, और वह दिन जब सब कुछ बिगड़ जाता है। आप सीखते हैं कि क्या कहा जाता है, क्या लिखा जाता है और क्या बस इशारे में बताया जाता है। एक कमरे के अभ्यास पूरे कीजिए, और उसके लैंप जल उठते हैं।',
+      'ਲਿਓਂ ਦੀ ਇੱਕ ਬਰਸਾਤੀ ਸ਼ਾਮ, ਪ੍ਰਿਆ ਲੈਂਪ ਬਣਾਉਣ ਵਾਲੀ ਇੱਕ ਛੋਟੀ ਕੰਪਨੀ ਦੀ ਖਿੜਕੀ ਉੱਤੇ ਨੌਕਰੀ ਦਾ ਇਸ਼ਤਿਹਾਰ ਪੜ੍ਹਦੀ ਹੈ। ਇੱਕ ਸਾਲ ਬਾਅਦ ਉਹ ਉਸੇ ਇਮਾਰਤ ਦੀ ਛੱਤ ਉੱਤੇ ਭਾਸ਼ਣ ਦਿੰਦੀ ਹੈ। ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਦੇ ਵਿਚਕਾਰ ਬਾਰਾਂ ਕਮਰੇ ਹਨ: ਸੀਵੀ, ਇੰਟਰਵਿਊ, ਪਹਿਲਾ ਦਿਨ, ਈਮੇਲ, ਫ਼ੋਨ, ਮੀਟਿੰਗ, ਕੌਫ਼ੀ ਮਸ਼ੀਨ, ਅਤੇ ਉਹ ਦਿਨ ਜਦੋਂ ਸਭ ਕੁਝ ਵਿਗੜ ਜਾਂਦਾ ਹੈ। ਤੁਸੀਂ ਸਿੱਖਦੇ ਹੋ ਕਿ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ, ਕੀ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਕੀ ਸਿਰਫ਼ ਇਸ਼ਾਰੇ ਨਾਲ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ। ਇੱਕ ਕਮਰੇ ਦੇ ਅਭਿਆਸ ਪੂਰੇ ਕਰੋ, ਅਤੇ ਉਸ ਦੇ ਲੈਂਪ ਜਗ ਪੈਂਦੇ ਹਨ।',
+    ],
+    note: [
+      'Explanations in English. All the examples are in French.',
+      'Les explications sont en anglais pour le moment. Tous les exemples sont en français.',
+      'समझाइश अभी अंग्रेज़ी में है। सारी मिसालें फ़्रेंच में हैं।',
+      'ਸਮਝਾਉਣੀ ਹਾਲੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਨ।',
+    ],
+    related: 'business',
+    art: { Cover: OfficeCover, Spine: OfficeSpine },
+    wins: OFFICE_WINS,
+    load: () => import('./bureau/book').then(m => m.SHELL),
+  },
+  {
+    id: 'a-table', slug: { en: 'french-cookbook', fr: 'recettes-en-francais' }, title: 'À table !', more: 'Le français en douze recettes', look: 'is-table', thick: 4.6, subject: 'everyday', chapters: 13, exercises: 93,
+    sub: [
+      'The French of food and of the table, in twelve real recipes from twelve places where French is spoken.',
+      'Le français de la cuisine et de la table, en douze vraies recettes venues de douze endroits où l’on parle français.',
+      'खाने और दस्तरख़ान की फ़्रेंच, बारह असली व्यंजनों में, बारह ऐसी जगहों से जहाँ फ़्रेंच बोली जाती है।',
+      'ਖਾਣੇ ਅਤੇ ਮੇਜ਼ ਦੀ ਫ਼ਰਾਂਸੀਸੀ, ਬਾਰਾਂ ਅਸਲੀ ਪਕਵਾਨਾਂ ਵਿੱਚ, ਬਾਰਾਂ ਅਜਿਹੀਆਂ ਥਾਵਾਂ ਤੋਂ ਜਿੱਥੇ ਫ਼ਰਾਂਸੀਸੀ ਬੋਲੀ ਜਾਂਦੀ ਹੈ।',
+    ],
+    about: [
+      'In Le Havre, Gabin can cook nothing but pasta. His great-aunt Odile gives him a red notebook: twelve recipes, left by the guests of her old canteen. From the crêpes of Brittany to the yassa of Dakar and the tourtière of Québec, you read the recipe, you cook it on the page by following orders in French, then you sit down to eat and join the conversation. Each finished chapter lays one more dish on the big table of the cover.',
+      'Au Havre, Gabin ne sait faire que des pâtes. Sa grand-tante Odile lui donne un cahier rouge : douze recettes, laissées par les clients de son ancienne cantine. Des crêpes de Bretagne au yassa de Dakar et à la tourtière de Québec, vous lisez la recette, vous la cuisinez dans la page en suivant des consignes en français, puis vous passez à table et vous prenez part à la conversation. Chaque chapitre terminé pose un plat de plus sur la grande table de la couverture.',
+      'ल आव्र शहर में गाबैं को पास्ता के सिवा कुछ पकाना नहीं आता। उसकी दादी की बहन ओदील उसे एक लाल कॉपी देती हैं: बारह व्यंजन, जो उनकी पुरानी कैंटीन के मेहमान छोड़ गए थे। ब्रिटनी के क्रेप से लेकर डकार के यासा और क्यूबेक की तूर्तियेर तक, आप विधि पढ़ते हैं, फ़्रेंच में दिए निर्देशों के साथ उसे पन्ने पर ही पकाते हैं, फिर मेज़ पर बैठकर बातचीत में शामिल होते हैं। हर पूरा हुआ अध्याय कवर की बड़ी मेज़ पर एक और पकवान सजा देता है।',
+      'ਲ ਆਵਰ ਸ਼ਹਿਰ ਵਿੱਚ ਗਾਬੈਂ ਨੂੰ ਪਾਸਤੇ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਪਕਾਉਣਾ ਨਹੀਂ ਆਉਂਦਾ। ਉਸ ਦੀ ਦਾਦੀ ਦੀ ਭੈਣ ਓਦੀਲ ਉਸ ਨੂੰ ਇੱਕ ਲਾਲ ਕਾਪੀ ਦਿੰਦੀ ਹੈ: ਬਾਰਾਂ ਪਕਵਾਨ, ਜੋ ਉਸ ਦੀ ਪੁਰਾਣੀ ਕੰਟੀਨ ਦੇ ਮਹਿਮਾਨ ਛੱਡ ਗਏ ਸਨ। ਬ੍ਰਿਟਨੀ ਦੇ ਕਰੇਪ ਤੋਂ ਲੈ ਕੇ ਡਕਾਰ ਦੇ ਯਾਸਾ ਅਤੇ ਕਿਊਬੈਕ ਦੀ ਤੂਰਤੀਏਰ ਤੱਕ, ਤੁਸੀਂ ਵਿਧੀ ਪੜ੍ਹਦੇ ਹੋ, ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਨਾਲ ਉਸ ਨੂੰ ਪੰਨੇ ਉੱਤੇ ਹੀ ਪਕਾਉਂਦੇ ਹੋ, ਫਿਰ ਮੇਜ਼ ਉੱਤੇ ਬੈਠ ਕੇ ਗੱਲਬਾਤ ਵਿੱਚ ਸ਼ਾਮਲ ਹੁੰਦੇ ਹੋ। ਹਰ ਪੂਰਾ ਹੋਇਆ ਅਧਿਆਇ ਕਵਰ ਦੀ ਵੱਡੀ ਮੇਜ਼ ਉੱਤੇ ਇੱਕ ਹੋਰ ਪਕਵਾਨ ਸਜਾ ਦਿੰਦਾ ਹੈ।',
+    ],
+    note: [
+      'Explanations in English. All the examples are in French.',
+      'Les explications sont en anglais pour le moment. Tous les exemples sont en français.',
+      'समझाइश अभी अंग्रेज़ी में है। सारी मिसालें फ़्रेंच में हैं।',
+      'ਸਮਝਾਉਣੀ ਹਾਲੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ। ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਹਨ।',
+    ],
+    related: 'food',
+    art: { Cover: KitchenCover, Spine: KitchenSpine },
+    wins: KITCHEN_WINS,
+    load: () => import('./table/book').then(m => m.SHELL),
   },
   {
     id: 'ou-est-le-chat', slug: { en: 'french-for-kids', fr: 'francais-pour-enfants' }, title: 'Où est le chat ?', look: 'is-chat', thick: 3.6, subject: 'kids', chapters: 12, exercises: 36,

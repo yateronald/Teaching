@@ -1,0 +1,64 @@
+/* « Sous le masque »: what is printed inside. Everything in em, the unit of the page. */
+.bk-room.is-masque { --night: #1d1029; --plum: #2a1538; --hot: #ee3f7f; --blush: #ff97b0; --ivory: #fff4e0; --brass: #d99a2b; --gold: #f6c964; --true: #0b6a5f; --true-lit: #7be0c8; --true-pale: #d9f4ec; }
+
+/* ── The paper, and the border of cloth at the top of every page of reading ── */
+.is-masque .bk-sheet { font-family: 'Inter', sans-serif; font-size: .985em; line-height: 1.46; background: var(--paper); }
+.is-masque .bk-sheet.is-left::after { background: linear-gradient(270deg, #160c1f55 0, #160c1f1f 3%, #160c1f0a 9%, #0000 16%); }
+.is-masque .bk-sheet.is-right::after { background: linear-gradient(90deg, #160c1f55 0, #160c1f1f 3%, #160c1f0a 9%, #0000 16%); }
+.is-masque .is-single .bk-sheet.is-right::after { background: linear-gradient(90deg, #160c1f30 0, #160c1f0e 3%, #0000 8%); }
+.is-masque .bk-corner.is-right::before { background: linear-gradient(135deg, #fffaf0 20%, #ecd9b8 48%, #a3875a 50%); } .is-masque .bk-corner.is-left::before { background: linear-gradient(225deg, #fffaf0 20%, #ecd9b8 48%, #a3875a 50%); }
+.is-masque .bk-corner.is-right::after { background: linear-gradient(135deg, #6d4c6f 49%, #f3e3c8 72%); } .is-masque .bk-corner.is-left::after { background: linear-gradient(225deg, #6d4c6f 49%, #f3e3c8 72%); }
+.is-masque .bk-sheet:not(.is-full)::before, .mq-border { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 2.75em; pointer-events: none;
+  background: radial-gradient(ellipse 51% 100% at 50% 0, var(--band, var(--tone)) 86%, var(--hem) 88% 97%, #0000 100%) 0 100% / 2.143em .72em repeat-x, linear-gradient(var(--band, var(--tone)), var(--band, var(--tone))) 0 0 / 100% 2.06em no-repeat; }
+
+.mq-border { margin: 0 !important; color: var(--ivory); }
+.mq-border span { position: absolute; top: .5em; left: 2.5em; right: 2.5em; font: 400 .92em/1.3 var(--bk-display) !important; letter-spacing: .015em; }
+.is-masque .is-right .mq-border { text-align: right; } .is-masque .is-single .mq-border { text-align: left; }
+
+/* My own pages take all the paper, to its edges */
+.mq-sheet { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.mq-sheet.mq-night { background: radial-gradient(90% 60% at 50% 30%, var(--night-a) 0, var(--stage) 55%, var(--night-c) 100%); color: var(--ivory); }
+.mq-page { position: absolute; inset: 0; box-sizing: border-box; padding: 2.6em 2.5em 3.3em; display: flex; flex-direction: column; overflow: hidden; }
+.mq-sheet.has-border .mq-page { padding-top: 3.6em; }
+.is-single .mq-page { padding: 1.7em 1.5em 2.9em; } .is-single .mq-sheet.has-border .mq-page { padding-top: 3.3em; }
+.mq-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The number of the page: a ticket of the cloakroom */
+.is-masque .bk-sheet > .bk-folio { z-index: 2; bottom: 1.05em; box-sizing: border-box; min-width: 3.3em; height: 1.85em; padding: 0 .7em !important; text-align: center; font: 800 .74em/1.88em 'Plus Jakarta Sans', sans-serif; font-variant-numeric: tabular-nums; color: #2a1538;
+  background: radial-gradient(circle at 0 50%, #0000 .34em, var(--hem) .37em) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 .34em, var(--hem) .37em) 100% 0 / 51% 100% no-repeat; }
+.is-masque .is-left > .bk-folio { left: 2.8em; } .is-masque .is-right > .bk-folio { right: 2.8em; }
+.is-masque .is-single .bk-sheet > .bk-folio { left: 50%; right: auto; translate: -50% 0; bottom: .55em; }
+
+/* ── What comes back on every page ── */
+.is-masque :is(.bk-sheet, .mq-page) [lang=fr] { font-family: var(--bk-serif); }
+.bk-room.is-masque .bk-sheet :is(h2, h3, h4) { font-family: var(--bk-display); font-weight: 400; letter-spacing: -.005em; color: inherit; }
+.bk-room.is-masque .bk-sheet .mq-page em { font: inherit; font-family: var(--bk-serif); font-style: italic; color: inherit; }
+.is-masque .mq-page b { color: inherit; }
+.mq-head h3 { font-size: 2.1em; line-height: 1.04; } .mq-head p { font-size: .92em; line-height: 1.42; margin-top: .35em !important; text-wrap: pretty; color: var(--ink-2); } .mq-night .mq-head p { color: #e3cfe6; }
+.mq-true { color: var(--true) !important; }
+.bk-room .mq-btn { align-self: center; padding: .66em 1.5em .7em; background: var(--stage); color: var(--ivory); font: 700 .92em/1.25 'Plus Jakarta Sans', sans-serif; text-align: center;
+  clip-path: polygon(.5em 0, calc(100% - .5em) 0, 100% .5em, 100% calc(100% - .5em), calc(100% - .5em) 100%, .5em 100%, 0 calc(100% - .5em), 0 .5em); }
+.bk-room .mq-btn:hover { background: var(--stage-2); } .bk-room .mq-btn [lang=fr] { font: inherit; }
+.bk-room .mq-night .mq-btn { background: var(--gold); color: #2a1538; } .bk-room .mq-night .mq-btn:hover { background: #ffe09a; }
+.bk-room .mq-link { font: 600 .84em/1.4 'Plus Jakarta Sans', sans-serif; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; padding: .4em 0; }
+.mq-buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em 1.4em; }
+.bk-room .mq-say { display: inline-grid; place-items: center; width: 1.95em; height: 1.95em; margin: -.55em -.1em -.55em .12em; padding: 0; color: var(--tone); border-radius: 50%; vertical-align: middle; }
+.mq-night .mq-say { color: var(--gold); }
+.mq-ear { width: 1.16em; height: 1.16em; display: block; } .bk-room .mq-say:hover { background: color-mix(in srgb, currentColor 16%, #0000); } .mq-say.is-on .mq-ear-far { animation: mq-ear .7s infinite alternate; } @keyframes mq-ear { to { opacity: .2; } }
+.is-single .mq-say { width: 2.6em; height: 2.6em; margin: -.9em -.35em -.9em -.1em; } .is-single .mq-ear { width: 1.24em; height: 1.24em; }
+.mq-hold { white-space: nowrap; }
+.is-masque button:focus-visible, .is-masque input:focus-visible { outline: 2.5px solid #4a2fd0; outline-offset: 2px; } .is-masque .mq-night :is(button, input):focus-visible { outline-color: var(--gold); }
+
+/* Somebody is behind the mask, and looks at you */
+.mq-look { transform: translate(calc(var(--mx, 0) * var(--far, 1) * 5px), calc(var(--my, 0) * var(--far, 1) * 3.5px)); }
+/* A small mask, cut in the page: the mark of an answer, of a round, of a chapter */
+.is-masque .bk-option::before, .mq-options button::before, .mq-masks li, .mq-done-list i, .mq-contents li i {
+  clip-path: polygon(0 16%, 9% 3%, 24% 0, 40% 9%, 50% 20%, 60% 9%, 76% 0, 91% 3%, 100% 16%, 97% 58%, 86% 90%, 70% 100%, 58% 78%, 50% 66%, 42% 78%, 30% 100%, 14% 90%, 3% 58%);
+  background: radial-gradient(ellipse 11% 15% at 28% 46%, var(--hole, #fdf6ea) 94%, #0000), radial-gradient(ellipse 11% 15% at 72% 46%, var(--hole, #fdf6ea) 94%, #0000), var(--mask, var(--plum)); }
+
+/* A game */
+.mq-masks { list-style: none; display: flex; justify-content: center; gap: .3em; position: absolute; left: 0; right: 0; bottom: 1.5em; padding: 0 !important; margin: 0; }
+.mq-masks li { width: 1.45em; height: .8em; --mask: #d9c3a0; } .mq-masks .is-won { --mask: var(--hot); --hole: #2a1538; } .mq-night .mq-masks li:not(.is-won) { --mask: #6b4a78; --hole: #2a1538; }
+.is-single .mq-masks { bottom: 2.85em; } .is-single .mq-game { padding-bottom: 4.5em; }
+.mq-over { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; text-align: center; min-height: 0; }
+.mq-bravo b { display: block; font: 400 2.3em/1.1 var(--bk-display) !important; }
